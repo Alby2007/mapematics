@@ -1,0 +1,15 @@
+# Hand-authored edge re-pointings for edges.v2.jsonl.
+# Rule applied consistently: a phrase denoting the cardinality of a group or
+# subgroup is the order-of-group sense (term-groups-order); a phrase denoting
+# the smallest n with a^n = e is the order-of-element sense (term-cyclic-order).
+# Each row: [src, relation, old_dst, new_dst, reason]
+
+changes:
+  - [cyclic-proposition-subgrp-order, statement_uses, term-cyclic-order, term-groups-order, "'cyclic group of order n' is group cardinality; the element-order link is what the theorem proves, not what the phrase denotes"]
+  - [judson-cyclic-theorem-6, statement_uses, term-cyclic-order, term-groups-order, "'cyclic subgroup of order n' is the subgroup's cardinality"]
+  - [judson-permute-proposition-3, statement_uses, term-cyclic-order, term-groups-order, "'the order of A_n is n!/2' is the group's cardinality"]
+  - [judson-permute-theorem-5, statement_uses, term-cyclic-order, term-groups-order, "'dihedral group of order 2n' is group cardinality"]
+  - [cosets-proposition-theorem-10, statement_uses, term-cyclic-order, term-groups-order, "'no subgroup of order 6' is subgroup cardinality"]
+  - [isomorph-theorem-3, statement_uses, term-cyclic-order, term-groups-order, "'cyclic group of order n' is group cardinality"]
+  - [isomorph-theorem-4, statement_uses, term-cyclic-order, term-groups-order, "'group of order p' is group cardinality"]
+  - [sylow-theorem-cauchy, statement_uses, term-cyclic-order, term-groups-order, "'p divides the order of G' is group cardinality"]

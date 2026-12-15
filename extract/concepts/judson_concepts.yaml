@@ -1,0 +1,806 @@
+# Hand-authored Judson concept spec (Brief 2).
+# Nodes not mentioned here get a 1:1 auto-concept.
+# mentions: [node-id, reason] — duplicate/synonym term nodes merged into the concept.
+
+concepts:
+
+  # ---------- core group structure ----------
+
+  group:
+    name: group
+    description: set with associative binary operation, identity and inverses
+    aliases: [Group]
+    defines: term-groups-group
+
+  binary-operation:
+    name: binary operation
+    description: a map G x G -> G; law of composition is Judson's synonym
+    aliases: [law of composition]
+    defines: term-groups-binary-operation
+    mentions:
+      - [term-groups-law-of-composition, "Judson uses 'law of composition' as a synonym for binary operation"]
+
+  associative:
+    name: associativity
+    description: the associative property of a binary operation
+    defines: term-groups-associative
+
+  identity-element:
+    name: identity element
+    description: the element e with ea = ae = a
+    aliases: [identity]
+    defines: term-groups-identity-element
+
+  inverse-element:
+    name: inverse element
+    description: the inverse of a group element
+    aliases: [inverse]
+    defines: term-groups-inverse-element
+
+  abelian:
+    name: abelian group
+    description: a group whose operation commutes
+    aliases: [commutative]
+    defines: term-groups-abelian
+    mentions:
+      - [term-groups-commutative, "synonym for abelian in the same definitional paragraph"]
+
+  nonabelian:
+    name: nonabelian group
+    description: a group that is not abelian
+    aliases: [noncommutative]
+    defines: term-groups-nonabelian
+    mentions:
+      - [term-groups-noncommutative, "synonym for nonabelian"]
+
+  subgroup:
+    name: subgroup
+    description: a subset of a group closed under the group operations
+    defines: term-groups-subgroup
+
+  trivial-subgroup:
+    name: trivial subgroup
+    description: the one-element subgroup {e}
+    defines: term-groups-trivial-subgroup
+
+  proper-subgroup:
+    name: proper subgroup
+    description: a subgroup strictly smaller than the whole group
+    defines: term-groups-proper-subgroup
+
+  center:
+    name: center of a group
+    description: elements commuting with every element of the group, Z(G)
+    aliases: [centre, Z(G)]
+    defines: term-groups-center
+    mentions:
+      - [term-permute-center, "exercise restating the center definition"]
+      - [term-normal-center, "exercise restating the center definition"]
+      - [term-actions-center, "redefinition of the center as the fixed points of the conjugation action"]
+
+  centralizer:
+    name: centralizer of an element
+    description: elements commuting with a given element, C(g)
+    aliases: [centralizer subgroup]
+    defines: term-groups-centralizer
+    mentions:
+      - [term-normal-centralizer, "exercise restating the centralizer definition"]
+      - [term-actions-centralizer-subgroups, "centralizer rephrased as the stabilizer of the conjugation action"]
+
+  group-of-units:
+    name: group of units
+    description: invertible elements of a monoid or of Z/nZ, U(n)
+    aliases: [units, U(n)]
+    defines: term-groups-group-of-units
+
+  finite-group:
+    name: finite group
+    description: a group with finitely many elements; finite order
+    aliases: [finite order]
+    defines: term-groups-finite
+    mentions:
+      - [term-groups-finite-order, "same definitional paragraph: 'finite or has finite order'"]
+
+  infinite-group:
+    name: infinite group
+    description: a group that is not finite; infinite order
+    aliases: [infinite order]
+    defines: term-groups-infinite
+    mentions:
+      - [term-groups-infinite-order, "same definitional paragraph: 'infinite or has infinite order'"]
+
+  order-of-group:
+    name: order of a group
+    description: the number of elements of a finite group, |G|
+    aliases: [group order, cardinality]
+    defines: term-groups-order
+
+  cancellation-laws:
+    name: cancellation laws
+    description: right and left cancellation in groups
+    defines: term-groups-right-and-left-cancellation-laws
+
+  cayley-table:
+    name: Cayley table
+    description: multiplication table of a finite group
+    defines: term-groups-cayley-table
+
+  quaternion-group:
+    name: quaternion group
+    description: the 8-element group Q8 of unit quaternions
+    aliases: [Q8]
+    defines: term-groups-quaternion-group
+
+  heisenberg-group:
+    name: Heisenberg group
+    description: upper triangular 3x3 matrices with 1s on the diagonal
+    defines: term-groups-heisenberg-group
+
+  symmetry:
+    name: symmetry
+    description: a symmetry of a geometric figure
+    defines: term-groups-symmetry
+
+  permutation:
+    name: permutation
+    description: a bijective rearrangement of a set
+    defines: term-groups-permutation
+    mentions:
+      - [term-permute-permutation, "redefinition at the start of the permutation chapter"]
+
+  rigid-motion:
+    name: rigid motion
+    description: a distance-preserving transformation of a figure or space
+    defines: term-groups-rigid-motion
+    mentions:
+      - [term-matrix-rigid-motion, "redefinition in the matrix groups chapter"]
+
+  # ---------- cyclic groups and complex numbers ----------
+
+  cyclic-subgroup:
+    name: cyclic subgroup
+    description: the subgroup generated by a single element, <a>
+    defines: term-cyclic-cyclic-subgroup
+
+  cyclic-group:
+    name: cyclic group
+    description: a group generated by a single element
+    defines: term-cyclic-cyclic-group
+
+  cyclic-generator:
+    name: generator of a cyclic group
+    description: an element a with G = <a>
+    aliases: [generator]
+    defines: term-cyclic-generator
+
+  order-of-element:
+    name: order of an element
+    description: smallest positive n with a^n = e, written |a|
+    aliases: [element order]
+    defines: term-cyclic-order
+
+  complex-numbers:
+    name: complex numbers
+    description: the field C of complex numbers
+    defines: term-cyclic-complex-numbers
+
+  real-part:
+    name: real part
+    description: real part of a complex number
+    defines: term-cyclic-real-part
+
+  imaginary-part:
+    name: imaginary part
+    description: imaginary part of a complex number
+    defines: term-cyclic-imaginary-part
+
+  complex-conjugate:
+    name: complex conjugate
+    description: conjugation of complex numbers
+    defines: term-cyclic-complex-conjugate
+
+  absolute-value:
+    name: absolute value of a complex number
+    description: modulus of a complex number
+    aliases: [modulus]
+    defines: term-cyclic-absolute-value
+    mentions:
+      - [term-cyclic-modulus, "synonym for absolute value in the same paragraph"]
+
+  rectangular-form:
+    name: rectangular form
+    description: rectangular (Cartesian) form of a complex number
+    aliases: [Cartesian form]
+    defines: term-cyclic-rectangular
+    mentions:
+      - [term-cyclic-cartesian, "synonym for rectangular form"]
+
+  polar-coordinates:
+    name: polar coordinates
+    description: polar form of a complex number
+    defines: term-cyclic-polar-coordinates
+
+  circle-group:
+    name: circle group
+    description: complex numbers of modulus 1 under multiplication, T
+    aliases: [T]
+    defines: term-cyclic-circle-group
+
+  roots-of-unity:
+    name: nth roots of unity
+    description: complex solutions of z^n = 1
+    defines: term-cyclic-nth-roots-of-unity
+
+  primitive-root-of-unity:
+    name: primitive nth root of unity
+    description: a generator of the nth roots of unity
+    defines: term-cyclic-primitive-nth-root-of-unity
+
+  torsion-subgroup:
+    name: torsion subgroup
+    description: elements of finite order in an abelian group
+    defines: term-cyclic-torsion-subgroup
+
+  # ---------- permutations ----------
+
+  symmetric-group:
+    name: symmetric group
+    description: all permutations of n letters, S_n
+    aliases: [S_n]
+    defines: term-permute-symmetric-group
+
+  permutation-group:
+    name: permutation group
+    description: a subgroup of a symmetric group
+    defines: term-permute-permutation-group
+
+  cycle:
+    name: cycle of length k
+    description: a cyclic permutation
+    aliases: [cycle]
+    defines: term-permute-cycle-of-length
+
+  disjoint-cycles:
+    name: disjoint cycles
+    description: cycles moving disjoint sets of letters
+    defines: term-permute-disjoint
+
+  transposition:
+    name: transposition
+    description: a cycle of length 2
+    defines: term-permute-transpositions
+
+  even-permutation:
+    name: even permutation
+    description: a permutation expressible as an even number of transpositions
+    defines: term-permute-even
+
+  odd-permutation:
+    name: odd permutation
+    description: a permutation expressible as an odd number of transpositions
+    defines: term-permute-odd
+
+  alternating-group:
+    name: alternating group
+    description: the even permutations of n letters, A_n
+    aliases: [A_n]
+    defines: term-permute-alternating-group-on-n-letters
+
+  dihedral-group:
+    name: dihedral group
+    description: symmetries of the regular n-gon, D_n
+    aliases: [D_n]
+    defines: term-permute-nth-dihedral-group
+
+  orbit:
+    name: orbit
+    description: the orbit of a point under a group action (or permutation)
+    defines: term-actions-orbit
+    mentions:
+      - [term-permute-orbit, "orbit under a single permutation, the cyclic special case, introduced in an exercise"]
+
+  transitive-action:
+    name: transitive action
+    description: an action with a single orbit
+    aliases: [transitive]
+    defines: term-permute-transitive
+    mentions:
+      - [term-actions-transitive, "same notion restated for general group actions"]
+
+  # ---------- cosets ----------
+
+  left-coset:
+    name: left coset
+    description: a translate aH of a subgroup
+    defines: term-cosets-left-coset
+
+  right-coset:
+    name: right coset
+    description: a translate Ha of a subgroup
+    defines: term-cosets-right-cosets
+
+  coset-representative:
+    name: coset representative
+    description: a chosen element of a coset
+    defines: term-cosets-representative
+
+  index-of-subgroup:
+    name: index of a subgroup
+    description: the number of left cosets of H in G, [G:H]
+    aliases: [index]
+    defines: term-cosets-index
+
+  euler-phi-function:
+    name: Euler phi function
+    description: counts integers below n coprime to n
+    aliases: [Euler totient, phi]
+    defines: term-cosets-euler
+    mentions:
+      - [term-cosets-function, "markup artifact: 'Euler phi-function' is split across two term tags, '<term>Euler</term> phi-<term>function</term>'"]
+
+  cycle-structure:
+    name: cycle structure
+    description: the shape of a permutation's cycle decomposition
+    defines: term-cosets-cycle-structure
+
+  conjugate-elements:
+    name: conjugate elements
+    description: elements related by conjugation xgx^-1
+    aliases: [conjugate]
+    defines: term-cosets-conjugate
+
+  double-coset:
+    name: double coset
+    description: a translate HxK of a pair of subgroups
+    defines: term-cosets-double-cosets
+
+  # ---------- isomorphism and products ----------
+
+  isomorphic-groups:
+    name: isomorphic groups
+    description: groups related by an isomorphism
+    aliases: [isomorphic]
+    defines: term-isomorph-isomorphic
+
+  isomorphism:
+    name: isomorphism
+    description: a bijective homomorphism
+    defines: term-isomorph-isomorphism
+
+  up-to-isomorphism:
+    name: up to isomorphism
+    description: classification modulo isomorphism
+    defines: term-isomorph-up-to-isomorphism
+
+  left-regular-representation:
+    name: left regular representation
+    description: the embedding of G into its permutation group by left multiplication
+    defines: term-isomorph-left-regular-representation
+
+  right-regular-representation:
+    name: right regular representation
+    description: the embedding using right multiplication
+    defines: term-isomorph-right-regular-representation
+
+  external-direct-product:
+    name: external direct product
+    description: the product group G x H with componentwise operation
+    defines: term-isomorph-external-direct-product
+
+  internal-direct-product:
+    name: internal direct product
+    description: a group decomposed as a product of normal subgroups
+    defines: term-isomorph-internal-direct-product
+
+  automorphism:
+    name: automorphism
+    description: an isomorphism of a group with itself
+    defines: term-isomorph-automorphism
+
+  inner-automorphism:
+    name: inner automorphism
+    description: conjugation by a fixed element
+    defines: term-isomorph-inner-automorphism
+    mentions:
+      - [term-homomorph-inner-automorphism, "redefinition in the homomorphism chapter"]
+
+  # ---------- normal subgroups and quotients ----------
+
+  normal-subgroup:
+    name: normal subgroup
+    description: a subgroup with gH = Hg for all g
+    aliases: [normal]
+    defines: term-normal-normal
+
+  quotient-group:
+    name: quotient group
+    description: the group of cosets G/N for normal N
+    aliases: [factor group]
+    defines: term-normal-quotient-group
+    mentions:
+      - [term-normal-factor, "synonym in the same sentence: 'the factor or quotient group'"]
+
+  simple-group:
+    name: simple group
+    description: a group with no nontrivial normal subgroups
+    defines: term-normal-simple-groups
+
+  commutator-subgroup:
+    name: commutator subgroup
+    description: the subgroup generated by commutators aba^-1b^-1, G'
+    aliases: [derived subgroup]
+    defines: term-normal-commutator-subgroup
+    mentions:
+      - [term-struct-commutator-subgroup, "redefinition in the structure chapter"]
+      - [term-sylow-commutator-subgroup, "redefinition in the Sylow chapter"]
+
+  # ---------- homomorphisms ----------
+
+  homomorphism:
+    name: homomorphism
+    description: a group operation-preserving map
+    defines: term-homomorph-homomorphism
+
+  homomorphic-image:
+    name: homomorphic image
+    description: the image of a homomorphism
+    defines: term-homomorph-homomorphic-image
+
+  kernel:
+    name: kernel
+    description: elements mapped to the identity by a homomorphism
+    defines: term-homomorph-kernel
+
+  natural-homomorphism:
+    name: natural homomorphism
+    description: the canonical projection onto a quotient
+    aliases: [natural]
+    defines: term-homomorph-natural
+
+  canonical-homomorphism:
+    name: canonical homomorphism
+    description: the projection G -> G/N
+    defines: term-homomorph-canonical-homomorphism
+
+  commutative-diagram:
+    name: commutative diagram
+    description: a diagram of homomorphisms that commutes
+    defines: term-homomorph-commutative-diagrams
+
+  # ---------- matrix groups ----------
+
+  linear-transformation:
+    name: linear transformation
+    description: a linear map of a vector space
+    aliases: [linear map]
+    defines: term-matrix-linear-transformation
+    mentions:
+      - [term-matrix-linear-map, "synonym for linear transformation"]
+
+  invertible-matrix:
+    name: invertible matrix
+    description: a matrix with an inverse; nonsingular
+    aliases: [nonsingular]
+    defines: term-matrix-invertible
+    mentions:
+      - [term-matrix-nonsingular, "synonym for invertible"]
+
+  general-linear-group:
+    name: general linear group
+    description: invertible n x n matrices, GL(n)
+    aliases: [GL(n)]
+    defines: term-groups-general-linear-group
+    mentions:
+      - [term-matrix-general-linear-group, "redefinition in the matrix chapter"]
+
+  special-linear-group:
+    name: special linear group
+    description: determinant-one matrices, SL(n)
+    aliases: [SL(n)]
+    defines: term-groups-special-linear-group
+    mentions:
+      - [term-matrix-special-linear-group, "redefinition in the matrix chapter"]
+
+  orthogonal-matrix:
+    name: orthogonal matrix
+    description: a matrix with A^T A = I
+    defines: term-matrix-orthogonal
+
+  orthogonal-group:
+    name: orthogonal group
+    description: the group of orthogonal matrices, O(n)
+    aliases: [O(n)]
+    defines: term-matrix-orthogonal-group
+
+  special-orthogonal-group:
+    name: special orthogonal group
+    description: rotation matrices, SO(n)
+    aliases: [SO(n)]
+    defines: term-matrix-special-orthogonal-group
+
+  euclidean-inner-product:
+    name: Euclidean inner product
+    description: the standard dot product on R^n
+    aliases: [dot product]
+    defines: term-matrix-euclidean-inner-product
+    mentions:
+      - [term-matrix-dot-product, "synonym for the Euclidean inner product"]
+
+  distance:
+    name: distance
+    description: Euclidean distance in R^n
+    defines: term-matrix-distance
+
+  orthonormal-set:
+    name: orthonormal set
+    description: mutually orthogonal unit vectors
+    defines: term-matrix-orthonormal-set
+
+  distance-preserving-map:
+    name: distance-preserving map
+    description: a map preserving distances; equivalently lengths or inner products
+    aliases: [length-preserving, inner product-preserving]
+    defines: term-matrix-distance-preserving
+    mentions:
+      - [term-matrix-length-preserving, "equivalent property stated in the same passage"]
+      - [term-matrix-inner-product-preserving, "equivalent property stated in the same passage"]
+
+  euclidean-group:
+    name: Euclidean group
+    description: the isometry group of R^n, E(n)
+    aliases: [E(n)]
+    defines: term-matrix-euclidean-group
+
+  isometry:
+    name: isometry
+    description: a distance-preserving transformation of R^n
+    defines: term-matrix-isometry
+
+  glide-reflection:
+    name: glide reflection
+    description: a reflection followed by a translation along the mirror
+    defines: term-matrix-glide-reflection
+
+  symmetry-group:
+    name: symmetry group
+    description: the group of symmetries of a figure or lattice
+    defines: term-matrix-symmetry-group
+
+  lattice:
+    name: lattice
+    description: a discrete translation lattice in the plane
+    defines: term-matrix-lattice
+
+  basis-of-lattice:
+    name: basis of a lattice
+    description: generating vectors of a lattice
+    aliases: [basis]
+    defines: term-matrix-basis
+
+  unimodular:
+    name: unimodular
+    description: determinant plus or minus one
+    defines: term-matrix-unimodular
+
+  space-group:
+    name: space group
+    description: the symmetry group of a space figure or wallpaper pattern
+    defines: term-matrix-space-group
+
+  translation-subgroup:
+    name: translation subgroup
+    description: the translations inside a symmetry group
+    defines: term-matrix-translation-subgroup
+
+  point-of-lattice:
+    name: point of a lattice
+    description: a lattice point
+    defines: term-matrix-point
+
+  semidirect-product:
+    name: semidirect product
+    description: a product structure generalized from direct products
+    defines: term-matrix-semidirect-product
+
+  # ---------- structure of groups ----------
+
+  generating-set:
+    name: generating set
+    description: elements whose generated subgroup is the whole group
+    aliases: [generated, generators]
+    defines: term-struct-generators
+    mentions:
+      - [term-struct-generated, "same definitional paragraph: the subgroup generated by a set"]
+
+  finitely-generated:
+    name: finitely generated group
+    description: a group with a finite generating set
+    defines: term-struct-finitely-generated
+
+  p-group:
+    name: p-group
+    description: a group whose elements all have p-power order
+    defines: term-struct-p-group
+    mentions:
+      - [term-sylow-p-group, "identical definition restated in the Sylow chapter"]
+
+  subnormal-series:
+    name: subnormal series
+    description: a chain of subgroups each normal in the next
+    defines: term-struct-subnormal-series
+
+  normal-series:
+    name: normal series
+    description: a subnormal series with all terms normal in G
+    defines: term-struct-normal-series
+
+  series-length:
+    name: length of a series
+    description: the number of factor groups in a series
+    defines: term-struct-length
+
+  series-refinement:
+    name: refinement of a series
+    description: a series obtained by inserting more terms
+    defines: term-struct-refinement-of-a-subnormal-normal-series
+
+  isomorphic-series:
+    name: isomorphic series
+    description: series whose factor groups match up to permutation and isomorphism; a distinct sense from isomorphic groups
+    defines: term-struct-isomorphic
+
+  composition-series:
+    name: composition series
+    description: a subnormal series with simple factor groups
+    defines: term-struct-composition-series
+
+  principal-series:
+    name: principal series
+    description: a normal series with simple factor groups
+    defines: term-struct-principal-series
+
+  solvable-group:
+    name: solvable group
+    description: a group with abelian series factors
+    aliases: [soluble]
+    defines: term-struct-solvable
+
+  torsion-group:
+    name: torsion group
+    description: a group in which every element has finite order
+    defines: term-struct-torsion-group
+
+  derived-series:
+    name: derived series
+    description: the descending series of commutator subgroups
+    defines: term-struct-derived-series
+
+  # ---------- group actions ----------
+
+  group-action:
+    name: group action
+    description: an action of G on a set X; a G-set
+    aliases: [G-set, left action]
+    defines: term-actions-left-action
+    mentions:
+      - [term-actions-g-set, "a G-set is the same data as an action, defined in the same passage"]
+
+  conjugation-action:
+    name: conjugation action
+    description: the action of G on itself by conjugation
+    defines: term-actions-conjugation
+
+  g-equivalent:
+    name: G-equivalent elements
+    description: elements related by the action, x ~ y if gx = y
+    defines: term-actions-g-equivalent
+
+  fixed-point-set:
+    name: fixed point set
+    description: elements fixed by a group element, X_g
+    defines: term-actions-fixed-point-set
+
+  stabilizer-subgroup:
+    name: stabilizer subgroup
+    description: elements fixing a point, G_x; also called isotropy subgroup
+    aliases: [isotropy subgroup]
+    defines: term-actions-stabilizer-subgroup
+    mentions:
+      - [term-actions-isotropy-subgroup, "synonym in the same paragraph: the stabilizer 'is also called the isotropy subgroup'"]
+
+  conjugacy-class:
+    name: conjugacy class
+    description: an orbit of the conjugation action
+    defines: term-actions-conjugacy-classes
+
+  class-equation:
+    name: class equation
+    description: "|G| = |Z(G)| + sum of conjugacy class indices"
+    defines: term-actions-class-equation
+
+  np-complete:
+    name: NP-complete
+    description: complexity-theoretic hardness aside, not a group theory concept
+    defines: term-actions-np-complete
+
+  switching-function:
+    name: switching function
+    description: a boolean function on n inputs
+    defines: term-actions-switching
+
+  boolean-function:
+    name: Boolean function
+    description: a function of boolean inputs
+    defines: term-actions-boolean-function
+
+  equivalence-class:
+    name: equivalence class
+    description: a class of an equivalence relation
+    defines: term-actions-equivalence-classes
+
+  faithful-action:
+    name: faithful action
+    description: an action with trivial kernel
+    defines: term-actions-faithfully
+
+  graph:
+    name: graph
+    description: a combinatorial graph
+    defines: term-actions-graph
+
+  # ---------- Sylow theory ----------
+
+  p-subgroup:
+    name: p-subgroup
+    description: a subgroup that is a p-group
+    defines: term-sylow-p-subgroup
+
+  sylow-p-subgroup:
+    name: Sylow p-subgroup
+    description: a maximal p-subgroup of G
+    defines: term-sylow-sylow-p-subgroup
+
+  normalizer:
+    name: normalizer
+    description: elements g with gHg^-1 = H, N(H)
+    defines: term-sylow-normalizer
+
+# ---------- result-concept id overrides (theorem-like blocks) ----------
+# key: node id, value: concept id
+
+result_ids:
+  cosets-theorem-lagrange: lagrange-theorem
+  isomorph-theorem-cayleys: cayley-theorem
+  homomorph-theorem-first-isomorphism: first-isomorphism-theorem
+  homomorph-theorem-second-isomorphism: second-isomorphism-theorem
+  homomorph-theorem-third-isomorphism: third-isomorphism-theorem
+  homomorph-theorem-correspondence: correspondence-theorem
+  actions-theorem-orbit: orbit-stabilizer-theorem
+  judson-actions-theorem-3: burnside-counting-theorem
+  sylow-theorem-cauchy: cauchy-theorem
+  judson-sylow-theorem-2: first-sylow-theorem
+  sylow-theorem-second-sylow: second-sylow-theorem
+  sylow-theorem-third-sylow: third-sylow-theorem
+  struct-theorem-finite-abelian-groups: fundamental-theorem-finite-abelian-groups
+  cosets-theorem-eulers_theorem: euler-theorem
+  cosets-theorem-theorem-13: fermat-little-theorem
+  struct-lemma-cauchy-finite-abelian: cauchy-theorem-abelian-case
+  actions-theorem-pn: center-of-p-group-nontrivial
+  actions-corollary-p2abelian: groups-of-order-p2-abelian
+  isomorph-theorem-z-pq: cyclic-product-coprime-order
+  normal-theorem-an-simple: alternating-group-simple
+
+# ---------- example-concept id overrides ----------
+# key: node id, value: concept id (objects introduced in examples)
+
+example_ids:
+  groups-example-integers: integers-as-group
+  groups-example-c-star: nonzero-complex-numbers-as-group
+  groups-example-zn-addition: integers-mod-n
+  groups-example-z5: integers-mod-5-example
+  groups-example-z6-mult: integers-mod-6-multiplication
+  groups-example-gl2: gl2-example
+  groups-example-z2xz2: klein-four-group
+  isomorph-example-u8: units-mod-8
+  isomorph-example-cayley: cayley-group-table-example
+  matrix-example-o2: orthogonal-group-2-example
