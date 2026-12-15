@@ -117,3 +117,87 @@ class LLMExtractionResponse(BaseModel):
             if len(ids) != len(set(ids)):
                 raise ValueError(f"duplicate ids in {relation}")
         return self
+
+
+ConceptKind = Literal["concept", "result"]
+RealizationRole = Literal["defines", "characterizes", "twin", "mention"]
+AlignmentLabel = Literal["exact", "more_general", "more_specific", "reformulated", "none"]
+
+
+class Realization(BaseModel):
+    """One graph node realizing a concept."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: Source
+    node_id: str = Field(min_length=1)
+    role: RealizationRole
+    seed: bool = False
+
+
+class ConceptNode(BaseModel):
+    """A mathematical concept or result, spanning both source graphs."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    description: str = ""
+    aliases: list[str] = Field(default_factory=list)
+    kind: ConceptKind
+    realizations: list[Realization] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def unique_realization_nodes(self) -> "ConceptNode":
+        keys = [(r.source, r.node_id) for r in self.realizations]
+        if len(keys) != len(set(keys)):
+            raise ValueError("duplicate realization node in concept")
+        return self
+
+
+class AlignmentRecord(BaseModel):
+    """The alignment judgement for one Judson concept."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    judson_concept_id: str = Field(min_length=1)
+    label: AlignmentLabel
+    confidence: float = Field(ge=0.0, le=1.0)
+    justification: str = Field(min_length=1, max_length=400)
+    mathlib_realizations: list[Realization] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def none_means_no_realizations(self) -> "AlignmentRecord":
+        if self.label == "none" and self.mathlib_realizations:
+            raise ValueError("label none must not carry mathlib realizations")
+        if self.label != "none" and not self.mathlib_realizations:
+            raise ValueError("non-none labels require at least one mathlib realization")
+        for realization in self.mathlib_realizations:
+            if realization.source != "mathlib":
+                raise ValueError("alignment realizations must be mathlib nodes")
+        return self
+
+
+class EdgeChange(BaseModel):
+    """One re-pointed edge in edges.v2.jsonl."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    src: str = Field(min_length=1)
+    old_dst: str = Field(min_length=1)
+    new_dst: str = Field(min_length=1)
+    relation: Relation
+    provenance: Provenance
+    reason: str = Field(min_length=1, max_length=400)
+
+
+class JudsonMerge(BaseModel):
+    """One merge of Judson nodes into a shared concept."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    concept_id: str = Field(min_length=1)
+    defines: str = Field(min_length=1)
+    merged_node: str = Field(min_length=1)
+    role: RealizationRole
+    reason: str = Field(min_length=1, max_length=400)

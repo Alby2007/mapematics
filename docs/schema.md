@@ -42,3 +42,39 @@ Validate with:
 python -m schema.validate data/mathlib/nodes.jsonl data/mathlib/edges.jsonl
 python -m schema.validate data/judson/nodes.jsonl data/judson/edges.jsonl
 ```
+
+## Concept nodes (Brief 2)
+
+`data/concepts/concepts.jsonl`, one JSON object per line.
+
+| field | type | meaning |
+|---|---|---|
+| `id` | string | Stable human-readable slug, e.g. `center`, `order-of-element`, `lagrange-theorem`. |
+| `name` | string | Human-readable name. |
+| `description` | string | One-line description. |
+| `aliases` | array of strings | Alternative names. |
+| `kind` | enum | `concept` (a defined notion) or `result` (a theorem-level statement). |
+| `realizations` | array | List of `{source, node_id, role, seed?}` objects. `role` is `defines` (the definition or main statement), `characterizes` (a key equivalent form or main API fact), `twin` (an additive/multiplicative twin of another realization), or `mention` (a duplicate or synonym term node). `seed: true` marks realizations taken from the human-written yaml anchors. |
+
+## Alignment records (Brief 2)
+
+`data/alignment/alignment.jsonl`, one JSON object per line.
+
+| field | type | meaning |
+|---|---|---|
+| `judson_concept_id` | string | The Judson concept being aligned. |
+| `label` | enum | `exact`, `more_general`, `more_specific`, `reformulated`, or `none`. |
+| `confidence` | number in `[0,1]` | Agent-reported confidence. |
+| `justification` | string | One-line evidence for the judgement. |
+| `mathlib_realizations` | array | Realization objects (mathlib nodes only) that the concept was aligned to; empty iff `label` is `none`. |
+
+## Edge change log (Brief 2)
+
+`data/judson/edges.v2.changes.jsonl`: `{src, old_dst, new_dst, relation, provenance, reason}` rows.
+`data/judson/edges.v2.jsonl` is the Brief 1 `edges.jsonl` with exactly these
+re-pointings applied and nothing else.
+
+## Merge log (Brief 2)
+
+`data/concepts/judson_merges.jsonl`: `{concept_id, defines, merged_node, role, reason}` rows
+recording every non-trivial merge of Judson nodes into one concept.
