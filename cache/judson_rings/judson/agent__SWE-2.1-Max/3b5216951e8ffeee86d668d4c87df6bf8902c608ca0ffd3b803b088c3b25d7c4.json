@@ -1,0 +1,42 @@
+{
+  "block_id": "judson-actions-proposition-1",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: use the group action axioms",
+      "id": "term-actions-g-set"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-groups-acting-on-sets: x is equivalent to y",
+      "id": "term-actions-g-equivalent"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: reflexive since ex=x",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: use g inverse for symmetry",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-groups-acting-on-sets: compose group elements for transitivity",
+      "id": "term-groups-binary-operation"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: Let X be a G-set",
+      "id": "term-actions-g-set"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: G-equivalence is an equivalence relation",
+      "id": "term-actions-g-equivalent"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block_id": "poly-theorem-gauss-lemma",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-irreducible-poly: we can assume alpha and beta have integer-content form",
+      "id": "poly-lemma-integer-coef"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-irreducible-poly: monic polynomial in Z[x]",
+      "id": "term-poly-monic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-irreducible-poly: factoring in Q[x] implies factoring in Z[x]",
+      "id": "term-poly-irreducible"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block_id": "domains-corollary-char-zero-rationals",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-section-field-of-fractions: the field of fractions of Z is Q",
+      "id": "domains-theorem-field-of-quotients"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-section-field-of-fractions: field of characteristic zero",
+      "id": "term-rings-characteristic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-section-field-of-fractions: contains a subfield isomorphic to Q",
+      "id": "term-rings-field"
+    }
+  ]
+}

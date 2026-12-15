@@ -1,0 +1,37 @@
+{
+  "block_id": "judson-rings-proposition-5",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: we know from group theory that ker phi is an additive subgroup",
+      "id": "judson-homomorph-theorem-1"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: phi(ar) = phi(a) phi(r) = 0",
+      "id": "term-rings-ring-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: closure under multiplication by ring elements is the ideal property",
+      "id": "term-rings-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: ring homomorphism phi",
+      "id": "term-rings-ring-homomorphism"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: the kernel of any ring homomorphism",
+      "id": "term-rings-kernel"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: is an ideal in R",
+      "id": "term-rings-ideal"
+    }
+  ]
+}

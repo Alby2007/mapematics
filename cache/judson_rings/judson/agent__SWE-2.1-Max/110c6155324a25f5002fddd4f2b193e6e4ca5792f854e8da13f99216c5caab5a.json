@@ -1,0 +1,22 @@
+{
+  "block_id": "domains-lemma-field-of-fractions",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-section-field-of-fractions: the operations are well-defined by the previous lemma",
+      "id": "judson-domains-lemma-2"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-section-field-of-fractions: verifying the field axioms",
+      "id": "term-rings-field"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-section-field-of-fractions: is a field",
+      "id": "term-rings-field"
+    }
+  ]
+}

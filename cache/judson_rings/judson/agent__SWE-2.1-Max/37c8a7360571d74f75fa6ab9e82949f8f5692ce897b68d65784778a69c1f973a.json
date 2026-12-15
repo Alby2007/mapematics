@@ -1,0 +1,17 @@
+{
+  "block_id": "domains-corollary-integer-poly-ufd",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: Z is a UFD so Z[x] is a UFD",
+      "id": "judson-domains-theorem-6"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-factorization: Z[x] is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block_id": "rings-theorem-factor-ring",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: we already know that R/I is an abelian group under addition",
+      "id": "term-normal-quotient-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: the ideal absorption property makes multiplication independent of coset representatives",
+      "id": "term-rings-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: Let I be an ideal of R",
+      "id": "term-rings-ideal"
+    }
+  ]
+}

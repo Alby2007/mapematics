@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-domains-corollary-5",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-euclidean-domains: Euclidean domains are PIDs",
+      "id": "judson-domains-theorem-4"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-euclidean-domains: PIDs are UFDs",
+      "id": "judson-domains-theorem-3"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-euclidean-domains: every Euclidean domain",
+      "id": "term-domains-euclidean-domain"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-euclidean-domains: is a unique factorization domain",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

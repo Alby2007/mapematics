@@ -1,0 +1,17 @@
+{
+  "block_id": "poly-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: verify addition and multiplication are preserved",
+      "id": "term-rings-ring-homomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-rings: we have a ring homomorphism",
+      "id": "term-rings-ring-homomorphism"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "block_id": "struct-lemma-direct-product-p-groups",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: split g into prime-power-order powers",
+      "id": "groups-theorem-exponent-laws"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: order of g divides order of G",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: because G is abelian, G_i is a subgroup",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: intersections are the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "struct-section-finite-abelian-groups: inverse has the same prime-power order",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: verify each G_i is a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: G is an internal direct product",
+      "id": "term-isomorph-internal-direct-product"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: elements of prime-power order",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian group",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: subgroups G_i",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: internal direct product",
+      "id": "term-isomorph-internal-direct-product"
+    }
+  ]
+}

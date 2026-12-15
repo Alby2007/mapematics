@@ -1,0 +1,57 @@
+{
+  "block_id": "matrix-theorem-orthnormal-matrix",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-orthogonal-group: expand inner products",
+      "id": "term-matrix-euclidean-inner-product"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "matrix-subsection-orthogonal-group: inner product-preserving implies distance-preserving",
+      "id": "term-matrix-inner-product-preserving"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "matrix-subsection-orthogonal-group: distance-preserving implies length-preserving",
+      "id": "term-matrix-distance-preserving"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "matrix-subsection-orthogonal-group: length-preserving implies inner product-preserving",
+      "id": "term-matrix-length-preserving"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-subsection-orthogonal-group: standard basis vectors are orthonormal",
+      "id": "term-matrix-orthonormal-set"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-subsection-orthogonal-group: columns form an orthonormal set",
+      "id": "term-matrix-orthonormal-set"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-orthogonal-group: preserve inner products",
+      "id": "term-matrix-inner-product-preserving"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-orthogonal-group: preserve distances",
+      "id": "term-matrix-distance-preserving"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-orthogonal-group: preserve lengths",
+      "id": "term-matrix-length-preserving"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-subsection-orthogonal-group: A inverse equals transpose",
+      "id": "term-matrix-invertible"
+    }
+  ]
+}

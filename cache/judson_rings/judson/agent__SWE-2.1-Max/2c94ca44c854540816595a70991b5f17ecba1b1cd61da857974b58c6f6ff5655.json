@@ -1,0 +1,26 @@
+{
+  "block_id": "judson-permute-theorem-5",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-section-dihedral-groups: The dihedral group D_n",
+      "id": "term-permute-nth-dihedral-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-section-dihedral-groups: is a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-dihedral-groups: subgroup of S_n",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-section-dihedral-groups: of order 2n",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

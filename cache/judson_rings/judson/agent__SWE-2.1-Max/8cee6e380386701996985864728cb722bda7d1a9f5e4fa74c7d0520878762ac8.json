@@ -1,0 +1,26 @@
+{
+  "block_id": "judson-matrix-theorem-5",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-subsection-wallpaper: isomorphic to Z_n or D_n",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-subsection-wallpaper: point group",
+      "id": "term-matrix-point"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-subsection-wallpaper: wallpaper groups",
+      "id": "term-matrix-space-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-subsection-wallpaper: Z_n or D_n",
+      "id": "term-permute-nth-dihedral-group"
+    }
+  ]
+}

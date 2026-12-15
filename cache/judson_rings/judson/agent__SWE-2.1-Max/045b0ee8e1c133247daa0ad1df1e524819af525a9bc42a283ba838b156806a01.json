@@ -1,0 +1,27 @@
+{
+  "block_id": "rings-theorem-z-ideals",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: the zero ideal is principal",
+      "id": "term-rings-principal-ideal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: ideals are closed under subtraction, so remainders land in I",
+      "id": "term-rings-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: every ideal in the ring of integers",
+      "id": "term-rings-ideal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: is a principal ideal",
+      "id": "term-rings-principal-ideal"
+    }
+  ]
+}

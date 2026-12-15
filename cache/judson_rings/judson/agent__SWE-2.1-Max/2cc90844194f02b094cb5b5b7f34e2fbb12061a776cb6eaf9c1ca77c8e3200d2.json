@@ -1,0 +1,37 @@
+{
+  "block_id": "permute-theorem-even-and-odd",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-transpositions: compare two transposition products",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-transpositions: identity equals sigma times its inverse",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-transpositions: inverse of sigma is the reversed product",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-transpositions: n must be even by the preceding lemma",
+      "id": "permute-lemma-identity-even-trans"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-transpositions: If a permutation sigma",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-transpositions: product of an even number of transpositions",
+      "id": "term-permute-transpositions"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-domains-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: the ascending chain condition terminates the factorization process",
+      "id": "domains-lemma-acc"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: irreducibles are prime in a PID, giving uniqueness",
+      "id": "domains-corollary-irreducible-pid"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-pids: every PID",
+      "id": "term-domains-principal-ideal-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-pids: is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

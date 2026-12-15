@@ -1,0 +1,27 @@
+{
+  "block_id": "poly-proposition-gcd",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-division-algorithm: division algorithm shows d divides both",
+      "id": "judson-poly-theorem-3"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-division-algorithm: the monic polynomial of smallest degree in the ideal",
+      "id": "term-poly-monic"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-division-algorithm: d(x) a greatest common divisor",
+      "id": "term-poly-greatest-common-divisor"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-division-algorithm: F a field",
+      "id": "term-rings-field"
+    }
+  ]
+}

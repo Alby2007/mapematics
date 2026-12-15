@@ -1,0 +1,21 @@
+{
+  "block_id": "judson-rings-theorem-7",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: I a subring of R",
+      "id": "term-rings-subring"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: J an ideal of R; I intersect J is an ideal of I",
+      "id": "term-rings-ideal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: I/(I intersect J) cong (I+J)/J",
+      "id": "term-rings-isomorphism"
+    }
+  ]
+}

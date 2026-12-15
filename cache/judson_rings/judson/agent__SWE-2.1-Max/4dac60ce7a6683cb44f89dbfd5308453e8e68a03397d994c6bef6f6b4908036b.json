@@ -1,0 +1,11 @@
+{
+  "block_id": "judson-domains-lemma-1",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-section-field-of-fractions: since D is commutative ab = ba, hence reflexive",
+      "id": "term-rings-commutative-ring"
+    }
+  ],
+  "statement_uses": []
+}

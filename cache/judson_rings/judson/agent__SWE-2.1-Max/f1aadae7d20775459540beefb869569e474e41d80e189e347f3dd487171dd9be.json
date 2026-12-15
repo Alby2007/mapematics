@@ -1,0 +1,11 @@
+{
+  "block_id": "judson-rings-theorem-11",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-software-application: if there are k = 2 equations the theorem is true by the lemma",
+      "id": "rings-lemma-chinese-remainder"
+    }
+  ],
+  "statement_uses": []
+}

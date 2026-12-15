@@ -1,0 +1,11 @@
+{
+  "block_id": "judson-groups-proposition-7",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: If G is a group",
+      "id": "term-groups-group"
+    }
+  ]
+}

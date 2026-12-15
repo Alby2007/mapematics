@@ -1,0 +1,16 @@
+{
+  "block_id": "permute-proposition-motions-cube",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-motion-group-cube: group of rigid motions",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-motion-group-cube: rigid motions of a cube",
+      "id": "term-groups-rigid-motion"
+    }
+  ]
+}

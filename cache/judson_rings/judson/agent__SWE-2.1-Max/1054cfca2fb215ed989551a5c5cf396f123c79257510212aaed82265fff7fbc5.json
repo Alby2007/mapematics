@@ -1,0 +1,32 @@
+{
+  "block_id": "cosets-theorem-eulers_theorem",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "cosets-section-fermat-euler: therefore a^phi(n)=1 in U(n)",
+      "id": "cosets-corollary-theorem-6"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-fermat-euler: the order of U(n) is phi(n)",
+      "id": "cosets-theorem-theorem-11"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-fermat-euler: for all a in U(n)",
+      "id": "term-groups-group-of-units"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-fermat-euler: exponent phi(n)",
+      "id": "term-cosets-euler"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "cosets-section-fermat-euler: elements coprime to n are units",
+      "id": "term-groups-group-of-units"
+    }
+  ]
+}

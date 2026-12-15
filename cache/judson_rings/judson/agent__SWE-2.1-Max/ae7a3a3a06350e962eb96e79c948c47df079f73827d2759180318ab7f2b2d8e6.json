@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-rings-theorem-5",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: phi is a surjective abelian group homomorphism by the group theory canonical map",
+      "id": "term-homomorph-canonical-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: the multiplication in R/I is (r+I)(s+I) = rs+I",
+      "id": "rings-theorem-factor-ring"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: Let I be an ideal",
+      "id": "term-rings-ideal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: with kernel I",
+      "id": "term-rings-kernel"
+    }
+  ]
+}

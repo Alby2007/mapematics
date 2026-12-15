@@ -1,0 +1,32 @@
+{
+  "block_id": "rings-theorem-integral-domain-characteristic",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: by the lemma we need only consider n1 = 0",
+      "id": "rings-lemma-ring-characteristic"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: n = ab would give zero divisors",
+      "id": "term-rings-zero-divisor"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: an integral domain has no zero divisors",
+      "id": "term-rings-integral-domain"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: characteristic of an integral domain",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: is either prime or zero",
+      "id": "term-rings-characteristic"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "block_id": "judson-permute-proposition-3",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-alternating-groups: A_n be the set of even permutations",
+      "id": "term-permute-even"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-alternating-groups: B_n be the set of odd permutations",
+      "id": "term-permute-odd"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-alternating-groups: Fix a transposition sigma",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-alternating-groups: cancel sigma using its inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-alternating-groups: number of even permutations",
+      "id": "term-permute-even"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-alternating-groups: number of odd permutations",
+      "id": "term-permute-odd"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-alternating-groups: order of A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-alternating-groups: the order of A_n",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "block_id": "groups-proposition-group-equations",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-basic-properties: multiply both sides inside the group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-basic-properties: x equals e x",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-basic-properties: multiply both sides by a-inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: equations have unique solutions in G",
+      "id": "term-groups-group"
+    }
+  ]
+}

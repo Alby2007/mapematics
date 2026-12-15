@@ -1,0 +1,17 @@
+{
+  "block_id": "judson-domains-corollary-10",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: induction on the number of variables",
+      "id": "judson-domains-theorem-6"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: D[x1,...,xn] is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

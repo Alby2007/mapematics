@@ -1,0 +1,27 @@
+{
+  "block_id": "poly-theorem-1",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: first task: show R[x] is an abelian group under polynomial addition",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: ring axioms must be verified for polynomial multiplication",
+      "id": "term-rings-ring"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-rings: polynomials over R",
+      "id": "term-poly-polynomial-over-r"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-rings: R commutative ring with identity implies R[x] is one",
+      "id": "term-rings-commutative-ring"
+    }
+  ]
+}

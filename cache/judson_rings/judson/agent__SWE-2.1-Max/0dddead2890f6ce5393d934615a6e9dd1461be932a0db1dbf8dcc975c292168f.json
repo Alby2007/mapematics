@@ -1,0 +1,16 @@
+{
+  "block_id": "rings-prop-subring",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-definitions: Let R be a ring",
+      "id": "term-rings-ring"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-definitions: S is a subring of R",
+      "id": "term-rings-subring"
+    }
+  ]
+}

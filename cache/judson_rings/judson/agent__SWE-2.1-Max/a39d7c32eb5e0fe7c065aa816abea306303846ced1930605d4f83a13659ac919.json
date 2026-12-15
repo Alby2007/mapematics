@@ -1,0 +1,27 @@
+{
+  "block_id": "sylow-lemma-hk-subgroup",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-subsection-finite-simple-groups: rewrite using inverses in the intersection",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-subsection-finite-simple-groups: closure of subgroups H and K",
+      "id": "term-groups-subgroup"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-subsection-finite-simple-groups: finite subgroups of a group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-subsection-finite-simple-groups: H and K be finite subgroups",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

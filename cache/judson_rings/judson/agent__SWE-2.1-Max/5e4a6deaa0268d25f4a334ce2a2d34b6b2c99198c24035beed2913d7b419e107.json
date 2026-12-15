@@ -1,0 +1,57 @@
+{
+  "block_id": "isomorph-theorem-cayleys",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-cayleys-theorem: multiply inside the group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-cayleys-theorem: lambda_g is a permutation of G",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-cayleys-theorem: the lambda maps form a permutation group",
+      "id": "term-permute-permutation-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-cayleys-theorem: define an isomorphism by g maps to lambda_g",
+      "id": "term-isomorph-isomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-cayleys-theorem: lambda_e is the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-cayleys-theorem: use g inverse for surjectivity",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-cayleys-theorem: cancel g or h when comparing maps",
+      "id": "judson-groups-proposition-7"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-cayleys-theorem: Every group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-cayleys-theorem: is isomorphic",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-cayleys-theorem: to a group of permutations",
+      "id": "term-permute-permutation-group"
+    }
+  ]
+}

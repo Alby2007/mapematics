@@ -1,0 +1,37 @@
+{
+  "block_id": "domains-corollary-irreducible-pid",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: irreducible generates a maximal ideal in a PID",
+      "id": "judson-domains-theorem-2"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-pids: since it is a maximal ideal, it must also be a prime ideal",
+      "id": "rings-corollary-maximal-ideal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: prime ideal membership translates to the prime element property",
+      "id": "term-rings-prime-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: irreducible implies prime",
+      "id": "term-domains-irreducible"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: p is prime",
+      "id": "term-domains-prime"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: D a PID",
+      "id": "term-domains-principal-ideal-domain"
+    }
+  ]
+}

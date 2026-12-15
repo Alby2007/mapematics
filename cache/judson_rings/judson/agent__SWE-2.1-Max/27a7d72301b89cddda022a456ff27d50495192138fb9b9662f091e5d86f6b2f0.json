@@ -1,0 +1,52 @@
+{
+  "block_id": "groups-proposition-subgroup",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: closure of the group operation",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-subgroup-theorems: closure of the group operation",
+      "id": "term-groups-binary-operation"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-subgroup-theorems: assume that H is a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: g g-inverse equals e",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-subgroup-theorems: its inverse must also be in H",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-subgroup-theorems: inverse of h-inverse is h",
+      "id": "judson-groups-proposition-5"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-subgroup-theorems: subset of a group G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-subgroup-theorems: H is a subgroup of G",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: whenever g, h are in H then g h-inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ]
+}

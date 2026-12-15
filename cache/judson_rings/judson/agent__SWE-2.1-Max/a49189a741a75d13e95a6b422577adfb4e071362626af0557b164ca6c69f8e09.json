@@ -1,0 +1,11 @@
+{
+  "block_id": "judson-domains-lemma-2",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "domains-section-field-of-fractions: verifying the operations respect the equivalence classes",
+      "id": "term-rings-ring"
+    }
+  ],
+  "statement_uses": []
+}

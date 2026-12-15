@@ -1,0 +1,52 @@
+{
+  "block_id": "actions-corollary-p2abelian",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-class-equation: the center is nontrivial",
+      "id": "actions-theorem-pn"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-class-equation: groups of order p are cyclic",
+      "id": "cosets-corollary-theorem-7"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-class-equation: center has order p or p squared",
+      "id": "term-actions-center"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-class-equation: center and quotient are cyclic",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-class-equation: choose a generator for the quotient",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-class-equation: central elements commute with everything",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-class-equation: quotient by the center",
+      "id": "term-normal-quotient-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-class-equation: Then G is abelian",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-class-equation: group of order p squared",
+      "id": "term-groups-group"
+    }
+  ]
+}

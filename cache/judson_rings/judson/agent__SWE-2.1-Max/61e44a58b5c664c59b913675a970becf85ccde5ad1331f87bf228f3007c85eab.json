@@ -1,0 +1,42 @@
+{
+  "block_id": "normal-lemma-2-normal-3cycle",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "normal-section-simplicity-of-an: Using the normality of N",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-section-simplicity-of-an: these 3-cycles generate A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-section-simplicity-of-an: specific form of 3-cycles",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "normal-section-simplicity-of-an: these 3-cycles generate A_n",
+      "id": "normal-lemma-1-normal-3cycle"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: normal subgroup of A_n",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: subgroup of A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: contains a 3-cycle",
+      "id": "term-permute-cycle-of-length"
+    }
+  ]
+}

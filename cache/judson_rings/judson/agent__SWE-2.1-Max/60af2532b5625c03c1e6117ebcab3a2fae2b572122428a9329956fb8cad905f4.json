@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-groups-proposition-2",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-basic-properties: both identities in G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-basic-properties: if we think of e as the identity",
+      "id": "term-groups-identity-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: identity element in a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: identity element in a group is unique",
+      "id": "term-groups-identity-element"
+    }
+  ]
+}

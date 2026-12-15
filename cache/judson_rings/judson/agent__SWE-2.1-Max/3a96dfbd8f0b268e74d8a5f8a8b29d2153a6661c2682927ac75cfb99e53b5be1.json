@@ -1,0 +1,57 @@
+{
+  "block_id": "actions-theorem-orbit",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-groups-acting-on-sets: equality of cosets is witnessed inside the stabilizer",
+      "id": "cosets-lemma-theorem-1"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-groups-acting-on-sets: Lagrange's Theorem counts the cosets",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-groups-acting-on-sets: map the orbit to cosets",
+      "id": "term-actions-orbit"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-groups-acting-on-sets: cosets of the stabilizer",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: set of left cosets",
+      "id": "term-cosets-left-coset"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: X a finite G-set",
+      "id": "term-actions-g-set"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: size of the orbit",
+      "id": "term-actions-orbit"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: index of the stabilizer",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: index [G:G_x]",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-groups-acting-on-sets: finite group and finite G-set",
+      "id": "term-groups-finite"
+    }
+  ]
+}

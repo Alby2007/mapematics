@@ -1,0 +1,47 @@
+{
+  "block_id": "judson-permute-theorem-7",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-motion-group-cube: motion group of the cube has 24 elements",
+      "id": "permute-proposition-motions-cube"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-motion-group-cube: every element is a product of transpositions",
+      "id": "judson-permute-proposition-2"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-motion-group-cube: giving all transpositions in S_4",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-motion-group-cube: same number of elements as S_4",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-motion-group-cube: rigid motions permute the diagonals",
+      "id": "term-groups-rigid-motion"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-motion-group-cube: group of rigid motions of a cube",
+      "id": "term-groups-rigid-motion"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-motion-group-cube: is S_4",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-motion-group-cube: motion group as a permutation group",
+      "id": "term-permute-permutation-group"
+    }
+  ]
+}

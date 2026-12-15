@@ -1,0 +1,32 @@
+{
+  "block_id": "rings-lemma-ring-characteristic",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: least positive integer with n1 = 0",
+      "id": "term-rings-characteristic"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: nr = n(1r) = (n1)r by associativity",
+      "id": "term-rings-ring"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: 1 has order n",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: the characteristic of R is n",
+      "id": "term-rings-characteristic"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: ring with identity",
+      "id": "term-rings-ring"
+    }
+  ]
+}

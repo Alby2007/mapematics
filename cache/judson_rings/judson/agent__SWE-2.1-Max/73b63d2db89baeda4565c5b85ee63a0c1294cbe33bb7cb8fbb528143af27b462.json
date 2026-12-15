@@ -1,0 +1,37 @@
+{
+  "block_id": "permute-lemma-identity-even-trans",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-transpositions: product of the last two transpositions",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-transpositions: identity permutation must fix a",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-transpositions: identity is the product of transpositions",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-transpositions: a transposition is its own inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-transpositions: identity written as the product of transpositions",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-transpositions: If the identity is written",
+      "id": "term-groups-identity-element"
+    }
+  ]
+}

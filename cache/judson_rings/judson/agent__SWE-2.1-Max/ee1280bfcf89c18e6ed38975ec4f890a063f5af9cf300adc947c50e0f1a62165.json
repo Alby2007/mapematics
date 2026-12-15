@@ -1,0 +1,21 @@
+{
+  "block_id": "judson-matrix-theorem-2",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: The group of isometries",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-section-symmetry: is the Euclidean group E(2)",
+      "id": "term-matrix-euclidean-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-section-symmetry: group of isometries",
+      "id": "term-matrix-isometry"
+    }
+  ]
+}

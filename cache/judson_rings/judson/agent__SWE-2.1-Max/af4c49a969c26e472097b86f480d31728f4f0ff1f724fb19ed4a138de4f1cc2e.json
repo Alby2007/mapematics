@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-rings-proposition-1",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-definitions: distributive law and additive group structure of the ring",
+      "id": "term-rings-ring"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-definitions: additive group cancellation a0+a0 = a0 implies a0=0",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-definitions: -ab is the additive inverse of ab",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-definitions: Let R be a ring",
+      "id": "term-rings-ring"
+    }
+  ]
+}

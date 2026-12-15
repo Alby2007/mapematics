@@ -1,0 +1,32 @@
+{
+  "block_id": "judson-domains-theorem-2",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: divisibility reversed by ideal inclusion",
+      "id": "domains-lemma-principal-ideal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: maximality forces either D or equality",
+      "id": "term-rings-maximal-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-pids: D a PID",
+      "id": "term-domains-principal-ideal-domain"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: maximal ideal iff p irreducible",
+      "id": "term-rings-maximal-ideal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: p is irreducible",
+      "id": "term-domains-irreducible"
+    }
+  ]
+}

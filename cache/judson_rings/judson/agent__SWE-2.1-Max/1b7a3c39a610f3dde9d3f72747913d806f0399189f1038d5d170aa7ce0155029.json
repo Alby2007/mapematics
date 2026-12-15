@@ -1,0 +1,32 @@
+{
+  "block_id": "rings-corollary-maximal-ideal",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-maximal-prime-ideals: fields are integral domains, so the ideal is prime",
+      "id": "judson-rings-proposition-6"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-maximal-prime-ideals: maximal implies R/M is a field",
+      "id": "rings-theorem-maximal-ideal-field"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-maximal-prime-ideals: every field is an integral domain",
+      "id": "term-rings-field"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-maximal-prime-ideals: every maximal ideal",
+      "id": "term-rings-maximal-ideal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-maximal-prime-ideals: is also a prime ideal",
+      "id": "term-rings-prime-ideal"
+    }
+  ]
+}

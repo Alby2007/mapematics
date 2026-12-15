@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-sylow-theorem-7",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-subsection-finite-simple-groups: Every finite simple group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-subsection-finite-simple-groups: finite simple group of nonprime order",
+      "id": "term-normal-simple-groups"
+    }
+  ]
+}

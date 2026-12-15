@@ -1,0 +1,27 @@
+{
+  "block_id": "poly-corollary-zeros",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-division-algorithm: each zero gives a linear factor",
+      "id": "poly-corollary-factor"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-division-algorithm: induction on the degree",
+      "id": "term-poly-degree"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-division-algorithm: at most n distinct zeros",
+      "id": "term-poly-zero"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-division-algorithm: polynomial of degree n",
+      "id": "term-poly-degree"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-permute-proposition-2",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-transpositions: Any permutation of a finite set",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-transpositions: product of transpositions",
+      "id": "term-permute-transpositions"
+    }
+  ]
+}

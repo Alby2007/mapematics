@@ -1,0 +1,27 @@
+{
+  "block_id": "domains-theorem-gauss-lemma",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: a prime dividing all coefficients leads to contradiction",
+      "id": "term-domains-prime"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: unique factorization gives prime elements to work with",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: D a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-factorization: product of primitive polynomials is primitive",
+      "id": "term-domains-primitive"
+    }
+  ]
+}

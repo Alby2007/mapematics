@@ -1,0 +1,27 @@
+{
+  "block_id": "poly-corollary-factor",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-division-algorithm: by the division algorithm p(x) = (x-alpha)q(x) + r(x)",
+      "id": "judson-poly-theorem-3"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-division-algorithm: evaluating at alpha forces r = 0",
+      "id": "term-poly-evaluation-homomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-division-algorithm: F a field",
+      "id": "term-rings-field"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-division-algorithm: alpha is a zero of p(x) iff x - alpha is a factor",
+      "id": "term-poly-zero"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "block_id": "sylow-lemma-distinct-conjugates",
+  "proof_uses": [
+    {
+      "confidence": 0.8,
+      "evidence": "sylow-section-sylow-theorems: equality of cosets criterion",
+      "id": "cosets-lemma-theorem-1"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: count cosets in H",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "sylow-section-sylow-theorems: bijection with the right cosets",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: cosets of N(K) intersect H",
+      "id": "term-sylow-normalizer"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-sylow-theorems: the number of conjugates is an index",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: H and K are subgroups of G",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: index of N(K) intersect H",
+      "id": "term-sylow-normalizer"
+    }
+  ]
+}

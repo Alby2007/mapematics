@@ -1,0 +1,72 @@
+{
+  "block_id": "sylow-theorem-pq-cyclic",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-applications: G contains a subgroup H of order q",
+      "id": "sylow-theorem-cauchy"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "sylow-section-applications: number of conjugates divides pq and is 1+kq",
+      "id": "sylow-theorem-third-sylow"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-applications: conjugate only to itself means normal",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-applications: G also has a Sylow p-subgroup",
+      "id": "term-sylow-sylow-p-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-applications: criteria for the internal direct product",
+      "id": "term-isomorph-internal-direct-product"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-applications: internal direct product of H and K",
+      "id": "isomorph-theorem-directproducts"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-applications: H is isomorphic to Z_q and K to Z_p",
+      "id": "isomorph-theorem-4"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-applications: Z_p times Z_q isomorphic to Z_pq",
+      "id": "isomorph-theorem-z-pq"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-applications: every group G of order pq",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-applications: a single subgroup of order q",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "sylow-section-applications: this subgroup is normal in G",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-applications: G cannot be simple",
+      "id": "term-normal-simple-groups"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "sylow-section-applications: then G is cyclic",
+      "id": "term-cyclic-cyclic-group"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-poly-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-division-algorithm: induction on the degree of f",
+      "id": "term-poly-degree"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-division-algorithm: leading coefficient invertible since F is a field",
+      "id": "term-rings-field"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-division-algorithm: F a field",
+      "id": "term-rings-field"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-division-algorithm: deg r < deg g or r zero",
+      "id": "term-poly-degree"
+    }
+  ]
+}

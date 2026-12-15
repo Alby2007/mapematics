@@ -1,0 +1,21 @@
+{
+  "block_id": "judson-matrix-theorem-4",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-wallpaper: isomorphic to Z times Z",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-subsection-wallpaper: plane translation lattice",
+      "id": "term-matrix-lattice"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-subsection-wallpaper: Every translation group",
+      "id": "term-matrix-translation-subgroup"
+    }
+  ]
+}

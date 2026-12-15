@@ -1,0 +1,31 @@
+{
+  "block_id": "cosets-lemma-theorem-1",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-cosets: left cosets g_1 H",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-cosets: right cosets H g inverse",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: subgroup of a group G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-cosets: inverses occur in the equivalent conditions",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: Let H be a subgroup",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

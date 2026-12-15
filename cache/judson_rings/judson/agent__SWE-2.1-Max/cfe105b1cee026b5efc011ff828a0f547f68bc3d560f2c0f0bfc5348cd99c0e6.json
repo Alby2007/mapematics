@@ -1,0 +1,11 @@
+{
+  "block_id": "domains-corollary-char-p-zp",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-section-field-of-fractions: field of characteristic p",
+      "id": "term-rings-characteristic"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "block_id": "judson-isomorph-corollary-4",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: prime-power factors are pairwise relatively prime",
+      "id": "isomorph-corollary-relatively-prime"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-external-products: Z_m is isomorphic to the prime-power product",
+      "id": "term-isomorph-isomorphic"
+    }
+  ]
+}

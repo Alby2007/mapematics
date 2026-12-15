@@ -1,0 +1,22 @@
+{
+  "block_id": "judson-domains-lemma-6",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: the product of primitive polynomials is primitive",
+      "id": "domains-theorem-gauss-lemma"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: writing p = c p1 with p1 primitive",
+      "id": "term-domains-primitive"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-factorization: content of a product is the product of contents",
+      "id": "term-domains-content"
+    }
+  ]
+}

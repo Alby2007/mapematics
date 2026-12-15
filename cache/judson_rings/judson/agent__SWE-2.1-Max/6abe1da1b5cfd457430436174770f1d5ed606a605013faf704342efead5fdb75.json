@@ -1,0 +1,52 @@
+{
+  "block_id": "cosets-theorem-lagrange",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: partitioned into [G:H] distinct cosets",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: Each left coset has |H| elements",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: The group G is partitioned into cosets",
+      "id": "cosets-theorem-theorem-2"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: Each left coset has |H| elements",
+      "id": "cosets-theorem-4"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: Let G be a finite group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: H be a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: index [G:H]",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: number of distinct left cosets",
+      "id": "term-cosets-left-coset"
+    }
+  ]
+}

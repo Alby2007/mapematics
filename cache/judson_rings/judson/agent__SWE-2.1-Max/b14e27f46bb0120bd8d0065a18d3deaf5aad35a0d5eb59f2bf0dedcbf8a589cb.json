@@ -1,0 +1,16 @@
+{
+  "block_id": "rings-theorem-correspondence",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: furthermore ideals containing I correspond to ideals of R/I",
+      "id": "term-rings-ideal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: correspondence between subrings containing I and subrings of R/I",
+      "id": "term-rings-subring"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-domains-theorem-6",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: irreducibility transfers between D[x] and F[x]",
+      "id": "domains-corollary-irreducible-poly"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: factorizations descend from F[x]",
+      "id": "domains-lemma-ufd-factorization"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: content factorization separates the constant part",
+      "id": "judson-domains-lemma-6"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "domains-subsection-factorization: if D is a UFD then D[x] is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

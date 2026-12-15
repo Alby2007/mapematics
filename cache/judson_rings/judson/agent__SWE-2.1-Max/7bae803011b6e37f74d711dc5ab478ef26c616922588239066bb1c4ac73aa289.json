@@ -1,0 +1,22 @@
+{
+  "block_id": "domains-corollary-irreducible-poly",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: factorization over the field of fractions descends to D",
+      "id": "domains-lemma-ufd-factorization"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: primitive polynomial",
+      "id": "term-domains-primitive"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: irreducible in F[x] iff irreducible in D[x]",
+      "id": "term-poly-irreducible"
+    }
+  ]
+}

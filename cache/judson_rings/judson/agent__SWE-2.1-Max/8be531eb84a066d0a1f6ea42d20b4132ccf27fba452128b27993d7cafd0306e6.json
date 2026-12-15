@@ -1,0 +1,52 @@
+{
+  "block_id": "actions-lemma-gset",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: use the action axioms",
+      "id": "term-actions-g-set"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-burnsides-counting-theorem: conjugate one stabilizer to the other",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: conjugation uses g inverse",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-burnsides-counting-theorem: phi is a homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: phi is a bijective homomorphism",
+      "id": "term-isomorph-isomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: suppose x and y are equivalent",
+      "id": "term-actions-g-equivalent"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-burnsides-counting-theorem: Let X be a G-set",
+      "id": "term-actions-g-set"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-burnsides-counting-theorem: stabilizers are isomorphic",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-burnsides-counting-theorem: G_x is isomorphic to G_y",
+      "id": "term-isomorph-isomorphic"
+    }
+  ]
+}

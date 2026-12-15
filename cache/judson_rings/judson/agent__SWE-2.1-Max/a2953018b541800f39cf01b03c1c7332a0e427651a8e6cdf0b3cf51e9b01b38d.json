@@ -1,0 +1,16 @@
+{
+  "block_id": "cosets-theorem-theorem-11",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-fermat-euler: the group of units in Z_n",
+      "id": "term-groups-group-of-units"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "cosets-section-fermat-euler: Euler phi function",
+      "id": "term-cosets-euler"
+    }
+  ]
+}

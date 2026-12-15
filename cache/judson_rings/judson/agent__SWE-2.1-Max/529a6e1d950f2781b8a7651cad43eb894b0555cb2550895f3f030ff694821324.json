@@ -1,0 +1,21 @@
+{
+  "block_id": "judson-rings-proposition-4",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: R commutative implies phi(R) commutative",
+      "id": "term-rings-commutative-ring"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: phi(0) = 0 and phi(1_R) = 1_S",
+      "id": "term-rings-identity"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: ring homomorphism phi",
+      "id": "term-rings-ring-homomorphism"
+    }
+  ]
+}

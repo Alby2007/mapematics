@@ -78,6 +78,9 @@ class Edge(BaseModel):
     provenance: Provenance
     confidence: float = Field(ge=0.0, le=1.0)
     evidence: str | None = Field(default=None, max_length=300)
+    # Brief 4: whether this edge crosses a discipline boundary (ring -> group
+    # in Judson; either direction in mathlib). Optional so Brief 1-3 edges validate.
+    cross_discipline: bool | None = None
 
     @model_validator(mode="after")
     def provenance_rules(self) -> "Edge":

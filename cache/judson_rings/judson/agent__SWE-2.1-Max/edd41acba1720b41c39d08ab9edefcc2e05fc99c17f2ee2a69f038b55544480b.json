@@ -1,0 +1,22 @@
+{
+  "block_id": "judson-domains-corollary-7",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: the factorization descends to D[x]",
+      "id": "domains-lemma-ufd-factorization"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: monic polynomial in D[x]",
+      "id": "term-poly-monic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: D a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    }
+  ]
+}

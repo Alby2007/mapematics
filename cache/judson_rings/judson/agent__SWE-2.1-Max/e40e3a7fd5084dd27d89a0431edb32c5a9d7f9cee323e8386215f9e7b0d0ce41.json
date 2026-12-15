@@ -1,0 +1,47 @@
+{
+  "block_id": "judson-permute-theorem-4",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-alternating-groups: product of two even permutations",
+      "id": "term-permute-even"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-alternating-groups: written using an even number of transpositions",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-alternating-groups: verify closure, identity, and inverses",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-alternating-groups: The identity is an even permutation",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-alternating-groups: inverse of any transposition is itself",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-alternating-groups: The set A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-alternating-groups: is a subgroup of S_n",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-alternating-groups: subgroup of S_n",
+      "id": "term-permute-symmetric-group"
+    }
+  ]
+}

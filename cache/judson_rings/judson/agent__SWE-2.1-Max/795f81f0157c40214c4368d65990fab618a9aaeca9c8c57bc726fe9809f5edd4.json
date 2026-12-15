@@ -1,0 +1,27 @@
+{
+  "block_id": "domains-theorem-field-of-quotients",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-section-field-of-fractions: F_D is a field by the lemma",
+      "id": "domains-lemma-field-of-fractions"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-section-field-of-fractions: the embedding map phi(a) = [a,1] is a homomorphism",
+      "id": "term-rings-ring-homomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-section-field-of-fractions: D an integral domain",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "domains-section-field-of-fractions: embedded in a field of fractions F_D",
+      "id": "term-domains-field-of-fractions"
+    }
+  ]
+}

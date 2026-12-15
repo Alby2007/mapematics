@@ -1,0 +1,11 @@
+{
+  "block_id": "cosets-theorem-theorem-13",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.75,
+      "evidence": "cosets-section-fermat-euler: Fermat form of the Euler congruence",
+      "id": "term-cosets-euler"
+    }
+  ]
+}

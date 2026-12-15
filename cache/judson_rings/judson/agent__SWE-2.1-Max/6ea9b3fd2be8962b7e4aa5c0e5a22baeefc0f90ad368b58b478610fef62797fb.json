@@ -1,0 +1,32 @@
+{
+  "block_id": "judson-cyclic-theorem-5",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-section-mult-group-c: multiply the polar factors and add angles",
+      "id": "cyclic-proposition-polar-mult"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-section-mult-group-c: complex multiplication in polar form",
+      "id": "term-cyclic-complex-numbers"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-mult-group-c: arguments add in polar form",
+      "id": "term-cyclic-polar-coordinates"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-section-mult-group-c: a nonzero complex number",
+      "id": "term-cyclic-complex-numbers"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-mult-group-c: polar cis form",
+      "id": "term-cyclic-polar-coordinates"
+    }
+  ]
+}

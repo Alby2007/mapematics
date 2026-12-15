@@ -1,0 +1,27 @@
+{
+  "block_id": "poly-theorem-principal-ideal",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-subsection-ideals: division by the minimal-degree element leaves remainder of smaller degree",
+      "id": "judson-poly-theorem-3"
+    },
+    {
+      "confidence": 0.75,
+      "evidence": "poly-subsection-ideals: same well-ordering argument as for the integers",
+      "id": "rings-theorem-z-ideals"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-subsection-ideals: if F is a field",
+      "id": "term-rings-field"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "poly-subsection-ideals: every ideal in F[x] is a principal ideal",
+      "id": "term-rings-principal-ideal"
+    }
+  ]
+}

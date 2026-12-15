@@ -1,0 +1,27 @@
+{
+  "block_id": "domains-lemma-ufd-factorization",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: contents multiply",
+      "id": "judson-domains-lemma-6"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "domains-subsection-factorization: clearing denominators gives primitive parts",
+      "id": "term-domains-primitive"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: D a UFD and F its field of fractions",
+      "id": "term-domains-unique-factorization-domain"
+    },
+    {
+      "confidence": 0.8,
+      "evidence": "domains-subsection-factorization: factorization over F implies factorization over D",
+      "id": "term-poly-irreducible"
+    }
+  ]
+}

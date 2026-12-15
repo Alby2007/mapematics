@@ -1,0 +1,27 @@
+{
+  "block_id": "judson-domains-corollary-4",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: every PID is a UFD",
+      "id": "judson-domains-theorem-3"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: F[x] is a principal ideal domain",
+      "id": "poly-theorem-principal-ideal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-pids: F[x] is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-pids: F a field",
+      "id": "term-rings-field"
+    }
+  ]
+}

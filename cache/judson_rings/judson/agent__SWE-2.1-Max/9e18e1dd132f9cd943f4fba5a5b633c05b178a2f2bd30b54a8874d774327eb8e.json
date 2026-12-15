@@ -1,0 +1,62 @@
+{
+  "block_id": "sylow-theorem-cauchy",
+  "proof_uses": [
+    {
+      "confidence": 0.8,
+      "evidence": "sylow-section-sylow-theorems: index times centralizer order equals group order",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: abelian group has an element of order p",
+      "id": "struct-lemma-cauchy-finite-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-sylow-theorems: by the Fundamental Theorem of Finite Abelian Groups",
+      "id": "struct-theorem-finite-abelian-groups"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: order of one of the centralizer subgroups",
+      "id": "term-actions-centralizer-subgroups"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: consider the class equation of G",
+      "id": "term-actions-class-equation"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: indices [G:C(x_i)] in the class equation",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-sylow-theorems: Since the center is abelian",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: p must divide the center of G",
+      "id": "term-groups-center"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: divides the order of G",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: Let G be a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: contains a subgroup of order p",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+judson-rings-proposition-1:
+  s:
+  - - term-rings-ring
+    - 0.99
+    - Let R be a ring
+  p:
+  - - term-rings-ring
+    - 0.95
+    - distributive law and additive group structure of the ring
+  - - term-groups-group
+    - 0.9
+    - additive group cancellation a0+a0 = a0 implies a0=0
+  - - term-groups-inverse-element
+    - 0.9
+    - -ab is the additive inverse of ab
+rings-prop-subring:
+  s:
+  - - term-rings-ring
+    - 0.99
+    - Let R be a ring
+  - - term-rings-subring
+    - 0.99
+    - S is a subring of R
+  p: []
+judson-rings-proposition-3:
+  s:
+  - - term-rings-commutative-ring
+    - 0.99
+    - commutative ring with identity
+  - - term-rings-integral-domain
+    - 0.99
+    - D is an integral domain
+  - - term-rings-zero-divisor
+    - 0.9
+    - cancellation is equivalent to having no zero divisors
+  p:
+  - - term-rings-integral-domain
+    - 0.95
+    - D has no zero divisors
+  - - term-rings-zero-divisor
+    - 0.95
+    - a(b-c)=0 forces b-c=0
+  - - term-rings-ring
+    - 0.9
+    - distributive law a(b-c) = ab - ac
+judson-rings-theorem-1:
+  s:
+  - - term-rings-integral-domain
+    - 0.99
+    - finite integral domain
+  - - term-rings-field
+    - 0.99
+    - is a field
+  - - term-rings-unit
+    - 0.9
+    - every element has an inverse
+  p:
+  - - term-rings-integral-domain
+    - 0.95
+    - no zero divisors, so the multiplication map lands in D*
+  - - judson-rings-proposition-3
+    - 0.9
+    - cancellation makes the multiplication map injective
+  - - term-groups-finite
+    - 0.85
+    - an injective map of a finite set to itself is surjective
+rings-lemma-ring-characteristic:
+  s:
+  - - term-rings-ring
+    - 0.95
+    - ring with identity
+  - - term-rings-characteristic
+    - 0.99
+    - the characteristic of R is n
+  - - term-cyclic-order
+    - 0.9
+    - 1 has order n
+  p:
+  - - term-rings-characteristic
+    - 0.95
+    - least positive integer with n1 = 0
+  - - term-rings-ring
+    - 0.9
+    - nr = n(1r) = (n1)r by associativity
+rings-theorem-integral-domain-characteristic:
+  s:
+  - - term-rings-integral-domain
+    - 0.99
+    - characteristic of an integral domain
+  - - term-rings-characteristic
+    - 0.99
+    - is either prime or zero
+  p:
+  - - rings-lemma-ring-characteristic
+    - 0.99
+    - by the lemma we need only consider n1 = 0
+  - - term-rings-zero-divisor
+    - 0.95
+    - n = ab would give zero divisors
+  - - term-rings-integral-domain
+    - 0.95
+    - an integral domain has no zero divisors
+judson-rings-proposition-4:
+  s:
+  - - term-rings-ring-homomorphism
+    - 0.99
+    - ring homomorphism phi
+  - - term-rings-commutative-ring
+    - 0.9
+    - R commutative implies phi(R) commutative
+  - - term-rings-identity
+    - 0.9
+    - phi(0) = 0 and phi(1_R) = 1_S
+  p: []
+rings-theorem-z-ideals:
+  s:
+  - - term-rings-ideal
+    - 0.99
+    - every ideal in the ring of integers
+  - - term-rings-principal-ideal
+    - 0.99
+    - is a principal ideal
+  p:
+  - - term-rings-principal-ideal
+    - 0.9
+    - the zero ideal is principal
+  - - term-rings-ideal
+    - 0.9
+    - ideals are closed under subtraction, so remainders land in I
+judson-rings-proposition-5:
+  s:
+  - - term-rings-ring-homomorphism
+    - 0.9
+    - ring homomorphism phi
+  - - term-rings-kernel
+    - 0.99
+    - the kernel of any ring homomorphism
+  - - term-rings-ideal
+    - 0.99
+    - is an ideal in R
+  p:
+  - - judson-homomorph-theorem-1
+    - 0.95
+    - we know from group theory that ker phi is an additive subgroup
+  - - term-rings-ring-homomorphism
+    - 0.95
+    - phi(ar) = phi(a) phi(r) = 0
+  - - term-rings-ideal
+    - 0.9
+    - closure under multiplication by ring elements is the ideal property
+rings-theorem-factor-ring:
+  s:
+  - - term-rings-ideal
+    - 0.99
+    - Let I be an ideal of R
+  p:
+  - - term-normal-quotient-group
+    - 0.95
+    - we already know that R/I is an abelian group under addition
+  - - term-rings-ideal
+    - 0.95
+    - the ideal absorption property makes multiplication independent of coset representatives
+judson-rings-theorem-5:
+  s:
+  - - term-rings-ideal
+    - 0.95
+    - Let I be an ideal
+  - - term-rings-kernel
+    - 0.95
+    - with kernel I
+  p:
+  - - term-homomorph-canonical-homomorphism
+    - 0.9
+    - phi is a surjective abelian group homomorphism by the group theory canonical
+      map
+  - - rings-theorem-factor-ring
+    - 0.9
+    - the multiplication in R/I is (r+I)(s+I) = rs+I
+judson-rings-theorem-6:
+  s:
+  - - term-rings-ring-homomorphism
+    - 0.95
+    - ring homomorphism psi
+  - - term-rings-kernel
+    - 0.9
+    - ker psi is an ideal
+  - - term-rings-isomorphism
+    - 0.99
+    - 'unique isomorphism eta: R/ker psi -> psi(R)'
+  p:
+  - - homomorph-theorem-first-isomorphism
+    - 0.99
+    - by the First Isomorphism Theorem for groups there exists a well-defined group
+      homomorphism eta
+  - - term-rings-ring-homomorphism
+    - 0.9
+    - it remains to show eta respects ring multiplication
+judson-rings-theorem-7:
+  s:
+  - - term-rings-subring
+    - 0.95
+    - I a subring of R
+  - - term-rings-ideal
+    - 0.99
+    - J an ideal of R; I intersect J is an ideal of I
+  - - term-rings-isomorphism
+    - 0.95
+    - I/(I intersect J) cong (I+J)/J
+  p: []
+judson-rings-theorem-8:
+  s:
+  - - term-rings-ideal
+    - 0.99
+    - I and J ideals of R with J subset I
+  - - term-rings-isomorphism
+    - 0.95
+    - R/I cong (R/J)/(I/J)
+  p: []
+rings-theorem-correspondence:
+  s:
+  - - term-rings-ideal
+    - 0.9
+    - furthermore ideals containing I correspond to ideals of R/I
+  - - term-rings-subring
+    - 0.95
+    - correspondence between subrings containing I and subrings of R/I
+  p: []
+rings-theorem-maximal-ideal-field:
+  s:
+  - - term-rings-commutative-ring
+    - 0.95
+    - commutative ring with identity
+  - - term-rings-maximal-ideal
+    - 0.99
+    - M is a maximal ideal iff R/M is a field
+  - - term-rings-field
+    - 0.95
+    - R/M is a field
+  p:
+  - - rings-theorem-correspondence
+    - 0.9
+    - no ideals between M and R means no proper ideals in R/M
+  - - term-rings-field
+    - 0.9
+    - every nonzero element must have an inverse
+  - - term-rings-quotient-ring
+    - 0.85
+    - R/M is a commutative ring with identity
+judson-rings-proposition-6:
+  s:
+  - - term-rings-commutative-ring
+    - 0.9
+    - commutative ring with identity
+  - - term-rings-prime-ideal
+    - 0.99
+    - P is a prime ideal iff R/P is an integral domain
+  - - term-rings-integral-domain
+    - 0.95
+    - R/P is an integral domain
+  p:
+  - - term-rings-zero-divisor
+    - 0.95
+    - ab in P means (a+P)(b+P) = 0 in the quotient
+  - - term-rings-prime-ideal
+    - 0.95
+    - the prime ideal property is exactly no-zero-divisors in the quotient
+rings-corollary-maximal-ideal:
+  s:
+  - - term-rings-maximal-ideal
+    - 0.99
+    - every maximal ideal
+  - - term-rings-prime-ideal
+    - 0.99
+    - is also a prime ideal
+  p:
+  - - rings-theorem-maximal-ideal-field
+    - 0.99
+    - maximal implies R/M is a field
+  - - judson-rings-proposition-6
+    - 0.95
+    - fields are integral domains, so the ideal is prime
+  - - term-rings-field
+    - 0.9
+    - every field is an integral domain
+rings-lemma-chinese-remainder:
+  s: []
+  p: []
+judson-rings-theorem-11:
+  s: []
+  p:
+  - - rings-lemma-chinese-remainder
+    - 0.99
+    - if there are k = 2 equations the theorem is true by the lemma
+poly-theorem-1:
+  s:
+  - - term-rings-commutative-ring
+    - 0.99
+    - R commutative ring with identity implies R[x] is one
+  - - term-poly-polynomial-over-r
+    - 0.95
+    - polynomials over R
+  p:
+  - - term-groups-abelian
+    - 0.9
+    - 'first task: show R[x] is an abelian group under polynomial addition'
+  - - term-rings-ring
+    - 0.9
+    - ring axioms must be verified for polynomial multiplication
+poly-proposition-integral-domain:
+  s:
+  - - term-poly-polynomial-over-r
+    - 0.9
+    - polynomials in R[x]
+  - - term-rings-integral-domain
+    - 0.95
+    - R an integral domain; R[x] is an integral domain
+  - - term-poly-degree
+    - 0.99
+    - deg p + deg q = deg(pq)
+  p:
+  - - term-rings-zero-divisor
+    - 0.9
+    - leading coefficients nonzero, their product is nonzero
+  - - term-rings-integral-domain
+    - 0.9
+    - no zero divisors in R is what makes the degree additivity exact
+poly-theorem-3:
+  s:
+  - - term-rings-ring-homomorphism
+    - 0.95
+    - we have a ring homomorphism
+  p:
+  - - term-rings-ring-homomorphism
+    - 0.9
+    - verify addition and multiplication are preserved
+judson-poly-theorem-3:
+  s:
+  - - term-rings-field
+    - 0.95
+    - F a field
+  - - term-poly-degree
+    - 0.95
+    - deg r < deg g or r zero
+  p:
+  - - term-poly-degree
+    - 0.9
+    - induction on the degree of f
+  - - term-rings-field
+    - 0.9
+    - leading coefficient invertible since F is a field
+poly-corollary-factor:
+  s:
+  - - term-rings-field
+    - 0.9
+    - F a field
+  - - term-poly-zero
+    - 0.99
+    - alpha is a zero of p(x) iff x - alpha is a factor
+  p:
+  - - judson-poly-theorem-3
+    - 0.99
+    - by the division algorithm p(x) = (x-alpha)q(x) + r(x)
+  - - term-poly-evaluation-homomorphism
+    - 0.85
+    - evaluating at alpha forces r = 0
+poly-corollary-zeros:
+  s:
+  - - term-poly-zero
+    - 0.95
+    - at most n distinct zeros
+  - - term-poly-degree
+    - 0.9
+    - polynomial of degree n
+  p:
+  - - poly-corollary-factor
+    - 0.95
+    - each zero gives a linear factor
+  - - term-poly-degree
+    - 0.85
+    - induction on the degree
+poly-proposition-gcd:
+  s:
+  - - term-poly-greatest-common-divisor
+    - 0.99
+    - d(x) a greatest common divisor
+  - - term-rings-field
+    - 0.85
+    - F a field
+  p:
+  - - judson-poly-theorem-3
+    - 0.85
+    - division algorithm shows d divides both
+  - - term-poly-monic
+    - 0.85
+    - the monic polynomial of smallest degree in the ideal
+poly-lemma-integer-coef:
+  s:
+  - - term-poly-polynomial-over-r
+    - 0.8
+    - p(x) in Q[x]
+  p: []
+poly-theorem-gauss-lemma:
+  s:
+  - - term-poly-monic
+    - 0.9
+    - monic polynomial in Z[x]
+  - - term-poly-irreducible
+    - 0.85
+    - factoring in Q[x] implies factoring in Z[x]
+  p:
+  - - poly-lemma-integer-coef
+    - 0.99
+    - we can assume alpha and beta have integer-content form
+poly-corollary-rational-roots-theorem:
+  s:
+  - - term-poly-zero
+    - 0.9
+    - a zero in Q implies a zero in Z
+  p:
+  - - poly-theorem-gauss-lemma
+    - 0.99
+    - by Gauss's Lemma p(x) has a factorization with a linear factor in Z[x]
+  - - poly-corollary-factor
+    - 0.85
+    - a rational zero gives a linear factor
+poly-theorem-eisenstein:
+  s:
+  - - term-poly-irreducible
+    - 0.99
+    - then f(x) is irreducible over Q
+  p:
+  - - poly-theorem-gauss-lemma
+    - 0.95
+    - by Gauss's Lemma we need only show no factorization in Z[x]
+poly-theorem-principal-ideal:
+  s:
+  - - term-rings-field
+    - 0.9
+    - if F is a field
+  - - term-rings-principal-ideal
+    - 0.99
+    - every ideal in F[x] is a principal ideal
+  p:
+  - - judson-poly-theorem-3
+    - 0.9
+    - division by the minimal-degree element leaves remainder of smaller degree
+  - - rings-theorem-z-ideals
+    - 0.75
+    - same well-ordering argument as for the integers
+poly-theorem-max-ideal:
+  s:
+  - - term-rings-maximal-ideal
+    - 0.95
+    - the ideal generated by p(x) is maximal
+  - - term-poly-irreducible
+    - 0.99
+    - if and only if p(x) is irreducible
+  p:
+  - - rings-corollary-maximal-ideal
+    - 0.9
+    - a maximal ideal is also a prime ideal
+  - - term-rings-prime-ideal
+    - 0.9
+    - the prime ideal property forces irreducibility
+judson-domains-lemma-1:
+  s: []
+  p:
+  - - term-rings-commutative-ring
+    - 0.9
+    - since D is commutative ab = ba, hence reflexive
+judson-domains-lemma-2:
+  s: []
+  p:
+  - - term-rings-ring
+    - 0.85
+    - verifying the operations respect the equivalence classes
+domains-lemma-field-of-fractions:
+  s:
+  - - term-rings-field
+    - 0.9
+    - is a field
+  p:
+  - - judson-domains-lemma-2
+    - 0.95
+    - the operations are well-defined by the previous lemma
+  - - term-rings-field
+    - 0.85
+    - verifying the field axioms
+domains-theorem-field-of-quotients:
+  s:
+  - - term-rings-integral-domain
+    - 0.95
+    - D an integral domain
+  - - term-domains-field-of-fractions
+    - 0.99
+    - embedded in a field of fractions F_D
+  p:
+  - - domains-lemma-field-of-fractions
+    - 0.95
+    - F_D is a field by the lemma
+  - - term-rings-ring-homomorphism
+    - 0.9
+    - the embedding map phi(a) = [a,1] is a homomorphism
+domains-corollary-char-zero-rationals:
+  s:
+  - - term-rings-characteristic
+    - 0.95
+    - field of characteristic zero
+  - - term-rings-field
+    - 0.85
+    - contains a subfield isomorphic to Q
+  p:
+  - - domains-theorem-field-of-quotients
+    - 0.9
+    - the field of fractions of Z is Q
+domains-corollary-char-p-zp:
+  s:
+  - - term-rings-characteristic
+    - 0.95
+    - field of characteristic p
+  p: []
+domains-lemma-principal-ideal:
+  s:
+  - - term-domains-divides
+    - 0.99
+    - a divides b iff principal ideals nest
+  - - term-domains-associates
+    - 0.95
+    - associates iff equal principal ideals
+  - - term-rings-principal-ideal
+    - 0.9
+    - principal ideal generated by a
+  p:
+  - - term-domains-divides
+    - 0.95
+    - b = ax for some x
+  - - term-rings-principal-ideal
+    - 0.9
+    - membership in the generated ideal
+judson-domains-theorem-2:
+  s:
+  - - term-domains-principal-ideal-domain
+    - 0.99
+    - D a PID
+  - - term-rings-maximal-ideal
+    - 0.95
+    - maximal ideal iff p irreducible
+  - - term-domains-irreducible
+    - 0.95
+    - p is irreducible
+  p:
+  - - domains-lemma-principal-ideal
+    - 0.95
+    - divisibility reversed by ideal inclusion
+  - - term-rings-maximal-ideal
+    - 0.9
+    - maximality forces either D or equality
+domains-corollary-irreducible-pid:
+  s:
+  - - term-domains-principal-ideal-domain
+    - 0.9
+    - D a PID
+  - - term-domains-irreducible
+    - 0.95
+    - irreducible implies prime
+  - - term-domains-prime
+    - 0.95
+    - p is prime
+  p:
+  - - judson-domains-theorem-2
+    - 0.9
+    - irreducible generates a maximal ideal in a PID
+  - - rings-corollary-maximal-ideal
+    - 0.99
+    - since it is a maximal ideal, it must also be a prime ideal
+  - - term-rings-prime-ideal
+    - 0.9
+    - prime ideal membership translates to the prime element property
+domains-lemma-acc:
+  s:
+  - - term-domains-principal-ideal-domain
+    - 0.9
+    - D a PID
+  p:
+  - - term-rings-ideal
+    - 0.9
+    - the union of the chain is an ideal
+  - - term-domains-principal-ideal-domain
+    - 0.9
+    - every ideal is principal, so the union is generated by one element
+judson-domains-theorem-3:
+  s:
+  - - term-domains-principal-ideal-domain
+    - 0.99
+    - every PID
+  - - term-domains-unique-factorization-domain
+    - 0.99
+    - is a UFD
+  p:
+  - - domains-lemma-acc
+    - 0.9
+    - the ascending chain condition terminates the factorization process
+  - - domains-corollary-irreducible-pid
+    - 0.9
+    - irreducibles are prime in a PID, giving uniqueness
+judson-domains-corollary-4:
+  s:
+  - - term-rings-field
+    - 0.9
+    - F a field
+  - - term-domains-unique-factorization-domain
+    - 0.95
+    - F[x] is a UFD
+  p:
+  - - poly-theorem-principal-ideal
+    - 0.9
+    - F[x] is a principal ideal domain
+  - - judson-domains-theorem-3
+    - 0.95
+    - every PID is a UFD
+judson-domains-theorem-4:
+  s:
+  - - term-domains-euclidean-domain
+    - 0.99
+    - every Euclidean domain
+  - - term-domains-principal-ideal-domain
+    - 0.99
+    - is a principal ideal domain
+  p:
+  - - term-domains-euclidean-valuation
+    - 0.95
+    - choose nonzero b in I with minimal valuation
+  - - term-rings-ideal
+    - 0.85
+    - the division property shows I is generated by b
+judson-domains-corollary-5:
+  s:
+  - - term-domains-euclidean-domain
+    - 0.95
+    - every Euclidean domain
+  - - term-domains-unique-factorization-domain
+    - 0.95
+    - is a unique factorization domain
+  p:
+  - - judson-domains-theorem-4
+    - 0.99
+    - Euclidean domains are PIDs
+  - - judson-domains-theorem-3
+    - 0.99
+    - PIDs are UFDs
+domains-theorem-gauss-lemma:
+  s:
+  - - term-domains-unique-factorization-domain
+    - 0.9
+    - D a UFD
+  - - term-domains-primitive
+    - 0.99
+    - product of primitive polynomials is primitive
+  p:
+  - - term-domains-prime
+    - 0.85
+    - a prime dividing all coefficients leads to contradiction
+  - - term-domains-unique-factorization-domain
+    - 0.85
+    - unique factorization gives prime elements to work with
+judson-domains-lemma-6:
+  s:
+  - - term-domains-content
+    - 0.99
+    - content of a product is the product of contents
+  p:
+  - - domains-theorem-gauss-lemma
+    - 0.95
+    - the product of primitive polynomials is primitive
+  - - term-domains-primitive
+    - 0.85
+    - writing p = c p1 with p1 primitive
+domains-lemma-ufd-factorization:
+  s:
+  - - term-domains-unique-factorization-domain
+    - 0.9
+    - D a UFD and F its field of fractions
+  - - term-poly-irreducible
+    - 0.8
+    - factorization over F implies factorization over D
+  p:
+  - - term-domains-primitive
+    - 0.85
+    - clearing denominators gives primitive parts
+  - - judson-domains-lemma-6
+    - 0.9
+    - contents multiply
+domains-corollary-irreducible-poly:
+  s:
+  - - term-domains-primitive
+    - 0.9
+    - primitive polynomial
+  - - term-poly-irreducible
+    - 0.95
+    - irreducible in F[x] iff irreducible in D[x]
+  p:
+  - - domains-lemma-ufd-factorization
+    - 0.95
+    - factorization over the field of fractions descends to D
+judson-domains-corollary-7:
+  s:
+  - - term-poly-monic
+    - 0.9
+    - monic polynomial in D[x]
+  - - term-domains-unique-factorization-domain
+    - 0.85
+    - D a UFD
+  p:
+  - - domains-lemma-ufd-factorization
+    - 0.95
+    - the factorization descends to D[x]
+judson-domains-theorem-6:
+  s:
+  - - term-domains-unique-factorization-domain
+    - 0.99
+    - if D is a UFD then D[x] is a UFD
+  p:
+  - - domains-lemma-ufd-factorization
+    - 0.9
+    - factorizations descend from F[x]
+  - - judson-domains-lemma-6
+    - 0.85
+    - content factorization separates the constant part
+  - - domains-corollary-irreducible-poly
+    - 0.85
+    - irreducibility transfers between D[x] and F[x]
+judson-domains-corollary-8:
+  s:
+  - - term-rings-field
+    - 0.9
+    - F a field
+  - - term-domains-unique-factorization-domain
+    - 0.95
+    - F[x] is a UFD
+  p:
+  - - judson-domains-theorem-6
+    - 0.9
+    - D UFD implies D[x] UFD
+domains-corollary-integer-poly-ufd:
+  s:
+  - - term-domains-unique-factorization-domain
+    - 0.99
+    - Z[x] is a UFD
+  p:
+  - - judson-domains-theorem-6
+    - 0.95
+    - Z is a UFD so Z[x] is a UFD
+judson-domains-corollary-10:
+  s:
+  - - term-domains-unique-factorization-domain
+    - 0.95
+    - D[x1,...,xn] is a UFD
+  p:
+  - - judson-domains-theorem-6
+    - 0.9
+    - induction on the number of variables

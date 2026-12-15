@@ -1,0 +1,22 @@
+{
+  "block_id": "poly-corollary-rational-roots-theorem",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-irreducible-poly: by Gauss's Lemma p(x) has a factorization with a linear factor in Z[x]",
+      "id": "poly-theorem-gauss-lemma"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "poly-section-irreducible-poly: a rational zero gives a linear factor",
+      "id": "poly-corollary-factor"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-irreducible-poly: a zero in Q implies a zero in Z",
+      "id": "term-poly-zero"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block_id": "judson-domains-corollary-8",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: D UFD implies D[x] UFD",
+      "id": "judson-domains-theorem-6"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "domains-subsection-factorization: F[x] is a UFD",
+      "id": "term-domains-unique-factorization-domain"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "domains-subsection-factorization: F a field",
+      "id": "term-rings-field"
+    }
+  ]
+}

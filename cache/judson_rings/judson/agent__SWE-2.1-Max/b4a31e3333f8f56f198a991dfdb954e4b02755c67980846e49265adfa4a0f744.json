@@ -1,0 +1,37 @@
+{
+  "block_id": "judson-rings-theorem-1",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: no zero divisors, so the multiplication map lands in D*",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: cancellation makes the multiplication map injective",
+      "id": "judson-rings-proposition-3"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "rings-section-domains-and-fields: an injective map of a finite set to itself is surjective",
+      "id": "term-groups-finite"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: finite integral domain",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: is a field",
+      "id": "term-rings-field"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: every element has an inverse",
+      "id": "term-rings-unit"
+    }
+  ]
+}

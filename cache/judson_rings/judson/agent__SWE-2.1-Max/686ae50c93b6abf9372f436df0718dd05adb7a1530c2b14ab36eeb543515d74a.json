@@ -1,0 +1,42 @@
+{
+  "block_id": "cyclic-theorem-abelian",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: powers combine by adding exponents",
+      "id": "groups-theorem-exponent-laws"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-section-cyclic-subgroups: Let G be a cyclic group",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-section-cyclic-subgroups: a in G be a generator",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: therefore G is abelian",
+      "id": "term-groups-abelian"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-section-cyclic-subgroups: Every cyclic group",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-section-cyclic-subgroups: a generator for G",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-section-cyclic-subgroups: is abelian",
+      "id": "term-groups-abelian"
+    }
+  ]
+}

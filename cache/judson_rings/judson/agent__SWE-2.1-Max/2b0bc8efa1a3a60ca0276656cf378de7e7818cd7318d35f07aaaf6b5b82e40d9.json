@@ -1,0 +1,57 @@
+{
+  "block_id": "judson-actions-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-burnsides-counting-theorem: stabilizers in an orbit have equal size",
+      "id": "actions-lemma-gset"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-burnsides-counting-theorem: orbit size times stabilizer size is group order",
+      "id": "actions-theorem-orbit"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: Lagrange's Theorem",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-burnsides-counting-theorem: count all fixed point sets",
+      "id": "term-actions-fixed-point-set"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-burnsides-counting-theorem: sum over distinct orbits",
+      "id": "term-actions-orbit"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-burnsides-counting-theorem: also count stabilizer sizes",
+      "id": "term-actions-stabilizer-subgroup"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-burnsides-counting-theorem: fixed point sets X_g",
+      "id": "term-actions-fixed-point-set"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-burnsides-counting-theorem: group acting on a set",
+      "id": "term-actions-left-action"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-burnsides-counting-theorem: number of orbits",
+      "id": "term-actions-orbit"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-burnsides-counting-theorem: finite group acting",
+      "id": "term-groups-finite"
+    }
+  ]
+}

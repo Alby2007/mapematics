@@ -1,0 +1,32 @@
+{
+  "block_id": "judson-rings-theorem-6",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: by the First Isomorphism Theorem for groups there exists a well-defined group homomorphism eta",
+      "id": "homomorph-theorem-first-isomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: it remains to show eta respects ring multiplication",
+      "id": "term-rings-ring-homomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-homomorphisms: ring homomorphism psi",
+      "id": "term-rings-ring-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-homomorphisms: ker psi is an ideal",
+      "id": "term-rings-kernel"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-homomorphisms: unique isomorphism eta: R/ker psi -> psi(R)",
+      "id": "term-rings-isomorphism"
+    }
+  ]
+}

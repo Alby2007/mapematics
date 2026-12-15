@@ -1,0 +1,37 @@
+{
+  "block_id": "judson-rings-proposition-3",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: D has no zero divisors",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "rings-section-domains-and-fields: a(b-c)=0 forces b-c=0",
+      "id": "term-rings-zero-divisor"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: distributive law a(b-c) = ab - ac",
+      "id": "term-rings-ring"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: commutative ring with identity",
+      "id": "term-rings-commutative-ring"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "rings-section-domains-and-fields: D is an integral domain",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "rings-section-domains-and-fields: cancellation is equivalent to having no zero divisors",
+      "id": "term-rings-zero-divisor"
+    }
+  ]
+}

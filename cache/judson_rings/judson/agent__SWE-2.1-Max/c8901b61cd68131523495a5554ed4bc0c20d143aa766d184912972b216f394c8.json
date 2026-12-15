@@ -1,0 +1,32 @@
+{
+  "block_id": "poly-proposition-integral-domain",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: leading coefficients nonzero, their product is nonzero",
+      "id": "term-rings-zero-divisor"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: no zero divisors in R is what makes the degree additivity exact",
+      "id": "term-rings-integral-domain"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "poly-section-rings: polynomials in R[x]",
+      "id": "term-poly-polynomial-over-r"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "poly-section-rings: R an integral domain; R[x] is an integral domain",
+      "id": "term-rings-integral-domain"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "poly-section-rings: deg p + deg q = deg(pq)",
+      "id": "term-poly-degree"
+    }
+  ]
+}
