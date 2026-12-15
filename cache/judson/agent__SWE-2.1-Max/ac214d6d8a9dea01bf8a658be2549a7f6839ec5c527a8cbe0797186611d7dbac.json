@@ -1,0 +1,42 @@
+{
+  "block_id": "cyclic-proposition-subgrp-order",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-subsection-cyclic-subgroups: exponents split as nq plus r",
+      "id": "groups-theorem-exponent-laws"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-cyclic-subgroups: in the cyclic group",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-cyclic-subgroups: the generator order is n",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-cyclic-subgroups: smallest positive integer with a^m=e is n",
+      "id": "term-cyclic-order"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-cyclic-subgroups: a cyclic group of order n",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-cyclic-subgroups: a is a generator for G",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-cyclic-subgroups: cyclic group of order n",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "block_id": "normal-lemma-3-normal-3cycle",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "normal-section-simplicity-of-an: conjugates are in N since N is normal",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: elements of A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-section-simplicity-of-an: product of disjoint cycles",
+      "id": "term-permute-disjoint"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: possible cycle structures for sigma",
+      "id": "term-cosets-cycle-structure"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: disjoint 2-cycles",
+      "id": "term-permute-transpositions"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "normal-section-simplicity-of-an: an even number of disjoint 2-cycles",
+      "id": "term-permute-even"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: sigma inverse times its conjugate is in N",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: every nontrivial normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: normal subgroup of A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: contains a 3-cycle",
+      "id": "term-permute-cycle-of-length"
+    }
+  ]
+}

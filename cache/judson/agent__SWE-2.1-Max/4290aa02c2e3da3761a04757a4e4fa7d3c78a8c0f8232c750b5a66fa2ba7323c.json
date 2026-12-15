@@ -1,0 +1,42 @@
+{
+  "block_id": "cosets-theorem-theorem-2",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-cosets: therefore the two cosets are equal",
+      "id": "cosets-lemma-theorem-1"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-cosets: by the definition of a left coset",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-cosets: use h_1 inverse to compare cosets",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-cosets: elements h_1 and h_2 in H",
+      "id": "term-groups-subgroup"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: left cosets of H partition G",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: subgroup of a group G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: Let H be a subgroup",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

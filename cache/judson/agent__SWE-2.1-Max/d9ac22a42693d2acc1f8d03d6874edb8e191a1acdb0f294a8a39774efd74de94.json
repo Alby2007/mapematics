@@ -1,0 +1,47 @@
+{
+  "block_id": "normal-theorem-normal-equivalents",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "normal-subsection-normal-subgroups: Since N is normal, gN=Ng",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-normal-subgroups: compare left and right cosets",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-normal-subgroups: compare left and right cosets",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-subsection-normal-subgroups: multiply by g inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "normal-subsection-normal-subgroups: subgroup N is normal in G",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-subsection-normal-subgroups: Let G be a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-subsection-normal-subgroups: N be a subgroup of G",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-normal-subgroups: conjugates gNg-inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ]
+}

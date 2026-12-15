@@ -1,0 +1,57 @@
+{
+  "block_id": "judson-normal-theorem-2",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-factor-groups: the number of cosets",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-subsection-factor-groups: independent of the choice of coset representative",
+      "id": "term-cosets-representative"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-factor-groups: eN=N is the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-subsection-factor-groups: g-inverse N is the inverse",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "normal-subsection-factor-groups: use normality to move N past representatives",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "normal-subsection-factor-groups: group operation on G/N",
+      "id": "term-normal-quotient-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "normal-subsection-factor-groups: order [G:N]",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-subsection-factor-groups: subgroup of a group",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-subsection-factor-groups: normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-subsection-factor-groups: cosets form a group G/N",
+      "id": "term-normal-quotient-group"
+    }
+  ]
+}

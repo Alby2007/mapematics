@@ -1,0 +1,37 @@
+{
+  "block_id": "cosets-corollary-theorem-7",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: the order of g must divide the group order",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: Hence, g generates G",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: order of g must divide the order of the group",
+      "id": "cosets-corollary-theorem-6"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: Then G is cyclic",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: any nonidentity element is a generator",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: group of prime order",
+      "id": "term-groups-group"
+    }
+  ]
+}

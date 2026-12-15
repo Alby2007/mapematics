@@ -1,0 +1,57 @@
+{
+  "block_id": "sylow-theorem-third-sylow",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: acting on the set of Sylow p-subgroups",
+      "id": "term-sylow-sylow-p-subgroup"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: acts by conjugation",
+      "id": "term-actions-left-action"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-sylow-theorems: only one orbit under this action",
+      "id": "term-actions-orbit"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "sylow-section-sylow-theorems: proof of the Second Sylow Theorem",
+      "id": "sylow-theorem-second-sylow"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: conjugacy class sizes are powers of p",
+      "id": "sylow-lemma-distinct-conjugates"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: orbit size equals the index of N(P)",
+      "id": "actions-theorem-orbit"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "sylow-section-sylow-theorems: index of N(P)",
+      "id": "term-sylow-normalizer"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: the index divides the group order",
+      "id": "cosets-theorem-lagrange"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: Let G be a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: number of Sylow p-subgroups",
+      "id": "term-sylow-sylow-p-subgroup"
+    }
+  ]
+}

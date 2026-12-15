@@ -1,0 +1,11 @@
+{
+  "block_id": "judson-matrix-theorem-6",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-subsection-wallpaper: wallpaper groups",
+      "id": "term-matrix-space-group"
+    }
+  ]
+}

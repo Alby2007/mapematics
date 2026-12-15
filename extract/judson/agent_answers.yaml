@@ -1,0 +1,1123 @@
+# Hand-written layer-2 answers by the coding agent (SWE-2.1-Max).
+# Compact form: [candidate-id, confidence, evidence-snippet].
+
+groups-proposition-zn-equiv-classes:
+  s: []
+  p: []
+
+judson-groups-proposition-2:
+  s:
+    - [term-groups-group, 0.99, "identity element in a group"]
+    - [term-groups-identity-element, 0.99, "identity element in a group is unique"]
+  p:
+    - [term-groups-group, 0.95, "both identities in G"]
+    - [term-groups-identity-element, 0.98, "if we think of e as the identity"]
+
+judson-groups-proposition-3:
+  s:
+    - [term-groups-group, 0.99, "any element in a group"]
+    - [term-groups-inverse-element, 0.99, "the inverse of g is unique"]
+  p: []
+
+groups-proposition-inverse-of-products:
+  s:
+    - [term-groups-group, 0.99, "Let G be a group"]
+    - [term-groups-inverse-element, 0.99, "inverse of a product"]
+  p:
+    - [term-groups-group, 0.95, "group axioms simplify the product"]
+    - [term-groups-identity-element, 0.9, "equals the identity e"]
+    - [term-groups-inverse-element, 0.98, "inverses are unique"]
+    - [judson-groups-proposition-3, 0.98, "by the previous proposition, inverses are unique"]
+
+judson-groups-proposition-5:
+  s:
+    - [term-groups-group, 0.99, "Let G be a group"]
+    - [term-groups-inverse-element, 0.99, "inverse of the inverse"]
+  p:
+    - [term-groups-group, 0.95, "multiply both sides in the group"]
+    - [term-groups-identity-element, 0.9, "a-inverse times its inverse is e"]
+    - [term-groups-inverse-element, 0.98, "inverse of the inverse is recovered"]
+
+groups-proposition-group-equations:
+  s:
+    - [term-groups-group, 0.99, "equations have unique solutions in G"]
+  p:
+    - [term-groups-group, 0.95, "multiply both sides inside the group"]
+    - [term-groups-identity-element, 0.9, "x equals e x"]
+    - [term-groups-inverse-element, 0.98, "multiply both sides by a-inverse"]
+
+judson-groups-proposition-7:
+  s:
+    - [term-groups-group, 0.99, "If G is a group"]
+  p: []
+
+groups-theorem-exponent-laws:
+  s:
+    - [term-groups-group, 0.99, "In a group, the usual laws of exponents"]
+    - [term-groups-inverse-element, 0.9, "inverse elements occur in the exponent law"]
+    - [term-groups-abelian, 0.95, "Furthermore, if G is abelian"]
+  p: []
+
+judson-groups-proposition-8:
+  s:
+    - [term-groups-group, 0.99, "subset of G is a subgroup"]
+    - [term-groups-subgroup, 0.99, "is a subgroup if and only if"]
+    - [term-groups-identity-element, 0.95, "The identity e of G is in H"]
+    - [term-groups-inverse-element, 0.95, "its inverse is in H"]
+  p:
+    - [term-groups-group, 0.95, "Since H is a group"]
+    - [term-groups-subgroup, 0.98, "suppose that H is a subgroup"]
+    - [term-groups-identity-element, 0.95, "must show the identity is in H"]
+    - [term-groups-inverse-element, 0.95, "uniqueness of the inverse"]
+    - [term-groups-associative, 0.9, "associativity of the binary operation"]
+    - [judson-groups-proposition-3, 0.95, "By the uniqueness of the inverse in G"]
+    - [judson-groups-proposition-7, 0.95, "By right-hand cancellation"]
+
+groups-proposition-subgroup:
+  s:
+    - [term-groups-group, 0.99, "subset of a group G"]
+    - [term-groups-subgroup, 0.99, "H is a subgroup of G"]
+    - [term-groups-inverse-element, 0.95, "whenever g, h are in H then g h-inverse"]
+  p:
+    - [term-groups-group, 0.95, "closure of the group operation"]
+    - [term-groups-binary-operation, 0.9, "closure of the group operation"]
+    - [term-groups-subgroup, 0.98, "assume that H is a subgroup"]
+    - [term-groups-identity-element, 0.95, "g g-inverse equals e"]
+    - [term-groups-inverse-element, 0.98, "its inverse must also be in H"]
+    - [judson-groups-proposition-5, 0.9, "inverse of h-inverse is h"]
+
+cyclic-theorem-subgroup:
+  s:
+    - [term-groups-group, 0.99, "Let G be a group"]
+    - [term-groups-subgroup, 0.99, "is a subgroup of G"]
+  p:
+    - [term-groups-group, 0.95, "powers of an element in the group"]
+    - [term-groups-subgroup, 0.98, "any subgroup H containing a"]
+    - [term-groups-identity-element, 0.95, "The identity is in the generated set"]
+    - [term-groups-inverse-element, 0.95, "the inverse is also in the generated set"]
+    - [groups-theorem-exponent-laws, 0.95, "powers combine as a^(m+n)"]
+
+cyclic-theorem-abelian:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "Every cyclic group"]
+    - [term-cyclic-generator, 0.9, "a generator for G"]
+    - [term-groups-abelian, 0.99, "is abelian"]
+  p:
+    - [term-cyclic-cyclic-group, 0.98, "Let G be a cyclic group"]
+    - [term-cyclic-generator, 0.98, "a in G be a generator"]
+    - [term-groups-abelian, 0.95, "therefore G is abelian"]
+    - [groups-theorem-exponent-laws, 0.95, "powers combine by adding exponents"]
+
+cyclic-theorem-cyclic-subgroups:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "subgroup of a cyclic group"]
+    - [term-groups-subgroup, 0.99, "Every subgroup"]
+    - [term-cyclic-cyclic-subgroup, 0.95, "is cyclic"]
+  p:
+    - [term-cyclic-cyclic-group, 0.98, "a cyclic group generated by a"]
+    - [term-cyclic-generator, 0.95, "h is a generator for H"]
+    - [term-groups-subgroup, 0.98, "H is a subgroup of G"]
+    - [term-groups-identity-element, 0.9, "the trivial case uses the identity"]
+    - [term-groups-inverse-element, 0.9, "the inverse power is also in H"]
+    - [groups-theorem-exponent-laws, 0.9, "powers are split using exponent addition"]
+
+judson-cyclic-corollary-1:
+  s:
+    - [term-groups-subgroup, 0.98, "The subgroups of the integers"]
+    - [groups-example-integers, 0.9, "the integers form a group under addition"]
+  p: []
+
+cyclic-proposition-subgrp-order:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "a cyclic group of order n"]
+    - [term-cyclic-generator, 0.99, "a is a generator for G"]
+    - [term-cyclic-order, 0.98, "cyclic group of order n"]
+  p:
+    - [term-cyclic-cyclic-group, 0.95, "in the cyclic group"]
+    - [term-cyclic-generator, 0.95, "the generator order is n"]
+    - [term-cyclic-order, 0.98, "smallest positive integer with a^m=e is n"]
+    - [groups-theorem-exponent-laws, 0.9, "exponents split as nq plus r"]
+
+cyclic-theorem-cyclic-orders:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "a cyclic group of order n"]
+    - [term-cyclic-generator, 0.99, "a generator of the group"]
+    - [term-cyclic-order, 0.99, "the order of b"]
+  p:
+    - [term-cyclic-generator, 0.95, "write b as a power of the generator"]
+    - [term-cyclic-order, 0.98, "find the smallest integer m"]
+    - [cyclic-proposition-subgrp-order, 0.98, "smallest m such that n divides k m"]
+    - [groups-theorem-exponent-laws, 0.9, "b^m equals a^(km)"]
+
+cyclic-corollary-mod-n-generators:
+  s:
+    - [term-cyclic-generator, 0.99, "The generators of Z_n"]
+  p: []
+
+cyclic-proposition-polar-mult:
+  s:
+    - [term-cyclic-complex-numbers, 0.98, "two nonzero complex numbers"]
+    - [term-cyclic-polar-coordinates, 0.95, "polar cis form"]
+  p: []
+
+judson-cyclic-theorem-5:
+  s:
+    - [term-cyclic-complex-numbers, 0.98, "a nonzero complex number"]
+    - [term-cyclic-polar-coordinates, 0.95, "polar cis form"]
+  p:
+    - [term-cyclic-complex-numbers, 0.9, "complex multiplication in polar form"]
+    - [term-cyclic-polar-coordinates, 0.95, "arguments add in polar form"]
+    - [cyclic-proposition-polar-mult, 0.9, "multiply the polar factors and add angles"]
+
+judson-cyclic-proposition-3:
+  s:
+    - [term-cyclic-circle-group, 0.99, "The circle group"]
+    - [term-groups-subgroup, 0.99, "is a subgroup"]
+    - [groups-example-c-star, 0.9, "nonzero complex numbers under multiplication"]
+  p: []
+
+judson-cyclic-theorem-6:
+  s:
+    - [term-cyclic-nth-roots-of-unity, 0.99, "the nth roots of unity"]
+    - [term-cyclic-cyclic-subgroup, 0.95, "form a cyclic subgroup"]
+    - [term-cyclic-order, 0.9, "subgroup of order n"]
+    - [term-cyclic-circle-group, 0.95, "subgroup of the circle group"]
+  p:
+    - [term-cyclic-nth-roots-of-unity, 0.95, "these are all of the roots"]
+    - [term-cyclic-cyclic-subgroup, 0.85, "form a cyclic subgroup"]
+    - [judson-cyclic-theorem-5, 0.98, "By DeMoivre's Theorem"]
+
+judson-permute-theorem-1:
+  s:
+    - [term-permute-symmetric-group, 0.99, "The symmetric group on n letters"]
+    - [term-permute-permutation, 0.9, "permutations of the n letters"]
+    - [term-groups-group, 0.99, "is a group"]
+    - [term-groups-binary-operation, 0.99, "binary operation is composition of maps"]
+  p:
+    - [term-groups-group, 0.95, "verify the group axioms"]
+    - [term-groups-binary-operation, 0.95, "composition is the group operation"]
+    - [term-groups-identity-element, 0.95, "identity is just the identity map"]
+    - [term-groups-inverse-element, 0.95, "every permutation has an inverse"]
+    - [term-groups-associative, 0.95, "Composition of maps is associative"]
+
+judson-permute-proposition-1:
+  s:
+    - [term-permute-disjoint, 0.99, "two disjoint cycles"]
+    - [term-permute-cycle-of-length, 0.95, "cycles in S_X"]
+    - [term-permute-symmetric-group, 0.9, "cycles in the symmetric group"]
+  p:
+    - [term-permute-disjoint, 0.98, "since sigma and tau are disjoint"]
+    - [term-permute-cycle-of-length, 0.95, "write the cycles in cycle notation"]
+    - [term-permute-permutation, 0.9, "multiplying permutations right to left"]
+
+judson-permute-theorem-2:
+  s:
+    - [term-permute-permutation, 0.99, "Every permutation in S_n"]
+    - [term-permute-symmetric-group, 0.95, "permutation in S_n"]
+    - [term-permute-disjoint, 0.95, "product of disjoint cycles"]
+    - [term-permute-cycle-of-length, 0.95, "written as a product of cycles"]
+  p:
+    - [term-permute-permutation, 0.95, "iterate the permutation on finite X"]
+    - [term-permute-disjoint, 0.98, "the resulting sets and cycles are disjoint"]
+    - [term-permute-cycle-of-length, 0.98, "each sigma_i is the cycle defined by X_i"]
+
+judson-permute-proposition-2:
+  s:
+    - [term-permute-permutation, 0.99, "Any permutation of a finite set"]
+    - [term-permute-transpositions, 0.99, "product of transpositions"]
+  p: []
+
+permute-lemma-identity-even-trans:
+  s:
+    - [term-permute-transpositions, 0.99, "identity written as the product of transpositions"]
+    - [term-groups-identity-element, 0.9, "If the identity is written"]
+  p:
+    - [term-permute-transpositions, 0.98, "product of the last two transpositions"]
+    - [term-permute-permutation, 0.9, "identity permutation must fix a"]
+    - [term-groups-identity-element, 0.95, "identity is the product of transpositions"]
+    - [term-groups-inverse-element, 0.9, "a transposition is its own inverse"]
+
+permute-theorem-even-and-odd:
+  s:
+    - [term-permute-permutation, 0.99, "If a permutation sigma"]
+    - [term-permute-transpositions, 0.99, "product of an even number of transpositions"]
+  p:
+    - [term-permute-transpositions, 0.98, "compare two transposition products"]
+    - [term-groups-identity-element, 0.9, "identity equals sigma times its inverse"]
+    - [term-groups-inverse-element, 0.95, "inverse of sigma is the reversed product"]
+    - [permute-lemma-identity-even-trans, 0.98, "n must be even by the preceding lemma"]
+
+judson-permute-theorem-4:
+  s:
+    - [term-permute-alternating-group-on-n-letters, 0.99, "The set A_n"]
+    - [term-groups-subgroup, 0.99, "is a subgroup of S_n"]
+    - [term-permute-symmetric-group, 0.95, "subgroup of S_n"]
+  p:
+    - [term-permute-even, 0.98, "product of two even permutations"]
+    - [term-permute-transpositions, 0.95, "written using an even number of transpositions"]
+    - [term-groups-subgroup, 0.9, "verify closure, identity, and inverses"]
+    - [term-groups-identity-element, 0.95, "The identity is an even permutation"]
+    - [term-groups-inverse-element, 0.95, "inverse of any transposition is itself"]
+
+judson-permute-proposition-3:
+  s:
+    - [term-permute-even, 0.99, "number of even permutations"]
+    - [term-permute-odd, 0.99, "number of odd permutations"]
+    - [term-permute-alternating-group-on-n-letters, 0.98, "order of A_n"]
+    - [term-cyclic-order, 0.9, "the order of A_n"]
+  p:
+    - [term-permute-even, 0.98, "A_n be the set of even permutations"]
+    - [term-permute-odd, 0.98, "B_n be the set of odd permutations"]
+    - [term-permute-transpositions, 0.95, "Fix a transposition sigma"]
+    - [term-groups-inverse-element, 0.9, "cancel sigma using its inverse"]
+
+judson-permute-theorem-5:
+  s:
+    - [term-permute-nth-dihedral-group, 0.99, "The dihedral group D_n"]
+    - [term-groups-subgroup, 0.99, "is a subgroup"]
+    - [term-permute-symmetric-group, 0.95, "subgroup of S_n"]
+    - [term-cyclic-order, 0.9, "of order 2n"]
+  p: []
+
+permute-theorem-dn-generator:
+  s:
+    - [term-permute-nth-dihedral-group, 0.99, "The group D_n"]
+    - [term-cyclic-generator, 0.9, "generated by two elements"]
+    - [term-cyclic-order, 0.95, "r has order n and s has order 2"]
+    - [term-groups-inverse-element, 0.85, "srs equals r-inverse"]
+  p:
+    - [term-permute-nth-dihedral-group, 0.98, "r and s generate D_n"]
+    - [term-groups-rigid-motion, 0.95, "any rigid motion of the n-gon"]
+    - [term-cyclic-generator, 0.95, "rotation r generates all rotations"]
+    - [term-cyclic-order, 0.95, "the order of each reflection is two"]
+    - [term-groups-inverse-element, 0.85, "srs equals r-inverse"]
+
+permute-proposition-motions-cube:
+  s:
+    - [term-groups-group, 0.9, "group of rigid motions"]
+    - [term-groups-rigid-motion, 0.99, "rigid motions of a cube"]
+  p: []
+
+judson-permute-theorem-7:
+  s:
+    - [term-groups-rigid-motion, 0.99, "group of rigid motions of a cube"]
+    - [term-permute-symmetric-group, 0.98, "is S_4"]
+    - [term-permute-permutation-group, 0.9, "motion group as a permutation group"]
+  p:
+    - [permute-proposition-motions-cube, 0.98, "motion group of the cube has 24 elements"]
+    - [judson-permute-proposition-2, 0.95, "every element is a product of transpositions"]
+    - [term-permute-transpositions, 0.95, "giving all transpositions in S_4"]
+    - [term-permute-symmetric-group, 0.95, "same number of elements as S_4"]
+    - [term-groups-rigid-motion, 0.95, "rigid motions permute the diagonals"]
+
+cosets-lemma-theorem-1:
+  s:
+    - [term-groups-group, 0.99, "subgroup of a group G"]
+    - [term-groups-subgroup, 0.99, "Let H be a subgroup"]
+    - [term-cosets-left-coset, 0.95, "left cosets g_1 H"]
+    - [term-cosets-right-cosets, 0.9, "right cosets H g inverse"]
+    - [term-groups-inverse-element, 0.9, "inverses occur in the equivalent conditions"]
+  p: []
+
+cosets-theorem-theorem-2:
+  s:
+    - [term-groups-group, 0.99, "subgroup of a group G"]
+    - [term-groups-subgroup, 0.99, "Let H be a subgroup"]
+    - [term-cosets-left-coset, 0.99, "left cosets of H partition G"]
+  p:
+    - [term-cosets-left-coset, 0.98, "by the definition of a left coset"]
+    - [term-groups-subgroup, 0.9, "elements h_1 and h_2 in H"]
+    - [term-groups-inverse-element, 0.9, "use h_1 inverse to compare cosets"]
+    - [cosets-lemma-theorem-1, 0.98, "therefore the two cosets are equal"]
+
+cosets-theorem-theorem-3:
+  s:
+    - [term-groups-group, 0.99, "subgroup of a group G"]
+    - [term-groups-subgroup, 0.99, "Let H be a subgroup"]
+    - [term-cosets-left-coset, 0.99, "number of left cosets"]
+    - [term-cosets-right-cosets, 0.99, "number of right cosets"]
+  p:
+    - [term-cosets-left-coset, 0.98, "map from left cosets"]
+    - [term-cosets-right-cosets, 0.98, "to right cosets"]
+    - [term-groups-inverse-element, 0.95, "send gH to H g-inverse"]
+    - [cosets-lemma-theorem-1, 0.98, "the map is well-defined by the coset equivalence lemma"]
+
+cosets-theorem-4:
+  s:
+    - [term-groups-group, 0.95, "subgroup of G"]
+    - [term-groups-subgroup, 0.99, "Let H be a subgroup"]
+    - [term-cosets-left-coset, 0.98, "the coset gH"]
+  p:
+    - [term-cosets-left-coset, 0.95, "every element of gH has the form gh"]
+    - [term-groups-subgroup, 0.9, "elements h_1 and h_2 in H"]
+    - [judson-groups-proposition-7, 0.95, "by left cancellation h_1=h_2"]
+
+cosets-theorem-lagrange:
+  s:
+    - [term-groups-finite, 0.95, "a finite group"]
+    - [term-groups-group, 0.99, "Let G be a finite group"]
+    - [term-groups-subgroup, 0.99, "H be a subgroup"]
+    - [term-cosets-index, 0.99, "index [G:H]"]
+    - [term-cosets-left-coset, 0.99, "number of distinct left cosets"]
+  p:
+    - [term-cosets-index, 0.98, "partitioned into [G:H] distinct cosets"]
+    - [term-cosets-left-coset, 0.98, "Each left coset has |H| elements"]
+    - [cosets-theorem-theorem-2, 0.9, "The group G is partitioned into cosets"]
+    - [cosets-theorem-4, 0.9, "Each left coset has |H| elements"]
+
+cosets-corollary-theorem-6:
+  s:
+    - [term-groups-finite, 0.95, "a finite group"]
+    - [term-groups-group, 0.99, "Suppose that G is a finite group"]
+    - [term-cyclic-order, 0.98, "the order of g"]
+  p: []
+
+cosets-corollary-theorem-7:
+  s:
+    - [term-cyclic-cyclic-group, 0.98, "Then G is cyclic"]
+    - [term-cyclic-generator, 0.99, "any nonidentity element is a generator"]
+    - [term-groups-group, 0.95, "group of prime order"]
+  p:
+    - [term-cyclic-order, 0.98, "the order of g must divide the group order"]
+    - [term-cyclic-generator, 0.98, "Hence, g generates G"]
+    - [cosets-corollary-theorem-6, 0.98, "order of g must divide the order of the group"]
+
+cosets-corollary-theorem-8:
+  s:
+    - [term-groups-finite, 0.9, "finite group"]
+    - [term-groups-subgroup, 0.99, "H and K be subgroups"]
+    - [term-cosets-index, 0.99, "indices multiply"]
+  p:
+    - [term-cosets-index, 0.98, "rewrite indices as quotients of group orders"]
+    - [cosets-theorem-lagrange, 0.95, "indices are quotients of subgroup orders"]
+
+cosets-proposition-theorem-10:
+  s:
+    - [term-permute-alternating-group-on-n-letters, 0.98, "The group A_4"]
+    - [term-groups-subgroup, 0.99, "no subgroup of order 6"]
+    - [term-cyclic-order, 0.9, "subgroup of order 6"]
+  p:
+    - [term-permute-alternating-group-on-n-letters, 0.95, "eight 3-cycles in A_4"]
+    - [term-cosets-index, 0.95, "Since the index is two"]
+    - [term-cosets-left-coset, 0.9, "right and left cosets must coincide"]
+    - [term-cosets-right-cosets, 0.9, "right and left cosets must coincide"]
+    - [term-groups-inverse-element, 0.9, "inverse of the 3-cycle is in H"]
+
+cosets-theorem-cycle-length-theorem:
+  s:
+    - [term-permute-cycle-of-length, 0.99, "Two cycles have the same length"]
+    - [term-permute-symmetric-group, 0.9, "cycles in S_n"]
+    - [term-permute-permutation, 0.9, "there exists a permutation sigma"]
+  p:
+    - [term-permute-cycle-of-length, 0.98, "write both as k-cycles"]
+    - [term-permute-permutation, 0.95, "Define sigma to be the permutation"]
+    - [term-groups-inverse-element, 0.9, "conjugation uses sigma-inverse"]
+
+cosets-theorem-theorem-11:
+  s:
+    - [term-groups-group-of-units, 0.99, "the group of units in Z_n"]
+    - [term-cosets-euler, 0.85, "Euler phi function"]
+  p: []
+
+cosets-theorem-eulers_theorem:
+  s:
+    - [term-cosets-euler, 0.9, "exponent phi(n)"]
+    - [term-groups-group-of-units, 0.85, "elements coprime to n are units"]
+  p:
+    - [term-groups-group-of-units, 0.95, "for all a in U(n)"]
+    - [cosets-theorem-theorem-11, 0.99, "the order of U(n) is phi(n)"]
+    - [cosets-corollary-theorem-6, 0.85, "therefore a^phi(n)=1 in U(n)"]
+
+cosets-theorem-theorem-13:
+  s:
+    - [term-cosets-euler, 0.75, "Fermat form of the Euler congruence"]
+  p: []
+
+isomorph-theorem-1:
+  s:
+    - [term-isomorph-isomorphism, 0.99, "be an isomorphism of two groups"]
+    - [term-isomorph-isomorphic, 0.9, "inverse is an isomorphism"]
+    - [term-groups-group, 0.95, "of two groups"]
+    - [term-groups-abelian, 0.9, "If G is abelian"]
+    - [term-cyclic-cyclic-group, 0.9, "If G is cyclic"]
+    - [term-groups-subgroup, 0.85, "has a subgroup of order n"]
+  p:
+    - [term-isomorph-isomorphism, 0.98, "phi is a bijection preserving multiplication"]
+    - [term-groups-abelian, 0.95, "use commutativity in G"]
+    - [term-groups-binary-operation, 0.85, "phi preserves the group operation"]
+
+isomorph-theorem-2:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "cyclic groups of infinite order"]
+    - [term-cyclic-generator, 0.9, "cyclic groups have generators"]
+    - [term-groups-infinite-order, 0.98, "groups of infinite order"]
+    - [term-isomorph-isomorphic, 0.99, "are isomorphic to Z"]
+    - [groups-example-integers, 0.9, "the integers under addition"]
+  p:
+    - [term-cyclic-generator, 0.98, "suppose that a is a generator"]
+    - [term-groups-infinite-order, 0.98, "contradicts the fact that a has infinite order"]
+    - [term-isomorph-isomorphism, 0.95, "define the isomorphism by powers"]
+    - [groups-theorem-exponent-laws, 0.95, "a^(m+n) equals a^m a^n"]
+    - [term-groups-identity-element, 0.85, "otherwise a positive power equals e"]
+
+isomorph-theorem-3:
+  s:
+    - [term-cyclic-cyclic-group, 0.99, "a cyclic group of order n"]
+    - [term-cyclic-generator, 0.9, "generated by a"]
+    - [term-cyclic-order, 0.95, "cyclic group of order n"]
+    - [term-isomorph-isomorphic, 0.99, "isomorphic to Z_n"]
+  p:
+    - [term-cyclic-generator, 0.9, "map k to a^k"]
+    - [term-isomorph-isomorphism, 0.9, "proof that phi is an isomorphism"]
+
+isomorph-theorem-4:
+  s:
+    - [term-groups-group, 0.95, "If G is a group"]
+    - [term-cyclic-order, 0.9, "group of order p"]
+    - [term-isomorph-isomorphic, 0.99, "isomorphic to Z_p"]
+  p:
+    - [cosets-corollary-theorem-7, 0.98, "direct result of the prime-order cyclic corollary"]
+    - [isomorph-theorem-3, 0.85, "a cyclic group of order p is isomorphic to Z_p"]
+
+isomorph-theorem-5:
+  s:
+    - [term-isomorph-isomorphism, 0.99, "The isomorphism of groups"]
+    - [term-groups-group, 0.95, "class of all groups"]
+  p: []
+
+isomorph-theorem-cayleys:
+  s:
+    - [term-groups-group, 0.99, "Every group"]
+    - [term-isomorph-isomorphic, 0.99, "is isomorphic"]
+    - [term-permute-permutation-group, 0.98, "to a group of permutations"]
+  p:
+    - [term-groups-group, 0.95, "multiply inside the group"]
+    - [term-permute-permutation, 0.9, "lambda_g is a permutation of G"]
+    - [term-permute-permutation-group, 0.95, "the lambda maps form a permutation group"]
+    - [term-isomorph-isomorphism, 0.98, "define an isomorphism by g maps to lambda_g"]
+    - [term-groups-identity-element, 0.9, "lambda_e is the identity"]
+    - [term-groups-inverse-element, 0.9, "use g inverse for surjectivity"]
+    - [judson-groups-proposition-7, 0.9, "cancel g or h when comparing maps"]
+
+isomorph-theorem-7:
+  s:
+    - [term-groups-group, 0.99, "Let G and H be groups"]
+    - [term-groups-binary-operation, 0.95, "componentwise group operation"]
+  p:
+    - [term-groups-group, 0.95, "use the group axioms in G and H"]
+    - [term-groups-binary-operation, 0.95, "the binary operation is closed"]
+    - [term-groups-identity-element, 0.98, "pair of identities is the identity"]
+    - [term-groups-inverse-element, 0.98, "inverse is componentwise"]
+    - [term-groups-associative, 0.95, "associativity follows from G and H"]
+
+isomorph-theorem-lcm:
+  s:
+    - [term-cyclic-order, 0.99, "finite orders and their least common multiple"]
+    - [term-groups-identity-element, 0.8, "identity components in the product group"]
+  p:
+    - [term-cyclic-order, 0.98, "compare the order with the least common multiple"]
+    - [term-groups-identity-element, 0.9, "powers equal the identity pair"]
+    - [groups-theorem-exponent-laws, 0.85, "powers in the product are componentwise"]
+
+judson-isomorph-corollary-2:
+  s:
+    - [term-cyclic-order, 0.98, "order is the least common multiple"]
+    - [term-groups-finite-order, 0.9, "finite order in each factor"]
+  p: []
+
+isomorph-theorem-z-pq:
+  s:
+    - [term-isomorph-isomorphic, 0.99, "isomorphic if and only if"]
+    - [term-cyclic-cyclic-group, 0.85, "whether the product is cyclic"]
+  p:
+    - [term-cyclic-cyclic-group, 0.95, "the product cannot be cyclic"]
+    - [term-cyclic-generator, 0.95, "no element can generate the product"]
+    - [term-cyclic-order, 0.9, "use orders in the factors"]
+    - [isomorph-theorem-lcm, 0.98, "lcm(m,n)=mn exactly when gcd is 1"]
+
+isomorph-corollary-relatively-prime:
+  s:
+    - [term-isomorph-isomorphic, 0.99, "products of cyclic groups are isomorphic"]
+    - [term-cyclic-cyclic-group, 0.85, "cyclic modular factors"]
+  p: []
+
+judson-isomorph-corollary-4:
+  s:
+    - [term-isomorph-isomorphic, 0.99, "Z_m is isomorphic to the prime-power product"]
+  p:
+    - [isomorph-corollary-relatively-prime, 0.98, "prime-power factors are pairwise relatively prime"]
+
+isomorph-theorem-directproducts:
+  s:
+    - [term-isomorph-internal-direct-product, 0.99, "internal direct product"]
+    - [term-groups-subgroup, 0.95, "subgroups H and K"]
+    - [term-isomorph-isomorphic, 0.99, "isomorphic to H times K"]
+  p:
+    - [term-isomorph-internal-direct-product, 0.98, "write any element as hk"]
+    - [term-groups-subgroup, 0.9, "elements lie in both H and K"]
+    - [term-groups-identity-element, 0.9, "intersection element must be the identity"]
+    - [term-groups-inverse-element, 0.9, "compare h inverse h prime"]
+    - [term-isomorph-isomorphism, 0.95, "define phi and show it preserves operations"]
+
+judson-isomorph-theorem-9:
+  s:
+    - [term-isomorph-internal-direct-product, 0.99, "internal direct product of subgroups"]
+    - [term-groups-subgroup, 0.95, "subgroups H_i"]
+    - [term-isomorph-isomorphic, 0.99, "isomorphic to the product"]
+  p: []
+
+normal-theorem-normal-equivalents:
+  s:
+    - [term-normal-normal, 0.99, "subgroup N is normal in G"]
+    - [term-groups-group, 0.95, "Let G be a group"]
+    - [term-groups-subgroup, 0.99, "N be a subgroup of G"]
+    - [term-groups-inverse-element, 0.9, "conjugates gNg-inverse"]
+  p:
+    - [term-normal-normal, 0.98, "Since N is normal, gN=Ng"]
+    - [term-cosets-left-coset, 0.9, "compare left and right cosets"]
+    - [term-cosets-right-cosets, 0.9, "compare left and right cosets"]
+    - [term-groups-inverse-element, 0.95, "multiply by g inverse"]
+
+judson-normal-theorem-2:
+  s:
+    - [term-normal-normal, 0.99, "normal subgroup"]
+    - [term-normal-quotient-group, 0.99, "cosets form a group G/N"]
+    - [term-cosets-index, 0.95, "order [G:N]"]
+    - [term-groups-subgroup, 0.95, "subgroup of a group"]
+  p:
+    - [term-normal-normal, 0.98, "use normality to move N past representatives"]
+    - [term-normal-quotient-group, 0.98, "group operation on G/N"]
+    - [term-cosets-representative, 0.95, "independent of the choice of coset representative"]
+    - [term-cosets-left-coset, 0.9, "the number of cosets"]
+    - [term-groups-identity-element, 0.9, "eN=N is the identity"]
+    - [term-groups-inverse-element, 0.9, "g-inverse N is the inverse"]
+
+normal-lemma-1-normal-3cycle:
+  s:
+    - [term-permute-alternating-group-on-n-letters, 0.99, "The alternating group A_n"]
+    - [term-cyclic-generator, 0.9, "is generated by 3-cycles"]
+    - [term-permute-cycle-of-length, 0.9, "3-cycles"]
+  p:
+    - [term-permute-alternating-group-on-n-letters, 0.95, "3-cycles generate A_n"]
+    - [term-permute-transpositions, 0.98, "any pair of transpositions"]
+    - [term-permute-even, 0.9, "even permutations are pairs of transpositions"]
+
+normal-lemma-2-normal-3cycle:
+  s:
+    - [term-normal-normal, 0.99, "normal subgroup of A_n"]
+    - [term-permute-alternating-group-on-n-letters, 0.99, "subgroup of A_n"]
+    - [term-permute-cycle-of-length, 0.9, "contains a 3-cycle"]
+  p:
+    - [term-normal-normal, 0.98, "Using the normality of N"]
+    - [term-permute-alternating-group-on-n-letters, 0.95, "these 3-cycles generate A_n"]
+    - [term-permute-cycle-of-length, 0.95, "specific form of 3-cycles"]
+    - [normal-lemma-1-normal-3cycle, 0.98, "these 3-cycles generate A_n"]
+
+normal-lemma-3-normal-3cycle:
+  s:
+    - [term-normal-normal, 0.99, "every nontrivial normal subgroup"]
+    - [term-permute-alternating-group-on-n-letters, 0.99, "normal subgroup of A_n"]
+    - [term-permute-cycle-of-length, 0.9, "contains a 3-cycle"]
+  p:
+    - [term-normal-normal, 0.98, "conjugates are in N since N is normal"]
+    - [term-permute-alternating-group-on-n-letters, 0.9, "elements of A_n"]
+    - [term-permute-disjoint, 0.95, "product of disjoint cycles"]
+    - [term-cosets-cycle-structure, 0.9, "possible cycle structures for sigma"]
+    - [term-permute-transpositions, 0.9, "disjoint 2-cycles"]
+    - [term-permute-even, 0.85, "an even number of disjoint 2-cycles"]
+    - [term-groups-inverse-element, 0.9, "sigma inverse times its conjugate is in N"]
+
+normal-theorem-an-simple:
+  s:
+    - [term-permute-alternating-group-on-n-letters, 0.99, "The alternating group A_n"]
+    - [term-normal-simple-groups, 0.99, "is simple"]
+  p:
+    - [term-normal-normal, 0.95, "Let N be a normal subgroup"]
+    - [term-permute-alternating-group-on-n-letters, 0.95, "normal subgroup of A_n"]
+    - [term-normal-simple-groups, 0.9, "no proper nontrivial normal subgroups"]
+    - [normal-lemma-3-normal-3cycle, 0.99, "N contains a 3-cycle"]
+    - [normal-lemma-2-normal-3cycle, 0.99, "therefore N equals A_n"]
+
+homomorph-proposition-homorphism-subgroup:
+  s:
+    - [term-homomorph-homomorphism, 0.99, "be a homomorphism of groups"]
+    - [term-groups-identity-element, 0.9, "image of the identity"]
+    - [term-groups-inverse-element, 0.9, "image of an inverse"]
+    - [term-groups-subgroup, 0.95, "images and preimages of subgroups"]
+    - [term-normal-normal, 0.9, "if H_2 is normal"]
+  p:
+    - [term-homomorph-homomorphism, 0.98, "use multiplicativity of phi"]
+    - [term-groups-identity-element, 0.95, "phi(e) is the identity"]
+    - [term-groups-inverse-element, 0.95, "phi(g inverse) is inverse of phi(g)"]
+    - [term-groups-subgroup, 0.95, "verify the subgroup criterion"]
+    - [term-normal-normal, 0.95, "preimage of a normal subgroup"]
+    - [judson-groups-proposition-7, 0.9, "By cancellation"]
+    - [groups-proposition-subgroup, 0.95, "xy inverse lies in the image, so subgroup"]
+
+judson-homomorph-theorem-1:
+  s:
+    - [term-homomorph-homomorphism, 0.99, "group homomorphism"]
+    - [term-homomorph-kernel, 0.99, "the kernel of phi"]
+    - [term-normal-normal, 0.99, "is a normal subgroup"]
+    - [term-groups-subgroup, 0.95, "subgroup of G"]
+  p: []
+
+homomorph-theorem-first-isomorphism:
+  s:
+    - [term-homomorph-homomorphism, 0.99, "group homomorphism"]
+    - [term-homomorph-kernel, 0.99, "K equals the kernel"]
+    - [term-normal-normal, 0.95, "K is normal"]
+    - [term-homomorph-canonical-homomorphism, 0.95, "canonical homomorphism onto G/K"]
+    - [term-isomorph-isomorphism, 0.99, "unique isomorphism"]
+    - [term-normal-quotient-group, 0.95, "quotient G/K"]
+  p:
+    - [judson-homomorph-theorem-1, 0.9, "We already know that K is normal"]
+    - [term-homomorph-kernel, 0.98, "elements differing by kernel members have equal images"]
+    - [term-homomorph-canonical-homomorphism, 0.9, "psi equals eta phi"]
+    - [term-normal-quotient-group, 0.95, "map cosets in G/K"]
+    - [term-cosets-representative, 0.9, "independent of coset representatives"]
+    - [term-isomorph-isomorphism, 0.95, "show eta is one-to-one and onto"]
+    - [term-homomorph-homomorphism, 0.95, "show eta is a homomorphism"]
+
+homomorph-theorem-second-isomorphism:
+  s:
+    - [term-groups-subgroup, 0.99, "H be a subgroup"]
+    - [term-normal-normal, 0.99, "N a normal subgroup"]
+    - [term-normal-quotient-group, 0.9, "quotients H/(H intersection N) and HN/N"]
+    - [term-isomorph-isomorphic, 0.95, "the two quotients are isomorphic"]
+  p:
+    - [term-normal-normal, 0.98, "Since N is normal, conjugates remain in N"]
+    - [term-groups-subgroup, 0.95, "show HN is a subgroup"]
+    - [term-groups-inverse-element, 0.9, "compute the inverse of hn"]
+    - [term-homomorph-homomorphism, 0.9, "map h to hN is a homomorphism"]
+    - [term-homomorph-kernel, 0.95, "kernel is H intersection N"]
+    - [homomorph-theorem-first-isomorphism, 0.98, "By the First Isomorphism Theorem"]
+
+homomorph-theorem-correspondence:
+  s:
+    - [term-normal-normal, 0.99, "N be a normal subgroup"]
+    - [term-normal-quotient-group, 0.99, "subgroups of G/N"]
+    - [term-groups-subgroup, 0.98, "correspondence between subgroups"]
+  p:
+    - [term-normal-normal, 0.95, "normality is preserved in the correspondence"]
+    - [term-normal-quotient-group, 0.98, "H/N is a factor group"]
+    - [term-groups-subgroup, 0.95, "verify subgroups from coset collections"]
+    - [term-groups-inverse-element, 0.85, "use inverse cosets"]
+    - [term-homomorph-homomorphism, 0.9, "the quotient map is a homomorphism"]
+    - [term-homomorph-kernel, 0.9, "kernel of this homomorphism is H/N"]
+    - [judson-homomorph-theorem-1, 0.8, "kernels of homomorphisms are normal"]
+
+homomorph-theorem-third-isomorphism:
+  s:
+    - [term-normal-normal, 0.99, "N and H be normal subgroups"]
+    - [term-normal-quotient-group, 0.99, "nested quotient groups"]
+    - [term-isomorph-isomorphic, 0.95, "G/H is isomorphic to quotient of quotients"]
+  p: []
+
+judson-matrix-proposition-1:
+  s:
+    - [term-matrix-euclidean-inner-product, 0.99, "properties of the Euclidean inner product"]
+    - [term-matrix-dot-product, 0.9, "inner product notation"]
+  p: []
+
+matrix-theorem-orthnormal-matrix:
+  s:
+    - [term-matrix-orthonormal-set, 0.99, "columns form an orthonormal set"]
+    - [term-matrix-inner-product-preserving, 0.95, "preserve inner products"]
+    - [term-matrix-distance-preserving, 0.95, "preserve distances"]
+    - [term-matrix-length-preserving, 0.95, "preserve lengths"]
+    - [term-matrix-invertible, 0.85, "A inverse equals transpose"]
+  p:
+    - [term-matrix-euclidean-inner-product, 0.95, "expand inner products"]
+    - [term-matrix-inner-product-preserving, 0.98, "inner product-preserving implies distance-preserving"]
+    - [term-matrix-distance-preserving, 0.98, "distance-preserving implies length-preserving"]
+    - [term-matrix-length-preserving, 0.98, "length-preserving implies inner product-preserving"]
+    - [term-matrix-orthonormal-set, 0.85, "standard basis vectors are orthonormal"]
+
+judson-matrix-lemma-1:
+  s:
+    - [term-matrix-isometry, 0.99, "An isometry f"]
+    - [term-matrix-linear-transformation, 0.99, "is a linear transformation"]
+    - [term-matrix-orthogonal-group, 0.9, "given by an element in O(2)"]
+  p:
+    - [term-matrix-isometry, 0.98, "isometry preserves distances"]
+    - [term-matrix-distance, 0.9, "expand the squared distance"]
+    - [term-matrix-euclidean-inner-product, 0.95, "show f preserves inner products"]
+    - [term-matrix-inner-product-preserving, 0.9, "Consequently, f preserves inner products"]
+    - [term-matrix-linear-transformation, 0.9, "The linearity of f follows"]
+
+judson-matrix-theorem-2:
+  s:
+    - [term-matrix-isometry, 0.99, "group of isometries"]
+    - [term-matrix-euclidean-group, 0.99, "is the Euclidean group E(2)"]
+    - [term-groups-group, 0.9, "The group of isometries"]
+  p: []
+
+judson-matrix-theorem-3:
+  s:
+    - [term-groups-finite, 0.9, "finite symmetry groups"]
+    - [term-matrix-symmetry-group, 0.99, "finite symmetry groups in the plane"]
+    - [term-permute-nth-dihedral-group, 0.95, "Z_n and D_n"]
+  p:
+    - [term-matrix-symmetry-group, 0.95, "finite subgroups of E(2)"]
+    - [term-matrix-euclidean-group, 0.9, "finite subgroup of E(2)"]
+    - [term-matrix-orthogonal-group, 0.95, "finite subgroup of O(2)"]
+    - [matrix-example-o2, 0.9, "elements in O(2) are rotations or reflections"]
+    - [term-groups-infinite-order, 0.85, "translations and glide reflections have infinite order"]
+    - [term-cyclic-cyclic-group, 0.85, "the rotation kernel is cyclic"]
+    - [term-cyclic-generator, 0.85, "smallest rotation generates G"]
+    - [term-homomorph-kernel, 0.9, "kernel of the determinant homomorphism"]
+    - [term-homomorph-homomorphism, 0.85, "determinant map is a homomorphism"]
+    - [term-permute-nth-dihedral-group, 0.9, "relation identifies G with D_n"]
+    - [permute-theorem-dn-generator, 0.75, "rotation and reflection satisfy the dihedral relation"]
+
+judson-matrix-theorem-4:
+  s:
+    - [term-matrix-translation-subgroup, 0.95, "Every translation group"]
+    - [term-isomorph-isomorphic, 0.95, "isomorphic to Z times Z"]
+    - [term-matrix-lattice, 0.85, "plane translation lattice"]
+  p: []
+
+judson-matrix-theorem-5:
+  s:
+    - [term-matrix-point, 0.9, "point group"]
+    - [term-matrix-space-group, 0.85, "wallpaper groups"]
+    - [term-isomorph-isomorphic, 0.9, "isomorphic to Z_n or D_n"]
+    - [term-permute-nth-dihedral-group, 0.9, "Z_n or D_n"]
+  p: []
+
+judson-matrix-theorem-6:
+  s:
+    - [term-matrix-space-group, 0.9, "wallpaper groups"]
+  p: []
+
+judson-struct-proposition-1:
+  s:
+    - [term-struct-generated, 0.99, "subgroup generated by a set"]
+    - [term-struct-generators, 0.95, "the generating elements"]
+    - [term-groups-subgroup, 0.99, "the subgroup of a group"]
+  p:
+    - [term-struct-generated, 0.95, "smallest subgroup containing the generators"]
+    - [term-groups-subgroup, 0.95, "show the product set is a subgroup"]
+    - [term-groups-binary-operation, 0.9, "closed under the group operation"]
+    - [term-groups-identity-element, 0.95, "g_i^0 equals the identity"]
+    - [term-groups-inverse-element, 0.98, "reverse and invert the finite product"]
+    - [groups-proposition-inverse-of-products, 0.85, "inverse of a product reverses the factors"]
+
+struct-theorem-finite-abelian-groups:
+  s:
+    - [term-groups-finite, 0.95, "finite abelian group"]
+    - [term-groups-abelian, 0.99, "finite abelian group"]
+    - [term-isomorph-isomorphic, 0.95, "is isomorphic"]
+    - [term-cyclic-cyclic-group, 0.98, "direct product of cyclic groups"]
+    - [term-isomorph-external-direct-product, 0.9, "direct product of cyclic groups"]
+  p: []
+
+struct-lemma-cauchy-finite-abelian:
+  s:
+    - [term-groups-finite, 0.95, "finite abelian group"]
+    - [term-groups-abelian, 0.99, "finite abelian group"]
+    - [term-cyclic-order, 0.99, "contains an element of order p"]
+  p:
+    - [term-groups-abelian, 0.95, "Since G is abelian, H is normal"]
+    - [term-normal-normal, 0.95, "H is a normal subgroup"]
+    - [term-normal-quotient-group, 0.95, "use the quotient G/H"]
+    - [term-cyclic-order, 0.98, "construct an element of order p"]
+    - [term-groups-proper-subgroup, 0.9, "nontrivial proper subgroup H"]
+    - [term-groups-identity-element, 0.85, "a^p in H and powers equal 1"]
+    - [cosets-theorem-lagrange, 0.9, "orders multiply in the quotient"]
+    - [groups-theorem-exponent-laws, 0.85, "manipulate powers a^(sp+tr)"]
+
+struct-lemma-p-group-order:
+  s:
+    - [term-struct-p-group, 0.99, "finite abelian p-group"]
+    - [term-groups-finite, 0.9, "finite group"]
+    - [term-groups-abelian, 0.9, "finite abelian group"]
+    - [term-cyclic-order, 0.95, "order is a power of p"]
+  p:
+    - [term-struct-p-group, 0.98, "element orders must be powers of p"]
+    - [term-cyclic-order, 0.95, "element of order q"]
+    - [cosets-theorem-lagrange, 0.98, "by Lagrange's theorem"]
+    - [struct-lemma-cauchy-finite-abelian, 0.98, "G has an element of order q"]
+
+struct-lemma-direct-product-p-groups:
+  s:
+    - [term-groups-finite, 0.9, "finite abelian group"]
+    - [term-groups-abelian, 0.99, "finite abelian group"]
+    - [term-isomorph-internal-direct-product, 0.99, "internal direct product"]
+    - [term-groups-subgroup, 0.95, "subgroups G_i"]
+    - [term-cyclic-order, 0.95, "elements of prime-power order"]
+  p:
+    - [term-groups-abelian, 0.95, "because G is abelian, G_i is a subgroup"]
+    - [term-groups-subgroup, 0.95, "verify each G_i is a subgroup"]
+    - [term-groups-identity-element, 0.9, "intersections are the identity"]
+    - [term-groups-inverse-element, 0.85, "inverse has the same prime-power order"]
+    - [term-cyclic-order, 0.95, "order of g divides order of G"]
+    - [term-isomorph-internal-direct-product, 0.95, "G is an internal direct product"]
+    - [groups-theorem-exponent-laws, 0.9, "split g into prime-power-order powers"]
+
+struct-lemma-struct-finite-abelian:
+  s:
+    - [term-groups-finite, 0.9, "finite abelian p-group"]
+    - [term-groups-abelian, 0.99, "finite abelian p-group"]
+    - [term-struct-p-group, 0.99, "finite abelian p-group"]
+    - [term-cyclic-order, 0.95, "element of maximal order"]
+    - [term-isomorph-isomorphic, 0.9, "isomorphic to a direct product"]
+  p:
+    - [struct-lemma-p-group-order, 0.98, "assume the order of G is p^n"]
+    - [term-struct-p-group, 0.9, "all element orders are p-powers"]
+    - [term-cyclic-cyclic-group, 0.9, "cyclic subgroup generated by g"]
+    - [term-cyclic-generator, 0.85, "g^r cannot generate the cyclic subgroup"]
+    - [term-cyclic-order, 0.95, "compare orders in G and G/H"]
+    - [term-normal-quotient-group, 0.9, "factor group G/H"]
+    - [homomorph-theorem-correspondence, 0.9, "By the Correspondence Theorem"]
+    - [isomorph-theorem-directproducts, 0.85, "trivial intersection and product give a direct product"]
+
+judson-struct-theorem-2:
+  s:
+    - [term-struct-finitely-generated, 0.99, "finitely generated abelian group"]
+    - [term-groups-abelian, 0.99, "abelian group"]
+    - [term-isomorph-isomorphic, 0.95, "is isomorphic"]
+    - [term-cyclic-cyclic-group, 0.98, "direct product of cyclic groups"]
+    - [term-isomorph-external-direct-product, 0.9, "direct product including Z factors"]
+  p: []
+
+judson-struct-theorem-3:
+  s:
+    - [term-struct-composition-series, 0.99, "Any two composition series"]
+    - [term-struct-isomorphic, 0.95, "are isomorphic"]
+  p:
+    - [term-struct-composition-series, 0.98, "induction on the length of the composition series"]
+    - [term-struct-length, 0.95, "length of the composition series"]
+    - [term-struct-subnormal-series, 0.95, "form two new subnormal series"]
+    - [term-struct-refinement-of-a-subnormal-normal-series, 0.9, "remove nonproper inclusions to refine series"]
+    - [term-normal-simple-groups, 0.95, "factor groups in a composition series are simple"]
+    - [term-normal-normal, 0.95, "intersections are normal in adjacent intersections"]
+    - [term-normal-quotient-group, 0.9, "compare quotient factors"]
+    - [homomorph-theorem-second-isomorphism, 0.99, "the Second Isomorphism Theorem implies the factor isomorphism"]
+
+judson-actions-proposition-1:
+  s:
+    - [term-actions-g-set, 0.99, "Let X be a G-set"]
+    - [term-actions-g-equivalent, 0.99, "G-equivalence is an equivalence relation"]
+  p:
+    - [term-actions-g-set, 0.95, "use the group action axioms"]
+    - [term-actions-g-equivalent, 0.98, "x is equivalent to y"]
+    - [term-groups-identity-element, 0.95, "reflexive since ex=x"]
+    - [term-groups-inverse-element, 0.95, "use g inverse for symmetry"]
+    - [term-groups-binary-operation, 0.85, "compose group elements for transitivity"]
+
+judson-actions-proposition-2:
+  s:
+    - [term-actions-left-action, 0.95, "group acting on a set"]
+    - [term-actions-stabilizer-subgroup, 0.99, "The stabilizer group of x"]
+    - [term-groups-subgroup, 0.99, "is a subgroup of G"]
+  p:
+    - [term-actions-stabilizer-subgroup, 0.98, "elements fix x"]
+    - [term-actions-isotropy-subgroup, 0.85, "stabilizer/isotropy of x"]
+    - [term-groups-subgroup, 0.9, "verify closure, identity, and inverse"]
+    - [term-groups-identity-element, 0.95, "the identity fixes every element"]
+    - [term-groups-inverse-element, 0.95, "g inverse is in the stabilizer"]
+
+actions-theorem-orbit:
+  s:
+    - [term-groups-finite, 0.9, "finite group and finite G-set"]
+    - [term-actions-g-set, 0.99, "X a finite G-set"]
+    - [term-actions-orbit, 0.99, "size of the orbit"]
+    - [term-actions-stabilizer-subgroup, 0.99, "index of the stabilizer"]
+    - [term-cosets-index, 0.95, "index [G:G_x]"]
+  p:
+    - [term-actions-orbit, 0.98, "map the orbit to cosets"]
+    - [term-actions-stabilizer-subgroup, 0.98, "cosets of the stabilizer"]
+    - [term-cosets-left-coset, 0.95, "set of left cosets"]
+    - [cosets-theorem-lagrange, 0.98, "Lagrange's Theorem counts the cosets"]
+    - [cosets-lemma-theorem-1, 0.85, "equality of cosets is witnessed inside the stabilizer"]
+
+actions-theorem-pn:
+  s:
+    - [term-groups-group, 0.95, "group of order p^n"]
+    - [term-actions-center, 0.99, "nontrivial center"]
+  p:
+    - [term-actions-class-equation, 0.99, "We apply the class equation"]
+    - [term-actions-center, 0.98, "p must divide the center size"]
+    - [term-groups-identity-element, 0.85, "identity is always in the center"]
+    - [cosets-theorem-lagrange, 0.85, "each n_i divides the group order"]
+
+actions-corollary-p2abelian:
+  s:
+    - [term-groups-group, 0.95, "group of order p squared"]
+    - [term-groups-abelian, 0.99, "Then G is abelian"]
+  p:
+    - [term-actions-center, 0.98, "center has order p or p squared"]
+    - [term-normal-quotient-group, 0.9, "quotient by the center"]
+    - [term-cyclic-cyclic-group, 0.9, "center and quotient are cyclic"]
+    - [term-cyclic-generator, 0.9, "choose a generator for the quotient"]
+    - [actions-theorem-pn, 0.98, "the center is nontrivial"]
+    - [cosets-corollary-theorem-7, 0.85, "groups of order p are cyclic"]
+    - [term-groups-abelian, 0.9, "central elements commute with everything"]
+
+actions-lemma-gset:
+  s:
+    - [term-actions-g-set, 0.99, "Let X be a G-set"]
+    - [term-actions-g-equivalent, 0.9, "suppose x and y are equivalent"]
+    - [term-actions-stabilizer-subgroup, 0.99, "stabilizers are isomorphic"]
+    - [term-isomorph-isomorphic, 0.95, "G_x is isomorphic to G_y"]
+  p:
+    - [term-actions-g-set, 0.9, "use the action axioms"]
+    - [term-actions-stabilizer-subgroup, 0.98, "conjugate one stabilizer to the other"]
+    - [term-isomorph-isomorphism, 0.9, "phi is a bijective homomorphism"]
+    - [term-homomorph-homomorphism, 0.85, "phi is a homomorphism"]
+    - [term-groups-inverse-element, 0.9, "conjugation uses g inverse"]
+
+judson-actions-theorem-3:
+  s:
+    - [term-groups-finite, 0.9, "finite group acting"]
+    - [term-actions-left-action, 0.95, "group acting on a set"]
+    - [term-actions-orbit, 0.99, "number of orbits"]
+    - [term-actions-fixed-point-set, 0.99, "fixed point sets X_g"]
+  p:
+    - [term-actions-fixed-point-set, 0.98, "count all fixed point sets"]
+    - [term-actions-stabilizer-subgroup, 0.98, "also count stabilizer sizes"]
+    - [term-actions-orbit, 0.95, "sum over distinct orbits"]
+    - [actions-lemma-gset, 0.98, "stabilizers in an orbit have equal size"]
+    - [actions-theorem-orbit, 0.98, "orbit size times stabilizer size is group order"]
+    - [cosets-theorem-lagrange, 0.9, "Lagrange's Theorem"]
+
+actions-proposition-action-function:
+  s:
+    - [term-permute-permutation-group, 0.99, "G be a permutation group"]
+    - [term-actions-left-action, 0.9, "induced action on functions"]
+    - [term-permute-cycle-of-length, 0.9, "cycles in the cycle decomposition"]
+    - [term-actions-fixed-point-set, 0.85, "functions fixed by sigma"]
+  p:
+    - [term-permute-permutation-group, 0.95, "sigma permutes elements of X"]
+    - [term-permute-permutation, 0.95, "Since sigma is a permutation"]
+    - [judson-permute-theorem-2, 0.85, "use the disjoint cycle decomposition"]
+    - [term-permute-cycle-of-length, 0.95, "constant on each cycle"]
+    - [term-actions-fixed-point-set, 0.9, "count fixed functions"]
+
+sylow-theorem-cauchy:
+  s:
+    - [term-groups-finite, 0.95, "Let G be a finite group"]
+    - [term-groups-subgroup, 0.99, "contains a subgroup of order p"]
+    - [term-cyclic-order, 0.85, "divides the order of G"]
+  p:
+    - [term-actions-class-equation, 0.99, "consider the class equation of G"]
+    - [term-actions-centralizer-subgroups, 0.95, "order of one of the centralizer subgroups"]
+    - [term-groups-center, 0.95, "p must divide the center of G"]
+    - [term-groups-abelian, 0.9, "Since the center is abelian"]
+    - [struct-theorem-finite-abelian-groups, 0.9, "by the Fundamental Theorem of Finite Abelian Groups"]
+    - [struct-lemma-cauchy-finite-abelian, 0.85, "abelian group has an element of order p"]
+    - [term-cosets-index, 0.85, "indices [G:C(x_i)] in the class equation"]
+    - [cosets-theorem-lagrange, 0.8, "index times centralizer order equals group order"]
+
+judson-sylow-corollary-1:
+  s:
+    - [term-groups-finite, 0.99, "Let G be a finite group"]
+    - [term-sylow-p-group, 0.99, "G is a p-group if and only if"]
+  p: []
+
+judson-sylow-theorem-2:
+  s:
+    - [term-groups-finite, 0.95, "Let G be a finite group"]
+    - [term-groups-subgroup, 0.99, "contains a subgroup of order p^r"]
+  p:
+    - [term-actions-class-equation, 0.98, "apply the class equation once again"]
+    - [term-actions-centralizer-subgroups, 0.9, "apply the induction hypothesis to the centralizer"]
+    - [term-groups-center, 0.9, "p must divide the center"]
+    - [sylow-theorem-cauchy, 0.98, "by Cauchy's Theorem, Z(G) has an element of order p"]
+    - [term-cyclic-cyclic-subgroup, 0.9, "group generated by g"]
+    - [term-normal-normal, 0.95, "N is normal in G"]
+    - [term-normal-factor, 0.9, "consider the factor group G/N"]
+    - [term-homomorph-canonical-homomorphism, 0.95, "inverse image under the canonical homomorphism"]
+    - [homomorph-proposition-homorphism-subgroup, 0.85, "inverse image of a subgroup is a subgroup"]
+    - [term-cosets-index, 0.8, "index terms in the class equation"]
+
+sylow-lemma-p-order:
+  s:
+    - [term-sylow-sylow-p-subgroup, 0.99, "P be a Sylow p-subgroup"]
+    - [term-groups-finite, 0.9, "of a finite group G"]
+    - [term-cyclic-order, 0.9, "x has as its order a power of p"]
+  p:
+    - [term-sylow-normalizer, 0.99, "x is in N(P)"]
+    - [term-cyclic-cyclic-subgroup, 0.95, "cyclic subgroup generated by xP"]
+    - [term-normal-quotient-group, 0.9, "the quotient N(P)/P"]
+    - [homomorph-theorem-correspondence, 0.99, "By the Correspondence Theorem"]
+    - [term-sylow-sylow-p-subgroup, 0.95, "P is the largest p-power order subgroup"]
+
+sylow-lemma-distinct-conjugates:
+  s:
+    - [term-groups-subgroup, 0.99, "H and K are subgroups of G"]
+    - [term-sylow-normalizer, 0.95, "index of N(K) intersect H"]
+    - [term-cosets-index, 0.9, "the number of conjugates is an index"]
+  p:
+    - [term-cosets-right-cosets, 0.98, "bijection with the right cosets"]
+    - [term-sylow-normalizer, 0.95, "cosets of N(K) intersect H"]
+    - [cosets-lemma-theorem-1, 0.8, "equality of cosets criterion"]
+    - [term-cosets-index, 0.85, "count cosets in H"]
+
+sylow-theorem-second-sylow:
+  s:
+    - [term-groups-finite, 0.95, "Let G be a finite group"]
+    - [term-sylow-sylow-p-subgroup, 0.99, "all Sylow p-subgroups are conjugate"]
+  p:
+    - [term-sylow-sylow-p-subgroup, 0.95, "distinct conjugates of P"]
+    - [term-sylow-normalizer, 0.95, "index of the normalizer N(P)"]
+    - [sylow-lemma-distinct-conjugates, 0.99, "k equals the index of N(P)"]
+    - [cosets-theorem-lagrange, 0.95, "Lagrange's Theorem tells us"]
+    - [term-actions-conjugacy-classes, 0.85, "conjugacy classes partition the set"]
+    - [sylow-lemma-p-order, 0.99, "P_j equals Q"]
+    - [term-cosets-index, 0.85, "sizes are indices, hence powers of p"]
+
+sylow-theorem-third-sylow:
+  s:
+    - [term-groups-finite, 0.95, "Let G be a finite group"]
+    - [term-sylow-sylow-p-subgroup, 0.99, "number of Sylow p-subgroups"]
+  p:
+    - [term-sylow-sylow-p-subgroup, 0.95, "acting on the set of Sylow p-subgroups"]
+    - [term-actions-left-action, 0.85, "acts by conjugation"]
+    - [term-actions-orbit, 0.9, "only one orbit under this action"]
+    - [sylow-theorem-second-sylow, 0.98, "proof of the Second Sylow Theorem"]
+    - [sylow-lemma-distinct-conjugates, 0.85, "conjugacy class sizes are powers of p"]
+    - [actions-theorem-orbit, 0.95, "orbit size equals the index of N(P)"]
+    - [term-sylow-normalizer, 0.9, "index of N(P)"]
+    - [cosets-theorem-lagrange, 0.85, "the index divides the group order"]
+
+sylow-theorem-pq-cyclic:
+  s:
+    - [term-groups-group, 0.9, "every group G of order pq"]
+    - [term-groups-subgroup, 0.95, "a single subgroup of order q"]
+    - [term-normal-normal, 0.98, "this subgroup is normal in G"]
+    - [term-normal-simple-groups, 0.95, "G cannot be simple"]
+    - [term-cyclic-cyclic-group, 0.98, "then G is cyclic"]
+  p:
+    - [sylow-theorem-cauchy, 0.9, "G contains a subgroup H of order q"]
+    - [sylow-theorem-third-sylow, 0.98, "number of conjugates divides pq and is 1+kq"]
+    - [term-normal-normal, 0.9, "conjugate only to itself means normal"]
+    - [term-sylow-sylow-p-subgroup, 0.85, "G also has a Sylow p-subgroup"]
+    - [term-isomorph-internal-direct-product, 0.95, "criteria for the internal direct product"]
+    - [isomorph-theorem-directproducts, 0.9, "internal direct product of H and K"]
+    - [isomorph-theorem-4, 0.85, "H is isomorphic to Z_q and K to Z_p"]
+    - [isomorph-theorem-z-pq, 0.99, "Z_p times Z_q isomorphic to Z_pq"]
+
+sylow-theorem-commutator-subgroup-theorem:
+  s:
+    - [term-normal-commutator-subgroup, 0.95, "products of elements aba-inverse b-inverse"]
+    - [term-normal-normal, 0.99, "G' is a normal subgroup"]
+    - [term-normal-quotient-group, 0.95, "G/G' is abelian"]
+    - [term-groups-abelian, 0.98, "G/G' is abelian"]
+  p: []
+
+sylow-lemma-hk-subgroup:
+  s:
+    - [term-groups-subgroup, 0.99, "H and K be finite subgroups"]
+    - [term-groups-finite, 0.9, "finite subgroups of a group"]
+  p:
+    - [term-groups-subgroup, 0.9, "closure of subgroups H and K"]
+    - [term-groups-inverse-element, 0.85, "rewrite using inverses in the intersection"]
+
+judson-sylow-theorem-7:
+  s:
+    - [term-groups-finite, 0.99, "Every finite simple group"]
+    - [term-normal-simple-groups, 0.99, "finite simple group of nonprime order"]
+  p: []

@@ -1,0 +1,42 @@
+{
+  "block_id": "judson-cyclic-theorem-6",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-circle-group: By DeMoivre's Theorem",
+      "id": "judson-cyclic-theorem-5"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "cyclic-subsection-circle-group: form a cyclic subgroup",
+      "id": "term-cyclic-cyclic-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-circle-group: these are all of the roots",
+      "id": "term-cyclic-nth-roots-of-unity"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-circle-group: subgroup of the circle group",
+      "id": "term-cyclic-circle-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-circle-group: form a cyclic subgroup",
+      "id": "term-cyclic-cyclic-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-circle-group: the nth roots of unity",
+      "id": "term-cyclic-nth-roots-of-unity"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-subsection-circle-group: subgroup of order n",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "block_id": "actions-proposition-action-function",
+  "proof_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "actions-subsection-geometric-example: use the disjoint cycle decomposition",
+      "id": "judson-permute-theorem-2"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-subsection-geometric-example: count fixed functions",
+      "id": "term-actions-fixed-point-set"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-subsection-geometric-example: constant on each cycle",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-subsection-geometric-example: Since sigma is a permutation",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-subsection-geometric-example: sigma permutes elements of X",
+      "id": "term-permute-permutation-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.85,
+      "evidence": "actions-subsection-geometric-example: functions fixed by sigma",
+      "id": "term-actions-fixed-point-set"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-subsection-geometric-example: induced action on functions",
+      "id": "term-actions-left-action"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-subsection-geometric-example: cycles in the cycle decomposition",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-subsection-geometric-example: G be a permutation group",
+      "id": "term-permute-permutation-group"
+    }
+  ]
+}

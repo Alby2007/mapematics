@@ -1,0 +1,57 @@
+{
+  "block_id": "isomorph-theorem-2",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-section-definitions: a^(m+n) equals a^m a^n",
+      "id": "groups-theorem-exponent-laws"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-section-definitions: suppose that a is a generator",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-section-definitions: otherwise a positive power equals e",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-section-definitions: contradicts the fact that a has infinite order",
+      "id": "term-groups-infinite-order"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-section-definitions: define the isomorphism by powers",
+      "id": "term-isomorph-isomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: the integers under addition",
+      "id": "groups-example-integers"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-section-definitions: cyclic groups of infinite order",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: cyclic groups have generators",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-section-definitions: groups of infinite order",
+      "id": "term-groups-infinite-order"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-section-definitions: are isomorphic to Z",
+      "id": "term-isomorph-isomorphic"
+    }
+  ]
+}

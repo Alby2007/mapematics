@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-matrix-proposition-1",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-subsection-orthogonal-group: inner product notation",
+      "id": "term-matrix-dot-product"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-subsection-orthogonal-group: properties of the Euclidean inner product",
+      "id": "term-matrix-euclidean-inner-product"
+    }
+  ]
+}

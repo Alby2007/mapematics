@@ -1,0 +1,72 @@
+{
+  "block_id": "homomorph-theorem-first-isomorphism",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: We already know that K is normal",
+      "id": "judson-homomorph-theorem-1"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: independent of coset representatives",
+      "id": "term-cosets-representative"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: psi equals eta phi",
+      "id": "term-homomorph-canonical-homomorphism"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: show eta is a homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-isomorphism-theorems: elements differing by kernel members have equal images",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: show eta is one-to-one and onto",
+      "id": "term-isomorph-isomorphism"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: map cosets in G/K",
+      "id": "term-normal-quotient-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: canonical homomorphism onto G/K",
+      "id": "term-homomorph-canonical-homomorphism"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: group homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: K equals the kernel",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: unique isomorphism",
+      "id": "term-isomorph-isomorphism"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: K is normal",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: quotient G/K",
+      "id": "term-normal-quotient-group"
+    }
+  ]
+}

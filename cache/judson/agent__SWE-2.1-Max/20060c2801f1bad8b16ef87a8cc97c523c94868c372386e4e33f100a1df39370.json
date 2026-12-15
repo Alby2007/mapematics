@@ -1,0 +1,47 @@
+{
+  "block_id": "isomorph-theorem-directproducts",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-internal-products: write any element as hk",
+      "id": "term-isomorph-internal-direct-product"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-internal-products: elements lie in both H and K",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-internal-products: intersection element must be the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-internal-products: compare h inverse h prime",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-internal-products: define phi and show it preserves operations",
+      "id": "term-isomorph-isomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-internal-products: internal direct product",
+      "id": "term-isomorph-internal-direct-product"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-internal-products: subgroups H and K",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-internal-products: isomorphic to H times K",
+      "id": "term-isomorph-isomorphic"
+    }
+  ]
+}

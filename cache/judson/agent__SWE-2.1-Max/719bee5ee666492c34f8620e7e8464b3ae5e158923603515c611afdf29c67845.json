@@ -1,0 +1,32 @@
+{
+  "block_id": "isomorph-theorem-4",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-section-definitions: direct result of the prime-order cyclic corollary",
+      "id": "cosets-corollary-theorem-7"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-section-definitions: a cyclic group of order p is isomorphic to Z_p",
+      "id": "isomorph-theorem-3"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-section-definitions: If G is a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: group of order p",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-section-definitions: isomorphic to Z_p",
+      "id": "term-isomorph-isomorphic"
+    }
+  ]
+}

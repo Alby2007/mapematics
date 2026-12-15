@@ -1,0 +1,3 @@
+# Byte-identical pipeline outputs must survive checkout on any platform.
+*.jsonl text=lf
+*.json text=lf

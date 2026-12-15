@@ -1,0 +1,47 @@
+{
+  "block_id": "judson-actions-proposition-2",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-groups-acting-on-sets: elements fix x",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-groups-acting-on-sets: stabilizer/isotropy of x",
+      "id": "term-actions-isotropy-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "actions-section-groups-acting-on-sets: verify closure, identity, and inverse",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: the identity fixes every element",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: g inverse is in the stabilizer",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-groups-acting-on-sets: group acting on a set",
+      "id": "term-actions-left-action"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: The stabilizer group of x",
+      "id": "term-actions-stabilizer-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-groups-acting-on-sets: is a subgroup of G",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

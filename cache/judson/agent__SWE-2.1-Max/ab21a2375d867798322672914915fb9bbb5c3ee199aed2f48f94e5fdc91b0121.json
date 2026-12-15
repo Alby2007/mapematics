@@ -1,0 +1,37 @@
+{
+  "block_id": "groups-proposition-inverse-of-products",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-basic-properties: by the previous proposition, inverses are unique",
+      "id": "judson-groups-proposition-3"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-basic-properties: group axioms simplify the product",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-basic-properties: equals the identity e",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-basic-properties: inverses are unique",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: Let G be a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: inverse of a product",
+      "id": "term-groups-inverse-element"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "block_id": "judson-permute-theorem-2",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: iterate the permutation on finite X",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-cycle-notation: the resulting sets and cycles are disjoint",
+      "id": "term-permute-disjoint"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-cycle-notation: each sigma_i is the cycle defined by X_i",
+      "id": "term-permute-cycle-of-length"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-cycle-notation: Every permutation in S_n",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: permutation in S_n",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: product of disjoint cycles",
+      "id": "term-permute-disjoint"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: written as a product of cycles",
+      "id": "term-permute-cycle-of-length"
+    }
+  ]
+}

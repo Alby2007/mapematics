@@ -1,0 +1,77 @@
+{
+  "block_id": "judson-matrix-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: elements in O(2) are rotations or reflections",
+      "id": "matrix-example-o2"
+    },
+    {
+      "confidence": 0.75,
+      "evidence": "matrix-section-symmetry: rotation and reflection satisfy the dihedral relation",
+      "id": "permute-theorem-dn-generator"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-section-symmetry: the rotation kernel is cyclic",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-section-symmetry: smallest rotation generates G",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-section-symmetry: translations and glide reflections have infinite order",
+      "id": "term-groups-infinite-order"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "matrix-section-symmetry: determinant map is a homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: kernel of the determinant homomorphism",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: finite subgroup of E(2)",
+      "id": "term-matrix-euclidean-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-section-symmetry: finite subgroup of O(2)",
+      "id": "term-matrix-orthogonal-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-section-symmetry: finite subgroups of E(2)",
+      "id": "term-matrix-symmetry-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: relation identifies G with D_n",
+      "id": "term-permute-nth-dihedral-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: finite symmetry groups",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-section-symmetry: finite symmetry groups in the plane",
+      "id": "term-matrix-symmetry-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-section-symmetry: Z_n and D_n",
+      "id": "term-permute-nth-dihedral-group"
+    }
+  ]
+}

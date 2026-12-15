@@ -1,0 +1,52 @@
+{
+  "block_id": "judson-permute-theorem-1",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-permutation-definitions: verify the group axioms",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-permutation-definitions: composition is the group operation",
+      "id": "term-groups-binary-operation"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-permutation-definitions: identity is just the identity map",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-permutation-definitions: every permutation has an inverse",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-section-permutation-definitions: Composition of maps is associative",
+      "id": "term-groups-associative"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-section-permutation-definitions: The symmetric group on n letters",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-section-permutation-definitions: permutations of the n letters",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-section-permutation-definitions: is a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "permute-section-permutation-definitions: binary operation is composition of maps",
+      "id": "term-groups-binary-operation"
+    }
+  ]
+}

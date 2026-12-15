@@ -1,0 +1,32 @@
+{
+  "block_id": "isomorph-theorem-lcm",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: compare the order with the least common multiple",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-external-products: powers equal the identity pair",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-subsection-external-products: powers in the product are componentwise",
+      "id": "groups-theorem-exponent-laws"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-external-products: finite orders and their least common multiple",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.8,
+      "evidence": "isomorph-subsection-external-products: identity components in the product group",
+      "id": "term-groups-identity-element"
+    }
+  ]
+}

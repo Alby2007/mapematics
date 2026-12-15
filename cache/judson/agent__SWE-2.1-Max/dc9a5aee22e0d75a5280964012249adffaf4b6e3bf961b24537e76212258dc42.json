@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-isomorph-corollary-2",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: order is the least common multiple",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-external-products: finite order in each factor",
+      "id": "term-groups-finite-order"
+    }
+  ]
+}

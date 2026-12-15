@@ -1,0 +1,47 @@
+{
+  "block_id": "judson-matrix-lemma-1",
+  "proof_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: expand the squared distance",
+      "id": "term-matrix-distance"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "matrix-section-symmetry: show f preserves inner products",
+      "id": "term-matrix-euclidean-inner-product"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: Consequently, f preserves inner products",
+      "id": "term-matrix-inner-product-preserving"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "matrix-section-symmetry: isometry preserves distances",
+      "id": "term-matrix-isometry"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: The linearity of f follows",
+      "id": "term-matrix-linear-transformation"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-section-symmetry: An isometry f",
+      "id": "term-matrix-isometry"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "matrix-section-symmetry: is a linear transformation",
+      "id": "term-matrix-linear-transformation"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "matrix-section-symmetry: given by an element in O(2)",
+      "id": "term-matrix-orthogonal-group"
+    }
+  ]
+}

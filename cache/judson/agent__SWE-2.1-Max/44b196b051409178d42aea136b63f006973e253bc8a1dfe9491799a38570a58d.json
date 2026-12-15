@@ -1,0 +1,52 @@
+{
+  "block_id": "sylow-theorem-second-sylow",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: distinct conjugates of P",
+      "id": "term-sylow-sylow-p-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: index of the normalizer N(P)",
+      "id": "term-sylow-normalizer"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: k equals the index of N(P)",
+      "id": "sylow-lemma-distinct-conjugates"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: Lagrange's Theorem tells us",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: conjugacy classes partition the set",
+      "id": "term-actions-conjugacy-classes"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: P_j equals Q",
+      "id": "sylow-lemma-p-order"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "sylow-section-sylow-theorems: sizes are indices, hence powers of p",
+      "id": "term-cosets-index"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "sylow-section-sylow-theorems: Let G be a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: all Sylow p-subgroups are conjugate",
+      "id": "term-sylow-sylow-p-subgroup"
+    }
+  ]
+}

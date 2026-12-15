@@ -1,0 +1,16 @@
+{
+  "block_id": "cyclic-proposition-polar-mult",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-section-mult-group-c: two nonzero complex numbers",
+      "id": "term-cyclic-complex-numbers"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-mult-group-c: polar cis form",
+      "id": "term-cyclic-polar-coordinates"
+    }
+  ]
+}

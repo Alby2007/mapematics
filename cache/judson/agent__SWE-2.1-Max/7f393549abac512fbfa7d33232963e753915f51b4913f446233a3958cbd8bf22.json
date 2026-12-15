@@ -1,0 +1,32 @@
+{
+  "block_id": "cosets-corollary-theorem-8",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: rewrite indices as quotients of group orders",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: indices are quotients of subgroup orders",
+      "id": "cosets-theorem-lagrange"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: H and K be subgroups",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: indices multiply",
+      "id": "term-cosets-index"
+    }
+  ]
+}

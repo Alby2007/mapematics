@@ -1,0 +1,37 @@
+{
+  "block_id": "isomorph-theorem-z-pq",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: the product cannot be cyclic",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: no element can generate the product",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-subsection-external-products: use orders in the factors",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: lcm(m,n)=mn exactly when gcd is 1",
+      "id": "isomorph-theorem-lcm"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-external-products: isomorphic if and only if",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-subsection-external-products: whether the product is cyclic",
+      "id": "term-cyclic-cyclic-group"
+    }
+  ]
+}

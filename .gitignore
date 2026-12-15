@@ -20,3 +20,9 @@ tmp/
 data/mathlib/raw_environment.jsonl
 data/mathlib/environment_names.jsonl
 
+
+# Large regenerable mathlib graph outputs (rerun extract/mathlib pipeline)
+data/mathlib/nodes.jsonl
+data/mathlib/edges.jsonl
+data/mathlib/nodes.full.jsonl
+data/mathlib/edges.full.jsonl

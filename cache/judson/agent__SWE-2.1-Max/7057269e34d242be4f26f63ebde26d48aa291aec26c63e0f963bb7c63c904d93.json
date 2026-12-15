@@ -1,0 +1,62 @@
+{
+  "block_id": "judson-groups-proposition-8",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: Since H is a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-subgroup-theorems: suppose that H is a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: must show the identity is in H",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: uniqueness of the inverse",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-subgroup-theorems: associativity of the binary operation",
+      "id": "term-groups-associative"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: By the uniqueness of the inverse in G",
+      "id": "judson-groups-proposition-3"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: By right-hand cancellation",
+      "id": "judson-groups-proposition-7"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-subgroup-theorems: subset of G is a subgroup",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-subgroup-theorems: is a subgroup if and only if",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: The identity e of G is in H",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-subgroup-theorems: its inverse is in H",
+      "id": "term-groups-inverse-element"
+    }
+  ]
+}

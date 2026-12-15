@@ -1,0 +1,21 @@
+{
+  "block_id": "judson-cyclic-proposition-3",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-subsection-circle-group: nonzero complex numbers under multiplication",
+      "id": "groups-example-c-star"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-circle-group: The circle group",
+      "id": "term-cyclic-circle-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-circle-group: is a subgroup",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

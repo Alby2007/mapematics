@@ -1,0 +1,21 @@
+{
+  "block_id": "homomorph-theorem-third-isomorphism",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: G/H is isomorphic to quotient of quotients",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: N and H be normal subgroups",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: nested quotient groups",
+      "id": "term-normal-quotient-group"
+    }
+  ]
+}

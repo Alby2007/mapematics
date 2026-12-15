@@ -1,0 +1,47 @@
+{
+  "block_id": "cosets-proposition-theorem-10",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: eight 3-cycles in A_4",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: Since the index is two",
+      "id": "term-cosets-index"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: right and left cosets must coincide",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: right and left cosets must coincide",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: inverse of the 3-cycle is in H",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: The group A_4",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: no subgroup of order 6",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: subgroup of order 6",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

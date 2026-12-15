@@ -1,0 +1,42 @@
+{
+  "block_id": "isomorph-theorem-7",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: use the group axioms in G and H",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: the binary operation is closed",
+      "id": "term-groups-binary-operation"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: pair of identities is the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-subsection-external-products: inverse is componentwise",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: associativity follows from G and H",
+      "id": "term-groups-associative"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-external-products: Let G and H be groups",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-subsection-external-products: componentwise group operation",
+      "id": "term-groups-binary-operation"
+    }
+  ]
+}

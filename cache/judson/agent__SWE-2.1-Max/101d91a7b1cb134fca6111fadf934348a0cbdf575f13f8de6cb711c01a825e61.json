@@ -1,0 +1,37 @@
+{
+  "block_id": "cosets-theorem-4",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: by left cancellation h_1=h_2",
+      "id": "judson-groups-proposition-7"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: every element of gH has the form gh",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: elements h_1 and h_2 in H",
+      "id": "term-groups-subgroup"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: the coset gH",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: subgroup of G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: Let H be a subgroup",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

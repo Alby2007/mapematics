@@ -1,0 +1,62 @@
+{
+  "block_id": "struct-lemma-cauchy-finite-abelian",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: Since G is abelian, H is normal",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: H is a normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: use the quotient G/H",
+      "id": "term-normal-quotient-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-finite-abelian-groups: construct an element of order p",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: nontrivial proper subgroup H",
+      "id": "term-groups-proper-subgroup"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "struct-section-finite-abelian-groups: a^p in H and powers equal 1",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: orders multiply in the quotient",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "struct-section-finite-abelian-groups: manipulate powers a^(sp+tr)",
+      "id": "groups-theorem-exponent-laws"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian group",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: contains an element of order p",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "block_id": "judson-struct-theorem-2",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-finite-abelian-groups: direct product of cyclic groups",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: abelian group",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: direct product including Z factors",
+      "id": "term-isomorph-external-direct-product"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: is isomorphic",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: finitely generated abelian group",
+      "id": "term-struct-finitely-generated"
+    }
+  ]
+}

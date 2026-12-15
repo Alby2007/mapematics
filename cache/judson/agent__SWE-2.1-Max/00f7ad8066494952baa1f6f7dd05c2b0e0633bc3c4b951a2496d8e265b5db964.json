@@ -1,0 +1,21 @@
+{
+  "block_id": "cosets-corollary-theorem-6",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: the order of g",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: Suppose that G is a finite group",
+      "id": "term-groups-group"
+    }
+  ]
+}

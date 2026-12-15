@@ -1,0 +1,57 @@
+{
+  "block_id": "judson-struct-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-solvable-groups: induction on the length of the composition series",
+      "id": "term-struct-composition-series"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-solvable-groups: length of the composition series",
+      "id": "term-struct-length"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-solvable-groups: form two new subnormal series",
+      "id": "term-struct-subnormal-series"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-solvable-groups: remove nonproper inclusions to refine series",
+      "id": "term-struct-refinement-of-a-subnormal-normal-series"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-solvable-groups: factor groups in a composition series are simple",
+      "id": "term-normal-simple-groups"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-solvable-groups: intersections are normal in adjacent intersections",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-solvable-groups: compare quotient factors",
+      "id": "term-normal-quotient-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-solvable-groups: the Second Isomorphism Theorem implies the factor isomorphism",
+      "id": "homomorph-theorem-second-isomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-solvable-groups: Any two composition series",
+      "id": "term-struct-composition-series"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-solvable-groups: are isomorphic",
+      "id": "term-struct-isomorphic"
+    }
+  ]
+}

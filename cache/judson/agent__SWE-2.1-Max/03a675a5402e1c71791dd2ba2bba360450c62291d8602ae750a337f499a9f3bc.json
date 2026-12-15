@@ -1,0 +1,52 @@
+{
+  "block_id": "isomorph-theorem-1",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-section-definitions: use commutativity in G",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-section-definitions: phi preserves the group operation",
+      "id": "term-groups-binary-operation"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "isomorph-section-definitions: phi is a bijection preserving multiplication",
+      "id": "term-isomorph-isomorphism"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: If G is cyclic",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: If G is abelian",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "isomorph-section-definitions: of two groups",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-section-definitions: has a subgroup of order n",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "isomorph-section-definitions: inverse is an isomorphism",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-section-definitions: be an isomorphism of two groups",
+      "id": "term-isomorph-isomorphism"
+    }
+  ]
+}

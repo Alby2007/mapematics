@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-sylow-corollary-1",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: Let G be a finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "sylow-section-sylow-theorems: G is a p-group if and only if",
+      "id": "term-sylow-p-group"
+    }
+  ]
+}

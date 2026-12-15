@@ -1,0 +1,16 @@
+{
+  "block_id": "isomorph-corollary-relatively-prime",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "isomorph-subsection-external-products: products of cyclic groups are isomorphic",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "isomorph-subsection-external-products: cyclic modular factors",
+      "id": "term-cyclic-cyclic-group"
+    }
+  ]
+}

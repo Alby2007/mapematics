@@ -1,0 +1,42 @@
+{
+  "block_id": "cyclic-theorem-cyclic-orders",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-subsection-cyclic-subgroups: write b as a power of the generator",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-cyclic-subgroups: find the smallest integer m",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-cyclic-subgroups: smallest m such that n divides k m",
+      "id": "cyclic-proposition-subgrp-order"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-subsection-cyclic-subgroups: b^m equals a^(km)",
+      "id": "groups-theorem-exponent-laws"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-cyclic-subgroups: a cyclic group of order n",
+      "id": "term-cyclic-cyclic-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-cyclic-subgroups: a generator of the group",
+      "id": "term-cyclic-generator"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-subsection-cyclic-subgroups: the order of b",
+      "id": "term-cyclic-order"
+    }
+  ]
+}

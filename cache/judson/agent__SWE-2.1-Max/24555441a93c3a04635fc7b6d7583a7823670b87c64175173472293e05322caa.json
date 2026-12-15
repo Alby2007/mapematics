@@ -1,0 +1,32 @@
+{
+  "block_id": "judson-groups-proposition-5",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "groups-subsection-basic-properties: multiply both sides in the group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "groups-subsection-basic-properties: a-inverse times its inverse is e",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "groups-subsection-basic-properties: inverse of the inverse is recovered",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: Let G be a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "groups-subsection-basic-properties: inverse of the inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ]
+}

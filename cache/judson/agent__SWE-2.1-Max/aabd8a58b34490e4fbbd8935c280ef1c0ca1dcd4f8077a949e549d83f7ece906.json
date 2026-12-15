@@ -1,0 +1,26 @@
+{
+  "block_id": "judson-homomorph-theorem-1",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-homomorphisms: group homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-homomorphisms: the kernel of phi",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-homomorphisms: is a normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: subgroup of G",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

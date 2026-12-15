@@ -1,0 +1,16 @@
+{
+  "block_id": "judson-cyclic-corollary-1",
+  "proof_uses": [],
+  "statement_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-subsection-cyclic-subgroups: The subgroups of the integers",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cyclic-subsection-cyclic-subgroups: the integers form a group under addition",
+      "id": "groups-example-integers"
+    }
+  ]
+}

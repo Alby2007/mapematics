@@ -1,0 +1,37 @@
+{
+  "block_id": "actions-theorem-pn",
+  "proof_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-class-equation: We apply the class equation",
+      "id": "term-actions-class-equation"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "actions-section-class-equation: p must divide the center size",
+      "id": "term-actions-center"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-class-equation: identity is always in the center",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "actions-section-class-equation: each n_i divides the group order",
+      "id": "cosets-theorem-lagrange"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "actions-section-class-equation: group of order p^n",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "actions-section-class-equation: nontrivial center",
+      "id": "term-actions-center"
+    }
+  ]
+}

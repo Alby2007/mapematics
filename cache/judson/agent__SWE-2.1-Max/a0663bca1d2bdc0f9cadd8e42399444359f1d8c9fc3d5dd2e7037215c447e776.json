@@ -1,0 +1,47 @@
+{
+  "block_id": "struct-lemma-p-group-order",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-finite-abelian-groups: by Lagrange's theorem",
+      "id": "cosets-theorem-lagrange"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-finite-abelian-groups: G has an element of order q",
+      "id": "struct-lemma-cauchy-finite-abelian"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: element of order q",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "struct-section-finite-abelian-groups: element orders must be powers of p",
+      "id": "term-struct-p-group"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "struct-section-finite-abelian-groups: order is a power of p",
+      "id": "term-cyclic-order"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian group",
+      "id": "term-groups-abelian"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "struct-section-finite-abelian-groups: finite group",
+      "id": "term-groups-finite"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "struct-section-finite-abelian-groups: finite abelian p-group",
+      "id": "term-struct-p-group"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "block_id": "judson-permute-proposition-1",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "permute-subsection-cycle-notation: since sigma and tau are disjoint",
+      "id": "term-permute-disjoint"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: write the cycles in cycle notation",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-cycle-notation: multiplying permutations right to left",
+      "id": "term-permute-permutation"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "permute-subsection-cycle-notation: two disjoint cycles",
+      "id": "term-permute-disjoint"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "permute-subsection-cycle-notation: cycles in S_X",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "permute-subsection-cycle-notation: cycles in the symmetric group",
+      "id": "term-permute-symmetric-group"
+    }
+  ]
+}

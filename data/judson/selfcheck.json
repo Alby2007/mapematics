@@ -1,0 +1,86 @@
+{
+  "xref_edges_total": 38,
+  "xref_edges_recoverable_theorem_like_src": 26,
+  "xref_edges_from_examples_not_recoverable": 12,
+  "stripped_run": {
+    "llm_edges": 693,
+    "recall_pairs": "26/26",
+    "recall_pairs_frac": 1.0,
+    "recall_exact_relation": "26/26",
+    "recall_exact_frac": 1.0,
+    "relation_mismatch_pairs": [],
+    "missed_xref_edges": [],
+    "llm_edges_on_xref_pairs": "26/693",
+    "llm_edges_on_xref_pairs_frac": 0.0375
+  },
+  "with_xrefs_run": {
+    "llm_edges": 693,
+    "recall_pairs": "26/26",
+    "recall_pairs_frac": 1.0,
+    "recall_exact_relation": "26/26",
+    "recall_exact_frac": 1.0,
+    "missed_xref_edges": []
+  },
+  "nonrecoverable_xref_edges": [
+    {
+      "src": "groups-example-z5",
+      "dst": "groups-proposition-zn-equiv-classes",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "groups-example-z6-mult",
+      "dst": "groups-proposition-zn-equiv-classes",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "cyclic-example-2n",
+      "dst": "groups-proposition-subgroup",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "isomorph-example-units",
+      "dst": "groups-example-z2xz2",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "actions-example-conjugacy-class-sn",
+      "dst": "cosets-theorem-cycle-length-theorem",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "actions-example-color-square",
+      "dst": "actions-proposition-action-function",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "example-group-99-subgroups",
+      "dst": "actions-corollary-p2abelian",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "sylow-example-sylow-group-1645-subgroups",
+      "dst": "isomorph-theorem-z-pq",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "sylow-example-sylow-group-1645-subgroups",
+      "dst": "sylow-theorem-pq-cyclic",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "sylow-example-group-pn",
+      "dst": "actions-theorem-pn",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "sylow-example-group-pn",
+      "dst": "actions-corollary-p2abelian",
+      "relation": "statement_uses"
+    },
+    {
+      "src": "sylow-example-group-48",
+      "dst": "sylow-lemma-hk-subgroup",
+      "relation": "statement_uses"
+    }
+  ]
+}

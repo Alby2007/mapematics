@@ -1,0 +1,37 @@
+{
+  "block_id": "cosets-theorem-cycle-length-theorem",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-lagranges-theorem: write both as k-cycles",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-lagranges-theorem: Define sigma to be the permutation",
+      "id": "term-permute-permutation"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: conjugation uses sigma-inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-lagranges-theorem: Two cycles have the same length",
+      "id": "term-permute-cycle-of-length"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: cycles in S_n",
+      "id": "term-permute-symmetric-group"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "cosets-section-lagranges-theorem: there exists a permutation sigma",
+      "id": "term-permute-permutation"
+    }
+  ]
+}

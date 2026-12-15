@@ -1,0 +1,42 @@
+{
+  "block_id": "cyclic-theorem-subgroup",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: powers of an element in the group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cyclic-section-cyclic-subgroups: any subgroup H containing a",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: The identity is in the generated set",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: the inverse is also in the generated set",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cyclic-section-cyclic-subgroups: powers combine as a^(m+n)",
+      "id": "groups-theorem-exponent-laws"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-section-cyclic-subgroups: Let G be a group",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cyclic-section-cyclic-subgroups: is a subgroup of G",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

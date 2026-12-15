@@ -1,0 +1,57 @@
+{
+  "block_id": "homomorph-theorem-second-isomorphism",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-isomorphism-theorems: By the First Isomorphism Theorem",
+      "id": "homomorph-theorem-first-isomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: compute the inverse of hn",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: show HN is a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: map h to hN is a homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: kernel is H intersection N",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-isomorphism-theorems: Since N is normal, conjugates remain in N",
+      "id": "term-normal-normal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: H be a subgroup",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: the two quotients are isomorphic",
+      "id": "term-isomorph-isomorphic"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: N a normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: quotients H/(H intersection N) and HN/N",
+      "id": "term-normal-quotient-group"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "block_id": "homomorph-theorem-correspondence",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: normality is preserved in the correspondence",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-isomorphism-theorems: H/N is a factor group",
+      "id": "term-normal-quotient-group"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-isomorphism-theorems: verify subgroups from coset collections",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.85,
+      "evidence": "homomorph-section-group-isomorphism-theorems: use inverse cosets",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: the quotient map is a homomorphism",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-isomorphism-theorems: kernel of this homomorphism is H/N",
+      "id": "term-homomorph-kernel"
+    },
+    {
+      "confidence": 0.8,
+      "evidence": "homomorph-section-group-isomorphism-theorems: kernels of homomorphisms are normal",
+      "id": "judson-homomorph-theorem-1"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: N be a normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-isomorphism-theorems: subgroups of G/N",
+      "id": "term-normal-quotient-group"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-isomorphism-theorems: correspondence between subgroups",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

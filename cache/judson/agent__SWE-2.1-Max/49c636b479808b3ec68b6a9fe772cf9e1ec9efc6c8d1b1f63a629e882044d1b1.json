@@ -1,0 +1,42 @@
+{
+  "block_id": "normal-theorem-an-simple",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "normal-section-simplicity-of-an: Let N be a normal subgroup",
+      "id": "term-normal-normal"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "normal-section-simplicity-of-an: normal subgroup of A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "normal-section-simplicity-of-an: no proper nontrivial normal subgroups",
+      "id": "term-normal-simple-groups"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: N contains a 3-cycle",
+      "id": "normal-lemma-3-normal-3cycle"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: therefore N equals A_n",
+      "id": "normal-lemma-2-normal-3cycle"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: The alternating group A_n",
+      "id": "term-permute-alternating-group-on-n-letters"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "normal-section-simplicity-of-an: is simple",
+      "id": "term-normal-simple-groups"
+    }
+  ]
+}

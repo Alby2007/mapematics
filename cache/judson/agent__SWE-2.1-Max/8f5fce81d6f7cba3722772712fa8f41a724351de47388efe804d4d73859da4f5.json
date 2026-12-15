@@ -1,0 +1,47 @@
+{
+  "block_id": "cosets-theorem-theorem-3",
+  "proof_uses": [
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-cosets: the map is well-defined by the coset equivalence lemma",
+      "id": "cosets-lemma-theorem-1"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-cosets: map from left cosets",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "cosets-section-cosets: to right cosets",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "cosets-section-cosets: send gH to H g-inverse",
+      "id": "term-groups-inverse-element"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: number of left cosets",
+      "id": "term-cosets-left-coset"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: number of right cosets",
+      "id": "term-cosets-right-cosets"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: subgroup of a group G",
+      "id": "term-groups-group"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "cosets-section-cosets: Let H be a subgroup",
+      "id": "term-groups-subgroup"
+    }
+  ]
+}

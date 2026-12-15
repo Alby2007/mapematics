@@ -1,0 +1,67 @@
+{
+  "block_id": "homomorph-proposition-homorphism-subgroup",
+  "proof_uses": [
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: xy inverse lies in the image, so subgroup",
+      "id": "groups-proposition-subgroup"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-homomorphisms: By cancellation",
+      "id": "judson-groups-proposition-7"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: phi(e) is the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: phi(g inverse) is inverse of phi(g)",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: verify the subgroup criterion",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.98,
+      "evidence": "homomorph-section-group-homomorphisms: use multiplicativity of phi",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: preimage of a normal subgroup",
+      "id": "term-normal-normal"
+    }
+  ],
+  "statement_uses": [
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-homomorphisms: image of the identity",
+      "id": "term-groups-identity-element"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-homomorphisms: image of an inverse",
+      "id": "term-groups-inverse-element"
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "homomorph-section-group-homomorphisms: images and preimages of subgroups",
+      "id": "term-groups-subgroup"
+    },
+    {
+      "confidence": 0.99,
+      "evidence": "homomorph-section-group-homomorphisms: be a homomorphism of groups",
+      "id": "term-homomorph-homomorphism"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "homomorph-section-group-homomorphisms: if H_2 is normal",
+      "id": "term-normal-normal"
+    }
+  ]
+}
