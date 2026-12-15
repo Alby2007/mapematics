@@ -39,7 +39,7 @@ class Location(BaseModel):
     chapter: str | None = None
     section: str | None = None
 
-    @model_validator(after="self")
+    @model_validator(mode="after")
     def at_least_one_field(self) -> "Location":
         if self.file is None and self.chapter is None:
             raise ValueError("location must contain at least a file or a chapter")
@@ -58,7 +58,7 @@ class Node(BaseModel):
     tier: Tier | None = None
     flags: list[str] = Field(default_factory=list)
 
-    @model_validator(after="self")
+    @model_validator(mode="after")
     def tier_matches_source(self) -> "Node":
         if self.source == "mathlib" and self.tier is None:
             raise ValueError("mathlib nodes must have a tier")
@@ -79,7 +79,7 @@ class Edge(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     evidence: str | None = Field(default=None, max_length=300)
 
-    @model_validator(after="self")
+    @model_validator(mode="after")
     def provenance_rules(self) -> "Edge":
         if self.provenance in {"lean", "xref"} and self.confidence != 1.0:
             raise ValueError("lean and xref edges must have confidence 1.0")
@@ -107,7 +107,7 @@ class LLMExtractionResponse(BaseModel):
     statement_uses: list[LLMEdgeUse] = Field(default_factory=list)
     proof_uses: list[LLMEdgeUse] = Field(default_factory=list)
 
-    @model_validator(after="self")
+    @model_validator(mode="after")
     def no_duplicate_ids_within_relation(self) -> "LLMExtractionResponse":
         for relation, uses in (
             ("statement_uses", self.statement_uses),

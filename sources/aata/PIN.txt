@@ -1,0 +1,4 @@
+upstream=https://github.com/twjudson/aata
+commit=538daeb8a44877bf18219d9f96b88ca1bb549582
+license=GFDL (see COPYING)
+note=Only the eleven group-theory chapter XML files used by Math Atlas are vendored here, plus the upstream README and license.

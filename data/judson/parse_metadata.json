@@ -1,0 +1,109 @@
+{
+  "block_count": 214,
+  "node_count": 373,
+  "skipped_xrefs": [
+    {
+      "dst": "groups-table-z8-mult",
+      "relation": "statement_uses",
+      "src": "groups-example-zn-arithmetic-laws"
+    },
+    {
+      "dst": "groups-table-z5-cayley",
+      "relation": "statement_uses",
+      "src": "groups-example-z5"
+    },
+    {
+      "dst": "groups-table-cayley-u8",
+      "relation": "statement_uses",
+      "src": "groups-example-z6-mult"
+    },
+    {
+      "dst": "groups-section-mod-n-sym",
+      "relation": "statement_uses",
+      "src": "groups-example-nonabelian"
+    },
+    {
+      "dst": "groups-table-s3",
+      "relation": "statement_uses",
+      "src": "groups-example-nonabelian"
+    },
+    {
+      "dst": "groups-table-z2xz2",
+      "relation": "statement_uses",
+      "src": "groups-example-z2xz2"
+    },
+    {
+      "dst": "groups-table-s3",
+      "relation": "statement_uses",
+      "src": "cyclic-example-s3-not-cyclic"
+    },
+    {
+      "dst": "cyclic-figure-subgrps-s3",
+      "relation": "statement_uses",
+      "src": "cyclic-example-s3-not-cyclic"
+    },
+    {
+      "dst": "poly-corollary-zeros",
+      "relation": "proof_uses",
+      "src": "judson-cyclic-theorem-6"
+    },
+    {
+      "dst": "cyclic-figure-roots-unity",
+      "relation": "statement_uses",
+      "src": "example-roots_unity"
+    },
+    {
+      "dst": "permute-figure-rotations",
+      "relation": "proof_uses",
+      "src": "permute-theorem-dn-generator"
+    },
+    {
+      "dst": "permute-figure-types",
+      "relation": "proof_uses",
+      "src": "permute-theorem-dn-generator"
+    },
+    {
+      "dst": "permute-figure-d4",
+      "relation": "statement_uses",
+      "src": "permute-example-d4-group"
+    },
+    {
+      "dst": "permute-figure-motions",
+      "relation": "proof_uses",
+      "src": "judson-permute-theorem-7"
+    },
+    {
+      "dst": "permute-figure-transpose",
+      "relation": "proof_uses",
+      "src": "judson-permute-theorem-7"
+    },
+    {
+      "dst": "groups",
+      "relation": "statement_uses",
+      "src": "isomorph-example-units"
+    },
+    {
+      "dst": "matrix-figure-sl2",
+      "relation": "statement_uses",
+      "src": "matrix-example-determinant"
+    },
+    {
+      "dst": "matrix-figure-o2",
+      "relation": "statement_uses",
+      "src": "matrix-example-o2"
+    },
+    {
+      "dst": "cyclic-exercise-subgroups-exist",
+      "relation": "proof_uses",
+      "src": "struct-lemma-cauchy-finite-abelian"
+    },
+    {
+      "dst": "isomorph",
+      "relation": "proof_uses",
+      "src": "sylow-theorem-pq-cyclic"
+    }
+  ],
+  "term_count": 159,
+  "theorem_like_count": 107,
+  "xref_edge_count": 38
+}

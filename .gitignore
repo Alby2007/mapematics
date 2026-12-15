@@ -16,6 +16,7 @@ __pycache__/
 
 # Temporary downloads and inspection copies
 tmp/
+# Large regenerable mathlib extractor intermediates
+data/mathlib/raw_environment.jsonl
+data/mathlib/environment_names.jsonl
 
-# Cached LLM responses are large but deterministic; keep them out of git by default.
-cache/

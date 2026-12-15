@@ -1,1 +1,4 @@
-import MathAtlas.Extract
+-- The extraction metaprogram is run directly with:
+--   lake env lean MathAtlas/Extract.lean
+-- This root module intentionally stays empty so building the Lake target does
+-- not re-run extraction as a compile-time side effect.
