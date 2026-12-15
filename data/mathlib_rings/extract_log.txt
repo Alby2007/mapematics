@@ -1,0 +1,1 @@
+mathlib raw extraction: wrote 47954 of 47954 in-scope declarations to ../data/mathlib_rings/raw_environment.jsonl
