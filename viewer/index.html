@@ -33,6 +33,7 @@
       dataset:
       <button id="ds-mathlib">mathlib</button>
       <button id="ds-judson">judson</button>
+      <button id="ds-concepts">concepts</button>
     </span>
     <span id="status">choose a dataset</span>
   </div>
@@ -73,6 +74,15 @@
       <legend>provenance</legend>
       <div id="prov-box"></div>
     </fieldset>
+    <fieldset id="fs-agreement" style="display:none">
+      <legend>concept edges</legend>
+      <label><input type="checkbox" id="agree-color" checked> colour by agreement</label>
+      <div style="font-size:11px">
+        <span style="color:#2e7d32">&#9646;</span> both sides
+        <span style="color:#ef6c00">&#9646;</span> judson only
+        <span style="color:#7b1fa2">&#9646;</span> mathlib only
+      </div>
+    </fieldset>
     <div id="truncinfo" class="warn"></div>
   </div>
   <div id="cy"></div>
@@ -85,8 +95,10 @@ const NODE_CAP = 600, EDGE_CAP = 4000;
 const KIND_COLORS = {
   definition: "#4e79a7", structure: "#4e79a7", class: "#76b7b2", instance: "#59a14f",
   theorem: "#e15759", lemma: "#f28e2b", proposition: "#edc948", corollary: "#b07aa1",
-  example: "#9c755f", term: "#bab0ac", boundary: "#d6d6d6"
+  example: "#9c755f", term: "#bab0ac", boundary: "#d6d6d6",
+  concept: "#4e79a7", result: "#e15759"
 };
+const AGREE_COLORS = ["#2e7d32", "#ef6c00", "#7b1fa2"];  // both, judson, mathlib
 let data = null;          // parsed export
 let nodes = [];           // object nodes
 let adj = null;           // {out: [[edgeIdx...]], in: [[edgeIdx...]]}
@@ -125,7 +137,8 @@ function edgePass(i) {
 function buildIndex(parsed) {
   nodes = parsed.nodes.map(r => ({
     id: r[0], kind: r[1], name: r[2], statement: r[3],
-    location: r[4], tier: r[5], flags: r[6], group: r[7]
+    location: r[4], tier: r[5], flags: r[6], group: r[7],
+    realizations: r[8] || null, alignLabel: r[9] || "", alignConf: r[10], alignJust: r[11] || ""
   }));
   const E = parsed.edges.length, N = nodes.length;
   flat = {
@@ -159,8 +172,10 @@ function setupFilters() {
   $("group-select").innerHTML = `<option value="">(all)</option>` +
     groups.map(g => `<option value="${g}">${g}</option>`).join("");
   $("fs-tier").style.display = data.source === "mathlib" ? "" : "none";
+  $("fs-agreement").style.display = data.source === "concepts" ? "" : "none";
   document.querySelectorAll(".kindcb,.provcb,.rel,input[name=tier]").forEach(el => el.onchange = render);
   $("group-select").onchange = render;
+  $("agree-color").onchange = render;
 }
 
 function edgeLabel(i) {
@@ -232,6 +247,14 @@ function render() {
     }});
   }
   if (cy) cy.destroy();
+  const isConcepts = data.source === "concepts";
+  const agreeOn = isConcepts && $("agree-color").checked;
+  const edgeColorStyles = agreeOn
+    ? AGREE_COLORS.map((c, i) => ({ selector: "edge[prov = " + i + "]", style: { "line-color": c, "target-arrow-color": c } }))
+    : [
+      { selector: "edge[prov = 2]", style: { "line-color": "#9575cd", "target-arrow-color": "#9575cd" } },
+      { selector: "edge[prov = 1]", style: { "line-color": "#4db6ac", "target-arrow-color": "#4db6ac" } }
+    ];
   cy = cytoscape({
     container: $("cy"),
     elements,
@@ -247,8 +270,7 @@ function render() {
         "arrow-scale": 0.7, "curve-style": "bezier"
       }},
       { selector: "edge[rel = 1]", style: { "line-style": "dashed" } },
-      { selector: "edge[prov = 2]", style: { "line-color": "#9575cd", "target-arrow-color": "#9575cd" } },
-      { selector: "edge[prov = 1]", style: { "line-color": "#4db6ac", "target-arrow-color": "#4db6ac" } }
+      ...edgeColorStyles
     ],
     layout: { name: "cose", animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, numIter: 1000 }
   });
@@ -268,11 +290,34 @@ function escapeHtml(s) {
   return s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
 }
 
+function realizationBlock(realizations, source) {
+  const rows = realizations.filter(r => r.source === source);
+  if (!rows.length) return `(no ${source} realizations)\n`;
+  return rows.map(r =>
+    `  [${r.role}] ${r.node_id}\n    ${escapeHtml((r.statement || "").slice(0, 300))}`
+  ).join("\n") + "\n";
+}
+
 function showDetails(id) {
   const i = idIndex.get(id);
   if (i === undefined) return;
   const n = nodes[i];
   const out = adj.out[i].filter(edgePass), inn = adj.in[i].filter(edgePass);
+  if (data.source === "concepts" && n.realizations) {
+    const j = n.realizations.filter(r => r.source === "judson");
+    const m = n.realizations.filter(r => r.source === "mathlib");
+    $("details").innerHTML =
+      `<b>${escapeHtml(n.id)}</b>\nkind: ${n.kind}\n${escapeHtml(n.statement)}\n` +
+      `\nalignment: ${n.alignLabel || "(mathlib-only concept)"}` +
+      (n.alignConf != null ? `  confidence ${(+n.alignConf).toFixed(2)}` : "") +
+      (n.alignJust ? `\njustification: ${escapeHtml(n.alignJust)}` : "") +
+      `\n\n--- judson realizations (${j.length}) ---\n` + realizationBlock(n.realizations, "judson") +
+      `\n--- mathlib realizations (${m.length}) ---\n` + realizationBlock(n.realizations, "mathlib") +
+      `\n--- outgoing (depends on), ${out.length} ---\n` + out.map(ei => edgeLine(ei, true)).join("\n") +
+      `\n--- incoming (depended on by), ${inn.length} ---\n` + inn.map(ei => edgeLine(ei, false)).join("\n") +
+      `\n\n[focus neighborhood] <span class="edgeref" data-focus="${n.id}">${n.id}</span>  ` +
+      `<span class="edgeref" data-unfocus="1">[back to overview]</span>`;
+  } else {
   $("details").innerHTML =
     `<b>${escapeHtml(n.id)}</b>\nkind: ${n.kind}${n.tier ? "  tier: " + n.tier : ""}\n` +
     `group: ${escapeHtml(n.group)}\nlocation: ${escapeHtml(n.location)}\n` +
@@ -282,6 +327,7 @@ function showDetails(id) {
     `\n--- incoming (depended on by), ${inn.length} ---\n` + inn.map(ei => edgeLine(ei, false)).join("\n") +
     `\n\n[focus neighborhood] <span class="edgeref" data-focus="${n.id}">${n.id}</span>  ` +
     `<span class="edgeref" data-unfocus="1">[back to overview]</span>`;
+  }
   $("details").querySelectorAll(".edgeref").forEach(el => {
     el.onclick = () => {
       if (el.dataset.unfocus) { focusId = null; render(); return; }
@@ -321,6 +367,7 @@ function loadDataset(name) {
 
 $("ds-mathlib").onclick = () => loadDataset("mathlib");
 $("ds-judson").onclick = () => loadDataset("judson");
+$("ds-concepts").onclick = () => loadDataset("concepts");
 $("btn-overview").onclick = () => { focusId = null; render(); };
 $("depth").onchange = render;
 $("search").oninput = doSearch;
