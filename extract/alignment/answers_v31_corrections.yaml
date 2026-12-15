@@ -1,0 +1,132 @@
+# v3.1 corrections overlay — applied on top of the v3 alignment.
+# Sources: the 6 wrong items + 8 minor notes in review/alignment_sample_v3.claude.md,
+# generalised to rule-level fixes (A1-A4 in Brief 4).
+
+cyclic-theorem-cyclic-orders:
+  label: more_general
+  confidence: 0.85
+  justification: "orderOf_pow holds for any element of a finite cancellative monoid, not only powers of a generator; instantiation at cyclic groups gives Judson's statement"
+  realizations:
+    - [orderOf_pow, characterizes]
+
+normal-theorem-normal-equivalents:
+  label: exact
+  confidence: 0.9
+  justification: "the conjugation-invariance equivalences exist as lemmas in the data, not merely the bare definition"
+  realizations:
+    - [Subgroup.Normal.conj_mem, characterizes]
+    - [Subgroup.Normal.map_conj_eq, characterizes]
+    - [Subgroup.Normal.conj_smul_eq_self, characterizes]
+
+cosets-lemma-theorem-1:
+  label: partial
+  confidence: 0.7
+  justification: "Judson bundles five equivalent conditions; mathlib covers the core coset-equality criterion (leftCoset_eq_iff) but the full five-way equivalence chain is not collected in one declaration"
+  realizations:
+    - [leftCoset_eq_iff, characterizes]
+
+actions-lemma-gset:
+  label: exact
+  confidence: 0.9
+  justification: "MulAction.stabilizerEquivStabilizerOfOrbitRel is exactly the isomorphism of stabilizers of orbit-equivalent elements; the equinumerosity corollary follows"
+  realizations:
+    - [MulAction.stabilizerEquivStabilizerOfOrbitRel, characterizes]
+
+permute-lemma-identity-even-trans:
+  label: reformulated
+  confidence: 0.8
+  justification: "mathlib states the stronger sign product formula sign=(-1)^length directly; Judson's evenness of the identity is the immediate corollary"
+  realizations:
+    - [Equiv.Perm.sign_prod_list_swap, characterizes]
+
+permute-theorem-1:
+  label: exact
+  confidence: 0.8
+  justification: "both halves exist in scope: the group structure Equiv.Perm.permGroup and the n! cardinality Fintype.card_perm"
+  realizations:
+    - [Equiv.Perm.permGroup, defines]
+    - [Fintype.card_perm, characterizes]
+
+cyclic-theorem-subgroup:
+  label: exact
+  confidence: 0.9
+  justification: "zpowers is exactly the cyclic subgroup; the smallest-subgroup half is Subgroup.zpowers_le"
+  realizations:
+    - [Subgroup.zpowers, defines]
+    - [Subgroup.zpowers_le, characterizes]
+
+lagrange-theorem:
+  label: exact
+  confidence: 0.95
+  justification: "divisibility is Subgroup.card_subgroup_dvd_card (lean-verified); the headline index equality is Subgroup.card_mul_index"
+  realizations:
+    - [Subgroup.card_subgroup_dvd_card, characterizes]
+    - [Subgroup.card_mul_index, characterizes]
+
+orbit-stabilizer-theorem:
+  label: exact
+  confidence: 0.95
+  justification: "MulAction.index_stabilizer is the literal orbit-stabilizer statement"
+  realizations:
+    - [MulAction.index_stabilizer, characterizes]
+    - [MulAction.orbitEquivQuotientStabilizer, characterizes]
+
+associative:
+  label: reformulated
+  confidence: 0.75
+  justification: "associativity is the lemma mul_assoc in mathlib (a field of the Semigroup class), not a standalone definition"
+  realizations:
+    - [mul_assoc, characterizes]
+
+cyclic-subgroup:
+  label: exact
+  confidence: 0.85
+  justification: "zpowers IS mathlib's named cyclic-subgroup definition (consistent with cyclic-theorem-subgroup)"
+  realizations:
+    - [Subgroup.zpowers, defines]
+
+first-isomorphism-theorem:
+  label: exact
+  confidence: 0.9
+  justification: "the kernel-normality half is MonoidHom.normal_ker; the factorisation isomorphism is witness-verified as QuotientGroup.quotientKerEquivRange"
+  realizations:
+    - [QuotientGroup.quotientKerEquivRange, characterizes]
+    - [MonoidHom.normal_ker, characterizes]
+
+isomorph-theorem-5:
+  label: reformulated
+  confidence: 0.7
+  justification: "isomorphism being reflexive/symmetric/transitive is witnessed by the structure operations MulEquiv.refl/symm/trans; the content is definitional rather than a theorem"
+  realizations:
+    - [MulEquiv.refl, characterizes]
+    - [MulEquiv.symm, characterizes]
+    - [MulEquiv.trans, characterizes]
+
+permute-theorem-2:
+  label: reformulated
+  confidence: 0.75
+  justification: "mathlib decomposes permutations into a product of disjoint cycles via truncCycleFactors (a list product, as in Judson, though the mathematical content is the cycle decomposition)"
+  realizations:
+    - [Equiv.Perm.truncCycleFactors, characterizes]
+
+struct-proposition-1:
+  label: reformulated
+  confidence: 0.7
+  justification: "mathlib characterizes membership in the generated subgroup via the smallest-subgroup property (Subgroup.mem_closure); the finite-product form is the induction consequence rather than a separately stated lemma"
+  realizations:
+    - [Subgroup.mem_closure, characterizes]
+    - [Subgroup.closure, defines]
+
+permute-theorem-4:
+  label: reformulated
+  confidence: 0.8
+  justification: "alternatingGroup is definitional in mathlib: it is defined as a Subgroup (the kernel of sign), so Judson's theorem that A_n is a subgroup is true by construction"
+  realizations:
+    - [alternatingGroup, defines]
+
+actions-proposition-1:
+  label: reformulated
+  confidence: 0.8
+  justification: "definitional in mathlib: MulAction.orbitRel is constructed as a Setoid, which bundles exactly the equivalence-relation structure Judson proves"
+  realizations:
+    - [MulAction.orbitRel, defines]

@@ -1,0 +1,50 @@
+# Discipline configuration: group theory (Judson chapters 1-13 ish).
+# The pipeline is discipline-agnostic; this file holds every group-theory-specific path
+# and scope decision. See docs/decisions.md for the scope rationale.
+name: group_theory
+
+judson:
+  # chapters in scope, by their PreTeXt chapter ids (see parse_pretext output)
+  chapters:
+    - preliminaries
+    - integers
+    - groups
+    - cyclic
+    - permute
+    - cosets
+    - isomorph
+    - homomorph
+    - normal
+    - actions
+    - sylow
+    - struct
+  nodes: data/judson/nodes.jsonl
+  edges: data/judson/edges.v2.jsonl
+
+mathlib:
+  nodes: data/mathlib/nodes.jsonl
+  nodes_full: data/mathlib/nodes.full.jsonl
+  edges: data/mathlib/edges.jsonl
+  docstrings: data/mathlib/docstrings.json
+
+alignment:
+  # v3.1 assembly: v3 output is the frozen base; v3.1 corrections overlay on top
+  base: data/alignment/v3/alignment.jsonl
+  corrections: extract/alignment/answers_v31_corrections.yaml
+  coverage: extract/alignment/coverage_v31.yaml
+  lean_checks: data/alignment/v3/lean_checks.jsonl
+  retrieval: data/alignment/v3/retrieval.jsonl
+  none_evidence: data/alignment/v3/none_evidence.jsonl
+  none_notes: extract/alignment/none_notes.yaml
+  out_dir: data/alignment/v3.1
+
+concepts:
+  seeds: extract/concepts/seed_concepts.yaml
+  out: data/concepts/v3.1/concepts.jsonl
+
+scores:
+  out_dir: data/scores/v3.1
+  classifications: extract/scoring/disagreement_classification_v3.yaml
+
+review:
+  sample: review/alignment_sample_v31.md

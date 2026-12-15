@@ -122,7 +122,28 @@ class LLMExtractionResponse(BaseModel):
 ConceptKind = Literal["concept", "result"]
 RealizationRole = Literal["defines", "characterizes", "twin", "mention"]
 AlignmentLabel = Literal["exact", "more_general", "more_specific", "reformulated", "partial", "none"]
-LeanVerified = Literal["verified", "failed", "not_formalised", "not_applicable"]
+# "verified" is the legacy Brief-3 value; v3.1 splits it into full/partial.
+LeanVerified = Literal["verified", "verified_full", "verified_partial", "failed", "not_formalised", "not_applicable"]
+
+
+class ClaimCoverage(BaseModel):
+    """One claim inside a (possibly bundled) Judson statement and which Lean
+    check part, if any, verifies it."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1)
+    part: str | None = None  # lean check part id ("1", "2", ...) or None if unformalised
+
+
+class CoverageNote(BaseModel):
+    """The full coverage decomposition of one formalised result concept:
+    every separate claim in the Judson statement and its Lean coverage."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    judson_concept_id: str = Field(min_length=1)
+    claims: list[ClaimCoverage] = Field(min_length=1)
 
 
 class Realization(BaseModel):

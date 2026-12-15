@@ -147,3 +147,13 @@ right-regular-representation:
   generic: mathlib's toPerm machinery is for the left action; right regular representation not separately present
   note: the multiplicative opposite version exists but is not a scoped declaration for this concept
 subnormal-series-check: {}
+
+cosets-lemma-theorem-1:
+  generic: "the five-way equivalence chain is not collected in one mathlib declaration; candidates cover individual conditions only"
+  note: partial coverage is the honest label — leftCoset_eq_iff states the core criterion; no evidence of a bundled iff-chain
+cyclic-generator:
+  generic: "generatorhood is witnessed through IsCyclic.exists_generator or membership in zpowers, not a standalone generator predicate"
+  note: semantic search confirms no independent generator notion — the concept lives inside IsCyclic/zpowers
+permutation-group:
+  generic: "permutation group is not a named mathlib notion; any subgroup of Equiv.Perm is one, so the concept is the subtype not a definition"
+  note: candidates are permutation constructions, not the subgroup-of-permutations notion itself

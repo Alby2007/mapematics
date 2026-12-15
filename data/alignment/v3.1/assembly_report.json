@@ -1,0 +1,74 @@
+{
+ "a1_problems": [],
+ "a2_exempted": [
+  "actions-proposition-1",
+  "actions-proposition-2",
+  "permute-theorem-4",
+  "permute-theorem-dn-generator"
+ ],
+ "a2_violations": [],
+ "a3_boundary_validated": [
+  "euler-phi-function",
+  "integers-mod-n",
+  "permutation",
+  "symmetric-group"
+ ],
+ "a3_violations": [
+  {
+   "concept": "cosets-lemma-theorem-1",
+   "justification": "Judson bundles five equivalent conditions; mathlib covers the core coset-equality criterion (leftCoset_eq_iff) but the full five-way equivalence chain is not co",
+   "phrases": [
+    "not collected"
+   ]
+  },
+  {
+   "concept": "cyclic-generator",
+   "justification": "no standalone generator notion; membership x in zpowers x or IsCyclic.exists_generator witnesses it",
+   "phrases": [
+    "no standalone"
+   ]
+  },
+  {
+   "concept": "permutation-group",
+   "justification": "mathlib does not define permutation group as a notion; any subgroup of Equiv.Perm is one",
+   "phrases": [
+    "does not define"
+   ]
+  }
+ ],
+ "ambient_violations": [],
+ "label_counts": {
+  "exact": 95,
+  "more_general": 8,
+  "none": 195,
+  "partial": 2,
+  "reformulated": 40
+ },
+ "lean_counts": {
+  "failed": 44,
+  "not_applicable": 234,
+  "not_formalised": 28,
+  "verified_full": 23,
+  "verified_partial": 11
+ },
+ "missing_ids": [],
+ "overlaid": [
+  "actions-lemma-gset",
+  "actions-proposition-1",
+  "associative",
+  "cosets-lemma-theorem-1",
+  "cyclic-subgroup",
+  "cyclic-theorem-cyclic-orders",
+  "cyclic-theorem-subgroup",
+  "first-isomorphism-theorem",
+  "isomorph-theorem-5",
+  "lagrange-theorem",
+  "normal-theorem-normal-equivalents",
+  "orbit-stabilizer-theorem",
+  "permute-lemma-identity-even-trans",
+  "permute-theorem-1",
+  "permute-theorem-2",
+  "permute-theorem-4",
+  "struct-proposition-1"
+ ]
+}

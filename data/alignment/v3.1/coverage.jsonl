@@ -1,0 +1,78 @@
+{"claims": [{"part": "1", "text": "stabilizers of equivalent elements are isomorphic (G_x =~ G_y)"}, {"part": null, "text": "in particular |G_x| = |G_y|"}], "judson_concept_id": "actions-lemma-gset"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "alternating-group-simple"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "burnside-counting-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cauchy-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cauchy-theorem-abelian-case"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cayley-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "center-of-p-group-nontrivial"}
+{"claims": [{"part": "1", "text": "H -> H/N is a one-to-one correspondence between subgroups containing N and subgroups of G/N"}, {"part": null, "text": "furthermore: normality and indices are preserved under the correspondence"}], "judson_concept_id": "correspondence-theorem"}
+{"claims": [{"part": "1", "text": "the order of g divides |G|"}], "judson_concept_id": "cosets-corollary-theorem-6"}
+{"claims": [{"part": "1", "text": "a group of prime order p is cyclic"}, {"part": "2", "text": "any non-identity element is a generator"}], "judson_concept_id": "cosets-corollary-theorem-7"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-corollary-theorem-8"}
+{"claims": [{"part": "1", "text": "g1 H = g2 H iff H g1^-1 = H g2^-1"}, {"part": null, "text": "g1 H = g2 H iff g1 H subset g2 H"}, {"part": null, "text": "g1 H = g2 H iff g2 in g1 H"}, {"part": null, "text": "g1 H = g2 H iff g1 and g2 are in the same coset (fifth condition)"}], "judson_concept_id": "cosets-lemma-theorem-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-proposition-theorem-10"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-theorem-4"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-theorem-cycle-length-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-theorem-theorem-11"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cosets-theorem-theorem-2"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cyclic-corollary-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cyclic-corollary-mod-n-generators"}
+{"claims": [{"part": "1", "text": "if gcd(m,n)=1 then Z_m x Z_n =~ Z_mn"}, {"part": "2", "text": "if Z_m x Z_n =~ Z_mn then gcd(m,n)=1"}], "judson_concept_id": "cyclic-product-coprime-order"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cyclic-proposition-subgrp-order"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cyclic-theorem-abelian"}
+{"claims": [{"part": "1", "text": "in a cyclic group of order n, ord(a^k) = n / gcd(k,n)"}], "judson_concept_id": "cyclic-theorem-cyclic-orders"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "cyclic-theorem-cyclic-subgroups"}
+{"claims": [{"part": "1", "text": "<a> = {a^k : k in Z} is a subgroup of G"}, {"part": null, "text": "furthermore: <a> is the smallest subgroup containing a"}], "judson_concept_id": "cyclic-theorem-subgroup"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "euler-theorem"}
+{"claims": [{"part": "1", "text": "a^p congruent a mod p for prime p"}, {"part": "2", "text": "a^(p-1) congruent 1 mod p when p does not divide a"}], "judson_concept_id": "fermat-little-theorem"}
+{"claims": [{"part": null, "text": "ker psi is normal in G"}, {"part": "1", "text": "there exists a unique isomorphism psi' : G/K -> psi(G) with psi = psi' . phi"}], "judson_concept_id": "first-isomorphism-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "first-sylow-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "fundamental-theorem-finite-abelian-groups"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-of-order-p2-abelian"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-proposition-2"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-proposition-3"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-proposition-5"}
+{"claims": [{"part": "1", "text": "H subgroup iff identity in H"}, {"part": null, "text": "H subgroup iff closed under multiplication"}, {"part": null, "text": "H subgroup iff closed under inverses"}], "judson_concept_id": "groups-proposition-8"}
+{"claims": [{"part": "1", "text": "ax = b has a unique solution in G"}, {"part": "2", "text": "xa = b has a unique solution in G"}], "judson_concept_id": "groups-proposition-group-equations"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-proposition-inverse-of-products"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-proposition-subgroup"}
+{"claims": [{"part": "1", "text": "addition in Z_n is commutative"}, {"part": null, "text": "multiplication in Z_n is commutative"}, {"part": null, "text": "addition in Z_n is associative"}, {"part": null, "text": "multiplication in Z_n is associative"}, {"part": null, "text": "there are additive and multiplicative identities"}, {"part": null, "text": "every element has an additive inverse"}, {"part": null, "text": "nonzero elements coprime to n have multiplicative inverses"}, {"part": null, "text": "multiplication distributes over addition"}], "judson_concept_id": "groups-proposition-zn-equiv-classes"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "groups-theorem-exponent-laws"}
+{"claims": [{"part": "1", "text": "phi(e) is the identity of G2"}, {"part": "2", "text": "phi(g^-1) = phi(g)^-1"}, {"part": null, "text": "phi(g1 g2) = phi(g1) phi(g2) (homomorphism property restated)"}, {"part": null, "text": "phi(G1) is a subgroup of G2 / images and preimages of subgroups are subgroups"}], "judson_concept_id": "homomorph-proposition-homorphism-subgroup"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "homomorph-theorem-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-corollary-relatively-prime"}
+{"claims": [{"part": "1", "text": "the inverse of an isomorphism is an isomorphism"}, {"part": "2", "text": "isomorphic groups have the same cardinality"}, {"part": "3", "text": "abelianness is preserved under isomorphism"}, {"part": "4", "text": "cyclicness is preserved under isomorphism"}, {"part": "5", "text": "subgroup orders are preserved: if G has a subgroup of order n so does H"}], "judson_concept_id": "isomorph-theorem-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-theorem-2"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-theorem-3"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-theorem-4"}
+{"claims": [{"part": "1", "text": "isomorphism is reflexive"}, {"part": "2", "text": "isomorphism is symmetric"}, {"part": "3", "text": "isomorphism is transitive"}], "judson_concept_id": "isomorph-theorem-5"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-theorem-directproducts"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "isomorph-theorem-lcm"}
+{"claims": [{"part": null, "text": "|G|/|H| = [G:H], the number of distinct left cosets"}, {"part": "1", "text": "|H| divides |G|"}], "judson_concept_id": "lagrange-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "normal-lemma-1-normal-3cycle"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "normal-lemma-2-normal-3cycle"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "normal-theorem-2"}
+{"claims": [{"part": "1", "text": "N normal iff g N g^-1 subset N for all g"}, {"part": null, "text": "N normal iff g N g^-1 = N for all g"}, {"part": null, "text": "N normal iff all cosets are equal as left/right cosets (remaining listed conditions)"}], "judson_concept_id": "normal-theorem-normal-equivalents"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "orbit-stabilizer-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-lemma-identity-even-trans"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-proposition-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-proposition-2"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-proposition-3"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-theorem-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-theorem-2"}
+{"claims": [{"part": null, "text": "D_n is a subgroup of S_n"}, {"part": "1", "text": "D_n has order 2n"}], "judson_concept_id": "permute-theorem-5"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "permute-theorem-even-and-odd"}
+{"claims": [{"part": null, "text": "HN is a subgroup of G"}, {"part": null, "text": "H intersect N is normal in H"}, {"part": "1", "text": "H/(H intersect N) =~ HN/N"}], "judson_concept_id": "second-isomorphism-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "second-sylow-theorem"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "struct-lemma-p-group-order"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "struct-lemma-struct-finite-abelian"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "struct-proposition-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "struct-theorem-2"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "sylow-corollary-1"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "sylow-lemma-hk-subgroup"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "sylow-lemma-p-order"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "sylow-theorem-7"}
+{"claims": [{"part": "1", "text": "the commutator subgroup G' is normal in G"}, {"part": null, "text": "G/G' is abelian"}], "judson_concept_id": "sylow-theorem-commutator-subgroup-theorem"}
+{"claims": [{"part": "1", "text": "a group of order pq (p<q) has a single subgroup of order q, which is normal"}, {"part": null, "text": "hence G cannot be simple"}, {"part": null, "text": "furthermore: if q != 1 mod p then G is cyclic"}], "judson_concept_id": "sylow-theorem-pq-cyclic"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "third-isomorphism-theorem"}
+{"claims": [{"part": "1", "text": "the number of Sylow p-subgroups is congruent to 1 mod p"}, {"part": "2", "text": "the number of Sylow p-subgroups divides |G|"}], "judson_concept_id": "third-sylow-theorem"}

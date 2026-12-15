@@ -1,0 +1,472 @@
+# Coverage notes for v3.1: every separate claim in each formalised Judson result,
+# and which lean check part verifies it (null = claim not formalised).
+# verified_full requires every claim covered AND every part verified.
+# Hand-authored: single-claim concepts use one entry; bundled statements are decomposed.
+
+actions-lemma-gset:
+  claims:
+    - text: "stabilizers of equivalent elements are isomorphic (G_x =~ G_y)"
+      part: "1"
+    - text: "in particular |G_x| = |G_y|"
+      part: null
+
+alternating-group-simple:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+burnside-counting-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cauchy-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cauchy-theorem-abelian-case:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cayley-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+center-of-p-group-nontrivial:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+correspondence-theorem:
+  claims:
+    - text: "H -> H/N is a one-to-one correspondence between subgroups containing N and subgroups of G/N"
+      part: "1"
+    - text: "furthermore: normality and indices are preserved under the correspondence"
+      part: null
+
+cosets-corollary-theorem-6:
+  claims:
+    - text: "the order of g divides |G|"
+      part: "1"
+
+cosets-corollary-theorem-7:
+  claims:
+    - text: "a group of prime order p is cyclic"
+      part: "1"
+    - text: "any non-identity element is a generator"
+      part: "2"
+
+cosets-corollary-theorem-8:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cosets-lemma-theorem-1:
+  claims:
+    - text: "g1 H = g2 H iff H g1^-1 = H g2^-1"
+      part: "1"
+    - text: "g1 H = g2 H iff g1 H subset g2 H"
+      part: null
+    - text: "g1 H = g2 H iff g2 in g1 H"
+      part: null
+    - text: "g1 H = g2 H iff g1 and g2 are in the same coset (fifth condition)"
+      part: null
+
+cosets-proposition-theorem-10:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cosets-theorem-4:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cosets-theorem-cycle-length-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cosets-theorem-theorem-11:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cosets-theorem-theorem-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-corollary-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-corollary-mod-n-generators:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-product-coprime-order:
+  claims:
+    - text: "if gcd(m,n)=1 then Z_m x Z_n =~ Z_mn"
+      part: "1"
+    - text: "if Z_m x Z_n =~ Z_mn then gcd(m,n)=1"
+      part: "2"
+
+cyclic-proposition-subgrp-order:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-theorem-abelian:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-theorem-cyclic-orders:
+  claims:
+    - text: "in a cyclic group of order n, ord(a^k) = n / gcd(k,n)"
+      part: "1"
+
+cyclic-theorem-cyclic-subgroups:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+cyclic-theorem-subgroup:
+  claims:
+    - text: "<a> = {a^k : k in Z} is a subgroup of G"
+      part: "1"
+    - text: "furthermore: <a> is the smallest subgroup containing a"
+      part: null
+
+euler-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+fermat-little-theorem:
+  claims:
+    - text: "a^p congruent a mod p for prime p"
+      part: "1"
+    - text: "a^(p-1) congruent 1 mod p when p does not divide a"
+      part: "2"
+
+first-isomorphism-theorem:
+  claims:
+    - text: "ker psi is normal in G"
+      part: null
+    - text: "there exists a unique isomorphism psi' : G/K -> psi(G) with psi = psi' . phi"
+      part: "1"
+
+first-sylow-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+fundamental-theorem-finite-abelian-groups:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-of-order-p2-abelian:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-3:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-5:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-8:
+  claims:
+    - text: "H subgroup iff identity in H"
+      part: "1"
+    - text: "H subgroup iff closed under multiplication"
+      part: null
+    - text: "H subgroup iff closed under inverses"
+      part: null
+
+groups-proposition-group-equations:
+  claims:
+    - text: "ax = b has a unique solution in G"
+      part: "1"
+    - text: "xa = b has a unique solution in G"
+      part: "2"
+
+groups-proposition-inverse-of-products:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-subgroup:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+groups-proposition-zn-equiv-classes:
+  claims:
+    - text: "addition in Z_n is commutative"
+      part: "1"
+    - text: "multiplication in Z_n is commutative"
+      part: null
+    - text: "addition in Z_n is associative"
+      part: null
+    - text: "multiplication in Z_n is associative"
+      part: null
+    - text: "there are additive and multiplicative identities"
+      part: null
+    - text: "every element has an additive inverse"
+      part: null
+    - text: "nonzero elements coprime to n have multiplicative inverses"
+      part: null
+    - text: "multiplication distributes over addition"
+      part: null
+
+groups-theorem-exponent-laws:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+homomorph-proposition-homorphism-subgroup:
+  claims:
+    - text: "phi(e) is the identity of G2"
+      part: "1"
+    - text: "phi(g^-1) = phi(g)^-1"
+      part: "2"
+    - text: "phi(g1 g2) = phi(g1) phi(g2) (homomorphism property restated)"
+      part: null
+    - text: "phi(G1) is a subgroup of G2 / images and preimages of subgroups are subgroups"
+      part: null
+
+homomorph-theorem-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-corollary-relatively-prime:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-theorem-1:
+  claims:
+    - text: "the inverse of an isomorphism is an isomorphism"
+      part: "1"
+    - text: "isomorphic groups have the same cardinality"
+      part: "2"
+    - text: "abelianness is preserved under isomorphism"
+      part: "3"
+    - text: "cyclicness is preserved under isomorphism"
+      part: "4"
+    - text: "subgroup orders are preserved: if G has a subgroup of order n so does H"
+      part: "5"
+
+isomorph-theorem-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-theorem-3:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-theorem-4:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-theorem-5:
+  claims:
+    - text: "isomorphism is reflexive"
+      part: "1"
+    - text: "isomorphism is symmetric"
+      part: "2"
+    - text: "isomorphism is transitive"
+      part: "3"
+
+isomorph-theorem-directproducts:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+isomorph-theorem-lcm:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+lagrange-theorem:
+  claims:
+    - text: "|G|/|H| = [G:H], the number of distinct left cosets"
+      part: null
+    - text: "|H| divides |G|"
+      part: "1"
+
+normal-lemma-1-normal-3cycle:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+normal-lemma-2-normal-3cycle:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+normal-theorem-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+normal-theorem-normal-equivalents:
+  claims:
+    - text: "N normal iff g N g^-1 subset N for all g"
+      part: "1"
+    - text: "N normal iff g N g^-1 = N for all g"
+      part: null
+    - text: "N normal iff all cosets are equal as left/right cosets (remaining listed conditions)"
+      part: null
+
+orbit-stabilizer-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-lemma-identity-even-trans:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-proposition-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-proposition-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-proposition-3:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-theorem-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-theorem-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+permute-theorem-5:
+  claims:
+    - text: "D_n is a subgroup of S_n"
+      part: null
+    - text: "D_n has order 2n"
+      part: "1"
+
+permute-theorem-even-and-odd:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+second-isomorphism-theorem:
+  claims:
+    - text: "HN is a subgroup of G"
+      part: null
+    - text: "H intersect N is normal in H"
+      part: null
+    - text: "H/(H intersect N) =~ HN/N"
+      part: "1"
+
+second-sylow-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+struct-lemma-p-group-order:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+struct-lemma-struct-finite-abelian:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+struct-proposition-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+struct-theorem-2:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+sylow-corollary-1:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+sylow-lemma-hk-subgroup:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+sylow-lemma-p-order:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+sylow-theorem-7:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+sylow-theorem-commutator-subgroup-theorem:
+  claims:
+    - text: "the commutator subgroup G' is normal in G"
+      part: "1"
+    - text: "G/G' is abelian"
+      part: null
+
+sylow-theorem-pq-cyclic:
+  claims:
+    - text: "a group of order pq (p<q) has a single subgroup of order q, which is normal"
+      part: "1"
+    - text: "hence G cannot be simple"
+      part: null
+    - text: "furthermore: if q != 1 mod p then G is cyclic"
+      part: null
+
+third-isomorphism-theorem:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+third-sylow-theorem:
+  claims:
+    - text: "the number of Sylow p-subgroups is congruent to 1 mod p"
+      part: "1"
+    - text: "the number of Sylow p-subgroups divides |G|"
+      part: "2"

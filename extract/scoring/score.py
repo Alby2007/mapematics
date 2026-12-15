@@ -70,7 +70,9 @@ def main() -> int:
     parser.add_argument("--min-confidence", type=float, default=0.0,
                         help="only score concepts whose alignment confidence is at least this (v3 subsets)")
     parser.add_argument("--require-lean-verified", action="store_true",
-                        help="only score concepts whose alignment is lean_verified=verified")
+                        help="only score concepts whose alignment is lean_verified (any verified level)")
+    parser.add_argument("--require-lean-full", action="store_true",
+                        help="only score concepts whose alignment is verified_full")
     parser.add_argument("--classifications", type=Path, default=None,
                         help="override the disagreement classification yaml (v3 uses its own copy)")
     args = parser.parse_args()
@@ -95,7 +97,9 @@ def main() -> int:
             return args.min_confidence <= 0.0 and not args.require_lean_verified
         if rec.get("confidence", 1.0) < args.min_confidence:
             return False
-        if args.require_lean_verified and rec.get("lean_verified") != "verified":
+        if args.require_lean_verified and not (rec.get("lean_verified") or "").startswith("verified"):
+            return False
+        if args.require_lean_full and rec.get("lean_verified") != "verified_full":
             return False
         return True
 
