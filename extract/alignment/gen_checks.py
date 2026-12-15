@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .check_specs import NOT_FORMALISED, SPECS
+from .check_specs import NOT_FORMALISED, SPECS, WITNESSES
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKS = ROOT / "lean/alignment_checks"
@@ -76,6 +76,24 @@ def main() -> int:
             path = CHECKS / f"{cid}{suffix}.lean"
             path.write_text(text, encoding="utf-8", newline="\n")
             count += 1
+            # construction-valued statements: separate witness file whose clean
+            # compilation is itself the verification (exact? cannot synthesize
+            # MulEquiv-producing definitions as they are not proposition proofs)
+            witness = WITNESSES.get((cid, idx))
+            if witness:
+                wtext = (
+                    header
+                    + "\n\n"
+                    + comment_lines
+                    + f"\n\n-- witness check: compiles iff the proposed mathlib declaration\n"
+                    + f"-- ({witness[1]}) inhabits the Judson statement\n"
+                    + f"theorem {theorem_name}_witness"
+                    + body
+                    + f" := by\n  exact {witness[0]}\n"
+                )
+                wpath = CHECKS / f"{cid}__w{idx}.lean"
+                wpath.write_text(wtext, encoding="utf-8", newline="\n")
+                count += 1
     print(f"generated {count} check files for {len(SPECS)} concepts; not formalised: {len(NOT_FORMALISED)}")
     return 0
 

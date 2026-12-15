@@ -204,3 +204,161 @@ cosets-theorem-theorem-11:
   justification: ZMod.card_units_eq_totient is exactly the units of Z/nZ numbering phi(n)
   realizations:
     - [ZMod.card_units_eq_totient, defines]
+
+permute-proposition-3:
+  label: exact
+  confidence: 0.9
+  justification: nat_card_alternatingGroup is exactly card of A_n = n!/2 for n at least 2 (Nontrivial hypothesis)
+  realizations:
+    - [nat_card_alternatingGroup, defines]
+    - [two_mul_nat_card_alternatingGroup, characterizes]
+
+even-permutation:
+  label: exact
+  confidence: 0.85
+  justification: alternatingGroup_eq_sign_ker plus the alternatingGroup definition make even permutations literally a named mathlib object, the kernel of sign
+  realizations:
+    - [alternatingGroup, defines]
+    - [alternatingGroup_eq_sign_ker, characterizes]
+
+# ============ typeclass adjudication batch (v3 label rules) ============
+
+cancellation-laws:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: mul_left_injective/mul_right_injective instantiated at groups are literally the cancellation laws; generality is typeclass-only (cancel typeclasses)
+  realizations:
+    - [mul_left_injective, defines]
+    - [mul_right_injective, characterizes]
+
+groups-proposition-inverse-of-products:
+  label: exact
+  confidence: 0.9
+  typeclass_general: true
+  justification: mul_inv_rev at groups is verbatim (ab)^-1 = b^-1 a^-1; DivisionMonoid generality is typeclass-only. Also lean-verified
+  realizations:
+    - [mul_inv_rev, defines]
+
+groups-theorem-exponent-laws:
+  label: exact
+  confidence: 0.9
+  justification: zpow_add and zpow_mul are stated for groups verbatim; the bundling into one proposition is a textbook artifact, both parts exist. Lean-verified both parts
+  realizations:
+    - [zpow_add, defines]
+    - [zpow_mul, characterizes]
+
+homomorph-proposition-homorphism-subgroup:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: map_one and map_inv at groups are exactly the first two facts (lean-verified); the image being a subgroup is the MonoidHom.range construction
+  realizations:
+    - [MonoidHom.map_one, characterizes]
+    - [MonoidHom.map_inv, characterizes]
+    - [MonoidHom.range, characterizes]
+
+order-of-element:
+  label: exact
+  confidence: 0.9
+  typeclass_general: true
+  justification: orderOf instantiated at groups is exactly the order of an element; monoid generality is typeclass-only
+  realizations:
+    - [orderOf, defines]
+
+torsion-subgroup:
+  label: exact
+  confidence: 0.8
+  justification: CommGroup.torsion is exactly the torsion subgroup for abelian groups, the same constraint Judson imposes (it is only a subgroup in the abelian case)
+  realizations:
+    - [CommGroup.torsion, defines]
+
+isomorph-theorem-4:
+  label: reformulated
+  confidence: 0.8
+  justification: mathlib decomposes it into isCyclic_of_prime_card (groups of prime order are cyclic) plus zmodCyclicMulEquiv (cyclic groups are the canonical ZMod); the direct statement is the composition
+  realizations:
+    - [isCyclic_of_prime_card, characterizes]
+    - [zmodCyclicMulEquiv, characterizes]
+
+# ============ realization fixes and typeclass flips, round 2 ============
+
+isomorph-theorem-lcm:
+  label: exact
+  confidence: 0.9
+  justification: Prod.orderOf_mk is exactly order of (g,h) equals lcm of orders. Lean-verified
+  realizations:
+    - [Prod.orderOf_mk, defines]
+
+homomorph-theorem-1:
+  label: exact
+  confidence: 0.9
+  justification: MonoidHom.normal_ker is literally the kernel is a normal subgroup. Lean-verified
+  realizations:
+    - [MonoidHom.normal_ker, defines]
+
+finite-group:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: Fintype instantiated at the group type is exactly finite group; no content added beyond the typeclass use
+  realizations:
+    - [Fintype, defines]
+
+infinite-group:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: Infinite instantiated at the group type is exactly infinite group
+  realizations:
+    - [Infinite, defines]
+
+order-of-group:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: Nat.card of the group type is exactly the order of the group; cardinality of the underlying type is the same notion
+  realizations:
+    - [Nat.card, defines]
+
+transposition:
+  label: exact
+  confidence: 0.85
+  justification: Equiv.Perm.IsSwap is exactly the transposition predicate (a permutation swapping two elements)
+  realizations:
+    - [Equiv.Perm.IsSwap, defines]
+
+struct-theorem-2:
+  label: exact
+  confidence: 0.85
+  justification: "both forms exist: CommGroup.equiv_free_prod_prod_multiplicative_zmod (multiplicative, matching Judson) and the additive canonical version"
+  realizations:
+    - [CommGroup.equiv_free_prod_prod_multiplicative_zmod, defines]
+    - [AddCommGroup.equiv_free_prod_directSum_zmod, characterizes]
+
+internal-direct-product:
+  label: none
+  confidence: 0.85
+  justification: no internal direct product notion in scope; decomposition exists only as set-level quotient equivalences or the all-sylows-normal Sylow.directProductOfNormal, a different theorem
+  realizations: []
+
+isomorph-theorem-directproducts:
+  label: none
+  confidence: 0.85
+  justification: the internal direct product theorem (normal disjoint covering subgroups give the product iso) is not a declaration in scope; Subgroup.quotientEquivProdOfLE is a set-level equiv needing s le t, and IsComplement quotients are semidirect-flavored
+  realizations: []
+
+groups-proposition-zn-equiv-classes:
+  label: reformulated
+  confidence: 0.7
+  justification: the arithmetic laws of Z/nZ are instance-level facts in mathlib (lean-verified for additive commutativity via AddCommMagma.add_comm) rather than a stated theorem; ZMod ring structure carries them definitionally
+  realizations:
+    - [AddCommMagma.add_comm, characterizes]
+
+isomorph-theorem-5:
+  label: reformulated
+  confidence: 0.7
+  justification: isomorphism being reflexive/symmetric/transitive is witnessed by the structure operations MulEquiv.refl/symm/trans in mathlib, so the content is definitional rather than a theorem; exact? closes the goals trivially by construction
+  realizations:
+    - [MulEquiv.symm, characterizes]
+    - [MulEquiv.trans, characterizes]

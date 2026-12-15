@@ -1,0 +1,7 @@
+check files: 5, parallel 3, timeout 110s
+[1/5] cosets-corollary-theorem-7: failed (13.0s)
+[2/5] cosets-corollary-theorem-7: failed (13.7s)
+[3/5] fermat-little-theorem: failed (13.1s)
+[4/5] fermat-little-theorem: error (11.6s)
+[5/5] struct-lemma-struct-finite-abelian: failed (12.5s)
+{"error": 1, "failed": 4}

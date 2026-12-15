@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Isomorphisms: theorem 3): If $G$ is a cyclic group of order $n$, then $G$ is isomorphic to ${\mathbb Z}_n$.
 
 set_option maxHeartbeats 800000 in
-theorem check_isomorph_theorem_3  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (n : ℕ) (hn : 0 < n) (h : Fintype.card G = n) :
-    Nonempty (G ≃* Multiplicative (ZMod n)) := by
+theorem check_isomorph_theorem_3  (G : Type*) [Group G] [Finite G] [IsCyclic G] :
+    Nonempty (G ≃* Multiplicative (ZMod (Nat.card G))) := by
   exact?

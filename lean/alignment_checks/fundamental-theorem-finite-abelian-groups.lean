@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Fundamental Theorem of Finite Abelian Groups): Every finite abelian group $G$ is isomorphic to a direct product of cyclic groups of the form {\mathbb Z}_{p_1^{ \alpha_1 }} \times {\mathbb Z}_{p_2^{ \alpha_2 }} \times \cdots \times {\mathbb Z}_{p_n^{ \alpha_n }} here the $p_i$'s are primes (not necessarily distinct).
 
 set_option maxHeartbeats 800000 in
-theorem check_fundamental_theorem_finite_abelian_groups  (G : Type*) [CommGroup G] [Fintype G] :
+theorem check_fundamental_theorem_finite_abelian_groups  (G : Type*) [CommGroup G] [Finite G] :
     ∃ (ι : Type) (p : ι → ℕ) (e : ι → ℕ) (_ : Fintype ι),
       (∀ i, Nat.Prime (p i)) ∧
       Nonempty (G ≃* ((i : ι) → Multiplicative (ZMod (p i ^ e i)))) := by

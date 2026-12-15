@@ -339,5 +339,5 @@ import Mathlib.GroupTheory.Transfer
 
 set_option maxHeartbeats 800000 in
 theorem check_isomorph_theorem_1_p2  {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H] (e : G ≃* H) :
-    Fintype.card G = Fintype.card H := by
+    Nat.card G = Nat.card H := by
   exact?

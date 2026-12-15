@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Normal Subgroups and Factor Groups: lemma 2): Let $N$ be a normal subgroup of $A_n$, where $n \geq 3$. If $N$ contains a $3$-cycle, then $N = A_n$.
 
 set_option maxHeartbeats 800000 in
-theorem check_normal_lemma_2_normal_3cycle  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Fintype.card α)
+theorem check_normal_lemma_2_normal_3cycle  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Nat.card α)
     (N : Subgroup (alternatingGroup α)) [N.Normal] (σ : Equiv.Perm α)
     (hσ : σ.IsThreeCycle) (hmem : σ ∈ N) :
     N = ⊤ := by

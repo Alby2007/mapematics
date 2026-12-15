@@ -1,59 +1,140 @@
 {
   "overlaid": [
     "automorphism",
+    "binary-operation",
+    "cancellation-laws",
     "canonical-homomorphism",
     "cauchy-theorem-abelian-case",
     "conjugacy-class",
     "conjugate-elements",
     "cosets-theorem-4",
     "cosets-theorem-cycle-length-theorem",
+    "cosets-theorem-theorem-11",
     "cyclic-proposition-subgrp-order",
+    "cyclic-theorem-cyclic-subgroups",
+    "double-coset",
+    "even-permutation",
+    "finite-group",
     "fundamental-theorem-finite-abelian-groups",
     "groups-proposition-3",
+    "groups-proposition-inverse-of-products",
+    "groups-proposition-zn-equiv-classes",
+    "groups-theorem-exponent-laws",
+    "homo_cyclic",
+    "homomorph-proposition-homorphism-subgroup",
+    "homomorph-theorem-1",
+    "homomorphic-image",
     "homomorphism",
+    "infinite-group",
     "inner-automorphism",
+    "internal-direct-product",
     "isomorph-theorem-1",
     "isomorph-theorem-2",
     "isomorph-theorem-3",
+    "isomorph-theorem-4",
+    "isomorph-theorem-5",
+    "isomorph-theorem-directproducts",
+    "isomorph-theorem-lcm",
+    "kernel",
     "klein-four-group",
+    "order-of-element",
+    "order-of-group",
+    "permute-proposition-3",
+    "struct-theorem-2",
+    "sylow-lemma-hk-subgroup",
     "third-sylow-theorem",
-    "torsion-group"
+    "torsion-group",
+    "torsion-subgroup",
+    "transposition"
   ],
   "lean_injected": [
     {
-      "concept": "homomorph-theorem-1",
-      "lemma": "MonoidHom.normal_ker"
+      "concept": "cosets-corollary-theorem-7",
+      "lemma": "zpowers_eq_top_of_prime_card"
+    },
+    {
+      "concept": "cyclic-theorem-abelian",
+      "lemma": "mul_comm'"
+    },
+    {
+      "concept": "cyclic-theorem-cyclic-subgroups",
+      "lemma": "Subgroup.isCyclic"
+    },
+    {
+      "concept": "cyclic-theorem-subgroup",
+      "lemma": "Subgroup.mem_zpowers_iff"
+    },
+    {
+      "concept": "groups-proposition-3",
+      "lemma": "DivisionMonoid.inv_eq_of_mul"
+    },
+    {
+      "concept": "groups-proposition-5",
+      "lemma": "DivisionMonoid.inv_inv"
+    },
+    {
+      "concept": "groups-proposition-inverse-of-products",
+      "lemma": "DivisionMonoid.mul_inv_rev"
+    },
+    {
+      "concept": "isomorph-theorem-1",
+      "lemma": "Nonempty.intro"
+    },
+    {
+      "concept": "isomorph-theorem-5",
+      "lemma": "instNonemptyOfInhabited"
+    },
+    {
+      "concept": "isomorph-theorem-5",
+      "lemma": "Nonempty.intro"
+    },
+    {
+      "concept": "normal-theorem-2",
+      "lemma": "Subgroup.index_eq_card"
+    },
+    {
+      "concept": "permute-theorem-5",
+      "lemma": "DihedralGroup.nat_card"
     },
     {
       "concept": "second-sylow-theorem",
       "lemma": "MulAction.exists_smul_eq"
-    }
-  ],
-  "ambient_violations": [
+    },
     {
-      "concept": "isomorph-theorem-directproducts",
-      "nodes": [
-        "MulEquiv"
-      ]
+      "concept": "struct-lemma-p-group-order",
+      "lemma": "IsPGroup.iff_card"
+    },
+    {
+      "concept": "sylow-corollary-1",
+      "lemma": "IsPGroup.exists_card_eq"
+    },
+    {
+      "concept": "sylow-corollary-1",
+      "lemma": "IsPGroup.of_card"
+    },
+    {
+      "concept": "sylow-theorem-commutator-subgroup-theorem",
+      "lemma": "instNormalCommutator"
     }
   ],
+  "ambient_violations": [],
   "missing_ids": [],
   "counts": {
     "total": 340,
     "by_label": {
-      "exact": 73,
-      "none": 199,
-      "reformulated": 49,
-      "more_general": 17,
+      "exact": 93,
+      "none": 195,
+      "reformulated": 43,
+      "more_general": 7,
       "more_specific": 1,
       "partial": 1
     },
     "by_lean": {
       "not_applicable": 234,
-      "failed": 71,
+      "failed": 44,
       "not_formalised": 28,
-      "verified": 7
+      "verified": 34
     },
-    "typeclass_general": 5
+    "typeclass_general": 15
   }
 }

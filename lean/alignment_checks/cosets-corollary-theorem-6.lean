@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Cosets and Lagrange's Theorem: corollary 1): Suppose that $G$ is a finite group and $g \in G$. Then the order of $g$ must divide the number of elements in $G$.
 
 set_option maxHeartbeats 800000 in
-theorem check_cosets_corollary_theorem_6  (G : Type*) [Group G] [Fintype G] (g : G) :
+theorem check_cosets_corollary_theorem_6  (G : Type*) [Group G] [Finite G] (g : G) :
     orderOf g ∣ Nat.card G := by
   exact?

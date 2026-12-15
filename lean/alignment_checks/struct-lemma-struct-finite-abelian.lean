@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Structure of Groups: lemma 4): Let $G$ be a finite abelian $p$-group and suppose that $g \in G$ has maximal order. Then $G$ is isomorphic to $\langle g \rangle \times H$ for some subgroup $H$ of $G$.
 
 set_option maxHeartbeats 800000 in
-theorem check_struct_lemma_struct_finite_abelian  (G : Type*) [CommGroup G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)] [IsPGroup p G]
+theorem check_struct_lemma_struct_finite_abelian  (G : Type*) [CommGroup G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)] (hpg : IsPGroup p G)
     (g : G) (hg : ∀ x : G, orderOf x ≤ orderOf g) :
     ∃ H : Subgroup G, Nonempty (G ≃* (Subgroup.zpowers g) × H) := by
   exact?

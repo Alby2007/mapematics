@@ -1,0 +1,149 @@
+# Hand-authored notes backing 'none' alignment labels (v3).
+# generic: one-line rejection applied to candidates without a per-candidate note
+# note: overall evidence note for the concept
+
+# ---- matrix groups and linear algebra: outside the group-module umbrella ----
+heisenberg-group:
+  generic: matrix group content outside extraction scope; candidate is unrelated group theory
+  note: GL/SL matrix groups are not in the pinned module scope
+linear-transformation: {generic: linear algebra outside scope}
+invertible-matrix: {generic: matrix algebra outside scope}
+general-linear-group: {generic: matrix group outside scope}
+special-linear-group: {generic: matrix group outside scope}
+orthogonal-matrix: {generic: matrix algebra outside scope}
+orthogonal-group: {generic: matrix group outside scope}
+special-orthogonal-group: {generic: matrix group outside scope}
+matrix-inverse-matrix: {generic: matrix algebra outside scope}
+matrix-orthogonal: {generic: matrix algebra outside scope}
+matrix-lemma-1: {generic: isometry linear algebra outside scope}
+matrix-proposition-1: {generic: inner product space outside scope}
+matrix-theorem-2: {generic: Euclidean geometry outside scope}
+matrix-theorem-3: {generic: symmetry geometry outside scope}
+matrix-theorem-4: {generic: translation geometry outside scope}
+matrix-theorem-5: {generic: wallpaper geometry outside scope}
+matrix-theorem-6: {generic: wallpaper geometry outside scope}
+matrix-theorem-orthnormal-matrix: {generic: orthogonal matrix content outside scope}
+
+# ---- geometry / symmetry notions ----
+symmetry: {generic: informal geometric notion; no group-theory declaration}
+rigid-motion: {generic: geometry outside scope}
+euclidean-inner-product: {generic: geometry outside scope}
+distance: {generic: geometry outside scope}
+orthonormal-set: {generic: geometry outside scope}
+distance-preserving-map: {generic: geometry outside scope}
+euclidean-group: {generic: geometry outside scope}
+isometry: {generic: geometry outside scope}
+glide-reflection: {generic: geometry outside scope}
+symmetry-group: {generic: geometry outside scope}
+lattice: {generic: crystallographic lattice outside scope}
+basis-of-lattice: {generic: crystallographic content outside scope}
+unimodular: {generic: matrix lattice content outside scope}
+space-group: {generic: crystallography outside scope}
+translation-subgroup: {generic: geometry outside scope}
+point-of-lattice: {generic: crystallography outside scope}
+
+# ---- complex numbers / analysis ----
+complex-numbers: {generic: complex analysis outside group scope}
+real-part: {generic: complex analysis outside scope}
+imaginary-part: {generic: complex analysis outside scope}
+complex-conjugate: {generic: complex analysis outside scope}
+absolute-value: {generic: complex analysis outside scope}
+rectangular-form: {generic: complex analysis outside scope}
+polar-coordinates: {generic: complex analysis outside scope}
+circle-group:
+  generic: circle group as complex-analysis object outside scope
+  note: mathlib has circle groups in analysis modules not in scope
+roots-of-unity:
+  generic: complex roots of unity outside scope
+  note: mathlib rootsOfUnity exist but in modules outside the extraction scope
+primitive-root-of-unity: {generic: complex analysis outside scope}
+cyclic-proposition-3: {generic: circle group as complex numbers outside scope}
+cyclic-proposition-polar-mult: {generic: polar complex multiplication outside scope}
+cyclic-theorem-5: {generic: de Moivre for complex numbers outside scope}
+cyclic-theorem-6: {generic: complex roots of unity computation outside scope}
+cyclic-theorem-demoivre: {generic: de Moivre outside scope}
+nonzero-complex-numbers-as-group: {generic: complex analysis outside scope}
+
+# ---- informal or meta notions ----
+cayley-table: {generic: pedagogical device, not a mathematical declaration}
+commutative-diagram: {generic: meta-notation, mathlib states commutation as equations}
+np-complete: {generic: computational complexity outside algebra scope}
+switching-function: {generic: boolean circuit content outside scope}
+boolean-function: {generic: boolean circuit content outside scope}
+up-to-isomorphism: {generic: informal classification idiom, not a declaration}
+graph: {generic: graph theory outside group scope}
+integers-mod-6-multiplication: {generic: specific multiplication-table example}
+units-mod-8: {generic: specific computation example}
+solvable:
+  generic: worked example content specific to the textbook
+  note: mathlib's IsSolvable exists as a notion but this block is a worked S4 computation
+
+# ---- series / composition factors: genuinely absent in pinned scope ----
+subnormal-series:
+  generic: series-as-chains do not exist in scope; candidates are the subnormal-subgroup relation, a different granularity
+  note: Subgroup.IsSubnormal exists but indexed series do not
+normal-series: {generic: series do not exist in pinned scope}
+series-length: {generic: series do not exist in pinned scope}
+series-refinement: {generic: series do not exist in pinned scope}
+isomorphic-series: {generic: series do not exist in pinned scope}
+composition-series: {generic: composition series do not exist in pinned scope}
+principal-series: {generic: series do not exist in pinned scope}
+struct-theorem-3: {generic: Jordan-Hoelder needs composition series, absent in pinned scope}
+
+# ---- coset notions: exist operationally but as unnamed constructions ----
+left-coset:
+  generic: cosets exist as pointwise translates g • (H : Set G), not a named declaration; candidates are theorems about cosets not the notion
+  note: mathlib represents cosets operationally; there is no Coset definition to realize
+right-coset:
+  generic: right cosets are MulOpposite-translated sets, not a named declaration
+  note: same operational situation as left-coset
+coset-representative:
+  generic: representatives are not a mathlib notion; the quotient type abstracts them away
+  note: no transversal-as-representatives declaration in scope
+double-coset-check: {}
+
+# ---- result-statement gaps confirmed by inspection ----
+groups-proposition-zn-equiv-classes:
+  generic: ZMod ring arithmetic is instance-level in mathlib, not a stated theorem in group scope
+  note: commutativity of ZMod addition is the instance, not a theorem
+isomorph-theorem-9:
+  generic: no n-fold internal direct product decomposition in scope; candidates are external-product constructions
+  note: Sylow.directProductOfNormal requires ALL sylows normal, a different theorem
+isomorph-corollary-2: {generic: n-fold product orderOf API not present in scope}
+isomorph-corollary-4: {generic: prime-power factorization of ZMod as a group iso not present as such in scope}
+isomorph-corollary-relatively-prime:
+  generic: the ZMod CRT decomposition exists for rings, not as the multiplicative group statement in scope
+  note: check exact? apply-suggestions; the additive form may exist
+normal-lemma-2-normal-3cycle:
+  generic: mathlib's simplicity proof uses different internal lemmas; this exact stepping stone is not a declaration
+  note: alternatingGroup_le_of_normal is about normal subgroups of S_n, different content
+normal-lemma-3-normal-3cycle:
+  generic: mathlib's simplicity proof uses different internal lemmas; not a standalone declaration
+  note: isThreeCycle_sq lemmas are special-case computations, not the general lemma
+sylow-theorem-7: {generic: simplicity forcing even order not found in scope}
+sylow-theorem-pq-cyclic:
+  generic: pq-order classification not present as a stated theorem in scope
+  note: mathlib has cyclic-pq classification only in specialized form if at all
+sylow-lemma-p-order: {generic: normalizing p-element membership lemma not a standalone declaration in scope}
+sylow-lemma-distinct-conjugates: {generic: conjugate-counting via normalizer intersection not present in this form}
+struct-lemma-direct-product-p-groups: {generic: sylow decomposition as internal product not in scope}
+struct-lemma-struct-finite-abelian: {generic: maximal-order split-off is internal to the structure proof, not a declaration}
+cosets-proposition-theorem-10: {generic: specific A4 computation, not a mathlib theorem}
+permute-proposition-motions-cube: {generic: rigid motions geometry outside scope}
+permute-theorem-7: {generic: cube rotation group as S4 is geometry-dependent, not in scope}
+actions-proposition-action-function: {generic: induced function-space action not a scoped construction}
+cyclic-corollary-mod-n-generators:
+  generic: additive-order characterization of ZMod n generators not present as a stated theorem
+  note: embedding candidates are zpowers-inclusion lemmas, a different granularity
+
+# ---- remaining unclear cases, resolved individually ----
+nonabelian: {generic: no nonabelian predicate in mathlib; negation of CommGroup instance}
+equivalence-class:
+  generic: equivalence classes exist as general quotient infrastructure, not as a group-theory declaration in scope
+  note: the coset-specialized form is realized through the quotient group concepts instead
+proper-subgroup: {generic: strict inclusion is just the lattice order, no named notion}
+odd-permutation: {generic: only the sign characterizes parity; no separate odd-permutation notion}
+right-regular-representation:
+  generic: mathlib's toPerm machinery is for the left action; right regular representation not separately present
+  note: the multiplicative opposite version exists but is not a scoped declaration for this concept
+subnormal-series-check: {}

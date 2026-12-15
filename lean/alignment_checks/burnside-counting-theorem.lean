@@ -340,6 +340,6 @@ import Mathlib.GroupTheory.Transfer
 set_option maxHeartbeats 800000 in
 theorem check_burnside_counting_theorem  (G : Type*) (X : Type*) [Group G] [MulAction G X] [Fintype G]
     [∀ g : G, Fintype (MulAction.fixedBy X g)] [Fintype (Quotient (MulAction.orbitRel G X))] :
-    ∑ g : G, Fintype.card (MulAction.fixedBy X g)
-      = Fintype.card (Quotient (MulAction.orbitRel G X)) * Fintype.card G := by
+    ∑ g : G, Nat.card (MulAction.fixedBy X g)
+      = Nat.card (Quotient (MulAction.orbitRel G X)) * Nat.card G := by
   exact?

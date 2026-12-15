@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Structure of Groups: lemma 1): Let $G$ be a finite abelian group of order $n$. If $p$ is a prime that divides $n$, then $G$ contains an element of order $p$.
 
 set_option maxHeartbeats 800000 in
-theorem check_cauchy_theorem_abelian_case  (G : Type*) [CommGroup G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]
-    (h : p ∣ Fintype.card G) : ∃ x : G, orderOf x = p := by
+theorem check_cauchy_theorem_abelian_case  (G : Type*) [CommGroup G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]
+    (h : p ∣ Nat.card G) : ∃ x : G, orderOf x = p := by
   exact?

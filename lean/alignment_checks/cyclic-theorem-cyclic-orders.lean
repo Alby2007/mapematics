@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Cyclic Groups: theorem 4): Let $G$ be a cyclic group of order $n$ and suppose that $a \in G$ is a generator of the group. If $b = a^k$, then the order of $b$ is $n/d$, where $d = \gcd(k,n)$.
 
 set_option maxHeartbeats 800000 in
-theorem check_cyclic_theorem_cyclic_orders  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)
-    (n k : ℕ) (hn : Fintype.card G = n) :
+theorem check_cyclic_theorem_cyclic_orders  (G : Type*) [Group G] [Finite G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)
+    (n k : ℕ) (hn : Nat.card G = n) :
     orderOf (a ^ k) = n / Nat.gcd n k := by
   exact?

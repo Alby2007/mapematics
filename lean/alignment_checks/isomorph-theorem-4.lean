@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Isomorphisms: corollary 1): If $G$ is a group of order $p$, where $p$ is a prime number, then $G$ is isomorphic to ${\mathbb Z}_p$.
 
 set_option maxHeartbeats 800000 in
-theorem check_isomorph_theorem_4  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)] (h : Fintype.card G = p) :
+theorem check_isomorph_theorem_4  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)] (h : Nat.card G = p) :
     Nonempty (G ≃* Multiplicative (ZMod p)) := by
   exact?

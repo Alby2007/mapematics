@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Sylow Theorems: corollary 1): Let $G$ be a finite group. Then $G$ is a $p$-group if and only if $|G| = p^n$.
 
 set_option maxHeartbeats 800000 in
-theorem check_sylow_corollary_1_p2  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] (n : ℕ)
-    (h : Fintype.card G = p ^ n) : IsPGroup p G := by
+theorem check_sylow_corollary_1_p2  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] (n : ℕ)
+    (h : Nat.card G = p ^ n) : IsPGroup p G := by
   exact?

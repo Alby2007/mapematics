@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Lagrange): Let $G$ be a finite group and let $H$ be a subgroup of $G$. Then $|G|/|H| = [G: H]$ is the number of distinct left cosets of $H$ in $G$. In particular, the number of elements in $H$ must divide the number of elements in $G$.
 
 set_option maxHeartbeats 800000 in
-theorem check_lagrange_theorem  (G : Type*) [Group G] [Fintype G] (H : Subgroup G) :
+theorem check_lagrange_theorem  (G : Type*) [Group G] [Finite G] (H : Subgroup G) :
     Nat.card H ∣ Nat.card G := by
   exact?

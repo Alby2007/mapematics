@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Cauchy): Let $G$ be a finite group and $p$ a prime such that $p$ divides the order of $G$. Then $G$ contains a subgroup of order $p$.
 
 set_option maxHeartbeats 800000 in
-theorem check_cauchy_theorem  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]
-    (h : p ∣ Fintype.card G) : ∃ H : Subgroup G, Nat.card H = p := by
+theorem check_cauchy_theorem  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]
+    (h : p ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p := by
   exact?

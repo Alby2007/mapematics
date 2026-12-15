@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Group Actions: corollary 1): Let $G$ be a group of order $p^2$ where $p$ is prime. Then $G$ is abelian.
 
 set_option maxHeartbeats 800000 in
-theorem check_groups_of_order_p2_abelian  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]
-    (h : Fintype.card G = p ^ 2) (a b : G) :
+theorem check_groups_of_order_p2_abelian  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]
+    (h : Nat.card G = p ^ 2) (a b : G) :
     a * b = b * a := by
   exact?

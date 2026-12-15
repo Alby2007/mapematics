@@ -1,0 +1,12 @@
+check files: 10, parallel 5, timeout 110s
+[1/10] first-isomorphism-theorem: verified (13.1s)
+[2/10] cayley-theorem: verified (13.2s)
+[3/10] isomorph-theorem-3: verified (12.2s)
+[4/10] cayley-theorem: failed (14.8s)
+[5/10] first-isomorphism-theorem: failed (14.7s)
+[6/10] isomorph-theorem-3: failed (15.1s)
+[7/10] second-isomorphism-theorem: failed (13.4s)
+[8/10] third-isomorphism-theorem: verified (11.8s)
+[9/10] second-isomorphism-theorem: failed (15.4s)
+[10/10] third-isomorphism-theorem: failed (13.3s)
+{"failed": 6, "verified": 4}

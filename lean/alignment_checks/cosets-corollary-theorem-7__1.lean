@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Cosets and Lagrange's Theorem: corollary 2): Let $|G| = p$ with $p$ a prime number. Then $G$ is cyclic and any $g \in G$ such that $g \neq e$ is a generator.
 
 set_option maxHeartbeats 800000 in
-theorem check_cosets_corollary_theorem_7_p1  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]
-    (h : Fintype.card G = p) : IsCyclic G := by
+theorem check_cosets_corollary_theorem_7_p1  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]
+    (h : Nat.card G = p) : IsCyclic G := by
   exact?

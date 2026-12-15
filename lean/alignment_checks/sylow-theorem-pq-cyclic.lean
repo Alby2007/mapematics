@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Sylow Theorems: theorem 5): If $p$ and $q$ are distinct primes with $p \lt q$, then every group $G$ of order $pq$ has a single subgroup of order $q$ and this subgroup is normal in $G$. Hence, $G$ cannot be simple. Furthermore, if $q \not\equiv 1 \pmod{p}$, then $G$ is cyclic.
 
 set_option maxHeartbeats 800000 in
-theorem check_sylow_theorem_pq_cyclic  (p q : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]
-    (hpq : p < q) (hcard : Fintype.card G = p * q) :
+theorem check_sylow_theorem_pq_cyclic  (p q : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]
+    (hpq : p < q) (hcard : Nat.card G = p * q) :
     ∃! H : Subgroup G, Nat.card H = q := by
   exact?

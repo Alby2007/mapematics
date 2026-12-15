@@ -1,0 +1,4 @@
+check files: 2, parallel 2, timeout 110s
+[1/2] second-isomorphism-theorem: verified (109.0s)
+[2/2] second-isomorphism-theorem: timeout (110.0s)
+{"timeout": 1, "verified": 1}

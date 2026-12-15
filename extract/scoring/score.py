@@ -67,6 +67,10 @@ def main() -> int:
     parser.add_argument("--mathlib-edges", type=Path, default=Path("data/mathlib/edges.jsonl"))
     parser.add_argument("--judson-nodes", type=Path, default=Path("data/judson/nodes.jsonl"))
     parser.add_argument("--out", type=Path, default=Path("data/scores"))
+    parser.add_argument("--min-confidence", type=float, default=0.0,
+                        help="only score concepts whose alignment confidence is at least this (v3 subsets)")
+    parser.add_argument("--require-lean-verified", action="store_true",
+                        help="only score concepts whose alignment is lean_verified=verified")
     args = parser.parse_args()
 
     concepts = load_jsonl(args.concepts)
@@ -83,11 +87,22 @@ def main() -> int:
     order = concept_order(concepts, judson_node_order)
     index = build_concept_index(concepts)
 
+    def passes_subset_filter(cid: str) -> bool:
+        rec = alignment.get(cid)
+        if rec is None:
+            return args.min_confidence <= 0.0 and not args.require_lean_verified
+        if rec.get("confidence", 1.0) < args.min_confidence:
+            return False
+        if args.require_lean_verified and rec.get("lean_verified") != "verified":
+            return False
+        return True
+
     aligned = sorted(
         c["id"]
         for c in concepts
         if any(r["source"] == "mathlib" for r in c["realizations"])
         and any(r["source"] == "judson" for r in c["realizations"])
+        and passes_subset_filter(c["id"])
     )
     aligned_set = set(aligned)
     print(f"aligned concepts: {len(aligned)}", flush=True)

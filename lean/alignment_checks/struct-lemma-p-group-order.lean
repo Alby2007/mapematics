@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Structure of Groups: lemma 2): A finite abelian group is a $p$-group if and only if its order is a power of $p$.
 
 set_option maxHeartbeats 800000 in
-theorem check_struct_lemma_p_group_order  (p : ℕ) (G : Type*) [CommGroup G] [Fintype G] [Fact (Nat.Prime p)] :
-    IsPGroup p G ↔ ∃ n : ℕ, Fintype.card G = p ^ n := by
+theorem check_struct_lemma_p_group_order  (p : ℕ) (G : Type*) [CommGroup G] [Finite G] [Fact (Nat.Prime p)] :
+    IsPGroup p G ↔ ∃ n : ℕ, Nat.card G = p ^ n := by
   exact?

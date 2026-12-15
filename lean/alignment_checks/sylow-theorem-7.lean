@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Odd Order Theorem): Every finite simple group of nonprime order must be of even order.
 
 set_option maxHeartbeats 800000 in
-theorem check_sylow_theorem_7  (G : Type*) [Group G] [Fintype G] [IsSimpleGroup G]
-    (h : ¬ ∃ p : ℕ, Nat.Prime p ∧ Fintype.card G = p) :
-    Even (Fintype.card G) := by
+theorem check_sylow_theorem_7  (G : Type*) [Group G] [Finite G] [IsSimpleGroup G]
+    (h : ¬ ∃ p : ℕ, Nat.Prime p ∧ Nat.card G = p) :
+    Even (Nat.card G) := by
   exact?

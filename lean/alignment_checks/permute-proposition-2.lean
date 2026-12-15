@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Permutation Groups: proposition 2): Any permutation of a finite set containing at least two elements can be written as the product of transpositions.
 
 set_option maxHeartbeats 800000 in
-theorem check_permute_proposition_2  {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) (h : 2 ≤ Fintype.card α) :
+theorem check_permute_proposition_2  {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) (h : 2 ≤ Nat.card α) :
     ∃ l : List (Equiv.Perm α), (∀ t ∈ l, Equiv.Perm.IsSwap t) ∧ l.prod = σ := by
   exact?

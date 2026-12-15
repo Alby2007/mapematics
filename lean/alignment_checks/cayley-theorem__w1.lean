@@ -335,9 +335,10 @@ import Mathlib.GroupTheory.Sylow
 import Mathlib.GroupTheory.Torsion
 import Mathlib.GroupTheory.Transfer
 
--- Judson (The Structure of Groups: lemma 2): A finite abelian group is a $p$-group if and only if its order is a power of $p$.
+-- Judson (Cayley): Every group is isomorphic to a group of permutations.
 
-set_option maxHeartbeats 800000 in
-theorem check_struct_lemma_p_group_order  (p : ℕ) (G : Type*) [CommGroup G] [Fintype G] [Fact (Nat.Prime p)] :
-    IsPGroup p G ↔ ∃ n : ℕ, Fintype.card G = p ^ n := by
-  apply?
+-- witness check: compiles iff the proposed mathlib declaration
+-- (Equiv.Perm.subgroupOfMulAction) inhabits the Judson statement
+theorem check_cayley_theorem_witness  (G : Type*) [Group G] :
+    ∃ H : Subgroup (Equiv.Perm G), Nonempty (G ≃* H) := by
+  exact ⟨(MulAction.toPermHom G G).range, ⟨Equiv.Perm.subgroupOfMulAction G G⟩⟩

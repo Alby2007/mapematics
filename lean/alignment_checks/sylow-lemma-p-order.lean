@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (The Sylow Theorems: lemma 1): Let $P$ be a Sylow $p$-subgroup of a finite group $G$ and let $x$ have as its order a power of $p$. If $x^{-1} P x = P$, then $x \in P$.
 
 set_option maxHeartbeats 800000 in
-theorem check_sylow_lemma_p_order  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]
+theorem check_sylow_lemma_p_order  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]
     (P : Sylow p G) (x : G) (hx : ∃ k : ℕ, orderOf x = p ^ k)
     (hnorm : x • (P : Subgroup G) = P) : x ∈ P := by
   exact?

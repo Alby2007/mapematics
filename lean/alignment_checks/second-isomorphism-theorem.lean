@@ -339,5 +339,5 @@ import Mathlib.GroupTheory.Transfer
 
 set_option maxHeartbeats 800000 in
 theorem check_second_isomorphism_theorem  {G : Type*} [Group G] (H N : Subgroup G) [hN : N.Normal] :
-    Nonempty ((H ⊔ N) ⧸ N.subgroupOf (H ⊔ N) ≃* H ⧸ N.subgroupOf H) := by
+    Nonempty (↥(H ⊔ N) ⧸ N.subgroupOf (H ⊔ N) ≃* ↥H ⧸ N.subgroupOf H) := by
   exact?

@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Group Actions: theorem 1): Let $G$ be a finite group and $X$ a finite $G$-set. If $x \in X$, then $|{\mathcal O}_x| = [G:G_x]$.
 
 set_option maxHeartbeats 800000 in
-theorem check_orbit_stabilizer_theorem  (G : Type*) [Group G] [Fintype G] (X : Type*) [MulAction G X] (x : X) :
+theorem check_orbit_stabilizer_theorem  (G : Type*) [Group G] [Finite G] (X : Type*) [MulAction G X] (x : X) :
     Nat.card (MulAction.orbit G x) = (MulAction.stabilizer G x).index := by
   exact?

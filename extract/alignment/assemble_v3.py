@@ -55,6 +55,8 @@ def main() -> None:
     kinds = {c["id"]: c["kind"] for c in concepts}
     names = {c["id"]: c.get("name", "") for c in concepts}
 
+    from extract.alignment.check_specs import WITNESSES
+
     lean_rows = {}
     lean_path = OUT / "lean_checks.jsonl"
     if lean_path.exists():
@@ -63,7 +65,14 @@ def main() -> None:
             # prefer verified over failed for multi-part
             prev = lean_rows.get(row["concept_id"], {"verified": [], "failed": [], "suggestions": []})
             if row["status"] == "verified" and row.get("lemma"):
-                prev["verified"].append({"part": key[1], "lemma": row["lemma"]})
+                lemma = row.get("lemma_principal") or row["lemma"]
+                prev["verified"].append({"part": key[1], "lemma": lemma})
+            elif row["status"] == "verified" and row.get("verification") == "witness":
+                decl = WITNESSES.get((row["concept_id"], key[1]), (None, None))[1]
+                if decl:
+                    prev["verified"].append({"part": key[1], "lemma": decl, "witness": True})
+                else:
+                    prev["verified"].append({"part": key[1], "lemma": None, "witness": True})
             elif row["status"] in ("failed", "timeout"):
                 prev["failed"].append({"part": key[1], "suggestions": row.get("suggestions") or []})
             for s in row.get("suggestions") or []:

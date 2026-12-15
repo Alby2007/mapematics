@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (First Sylow Theorem): Let $G$ be a finite group and $p$ a prime such that $p^r$ divides $|G|$. Then $G$ contains a subgroup of order $p^r$.
 
 set_option maxHeartbeats 800000 in
-theorem check_first_sylow_theorem  (p r : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]
-    (h : p ^ r ∣ Fintype.card G) : ∃ H : Subgroup G, Nat.card H = p ^ r := by
+theorem check_first_sylow_theorem  (p r : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]
+    (h : p ^ r ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p ^ r := by
   exact?

@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Cyclic Groups: proposition 1): Let $G$ be a cyclic group of order $n$ and suppose that $a$ is a generator for $G$. Then $a^k=e$ if and only if $n$ divides $k$.
 
 set_option maxHeartbeats 800000 in
-theorem check_cyclic_proposition_subgrp_order  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)
-    (n k : ℕ) (hn : Fintype.card G = n) : a ^ k = 1 ↔ n ∣ k := by
+theorem check_cyclic_proposition_subgrp_order  (G : Type*) [Group G] [Finite G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)
+    (n k : ℕ) (hn : Nat.card G = n) : a ^ k = 1 ↔ n ∣ k := by
   exact?

@@ -1,0 +1,4 @@
+check files: 2, parallel 4, timeout 110s
+[1/2] struct-lemma-struct-finite-abelian: error (18.0s)
+[2/2] cosets-corollary-theorem-6: verified -> orderOf_dvd_natCard (20.6s)
+{"error": 1, "verified": 1}

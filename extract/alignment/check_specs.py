@@ -19,20 +19,20 @@ Faithfulness rules:
 SPECS: dict[str, list[str]] = {
     # Lagrange: |H| divides |G| for finite G (the index equation is definition in mathlib)
     "lagrange-theorem": [
-        "  (G : Type*) [Group G] [Fintype G] (H : Subgroup G) :\n"
+        "  (G : Type*) [Group G] [Finite G] (H : Subgroup G) :\n"
         "    Nat.card H ∣ Nat.card G",
     ],
 
     # Cauchy, faithful subgroup-of-order-p form
     "cauchy-theorem": [
-        "  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]\n"
-        "    (h : p ∣ Fintype.card G) : ∃ H : Subgroup G, Nat.card H = p",
+        "  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]\n"
+        "    (h : p ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p",
     ],
 
     # abelian cauchy: element of order p (Judson's own statement is the element version)
     "cauchy-theorem-abelian-case": [
-        "  (G : Type*) [CommGroup G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]\n"
-        "    (h : p ∣ Fintype.card G) : ∃ x : G, orderOf x = p",
+        "  (G : Type*) [CommGroup G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]\n"
+        "    (h : p ∣ Nat.card G) : ∃ x : G, orderOf x = p",
     ],
 
     # first isomorphism theorem: G/ker φ ≅ im φ
@@ -44,7 +44,7 @@ SPECS: dict[str, list[str]] = {
     # second isomorphism theorem (bundled: HN subgroup, H∩N normal in H, iso)
     "second-isomorphism-theorem": [
         "  {G : Type*} [Group G] (H N : Subgroup G) [hN : N.Normal] :\n"
-        "    Nonempty ((H ⊔ N) ⧸ N.subgroupOf (H ⊔ N) ≃* H ⧸ N.subgroupOf H)",
+        "    Nonempty (↥(H ⊔ N) ⧸ N.subgroupOf (H ⊔ N) ≃* ↥H ⧸ N.subgroupOf H)",
     ],
 
     # third isomorphism theorem: G/H ≅ (G/N)/(H/N)
@@ -55,7 +55,7 @@ SPECS: dict[str, list[str]] = {
 
     # orbit-stabilizer: |O_x| = [G : G_x]
     "orbit-stabilizer-theorem": [
-        "  (G : Type*) [Group G] [Fintype G] (X : Type*) [MulAction G X] (x : X) :\n"
+        "  (G : Type*) [Group G] [Finite G] (X : Type*) [MulAction G X] (x : X) :\n"
         "    Nat.card (MulAction.orbit G x) = (MulAction.stabilizer G x).index",
     ],
 
@@ -69,14 +69,14 @@ SPECS: dict[str, list[str]] = {
     "burnside-counting-theorem": [
         "  (G : Type*) (X : Type*) [Group G] [MulAction G X] [Fintype G]\n"
         "    [∀ g : G, Fintype (MulAction.fixedBy X g)] [Fintype (Quotient (MulAction.orbitRel G X))] :\n"
-        "    ∑ g : G, Fintype.card (MulAction.fixedBy X g)\n"
-        "      = Fintype.card (Quotient (MulAction.orbitRel G X)) * Fintype.card G",
+        "    ∑ g : G, Nat.card (MulAction.fixedBy X g)\n"
+        "      = Nat.card (Quotient (MulAction.orbitRel G X)) * Nat.card G",
     ],
 
     # center of p-group nontrivial
     "center-of-p-group-nontrivial": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] (n : ℕ)\n"
-        "    (h : Fintype.card G = p ^ n) (hn : 0 < n) :\n"
+        "  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] (n : ℕ)\n"
+        "    (h : Nat.card G = p ^ n) (hn : 0 < n) :\n"
         "    Nat.card (Subgroup.center G) > 1",
     ],
 
@@ -88,28 +88,30 @@ SPECS: dict[str, list[str]] = {
 
     # order of element divides card of finite group
     "cosets-corollary-theorem-6": [
-        "  (G : Type*) [Group G] [Fintype G] (g : G) :\n"
+        "  (G : Type*) [Group G] [Finite G] (g : G) :\n"
         "    orderOf g ∣ Nat.card G",
     ],
 
     # prime order => cyclic and any nonidentity element generates (two parts)
     "cosets-corollary-theorem-7": [
-        "  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]\n"
-        "    (h : Fintype.card G = p) : IsCyclic G",
-        "  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)]\n"
-        "    (h : Fintype.card G = p) (g : G) (hg : g ≠ 1) : Subgroup.zpowers g = ⊤",
+        "  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]\n"
+        "    (h : Nat.card G = p) : IsCyclic G",
+        "  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)]\n"
+        "    (h : Nat.card G = p) (g : G) (hg : g ≠ 1) : Subgroup.zpowers g = ⊤",
     ],
 
     # a^k = e iff n | k, a generator of cyclic group order n (Judson's version)
     "cyclic-proposition-subgrp-order": [
-        "  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)\n"
-        "    (n k : ℕ) (hn : Fintype.card G = n) : a ^ k = 1 ↔ n ∣ k",
+        "  (G : Type*) [Group G] [Finite G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)\n"
+        "    (n k : ℕ) (hn : Nat.card G = n) : a ^ k = 1 ↔ n ∣ k",
     ],
 
     # cyclic of order n isomorphic to Z_n
+    # faithful mathlib-canonical shape: n is just the name of the order in
+    # Judson; using Nat.card G directly is the same mathematical content
     "isomorph-theorem-3": [
-        "  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (n : ℕ) (hn : 0 < n) (h : Fintype.card G = n) :\n"
-        "    Nonempty (G ≃* Multiplicative (ZMod n))",
+        "  (G : Type*) [Group G] [Finite G] [IsCyclic G] :\n"
+        "    Nonempty (G ≃* Multiplicative (ZMod (Nat.card G)))",
     ],
 
     # infinite cyclic isomorphic to Z
@@ -120,7 +122,7 @@ SPECS: dict[str, list[str]] = {
 
     # prime order p isomorphic to Z_p
     "isomorph-theorem-4": [
-        "  (G : Type*) [Group G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)] (h : Fintype.card G = p) :\n"
+        "  (G : Type*) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)] (h : Nat.card G = p) :\n"
         "    Nonempty (G ≃* Multiplicative (ZMod p))",
     ],
 
@@ -211,8 +213,8 @@ SPECS.update({
     ],
     # order of a^k is n / gcd — faithful: a generator of cyclic group order n
     "cyclic-theorem-cyclic-orders": [
-        "  (G : Type*) [Group G] [Fintype G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)\n"
-        "    (n k : ℕ) (hn : Fintype.card G = n) :\n"
+        "  (G : Type*) [Group G] [Finite G] [IsCyclic G] (a : G) (ha : Subgroup.zpowers a = ⊤)\n"
+        "    (n k : ℕ) (hn : Nat.card G = n) :\n"
         "    orderOf (a ^ k) = n / Nat.gcd n k",
     ],
     # elements of <a> are exactly the powers
@@ -296,7 +298,7 @@ SPECS.update({
         "  {G H : Type*} [Group G] [Group H] (e : G ≃* H) :\n"
         "    Nonempty (H ≃* G)",
         "  {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H] (e : G ≃* H) :\n"
-        "    Fintype.card G = Fintype.card H",
+        "    Nat.card G = Nat.card H",
         "  {G H : Type*} [Group G] [Group H] (e : G ≃* H)\n"
         "    (hcomm : ∀ a b : G, a * b = b * a) (x y : H) :\n"
         "    x * y = y * x",
@@ -353,7 +355,7 @@ SPECS.update({
     ],
     # A_n generated by 3-cycles
     "normal-lemma-1-normal-3cycle": [
-        "  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Fintype.card α) :\n"
+        "  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Nat.card α) :\n"
         "    Subgroup.closure {x : Equiv.Perm α | x.IsThreeCycle} = alternatingGroup α",
     ],
     # stabilizers of same-orbit elements are isomorphic
@@ -375,7 +377,7 @@ SPECS.update({
     ],
     # every permutation is a product of transpositions
     "permute-proposition-2": [
-        "  {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) (h : 2 ≤ Fintype.card α) :\n"
+        "  {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) (h : 2 ≤ Nat.card α) :\n"
         "    ∃ l : List (Equiv.Perm α), (∀ t ∈ l, Equiv.Perm.IsSwap t) ∧ l.prod = σ",
     ],
     # every permutation is a product of disjoint cycles
@@ -416,15 +418,15 @@ SPECS.update({
 SPECS.update({
     # first sylow: p^r divides |G| => exists subgroup of order p^r
     "first-sylow-theorem": [
-        "  (p r : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : p ^ r ∣ Fintype.card G) : ∃ H : Subgroup G, Nat.card H = p ^ r",
+        "  (p r : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]\n"
+        "    (h : p ^ r ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p ^ r",
     ],
     # p-group iff order is a power of p (two directions)
     "sylow-corollary-1": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : IsPGroup p G) : ∃ n : ℕ, Fintype.card G = p ^ n",
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] (n : ℕ)\n"
-        "    (h : Fintype.card G = p ^ n) : IsPGroup p G",
+        "  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]\n"
+        "    (h : IsPGroup p G) : ∃ n : ℕ, Nat.card G = p ^ n",
+        "  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] (n : ℕ)\n"
+        "    (h : Nat.card G = p ^ n) : IsPGroup p G",
     ],
     # |HK| = |H| |K| / |H ∩ K|
     "sylow-lemma-hk-subgroup": [
@@ -433,7 +435,7 @@ SPECS.update({
     ],
     # x of p-power order normalizing P is in P
     "sylow-lemma-p-order": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
+        "  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]\n"
         "    (P : Sylow p G) (x : G) (hx : ∃ k : ℕ, orderOf x = p ^ k)\n"
         "    (hnorm : x • (P : Subgroup G) = P) : x ∈ P",
     ],
@@ -444,37 +446,37 @@ SPECS.update({
     ],
     # |G| = pq, p < q prime => unique subgroup of order q, and it is normal
     "sylow-theorem-pq-cyclic": [
-        "  (p q : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]\n"
-        "    (hpq : p < q) (hcard : Fintype.card G = p * q) :\n"
+        "  (p q : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]\n"
+        "    (hpq : p < q) (hcard : Nat.card G = p * q) :\n"
         "    ∃! H : Subgroup G, Nat.card H = q",
     ],
     # finite simple group of nonprime order has even order
     "sylow-theorem-7": [
-        "  (G : Type*) [Group G] [Fintype G] [IsSimpleGroup G]\n"
-        "    (h : ¬ ∃ p : ℕ, Nat.Prime p ∧ Fintype.card G = p) :\n"
-        "    Even (Fintype.card G)",
+        "  (G : Type*) [Group G] [Finite G] [IsSimpleGroup G]\n"
+        "    (h : ¬ ∃ p : ℕ, Nat.Prime p ∧ Nat.card G = p) :\n"
+        "    Even (Nat.card G)",
     ],
     # groups of order p^2 are abelian
     "groups-of-order-p2-abelian": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : Fintype.card G = p ^ 2) (a b : G) :\n"
+        "  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)]\n"
+        "    (h : Nat.card G = p ^ 2) (a b : G) :\n"
         "    a * b = b * a",
     ],
     # finite abelian p-group iff order is power of p (one direction as the
     # meaningful content; judson states iff)
     "struct-lemma-p-group-order": [
-        "  (p : ℕ) (G : Type*) [CommGroup G] [Fintype G] [Fact (Nat.Prime p)] :\n"
-        "    IsPGroup p G ↔ ∃ n : ℕ, Fintype.card G = p ^ n",
+        "  (p : ℕ) (G : Type*) [CommGroup G] [Finite G] [Fact (Nat.Prime p)] :\n"
+        "    IsPGroup p G ↔ ∃ n : ℕ, Nat.card G = p ^ n",
     ],
     # finite abelian group: element of maximal order splits off
     "struct-lemma-struct-finite-abelian": [
-        "  (G : Type*) [CommGroup G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)] [IsPGroup p G]\n"
+        "  (G : Type*) [CommGroup G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)] (hpg : IsPGroup p G)\n"
         "    (g : G) (hg : ∀ x : G, orderOf x ≤ orderOf g) :\n"
         "    ∃ H : Subgroup G, Nonempty (G ≃* (Subgroup.zpowers g) × H)",
     ],
     # fundamental theorem: finite abelian group iso to product of prime-power cyclic
     "fundamental-theorem-finite-abelian-groups": [
-        "  (G : Type*) [CommGroup G] [Fintype G] :\n"
+        "  (G : Type*) [CommGroup G] [Finite G] :\n"
         "    ∃ (ι : Type) (p : ι → ℕ) (e : ι → ℕ) (_ : Fintype ι),\n"
         "      (∀ i, Nat.Prime (p i)) ∧\n"
         "      Nonempty (G ≃* ((i : ι) → Multiplicative (ZMod (p i ^ e i))))",
@@ -497,7 +499,7 @@ SPECS.update({
     # conjugate count: number of H-conjugates of K is [H : N(K) ∩ H]
     # faithful statement is intricate; use the orbit-stabilizer-shaped version
     "normal-lemma-2-normal-3cycle": [
-        "  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Fintype.card α)\n"
+        "  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Nat.card α)\n"
         "    (N : Subgroup (alternatingGroup α)) [N.Normal] (σ : Equiv.Perm α)\n"
         "    (hσ : σ.IsThreeCycle) (hmem : σ ∈ N) :\n"
         "    N = ⊤",
@@ -541,130 +543,6 @@ NOT_FORMALISED: dict[str, str] = {
 }
 # drop accidental empty key
 NOT_FORMALISED.pop("cosets-proposition-theorem-10-dup", None)
-
-
-SPECS.update({
-    # first sylow: p^r divides |G| => exists subgroup of order p^r
-    "first-sylow-theorem": [
-        "  (p r : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : p ^ r ∣ Fintype.card G) : ∃ H : Subgroup G, Nat.card H = p ^ r",
-    ],
-    # p-group iff order is a power of p (two directions)
-    "sylow-corollary-1": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : IsPGroup p G) : ∃ n : ℕ, Fintype.card G = p ^ n",
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] (n : ℕ)\n"
-        "    (h : Fintype.card G = p ^ n) : IsPGroup p G",
-    ],
-    # |HK| = |H| |K| / |H ∩ K|
-    "sylow-lemma-hk-subgroup": [
-        "  (G : Type*) [Group G] (H K : Subgroup G) [Fintype H] [Fintype K] :\n"
-        "    Nat.card (H ⊔ K : Subgroup G) * Nat.card (H ⊓ K : Subgroup G) = Nat.card H * Nat.card K",
-    ],
-    # x of p-power order normalizing P is in P
-    "sylow-lemma-p-order": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (P : Sylow p G) (x : G) (hx : ∃ k : ℕ, orderOf x = p ^ k)\n"
-        "    (hnorm : x • (P : Subgroup G) = P) : x ∈ P",
-    ],
-    # commutator subgroup is normal
-    "sylow-theorem-commutator-subgroup-theorem": [
-        "  (G : Type*) [Group G] :\n"
-        "    (commutator G).Normal",
-    ],
-    # |G| = pq, p < q prime => unique subgroup of order q (existence+uniqueness)
-    "sylow-theorem-pq-cyclic": [
-        "  (p q : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]\n"
-        "    (hpq : p < q) (hcard : Fintype.card G = p * q) :\n"
-        "    ∃! H : Subgroup G, Nat.card H = q",
-    ],
-    # finite simple group of nonprime order has even order
-    "sylow-theorem-7": [
-        "  (G : Type*) [Group G] [Fintype G] [IsSimpleGroup G]\n"
-        "    (h : ¬ ∃ p : ℕ, Nat.Prime p ∧ Fintype.card G = p) :\n"
-        "    Even (Fintype.card G)",
-    ],
-    # groups of order p^2 are abelian
-    "groups-of-order-p2-abelian": [
-        "  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)]\n"
-        "    (h : Fintype.card G = p ^ 2) (a b : G) :\n"
-        "    a * b = b * a",
-    ],
-    # finite abelian group is a p-group iff its order is a power of p
-    "struct-lemma-p-group-order": [
-        "  (p : ℕ) (G : Type*) [CommGroup G] [Fintype G] [Fact (Nat.Prime p)] :\n"
-        "    IsPGroup p G ↔ ∃ n : ℕ, Fintype.card G = p ^ n",
-    ],
-    # finite abelian p-group: element of maximal order splits off
-    "struct-lemma-struct-finite-abelian": [
-        "  (G : Type*) [CommGroup G] [Fintype G] (p : ℕ) [Fact (Nat.Prime p)] [IsPGroup p G]\n"
-        "    (g : G) (hg : ∀ x : G, orderOf x ≤ orderOf g) :\n"
-        "    ∃ H : Subgroup G, Nonempty (G ≃* (Subgroup.zpowers g) × H)",
-    ],
-    # fundamental theorem: finite abelian group iso to product of prime-power cyclics
-    "fundamental-theorem-finite-abelian-groups": [
-        "  (G : Type*) [CommGroup G] [Fintype G] :\n"
-        "    ∃ (ι : Type) (p : ι → ℕ) (e : ι → ℕ) (_ : Fintype ι),\n"
-        "      (∀ i, Nat.Prime (p i)) ∧\n"
-        "      Nonempty (G ≃* ((i : ι) → Multiplicative (ZMod (p i ^ e i))))",
-    ],
-    # structure theorem for finitely generated abelian groups
-    "struct-theorem-2": [
-        "  (G : Type*) [CommGroup G] [Group.FG G] :\n"
-        "    ∃ (n : ℕ) (ι : Type) (p : ι → ℕ) (e : ι → ℕ) (_ : Fintype ι),\n"
-        "      (∀ i, Nat.Prime (p i)) ∧\n"
-        "      Nonempty (G ≃* ((Fin n) → Multiplicative ℤ) × ((i : ι) → Multiplicative (ZMod (p i ^ e i))))",
-    ],
-    # correspondence theorem: subgroups of G/N map bijectively to subgroups of
-    # G containing N
-    "correspondence-theorem": [
-        "  (G : Type*) [Group G] (N : Subgroup G) [N.Normal] :\n"
-        "    ∃ f : Subgroup (G ⧸ N) → Subgroup G, (∀ H', N ≤ f H')\n"
-        "      ∧ Function.Bijective f",
-    ],
-    # normal subgroup of A_n containing a 3-cycle is everything
-    "normal-lemma-2-normal-3cycle": [
-        "  {α : Type*} [Fintype α] [DecidableEq α] (h : 3 ≤ Fintype.card α)\n"
-        "    (N : Subgroup (alternatingGroup α)) [N.Normal] (σ : Equiv.Perm α)\n"
-        "    (hσ : σ.IsThreeCycle) (hmem : σ ∈ N) :\n"
-        "    N = ⊤",
-    ],
-})
-
-NOT_FORMALISED: dict[str, str] = {
-    # geometry / matrix content: outside the group-module umbrella
-    "matrix-lemma-1": "isometries of R^2 are linear-algebra/geometry content, outside group scope",
-    "matrix-proposition-1": "inner product space content, outside group scope",
-    "matrix-theorem-2": "Euclidean group as isometries, outside group scope",
-    "matrix-theorem-3": "finite symmetry groups of R^2, geometry outside scope",
-    "matrix-theorem-4": "translation groups, geometry outside scope",
-    "matrix-theorem-5": "wallpaper point groups, geometry outside scope",
-    "matrix-theorem-6": "17 wallpaper groups, geometry outside scope",
-    "matrix-theorem-orthnormal-matrix": "orthogonal matrix characterization, outside group scope",
-    # complex analysis content
-    "cyclic-proposition-3": "circle group as complex numbers, outside group scope",
-    "cyclic-proposition-polar-mult": "polar multiplication of complex numbers, outside group scope",
-    "cyclic-theorem-5": "de Moivre for complex numbers, outside group scope",
-    "cyclic-theorem-6": "roots of unity as complex numbers, outside group scope",
-    # definitional in mathlib: any honest formalization closes by rfl/instance
-    # and would trip the faithfulness guard
-    "isomorph-theorem-7": "G x H being a group is the Prod.instGroup instance; definitional",
-    "permute-theorem-4": "A_n being a subgroup is the alternatingGroup definition itself",
-    "actions-proposition-1": "the orbit relation being an equivalence is the Setoid instance underpinning orbitRel",
-    "actions-proposition-2": "the stabilizer is a subgroup by construction in mathlib",
-    "permute-theorem-dn-generator": "mathlib defines DihedralGroup by exactly these generators and relations",
-    # not statable faithfully in scope
-    "struct-theorem-3": "composition series do not exist in pinned mathlib scope; cannot even state",
-    "actions-proposition-action-function": "induced action on function spaces is not a standard scoped construction",
-    "struct-lemma-direct-product-p-groups": "decomposition into sylow subgroups as an internal product needs API not present in scope",
-    "isomorph-corollary-2": "n-fold indexed product orderOf API awkward; subsumed by the two-factor lcm case",
-    "isomorph-corollary-4": "prime-power factorization of Z_m is the coprime case iterated; subsumed",
-    "isomorph-theorem-9": "n-fold internal direct product; subsumed by the two-factor case",
-    "sylow-lemma-distinct-conjugates": "conjugate counting needs normalizer-index machinery awkward to state faithfully",
-    "normal-lemma-3-normal-3cycle": "proof-step lemma; faithful statement needs machinery not in scope",
-    "cosets-theorem-theorem-3": "left vs right coset count equality; mathlib has no parallel right-coset quotient type in scope",
-}
-
 # late additions
 SPECS.update({
     # generated subgroup membership: product of generators and their inverses
@@ -677,3 +555,34 @@ NOT_FORMALISED.update({
     "permute-proposition-motions-cube": "rigid motions of the cube are geometry, outside group scope",
     "permute-theorem-7": "motions of cube being S4 is geometry, outside group scope",
 })
+
+
+# Witness terms for construction-valued statements exact?/apply? cannot close
+# (MulEquiv-producing definitions are terms of a type, not proposition proofs,
+# so refinement search can never find them). A witness is checked by Lean
+# directly: if check_<id>_witness compiles, the named declaration is a
+# Lean-verified match for the statement. Witnesses are authored from retrieval
+# candidates; verification is independent of how they were proposed.
+# key: (concept_id, part) -> (witness_term, mathlib_decl_it_witnesses)
+WITNESSES: dict[tuple[str, int], tuple[str, str]] = {
+    ("first-isomorphism-theorem", 1): (
+        "⟨QuotientGroup.quotientKerEquivRange φ⟩",
+        "QuotientGroup.quotientKerEquivRange",
+    ),
+    ("second-isomorphism-theorem", 1): (
+        "⟨(QuotientGroup.quotientInfEquivProdNormalQuotient H N).symm⟩",
+        "QuotientGroup.quotientInfEquivProdNormalQuotient",
+    ),
+    ("third-isomorphism-theorem", 1): (
+        "⟨(QuotientGroup.quotientQuotientEquivQuotient N H hle).symm⟩",
+        "QuotientGroup.quotientQuotientEquivQuotient",
+    ),
+    ("isomorph-theorem-3", 1): (
+        "⟨(zmodCyclicMulEquiv ‹IsCyclic G›).symm⟩",
+        "zmodCyclicMulEquiv",
+    ),
+    ("cayley-theorem", 1): (
+        "⟨(MulAction.toPermHom G G).range, ⟨Equiv.Perm.subgroupOfMulAction G G⟩⟩",
+        "Equiv.Perm.subgroupOfMulAction",
+    ),
+}

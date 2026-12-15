@@ -338,7 +338,7 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Group Actions: theorem 2): Let $G$ be a group of order $p^n$ where $p$ is prime. Then $G$ has a nontrivial center.
 
 set_option maxHeartbeats 800000 in
-theorem check_center_of_p_group_nontrivial  (p : ℕ) (G : Type*) [Group G] [Fintype G] [Fact (Nat.Prime p)] (n : ℕ)
-    (h : Fintype.card G = p ^ n) (hn : 0 < n) :
+theorem check_center_of_p_group_nontrivial  (p : ℕ) (G : Type*) [Group G] [Finite G] [Fact (Nat.Prime p)] (n : ℕ)
+    (h : Nat.card G = p ^ n) (hn : 0 < n) :
     Nat.card (Subgroup.center G) > 1 := by
   exact?
