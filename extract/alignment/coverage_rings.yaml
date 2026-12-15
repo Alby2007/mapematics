@@ -1,0 +1,188 @@
+# Coverage notes for ring theory (Brief 4): every separate claim in each
+# formalised Judson result, and which lean check part verifies it.
+# Same schema as coverage_v31.yaml. Witness entries record what the witness
+# check actually establishes (existence/instancing of the mathlib declaration).
+
+cancellation-iff-domain:
+  claims:
+    - text: "in a domain, ab = ac with a nonzero implies b = c"
+      part: "1"
+    - text: "conversely, cancellation implies no zero divisors"
+      part: null
+
+characteristic-order-lemma:
+  claims:
+    - text: "the additive order of 1 equals the characteristic"
+      part: "1"
+
+chinese-remainder-theorem:
+  claims:
+    - text: "the quotient by the intersection is the product of quotients (ideal CRT)"
+      part: "1"
+    - text: "the integer congruence-system formulation"
+      part: null
+
+content-multiplicative:
+  claims:
+    - text: "content of a product is the product of contents"
+      part: "1"
+
+divisibility-ideal-inclusion:
+  claims:
+    - text: "a divides b iff span b is contained in span a"
+      part: "1"
+    - text: "a and b are associates iff the spans are equal"
+      part: null
+    - text: "a is a unit iff the span is the whole ring"
+      part: null
+
+eisenstein-criterion:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+evaluation-is-homomorphism:
+  claims:
+    - text: "evaluation preserves multiplication"
+      part: "1"
+    - text: "evaluation preserves addition"
+      part: null
+
+factor-theorem:
+  claims:
+    - text: "the remainder mod (x - a) is the evaluation"
+      part: "1"
+    - text: "x - a divides p iff p(a) = 0"
+      part: null
+
+finite-domain-is-field:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+gauss-lemma-primitive:
+  claims:
+    - text: "the product of primitive polynomials is primitive"
+      part: "1"
+
+integer-polynomial-is-ufd:
+  claims:
+    - text: "Z[x] is a UFD"
+      part: "witness"
+      witness: "existence of the UniqueFactorizationMonoid instance on polynomials over a UFD"
+
+integers-ideals-principal:
+  claims:
+    - text: "every ideal of Z is principal"
+      part: "witness"
+      witness: "existence of the IsPrincipalIdealRing instance on integers"
+
+irreducible-transfer-lemma:
+  claims:
+    - text: "primitive irreducible over the fraction field iff irreducible over the domain"
+      part: "1"
+
+maximal-ideal-iff-field:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+multivariate-polynomial-is-ufd:
+  claims:
+    - text: "D[x1,...,xn] is a UFD when D is"
+      part: "witness"
+      witness: "existence of the MvPolynomial.uniqueFactorizationMonoid instance"
+
+pid-is-ufd:
+  claims:
+    - text: "every PID is a UFD"
+      part: "witness"
+      witness: "existence of the PrincipalIdealRing.to_uniqueFactorizationMonoid instance"
+
+euclidean-is-pid:
+  claims:
+    - text: "every Euclidean domain is a PID"
+      part: "witness"
+      witness: "existence of the EuclideanDomain.instIsPrincipalIdealRing instance"
+
+euclidean-is-ufd:
+  claims:
+    - text: "every Euclidean domain is a UFD"
+      part: null
+      note: "transitive instance chain; the components have their own witness checks"
+
+pid-satisfies-acc:
+  claims:
+    - text: "PIDs satisfy the ascending chain condition"
+      part: "witness"
+      witness: "existence of the PrincipalIdealRing.isNoetherianRing instance"
+
+ufd-polynomial-is-ufd:
+  claims:
+    - text: "D[x] is a UFD when D is"
+      part: "witness"
+      witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
+
+field-polynomial-is-ufd:
+  claims:
+    - text: "F[x] is a UFD for a field F"
+      part: "witness"
+      witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
+
+field-polynomial-ufd-again:
+  claims:
+    - text: "F[x] is a UFD"
+      part: "witness"
+      witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
+
+pid-maximal-iff-irreducible:
+  claims:
+    - text: "irreducible implies maximal span in a PID"
+      part: "1"
+    - text: "maximal span implies irreducible"
+      part: null
+
+polynomial-degree-additive:
+  claims:
+    - text: "deg(pq) = deg p + deg q"
+      part: "1"
+    - text: "R[x] is an integral domain when R is"
+      part: null
+
+prime-ideal-iff-domain:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+maximal-ideal-is-prime:
+  claims:
+    - text: "the full statement"
+      part: "1"
+
+rational-roots-theorem:
+  claims:
+    - text: "the numerator of a rational root divides the constant term"
+      part: "1"
+    - text: "the denominator divides the leading coefficient"
+      part: null
+    - text: "a rational root of a monic integer polynomial is an integer"
+      part: null
+
+ring-first-isomorphism-theorem:
+  claims:
+    - text: "R/ker psi is isomorphic to psi(R) as rings"
+      part: "1"
+    - text: "the isomorphism is unique making the diagram commute"
+      part: null
+
+ring-kernel-is-ideal:
+  claims:
+    - text: "the kernel is closed under multiplication by ring elements"
+      part: "1"
+    - text: "the kernel is an additive subgroup"
+      part: null
+
+zeros-bounded-by-degree:
+  claims:
+    - text: "the full statement"
+      part: "1"

@@ -1,0 +1,71 @@
+# Hand-authored notes backing ring-theory absence claims (Brief 4).
+# Same schema as none_notes.yaml: generic one-line rejection, note overall evidence.
+
+# ---- localization / field theory: genuinely outside extraction scope ----
+local-ring:
+  generic: local ring theory is in RingTheory.LocalRing outside the scoped modules
+  note: scoped modules are Algebra.Ring, RingTheory.Ideal, PID/UFD/Euclidean files and basic polynomials only
+ring-of-quotients:
+  generic: rings of quotients are localizations outside the scoped modules
+multiplicative-subset:
+  generic: localization over multiplicative subsets is outside the scoped modules
+ring-of-integers-localized-at:
+  generic: localization constructions are outside the scoped modules
+prime-field:
+  generic: prime fields are field theory, not part of the ring extraction scope
+prime-subfield:
+  generic: prime subfields are field theory, outside scope
+char-zero-contains-rationals:
+  generic: the prime subfield corollary is field theory outside the scoped modules
+char-p-contains-zp:
+  generic: the prime subfield corollary is field theory outside the scoped modules
+ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in:
+  generic: multivariate polynomial rings as a definition are MvPolynomial infra outside scope
+fractions-equivalence-relation:
+  generic: construction detail of mathlib's localization, not in the scoped modules
+fractions-operations-well-defined:
+  generic: construction detail of mathlib's localization, not in the scoped modules
+greatest-common-divisor-of-a-and-b-in-d:
+  generic: gcd monoid structure for general domains is outside the scoped modules
+quaternions:
+  generic: quaternion rings are not among the scoped modules
+gaussian-integers:
+  generic: Gaussian integers live in the number theory tree outside the ring scope
+derivative:
+  generic: the formal derivative is Algebra.Polynomial.Derivative outside the scoped files
+polynomial-discriminant:
+  generic: discriminant theory is field-theoretic outside the scoped modules
+resolvent-cubic-equation:
+  generic: Galois-theoretic construction outside scope
+inexact:
+  generic: artifact term, not a mathematical definition
+dcc:
+  generic: DCC as a standalone definition is not in scope; artinian rings cover the content
+one-sided-ideals:
+  generic: mathlib ideals are two-sided in commutative rings; one-sided ideals are not in scope
+left-ideals:
+  generic: one-sided ideal theory is not in the scoped modules
+right-ideals:
+  generic: one-sided ideal theory is not in the scoped modules
+trivial-ideals:
+  generic: the trivial pair is not a named mathlib concept
+
+# ---- genuine in-scope absences ----
+zero-divisor:
+  generic: mathlib has no zero-divisor-as-element predicate; NoZeroDivisors states their absence only
+  note: searched nodes for zeroDiv/ZeroDivisor patterns; only NoZeroDivisors typeclass instances exist
+domain-characteristic-prime:
+  generic: no standalone theorem states a domain's characteristic is prime or zero in scope
+  note: the fact distributes across CharP machinery; no single declaration found
+ring-second-isomorphism-theorem:
+  generic: no ideal-level second isomorphism theorem in the scoped modules
+  note: mathlib has group/module versions; the ideal statement I/(I n J) = (I+J)/J was not found
+ring-third-isomorphism-theorem:
+  generic: no ideal-level third isomorphism theorem in the scoped modules
+  note: additive group versions exist; the ring statement appears absent
+ring-correspondence-theorem:
+  generic: no standalone ideal lattice correspondence theorem in the scoped modules
+polynomial-gcd-linear-combination:
+  generic: no bezout-style linear combination theorem for polynomial gcds in scope
+rational-polynomial-integer-form:
+  generic: the clearing-denominators normal form is construction detail not separately stated

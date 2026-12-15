@@ -32,8 +32,15 @@ def run(stage: str, cfg_path: str, cfg: dict) -> None:
     elif stage == "evidence":
         cmd = [py, "-m", "extract.alignment.gen_evidence_v31", "--discipline", cfg_path]
     elif stage == "concepts":
+        ccfg = cfg["concepts"]
         cmd = [py, "-m", "extract.concepts.build_concepts",
-               "--alignment", out_align, "--out", str(ROOT / cfg["concepts"]["out"])]
+               "--alignment", out_align, "--out", str(ROOT / ccfg["out"])]
+        if ccfg.get("judson_concepts"):
+            cmd += ["--judson-concepts", str(ROOT / ccfg["judson_concepts"])]
+        if ccfg.get("seeds"):
+            cmd += ["--seeds", str(ROOT / ccfg["seeds"])]
+        if ccfg.get("mathlib_nodes"):
+            cmd += ["--mathlib-nodes", str(ROOT / ccfg["mathlib_nodes"])]
     elif stage.startswith("score"):
         concepts = str(ROOT / cfg["concepts"]["out"])
         cls = str(ROOT / cfg["scores"]["classifications"])

@@ -39,7 +39,9 @@ alignment:
   out_dir: data/alignment/v3.1
 
 concepts:
-  seeds: extract/concepts/seed_concepts.yaml
+  seeds: data/concepts/mathlib_seed_concepts.jsonl
+  judson_concepts: data/concepts/judson_concepts.jsonl
+  mathlib_nodes: data/mathlib/nodes.jsonl
   out: data/concepts/v3.1/concepts.jsonl
 
 scores:
