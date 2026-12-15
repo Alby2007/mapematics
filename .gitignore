@@ -1,0 +1,21 @@
+# Local toolchains and virtual environments
+.tools/
+.venv/
+
+# Lean/Lake build artifacts
+lean/.lake/
+
+# Python cache/test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Secrets
+.env
+
+# Temporary downloads and inspection copies
+tmp/
+
+# Cached LLM responses are large but deterministic; keep them out of git by default.
+cache/
