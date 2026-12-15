@@ -71,6 +71,8 @@ def main() -> int:
                         help="only score concepts whose alignment confidence is at least this (v3 subsets)")
     parser.add_argument("--require-lean-verified", action="store_true",
                         help="only score concepts whose alignment is lean_verified=verified")
+    parser.add_argument("--classifications", type=Path, default=None,
+                        help="override the disagreement classification yaml (v3 uses its own copy)")
     args = parser.parse_args()
 
     concepts = load_jsonl(args.concepts)
@@ -327,7 +329,7 @@ def main() -> int:
         ],
     }
     # merge hand-written classifications into the final catalogue
-    cls_path = Path(__file__).resolve().parent / "disagreement_classification.yaml"
+    cls_path = args.classifications or (Path(__file__).resolve().parent / "disagreement_classification.yaml")
     classifications = yaml.safe_load(cls_path.read_text(encoding="utf-8"))
     cls_lookup = {}
     for section in ("judson_unconfirmed", "mathlib_missing"):

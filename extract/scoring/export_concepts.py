@@ -22,11 +22,18 @@ PROVENANCE = ["both", "judson", "mathlib"]
 
 
 def main() -> int:
-    concepts = load_jsonl(ROOT / "data/concepts/concepts.jsonl")
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--concepts", type=Path, default=ROOT / "data/concepts/concepts.jsonl")
+    parser.add_argument("--alignment", type=Path, default=ROOT / "data/alignment/alignment.jsonl")
+    parser.add_argument("--out", type=Path, default=ROOT / "viewer/data/concepts.json")
+    parser.add_argument("--source-name", default="concepts")
+    args = parser.parse_args()
+    concepts = load_jsonl(args.concepts)
     index = build_concept_index(concepts)
     alignment = {
         row["judson_concept_id"]: row
-        for row in load_jsonl(ROOT / "data/alignment/alignment.jsonl")
+        for row in load_jsonl(args.alignment)
     }
     judson_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/judson/nodes.jsonl")}
     mathlib_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/mathlib/nodes.jsonl")}
@@ -75,6 +82,8 @@ def main() -> int:
             al.get("label") or "",
             al.get("confidence"),
             al.get("justification") or "",
+            al.get("lean_verified") or "",
+            (al.get("mathlib_realizations") or [{}])[0].get("node_id", "") if al.get("lean_verified") == "verified" else "",
         ])
 
     edge_rows = []
@@ -87,13 +96,13 @@ def main() -> int:
         ])
 
     out = {
-        "source": "concepts",
+        "source": args.source_name,
         "relations": RELATIONS,
         "provenances": PROVENANCE,
         "nodes": node_rows,
         "edges": edge_rows,
     }
-    out_path = ROOT / "viewer/data/concepts.json"
+    out_path = args.out
     out_path.write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     size_kb = out_path.stat().st_size // 1024
     print(f"concepts export: {len(node_rows)} nodes, {len(edge_rows)} edges, {size_kb} KB")

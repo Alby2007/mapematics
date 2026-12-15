@@ -34,6 +34,10 @@
       <button id="ds-mathlib">mathlib</button>
       <button id="ds-judson">judson</button>
       <button id="ds-concepts">concepts</button>
+        <select id="concepts-version" style="display:none">
+          <option value="concepts">alignment v2</option>
+          <option value="concepts_v3">alignment v3</option>
+        </select>
     </span>
     <span id="status">choose a dataset</span>
   </div>
@@ -83,6 +87,16 @@
         <span style="color:#7b1fa2">&#9646;</span> mathlib only
       </div>
     </fieldset>
+    <fieldset id="fs-lean" style="display:none">
+      <legend>lean_verified</legend>
+      <select id="lean-filter">
+        <option value="">(all)</option>
+        <option value="verified">verified</option>
+        <option value="failed">failed</option>
+        <option value="not_formalised">not_formalised</option>
+        <option value="not_applicable">not_applicable</option>
+      </select>
+    </fieldset>
     <div id="truncinfo" class="warn"></div>
   </div>
   <div id="cy"></div>
@@ -125,7 +139,12 @@ function groupPass(node) {
   const g = $("group-select").value;
   return !g || node.group === g;
 }
-function nodePass(node) { return kindPass(node.kind) && tierPass(node) && groupPass(node); }
+function leanPass(node) {
+  if (!data.source.startsWith("concepts")) return true;
+  const v = $("lean-filter").value;
+  return !v || node.leanVerified === v;
+}
+function nodePass(node) { return kindPass(node.kind) && tierPass(node) && groupPass(node) && leanPass(node); }
 function edgePass(i) {
   const relBoxes = document.querySelectorAll(".rel");
   const provBoxes = document.querySelectorAll(".provcb");
@@ -138,7 +157,7 @@ function buildIndex(parsed) {
   nodes = parsed.nodes.map(r => ({
     id: r[0], kind: r[1], name: r[2], statement: r[3],
     location: r[4], tier: r[5], flags: r[6], group: r[7],
-    realizations: r[8] || null, alignLabel: r[9] || "", alignConf: r[10], alignJust: r[11] || ""
+    realizations: r[8] || null, alignLabel: r[9] || "", alignConf: r[10], alignJust: r[11] || "", leanVerified: r[12] || "", leanLemma: r[13] || ""
   }));
   const E = parsed.edges.length, N = nodes.length;
   flat = {
@@ -172,10 +191,15 @@ function setupFilters() {
   $("group-select").innerHTML = `<option value="">(all)</option>` +
     groups.map(g => `<option value="${g}">${g}</option>`).join("");
   $("fs-tier").style.display = data.source === "mathlib" ? "" : "none";
-  $("fs-agreement").style.display = data.source === "concepts" ? "" : "none";
+  $("fs-agreement").style.display = data.source.startsWith("concepts") ? "" : "none";
+  $("fs-lean").style.display = data.source.startsWith("concepts") ? "" : "none";
+  $("concepts-version").style.display = data.source.startsWith("concepts") ? "" : "none";
+  $("concepts-version").value = data.source;
   document.querySelectorAll(".kindcb,.provcb,.rel,input[name=tier]").forEach(el => el.onchange = render);
   $("group-select").onchange = render;
   $("agree-color").onchange = render;
+  $("lean-filter").onchange = render;
+  $("concepts-version").onchange = e => loadDataset(e.target.value);
 }
 
 function edgeLabel(i) {
@@ -247,7 +271,7 @@ function render() {
     }});
   }
   if (cy) cy.destroy();
-  const isConcepts = data.source === "concepts";
+  const isConcepts = data.source.startsWith("concepts");
   const agreeOn = isConcepts && $("agree-color").checked;
   const edgeColorStyles = agreeOn
     ? AGREE_COLORS.map((c, i) => ({ selector: "edge[prov = " + i + "]", style: { "line-color": c, "target-arrow-color": c } }))
@@ -303,12 +327,16 @@ function showDetails(id) {
   if (i === undefined) return;
   const n = nodes[i];
   const out = adj.out[i].filter(edgePass), inn = adj.in[i].filter(edgePass);
-  if (data.source === "concepts" && n.realizations) {
+  if (data.source.startsWith("concepts") && n.realizations) {
     const j = n.realizations.filter(r => r.source === "judson");
     const m = n.realizations.filter(r => r.source === "mathlib");
     $("details").innerHTML =
       `<b>${escapeHtml(n.id)}</b>\nkind: ${n.kind}\n${escapeHtml(n.statement)}\n` +
       `\nalignment: ${n.alignLabel || "(mathlib-only concept)"}` +
+      (n.leanVerified ? `\nlean_verified: ${n.leanVerified}` +
+        (n.leanLemma ? ` via ${n.leanLemma}` : "") +
+        ((n.leanVerified === "verified" || n.leanVerified === "failed") ?
+          `\n  check file: <a href="/lean/alignment_checks/${n.id}.lean" target="_blank">lean/alignment_checks/${n.id}.lean</a>` : "") : "") +
       (n.alignConf != null ? `  confidence ${(+n.alignConf).toFixed(2)}` : "") +
       (n.alignJust ? `\njustification: ${escapeHtml(n.alignJust)}` : "") +
       `\n\n--- judson realizations (${j.length}) ---\n` + realizationBlock(n.realizations, "judson") +
