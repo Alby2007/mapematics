@@ -43,6 +43,20 @@ Sanity-check declarations (present in the output, full-graph edge degrees):
   333 `statement_uses` / 398 `proof_uses`
 - Self-check numbers and the edge-quality audit are in `docs/findings.md`
 
+### Concepts, alignment, scores (Brief 2)
+
+- **346 concepts** (`data/concepts/concepts.jsonl`): 340 covering all 373 Judson
+  nodes exactly once (33 synonym merges in `judson_merges.jsonl`), 6 standalone
+  mathlib-only, 106 `to_additive` twin realizations
+- `data/judson/edges.v2.jsonl`: v1 plus 8 re-pointed order-sense edges
+  (change log in `edges.v2.changes.jsonl`)
+- **Alignments** (`data/alignment/alignment.jsonl`): exact 66, more_general 18,
+  more_specific 3, reformulated 51, none 202; 138 concepts realized on both sides
+- **Scores** (`data/scores/scores.json`): 37.8% of aligned Judson concept edges
+  confirmed by a direct mathlib concept path (null baseline 6.2%); 20.8% of
+  mathlib direct edges recovered (null 3.0%). Statement edges confirm at 48.5%,
+  proof edges at 22.9%. Full analysis in `docs/findings-2.md`
+
 ## Setup
 
 - Python 3.14+; install pinned deps: `pip install -r requirements.txt`
@@ -77,12 +91,27 @@ python -m extract.judson.run_layer2 --backend agent --input-variant without_xref
 python -m extract.judson.selfcheck              # xref-recall metrics -> data/judson/selfcheck.json
 ```
 
+Concept layer, alignment, scoring (Brief 2):
+
+```
+python -m extract.concepts.build_judson_concepts   # judson concepts + merges
+python -m extract.concepts.build_edges_v2          # edges.v2.jsonl + change log
+python -m extract.alignment.assemble               # alignment.jsonl from cache
+python -m extract.concepts.build_concepts          # assembled concepts.jsonl
+python -m extract.scoring.score                    # data/scores/, ~2 seconds
+python -m extract.scoring.export_concepts          # viewer/data/concepts.json
+```
+
 Viewer export + serving:
 
 ```
 python -m extract.viewer_export     # writes viewer/data/{mathlib,judson}.json
-cd viewer && python -m http.server  # open http://localhost:8000/index.html
+cd viewer && python serve.py 8766   # then open http://127.0.0.1:8766/index.html
 ```
+
+Use `viewer/serve.py` rather than `python -m http.server`: the stdlib server
+speaks HTTP/1.0, which Chromium's fetch intermittently aborts mid-stream on
+Windows.
 
 Tests: `python -m pytest tests/ -q`
 

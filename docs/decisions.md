@@ -205,3 +205,106 @@ was deemed the worse option.
 - 50 of the 91 yaml anchors resolve to declarations outside the scoped module
   trees; they appear as boundary nodes with anchor tier rather than as full
   in-scope nodes.
+
+# Brief 2
+
+## Concept layer construction
+
+- **One node may realize several concepts; one concept may be realized by
+  several nodes.** The lifting is multi-valued both ways. A node in two
+  concepts contributes its edges to both.
+- **Judson concepts** are authored in `extract/concepts/judson_concepts.yaml`:
+  one concept per `<term>`-tagged notion (with merges below), one `result`
+  concept per theorem-like block. Two blocks stating the same result join one
+  concept (no case arose).
+- **Merge rule (synonyms/duplicates):** term nodes whose defined notion is the
+  same mathematical object merge into one concept, the earliest occurrence
+  `defines`, later ones are `mention`. 33 merges, each with a one-line reason
+  in `data/concepts/judson_merges.jsonl` (center x4, commutator x3,
+  stabilizer/isotropy, cyclic group defined twice, etc.).
+- **Split rule (overloaded senses):** a term covering two distinct notions is
+  split only when the two notions have genuinely different dependency
+  structure. Audited candidates: order (split: element order vs group
+  cardinality — the only actual split), identity, kernel, index, isomorphic,
+  product — all single-sense after auditing every incoming edge, so no further
+  splits. The 8 misattributed order edges were re-pointed into
+  `edges.v2.jsonl`; v1 untouched; every change logged in
+  `edges.v2.changes.jsonl`.
+- **mathlib concepts** are seeded from yaml anchors only where the anchor is a
+  group-theory topic (`seed: true` on those realizations), plus whatever the
+  Judson side needed. 34 yaml seeds folded into Judson-aligned concepts; 6
+  standalone mathlib-only concepts remain (free group, nilpotent group,
+  presented group, Schreier's lemma, classification of abelian simple groups,
+  decomposition into transpositions).
+- **`to_additive` twins** collapse into the same concept with role `twin`.
+  Detection: the `additive_twin` / `to_additive_target:` flags written by the
+  Brief-1 mathlib extractor. 106 twin realizations.
+- **Realization rule (notions vs results):** notion concepts may use an
+  ambient structure as their definition (`Group` for `group`, `MulAction` for
+  `group-action`), but a *result* concept must not use an ambient structure as
+  a `characterizes` realization. Violations created hub-and-spoke distortion
+  (`groups-proposition-group-equations` in-degree 91 because `Group` was
+  loosely attached to it). 6 entries fixed; the cancellation-laws term merged
+  into its proposition concept for the same reason.
+
+## Alignment method
+
+- **Candidate generation** (`extract/alignment/candidates.py`): lexical
+  scoring over mathlib declaration names and docstrings (token overlap with
+  the concept name/aliases), plus yaml seeds, plus neighbors of already
+  aligned concepts. Top candidates per concept written to
+  `data/alignment/candidates.jsonl`.
+- **Judgement** is agent-authored (as in Brief 1 — no external API), following
+  `extract/prompts/judson_alignment_v1.md`, one cache file per concept in
+  `cache/alignment/agent__SWE-2.1-Max/`. Authored answers live in
+  `extract/alignment/answers.yaml` (concatenation of the batch files).
+- Result: exact 66, more_general 18, more_specific 3, reformulated 51,
+  none 202. 138 concepts carry realizations on both sides and participate in
+  scoring.
+- Deliberate `none`s (honest gaps): composition series / Jordan-Hölder (not in
+  mathlib at the pinned commit), matrix groups (outside scoped modules),
+  coset function concepts (`leftCoset` is not a declaration in scope), the
+  pq-cyclic theorem, the A4-no-order-6-subgroup fact, and 98 of 102 example
+  concepts (computations carrying no dependency weight — the 4 that do were
+  aligned).
+
+## Scoring decisions
+
+- **Lifting:** concept A depends on concept B in a source iff any realization
+  of A edges any realization of B in that source. `statement_uses` and
+  `proof_uses` kept separate throughout. Edges whose endpoints collapse into
+  one concept are dropped (intra-concept); mention/twin realizations
+  contribute like any other (they are the same object), which is correct but
+  means a few "mathlib edges" are twin-linkage artifacts — see the
+  disagreement catalogue.
+- **Null model:** for each real Judson concept edge (src, dst), draw one
+  random target uniformly from aligned concepts strictly earlier in the book
+  than src (excluding dst itself), fixed seed 20240502. One draw per edge
+  reproduces the source out-degree distribution exactly. Edges with no earlier
+  target are skipped (counted). The same construction seeds the metric-2 null.
+- **The v1-vs-v2 comparison** uses the same lifting pipeline on
+  `edges.jsonl` vs `edges.v2.jsonl`; both produce 421 aligned concept edges.
+- **Disagreement catalogue selection:** Judson-unconfirmed = the 20
+  highest-confidence aligned Judson concept edges with no mathlib path within
+  3 hops (ties broken by concept id, deterministic). mathlib-missing = direct
+  mathlib concept edges among aligned concepts that Judson lacks, deduplicated
+  across relations per pair, then round-robin across source concepts for
+  diversity (alphabetical order would have filled the catalogue with
+  `alternating-group` rows). Classification is hand-written in
+  `extract/scoring/disagreement_classification.yaml` and merged into
+  `data/scores/disagreement_catalogue.json` by the scoring run.
+
+## Skipped / approximations in Brief 2
+
+- **Part 0 skipped**: no `ANTHROPIC_API_KEY` in `.env`. The blind self-check
+  never ran; infrastructure is ready for it.
+- Human review of alignments: `review/alignment_sample.md` (40 items,
+  stratified, seeded) is prepared but verdicts are the user's to fill in;
+  `scripts/score_review.py` scores it. No precision numbers exist yet — the
+  alignment labels are unvalidated by a second party.
+- The concept layer covers only what the brief scoped: Judson-driving notions
+  plus yaml anchors. Most of mathlib's in-scope API surface has no concept.
+- Viewer: `python -m http.server` on Windows serves HTTP/1.0, which Chromium's
+  fetch intermittently aborts mid-stream ("Failed to fetch" despite 200s in
+  the server log). `viewer/serve.py` is a 20-line threaded HTTP/1.1 server
+  that fixes it; use it instead.
