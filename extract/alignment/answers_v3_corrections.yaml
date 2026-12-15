@@ -1,0 +1,206 @@
+# v3 alignment corrections overlay.
+# Entries here REPLACE the v2 answer for the concept entirely.
+# Built from: the 13 review errors (dev set), generality-direction fixes,
+# typeclass_general reclassification, bundled-statement multi-realizations.
+# lean_verified status is injected separately by the assembler.
+
+# ============ review corrections (dev set items) ============
+
+canonical-homomorphism:
+  label: exact
+  confidence: 0.92
+  justification: QuotientGroup.mk' is the canonical homomorphism G ->* G/N as a bundled MonoidHom, exactly Judson's natural homomorphism
+  realizations:
+    - [QuotientGroup.mk', defines]
+
+third-sylow-theorem:
+  label: reformulated
+  confidence: 0.9
+  justification: "both parts exist but separately: card_sylow_modEq_one for the congruence (lean-verified) and Sylow.card_dvd_index for the divisibility part"
+  realizations:
+    - [card_sylow_modEq_one, characterizes]
+    - [Sylow.card_dvd_index, characterizes]
+
+fundamental-theorem-finite-abelian-groups:
+  label: exact
+  confidence: 0.9
+  justification: AddCommGroup.equiv_directSum_zmod_of_finite is exactly the decomposition into a product of prime-power cyclic groups (as additive groups)
+  realizations:
+    - [AddCommGroup.equiv_directSum_zmod_of_finite, defines]
+
+cauchy-theorem-abelian-case:
+  label: more_general
+  confidence: 0.85
+  justification: mathlib's exists_prime_orderOf_dvd_card is the full Cauchy theorem for any finite group, strictly more than the abelian case Judson states
+  realizations:
+    - [exists_prime_orderOf_dvd_card, defines]
+
+klein-four-group:
+  label: exact
+  confidence: 0.9
+  justification: IsKleinFour is the standalone notion (cardinality four, exponent two) exactly as Judson's Z2 x Z2
+  realizations:
+    - [IsKleinFour, defines]
+
+cyclic-proposition-subgrp-order:
+  label: more_general
+  confidence: 0.85
+  justification: mathlib's orderOf_dvd_iff_pow_eq_one holds for any element of any monoid, strictly more than Judson's generator-of-cyclic-group statement
+  realizations:
+    - [orderOf_dvd_iff_pow_eq_one, defines]
+
+cosets-theorem-4:
+  label: exact
+  confidence: 0.9
+  justification: Subgroup.leftCosetEquivSubgroup is exactly the bijection between H and the coset gH
+  realizations:
+    - [Subgroup.leftCosetEquivSubgroup, defines]
+
+cosets-theorem-cycle-length-theorem:
+  label: exact
+  confidence: 0.88
+  justification: Equiv.Perm.IsCycle.isConj_iff is exactly cycles-conjugate-iff-same-length
+  realizations:
+    - [Equiv.Perm.IsCycle.isConj_iff, defines]
+
+groups-proposition-3:
+  label: reformulated
+  confidence: 0.8
+  justification: uniqueness of inverses exists as eq_inv_of_mul_eq_one_left (anything multiplying to one is the inverse), equation form rather than exists-unique
+  realizations:
+    - [eq_inv_of_mul_eq_one_left, defines]
+
+isomorph-theorem-1:
+  label: partial
+  confidence: 0.75
+  justification: inverse-isomorphism (MulEquiv.symm) and cyclic-transfer (MulEquiv.isCyclic) exist as separate lemmas; abelian/subgroup/cardinality transfer are not named transfer lemmas in scope. Bundled as one theorem only in Judson.
+  realizations:
+    - [MulEquiv.symm, characterizes]
+    - [MulEquiv.isCyclic, characterizes]
+
+isomorph-theorem-2:
+  label: exact
+  confidence: 0.8
+  justification: zmodCyclicMulEquiv covers it since Nat.card of an infinite cyclic group is 0 and ZMod 0 = Z; infinite case included in the same equivalence
+  realizations:
+    - [zmodCyclicMulEquiv, defines]
+
+isomorph-theorem-3:
+  label: exact
+  confidence: 0.85
+  justification: zmodCyclicMulEquiv is exactly G iso ZMod n for cyclic G of order n
+  realizations:
+    - [zmodCyclicMulEquiv, defines]
+
+torsion-group:
+  label: exact
+  confidence: 0.9
+  justification: Monoid.IsTorsion is exactly every-element-of-finite-order for any group, the additive variant aside
+  realizations:
+    - [Monoid.IsTorsion, defines]
+
+# ============ typeclass-only generality reclassified to exact ============
+# v2 said more_general; per v2-prompt rules these are exact + typeclass_general.
+
+automorphism:
+  label: exact
+  confidence: 0.9
+  typeclass_general: true
+  justification: MulAut over [Mul M] instantiated at groups is exactly Judson's automorphism group; generality is typeclass-only
+  realizations:
+    - [MulAut, defines]
+
+homomorphism:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: MonoidHom instantiated at groups is exactly Judson's group homomorphism; the typeclass covers monoids but that is typeclass-only generality
+  realizations:
+    - [MonoidHom, defines]
+
+conjugacy-class:
+  label: exact
+  confidence: 0.9
+  typeclass_general: true
+  justification: ConjClasses over monoids instantiated at groups is exactly the conjugacy-class notion; typeclass-only generality
+  realizations:
+    - [ConjClasses, defines]
+
+conjugate-elements:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: IsConj over monoids instantiated at groups is exactly x and y conjugate; typeclass-only generality
+  realizations:
+    - [IsConj, defines]
+
+inner-automorphism:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: inner automorphisms are the conjAct/innerAut machinery over multiplication in general; at groups it is exactly Judson's notion
+  realizations:
+    - [MulAut.conj, defines]
+
+# ============ retrieval-driven corrections (v3 search) ============
+
+cyclic-theorem-cyclic-subgroups:
+  label: exact
+  confidence: 0.9
+  justification: Subgroup.isCyclic_of_le is exactly every-subgroup-of-a-cyclic-group-is-cyclic, general for any group
+  realizations:
+    - [Subgroup.isCyclic_of_le, defines]
+
+double-coset:
+  label: reformulated
+  confidence: 0.75
+  justification: mathlib has double cosets as the quotient type DoubleCoset.Quotient H K with the map DoubleCoset.mk; a quotient construction rather than the bare set HgK
+  realizations:
+    - [DoubleCoset.Quotient, defines]
+    - [DoubleCoset.mk, characterizes]
+
+homo_cyclic:
+  label: exact
+  confidence: 0.8
+  justification: zpowersHom G g is exactly the homomorphism n -> g^n from Z, and IsCyclic.exists_zpow_surjective its surjectivity for cyclic G
+  realizations:
+    - [zpowersHom, defines]
+    - [IsCyclic.exists_zpow_surjective, characterizes]
+
+homomorphic-image:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: MonoidHom.range is the image as a subgroup for group homomorphisms, exactly Judson's homomorphic image; monoid-level typeclass generality only
+  realizations:
+    - [MonoidHom.range, defines]
+
+kernel:
+  label: exact
+  confidence: 0.85
+  typeclass_general: true
+  justification: MonoidHom.ker instantiated at group homomorphisms is exactly Judson's kernel; typeclass-only generality
+  realizations:
+    - [MonoidHom.ker, defines]
+
+binary-operation:
+  label: exact
+  confidence: 0.65
+  typeclass_general: true
+  justification: the Mul typeclass carries exactly a binary operation with no axioms, the same notion; generality is typeclass-only but the fit is loose since mathlib never names the notion itself
+  realizations:
+    - [Mul, characterizes]
+
+sylow-lemma-hk-subgroup:
+  label: reformulated
+  confidence: 0.7
+  justification: the product formula exists in relative-index form as Subgroup.relIndex_mul_card (H.relIndex K * card(H ⊓ K) = card K), index arithmetic rather than the product-set cardinality statement
+  realizations:
+    - [Subgroup.relIndex_mul_card, characterizes]
+
+cosets-theorem-theorem-11:
+  label: exact
+  confidence: 0.9
+  justification: ZMod.card_units_eq_totient is exactly the units of Z/nZ numbering phi(n)
+  realizations:
+    - [ZMod.card_units_eq_totient, defines]

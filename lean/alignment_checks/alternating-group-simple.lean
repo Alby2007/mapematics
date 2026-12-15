@@ -338,6 +338,6 @@ import Mathlib.GroupTheory.Transfer
 -- Judson (Normal Subgroups and Factor Groups: theorem 3): The alternating group, $A_n$, is simple for $n \geq 5$.
 
 set_option maxHeartbeats 800000 in
-theorem check_alternating_group_simple  (α : Type*) [Fintype α] [DecidableEq α] (h : 5 ≤ Fintype.card α) :
+theorem check_alternating_group_simple  (α : Type*) [Fintype α] [DecidableEq α] (h : 5 ≤ Nat.card α) :
     IsSimpleGroup (alternatingGroup α) := by
   exact?

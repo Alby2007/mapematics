@@ -121,7 +121,8 @@ class LLMExtractionResponse(BaseModel):
 
 ConceptKind = Literal["concept", "result"]
 RealizationRole = Literal["defines", "characterizes", "twin", "mention"]
-AlignmentLabel = Literal["exact", "more_general", "more_specific", "reformulated", "none"]
+AlignmentLabel = Literal["exact", "more_general", "more_specific", "reformulated", "partial", "none"]
+LeanVerified = Literal["verified", "failed", "not_formalised", "not_applicable"]
 
 
 class Realization(BaseModel):
@@ -165,6 +166,9 @@ class AlignmentRecord(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     justification: str = Field(min_length=1, max_length=400)
     mathlib_realizations: list[Realization] = Field(default_factory=list)
+    # v3 fields (defaulted so Brief-2 records still validate)
+    typeclass_general: bool = False
+    lean_verified: LeanVerified | None = None
 
     @model_validator(mode="after")
     def none_means_no_realizations(self) -> "AlignmentRecord":
@@ -201,3 +205,14 @@ class JudsonMerge(BaseModel):
     merged_node: str = Field(min_length=1)
     role: RealizationRole
     reason: str = Field(min_length=1, max_length=400)
+
+
+class NoneEvidence(BaseModel):
+    """Search record backing a 'none' alignment (v3)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    judson_concept_id: str = Field(min_length=1)
+    queries: list[str] = Field(min_length=1)
+    candidates: list[dict] = Field(default_factory=list)
+    note: str = ""

@@ -1,0 +1,59 @@
+{
+  "overlaid": [
+    "automorphism",
+    "canonical-homomorphism",
+    "cauchy-theorem-abelian-case",
+    "conjugacy-class",
+    "conjugate-elements",
+    "cosets-theorem-4",
+    "cosets-theorem-cycle-length-theorem",
+    "cyclic-proposition-subgrp-order",
+    "fundamental-theorem-finite-abelian-groups",
+    "groups-proposition-3",
+    "homomorphism",
+    "inner-automorphism",
+    "isomorph-theorem-1",
+    "isomorph-theorem-2",
+    "isomorph-theorem-3",
+    "klein-four-group",
+    "third-sylow-theorem",
+    "torsion-group"
+  ],
+  "lean_injected": [
+    {
+      "concept": "homomorph-theorem-1",
+      "lemma": "MonoidHom.normal_ker"
+    },
+    {
+      "concept": "second-sylow-theorem",
+      "lemma": "MulAction.exists_smul_eq"
+    }
+  ],
+  "ambient_violations": [
+    {
+      "concept": "isomorph-theorem-directproducts",
+      "nodes": [
+        "MulEquiv"
+      ]
+    }
+  ],
+  "missing_ids": [],
+  "counts": {
+    "total": 340,
+    "by_label": {
+      "exact": 73,
+      "none": 199,
+      "reformulated": 49,
+      "more_general": 17,
+      "more_specific": 1,
+      "partial": 1
+    },
+    "by_lean": {
+      "not_applicable": 234,
+      "failed": 71,
+      "not_formalised": 28,
+      "verified": 7
+    },
+    "typeclass_general": 5
+  }
+}
