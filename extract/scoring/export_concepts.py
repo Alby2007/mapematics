@@ -1,0 +1,104 @@
+"""Export the lifted concept graph as a third viewer dataset.
+
+Output: viewer/data/concepts.json in the compact viewer format, extended:
+  nodes: [id, kind, name, description, group, tier, flags, chapter,
+          realizations, alignment_label, alignment_confidence, alignment_justification]
+  edges: [src_index, dst_index, relation_code, agreement_code, confidence, evidence]
+    agreement_code indexes PROVENANCE = ["both", "judson", "mathlib"]
+
+Usage: .venv/Scripts/python -m extract.scoring.export_concepts
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .lift import build_concept_index, lift_edges, load_jsonl
+
+ROOT = Path(__file__).resolve().parents[2]
+RELATIONS = ["statement_uses", "proof_uses"]
+PROVENANCE = ["both", "judson", "mathlib"]
+
+
+def main() -> int:
+    concepts = load_jsonl(ROOT / "data/concepts/concepts.jsonl")
+    index = build_concept_index(concepts)
+    alignment = {
+        row["judson_concept_id"]: row
+        for row in load_jsonl(ROOT / "data/alignment/alignment.jsonl")
+    }
+    judson_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/judson/nodes.jsonl")}
+    mathlib_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/mathlib/nodes.jsonl")}
+
+    judson_edges = load_jsonl(ROOT / "data/judson/edges.v2.jsonl")
+    mathlib_edges = load_jsonl(ROOT / "data/mathlib/edges.jsonl")
+    lifted_j = lift_edges(judson_edges, index, "judson")
+    lifted_m = lift_edges(mathlib_edges, index, "mathlib")
+
+    # merge edge sets per (src, dst, relation): agreement status
+    pairs = {}
+    for (s, d, rel) in sorted(lifted_j):
+        pairs.setdefault((s, d, rel), set()).add("judson")
+    for (s, d, rel) in sorted(lifted_m):
+        pairs.setdefault((s, d, rel), set()).add("mathlib")
+
+    concept_pos = {c["id"]: i for i, c in enumerate(concepts)}
+
+    node_rows = []
+    for c in concepts:
+        al = alignment.get(c["id"], {})
+        realizations = []
+        for r in c["realizations"]:
+            node = judson_nodes.get(r["node_id"]) if r["source"] == "judson" else mathlib_nodes.get(r["node_id"])
+            realizations.append({
+                "source": r["source"],
+                "node_id": r["node_id"],
+                "role": r["role"],
+                "name": (node or {}).get("name") or r["node_id"],
+                "statement": ((node or {}).get("statement") or "")[:600],
+            })
+        judson_chapters = [
+            (judson_nodes[r["node_id"]].get("location") or {}).get("chapter", "")
+            for r in c["realizations"]
+            if r["source"] == "judson" and r["node_id"] in judson_nodes
+        ]
+        chapter = judson_chapters[0] if judson_chapters else "(mathlib only)"
+        sources = sorted({r["source"] for r in c["realizations"]})
+        node_rows.append([
+            c["id"], c["kind"], c.get("name") or c["id"], c.get("description") or "",
+            chapter,  # group slot: chapter or mathlib-only
+            al.get("label") or "",  # tier slot: alignment label
+            sources,  # flags slot: which sides realize it
+            chapter,
+            realizations,
+            al.get("label") or "",
+            al.get("confidence"),
+            al.get("justification") or "",
+        ])
+
+    edge_rows = []
+    for (s, d, rel) in sorted(pairs):
+        sides = pairs[(s, d, rel)]
+        agreement = "both" if len(sides) == 2 else next(iter(sides))
+        edge_rows.append([
+            concept_pos[s], concept_pos[d],
+            RELATIONS.index(rel), PROVENANCE.index(agreement), 1.0, "",
+        ])
+
+    out = {
+        "source": "concepts",
+        "relations": RELATIONS,
+        "provenances": PROVENANCE,
+        "nodes": node_rows,
+        "edges": edge_rows,
+    }
+    out_path = ROOT / "viewer/data/concepts.json"
+    out_path.write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    size_kb = out_path.stat().st_size // 1024
+    print(f"concepts export: {len(node_rows)} nodes, {len(edge_rows)} edges, {size_kb} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

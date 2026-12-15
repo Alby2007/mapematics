@@ -19,6 +19,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+import yaml
+
 from .lift import build_concept_index, lift_edges, load_jsonl, reachable_within
 
 SEED = 20240502
@@ -246,6 +248,7 @@ def main() -> int:
         return result
 
     breakdowns = {
+        "by_relation": breakdown(m1_v2, lambda r: r["relation"]),
         "by_provenance": breakdown(m1_v2, lambda r: r["provenance"]),
         "by_chapter": breakdown(m1_v2, lambda r: r["chapter"]),
         "by_src_label": breakdown(m1_v2, lambda r: r["src_label"]),
@@ -277,16 +280,56 @@ def main() -> int:
         },
     }
     (args.out / "scores.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    # mathlib-missing catalogue: dedupe by pair (relations merged), then
+    # round-robin across source concepts for a diverse top 20
+    pair_relations = defaultdict(set)
+    for row in missing_in_judson:
+        pair_relations[(row["src"], row["dst"])].add(row["relation"])
+    by_src = defaultdict(list)
+    for pair in sorted(pair_relations):
+        by_src[pair[0]].append(pair)
+    diverse = []
+    srcs = sorted(by_src)
+    index_per_src = defaultdict(int)
+    while len(diverse) < 20 and len(diverse) < len(pair_relations):
+        progressed = False
+        for src in srcs:
+            idx = index_per_src[src]
+            if idx < len(by_src[src]) and len(diverse) < 20:
+                diverse.append(by_src[src][idx])
+                index_per_src[src] += 1
+                progressed = True
+        if not progressed:
+            break
     candidates = {
         "judson_unconfirmed_top20": [
             {"src": r["src"], "dst": r["dst"], "relation": r["relation"], "confidence": r["max_confidence"], "chapter": r["chapter"]}
             for r in unconfirmed[:20]
         ],
         "mathlib_missing_top20": [
-            {"src": r["src"], "dst": r["dst"], "relation": r["relation"]}
-            for r in missing_in_judson[:20]
+            {"src": s, "dst": d, "relations": sorted(pair_relations[(s, d)])}
+            for (s, d) in diverse
         ],
     }
+    # merge hand-written classifications into the final catalogue
+    cls_path = Path(__file__).resolve().parent / "disagreement_classification.yaml"
+    classifications = yaml.safe_load(cls_path.read_text(encoding="utf-8"))
+    cls_lookup = {}
+    for section in ("judson_unconfirmed", "mathlib_missing"):
+        for entry in classifications.get(section) or []:
+            cls_lookup[tuple(entry["pair"])] = entry
+    catalogue = {"judson_unconfirmed": [], "mathlib_missing": []}
+    for r in candidates["judson_unconfirmed_top20"]:
+        entry = cls_lookup.get((r["src"], r["dst"]), {})
+        catalogue["judson_unconfirmed"].append({**r, "category": entry.get("category"), "evidence": entry.get("evidence")})
+    for r in candidates["mathlib_missing_top20"]:
+        entry = cls_lookup.get((r["src"], r["dst"]), {})
+        catalogue["mathlib_missing"].append({**r, "category": entry.get("category"), "evidence": entry.get("evidence")})
+    unclassified = [r for sec in catalogue.values() for r in sec if not r.get("category")]
+    if unclassified:
+        print(f"WARNING: {len(unclassified)} catalogue entries unclassified")
+    (args.out / "disagreement_catalogue.json").write_text(json.dumps(catalogue, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+
     (args.out / "disagreement_candidates.json").write_text(json.dumps(candidates, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"m1_edges": len(m1_v2), "m2_edges": m2_total, "null_pairs": len(null_rows)}, sort_keys=True))
     print("metric1 merged:", json.dumps(metric1_summary["merged_adjacency"]))

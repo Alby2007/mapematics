@@ -99,6 +99,18 @@
     "within_3": 0
    }
   },
+  "by_relation": {
+   "proof_uses": {
+    "rate": 0.2825,
+    "total": 223,
+    "within_3": 63
+   },
+   "statement_uses": {
+    "rate": 0.5051,
+    "total": 198,
+    "within_3": 100
+   }
+  },
   "by_src_label": {
    "exact": {
     "rate": 0.4393,
