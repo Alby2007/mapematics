@@ -1,0 +1,16 @@
+{
+ "concept_id": "orbit",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "MulAction.orbit is exactly the orbit of a point under an action",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "MulAction.orbit",
+    "role": "defines"
+   }
+  ]
+ }
+}

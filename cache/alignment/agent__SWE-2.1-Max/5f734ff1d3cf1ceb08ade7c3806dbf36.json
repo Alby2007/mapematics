@@ -1,0 +1,11 @@
+{
+ "concept_id": "cyclic-corollary-mod-n-generators",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "generators of ZMod n are a number-theoretic fact on ZMod, which is outside the extraction scope",
+  "label": "none",
+  "realizations": []
+ }
+}

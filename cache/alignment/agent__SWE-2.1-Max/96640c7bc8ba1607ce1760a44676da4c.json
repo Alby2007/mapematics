@@ -1,0 +1,16 @@
+{
+ "concept_id": "group-action",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "MulAction is exactly Judson's left group action / G-set",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "MulAction",
+    "role": "defines"
+   }
+  ]
+ }
+}

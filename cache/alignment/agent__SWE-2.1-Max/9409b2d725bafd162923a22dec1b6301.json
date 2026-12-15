@@ -1,0 +1,16 @@
+{
+ "concept_id": "permute-theorem-2",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "mathlib decomposes permutations via cycleFactorsFinset into a finset product, not a list product",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm.truncCycleFactors",
+    "role": "defines"
+   }
+  ]
+ }
+}

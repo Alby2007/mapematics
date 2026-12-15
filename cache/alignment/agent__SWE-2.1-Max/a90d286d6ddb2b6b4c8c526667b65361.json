@@ -1,0 +1,16 @@
+{
+ "concept_id": "normal-subgroup",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "Subgroup.Normal is exactly Judson's normal subgroup",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Subgroup.Normal",
+    "role": "defines"
+   }
+  ]
+ }
+}

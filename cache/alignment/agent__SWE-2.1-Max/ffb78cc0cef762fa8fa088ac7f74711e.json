@@ -1,0 +1,16 @@
+{
+ "concept_id": "isomorph-theorem-lcm",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.55,
+  "justification": "the order in a product being the lcm was not found as a standalone theorem in scope; closest is exponent machinery",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Monoid.exponent",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

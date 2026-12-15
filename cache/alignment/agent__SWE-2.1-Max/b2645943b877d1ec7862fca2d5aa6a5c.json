@@ -1,0 +1,16 @@
+{
+ "concept_id": "automorphism",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.9,
+  "justification": "MulAut G is exactly the automorphism group",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "MulAut",
+    "role": "defines"
+   }
+  ]
+ }
+}

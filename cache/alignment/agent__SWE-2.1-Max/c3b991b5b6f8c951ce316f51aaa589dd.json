@@ -1,0 +1,16 @@
+{
+ "concept_id": "quaternion-group",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "mathlib's QuaternionGroup n is the generalized quaternion group of order 4n; Judson's Q8 is the n=2 case",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "QuaternionGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

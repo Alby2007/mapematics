@@ -1,0 +1,16 @@
+{
+ "concept_id": "order-of-group",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "group order is Nat.card or Fintype.card of the type in mathlib, not a group-specific definition",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Nat.card",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

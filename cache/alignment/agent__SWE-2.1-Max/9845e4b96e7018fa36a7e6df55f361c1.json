@@ -1,0 +1,16 @@
+{
+ "concept_id": "burnside-counting-theorem",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group is exactly the Burnside counting formula; yaml-seeded",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group",
+    "role": "defines"
+   }
+  ]
+ }
+}

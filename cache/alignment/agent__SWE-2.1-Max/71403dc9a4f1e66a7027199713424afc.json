@@ -1,0 +1,16 @@
+{
+ "concept_id": "groups-proposition-7",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "cancellation is the CancelMonoid class content in mathlib, stated for monoids",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "CancelMonoid",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

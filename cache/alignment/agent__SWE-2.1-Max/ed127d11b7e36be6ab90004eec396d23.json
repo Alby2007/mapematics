@@ -1,0 +1,16 @@
+{
+ "concept_id": "cycle",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "Equiv.Perm.IsCycle is exactly Judson's cycle predicate",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm.IsCycle",
+    "role": "defines"
+   }
+  ]
+ }
+}

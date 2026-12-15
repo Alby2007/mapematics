@@ -1,0 +1,20 @@
+{
+ "concept_id": "commutator-subgroup",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.8,
+  "justification": "mathlib defines commutator of two subgroups and the instance Subgroup.commutator G G; the derived subgroup is commutator of G with itself",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "commutator",
+    "role": "defines"
+   },
+   {
+    "node_id": "Subgroup.commutator",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

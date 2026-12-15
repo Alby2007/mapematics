@@ -1,0 +1,16 @@
+{
+ "concept_id": "sylow-p-subgroup",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.9,
+  "justification": "the Sylow structure is exactly a Sylow p-subgroup bundled",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Sylow",
+    "role": "defines"
+   }
+  ]
+ }
+}

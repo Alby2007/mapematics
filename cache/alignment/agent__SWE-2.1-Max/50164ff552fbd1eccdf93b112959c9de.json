@@ -1,0 +1,11 @@
+{
+ "concept_id": "polar-coordinates",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "polar form is analysis, out of scope",
+  "label": "none",
+  "realizations": []
+ }
+}

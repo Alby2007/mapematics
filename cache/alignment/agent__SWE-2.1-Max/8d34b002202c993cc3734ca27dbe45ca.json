@@ -1,0 +1,16 @@
+{
+ "concept_id": "homomorph-proposition-homorphism-subgroup",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "MonoidHom.map_one and friends are the monoid-level versions of these homomorphism facts",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "MonoidHom.map_one",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

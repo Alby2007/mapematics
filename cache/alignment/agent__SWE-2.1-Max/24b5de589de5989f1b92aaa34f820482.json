@@ -1,0 +1,11 @@
+{
+ "concept_id": "right-regular-representation",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "mathlib develops everything with left actions; the right regular representation is not separately formalized",
+  "label": "none",
+  "realizations": []
+ }
+}

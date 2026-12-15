@@ -1,0 +1,11 @@
+{
+ "concept_id": "distance-preserving-map",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.9,
+  "justification": "isometries of Euclidean space live in mathlib's geometry, out of scope",
+  "label": "none",
+  "realizations": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "sylow-corollary-1",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.65,
+  "justification": "the p-group/prime-power-order equivalence lives in the IsPGroup API in mathlib rather than as a corollary",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "IsPGroup",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

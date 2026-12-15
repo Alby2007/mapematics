@@ -1,0 +1,16 @@
+{
+ "concept_id": "euler-phi-function",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "Nat.totient is exactly Euler's phi, but it is a boundary node outside the extraction scope",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Nat.totient",
+    "role": "defines"
+   }
+  ]
+ }
+}

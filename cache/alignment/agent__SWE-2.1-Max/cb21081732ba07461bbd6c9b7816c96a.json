@@ -1,0 +1,16 @@
+{
+ "concept_id": "left-regular-representation",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "mathlib's version is the action of a group on itself and the embedding MulAction.toPerm for any faithful action",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "MulAction.toPerm",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "struct-theorem-2",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "mathlib's version is for finitely generated abelian groups as a direct sum with ZMod factors, additive-flavored; yaml-seeded",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "AddCommGroup.equiv_free_prod_directSum_zmod",
+    "role": "defines"
+   }
+  ]
+ }
+}

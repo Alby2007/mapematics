@@ -1,0 +1,16 @@
+{
+ "concept_id": "permute-theorem-4",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "alternatingGroup is literally defined as a subgroup of the permutation type",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "alternatingGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

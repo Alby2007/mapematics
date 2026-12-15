@@ -1,0 +1,16 @@
+{
+ "concept_id": "permute-proposition-1",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "Equiv.Perm.Disjoint.commute is exactly that disjoint permutations commute",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm.Disjoint.commute",
+    "role": "defines"
+   }
+  ]
+ }
+}

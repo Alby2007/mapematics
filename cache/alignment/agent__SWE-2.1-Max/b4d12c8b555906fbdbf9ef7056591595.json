@@ -1,0 +1,11 @@
+{
+ "concept_id": "commutative-diagram",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.9,
+  "justification": "commutative diagrams are informal meta-notation; mathlib states commutation as equation lemmas",
+  "label": "none",
+  "realizations": []
+ }
+}

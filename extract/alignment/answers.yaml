@@ -1,0 +1,1956 @@
+# Hand-authored alignment answers (agent model: SWE-2.1-Max), prompt judson_alignment_v1.
+# Format:
+#   concept-id:
+#     label: exact|more_general|more_specific|reformulated|none
+#     confidence: 0.0-1.0
+#     justification: one line
+#     realizations: [[node-id, role], ...]   # roles: defines | characterizes
+
+# ============ terms: groups chapter ============
+
+group:
+  label: exact
+  confidence: 0.98
+  justification: mathlib's Group class is exactly Judson's group
+  realizations:
+    - [Group, defines]
+
+binary-operation:
+  label: more_general
+  confidence: 0.6
+  justification: mathlib has no standalone binary-operation notion; the closest is the Mul/One typeclasses bundling operation with no axioms
+  realizations:
+    - [Mul, defines]
+
+associative:
+  label: reformulated
+  confidence: 0.7
+  justification: associativity is a field of the Group/Semigroup class in mathlib (mul_assoc), not a standalone definition
+  realizations:
+    - [Semigroup, characterizes]
+
+identity-element:
+  label: reformulated
+  confidence: 0.7
+  justification: the identity is the one field of the One/MulOneClass typeclass in mathlib rather than a defined element notion
+  realizations:
+    - [One, characterizes]
+
+inverse-element:
+  label: reformulated
+  confidence: 0.65
+  justification: inverses are the inv field of the Inv typeclass in mathlib rather than a standalone notion
+  realizations:
+    - [Inv, characterizes]
+
+abelian:
+  label: exact
+  confidence: 0.95
+  justification: mathlib's CommGroup class is exactly abelian groups
+  realizations:
+    - [CommGroup, defines]
+
+nonabelian:
+  label: none
+  confidence: 0.9
+  justification: mathlib has no nonabelian-group predicate; it is the negation of CommGroup and never definitional
+
+cancellation-laws:
+  label: more_general
+  confidence: 0.6
+  justification: mathlib bundles cancellation into the CancelMonoid class for monoids, more general than groups
+  realizations:
+    - [CancelMonoid, defines]
+
+cayley-table:
+  label: none
+  confidence: 0.95
+  justification: multiplication tables as objects do not exist in mathlib; the operation is a function
+
+quaternion-group:
+  label: more_general
+  confidence: 0.85
+  justification: mathlib's QuaternionGroup n is the generalized quaternion group of order 4n; Judson's Q8 is the n=2 case
+  realizations:
+    - [QuaternionGroup, defines]
+
+heisenberg-group:
+  label: none
+  confidence: 0.9
+  justification: no Heisenberg group of upper triangular unipotent matrices exists in the extraction scope
+
+symmetry:
+  label: none
+  confidence: 0.85
+  justification: geometric symmetry as a notion is not formalized in the group theory scope; only abstract isometry groups exist elsewhere
+
+permutation:
+  label: exact
+  confidence: 0.85
+  justification: a permutation of a type is exactly an Equiv.Perm self-equivalence; boundary node since Equiv is out of scope
+  realizations:
+    - [Equiv.Perm, defines]
+
+rigid-motion:
+  label: none
+  confidence: 0.85
+  justification: rigid motions of geometric figures are not in the extraction scope; mathlib's isometries live in analysis/geometry
+
+
+# ============ terms: cyclic chapter ============
+
+cyclic-subgroup:
+  label: reformulated
+  confidence: 0.8
+  justification: mathlib uses zpowers x (the range of integer powers) or Subgroup.closure {x} rather than a named cyclic-subgroup definition
+  realizations:
+    - [Subgroup.zpowers, defines]
+
+cyclic-group:
+  label: exact
+  confidence: 0.95
+  justification: IsCyclic is exactly Judson's cyclic group predicate
+  realizations:
+    - [IsCyclic, defines]
+
+cyclic-generator:
+  label: reformulated
+  confidence: 0.6
+  justification: no standalone generator notion; membership x in zpowers x or IsCyclic.exists_generator witnesses it
+  realizations:
+    - [IsCyclic, characterizes]
+
+order-of-element:
+  label: more_general
+  confidence: 0.85
+  justification: mathlib's orderOf is defined for any monoid, not just groups
+  realizations:
+    - [orderOf, defines]
+
+complex-numbers:
+  label: none
+  confidence: 0.8
+  justification: Complex is outside the group theory extraction scope entirely
+
+real-part:
+  label: none
+  confidence: 0.95
+  justification: complex number machinery is out of scope
+
+imaginary-part:
+  label: none
+  confidence: 0.95
+  justification: complex number machinery is out of scope
+
+complex-conjugate:
+  label: none
+  confidence: 0.95
+  justification: complex number machinery is out of scope
+
+absolute-value:
+  label: none
+  confidence: 0.9
+  justification: complex absolute value is analysis, out of scope
+
+rectangular-form:
+  label: none
+  confidence: 0.95
+  justification: coordinate forms of complex numbers are out of scope
+
+polar-coordinates:
+  label: none
+  confidence: 0.95
+  justification: polar form is analysis, out of scope
+
+circle-group:
+  label: none
+  confidence: 0.85
+  justification: the circle group T lives in complex analysis in mathlib, outside the extraction scope
+
+roots-of-unity:
+  label: none
+  confidence: 0.75
+  justification: rootsOfUnity exists in mathlib's field theory outside the scope; Complex.mem_rootsOfUnity resolved in the yaml but is absent from the graph
+
+primitive-root-of-unity:
+  label: none
+  confidence: 0.8
+  justification: IsPrimitiveRoot is in mathlib's ring/field theory, outside the extraction scope
+
+torsion-subgroup:
+  label: more_general
+  confidence: 0.7
+  justification: mathlib's AddCommGroup.torsion / torsionSubgroup machinery is additive-flavored and lives on commutative groups
+  realizations:
+    - [CommGroup.torsion, characterizes]
+
+# ============ terms: permutation chapter ============
+
+symmetric-group:
+  label: exact
+  confidence: 0.85
+  justification: the symmetric group on n letters is Equiv.Perm of a finite type; boundary node since Equiv is out of scope
+  realizations:
+    - [Equiv.Perm, defines]
+
+permutation-group:
+  label: reformulated
+  confidence: 0.7
+  justification: mathlib does not define permutation group as a notion; any subgroup of Equiv.Perm is one
+  realizations:
+    - [Equiv.Perm, characterizes]
+
+cycle:
+  label: exact
+  confidence: 0.85
+  justification: Equiv.Perm.IsCycle is exactly Judson's cycle predicate
+  realizations:
+    - [Equiv.Perm.IsCycle, defines]
+
+disjoint-cycles:
+  label: exact
+  confidence: 0.85
+  justification: Equiv.Perm.Disjoint is exactly disjointness of permutations
+  realizations:
+    - [Equiv.Perm.Disjoint, defines]
+
+transposition:
+  label: reformulated
+  confidence: 0.75
+  justification: mathlib uses Equiv.swap a b (boundary) for transpositions; no separate transposition type
+  realizations:
+    - [Equiv.swap, characterizes]
+
+even-permutation:
+  label: reformulated
+  confidence: 0.75
+  justification: even permutations are the kernel of the sign homomorphism, i.e. elements of alternatingGroup, not a named notion
+  realizations:
+    - [alternatingGroup, characterizes]
+
+odd-permutation:
+  label: none
+  confidence: 0.85
+  justification: odd permutations are merely the complement of the sign kernel; no named mathlib notion
+
+alternating-group:
+  label: exact
+  confidence: 0.95
+  justification: mathlib's alternatingGroup is exactly the even permutations
+  realizations:
+    - [alternatingGroup, defines]
+
+dihedral-group:
+  label: reformulated
+  confidence: 0.8
+  justification: mathlib's DihedralGroup n is defined abstractly by generators and relations, not as symmetries of the n-gon
+  realizations:
+    - [DihedralGroup, defines]
+
+orbit:
+  label: exact
+  confidence: 0.95
+  justification: MulAction.orbit is exactly the orbit of a point under an action
+  realizations:
+    - [MulAction.orbit, defines]
+
+transitive-action:
+  label: exact
+  confidence: 0.9
+  justification: MulAction.IsPretransitive is exactly transitivity of an action
+  realizations:
+    - [MulAction.IsPretransitive, defines]
+
+# ============ terms: cosets chapter ============
+
+left-coset:
+  label: reformulated
+  confidence: 0.7
+  justification: mathlib treats cosets as pointwise translates a * H of the subgroup as a set, not a named type
+  realizations:
+    - [Subgroup, characterizes]
+
+right-coset:
+  label: reformulated
+  confidence: 0.65
+  justification: right cosets are pointwise translates H * a in mathlib, not a named type
+  realizations:
+    - [Subgroup, characterizes]
+
+coset-representative:
+  label: none
+  confidence: 0.85
+  justification: no formalized notion of chosen coset representative; any element of the coset serves
+
+index-of-subgroup:
+  label: exact
+  confidence: 0.9
+  justification: Subgroup.index is exactly [G:H]
+  realizations:
+    - [Subgroup.index, defines]
+
+euler-phi-function:
+  label: exact
+  confidence: 0.85
+  justification: Nat.totient is exactly Euler's phi, but it is a boundary node outside the extraction scope
+  realizations:
+    - [Nat.totient, defines]
+
+cycle-structure:
+  label: exact
+  confidence: 0.8
+  justification: Equiv.Perm.cycleType is the cycle structure as a multiset of lengths
+  realizations:
+    - [Equiv.Perm.cycleType, defines]
+
+conjugate-elements:
+  label: more_general
+  confidence: 0.7
+  justification: mathlib's IsConj predicate works in monoids, not only groups
+  realizations:
+    - [IsConj, defines]
+
+double-coset:
+  label: none
+  confidence: 0.85
+  justification: double cosets HxK are not a formalized notion in the extraction scope
+
+# ============ terms: isomorphism chapter ============
+
+isomorphic-groups:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib uses the type of MulEquiv isomorphisms (or Nonempty of it) instead of an isomorphic predicate
+  realizations:
+    - [MulEquiv, characterizes]
+
+isomorphism:
+  label: exact
+  confidence: 0.9
+  justification: MulEquiv is exactly a bijective homomorphism bundled
+  realizations:
+    - [MulEquiv, defines]
+
+up-to-isomorphism:
+  label: none
+  confidence: 0.9
+  justification: classification modulo isomorphism is a mathematical practice, not a formalized notion
+
+left-regular-representation:
+  label: more_general
+  confidence: 0.7
+  justification: mathlib's version is the action of a group on itself and the embedding MulAction.toPerm for any faithful action
+  realizations:
+    - [MulAction.toPerm, characterizes]
+
+right-regular-representation:
+  label: none
+  confidence: 0.85
+  justification: mathlib develops everything with left actions; the right regular representation is not separately formalized
+
+external-direct-product:
+  label: exact
+  confidence: 0.85
+  justification: the product group structure on G x H is exactly the external direct product
+  realizations:
+    - [Prod.instGroup, defines]
+
+internal-direct-product:
+  label: reformulated
+  confidence: 0.65
+  justification: mathlib does not name internal direct products; they appear as MulEquiv isomorphisms G x H ~= K or central decompositions
+  realizations:
+    - [MulEquiv, characterizes]
+
+automorphism:
+  label: exact
+  confidence: 0.9
+  justification: MulAut G is exactly the automorphism group
+  realizations:
+    - [MulAut, defines]
+
+inner-automorphism:
+  label: exact
+  confidence: 0.85
+  justification: MulAut.conj is conjugation by a fixed element, exactly Judson's inner automorphism
+  realizations:
+    - [MulAut.conj, defines]
+
+# ============ terms: normal chapter ============
+
+normal-subgroup:
+  label: exact
+  confidence: 0.95
+  justification: Subgroup.Normal is exactly Judson's normal subgroup
+  realizations:
+    - [Subgroup.Normal, defines]
+
+quotient-group:
+  label: exact
+  confidence: 0.95
+  justification: the quotient group instance on G/N is exactly Judson's factor group
+  realizations:
+    - [QuotientGroup.Quotient.group, defines]
+
+simple-group:
+  label: exact
+  confidence: 0.95
+  justification: IsSimpleGroup is exactly Judson's simple group
+  realizations:
+    - [IsSimpleGroup, defines]
+
+commutator-subgroup:
+  label: reformulated
+  confidence: 0.8
+  justification: mathlib defines commutator of two subgroups and the instance Subgroup.commutator G G; the derived subgroup is commutator of G with itself
+  realizations:
+    - [commutator, defines]
+    - [Subgroup.commutator, characterizes]
+
+# ============ terms: homomorphism chapter ============
+
+homomorphism:
+  label: more_general
+  confidence: 0.85
+  justification: MonoidHom is defined for monoids, not only groups
+  realizations:
+    - [MonoidHom, defines]
+
+homomorphic-image:
+  label: more_general
+  confidence: 0.8
+  justification: the image is MonoidHom.mrange, again for monoids
+  realizations:
+    - [MonoidHom.mrange, defines]
+
+kernel:
+  label: more_general
+  confidence: 0.8
+  justification: MonoidHom.ker is defined for homomorphisms of monoids
+  realizations:
+    - [MonoidHom.ker, defines]
+
+natural-homomorphism:
+  label: exact
+  confidence: 0.8
+  justification: the natural projection onto the quotient is QuotientGroup.mk in mathlib
+  realizations:
+    - [QuotientGroup.mk, characterizes]
+
+canonical-homomorphism:
+  label: exact
+  confidence: 0.8
+  justification: same map as the natural homomorphism, QuotientGroup.mk; Judson treats natural and canonical as synonyms
+  realizations:
+    - [QuotientGroup.mk, defines]
+
+commutative-diagram:
+  label: none
+  confidence: 0.9
+  justification: commutative diagrams are informal meta-notation; mathlib states commutation as equation lemmas
+
+# ============ terms: matrix chapter (classical groups out of extraction scope) ============
+
+linear-transformation:
+  label: none
+  confidence: 0.9
+  justification: linear transformations are linear algebra (LinearMap), outside the group extraction scope
+
+invertible-matrix:
+  label: none
+  confidence: 0.9
+  justification: matrix invertibility is outside the extraction scope
+
+general-linear-group:
+  label: none
+  confidence: 0.95
+  justification: Matrix.GeneralLinearGroup resolves in the yaml but is entirely absent from the extraction scope; documented scope gap
+
+special-linear-group:
+  label: none
+  confidence: 0.95
+  justification: Matrix.SpecialLinearGroup is absent from the extraction scope; documented scope gap
+
+orthogonal-matrix:
+  label: none
+  confidence: 0.9
+  justification: orthogonal matrices are outside the extraction scope
+
+orthogonal-group:
+  label: none
+  confidence: 0.95
+  justification: Matrix.orthogonalGroup resolves in the yaml but is absent from the graph; documented scope gap
+
+special-orthogonal-group:
+  label: none
+  confidence: 0.9
+  justification: Matrix.specialOrthogonalGroup is absent from the extraction scope
+
+euclidean-inner-product:
+  label: none
+  confidence: 0.95
+  justification: inner products are analysis/linear algebra, out of scope
+
+distance:
+  label: none
+  confidence: 0.95
+  justification: metric distance is outside the extraction scope
+
+orthonormal-set:
+  label: none
+  confidence: 0.95
+  justification: orthonormality is outside the extraction scope
+
+distance-preserving-map:
+  label: none
+  confidence: 0.9
+  justification: isometries of Euclidean space live in mathlib's geometry, out of scope
+
+euclidean-group:
+  label: none
+  confidence: 0.9
+  justification: the Euclidean isometry group is outside the extraction scope
+
+isometry:
+  label: none
+  confidence: 0.9
+  justification: isometries are outside the extraction scope
+
+glide-reflection:
+  label: none
+  confidence: 0.95
+  justification: plane isometry classification is outside the extraction scope
+
+symmetry-group:
+  label: none
+  confidence: 0.85
+  justification: symmetry groups of figures or lattices are not formalized in scope
+
+lattice:
+  label: none
+  confidence: 0.95
+  justification: discrete plane lattices are outside the extraction scope
+
+basis-of-lattice:
+  label: none
+  confidence: 0.95
+  justification: lattice bases are outside the extraction scope
+
+unimodular:
+  label: none
+  confidence: 0.9
+  justification: unimodularity of integer matrices is outside the extraction scope
+
+space-group:
+  label: none
+  confidence: 0.95
+  justification: crystallographic space groups do not exist in mathlib at the pinned commit
+
+translation-subgroup:
+  label: none
+  confidence: 0.9
+  justification: translations of Euclidean space are outside the extraction scope
+
+point-of-lattice:
+  label: none
+  confidence: 0.95
+  justification: lattice points are outside the extraction scope
+
+semidirect-product:
+  label: exact
+  confidence: 0.85
+  justification: mathlib's SemidirectProduct structure is exactly the semidirect product
+  realizations:
+    - [SemidirectProduct, defines]
+
+# ============ terms: structure chapter ============
+
+generating-set:
+  label: exact
+  confidence: 0.8
+  justification: Subgroup.closure S is the subgroup generated by a set; generation means closure equals the whole group
+  realizations:
+    - [Subgroup.closure, defines]
+
+finitely-generated:
+  label: reformulated
+  confidence: 0.65
+  justification: mathlib uses Group.FG or finite generating sets via Subgroup.closure, not a standalone finitely-generated predicate
+  realizations:
+    - [Group.FG, characterizes]
+
+p-group:
+  label: exact
+  confidence: 0.9
+  justification: IsPGroup is exactly Judson's p-group
+  realizations:
+    - [IsPGroup, defines]
+
+subnormal-series:
+  label: none
+  confidence: 0.85
+  justification: mathlib has no subnormal series type in the extraction scope; composition series machinery is absent entirely
+
+normal-series:
+  label: none
+  confidence: 0.85
+  justification: no normal series type exists in the extraction scope
+
+series-length:
+  label: none
+  confidence: 0.9
+  justification: depends on the absent series type
+
+series-refinement:
+  label: none
+  confidence: 0.9
+  justification: depends on the absent series type; Schreier refinement is not in scope
+
+isomorphic-series:
+  label: none
+  confidence: 0.9
+  justification: series isomorphism (Jordan-Hoelder content) is absent from the extraction scope
+
+composition-series:
+  label: none
+  confidence: 0.9
+  justification: CompositionSeries does not exist in the extraction scope; mathlib's version lives in order/lattice theory
+
+principal-series:
+  label: none
+  confidence: 0.9
+  justification: no principal series type in scope
+
+solvable-group:
+  label: exact
+  confidence: 0.85
+  justification: Group.IsSolvable is exactly Judson's solvable group
+  realizations:
+    - [Group.IsSolvable, defines]
+
+torsion-group:
+  label: reformulated
+  confidence: 0.55
+  justification: mathlib does not define torsion groups for nonabelian groups in scope; additive torsion machinery is closest
+  realizations:
+    - [AddCommGroup.torsion, characterizes]
+
+derived-series:
+  label: exact
+  confidence: 0.85
+  justification: derivedSeries is exactly the descending commutator series
+  realizations:
+    - [derivedSeries, defines]
+
+# ============ terms: actions chapter ============
+
+group-action:
+  label: exact
+  confidence: 0.95
+  justification: MulAction is exactly Judson's left group action / G-set
+  realizations:
+    - [MulAction, defines]
+
+conjugation-action:
+  label: reformulated
+  confidence: 0.75
+  justification: mathlib models conjugation as the action of ConjAct, the group acting on itself through the conjugation typewrapper
+  realizations:
+    - [ConjAct, characterizes]
+
+g-equivalent:
+  label: reformulated
+  confidence: 0.7
+  justification: orbit equivalence is the relation underlying MulAction.orbitRel in mathlib
+  realizations:
+    - [MulAction.orbitRel, characterizes]
+
+fixed-point-set:
+  label: exact
+  confidence: 0.85
+  justification: MulAction.fixedBy is exactly the fixed point set of one element; fixedPoints is the set fixed by all
+  realizations:
+    - [MulAction.fixedBy, defines]
+    - [MulAction.fixedPoints, characterizes]
+
+stabilizer-subgroup:
+  label: exact
+  confidence: 0.95
+  justification: MulAction.stabilizer is exactly the stabilizer/isotropy subgroup
+  realizations:
+    - [MulAction.stabilizer, defines]
+
+conjugacy-class:
+  label: exact
+  confidence: 0.9
+  justification: ConjClasses is exactly the type of conjugacy classes
+  realizations:
+    - [ConjClasses, defines]
+
+class-equation:
+  label: reformulated
+  confidence: 0.75
+  justification: the class equation appears as the decomposition MulAction.selfEquivSigmaOrbitsQuotientStabilizer rather than a numeric equation
+  realizations:
+    - [MulAction.selfEquivSigmaOrbitsQuotientStabilizer, characterizes]
+
+np-complete:
+  label: none
+  confidence: 0.98
+  justification: computational complexity is entirely outside group theory scope
+
+switching-function:
+  label: none
+  confidence: 0.95
+  justification: boolean switching functions are outside the extraction scope
+
+boolean-function:
+  label: none
+  confidence: 0.95
+  justification: boolean functions are outside the extraction scope
+
+equivalence-class:
+  label: none
+  confidence: 0.8
+  justification: general equivalence classes are set theory machinery, not group theory nodes in scope
+
+faithful-action:
+  label: exact
+  confidence: 0.8
+  justification: FaithfulSMul is the faithful-action typeclass in mathlib
+  realizations:
+    - [FaithfulSMul, characterizes]
+
+graph:
+  label: none
+  confidence: 0.95
+  justification: combinatorial graphs are outside the group extraction scope
+
+# ============ terms: sylow chapter ============
+
+p-subgroup:
+  label: reformulated
+  confidence: 0.65
+  justification: a p-subgroup is just a subgroup satisfying IsPGroup; no bundled notion in mathlib
+  realizations:
+    - [IsPGroup, characterizes]
+
+sylow-p-subgroup:
+  label: exact
+  confidence: 0.9
+  justification: the Sylow structure is exactly a Sylow p-subgroup bundled
+  realizations:
+    - [Sylow, defines]
+
+normalizer:
+  label: exact
+  confidence: 0.95
+  justification: Subgroup.normalizer is exactly the normalizer
+  realizations:
+    - [Subgroup.normalizer, defines]
+
+# ============ remaining core terms ============
+
+subgroup:
+  label: exact
+  confidence: 0.98
+  justification: Subgroup is exactly Judson's subgroup
+  realizations:
+    - [Subgroup, defines]
+
+trivial-subgroup:
+  label: reformulated
+  confidence: 0.8
+  justification: the trivial subgroup is the bottom element of the subgroup lattice in mathlib, not a named subgroup
+  realizations:
+    - [Subgroup.instBot, characterizes]
+
+proper-subgroup:
+  label: none
+  confidence: 0.9
+  justification: properness is just inequality with the top element; no named notion
+
+order-of-group:
+  label: reformulated
+  confidence: 0.75
+  justification: group order is Nat.card or Fintype.card of the type in mathlib, not a group-specific definition
+  realizations:
+    - [Nat.card, characterizes]
+
+finite-group:
+  label: reformulated
+  confidence: 0.7
+  justification: finiteness is the Fintype typeclass on the underlying type, not a group notion
+  realizations:
+    - [Fintype, characterizes]
+
+infinite-group:
+  label: reformulated
+  confidence: 0.65
+  justification: infiniteness is the Infinite typeclass on the underlying type
+  realizations:
+    - [Infinite, characterizes]
+
+group-of-units:
+  label: exact
+  confidence: 0.85
+  justification: the Units type with its group instance is exactly the group of units
+  realizations:
+    - [Units, defines]
+    - [Units.instGroup, characterizes]
+
+center:
+  label: exact
+  confidence: 0.95
+  justification: Subgroup.center is exactly the center of a group
+  realizations:
+    - [Subgroup.center, defines]
+
+centralizer:
+  label: exact
+  confidence: 0.9
+  justification: Subgroup.centralizer is exactly the centralizer subgroup
+  realizations:
+    - [Subgroup.centralizer, defines]
+
+# ============ example computations (batch-generated) ============
+
+actions-example-burnside:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-burnside-x7:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-color-square:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-conjugacy-class-d4:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-conjugacy-class-s3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-conjugacy-class-sn:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-conjugation:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-d4:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-gl2:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-left-cosets:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-left-mult:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-permute:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+actions-example-stabilizer:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cayley-group-table-example:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cosets-example-s3-cosets:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cosets-example-s3-index:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cosets-example-z6-cosets:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cosets-example-z6-index:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-2n:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-complex-add:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-polar:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-polar-mult:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-repeated-squares:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-s3-not-cyclic:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-u9:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-z16:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-z3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-example-z6:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+cyclic-theorem-demoivre:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+example-group-99-subgroups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+example-roots_unity:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+example-z15:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+gl2-example:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-gl2-subgroup:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-multiplicative-subgroup:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-nonabelian:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-quaterions:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-sl2:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-subgroup-h:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+groups-example-zn-arithmetic-laws:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homo_cyclic:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-circle-group:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-g2-to-r:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-gl2:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-gn:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-kernel:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-third-isomorphism:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-z7:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+homomorph-example-zn:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+integers-as-group:
+  label: exact
+  confidence: 0.8
+  justification: the additive group structure on the integers is exactly this example object
+  realizations:
+    - [Int.instAddCommGroup, defines]
+integers-mod-5-example:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+integers-mod-6-multiplication:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+integers-mod-n:
+  label: exact
+  confidence: 0.7
+  justification: ZMod n is exactly the integers mod n; boundary node since ZMod is outside the extraction scope
+  realizations:
+    - [ZMod, defines]
+isomorph-example-d6-product:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-not-isomorph:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-r2-product:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-rational:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-real:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-s3-not-a-product:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-units:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z12xz60:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z2n:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z2xz2:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z2xz3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z4:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+isomorph-example-z6-product:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+klein-four-group:
+  label: more_specific
+  confidence: 0.6
+  justification: mathlib only has the Klein four group as alternatingGroup.kleinFour inside A4, not standalone
+  realizations:
+    - [alternatingGroup.kleinFour, defines]
+matrix-example-determinant:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+matrix-example-linear-transform:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+matrix-example-on-preserves-length:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+matrix-inverse-matrix:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+matrix-orthogonal:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+nonzero-complex-numbers-as-group:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+normal-example-abelian:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+normal-example-factor-s3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+normal-example-factor-z3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+normal-example-factor_dn:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+normal-example-s3:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+orthogonal-group-2-example:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-cycle-mult:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-cycle-notation:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-cycle-products:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-cycles-disjoint:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-d4-group:
+  label: more_general
+  confidence: 0.55
+  justification: mathlib DihedralGroup n is the abstract family by generators and relations; the example is the concrete D4 of the square
+  realizations:
+    - [DihedralGroup, defines]
+permute-example-s4:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-s4-nonabelian:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-s5:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+permute-example-transpositions:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+solvable:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-abelian-540:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-composition-series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-finite-groups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-infinite-groups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-isomorph-series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-normal-series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-refinement:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-sn_series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-subnormal-series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+struct-example-z-series:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-5-sylow-subgroups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-a5-subgroups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-group-20-not-simple:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-group-48:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-group-56:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-group-pn:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+sylow-example-sylow-group-1645-subgroups:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+units-mod-8:
+  label: none
+  confidence: 0.9
+  justification: worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope
+
+# ============ results: groups chapter ============
+
+groups-proposition-2:
+  label: reformulated
+  confidence: 0.7
+  justification: uniqueness of the identity is a consequence of the MulOneClass axioms in mathlib, not a separately stated theorem
+  realizations:
+    - [Semigroup, characterizes]
+
+groups-proposition-3:
+  label: reformulated
+  confidence: 0.65
+  justification: uniqueness of inverses follows from the group axioms in mathlib, no standalone theorem
+  realizations:
+    - [Group, characterizes]
+
+groups-proposition-5:
+  label: exact
+  confidence: 0.85
+  justification: inv_inv is exactly the inverse of the inverse
+  realizations:
+    - [inv_inv, defines]
+
+groups-proposition-7:
+  label: more_general
+  confidence: 0.7
+  justification: cancellation is the CancelMonoid class content in mathlib, stated for monoids
+  realizations:
+    - [CancelMonoid, characterizes]
+
+groups-proposition-8:
+  label: reformulated
+  confidence: 0.7
+  justification: the subgroup closure conditions are the fields of the Subgroup structure itself in mathlib
+  realizations:
+    - [Subgroup, characterizes]
+
+groups-proposition-group-equations:
+  label: reformulated
+  confidence: 0.65
+  justification: solvability of ax=b is inversion and multiplication in mathlib, not a named theorem
+  realizations:
+    - [Group, characterizes]
+
+groups-proposition-inverse-of-products:
+  label: more_general
+  confidence: 0.8
+  justification: mul_inv_rev is stated for monoids/division monoids in mathlib
+  realizations:
+    - [mul_inv_rev, defines]
+
+groups-proposition-subgroup:
+  label: reformulated
+  confidence: 0.6
+  justification: the one-step subgroup criterion is implicit in the Subgroup structure and closure lemmas, not a standalone iff
+  realizations:
+    - [Subgroup, characterizes]
+
+groups-proposition-zn-equiv-classes:
+  label: none
+  confidence: 0.8
+  justification: arithmetic laws of Z/nZ are ring theory instances on ZMod, which is outside the extraction scope
+
+groups-theorem-exponent-laws:
+  label: more_general
+  confidence: 0.7
+  justification: zpow_add and zpow_mul are stated for groups but as separate equation lemmas, not a collected laws-of-exponents theorem
+  realizations:
+    - [zpow_add, characterizes]
+    - [zpow_mul, characterizes]
+
+# ============ results: cyclic chapter ============
+
+cyclic-theorem-subgroup:
+  label: exact
+  confidence: 0.85
+  justification: Subgroup.zpowers a is exactly the cyclic subgroup generated by a
+  realizations:
+    - [Subgroup.zpowers, defines]
+
+cyclic-corollary-1:
+  label: exact
+  confidence: 0.8
+  justification: Int.subgroup_cyclic states subgroups of the integers are cyclic, the nZ classification
+  realizations:
+    - [Int.subgroup_cyclic, defines]
+
+cyclic-proposition-3:
+  label: none
+  confidence: 0.9
+  justification: the circle group is outside the extraction scope
+
+cyclic-theorem-5:
+  label: none
+  confidence: 0.9
+  justification: De Moivre-type complex exponentiation is outside the extraction scope
+
+cyclic-theorem-6:
+  label: none
+  confidence: 0.85
+  justification: roots of unity in the circle group are outside the extraction scope
+
+cyclic-proposition-polar-mult:
+  label: none
+  confidence: 0.95
+  justification: polar multiplication of complex numbers is outside the extraction scope
+
+cyclic-theorem-abelian:
+  label: exact
+  confidence: 0.85
+  justification: IsCyclic.commGroup is exactly that cyclic groups are commutative
+  realizations:
+    - [IsCyclic.commGroup, defines]
+
+cyclic-theorem-cyclic-subgroups:
+  label: reformulated
+  confidence: 0.55
+  justification: mathlib has this only for specific groups (Int.subgroup_cyclic for Z); the general statement for arbitrary cyclic groups was not found in scope
+  realizations:
+    - [Int.subgroup_cyclic, characterizes]
+
+cyclic-proposition-subgrp-order:
+  label: exact
+  confidence: 0.8
+  justification: orderOf_dvd_iff_pow_eq_one is exactly a^k=e iff the order divides k
+  realizations:
+    - [orderOf_dvd_iff_pow_eq_one, defines]
+
+cyclic-theorem-cyclic-orders:
+  label: exact
+  confidence: 0.8
+  justification: orderOf_pow computes the order of a power as n/gcd(k,n)
+  realizations:
+    - [orderOf_pow, defines]
+
+cyclic-corollary-mod-n-generators:
+  label: none
+  confidence: 0.75
+  justification: generators of ZMod n are a number-theoretic fact on ZMod, which is outside the extraction scope
+
+# ============ results: permutation chapter ============
+
+permute-theorem-1:
+  label: reformulated
+  confidence: 0.7
+  justification: Fintype.card_perm gives the n! count but it is a boundary node; the group structure on Equiv.Perm is out of scope
+  realizations:
+    - [Fintype.card_perm, characterizes]
+
+permute-proposition-1:
+  label: exact
+  confidence: 0.85
+  justification: Equiv.Perm.Disjoint.commute is exactly that disjoint permutations commute
+  realizations:
+    - [Equiv.Perm.Disjoint.commute, defines]
+
+permute-theorem-2:
+  label: reformulated
+  confidence: 0.75
+  justification: mathlib decomposes permutations via cycleFactorsFinset into a finset product, not a list product
+  realizations:
+    - [Equiv.Perm.truncCycleFactors, defines]
+
+permute-proposition-2:
+  label: reformulated
+  confidence: 0.7
+  justification: generation by transpositions is mem_closure_isSwap, stated as closure membership rather than a product representation
+  realizations:
+    - [mem_closure_isSwap, characterizes]
+
+permute-lemma-identity-even-trans:
+  label: reformulated
+  confidence: 0.65
+  justification: parity of transposition counts is the well-definedness of sign in mathlib, not a separately stated lemma about the identity
+  realizations:
+    - [Equiv.Perm.sign, characterizes]
+
+permute-theorem-even-and-odd:
+  label: reformulated
+  confidence: 0.75
+  justification: parity being well-defined is exactly the content of the sign homomorphism in mathlib
+  realizations:
+    - [Equiv.Perm.sign, characterizes]
+
+permute-proposition-3:
+  label: none
+  confidence: 0.75
+  justification: the n!/2 count for A_n was not found in the extraction scope
+
+permute-theorem-4:
+  label: exact
+  confidence: 0.85
+  justification: alternatingGroup is literally defined as a subgroup of the permutation type
+  realizations:
+    - [alternatingGroup, defines]
+
+permute-theorem-5:
+  label: reformulated
+  confidence: 0.6
+  justification: mathlib's DihedralGroup is abstract with card 2n proved (DihedralGroup.card), not exhibited as a subgroup of S_n
+  realizations:
+    - [DihedralGroup.card, characterizes]
+
+permute-theorem-dn-generator:
+  label: reformulated
+  confidence: 0.7
+  justification: mathlib defines DihedralGroup by exactly these generators and relations, so the content is definitional there
+  realizations:
+    - [DihedralGroup, characterizes]
+
+permute-proposition-motions-cube:
+  label: none
+  confidence: 0.95
+  justification: rigid motions of the cube are geometric, outside the extraction scope
+
+permute-theorem-7:
+  label: none
+  confidence: 0.95
+  justification: the cube rotation group isomorphism with S4 is not in the extraction scope
+
+# ============ results: cosets chapter ============
+
+cosets-lemma-theorem-1:
+  label: reformulated
+  confidence: 0.6
+  justification: coset equality conditions are scattered simp lemmas in mathlib rather than one collected equivalence theorem
+  realizations:
+    - [leftCoset_rightCoset, characterizes]
+
+cosets-theorem-theorem-2:
+  label: reformulated
+  confidence: 0.6
+  justification: the coset partition is implicit in the quotient type construction in mathlib, not a standalone partition theorem
+  realizations:
+    - [QuotientGroup.Quotient.group, characterizes]
+
+cosets-theorem-theorem-3:
+  label: reformulated
+  confidence: 0.65
+  justification: leftCoset_rightCoset is the equality of left and right coset spaces for normal subgroups; the general count equality is not separate
+  realizations:
+    - [leftCoset_rightCoset, characterizes]
+
+cosets-theorem-4:
+  label: reformulated
+  confidence: 0.6
+  justification: bijectivity of coset translation is left multiplication being a permutation in mathlib, not a coset-specific theorem
+  realizations:
+    - [Group, characterizes]
+
+lagrange-theorem:
+  label: exact
+  confidence: 0.98
+  justification: Subgroup.card_subgroup_dvd_card is exactly that the subgroup cardinality divides the group cardinality; yaml-seeded
+  realizations:
+    - [Subgroup.card_subgroup_dvd_card, defines]
+
+cosets-corollary-theorem-6:
+  label: exact
+  confidence: 0.85
+  justification: orderOf_dvd_natCard is exactly that the element order divides the group cardinality
+  realizations:
+    - [orderOf_dvd_natCard, defines]
+
+cosets-corollary-theorem-7:
+  label: exact
+  confidence: 0.9
+  justification: isCyclic_of_prime_card is exactly that prime-order groups are cyclic
+  realizations:
+    - [isCyclic_of_prime_card, defines]
+
+cosets-corollary-theorem-8:
+  label: exact
+  confidence: 0.8
+  justification: Subgroup.index_mul_card is the multiplicativity of indices in a tower
+  realizations:
+    - [Subgroup.index_mul_card, characterizes]
+
+cosets-proposition-theorem-10:
+  label: none
+  confidence: 0.85
+  justification: the nonexistence of an order-6 subgroup of A4 is a specific computation not present in mathlib
+
+cosets-theorem-theorem-11:
+  label: exact
+  confidence: 0.8
+  justification: ZMod.card_units_eq_totient is exactly |U(n)| = phi(n); boundary node since ZMod is out of scope
+  realizations:
+    - [ZMod.card_units_eq_totient, defines]
+
+euler-theorem:
+  label: more_general
+  confidence: 0.75
+  justification: pow_card_eq_one is the group-theoretic generalization of Euler's theorem to any finite group
+  realizations:
+    - [pow_card_eq_one, defines]
+
+fermat-little-theorem:
+  label: more_general
+  confidence: 0.7
+  justification: the little Fermat theorem is the prime case of pow_card_eq_one applied to units of ZMod p
+  realizations:
+    - [pow_card_eq_one, characterizes]
+
+cosets-theorem-cycle-length-theorem:
+  label: reformulated
+  confidence: 0.7
+  justification: conjugacy of permutations is governed by cycle type in mathlib (cycleType determines the conjugacy class), not length alone for individual cycles
+  realizations:
+    - [Equiv.Perm.IsCycle.conj, characterizes]
+
+# ============ results: isomorphism chapter ============
+
+isomorph-theorem-1:
+  label: reformulated
+  confidence: 0.7
+  justification: inverse, cardinality, and abelianness transfer are separate MulEquiv lemmas in mathlib, not a collected list
+  realizations:
+    - [MulEquiv, characterizes]
+
+isomorph-theorem-2:
+  label: reformulated
+  confidence: 0.55
+  justification: infinite cyclic groups being isomorphic to Z was not found as a stated theorem in scope; closest is the additive integers instance
+  realizations:
+    - [Int.instAddCommGroup, characterizes]
+
+isomorph-theorem-3:
+  label: none
+  confidence: 0.6
+  justification: finite cyclic groups being isomorphic to ZMod n was not found in the extraction scope; ZMod itself is out of scope
+
+isomorph-theorem-4:
+  label: more_general
+  confidence: 0.7
+  justification: isCyclic_of_prime_card gives cyclicity; the explicit isomorphism with ZMod p is out of scope
+  realizations:
+    - [isCyclic_of_prime_card, characterizes]
+
+isomorph-theorem-5:
+  label: none
+  confidence: 0.85
+  justification: isomorphism being an equivalence relation is meta-level in mathlib (MulEquiv has refl/symm/trans structure), not a theorem
+
+isomorph-theorem-7:
+  label: exact
+  confidence: 0.85
+  justification: Prod.instGroup is exactly the componentwise product group structure
+  realizations:
+    - [Prod.instGroup, defines]
+
+cayley-theorem:
+  label: reformulated
+  confidence: 0.8
+  justification: mathlib's version is the embedding of any group into its permutation type via the regular action (Equiv.Perm.subgroupOfMulAction)
+  realizations:
+    - [Equiv.Perm.subgroupOfMulAction, defines]
+    - [MulAction.toPerm_injective, characterizes]
+
+isomorph-theorem-directproducts:
+  label: reformulated
+  confidence: 0.55
+  justification: internal direct products are not a named notion in mathlib; the decomposition appears through MulEquiv constructions case by case
+  realizations:
+    - [MulEquiv, characterizes]
+
+isomorph-theorem-lcm:
+  label: reformulated
+  confidence: 0.55
+  justification: the order in a product being the lcm was not found as a standalone theorem in scope; closest is exponent machinery
+  realizations:
+    - [Monoid.exponent, characterizes]
+
+isomorph-corollary-2:
+  label: none
+  confidence: 0.7
+  justification: the lcm order formula for finite products was not found in the extraction scope
+
+cyclic-product-coprime-order:
+  label: none
+  confidence: 0.65
+  justification: the ZMod m x ZMod n cyclicity criterion is number-theoretic ZMod content outside the extraction scope
+
+isomorph-corollary-relatively-prime:
+  label: none
+  confidence: 0.7
+  justification: the Chinese remainder decomposition of ZMod is ring theory outside the extraction scope
+
+isomorph-corollary-4:
+  label: none
+  confidence: 0.7
+  justification: prime power decomposition of ZMod m is Chinese remainder content outside the extraction scope
+
+isomorph-theorem-9:
+  label: none
+  confidence: 0.7
+  justification: the n-fold internal direct product isomorphism was not found as a stated theorem in scope
+
+# ============ results: normal chapter ============
+
+normal-theorem-normal-equivalents:
+  label: exact
+  confidence: 0.8
+  justification: Subgroup.Normal is defined by the conjugation invariance condition and mathlib has the equivalence lemmas
+  realizations:
+    - [Subgroup.Normal, characterizes]
+
+normal-theorem-2:
+  label: exact
+  confidence: 0.9
+  justification: the quotient group instance is exactly cosets forming a group
+  realizations:
+    - [QuotientGroup.Quotient.group, defines]
+
+alternating-group-simple:
+  label: exact
+  confidence: 0.95
+  justification: alternatingGroup.isSimpleGroup is exactly simplicity of A_n for n>=5; yaml-seeded
+  realizations:
+    - [alternatingGroup.isSimpleGroup, defines]
+
+normal-lemma-1-normal-3cycle:
+  label: exact
+  confidence: 0.8
+  justification: Equiv.Perm.closure_three_cycles_eq_alternating is exactly that 3-cycles generate A_n
+  realizations:
+    - [Equiv.Perm.closure_three_cycles_eq_alternating, defines]
+
+normal-lemma-2-normal-3cycle:
+  label: none
+  confidence: 0.7
+  justification: the normal closure of a 3-cycle being all of A_n was not found as a separate lemma in scope
+
+normal-lemma-3-normal-3cycle:
+  label: none
+  confidence: 0.7
+  justification: this is internal machinery of mathlib's simplicity proof, present only as parts of alternatingGroup.isSimpleGroup
+
+# ============ results: homomorphism chapter ============
+
+homomorph-proposition-homorphism-subgroup:
+  label: more_general
+  confidence: 0.75
+  justification: MonoidHom.map_one and friends are the monoid-level versions of these homomorphism facts
+  realizations:
+    - [MonoidHom.map_one, characterizes]
+
+homomorph-theorem-1:
+  label: reformulated
+  confidence: 0.75
+  justification: normality of the kernel is an instance on MonoidHom.ker in mathlib rather than a standalone theorem
+  realizations:
+    - [MonoidHom.ker, characterizes]
+
+first-isomorphism-theorem:
+  label: reformulated
+  confidence: 0.9
+  justification: mathlib states it as the MulEquiv quotientKerEquivRange rather than the word isomorphic; yaml-seeded
+  realizations:
+    - [QuotientGroup.quotientKerEquivRange, defines]
+
+second-isomorphism-theorem:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib states it as the MulEquiv quotientInfEquivProdNormalQuotient; yaml-seeded
+  realizations:
+    - [QuotientGroup.quotientInfEquivProdNormalQuotient, defines]
+
+third-isomorphism-theorem:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib states it as the MulEquiv quotientQuotientEquivQuotient; yaml-seeded
+  realizations:
+    - [QuotientGroup.quotientQuotientEquivQuotient, defines]
+
+correspondence-theorem:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib states the correspondence as an order isomorphism comapMk'OrderIso rather than a bijection of subgroup sets
+  realizations:
+    - ["QuotientGroup.comapMk'OrderIso", defines]
+
+# ============ results: matrix chapter (all out of scope) ============
+
+matrix-lemma-1:
+  label: none
+  confidence: 0.95
+  justification: isometries fixing the origin being linear is geometry content outside the extraction scope
+
+matrix-proposition-1:
+  label: none
+  confidence: 0.95
+  justification: inner product axioms are outside the extraction scope
+
+matrix-theorem-2:
+  label: none
+  confidence: 0.9
+  justification: the Euclidean group of the plane is outside the extraction scope
+
+matrix-theorem-3:
+  label: none
+  confidence: 0.9
+  justification: the crystallographic restriction on finite plane symmetry groups is outside the extraction scope
+
+matrix-theorem-4:
+  label: none
+  confidence: 0.9
+  justification: translation lattices are outside the extraction scope
+
+matrix-theorem-5:
+  label: none
+  confidence: 0.9
+  justification: wallpaper point groups are outside the extraction scope
+
+matrix-theorem-6:
+  label: none
+  confidence: 0.95
+  justification: the 17 wallpaper groups are nowhere in mathlib
+
+matrix-theorem-orthnormal-matrix:
+  label: none
+  confidence: 0.95
+  justification: orthonormal column characterizations of orthogonal matrices are outside the extraction scope
+
+# ============ results: structure chapter ============
+
+struct-proposition-1:
+  label: reformulated
+  confidence: 0.7
+  justification: membership in a generated subgroup is the closure induction principle in mathlib rather than a product-form description
+  realizations:
+    - [Subgroup.closure, characterizes]
+
+struct-theorem-2:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib's version is for finitely generated abelian groups as a direct sum with ZMod factors, additive-flavored; yaml-seeded
+  realizations:
+    - [AddCommGroup.equiv_free_prod_directSum_zmod, defines]
+
+struct-theorem-3:
+  label: none
+  confidence: 0.9
+  justification: Jordan-Hoelder and composition series machinery are entirely absent from the extraction scope; documented gap
+
+fundamental-theorem-finite-abelian-groups:
+  label: more_general
+  confidence: 0.8
+  justification: mathlib proves it for finitely generated abelian groups, a strict generalization of the finite case
+  realizations:
+    - [AddCommGroup.equiv_free_prod_directSum_zmod, defines]
+
+cauchy-theorem-abelian-case:
+  label: more_specific
+  confidence: 0.6
+  justification: mathlib's exists_prime_orderOf_dvd_card is the full Cauchy theorem, of which the abelian case is a special case; inverted generality
+  realizations:
+    - [exists_prime_orderOf_dvd_card, characterizes]
+
+struct-lemma-direct-product-p-groups:
+  label: none
+  confidence: 0.6
+  justification: the primary decomposition of finite abelian groups is implicit in the main structure theorem, not a separate lemma in scope
+
+struct-lemma-p-group-order:
+  label: reformulated
+  confidence: 0.6
+  justification: the equivalence for p-groups and prime-power cardinality exists in mathlib's IsPGroup API rather than as an abelian-specific lemma
+  realizations:
+    - [IsPGroup, characterizes]
+
+struct-lemma-struct-finite-abelian:
+  label: none
+  confidence: 0.7
+  justification: the maximal-order split-off lemma is internal to the structure theorem proof and not separately present in scope
+
+# ============ results: actions chapter ============
+
+actions-proposition-1:
+  label: reformulated
+  confidence: 0.7
+  justification: orbit equivalence being an equivalence relation is bundled into MulAction.orbitRel as a Setoid in mathlib
+  realizations:
+    - [MulAction.orbitRel, characterizes]
+
+actions-proposition-2:
+  label: reformulated
+  confidence: 0.85
+  justification: MulAction.stabilizer is literally defined as a subgroup, so the content is definitional in mathlib
+  realizations:
+    - [MulAction.stabilizer, characterizes]
+
+actions-lemma-gset:
+  label: reformulated
+  confidence: 0.55
+  justification: conjugacy of stabilizers in an orbit exists in mathlib's stabilizer API but not as this exact equinumerosity lemma
+  realizations:
+    - [MulAction.stabilizer, characterizes]
+
+actions-proposition-action-function:
+  label: none
+  confidence: 0.8
+  justification: the induced action on function spaces for the switching-function application is not in the extraction scope
+
+orbit-stabilizer-theorem:
+  label: exact
+  confidence: 0.9
+  justification: MulAction.orbitEquivQuotientStabilizer is the orbit-stabilizer correspondence as an equivalence; yaml-seeded as quotient space
+  realizations:
+    - [MulAction.orbitEquivQuotientStabilizer, defines]
+    - [MulAction.card_orbit_mul_card_stabilizer_eq_card_group, characterizes]
+
+center-of-p-group-nontrivial:
+  label: exact
+  confidence: 0.85
+  justification: IsPGroup.center_nontrivial is exactly that p-groups have nontrivial center
+  realizations:
+    - [IsPGroup.center_nontrivial, defines]
+
+groups-of-order-p2-abelian:
+  label: exact
+  confidence: 0.9
+  justification: IsPGroup.isMulCommutative_of_card_eq_prime_sq is exactly that groups of order p^2 are abelian
+  realizations:
+    - [IsPGroup.isMulCommutative_of_card_eq_prime_sq, defines]
+
+burnside-counting-theorem:
+  label: exact
+  confidence: 0.95
+  justification: MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group is exactly the Burnside counting formula; yaml-seeded
+  realizations:
+    - [MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group, defines]
+
+# ============ results: sylow chapter ============
+
+cauchy-theorem:
+  label: exact
+  confidence: 0.9
+  justification: exists_prime_orderOf_dvd_card is exactly Cauchy's theorem
+  realizations:
+    - [exists_prime_orderOf_dvd_card, defines]
+
+first-sylow-theorem:
+  label: exact
+  confidence: 0.95
+  justification: Sylow.exists_subgroup_card_pow_prime is exactly the first Sylow theorem; yaml-seeded
+  realizations:
+    - [Sylow.exists_subgroup_card_pow_prime, defines]
+
+second-sylow-theorem:
+  label: reformulated
+  confidence: 0.85
+  justification: mathlib states conjugacy of Sylow subgroups as a pretransitive action instance rather than an exists-conjugating-element theorem; yaml-seeded
+  realizations:
+    - [Sylow.isPretransitive_of_finite, defines]
+
+third-sylow-theorem:
+  label: exact
+  confidence: 0.9
+  justification: card_sylow_modEq_one is exactly the counting part of the third Sylow theorem; yaml-seeded
+  realizations:
+    - [card_sylow_modEq_one, defines]
+
+sylow-corollary-1:
+  label: reformulated
+  confidence: 0.65
+  justification: the p-group/prime-power-order equivalence lives in the IsPGroup API in mathlib rather than as a corollary
+  realizations:
+    - [IsPGroup, characterizes]
+
+sylow-theorem-7:
+  label: none
+  confidence: 0.8
+  justification: simplicity forcing even order was not found in the extraction scope
+
+sylow-theorem-pq-cyclic:
+  label: none
+  confidence: 0.75
+  justification: the pq-order classification was not found in the extraction scope
+
+sylow-theorem-commutator-subgroup-theorem:
+  label: exact
+  confidence: 0.75
+  justification: normality of the commutator subgroup is the instance Subgroup.commutator_normal; abelianness of the quotient is the abelianization construction
+  realizations:
+    - [Subgroup.commutator_normal, defines]
+    - [Group.Abelianization, characterizes]
+
+sylow-lemma-distinct-conjugates:
+  label: none
+  confidence: 0.7
+  justification: the count of distinct H-conjugates of K was not found in the extraction scope
+
+sylow-lemma-hk-subgroup:
+  label: none
+  confidence: 0.65
+  justification: the |HK| product formula was not found in the extraction scope
+
+sylow-lemma-p-order:
+  label: none
+  confidence: 0.65
+  justification: the normalizing p-element membership lemma was not found in the extraction scope

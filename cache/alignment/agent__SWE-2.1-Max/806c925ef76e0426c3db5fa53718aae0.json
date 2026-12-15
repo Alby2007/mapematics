@@ -1,0 +1,20 @@
+{
+ "concept_id": "sylow-theorem-commutator-subgroup-theorem",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "normality of the commutator subgroup is the instance Subgroup.commutator_normal; abelianness of the quotient is the abelianization construction",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Subgroup.commutator_normal",
+    "role": "defines"
+   },
+   {
+    "node_id": "Group.Abelianization",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

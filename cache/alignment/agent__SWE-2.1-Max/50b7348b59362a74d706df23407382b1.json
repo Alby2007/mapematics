@@ -1,0 +1,16 @@
+{
+ "concept_id": "associative",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "associativity is a field of the Group/Semigroup class in mathlib (mul_assoc), not a standalone definition",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Semigroup",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

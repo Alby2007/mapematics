@@ -1,0 +1,11 @@
+{
+ "concept_id": "isomorph-corollary-4",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "prime power decomposition of ZMod m is Chinese remainder content outside the extraction scope",
+  "label": "none",
+  "realizations": []
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "concept_id": "fixed-point-set",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "MulAction.fixedBy is exactly the fixed point set of one element; fixedPoints is the set fixed by all",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "MulAction.fixedBy",
+    "role": "defines"
+   },
+   {
+    "node_id": "MulAction.fixedPoints",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

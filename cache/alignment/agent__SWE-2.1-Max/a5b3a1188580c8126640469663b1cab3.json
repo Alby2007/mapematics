@@ -1,0 +1,16 @@
+{
+ "concept_id": "cyclic-subgroup",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.8,
+  "justification": "mathlib uses zpowers x (the range of integer powers) or Subgroup.closure {x} rather than a named cyclic-subgroup definition",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Subgroup.zpowers",
+    "role": "defines"
+   }
+  ]
+ }
+}

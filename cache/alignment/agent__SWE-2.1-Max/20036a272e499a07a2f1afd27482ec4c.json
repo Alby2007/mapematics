@@ -1,0 +1,16 @@
+{
+ "concept_id": "actions-proposition-2",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "MulAction.stabilizer is literally defined as a subgroup, so the content is definitional in mathlib",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "MulAction.stabilizer",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

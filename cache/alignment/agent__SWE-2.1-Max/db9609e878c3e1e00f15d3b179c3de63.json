@@ -1,0 +1,16 @@
+{
+ "concept_id": "groups-proposition-group-equations",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.65,
+  "justification": "solvability of ax=b is inversion and multiplication in mathlib, not a named theorem",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Group",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

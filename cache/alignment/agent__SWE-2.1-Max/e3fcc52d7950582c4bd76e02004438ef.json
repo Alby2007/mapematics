@@ -1,0 +1,16 @@
+{
+ "concept_id": "lagrange-theorem",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.98,
+  "justification": "Subgroup.card_subgroup_dvd_card is exactly that the subgroup cardinality divides the group cardinality; yaml-seeded",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Subgroup.card_subgroup_dvd_card",
+    "role": "defines"
+   }
+  ]
+ }
+}

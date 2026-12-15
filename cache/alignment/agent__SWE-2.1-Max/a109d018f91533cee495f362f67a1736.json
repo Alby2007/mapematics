@@ -1,0 +1,16 @@
+{
+ "concept_id": "euler-theorem",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "pow_card_eq_one is the group-theoretic generalization of Euler's theorem to any finite group",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "pow_card_eq_one",
+    "role": "defines"
+   }
+  ]
+ }
+}

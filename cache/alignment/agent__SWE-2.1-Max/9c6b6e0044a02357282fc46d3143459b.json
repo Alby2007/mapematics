@@ -1,0 +1,11 @@
+{
+ "concept_id": "permute-theorem-7",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "the cube rotation group isomorphism with S4 is not in the extraction scope",
+  "label": "none",
+  "realizations": []
+ }
+}

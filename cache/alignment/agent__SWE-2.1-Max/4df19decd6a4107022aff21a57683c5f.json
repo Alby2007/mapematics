@@ -1,0 +1,11 @@
+{
+ "concept_id": "roots-of-unity",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "rootsOfUnity exists in mathlib's field theory outside the scope; Complex.mem_rootsOfUnity resolved in the yaml but is absent from the graph",
+  "label": "none",
+  "realizations": []
+ }
+}

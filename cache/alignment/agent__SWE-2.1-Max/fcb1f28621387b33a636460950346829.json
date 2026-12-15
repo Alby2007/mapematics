@@ -1,0 +1,16 @@
+{
+ "concept_id": "actions-proposition-1",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "orbit equivalence being an equivalence relation is bundled into MulAction.orbitRel as a Setoid in mathlib",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "MulAction.orbitRel",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

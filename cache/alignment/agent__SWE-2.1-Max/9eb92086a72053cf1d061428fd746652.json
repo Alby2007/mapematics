@@ -1,0 +1,16 @@
+{
+ "concept_id": "permute-lemma-identity-even-trans",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.65,
+  "justification": "parity of transposition counts is the well-definedness of sign in mathlib, not a separately stated lemma about the identity",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm.sign",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "cosets-theorem-4",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.6,
+  "justification": "bijectivity of coset translation is left multiplication being a permutation in mathlib, not a coset-specific theorem",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Group",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

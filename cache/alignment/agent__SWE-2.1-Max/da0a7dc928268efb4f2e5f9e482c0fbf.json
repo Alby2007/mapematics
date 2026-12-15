@@ -1,0 +1,16 @@
+{
+ "concept_id": "groups-proposition-5",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "inv_inv is exactly the inverse of the inverse",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "inv_inv",
+    "role": "defines"
+   }
+  ]
+ }
+}

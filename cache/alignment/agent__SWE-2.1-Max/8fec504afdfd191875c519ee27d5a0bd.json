@@ -1,0 +1,11 @@
+{
+ "concept_id": "cyclic-example-s3-not-cyclic",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.9,
+  "justification": "worked computation or illustration specific to the textbook; no declarable counterpart in the extraction scope",
+  "label": "none",
+  "realizations": []
+ }
+}

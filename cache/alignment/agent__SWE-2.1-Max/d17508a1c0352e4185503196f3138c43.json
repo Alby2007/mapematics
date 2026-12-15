@@ -1,0 +1,16 @@
+{
+ "concept_id": "center-of-p-group-nontrivial",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "IsPGroup.center_nontrivial is exactly that p-groups have nontrivial center",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "IsPGroup.center_nontrivial",
+    "role": "defines"
+   }
+  ]
+ }
+}

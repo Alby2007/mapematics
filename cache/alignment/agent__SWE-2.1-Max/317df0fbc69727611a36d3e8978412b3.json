@@ -1,0 +1,16 @@
+{
+ "concept_id": "conjugation-action",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "mathlib models conjugation as the action of ConjAct, the group acting on itself through the conjugation typewrapper",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "ConjAct",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "klein-four-group",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.6,
+  "justification": "mathlib only has the Klein four group as alternatingGroup.kleinFour inside A4, not standalone",
+  "label": "more_specific",
+  "realizations": [
+   {
+    "node_id": "alternatingGroup.kleinFour",
+    "role": "defines"
+   }
+  ]
+ }
+}

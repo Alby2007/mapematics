@@ -1,0 +1,16 @@
+{
+ "concept_id": "cosets-theorem-theorem-2",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.6,
+  "justification": "the coset partition is implicit in the quotient type construction in mathlib, not a standalone partition theorem",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "QuotientGroup.Quotient.group",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

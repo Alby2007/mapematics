@@ -1,0 +1,16 @@
+{
+ "concept_id": "isomorph-theorem-1",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "inverse, cardinality, and abelianness transfer are separate MulEquiv lemmas in mathlib, not a collected list",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "MulEquiv",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

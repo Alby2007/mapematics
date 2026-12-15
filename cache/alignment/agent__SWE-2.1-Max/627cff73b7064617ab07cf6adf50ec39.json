@@ -1,0 +1,16 @@
+{
+ "concept_id": "cosets-theorem-cycle-length-theorem",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "conjugacy of permutations is governed by cycle type in mathlib (cycleType determines the conjugacy class), not length alone for individual cycles",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm.IsCycle.conj",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

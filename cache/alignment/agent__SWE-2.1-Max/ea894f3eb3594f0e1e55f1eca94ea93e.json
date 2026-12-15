@@ -1,0 +1,16 @@
+{
+ "concept_id": "isomorphic-groups",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "mathlib uses the type of MulEquiv isomorphisms (or Nonempty of it) instead of an isomorphic predicate",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "MulEquiv",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

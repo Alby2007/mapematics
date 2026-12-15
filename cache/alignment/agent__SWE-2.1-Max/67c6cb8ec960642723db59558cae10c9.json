@@ -1,0 +1,20 @@
+{
+ "concept_id": "groups-theorem-exponent-laws",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "zpow_add and zpow_mul are stated for groups but as separate equation lemmas, not a collected laws-of-exponents theorem",
+  "label": "more_general",
+  "realizations": [
+   {
+    "node_id": "zpow_add",
+    "role": "characterizes"
+   },
+   {
+    "node_id": "zpow_mul",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

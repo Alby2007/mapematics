@@ -1,0 +1,16 @@
+{
+ "concept_id": "dihedral-group",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.8,
+  "justification": "mathlib's DihedralGroup n is defined abstractly by generators and relations, not as symmetries of the n-gon",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "DihedralGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

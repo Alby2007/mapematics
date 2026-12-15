@@ -1,0 +1,16 @@
+{
+ "concept_id": "alternating-group-simple",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.95,
+  "justification": "alternatingGroup.isSimpleGroup is exactly simplicity of A_n for n>=5; yaml-seeded",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "alternatingGroup.isSimpleGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

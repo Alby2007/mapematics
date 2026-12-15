@@ -1,0 +1,16 @@
+{
+ "concept_id": "isomorph-theorem-7",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "Prod.instGroup is exactly the componentwise product group structure",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Prod.instGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

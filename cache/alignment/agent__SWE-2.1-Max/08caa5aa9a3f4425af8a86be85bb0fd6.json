@@ -1,0 +1,16 @@
+{
+ "concept_id": "cyclic-generator",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.6,
+  "justification": "no standalone generator notion; membership x in zpowers x or IsCyclic.exists_generator witnesses it",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "IsCyclic",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "permutation-group",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "mathlib does not define permutation group as a notion; any subgroup of Equiv.Perm is one",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Equiv.Perm",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concept_id": "cyclic-theorem-cyclic-subgroups",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.55,
+  "justification": "mathlib has this only for specific groups (Int.subgroup_cyclic for Z); the general statement for arbitrary cyclic groups was not found in scope",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Int.subgroup_cyclic",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

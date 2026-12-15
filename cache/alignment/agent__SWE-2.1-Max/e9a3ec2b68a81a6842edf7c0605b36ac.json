@@ -1,0 +1,16 @@
+{
+ "concept_id": "cosets-corollary-theorem-6",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "orderOf_dvd_natCard is exactly that the element order divides the group cardinality",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "orderOf_dvd_natCard",
+    "role": "defines"
+   }
+  ]
+ }
+}

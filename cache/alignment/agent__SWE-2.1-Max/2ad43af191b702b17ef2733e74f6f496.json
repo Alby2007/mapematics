@@ -1,0 +1,16 @@
+{
+ "concept_id": "struct-proposition-1",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.7,
+  "justification": "membership in a generated subgroup is the closure induction principle in mathlib rather than a product-form description",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "Subgroup.closure",
+    "role": "characterizes"
+   }
+  ]
+ }
+}

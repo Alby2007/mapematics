@@ -1,0 +1,16 @@
+{
+ "concept_id": "external-direct-product",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.85,
+  "justification": "the product group structure on G x H is exactly the external direct product",
+  "label": "exact",
+  "realizations": [
+   {
+    "node_id": "Prod.instGroup",
+    "role": "defines"
+   }
+  ]
+ }
+}

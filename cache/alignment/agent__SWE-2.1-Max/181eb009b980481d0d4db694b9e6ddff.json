@@ -1,0 +1,16 @@
+{
+ "concept_id": "class-equation",
+ "model": "SWE-2.1-Max",
+ "prompt_version": "judson_alignment_v1",
+ "response": {
+  "confidence": 0.75,
+  "justification": "the class equation appears as the decomposition MulAction.selfEquivSigmaOrbitsQuotientStabilizer rather than a numeric equation",
+  "label": "reformulated",
+  "realizations": [
+   {
+    "node_id": "MulAction.selfEquivSigmaOrbitsQuotientStabilizer",
+    "role": "characterizes"
+   }
+  ]
+ }
+}
