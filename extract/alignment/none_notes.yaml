@@ -92,7 +92,7 @@ struct-theorem-3: {generic: Jordan-Hoelder needs composition series, absent in p
 
 # ---- coset notions: exist operationally but as unnamed constructions ----
 left-coset:
-  generic: cosets exist as pointwise translates g • (H : Set G), not a named declaration; candidates are theorems about cosets not the notion
+  generic: "cosets exist as pointwise translates g • (H : Set G), not a named declaration; candidates are theorems about cosets not the notion"
   note: mathlib represents cosets operationally; there is no Coset definition to realize
 right-coset:
   generic: right cosets are MulOpposite-translated sets, not a named declaration

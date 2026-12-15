@@ -1,0 +1,295 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "center-of-p-group-nontrivial",
+   "relation": "proof_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "orbit-stabilizer-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "cancellation-laws"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "subgroup",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.99,
+   "dst": "abelian",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 0.99,
+   "dst": "group-of-units",
+   "relation": "statement_uses",
+   "src": "cosets-theorem-theorem-11"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 0.99,
+   "dst": "cyclic-group",
+   "relation": "statement_uses",
+   "src": "cyclic-proposition-subgrp-order"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "abelian",
+   "relation": "statement_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "groups-proposition-5"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "groups-proposition-inverse-of-products"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 0.99,
+   "dst": "index-of-subgroup",
+   "relation": "statement_uses",
+   "src": "lagrange-theorem"
+  },
+  {
+   "chapter": "normal",
+   "confidence": 0.99,
+   "dst": "quotient-group",
+   "relation": "statement_uses",
+   "src": "normal-theorem-2"
+  },
+  {
+   "chapter": "permute",
+   "confidence": 0.99,
+   "dst": "alternating-group",
+   "relation": "statement_uses",
+   "src": "permute-theorem-4"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.98,
+   "dst": "stabilizer-subgroup",
+   "relation": "proof_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.98,
+   "dst": "stabilizer-subgroup",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 0.98,
+   "dst": "order-of-element",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 0.98,
+   "dst": "order-of-group",
+   "relation": "statement_uses",
+   "src": "cyclic-proposition-subgrp-order"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "dst": "even-permutation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "dst": "isomorphic-groups",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "dst": "cauchy-theorem",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  },
+  {
+   "dst": "fixed-point-set",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "center-of-p-group-nontrivial"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "centralizer"
+  },
+  {
+   "dst": "group-of-units",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "conjugate-elements"
+  },
+  {
+   "dst": "canonical-homomorphism",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "correspondence-theorem"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets-corollary-theorem-6"
+  },
+  {
+   "dst": "cyclic-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets-theorem-4"
+  },
+  {
+   "dst": "conjugate-elements",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets-theorem-cycle-length-theorem"
+  },
+  {
+   "dst": "permutation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cycle"
+  },
+  {
+   "dst": "order-of-element",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cyclic-proposition-subgrp-order"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cyclic-theorem-abelian"
+  }
+ ]
+}

@@ -77,18 +77,6 @@
       "lemma": "DivisionMonoid.mul_inv_rev"
     },
     {
-      "concept": "isomorph-theorem-1",
-      "lemma": "Nonempty.intro"
-    },
-    {
-      "concept": "isomorph-theorem-5",
-      "lemma": "instNonemptyOfInhabited"
-    },
-    {
-      "concept": "isomorph-theorem-5",
-      "lemma": "Nonempty.intro"
-    },
-    {
       "concept": "normal-theorem-2",
       "lemma": "Subgroup.index_eq_card"
     },

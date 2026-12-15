@@ -1,0 +1,229 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.98,
+   "dst": "groups-proposition-3",
+   "relation": "proof_uses",
+   "src": "groups-proposition-inverse-of-products"
+  },
+  {
+   "chapter": "homomorph",
+   "confidence": 0.98,
+   "dst": "first-isomorphism-theorem",
+   "relation": "proof_uses",
+   "src": "second-isomorphism-theorem"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.98,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.98,
+   "dst": "second-sylow-theorem",
+   "relation": "proof_uses",
+   "src": "third-sylow-theorem"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-abelian"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-subgroup"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.95,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "second-sylow-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.9,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.9,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.85,
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "relation": "proof_uses",
+   "src": "first-sylow-theorem"
+  },
+  {
+   "chapter": "isomorph",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-lcm"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.85,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "third-sylow-theorem"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cayley-theorem"
+  },
+  {
+   "dst": "cyclic-theorem-subgroup",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "dst": "cyclic-theorem-subgroup",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cyclic-theorem-cyclic-subgroups"
+  },
+  {
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  },
+  {
+   "dst": "groups-proposition-5",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "groups-theorem-exponent-laws"
+  },
+  {
+   "dst": "isomorph-theorem-5",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "isomorph-theorem-1"
+  },
+  {
+   "dst": "normal-theorem-2",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "second-isomorphism-theorem"
+  },
+  {
+   "dst": "struct-lemma-p-group-order",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "dst": "sylow-corollary-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "dst": "struct-lemma-p-group-order",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "sylow-corollary-1"
+  },
+  {
+   "dst": "normal-theorem-2",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "third-isomorphism-theorem"
+  },
+  {
+   "dst": "struct-lemma-p-group-order",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "third-sylow-theorem"
+  },
+  {
+   "dst": "homomorph-theorem-1",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  },
+  {
+   "dst": "sylow-corollary-1",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "dst": "sylow-corollary-1",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "third-sylow-theorem"
+  },
+  {
+   "dst": "normal-theorem-2",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  }
+ ]
+}

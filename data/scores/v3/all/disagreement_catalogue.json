@@ -1,0 +1,378 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "evidence": "mathlib proves Burnside by direct orbit cardinality counting, not via the conjugate-stabilizer lemma Judson uses",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "evidence": "mathlib's proof sums fixed points over the orbit decomposition directly; the orbit-stabilizer card equation is not on its dependency chain within 3 hops",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "evidence": "isCyclic_of_prime_card argues directly from cardinality in mathlib rather than citing the order-divides theorem as a separate step",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "evidence": "the partition theorem was aligned to the quotient group instance, which is constructed independently of leftCoset_eq_iff",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-2"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "evidence": "same as above: the coset-count theorem's realization does not connect to the coset equality lemma in mathlib",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-3"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "evidence": "mathlib's orderOf_pow is proved by nat divisibility manipulation, not by invoking pow_eq_one-iff-dvd as a named step",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-theorem-theorem-11",
+   "evidence": "pow_card_eq_one is generic finite-group theory; the totient content of Euler's theorem lives in ZMod machinery outside the scope",
+   "relation": "proof_uses",
+   "src": "euler-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "center-of-p-group-nontrivial",
+   "evidence": "mathlib proves p^2 abelian through the center but via variant lemmas (bot_lt_center / cyclic-center-quotient), not the realization chosen here",
+   "relation": "proof_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "isomorph",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-7",
+   "evidence": "both concepts were aligned onto the same node isCyclic_of_prime_card, so the dependency between them is invisible to the lifting",
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-4"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "lagrange-theorem",
+   "evidence": "mathlib proves orbit-stabilizer as a direct bijection (the Equiv), never dividing cardinalities, so Lagrange is not invoked",
+   "relation": "proof_uses",
+   "src": "orbit-stabilizer-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "permute",
+   "confidence": 1.0,
+   "dst": "permute-lemma-identity-even-trans",
+   "evidence": "mathlib defines the sign homomorphism through signAux machinery; the identity-parity lemma as such does not exist",
+   "relation": "proof_uses",
+   "src": "permute-theorem-even-and-odd"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "evidence": "the p-group-order concept was aligned only to the IsPGroup class itself, too thin a realization to carry the dependency",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "evidence": "the lemma's only mathlib realization is MulAction.stabilizer, the same node as the stabilizer concept; shared-node concepts cannot edge each other",
+   "relation": "statement_uses",
+   "src": "actions-lemma-gset"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "g-equivalent",
+   "evidence": "both concepts share MulAction.orbitRel as their realization, collapsing the dependency",
+   "relation": "statement_uses",
+   "src": "actions-proposition-1"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "evidence": "the proposition's realization is the stabilizer definition itself, the same node as the target concept",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "evidence": "mathlib's cancellation lemmas are monoid-level (mul_left_injective needs no group structure), so no dependency on Group exists",
+   "relation": "statement_uses",
+   "src": "cancellation-laws"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "class-equation",
+   "evidence": "mathlib proves Cauchy's theorem by the McKay group-action-on-tuples argument, not the class equation",
+   "relation": "proof_uses",
+   "src": "cauchy-theorem"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "subgroup",
+   "evidence": "mathlib states Cauchy as existence of an element of order p, not a subgroup; the subgroup phrasing has no counterpart dependency",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "struct",
+   "confidence": 0.99,
+   "dst": "abelian",
+   "evidence": "mathlib's Cauchy theorem covers all finite groups, so no dependency on commutativity exists; the abelian case is not separate",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "class-equation",
+   "evidence": "mathlib's proof uses fixed-point congruence counting modulo p rather than the class equation as Judson states it",
+   "relation": "proof_uses",
+   "src": "center-of-p-group-nontrivial"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "stabilizer construction depends on the Group typeclass in mathlib; the book never cites the group axioms",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-lemma-gset"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency, invisible at textbook level",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-1"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "finite-group",
+   "evidence": "finiteness of A_n is a typeclass instance in mathlib and never worth stating in the book",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "even-permutation",
+   "evidence": "A_n is the even permutations by definition; mathlib's simplicity proof threads through sign machinery, the book's through 3-cycles",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "binary-operation",
+   "evidence": "ambient dependence on the multiplication structure",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "actions-proposition-1",
+   "evidence": "the orbit partition being an equivalence is used silently in the book's counting argument",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "binary-operation",
+   "evidence": "ambient structure dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cancellation-laws"
+  },
+  {
+   "category": null,
+   "dst": "cosets-theorem-theorem-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "finite-group",
+   "evidence": "finiteness is a typeclass instance in mathlib; extraction deliberately does not link noise-floor hypotheses (borderline extraction miss)",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "category": "alignment_error",
+   "dst": "cauchy-theorem",
+   "evidence": "both concepts share the same realization node exists_prime_orderOf_dvd_card; the edge arises from the additive-twin linkage, not real content",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "faithful-action",
+   "evidence": "faithfulness of the regular action is obvious in the book's treatment; mathlib makes it an explicit typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cayley-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  },
+  {
+   "category": "different_proof_route",
+   "dst": "conjugation-action",
+   "evidence": "mathlib formulates the proof directly in the conjugation-action language; the book routes through the class equation statement",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "center-of-p-group-nontrivial"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "centralizer"
+  },
+  {
+   "category": "different_proof_route",
+   "dst": "actions-lemma-gset",
+   "evidence": "mathlib's quotient decomposition builds stabilizer conjugacy into the construction; the book cites orbit-stabilizer instead",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "class-equation"
+  },
+  {
+   "category": "extraction_error",
+   "dst": "generating-set",
+   "evidence": "the book's definition says 'the subgroup consisting of all finite products of commutators' and extraction did not link the generation concept (borderline: arguably trivial)",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "commutator-subgroup"
+  },
+  {
+   "category": "generality_artifact",
+   "dst": "group-of-units",
+   "evidence": "mathlib defines IsConj for monoids using units (exists u in Units M), so conjugacy depends on unit machinery invisible in the book",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "conjugate-elements"
+  },
+  {
+   "category": null,
+   "dst": "canonical-homomorphism",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "correspondence-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "finite-group",
+   "evidence": "finiteness typeclass instance, same noise-floor pattern as the Cauchy case",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets-corollary-theorem-6"
+  }
+ ]
+}

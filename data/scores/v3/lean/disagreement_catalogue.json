@@ -1,0 +1,291 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": "different_proof_route",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "evidence": "isCyclic_of_prime_card argues directly from cardinality in mathlib rather than citing the order-divides theorem as a separate step",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "evidence": "the p-group-order concept was aligned only to the IsPGroup class itself, too thin a realization to carry the dependency",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": null,
+   "chapter": "groups",
+   "confidence": 0.98,
+   "dst": "groups-proposition-3",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "groups-proposition-inverse-of-products"
+  },
+  {
+   "category": null,
+   "chapter": "homomorph",
+   "confidence": 0.98,
+   "dst": "first-isomorphism-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "second-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "struct",
+   "confidence": 0.98,
+   "dst": "lagrange-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": null,
+   "chapter": "sylow",
+   "confidence": 0.98,
+   "dst": "second-sylow-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "third-sylow-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-abelian"
+  },
+  {
+   "category": null,
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-subgroup"
+  },
+  {
+   "category": null,
+   "chapter": "sylow",
+   "confidence": 0.95,
+   "dst": "lagrange-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "second-sylow-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "actions",
+   "confidence": 0.9,
+   "dst": "lagrange-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "struct",
+   "confidence": 0.9,
+   "dst": "lagrange-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": null,
+   "chapter": "struct",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": null,
+   "chapter": "sylow",
+   "confidence": 0.85,
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "first-sylow-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "isomorph",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-lcm"
+  },
+  {
+   "category": null,
+   "chapter": "sylow",
+   "confidence": 0.85,
+   "dst": "lagrange-theorem",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "third-sylow-theorem"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cayley-theorem"
+  },
+  {
+   "category": null,
+   "dst": "cyclic-theorem-subgroup",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": null,
+   "dst": "cyclic-theorem-subgroup",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cyclic-theorem-cyclic-subgroups"
+  },
+  {
+   "category": null,
+   "dst": "homomorph-proposition-homorphism-subgroup",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "dst": "groups-proposition-5",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "groups-theorem-exponent-laws"
+  },
+  {
+   "category": null,
+   "dst": "isomorph-theorem-5",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "isomorph-theorem-1"
+  },
+  {
+   "category": null,
+   "dst": "normal-theorem-2",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "second-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "dst": "struct-lemma-p-group-order",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "category": null,
+   "dst": "sylow-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": null,
+   "dst": "struct-lemma-p-group-order",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "sylow-corollary-1"
+  },
+  {
+   "category": null,
+   "dst": "normal-theorem-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "third-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "dst": "struct-lemma-p-group-order",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "third-sylow-theorem"
+  },
+  {
+   "category": null,
+   "dst": "homomorph-theorem-1",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "dst": "sylow-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "category": null,
+   "dst": "sylow-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "third-sylow-theorem"
+  },
+  {
+   "category": null,
+   "dst": "normal-theorem-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "first-isomorphism-theorem"
+  }
+ ]
+}

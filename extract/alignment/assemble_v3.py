@@ -110,8 +110,12 @@ def main() -> None:
                     {"concept": cid, "issue": "lean-verified but labelled none",
                      "lemmas": [v["lemma"] for v in lean_rows[cid]["verified"]]})
             else:
+                # trivial proof artifacts are not realizations of the concept
+                artifact = {"Nonempty.intro", "instNonemptyOfInhabited", "id", "Eq.symm", "Iff.symm"}
                 for v in lean_rows[cid]["verified"]:
                     lemma = v["lemma"]
+                    if lemma in artifact:
+                        continue
                     if lemma in nodes and not any(r[0] == lemma for r in reals):
                         reals.insert(0, [lemma, "characterizes"])
                         report["lean_injected"].append({"concept": cid, "lemma": lemma})

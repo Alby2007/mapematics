@@ -1,0 +1,285 @@
+{
+ "aligned_concepts": 88,
+ "breakdowns": {
+  "by_chapter": {
+   "actions": {
+    "rate": 0.6471,
+    "total": 34,
+    "within_3": 22
+   },
+   "cosets": {
+    "rate": 0.625,
+    "total": 24,
+    "within_3": 15
+   },
+   "cyclic": {
+    "rate": 0.7,
+    "total": 20,
+    "within_3": 14
+   },
+   "groups": {
+    "rate": 0.1429,
+    "total": 7,
+    "within_3": 1
+   },
+   "homomorph": {
+    "rate": 0.7727,
+    "total": 44,
+    "within_3": 34
+   },
+   "isomorph": {
+    "rate": 0.8889,
+    "total": 9,
+    "within_3": 8
+   },
+   "normal": {
+    "rate": 0.8182,
+    "total": 11,
+    "within_3": 9
+   },
+   "permute": {
+    "rate": 0.6471,
+    "total": 17,
+    "within_3": 11
+   },
+   "struct": {
+    "rate": 0.5556,
+    "total": 18,
+    "within_3": 10
+   },
+   "sylow": {
+    "rate": 0.25,
+    "total": 36,
+    "within_3": 9
+   }
+  },
+  "by_confidence": {
+   "high(>=0.9)": {
+    "rate": 0.6422,
+    "total": 204,
+    "within_3": 131
+   },
+   "mid(0.7-0.9)": {
+    "rate": 0.125,
+    "total": 16,
+    "within_3": 2
+   }
+  },
+  "by_dst_label": {
+   "exact": {
+    "rate": 0.5991,
+    "total": 212,
+    "within_3": 127
+   },
+   "more_general": {
+    "rate": 1.0,
+    "total": 1,
+    "within_3": 1
+   },
+   "reformulated": {
+    "rate": 0.7143,
+    "total": 7,
+    "within_3": 5
+   }
+  },
+  "by_provenance": {
+   "llm": {
+    "rate": 0.6157,
+    "total": 216,
+    "within_3": 133
+   },
+   "xref": {
+    "rate": 0.0,
+    "total": 4,
+    "within_3": 0
+   }
+  },
+  "by_relation": {
+   "proof_uses": {
+    "rate": 0.4505,
+    "total": 111,
+    "within_3": 50
+   },
+   "statement_uses": {
+    "rate": 0.7615,
+    "total": 109,
+    "within_3": 83
+   }
+  },
+  "by_src_label": {
+   "exact": {
+    "rate": 0.6184,
+    "total": 152,
+    "within_3": 94
+   },
+   "more_general": {
+    "rate": 0.2857,
+    "total": 14,
+    "within_3": 4
+   },
+   "reformulated": {
+    "rate": 0.6481,
+    "total": 54,
+    "within_3": 35
+   }
+  }
+ },
+ "counts": {
+  "judson_concept_edges_v1": 220,
+  "judson_concept_edges_v2": 220,
+  "mathlib_concept_edges_aligned": 422,
+  "missing_in_judson_candidates": 304,
+  "unconfirmed_candidates": 87
+ },
+ "metric1": {
+  "merged_adjacency": {
+   "rate_1": 0.5727,
+   "rate_2": 0.6,
+   "rate_3": 0.6045,
+   "total": 220,
+   "within_1": 126,
+   "within_2": 132,
+   "within_3": 133
+  },
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.3694,
+     "rate_2": 0.3874,
+     "rate_3": 0.3874,
+     "total": 111,
+     "within_1": 41,
+     "within_2": 43,
+     "within_3": 43
+    },
+    "statement_uses": {
+     "rate_1": 0.3604,
+     "rate_2": 0.3604,
+     "rate_3": 0.3604,
+     "total": 111,
+     "within_1": 40,
+     "within_2": 40,
+     "within_3": 40
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.6422,
+     "rate_2": 0.6697,
+     "rate_3": 0.6789,
+     "total": 109,
+     "within_1": 70,
+     "within_2": 73,
+     "within_3": 74
+    },
+    "statement_uses": {
+     "rate_1": 0.7064,
+     "rate_2": 0.7248,
+     "rate_3": 0.7248,
+     "total": 109,
+     "within_1": 77,
+     "within_2": 79,
+     "within_3": 79
+    }
+   }
+  },
+  "v1_vs_v2": {
+   "v1": {
+    "rate_1": 0.5727,
+    "rate_2": 0.6,
+    "rate_3": 0.6045,
+    "total": 220,
+    "within_1": 126,
+    "within_2": 132,
+    "within_3": 133
+   },
+   "v2": {
+    "rate_1": 0.5727,
+    "rate_2": 0.6,
+    "rate_3": 0.6045,
+    "total": 220,
+    "within_1": 126,
+    "within_2": 132,
+    "within_3": 133
+   }
+  }
+ },
+ "metric2": {
+  "judson_recovered": 118,
+  "null": {
+   "hits": 13,
+   "pairs": 422,
+   "rate": 0.0308
+  },
+  "per_relation": {
+   "proof_uses": {
+    "rate": 0.1925,
+    "recovered": 41,
+    "total": 213
+   },
+   "statement_uses": {
+    "rate": 0.3684,
+    "recovered": 77,
+    "total": 209
+   }
+  },
+  "rate": 0.2796,
+  "total_mathlib_edges": 422
+ },
+ "null_model": {
+  "merged_adjacency": {
+   "rate_1": 0.0955,
+   "rate_2": 0.1409,
+   "rate_3": 0.1409,
+   "total": 220,
+   "within_1": 21,
+   "within_2": 31,
+   "within_3": 31
+  },
+  "pairs": 220,
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.1081,
+     "rate_2": 0.1441,
+     "rate_3": 0.1441,
+     "total": 111,
+     "within_1": 12,
+     "within_2": 16,
+     "within_3": 16
+    },
+    "statement_uses": {
+     "rate_1": 0.0901,
+     "rate_2": 0.1171,
+     "rate_3": 0.1171,
+     "total": 111,
+     "within_1": 10,
+     "within_2": 13,
+     "within_3": 13
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.0734,
+     "rate_2": 0.1101,
+     "rate_3": 0.1193,
+     "total": 109,
+     "within_1": 8,
+     "within_2": 12,
+     "within_3": 13
+    },
+    "statement_uses": {
+     "rate_1": 0.0826,
+     "rate_2": 0.1284,
+     "rate_3": 0.1284,
+     "total": 109,
+     "within_1": 9,
+     "within_2": 14,
+     "within_3": 14
+    }
+   }
+  },
+  "seed": 20240502,
+  "skipped_no_earlier_target": 0
+ }
+}
