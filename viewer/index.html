@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Math Atlas graph viewer</title>
+<script src="cytoscape.min.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: Consolas, monospace; font-size: 13px; }
+  #app { display: grid; grid-template-columns: 270px 1fr 330px; grid-template-rows: 34px 1fr; height: 100vh; }
+  #topbar { grid-column: 1 / 4; background: #263238; color: #eceff1; display: flex; align-items: center; padding: 0 10px; gap: 14px; }
+  #topbar button { margin-right: 4px; }
+  #sidebar { overflow-y: auto; padding: 8px; border-right: 1px solid #ccc; background: #fafafa; }
+  #details { overflow-y: auto; padding: 8px; border-left: 1px solid #ccc; background: #fafafa; white-space: pre-wrap; }
+  #cy { height: 100%; }
+  fieldset { border: 1px solid #bbb; margin-bottom: 8px; padding: 4px 6px; }
+  legend { font-weight: bold; }
+  label { display: block; cursor: pointer; }
+  input[type=text], select { width: 100%; box-sizing: border-box; margin-bottom: 4px; }
+  .hit { cursor: pointer; padding: 1px 2px; }
+  .hit:hover { background: #bbdefb; }
+  .edgeref { cursor: pointer; color: #1565c0; }
+  .edgeref:hover { text-decoration: underline; }
+  #status { color: #ffecb3; }
+  .warn { color: #b71c1c; font-weight: bold; }
+  button { cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <strong>Math Atlas</strong>
+    <span>
+      dataset:
+      <button id="ds-mathlib">mathlib</button>
+      <button id="ds-judson">judson</button>
+    </span>
+    <span id="status">choose a dataset</span>
+  </div>
+  <div id="sidebar">
+    <fieldset>
+      <legend>view</legend>
+      <button id="btn-overview">overview</button>
+      <label>depth
+        <select id="depth" style="width:70px">
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+      </label>
+      <div style="margin-top:4px">search nodes:</div>
+      <input type="text" id="search" placeholder="substring of id or name">
+      <div id="hits"></div>
+    </fieldset>
+    <fieldset>
+      <legend>module / chapter</legend>
+      <select id="group-select"><option value="">(all)</option></select>
+    </fieldset>
+    <fieldset id="fs-kind">
+      <legend>kind</legend>
+      <div id="kind-box"></div>
+    </fieldset>
+    <fieldset id="fs-tier">
+      <legend>mathlib tier</legend>
+      <label><input type="radio" name="tier" value="anchors" checked> anchors only</label>
+      <label><input type="radio" name="tier" value="anchdoc"> anchors + documented</label>
+      <label><input type="radio" name="tier" value="all"> everything</label>
+    </fieldset>
+    <fieldset>
+      <legend>relation</legend>
+      <label><input type="checkbox" class="rel" value="0" checked> statement_uses</label>
+      <label><input type="checkbox" class="rel" value="1" checked> proof_uses</label>
+    </fieldset>
+    <fieldset>
+      <legend>provenance</legend>
+      <div id="prov-box"></div>
+    </fieldset>
+    <div id="truncinfo" class="warn"></div>
+  </div>
+  <div id="cy"></div>
+  <div id="details">click a node to inspect it.</div>
+</div>
+
+<script>
+"use strict";
+const NODE_CAP = 600, EDGE_CAP = 4000;
+const KIND_COLORS = {
+  definition: "#4e79a7", structure: "#4e79a7", class: "#76b7b2", instance: "#59a14f",
+  theorem: "#e15759", lemma: "#f28e2b", proposition: "#edc948", corollary: "#b07aa1",
+  example: "#9c755f", term: "#bab0ac", boundary: "#d6d6d6"
+};
+let data = null;          // parsed export
+let nodes = [];           // object nodes
+let adj = null;           // {out: [[edgeIdx...]], in: [[edgeIdx...]]}
+let flat = null;          // typed arrays
+let cy = null;
+let focusId = null;
+
+const $ = id => document.getElementById(id);
+const status = msg => { $("status").textContent = msg; };
+
+function kindPass(kind) {
+  const boxes = document.querySelectorAll(".kindcb");
+  for (const b of boxes) if (b.value === kind) return b.checked;
+  return false;
+}
+function tierPass(node) {
+  if (data.source !== "mathlib") return true;
+  const mode = document.querySelector("input[name=tier]:checked").value;
+  if (mode === "all") return true;
+  if (mode === "anchors") return node.tier === "anchor";
+  return node.tier === "anchor" || node.tier === "documented";
+}
+function groupPass(node) {
+  const g = $("group-select").value;
+  return !g || node.group === g;
+}
+function nodePass(node) { return kindPass(node.kind) && tierPass(node) && groupPass(node); }
+function edgePass(i) {
+  const relBoxes = document.querySelectorAll(".rel");
+  const provBoxes = document.querySelectorAll(".provcb");
+  const relOk = [...relBoxes].some(b => +b.value === flat.rel[i] && b.checked);
+  const provOk = [...provBoxes].some(b => +b.value === flat.prov[i] && b.checked);
+  return relOk && provOk;
+}
+
+function buildIndex(parsed) {
+  nodes = parsed.nodes.map(r => ({
+    id: r[0], kind: r[1], name: r[2], statement: r[3],
+    location: r[4], tier: r[5], flags: r[6], group: r[7]
+  }));
+  const E = parsed.edges.length, N = nodes.length;
+  flat = {
+    src: new Int32Array(E), dst: new Int32Array(E),
+    rel: new Uint8Array(E), prov: new Uint8Array(E),
+    conf: new Float32Array(E), ev: new Array(E)
+  };
+  const idIndex = new Map(nodes.map((n, i) => [n.id, i]));
+  adj = { out: Array.from({length: N}, () => []), in: Array.from({length: N}, () => []) };
+  for (let i = 0; i < E; i++) {
+    const e = parsed.edges[i];
+    flat.src[i] = e[0]; flat.dst[i] = e[1]; flat.rel[i] = e[2];
+    flat.prov[i] = e[3]; flat.conf[i] = e[4]; flat.ev[i] = e[5];
+    adj.out[e[0]].push(i);
+    adj.in[e[1]].push(i);
+  }
+  parsed.edges = null; parsed.nodes = null;   // release the heavy parsed rows
+  data = { source: parsed.source, relations: parsed.relations, provenances: parsed.provenances };
+  return idIndex;
+}
+let idIndex = new Map();
+
+function setupFilters() {
+  const kinds = [...new Set(nodes.map(n => n.kind))].sort();
+  $("kind-box").innerHTML = kinds.map(k =>
+    `<label><input type="checkbox" class="kindcb" value="${k}" ${k === "boundary" ? "" : "checked"}> ${k}</label>`).join("");
+  const provs = data.provenances;
+  $("prov-box").innerHTML = provs.map((p, i) =>
+    `<label><input type="checkbox" class="provcb" value="${i}" checked> ${p}</label>`).join("");
+  const groups = [...new Set(nodes.map(n => n.group))].sort();
+  $("group-select").innerHTML = `<option value="">(all)</option>` +
+    groups.map(g => `<option value="${g}">${g}</option>`).join("");
+  $("fs-tier").style.display = data.source === "mathlib" ? "" : "none";
+  document.querySelectorAll(".kindcb,.provcb,.rel,input[name=tier]").forEach(el => el.onchange = render);
+  $("group-select").onchange = render;
+}
+
+function edgeLabel(i) {
+  return `${data.relations[flat.rel[i]]} [${data.provenances[flat.prov[i]]}]`;
+}
+
+function collectOverview() {
+  const pass = nodes.map(n => nodePass(n));
+  const tierRank = {anchor: 0, documented: 1, "": 2, other: 3};
+  const order = nodes.map((n, i) => i).sort((a, b) =>
+    (tierRank[nodes[a].tier] ?? 2) - (tierRank[nodes[b].tier] ?? 2) || nodes[a].id.localeCompare(nodes[b].id));
+  const chosen = new Set();
+  let truncated = false;
+  for (const i of order) {
+    if (!pass[i]) continue;
+    if (chosen.size >= NODE_CAP) { truncated = true; break; }
+    chosen.add(i);
+  }
+  const edgeSet = [];
+  for (let i = 0; i < flat.src.length && edgeSet.length < EDGE_CAP; i++) {
+    if (chosen.has(flat.src[i]) && chosen.has(flat.dst[i]) && edgePass(i)) edgeSet.push(i);
+  }
+  return { chosen, edgeSet, truncated };
+}
+
+function collectNeighborhood(rootIdx) {
+  const depth = +$("depth").value;
+  const chosen = new Set([rootIdx]);
+  let frontier = [rootIdx];
+  let truncated = false;
+  for (let d = 0; d < depth; d++) {
+    const next = [];
+    for (const u of frontier) {
+      for (const ei of adj.out[u].concat(adj.in[u])) {
+        if (!edgePass(ei)) continue;
+        const v = flat.src[ei] === u ? flat.dst[ei] : flat.src[ei];
+        if (chosen.has(v) || !nodePass(nodes[v])) continue;
+        if (chosen.size >= NODE_CAP) { truncated = true; break; }
+        chosen.add(v); next.push(v);
+      }
+    }
+    frontier = next;
+  }
+  const edgeSet = [];
+  for (const u of chosen) {
+    for (const ei of adj.out[u]) {
+      if (chosen.has(flat.dst[ei]) && edgePass(ei) && edgeSet.length < EDGE_CAP) edgeSet.push(ei);
+    }
+  }
+  return { chosen, edgeSet, truncated };
+}
+
+function render() {
+  if (!data) return;
+  let sel;
+  if (focusId !== null && idIndex.has(focusId)) sel = collectNeighborhood(idIndex.get(focusId));
+  else sel = collectOverview();
+  $("truncinfo").textContent = sel.truncated || sel.chosen.size >= NODE_CAP ?
+    `truncated at ${NODE_CAP} nodes / ${EDGE_CAP} edges — refine filters or focus a node` : "";
+  const elements = [];
+  for (const i of sel.chosen) {
+    elements.push({ data: { id: nodes[i].id, label: nodes[i].name.length > 42 ? nodes[i].name.slice(0, 40) + "…" : nodes[i].name },
+      classes: nodes[i].kind + (i === idIndex.get(focusId) ? " focus" : "") });
+  }
+  for (const ei of sel.edgeSet) {
+    elements.push({ data: {
+      id: "e" + ei, source: nodes[flat.src[ei]].id, target: nodes[flat.dst[ei]].id,
+      rel: flat.rel[ei], prov: flat.prov[ei]
+    }});
+  }
+  if (cy) cy.destroy();
+  cy = cytoscape({
+    container: $("cy"),
+    elements,
+    style: [
+      { selector: "node", style: {
+        "label": "data(label)", "font-size": 8, "text-wrap": "wrap", "text-max-width": "110px",
+        "width": 16, "height": 16, "background-color": "#999", "text-valign": "bottom", "text-margin-y": 2
+      }},
+      { selector: ".focus", style: { "border-width": 3, "border-color": "#000" } },
+      ...Object.entries(KIND_COLORS).map(([k, c]) => ({ selector: "." + k, style: { "background-color": c } })),
+      { selector: "edge", style: {
+        "width": 1, "line-color": "#b0bec5", "target-arrow-shape": "triangle", "target-arrow-color": "#b0bec5",
+        "arrow-scale": 0.7, "curve-style": "bezier"
+      }},
+      { selector: "edge[rel = 1]", style: { "line-style": "dashed" } },
+      { selector: "edge[prov = 2]", style: { "line-color": "#9575cd", "target-arrow-color": "#9575cd" } },
+      { selector: "edge[prov = 1]", style: { "line-color": "#4db6ac", "target-arrow-color": "#4db6ac" } }
+    ],
+    layout: { name: "cose", animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, numIter: 1000 }
+  });
+  cy.on("tap", "node", evt => showDetails(evt.target.id()));
+  status(`${data.source}: rendering ${sel.chosen.size} nodes, ${sel.edgeSet.length} edges ` +
+    `(of ${nodes.length} nodes, ${flat.src.length} edges total)`);
+}
+
+function edgeLine(ei, outgoing) {
+  const other = outgoing ? flat.dst[ei] : flat.src[ei];
+  const arrow = outgoing ? "depends on →" : "← depended on by";
+  return `<span class="edgeref" data-node="${nodes[other].id}">${arrow} ${nodes[other].id}</span> ` +
+    `<i>${edgeLabel(ei)}</i>, conf ${flat.conf[ei].toFixed(2)}` +
+    (flat.ev[ei] ? `<br>&nbsp;&nbsp;evidence: ${escapeHtml(flat.ev[ei])}` : "");
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+}
+
+function showDetails(id) {
+  const i = idIndex.get(id);
+  if (i === undefined) return;
+  const n = nodes[i];
+  const out = adj.out[i].filter(edgePass), inn = adj.in[i].filter(edgePass);
+  $("details").innerHTML =
+    `<b>${escapeHtml(n.id)}</b>\nkind: ${n.kind}${n.tier ? "  tier: " + n.tier : ""}\n` +
+    `group: ${escapeHtml(n.group)}\nlocation: ${escapeHtml(n.location)}\n` +
+    (n.flags && n.flags.length ? `flags: ${escapeHtml(n.flags.join(", "))}\n` : "") +
+    `\nstatement:\n${escapeHtml(n.statement || "(none)")}\n` +
+    `\n--- outgoing (depends on), ${out.length} ---\n` + out.map(ei => edgeLine(ei, true)).join("\n") +
+    `\n--- incoming (depended on by), ${inn.length} ---\n` + inn.map(ei => edgeLine(ei, false)).join("\n") +
+    `\n\n[focus neighborhood] <span class="edgeref" data-focus="${n.id}">${n.id}</span>  ` +
+    `<span class="edgeref" data-unfocus="1">[back to overview]</span>`;
+  $("details").querySelectorAll(".edgeref").forEach(el => {
+    el.onclick = () => {
+      if (el.dataset.unfocus) { focusId = null; render(); return; }
+      if (el.dataset.focus) { focusId = el.dataset.focus; render(); return; }
+      focusId = el.dataset.node; render(); showDetails(focusId);
+    };
+  });
+}
+
+function doSearch() {
+  const q = $("search").value.trim().toLowerCase();
+  if (!data || q.length < 2) { $("hits").innerHTML = ""; return; }
+  const hits = [];
+  for (let i = 0; i < nodes.length && hits.length < 25; i++) {
+    if (nodes[i].id.toLowerCase().includes(q) || nodes[i].name.toLowerCase().includes(q)) hits.push(nodes[i]);
+  }
+  $("hits").innerHTML = hits.map(n =>
+    `<div class="hit" data-id="${n.id}">${escapeHtml(n.id)} <i>(${n.kind})</i></div>`).join("") ||
+    "<div>no matches</div>";
+  $("hits").querySelectorAll(".hit").forEach(el => {
+    el.onclick = () => { focusId = el.dataset.id; render(); showDetails(focusId); };
+  });
+}
+
+function loadDataset(name) {
+  status("loading " + name + " …");
+  focusId = null;
+  fetch("data/" + name + ".json")
+    .then(r => r.json())
+    .then(parsed => {
+      idIndex = buildIndex(parsed);
+      setupFilters();
+      render();
+    })
+    .catch(err => status("load failed: " + err));
+}
+
+$("ds-mathlib").onclick = () => loadDataset("mathlib");
+$("ds-judson").onclick = () => loadDataset("judson");
+$("btn-overview").onclick = () => { focusId = null; render(); };
+$("depth").onchange = render;
+$("search").oninput = doSearch;
+</script>
+</body>
+</html>

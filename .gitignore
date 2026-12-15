@@ -26,3 +26,6 @@ data/mathlib/nodes.jsonl
 data/mathlib/edges.jsonl
 data/mathlib/nodes.full.jsonl
 data/mathlib/edges.full.jsonl
+
+# Viewer datasets are regenerable exports (extract/viewer_export.py)
+viewer/data/
