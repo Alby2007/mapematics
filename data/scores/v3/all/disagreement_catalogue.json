@@ -263,9 +263,9 @@
    "src": "cancellation-laws"
   },
   {
-   "category": null,
+   "category": "trivial_omitted",
    "dst": "cosets-theorem-theorem-2",
-   "evidence": null,
+   "evidence": "the canonical quotient map is built on the coset partition by construction; the textbook treats cosets as understood when defining the natural homomorphism",
    "relations": [
     "proof_uses",
     "statement_uses"
@@ -357,9 +357,9 @@
    "src": "conjugate-elements"
   },
   {
-   "category": null,
+   "category": "trivial_omitted",
    "dst": "canonical-homomorphism",
-   "evidence": null,
+   "evidence": "mathlib implements the correspondence through the canonical homomorphism; the textbook uses it implicitly without citing it as a dependency",
    "relations": [
     "proof_uses"
    ],

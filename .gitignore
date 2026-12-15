@@ -29,3 +29,7 @@ data/mathlib/edges.full.jsonl
 
 # Viewer datasets are regenerable exports (extract/viewer_export.py)
 viewer/data/
+
+# Large regenerable embedding intermediates (outputs live in data/alignment/v3/retrieval.jsonl)
+cache/mathlib_vecs.npy
+cache/mathlib_vec_ids.json

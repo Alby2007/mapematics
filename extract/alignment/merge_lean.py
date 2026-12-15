@@ -71,6 +71,13 @@ def main() -> None:
                 row["proof_term"] = m.group(1).strip()[:300]
                 row["lemma_principal"] = principal(row["proof_term"], nodes)
         rows.append(row)
+    from extract.alignment.check_specs import WITNESSES
+    for r in rows:
+        if r.get("verification") == "witness" and not r.get("lemma"):
+            decl = WITNESSES.get((r["concept_id"], int(r.get("part", "1"))), (None, None))[1]
+            if decl:
+                r["lemma"] = decl
+                r["lemma_principal"] = decl
     with open(OUT / "lean_checks.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
