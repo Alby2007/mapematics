@@ -117,8 +117,10 @@ concepts:
 
   cancellation-laws:
     name: cancellation laws
-    description: right and left cancellation in groups
+    description: right and left cancellation in groups; the proposition stating them joins this concept
     defines: term-groups-right-and-left-cancellation-laws
+    extra_realizations:
+      - [judson-groups-proposition-7, characterizes, "the proposition stating the cancellation laws, merged per the result-joins-existing rule"]
 
   cayley-table:
     name: Cayley table

@@ -1,0 +1,246 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-2"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-3"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-theorem-theorem-11",
+   "relation": "proof_uses",
+   "src": "euler-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "center-of-p-group-nontrivial",
+   "relation": "proof_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "chapter": "isomorph",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-7",
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-4"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "orbit-stabilizer-theorem"
+  },
+  {
+   "chapter": "permute",
+   "confidence": 1.0,
+   "dst": "permute-lemma-identity-even-trans",
+   "relation": "proof_uses",
+   "src": "permute-theorem-even-and-odd"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "relation": "statement_uses",
+   "src": "actions-lemma-gset"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "g-equivalent",
+   "relation": "statement_uses",
+   "src": "actions-proposition-1"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "cancellation-laws"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "class-equation",
+   "relation": "proof_uses",
+   "src": "cauchy-theorem"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "subgroup",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.99,
+   "dst": "abelian",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "class-equation",
+   "relation": "proof_uses",
+   "src": "center-of-p-group-nontrivial"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "group",
+   "relation": "proof_uses",
+   "src": "actions-lemma-gset"
+  },
+  {
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "actions-lemma-gset"
+  },
+  {
+   "dst": "subgroup",
+   "relation": "statement_uses",
+   "src": "actions-lemma-gset"
+  },
+  {
+   "dst": "group",
+   "relation": "proof_uses",
+   "src": "actions-proposition-1"
+  },
+  {
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "actions-proposition-1"
+  },
+  {
+   "dst": "orbit",
+   "relation": "proof_uses",
+   "src": "actions-proposition-1"
+  },
+  {
+   "dst": "group",
+   "relation": "proof_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "group-action",
+   "relation": "proof_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "finite-group",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "finite-group",
+   "relation": "statement_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "group-of-units",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "homomorph-theorem-1",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "kernel",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permutation",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permutation",
+   "relation": "statement_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permutation-group",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permutation-group",
+   "relation": "statement_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permute-lemma-identity-even-trans",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  },
+  {
+   "dst": "permute-theorem-even-and-odd",
+   "relation": "proof_uses",
+   "src": "alternating-group"
+  }
+ ]
+}

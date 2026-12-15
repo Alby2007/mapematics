@@ -1,0 +1,299 @@
+"""Part C scoring: compare the lifted Judson and mathlib concept graphs.
+
+Metrics (per relation, statement/proof kept separate):
+1. Judson -> mathlib: for each Judson concept edge A->B among aligned concepts,
+   the shortest mathlib concept path A to B (1, 2, 3 hops or none).
+2. mathlib -> Judson: for each direct mathlib concept edge among aligned
+   concepts, whether Judson has the same concept edge.
+3. Null model: same metrics for random pairs preserving source out-degree and
+   target-earlier-in-book, fixed seed.
+4. Breakdowns by relation, provenance, chapter, alignment label, confidence
+   bucket, and v1 vs v2 edges.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+from collections import defaultdict
+from pathlib import Path
+
+from .lift import build_concept_index, lift_edges, load_jsonl, reachable_within
+
+SEED = 20240502
+
+
+def concept_order(concepts, judson_node_order):
+    """Book order position of a concept = position of its earliest judson realization."""
+    order = {}
+    for concept in concepts:
+        positions = [
+            judson_node_order[r["node_id"]]
+            for r in concept["realizations"]
+            if r["source"] == "judson" and r["node_id"] in judson_node_order
+        ]
+        if positions:
+            order[concept["id"]] = min(positions)
+    return order
+
+
+def confidence_bucket(value):
+    if value >= 0.9:
+        return "high(>=0.9)"
+    if value >= 0.7:
+        return "mid(0.7-0.9)"
+    return "low(<0.7)"
+
+
+def summarize_hops(rows, adj_key="merged"):
+    total = len(rows)
+    out = {"total": total}
+    for k in (1, 2, 3):
+        count = sum(1 for r in rows if r["hops"][adj_key] is not None and r["hops"][adj_key] <= k)
+        out[f"within_{k}"] = count
+        out[f"rate_{k}"] = round(count / total, 4) if total else None
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--concepts", type=Path, default=Path("data/concepts/concepts.jsonl"))
+    parser.add_argument("--alignment", type=Path, default=Path("data/alignment/alignment.jsonl"))
+    parser.add_argument("--judson-edges-v1", type=Path, default=Path("data/judson/edges.jsonl"))
+    parser.add_argument("--judson-edges-v2", type=Path, default=Path("data/judson/edges.v2.jsonl"))
+    parser.add_argument("--mathlib-edges", type=Path, default=Path("data/mathlib/edges.jsonl"))
+    parser.add_argument("--judson-nodes", type=Path, default=Path("data/judson/nodes.jsonl"))
+    parser.add_argument("--out", type=Path, default=Path("data/scores"))
+    args = parser.parse_args()
+
+    concepts = load_jsonl(args.concepts)
+    alignment = {a["judson_concept_id"]: a for a in load_jsonl(args.alignment)}
+    judson_v1 = load_jsonl(args.judson_edges_v1)
+    judson_v2 = load_jsonl(args.judson_edges_v2)
+    judson_nodes = load_jsonl(args.judson_nodes)
+    print("loading mathlib edges...", flush=True)
+    mathlib_edges = load_jsonl(args.mathlib_edges)
+    print(f"loaded {len(mathlib_edges)} mathlib edges", flush=True)
+
+    judson_node_order = {n["id"]: i for i, n in enumerate(judson_nodes)}
+    judson_node_by_id = {n["id"]: n for n in judson_nodes}
+    order = concept_order(concepts, judson_node_order)
+    index = build_concept_index(concepts)
+
+    aligned = sorted(
+        c["id"]
+        for c in concepts
+        if any(r["source"] == "mathlib" for r in c["realizations"])
+        and any(r["source"] == "judson" for r in c["realizations"])
+    )
+    aligned_set = set(aligned)
+    print(f"aligned concepts: {len(aligned)}", flush=True)
+
+    # lift graphs
+    lifted_mathlib = lift_edges(mathlib_edges, index, "mathlib")
+    lifted_judson_v1 = lift_edges(judson_v1, index, "judson")
+    lifted_judson_v2 = lift_edges(judson_v2, index, "judson")
+
+    # per-relation adjacency for mathlib
+    adj_mathlib = {"statement_uses": defaultdict(set), "proof_uses": defaultdict(set), "merged": defaultdict(set)}
+    for (src, dst, relation) in lifted_mathlib:
+        adj_mathlib[relation][src].add(dst)
+        adj_mathlib["merged"][src].add(dst)
+    adj_judson = {"statement_uses": defaultdict(set), "proof_uses": defaultdict(set)}
+    for (src, dst, relation) in lifted_judson_v2:
+        adj_judson[relation][src].add(dst)
+
+    # --- metric 1: judson concept edges confirmed in mathlib ---
+    def metric1(lifted_judson):
+        rows = []
+        for (src, dst, relation), backing in sorted(lifted_judson.items()):
+            if src not in aligned_set or dst not in aligned_set:
+                continue
+            hops = {}
+            for adj_key in ("statement_uses", "proof_uses", "merged"):
+                hops[adj_key] = reachable_within(adj_mathlib[adj_key], src, dst, 3)
+            max_conf = max((b.get("confidence", 1.0) for b in backing), default=1.0)
+            provenance = "xref" if any(b["provenance"] == "xref" for b in backing) else "llm"
+            src_node = backing[0]["src"]
+            chapter = (judson_node_by_id.get(src_node, {}).get("location") or {}).get("chapter", "unknown")
+            rows.append(
+                {
+                    "src": src,
+                    "dst": dst,
+                    "relation": relation,
+                    "provenance": provenance,
+                    "max_confidence": max_conf,
+                    "chapter": chapter,
+                    "src_label": alignment.get(src, {}).get("label", "none"),
+                    "dst_label": alignment.get(dst, {}).get("label", "none"),
+                    "hops": hops,
+                    "n_backing": len(backing),
+                }
+            )
+        return rows
+
+    m1_v2 = metric1(lifted_judson_v2)
+    m1_v1 = metric1(lifted_judson_v1)
+
+    metric1_summary = {
+        "per_relation": {
+            relation: {
+                adj_key: summarize_hops([r for r in m1_v2 if r["relation"] == relation], adj_key)
+                for adj_key in ("statement_uses", "proof_uses")
+            }
+            for relation in ("statement_uses", "proof_uses")
+        },
+        "merged_adjacency": summarize_hops(m1_v2, "merged"),
+        "v1_vs_v2": {
+            "v1": summarize_hops(m1_v1, "merged"),
+            "v2": summarize_hops(m1_v2, "merged"),
+        },
+    }
+
+    # --- metric 2: mathlib direct edges recovered by judson ---
+    m2_rows = []
+    seen_pairs = set()
+    for (src, dst, relation) in sorted(lifted_mathlib):
+        if src not in aligned_set or dst not in aligned_set:
+            continue
+        if (src, dst, relation) in seen_pairs:
+            continue
+        seen_pairs.add((src, dst, relation))
+        has = dst in adj_judson[relation].get(src, set())
+        m2_rows.append({"src": src, "dst": dst, "relation": relation, "judson_has": has})
+    m2_total = len(m2_rows)
+    m2_hits = sum(1 for r in m2_rows if r["judson_has"])
+    metric2_summary = {
+        "total_mathlib_edges": m2_total,
+        "judson_recovered": m2_hits,
+        "rate": round(m2_hits / m2_total, 4) if m2_total else None,
+        "per_relation": {
+            relation: {
+                "total": sum(1 for r in m2_rows if r["relation"] == relation),
+                "recovered": sum(1 for r in m2_rows if r["relation"] == relation and r["judson_has"]),
+                "rate": round(
+                    sum(1 for r in m2_rows if r["relation"] == relation and r["judson_has"])
+                    / max(1, sum(1 for r in m2_rows if r["relation"] == relation)),
+                    4,
+                ),
+            }
+            for relation in ("statement_uses", "proof_uses")
+        },
+    }
+
+    # --- null model ---
+    rng = random.Random(SEED)
+    aligned_ordered = sorted((c for c in aligned if c in order), key=lambda c: order[c])
+
+    def earlier_targets(src):
+        return [c for c in aligned_ordered if order[c] < order.get(src, 0)]
+
+    null_rows = []
+    skipped = 0
+    for row in m1_v2:
+        candidates = earlier_targets(row["src"])
+        candidates = [c for c in candidates if c != row["dst"]]
+        if not candidates:
+            skipped += 1
+            continue
+        target = rng.choice(candidates)
+        hops = {}
+        for adj_key in ("statement_uses", "proof_uses", "merged"):
+            hops[adj_key] = reachable_within(adj_mathlib[adj_key], row["src"], target, 3)
+        null_rows.append({"src": row["src"], "dst": target, "relation": row["relation"], "hops": hops})
+    null_summary = {
+        "seed": SEED,
+        "pairs": len(null_rows),
+        "skipped_no_earlier_target": skipped,
+        "merged_adjacency": summarize_hops(null_rows, "merged"),
+        "per_relation": {
+            relation: {
+                adj_key: summarize_hops([r for r in null_rows if r["relation"] == relation], adj_key)
+                for adj_key in ("statement_uses", "proof_uses")
+            }
+            for relation in ("statement_uses", "proof_uses")
+        },
+    }
+
+    # null for metric 2: random aligned pairs, does judson have a direct edge
+    null2_hits = 0
+    null2_total = 0
+    rng2 = random.Random(SEED + 1)
+    for row in m2_rows:
+        candidates = earlier_targets(row["src"])
+        if not candidates:
+            continue
+        target = rng2.choice(candidates)
+        null2_total += 1
+        if target in adj_judson[row["relation"]].get(row["src"], set()):
+            null2_hits += 1
+    metric2_summary["null"] = {
+        "pairs": null2_total,
+        "hits": null2_hits,
+        "rate": round(null2_hits / null2_total, 4) if null2_total else None,
+    }
+
+    # --- breakdowns for metric 1 (merged adjacency, within 3 hops) ---
+    def breakdown(rows, keyfn):
+        groups = defaultdict(list)
+        for row in rows:
+            groups[keyfn(row)].append(row)
+        result = {}
+        for key, group in sorted(groups.items()):
+            hits = sum(1 for r in group if r["hops"]["merged"] is not None and r["hops"]["merged"] <= 3)
+            result[str(key)] = {"total": len(group), "within_3": hits, "rate": round(hits / len(group), 4)}
+        return result
+
+    breakdowns = {
+        "by_provenance": breakdown(m1_v2, lambda r: r["provenance"]),
+        "by_chapter": breakdown(m1_v2, lambda r: r["chapter"]),
+        "by_src_label": breakdown(m1_v2, lambda r: r["src_label"]),
+        "by_dst_label": breakdown(m1_v2, lambda r: r["dst_label"]),
+        "by_confidence": breakdown(m1_v2, lambda r: confidence_bucket(r["max_confidence"])),
+    }
+
+    # --- disagreement candidates ---
+    unconfirmed = [r for r in m1_v2 if r["hops"]["merged"] is None]
+    unconfirmed.sort(key=lambda r: (-r["max_confidence"], r["src"], r["dst"]))
+    missing_in_judson = [r for r in m2_rows if not r["judson_has"]]
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "metric1_edges.json").write_text(
+        "\n".join(json.dumps(r, sort_keys=True) for r in m1_v2) + "\n", encoding="utf-8", newline="\n"
+    )
+    summary = {
+        "aligned_concepts": len(aligned),
+        "metric1": metric1_summary,
+        "metric2": metric2_summary,
+        "null_model": null_summary,
+        "breakdowns": breakdowns,
+        "counts": {
+            "judson_concept_edges_v2": len(m1_v2),
+            "judson_concept_edges_v1": len(m1_v1),
+            "mathlib_concept_edges_aligned": m2_total,
+            "unconfirmed_candidates": len(unconfirmed),
+            "missing_in_judson_candidates": len(missing_in_judson),
+        },
+    }
+    (args.out / "scores.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    candidates = {
+        "judson_unconfirmed_top20": [
+            {"src": r["src"], "dst": r["dst"], "relation": r["relation"], "confidence": r["max_confidence"], "chapter": r["chapter"]}
+            for r in unconfirmed[:20]
+        ],
+        "mathlib_missing_top20": [
+            {"src": r["src"], "dst": r["dst"], "relation": r["relation"]}
+            for r in missing_in_judson[:20]
+        ],
+    }
+    (args.out / "disagreement_candidates.json").write_text(json.dumps(candidates, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({"m1_edges": len(m1_v2), "m2_edges": m2_total, "null_pairs": len(null_rows)}, sort_keys=True))
+    print("metric1 merged:", json.dumps(metric1_summary["merged_adjacency"]))
+    print("null merged:", json.dumps(null_summary["merged_adjacency"]))
+    print("metric2:", json.dumps({"rate": metric2_summary["rate"], "null": metric2_summary["null"]["rate"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

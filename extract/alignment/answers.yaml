@@ -57,10 +57,11 @@ nonabelian:
 
 cancellation-laws:
   label: more_general
-  confidence: 0.6
-  justification: mathlib bundles cancellation into the CancelMonoid class for monoids, more general than groups
+  confidence: 0.75
+  justification: cancellation is the content of mul_left_injective / mul_right_injective and the CancelMonoid class, stated for monoids
   realizations:
-    - [CancelMonoid, defines]
+    - [mul_left_injective, characterizes]
+    - [mul_right_injective, characterizes]
 
 cayley-table:
   label: none
@@ -264,18 +265,14 @@ transitive-action:
 # ============ terms: cosets chapter ============
 
 left-coset:
-  label: reformulated
+  label: none
   confidence: 0.7
-  justification: mathlib treats cosets as pointwise translates a * H of the subgroup as a set, not a named type
-  realizations:
-    - [Subgroup, characterizes]
+  justification: cosets in mathlib are pointwise translates of the underlying set with no standalone definitional node in the extraction scope
 
 right-coset:
-  label: reformulated
-  confidence: 0.65
-  justification: right cosets are pointwise translates H * a in mathlib, not a named type
-  realizations:
-    - [Subgroup, characterizes]
+  label: none
+  confidence: 0.7
+  justification: same as left cosets; no definitional node in scope
 
 coset-representative:
   label: none
@@ -1255,18 +1252,14 @@ units-mod-8:
 # ============ results: groups chapter ============
 
 groups-proposition-2:
-  label: reformulated
-  confidence: 0.7
-  justification: uniqueness of the identity is a consequence of the MulOneClass axioms in mathlib, not a separately stated theorem
-  realizations:
-    - [Semigroup, characterizes]
+  label: none
+  confidence: 0.75
+  justification: uniqueness of the identity is folded into the group class axioms in mathlib, never a standalone theorem
 
 groups-proposition-3:
-  label: reformulated
-  confidence: 0.65
-  justification: uniqueness of inverses follows from the group axioms in mathlib, no standalone theorem
-  realizations:
-    - [Group, characterizes]
+  label: none
+  confidence: 0.75
+  justification: uniqueness of inverses is folded into the group axioms in mathlib, never a standalone theorem
 
 groups-proposition-5:
   label: exact
@@ -1275,26 +1268,16 @@ groups-proposition-5:
   realizations:
     - [inv_inv, defines]
 
-groups-proposition-7:
-  label: more_general
-  confidence: 0.7
-  justification: cancellation is the CancelMonoid class content in mathlib, stated for monoids
-  realizations:
-    - [CancelMonoid, characterizes]
 
 groups-proposition-8:
-  label: reformulated
+  label: none
   confidence: 0.7
-  justification: the subgroup closure conditions are the fields of the Subgroup structure itself in mathlib
-  realizations:
-    - [Subgroup, characterizes]
+  justification: the subgroup criterion is embodied in the Subgroup constructor API in mathlib rather than a stated iff-theorem; realizing it as the Subgroup structure itself would conflate the theorem with the notion
 
 groups-proposition-group-equations:
-  label: reformulated
-  confidence: 0.65
-  justification: solvability of ax=b is inversion and multiplication in mathlib, not a named theorem
-  realizations:
-    - [Group, characterizes]
+  label: none
+  confidence: 0.75
+  justification: solvability and uniqueness of ax=b is immediate inversion plus cancellation in mathlib, never a stated theorem
 
 groups-proposition-inverse-of-products:
   label: more_general
@@ -1304,11 +1287,9 @@ groups-proposition-inverse-of-products:
     - [mul_inv_rev, defines]
 
 groups-proposition-subgroup:
-  label: reformulated
-  confidence: 0.6
-  justification: the one-step subgroup criterion is implicit in the Subgroup structure and closure lemmas, not a standalone iff
-  realizations:
-    - [Subgroup, characterizes]
+  label: none
+  confidence: 0.7
+  justification: the one-step subgroup criterion is embedded in the constructor API, not a stated theorem
 
 groups-proposition-zn-equiv-classes:
   label: none
@@ -1475,11 +1456,11 @@ permute-theorem-7:
 # ============ results: cosets chapter ============
 
 cosets-lemma-theorem-1:
-  label: reformulated
-  confidence: 0.6
-  justification: coset equality conditions are scattered simp lemmas in mathlib rather than one collected equivalence theorem
+  label: more_specific
+  confidence: 0.65
+  justification: leftCoset_eq_iff covers the core coset equality criterion; the full five-way equivalence list is not collected in mathlib
   realizations:
-    - [leftCoset_rightCoset, characterizes]
+    - [leftCoset_eq_iff, defines]
 
 cosets-theorem-theorem-2:
   label: reformulated
@@ -1496,11 +1477,9 @@ cosets-theorem-theorem-3:
     - [leftCoset_rightCoset, characterizes]
 
 cosets-theorem-4:
-  label: reformulated
-  confidence: 0.6
-  justification: bijectivity of coset translation is left multiplication being a permutation in mathlib, not a coset-specific theorem
-  realizations:
-    - [Group, characterizes]
+  label: none
+  confidence: 0.7
+  justification: bijectivity of the coset translation map was not found as a stated theorem in scope; it is implicit in group multiplication being invertible
 
 lagrange-theorem:
   label: exact

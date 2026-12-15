@@ -1,6 +1,7 @@
 {"concept_id": "abelian", "defines": "term-groups-abelian", "merged_node": "term-groups-commutative", "reason": "synonym for abelian in the same definitional paragraph", "role": "mention"}
 {"concept_id": "absolute-value", "defines": "term-cyclic-absolute-value", "merged_node": "term-cyclic-modulus", "reason": "synonym for absolute value in the same paragraph", "role": "mention"}
 {"concept_id": "binary-operation", "defines": "term-groups-binary-operation", "merged_node": "term-groups-law-of-composition", "reason": "Judson uses 'law of composition' as a synonym for binary operation", "role": "mention"}
+{"concept_id": "cancellation-laws", "defines": "term-groups-right-and-left-cancellation-laws", "merged_node": "judson-groups-proposition-7", "reason": "the proposition stating the cancellation laws, merged per the result-joins-existing rule", "role": "characterizes"}
 {"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-actions-center", "reason": "redefinition of the center as the fixed points of the conjugation action", "role": "mention"}
 {"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-normal-center", "reason": "exercise restating the center definition", "role": "mention"}
 {"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-permute-center", "reason": "exercise restating the center definition", "role": "mention"}
