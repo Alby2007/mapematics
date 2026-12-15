@@ -13,10 +13,25 @@ def extraScopeModules : Array Name := #[
   `Mathlib.Algebra.Star.MonoidHom
 ]
 
+/-- Ring-theory scope added in Brief 4: basic ring algebra, ideals and their
+quotients, PIDs, UFDs, Euclidean domains, and the basic polynomial files.
+The union graph is tagged per-node by discipline in postprocessing. -/
+def ringScopePrefix (s : String) : Bool :=
+  s == "Mathlib.Algebra.Ring" || s.startsWith "Mathlib.Algebra.Ring." ||
+  s == "Mathlib.RingTheory.Ideal" || s.startsWith "Mathlib.RingTheory.Ideal." ||
+  s == "Mathlib.RingTheory.PrincipalIdealDomain" ||
+  s == "Mathlib.RingTheory.UniqueFactorizationDomain" || s.startsWith "Mathlib.RingTheory.UniqueFactorizationDomain." ||
+  s == "Mathlib.Algebra.EuclideanDomain" || s.startsWith "Mathlib.Algebra.EuclideanDomain." ||
+  s == "Mathlib.Algebra.Polynomial.Basic" ||
+  s == "Mathlib.Algebra.Polynomial.Div" ||
+  s == "Mathlib.Algebra.Polynomial.Roots" ||
+  s == "Mathlib.Algebra.Polynomial.Degree" || s.startsWith "Mathlib.Algebra.Polynomial.Degree."
+
 def inScopeModule (module : Name) : Bool :=
   let s := module.toString
   s == "Mathlib.GroupTheory" || s.startsWith "Mathlib.GroupTheory." ||
   s == "Mathlib.Algebra.Group" || s.startsWith "Mathlib.Algebra.Group." ||
+  ringScopePrefix s ||
   extraScopeModules.contains module
 
 def constKind (env : Environment) (name : Name) (info : ConstantInfo) : String :=
