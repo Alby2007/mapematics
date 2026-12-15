@@ -1,0 +1,30 @@
+{"claims": [{"part": "1", "text": "in a domain, ab = ac with a nonzero implies b = c"}, {"part": null, "text": "conversely, cancellation implies no zero divisors"}], "judson_concept_id": "cancellation-iff-domain"}
+{"claims": [{"part": "1", "text": "the additive order of 1 equals the characteristic"}], "judson_concept_id": "characteristic-order-lemma"}
+{"claims": [{"part": "1", "text": "the quotient by the intersection is the product of quotients (ideal CRT)"}, {"part": null, "text": "the integer congruence-system formulation"}], "judson_concept_id": "chinese-remainder-theorem"}
+{"claims": [{"part": "1", "text": "content of a product is the product of contents"}], "judson_concept_id": "content-multiplicative"}
+{"claims": [{"part": "1", "text": "a divides b iff span b is contained in span a"}, {"part": null, "text": "a and b are associates iff the spans are equal"}, {"part": null, "text": "a is a unit iff the span is the whole ring"}], "judson_concept_id": "divisibility-ideal-inclusion"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "eisenstein-criterion"}
+{"claims": [{"part": "1", "text": "every Euclidean domain is a PID", "witness": "existence of the EuclideanDomain.instIsPrincipalIdealRing instance"}], "judson_concept_id": "euclidean-is-pid"}
+{"claims": [{"note": "transitive instance chain; the components have their own witness checks", "part": null, "text": "every Euclidean domain is a UFD"}], "judson_concept_id": "euclidean-is-ufd"}
+{"claims": [{"part": "1", "text": "evaluation preserves multiplication"}, {"part": null, "text": "evaluation preserves addition"}], "judson_concept_id": "evaluation-is-homomorphism"}
+{"claims": [{"part": "1", "text": "the remainder mod (x - a) is the evaluation"}, {"part": null, "text": "x - a divides p iff p(a) = 0"}], "judson_concept_id": "factor-theorem"}
+{"claims": [{"part": "1", "text": "F[x] is a UFD for a field F", "witness": "existence of the Polynomial.uniqueFactorizationMonoid instance"}], "judson_concept_id": "field-polynomial-is-ufd"}
+{"claims": [{"part": "1", "text": "F[x] is a UFD", "witness": "existence of the Polynomial.uniqueFactorizationMonoid instance"}], "judson_concept_id": "field-polynomial-ufd-again"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "finite-domain-is-field"}
+{"claims": [{"part": "1", "text": "the product of primitive polynomials is primitive"}], "judson_concept_id": "gauss-lemma-primitive"}
+{"claims": [{"part": "1", "text": "Z[x] is a UFD", "witness": "existence of the UniqueFactorizationMonoid instance on polynomials over a UFD"}], "judson_concept_id": "integer-polynomial-is-ufd"}
+{"claims": [{"part": "1", "text": "every ideal of Z is principal", "witness": "existence of the IsPrincipalIdealRing instance on integers"}], "judson_concept_id": "integers-ideals-principal"}
+{"claims": [{"part": "1", "text": "primitive irreducible over the fraction field iff irreducible over the domain"}], "judson_concept_id": "irreducible-transfer-lemma"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "maximal-ideal-iff-field"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "maximal-ideal-is-prime"}
+{"claims": [{"part": "1", "text": "D[x1,...,xn] is a UFD when D is", "witness": "existence of the MvPolynomial.uniqueFactorizationMonoid instance"}], "judson_concept_id": "multivariate-polynomial-is-ufd"}
+{"claims": [{"part": "1", "text": "every PID is a UFD", "witness": "existence of the PrincipalIdealRing.to_uniqueFactorizationMonoid instance"}], "judson_concept_id": "pid-is-ufd"}
+{"claims": [{"part": "1", "text": "irreducible implies maximal span in a PID"}, {"part": null, "text": "maximal span implies irreducible"}], "judson_concept_id": "pid-maximal-iff-irreducible"}
+{"claims": [{"part": "1", "text": "PIDs satisfy the ascending chain condition", "witness": "existence of the PrincipalIdealRing.isNoetherianRing instance"}], "judson_concept_id": "pid-satisfies-acc"}
+{"claims": [{"part": "1", "text": "deg(pq) = deg p + deg q"}, {"part": null, "text": "R[x] is an integral domain when R is"}], "judson_concept_id": "polynomial-degree-additive"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "prime-ideal-iff-domain"}
+{"claims": [{"part": "1", "text": "the numerator of a rational root divides the constant term"}, {"part": null, "text": "the denominator divides the leading coefficient"}, {"part": null, "text": "a rational root of a monic integer polynomial is an integer"}], "judson_concept_id": "rational-roots-theorem"}
+{"claims": [{"part": "1", "text": "R/ker psi is isomorphic to psi(R) as rings"}, {"part": null, "text": "the isomorphism is unique making the diagram commute"}], "judson_concept_id": "ring-first-isomorphism-theorem"}
+{"claims": [{"part": "1", "text": "the kernel is closed under multiplication by ring elements"}, {"part": null, "text": "the kernel is an additive subgroup"}], "judson_concept_id": "ring-kernel-is-ideal"}
+{"claims": [{"part": "1", "text": "D[x] is a UFD when D is", "witness": "existence of the Polynomial.uniqueFactorizationMonoid instance"}], "judson_concept_id": "ufd-polynomial-is-ufd"}
+{"claims": [{"part": "1", "text": "the full statement"}], "judson_concept_id": "zeros-bounded-by-degree"}

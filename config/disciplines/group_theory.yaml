@@ -47,6 +47,10 @@ concepts:
 scores:
   out_dir: data/scores/v3.1
   classifications: extract/scoring/disagreement_classification_v3.yaml
+  judson_edges_v1: data/judson/edges.jsonl
+  judson_edges_v2: data/judson/edges.v2.jsonl
+  mathlib_edges: data/mathlib/edges.jsonl
+  judson_nodes: data/judson/nodes.jsonl
 
 review:
   sample: review/alignment_sample_v31.md

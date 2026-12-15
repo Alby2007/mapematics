@@ -219,5 +219,5 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 -- witness check (exact)
 theorem check_characteristic_order_lemma_witness  (R : Type*) [NonAssocRing R] :
-    CharP R (addOrderOf 1) := by
+    CharP R (addOrderOf (1 : R)) := by
   exact CharP.addOrderOf_one R

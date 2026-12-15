@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (euclidean-is-pid): 
 
 -- witness check (instance)
-theorem check_euclidean_is_pid_instance (R : Type*) [EuclideanDomain R] : IsPrincipalIdealRing R := inferInstance
+noncomputable def check_euclidean_is_pid_instance (R : Type*) [EuclideanDomain R] : IsPrincipalIdealRing R := inferInstance

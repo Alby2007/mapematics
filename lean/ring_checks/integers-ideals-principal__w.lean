@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (integers-ideals-principal): 
 
 -- witness check (instance)
-theorem check_integers_ideals_principal_instance : IsPrincipalIdealRing ℤ := inferInstance
+noncomputable def check_integers_ideals_principal_instance : IsPrincipalIdealRing ℤ := inferInstance

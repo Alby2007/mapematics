@@ -189,8 +189,8 @@ def load_jsonl(path):
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--nodes", type=Path, default=ROOT / "data/mathlib_rings2/nodes.jsonl")
-    parser.add_argument("--out", type=Path, default=ROOT / "data/alignment/rings_v1/base_defs.jsonl")
+    parser.add_argument("--nodes", type=Path, default=ROOT / "data/mathlib_rings3/nodes.jsonl")
+    parser.add_argument("--out", type=Path, default=ROOT / "data/alignment/rings_v1/base_all.jsonl")
     args = parser.parse_args()
 
     from extract.alignment.ring_results_table import RESULTS

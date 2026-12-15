@@ -1,0 +1,25 @@
+{
+ "a1_problems": [],
+ "a2_exempted": [
+  "polynomial-ring-is-ring",
+  "ring-kernel-is-ideal",
+  "subring-criterion"
+ ],
+ "a2_violations": [],
+ "a3_violations": [],
+ "ambient_violations": [],
+ "label_counts": {
+  "exact": 92,
+  "more_general": 2,
+  "none": 70,
+  "reformulated": 6
+ },
+ "lean_counts": {
+  "not_applicable": 115,
+  "not_formalised": 25,
+  "verified_full": 19,
+  "verified_partial": 11
+ },
+ "missing_ids": [],
+ "overlaid": []
+}

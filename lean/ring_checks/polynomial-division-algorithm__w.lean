@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (polynomial-division-algorithm): 
 
 -- witness check (instance)
-theorem check_polynomial_division_algorithm_instance (K : Type*) [Field K] : EuclideanDomain (Polynomial K) := inferInstance
+noncomputable def check_polynomial_division_algorithm_instance (K : Type*) [Field K] : EuclideanDomain (Polynomial K) := inferInstance

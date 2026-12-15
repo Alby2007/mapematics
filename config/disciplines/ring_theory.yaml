@@ -3,6 +3,10 @@
 # paths here are the ring-specific artifacts.
 name: ring_theory
 
+# assembler inputs specific to ring theory
+concepts_source: data/concepts_rings/judson_concepts.jsonl
+check_specs_module: extract.alignment.check_specs_rings
+
 judson:
   chapters:
     - rings
@@ -36,6 +40,10 @@ concepts:
 scores:
   out_dir: data/scores/rings_v1
   classifications: extract/scoring/disagreement_classification_rings.yaml
+  judson_edges_v1: data/judson_rings/edges.xref.ring_scoring.jsonl
+  judson_edges_v2: data/judson_rings/edges.ring_scoring.jsonl
+  mathlib_edges: data/mathlib_rings3/edges.jsonl
+  judson_nodes: data/judson_rings/nodes.jsonl
 
 review:
   sample: review/alignment_sample_ring.md

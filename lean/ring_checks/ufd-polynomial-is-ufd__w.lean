@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (ufd-polynomial-is-ufd): 
 
 -- witness check (instance)
-theorem check_ufd_polynomial_is_ufd_instance (D : Type*) [CommRing D] [UniqueFactorizationMonoid D] : UniqueFactorizationMonoid (Polynomial D) := inferInstance
+noncomputable def check_ufd_polynomial_is_ufd_instance (D : Type*) [CommRing D] [UniqueFactorizationMonoid D] : UniqueFactorizationMonoid (Polynomial D) := inferInstance

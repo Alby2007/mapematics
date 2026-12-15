@@ -124,8 +124,27 @@ def compile_one(path: Path, timeout: int) -> dict:
             # witness files contain no exact? — a clean compile is the whole test
             partnum = part[1:] or "1"
             if rc == 0 and "error" not in stdout:
+                # record the witness itself as the lemma — A1 requires every verified
+                # row to name what verified it. extraction depends on witness kind:
+                #   #check @X            -> X
+                #   exact ⟨Y ..⟩/exact Z -> head constant
+                #   theorem .. : T := inferInstance -> instance resolution on T
+                file_text = path.read_text(encoding="utf-8")
+                lemma = None
+                m = re.search(r"#check @([A-Za-z0-9_.']+)", file_text)
+                if m:
+                    lemma = m.group(1)
+                else:
+                    m = re.search(r"exact ⟨?([A-Za-z0-9_.']+)", file_text)
+                    if m:
+                        lemma = m.group(1)
+                    else:
+                        m = re.search(r":\s*([A-Za-z0-9_.']+)[^\n]*:= inferInstance", file_text)
+                        if m:
+                            lemma = f"(instance resolution) {m.group(1)}"
                 return {"concept_id": concept_id, "part": partnum, "status": "verified",
-                        "verification": "witness", "elapsed": round(elapsed, 1)}
+                        "verification": "witness", "lemma": lemma, "lemma_principal": lemma,
+                        "elapsed": round(elapsed, 1)}
             return {"concept_id": concept_id, "part": partnum, "status": "failed",
                     "fail_reason": "witness_rejected", "elapsed": round(elapsed, 1),
                     "stdout_snippet": stdout[-400:]}
@@ -175,10 +194,11 @@ def main() -> int:
     parser.add_argument("--parallel", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=90)
     parser.add_argument("--out", type=Path, default=ROOT / "data/alignment/v3/lean_checks.jsonl")
+    parser.add_argument("--checks-dir", type=Path, default=CHECKS)
     parser.add_argument("--only", type=str, default=None, help="comma-separated concept ids")
     args = parser.parse_args()
 
-    files = sorted(CHECKS.glob("*.lean"))
+    files = sorted(args.checks_dir.glob("*.lean"))
     files = [f for f in files if not f.stem.startswith("probe")]
     if args.only:
         wanted = set(args.only.split(","))

@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (polynomial-ring-pid): 
 
 -- witness check (instance)
-theorem check_polynomial_ring_pid_instance (K : Type*) [Field K] : IsPrincipalIdealRing (Polynomial K) := inferInstance
+noncomputable def check_polynomial_ring_pid_instance (K : Type*) [Field K] : IsPrincipalIdealRing (Polynomial K) := inferInstance

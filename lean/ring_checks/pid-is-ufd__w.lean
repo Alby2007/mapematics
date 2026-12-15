@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (pid-is-ufd): 
 
 -- witness check (instance)
-theorem check_pid_is_ufd_instance (R : Type*) [CommRing R] [IsPrincipalIdealRing R] : UniqueFactorizationMonoid R := inferInstance
+noncomputable def check_pid_is_ufd_instance (R : Type*) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] : UniqueFactorizationMonoid R := inferInstance

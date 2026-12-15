@@ -218,4 +218,4 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Judson (pid-satisfies-acc): 
 
 -- witness check (instance)
-theorem check_pid_satisfies_acc_instance (R : Type*) [CommRing R] [IsPrincipalIdealRing R] : IsNoetherianRing R := inferInstance
+noncomputable def check_pid_satisfies_acc_instance (R : Type*) [Semiring R] [IsPrincipalIdealRing R] : IsNoetherianRing R := inferInstance

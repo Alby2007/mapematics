@@ -46,6 +46,15 @@ def run(stage: str, cfg_path: str, cfg: dict) -> None:
         cls = str(ROOT / cfg["scores"]["classifications"])
         base = [py, "-m", "extract.scoring.score", "--concepts", concepts,
                 "--alignment", out_align, "--classifications", cls]
+        scfg = cfg["scores"]
+        if scfg.get("judson_edges_v1"):
+            base += ["--judson-edges-v1", str(ROOT / scfg["judson_edges_v1"])]
+        if scfg.get("judson_edges_v2"):
+            base += ["--judson-edges-v2", str(ROOT / scfg["judson_edges_v2"])]
+        if scfg.get("mathlib_edges"):
+            base += ["--mathlib-edges", str(ROOT / scfg["mathlib_edges"])]
+        if scfg.get("judson_nodes"):
+            base += ["--judson-nodes", str(ROOT / scfg["judson_nodes"])]
         if stage == "score_all":
             cmd = base + ["--out", str(ROOT / cfg["scores"]["out_dir"] / "all")]
         elif stage == "score_conf85":

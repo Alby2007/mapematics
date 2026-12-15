@@ -136,8 +136,8 @@ WITNESSES: dict[str, tuple] = {
     ),
     "integers-ideals-principal": ("instance", "", "IsPrincipalIdealRing ℤ"),
     "euclidean-is-pid": ("instance", "(R : Type*) [EuclideanDomain R]", "IsPrincipalIdealRing R"),
-    "pid-is-ufd": ("instance", "(R : Type*) [CommRing R] [IsPrincipalIdealRing R]", "UniqueFactorizationMonoid R"),
-    "pid-satisfies-acc": ("instance", "(R : Type*) [CommRing R] [IsPrincipalIdealRing R]", "IsNoetherianRing R"),
+    "pid-is-ufd": ("instance", "(R : Type*) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]", "UniqueFactorizationMonoid R"),
+    "pid-satisfies-acc": ("instance", "(R : Type*) [Semiring R] [IsPrincipalIdealRing R]", "IsNoetherianRing R"),
     "ufd-polynomial-is-ufd": ("instance", "(D : Type*) [CommRing D] [UniqueFactorizationMonoid D]", "UniqueFactorizationMonoid (Polynomial D)"),
     "integer-polynomial-is-ufd": ("instance", "", "UniqueFactorizationMonoid (Polynomial ℤ)"),
     "field-polynomial-is-ufd": ("instance", "(K : Type*) [Field K]", "UniqueFactorizationMonoid (Polynomial K)"),
@@ -147,7 +147,7 @@ WITNESSES: dict[str, tuple] = {
     "polynomial-division-algorithm": ("instance", "(K : Type*) [Field K]", "EuclideanDomain (Polynomial K)"),
     "characteristic-order-lemma": ("exact", "CharP.addOrderOf_one R",
         "  (R : Type*) [NonAssocRing R] :\n"
-        "    CharP R (addOrderOf 1)"),
+        "    CharP R (addOrderOf (1 : R))"),
     "rational-roots-theorem": ("exact", "num_dvd_of_is_root h",
         "  {A K : Type*} [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A] [Field K]\n"
         "    [Algebra A K] [IsFractionRing A K] {p : Polynomial A} {r : K}\n"

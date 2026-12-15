@@ -68,13 +68,13 @@ gauss-lemma-primitive:
 integer-polynomial-is-ufd:
   claims:
     - text: "Z[x] is a UFD"
-      part: "witness"
+      part: "1"
       witness: "existence of the UniqueFactorizationMonoid instance on polynomials over a UFD"
 
 integers-ideals-principal:
   claims:
     - text: "every ideal of Z is principal"
-      part: "witness"
+      part: "1"
       witness: "existence of the IsPrincipalIdealRing instance on integers"
 
 irreducible-transfer-lemma:
@@ -90,19 +90,19 @@ maximal-ideal-iff-field:
 multivariate-polynomial-is-ufd:
   claims:
     - text: "D[x1,...,xn] is a UFD when D is"
-      part: "witness"
+      part: "1"
       witness: "existence of the MvPolynomial.uniqueFactorizationMonoid instance"
 
 pid-is-ufd:
   claims:
     - text: "every PID is a UFD"
-      part: "witness"
+      part: "1"
       witness: "existence of the PrincipalIdealRing.to_uniqueFactorizationMonoid instance"
 
 euclidean-is-pid:
   claims:
     - text: "every Euclidean domain is a PID"
-      part: "witness"
+      part: "1"
       witness: "existence of the EuclideanDomain.instIsPrincipalIdealRing instance"
 
 euclidean-is-ufd:
@@ -114,25 +114,25 @@ euclidean-is-ufd:
 pid-satisfies-acc:
   claims:
     - text: "PIDs satisfy the ascending chain condition"
-      part: "witness"
+      part: "1"
       witness: "existence of the PrincipalIdealRing.isNoetherianRing instance"
 
 ufd-polynomial-is-ufd:
   claims:
     - text: "D[x] is a UFD when D is"
-      part: "witness"
+      part: "1"
       witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
 
 field-polynomial-is-ufd:
   claims:
     - text: "F[x] is a UFD for a field F"
-      part: "witness"
+      part: "1"
       witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
 
 field-polynomial-ufd-again:
   claims:
     - text: "F[x] is a UFD"
-      part: "witness"
+      part: "1"
       witness: "existence of the Polynomial.uniqueFactorizationMonoid instance"
 
 pid-maximal-iff-irreducible:
