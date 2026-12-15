@@ -57,6 +57,19 @@ Sanity-check declarations (present in the output, full-graph edge degrees):
   mathlib direct edges recovered (null 3.0%). Statement edges confirm at 48.5%,
   proof edges at 22.9%. Full analysis in `docs/findings-2.md`
 
+### Alignment v3, Lean verification, rescore (Brief 3)
+
+- **v3 alignment** (`data/alignment/v3/alignment.jsonl`): exact 93 (15 with
+  `typeclass_general`), reformulated 43, more_general 7, more_specific 1,
+  partial 1, none 195 — every non-example none backed by a search record in
+  `none_evidence.jsonl`
+- **Lean verification** (`data/alignment/v3/lean_checks.jsonl`): 92 statement
+  parts across 78 formalized result concepts; **34 concepts verified** by
+  exact?/apply? or the witness mechanism, 28 recorded not_formalised
+- **Rescore** (`data/scores/v3/`): hop-1 confirmation **45.7%** (null 8.9%)
+  on all aligned, **57.3%** at confidence >= 0.85. Full analysis in
+  `docs/findings-3.md`
+
 ## Setup
 
 - Python 3.14+; install pinned deps: `pip install -r requirements.txt`
@@ -100,6 +113,21 @@ python -m extract.alignment.assemble               # alignment.jsonl from cache
 python -m extract.concepts.build_concepts          # assembled concepts.jsonl
 python -m extract.scoring.score                    # data/scores/, ~2 seconds
 python -m extract.scoring.export_concepts          # viewer/data/concepts.json
+```
+
+Brief 3 (v3 alignment, Lean checks, rescore — never overwrites Brief-2 outputs):
+
+```
+python -m extract.alignment.docstrings             # scrape mathlib docstrings
+python -m extract.alignment.retrieve_v3            # lexical_v2 + embedding retrieval
+python -m extract.alignment.gen_checks             # lean/alignment_checks/*.lean
+python -m extract.alignment.lean_checks            # compile checks, capture exact?
+python -m extract.alignment.merge_lean             # canonical lean_checks.jsonl
+python -m extract.alignment.assemble_v3            # alignment v3 from base+overlay+lean
+python -m extract.alignment.gen_none_evidence      # none_evidence.jsonl
+python -m extract.concepts.build_concepts --alignment data/alignment/v3/alignment.jsonl --out data/concepts/v3/concepts.jsonl
+python -m extract.scoring.score --concepts data/concepts/v3/concepts.jsonl --alignment data/alignment/v3/alignment.jsonl --out data/scores/v3/all --classifications extract/scoring/disagreement_classification_v3.yaml
+python scripts/build_review_sample_v3.py           # LAST, after alignment frozen
 ```
 
 Viewer export + serving:
