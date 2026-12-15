@@ -3,14 +3,9 @@
  "model": "SWE-2.1-Max",
  "prompt_version": "judson_alignment_v1",
  "response": {
-  "confidence": 0.7,
-  "justification": "uniqueness of the identity is a consequence of the MulOneClass axioms in mathlib, not a separately stated theorem",
-  "label": "reformulated",
-  "realizations": [
-   {
-    "node_id": "Semigroup",
-    "role": "characterizes"
-   }
-  ]
+  "confidence": 0.75,
+  "justification": "uniqueness of the identity is folded into the group class axioms in mathlib, never a standalone theorem",
+  "label": "none",
+  "realizations": []
  }
 }

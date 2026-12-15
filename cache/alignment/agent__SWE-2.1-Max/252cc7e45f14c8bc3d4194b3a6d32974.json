@@ -3,13 +3,13 @@
  "model": "SWE-2.1-Max",
  "prompt_version": "judson_alignment_v1",
  "response": {
-  "confidence": 0.6,
-  "justification": "coset equality conditions are scattered simp lemmas in mathlib rather than one collected equivalence theorem",
-  "label": "reformulated",
+  "confidence": 0.65,
+  "justification": "leftCoset_eq_iff covers the core coset equality criterion; the full five-way equivalence list is not collected in mathlib",
+  "label": "more_specific",
   "realizations": [
    {
-    "node_id": "leftCoset_rightCoset",
-    "role": "characterizes"
+    "node_id": "leftCoset_eq_iff",
+    "role": "defines"
    }
   ]
  }

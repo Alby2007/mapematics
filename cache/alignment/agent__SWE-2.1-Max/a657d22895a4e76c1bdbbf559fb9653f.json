@@ -3,13 +3,17 @@
  "model": "SWE-2.1-Max",
  "prompt_version": "judson_alignment_v1",
  "response": {
-  "confidence": 0.6,
-  "justification": "mathlib bundles cancellation into the CancelMonoid class for monoids, more general than groups",
+  "confidence": 0.75,
+  "justification": "cancellation is the content of mul_left_injective / mul_right_injective and the CancelMonoid class, stated for monoids",
   "label": "more_general",
   "realizations": [
    {
-    "node_id": "CancelMonoid",
-    "role": "defines"
+    "node_id": "mul_left_injective",
+    "role": "characterizes"
+   },
+   {
+    "node_id": "mul_right_injective",
+    "role": "characterizes"
    }
   ]
  }

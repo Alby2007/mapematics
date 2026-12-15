@@ -4,13 +4,8 @@
  "prompt_version": "judson_alignment_v1",
  "response": {
   "confidence": 0.7,
-  "justification": "mathlib treats cosets as pointwise translates a * H of the subgroup as a set, not a named type",
-  "label": "reformulated",
-  "realizations": [
-   {
-    "node_id": "Subgroup",
-    "role": "characterizes"
-   }
-  ]
+  "justification": "cosets in mathlib are pointwise translates of the underlying set with no standalone definitional node in the extraction scope",
+  "label": "none",
+  "realizations": []
  }
 }
