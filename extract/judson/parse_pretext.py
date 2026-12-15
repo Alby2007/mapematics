@@ -290,10 +290,10 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
 
 
-def parse(source_dir: Path, output_dir: Path) -> dict[str, Any]:
+def parse(source_dir: Path, output_dir: Path, chapters: list[tuple[str, str]] | None = None) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
     order = 0
-    for chapter, title in CHAPTERS:
+    for chapter, title in (chapters or CHAPTERS):
         chapter_records, order = parse_chapter(source_dir / "src" / f"{chapter}.xml", chapter, title, order)
         records.extend(chapter_records)
 
@@ -332,7 +332,7 @@ def parse(source_dir: Path, output_dir: Path) -> dict[str, Any]:
     write_jsonl(output_dir / "edges.xref.jsonl", [edge.model_dump(mode="json", exclude_none=True) for edge in edges])
 
     internal = {
-        "chapters": [{"id": chapter, "title": title} for chapter, title in CHAPTERS],
+        "chapters": [{"id": chapter, "title": title} for chapter, title in (chapters or CHAPTERS)],
         "records": sorted(records, key=lambda row: row["order"]),
     }
     (output_dir / "parsed_blocks.json").write_text(
