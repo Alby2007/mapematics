@@ -28,6 +28,10 @@ def main() -> int:
     parser.add_argument("--alignment", type=Path, default=ROOT / "data/alignment/alignment.jsonl")
     parser.add_argument("--out", type=Path, default=ROOT / "viewer/data/concepts.json")
     parser.add_argument("--source-name", default="concepts")
+    parser.add_argument("--judson-nodes", type=Path, default=ROOT / "data/judson/nodes.jsonl")
+    parser.add_argument("--judson-edges", type=Path, default=ROOT / "data/judson/edges.v2.jsonl")
+    parser.add_argument("--mathlib-nodes", type=Path, default=ROOT / "data/mathlib/nodes.jsonl")
+    parser.add_argument("--mathlib-edges", type=Path, default=ROOT / "data/mathlib/edges.jsonl")
     args = parser.parse_args()
     concepts = load_jsonl(args.concepts)
     index = build_concept_index(concepts)
@@ -35,11 +39,11 @@ def main() -> int:
         row["judson_concept_id"]: row
         for row in load_jsonl(args.alignment)
     }
-    judson_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/judson/nodes.jsonl")}
-    mathlib_nodes = {n["id"]: n for n in load_jsonl(ROOT / "data/mathlib/nodes.jsonl")}
+    judson_nodes = {n["id"]: n for n in load_jsonl(args.judson_nodes)}
+    mathlib_nodes = {n["id"]: n for n in load_jsonl(args.mathlib_nodes)}
 
-    judson_edges = load_jsonl(ROOT / "data/judson/edges.v2.jsonl")
-    mathlib_edges = load_jsonl(ROOT / "data/mathlib/edges.jsonl")
+    judson_edges = load_jsonl(args.judson_edges)
+    mathlib_edges = load_jsonl(args.mathlib_edges)
     lifted_j = lift_edges(judson_edges, index, "judson")
     lifted_m = lift_edges(mathlib_edges, index, "mathlib")
 
