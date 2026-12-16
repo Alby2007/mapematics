@@ -662,3 +662,29 @@ E2 v2 reports hop-1 and hop-≤3 confirmation, each with its own permutation
 null (1000 shuffles of the realization assignment). Legacy frozen scores
 files predate the rule and are explicitly grandfathered in the test; every
 new scores file must pair rates with nulls.
+
+## Brief 6: Judson field-theory chapters and mathlib field scope
+
+Judson chapters added (PreTeXt XML at the same pinned commit
+538daeb8a44877bf18219d9f96b88ca1bb549582): **vect** (Vector Spaces),
+**fields** (Fields), **finite** (Finite Fields), **galois** (Galois Theory).
+The insolvability of the quintic is in the Galois chapter. Discipline tags:
+vect -> linear_algebra; fields/finite/galois -> field_theory. Candidates for
+layer-2 extraction are everything earlier in the book (all group/ring
+chapters included), and cross-discipline edges are tagged with the
+discipline pair.
+
+mathlib field scope, measured BEFORE extraction (the brief's gate: report
+and ask if more than about 3x the group-theory scope):
+
+| scope | modules | approx declarations |
+|---|---|---|
+| group theory (existing) | 336 | ~10,329 |
+| ring theory (existing) | 265 | ~7,366 |
+| Mathlib.FieldTheory (all) | 87 | ~2,695 |
+| LinearAlgebra slice (Basis, Dimension, Finrank, Span, LinearIndependent, FreeModule, FiniteDimensional, Finsupp) | 60 | ~1,571 |
+
+New material ~4,266 declarations — 0.24x the existing group+ring baseline,
+nowhere near the 3x gate, so extraction proceeded without asking. The full
+LinearAlgebra tree (391 modules, ~11k decls) was deliberately NOT taken:
+matrices, spectra, tensor products are beyond Judson's vector-space chapter.

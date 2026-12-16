@@ -1,0 +1,67 @@
+{"concept_id": "abelian", "defines": "term-groups-abelian", "merged_node": "term-groups-commutative", "reason": "synonym for abelian in the same definitional paragraph", "role": "mention"}
+{"concept_id": "absolute-value", "defines": "term-cyclic-absolute-value", "merged_node": "term-cyclic-modulus", "reason": "synonym for absolute value in the same paragraph", "role": "mention"}
+{"concept_id": "acc", "defines": "term-domains-ascending-chain-condition", "merged_node": "term-domains-acc", "reason": "abbreviation in the same paragraph", "role": "mention"}
+{"concept_id": "bch-code", "defines": "term-finite-bch-code-of-length", "merged_node": "term-finite-and-distance", "reason": "extraction fragment of the same BCH paragraph, not a separate term", "role": "mention"}
+{"concept_id": "binary-operation", "defines": "term-groups-binary-operation", "merged_node": "term-groups-law-of-composition", "reason": "Judson uses 'law of composition' as a synonym for binary operation", "role": "mention"}
+{"concept_id": "cancellation-laws", "defines": "term-groups-right-and-left-cancellation-laws", "merged_node": "judson-groups-proposition-7", "reason": "the proposition stating the cancellation laws, merged per the result-joins-existing rule", "role": "characterizes"}
+{"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-actions-center", "reason": "redefinition of the center as the fixed points of the conjugation action", "role": "mention"}
+{"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-normal-center", "reason": "exercise restating the center definition", "role": "mention"}
+{"concept_id": "center", "defines": "term-groups-center", "merged_node": "term-permute-center", "reason": "exercise restating the center definition", "role": "mention"}
+{"concept_id": "centralizer", "defines": "term-groups-centralizer", "merged_node": "term-actions-centralizer-subgroups", "reason": "centralizer rephrased as the stabilizer of the conjugation action", "role": "mention"}
+{"concept_id": "centralizer", "defines": "term-groups-centralizer", "merged_node": "term-normal-centralizer", "reason": "exercise restating the centralizer definition", "role": "mention"}
+{"concept_id": "commutator-subgroup", "defines": "term-normal-commutator-subgroup", "merged_node": "term-struct-commutator-subgroup", "reason": "redefinition in the structure chapter", "role": "mention"}
+{"concept_id": "commutator-subgroup", "defines": "term-normal-commutator-subgroup", "merged_node": "term-sylow-commutator-subgroup", "reason": "redefinition in the Sylow chapter", "role": "mention"}
+{"concept_id": "cyclic-code", "defines": "term-finite-cyclic-code", "merged_node": "term-finite-cyclic-codes", "reason": "plural duplicate of the same definition", "role": "mention"}
+{"concept_id": "cyclotomic-polynomial", "defines": "term-poly-cyclotomic-polynomial", "merged_node": "term-poly-cyclotomic-polynomial-2", "reason": "re-stated later in the same chapter", "role": "mention"}
+{"concept_id": "descending-chain-condition", "defines": "term-domains-descending-chain-condition", "merged_node": "term-domains-dcc", "reason": "abbreviation in the same paragraph", "role": "mention"}
+{"concept_id": "distance-preserving-map", "defines": "term-matrix-distance-preserving", "merged_node": "term-matrix-inner-product-preserving", "reason": "equivalent property stated in the same passage", "role": "mention"}
+{"concept_id": "distance-preserving-map", "defines": "term-matrix-distance-preserving", "merged_node": "term-matrix-length-preserving", "reason": "equivalent property stated in the same passage", "role": "mention"}
+{"concept_id": "division-ring", "defines": "term-rings-division-ring", "merged_node": "term-rings-division-ring-2", "reason": "redefined identically in the domains chapter", "role": "mention"}
+{"concept_id": "dual-space", "defines": "term-vect-dual-space", "merged_node": "term-vect-linear-functionals", "reason": "linear functionals are the elements of the dual space, same paragraph", "role": "mention"}
+{"concept_id": "euclidean-inner-product", "defines": "term-matrix-euclidean-inner-product", "merged_node": "term-matrix-dot-product", "reason": "synonym for the Euclidean inner product", "role": "mention"}
+{"concept_id": "euler-phi-function", "defines": "term-cosets-euler", "merged_node": "term-cosets-function", "reason": "markup artifact: 'Euler phi-function' is split across two term tags, '<term>Euler</term> phi-<term>function</term>'", "role": "mention"}
+{"concept_id": "extension-field", "defines": "term-fields-extension-field", "merged_node": "term-fields-base-field", "reason": "the base field is the smaller field of the same definition", "role": "mention"}
+{"concept_id": "field", "defines": "term-rings-field", "merged_node": "term-rings-field-2", "reason": "redefined identically in the domains chapter", "role": "mention"}
+{"concept_id": "field-of-fractions", "defines": "term-domains-field-of-fractions", "merged_node": "term-domains-field-of-quotients", "reason": "synonym in the same paragraph", "role": "mention"}
+{"concept_id": "finite-group", "defines": "term-groups-finite", "merged_node": "term-groups-finite-order", "reason": "same definitional paragraph: 'finite or has finite order'", "role": "mention"}
+{"concept_id": "fixed-field", "defines": "term-galois-fixed-field", "merged_node": "term-finite-fixed-field", "reason": "forward-pointing extraction duplicate in the finite chapter", "role": "mention"}
+{"concept_id": "frobenius-map", "defines": "term-finite-frobenius-map", "merged_node": "term-vect-frobenius-map", "reason": "duplicate extraction of the same exercise reference in the vect chapter", "role": "mention"}
+{"concept_id": "general-linear-group", "defines": "term-groups-general-linear-group", "merged_node": "term-matrix-general-linear-group", "reason": "redefinition in the matrix chapter", "role": "mention"}
+{"concept_id": "generating-set", "defines": "term-struct-generators", "merged_node": "term-struct-generated", "reason": "same definitional paragraph: the subgroup generated by a set", "role": "mention"}
+{"concept_id": "group-action", "defines": "term-actions-left-action", "merged_node": "term-actions-g-set", "reason": "a G-set is the same data as an action, defined in the same passage", "role": "mention"}
+{"concept_id": "infinite-group", "defines": "term-groups-infinite", "merged_node": "term-groups-infinite-order", "reason": "same definitional paragraph: 'infinite or has infinite order'", "role": "mention"}
+{"concept_id": "inner-automorphism", "defines": "term-isomorph-inner-automorphism", "merged_node": "term-homomorph-inner-automorphism", "reason": "redefinition in the homomorphism chapter", "role": "mention"}
+{"concept_id": "integral-domain", "defines": "term-rings-integral-domain", "merged_node": "term-rings-integral-domain-2", "reason": "redefined identically in the domains chapter", "role": "mention"}
+{"concept_id": "invertible-matrix", "defines": "term-matrix-invertible", "merged_node": "term-matrix-nonsingular", "reason": "synonym for invertible", "role": "mention"}
+{"concept_id": "kernel-of-transformation", "defines": "term-vect-kernel", "merged_node": "term-vect-null-space", "reason": "null space is the synonym given in the same exercise paragraph", "role": "mention"}
+{"concept_id": "linear-transformation", "defines": "term-matrix-linear-transformation", "merged_node": "term-matrix-linear-map", "reason": "synonym for linear transformation", "role": "mention"}
+{"concept_id": "linear-transformation", "defines": "term-matrix-linear-transformation", "merged_node": "term-vect-linear-transformation", "reason": "same notion restated in the vector space chapter", "role": "mention"}
+{"concept_id": "nonabelian", "defines": "term-groups-nonabelian", "merged_node": "term-groups-noncommutative", "reason": "synonym for nonabelian", "role": "mention"}
+{"concept_id": "orbit", "defines": "term-actions-orbit", "merged_node": "term-permute-orbit", "reason": "orbit under a single permutation, the cyclic special case, introduced in an exercise", "role": "mention"}
+{"concept_id": "p-group", "defines": "term-struct-p-group", "merged_node": "term-sylow-p-group", "reason": "identical definition restated in the Sylow chapter", "role": "mention"}
+{"concept_id": "permutation", "defines": "term-groups-permutation", "merged_node": "term-permute-permutation", "reason": "redefinition at the start of the permutation chapter", "role": "mention"}
+{"concept_id": "pid", "defines": "term-domains-principal-ideal-domain", "merged_node": "term-domains-pid", "reason": "abbreviation in the same paragraph", "role": "mention"}
+{"concept_id": "polynomial-discriminant", "defines": "term-poly-discriminant", "merged_node": "term-poly-discriminant-2", "reason": "re-stated later in the same chapter", "role": "mention"}
+{"concept_id": "polynomial-zero", "defines": "term-poly-zero", "merged_node": "term-poly-root", "reason": "synonym for zero of a polynomial in the same paragraph", "role": "mention"}
+{"concept_id": "primitive-root-of-unity", "defines": "term-cyclic-primitive-nth-root-of-unity", "merged_node": "term-galois-primitive-nth-root-of-unity", "reason": "field-theoretic restatement in the galois chapter", "role": "mention"}
+{"concept_id": "quotient-group", "defines": "term-normal-quotient-group", "merged_node": "term-normal-factor", "reason": "synonym in the same sentence: 'the factor or quotient group'", "role": "mention"}
+{"concept_id": "quotient-ring", "defines": "term-rings-quotient-ring", "merged_node": "term-rings-factor", "reason": "Judson uses 'factor ring' as the synonym in the same paragraph", "role": "mention"}
+{"concept_id": "range-of-transformation", "defines": "term-vect-range", "merged_node": "term-vect-range-space", "reason": "range space is the synonym in the same paragraph", "role": "mention"}
+{"concept_id": "rectangular-form", "defines": "term-cyclic-rectangular", "merged_node": "term-cyclic-cartesian", "reason": "synonym for rectangular form", "role": "mention"}
+{"concept_id": "rigid-motion", "defines": "term-groups-rigid-motion", "merged_node": "term-matrix-rigid-motion", "reason": "redefinition in the matrix groups chapter", "role": "mention"}
+{"concept_id": "ring-canonical-homomorphism-def", "defines": "term-rings-canonical-homomorphism", "merged_node": "term-rings-natural", "reason": "Judson calls this the natural homomorphism in the same paragraph", "role": "mention"}
+{"concept_id": "ring-unit", "defines": "term-rings-unit", "merged_node": "term-domains-unit", "reason": "same notion re-stated in the domains chapter", "role": "mention"}
+{"concept_id": "ring-unit", "defines": "term-rings-unit", "merged_node": "term-rings-unit-2", "reason": "re-stated in the ideals section of the same chapter", "role": "mention"}
+{"concept_id": "ring-unity", "defines": "term-rings-unity", "merged_node": "term-rings-identity", "reason": "Judson calls the multiplicative identity the 'identity' of the ring", "role": "mention"}
+{"concept_id": "roots-of-unity", "defines": "term-cyclic-nth-roots-of-unity", "merged_node": "term-galois-nth-roots-of-unity", "reason": "field-theoretic restatement in the galois chapter", "role": "mention"}
+{"concept_id": "separable-extension", "defines": "term-finite-separable-extension", "merged_node": "term-galois-separable-extension", "reason": "restated in the galois chapter review paragraph", "role": "mention"}
+{"concept_id": "separable-polynomial", "defines": "term-finite-separable", "merged_node": "term-galois-separable", "reason": "restated in the galois chapter review paragraph", "role": "mention"}
+{"concept_id": "spanning-set", "defines": "term-vect-spanning-set", "merged_node": "term-vect-spanned", "reason": "passive voice of the same notion in the same paragraph", "role": "mention"}
+{"concept_id": "special-linear-group", "defines": "term-groups-special-linear-group", "merged_node": "term-matrix-special-linear-group", "reason": "redefinition in the matrix chapter", "role": "mention"}
+{"concept_id": "splitting-field", "defines": "term-fields-splitting-field", "merged_node": "term-fields-splits", "reason": "the predicate 'splits' is the same notion in verb form", "role": "mention"}
+{"concept_id": "stabilizer-subgroup", "defines": "term-actions-stabilizer-subgroup", "merged_node": "term-actions-isotropy-subgroup", "reason": "synonym in the same paragraph: the stabilizer 'is also called the isotropy subgroup'", "role": "mention"}
+{"concept_id": "transitive-action", "defines": "term-permute-transitive", "merged_node": "term-actions-transitive", "reason": "same notion restated for general group actions", "role": "mention"}
+{"concept_id": "ufd", "defines": "term-domains-unique-factorization-domain", "merged_node": "term-domains-ufd", "reason": "abbreviation in the same paragraph", "role": "mention"}
+{"concept_id": "vector-space", "defines": "term-vect-vector-space", "merged_node": "term-vect-scalar-product", "reason": "scalar product is part of the same definitional paragraph", "role": "mention"}
+{"concept_id": "vectors-and-scalars", "defines": "term-vect-vectors", "merged_node": "term-vect-scalars", "reason": "same sentence, the scalar half of the terminology", "role": "mention"}
+{"concept_id": "zero-divisor", "defines": "term-rings-zero-divisor", "merged_node": "term-rings-zero-divisor-2", "reason": "redefined identically in the domains chapter", "role": "mention"}

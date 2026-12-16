@@ -1,164 +1,89 @@
 # Layer-2 dependency answers for the Brief-6 field-theory chapters
-# (vect, fields, finite, galois). Same schema as agent_answers_rings.yaml:
-# per block, s = statement uses, p = proof uses, each [candidate-id, confidence, evidence].
+# (vect, fields, finite, galois). Same schema as agent_answers_rings.yaml.
+# Examples are excluded per project convention (agent_answers_fields_examples.yaml).
 
-# ---------------- vect (linear algebra) ----------------
-
-vect-example-space0-rn:
-  s:
-  - - term-vect-vector-space
-    - 0.99
-    - R^n with componentwise addition and scalar multiplication is the archetype
-  p: []
-vect-example-space-fx:
-  s:
-  - - term-vect-vector-space
-    - 0.99
-    - F[x] is a vector space over F
-  - - term-poly-ring-of-polynomials-in
-    - 0.9
-    - the polynomial ring F[x]
-  p: []
-vect-example-space-cont-func:
-  s:
-  - - term-vect-vector-space
-    - 0.99
-    - continuous functions under pointwise operations form a vector space
-  p: []
-vect-example-space-sqrt2:
-  s:
-  - - term-vect-vector-space
-    - 0.99
-    - Q(sqrt2) as a vector space over Q
-  p: []
-judson-vect-proposition-1:
-  s:
-  - - term-vect-vector-space
-    - 0.99
-    - V a vector space over F; scalar arithmetic identities
+fields-corollary-algebraic-numbers-field:
   p:
-  - - term-groups-abelian
-    - 0.9
-    - "cancellation in the underlying abelian group: 0v + 0v = 0v forces 0v = 0"
-  - - term-vect-scalars
-    - 0.85
-    - multiplying through by 1/alpha uses field inverses
-vect-example-subspace-w:
-  s:
-  - - term-vect-subspace
-    - 0.99
-    - W claimed to be a subspace of R^3
-  p: []
-vect-example-subspace-poly:
-  s:
-  - - term-vect-subspace
-    - 0.99
-    - even polynomials form a subspace of F[x]
-  p: []
-judson-vect-proposition-2:
-  s:
-  - - term-vect-spanning-set
-    - 0.99
-    - the span of S
-  - - term-vect-subspace
-    - 0.99
-    - is a subspace of V
-  p:
-  - - term-vect-linear-combination
+  - - judson-fields-theorem-8
     - 0.95
-    - closure shown by combining linear combinations coefficientwise
-  - - term-vect-vector-space
-    - 0.85
-    - distributive scalar multiplication over vector addition
-judson-vect-proposition-3:
+    - the algebraic closure-in-a-field result instantiated at Q in C
   s:
-  - - term-vect-linearly-independent
+  - - term-fields-algebraic-number
     - 0.99
-    - uniqueness of coefficients for independent vectors
+    - algebraic numbers form a field
+fields-corollary-poly-splitting-field:
+  p:
+  - - fields-theorem-isomorphism-extension
+    - 0.95
+    - the extension theorem with phi the identity
+  s:
+  - - term-fields-splitting-field
+    - 0.99
+    - splitting fields unique up to isomorphism
+fields-lemma-field-isomorphism:
+  p:
+  - - fields-theorem-simple_extension
+    - 0.9
+    - elements of E(alpha) as linear combinations of powers
+  - - fields-proposition-minimal-poly
+    - 0.85
+    - quotient-by-minimal-polynomial form of simple extensions
+  s:
+  - - term-fields-minimal-polynomial
+    - 0.95
+    - extension of a field isomorphism mapping alpha to a root beta of the image polynomial
+  - - term-rings-isomorphism
+    - 0.9
+    - isomorphism of fields
+fields-lemma-lines-and-circles:
+  p:
+  - - judson-fields-lemma-3
+    - 0.9
+    - solving simultaneous linear and quadratic equations over F
+  s:
+  - - term-fields-constructible
+    - 0.99
+    - intersections of lines and circles lie in quadratic extensions
+fields-proposition-minimal-poly:
+  p:
+  - - judson-rings-theorem-6
+    - 0.9
+    - the First Isomorphism Theorem for rings applied to the evaluation homomorphism
+  - - term-poly-evaluation-homomorphism
+    - 0.9
+    - kernel is <p(x)>
+  s:
+  - - term-fields-simple-extension
+    - 0.99
+    - F(alpha) ~= F[x]/<p(x)>
+  - - term-fields-minimal-polynomial
+    - 0.95
+    - p(x) the minimal polynomial
+fields-theorem-constructible-numbers:
+  p:
+  - - term-fields-base-field
+    - 0.8
+    - subfield closure under the field operations
+  s:
+  - - term-fields-constructible
+    - 0.99
+    - constructible numbers form a subfield of R
+fields-theorem-finite-extension:
   p:
   - - term-vect-linearly-independent
     - 0.95
-    - the difference combination equals zero, so coefficients vanish by independence
-judson-vect-proposition-4:
-  s:
-  - - term-vect-linearly-dependent
-    - 0.99
-    - dependent iff some vector is a combination of the rest
-  p:
-  - - term-vect-linearly-dependent
-    - 0.95
-    - solve for the vector with nonzero coefficient
-  - - term-vect-scalars
-    - 0.85
-    - division by the nonzero scalar alpha_k
-vect-proposition-linearly-independent:
-  s:
-  - - term-vect-spanning-set
-    - 0.99
-    - V spanned by n vectors
-  - - term-vect-linearly-dependent
-    - 0.99
-    - any m > n vectors must be dependent
-  p: []
-vect-example-basis-r3:
-  s:
-  - - term-vect-basis
-    - 0.99
-    - the standard basis of R^3
-  p: []
-vect-example-basis-sqrt2:
-  s:
-  - - term-vect-basis
-    - 0.99
-    - two different bases of Q(sqrt2)
-  p: []
-judson-vect-proposition-6:
-  s:
-  - - term-vect-basis
-    - 0.99
-    - any two bases have the same cardinality
-  p:
-  - - vect-proposition-linearly-independent
-    - 0.95
-    - the spanning/independence comparison proposition applied in both directions
-  - - term-vect-linearly-independent
-    - 0.9
-    - a basis is linearly independent
-judson-vect-theorem-1:
-  s:
+    - n+1 elements in an n-dimensional space cannot be independent
   - - term-vect-dimension
-    - 0.99
-    - V of dimension n
-  - - term-vect-basis
-    - 0.99
-    - n independent vectors form a basis; n spanning vectors form a basis; independent sets extend to a basis
-  p: []
-
-# ---------------- fields ----------------
-
-fields-example-q-sqrt2:
+    - 0.9
+    - degree n is the vector-space dimension
   s:
-  - - term-fields-extension-field
+  - - term-fields-finite-extension-of-degree-n-over-f
     - 0.99
-    - E and F as extension fields of Q
-  p: []
-fields-example-finite-f4:
-  s:
-  - - term-fields-extension-field
+    - finite extensions are algebraic
+  - - term-fields-algebraic-extension
     - 0.95
-    - constructing an extension of Z_2 containing a root
-  - - term-poly-irreducible
-    - 0.9
-    - x^2+x+1 irreducible over Z_2
-  p: []
+    - algebraic extension
 fields-theorem-fundamental-of-field-theory:
-  s:
-  - - term-fields-extension-field
-    - 0.99
-    - there is an extension field E of F with a root of p(x)
-  - - term-poly-polynomial-over-r
-    - 0.9
-    - p(x) a nonconstant polynomial in F[x]
   p:
   - - term-rings-maximal-ideal
     - 0.95
@@ -171,87 +96,27 @@ fields-theorem-fundamental-of-field-theory:
     - quotient by a maximal ideal is a field
   - - term-rings-ring-homomorphism
     - 0.85
-    - "the embedding psi: F -> F[x]/<p(x)>"
-fields-example-finite-f8:
+    - 'the embedding psi: F -> F[x]/<p(x)>'
   s:
   - - term-fields-extension-field
+    - 0.99
+    - there is an extension field E of F with a root of p(x)
+  - - term-poly-polynomial-over-r
     - 0.9
-    - quotient constructions giving extensions of Z_2
-  p: []
-fields-example-extension-pi:
-  s:
-  - - term-fields-algebraic
-    - 0.99
-    - sqrt2 and i algebraic over Q
-  - - term-fields-transcendental
-    - 0.95
-    - pi and e transcendental over Q
-  p: []
-fields-example-sqrt2-sqrt3:
-  s:
-  - - term-fields-algebraic
-    - 0.99
-    - sqrt(2+sqrt3) satisfies x^4-4x^2+1
-  p: []
-judson-fields-theorem-2:
-  s:
-  - - term-fields-transcendental
-    - 0.99
-    - alpha transcendental iff F(alpha) ~= F(x)
-  - - term-domains-field-of-fractions
-    - 0.9
-    - the field of fractions F(x)
+    - p(x) a nonconstant polynomial in F[x]
+fields-theorem-isomorphism-extension:
   p:
-  - - term-poly-evaluation-homomorphism
+  - - fields-lemma-field-isomorphism
     - 0.95
-    - the evaluation homomorphism phi_alpha
-  - - term-rings-kernel
-    - 0.9
-    - transcendental iff ker phi_alpha = 0 iff injective
-judson-fields-theorem-3:
+    - the one-root extension lemma applied inductively
+  - - term-poly-degree
+    - 0.85
+    - induction on the degree
   s:
-  - - term-fields-minimal-polynomial
+  - - term-fields-splitting-field
     - 0.99
-    - unique monic irreducible polynomial of smallest degree; divides any polynomial with alpha as a zero
-  p:
-  - - term-poly-evaluation-homomorphism
-    - 0.95
-    - the kernel of the evaluation homomorphism
-  - - term-domains-principal-ideal-domain
-    - 0.95
-    - F[x] is a PID, so the kernel is generated by one polynomial
-  - - term-poly-irreducible
-    - 0.9
-    - minimality forces irreducibility
-fields-example-minimal-poly:
-  s:
-  - - term-fields-minimal-polynomial
-    - 0.99
-    - minimal polynomials of sqrt2 and sqrt(2+sqrt3)
-  p: []
-fields-proposition-minimal-poly:
-  s:
-  - - term-fields-simple-extension
-    - 0.99
-    - F(alpha) ~= F[x]/<p(x)>
-  - - term-fields-minimal-polynomial
-    - 0.95
-    - p(x) the minimal polynomial
-  p:
-  - - judson-rings-theorem-6
-    - 0.9
-    - the First Isomorphism Theorem for rings applied to the evaluation homomorphism
-  - - term-poly-evaluation-homomorphism
-    - 0.9
-    - kernel is <p(x)>
+    - isomorphisms extend to splitting fields
 fields-theorem-simple_extension:
-  s:
-  - - term-fields-simple-extension
-    - 0.99
-    - elements express uniquely as b_0 + ... + b_{n-1} alpha^{n-1}
-  - - term-fields-degree-of-alpha-over-f
-    - 0.9
-    - degree n of alpha over F
   p:
   - - fields-proposition-minimal-poly
     - 0.9
@@ -262,32 +127,14 @@ fields-theorem-simple_extension:
   - - term-vect-linearly-independent
     - 0.85
     - uniqueness from independence of the powers
-fields-example-isomorph:
   s:
   - - term-fields-simple-extension
-    - 0.9
-    - R[x]/<x^2+1> isomorphic to C
-  p: []
-fields-theorem-finite-extension:
-  s:
-  - - term-fields-finite-extension-of-degree-n-over-f
     - 0.99
-    - finite extensions are algebraic
-  - - term-fields-algebraic-extension
-    - 0.95
-    - algebraic extension
-  p:
-  - - term-vect-linearly-independent
-    - 0.95
-    - n+1 elements in an n-dimensional space cannot be independent
-  - - term-vect-dimension
+    - elements express uniquely as b_0 + ... + b_{n-1} alpha^{n-1}
+  - - term-fields-degree-of-alpha-over-f
     - 0.9
-    - degree n is the vector-space dimension
+    - degree n of alpha over F
 fields-theorem-tower-indices:
-  s:
-  - - term-fields-finite-extension-of-degree-n-over-f
-    - 0.99
-    - the tower law [K:F] = [K:E][E:F]
   p:
   - - term-vect-basis
     - 0.95
@@ -295,247 +142,33 @@ fields-theorem-tower-indices:
   - - term-vect-linearly-independent
     - 0.9
     - independence of the product basis
-judson-fields-corollary-1:
   s:
   - - term-fields-finite-extension-of-degree-n-over-f
     - 0.99
-    - iterated tower law over a chain of fields
+    - the tower law [K:F] = [K:E][E:F]
+finite-corollary-cyclic-group-finite-field:
   p:
-  - - fields-theorem-tower-indices
+  - - finite-theorem-mult-group-finite-field
     - 0.95
-    - induction on the tower law
-judson-fields-corollary-2:
+    - the whole group F* is a finite subgroup of itself
   s:
-  - - term-fields-minimal-polynomial
-    - 0.99
-    - deg q divides deg p for beta in F(alpha)
-  p:
-  - - fields-theorem-tower-indices
-    - 0.95
-    - "tower law: degree of F(alpha) factors through F(beta)"
-fields-example-sqrt3-sqrt5:
-  s:
-  - - term-fields-minimal-polynomial
-    - 0.9
-    - minimal polynomial x^4-16x^2+4
-  - - term-vect-basis
-    - 0.85
-    - tower bases multiplied
-  p: []
-fields-example-cubert5-sqrt5-i:
-  s:
-  - - term-vect-basis
-    - 0.85
-    - basis computation over a tower
-  p: []
-judson-fields-theorem-7:
-  s:
-  - - term-fields-finite-extension-of-degree-n-over-f
-    - 0.99
-    - finite iff finitely generated by algebraics iff a tower of simple algebraic extensions
-  p:
-  - - fields-theorem-finite-extension
-    - 0.9
-    - finite extensions are algebraic
-  - - term-vect-basis
-    - 0.85
-    - a basis supplies the finitely many generators
-judson-fields-theorem-8:
-  s:
-  - - term-fields-algebraic-extension
-    - 0.99
-    - the algebraic elements of E over F form a field
-  p:
-  - - fields-theorem-finite-extension
-    - 0.9
-    - F(alpha,beta) finite, so its elements are algebraic
-  - - judson-fields-theorem-7
-    - 0.85
-    - finite generation equivalence
-fields-corollary-algebraic-numbers-field:
-  s:
-  - - term-fields-algebraic-number
-    - 0.99
-    - algebraic numbers form a field
-  p:
-  - - judson-fields-theorem-8
-    - 0.95
-    - the algebraic closure-in-a-field result instantiated at Q in C
-judson-fields-theorem-9:
-  s:
-  - - term-fields-algebraically-closed
-    - 0.99
-    - algebraically closed iff every polynomial factors into linears
-  p:
-  - - term-poly-degree
-    - 0.85
-    - induction on degree stripping linear factors
-judson-fields-corollary-4:
-  s:
-  - - term-fields-algebraically-closed
-    - 0.99
-    - no proper algebraic extensions of an algebraically closed field
-  p:
-  - - term-fields-minimal-polynomial
-    - 0.9
-    - the minimal polynomial of alpha must be linear
-judson-fields-theorem-10:
-  s:
-  - - term-fields-algebraic-closure
-    - 0.99
-    - every field has a unique algebraic closure
-  p: []
-judson-fields-theorem-11:
-  s:
-  - - term-fields-algebraically-closed
-    - 0.99
-    - C is algebraically closed
-  p: []
-fields-example-splitting:
-  s:
-  - - term-fields-splitting-field
-    - 0.99
-    - Q(sqrt2, i) splitting field of x^4+2x^2-8
-  p: []
-fields-example-cube-root-not-splitting:
-  s:
-  - - term-fields-splitting-field
-    - 0.99
-    - Q(cbrt3) is not a splitting field — missing complex roots
-  p: []
-judson-fields-theorem-12:
-  s:
-  - - term-fields-splitting-field
-    - 0.99
-    - every polynomial has a splitting field
-  p:
-  - - fields-theorem-fundamental-of-field-theory
-    - 0.95
-    - adjunction of one root at a time, induction on degree
-  - - term-poly-degree
-    - 0.85
-    - degree induction
-fields-lemma-field-isomorphism:
-  s:
-  - - term-fields-minimal-polynomial
-    - 0.95
-    - extension of a field isomorphism mapping alpha to a root beta of the image polynomial
-  - - term-rings-isomorphism
-    - 0.9
-    - isomorphism of fields
-  p:
-  - - fields-theorem-simple_extension
-    - 0.9
-    - elements of E(alpha) as linear combinations of powers
-  - - fields-proposition-minimal-poly
-    - 0.85
-    - quotient-by-minimal-polynomial form of simple extensions
-fields-theorem-isomorphism-extension:
-  s:
-  - - term-fields-splitting-field
-    - 0.99
-    - isomorphisms extend to splitting fields
-  p:
-  - - fields-lemma-field-isomorphism
-    - 0.95
-    - the one-root extension lemma applied inductively
-  - - term-poly-degree
-    - 0.85
-    - induction on the degree
-fields-corollary-poly-splitting-field:
-  s:
-  - - term-fields-splitting-field
-    - 0.99
-    - splitting fields unique up to isomorphism
-  p:
-  - - fields-theorem-isomorphism-extension
-    - 0.95
-    - the extension theorem with phi the identity
-fields-theorem-constructible-numbers:
-  s:
-  - - term-fields-constructible
-    - 0.99
-    - constructible numbers form a subfield of R
-  p:
-  - - term-fields-base-field
-    - 0.8
-    - subfield closure under the field operations
-judson-fields-lemma-2:
-  s:
-  - - term-fields-constructible
-    - 0.99
-    - square roots of constructible numbers are constructible
-  p: []
-judson-fields-lemma-3:
-  s:
-  - - term-fields-constructible
-    - 0.95
-    - lines and circles over F have coefficients in F
-  p: []
-fields-lemma-lines-and-circles:
-  s:
-  - - term-fields-constructible
-    - 0.99
-    - intersections of lines and circles lie in quadratic extensions
-  p:
-  - - judson-fields-lemma-3
-    - 0.9
-    - solving simultaneous linear and quadratic equations over F
-judson-fields-theorem-15:
-  s:
-  - - term-fields-constructible
-    - 0.99
-    - constructible iff reached by a tower of quadratic extensions; degree a power of 2
-  p:
-  - - fields-lemma-lines-and-circles
-    - 0.95
-    - each construction step is a quadratic extension
-  - - fields-theorem-tower-indices
-    - 0.9
-    - the tower law multiplies the degrees to 2^k
-judson-fields-corollary-6:
-  s:
-  - - term-fields-constructible
-    - 0.99
-    - constructible numbers are algebraic over Q
-  p:
-  - - judson-fields-theorem-15
-    - 0.95
-    - finite towers give finite, hence algebraic, extensions
-
-# ---------------- finite (finite fields + coding theory) ----------------
-
-judson-finite-proposition-1:
-  s:
-  - - term-finite-characteristic
-    - 0.99
-    - a finite field has prime characteristic
-  - - term-rings-field
-    - 0.9
-    - F a field
-  p: []
-judson-finite-proposition-2:
-  s:
-  - - term-finite-characteristic
-    - 0.95
-    - characteristic p
   - - term-finite-galois-field
-    - 0.9
-    - order of a finite field is p^n
+    - 0.99
+    - the multiplicative group of a finite field is cyclic
+finite-corollary-finite-extension-finite-field:
   p:
-  - - term-rings-kernel
-    - 0.9
-    - kernel of n |-> n*1 is pZ
-  - - term-vect-dimension
+  - - finite-corollary-cyclic-group-finite-field
     - 0.95
-    - F as a vector space over the prime subfield, dimension n
-  - - term-vect-basis
-    - 0.9
-    - p^n linear combinations of a basis
-  - - term-domains-prime-subfield
-    - 0.85
-    - the image of Z is the prime subfield isomorphic to Z_p
+    - a generator of the cyclic E* generates the field extension
+  s:
+  - - term-fields-simple-extension
+    - 0.99
+    - finite extensions of finite fields are simple
 finite-lemma-freshmans-dream:
+  p:
+  - - term-finite-characteristic
+    - 0.9
+    - characteristic p kills the middle terms
   s:
   - - term-finite-characteristic
     - 0.99
@@ -543,24 +176,7 @@ finite-lemma-freshmans-dream:
   - - term-rings-integral-domain
     - 0.9
     - D an integral domain
-  p:
-  - - term-finite-characteristic
-    - 0.9
-    - characteristic p kills the middle terms
-judson-finite-example-1:
-  s:
-  - - term-finite-separable
-    - 0.99
-    - x^2-2 separable over Q; Q(sqrt2) a separable extension
-  p: []
 finite-lemma-separable-derivative:
-  s:
-  - - term-finite-separable
-    - 0.99
-    - separable iff f and f' relatively prime
-  - - term-finite-derivative
-    - 0.95
-    - the formal derivative
   p:
   - - term-poly-relatively-prime
     - 0.9
@@ -568,14 +184,65 @@ finite-lemma-separable-derivative:
   - - term-finite-derivative
     - 0.9
     - product rule for the formal derivative
-finite-theorem-splitting-field:
+  s:
+  - - term-finite-separable
+    - 0.99
+    - separable iff f and f' relatively prime
+  - - term-finite-derivative
+    - 0.95
+    - the formal derivative
+finite-lemma-vandermode-det:
+  p:
+  - - term-poly-degree
+    - 0.85
+    - p(x) has degree at most n-1 with n-1 known roots
+  s:
+  - - term-finite-vandermonde-determinant
+    - 0.99
+    - the Vandermonde determinant formula
+finite-theorem-cyclic-code:
+  p:
+  - - term-rings-ideal
+    - 0.9
+    - shift-invariance is exactly absorption by t
+  - - term-rings-quotient-ring
+    - 0.85
+    - arithmetic in the quotient R_n
+  s:
+  - - term-finite-cyclic-code
+    - 0.99
+    - cyclic codes are exactly the ideals of R_n = Z_2[x]/<x^n-1>
+  - - term-rings-ideal
+    - 0.9
+    - ideal in the quotient ring
+finite-theorem-min-dist-cyclic-code:
+  p:
+  - - finite-lemma-vandermode-det
+    - 0.95
+    - the Vandermonde system has only the trivial solution
+  s:
+  - - term-finite-cyclic-code
+    - 0.95
+    - the BCH bound applies to cyclic codes generated by g(t)
+  - - term-cyclic-primitive-nth-root-of-unity
+    - 0.9
+    - omega a primitive nth root of unity
+finite-theorem-mult-group-finite-field:
+  p:
+  - - struct-theorem-finite-abelian-groups
+    - 0.9
+    - the Fundamental Theorem of Finite Abelian Groups decomposition
+  - - term-cyclic-order
+    - 0.85
+    - element orders bounded by the lcm; x^m - 1 has at most m roots
   s:
   - - term-finite-galois-field
-    - 0.99
-    - existence and uniqueness of fields of order p^n as splitting field of x^(p^n)-x
-  - - term-fields-splitting-field
-    - 0.95
-    - splitting field over Z_p
+    - 0.9
+    - finite subgroups of the multiplicative group of a field are cyclic
+  - - term-groups-group-of-units
+    - 0.85
+    - F* the multiplicative group
+finite-theorem-splitting-field:
   p:
   - - finite-lemma-separable-derivative
     - 0.95
@@ -586,193 +253,78 @@ finite-theorem-splitting-field:
   - - term-fields-splitting-field
     - 0.9
     - the roots form the splitting subfield
+  s:
+  - - term-fields-splitting-field
+    - 0.95
+    - splitting field over Z_p
+  - - term-fields-extension-field
+    - 0.85
+    - the splitting field is an extension of Z_p
 finite-theorem-subfields:
+  p:
+  - - fields-theorem-tower-indices
+    - 0.95
+    - '[E:K] = [E:F][F:K] forces m | n'
+  - - finite-theorem-splitting-field
+    - 0.9
+    - x^(p^m)-x divides x^(p^n)-x when m | n
   s:
   - - term-finite-galois-field
     - 0.99
     - subfields of GF(p^n) are exactly GF(p^m) for m dividing n
+galois-lemma-radical-extension:
   p:
-  - - fields-theorem-tower-indices
-    - 0.95
-    - "[E:K] = [E:F][F:K] forces m | n"
-  - - finite-theorem-splitting-field
+  - - term-fields-splitting-field
     - 0.9
-    - x^(p^m)-x divides x^(p^n)-x when m | n
-finite-example-gf-p24:
-  s:
-  - - finite-theorem-subfields
-    - 0.95
-    - the subfield lattice of GF(p^24) illustrates the divisibility correspondence
-  p: []
-finite-theorem-mult-group-finite-field:
-  s:
-  - - term-finite-galois-field
-    - 0.9
-    - finite subgroups of the multiplicative group of a field are cyclic
-  - - term-groups-group-of-units
+    - successive splitting fields of x^(n_i) - alpha^(n_i)
+  - - term-galois-nth-roots-of-unity
     - 0.85
-    - F* the multiplicative group
-  p:
-  - - struct-theorem-finite-abelian-groups
-    - 0.9
-    - the Fundamental Theorem of Finite Abelian Groups decomposition
-  - - term-cyclic-order
-    - 0.85
-    - element orders bounded by the lcm; x^m - 1 has at most m roots
-finite-corollary-cyclic-group-finite-field:
+    - adjoining roots of unity
   s:
-  - - term-finite-galois-field
+  - - term-galois-extension-by-radicals
     - 0.99
-    - the multiplicative group of a finite field is cyclic
+    - radical extensions embed in normal radical extensions
+galois-lemma-sn-generating:
   p:
-  - - finite-theorem-mult-group-finite-field
-    - 0.95
-    - the whole group F* is a finite subgroup of itself
-finite-corollary-finite-extension-finite-field:
-  s:
-  - - term-fields-simple-extension
-    - 0.99
-    - finite extensions of finite fields are simple
-  p:
-  - - finite-corollary-cyclic-group-finite-field
-    - 0.95
-    - a generator of the cyclic E* generates the field extension
-finite-example-gf-2-4:
-  s:
-  - - term-finite-galois-field
-    - 0.99
-    - GF(16) as Z_2[x]/<1+x+x^4>
-  - - term-finite-cyclic-codes
-    - 0.6
-    - multiplicative group cyclic of order 15
-  p: []
-finite-example-6-3-linear-code:
-  s:
-  - - term-finite-polynomial-codes
-    - 0.9
-    - linear (6,3) codes by generator matrices
-  p: []
-finite-example-generator-63-code:
-  s:
-  - - term-finite-polynomial-codes
-    - 0.95
-    - encoding by multiplication with g(x)
-  - - term-vect-linear-transformation
+  - - judson-permute-proposition-2
     - 0.85
-    - the encoding map is a linear transformation
-  p: []
-finite-theorem-cyclic-code:
+    - transpositions generate S_n
+  - - term-permute-permutation
+    - 0.8
+    - conjugation produces all transpositions
   s:
-  - - term-finite-cyclic-code
+  - - term-permute-symmetric-group
     - 0.99
-    - cyclic codes are exactly the ideals of R_n = Z_2[x]/<x^n-1>
-  - - term-rings-ideal
-    - 0.9
-    - ideal in the quotient ring
+    - a transposition and a p-cycle generate S_p
+galois-lemma-xn-a-solvable:
   p:
-  - - term-rings-ideal
+  - - term-groups-abelian
     - 0.9
-    - shift-invariance is exactly absorption by t
-  - - term-rings-quotient-ring
+    - automorphisms commute when roots of unity are present
+  - - galois-proposition-roots-permute
     - 0.85
-    - arithmetic in the quotient R_n
-finite-example-factor-x7-1:
+    - automorphisms determined by action on roots
   s:
-  - - term-finite-minimal-generator-polynomial
-    - 0.9
-    - generator polynomial of a cyclic (7,4) code
-  p: []
-judson-finite-proposition-3:
-  s:
-  - - term-finite-cyclic-code
+  - - term-struct-solvable
     - 0.95
-    - generator and parity-check matrices from x^n-1 = g(x)h(x)
-  p: []
-finite-example-parity-check-x7-1:
-  s:
-  - - term-finite-cyclic-code
+    - the Galois group of x^n - a is solvable
+  - - term-galois-nth-roots-of-unity
     - 0.9
-    - parity-check matrix example
-  p: []
-finite-lemma-vandermode-det:
+    - nth roots of unity
+galois-proposition-fixed-field:
+  p:
+  - - galois-theorem-extension-order
+    - 0.95
+    - '|G| = [E:E_G] = [E:F] forces E_G = F'
   s:
-  - - term-finite-vandermonde-determinant
+  - - term-galois-fixed-field
     - 0.99
-    - the Vandermonde determinant formula
-  p:
-  - - term-poly-degree
-    - 0.85
-    - p(x) has degree at most n-1 with n-1 known roots
-finite-theorem-min-dist-cyclic-code:
-  s:
-  - - term-finite-bch-code-of-length
-    - 0.9
-    - consecutive roots of the generator force minimum distance s+1
-  - - term-galois-primitive-nth-root-of-unity
-    - 0.85
-    - omega a primitive nth root of unity
-  p:
-  - - finite-lemma-vandermode-det
-    - 0.95
-    - the Vandermonde system has only the trivial solution
-judson-finite-theorem-6:
-  s:
-  - - term-finite-bch-code-of-length
-    - 0.95
-    - "BCH code equivalences: distance, root test, parity-check matrix"
-  p:
-  - - term-fields-minimal-polynomial
-    - 0.9
-    - f divisible by each minimal polynomial m_i
-  - - finite-theorem-min-dist-cyclic-code
-    - 0.85
-    - the minimum-distance bound
-finite-example-x15-1:
-  s:
-  - - term-finite-bch-code-of-length
-    - 0.9
-    - BCH code construction over GF(16)
-  - - term-fields-minimal-polynomial
-    - 0.85
-    - minimal polynomials of powers of omega
-  p: []
-
-# ---------------- galois ----------------
-
-judson-galois-proposition-1:
-  s:
-  - - term-galois-galois-group
-    - 0.99
-    - automorphisms of a field form a group under composition
-  - - term-isomorph-automorphism
-    - 0.9
-    - automorphisms
-  p:
-  - - term-groups-group
-    - 0.9
-    - closure, inverses, identity — the group axioms verified directly
-judson-galois-proposition-2:
-  s:
-  - - term-galois-galois-group
-    - 0.99
-    - automorphisms fixing F elementwise form a group
-  p:
-  - - term-groups-subgroup
-    - 0.9
-    - the F-fixing automorphisms are a subgroup of all automorphisms
-galois-example-complex-conj:
-  s:
-  - - term-galois-galois-group
-    - 0.95
-    - complex conjugation lies in G(C/R)
-  p: []
-galois-example-q-sqrt5:
-  s:
-  - - term-galois-galois-group
-    - 0.95
-    - automorphisms of Q(sqrt3,sqrt5) fixing subfields
-  p: []
+    - the fixed field of G(E/F) is exactly F for separable splitting fields
 galois-proposition-roots-permute:
+  p:
+  - - term-rings-ring-homomorphism
+    - 0.85
+    - sigma preserves the polynomial evaluation since coefficients are fixed
   s:
   - - term-galois-galois-group
     - 0.99
@@ -780,24 +332,7 @@ galois-proposition-roots-permute:
   - - term-permute-permutation
     - 0.85
     - permutation of the roots
-  p:
-  - - term-rings-ring-homomorphism
-    - 0.85
-    - sigma preserves the polynomial evaluation since coefficients are fixed
-judson-galois-proposition-4:
-  s:
-  - - term-galois-conjugate
-    - 0.99
-    - conjugate elements give isomorphic simple extensions
-  p: []
 galois-theorem-extension-order:
-  s:
-  - - term-galois-galois-group
-    - 0.99
-    - order of the Galois group equals the degree for splitting fields of separable polynomials
-  - - term-finite-separable
-    - 0.9
-    - no repeated roots
   p:
   - - fields-lemma-field-isomorphism
     - 0.95
@@ -808,155 +343,14 @@ galois-theorem-extension-order:
   - - term-fields-splitting-field
     - 0.9
     - E is a splitting field over F(alpha) as well
-judson-galois-corollary-1:
-  s:
-  - - term-finite-galois-field
-    - 0.9
-    - Galois groups of finite-field extensions are cyclic of order k
-  p:
-  - - galois-theorem-extension-order
-    - 0.95
-    - "|G(E/F)| = [E:F] = k"
-  - - term-vect-frobenius-map
-    - 0.9
-    - the Frobenius map alpha |-> alpha^(p^n) generates
-  - - finite-lemma-freshmans-dream
-    - 0.85
-    - additivity of Frobenius in characteristic p
-galois-example-group-sqrt3-5:
-  s:
-  - - term-galois-galois-group
-    - 0.95
-    - G(Q(sqrt3,sqrt5)/Q) is Z_2 x Z_2
-  p:
-  - - galois-theorem-extension-order
-    - 0.9
-    - the group order equals the degree 4
-galois-example-group-x4:
-  s:
-  - - term-galois-galois-group
-    - 0.95
-    - Galois group of x^4+x^3+x^2+x+1 over Q
-  - - term-cyclic-primitive-nth-root-of-unity
-    - 0.85
-    - roots are powers of a primitive 5th root of unity
-  p: []
-judson-galois-proposition-5:
-  s:
-  - - term-galois-separable
-    - 0.99
-    - irreducible polynomials are separable in characteristic zero, or in char p unless a polynomial in x^p
-  p:
-  - - finite-lemma-separable-derivative
-    - 0.95
-    - separability via the derivative gcd test
-  - - term-finite-characteristic
-    - 0.85
-    - f' vanishing forces the x^p form in characteristic p
-galois-theorem-primitive-element:
-  s:
-  - - term-galois-primitive-element
-    - 0.99
-    - finite separable extensions are simple
-  p:
-  - - finite-corollary-finite-extension-finite-field
-    - 0.85
-    - finite-field case already known
-  - - term-fields-minimal-polynomial
-    - 0.9
-    - minimal polynomials of alpha and beta; the gamma = alpha + a*beta construction
-  - - term-galois-separable
-    - 0.85
-    - distinctness of roots used to avoid finitely many bad a
-judson-galois-proposition-6:
-  s:
-  - - term-galois-fixed-field
-    - 0.99
-    - the fixed set of automorphisms is a subfield
-  p:
-  - - term-rings-field
-    - 0.8
-    - subfield closure verified operationwise
-judson-galois-corollary-2:
-  s:
-  - - term-galois-fixed-field
-    - 0.99
-    - the fixed field of a subgroup of aut(F)
-  p:
-  - - judson-galois-proposition-6
-    - 0.95
-    - the collection instance of the fixed-field proposition
-judson-galois-example-5:
-  s:
-  - - term-galois-fixed-field
-    - 0.95
-    - Q(sqrt5) as the fixed field of a sign-change automorphism
-  p: []
-galois-proposition-fixed-field:
-  s:
-  - - term-galois-fixed-field
-    - 0.99
-    - the fixed field of G(E/F) is exactly F for separable splitting fields
-  p:
-  - - galois-theorem-extension-order
-    - 0.95
-    - "|G| = [E:E_G] = [E:F] forces E_G = F"
-judson-galois-lemma-1:
-  s:
-  - - term-galois-fixed-field
-    - 0.95
-    - degree bound [E:F] <= |G| for the fixed field of a finite group
-  p:
-  - - term-vect-linearly-independent
-    - 0.95
-    - any n+1 elements dependent over F — linear algebra over the system
-  - - term-vect-linear-transformation
-    - 0.8
-    - homogeneous system with more unknowns than equations
-judson-galois-theorem-3:
-  s:
-  - - term-galois-normal-extension
-    - 0.99
-    - finite normal separable iff splitting field of separable polynomial iff fixed field of a finite group
-  - - term-galois-separable-extension
-    - 0.95
-    - separability
-  p:
-  - - galois-theorem-primitive-element
-    - 0.9
-    - primitive element for the finite separable extension
-  - - galois-proposition-fixed-field
-    - 0.9
-    - the fixed-field characterization
-  - - judson-galois-lemma-1
-    - 0.9
-    - the degree bound
-  - - galois-proposition-roots-permute
-    - 0.85
-    - G permutes roots, giving the distinct linear factors
-judson-galois-corollary-3:
   s:
   - - term-galois-galois-group
     - 0.99
-    - a finite group with F = K_G is the full Galois group
-  p:
-  - - judson-galois-lemma-1
+    - order of the Galois group equals the degree for splitting fields of separable polynomials
+  - - term-finite-separable
     - 0.9
-    - the order squeeze [K:F] <= |G| <= |G(K/F)| = [K:F]
-galois-example-field-lattice:
-  s:
-  - - term-galois-galois-group
-    - 0.9
-    - the subgroup and subfield lattices of Q(sqrt3,sqrt5)
-  p: []
+    - no repeated roots
 galois-theorem-fundamental-galois:
-  s:
-  - - term-galois-galois-group
-    - 0.99
-    - "the Galois correspondence: subfields containing F biject with subgroups, order-reversing, degrees matching indices, normality corresponding, quotient isomorphism"
-  - - term-galois-normal-extension
-    - 0.95
-    - finite normal extension
   p:
   - - judson-galois-theorem-3
     - 0.9
@@ -973,56 +367,30 @@ galois-theorem-fundamental-galois:
   - - homomorph-theorem-first-isomorphism
     - 0.8
     - the quotient isomorphism G(K/F) ~= G(E/F)/G(E/K)
-galois-example-x4-2:
   s:
   - - term-galois-galois-group
-    - 0.9
-    - lattice illustration for x^4 - 2
-  p: []
-galois-example-group-xn-1:
-  s:
-  - - term-galois-solvable-by-radicals
-    - 0.95
-    - x^n - 1 solvable by radicals; splitting field Q(omega)
-  - - term-galois-primitive-nth-root-of-unity
-    - 0.9
-    - primitive nth root of unity
-  p: []
-galois-lemma-xn-a-solvable:
-  s:
-  - - term-struct-solvable
-    - 0.95
-    - the Galois group of x^n - a is solvable
-  - - term-galois-nth-roots-of-unity
-    - 0.9
-    - nth roots of unity
-  p:
-  - - term-groups-abelian
-    - 0.9
-    - automorphisms commute when roots of unity are present
-  - - galois-proposition-roots-permute
-    - 0.85
-    - automorphisms determined by action on roots
-galois-lemma-radical-extension:
-  s:
-  - - term-galois-extension-by-radicals
     - 0.99
-    - radical extensions embed in normal radical extensions
+    - 'the Galois correspondence: subfields containing F biject with subgroups, order-reversing, degrees matching indices,
+      normality corresponding, quotient isomorphism'
+  - - term-galois-normal-extension
+    - 0.95
+    - finite normal extension
+galois-theorem-primitive-element:
   p:
-  - - term-fields-splitting-field
-    - 0.9
-    - successive splitting fields of x^(n_i) - alpha^(n_i)
-  - - term-galois-nth-roots-of-unity
+  - - finite-corollary-finite-extension-finite-field
     - 0.85
-    - adjoining roots of unity
+    - finite-field case already known
+  - - term-fields-minimal-polynomial
+    - 0.9
+    - minimal polynomials of alpha and beta; the gamma = alpha + a*beta construction
+  - - term-galois-separable
+    - 0.85
+    - distinctness of roots used to avoid finitely many bad a
+  s:
+  - - term-galois-primitive-element
+    - 0.99
+    - finite separable extensions are simple
 galois-theorem-solvable-by-radicals:
-  s:
-  - - term-galois-solvable-by-radicals
-    - 0.99
-    - solvable by radicals implies the Galois group is solvable
-  - - term-struct-solvable
-    - 0.95
-    - solvable group
   p:
   - - galois-theorem-fundamental-galois
     - 0.95
@@ -1036,41 +404,320 @@ galois-theorem-solvable-by-radicals:
   - - term-struct-solvable
     - 0.85
     - extensions of solvable groups are solvable
-galois-lemma-sn-generating:
-  s:
-  - - term-permute-symmetric-group
-    - 0.99
-    - a transposition and a p-cycle generate S_p
-  p:
-  - - judson-permute-proposition-2
-    - 0.85
-    - transpositions generate S_n
-  - - term-permute-permutation
-    - 0.8
-    - conjugation produces all transpositions
-galois-example-x5:
   s:
   - - term-galois-solvable-by-radicals
     - 0.99
-    - x^5 - 6x^3 - 27x - 3 is not solvable by radicals — the insolubility of the quintic example
-  - - term-permute-symmetric-group
-    - 0.9
-    - its Galois group is S_5
+    - solvable by radicals implies the Galois group is solvable
+  - - term-struct-solvable
+    - 0.95
+    - solvable group
+judson-fields-corollary-1:
   p:
-  - - poly-theorem-eisenstein
-    - 0.85
-    - Eisenstein irreducibility
-  - - galois-lemma-sn-generating
+  - - fields-theorem-tower-indices
+    - 0.95
+    - induction on the tower law
+  s:
+  - - term-fields-finite-extension-of-degree-n-over-f
+    - 0.99
+    - iterated tower law over a chain of fields
+judson-fields-corollary-2:
+  p:
+  - - fields-theorem-tower-indices
+    - 0.95
+    - 'tower law: degree of F(alpha) factors through F(beta)'
+  s:
+  - - term-fields-minimal-polynomial
+    - 0.99
+    - deg q divides deg p for beta in F(alpha)
+judson-fields-corollary-4:
+  p:
+  - - term-fields-minimal-polynomial
     - 0.9
-    - a transposition (complex conjugation) and a 5-cycle generate S_5
-  - - galois-proposition-roots-permute
-    - 0.85
-    - exactly three real roots force the cycle structure
-judson-galois-theorem-6:
+    - the minimal polynomial of alpha must be linear
   s:
   - - term-fields-algebraically-closed
     - 0.99
-    - the complex numbers are algebraically closed
+    - no proper algebraic extensions of an algebraically closed field
+judson-fields-corollary-6:
+  p:
+  - - judson-fields-theorem-15
+    - 0.95
+    - finite towers give finite, hence algebraic, extensions
+  s:
+  - - term-fields-constructible
+    - 0.99
+    - constructible numbers are algebraic over Q
+judson-fields-lemma-2:
+  p: []
+  s:
+  - - term-fields-constructible
+    - 0.99
+    - square roots of constructible numbers are constructible
+judson-fields-lemma-3:
+  p: []
+  s:
+  - - term-fields-constructible
+    - 0.95
+    - lines and circles over F have coefficients in F
+judson-fields-theorem-10:
+  p: []
+  s:
+  - - term-fields-algebraic-closure
+    - 0.99
+    - every field has a unique algebraic closure
+judson-fields-theorem-11:
+  p: []
+  s:
+  - - term-fields-algebraically-closed
+    - 0.99
+    - C is algebraically closed
+judson-fields-theorem-12:
+  p:
+  - - fields-theorem-fundamental-of-field-theory
+    - 0.95
+    - adjunction of one root at a time, induction on degree
+  - - term-poly-degree
+    - 0.85
+    - degree induction
+  s:
+  - - term-fields-splitting-field
+    - 0.99
+    - every polynomial has a splitting field
+judson-fields-theorem-15:
+  p:
+  - - fields-lemma-lines-and-circles
+    - 0.95
+    - each construction step is a quadratic extension
+  - - fields-theorem-tower-indices
+    - 0.9
+    - the tower law multiplies the degrees to 2^k
+  s:
+  - - term-fields-constructible
+    - 0.99
+    - constructible iff reached by a tower of quadratic extensions; degree a power of 2
+judson-fields-theorem-2:
+  p:
+  - - term-poly-evaluation-homomorphism
+    - 0.95
+    - the evaluation homomorphism phi_alpha
+  - - term-rings-kernel
+    - 0.9
+    - transcendental iff ker phi_alpha = 0 iff injective
+  s:
+  - - term-fields-transcendental
+    - 0.99
+    - alpha transcendental iff F(alpha) ~= F(x)
+  - - term-domains-field-of-fractions
+    - 0.9
+    - the field of fractions F(x)
+judson-fields-theorem-3:
+  p:
+  - - term-poly-evaluation-homomorphism
+    - 0.95
+    - the kernel of the evaluation homomorphism
+  - - term-domains-principal-ideal-domain
+    - 0.95
+    - F[x] is a PID, so the kernel is generated by one polynomial
+  - - term-poly-irreducible
+    - 0.9
+    - minimality forces irreducibility
+  s:
+  - - term-fields-algebraic
+    - 0.9
+    - alpha algebraic over F; the polynomial of least degree
+judson-fields-theorem-7:
+  p:
+  - - fields-theorem-finite-extension
+    - 0.9
+    - finite extensions are algebraic
+  - - term-vect-basis
+    - 0.85
+    - a basis supplies the finitely many generators
+  s:
+  - - term-fields-finite-extension-of-degree-n-over-f
+    - 0.99
+    - finite iff finitely generated by algebraics iff a tower of simple algebraic extensions
+judson-fields-theorem-8:
+  p:
+  - - fields-theorem-finite-extension
+    - 0.9
+    - F(alpha,beta) finite, so its elements are algebraic
+  - - judson-fields-theorem-7
+    - 0.85
+    - finite generation equivalence
+  s:
+  - - term-fields-algebraic-extension
+    - 0.99
+    - the algebraic elements of E over F form a field
+judson-fields-theorem-9:
+  p:
+  - - term-poly-degree
+    - 0.85
+    - induction on degree stripping linear factors
+  s:
+  - - term-fields-algebraically-closed
+    - 0.99
+    - algebraically closed iff every polynomial factors into linears
+judson-finite-proposition-1:
+  p: []
+  s:
+  - - term-finite-characteristic
+    - 0.99
+    - a finite field has prime characteristic
+  - - term-rings-field
+    - 0.9
+    - F a field
+judson-finite-proposition-2:
+  p:
+  - - term-rings-kernel
+    - 0.9
+    - kernel of n |-> n*1 is pZ
+  - - term-vect-dimension
+    - 0.95
+    - F as a vector space over the prime subfield, dimension n
+  - - term-vect-basis
+    - 0.9
+    - p^n linear combinations of a basis
+  - - term-domains-prime-subfield
+    - 0.85
+    - the image of Z is the prime subfield isomorphic to Z_p
+  s:
+  - - term-finite-characteristic
+    - 0.95
+    - characteristic p
+  - - term-domains-prime-subfield
+    - 0.85
+    - order counted over the prime subfield
+judson-finite-proposition-3:
+  p: []
+  s:
+  - - term-finite-cyclic-code
+    - 0.95
+    - generator and parity-check matrices from x^n-1 = g(x)h(x)
+judson-finite-theorem-6:
+  p:
+  - - term-fields-minimal-polynomial
+    - 0.9
+    - f divisible by each minimal polynomial m_i
+  - - finite-theorem-min-dist-cyclic-code
+    - 0.85
+    - the minimum-distance bound
+  s:
+  - - term-finite-bch-code-of-length
+    - 0.95
+    - 'BCH code equivalences: distance, root test, parity-check matrix'
+judson-galois-corollary-1:
+  p:
+  - - galois-theorem-extension-order
+    - 0.95
+    - '|G(E/F)| = [E:F] = k'
+  - - term-vect-frobenius-map
+    - 0.9
+    - the Frobenius map alpha |-> alpha^(p^n) generates
+  - - finite-lemma-freshmans-dream
+    - 0.85
+    - additivity of Frobenius in characteristic p
+  s:
+  - - term-finite-galois-field
+    - 0.9
+    - Galois groups of finite-field extensions are cyclic of order k
+judson-galois-corollary-2:
+  p:
+  - - judson-galois-proposition-6
+    - 0.95
+    - the collection instance of the fixed-field proposition
+  s:
+  - - term-galois-galois-group
+    - 0.9
+    - G a subgroup of aut(F) — the automorphism group
+judson-galois-corollary-3:
+  p:
+  - - judson-galois-lemma-1
+    - 0.9
+    - the order squeeze [K:F] <= |G| <= |G(K/F)| = [K:F]
+  s:
+  - - term-galois-galois-group
+    - 0.99
+    - a finite group with F = K_G is the full Galois group
+judson-galois-lemma-1:
+  p:
+  - - term-vect-linearly-independent
+    - 0.95
+    - any n+1 elements dependent over F — linear algebra over the system
+  - - term-vect-linear-transformation
+    - 0.8
+    - homogeneous system with more unknowns than equations
+  s:
+  - - term-galois-fixed-field
+    - 0.95
+    - degree bound [E:F] <= |G| for the fixed field of a finite group
+judson-galois-proposition-1:
+  p:
+  - - term-groups-group
+    - 0.9
+    - closure, inverses, identity — the group axioms verified directly
+  s:
+  - - term-isomorph-automorphism
+    - 0.9
+    - automorphisms
+judson-galois-proposition-2:
+  p:
+  - - term-groups-subgroup
+    - 0.9
+    - the F-fixing automorphisms are a subgroup of all automorphisms
+  s:
+  - - term-isomorph-automorphism
+    - 0.9
+    - automorphisms of E fixing F elementwise
+judson-galois-proposition-4:
+  p: []
+  s:
+  - - term-galois-conjugate
+    - 0.99
+    - conjugate elements give isomorphic simple extensions
+judson-galois-proposition-5:
+  p:
+  - - finite-lemma-separable-derivative
+    - 0.95
+    - separability via the derivative gcd test
+  - - term-finite-characteristic
+    - 0.85
+    - f' vanishing forces the x^p form in characteristic p
+  s:
+  - - term-galois-separable
+    - 0.99
+    - irreducible polynomials are separable in characteristic zero, or in char p unless a polynomial in x^p
+judson-galois-proposition-6:
+  p:
+  - - term-rings-field
+    - 0.8
+    - subfield closure verified operationwise
+  s:
+  - - term-isomorph-automorphism
+    - 0.9
+    - elements fixed by every automorphism in the collection
+judson-galois-theorem-3:
+  p:
+  - - galois-theorem-primitive-element
+    - 0.9
+    - primitive element for the finite separable extension
+  - - galois-proposition-fixed-field
+    - 0.9
+    - the fixed-field characterization
+  - - judson-galois-lemma-1
+    - 0.9
+    - the degree bound
+  - - galois-proposition-roots-permute
+    - 0.85
+    - G permutes roots, giving the distinct linear factors
+  s:
+  - - term-galois-normal-extension
+    - 0.99
+    - finite normal separable iff splitting field of separable polynomial iff fixed field of a finite group
+  - - term-galois-separable-extension
+    - 0.95
+    - separability
+judson-galois-theorem-6:
   p:
   - - judson-sylow-theorem-2
     - 0.85
@@ -1081,3 +728,85 @@ judson-galois-theorem-6:
   - - fields-theorem-tower-indices
     - 0.8
     - degree parity arguments through the tower
+  s:
+  - - term-fields-algebraically-closed
+    - 0.99
+    - the complex numbers are algebraically closed
+judson-vect-proposition-1:
+  p:
+  - - term-groups-abelian
+    - 0.9
+    - 'cancellation in the underlying abelian group: 0v + 0v = 0v forces 0v = 0'
+  - - term-vect-scalars
+    - 0.85
+    - multiplying through by 1/alpha uses field inverses
+  s:
+  - - term-vect-vector-space
+    - 0.99
+    - V a vector space over F; scalar arithmetic identities
+judson-vect-proposition-2:
+  p:
+  - - term-vect-linear-combination
+    - 0.95
+    - closure shown by combining linear combinations coefficientwise
+  - - term-vect-vector-space
+    - 0.85
+    - distributive scalar multiplication over vector addition
+  s:
+  - - term-vect-spanning-set
+    - 0.99
+    - the span of S
+  - - term-vect-subspace
+    - 0.99
+    - is a subspace of V
+judson-vect-proposition-3:
+  p:
+  - - term-vect-linearly-independent
+    - 0.95
+    - the difference combination equals zero, so coefficients vanish by independence
+  s:
+  - - term-vect-linearly-independent
+    - 0.99
+    - uniqueness of coefficients for independent vectors
+judson-vect-proposition-4:
+  p:
+  - - term-vect-linearly-dependent
+    - 0.95
+    - solve for the vector with nonzero coefficient
+  - - term-vect-scalars
+    - 0.85
+    - division by the nonzero scalar alpha_k
+  s:
+  - - term-vect-linearly-dependent
+    - 0.99
+    - dependent iff some vector is a combination of the rest
+judson-vect-proposition-6:
+  p:
+  - - vect-proposition-linearly-independent
+    - 0.95
+    - the spanning/independence comparison proposition applied in both directions
+  - - term-vect-linearly-independent
+    - 0.9
+    - a basis is linearly independent
+  s:
+  - - term-vect-basis
+    - 0.99
+    - any two bases have the same cardinality
+judson-vect-theorem-1:
+  p: []
+  s:
+  - - term-vect-dimension
+    - 0.99
+    - V of dimension n
+  - - term-vect-basis
+    - 0.99
+    - n independent vectors form a basis; n spanning vectors form a basis; independent sets extend to a basis
+vect-proposition-linearly-independent:
+  p: []
+  s:
+  - - term-vect-spanning-set
+    - 0.99
+    - V spanned by n vectors
+  - - term-vect-linearly-dependent
+    - 0.99
+    - any m > n vectors must be dependent

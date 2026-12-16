@@ -1,0 +1,261 @@
+# Draft statement-level uses for example blocks (NOT part of edge extraction).
+# Retained as documentation; the pipeline extracts dependencies for theorem-like blocks only.
+
+fields-example-cube-root-not-splitting:
+  p: []
+  s:
+  - - term-fields-splitting-field
+    - 0.99
+    - Q(cbrt3) is not a splitting field — missing complex roots
+fields-example-cubert5-sqrt5-i:
+  p: []
+  s:
+  - - term-vect-basis
+    - 0.85
+    - basis computation over a tower
+fields-example-extension-pi:
+  p: []
+  s:
+  - - term-fields-algebraic
+    - 0.99
+    - sqrt2 and i algebraic over Q
+  - - term-fields-transcendental
+    - 0.95
+    - pi and e transcendental over Q
+fields-example-finite-f4:
+  p: []
+  s:
+  - - term-fields-extension-field
+    - 0.95
+    - constructing an extension of Z_2 containing a root
+  - - term-poly-irreducible
+    - 0.9
+    - x^2+x+1 irreducible over Z_2
+fields-example-finite-f8:
+  p: []
+  s:
+  - - term-fields-extension-field
+    - 0.9
+    - quotient constructions giving extensions of Z_2
+fields-example-isomorph:
+  p: []
+  s:
+  - - term-fields-simple-extension
+    - 0.9
+    - R[x]/<x^2+1> isomorphic to C
+fields-example-minimal-poly:
+  p: []
+  s:
+  - - term-fields-minimal-polynomial
+    - 0.99
+    - minimal polynomials of sqrt2 and sqrt(2+sqrt3)
+fields-example-q-sqrt2:
+  p: []
+  s:
+  - - term-fields-extension-field
+    - 0.99
+    - E and F as extension fields of Q
+fields-example-splitting:
+  p: []
+  s:
+  - - term-fields-splitting-field
+    - 0.99
+    - Q(sqrt2, i) splitting field of x^4+2x^2-8
+fields-example-sqrt2-sqrt3:
+  p: []
+  s:
+  - - term-fields-algebraic
+    - 0.99
+    - sqrt(2+sqrt3) satisfies x^4-4x^2+1
+fields-example-sqrt3-sqrt5:
+  p: []
+  s:
+  - - term-fields-minimal-polynomial
+    - 0.9
+    - minimal polynomial x^4-16x^2+4
+  - - term-vect-basis
+    - 0.85
+    - tower bases multiplied
+finite-example-6-3-linear-code:
+  p: []
+  s:
+  - - term-finite-polynomial-codes
+    - 0.9
+    - linear (6,3) codes by generator matrices
+finite-example-factor-x7-1:
+  p: []
+  s:
+  - - term-finite-minimal-generator-polynomial
+    - 0.9
+    - generator polynomial of a cyclic (7,4) code
+finite-example-generator-63-code:
+  p: []
+  s:
+  - - term-finite-polynomial-codes
+    - 0.95
+    - encoding by multiplication with g(x)
+  - - term-vect-linear-transformation
+    - 0.85
+    - the encoding map is a linear transformation
+finite-example-gf-2-4:
+  p: []
+  s:
+  - - term-finite-galois-field
+    - 0.99
+    - GF(16) as Z_2[x]/<1+x+x^4>
+  - - term-finite-cyclic-codes
+    - 0.6
+    - multiplicative group cyclic of order 15
+finite-example-gf-p24:
+  p: []
+  s:
+  - - finite-theorem-subfields
+    - 0.95
+    - the subfield lattice of GF(p^24) illustrates the divisibility correspondence
+finite-example-parity-check-x7-1:
+  p: []
+  s:
+  - - term-finite-cyclic-code
+    - 0.9
+    - parity-check matrix example
+finite-example-x15-1:
+  p: []
+  s:
+  - - term-finite-bch-code-of-length
+    - 0.9
+    - BCH code construction over GF(16)
+  - - term-fields-minimal-polynomial
+    - 0.85
+    - minimal polynomials of powers of omega
+galois-example-complex-conj:
+  p: []
+  s:
+  - - term-galois-galois-group
+    - 0.95
+    - complex conjugation lies in G(C/R)
+galois-example-field-lattice:
+  p: []
+  s:
+  - - term-galois-galois-group
+    - 0.9
+    - the subgroup and subfield lattices of Q(sqrt3,sqrt5)
+galois-example-group-sqrt3-5:
+  p:
+  - - galois-theorem-extension-order
+    - 0.9
+    - the group order equals the degree 4
+  s:
+  - - term-galois-galois-group
+    - 0.95
+    - G(Q(sqrt3,sqrt5)/Q) is Z_2 x Z_2
+galois-example-group-x4:
+  p: []
+  s:
+  - - term-galois-galois-group
+    - 0.95
+    - Galois group of x^4+x^3+x^2+x+1 over Q
+  - - term-cyclic-primitive-nth-root-of-unity
+    - 0.85
+    - roots are powers of a primitive 5th root of unity
+galois-example-group-xn-1:
+  p: []
+  s:
+  - - term-galois-solvable-by-radicals
+    - 0.95
+    - x^n - 1 solvable by radicals; splitting field Q(omega)
+  - - term-galois-primitive-nth-root-of-unity
+    - 0.9
+    - primitive nth root of unity
+galois-example-q-sqrt5:
+  p: []
+  s:
+  - - term-galois-galois-group
+    - 0.95
+    - automorphisms of Q(sqrt3,sqrt5) fixing subfields
+galois-example-x4-2:
+  p: []
+  s:
+  - - term-galois-galois-group
+    - 0.9
+    - lattice illustration for x^4 - 2
+galois-example-x5:
+  p:
+  - - poly-theorem-eisenstein
+    - 0.85
+    - Eisenstein irreducibility
+  - - galois-lemma-sn-generating
+    - 0.9
+    - a transposition (complex conjugation) and a 5-cycle generate S_5
+  - - galois-proposition-roots-permute
+    - 0.85
+    - exactly three real roots force the cycle structure
+  s:
+  - - term-galois-solvable-by-radicals
+    - 0.99
+    - x^5 - 6x^3 - 27x - 3 is not solvable by radicals — the insolubility of the quintic example
+  - - term-permute-symmetric-group
+    - 0.9
+    - its Galois group is S_5
+judson-finite-example-1:
+  p: []
+  s:
+  - - term-finite-separable
+    - 0.99
+    - x^2-2 separable over Q; Q(sqrt2) a separable extension
+judson-galois-example-5:
+  p: []
+  s:
+  - - term-galois-fixed-field
+    - 0.95
+    - Q(sqrt5) as the fixed field of a sign-change automorphism
+vect-example-basis-r3:
+  p: []
+  s:
+  - - term-vect-basis
+    - 0.99
+    - the standard basis of R^3
+vect-example-basis-sqrt2:
+  p: []
+  s:
+  - - term-vect-basis
+    - 0.99
+    - two different bases of Q(sqrt2)
+vect-example-space-cont-func:
+  p: []
+  s:
+  - - term-vect-vector-space
+    - 0.99
+    - continuous functions under pointwise operations form a vector space
+vect-example-space-fx:
+  p: []
+  s:
+  - - term-vect-vector-space
+    - 0.99
+    - F[x] is a vector space over F
+  - - term-poly-ring-of-polynomials-in
+    - 0.9
+    - the polynomial ring F[x]
+vect-example-space-sqrt2:
+  p: []
+  s:
+  - - term-vect-vector-space
+    - 0.99
+    - Q(sqrt2) as a vector space over Q
+vect-example-space0-rn:
+  p: []
+  s:
+  - - term-vect-vector-space
+    - 0.99
+    - R^n with componentwise addition and scalar multiplication is the archetype
+vect-example-subspace-poly:
+  p: []
+  s:
+  - - term-vect-subspace
+    - 0.99
+    - even polynomials form a subspace of F[x]
+vect-example-subspace-w:
+  p: []
+  s:
+  - - term-vect-subspace
+    - 0.99
+    - W claimed to be a subspace of R^3

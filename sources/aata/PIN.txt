@@ -2,3 +2,4 @@ upstream=https://github.com/twjudson/aata
 commit=538daeb8a44877bf18219d9f96b88ca1bb549582
 license=GFDL (see COPYING)
 note=The eleven group-theory chapter XML files plus the three ring-theory chapters (rings, poly, domains) used by Math Atlas are vendored here, plus the upstream README and license.
+note2=Brief 6 added vect.xml, fields.xml, finite.xml, galois.xml at the same pinned commit.
