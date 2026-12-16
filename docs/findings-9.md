@@ -244,3 +244,18 @@ order-algebra bridge is infrastructure-level in mathlib's organization.
    instance coverage, not lemmas.
 5. Order theory aligns at the familiar rate (26/50 exact, terms much easier than results),
    and its four checkable results verify on exactly the predicted mathlib lemmas.
+
+
+---
+
+## Final record
+
+final commit: `c46ae35fbc66d9feb8a1447c6ab9b18499d577b9`
+tags: `brief-9`, `brief-9-freeze-operators` (da57f794), `brief-9-freeze-candidates` (4fbffd46),
+`brief-9-freeze-boundary-search` (e60cf265), `brief-8-retest` (bd14838e) — freeze order
+verified operators < candidates < first truth test; boundary search frozen before probes.
+test suite: 151 passed, 1 skipped (blind second-model checks — no API key).
+known issue: data/generalise/stmt_cache.json (21.5 MB regenerable cache) entered git history
+before it could be diverted to the HF dataset; it cannot be removed without rewriting
+published history, so it stays, documented here. The order-theory mathlib outputs are
+backed up on the HF dataset and listed in data/MANIFEST.md.
