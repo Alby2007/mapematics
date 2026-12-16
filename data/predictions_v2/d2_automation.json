@@ -1,0 +1,378 @@
+{
+ "t-fiso-1|aesop": {
+  "id": "t-fiso-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 38.8,
+  "errors": [
+   "predictions_v2\\d2\\t-fiso-1.aesop.lean:5:47: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-iso-3|aesop": {
+  "id": "t-iso-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.2,
+  "errors": [
+   "predictions_v2\\d2\\t-iso-3.aesop.lean:5:42: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-iso-1|aesop": {
+  "id": "t-iso-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.4,
+  "errors": [
+   "predictions_v2\\d2\\t-iso-1.aesop.lean:4:63: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-iso-2|aesop": {
+  "id": "t-iso-2",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.5,
+  "errors": [
+   "predictions_v2\\d2\\t-iso-2.aesop.lean:5:50: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-hom-8|aesop": {
+  "id": "t-hom-8",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 48.8,
+  "errors": [
+   "predictions_v2\\d2\\t-hom-8.aesop.lean:4:55: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-dim-2|aesop": {
+  "id": "t-dim-2",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.5,
+  "errors": [
+   "predictions_v2\\d2\\t-dim-2.aesop.lean:6:71: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-norm-1|aesop": {
+  "id": "t-norm-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.3,
+  "errors": [
+   "predictions_v2\\d2\\t-norm-1.aesop.lean:4:48: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-fiso-2|aesop": {
+  "id": "t-fiso-2",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.0,
+  "errors": [
+   "predictions_v2\\d2\\t-fiso-2.aesop.lean:4:66: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-fin-4|aesop": {
+  "id": "t-fin-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.4,
+  "errors": [
+   "predictions_v2\\d2\\t-fin-4.aesop.lean:5:44: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-fiso-3|aesop": {
+  "id": "t-fiso-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 37.9,
+  "errors": [
+   "predictions_v2\\d2\\t-fiso-3.aesop.lean:5:42: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-dim-1|aesop": {
+  "id": "t-dim-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.7,
+  "errors": [
+   "predictions_v2\\d2\\t-dim-1.aesop.lean:4:33: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-norm-4|aesop": {
+  "id": "t-norm-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.4,
+  "errors": [
+   "predictions_v2\\d2\\t-norm-4.aesop.lean:4:48: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-dim-3|aesop": {
+  "id": "t-dim-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.8,
+  "errors": [
+   "predictions_v2\\d2\\t-dim-3.aesop.lean:6:28: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-norm-3|aesop": {
+  "id": "t-norm-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 44.7,
+  "errors": [
+   "predictions_v2\\d2\\t-norm-3.aesop.lean:5:57: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-dim-4|aesop": {
+  "id": "t-dim-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.9,
+  "errors": [
+   "predictions_v2\\d2\\t-dim-4.aesop.lean:7:87: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-fin-1|aesop": {
+  "id": "t-fin-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 34.3,
+  "errors": [
+   "predictions_v2\\d2\\t-fin-1.aesop.lean:4:22: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-fld-4|aesop": {
+  "id": "t-fld-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 34.3,
+  "errors": [
+   "predictions_v2\\d2\\t-fld-4.aesop.lean:5:16: error: unsolved goals"
+  ]
+ },
+ "t-fin-3|aesop": {
+  "id": "t-fin-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 34.6,
+  "errors": [
+   "predictions_v2\\d2\\t-fin-3.aesop.lean:4:61: error: unsolved goals"
+  ]
+ },
+ "s-constructible-ring|aesop": {
+  "id": "s-constructible-ring",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.4,
+  "errors": [
+   "predictions_v2\\d2\\s-constructible-ring.aesop.lean:5:104: error: unsolved goals"
+  ]
+ },
+ "s-ideal-intersection|aesop": {
+  "id": "s-ideal-intersection",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.5,
+  "errors": [
+   "predictions_v2\\d2\\s-ideal-intersection.aesop.lean:4:55: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "s-kernel-iso|aesop": {
+  "id": "s-kernel-iso",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.4,
+  "errors": [
+   "predictions_v2\\d2\\s-kernel-iso.aesop.lean:5:48: error: unsolved goals"
+  ]
+ },
+ "s-minpoly-char|decide": {
+  "id": "s-minpoly-char",
+  "tactic": "decide",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.0,
+  "errors": [
+   "predictions_v2\\d2\\s-minpoly-char.decide.lean:5:74: error: Expected type must not contain free variables"
+  ]
+ },
+ "s-minpoly-char|aesop": {
+  "id": "s-minpoly-char",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.4,
+  "errors": [
+   "predictions_v2\\d2\\s-minpoly-char.aesop.lean:5:74: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "s-normal-quotient-ring|aesop": {
+  "id": "s-normal-quotient-ring",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 45.1,
+  "errors": [
+   "predictions_v2\\d2\\s-normal-quotient-ring.aesop.lean:4:56: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "u-closure-induction|aesop": {
+  "id": "u-closure-induction",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 52.0,
+  "errors": [
+   "predictions_v2\\d2\\u-closure-induction.aesop.lean:9:21: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "u-finrank-ext|aesop": {
+  "id": "u-finrank-ext",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 37.1,
+  "errors": [
+   "predictions_v2\\d2\\u-finrank-ext.aesop.lean:7:16: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "u-linearindependent-alghom|aesop": {
+  "id": "u-linearindependent-alghom",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 37.2,
+  "errors": [
+   "predictions_v2\\d2\\u-linearindependent-alghom.aesop.lean:6:55: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "u-semiconj|aesop": {
+  "id": "u-semiconj",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.3,
+  "errors": [
+   "predictions_v2\\d2\\u-semiconj.aesop.lean:5:79: error: unsolved goals"
+  ]
+ },
+ "t-lin-2|aesop": {
+  "id": "t-lin-2",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.9,
+  "errors": [
+   "predictions_v2\\d2\\t-lin-2.aesop.lean:6:48: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-dim-5|aesop": {
+  "id": "t-dim-5",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 37.0,
+  "errors": [
+   "predictions_v2\\d2\\t-dim-5.aesop.lean:6:51: error: unsolved goals"
+  ]
+ },
+ "t-gal-2|aesop": {
+  "id": "t-gal-2",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.5,
+  "errors": [
+   "predictions_v2\\d2\\t-gal-2.aesop.lean:5:77: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-frac-3|aesop": {
+  "id": "t-frac-3",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 35.8,
+  "errors": [
+   "predictions_v2\\d2\\t-frac-3.aesop.lean:5:87: error: Tactic `aesop` failed, made no progress"
+  ]
+ },
+ "t-frac-4|aesop": {
+  "id": "t-frac-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 39.4,
+  "errors": [
+   "predictions_v2\\d2\\t-frac-4.aesop.lean:5:96: error: unsolved goals"
+  ]
+ },
+ "t-vsm-1|aesop": {
+  "id": "t-vsm-1",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 37.3,
+  "errors": [
+   "predictions_v2\\d2\\t-vsm-1.aesop.lean:4:46: error: unsolved goals"
+  ]
+ },
+ "t-norm-6|aesop": {
+  "id": "t-norm-6",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.9,
+  "errors": [
+   "predictions_v2\\d2\\t-norm-6.aesop.lean:4:69: error: unsolved goals"
+  ]
+ },
+ "t-sub-4|aesop": {
+  "id": "t-sub-4",
+  "tactic": "aesop",
+  "closed": true,
+  "suggestion": null,
+  "elapsed": 35.5,
+  "errors": []
+ },
+ "t-iso-4|aesop": {
+  "id": "t-iso-4",
+  "tactic": "aesop",
+  "closed": false,
+  "suggestion": null,
+  "elapsed": 36.1,
+  "errors": [
+   "predictions_v2\\d2\\t-iso-4.aesop.lean:4:75: error: unsolved goals"
+  ]
+ },
+ "t-uni-5|aesop": {
+  "id": "t-uni-5",
+  "tactic": "aesop",
+  "closed": true,
+  "suggestion": null,
+  "elapsed": 36.1,
+  "errors": []
+ }
+}

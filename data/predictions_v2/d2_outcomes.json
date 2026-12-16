@@ -1,0 +1,250 @@
+{
+ "t-fiso-1": {
+  "id": "t-fiso-1",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingHom.quotientKerEquivOfSurjective",
+  "proof_file": "lean/predictions_v2/agent/t-fiso-1.lean"
+ },
+ "t-iso-1": {
+  "id": "t-iso-1",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingEquiv.symm",
+  "proof_file": "lean/predictions_v2/agent/t-iso-1.lean"
+ },
+ "t-iso-2": {
+  "id": "t-iso-2",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingEquiv.trans",
+  "proof_file": "lean/predictions_v2/agent/t-iso-2.lean"
+ },
+ "t-iso-3": {
+  "id": "t-iso-3",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingEquiv.ofBijective",
+  "proof_file": "lean/predictions_v2/agent/t-iso-3.lean"
+ },
+ "t-norm-1": {
+  "id": "t-norm-1",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingHom.ker with RingHom.mem_ker",
+  "proof_file": "lean/predictions_v2/agent/t-norm-1.lean"
+ },
+ "t-hom-8": {
+  "id": "t-hom-8",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingHom.range with RingHom.mem_range",
+  "proof_file": "lean/predictions_v2/agent/t-hom-8.lean"
+ },
+ "t-norm-3": {
+  "id": "t-norm-3",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "Ideal.map with Ideal.mem_map_iff_of_surjective",
+  "proof_file": "lean/predictions_v2/agent/t-norm-3.lean"
+ },
+ "t-norm-4": {
+  "id": "t-norm-4",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "Ideal.comap (definitional membership)",
+  "proof_file": "lean/predictions_v2/agent/t-norm-4.lean"
+ },
+ "t-fiso-2": {
+  "id": "t-fiso-2",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "RingHom.kerLift with kerLift_injective",
+  "proof_file": "lean/predictions_v2/agent/t-fiso-2.lean"
+ },
+ "t-lin-2": {
+  "id": "t-lin-2",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "LinearMap.comp",
+  "proof_file": "lean/predictions_v2/agent/t-lin-2.lean"
+ },
+ "t-dim-3": {
+  "id": "t-dim-3",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "Module.Basis.indexEquiv",
+  "proof_file": "lean/predictions_v2/agent/t-dim-3.lean"
+ },
+ "t-fin-4": {
+  "id": "t-fin-4",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "frobenius ring hom for ExpChar",
+  "proof_file": "lean/predictions_v2/agent/t-fin-4.lean"
+ },
+ "t-frac-4": {
+  "id": "t-frac-4",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "IsLocalization.surj",
+  "proof_file": "lean/predictions_v2/agent/t-frac-4.lean"
+ },
+ "t-frac-3": {
+  "id": "t-frac-3",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "IsLocalization.lift",
+  "proof_file": "lean/predictions_v2/agent/t-frac-3.lean"
+ },
+ "s-constructible-ring": {
+  "id": "s-constructible-ring",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "IsLocalization.surj on nonZeroDivisors",
+  "proof_file": "lean/predictions_v2/agent/s-constructible-ring.lean"
+ },
+ "s-minpoly-char": {
+  "id": "s-minpoly-char",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "minpoly.monic + minpoly.aeval",
+  "proof_file": "lean/predictions_v2/agent/s-minpoly-char.lean"
+ },
+ "s-ideal-intersection": {
+  "id": "s-ideal-intersection",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "sInf with Ideal.mem_sInf",
+  "proof_file": "lean/predictions_v2/agent/s-ideal-intersection.lean"
+ },
+ "t-vsm-1": {
+  "id": "t-vsm-1",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "Module.Basis.singleton",
+  "proof_file": "lean/predictions_v2/agent/t-vsm-1.lean"
+ },
+ "t-norm-6": {
+  "id": "t-norm-6",
+  "outcome": "known_in_mathlib",
+  "method": "agent_exact_miss",
+  "note": "Ideal.exists_maximal + IsMaximal unfolding",
+  "proof_file": "lean/predictions_v2/agent/t-norm-6.lean"
+ },
+ "t-iso-4": {
+  "id": "t-iso-4",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "map_one + units inverse transport",
+  "proof_file": "lean/predictions_v2/agent/t-iso-4.lean"
+ },
+ "t-fld-4": {
+  "id": "t-fld-4",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "natDegree-zero normal form + isUnit_C",
+  "proof_file": "lean/predictions_v2/agent/t-fld-4.lean"
+ },
+ "t-fiso-3": {
+  "id": "t-fiso-3",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "injective_iff_ker_eq_bot + ofBijective",
+  "proof_file": "lean/predictions_v2/agent/t-fiso-3.lean"
+ },
+ "t-fin-3": {
+  "id": "t-fin-3",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "Finite.isField_of_domain + FiniteField.card reshaping",
+  "proof_file": "lean/predictions_v2/agent/t-fin-3.lean"
+ },
+ "s-normal-quotient-ring": {
+  "id": "s-normal-quotient-ring",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "manual AddSubgroup construction (near-trivial)",
+  "proof_file": "lean/predictions_v2/agent/s-normal-quotient-ring.lean"
+ },
+ "u-linearindependent-alghom": {
+  "id": "u-linearindependent-alghom",
+  "outcome": "proved_not_in_mathlib",
+  "method": "composition",
+  "note": "coercion-as-linear-map + kernel trivial + LinearIndependent.map",
+  "proof_file": "lean/predictions_v2/agent/u-linearindependent-alghom.lean"
+ },
+ "t-sub-4": {
+  "id": "t-sub-4",
+  "outcome": "proved_by_automation",
+  "method": "aesop",
+  "note": ""
+ },
+ "t-uni-5": {
+  "id": "t-uni-5",
+  "outcome": "proved_by_automation",
+  "method": "aesop",
+  "note": ""
+ },
+ "t-fin-1": {
+  "id": "t-fin-1",
+  "outcome": "disproved",
+  "method": "counterexample",
+  "note": "ZMod 8 units Klein four",
+  "proof_file": "lean/predictions_v2/agent/t-fin-1_disproof.lean"
+ },
+ "u-closure-induction": {
+  "id": "u-closure-induction",
+  "outcome": "disproved",
+  "method": "counterexample",
+  "note": "ZMod 2 multiplicative monoid, s={0}, motive x=0->y=0",
+  "proof_file": "lean/predictions_v2/agent/u-closure_disproof.lean"
+ },
+ "s-kernel-iso": {
+  "id": "s-kernel-iso",
+  "outcome": "disproved",
+  "method": "counterexample",
+  "note": "shift endomorphism of (Nat -> ZMod 2)",
+  "proof_file": "lean/predictions_v2/agent/s-kernel-iso_disproof.lean"
+ },
+ "t-dim-1": {
+  "id": "t-dim-1",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "FALSE for general rings (IBN failure: End of infinite-dim space has finrank self != 1); counterexample formalization beyond budget",
+  "proof_file": "lean/predictions_v2/agent/t-dim-1.lean"
+ },
+ "t-dim-2": {
+  "id": "t-dim-2",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "nontrivial case is exactly Module.finrank_mul_finrank; degenerate subsingleton-ring case blocked on missing mathlib API for trivial-ring modules",
+  "proof_file": "lean/predictions_v2/agent/t-dim-2.lean"
+ },
+ "t-dim-4": {
+  "id": "t-dim-4",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "splitting argument requires projectivity machinery assembly beyond budget; HasRankNullity instance coverage uncertain",
+  "proof_file": "lean/predictions_v2/agent/t-dim-4.lean"
+ },
+ "t-dim-5": {
+  "id": "t-dim-5",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "true via torsion-freeness of free modules over domains; mathlib torsion API surface uncertain within budget",
+  "proof_file": "lean/predictions_v2/agent/t-dim-5.lean"
+ },
+ "t-gal-2": {
+  "id": "t-gal-2",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "mathematically uncertain at ring generality even to the oracle; not closable either way within budget"
+ },
+ "u-finrank-ext": {
+  "id": "u-finrank-ext",
+  "outcome": "open",
+  "method": "analysed",
+  "note": "true for fields by dimension argument; general commutative-ring version depends on missing rank-condition instances"
+ }
+}

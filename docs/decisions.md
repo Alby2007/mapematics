@@ -1354,3 +1354,16 @@ the retrodiction table as exact?-misses. `proved_not_in_mathlib` is reserved
 for proofs requiring genuine composition (multiple lemmas, construction,
 or case analysis). This prevents inflating the novelty count with library
 content exact? failed to retrieve.
+
+### D2 agent-phase allocation (fixed before the phase starts, 2026-12-16)
+
+37 of 75 top+baseline candidates are gaps after D1. Triage into three
+lanes by inspection of statement form (not truth): (a) exact?-miss lane —
+existential/packaged forms whose content plausibly exists in mathlib
+verbatim (the library citation decides: single-lemma => known_in_mathlib
+with agent_exact_miss note); (b) composition lane — provable but needing
+real assembly; (c) disproof lane — candidates the translation notes flag as
+boundary cases. The 20-minute budget is per candidate of active work,
+compile-wait excluded; candidates not reached within the session are open
+with the budget note, per the brief's allowance. aesop results are folded
+first: automation-closed goals need no agent time.
