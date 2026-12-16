@@ -1,0 +1,25 @@
+{
+ "seed": 20261217,
+ "arm_size": 60,
+ "cap_per_module_operator": 5,
+ "pipeline_per_candidate": [
+  "exact? against pinned mathlib (uniform, automated)",
+  "aesop (uniform, automated)",
+  "one agent attempt with a fixed 10-minute budget (proof or counterexample), in the frozen interleaved order, logged with start and end times; the agent works from candidate ids and statements only, never arm labels"
+ ],
+ "censoring": "if time runs out, stop at a position in the shared order and record it; censoring then hits both arms equally",
+ "outcomes": [
+  "already_general",
+  "generalisation_proved",
+  "trivial",
+  "degenerate",
+  "equivalent_by_wedderburn",
+  "refuted",
+  "open",
+  "not_testable"
+ ],
+ "primary_metric": "rate of non-trivial resolutions (generalisation_proved + refuted + already_general) per arm among attempted candidates, one-sided Fisher exact test, also stratified by operator",
+ "triviality_rule": "a proved candidate whose proof is a direct application of one or two existing lemmas or structure fields is labelled trivial and excluded from the numerator",
+ "degeneracy_rule": "a finite-drop proof that works only because Nat.card of an infinite type is 0 is degenerate, not generalisation_proved",
+ "null_acceptable": true
+}
