@@ -22,7 +22,7 @@ homomorphisms-theorem-trivial-homomorphism:
   p: []
 homomorphisms-theorem-hom-properties:
   s:
-  - [term-homomorphisms-homomorphism, 0.99, homomorphisms preserve identity, inverses, powers]
+  - [term-homomorphisms-homomorphism, 0.99, "homomorphisms preserve identity, inverses, powers"]
   - [term-intro_groups-identity, 0.9, identities]
   - [term-intro_groups-inverse, 0.9, inverses]
   p: []
