@@ -21,15 +21,17 @@ mathlib:
   edges: data/mathlib_rings3/edges.jsonl
   docstrings: data/mathlib_rings3/docstrings.json
 
+source: config/sources/judson.yaml
+
 alignment:
-  base: data/alignment/rings_v1/base_all.jsonl
+  base: data/alignment/rings_v1.2/base_all.jsonl
   corrections: extract/alignment/answers_rings_corrections.yaml
-  coverage: extract/alignment/coverage_rings.yaml
+  coverage: extract/alignment/coverage_rings_v12.yaml
   lean_checks: data/alignment/rings_v1/lean_checks.jsonl
   retrieval: data/alignment/rings_v1/retrieval.jsonl
-  none_evidence: data/alignment/rings_v1.1/evidence.jsonl
+  none_evidence: data/alignment/rings_v1.2/evidence.jsonl
   none_notes: extract/alignment/none_notes_rings.yaml
-  out_dir: data/alignment/rings_v1.1
+  out_dir: data/alignment/rings_v1.2
 
 concepts:
   seeds: data/concepts_rings/mathlib_seed_concepts.jsonl
@@ -43,7 +45,7 @@ scores:
   # are analysed separately in E1 (data/bridges/) against the union graph —
   # including them here contaminates the null-model universe and metric2 with
   # intra-group mathlib edges that ring judson edges can never recover.
-  out_dir: data/scores/rings_v1
+  out_dir: data/scores/rings_v1.2
   classifications: extract/scoring/disagreement_classification_rings.yaml
   judson_edges_v1: data/judson_rings/edges.xref.ring_scoring.jsonl
   judson_edges_v2: data/judson_rings/edges.ring_scoring.jsonl

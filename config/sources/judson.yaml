@@ -1,0 +1,35 @@
+# Source configuration: Thomas W. Judson, Abstract Algebra: Theory and Applications.
+# The conventions block records how THIS SOURCE uses terms that differ between
+# authors. The alignment pipeline uses it to decide when a mathlib realization
+# is narrower/broader purely because of a convention gap (Brief 5 Part A1).
+name: judson
+title: "Abstract Algebra: Theory and Applications"
+author: "Thomas W. Judson"
+
+conventions:
+  # Judson's rings do NOT require a multiplicative identity (chapter rings,
+  # definition of ring: abelian group under addition, associative multiplication,
+  # distributivity). "ring with unity" is a separate, stronger definition and
+  # Judson additionally requires 1 != 0 there.
+  rings_unital: false
+  # Judson's ring homomorphisms need not preserve 1 even when both rings have one;
+  # phi(1) = 1 holds only for onto homomorphisms (a theorem, not an axiom).
+  ring_homs_unital: false
+  # Ideals are two-sided unless otherwise stated.
+  ideals: two-sided
+  # Judson's "ring with unity" requires 1 != 0; mathlib Ring does not (the zero
+  # ring is a Ring). So mathlib Ring is strictly more general than Judson's
+  # ring-with-unity.
+  ring_with_unity_nontrivial: true
+  # Judson's integral domains are commutative by definition.
+  integral_domain_commutative: true
+  # Judson's fields are commutative (division ring + commutativity).
+  field_commutative: true
+
+# the matching mathlib declarations for the non-unital notions, when they exist.
+# rule (A1): prefer exact alignment to these over a narrower unital declaration.
+nonunital_counterparts:
+  ring: NonUnitalRing
+  commutative-ring: NonUnitalCommRing
+  subring: NonUnitalSubring
+  ring-homomorphism: NonUnitalRingHom

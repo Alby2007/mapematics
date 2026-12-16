@@ -1,0 +1,36 @@
+{
+ "a1_problems": [],
+ "a2_exempted": [
+  "polynomial-ring-is-ring",
+  "ring-kernel-is-ideal"
+ ],
+ "a2_violations": [],
+ "a3_violations": [],
+ "ambient_violations": [],
+ "consistency_conflicts": [],
+ "consistency_reviewed": [
+  "IsNoetherian",
+  "NonUnitalSubring",
+  "Polynomial",
+  "RingHom.ker"
+ ],
+ "convention_violations": [],
+ "coverage_missing": [],
+ "coverage_violations": [],
+ "label_counts": {
+  "exact": 86,
+  "more_general": 4,
+  "more_specific": 1,
+  "none": 67,
+  "partial": 5,
+  "reformulated": 7
+ },
+ "lean_counts": {
+  "not_applicable": 115,
+  "not_formalised": 25,
+  "verified_full": 17,
+  "verified_partial": 13
+ },
+ "missing_ids": [],
+ "overlaid": []
+}

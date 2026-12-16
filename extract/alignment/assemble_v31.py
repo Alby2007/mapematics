@@ -45,6 +45,10 @@ ABSENCE_PATTERNS = [
     r"not a separately stated",
     r"no direct",
     r"outside (the|our) (extraction )?scope",
+    r"scoped modules",
+    r"not in (the )?scope",
+    r"scope gap",
+    r"out of scope",
 ]
 
 
@@ -98,7 +102,7 @@ def realization_states_result(node_id, node):
     if kind in STATING_KINDS:
         return True
     # equivalence-type constructions state results (isomorphism theorems, correspondences)
-    if "Equiv" in node_id or "OrderIso" in node_id:
+    if "Equiv" in node_id or "OrderIso" in node_id or "relIso" in node_id:
         return True
     return False
 
@@ -114,6 +118,12 @@ def main() -> int:
     args = parser.parse_args()
     cfg = load_config(args.discipline)
     acfg = cfg["alignment"]
+
+    # source conventions (Brief 5 A1): loaded when the discipline config names a source
+    source_cfg = {}
+    if cfg.get("source"):
+        source_cfg = load_config(cfg["source"])
+    conventions = (source_cfg or {}).get("conventions", {})
 
     base = load_jsonl(acfg["base"])
     corrections = yaml.safe_load(open(ROOT / acfg["corrections"], encoding="utf-8")) or {}
@@ -136,6 +146,8 @@ def main() -> int:
         "overlaid": [], "ambient_violations": [], "missing_ids": [],
         "a1_problems": [], "a2_violations": [], "a2_exempted": [],
         "a3_violations": [], "label_counts": {}, "lean_counts": {},
+        "coverage_missing": [], "coverage_violations": [], "convention_violations": [],
+        "consistency_conflicts": [],
     }
 
     out_rows = []
@@ -217,7 +229,77 @@ def main() -> int:
             elif boundary_backed:
                 report.setdefault("a3_boundary_validated", []).append(cid)
 
+        # convention_mismatch passthrough from base rows (Brief 5 A1)
+        if row.get("convention_mismatch") and "convention_mismatch" not in rec:
+            rec["convention_mismatch"] = row["convention_mismatch"]
+
+        # A3-extended coverage enforcement (Brief 5 A3): every non-none RESULT row
+        # needs coverage notes in v1.2 format (claims carrying a realization key);
+        # an unrealized claim forces partial/none. Only active when the coverage
+        # file uses the v1.2 schema, so group-theory v3.1 output is unchanged.
+        cov = coverage.get(cid)
+        if kind == "result" and rec["label"] != "none":
+            if cov and any("realization" in c for c in cov["claims"]):
+                realized = [c for c in cov["claims"] if c.get("realization")]
+                unrealized = [c for c in cov["claims"] if not c.get("realization")]
+                if not realized:
+                    if rec["label"] != "none":
+                        report["coverage_violations"].append({
+                            "concept": cid, "label": rec["label"],
+                            "problem": "no claim is realized; label should be none"})
+                elif unrealized and rec["label"] != "partial":
+                    report["coverage_violations"].append({
+                        "concept": cid, "label": rec["label"],
+                        "problem": f"{len(unrealized)} claim(s) unrealized; label should be partial",
+                        "unrealized": [c["text"][:80] for c in unrealized]})
+            elif cov is None:
+                report["coverage_missing"].append(cid)
+
+        # convention check (Brief 5 A1): exact alignment to a unity-requiring
+        # structure while the source is non-unital requires a mismatch record
+        if conventions.get("rings_unital") is False:
+            unity_structures = {"Ring", "CommRing", "Subring", "RingHom", "RingEquiv"}
+            hit = [r["node_id"] for r in rec["mathlib_realizations"] if r["node_id"] in unity_structures]
+            if hit and rec["label"] == "exact" and not rec.get("convention_mismatch"):
+                report["convention_violations"].append({
+                    "concept": cid, "nodes": hit,
+                    "problem": "exact alignment to unity-requiring structure in a non-unital source"})
+
         out_rows.append(rec)
+
+    # consistency pass (Brief 5 A4): same mathlib declaration realizing several
+    # concepts should carry compatible labels. Conflicts are flagged, never resolved.
+    by_node = {}
+    for rec in out_rows:
+        for r in rec["mathlib_realizations"]:
+            by_node.setdefault(r["node_id"], []).append((rec["judson_concept_id"], rec["label"]))
+    reviewed = {}
+    rev_path = ROOT / "extract/alignment/consistency_reviewed.yaml"
+    if rev_path.exists():
+        for entry in yaml.safe_load(open(rev_path, encoding="utf-8")) or []:
+            reviewed[entry["node"]] = set(entry.get("uses", []))
+    for nid, uses in sorted(by_node.items()):
+        if len(uses) < 2:
+            continue
+        labels = {lab for _, lab in uses}
+        if len(labels) > 1:
+            if nid in reviewed and {u for u, _ in uses} <= reviewed[nid]:
+                report.setdefault("consistency_reviewed", []).append(nid)
+                continue
+            report["consistency_conflicts"].append({
+                "node": nid, "uses": sorted(uses),
+                "problem": "same declaration, differing labels across concepts"})
+    # family consistency: bottom/top lattice realizations across structures
+    lattice_rows = [(rec["judson_concept_id"], rec["label"], [r["node_id"] for r in rec["mathlib_realizations"]])
+                    for rec in out_rows
+                    if any("instBot" in r["node_id"] or "zero_eq_bot" in r["node_id"] or "eq_top_iff" in r["node_id"]
+                           for r in rec["mathlib_realizations"])]
+    lattice_none = [rec["judson_concept_id"] for rec in out_rows
+                    if rec["label"] == "none" and rec["judson_concept_id"].startswith("trivial")]
+    if lattice_rows and lattice_none:
+        report["consistency_conflicts"].append({
+            "problem": "trivial-object concepts split between lattice realizations and none",
+            "lattice_rows": lattice_rows, "none_rows": lattice_none})
 
     # counts
     from collections import Counter
@@ -247,7 +329,10 @@ def main() -> int:
     print(f"overlaid: {len(report['overlaid'])}, ambient: {len(report['ambient_violations'])}, "
           f"missing: {len(report['missing_ids'])}, a1: {len(report['a1_problems'])}, "
           f"a2: {len(report['a2_violations'])} (exempted {len(report['a2_exempted'])}), "
-          f"a3: {len(report['a3_violations'])}")
+          f"a3: {len(report['a3_violations'])}, coverage_missing: {len(report['coverage_missing'])}, "
+          f"coverage_violations: {len(report['coverage_violations'])}, "
+          f"convention: {len(report['convention_violations'])}, "
+          f"consistency: {len(report['consistency_conflicts'])}")
     return 0
 
 

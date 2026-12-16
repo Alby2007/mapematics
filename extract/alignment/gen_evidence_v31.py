@@ -36,6 +36,11 @@ ABSENCE_PATTERNS = [
     r"not a separately stated",
     r"no direct",
     r"outside (the|our) (extraction )?scope",
+    r"scoped modules",
+    r"not in (the )?scope",
+    r"scope gap",
+    r"out of scope",
+    r"no mathlib statement",
 ]
 
 

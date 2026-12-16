@@ -1,0 +1,352 @@
+# Coverage notes for EVERY non-none ring-theory result alignment (Brief 5 A3).
+# Extends the Brief-4 lean-coverage mechanism: each claim in the Judson statement
+# now records which mathlib realization covers it (`realization`, or null) in
+# addition to which lean check part verifies it (`part`, or null).
+# Enforcement: any claim with realization null forces label partial (or none if
+# no claim is realized); exact/reformulated/more_general rows with an unrealized
+# claim are validation violations.
+
+cancellation-iff-domain:
+  claims:
+    - text: "in a domain, ab = ac with a nonzero implies b = c"
+      realization: IsDomain.toIsCancelMulZero
+      part: "1"
+    - text: "conversely, cancellation implies no zero divisors"
+      realization: null
+      part: null
+
+characteristic-order-lemma:
+  claims:
+    - text: "the additive order of 1 equals the characteristic"
+      realization: CharP.addOrderOf_one
+      part: "1"
+
+chinese-remainder-lemma:
+  claims:
+    - text: "the two-modulus congruence system has a solution"
+      realization: Ideal.quotientInfEquivQuotientProd
+      part: null
+    - text: "any two solutions are congruent modulo mn"
+      realization: Ideal.quotientInfEquivQuotientProd
+      part: null
+
+chinese-remainder-theorem:
+  claims:
+    - text: "the quotient by the intersection is the product of quotients (ideal CRT)"
+      realization: Ideal.quotientInfRingEquivPiQuotient
+      part: "1"
+    - text: "the integer congruence-system formulation (the ideal CRT instantiated on Z)"
+      realization: Ideal.quotientInfRingEquivPiQuotient
+      part: null
+
+content-multiplicative:
+  claims:
+    - text: "content of a product is the product of contents"
+      realization: Polynomial.content_mul
+      part: "1"
+
+divisibility-ideal-inclusion:
+  claims:
+    - text: "a divides b iff span b is contained in span a"
+      realization: Ideal.span_singleton_dvd_span_singleton_iff_dvd
+      part: "1"
+    - text: "a and b are associates iff the spans are equal"
+      realization: Ideal.span_singleton_eq_span_singleton
+      part: null
+    - text: "a is a unit iff the span is the whole ring"
+      realization: Ideal.span_singleton_eq_top
+      part: null
+
+eisenstein-criterion:
+  claims:
+    - text: "the full statement"
+      realization: Polynomial.irreducible_of_eisenstein_criterion
+      part: "1"
+
+euclidean-is-pid:
+  claims:
+    - text: "every Euclidean domain is a principal ideal domain"
+      realization: EuclideanDomain.instIsPrincipalIdealRing
+      part: "1"
+
+euclidean-is-ufd:
+  claims:
+    - text: "every Euclidean domain is a UFD (via the ED -> PID -> UFD instance chain)"
+      realization: PrincipalIdealRing.to_uniqueFactorizationMonoid
+      part: "1"
+
+evaluation-is-homomorphism:
+  claims:
+    - text: "evaluation at alpha is a ring homomorphism (preserves multiplication and addition)"
+      realization: Polynomial.evalRingHom
+      part: "1"
+
+factor-theorem:
+  claims:
+    - text: "the remainder of p(x) mod (x - a) is the evaluation p(a)"
+      realization: Polynomial.modByMonic_X_sub_C_eq_C_eval
+      part: "1"
+    - text: "x - a divides p(x) iff a is a root"
+      realization: Polynomial.X_sub_C_dvd_sub_C_eval
+      part: null
+
+field-of-fractions-exists:
+  claims:
+    - text: "D embeds in a field of fractions"
+      realization: FractionRing
+      part: null
+    - text: "every element of the field of fractions is a quotient of two elements of D"
+      realization: IsFractionRing
+      part: null
+    - text: "uniqueness/universal property: any field containing D receives an embedding"
+      realization: IsFractionRing
+      part: null
+
+field-of-fractions-is-field:
+  claims:
+    - text: "the equivalence classes with the stated operations form a field"
+      realization: FractionRing.field
+      part: null
+
+field-polynomial-is-ufd:
+  claims:
+    - text: "F[x] is a UFD for F a field"
+      realization: Polynomial.instEuclideanDomain
+      part: "1"
+
+field-polynomial-ufd-again:
+  claims:
+    - text: "F[x] is a UFD for F a field (restated)"
+      realization: Polynomial.uniqueFactorizationMonoid
+      part: null
+
+finite-domain-is-field:
+  claims:
+    - text: "every finite integral domain is a field"
+      realization: Finite.isField_of_domain
+      part: "1"
+
+gauss-lemma-primitive:
+  claims:
+    - text: "the product of primitive polynomials is primitive"
+      realization: Polynomial.IsPrimitive.mul
+      part: "1"
+
+integer-polynomial-is-ufd:
+  claims:
+    - text: "Z[x] is a UFD"
+      realization: Polynomial.uniqueFactorizationMonoid
+      part: null
+
+integers-ideals-principal:
+  claims:
+    - text: "every ideal of Z is principal"
+      realization: EuclideanDomain.instIsPrincipalIdealRing
+      part: "1"
+
+irreducible-transfer-lemma:
+  claims:
+    - text: "primitive irreducible over F iff irreducible over D"
+      realization: Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map
+      part: "1"
+
+maximal-ideal-iff-field:
+  claims:
+    - text: "M maximal iff R/M is a field"
+      realization: Ideal.Quotient.maximal_ideal_iff_isField_quotient
+      part: "1"
+
+maximal-ideal-iff-irreducible:
+  claims:
+    - text: "the ideal generated by p(x) is maximal iff p(x) is irreducible"
+      realization: Ideal.irreducible_iff_isMaximal_span_singleton
+      part: null
+
+maximal-ideal-is-prime:
+  claims:
+    - text: "every maximal ideal is prime"
+      realization: Ideal.IsMaximal.isPrime
+      part: "1"
+
+multivariate-polynomial-is-ufd:
+  claims:
+    - text: "D[x1..xn] is a UFD when D is"
+      realization: MvPolynomial.uniqueFactorizationMonoid
+      part: null
+
+pid-irreducible-is-prime:
+  claims:
+    - text: "irreducible elements of a PID are prime"
+      realization: Irreducible.prime
+      part: "1"
+
+pid-is-ufd:
+  claims:
+    - text: "every PID is a UFD"
+      realization: PrincipalIdealRing.to_uniqueFactorizationMonoid
+      part: "1"
+
+pid-maximal-iff-irreducible:
+  claims:
+    - text: "in a PID, span p maximal implies p irreducible"
+      realization: PrincipalIdealRing.isMaximal_of_irreducible
+      part: "1"
+    - text: "the converse direction"
+      realization: Ideal.irreducible_iff_isMaximal_span_singleton
+      part: null
+
+pid-satisfies-acc:
+  claims:
+    - text: "ascending ideal chains in a PID stabilise (noetherian reformulation)"
+      realization: PrincipalIdealRing.isNoetherianRing
+      part: "1"
+
+polynomial-degree-additive:
+  claims:
+    - text: "deg p + deg q = deg(pq) over a domain"
+      realization: Polynomial.degree_mul
+      part: "1"
+    - text: "R[x] is an integral domain when R is"
+      realization: null
+      part: null
+
+polynomial-division-algorithm:
+  claims:
+    - text: "existence of quotient and remainder with f = gq + r"
+      realization: Polynomial.instEuclideanDomain
+      part: "1"
+    - text: "the remainder degree bound (deg r < deg g or r = 0)"
+      realization: Polynomial.degree_modByMonic_lt
+      part: null
+    - text: "uniqueness of quotient and remainder"
+      realization: Polynomial.div_modByMonic_unique
+      part: null
+
+polynomial-gcd-linear-combination:
+  claims:
+    - text: "the gcd is a linear combination d = rp + sq"
+      realization: EuclideanDomain.gcd_eq_gcd_ab
+      part: null
+    - text: "the greatest common divisor of two polynomials is unique"
+      realization: null
+      part: null
+
+polynomial-ring-is-ring:
+  claims:
+    - text: "R[x] is a commutative ring with identity when R is"
+      realization: Polynomial
+      part: null
+
+polynomial-ring-pid:
+  claims:
+    - text: "every ideal of F[x] is principal (F a field)"
+      realization: Polynomial.instEuclideanDomain
+      part: null
+
+prime-ideal-iff-domain:
+  claims:
+    - text: "P prime iff R/P is an integral domain"
+      realization: Ideal.Quotient.isDomain_iff_prime
+      part: "1"
+
+quotient-ring-exists:
+  claims:
+    - text: "the factor group R/I with the stated multiplication is a ring"
+      realization: Ideal.Quotient.instRingQuotient
+      part: null
+
+rational-roots-theorem:
+  claims:
+    - text: "the numerator of a rational root divides the constant term"
+      realization: num_dvd_of_is_root
+      part: null
+    - text: "the denominator divides the leading coefficient"
+      realization: den_dvd_of_is_root
+      part: null
+
+ring-arithmetic-identities:
+  claims:
+    - text: "a0 = 0a = 0"
+      realization: MonoidWithZero.mul_zero
+      part: "1"
+    - text: "a(-b) = (-a)b = -ab"
+      realization: mul_neg
+      part: null
+    - text: "(-a)(-b) = ab"
+      realization: neg_mul_neg
+      part: null
+
+ring-canonical-homomorphism:
+  claims:
+    - text: "the canonical map is a homomorphism of R onto R/I"
+      realization: Ideal.Quotient.mk_surjective
+      part: null
+    - text: "its kernel is I"
+      realization: Ideal.Quotient.eq_zero_iff_mem
+      part: null
+
+ring-first-isomorphism-theorem:
+  claims:
+    - text: "ker psi is an ideal of R"
+      realization: RingHom.ker
+      part: null
+    - text: "the isomorphism R/ker psi -> psi(R) exists"
+      realization: RingHom.quotientKerEquivOfSurjective
+      part: "1"
+    - text: "the factorization psi = eta phi with uniqueness"
+      realization: RingHom.quotientKerEquivOfSurjective
+      part: null
+
+ring-homomorphism-properties:
+  claims:
+    - text: "image of a commutative ring is commutative"
+      realization: null
+      part: null
+    - text: "phi(0) = 0"
+      realization: NonUnitalRingHom.map_zero'
+      part: null
+    - text: "phi(1_R) = 1_S for onto phi (mathlib proves it unconditionally for unital homs)"
+      realization: RingHom.map_one
+      part: null
+    - text: "image of a field is a field"
+      realization: null
+      part: null
+
+ring-kernel-is-ideal:
+  claims:
+    - text: "the kernel of a ring homomorphism is an ideal"
+      realization: RingHom.ker
+      part: null
+
+subring-criterion:
+  claims:
+    - text: "S nonempty"
+      realization: NonUnitalSubring
+      part: null
+    - text: "closed under multiplication"
+      realization: NonUnitalSubring
+      part: null
+    - text: "closed under subtraction"
+      realization: NonUnitalSubring
+      part: null
+
+ufd-polynomial-is-ufd:
+  claims:
+    - text: "D[x] is a UFD when D is"
+      realization: Polynomial.uniqueFactorizationMonoid
+      part: "1"
+
+zeros-bounded-by-degree:
+  claims:
+    - text: "a nonzero degree-n polynomial has at most n distinct zeros"
+      realization: Polynomial.card_roots
+      part: "1"
+
+ring-correspondence-theorem:
+  claims:
+    - text: "subrings of R containing I correspond to subrings of R/I"
+      realization: null
+      part: null
+    - text: "ideals of R containing I correspond to ideals of R/I"
+      realization: Ideal.relIsoOfSurjective
+      part: null

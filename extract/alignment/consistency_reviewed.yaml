@@ -1,0 +1,33 @@
+# Reviewed consistency conflicts (Brief 5 A4). The consistency pass flags
+# same-declaration/different-label cases for review; entries here are the
+# documented resolutions. Pattern behind all four: a DEFINITION concept aligns
+# exact to its matching declaration, while a RESULT concept whose content is
+# "this holds by definition" aligns reformulated (definitional-in-mathlib) to
+# the same declaration. The labels differ because the concepts differ in kind,
+# not because the alignment is inconsistent.
+
+- node: IsNoetherian
+  uses: [acc, noetherian-rings]
+  resolution: >-
+    noetherian-rings is exactly mathlib's IsNoetherian notion (definition match).
+    acc is Judson's chain-condition formulation, which mathlib reformulates as
+    noetherianness — the reformulated label records the reformulation, not an error.
+
+- node: NonUnitalSubring
+  uses: [subring, subring-criterion]
+  resolution: >-
+    subring is the definition (exact). subring-criterion is a theorem in Judson
+    whose content is the structure definition itself — reformulated/definitional.
+
+- node: Polynomial
+  uses: [polynomial-ring, polynomial-ring-is-ring, ring-of-polynomials-in]
+  resolution: >-
+    polynomial-ring and ring-of-polynomials-in are definition matches (exact).
+    polynomial-ring-is-ring is the theorem "R[x] is a ring", definitional in
+    mathlib — reformulated.
+
+- node: RingHom.ker
+  uses: [ring-kernel, ring-kernel-is-ideal]
+  resolution: >-
+    ring-kernel is the definition (exact). ring-kernel-is-ideal is the theorem
+    that kernels are ideals, definitional in mathlib — reformulated.

@@ -19,8 +19,6 @@ char-zero-contains-rationals:
   generic: the prime subfield corollary is field theory outside the scoped modules
 char-p-contains-zp:
   generic: the prime subfield corollary is field theory outside the scoped modules
-ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in:
-  generic: multivariate polynomial rings as a definition are MvPolynomial infra outside scope
 fractions-equivalence-relation:
   generic: construction detail of mathlib's localization, not in the scoped modules
 fractions-operations-well-defined:
@@ -69,3 +67,14 @@ polynomial-gcd-linear-combination:
   generic: no bezout-style linear combination theorem for polynomial gcds in scope
 rational-polynomial-integer-form:
   generic: the clearing-denominators normal form is construction detail not separately stated
+
+# ---- v1.2: factorization descent statements (no degree-preserving descent in mathlib) ----
+monic-factorization-descent:
+  generic: consequences (irreducibility/divisibility transfer) exist but the descent statement itself is absent
+  note: reviewer-verified — the transfer equivalence follows from the descent lemma but does not state it
+ufd-factorization-descent:
+  generic: the divisibility transfer is used in place of the descent statement, which is absent
+  note: same reasoning as monic-factorization-descent, applied consistently
+gauss-lemma-monic:
+  generic: irreducibility transfer exists but the monic Z[x]-descent statement is absent
+  note: same statement family as monic-factorization-descent
