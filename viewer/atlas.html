@@ -27,6 +27,7 @@
       <label class="toggle"><input type="checkbox" id="tgl-dependency" checked> <span style="color:#607d8b">&#9646;</span> dependencies</label>
       <label class="toggle"><input type="checkbox" id="tgl-analogy" checked> <span style="color:#2e7d32">&#9646;</span> analogies</label>
       <label class="toggle"><input type="checkbox" id="tgl-correspondence" checked> <span style="color:#6a1b9a">&#9646;</span> correspondences</label>
+      <label class="toggle"><input type="checkbox" id="tgl-prediction" checked> <span style="color:#e65100">&#9646;</span> predictions</label>
     </span>
     <button id="btn-mlcorr">mathlib-only correspondences</button>
     <span id="status">loading…</span>
@@ -43,6 +44,7 @@ discipline clusters:
 link types:
   thin grey arrow   dependency (judson statement edge crossing disciplines)
   dashed green      analogy (detector pair, symmetric)
+  dotted orange     prediction (coloured by outcome: green known, blue proved-new, red disproved, grey ill-formed)
   thick purple      correspondence (translating structures between disciplines;
                     loops mean the concept/declaration itself bridges disciplines)
 </div>
@@ -139,6 +141,13 @@ fetch('data/atlas.json').then(r => r.json()).then(data => {
       { selector: 'edge[type="analogy"]', style: {
           'line-color': '#2e7d32', 'width': 1.6, 'line-style': 'dashed',
         } },
+      { selector: 'edge[type="prediction"]', style: {
+          'line-color': '#e65100', 'width': 1.8, 'line-style': 'dotted',
+          'curve-style': 'bezier', 'opacity': 0.9 } },
+      { selector: 'edge[type="prediction"][outcome="known_in_mathlib"]', style: { 'line-color': '#2e7d32' } },
+      { selector: 'edge[type="prediction"][outcome="proved_not_in_mathlib"]', style: { 'line-color': '#1565c0', 'width': 2.6 } },
+      { selector: 'edge[type="prediction"][outcome="disproved"]', style: { 'line-color': '#b71c1c', 'width': 2.4 } },
+      { selector: 'edge[type="prediction"][outcome="ill_formed"]', style: { 'line-color': '#9e9e9e', 'opacity': 0.4 } },
       { selector: 'edge[type="correspondence"]', style: {
           'line-color': '#6a1b9a', 'width': 3.4, 'curve-style': 'unbundled-bezier',
         } },
@@ -186,6 +195,11 @@ fetch('data/atlas.json').then(r => r.json()).then(data => {
       lines.push(`combined score: ${ev.combined_score}`);
       lines.push(`detector scores: ${JSON.stringify(ev.detector_scores)}`);
     }
+    if (d.type === 'prediction') {
+      out.push(`<div class="kv"><b>prediction</b> ${d.evidence.prediction_id || ''} (${d.evidence.generator || ''})</div>`);
+      out.push(`<div class="kv"><b>outcome</b> ${d.outcome || 'untested'}${d.evidence.lemma ? ' — ' + d.evidence.lemma : ''}</div>`);
+      if (d.evidence.nl_statement) out.push(`<div class="stmt">${d.evidence.nl_statement}</div>`);
+    }
     if (d.type === 'correspondence') {
       lines.push(`score: ${ev.score}`);
       lines.push(`forms: ${(ev.forms || []).join(', ')}`);
@@ -219,7 +233,7 @@ fetch('data/atlas.json').then(r => r.json()).then(data => {
   cy.on('tap', 'edge', ev => showEdge(ev.target.data()));
   cy.on('tap', ev => { if (ev.target === cy) document.getElementById('details').textContent = 'click a node or a link for its evidence.'; });
 
-  for (const t of ['dependency', 'analogy', 'correspondence']) {
+  for (const t of ['dependency', 'analogy', 'correspondence', 'prediction']) {
     document.getElementById('tgl-' + t).addEventListener('change', ev => {
       cy.edges(`[type="${t}"]`).style('display', ev.target.checked ? 'element' : 'none');
     });

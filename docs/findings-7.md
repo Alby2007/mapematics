@@ -1,0 +1,184 @@
+# Math Atlas — Findings 7: Discovery
+
+Brief 7 asks the real question: **can the map point at bridges nobody wrote
+down?** Part A fixes what the Brief 6 independent review found; Part B
+generates candidate predictions mechanically, freezes them with hashes before
+any testing; Part C tests them in Lean.
+
+## Part A: fixes from the Brief 6 review
+
+### Review precision (A0)
+
+Per-label precision of the two filled independent review samples
+(`scripts/score_review.py`):
+
+fields sample (40 items, 70% overall):
+
+| label | ok | wrong | precision |
+|---|---|---|---|
+| exact | 14 | 8 | 0.64 |
+| reformulated | 5 | 3 | 0.62 |
+| more_general | 2 | 0 | 1.00 |
+| partial | 1 | 1 | 0.50 |
+| none | 6 | 0 | 1.00 |
+
+book-to-book v2 sample (30 items, 97% overall): exact 12/12, reformulated
+8/8, more_general 4/4, partial 4/5, none 1/1. The single wrong item
+(products_quotients-theorem-23 ↔ groups-of-order-p2-abelian) was a partial
+the reviewer judged unacceptable — the overlap is only the p² special case.
+
+The blankness tests now check the generator's own output in a temp directory
+rather than the committed, reviewer-filled files.
+
+### A1: correspondence detector v2
+
+Pre-registered formula (decisions.md, amended once before any run for the
+property-transfer own-discipline clause). Three shapes detected:
+invariant equalities, order-type correspondences, property transfers; junk
+filter; family grouping of namespace/primed/lift variants before ranking.
+
+First-run numbers: 1,183 candidates (124 junk-filtered), 1,046 families.
+Shape distribution: invariant_equality 623, equivalence 258,
+property_transfer 338, order_correspondence 6 (families can carry several
+shapes).
+
+**The reviewer's central complaint is fixed**: `IsGalois.intermediateFieldEquivSubgroup`
+(the Fundamental Theorem of Galois Theory) moved from rank **363 in v1 to
+rank 9 in v2**. The order-correspondence families at the top:
+
+| rank | family | shapes |
+|---|---|---|
+| 9 | IsGalois.intermediateFieldEquivSubgroup | order_correspondence |
+| 10 | Submodule.gi | order_correspondence |
+| 270 | Field.Emb.Cardinal.filtration | order_correspondence |
+| 271 | InfiniteGalois.galoisInsertionIntermediateFieldClosedSubgroup | order_correspondence |
+| 272 | IsGalois.galoisInsertionIntermediateFieldSubgroup | order_correspondence |
+
+The top 8 families are the invariant equalities the reviewer already
+approved (Artin `IsGalois.card_fixingSubgroup_eq_rank` 1st at 59,
+`IsGalois.card_eq_rank`, tower-law `Module.rank_mul_rank` variants).
+
+Honest limitation, reported not fixed (the formula is frozen): the FTGT's
+second declaration `IsGalois.normalAutEquivQuotient` — the normal-subgroup
+quotient isomorphism — is a **group** isomorphism (`≃*`), not an order
+isomorphism, so it lands in the `equivalence` shape (weight 15) at rank 636.
+The review lumped it with the order-iso because it is part of the FTGT's
+content; mechanically it is a different shape. Also, families 15–18 of the
+top 20 are sepDegree/insepDegree tower factorizations whose `lift_` variants
+do not fully merge — the frozen spec only normalizes `lift_rank`/`finrank`,
+and `lift_insepDegree` keeps variants in separate families.
+
+### A2: field and linear algebra alignment v2
+
+157 rows (v1: exact 51 / reformulated 21 / more_general 4 / partial 4 /
+none 77 → v2: **exact 53 / reformulated 24 / more_general 5 / partial 5 /
+none 70**).
+
+Rule-level fixes, driven by the 12-item development set:
+
+1. **boundary-node rule extended** — `linear-transformation` (LinearMap),
+   `primitive-root-of-unity` (IsPrimitiveRoot), `roots-of-unity`,
+   `char-p-contains-zp` (Subfield.botEquivZMod), `char-zero-contains-rationals`
+   corrected in the union overlay; absence-phrase list extended with
+   "bounded slice", "no in-scope", stale-scope wording checked against the
+   concept's discipline.
+2. **relative vs absolute algebraic closure** — the three items now use
+   `algebraicClosure F E` (the relative closure), not `AlgebraicClosure F`.
+3. **evidence-required absences** — every absence phrase now needs a
+   none-evidence entry; this check itself caught five **false absences the
+   human review missed**: radical solvability is in mathlib in scope
+   (`solvableByRad`, `isSolvable_gal_minpoly`, `gal_X_pow_sub_C_isSolvable`).
+4. **narrowing lint** — coverage notes may not strengthen the source claim;
+   caught the nonconstant→irreducible substitution in
+   galois-group-order-equals-degree and reverted it.
+
+### A3: Lean faithfulness
+
+- **splitting-field-uniqueness** — was `verified_full` checking an internal
+  implementation equivalence. Now checks the faithful shape — *any* splitting
+  field L of f is algebra-isomorphic to the canonical `f.SplittingField` —
+  **verified (25.5 s)** via `Polynomial.IsSplittingField.algEquiv`.
+- **galois-group-order-equals-degree** — was verified with `IsGalois`
+  substituted for Judson's hypotheses. Now states Judson's own hypotheses
+  (splitting field of a separable — no-repeated-roots — polynomial) and the
+  proof bridges to `IsGalois` inside Lean via
+  `IsGalois.of_separable_splitting_field` — **verified (17.9 s)**.
+- **tower-law** — gained Judson's missing second claim (K finite over F) —
+  **verified (29.5 s)** via `Module.Finite.trans`.
+- **substitution audit** — new module with the watchlist classes
+  (IsGalois, Normal, Algebra.IsSeparable, FiniteDimensional, IsDomain) and
+  bridge patterns; the fixture test confirms the old galois-order shape
+  flags and the bridged shape does not.
+
+### A4: small samples
+
+New rule implemented: rates on n < 20 carry exact one-sided binomial
+p-values against their nulls (tail by deviation direction) and
+Clopper-Pearson 95% intervals, and get no interpretive claim. The rule
+reproduces the reviewer's arithmetic (0/9 against 13.3% null → p = 0.276,
+the review said ~29%).
+
+**Recomputed cross-discipline numbers after A2** (either relation, v2 union):
+
+| pair | n | hop1 | null | hop3 | null | annotation |
+|---|---|---|---|---|---|---|
+| field→group | 16 | 0.375 | 0.0125 | 0.375 | 0.0281 | n<20: p≈0 upper |
+| field→linear algebra | 9 | 0.000 | 0.0611 | 0.000 | 0.0944 | n<20: **p=0.41 lower** — no interpretation |
+| field→ring | 25 | 0.200 | 0.054 | 0.200 | 0.062 | n≥20, unannotated |
+| ring→group | 9 | 0.111 | 0.0056 | 0.111 | 0.0056 | n<20: p=0.049 upper |
+
+The Brief 6 headline — "field theory's use of linear algebra doesn't confirm
+in mathlib" — **does not survive the small-sample rule**: 0 hits in 9 trials
+happens under the null 41% of the time. The corrected statement is only
+that the data are consistent both with absence and with the null; n=9 cannot
+distinguish. Overall metric1 on the v2 union is unchanged in character:
+43.8% hop-1 vs 4.0% null.
+
+## Part B: predictions
+
+### B1: the dictionary
+
+58→170 pairs after design iteration documented in decisions.md (the
+calibration, example exclusion, one-sided best-match rule), 86 translatable
+to mathlib declaration pairs. Contents include the brief's canonical pairs:
+`kernel ↔ ring-kernel` (MonoidHom.ker ↔ RingHom.ker, evidence 0.90),
+`subgroup ↔ subring` (0.753), `quotient-group ↔ quotient-ring-exists`,
+`center ↔ ring-center` (0.90), `maximal-ideal ↔ normal-subgroup` (0.83 —
+a genuine role correspondence), homomorphism/isomorphism pairs. Honest
+limitation: `group ↔ ring` scores 0.745, below the evidence bar — the
+ambient class translation is absent, which is the single largest cause of
+ill-formed transfer statements (documented, not tuned away).
+
+### B2/B3: generators and the freeze
+
+Generators as pre-registered. Output volumes: transfer 3,203 candidates;
+structural 549 holes (189 with synthesizable statements); unification 7.
+Frozen before any `lean/predictions/` file existed (commit a646ddd):
+
+- `frozen_v1.jsonl` — 87 predictions (40+40+7), sha256 a7f274ee…
+- `baseline_v1.jsonl` — 47 predictions (20+20+7), sha256 dda14b2d…
+
+B4 audit at freeze: 27/87 frozen ill-formed, 19/47 baseline ill-formed —
+all structural rows without synthesizable statements; they stay in the
+lists and count as failures.
+
+### What the transfer predictions look like
+
+The top transfer candidate illustrates both the reach and the failure mode
+of the mechanical map: `CommGroup.center_eq_top` (the center of a
+commutative group is the whole group) translates through
+`center ↔ ring-center` to `∀ {G} [CommGroup G], Subring.center G = ⊤` —
+the true mathematical content ("the center of a commutative ring is the
+whole ring") is visible, but the statement does not typecheck because the
+missing `group ↔ ring` dictionary entry leaves the carrier with a group
+instance where `Subring.center` needs a ring. Compile-time ill-formedness
+of exactly this shape dominates the transfer outcomes below — the frozen
+experiment measures precisely how far the mechanical translation reaches.
+
+## Part C: outcomes
+
+*(populated when the test runs complete — see data/predictions/outcomes_*.jsonl)*
+
+## Part D: atlas and review sample
+
+*(populated at the end)*

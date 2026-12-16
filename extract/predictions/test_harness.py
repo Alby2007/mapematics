@@ -63,9 +63,19 @@ def compile_file(path: Path, timeout: int) -> dict:
 
 
 def exact_suggestions(stdout: str) -> list[str]:
+    """Parse exact?/apply? suggestions including the multi-line fun-wrapped
+    form ('[apply] exact fun ... => Some.Namespaced.lemma args'). The lemma is
+    the trailing namespaced identifier of the suggestion body."""
     out = []
-    for m in re.finditer(r"Try this:\s*\n\s*(?:exact\s+)?([A-Za-z0-9_.']+)", stdout or ""):
-        out.append(m.group(1))
+    for m in re.finditer(r"Try this:\s*\n((?:[ \t]+\S.*\n?)+)", stdout or ""):
+        body = m.group(1)
+        ids = re.findall(r"(?<![\w.'])([A-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_']+)+)(?![\w'])", body)
+        if ids:
+            out.append(ids[-1])
+            continue
+        m2 = re.search(r"exact\s+([A-Za-z0-9_.']+)", body)
+        if m2:
+            out.append(m2.group(1))
     return out
 
 

@@ -220,6 +220,44 @@ def main(argv=None) -> int:
     links = [l for l in links if l["src"] in participants and (l["dst"] in participants or l.get("self_link"))]
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    # ---- predictions (Brief 7 Part D): fourth link type, dotted, coloured
+    # by outcome. Structural holes anchor to their concept pair; transfer and
+    # unification predictions anchor to the dictionary-pair concepts.
+    outcomes = {}
+    for ofile in ("data/predictions/outcomes_frozen_v1.jsonl",):
+        op = ROOT / ofile
+        if op.exists():
+            for line in open(op, encoding="utf-8"):
+                o = json.loads(line)
+                outcomes[o["prediction_id"]] = o
+    frozen_path = ROOT / "data/predictions/frozen_v1.jsonl"
+    if frozen_path.exists():
+        for line in open(frozen_path, encoding="utf-8"):
+            row = json.loads(line)
+            pair = None
+            if row["generator"] == "structural":
+                pair = (row.get("concept_a"), row.get("concept_b"))
+            elif row.get("dictionary_pair"):
+                pair = tuple(row["dictionary_pair"])
+            if not pair or not all(p in cmap for p in pair if p):
+                continue
+            a, b = pair
+            oc = outcomes.get(row["prediction_id"], {})
+            links.append({
+                "src": a, "dst": b, "type": "prediction",
+                "disciplines": sorted(row.get("disciplines", [])),
+                "outcome": oc.get("outcome", "untested"),
+                "evidence": {
+                    "kind": "prediction",
+                    "prediction_id": row["prediction_id"],
+                    "generator": row["generator"],
+                    "nl_statement": row.get("nl_statement"),
+                    "outcome": oc.get("outcome", "untested"),
+                    "lemma": oc.get("lemma"),
+                    "score": row.get("score"),
+                },
+            })
+
     payload = {
         "nodes": nodes,
         "links": links,
