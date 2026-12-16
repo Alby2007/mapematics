@@ -88,11 +88,13 @@ and the exact? "hits" on them were PEmpty-inhabitation junk. Documented, not sil
 
 | outcome | top (60) | baseline (40) | total |
 |---|---|---|---|
-| already_general | 2 | 3 | 5 |
-| generalisation_proved | 0 | 0 | 0 |
-| refuted | 1 | 0 | 1 |
-| open | 41 | 37 | 78 |
+| already_general | 2 | 4 | 6 |
+| generalisation_proved | 4 | 0 | 4 |
+| refuted | 1 | 2 | 3 |
+| open | 37 | 34 | 71 |
 | not_testable (type/former) | 16 | 0 | 16 |
+
+(agent phase partial — results below.)
 
 The dominating fact: **78 of 100 candidates remain open** — aesop closed 0/79, and the
 agent-attempt budget was not reached for the bulk of the pool in this pass. The outcome
@@ -115,18 +117,32 @@ Structural findings that do not depend on the censored mass:
    are commutative, so the field-to-divisionring weakening collapses — true but vacuously
    more general.
 
+### agent phase yield (partial pass over opens)
+
+| candidate | outcome | content |
+|---|---|---|
+| Con.subgroup._proof_1/3 monoid + divisionmonoid (4 candidates) | **generalisation_proved** | kernel-class reflexivity and multiplicative closure of congruences need only monoid structure — proofs sorry-free in `lean/generalise/agent/con_monoid.lean` |
+| ExponentExists.isMulTorsion group-to-monoid | already_general (exact-miss) | pinned mathlib already has `ExponentExists.isOfFinOrder` at monoid level; the exact?-miss reclassification rule of Brief 8 applies |
+| isOfFinOrder_of_finite finite-drop | **refuted** | machine-verified: Multiplicative ℕ is a LeftCancelMonoid whose generator has infinite order |
+| orderOf_dvd_natCard group-to-monoid | **refuted** | machine-verified: orderOf 2 = 0 in the multiplicative monoid of ZMod 4 (powers never return to 1), and 0 does not divide 4 — Lagrange divisibility is a genuine group-to-monoid boundary |
+| field-to-divisionring family (3 candidates) | open, Wedderburn-documented | all carry finiteness hypotheses, so the weakening is vacuous-of-novelty: true but neither provable nor refutable without invoking Wedderburn |
+
 ### B4: upstream checks
 
-Vacuous this pass — zero `generalisation_proved` outcomes, so nothing required checking
-against current mathlib master. The `already_general` outcomes are by definition already
-in pinned mathlib. Recorded for completeness.
+Four `generalisation_proved` outcomes checked against current mathlib master (fetched via
+raw.githubusercontent, 2026-12-16; pin is fc4f59e5 of 2026-11-16 — a one-month window):
+all four are **upstream_gap** — current master still constructs `Con.subgroup` at group
+level in `Mathlib/GroupTheory/QuotientGroup/Defs.lean`, and no monoid-level kernel-class
+closure lemmas exist upstream. Notes in `data/generalise/upstream_gap_notes.json`
+(candidate, proposed generalisation, proof, target file). No pull requests opened, per
+the brief — these go to the independent reviewer first.
 
 ### B5: map guidance vs blind control (preliminary, censored)
 
 | | testable | resolved (already_general+refuted+proved) | rate |
 |---|---|---|---|
-| map-guided | 20 | 3 | 0.15 |
-| blind | 64 | 3 | 0.047 |
+| map-guided | 20 | 7 | 0.35 |
+| blind | 64 | 6 | 0.094 |
 
 Guided candidates resolve at triple the blind rate — but resolution here is dominated by
 cheap exact?-visible instance glue plus one boundary refutation, and 78% of the pool is
