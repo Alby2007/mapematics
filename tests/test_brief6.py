@@ -305,9 +305,38 @@ def test_fields_sample_hash_pinned():
     import hashlib
     digest = hashlib.sha256((ROOT / "data/alignment/fields_v1/alignment.jsonl").read_bytes()).hexdigest()
     assert m.group(1) == digest, "sample hash does not match the current alignment — regenerate the sample"
-    assert "verdict: ok" not in text and "verdict: wrong" not in text, "verdicts must be blank"
     n_items = len(re_.findall(r"^## \d+\.", text, flags=re_.M))
     assert n_items == 40, f"expected 40 items, found {n_items}"
+
+
+def test_freshly_generated_samples_are_blank(tmp_path):
+    """Blankness is a property of the generator output, not the committed file:
+    once a reviewer fills verdicts in, the committed copy is the record of the
+    review (Brief 7). Generate into a temp dir and check blankness there."""
+    import re as re_
+    import subprocess
+    import sys
+    out = tmp_path / "fields_sample.md"
+    subprocess.run(
+        [sys.executable, "scripts/build_review_sample_fields.py", str(out)],
+        check=True, capture_output=True, cwd=ROOT,
+    )
+    text = out.read_text(encoding="utf-8")
+    verdict_lines = [l for l in text.splitlines() if l.startswith("verdict:")]
+    assert verdict_lines, "generated sample has no verdict lines"
+    for vl in verdict_lines:
+        assert vl.strip() == "verdict:", f"generated verdict not blank: {vl}"
+    n_items = len(re_.findall(r"^## \d+\.", text, flags=re_.M))
+    assert n_items == 40, f"expected 40 items, found {n_items}"
+
+    out2 = tmp_path / "ejv2_sample.md"
+    subprocess.run(
+        [sys.executable, "-m", "extract.alignment.gen_sample_ernst_judson_v2", str(out2)],
+        check=True, capture_output=True, cwd=ROOT,
+    )
+    text2 = out2.read_text(encoding="utf-8")
+    for vl in [l for l in text2.splitlines() if l.startswith("verdict:")]:
+        assert vl.strip() == "verdict:", f"generated ejv2 verdict not blank: {vl}"
 
 
 def test_fields_alignment_no_placeholders():

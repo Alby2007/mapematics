@@ -24,6 +24,7 @@ def load_jsonl(path):
 
 
 def main() -> int:
+    import sys as _sys
     matches = load_jsonl("data/alignment/ernst_judson_v2/matches.jsonl")
     matches_bytes = (ROOT / "data/alignment/ernst_judson_v2/matches.jsonl").read_bytes()
     sha = hashlib.sha256(matches_bytes).hexdigest()
@@ -124,7 +125,7 @@ def main() -> int:
         lines.append("")
         lines.append("")
 
-    out = ROOT / "review/alignment_sample_ernst_judson_v2.md"
+    out = Path(_sys.argv[1]) if len(_sys.argv) > 1 else ROOT / "review/alignment_sample_ernst_judson_v2.md"
     out.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"wrote {out} with {len(chosen)} items, sha {sha[:12]}")
     labels = {}

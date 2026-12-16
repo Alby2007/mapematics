@@ -177,13 +177,20 @@ def test_ernst_judson_sample_hash():
     assert m.group(1) == digest, "ernst-judson sample is stale — regenerate"
 
 
-def test_samples_verdicts_blank():
-    for path in ("review/alignment_sample_ernst.md", "review/alignment_sample_ernst_judson.md"):
-        text = (ROOT / path).read_text(encoding="utf-8")
+def test_samples_verdicts_blank(tmp_path):
+    """Blankness is a property of the generator output, not the committed file:
+    once a reviewer fills verdicts in, the committed copy is the review record
+    (Brief 7). Generate into a temp dir and check blankness there."""
+    import subprocess
+    import sys
+    for script in ("scripts/build_review_sample_ernst.py", "scripts/build_review_sample_ernst_judson.py"):
+        out = tmp_path / (script.split("_")[-1])
+        subprocess.run([sys.executable, script, str(out)], check=True, capture_output=True, cwd=ROOT)
+        text = out.read_text(encoding="utf-8")
         verdict_lines = [l for l in text.splitlines() if l.startswith("verdict:")]
-        assert verdict_lines, f"{path} has no verdict lines"
+        assert verdict_lines, f"{script} generated no verdict lines"
         for vl in verdict_lines:
-            assert vl.strip() == "verdict:", f"{path} has a filled verdict: {vl}"
+            assert vl.strip() == "verdict:", f"{script} generated a filled verdict: {vl}"
 
 
 # ---------- 6. ernst alignment sanity ----------

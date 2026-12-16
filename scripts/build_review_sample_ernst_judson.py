@@ -26,6 +26,8 @@ def alignment_hash() -> str:
 
 
 def main() -> int:
+    import sys as _sys
+    out_path = Path(_sys.argv[1]) if len(_sys.argv) > 1 else OUT
     rows = load_jsonl(ALIGNMENT)
     ernst_concepts = {c["id"]: c for c in load_jsonl("data/concepts_ernst/ernst_concepts.jsonl")}
     ernst_nodes = {n["id"]: n for n in load_jsonl("data/ernst_parsed/nodes.jsonl")}
@@ -104,8 +106,8 @@ def main() -> int:
         lines.append("verdict:")
         lines.append("")
         lines.append("")
-    OUT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"wrote {OUT} with {len(final)} items")
+    out_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print(f"wrote {out_path} with {len(final)} items")
     print(f"hash: {digest}")
     return 0
 

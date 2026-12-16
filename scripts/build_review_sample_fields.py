@@ -27,6 +27,8 @@ def load_jsonl(path):
 
 
 def main() -> int:
+    import sys as _sys
+    out_path = Path(_sys.argv[1]) if len(_sys.argv) > 1 else OUT
     alignment = load_jsonl(ALIGNMENT)
     concepts = {c["id"]: c for c in load_jsonl("data/concepts_fields/judson_concepts.jsonl")}
     judson_nodes = {n["id"]: n for n in load_jsonl("data/judson_fields/nodes.jsonl")}
@@ -153,8 +155,8 @@ def main() -> int:
         lines.append("")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"wrote {OUT} with {len(final)} items, sha256 {digest[:16]}…")
+    out_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print(f"wrote {out_path} with {len(final)} items, sha256 {digest[:16]}…")
     return 0
 
 
