@@ -378,3 +378,106 @@ was deemed the worse option.
   don't match the current alignment — the Brief-2 stale-sample bug cannot
   recur silently. The sample excludes all 40 concepts from the first sample
   and was generated after the alignment froze.
+
+## Brief 4: discipline configuration, ring scope, bridges
+
+### Discipline-agnostic pipeline
+
+- `config/disciplines/group_theory.yaml` and `ring_theory.yaml` hold all
+  discipline-specific paths: judson chapters, mathlib nodes/edges/docstrings,
+  alignment inputs (base, corrections, coverage, lean checks, retrieval, none
+  evidence/notes), concepts seeds, scoring inputs, review sample path.
+- `extract/pipeline.py` runs assemble -> evidence -> concepts -> scoring for a
+  discipline config. Re-running group theory through it reproduces the frozen
+  v3.1 outputs byte for byte — enforced by `tests/test_brief4_v31.py`.
+- Group theory frozen at tag `group-theory-v3.1`; ring theory gets its own
+  folders (`data/alignment/rings_v1*`, `data/concepts_rings/`,
+  `data/scores/rings_v1/`). No earlier outputs modified.
+
+### Ring theory scope (mathlib)
+
+- Judson chapters: `rings`, `poly`, `domains` (vendored at the same pinned
+  AATA commit; the pin note updated).
+- mathlib scope: `Mathlib/Algebra/Ring/`, `Mathlib/RingTheory/Ideal/`,
+  `RingTheory/PrincipalIdealDomain`, `RingTheory/UniqueFactorizationDomain/`,
+  `Algebra/EuclideanDomain/`, polynomial basics — **extended** by
+  `Mathlib/RingTheory/Polynomial/` (+44 files, ~15%) after probing showed
+  content/primitive/Gauss/Eisenstein live there, plus
+  `Algebra/Polynomial/FieldDivision.lean` (the EuclideanDomain instance for
+  K[X]). Sized before extraction: ~38% of the group scope, far under the
+  brief's 3x ask-first threshold.
+- Union extraction: one graph tagged by module path (group_theory /
+  ring_theory / boundary), so cross-discipline edges exist on the mathlib side.
+
+### Ring alignment rules
+
+- Same v3.1 rules as group theory (A1 verified split + coverage notes, A2
+  stating realizations, A3 evidence for absence claims). Three definitional
+  exemptions documented: ring-kernel-is-ideal, polynomial-ring-is-ring,
+  subring-criterion.
+- Lean witness modes extended to three kinds: `decl` (#check existence),
+  `exact` (term witness against the faithful statement), `instance`
+  (noncomputable def + inferInstance — exercises the real typeclass resolution
+  chain; required because instance types are Type-valued and the constructions
+  are noncomputable). `IsPrincipalIdealRing` does not imply `IsDomain` in
+  mathlib — instance witnesses must match mathlib's exact hypothesis sets.
+- Corrections overlay mechanism identical to group theory
+  (`answers_rings_corrections.yaml`, currently empty — first assembly was clean).
+
+### Scoring architecture (the contamination decision)
+
+- Ring scoring is ring-only: the Part D table is ring theory as its own
+  discipline, directly comparable to group theory. The union alignment is used
+  for E1/viewer only. Justification: mixing group concepts into the scoring
+  population contaminates the null universe and mechanically collapses metric 2
+  (intra-group mathlib edges ring judson edges can never recover). Documented
+  in findings-4.md §5.1.
+- Ring scoring edge population: judson edges whose SOURCE is a ring-chapter
+  node (222 edges: 212 within + 10 cross-discipline). Cross edges are analysed
+  in E1 against the union graph with their own null model.
+
+### E2 masking list (fixed)
+
+`extract/bridges/masking.py`: structure-naming words map to shared placeholders
+— group/ring → `object`, subgroup/subring → `subobject`, normal subgroup/ideal →
+`specialsub`, quotient/factor group/ring → `quotientobj`, field → `fieldobj`,
+integral domain → `domainobj` (multi-word phrases first, plural-aware). Role
+words shared by both fields already (kernel, quotient, homomorphism) are NOT
+masked. Unit-tested on fixed statements.
+
+### E2 structural method + null model
+
+- Neighbourhood signatures: 11 features per node (in/out degree, 2-hop reach,
+  neighbour mean degrees, clustering, BFS depths both directions, result-kind
+  fractions), z-normalised within each graph, cosine similarity. Documented
+  choice over WL/graph-alignment methods for transparency at this scale.
+- Null: 25 edge-swap randomisations preserving exact in/out degree sequences
+  of both graphs, seed 20241215. Degree preservation verified by test.
+- Result: exact null (real = null mean). Reported plainly; detector included
+  in combined ranking untuned, since excluding it post hoc would be tuning.
+
+### E2 combined ranking
+
+Equal-weight mean of per-detector min-max-normalised scores. A documented
+arbitrary choice, stated as such.
+
+### E2.3 rarity weighting correction
+
+First version weighted shared declarations by rarity within the small concept
+-closure sample; plumbing (`le_trans`, `Quot.ind`) won. Corrected to global
+inverse document frequency (in-degree over the whole union graph). This was a
+methodological fix, not tuning against any analogy list.
+
+### Null models used in Brief 4
+
+- Scoring null: same degree-preserving pair sampling as Brief 3 (per subset).
+- E1 cross-edge null: 200 random ring-concept/group-concept pairs, same
+  reachability computation, seed 20241215.
+- E2.2 structural null: degree-preserving edge-swap randomisation, above.
+
+### Review samples
+
+`review/alignment_sample_ring.md`: 40 items, stratified, seeded, sha256-pinned
+to the frozen ring alignment; staleness test enforced; verdicts left empty for
+independent review. No API key was present, so the Brief 3 Part F blind checks
+were skipped again (as the brief instructs).
