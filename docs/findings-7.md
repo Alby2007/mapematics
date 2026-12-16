@@ -54,9 +54,38 @@ rank 9 in v2**. The order-correspondence families at the top:
 | 271 | InfiniteGalois.galoisInsertionIntermediateFieldClosedSubgroup | order_correspondence |
 | 272 | IsGalois.galoisInsertionIntermediateFieldSubgroup | order_correspondence |
 
-The top 8 families are the invariant equalities the reviewer already
-approved (Artin `IsGalois.card_fixingSubgroup_eq_rank` 1st at 59,
-`IsGalois.card_eq_rank`, tower-law `Module.rank_mul_rank` variants).
+Correspondence v2 top 20 by family:
+
+| rank | family | score | shapes |
+|---|---|---|---|
+| 1 | IsGalois.card_fixingSubgroup_eq_rank | 59 | inv_eq |
+| 2 | FixedPoints.rank_eq_card | 54 | inv_eq |
+| 3 | IsGalois.card_eq_rank | 54 | inv_eq |
+| 4 | IsGalois.rank_fixedPoints_eq_card_subgroup | 54 | inv_eq |
+| 5 | irreducible_x_pow_sub_C_of_root_adjoin_eq_top | 54 | inv_eq |
+| 6 | isCyclic_tfae | 54 | inv_eq |
+| 7 | rank_of_isSplittingField_X_pow_sub_C | 54 | inv_eq |
+| 8 | Module.rank_mul_rank | 51 | inv_eq |
+| 9 | **IsGalois.intermediateFieldEquivSubgroup** | 49 | order_corr |
+| 10 | Submodule.gi | 49 | order_corr |
+| 11 | Algebra.IsAlgebraic.rank_mul_rank | 46 | inv_eq |
+| 12 | Basis.le_span | 46 | inv_eq |
+| 13 | Basis.ofRankEqZero_apply | 46 | inv_eq |
+| 14 | Field.rank_mul_insepDegree_of_isPurelyInseparable | 46 | inv_eq |
+| 15 | Field.rank_mul_lift_insepDegree_of_isPurelyInseparable | 46 | inv_eq |
+| 16 | Field.rank_mul_lift_sepDegree_of_isSeparable | 46 | inv_eq |
+| 17 | Field.rank_mul_sepDegree_of_isSeparable | 46 | inv_eq |
+| 18 | Field.sepDegree_eq_of_isPurelyInseparable_of_isSeparable | 46 | inv_eq |
+| 19 | FiniteDimensional.nonempty_linearEquiv_iff_rank_eq | 46 | inv_eq/equivalence |
+| 20 | FiniteDimensional.nonempty_linearEquiv_of_rank_eq | 46 | inv_eq/equivalence |
+
+Rows 1–7 are the Galois invariant equalities (Artin's theorem first, exactly
+as the review asked), 8 the tower law; rows 9–10 the order correspondences;
+11–20 dimension algebra: tower-law variants, the separable/inseparable
+degree factorizations, basis cardinality comparisons, finite-dimensional
+linear equivalences. The family grouping merged the primed/namespace twins
+correctly; the residual duplication at rows 14–17 is the documented
+lift_insepDegree/lift_sepDegree normalization gap.
 
 Honest limitation, reported not fixed (the formula is frozen): the FTGT's
 second declaration `IsGalois.normalAutEquivQuotient` — the normal-subgroup

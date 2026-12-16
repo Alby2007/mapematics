@@ -394,7 +394,10 @@ def test_atlas_dataset_three_bridge_types():
     import json
     data = json.loads((ROOT / "viewer/data/atlas.json").read_text(encoding="utf-8"))
     types = {l["type"] for l in data["links"]}
-    assert types == {"dependency", "analogy", "correspondence"}, f"atlas missing bridge types: {types}"
+    # Brief 7 adds 'prediction' as a fourth link type; the three Brief 6
+    # bridge types must all remain present and no other types may appear
+    assert {"dependency", "analogy", "correspondence"} <= types, f"atlas missing bridge types: {types}"
+    assert types <= {"dependency", "analogy", "correspondence", "prediction"}, f"unexpected link types: {types}"
     for n in data["nodes"]:
         assert n["discipline"] in {"group_theory", "ring_theory", "field_theory", "linear_algebra"}
     # every link carries clickable evidence

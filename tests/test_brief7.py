@@ -154,3 +154,25 @@ def test_frozen_v1_structure():
     assert len(base) <= 60
     # no overlap between frozen ids and baseline ids
     assert not {r["prediction_id"] for r in rows} & {r["prediction_id"] for r in base}
+
+
+def test_fields_v2_sample_blank_on_generator_output(tmp_path):
+    """The fields-v2 review sample generator must produce blank verdicts on
+    its own output (the committed file is blank until a reviewer fills it)."""
+    import subprocess
+    out = tmp_path / "sample.md"
+    proc = subprocess.run(
+        ["python", "scripts/build_review_sample_fields_v2.py", str(out)],
+        capture_output=True, text=True, cwd=ROOT, encoding="utf-8",
+    )
+    assert proc.returncode == 0, proc.stderr[-300:]
+    text = out.read_text(encoding="utf-8")
+    import re as _re
+    verdicts = _re.findall(r"^verdict:[ 	]*(\S+)", text, _re.M)
+    assert not verdicts, f"generator output has filled verdicts: {verdicts[:3]}"
+    items = _re.findall(r"^## \d+\. `([a-z0-9_-]+)`", text, _re.M)
+    assert len(items) == 40
+    # no overlap with the first sample
+    first = (ROOT / "review/alignment_sample_fields.md").read_text(encoding="utf-8")
+    first_ids = set(_re.findall(r"^## \d+\. `([a-z0-9_-]+)`", first, _re.M))
+    assert not (set(items) & first_ids)

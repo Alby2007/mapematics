@@ -99,6 +99,30 @@ Sanity-check declarations (present in the output, full-graph edge degrees):
   detector inclusion rule; atlas view in `viewer/atlas.html`
 - Full analysis in `docs/findings-6.md`
 
+### Discovery predictions (Brief 7)
+
+- Alignment v2: fields 157 rows (exact 53 / reformulated 24 / more_general 5 /
+  partial 5 / none 70), incorporating the independent review's corrections;
+  union v2 across four disciplines (667 rows), 745 merged concepts
+- Correspondence detector v2: three shapes (invariant equality, order
+  correspondence, property transfer), family grouping, junk filter —
+  the FTGT order-iso rose from rank 363 to rank 9
+  (`data/bridges/correspondences_v2_mathlib.jsonl`)
+- Lean faithfulness: tower law, splitting-field uniqueness and
+  galois-group-order restated faithfully and re-verified; hypothesis audit
+  extended to substitutions (`extract/alignment/substitution_audit.py`)
+- Small-sample rule: rates on n < 20 carry exact binomial p-values and get
+  no interpretation (`extract/scoring/small_sample.py`)
+- **Predictions**: dictionary (864 pairs, evidence-based), three generators
+  (transfer gaps, structural holes, unification gaps), top-40×3 + random
+  baseline frozen with sha256 in `decisions.md` before any Lean testing
+  (`data/predictions/frozen_v1.jsonl`)
+- Outcomes: 5 known_in_mathlib, 1 disproved (verified counterexample),
+  81 ill-formed on the frozen top list — the ill-formedness decomposition is
+  the measurement of how far mechanical translation reaches
+- Full analysis in `docs/findings-7.md`; predictions render in the atlas as
+  the fourth link type (dotted, coloured by outcome)
+
 ## Setup
 
 - Python 3.14+; install pinned deps: `pip install -r requirements.txt`

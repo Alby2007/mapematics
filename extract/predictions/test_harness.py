@@ -127,8 +127,10 @@ def test_prediction(row: dict) -> dict:
     # distinguish statement-elaboration errors from exact? failure:
     # errors positioned in the statement region (before the tactic) mean the
     # statement itself does not typecheck
-    errors = re.findall(r"error[:\s]", (r1["stdout"] or "") + (r1["stderr"] or ""))
-    if stmt_err and "unsolved goals" not in r1["stdout"]:
+    # routing order matters: an exact? failure on a well-formed statement is
+    # NOT ill-formedness — it must fall through to the automation phase.
+    exact_failed = ("could not close the goal" in (r1["stdout"] or "")) or ("unsolved goals" in (r1["stdout"] or ""))
+    if stmt_err and not exact_failed:
         outcome.update(outcome="ill_formed", reason="elaboration:" + (r1["stdout"] or "")[:160].replace("\n", " "),
                        file=str(path.relative_to(ROOT)))
         return outcome

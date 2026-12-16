@@ -998,3 +998,15 @@ dictionary coverage alone. Per the freeze rules this must be separately
 frozen and reported alongside v1 if ever run.
 
 Blind checks (Brief 3 Part F): skipped again — no ANTHROPIC_API_KEY present.
+
+### Concept-count note (Brief 7 A2 cascade)
+
+The merged concept layer dropped from 751 (Brief 6) to 745 concepts, with
+mathlib-realized concepts rising from 412 to 418. The mechanism: the v2
+alignment and the five-row union overlay add mathlib realizations to
+textbook concepts that previously had none (linear-transformation,
+primitive-root-of-unity, roots-of-unity, the two characteristic rows, plus
+the corrected fields rows); ml- seed concepts carrying those same mathlib
+nodes now fold into the textbook concepts instead of standing alone. Net:
+six additional foldings, six fewer standalone seeds, more realizations.
+Verified consistent with the folding arithmetic; no rows were lost.
