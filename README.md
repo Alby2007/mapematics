@@ -20,6 +20,13 @@ aligned and scored in stage 2.
   here — the extraction pipeline reads a pinned checkout managed by elan/lake
   (see `lean/`); only derived data (nodes/edges/analyses) is in this repo.
 
+## Data
+
+Large regenerable pipeline outputs (mathlib/ring/field extraction graphs,~3 GB) are not in git; they live in the private HF dataset
+`cybercatcatcher/mapematics-data` — see `data/MANIFEST.md` for paths, sizes,
+sha256 checksums and the dataset revision. Everything else regenerates from
+the extraction scripts.
+
 Edges point from dependent to dependency: **`src` depends on `dst`**, with
 `statement_uses` (the statement/type mentions the target) kept distinct from
 `proof_uses` (only the proof/definition body uses it). See `docs/schema.md`.
