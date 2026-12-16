@@ -1,0 +1,18 @@
+{
+ "builds_toward_links": 22,
+ "canonical_concepts": 845,
+ "ernst_concepts": 464,
+ "ernst_singletons": 335,
+ "exact_matches_in_both": 76,
+ "judson_concepts": 510,
+ "label_distribution": {
+  "exact": 76,
+  "more_general": 10,
+  "more_specific": 6,
+  "none": 335,
+  "partial": 35,
+  "reformulated": 2
+ },
+ "mechanical_nones": 246,
+ "present_in_both_books": 106
+}
