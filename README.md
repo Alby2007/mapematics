@@ -22,7 +22,8 @@ aligned and scored in stage 2.
 
 ## Data
 
-Large regenerable pipeline outputs (mathlib/ring/field extraction graphs,~3 GB) are not in git; they live in the private HF dataset
+Large regenerable pipeline outputs (mathlib/ring/field extraction graphs, ~3 GB)
+are not in git; they live in the private HF dataset
 `cybercatcatcher/mapematics-data` — see `data/MANIFEST.md` for paths, sizes,
 sha256 checksums and the dataset revision. Everything else regenerates from
 the extraction scripts.

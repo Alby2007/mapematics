@@ -1021,3 +1021,92 @@ working tree. Commit ordering is preserved; freeze-ordering tests still
 verify. The Brief 7 freeze commit `a646ddd` is now `7039648b` — the full
 old→new map is in `docs/history-rewrite.md`. File-content sha256 hashes
 recorded in this file are unaffected (they hash contents, not commits).
+
+## Brief 8 A1 — correspondence detector v3, pre-registered 2026-12-16 before any v3 run
+
+Diagnosis of the v2 property-transfer silence on the Brief-7-named cases:
+`instIsCyclicUnitsOfFinite` (IsCyclic of the units of a finite ring) IS in the
+boundary extraction with its full statement, yet fired nothing because
+(a) boundary-module discipline resolution uses the extraction-scope tagger,
+in which `Mathlib.RingTheory.IntegralDomain` is out of scope and resolves to
+the fallback `boundary` — so `own_diff` could never fire; (b) the conclusion
+`IsCyclic Rˣ` tokenizes to `IsCyclic` alone — postfix unit notation hides the
+construction; (c) instance rows were never extracted for some targets
+(`ZMod.instField` missing from the boundary overlay). The Gal-cyclic shape
+`IsCyclic (L ≃ₐ[K] L)` does not exist in the extracted scope at all (zero
+candidates in nodes.full) — detection there is impossible regardless, and v3
+reports it as absent rather than detected.
+
+v3 changes, all detector-internal (frozen extraction scope and inputs
+unchanged; v2 outputs untouched, v3 written alongside):
+
+1. **Mathematical module discipline for boundary nodes.** A boundary node's
+   discipline is resolved from its module by this table (first match wins):
+   `Mathlib.GroupTheory.*`, `Mathlib.Algebra.Group*` → group_theory;
+   `Mathlib.RingTheory.*`, `Mathlib.Algebra.Ring*`, `Mathlib.Algebra.Order.Ring*` → ring_theory;
+   `Mathlib.FieldTheory.*`, `Mathlib.Algebra.Field*`, `Mathlib.Algebra.CharP*` → field_theory;
+   `Mathlib.LinearAlgebra.*`, `Mathlib.LinearAlgebra` → linear_algebra.
+   Anything else stays `boundary` and cannot anchor a transfer. In-scope
+   nodes keep their frozen scope tags (precedence over this table).
+2. **Notation expansion before tokenizing**, two documented mathlib
+   notations: postfix `ˣ` on a term expands to a `Units` application token;
+   `≃ₐ` expands to an `AlgEquiv` token. These are exact notation definitions
+   (`Units` postfix in Mathlib.Algebra.Group.Units, algEquiv infix in
+   Mathlib.Algebra.Algebra.Hom), not guesses.
+3. **Property-transfer rule unchanged in shape** — it already required
+   (head predicate of discipline A) AND (argument construction of B ≠ A OR
+   own module discipline ≠ A). Fixes 1–2 make the existing rule effective;
+   no new shape is added.
+4. **Junk filter extension:** also exclude names whose last segment ends in
+   one or more primes (primed variants of already-ranked lemmas), and names
+   whose last segment matches `of[A-Z].*apply` or ends `_apply`/`_apply_N`
+   (application-specialised simp forms). Documented examples:
+   `Basis.le_span''`, `Basis.ofRankEqZero_apply`.
+5. **Family grouping extension:** in family keys, strip the token `lift`
+   when it immediately precedes `rank`, `sepdegree` or `insepdegree`, and
+   normalize `finrank` to `rank`. Effect: the five `Field.rank_mul_*`
+   lift/finrank variants merge into two families (separable, inseparable)
+   instead of five separate ones.
+
+The ranking formula is unchanged from v2 (pre-registered in Brief 7). v3
+outputs go to `data/bridges/correspondences_v3_mathlib.jsonl`; v1/v2 outputs
+are kept untouched for comparison.
+
+**Amendment, still before any v3 run (2026-12-16):** the boundary module table
+gains `Mathlib.Data.ZMod*` → ring_theory. Without it `ZMod.instField`
+(`Field (ZMod p)`, module `Mathlib.Algebra.Field.ZMod` — field_theory) has no
+ring-side construction token and cannot fire; ZMod is mathematically the ring
+of integers mod n. Also recorded: `Units` resolves to group_theory by the table
+(its home is Mathlib.Algebra.Group.Units); the ring-theory signal for the
+units cases arrives through the instance's own module
+(`Mathlib.RingTheory.IntegralDomain`), not through the construction token.
+
+**Second amendment, still before any valid v3 run (2026-12-16):** the first v3
+attempt (never written to v3 outputs — it also had an output-path bug, since
+fixed) showed resolution inflation: with boundary nodes resolving to real
+disciplines, ambient binder tokens (Finite, Units, typeclass names) pushed
+nearly every candidate to n_disciplines 3-4, compressing the pre-registered
+score `shape + 8·(n_disc−1) + kind + aligned` at the top and burying the
+order-correspondence families the v2 fix had surfaced. Amendment: token
+disciplines for the candidate filter and the n_disc score are counted from
+the CONCLUSION of the statement only (the part after the last top-level
+comma/arrow — the same extraction the property-transfer shape already uses),
+plus the declaration's own module discipline. Binder typeclasses are ambient
+context, not what the theorem is about. This is a counting-scope correction,
+not a formula change; the formula stays exactly as pre-registered in Brief 7.
+
+**Correction to the second amendment (same day, still before any valid v3
+run):** diagnosis showed the inflation comes from boundary-module resolution
+entering the discipline-SPAN count — ambient algebraic-hierarchy typeclasses
+(Group, Field, Ring…) resolve everywhere, and they are present in every
+algebraic statement, so n_disciplines ceases to discriminate. Reverting the
+counting scope to conclusion-only would instead kill legitimate families
+(tower-law variants carry their field/ring content in binders). Final rule:
+**the discipline-span counting (candidate filter and n_disc score input)
+uses exactly the v2 resolution semantics — frozen in-scope scope-tags only,
+no boundary table** — so the ranking inputs are byte-comparable with the
+reviewed v2 ranking. **The v3 boundary-module resolution and notation
+expansion apply only to the property-transfer SHAPE DETECTION** (own_diff /
+arg_diff), where the v2 silence originated. A statement qualifies as a
+candidate if len(discs_v2) ≥ 2 or a property-transfer shape fired. Ranking
+formula unchanged.
