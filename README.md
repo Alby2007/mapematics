@@ -70,6 +70,35 @@ Sanity-check declarations (present in the output, full-graph edge degrees):
   on all aligned, **57.3%** at confidence >= 0.85. Full analysis in
   `docs/findings-3.md`
 
+### Ring theory, cross-book replication, analogies (Briefs 4-5)
+
+- Ring chapters (rings/poly/domains) extracted and aligned: rings v1.2
+  alignment, 14+ ring Lean checks verified. Analysis in `docs/findings-4.md`.
+- Ernst's inquiry-based textbook as a second author: ernst v2 alignment,
+  book-to-book canonical layer, E1-E4 replication tests. The statement
+  analogy detector survives the change of author for core concepts.
+  Analysis in `docs/findings-5.md`.
+
+### Fields, Galois theory, vector spaces, correspondences (Brief 6)
+
+- Judson chapters vect/fields/finite/galois added at the pinned commit;
+  1,197-edge textbook graph across all 18 chapters (`data/judson_fields/`)
+- mathlib field scope: all of Mathlib.FieldTheory plus a bounded
+  LinearAlgebra slice — 46,962 nodes / 1,413,399 edges, a strict superset
+  of the group/ring scope (`data/mathlib_fields1/`, regenerable outputs
+  gitignored per convention)
+- **751 merged concepts** covering four disciplines (group 340, ring 170,
+  field 127, linear algebra 30 on the Judson side)
+- fields v1 alignment: exact 51 / reformulated 21 / more_general 4 /
+  partial 4 / none 77; 15/15 Lean checks verified on exact mathlib lemmas
+- Scores (single source): hop-1 confirmation 43.6% vs null 5.4% (all),
+  50.7% vs null 4.9% (conf85); every rate carries its null in the file
+- Correspondence bridges: textbook + mathlib signals, combined ranking in
+  `data/bridges/` (top-1000 excerpts committed)
+- Four-discipline dependency/analogy analysis with the pre-registered A5
+  detector inclusion rule; atlas view in `viewer/atlas.html`
+- Full analysis in `docs/findings-6.md`
+
 ## Setup
 
 - Python 3.14+; install pinned deps: `pip install -r requirements.txt`

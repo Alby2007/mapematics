@@ -94,10 +94,20 @@ def main(argv=None) -> int:
             },
         })
 
-    # ---- analogies: top of the combined ranking, when present ----
+    # ---- analogies ----
+    # A5 outcome for the four-discipline run: neither detector joined the
+    # combined ranking (zero top-100 overlap), so there is no combined ranking
+    # to draw. The atlas shows the statement detector's top pairs, labelled
+    # as single-detector evidence in the link data.
     analogy_path = ROOT / "data/bridges/fields_analogy/combined.jsonl"
+    stmt_path = ROOT / "data/bridges/fields_analogy/statement.jsonl"
+    rows = []
+    combined_empty = True
     if analogy_path.exists():
-        for row in load_jsonl(analogy_path)[: args.top_analogies]:
+        rows = load_jsonl(analogy_path)
+        combined_empty = len(rows) == 0
+    if rows:
+        for row in rows[: args.top_analogies]:
             a, b = row["pair"]
             if a not in cmap or b not in cmap:
                 continue
@@ -106,6 +116,7 @@ def main(argv=None) -> int:
                 "disciplines": sorted(row.get("disciplines", [])),
                 "evidence": {
                     "kind": "analogy",
+                    "ranking": "combined (A5-included detectors)",
                     "combined_score": row.get("combined_score"),
                     "detector_scores": row.get("detector_scores"),
                     "src_statement": short_statement(a),
@@ -113,6 +124,36 @@ def main(argv=None) -> int:
                     "src_mathlib": mathlib_reals(a),
                     "dst_mathlib": mathlib_reals(b),
                     "support": "detectors: " + ", ".join(sorted((row.get("detector_scores") or {}).keys())),
+                },
+            })
+    elif combined_empty and stmt_path.exists():
+        # dedupe mirrored pairs, skip within-discipline noise by construction
+        seen_pairs = set()
+        n_added = 0
+        for row in load_jsonl(stmt_path):
+            if n_added >= args.top_analogies:
+                break
+            a, b = row["pair"]
+            if a not in cmap or b not in cmap:
+                continue
+            key = tuple(sorted((a, b)))
+            if key in seen_pairs:
+                continue
+            seen_pairs.add(key)
+            n_added += 1
+            links.append({
+                "src": a, "dst": b, "type": "analogy",
+                "disciplines": sorted(row.get("disciplines", [])),
+                "evidence": {
+                    "kind": "analogy",
+                    "ranking": "statement detector only — the combined ranking is empty because no detector pair overlapped beyond chance (A5)",
+                    "combined_score": None,
+                    "detector_scores": {"statement": row.get("score")},
+                    "src_statement": short_statement(a),
+                    "dst_statement": short_statement(b),
+                    "src_mathlib": mathlib_reals(a),
+                    "dst_mathlib": mathlib_reals(b),
+                    "support": "statement detector (single-detector; not A5-combined)",
                 },
             })
 
