@@ -794,7 +794,17 @@ the supplementary extraction `data/mathlib_fields1/boundary_types.jsonl`,
    `ᵒᵈ` included), with tokens of at least two disciplines.
 3. `property_transfer` — the conclusion (after the forall-telescope) is a
    predicate/class application whose head constant belongs to one discipline
-   while at least one argument token belongs to another; instances included.
+   while either at least one argument token belongs to another discipline OR
+   the declaration's own module discipline differs from the head's. The head
+   must be predicate-shaped: its name starts with `Is`, or it is class-kind,
+   or the candidate declaration is instance-kind. Instances included.
+   (Amended before the first v2 run: the strict argument-only reading misses
+   the canonical cases — IsCyclic of units, where the field enters through
+   the binder telescope rather than the conclusion arguments, and the Gal
+   instances, where the construction is notation-hidden. The own-module
+   clause is sound because a declaration living in discipline B's modules
+   that concludes a discipline-A predicate IS structural transport.)
+EOF
 4. `equivalence` — non-order equivalence shapes (`≃` without order tokens),
    the v1 equivalence_type shape, kept so v1 content is not lost.
 
