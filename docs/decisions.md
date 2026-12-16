@@ -1209,3 +1209,82 @@ concepts cascade (merged concepts, rescoring) was therefore not rerun for
 v3: its inputs are structurally identical to v2's except for realization
 labels, which the cascade does not consume. If a future brief changes
 concept structure, the cascade reruns from that version forward.
+
+## Part C pre-registration — generators, gates, ranking (2026-12-16, before any generation)
+
+### Translation direction
+
+Every dictionary pair translates side A → side B as stored in the frozen
+dictionary (tier 1: group theory → ring theory; tier 2: field/linear algebra
+→ ring theory). Reverse-direction translation is out of scope for this
+brief.
+
+### Source mining (C1)
+
+For each pair, candidate source declarations are mathlib results (kind
+`theorem`/`lemma`) in the extracted scope whose printed statement mentions
+the side-A realization head (e.g. `MonoidHom.ker` for kernel-ringkernel),
+junk-filtered by the correspondence-v3 junk rules (no `le_span''`-style
+projection artifacts, no equational-lemma noise, no internal implementation
+declarations). From these the agent selects up to 8 per pair by mathematical
+interest and writes each translation by hand — semantic translation, not
+token substitution. 18 pairs × 8 caps transfers at a theoretical maximum of
+144, below the brief's 150–250 aim; structural and unification candidates
+add to the total. Noted, not treated as a failure: the brief's cap and its
+budget interact through the pair count, and the pair count is frozen.
+
+### Ranking formula (fixed before generation)
+
+Every well-formed non-circular candidate gets:
+
+    score = 10 * pair_score + 2 * ln(1 + dependents) + centrality_bonus
+
+where:
+- `pair_score` = the pair's evidence best_score for tier 1, or 0.85 for
+  tier 2 (tier-2 has no evidence number; a fixed mid-high constant is used
+  so tier-2 candidates interleave with tier-1 rather than sorting purely by
+  pair — tiers are reported separately everywhere anyway);
+- `dependents` = number of in-scope declarations whose statement references
+  the source declaration (usage count, capped at 200);
+- `centrality_bonus` = 3 if the source declaration is itself a realization
+  of a merged-layer concept, else 0.
+
+Ties broken by candidate id. The same formula ranks all three generators;
+structural/unification candidates use their own source analogues. The top
+list then applies the diversity caps: at most 4 per dictionary pair in the
+top-40 transfer list, filled in rank order.
+
+### Gates (before freeze, both pre-registered in the brief itself)
+
+- Well-formedness: the hand-written Lean statement must elaborate with
+  `sorry` against the pinned mathlib. Up to 3 attempts per candidate;
+  persistent failures are recorded as `untranslatable` with the final
+  error, counted, and excluded from testing.
+- Circularity: reject if the translated statement is the source
+  declaration's statement up to renaming, or its additive twin, or if no
+  dictionary substitution (including the ambient structure change) actually
+  altered the statement. Counted as `circular_rejected`. Enforcement:
+  mechanical comparison of normalized statements + manual audit of a sample.
+
+### Baseline draw
+
+`baseline_v2.jsonl`: 20 transfer + 10 structural drawn uniformly at random
+with seed 8 (fixed here) from `candidates_v2` minus the top list. If
+unification has fewer than 20 candidates: no baseline for that generator,
+reported as the brief specifies.
+
+### Structural holes (C2)
+
+Reuse the hole identification from the frozen Brief-7 structural analysis
+(`data/predictions/gen_structural.jsonl` concept pairs), but every statement
+is written fresh and faithful by hand — no substitution machinery. Cap 3
+per concept. Holes whose Brief-7 statements were already tested are still
+admissible because the statements here are new translations, not re-tests
+of the old artifacts.
+
+### Unification gaps (C3)
+
+Candidates are additive/multiplicative or otherwise parallel declaration
+pairs in the extracted scope that lack a common generalisation, EXCLUDING
+`@[to_additive]` twins and pairs where either side already instantiates a
+shared more-general declaration. Fewer than 20 candidates ⇒ no baseline.
