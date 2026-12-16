@@ -253,11 +253,15 @@ def test_complete_graph_sanity():
 
 
 @pytest.mark.skipif(not (DATA / "scores/scores.json").exists(), reason="scores not built")
-def test_scores_rerun_deterministic():
+def test_scores_rerun_deterministic(tmp_path):
+    # frozen artifact reproduction: the scorer runs into a TEMP out dir and the
+    # bytes must match the frozen file exactly. Never write into data/scores —
+    # the frozen artifacts are immutable by the project ground rules.
     before = (DATA / "scores/scores.json").read_bytes()
     import subprocess
     import sys
 
-    subprocess.run([sys.executable, "-m", "extract.scoring.score"], check=True, capture_output=True)
-    after = (DATA / "scores/scores.json").read_bytes()
-    assert before == after
+    subprocess.run([sys.executable, "-m", "extract.scoring.score", "--out", str(tmp_path / "s1")], check=True, capture_output=True)
+    subprocess.run([sys.executable, "-m", "extract.scoring.score", "--out", str(tmp_path / "s2")], check=True, capture_output=True)
+    assert (tmp_path / "s1/scores.json").read_bytes() == before, "frozen v2 scores do not reproduce byte-for-byte"
+    assert (tmp_path / "s2/scores.json").read_bytes() == before, "scorer not deterministic across runs"

@@ -75,6 +75,9 @@ def main() -> int:
                         help="only score concepts whose alignment is verified_full")
     parser.add_argument("--classifications", type=Path, default=None,
                         help="override the disagreement classification yaml (v3 uses its own copy)")
+    parser.add_argument("--stratified-nulls", action="store_true",
+        help="embed per-stratum/per-relation/per-variant nulls in the output (Brief 6 A4). "
+             "Off by default so frozen pre-Brief-6 invocations reproduce byte for byte.")
     parser.add_argument("--source", default="judson",
                         help="textbook source key for edge lifting (judson or ernst)")
     args = parser.parse_args()
@@ -217,7 +220,7 @@ def main() -> int:
 
     null_rows_v1 = []
     rng_v1 = random.Random(SEED + 7)
-    for row in m1_v1:
+    for row in (m1_v1 if args.stratified_nulls else []):
         candidates = earlier_targets(row["src"])
         candidates = [c for c in candidates if c != row["dst"]]
         if not candidates:
@@ -264,16 +267,17 @@ def main() -> int:
         },
     }
 
-    # nulls embedded per variant dict: every rate carries its null as a sibling
-    metric1_summary["v1_vs_v2"]["v1"]["null"] = null_v1_summary
-    metric1_summary["v1_vs_v2"]["v2"]["null"] = null_summary["merged_adjacency"]
-    # headline rates carry their nulls as siblings too (Brief 6 A4)
-    metric1_summary["merged_adjacency"]["null"] = null_summary["merged_adjacency"]
-    for relation in ("statement_uses", "proof_uses"):
-        for adj_key in ("statement_uses", "proof_uses"):
-            metric1_summary["per_relation"][relation][adj_key]["null"] = (
-                null_summary["per_relation"].get(relation, {}).get(adj_key)
-            )
+    if args.stratified_nulls:
+        # nulls embedded per variant dict: every rate carries its null as a sibling
+        metric1_summary["v1_vs_v2"]["v1"]["null"] = null_v1_summary
+        metric1_summary["v1_vs_v2"]["v2"]["null"] = null_summary["merged_adjacency"]
+        # headline rates carry their nulls as siblings too (Brief 6 A4)
+        metric1_summary["merged_adjacency"]["null"] = null_summary["merged_adjacency"]
+        for relation in ("statement_uses", "proof_uses"):
+            for adj_key in ("statement_uses", "proof_uses"):
+                metric1_summary["per_relation"][relation][adj_key]["null"] = (
+                    null_summary["per_relation"].get(relation, {}).get(adj_key)
+                )
 
     # null for metric 2: random aligned pairs, does judson have a direct edge
     # (relation-aware: the hit test uses the originating row's relation, and
@@ -297,10 +301,11 @@ def main() -> int:
         "hits": null2_hits,
         "rate": round(null2_hits / null2_total, 4) if null2_total else None,
     }
-    for relation in ("statement_uses", "proof_uses"):
-        hits_n, total_n = null2_by_rel.get(relation, [0, 0])
-        if relation in metric2_summary["per_relation"]:
-            metric2_summary["per_relation"][relation]["null"] = round(hits_n / total_n, 4) if total_n else None
+    if args.stratified_nulls:
+        for relation in ("statement_uses", "proof_uses"):
+            hits_n, total_n = null2_by_rel.get(relation, [0, 0])
+            if relation in metric2_summary["per_relation"]:
+                metric2_summary["per_relation"][relation]["null"] = round(hits_n / total_n, 4) if total_n else None
 
     # --- breakdowns for metric 1 (merged adjacency, within 3 hops) ---
     def breakdown(rows, keyfn):
@@ -321,14 +326,24 @@ def main() -> int:
             rec["null"] = nrec["rate"] if nrec else None
         return out
 
-    breakdowns = {
-        "by_relation": with_nulls(m1_v2, null_rows, lambda r: r["relation"]),
-        "by_provenance": with_nulls(m1_v2, null_rows, lambda r: r["provenance"]),
-        "by_chapter": with_nulls(m1_v2, null_rows, lambda r: r["chapter"]),
-        "by_src_label": with_nulls(m1_v2, null_rows, lambda r: r["src_label"]),
-        "by_dst_label": with_nulls(m1_v2, null_rows, lambda r: r["dst_label"]),
-        "by_confidence": with_nulls(m1_v2, null_rows, lambda r: confidence_bucket(r["max_confidence"])),
-    }
+    if args.stratified_nulls:
+        breakdowns = {
+            "by_relation": with_nulls(m1_v2, null_rows, lambda r: r["relation"]),
+            "by_provenance": with_nulls(m1_v2, null_rows, lambda r: r["provenance"]),
+            "by_chapter": with_nulls(m1_v2, null_rows, lambda r: r["chapter"]),
+            "by_src_label": with_nulls(m1_v2, null_rows, lambda r: r["src_label"]),
+            "by_dst_label": with_nulls(m1_v2, null_rows, lambda r: r["dst_label"]),
+            "by_confidence": with_nulls(m1_v2, null_rows, lambda r: confidence_bucket(r["max_confidence"])),
+        }
+    else:
+        breakdowns = {
+            "by_relation": breakdown(m1_v2, lambda r: r["relation"]),
+            "by_provenance": breakdown(m1_v2, lambda r: r["provenance"]),
+            "by_chapter": breakdown(m1_v2, lambda r: r["chapter"]),
+            "by_src_label": breakdown(m1_v2, lambda r: r["src_label"]),
+            "by_dst_label": breakdown(m1_v2, lambda r: r["dst_label"]),
+            "by_confidence": breakdown(m1_v2, lambda r: confidence_bucket(r["max_confidence"])),
+        }
 
     # --- disagreement candidates ---
     unconfirmed = [r for r in m1_v2 if r["hops"]["merged"] is None]
