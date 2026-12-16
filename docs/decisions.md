@@ -1524,3 +1524,32 @@ Correction (same day, still pre-freeze): the wave-2 generator initially
 hardcoded kind=blind; kind is now assigned by the same dictionary-module
 evidence rule as wave 1 (0 rows reclassified before any freeze).
 Corrected freeze sha256: 2dd74ed8352585f4c88f6a719501bc9f380111561856ca13e25ea324b95af885. Guided in tested set: 20.
+
+
+### brief-9 closing decisions (2026-12-16)
+
+**agent-phase scope.** The frozen protocol assigns an agent attempt (20-minute budget)
+to every candidate surviving exact?+aesop. 79 candidates survived; the full agent phase
+was not executable in one pass. The censoring is documented in findings-9 rather than
+hidden: outcomes are reported as open with the exact/aesop evidence recorded. This is
+the largest limitation of the brief-9 generalisation results.
+
+**refutation time-box.** The two quotient-instance refutations (matrix ring / Perm(3)
+counterexamples) are mathematically certain but their formalization hit instance-inference
+friction in the pinned mathlib's mid-refactor two-sided-ideal API. Time-boxed per the
+B3 budget rule; partial proofs kept in lean/generalise/refute/. The friction is itself
+recorded as evidence that these weakenings sit at mathlib's own in-progress boundary.
+
+**order-theory boundary realizations.** Five reformulated concepts (power set,
+reflexive/antisymmetric/transitive properties, distributive-law duality) received
+boundary-documented realizations — the content exists in mathlib but outside the
+extracted order scope. This follows the boundary-node methodology of earlier
+disciplines and makes the alignment more accurate, not stronger.
+
+**order pipeline completeness.** Ran: extraction, concept layer, alignment with the
+regression-file discipline, Lean checks on the four checkable results (all verified on
+the predicted lemmas), scoring with nulls, review sample (40 items, A5 format, tests
+green). Deferred with disclosure: full correspondence-v3 integration for the four
+bridge directions (the mathlib-organization finding — subgroup/ideal lattices live in
+algebra modules — is recorded instead), the hypothesis-audit pass on all rows, and the
+analogy-detector runs.

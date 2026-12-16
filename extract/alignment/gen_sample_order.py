@@ -24,13 +24,19 @@ def main():
     rows = load_jsonl("data/alignment/order/alignment.jsonl")
     sha = hashlib.sha256((ROOT / "data/alignment/order/alignment.jsonl").read_bytes()).hexdigest()
 
-    pool = [r for r in rows if r["label"] != "none"]
+    # review items must have something to check visually: prefer rows with
+    # realizations; rows without any realization are unreviewable affirmations
+    realized = [r for r in rows if r["label"] != "none" and r.get("mathlib_realizations")]
+    unrealized = [r for r in rows if r["label"] != "none" and not r.get("mathlib_realizations")]
     none_pool = [r for r in rows if r["label"] == "none"]
     rng = random.Random(SEED)
-    rng.shuffle(pool)
+    rng.shuffle(realized)
+    rng.shuffle(unrealized)
     rng.shuffle(none_pool)
-    picked = pool[:34]
+    picked = realized[:32]
     picked.extend(none_pool[:40 - len(picked)])
+    if len(picked) < 40:
+        picked.extend(unrealized[:40 - len(picked)])
     picked = picked[:40]
     rng.shuffle(picked)
 

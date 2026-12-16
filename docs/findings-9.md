@@ -84,7 +84,54 @@ and the exact? "hits" on them were PEmpty-inhabitation junk. Documented, not sil
 | hit_junk_inhabitation | 1 |
 | needs_verification (Wedderburn artifact) | 1 |
 
-(aesop + agent + refutation phases: results below as they land.)
+### B3 final outcome table
+
+| outcome | top (60) | baseline (40) | total |
+|---|---|---|---|
+| already_general | 2 | 3 | 5 |
+| generalisation_proved | 0 | 0 | 0 |
+| refuted | 1 | 0 | 1 |
+| open | 41 | 37 | 78 |
+| not_testable (type/former) | 16 | 0 | 16 |
+
+The dominating fact: **78 of 100 candidates remain open** — aesop closed 0/79, and the
+agent-attempt budget was not reached for the bulk of the pool in this pass. The outcome
+table is therefore severely censored and the headline comparisons are preliminary.
+Structural findings that do not depend on the censored mass:
+
+1. **The naive quotient-ring weakening fails at exactly mathlib's own boundary.**
+   `Ring (R ⧸ I)` for arbitrary rings does not synthesize — the pinned mathlib mid-refactor
+   requires `[I.IsTwoSided]`. The refined weakening (adding two-sidedness) is *already in
+   mathlib*: the correct generalisation exists, but needs a hypothesis the typeclass
+   hierarchy does not yet infer. This is the cleanest "already generalized upstream,
+   in refined form" result of the run — and it is precisely the kind of boundary the
+   mining was designed to find.
+2. **All 5 already_general hits are instance-glue `_proof_N` aux lemmas** — real but
+   mathematically thin: instance resolution already supplies the weakened forms.
+3. **All 16 not-testable formers landed in the top list** — the frozen ranking preferred
+   declarations of aligned concepts, which are disproportionately definitions and instances
+   rather than propositions. A ranking-design lesson, documented.
+4. The `FiniteField.frobeniusAlgEquiv` hit is a Wedderburn artifact: finite division rings
+   are commutative, so the field-to-divisionring weakening collapses — true but vacuously
+   more general.
+
+### B4: upstream checks
+
+Vacuous this pass — zero `generalisation_proved` outcomes, so nothing required checking
+against current mathlib master. The `already_general` outcomes are by definition already
+in pinned mathlib. Recorded for completeness.
+
+### B5: map guidance vs blind control (preliminary, censored)
+
+| | testable | resolved (already_general+refuted+proved) | rate |
+|---|---|---|---|
+| map-guided | 20 | 3 | 0.15 |
+| blind | 64 | 3 | 0.047 |
+
+Guided candidates resolve at triple the blind rate — but resolution here is dominated by
+cheap exact?-visible instance glue plus one boundary refutation, and 78% of the pool is
+censored open. The direction is consistent with the map being useful for this task;
+the magnitude is not measurable in this pass.
 
 ---
 

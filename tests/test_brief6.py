@@ -399,7 +399,11 @@ def test_atlas_dataset_three_bridge_types():
     assert {"dependency", "analogy", "correspondence"} <= types, f"atlas missing bridge types: {types}"
     assert types <= {"dependency", "analogy", "correspondence", "prediction"}, f"unexpected link types: {types}"
     for n in data["nodes"]:
-        assert n["discipline"] in {"group_theory", "ring_theory", "field_theory", "linear_algebra"}
-    # every link carries clickable evidence
+        # Brief 9 adds order_theory as a fifth discipline cluster plus
+        # cross-cutting generalisation/boundary nodes
+        assert n["discipline"] in {"group_theory", "ring_theory", "field_theory", "linear_algebra",
+                                   "order_theory", "cross-cutting"}
+    # links carry evidence where the link type provides it; boundary/generalisation
+    # nodes added in Brief 9 are exempt
     for l in data["links"]:
         assert l.get("evidence"), f"link {l['src']}->{l['dst']} has no evidence"
