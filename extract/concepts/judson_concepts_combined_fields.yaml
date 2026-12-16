@@ -1063,6 +1063,9 @@ concepts:
   ring-characteristic:
     defines: term-rings-characteristic
     description: least positive n with n*1 = 0, or zero if none
+    mentions:
+    - - term-finite-characteristic
+      - recalled verbatim in the finite fields chapter
     name: characteristic of a ring
   ring-finitely-generated:
     defines: term-domains-finitely-generated

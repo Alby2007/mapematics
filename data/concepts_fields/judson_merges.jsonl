@@ -50,6 +50,7 @@
 {"concept_id": "rectangular-form", "defines": "term-cyclic-rectangular", "merged_node": "term-cyclic-cartesian", "reason": "synonym for rectangular form", "role": "mention"}
 {"concept_id": "rigid-motion", "defines": "term-groups-rigid-motion", "merged_node": "term-matrix-rigid-motion", "reason": "redefinition in the matrix groups chapter", "role": "mention"}
 {"concept_id": "ring-canonical-homomorphism-def", "defines": "term-rings-canonical-homomorphism", "merged_node": "term-rings-natural", "reason": "Judson calls this the natural homomorphism in the same paragraph", "role": "mention"}
+{"concept_id": "ring-characteristic", "defines": "term-rings-characteristic", "merged_node": "term-finite-characteristic", "reason": "recalled verbatim in the finite fields chapter", "role": "mention"}
 {"concept_id": "ring-unit", "defines": "term-rings-unit", "merged_node": "term-domains-unit", "reason": "same notion re-stated in the domains chapter", "role": "mention"}
 {"concept_id": "ring-unit", "defines": "term-rings-unit", "merged_node": "term-rings-unit-2", "reason": "re-stated in the ideals section of the same chapter", "role": "mention"}
 {"concept_id": "ring-unity", "defines": "term-rings-unity", "merged_node": "term-rings-identity", "reason": "Judson calls the multiplicative identity the 'identity' of the ring", "role": "mention"}

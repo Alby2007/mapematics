@@ -1,0 +1,25 @@
+{
+  "total_rows": 157,
+  "label_distribution": {
+    "exact": 51,
+    "reformulated": 21,
+    "more_general": 4,
+    "none": 77,
+    "partial": 4
+  },
+  "by_discipline": {
+    "field_theory": {
+      "exact": 47,
+      "reformulated": 14,
+      "none": 63,
+      "partial": 3
+    },
+    "linear_algebra": {
+      "exact": 4,
+      "more_general": 4,
+      "reformulated": 7,
+      "partial": 1,
+      "none": 14
+    }
+  }
+}

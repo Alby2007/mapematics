@@ -36,6 +36,9 @@ CROSS_CHAPTER_MENTIONS = {
     "primitive-root-of-unity": [
         ["term-galois-primitive-nth-root-of-unity", "field-theoretic restatement in the galois chapter"],
     ],
+    "ring-characteristic": [
+        ["term-finite-characteristic", "recalled verbatim in the finite fields chapter"],
+    ],
 }
 
 RENAMES = {
