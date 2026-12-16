@@ -37,13 +37,7 @@ SPECS: dict[str, list[str]] = {
     "primitive-element-theorem": [
         "  (F E : Type*) [Field F] [Field E] [Algebra F E]\n"
         "    [FiniteDimensional F E] [Algebra.IsSeparable F E] :\n"
-        "    ∃ α : E, F⟮α⟯ = ⊤",
-    ],
-
-    # order of a finite field is a prime power (with primality, as mathlib packages it)
-    "finite-field-order": [
-        "  (K : Type*) [Field K] [Fintype K] (p : ℕ) [CharP K p] :\n"
-        "    ∃ n : ℕ, Nat.Prime p ∧ Fintype.card K = p ^ n",
+        "    ∃ α : E, IntermediateField.adjoin F {α} = ⊤",
     ],
 
     # finite subgroups of the multiplicative group of a field are cyclic
@@ -99,7 +93,7 @@ WITNESSES: dict[str, tuple] = {
         "exact",
         "FiniteField.card K p",
         "  (K : Type*) [Field K] [Fintype K] (p : ℕ) [CharP K p] :\n"
-        "    ∃ n : ℕ, Nat.Prime p ∧ Fintype.card K = p ^ n",
+        "    ∃ n : ℕ+, Nat.Prime p ∧ Fintype.card K = p ^ (n : ℕ)",
     ),
 
     # splitting fields are unique up to isomorphism: the canonical construction
@@ -188,7 +182,9 @@ HYPOTHESIS_AUDIT: dict[str, dict] = {
         "flags": [],
         "note": "exact match. The primality of p is part of mathlib's conclusion packaging; "
                 "Judson's conclusion 'order p^n for prime p' matches since char-p fields have "
-                "prime characteristic.",
+                "prime characteristic. mathlib packages the exponent as a positive natural "
+                "(an explicit coercion); positivity is implicit in Judson since no field "
+                "has order p^0 = 1.",
     },
     "finite-field-multiplicative-cyclic": {
         "lean_hypotheses": ["Field F", "G a subgroup of units", "Finite G"],

@@ -21,6 +21,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fields_defs_table import DEFS
 from fields_results_table import RESULTS
+from check_specs_fields import CHECK_STATUS, HYPOTHESIS_AUDIT, NOT_FORMALISED
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -76,6 +77,18 @@ def main():
             'typeclass_general': label == 'more_general',
             'lean_verified': 'not_applicable',
         }
+        # Brief 6 A3: audited full/partial lean vocabulary, consistent with the
+        # judson/ernst sources. not_formalised rows record why.
+        if cid in CHECK_STATUS:
+            row['lean_verified'] = CHECK_STATUS[cid]
+            if cid in HYPOTHESIS_AUDIT:
+                audit = HYPOTHESIS_AUDIT[cid]
+                row['lean_hypothesis_audit'] = audit
+                if audit.get('flags') and CHECK_STATUS[cid] == 'verified_full'                         and not audit.get('note', '').startswith('RESOLVED'):
+                    violations.append(f'{cid}: hypothesis audit has unresolved flags but status verified_full')
+        elif cid in NOT_FORMALISED:
+            row['lean_verified'] = 'not_formalised'
+            row['lean_not_formalised_reason'] = NOT_FORMALISED[cid]
         if mismatches:
             row['convention_mismatch'] = mismatches
         rows.append(row)

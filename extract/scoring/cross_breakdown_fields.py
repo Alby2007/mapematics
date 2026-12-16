@@ -78,15 +78,15 @@ def main(argv=None) -> int:
     for (src, dst, rel) in ml_lifted:
         adj[src].add(dst)
 
-    # cross-discipline pairs
-    pair_edges = defaultdict(list)  # (d1, d2) -> [(src, dst)]
+    # cross-discipline pairs, kept separate per relation and combined:
+    # field theory depends on linear algebra mostly in PROOFS (degree language
+    # in statements), so a statement-only view misses the real dependency.
+    pair_edges = defaultdict(list)  # (d1, d2) -> [(src, dst, rel)]
     for (src, dst, rel) in lifted:
-        if rel != "statement_uses":
-            continue
         d1 = cmap.get(src, {}).get("discipline")
         d2 = cmap.get(dst, {}).get("discipline")
         if d1 and d2 and d1 != d2 and d1 in DISCIPLINES and d2 in DISCIPLINES:
-            pair_edges[(d1, d2)].append((src, dst))
+            pair_edges[(d1, d2)].append((src, dst, rel))
 
     rng = random.Random(SEED)
     aligned_by_disc = defaultdict(list)
@@ -95,14 +95,10 @@ def main(argv=None) -> int:
         if d in DISCIPLINES:
             aligned_by_disc[d].append(cid)
 
-    out = {}
-    for (d1, d2), edges in sorted(pair_edges.items()):
-        testable = [(s, t) for s, t in edges if s in aligned and t in aligned]
+    def evaluate(testable, pool, rng):
         hit1 = sum(1 for s, t in testable if reachable_within(adj, s, t, 1))
         hit3 = sum(1 for s, t in testable if reachable_within(adj, s, t, args.max_hops))
-        # null: random aligned target in the same discipline, same source
         null1_rates, null3_rates = [], []
-        pool = aligned_by_disc[d2]
         for _ in range(N_TRIALS):
             n1 = n3 = tot = 0
             for s, t in testable:
@@ -119,18 +115,30 @@ def main(argv=None) -> int:
             if tot:
                 null1_rates.append(n1 / tot)
                 null3_rates.append(n3 / tot)
-        out[f"{d1}->{d2}"] = {
-            "edges": len(edges),
-            "testable_both_aligned": len(testable),
+        return {
+            "edges": len(testable),
             "rate_hop1": round(hit1 / len(testable), 4) if testable else None,
             "null_hop1": round(sum(null1_rates) / len(null1_rates), 4) if null1_rates else None,
             "rate_hop3": round(hit3 / len(testable), 4) if testable else None,
             "null_hop3": round(sum(null3_rates) / len(null3_rates), 4) if null3_rates else None,
         }
 
+    out = {}
+    for (d1, d2), edges in sorted(pair_edges.items()):
+        pool = aligned_by_disc[d2]
+        stmt = [(s, t) for s, t, r in edges if r == "statement_uses" and s in aligned and t in aligned]
+        proof = [(s, t) for s, t, r in edges if r == "proof_uses" and s in aligned and t in aligned]
+        both = sorted({(s, t) for s, t, r in edges if s in aligned and t in aligned})
+        out[f"{d1}->{d2}"] = {
+            "total_edges": len(edges),
+            "statement": evaluate(stmt, pool, rng),
+            "proof": evaluate(proof, pool, rng),
+            "either_relation": evaluate(both, pool, rng),
+        }
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk in ('edges', 'rate_hop1', 'null_hop1', 'rate_hop3', 'null_hop3')} for k, v in out.items()}, indent=1))
+    print(json.dumps({k: v["either_relation"] for k, v in out.items()}, indent=1))
     return 0
 
 

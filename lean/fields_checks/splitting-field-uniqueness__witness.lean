@@ -4,5 +4,5 @@ import Mathlib
 
 -- witness check (exact)
 theorem check_splitting_field_uniqueness_witness  {F : Type*} [Field F] (f : Polynomial F) :
-    Nonempty (f.SplittingField ≃ₐ[F] Polynomial.SplittingFieldAux f.natDegree) := by
+    Nonempty (f.SplittingField ≃ₐ[F] Polynomial.SplittingFieldAux f.natDegree f) := by
   exact ⟨Polynomial.SplittingField.algEquivSplittingFieldAux f⟩

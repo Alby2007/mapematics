@@ -5,5 +5,5 @@ import Mathlib
 set_option maxHeartbeats 800000 in
 theorem check_primitive_element_theorem  (F E : Type*) [Field F] [Field E] [Algebra F E]
     [FiniteDimensional F E] [Algebra.IsSeparable F E] :
-    ∃ α : E, F⟮α⟯ = ⊤ := by
+    ∃ α : E, IntermediateField.adjoin F {α} = ⊤ := by
   exact?

@@ -5,5 +5,5 @@ import Mathlib
 set_option maxHeartbeats 800000 in
 theorem check_tower_law  (F E K : Type*) [Field F] [Field E] [Field K]
     [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :
-    Module.finrank E K * Module.finrank F E = Module.finrank F K := by
+    Module.finrank F E * Module.finrank E K = Module.finrank F K := by
   exact?

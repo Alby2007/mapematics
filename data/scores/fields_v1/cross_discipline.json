@@ -1,0 +1,146 @@
+{
+  "field_theory->group_theory": {
+    "either_relation": {
+      "edges": 11,
+      "null_hop1": 0.0091,
+      "null_hop3": 0.0182,
+      "rate_hop1": 0.3636,
+      "rate_hop3": 0.3636
+    },
+    "proof": {
+      "edges": 6,
+      "null_hop1": 0.0333,
+      "null_hop3": 0.0583,
+      "rate_hop1": 0.6667,
+      "rate_hop3": 0.6667
+    },
+    "statement": {
+      "edges": 5,
+      "null_hop1": 0.01,
+      "null_hop3": 0.02,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "total_edges": 24
+  },
+  "field_theory->linear_algebra": {
+    "either_relation": {
+      "edges": 9,
+      "null_hop1": 0.1056,
+      "null_hop3": 0.1333,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "proof": {
+      "edges": 9,
+      "null_hop1": 0.1056,
+      "null_hop3": 0.1278,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 9
+  },
+  "field_theory->ring_theory": {
+    "either_relation": {
+      "edges": 25,
+      "null_hop1": 0.02,
+      "null_hop3": 0.026,
+      "rate_hop1": 0.16,
+      "rate_hop3": 0.16
+    },
+    "proof": {
+      "edges": 19,
+      "null_hop1": 0.0447,
+      "null_hop3": 0.0526,
+      "rate_hop1": 0.1579,
+      "rate_hop3": 0.1579
+    },
+    "statement": {
+      "edges": 7,
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.1429,
+      "rate_hop3": 0.1429
+    },
+    "total_edges": 37
+  },
+  "group_theory->ring_theory": {
+    "either_relation": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "proof": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 1
+  },
+  "linear_algebra->group_theory": {
+    "either_relation": {
+      "edges": 1,
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "proof": {
+      "edges": 1,
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 1
+  },
+  "ring_theory->group_theory": {
+    "either_relation": {
+      "edges": 9,
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.1111,
+      "rate_hop3": 0.1111
+    },
+    "proof": {
+      "edges": 8,
+      "null_hop1": 0.0063,
+      "null_hop3": 0.0063,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 1,
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 1.0,
+      "rate_hop3": 1.0
+    },
+    "total_edges": 10
+  }
+}

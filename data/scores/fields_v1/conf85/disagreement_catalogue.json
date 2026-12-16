@@ -1,0 +1,377 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "evidence": "mathlib proves Burnside by direct orbit cardinality counting, not via the conjugate-stabilizer lemma Judson uses",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "evidence": "mathlib's proof sums fixed points over the orbit decomposition directly; the orbit-stabilizer card equation is not on its dependency chain within 3 hops",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "evidence": "isCyclic_of_prime_card argues directly from cardinality in mathlib rather than citing the order-divides theorem as a separate step",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "evidence": "mathlib's orderOf_pow is proved by nat divisibility manipulation, not by invoking pow_eq_one-iff-dvd as a named step",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "category": null,
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "separable-derivative-test",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "category": null,
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "fundamental-theorem-finite-abelian-groups",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-multiplicative-cyclic"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "fixed-field-of-galois-group",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "center-of-p-group-nontrivial",
+   "evidence": "mathlib proves p^2 abelian through the center but via variant lemmas (bot_lt_center / cyclic-center-quotient), not the realization chosen here",
+   "relation": "proof_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "lagrange-theorem",
+   "evidence": "mathlib proves orbit-stabilizer as a direct bijection (the Equiv), never dividing cardinalities, so Lagrange is not invoked",
+   "relation": "proof_uses",
+   "src": "orbit-stabilizer-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "maximal-ideal-is-prime",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-irreducible-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "divisibility-ideal-inclusion",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "pid-irreducible-is-prime",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "fundamental-theorem-of-field-theory",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "splitting-field-existence"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "poly",
+   "confidence": 1.0,
+   "dst": "polynomial-degree-additive",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "zeros-bounded-by-degree"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "evidence": "the proposition's realization is the stabilizer definition itself, the same node as the target concept",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "category": null,
+   "chapter": "vect",
+   "confidence": 0.99,
+   "dst": "basis-vector-space",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "evidence": "mathlib's cancellation lemmas are monoid-level (mul_left_injective needs no group structure), so no dependency on Group exists",
+   "relation": "statement_uses",
+   "src": "cancellation-laws"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "actions-proposition-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-lemma-gset"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "category": null,
+   "dst": "field",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "algebraic-closure"
+  },
+  {
+   "category": null,
+   "dst": "field",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraically-closed"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "finite-group",
+   "evidence": "finiteness of A_n is a typeclass instance in mathlib and never worth stating in the book",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "even-permutation",
+   "evidence": "A_n is the even permutations by definition; mathlib's simplicity proof threads through sign machinery, the book's through 3-cycles",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "category": null,
+   "dst": "isomorphic-groups",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "category": null,
+   "dst": "module-over-ring",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "category": null,
+   "dst": "module-over-ring",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "basis-vector-space"
+  },
+  {
+   "category": null,
+   "dst": "finite-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "category": "alignment_error",
+   "dst": "cauchy-theorem",
+   "evidence": "both concepts share the same realization node exists_prime_orderOf_dvd_card; the edge arises from the additive-twin linkage, not real content",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "center-of-p-group-nontrivial"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "centralizer"
+  },
+  {
+   "category": null,
+   "dst": "ideal",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "chinese-remainder-theorem"
+  },
+  {
+   "category": "generality_artifact",
+   "dst": "group-of-units",
+   "evidence": "mathlib defines IsConj for monoids using units (exists u in Units M), so conjugacy depends on unit machinery invisible in the book",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "conjugate-elements"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-content",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "content-multiplicative"
+  },
+  {
+   "category": null,
+   "dst": "canonical-homomorphism",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "correspondence-theorem"
+  }
+ ]
+}
