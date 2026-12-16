@@ -1010,3 +1010,14 @@ the corrected fields rows); ml- seed concepts carrying those same mathlib
 nodes now fold into the textbook concepts instead of standing alone. Net:
 six additional foldings, six fewer standalone seeds, more realizations.
 Verified consistent with the folding arithmetic; no rows were lost.
+
+### History rewrite before first push (2026-12-16)
+
+Three regenerable files over 50 MB (mathlib_rings/edges.full.jsonl 281 MB,
+mathlib_rings/edges.jsonl 159 MB, fields_analogy/statement.jsonl 75 MB) were
+stripped from all history with git filter-repo before the first public push;
+they are pipeline outputs, now gitignored, restored byte-identical in the
+working tree. Commit ordering is preserved; freeze-ordering tests still
+verify. The Brief 7 freeze commit `a646ddd` is now `7039648b` — the full
+old→new map is in `docs/history-rewrite.md`. File-content sha256 hashes
+recorded in this file are unaffected (they hash contents, not commits).

@@ -80,3 +80,8 @@ data/bridges/fields_analogy/combined.jsonl
 data/bridges/correspondences_combined.jsonl
 data/bridges/correspondences_mathlib.jsonl
 data/mathlib_fields1/yaml_resolution.json
+
+# Stripped from history 2026-12-16 (regenerable outputs, backed up on HF dataset)
+data/mathlib_rings/edges.full.jsonl
+data/mathlib_rings/edges.jsonl
+data/bridges/fields_analogy/statement.jsonl

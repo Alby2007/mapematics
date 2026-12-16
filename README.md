@@ -4,6 +4,22 @@ Stage-1 concept dependency graphs for group theory: a Lean/mathlib ground-truth
 graph and a Judson textbook extraction graph, sharing one schema so they can be
 aligned and scored in stage 2.
 
+## Licences and credits
+
+- **This project's code and data**: MIT — see `LICENSE`.
+- **Thomas W. Judson's _Abstract Algebra: Theory and Applications_** is vendored
+  in `sources/aata/` under the **GNU Free Documentation License (GFDL)** — see
+  `sources/aata/COPYING`; source: <https://abstract.ups.edu/>. The GFDL applies
+  to those files.
+- **Dana C. Ernst's _An Inquiry-Based Approach to Abstract Algebra_** is vendored
+  as chapter excerpts in `data/ernst/` under **CC BY-SA 4.0**
+  (<https://creativecommons.org/licenses/by-sa/4.0/>); source:
+  <https://github.com/dcernst/IBL-AbstractAlgebra>. That licence applies to
+  those files.
+- **mathlib** (leanprover-community) is **Apache 2.0** and is **not** vendored
+  here — the extraction pipeline reads a pinned checkout managed by elan/lake
+  (see `lean/`); only derived data (nodes/edges/analyses) is in this repo.
+
 Edges point from dependent to dependency: **`src` depends on `dst`**, with
 `statement_uses` (the statement/type mentions the target) kept distinct from
 `proof_uses` (only the proof/definition body uses it). See `docs/schema.md`.
