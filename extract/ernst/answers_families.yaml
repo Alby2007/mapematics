@@ -461,7 +461,7 @@ families-definition-5:
   p: []
 families-theorem-33:
   s:
-  - [term-subgroups_isomorphisms-isomorphic, 0.99, Cayley's theorem: every finite group embeds in Sn]
+  - [term-subgroups_isomorphisms-isomorphic, 0.99, "Cayley's theorem: every finite group embeds in Sn"]
   - [term-families-permutation-group, 0.95, permutation groups]
   - [term-subgroups_isomorphisms-subgroup, 0.9, subgroup of Sn]
   p: []

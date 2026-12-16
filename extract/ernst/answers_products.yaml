@@ -1,0 +1,241 @@
+# Layer-2 extraction for Ernst ProductsQuotients (hand-authored, Brief 5).
+
+products_quotients-theorem-1:
+  s:
+  - [term-intro_groups-group, 0.99, direct product of two groups is a group]
+  - [term-intro_groups-binary-operation, 0.9, componentwise operation]
+  - [term-intro_groups-identity, 0.85, identity pair]
+  p: []
+products_quotients-problem-1:
+  s:
+  - [products_quotients-theorem-1, 0.9, direct product example Z4xZ2]
+  - [term-intro_groups-commutative, 0.8, abelian question]
+  p: []
+products_quotients-theorem-2:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, product commutes up to iso]
+  - [products_quotients-theorem-1, 0.9, the product construction]
+  p: []
+products_quotients-theorem-3:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, trivial factors collapse]
+  - [products_quotients-theorem-1, 0.9, the product construction]
+  p: []
+products_quotients-theorem-4:
+  s:
+  - [term-intro_groups-group, 0.95, n-fold product operation]
+  - [products_quotients-theorem-1, 0.9, iteration of the binary construction]
+  p: []
+products_quotients-theorem-5:
+  s:
+  - [term-intro_groups-order, 0.95, order of product is product of orders]
+  - [products_quotients-theorem-1, 0.85, the product]
+  p: []
+products_quotients-theorem-6:
+  s:
+  - [term-intro_groups-order, 0.9, infinite products]
+  p: []
+products_quotients-theorem-product-abelian-groups:
+  s:
+  - [term-intro_groups-commutative, 0.95, product abelian iff factors abelian]
+  - [products_quotients-theorem-1, 0.9, the product construction]
+  p: []
+products_quotients-problem-2:
+  s:
+  - [products_quotients-theorem-1, 0.9, Z2xZ3 diagram]
+  - [term-intro_groups-cayley-diagram, 0.85, diagram]
+  p: []
+products_quotients-problem-3:
+  s:
+  - [products_quotients-theorem-1, 0.9, Z2xZ2]
+  - [term-intro_groups-generating-set, 0.85, generating set]
+  p: []
+products_quotients-problem-4:
+  s:
+  - [products_quotients-theorem-1, 0.85, threefold product]
+  p: []
+products_quotients-theorem-8:
+  s:
+  - [term-intro_groups-order, 0.99, order of tuple is lcm of orders]
+  - [families-theorem-31, 0.8, lcm structure parallels permutation orders]
+  p: []
+products_quotients-problem-5:
+  s:
+  - [products_quotients-theorem-8, 0.9, applying the lcm formula]
+  p: []
+products_quotients-problem-6:
+  s:
+  - [products_quotients-theorem-8, 0.9, maximal orders in products]
+  p: []
+products_quotients-theorem-9:
+  s:
+  - [products_quotients-theorem-8, 0.85, cyclicity of Zm x Zn via orders]
+  - [term-intro_groups-generating-set, 0.85, cyclic generation]
+  - [term-subgroups_isomorphisms-isomorphic, 0.8, cyclic structure]
+  p: []
+products_quotients-corollary-1:
+  s:
+  - [products_quotients-theorem-9, 0.95, Zm x Zn iso Zmn iff coprime — CRT structure]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  p: []
+products_quotients-theorem-10:
+  s:
+  - [products_quotients-corollary-1, 0.9, n-fold version]
+  - [term-subgroups_isomorphisms-isomorphic, 0.85, isomorphism]
+  p: []
+products_quotients-problem-7:
+  s:
+  - [products_quotients-theorem-9, 0.9, cyclicity tests]
+  p: []
+products_quotients-theorem-11:
+  s:
+  - [products_quotients-theorem-10, 0.95, prime power decomposition of Zn]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  p: []
+products_quotients-theorem-product-of-subgroups:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, product of subgroups is a subgroup]
+  - [products_quotients-theorem-1, 0.85, of the product]
+  p: []
+products_quotients-problem-8:
+  s:
+  - [products_quotients-theorem-product-of-subgroups, 0.9, converse false — diagonal subgroups]
+  p: []
+products_quotients-problem-9:
+  s:
+  - [products_quotients-theorem-product-of-subgroups, 0.9, extending to normal subgroups]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.85, normality]
+  p: []
+products_quotients-theorem-13:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.99, fundamental theorem of finitely generated abelian groups]
+  - [term-intro_groups-commutative, 0.9, abelian]
+  - [products_quotients-theorem-11, 0.85, prime power decomposition structure]
+  p: []
+products_quotients-problem-groups-order8:
+  s:
+  - [products_quotients-theorem-13, 0.9, classifying abelian groups of order 8]
+  p: []
+products_quotients-problem-11:
+  s:
+  - [products_quotients-theorem-13, 0.9, classification exercises]
+  p: []
+products_quotients-problem-bad-quotient:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, coset multiplication fails for non-normal subgroups]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, normality needed]
+  p: []
+products_quotients-problem-13:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, quotient by the normal rotation subgroup]
+  - [term-cosets_lagrange_normal-left, 0.85, cosets]
+  p: []
+products_quotients-problem-14:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.85, quotient process in A4 diagram]
+  p: []
+products_quotients-problem-15:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.85, quotient in Z4xZ2]
+  p: []
+products_quotients-problem-16:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, coset multiplication ill-defined without normality]
+  p: []
+products_quotients-theorem-14:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.99, coset multiplication well-defined iff normal]
+  - [term-cosets_lagrange_normal-left, 0.95, coset multiplication]
+  p: []
+products_quotients-theorem-quotient-grp:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.99, the quotient group construction — cosets form a group iff normal]
+  - [term-intro_groups-group, 0.95, forms a group]
+  - [term-cosets_lagrange_normal-left, 0.95, left cosets]
+  - [products_quotients-theorem-14, 0.9, well-definedness]
+  p: []
+products_quotients-theorem-16:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, quotient group order is the index]
+  - [term-cosets_lagrange_normal-index, 0.95, index]
+  - [term-intro_groups-order, 0.9, orders]
+  p: []
+products_quotients-problem-17:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, quotients of Z]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.8, abelian implies normal]
+  p: []
+products_quotients-problem-18:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, element orders in quotient groups]
+  - [term-intro_groups-order, 0.85, order]
+  p: []
+products_quotients-problem-19:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, identifying quotient groups]
+  p: []
+products_quotients-problem-20:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, quotient of Z2xZ4]
+  p: []
+products_quotients-theorem-17:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, degenerate quotients]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  p: []
+products_quotients-theorem-18:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.95, standard quotient identifications — Sn/An and Z/nZ]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  - [term-families-alternating-group, 0.85, An]
+  p: []
+products_quotients-theorem-19:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.95, quotient of abelian is abelian]
+  - [term-intro_groups-commutative, 0.9, abelian]
+  p: []
+products_quotients-problem-21:
+  s:
+  - [products_quotients-theorem-19, 0.9, converse false]
+  p: []
+products_quotients-problem-22:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, quotient computation]
+  p: []
+products_quotients-theorem-20:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.95, quotient of cyclic is cyclic]
+  - [term-intro_groups-generating-set, 0.85, generation]
+  p: []
+products_quotients-problem-23:
+  s:
+  - [products_quotients-theorem-20, 0.9, converse false]
+  p: []
+products_quotients-theorem-21:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, the center is normal]
+  - [subgroups_isomorphisms-theorem-6, 0.85, the center is a subgroup]
+  p: []
+products_quotients-theorem-22:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, G/Z(G) cyclic implies abelian]
+  - [term-intro_groups-commutative, 0.85, abelian]
+  p: []
+products_quotients-problem-24:
+  s:
+  - [products_quotients-theorem-22, 0.9, converse]
+  p: []
+products_quotients-theorem-23:
+  s:
+  - [products_quotients-theorem-22, 0.85, pq groups center argument]
+  - [cosets_lagrange_normal-theorem-6, 0.85, Lagrange constrains the center]
+  - [term-intro_groups-order, 0.85, orders]
+  p: []
+products_quotients-problem-cosets-in-infinite-groups:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.85, quotients of Q]
+  p: []
+products_quotients-problem-26:
+  s:
+  - [products_quotients-theorem-quotient-grp, 0.9, more quotient identification]
+  p: []

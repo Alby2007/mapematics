@@ -1,0 +1,197 @@
+# Layer-2 extraction for Ernst CosetsLagrangeNormal (hand-authored, Brief 5).
+
+cosets_lagrange_normal-definition-1:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.99, introduces left cosets]
+  - [term-cosets_lagrange_normal-right-cosets-of-h-containing-a, 0.99, introduces right cosets]
+  - [term-subgroups_isomorphisms-subgroup, 0.95, cosets of a subgroup]
+  p: []
+cosets_lagrange_normal-problem-left-cosets-d3:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.95, computing cosets in D3]
+  p: []
+cosets_lagrange_normal-problem-normal-in-d3:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets of the rotation subgroup — left and right agree]
+  p: []
+cosets_lagrange_normal-problem-normal-in-q8:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets in Q8]
+  p: []
+cosets_lagrange_normal-problem-4:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets of A4 in S4]
+  - [term-families-alternating-group, 0.85, A4]
+  p: []
+cosets_lagrange_normal-problem-5:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets in Z8]
+  p: []
+cosets_lagrange_normal-problem-6:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets of 3Z in Z]
+  p: []
+cosets_lagrange_normal-theorem-1:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.95, abelian implies left equals right cosets]
+  - [term-intro_groups-commutative, 0.9, abelian]
+  p: []
+cosets_lagrange_normal-theorem-coset-representative:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.95, coset equality characterization]
+  - [term-subgroups_isomorphisms-subgroup, 0.85, of a subgroup]
+  p: []
+cosets_lagrange_normal-theorem-2:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, coset equivalence relations]
+  - [term-intro_groups-inverse, 0.8, inverse in the defining relation]
+  p: []
+cosets_lagrange_normal-theorem-3:
+  s:
+  - [cosets_lagrange_normal-theorem-2, 0.9, equivalence classes are the cosets]
+  - [term-cosets_lagrange_normal-left, 0.9, cosets]
+  p: []
+cosets_lagrange_normal-corollary-1:
+  s:
+  - [cosets_lagrange_normal-theorem-3, 0.95, cosets partition the group]
+  - [term-cosets_lagrange_normal-left, 0.9, cosets]
+  p: []
+cosets_lagrange_normal-theorem-4:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.9, cosets are in bijection with the subgroup]
+  - [term-subgroups_isomorphisms-subgroup, 0.85, subgroup]
+  p: []
+cosets_lagrange_normal-corollary-cosets-same-size:
+  s:
+  - [cosets_lagrange_normal-theorem-4, 0.95, all cosets the same size]
+  p: []
+cosets_lagrange_normal-problem-right-cosets-clones:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.85, cosets visible in Cayley diagrams]
+  - [term-intro_groups-cayley-diagram, 0.85, diagrams]
+  p: []
+cosets_lagrange_normal-theorem-6:
+  s:
+  - [term-cosets_lagrange_normal-left, 0.95, "Lagrange: cosets partition into equal sizes"]
+  - [cosets_lagrange_normal-corollary-cosets-same-size, 0.9, same-size cosets]
+  - [cosets_lagrange_normal-corollary-1, 0.9, the partition]
+  - [term-intro_groups-order, 0.9, subgroup order divides group order]
+  p: []
+cosets_lagrange_normal-problem-8:
+  s:
+  - [cosets_lagrange_normal-theorem-6, 0.95, applying Lagrange]
+  p: []
+cosets_lagrange_normal-problem-9:
+  s:
+  - [cosets_lagrange_normal-theorem-6, 0.9, converse of Lagrange false]
+  p: []
+cosets_lagrange_normal-problem-10:
+  s:
+  - [cosets_lagrange_normal-theorem-6, 0.85, Lagrange]
+  p: []
+cosets_lagrange_normal-theorem-order-element-divides-group-order:
+  s:
+  - [cosets_lagrange_normal-theorem-6, 0.95, element order divides group order via cyclic subgroup]
+  - [term-intro_groups-order, 0.95, orders]
+  - [term-intro_groups-group-generated-by-s, 0.85, cyclic subgroup]
+  p: []
+cosets_lagrange_normal-problem-10:
+  s:
+  - [cosets_lagrange_normal-theorem-order-element-divides-group-order, 0.9, no order-8 elements in S4]
+  p: []
+cosets_lagrange_normal-theorem-8:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, prime order groups are cyclic Zp]
+  - [cosets_lagrange_normal-theorem-order-element-divides-group-order, 0.85, orders constrain]
+  p: []
+cosets_lagrange_normal-corollary-3:
+  s:
+  - [cosets_lagrange_normal-theorem-8, 0.95, unique group of prime order]
+  p: []
+cosets_lagrange_normal-definition-2:
+  s:
+  - [term-cosets_lagrange_normal-index, 0.99, introduces the index]
+  - [term-cosets_lagrange_normal-left, 0.9, counting cosets]
+  p: []
+cosets_lagrange_normal-problem-11:
+  s:
+  - [term-cosets_lagrange_normal-index, 0.9, computing indices]
+  p: []
+cosets_lagrange_normal-problem-12:
+  s:
+  - [term-cosets_lagrange_normal-index, 0.9, index of 4Z in Z]
+  p: []
+cosets_lagrange_normal-definition-3:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.99, introduces normal subgroups]
+  - [term-cosets_lagrange_normal-left, 0.95, left equals right cosets]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroup]
+  p: []
+cosets_lagrange_normal-problem-13:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, non-normal example]
+  p: []
+cosets_lagrange_normal-problem-checkerboard:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, normal subgroups checkerboard the table]
+  - [term-cosets_lagrange_normal-left, 0.85, cosets]
+  p: []
+cosets_lagrange_normal-theorem-9:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, trivial and improper subgroups are normal]
+  p: []
+cosets_lagrange_normal-theorem-abelian-implies-normal:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, abelian groups have all subgroups normal]
+  - [term-intro_groups-commutative, 0.9, abelian]
+  p: []
+cosets_lagrange_normal-problem-all-subgroups-of-q8-are-normal:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, Q8 subgroups normal]
+  p: []
+cosets_lagrange_normal-problem-not-normal-in-a4:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, non-normal subgroup of A4]
+  p: []
+cosets_lagrange_normal-theorem-index2:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, index-2 subgroups are normal]
+  - [term-cosets_lagrange_normal-index, 0.9, index]
+  p: []
+cosets_lagrange_normal-problem-17:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, normality is not transitive]
+  p: []
+cosets_lagrange_normal-definition-4:
+  s:
+  - [term-cosets_lagrange_normal-conjugate-of-h-by-g, 0.99, introduces conjugates of subgroups]
+  - [term-subgroups_isomorphisms-subgroup, 0.85, of a subgroup]
+  p: []
+cosets_lagrange_normal-theorem-closed-under-conjugation-normal:
+  s:
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.99, normal iff closed under conjugation]
+  - [term-cosets_lagrange_normal-conjugate-of-h-by-g, 0.95, conjugates]
+  p: []
+cosets_lagrange_normal-definition-5:
+  s:
+  - [term-cosets_lagrange_normal-normalizer-of-h-in-g, 0.99, introduces the normalizer]
+  - [term-cosets_lagrange_normal-conjugate-of-h-by-g, 0.9, conjugation]
+  p: []
+cosets_lagrange_normal-theorem-13:
+  s:
+  - [term-cosets_lagrange_normal-normalizer-of-h-in-g, 0.95, normalizer is a subgroup]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroup]
+  p: []
+cosets_lagrange_normal-theorem-14:
+  s:
+  - [term-cosets_lagrange_normal-normalizer-of-h-in-g, 0.95, H normal in its normalizer]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, normal]
+  p: []
+cosets_lagrange_normal-problem-18:
+  s:
+  - [term-cosets_lagrange_normal-normalizer-of-h-in-g, 0.9, computing normalizers]
+  p: []
+cosets_lagrange_normal-problem-19:
+  s:
+  - [term-cosets_lagrange_normal-normalizer-of-h-in-g, 0.9, normalizer in D3]
+  p: []

@@ -1,0 +1,166 @@
+# Layer-2 extraction for Ernst Homomorphisms (hand-authored, Brief 5).
+
+homomorphisms-definition-1:
+  s:
+  - [term-homomorphisms-homomorphism, 0.99, introduces the homomorphism definition]
+  - [term-subgroups_isomorphisms-homomorphic-property, 0.95, the homomorphic property]
+  - [term-intro_groups-group, 0.9, between groups]
+  p: []
+homomorphisms-problem-homomorphism:
+  s:
+  - [term-homomorphisms-homomorphism, 0.95, verifying a homomorphism Z3 to D3]
+  p: []
+homomorphisms-problem-2:
+  s:
+  - [term-homomorphisms-homomorphism, 0.95, projection is a homomorphism]
+  - [products_quotients-theorem-1, 0.85, the product group structure]
+  p: []
+homomorphisms-theorem-trivial-homomorphism:
+  s:
+  - [term-homomorphisms-homomorphism, 0.99, the trivial homomorphism]
+  - [term-intro_groups-identity, 0.9, maps everything to the identity]
+  p: []
+homomorphisms-theorem-hom-properties:
+  s:
+  - [term-homomorphisms-homomorphism, 0.99, homomorphisms preserve identity, inverses, powers]
+  - [term-intro_groups-identity, 0.9, identities]
+  - [term-intro_groups-inverse, 0.9, inverses]
+  p: []
+homomorphisms-theorem-3:
+  s:
+  - [term-homomorphisms-homomorphism, 0.95, image order divides codomain order]
+  - [cosets_lagrange_normal-theorem-6, 0.85, Lagrange in the background]
+  - [term-subgroups_isomorphisms-subgroup, 0.85, images of subgroups]
+  p: []
+homomorphisms-theorem-order-image:
+  s:
+  - [term-homomorphisms-homomorphism, 0.95, order of image divides order of element]
+  - [term-intro_groups-order, 0.95, orders]
+  p: []
+homomorphisms-definition-2:
+  s:
+  - [term-homomorphisms-kernel, 0.99, introduces the kernel]
+  - [term-homomorphisms-homomorphism, 0.95, of a homomorphism]
+  - [term-intro_groups-identity, 0.85, preimage of the identity]
+  p: []
+homomorphisms-problem-3:
+  s:
+  - [term-homomorphisms-kernel, 0.9, kernel and image computation]
+  p: []
+homomorphisms-problem-4:
+  s:
+  - [term-homomorphisms-kernel, 0.9, kernel of the trivial homomorphism is everything]
+  - [homomorphisms-theorem-trivial-homomorphism, 0.9, trivial homomorphism]
+  p: []
+homomorphisms-theorem-kernel-normal:
+  s:
+  - [term-homomorphisms-kernel, 0.99, kernels are normal subgroups]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, normal subgroups]
+  - [term-homomorphisms-homomorphism, 0.9, homomorphism]
+  p: []
+homomorphisms-theorem-canonical-projection:
+  s:
+  - [term-homomorphisms-homomorphism, 0.99, the canonical projection onto the quotient]
+  - [term-homomorphisms-kernel, 0.95, kernel is H]
+  - [products_quotients-theorem-quotient-grp, 0.95, the quotient group construction — direct dependence]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.9, normality]
+  p: []
+homomorphisms-theorem-same-image:
+  s:
+  - [term-homomorphisms-kernel, 0.95, equal images iff same kernel coset]
+  - [term-cosets_lagrange_normal-left, 0.9, cosets]
+  - [term-homomorphisms-homomorphism, 0.9, homomorphism]
+  p: []
+homomorphisms-problem-5:
+  s:
+  - [homomorphisms-theorem-same-image, 0.9, using kernel cosets to find preimages]
+  p: []
+homomorphisms-theorem-trivial-kernel:
+  s:
+  - [term-homomorphisms-kernel, 0.99, injective iff trivial kernel]
+  - [homomorphisms-theorem-same-image, 0.85, same-image characterization]
+  - [term-homomorphisms-homomorphism, 0.9, homomorphism]
+  p: []
+homomorphisms-problem-q8to-v4:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, homomorphism determined by generators]
+  - [homomorphisms-theorem-hom-properties, 0.85, homomorphism properties]
+  p: []
+homomorphisms-problem-7:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, homomorphisms between cyclic groups]
+  p: []
+homomorphisms-problem-8:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, all homomorphisms Z3 to Z6]
+  p: []
+homomorphisms-problem-9:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, no nontrivial homs D3 to Z3]
+  - [homomorphisms-theorem-kernel-normal, 0.8, kernel constraints]
+  p: []
+homomorphisms-problem-10:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, differentiation as a homomorphism]
+  p: []
+homomorphisms-theorem-9:
+  s:
+  - [term-homomorphisms-homomorphism, 0.99, "the First Isomorphism Theorem: G/ker phi iso im phi"]
+  - [term-homomorphisms-kernel, 0.95, kernel]
+  - [products_quotients-theorem-quotient-grp, 0.95, the quotient group construction — direct dependence]
+  - [homomorphisms-theorem-kernel-normal, 0.9, kernel normality makes the quotient exist]
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, isomorphism]
+  p: []
+homomorphisms-problem-11:
+  s:
+  - [homomorphisms-theorem-9, 0.95, applying the First Isomorphism Theorem]
+  p: []
+homomorphisms-problem-12:
+  s:
+  - [homomorphisms-theorem-9, 0.95, sign homomorphism and An]
+  - [term-families-alternating-group, 0.9, alternating group as kernel]
+  - [term-families-even, 0.85, parity]
+  p: []
+homomorphisms-problem-13:
+  s:
+  - [homomorphisms-theorem-9, 0.95, Z/6Z iso Z6 via first iso]
+  p: []
+homomorphisms-problem-14:
+  s:
+  - [homomorphisms-theorem-9, 0.95, product quotient via first iso]
+  p: []
+homomorphisms-problem-15:
+  s:
+  - [homomorphisms-theorem-9, 0.85, complex numbers application]
+  p: []
+homomorphisms-problem-16:
+  s:
+  - [homomorphisms-theorem-9, 0.9, Q*/<-1> iso Q+ application]
+  p: []
+homomorphisms-theorem-10:
+  s:
+  - [homomorphisms-theorem-9, 0.9, image order divides domain order — first iso corollary]
+  - [cosets_lagrange_normal-theorem-6, 0.85, Lagrange]
+  p: []
+homomorphisms-theorem-11:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, "the Second Isomorphism Theorem: HN/N iso H/(H cap N)"]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, normality of pieces]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, HN is a subgroup]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  - [homomorphisms-theorem-9, 0.8, built on the first]
+  p: []
+homomorphisms-theorem-12:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, "the Third Isomorphism Theorem: G/H iso (G/K)/(H/K)"]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, normality]
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, isomorphism]
+  - [homomorphisms-theorem-9, 0.8, built on the first]
+  p: []
+homomorphisms-theorem-13:
+  s:
+  - [term-homomorphisms-homomorphism, 0.9, "the Correspondence Theorem: subgroups of G containing N biject with subgroups of G/N"]
+  - [term-cosets_lagrange_normal-normal-subgroup, 0.95, normal subgroup]
+  - [term-subgroups_isomorphisms-subgroup, 0.95, subgroup lattices]
+  - [products_quotients-theorem-quotient-grp, 0.9, the quotient group]
+  p: []
