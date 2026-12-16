@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Source = Literal["mathlib", "judson"]
+Source = Literal["mathlib", "judson", "ernst"]
 NodeKind = Literal[
     "definition",
     "structure",
@@ -62,8 +62,8 @@ class Node(BaseModel):
     def tier_matches_source(self) -> "Node":
         if self.source == "mathlib" and self.tier is None:
             raise ValueError("mathlib nodes must have a tier")
-        if self.source == "judson" and self.tier is not None:
-            raise ValueError("judson nodes must not have a tier")
+        if self.source in ("judson", "ernst") and self.tier is not None:
+            raise ValueError("judson/ernst nodes must not have a tier")
         return self
 
 

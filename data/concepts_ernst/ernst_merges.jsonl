@@ -1,0 +1,50 @@
+{"concept_id": "ernst-alternating-group", "defines": "term-families-alternating-group", "merged_node": "families-definition-7", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-associative", "defines": "term-intro_groups-associative", "merged_node": "intro_groups-definition-2", "reason": "defined alongside commutative in one block", "role": "mention"}
+{"concept_id": "ernst-binary-operation", "defines": "term-intro_groups-binary-operation", "merged_node": "intro_groups-definition-1", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-cayley-diagram", "defines": "term-intro_groups-cayley-diagram", "merged_node": "intro_groups-definition-7", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-commutative-ring", "defines": "term-intro_rings-commutative", "merged_node": "intro_rings-definition-2", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-conjugate-subgroup", "defines": "term-cosets_lagrange_normal-conjugate-of-h-by-g", "merged_node": "cosets_lagrange_normal-definition-4", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-coset", "defines": "term-cosets_lagrange_normal-left", "merged_node": "cosets_lagrange_normal-definition-1", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-coset", "defines": "term-cosets_lagrange_normal-left", "merged_node": "term-cosets_lagrange_normal-right-cosets-of-h-containing-a", "reason": "the right variant in the same definition", "role": "mention"}
+{"concept_id": "ernst-dihedral-group", "defines": "term-families-dihedral-group", "merged_node": "families-definition-dihedral", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-division-ring", "defines": "term-intro_rings-division-ring", "merged_node": "intro_rings-definition-4", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-even-permutation", "defines": "term-families-even", "merged_node": "families-definition-6", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-even-permutation", "defines": "term-families-even", "merged_node": "term-families-odd", "reason": "odd is the complementary case in the same block", "role": "mention"}
+{"concept_id": "ernst-field", "defines": "term-intro_rings-field", "merged_node": "intro_rings-definition-5", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-generated-subgroup", "defines": "term-intro_groups-group-generated-by-s", "merged_node": "term-intro_groups-generates", "reason": "the generation relation", "role": "mention"}
+{"concept_id": "ernst-generating-set", "defines": "term-intro_groups-generating-set", "merged_node": "intro_groups-definition-6", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-generating-set", "defines": "term-intro_groups-generating-set", "merged_node": "term-intro_groups-minimal-generating-set", "reason": "minimality variant", "role": "mention"}
+{"concept_id": "ernst-group", "defines": "term-intro_groups-group", "merged_node": "intro_groups-definition-group", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-homomorphism-group", "defines": "term-homomorphisms-homomorphism", "merged_node": "homomorphisms-definition-1", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ideal", "defines": "term-intro_rings-ideal", "merged_node": "intro_rings-definition-11", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ideal", "defines": "term-intro_rings-ideal", "merged_node": "term-intro_rings-left-ideal", "reason": "one-sided variants named in the same block", "role": "mention"}
+{"concept_id": "ernst-ideal", "defines": "term-intro_rings-ideal", "merged_node": "term-intro_rings-right-ideal", "reason": "one-sided variants named in the same block", "role": "mention"}
+{"concept_id": "ernst-ideal", "defines": "term-intro_rings-ideal", "merged_node": "term-intro_rings-two-sided-ideal", "reason": "two-sided terminology in the same block", "role": "mention"}
+{"concept_id": "ernst-index", "defines": "term-cosets_lagrange_normal-index", "merged_node": "cosets_lagrange_normal-definition-2", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-integral-domain", "defines": "term-intro_rings-integral-domain", "merged_node": "intro_rings-definition-8", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-isomorphic", "defines": "term-subgroups_isomorphisms-isomorphic", "merged_node": "subgroups_isomorphisms-definition-iso", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-kernel-group", "defines": "term-homomorphisms-kernel", "merged_node": "homomorphisms-definition-2", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-maximal-ideal", "defines": "term-intro_rings-maximal-ideal", "merged_node": "intro_rings-definition-13", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-normal-subgroup", "defines": "term-cosets_lagrange_normal-normal-subgroup", "merged_node": "cosets_lagrange_normal-definition-3", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-normalizer", "defines": "term-cosets_lagrange_normal-normalizer-of-h-in-g", "merged_node": "cosets_lagrange_normal-definition-5", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-permutation", "defines": "term-families-permutation-of-a-set-a", "merged_node": "families-definition-3", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-permutation-group", "defines": "term-families-permutation-group", "merged_node": "families-definition-5", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-prime-ideal", "defines": "term-intro_rings-prime-ideal", "merged_node": "intro_rings-definition-14", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-principal-ideal", "defines": "term-intro_rings-principal-ideal", "merged_node": "intro_rings-definition-12", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-principal-ideal", "defines": "term-intro_rings-principal-ideal", "merged_node": "term-intro_rings-ideal-generated-by-a", "reason": "the general generated-ideal notion in the same block", "role": "mention"}
+{"concept_id": "ernst-ring", "defines": "term-intro_rings-ring", "merged_node": "intro_rings-definition-1", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ring", "defines": "term-intro_rings-ring", "merged_node": "term-intro_rings-addition", "reason": "the two operations are named in the same block", "role": "mention"}
+{"concept_id": "ernst-ring", "defines": "term-intro_rings-ring", "merged_node": "term-intro_rings-distributive-property", "reason": "the distributive property named in the same block", "role": "mention"}
+{"concept_id": "ernst-ring", "defines": "term-intro_rings-ring", "merged_node": "term-intro_rings-multiplication", "reason": "the two operations are named in the same block", "role": "mention"}
+{"concept_id": "ernst-ring-homomorphism", "defines": "term-intro_rings-ring-homomorphism", "merged_node": "intro_rings-definition-10", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ring-isomorphism", "defines": "term-intro_rings-isomorphism", "merged_node": "term-intro_rings-isomorphic-rings", "reason": "the isomorphic-rings relation named in the same block", "role": "mention"}
+{"concept_id": "ernst-ring-unit", "defines": "term-intro_rings-unit", "merged_node": "intro_rings-definition-7", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ring-unity", "defines": "term-intro_rings-ring-with-1", "merged_node": "intro_rings-definition-3", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-ring-unity", "defines": "term-intro_rings-ring-with-1", "merged_node": "term-intro_rings-identity", "reason": "Ernst calls the multiplicative identity the 'identity' of the ring", "role": "mention"}
+{"concept_id": "ernst-subgroup", "defines": "term-subgroups_isomorphisms-subgroup", "merged_node": "subgroups_isomorphisms-definition-1", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-subring", "defines": "term-intro_rings-subring", "merged_node": "intro_rings-definition-9", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-word", "defines": "term-intro_groups-word", "merged_node": "intro_groups-definition-5", "reason": "the defining block", "role": "mention"}
+{"concept_id": "ernst-word", "defines": "term-intro_groups-word", "merged_node": "term-intro_groups-alphabet", "reason": "the set of letters", "role": "mention"}
+{"concept_id": "ernst-word", "defines": "term-intro_groups-word", "merged_node": "term-intro_groups-empty-word", "reason": "the empty word", "role": "mention"}
+{"concept_id": "ernst-word", "defines": "term-intro_groups-word", "merged_node": "term-intro_groups-letter", "reason": "parts of words", "role": "mention"}
+{"concept_id": "ernst-zero-divisor", "defines": "term-intro_rings-zero-divisor", "merged_node": "intro_rings-definition-6", "reason": "the defining block", "role": "mention"}

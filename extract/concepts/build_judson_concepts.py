@@ -45,10 +45,10 @@ def slugify(text: str) -> str:
 
 
 def auto_id(node_id: str) -> str:
-    return node_id.removeprefix("judson-")
+    return node_id.removeprefix("judson-").removeprefix("ernst-")
 
 
-def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
+def build(spec_path: Path, nodes_path: Path, out_dir: Path, source: str = "judson", result_kinds: frozenset[str] = THEOREM_LIKE) -> dict:
     spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
     nodes = load_jsonl(nodes_path)
     by_id = {node["id"]: node for node in nodes}
@@ -70,11 +70,11 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
         if not defines:
             raise ValueError(f"concept {concept_id!r} has no defines realization")
         assign(defines, concept_id, "defines")
-        realizations.append(Realization(source="judson", node_id=defines, role="defines"))
+        realizations.append(Realization(source=source, node_id=defines, role="defines"))
         for row in entry.get("mentions") or []:
             node_id, reason = row[0], (row[1] if len(row) > 1 else "synonym or duplicate term")
             assign(node_id, concept_id, "mention")
-            realizations.append(Realization(source="judson", node_id=node_id, role="mention"))
+            realizations.append(Realization(source=source, node_id=node_id, role="mention"))
             merges.append(
                 JudsonMerge(
                     concept_id=concept_id,
@@ -90,7 +90,7 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
             node_id, role = row[0], row[1]
             reason = row[2] if len(row) > 2 else "additional realization"
             assign(node_id, concept_id, role)
-            realizations.append(Realization(source="judson", node_id=node_id, role=role))  # type: ignore[arg-type]
+            realizations.append(Realization(source=source, node_id=node_id, role=role))  # type: ignore[arg-type]
             merges.append(
                 JudsonMerge(
                     concept_id=concept_id, defines=defines, merged_node=node_id,
@@ -119,7 +119,7 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
             continue
         kind = node["kind"]
         concept_id = auto_id(node_id)
-        if kind in THEOREM_LIKE:
+        if kind in result_kinds:
             concept_id = result_overrides.get(node_id, concept_id)
             concept_kind = "result"
         elif kind == "example":
@@ -127,6 +127,9 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
             concept_kind = "concept"
         elif kind == "term":
             concept_id = example_overrides.get(node_id, slugify(node["name"]))
+            concept_kind = "concept"
+        elif kind == "definition":
+            concept_id = example_overrides.get(node_id, concept_id)
             concept_kind = "concept"
         else:
             raise ValueError(f"unexpected judson node kind {kind!r}")
@@ -140,7 +143,7 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
             description=desc_overrides.get(concept_id, ""),
             aliases=[],
             kind=concept_kind,
-            realizations=[Realization(source="judson", node_id=node_id, role="defines")],
+            realizations=[Realization(source=source, node_id=node_id, role="defines")],
         )
 
     missing = [node["id"] for node in nodes if node["id"] not in assigned]
@@ -148,9 +151,9 @@ def build(spec_path: Path, nodes_path: Path, out_dir: Path) -> dict:
         raise ValueError(f"unassigned judson nodes: {missing[:10]}")
 
     ordered = sorted(concepts.values(), key=lambda c: c.id)
-    write_jsonl(out_dir / "judson_concepts.jsonl", [c.model_dump(mode="json") for c in ordered])
+    write_jsonl(out_dir / f"{source}_concepts.jsonl", [c.model_dump(mode="json") for c in ordered])
     merge_rows = sorted(merges, key=lambda m: (m.concept_id, m.merged_node))
-    write_jsonl(out_dir / "judson_merges.jsonl", [m.model_dump(mode="json") for m in merge_rows])
+    write_jsonl(out_dir / f"{source}_merges.jsonl", [m.model_dump(mode="json") for m in merge_rows])
     stats = {
         "concepts": len(ordered),
         "result_concepts": sum(1 for c in ordered if c.kind == "result"),
@@ -166,8 +169,12 @@ def main() -> int:
     parser.add_argument("--spec", type=Path, default=Path("extract/concepts/judson_concepts.yaml"))
     parser.add_argument("--nodes", type=Path, default=Path("data/judson/nodes.jsonl"))
     parser.add_argument("--out", type=Path, default=Path("data/concepts"))
+    parser.add_argument("--source", default="judson")
+    parser.add_argument("--result-kinds", default=None,
+                        help="comma-separated kinds treated as result concepts (default: theorem-like)")
     args = parser.parse_args()
-    build(args.spec, args.nodes, args.out)
+    result_kinds = frozenset(args.result_kinds.split(",")) if args.result_kinds else THEOREM_LIKE
+    build(args.spec, args.nodes, args.out, source=args.source, result_kinds=result_kinds)
     return 0
 
 
