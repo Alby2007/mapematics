@@ -841,3 +841,123 @@ of correspondences, property transfer is structural transport, plain
 equivalences are the weakest correspondence evidence. These weights are a
 priori and frozen; the review finding (FTGT buried at 363) is motivation
 recorded BEFORE running, not a tuning target.
+
+---
+
+## Brief 7 pre-registration (frozen before any prediction is tested in Lean)
+
+This section is the pre-registration for Part B. It was committed **before** any
+file under `lean/predictions/` existed. After the freeze, generators, ranking
+formulas and the frozen lists may not change; bugs are fixed in separately
+versioned re-freezes with both versions reported.
+
+### The dictionary (B1)
+
+Evidence channels, all pre-existing repo artifacts: proof-reuse detector output,
+the judson-alone and fields-era statement-detector runs, the two cross-author
+runs, alignment realizations for the mathlib translation. A cross-discipline
+pair of judson-layer concepts enters the dictionary iff ALL of:
+
+1. evidence: proof-reuse evidence (any score), OR judson-alone score >= 0.90,
+   OR fields-statement score >= 0.75. The 0.75 bar is calibrated to the brief's
+   own canonical examples: `subgroup`<->`subring` scores 0.753 in the statement
+   evidence; definitional pairs score low because their texts are short.
+2. neither side is example-defined (a `defines` realization on an example node);
+   mirrored worked examples are not role correspondences.
+3. best-match test: at least one side ranks the other among its top-5
+   cross-discipline partners across all channels. Full reciprocity was
+   considered and rejected: hub concepts (subgroup) have coincidental-strong
+   partners (localization vocabulary) that evict the true partner from their
+   own top-5 while the reverse ranking keeps it 2nd. Noise admitted by the
+   one-sided rule costs prediction quality, not validity.
+
+Kinds are recorded but unrestricted; generator 1 uses concept-kind pairs only.
+The mathlib translation uses each concept's union-v2 alignment realizations
+(first realization primary). Known honest limitation: `group`<->`ring` (0.745)
+falls below the bar; the ambient-class translation it would supply is absent,
+so transferred statements keep source-discipline class instances — one of the
+mechanisms by which translations are false, which is legitimate experimental
+material.
+
+### Generator 1 — transfer gaps
+
+- translation table: decl->decl pairs from translatable concept-kind dictionary
+  entries, plus namespace-root maps when both decls are namespaced in parallel.
+- sort-check: type-valued decls substitute only for type-valued, prop-valued
+  for prop-valued, term for term (sorts inferred from statement heads).
+- candidates: theorem/instance/definition nodes of the source discipline in
+  mathlib_fields1 mentioning the source decl, junk-filtered (the documented
+  `_apply`/`aux`/`proofskin`/`_eq_N`/rec/casesOn rule).
+- translation: longest-first literal token substitution over the pretty type.
+- match test: token-multiset Jaccard >= 0.6 against any same-kind declaration
+  of the target discipline that mentions the target decl = already in mathlib.
+- **ranking formula (frozen):** score = dictionary best_score x (0.1 + sim),
+  where sim is the Jaccard similarity of the translated statement against its
+  nearest miss in the target discipline. Rationale: transfer is plausible
+  exactly when the target discipline has the vocabulary of the statement;
+  zero-overlap translations are almost always meaningless substitutions.
+
+### Generator 2 — structural holes
+
+- neighbourhoods: judson edges lifted to concept level, either relation/direction.
+- carried correspondence: neighbour n of cA carried onto neighbour m of cB if the
+  dictionary contains (n, m) in either orientation; at most one carry per neighbour.
+- hole: disciplines differ, pair absent from the dictionary and from every evidence
+  channel at link strength (>= 0.75 statement, any proofreuse), carried >= 2,
+  translatable >= 2, carried/translatable >= 0.5.
+- Lean statements: synthesized only where a canonical template applies; most rows
+  honestly carry none and are ill_formed at audit — the brief's 'where possible'
+  clause. The ill-formed fraction is itself reported per generator.
+- **ranking formula (frozen):** score = carried_fraction x ln(1 + carried_count)
+  x mean dictionary best_score of the carried pairs.
+
+### Generator 3 — unification gaps
+
+- shapes: pretty types tokenized, dictionary-canonicalized (both members of a
+  translatable pair map to a joint canonical token), namespaces stripped.
+- candidates: cross-discipline pairs sharing >= 3 rare (df <= 40) canonical
+  tokens, full-shape Jaccard >= 0.7; neither may appear in the other's proof
+  dependencies and no third declaration may consume both.
+- **ranking formula (frozen):** score = ln(1 + shape token count) x
+  discipline-pair weight (group-ring 1.0, other pairs 0.8) x similarity.
+
+### Freeze procedure (B3)
+
+1. top 40 of each generator by the frozen formulas, duplicates across generators
+   removed (first occurrence kept, generator priority: transfer, structural,
+   unification — the priority order is itself frozen here).
+2. random baseline: 20 predictions drawn uniformly at random (seed 20260217)
+   from each generator's full output INCLUDING rows outside the top lists.
+3. frozen files: `data/predictions/frozen_v1.jsonl` and
+   `data/predictions/baseline_v1.jsonl`, sha256 of each recorded below and in
+   the freeze commit message. Lean testing starts only after the freeze commit.
+4. unification predictions carry their two instance statements verbatim as the
+   Lean artifacts (the generalisation itself is not mechanizable; outcomes will
+   mostly be open or known_in_mathlib — that is expected and reported).
+
+### Test budgets (Part C, frozen)
+
+- exact?: one compile per prediction, maxHeartbeats 800000, wall timeout 120 s.
+- automation pass: a single combined file per prediction trying, in order,
+  `apply?`-style term search is NOT mechanized; the automation pass is
+  `aesop` (300 s cap), then `simp`/`decide` only where the statement shape
+  admits. Fixed wall budget 5 minutes per prediction for the whole automation pass.
+- agent proof attempt: up to 20 minutes wall per prediction, only for
+  predictions that survive exact?/automation, prioritised in frozen-list order
+  until the global agent compute budget is exhausted; the remainder are `open`
+  with the budget-exhaustion note. `open` is an honest outcome per the brief.
+- disproof: small-case counterexample search (`decide` on concrete finite
+  instances) attempted for universally-quantified finite-checkable statements;
+  explicit negation proofs where the negation is automation-closeable.
+
+### Freeze record (committed before any lean/predictions file existed)
+
+- `data/predictions/frozen_v1.jsonl` — 87 predictions (40 transfer, 40 structural,
+  7 unification; unification yielded only 7 total) — sha256
+  `a7f274ee55cee4f6ce32ae0a5e2782b3e406ea993d69f4171337988786be424c`
+- `data/predictions/baseline_v1.jsonl` — 47 random-baseline predictions
+  (20+20+7, seed 20260217) — sha256
+  `dda14b2d58259c3b3cc6ac1229ff668f82bcfbe57017d94ef70aa9b4de619051`
+- B4 audit at freeze time: 27/87 frozen ill-formed (all structural rows without
+  synthesizable statements), 19/47 baseline ill-formed. They stay in the lists
+  and count as failures per the brief.
