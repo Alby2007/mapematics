@@ -1,0 +1,14 @@
+{"id": "tc-field-to-divisionring", "kind": "typeclass_weakening", "replaces": ["Field"], "with": ["DivisionRing"], "note": "one step down the algebraic hierarchy"}
+{"id": "tc-field-to-commring-domain", "kind": "typeclass_weakening", "replaces": ["Field"], "with": ["CommRing", "IsDomain"], "note": "invertibility dropped, commutativity kept"}
+{"id": "tc-divisionring-to-ring", "kind": "typeclass_weakening", "replaces": ["DivisionRing"], "with": ["Ring"], "note": "invertibility dropped"}
+{"id": "tc-commring-to-ring", "kind": "typeclass_weakening", "replaces": ["CommRing"], "with": ["Ring"], "note": "commutativity dropped"}
+{"id": "tc-isdomain-to-nozerodivisors", "kind": "typeclass_weakening", "replaces": ["IsDomain"], "with": ["NoZeroDivisors"], "note": "commutativity requirement of IsDomain dropped"}
+{"id": "tc-commgroup-to-group", "kind": "typeclass_weakening", "replaces": ["CommGroup"], "with": ["Group"], "note": "commutativity dropped"}
+{"id": "tc-group-to-divisionmonoid", "kind": "typeclass_weakening", "replaces": ["Group"], "with": ["DivisionMonoid"], "note": "multiplicative inverse weakened to division monoid"}
+{"id": "tc-group-to-monoid", "kind": "typeclass_weakening", "replaces": ["Group"], "with": ["Monoid"], "note": "invertibility dropped entirely"}
+{"id": "tc-fintype-drop", "kind": "hypothesis_dropping", "replaces": ["Fintype"], "with": [], "note": "finiteness instance removed"}
+{"id": "tc-finite-drop", "kind": "hypothesis_dropping", "replaces": ["Finite"], "with": [], "note": "finiteness instance removed"}
+{"id": "tc-modulefinite-drop", "kind": "hypothesis_dropping", "replaces": ["Module.Finite"], "with": [], "note": "finite-dimensionality dropped"}
+{"id": "hyp-drop-one", "kind": "hypothesis_dropping", "replaces": ["<one explicit named hypothesis>"], "with": [], "note": "remove one explicit (non-instance) hypothesis at a time - instantiated per candidate"}
+{"id": "map-tier1-transfer", "kind": "map_guided_transfer", "replaces": ["<source structure per dictionary pair>"], "with": ["<target structure per dictionary pair>"], "note": "Tier-1 dictionary pairs only, target restricted to weaker/sibling structure"}
+{"id": "map-tier2-transfer", "kind": "map_guided_transfer", "replaces": ["<source structure per dictionary pair>"], "with": ["<target structure per dictionary pair>"], "note": "Tier-2 dictionary pairs, same restriction"}
