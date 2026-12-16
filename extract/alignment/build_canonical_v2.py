@@ -152,7 +152,7 @@ def main() -> int:
     for path in ("data/alignment/v3.1/alignment.jsonl", "data/alignment/rings_v1.2/alignment.jsonl"):
         for r in load_jsonl(ROOT / path):
             judson_align[r["judson_concept_id"]] = r
-    ernst_align = {r["judson_concept_id"]: r for r in load_jsonl(ROOT / "data/alignment/ernst/alignment.jsonl")}
+    ernst_align = {r["judson_concept_id"]: r for r in load_jsonl(ROOT / "data/alignment/ernst_v2/alignment.jsonl")}
 
     matched_to = {}
     for r in rows:

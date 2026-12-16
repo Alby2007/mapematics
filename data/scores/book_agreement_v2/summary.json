@@ -4,8 +4,8 @@
  "judson_canonical_edges": 134,
  "ernst_canonical_edges": 216,
  "consensus_edges": 80,
- "null_overlap_mean": 14.87,
- "null_overlap_max": 24,
+ "null_overlap_mean": 15.05,
+ "null_overlap_max": 22,
  "judson_share_reproduced": 0.597,
  "ernst_share_reproduced": 0.3704,
  "confirmation": {
