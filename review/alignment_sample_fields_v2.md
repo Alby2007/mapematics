@@ -23,7 +23,8 @@ lean_verified: not_applicable
 
 Justification: IsAlgClosed k is exactly the algebraically-closed predicate — every nonconstant polynomial over k splits/has a root
 
-verdict:
+verdict: ok
+note: Mathlib's definition (every polynomial splits) is equivalent to Judson's (every nonconstant polynomial has a root).
 
 ## 2. `algebraically-closed-linear-factors` — proposed: **exact** (confidence 0.8)
 
@@ -42,7 +43,7 @@ lean_verified: not_applicable
 
 Justification: algebraically closed iff every polynomial splits into linear factors — IsAlgClosed is defined by the splitting property of polynomials
 
-verdict:
+verdict: ok
 
 ## 3. `basis-cardinality-invariance` — proposed: **exact** (confidence 0.85)
 
@@ -61,7 +62,8 @@ lean_verified: not_applicable
 
 Justification: any two bases have the same cardinality — in mathlib this is the well-definedness of rank/finrank (mk_eq_mk_of_basis or rank_eq_card_basis); the invariance is exactly what makes finrank a function of the module only
 
-verdict:
+verdict: wrong
+note: Result realized by the bare Module.finrank definition. mk_eq_mk_of_basis (Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean, in the data) states that any two bases have the same cardinality.
 
 ## 4. `dual-basis` — proposed: **exact** (confidence 0.8)
 
@@ -77,7 +79,7 @@ lean_verified: not_applicable
 
 Justification: the dual basis of an ordered basis — exactly Module.Basis.dualBasis (boundary node, validated per the Ernst v2 boundary convention). The v1 absence claim was false.
 
-verdict:
+verdict: ok
 
 ## 5. `fields-corollary-1` — proposed: **exact** (confidence 0.85)
 
@@ -96,7 +98,8 @@ lean_verified: not_applicable
 
 Justification: iterated tower law over a chain of fields — induction on Module.finrank_mul_finrank; no separate iterated form needed since the binary form composes
 
-verdict:
+verdict: ok
+note: Binary tower law composes; fine.
 
 ## 6. `fields-corollary-2` — proposed: **exact** (confidence 0.8)
 
@@ -115,7 +118,8 @@ lean_verified: not_applicable
 
 Justification: deg q divides deg p for beta in F(alpha) — the divisibility form of the tower law on simple extensions; mathlib carries this via finrank divisibility in towers
 
-verdict:
+verdict: wrong
+note: Wrong lemma: finrank_adjoin_simple_eq_one_iff is about degree 1. minpoly.degree_dvd (Mathlib/FieldTheory/IntermediateField/Adjoin/Basic.lean, in the data) is exactly 'deg q divides deg p'.
 
 ## 7. `fields-corollary-4` — proposed: **exact** (confidence 0.8)
 
@@ -134,7 +138,7 @@ lean_verified: not_applicable
 
 Justification: no proper algebraic extensions of an algebraically closed field — exactly IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic (the only algebraic intermediate field is the base)
 
-verdict:
+verdict: ok
 
 ## 8. `finite-field-multiplicative-cyclic` — proposed: **exact** (confidence 0.9)
 
@@ -160,7 +164,7 @@ theorem check_finite_field_multiplicative_cyclic  (F : Type*) [Field F] (G : Sub
 
 Justification: finite subgroups of the multiplicative group of a field are cyclic — instIsCyclicUnitsOfFinite is exactly this as an instance
 
-verdict:
+verdict: ok
 
 ## 9. `fixed-field` — proposed: **exact** (confidence 0.9)
 
@@ -176,7 +180,7 @@ lean_verified: not_applicable
 
 Justification: IntermediateField.fixedField G is exactly the fixed field of a subgroup of automorphisms — same definition
 
-verdict:
+verdict: ok
 
 ## 10. `fixing-automorphisms-form-group` — proposed: **exact** (confidence 0.85)
 
@@ -195,7 +199,7 @@ lean_verified: not_applicable
 
 Justification: the F-fixing automorphisms form a group — mathlib packages exactly this as IntermediateField.fixingSubgroup, a subgroup of the automorphism group
 
-verdict:
+verdict: ok
 
 ## 11. `frobenius-map` — proposed: **exact** (confidence 0.85)
 
@@ -211,7 +215,8 @@ lean_verified: not_applicable
 
 Justification: the Frobenius automorphism alpha -> alpha^p is FiniteField.frobeniusAlgEquivOfAlgebraic (and the ring-theoretic frobeniusAlgHom) — mathlib packages it as an algebra equivalence, exactly the automorphism Judson describes
 
-verdict:
+verdict: wrong
+note: The 'of order n' claim has no realization although FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic is in the data. Should list it, or be partial.
 
 ## 12. `galois-corollary-2` — proposed: **exact** (confidence 0.85)
 
@@ -230,7 +235,7 @@ lean_verified: not_applicable
 
 Justification: the fixed field of a subgroup of aut(F) — same realization, instantiated at subgroup
 
-verdict:
+verdict: ok
 
 ## 13. `galois-corollary-3` — proposed: **exact** (confidence 0.8)
 
@@ -249,7 +254,8 @@ lean_verified: not_applicable
 
 Justification: a finite group with F = K_G is the full Galois group — the order-squeeze follows from the correspondence equalities
 
-verdict:
+verdict: wrong
+note: Different statement: fixedField_eq_iff_fixingSubgroup_eq assumes E/F is already Galois. Judson's corollary is Artin's: G = Aut(K/F) when F = K_G. FixedPoints.toAlgAutMulEquiv / FixedPoints.toAlgHom_bijective (in the data) are the match.
 
 ## 14. `galois-extension-characterizations` — proposed: **exact** (confidence 0.85)
 
@@ -280,7 +286,8 @@ theorem check_galois_extension_characterizations  {F E : Type*} [Field F] [Field
 
 Justification: finite normal separable iff splitting field of separable polynomial iff fixed field of finite group — mathlib's IsGalois is normal+separable by definition and the iff-characterizations exist (isGalois_iff family)
 
-verdict:
+verdict: wrong
+note: Lean is verified_partial yet the label is exact, and the 'splitting field of a separable polynomial' claim is mapped to isGalois_iff, which doesn't state it. IsGalois.tfae (in the data) covers the equivalences.
 
 ## 15. `galois-field` — proposed: **exact** (confidence 0.9)
 
@@ -296,7 +303,7 @@ lean_verified: not_applicable
 
 Justification: GaloisField p n is exactly Judson's GF(p^n) — the unique finite field of order p^n
 
-verdict:
+verdict: ok
 
 ## 16. `galois-group-permutes-roots` — proposed: **exact** (confidence 0.85)
 
@@ -315,7 +322,7 @@ lean_verified: not_applicable
 
 Justification: elements of the Galois group permute the roots of a polynomial over the base — exactly mathlib's Polynomial.Gal.galAction, the action of the Galois group on the root set
 
-verdict:
+verdict: ok
 
 ## 17. `simple-extension-isomorphism` — proposed: **exact** (confidence 0.8)
 
@@ -334,7 +341,8 @@ lean_verified: not_applicable
 
 Justification: F(alpha) ~= F[x]/<p(x)> — AdjoinRoot is literally defined as the quotient by the span of the polynomial, and the equivalence to the adjoined intermediate field is the aeval/adjoin machinery (Minpoly.toAdjoin surjectivity)
 
-verdict:
+verdict: wrong
+note: AdjoinRoot.Minpoly.toAdjoin is a surjective map, not the isomorphism. minpoly.equivAdjoin (in the data) is F[x]/<p> isomorphic to F(alpha).
 
 ## 18. `splitting-field-existence` — proposed: **exact** (confidence 0.85)
 
@@ -353,7 +361,7 @@ lean_verified: not_applicable
 
 Justification: every polynomial has a splitting field — mathlib's Polynomial.SplittingField p is the constructed type; existence is by construction
 
-verdict:
+verdict: ok
 
 ## 19. `tower-law` — proposed: **exact** (confidence 0.9)
 
@@ -380,7 +388,8 @@ theorem check_tower_law_p1  (F E K : Type*) [Field F] [Field E] [Field K]
 
 Justification: [K:F] = [K:E][E:F] is exactly Module.finrank_mul_finrank for the scalar tower
 
-verdict:
+verdict: ok
+note: But A3 asked for this to be partial or to check 'K is finite over F'; it's still verified_full on the degree equation alone.
 
 ## 20. `basis-vector-space` — proposed: **more_general** (confidence 0.9)
 
@@ -398,7 +407,7 @@ lean_verified: not_applicable
 
 Justification: Module.Basis i R M is a basis indexed by i as an equivalence with the canonical free module; covers modules over semirings — strictly more general, and packaged as an equivalence rather than a property of a set
 
-verdict:
+verdict: ok
 
 ## 21. `direct-sum-vector-spaces` — proposed: **more_general** (confidence 0.75)
 
@@ -416,7 +425,7 @@ lean_verified: not_applicable
 
 Justification: the direct sum of vector spaces — mathlib's DirectSum is the direct sum of an indexed family of modules over a ring (boundary node in Mathlib/Algebra/DirectSum/Basic.lean, validated per the Ernst v2 boundary convention). more_general: modules over rings, indexed families rather than two vector spaces; the v1 'outside the bounded slice' absence claim was false — the boundary rule applies.
 
-verdict:
+verdict: ok
 
 ## 22. `subspace` — proposed: **more_general** (confidence 0.9)
 
@@ -434,7 +443,7 @@ lean_verified: not_applicable
 
 Justification: a subspace of a vector space is a submodule; mathlib's Submodule covers modules over any semiring (boundary node in the bounded slice — the structure itself lives outside the extracted prefixes)
 
-verdict:
+verdict: ok
 
 ## 23. `conjugate-fields` — proposed: **none** (confidence 0.7)
 
@@ -448,7 +457,7 @@ lean_verified: not_applicable
 
 Justification: conjugate intermediate fields appear inside the normal-closure machinery, not as a defined predicate in scope
 
-verdict:
+verdict: ok
 
 ## 24. `fields-corollary-6` — proposed: **none** (confidence 0.85)
 
@@ -462,7 +471,7 @@ lean_verified: not_applicable
 
 Justification: constructible numbers algebraic — geometric constructibility not in scope
 
-verdict:
+verdict: ok
 
 ## 25. `finite-example-factor-x7-1` — proposed: **none** (confidence 0.6)
 
@@ -476,7 +485,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 26. `galois-example-group-xn-1` — proposed: **none** (confidence 0.6)
 
@@ -490,7 +499,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 27. `galois-example-x5` — proposed: **none** (confidence 0.6)
 
@@ -504,7 +513,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 28. `polynomial-code` — proposed: **none** (confidence 0.9)
 
@@ -518,7 +527,7 @@ lean_verified: not_applicable
 
 Justification: coding theory is outside mathlib's algebra scope; no realization
 
-verdict:
+verdict: ok
 
 ## 29. `finite-field-subfields` — proposed: **partial** (confidence 0.8)
 
@@ -538,7 +547,7 @@ lean_verified: not_applicable
 
 Justification: subfields of GF(p^n) correspond to divisors m of n — mathlib: embeddings exist iff the finrank divides (FiniteField.nonempty_algHom_iff_finrank_dvd), covering existence and the divisibility constraint; the uniqueness-as-subset claim (exactly one subfield of each order) is not a packaged mathlib lemma in scope
 
-verdict:
+verdict: ok
 
 ## 30. `irreducible-separable-criteria` — proposed: **partial** (confidence 0.8)
 
@@ -558,7 +567,7 @@ lean_verified: not_applicable
 
 Justification: two bundled claims: irreducibles are separable in characteristic zero (Irreducible.separable covers the perfect-field cases including char 0), and in char p unless a polynomial in x^p — the second refined criterion is not a single mathlib lemma
 
-verdict:
+verdict: ok
 
 ## 31. `dimension` — proposed: **reformulated** (confidence 0.85)
 
@@ -574,7 +583,7 @@ lean_verified: not_applicable
 
 Justification: the dimension is Module.finrank R M (the common cardinality of bases, as a natural number, 0 for infinite-dimensional); mathlib also has Module.rank for the cardinal-valued version — finrank matches Judson's finite-dimensional usage
 
-verdict:
+verdict: ok
 
 ## 32. `extension-by-radicals` — proposed: **reformulated** (confidence 0.75)
 
@@ -590,7 +599,7 @@ lean_verified: not_applicable
 
 Justification: extension by radicals — same mathlib object as solvable-by-radicals (solvableByRad F E); the two Judson concepts share a defining text block and both map to the radical-closure intermediate field. Reformulated as there.
 
-verdict:
+verdict: ok
 
 ## 33. `extension-field` — proposed: **reformulated** (confidence 0.85)
 
@@ -606,7 +615,7 @@ lean_verified: not_applicable
 
 Justification: Judson: E is an extension of F when F is a subfield of E. mathlib has no 'extension' type — extensions are algebra maps Algebra F E (injective homomorphisms) and the subextensions are IntermediateField F E. The algebraic content coincides but the packaging is different
 
-verdict:
+verdict: ok
 
 ## 34. `linearly-dependent` — proposed: **reformulated** (confidence 0.8)
 
@@ -622,7 +631,7 @@ lean_verified: not_applicable
 
 Justification: mathlib has no separate 'dependent' definition; dependence is the negation of LinearIndependent (Fintype.not_linearIndependent_iff characterizes it by a nontrivial zero combination)
 
-verdict:
+verdict: ok
 
 ## 35. `primitive-element` — proposed: **reformulated** (confidence 0.8)
 
@@ -638,7 +647,7 @@ lean_verified: not_applicable
 
 Justification: a primitive element alpha is one with F(alpha) = the whole extension (adjoin F {alpha} = top); a property, not a definition, in mathlib
 
-verdict:
+verdict: ok
 
 ## 36. `root-multiplicity` — proposed: **reformulated** (confidence 0.8)
 
@@ -654,7 +663,7 @@ lean_verified: not_applicable
 
 Justification: the multiplicity of a as a root of p — Polynomial.rootMultiplicity a p is the same notion (greatest power of X - C a dividing p), in scope in the polynomial roots files. Reformulated only because mathlib defines it for rings generally, with the field case a specialization.
 
-verdict:
+verdict: ok
 
 ## 37. `solvable-by-radicals` — proposed: **reformulated** (confidence 0.75)
 
@@ -670,7 +679,7 @@ lean_verified: not_applicable
 
 Justification: solvable by radicals — mathlib's solvableByRad F E is the intermediate field of radical-expressible elements, in scope in Mathlib/FieldTheory. Reformulated: Judson defines the chain property of an extension (F_i = F_{i-1}(alpha_i) with alpha_i^n in F_{i-1}); mathlib packages the maximal radical subextension as a structure. The v1 absence claim was false.
 
-verdict:
+verdict: ok
 
 ## 38. `solvable-by-radicals-solvable-group` — proposed: **reformulated** (confidence 0.75)
 
@@ -689,7 +698,7 @@ lean_verified: not_applicable
 
 Justification: solvable by radicals implies solvable Galois group — mathlib's isSolvable_gal_minpoly: any element of solvableByRad has a minimal polynomial whose Galois group is solvable. Reformulated: mathlib quantifies over elements of the radical closure and their minimal polynomials rather than over polynomials whose roots are radical-expressible, and drops the characteristic-zero hypothesis. The v1 absence claim was false.
 
-verdict:
+verdict: ok
 
 ## 39. `splitting-field` — proposed: **reformulated** (confidence 0.8)
 
@@ -705,7 +714,7 @@ lean_verified: not_applicable
 
 Justification: Polynomial.SplittingField p is THE splitting field as a type constructed by adjoining roots; the property of being a splitting field (IsSplittingField) exists too — Judson's definition-by-minimality is reformulated as a construction plus a universal property
 
-verdict:
+verdict: ok
 
 ## 40. `vect-proposition-4` — proposed: **reformulated** (confidence 0.75)
 
@@ -724,4 +733,4 @@ lean_verified: not_applicable
 
 Justification: dependent iff some vector is a combination of the others — mathlib's not_linearIndependent characterizations give the nontrivial-combination form; the single-vector-as-combination form is close but not the packaged lemma
 
-verdict:
+verdict: ok
