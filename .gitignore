@@ -39,3 +39,13 @@ data/bridges/analogies_statement.jsonl
 data/bridges/analogies_structural.jsonl
 data/bridges/analogies_mathlib.jsonl
 data/bridges/analogies_combined.jsonl
+
+# Ring-theory mathlib graphs: large regenerable outputs (same convention as data/mathlib)
+data/mathlib_rings/
+data/mathlib_rings2/
+data/mathlib_rings3/nodes.jsonl
+data/mathlib_rings3/nodes.full.jsonl
+data/mathlib_rings3/edges.jsonl
+data/mathlib_rings3/edges.full.jsonl
+data/mathlib_rings3/raw_environment.jsonl
+data/mathlib_rings3/extract_log.txt
