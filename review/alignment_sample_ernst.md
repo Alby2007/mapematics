@@ -1,6 +1,6 @@
 # Alignment review sample — Ernst to mathlib (Brief 5)
 
-alignment-sha256: 999d4c0ecd0364a6fbc97a9db7501c5d1a5c9b130206add309dfb5549b76123b
+alignment-sha256: 18397d109c667592bad4f11b2418b0605a9dc19c14f5c06cfdad001e1023e3dd
 seed: 20250615
 
 40 alignments drawn by seeded random from the FINAL Ernst alignment,

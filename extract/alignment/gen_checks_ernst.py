@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .check_specs_ernst import NOT_FORMALISED, SPECS
+from .check_specs_ernst import NOT_FORMALISED, SPECS, WITNESSES
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKS = ROOT / "lean/ernst_checks"
@@ -75,6 +75,28 @@ def main() -> int:
             path = CHECKS / f"{cid}{suffix}.lean"
             path.write_text(text, encoding="utf-8", newline="\n")
             count += 1
+
+    # witness files: theorem check_<id>_witness<statement> := by exact <witness>
+    for cid, spec in sorted(WITNESSES.items()):
+        kind = spec[0]
+        name, stmt = names.get(cid, (cid, ""))
+        comment_lines = "\n".join(
+            "-- " + line for line in (f"Ernst ({name}): {stmt[:600]}").splitlines()
+        )
+        if kind == "exact":
+            theorem_name = f"check_{cid.replace('-', '_')}_witness"
+            body = f"theorem {theorem_name}{spec[2]} := by\n  exact {spec[1]}\n"
+        else:
+            raise ValueError(f"unknown witness kind {kind}")
+        wtext = (
+            header
+            + "\n\n"
+            + comment_lines
+            + f"\n\n-- witness check ({kind})\n"
+            + body
+        )
+        (CHECKS / f"{cid}__witness.lean").write_text(wtext, encoding="utf-8", newline="\n")
+        count += 1
     print(f"wrote {count} check files to {CHECKS.relative_to(ROOT)} (+{len(NOT_FORMALISED)} not-formalised)")
     return 0
 

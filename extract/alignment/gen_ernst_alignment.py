@@ -126,6 +126,19 @@ def main() -> int:
         if l.strip():
             mathlib_nodes.add(json.loads(l)["id"])
 
+    lean_status = {}
+    lean_path = ROOT / "data/alignment/ernst/lean_checks.jsonl"
+    if lean_path.exists():
+        for l in open(lean_path, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                cid = r["concept_id"]
+                # any failed part dominates; verified only if all parts verify
+                prev = lean_status.get(cid)
+                if r["status"] != "verified" or prev == r["status"] or prev is None:
+                    lean_status[cid] = r["status"] if prev != "failed" else "failed"
+        lean_status = {cid: ("verified" if s == "verified" else s) for cid, s in lean_status.items()}
+
     rows = []
     unassigned = []
     bad_refs = []
@@ -144,7 +157,7 @@ def main() -> int:
                 "mathlib_realizations": [{"node_id": mid, "role": role, "seed": False, "source": "mathlib"} for mid, role in reals],
                 "confidence": float(conf),
                 "justification": just,
-                "lean_verified": "not_applicable",
+                "lean_verified": lean_status.get(cid, "not_applicable"),
                 "typeclass_general": "False",
             }
             if cm:

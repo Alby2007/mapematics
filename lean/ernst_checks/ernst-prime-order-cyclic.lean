@@ -218,7 +218,7 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Ernst (cosets_lagrange_normal theorem 8): For every prime $p$, if $G$ has order $p$, then $G\cong \mathbb{Z}_p$.
 
 set_option maxHeartbeats 800000 in
-theorem check_ernst_prime_order_cyclic  (G : Type*) [Group G] [Fintype G] (p : ℕ) (hp : Nat.Prime p)
-    (hcard : Fintype.card G = p) :
+theorem check_ernst_prime_order_cyclic  (G : Type*) [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+    (hcard : Nat.card G = p) :
     IsCyclic G := by
   exact?

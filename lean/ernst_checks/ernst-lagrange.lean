@@ -218,6 +218,6 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Ernst (cosets_lagrange_normal theorem 6): Let $G$ be a finite group and let $H\leq G$. Then $|H|$ divides $|G|$.
 
 set_option maxHeartbeats 800000 in
-theorem check_ernst_lagrange  (G : Type*) [Group G] [Fintype G] (H : Subgroup G) :
-    Fintype.card H ∣ Fintype.card G := by
+theorem check_ernst_lagrange  (G : Type*) [Group G] (H : Subgroup G) [Finite G] :
+    Nat.card H ∣ Nat.card G := by
   exact?

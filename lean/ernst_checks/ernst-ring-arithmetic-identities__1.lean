@@ -215,9 +215,9 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
--- Ernst (homomorphisms theorem 9): Let $G_1$ and $G_2$ be groups and suppose $\phi:G_1\to G_2$ is a homomorphism. Then \[ G_1/\ker(\phi)\cong \phi(G_1). \] If $\phi$ is onto, then \[ G_1/\ker(\phi)\cong G_2. \]
+-- Ernst (intro_rings theorem 1): If $R$ is a ring, then for all $a,b\in R$: $0a=a0=0$ $(-a)b=a(-b)=-(ab)$ $(-a)(-b)=ab$
 
 set_option maxHeartbeats 800000 in
-theorem check_ernst_first_isomorphism_theorem  (G H : Type*) [Group G] [Group H] (f : G →* H) :
-    Nonempty (G ⧸ (MonoidHom.ker f) ≃* MonoidHom.range f) := by
+theorem check_ernst_ring_arithmetic_identities_p1  (R : Type*) [Ring R] (a : R) :
+    a * 0 = 0 := by
   exact?

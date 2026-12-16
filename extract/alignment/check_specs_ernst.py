@@ -34,19 +34,11 @@ SPECS: dict[str, list[str]] = {
         "    M.IsPrime",
     ],
 
-    # first isomorphism theorem for rings (surjective form — mathlib's canonical shape)
-    "ernst-ring-first-isomorphism-theorem": [
-        "  (R S : Type*) [Ring R] [Ring S] (f : R →+* S) (hf : Function.Surjective f) :\n"
-        "    Nonempty (R ⧸ (RingHom.ker f) ≃+* S)",
-    ],
+    # first isomorphism theorem for rings moved to exact witnesses below —
+    # the equiv construction is beyond exact? (same as the judson run)
 
-    # group first isomorphism theorem (ernst covers it for groups too)
-    "ernst-first-isomorphism-theorem": [
-        "  (G H : Type*) [Group G] [Group H] (f : G →* H) :\n"
-        "    Nonempty (G ⧸ (MonoidHom.ker f) ≃* MonoidHom.range f)",
-    ],
+    # group first isomorphism theorem — exact witness below (same as rings)
 
-    # second isomorphism theorem for groups
     # kernels of group homomorphisms are normal subgroups
     "ernst-kernel-is-normal": [
         "  (G H : Type*) [Group G] [Group H] (f : G →* H) :\n"
@@ -59,10 +51,10 @@ SPECS: dict[str, list[str]] = {
         "    b = c",
     ],
 
-    # Lagrange's theorem: subgroup order divides group order
+    # Lagrange's theorem: subgroup order divides group order (mathlib's Nat.card shape)
     "ernst-lagrange": [
-        "  (G : Type*) [Group G] [Fintype G] (H : Subgroup G) :\n"
-        "    Fintype.card H ∣ Fintype.card G",
+        "  (G : Type*) [Group G] (H : Subgroup G) [Finite G] :\n"
+        "    Nat.card H ∣ Nat.card G",
     ],
 
     # element order divides group order
@@ -71,10 +63,10 @@ SPECS: dict[str, list[str]] = {
         "    orderOf g ∣ Fintype.card G",
     ],
 
-    # prime order groups are cyclic
+    # prime order groups are cyclic (mathlib's Fact-instance shape)
     "ernst-prime-order-cyclic": [
-        "  (G : Type*) [Group G] [Fintype G] (p : ℕ) (hp : Nat.Prime p)\n"
-        "    (hcard : Fintype.card G = p) :\n"
+        "  (G : Type*) [Group G] {p : ℕ} [Fact (Nat.Prime p)]\n"
+        "    (hcard : Nat.card G = p) :\n"
         "    IsCyclic G",
     ],
 
@@ -84,14 +76,30 @@ SPECS: dict[str, list[str]] = {
         "    Function.Injective f ↔ MonoidHom.ker f = ⊥",
     ],
 
-    # ring arithmetic identities: a·0 = 0
+    # ring arithmetic identities: a·0 = 0 and 0·a = 0 as separate goals —
+    # exact? does not split conjunctions
     "ernst-ring-arithmetic-identities": [
         "  (R : Type*) [Ring R] (a : R) :\n"
-        "    a * 0 = 0 ∧ 0 * a = 0",
+        "    a * 0 = 0",
+        "  (R : Type*) [Ring R] (a : R) :\n"
+        "    0 * a = 0",
     ],
 }
 
-WITNESSES: dict[str, str] = {}
+WITNESSES: dict[str, tuple] = {
+    "ernst-ring-first-isomorphism-theorem": (
+        "exact",
+        "⟨RingHom.quotientKerEquivOfSurjective hf⟩",
+        "  {R S : Type*} [Ring R] [Ring S] (f : R →+* S) (hf : Function.Surjective f) :\n"
+        "    Nonempty (R ⧸ RingHom.ker f ≃+* S)",
+    ),
+    "ernst-first-isomorphism-theorem": (
+        "exact",
+        "⟨QuotientGroup.quotientKerEquivRange f⟩",
+        "  {G H : Type*} [Group G] [Group H] (f : G →* H) :\n"
+        "    Nonempty (G ⧸ MonoidHom.ker f ≃* MonoidHom.range f)",
+    ),
+}
 
 NOT_FORMALISED: dict[str, str] = {
     "ernst-quotient-ring": "construction — R/I is a ring; instance existence verified in the judson ring run for the same realization (Ideal.Quotient.ring)",

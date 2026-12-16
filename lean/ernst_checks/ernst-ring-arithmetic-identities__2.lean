@@ -218,6 +218,6 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 -- Ernst (intro_rings theorem 1): If $R$ is a ring, then for all $a,b\in R$: $0a=a0=0$ $(-a)b=a(-b)=-(ab)$ $(-a)(-b)=ab$
 
 set_option maxHeartbeats 800000 in
-theorem check_ernst_ring_arithmetic_identities  (R : Type*) [Ring R] (a : R) :
-    a * 0 = 0 ∧ 0 * a = 0 := by
+theorem check_ernst_ring_arithmetic_identities_p2  (R : Type*) [Ring R] (a : R) :
+    0 * a = 0 := by
   exact?

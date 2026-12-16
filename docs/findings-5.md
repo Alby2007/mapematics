@@ -228,12 +228,37 @@ worlds.
 ## Lean verification for Ernst
 
 Scoped to the bridge region (ring chapter + group isomorphism theorems) —
-13 checks generated from hand-authored specs with the same faithfulness
-rules as judson, plus coverage notes. Ernst's remaining realizations are the
-same mathlib declarations already verified in the judson runs; a Lean check
-verifies a mathlib statement, which does not depend on which book it
-realizes, so those verifications carry over. Results: see
-`data/alignment/ernst/lean_checks.jsonl` (numbers incorporated at freeze).
+14 check files from hand-authored specs with the same faithfulness rules as
+judson, plus coverage notes and three documented not-formalised cases.
+Ernst's remaining realizations are the same mathlib declarations already
+verified in the judson runs; a Lean check verifies a mathlib statement,
+which does not depend on which book it realizes, so those verifications
+carry over.
+
+**All 14 verify.** Notably every one closes on the exact textbook lemma —
+no approximate matches:
+
+```
+ernst-lagrange                        -> Subgroup.card_subgroup_dvd_card
+ernst-prime-order-cyclic              -> isCyclic_of_prime_card
+ernst-order-divides                   -> orderOf_dvd_card
+ernst-cancellation-law                -> mul_right_inj
+ernst-kernel-is-normal                -> MonoidHom.normal_ker
+ernst-injective-iff-trivial-kernel    -> Iff.symm (of MonoidHom.ker_eq_bot_iff)
+ernst-first-isomorphism-theorem       -> QuotientGroup.quotientKerEquivRange (witness)
+ernst-maximal-iff-field               -> Ideal.Quotient.maximal_ideal_iff_isField_quotient
+ernst-prime-iff-domain                -> Ideal.Quotient.isDomain_iff_prime
+ernst-maximal-is-prime                -> Ideal.IsMaximal.isPrime
+ernst-finite-domain-is-field          -> IsArtinianRing.isField_of_isDomain
+ernst-ring-arithmetic-identities (x2) -> mul_zero, zero_mul
+ernst-ring-first-isomorphism-theorem  -> RingHom.quotientKerEquivOfSurjective (witness)
+```
+
+Two honest remarks: the injective-iff-kernel proof is `Iff.symm` applied to
+the library's reverse-direction iff — correct mathematics, exact match, but
+the head constant hides it. And finite-domain verifies through the artinian
+path (`IsArtinianRing.isField_of_isDomain`) rather than the direct finite
+lemma — faithful, since finite rings are artinian.
 
 ## What the replication establishes
 
