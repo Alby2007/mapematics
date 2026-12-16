@@ -289,3 +289,433 @@ lemma — faithful, since finite rings are artinian.
   and are marked `sequence-inheritance` in provenance.
 - No analogy pair anywhere in this document is labelled right or wrong;
   scoring of analogies against the holdout stays independent.
+
+## Appendix: per-run detector top 30s
+
+### ernst_alone
+
+**statement similarity, top 30:**
+
+```
+0.930  ernst-kernel-group <-> ernst-ring-kernel
+0.886  ernst-kernel-group <-> ernst-ring-homomorphism
+0.875  ernst-kernel-group <-> ernst-ring-isomorphism
+0.866  ernst-isomorphism-group <-> ernst-ring-isomorphism
+0.866  ernst-isomorphic <-> ernst-ring-isomorphism
+0.862  ernst-isomorphism-group <-> ernst-ring-homomorphism
+0.862  homomorphisms-theorem-trivial-homomorphism <-> ernst-ring-homomorphism
+0.862  ernst-isomorphic <-> ernst-ring-homomorphism
+0.861  homomorphisms-theorem-same-image <-> ernst-kernel-absorption
+0.861  homomorphisms-theorem-same-image <-> ernst-kernel-is-subring
+0.858  ernst-injective-iff-trivial-kernel <-> ernst-kernel-absorption
+0.858  homomorphisms-problem-5 <-> intro_rings-problem-14
+0.857  ernst-first-isomorphism-theorem <-> ernst-kernel-absorption
+0.856  ernst-kernel-is-normal <-> ernst-kernel-absorption
+0.855  homomorphisms-problem-15 <-> intro_rings-problem-14
+0.855  intro_groups-problem-34 <-> intro_rings-problem-4
+0.854  ernst-injective-iff-trivial-kernel <-> intro_rings-problem-15
+0.852  homomorphisms-problem-q8to-v4 <-> ernst-kernel-is-subring
+0.852  homomorphisms-theorem-trivial-homomorphism <-> ernst-ring-isomorphism
+0.850  ernst-homomorphism-group <-> ernst-ring-homomorphism
+0.850  homomorphisms-problem-homomorphism <-> intro_rings-problem-15
+0.850  ernst-homomorphic-property <-> ernst-ring-isomorphism
+0.849  homomorphisms-problem-q8to-v4 <-> ernst-kernel-absorption
+0.848  ernst-homomorphic-property <-> ernst-ring-homomorphism
+0.847  ernst-injective-iff-trivial-kernel <-> ernst-kernel-is-subring
+0.847  ernst-zn-is-group <-> intro_rings-problem-2
+0.845  homomorphisms-problem-2 <-> ernst-ring-homomorphism
+0.844  ernst-group <-> ernst-ring
+0.844  ernst-kernel-is-normal <-> ernst-kernel-is-subring
+0.843  ernst-first-isomorphism-theorem <-> ernst-kernel-is-subring
+```
+
+**mathlib unification (B1 rarity-weighted), top 30:**
+
+```
+0.745  ernst-unique-identity <-> intro_rings-theorem-2  [Unique.default_eq]
+0.679  subgroups_isomorphisms-theorem-hom-id <-> ernst-prime-iff-domain  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> ernst-ring-first-isomorphism-theorem  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> intro_rings-problem-15  [OneHom.map_one']
+0.671  ernst-homomorphic-property <-> ernst-prime-iff-domain  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> ernst-ring-first-isomorphism-theorem  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> intro_rings-problem-15  [MonoidHom.map_mul']
+0.667  ernst-subgroups-of-z <-> ernst-quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  products_quotients-theorem-20 <-> ernst-quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  subgroups_isomorphisms-problem-n-z <-> ernst-quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.640  ernst-cyclic-classification <-> ernst-quotient-ring  [SubtractionMonoid.neg_neg]
+0.640  ernst-finite-cyclic-classification <-> ernst-quotient-ring  [SubtractionMonoid.neg_neg]
+0.640  ernst-first-isomorphism-theorem <-> ernst-prime-iff-domain  [MulHomClass.map_mul]
+0.640  ernst-first-isomorphism-theorem <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  ernst-injective-iff-trivial-kernel <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  ernst-kernel-is-normal <-> ernst-prime-iff-domain  [MulHomClass.map_mul]
+0.640  ernst-kernel-is-normal <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  families-theorem-34 <-> ernst-quotient-ring  [AddGroupWithOne.intCast_ofNat._autoParam]
+0.640  families-theorem-35 <-> ernst-quotient-ring  [AddGroupWithOne.intCast_ofNat._autoParam]
+0.640  families-theorem-35 <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  families-theorem-zn-iso-to-rn <-> ernst-quotient-ring  [SubtractionMonoid.neg_neg]
+0.640  homomorphisms-theorem-order-image <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  homomorphisms-theorem-same-image <-> ernst-prime-iff-domain  [MulHomClass.map_mul]
+0.640  homomorphisms-theorem-same-image <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.621  cosets_lagrange_normal-corollary-1 <-> ernst-maximal-is-prime  [MulOne.mk]
+0.621  cosets_lagrange_normal-corollary-1 <-> ernst-ring-canonical-projection  [MulOne.mk]
+0.621  cosets_lagrange_normal-corollary-1 <-> intro_rings-problem-15  [MulOne.mk]
+0.621  cosets_lagrange_normal-corollary-1 <-> intro_rings-theorem-2  [MulOne.mk]
+0.621  cosets_lagrange_normal-theorem-13 <-> ernst-field-iff-trivial-ideals  [MulOne.mk]
+0.621  cosets_lagrange_normal-theorem-13 <-> ernst-ideal-iff-contains-unit  [MulOne.mk]
+```
+
+**combined (included detectors only), top 30:**
+
+```
+0.899  ernst-kernel-group <-> ernst-ring-homomorphism
+0.871  ernst-unique-identity <-> intro_rings-theorem-2
+0.844  ernst-isomorphism-group <-> ernst-ring-homomorphism
+0.842  homomorphisms-theorem-trivial-homomorphism <-> ernst-ring-homomorphism
+0.842  ernst-isomorphic <-> ernst-ring-homomorphism
+0.839  ernst-injective-iff-trivial-kernel <-> intro_rings-problem-15
+0.833  homomorphisms-problem-5 <-> intro_rings-problem-14
+0.828  homomorphisms-problem-15 <-> intro_rings-problem-14
+0.827  intro_groups-problem-34 <-> intro_rings-problem-4
+0.821  subgroups_isomorphisms-theorem-hom-id <-> intro_rings-problem-15
+0.821  homomorphisms-problem-q8to-v4 <-> ernst-kernel-is-subring
+0.816  ernst-homomorphism-group <-> ernst-ring-homomorphism
+0.815  homomorphisms-problem-homomorphism <-> intro_rings-problem-15
+0.814  homomorphisms-problem-q8to-v4 <-> ernst-kernel-absorption
+0.810  ernst-homomorphic-property <-> ernst-ring-homomorphism
+0.810  ernst-zn-is-group <-> intro_rings-problem-2
+0.805  homomorphisms-problem-2 <-> ernst-ring-homomorphism
+0.805  homomorphisms-theorem-same-image <-> intro_rings-problem-15
+0.803  ernst-injective-iff-trivial-kernel <-> ernst-ring-first-isomorphism-theorem
+0.803  ernst-group <-> ernst-ring
+0.802  homomorphisms-theorem-same-image <-> ernst-ring-first-isomorphism-theorem
+0.799  subgroups_isomorphisms-problem-37 <-> intro_rings-problem-14
+0.797  ernst-first-isomorphism-theorem <-> ernst-ring-first-isomorphism-theorem
+0.795  homomorphisms-problem-2 <-> intro_rings-problem-15
+0.794  ernst-homomorphism-properties <-> intro_rings-problem-15
+0.794  ernst-kernel-is-normal <-> ernst-ring-first-isomorphism-theorem
+0.792  ernst-homomorphism-group <-> ernst-ring-isomorphism
+0.792  ernst-first-isomorphism-theorem <-> ernst-ring-homomorphism
+0.791  homomorphisms-theorem-same-image <-> ernst-ring-homomorphism
+0.790  intro_groups-problem-40 <-> intro_rings-problem-2
+```
+
+### cross_jg_er
+
+**statement similarity, top 30:**
+
+```
+0.889  homomorph-example-kernel <-> ernst-ring-kernel
+0.885  kernel <-> ernst-ring-kernel
+0.881  homomorph-example-zn <-> ernst-ring-homomorphism
+0.881  homomorph-theorem-1 <-> ernst-ring-first-isomorphism-theorem
+0.880  homomorph-example-kernel <-> ernst-ring-homomorphism
+0.873  homomorph-example-kernel <-> ernst-ring-isomorphism
+0.872  homo_cyclic <-> ernst-ring-isomorphism
+0.872  homomorph-example-zn <-> ernst-ring-isomorphism
+0.871  isomorphic-groups <-> ernst-ring-isomorphism
+0.870  homo_cyclic <-> ernst-ring-homomorphism
+0.869  homomorph-example-gn <-> ernst-ring-homomorphism
+0.868  isomorphism <-> ernst-ring-isomorphism
+0.868  homomorph-example-gn <-> ernst-ring-kernel
+0.865  isomorphic-groups <-> ernst-ring-homomorphism
+0.863  isomorphism <-> ernst-ring-homomorphism
+0.862  homomorph-theorem-1 <-> ernst-ring-kernel
+0.861  homomorph-example-gn <-> ernst-ring-isomorphism
+0.858  kernel <-> ernst-ring-homomorphism
+0.856  kernel <-> ernst-ring-first-isomorphism-theorem
+0.854  homomorph-example-zn <-> intro_rings-example-3
+0.850  normal-example-factor_dn <-> ernst-quotient-ring
+0.850  homomorph-theorem-1 <-> ernst-ring-homomorphism
+0.849  kernel <-> ernst-ring-isomorphism
+0.849  homomorph-proposition-homorphism-subgroup <-> intro_rings-problem-15
+0.844  normal-example-abelian <-> ernst-quotient-ring
+0.843  homomorph-example-z7 <-> ernst-ring-kernel
+0.843  homomorph-example-circle-group <-> intro_rings-example-3
+0.843  homomorph-example-kernel <-> intro_rings-example-3
+0.843  homomorph-example-z7 <-> ernst-ring-homomorphism
+0.842  homomorph-theorem-1 <-> ernst-kernel-is-subring
+```
+
+**mathlib unification (B1 rarity-weighted), top 30:**
+
+```
+0.667  cyclic-corollary-1 <-> ernst-quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  normal-lemma-1-normal-3cycle <-> ernst-ring-canonical-projection  [MulZeroOneClass.mk]
+0.667  normal-lemma-1-normal-3cycle <-> intro_rings-problem-15  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> ernst-ring-canonical-projection  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> intro_rings-problem-15  [MulZeroOneClass.mk]
+0.667  struct-theorem-2 <-> ernst-ring-canonical-projection  [MulZeroOneClass.mk]
+0.667  struct-theorem-2 <-> intro_rings-problem-15  [MulZeroOneClass.mk]
+0.640  first-isomorphism-theorem <-> ernst-prime-iff-domain  [MulHomClass.map_mul]
+0.640  first-isomorphism-theorem <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  homomorph-theorem-1 <-> ernst-prime-iff-domain  [MulHomClass.map_mul]
+0.640  homomorph-theorem-1 <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  normal-theorem-normal-equivalents <-> intro_rings-problem-15  [OneHomClass.map_one]
+0.640  permute-lemma-identity-even-trans <-> ernst-quotient-ring  [AddGroupWithOne.intCast_ofNat._autoParam]
+0.640  struct-theorem-2 <-> ernst-quotient-ring  [AddGroupWithOne.intCast_negSucc._autoParam]
+0.621  actions-lemma-gset <-> ernst-maximal-is-prime  [MulOne.mk]
+0.621  actions-lemma-gset <-> ernst-ring-canonical-projection  [MulOne.mk]
+0.621  actions-lemma-gset <-> intro_rings-problem-15  [MulOne.mk]
+0.621  actions-lemma-gset <-> intro_rings-theorem-2  [MulOne.mk]
+0.621  actions-proposition-2 <-> ernst-maximal-is-prime  [MulOne.mk]
+0.621  actions-proposition-2 <-> ernst-ring-canonical-projection  [MulOne.mk]
+0.621  actions-proposition-2 <-> intro_rings-problem-15  [MulOne.mk]
+0.621  actions-proposition-2 <-> intro_rings-theorem-2  [MulOne.mk]
+0.621  alternating-group <-> ernst-maximal-is-prime  [MulOne.mk]
+0.621  alternating-group <-> ernst-ring-canonical-projection  [MulOne.mk]
+0.621  alternating-group <-> intro_rings-problem-15  [MulOne.mk]
+0.621  alternating-group <-> intro_rings-theorem-2  [MulOne.mk]
+0.621  alternating-group-simple <-> ernst-maximal-is-prime  [MulOne.mk]
+0.621  alternating-group-simple <-> ernst-ring-canonical-projection  [MulOne.mk]
+0.621  alternating-group-simple <-> intro_rings-problem-15  [MulOne.mk]
+0.621  alternating-group-simple <-> intro_rings-theorem-2  [MulOne.mk]
+```
+
+**combined (included detectors only), top 30:**
+
+```
+1.000  homomorph-example-kernel <-> ernst-ring-kernel
+0.979  homomorph-example-zn <-> ernst-ring-homomorphism
+0.976  homomorph-example-kernel <-> ernst-ring-homomorphism
+0.957  homomorph-example-kernel <-> ernst-ring-isomorphism
+0.954  homomorph-example-zn <-> ernst-ring-isomorphism
+0.954  homo_cyclic <-> ernst-ring-isomorphism
+0.953  homomorph-theorem-1 <-> ernst-ring-first-isomorphism-theorem
+0.949  homo_cyclic <-> ernst-ring-homomorphism
+0.945  homomorph-example-gn <-> ernst-ring-homomorphism
+0.942  homomorph-example-gn <-> ernst-ring-kernel
+0.936  isomorphic-groups <-> ernst-ring-homomorphism
+0.930  isomorphism <-> ernst-ring-homomorphism
+0.925  homomorph-example-gn <-> ernst-ring-isomorphism
+0.918  kernel <-> ernst-ring-first-isomorphism-theorem
+0.915  kernel <-> ernst-ring-homomorphism
+0.909  homomorph-proposition-homorphism-subgroup <-> intro_rings-problem-15
+0.905  homomorph-example-zn <-> intro_rings-example-3
+0.896  normal-example-factor_dn <-> ernst-quotient-ring
+0.895  homomorph-theorem-1 <-> ernst-ring-homomorphism
+0.878  normal-example-abelian <-> ernst-quotient-ring
+0.876  homomorph-example-z7 <-> ernst-ring-kernel
+0.875  homomorph-example-circle-group <-> intro_rings-example-3
+0.875  homomorph-example-z7 <-> ernst-ring-homomorphism
+0.875  homomorph-theorem-1 <-> intro_rings-problem-15
+0.875  homomorph-example-kernel <-> intro_rings-example-3
+0.874  normal-lemma-1-normal-3cycle <-> ernst-quotient-ring
+0.872  canonical-homomorphism <-> ernst-ring-first-isomorphism-theorem
+0.871  homomorph-example-gn <-> intro_rings-example-3
+0.870  canonical-homomorphism <-> ernst-ring-homomorphism
+0.870  normal-theorem-2 <-> ernst-maximal-iff-field
+```
+
+### cross_eg_jr
+
+**statement similarity, top 30:**
+
+```
+0.880  ernst-kernel-group <-> ring-kernel
+0.872  ernst-kernel-group <-> ring-kernel-is-ideal
+0.849  ernst-isomorphism-group <-> ring-isomorphism
+0.847  ernst-injective-iff-trivial-kernel <-> ring-homomorphism-properties
+0.846  ernst-kernel-group <-> rings-example-homo
+0.845  homomorphisms-problem-5 <-> rings-example-homo
+0.845  homomorphisms-theorem-trivial-homomorphism <-> ring-homomorphism-properties
+0.844  ernst-isomorphism-group <-> ring-homomorphism
+0.843  homomorphisms-theorem-same-image <-> ring-homomorphism-properties
+0.840  homomorphisms-problem-15 <-> rings-example-homo
+0.840  ernst-homomorphism-properties <-> ring-homomorphism-properties
+0.837  homomorphisms-theorem-trivial-homomorphism <-> rings-example-homo
+0.835  ernst-homomorphism-group <-> rings-example-continuous-function-homomorph
+0.834  homomorphisms-problem-10 <-> evaluation-homomorphisms
+0.834  ernst-canonical-projection <-> ring-canonical-homomorphism-def
+0.833  ernst-homomorphism-group <-> evaluation-homomorphisms
+0.831  ernst-homomorphism-group <-> ring-homomorphism-properties
+0.831  homomorphisms-theorem-trivial-homomorphism <-> ring-homomorphism
+0.831  families-problem-subgroup-generated-by-matrix <-> rings-example-matrix
+0.830  ernst-homomorphism-group <-> ring-homomorphism
+0.830  ernst-first-isomorphism-theorem <-> ring-homomorphism-properties
+0.829  homomorphisms-theorem-trivial-homomorphism <-> rings-example-continuous-function-homomorph
+0.828  ernst-subgroups-of-z <-> rings-example-subring-chain
+0.828  homomorphisms-problem-10 <-> rings-example-continuous-function-homomorph
+0.828  ernst-homomorphic-property <-> ring-homomorphism-properties
+0.827  homomorphisms-theorem-trivial-homomorphism <-> evaluation-homomorphisms
+0.827  ernst-generated-is-subgroup <-> divisibility-ideal-inclusion
+0.827  homomorphisms-theorem-trivial-homomorphism <-> ring-isomorphism
+0.826  ernst-subgroup-intersection <-> ring-second-isomorphism-theorem
+0.826  homomorphisms-problem-15 <-> ring-homomorphism-properties
+```
+
+**mathlib unification (B1 rarity-weighted), top 30:**
+
+```
+0.801  ernst-fundamental-theorem-abelian <-> euclidean-is-pid  [mod_mem_iff]
+0.801  ernst-fundamental-theorem-abelian <-> euclidean-is-ufd  [mod_mem_iff]
+0.801  ernst-fundamental-theorem-abelian <-> integers-ideals-principal  [mod_mem_iff]
+0.745  ernst-fundamental-theorem-abelian <-> pid-is-ufd  [PrincipalIdealRing.isNoetherianRing]
+0.727  ernst-fundamental-theorem-abelian <-> field-polynomial-is-ufd  [EuclideanDomain.mk]
+0.727  ernst-fundamental-theorem-abelian <-> polynomial-ring-pid  [EuclideanDomain.mk]
+0.679  subgroups_isomorphisms-theorem-hom-id <-> cyclotomic-polynomial  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> eisenstein-criterion  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> factor-theorem  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> irreducible-transfer-lemma  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> multivariate-polynomial-is-ufd  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> prime-ideal-iff-domain  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> ring-first-isomorphism-theorem  [OneHom.map_one']
+0.679  subgroups_isomorphisms-theorem-hom-id <-> ring-homomorphism-properties  [OneHom.map_one']
+0.671  ernst-homomorphic-property <-> cyclotomic-polynomial  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> eisenstein-criterion  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> factor-theorem  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> irreducible-transfer-lemma  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> multivariate-polynomial-is-ufd  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> prime-ideal-iff-domain  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> ring-first-isomorphism-theorem  [MonoidHom.map_mul']
+0.671  ernst-homomorphic-property <-> ring-homomorphism-properties  [MonoidHom.map_mul']
+0.667  ernst-fundamental-theorem-abelian <-> cyclotomic-polynomial  [Int.mul_eq_mul_right_iff]
+0.667  ernst-subgroups-of-z <-> factor-theorem  [SubNegZeroMonoid.neg_zero]
+0.667  ernst-subgroups-of-z <-> polynomial-division-algorithm  [SubNegZeroMonoid.neg_zero]
+0.667  ernst-subgroups-of-z <-> quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  products_quotients-theorem-20 <-> factor-theorem  [SubNegZeroMonoid.neg_zero]
+0.667  products_quotients-theorem-20 <-> polynomial-division-algorithm  [SubNegZeroMonoid.neg_zero]
+0.667  products_quotients-theorem-20 <-> quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  subgroups_isomorphisms-problem-n-z <-> factor-theorem  [SubNegZeroMonoid.neg_zero]
+```
+
+**combined (included detectors only), top 30:**
+
+```
+0.917  ernst-kernel-group <-> rings-example-homo
+0.915  homomorphisms-problem-5 <-> rings-example-homo
+0.913  ernst-isomorphism-group <-> ring-homomorphism
+0.903  homomorphisms-problem-15 <-> rings-example-homo
+0.895  homomorphisms-theorem-trivial-homomorphism <-> rings-example-homo
+0.889  ernst-homomorphism-group <-> rings-example-continuous-function-homomorph
+0.887  homomorphisms-problem-10 <-> evaluation-homomorphisms
+0.884  ernst-homomorphism-group <-> evaluation-homomorphisms
+0.880  homomorphisms-theorem-trivial-homomorphism <-> ring-homomorphism
+0.879  families-problem-subgroup-generated-by-matrix <-> rings-example-matrix
+0.877  ernst-homomorphism-group <-> ring-homomorphism
+0.874  homomorphisms-theorem-trivial-homomorphism <-> rings-example-continuous-function-homomorph
+0.873  ernst-subgroups-of-z <-> rings-example-subring-chain
+0.872  homomorphisms-problem-10 <-> rings-example-continuous-function-homomorph
+0.869  homomorphisms-theorem-trivial-homomorphism <-> evaluation-homomorphisms
+0.868  ernst-subgroup-intersection <-> ring-second-isomorphism-theorem
+0.867  homomorphisms-problem-15 <-> ring-homomorphism-properties
+0.867  homomorphisms-problem-4 <-> ring-kernel
+0.864  families-problem-subgroup-generated-by-matrix <-> rings-example-m2
+0.862  ernst-homomorphism-group <-> ring-isomorphism
+0.857  homomorphisms-problem-2 <-> rings-example-continuous-function-homomorph
+0.856  ernst-injective-iff-trivial-kernel <-> ring-homomorphism-properties
+0.853  ernst-homomorphism-group <-> rings-example-homo
+0.853  homomorphisms-problem-4 <-> ring-kernel-is-ideal
+0.852  ernst-homomorphic-property <-> ring-homomorphism-properties
+0.851  homomorphisms-theorem-same-image <-> ring-homomorphism-properties
+0.851  ernst-isomorphic <-> ring-homomorphism
+0.850  ernst-isomorphism-group <-> rings-example-continuous-function-homomorph
+0.850  homomorphisms-problem-2 <-> evaluation-homomorphisms
+0.850  homomorphisms-problem-2 <-> rings-example-homo
+```
+
+### judson_alone
+
+**statement similarity, top 30:**
+
+```
+0.947  homomorph-theorem-1 <-> ring-kernel-is-ideal
+0.942  correspondence-theorem <-> ring-correspondence-theorem
+0.938  second-isomorphism-theorem <-> ring-second-isomorphism-theorem
+0.938  third-isomorphism-theorem <-> ring-third-isomorphism-theorem
+0.934  first-isomorphism-theorem <-> ring-first-isomorphism-theorem
+0.934  kernel <-> ring-kernel-is-ideal
+0.913  homomorph-example-zn <-> rings-example-homo
+0.911  natural-homomorphism <-> ring-canonical-homomorphism-def
+0.908  canonical-homomorphism <-> ring-canonical-homomorphism-def
+0.901  homomorph-example-kernel <-> rings-example-homo
+0.898  canonical-homomorphism <-> ring-canonical-homomorphism
+0.898  kernel <-> ring-kernel
+0.895  center <-> ring-center
+0.893  homomorph-example-gn <-> rings-example-homo
+0.892  homomorph-theorem-1 <-> ring-canonical-homomorphism
+0.891  natural-homomorphism <-> ring-canonical-homomorphism
+0.890  groups-example-quaterions <-> quaternions
+0.888  groups-example-quaterions <-> rings-example-noncommutative
+0.888  quaternion-group <-> quaternions
+0.883  kernel <-> ring-canonical-homomorphism
+0.881  canonical-homomorphism <-> ring-kernel-is-ideal
+0.881  homomorph-example-z7 <-> rings-example-homo
+0.879  third-isomorphism-theorem <-> ring-second-isomorphism-theorem
+0.876  natural-homomorphism <-> ring-kernel-is-ideal
+0.873  homomorph-example-zn <-> rings-example-continuous-function-homomorph
+0.872  homomorph-proposition-homorphism-subgroup <-> ring-homomorphism-properties
+0.872  homomorph-example-kernel <-> ring-kernel
+0.871  homomorph-theorem-1 <-> ring-first-isomorphism-theorem
+0.871  normal-example-abelian <-> quotient-ring-exists
+0.870  second-isomorphism-theorem <-> ring-third-isomorphism-theorem
+```
+
+**mathlib unification (B1 rarity-weighted), top 30:**
+
+```
+0.801  fundamental-theorem-finite-abelian-groups <-> euclidean-is-pid  [mod_mem_iff]
+0.801  fundamental-theorem-finite-abelian-groups <-> euclidean-is-ufd  [mod_mem_iff]
+0.801  fundamental-theorem-finite-abelian-groups <-> integers-ideals-principal  [mod_mem_iff]
+0.801  struct-theorem-2 <-> pid-satisfies-acc  [Submodule.IsPrincipal.fg]
+0.745  fundamental-theorem-finite-abelian-groups <-> pid-is-ufd  [PrincipalIdealRing.isNoetherianRing]
+0.727  fundamental-theorem-finite-abelian-groups <-> field-polynomial-is-ufd  [EuclideanDomain.mk]
+0.727  fundamental-theorem-finite-abelian-groups <-> polynomial-ring-pid  [EuclideanDomain.mk]
+0.667  cyclic-corollary-1 <-> factor-theorem  [SubNegZeroMonoid.neg_zero]
+0.667  cyclic-corollary-1 <-> polynomial-division-algorithm  [SubNegZeroMonoid.neg_zero]
+0.667  cyclic-corollary-1 <-> quotient-ring  [SubNegZeroMonoid.neg_zero]
+0.667  fundamental-theorem-finite-abelian-groups <-> cyclotomic-polynomial  [Int.mul_eq_mul_right_iff]
+0.667  normal-lemma-1-normal-3cycle <-> coefficients  [MulZeroOneClass.mk]
+0.667  normal-lemma-1-normal-3cycle <-> multivariate-polynomial-is-ufd  [MulZeroOneClass.mk]
+0.667  normal-lemma-1-normal-3cycle <-> ring-canonical-homomorphism-def  [MulZeroOneClass.mk]
+0.667  normal-lemma-1-normal-3cycle <-> ring-center  [MulZeroOneClass.mk]
+0.667  normal-lemma-1-normal-3cycle <-> ring-homomorphism-properties  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> coefficients  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> multivariate-polynomial-is-ufd  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> ring-canonical-homomorphism-def  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> ring-center  [MulZeroOneClass.mk]
+0.667  permute-theorem-5 <-> ring-homomorphism-properties  [MulZeroOneClass.mk]
+0.667  struct-theorem-2 <-> coefficients  [MulZeroOneClass.mk]
+0.667  struct-theorem-2 <-> divisibility-ideal-inclusion  [SemigroupWithZero.mk]
+0.667  struct-theorem-2 <-> euclidean-is-pid  [SemigroupWithZero.mk]
+0.667  struct-theorem-2 <-> euclidean-is-ufd  [SemigroupWithZero.mk]
+0.667  struct-theorem-2 <-> integers-ideals-principal  [SemigroupWithZero.mk]
+0.667  struct-theorem-2 <-> multivariate-polynomial-is-ufd  [MulZeroOneClass.mk]
+0.667  struct-theorem-2 <-> pid-is-ufd  [Submodule.IsPrincipal.fg]
+0.667  struct-theorem-2 <-> pid-maximal-iff-irreducible  [SemigroupWithZero.mk]
+0.667  struct-theorem-2 <-> ring-canonical-homomorphism-def  [MulZeroOneClass.mk]
+```
+
+**combined (included detectors only), top 30:**
+
+```
+0.982  second-isomorphism-theorem <-> ring-second-isomorphism-theorem
+0.981  third-isomorphism-theorem <-> ring-third-isomorphism-theorem
+0.930  homomorph-example-zn <-> rings-example-homo
+0.914  first-isomorphism-theorem <-> ring-first-isomorphism-theorem
+0.907  homomorph-example-kernel <-> rings-example-homo
+0.890  canonical-homomorphism <-> ring-canonical-homomorphism
+0.889  homomorph-example-gn <-> rings-example-homo
+0.884  groups-example-quaterions <-> quaternions
+0.880  groups-example-quaterions <-> rings-example-noncommutative
+0.879  quaternion-group <-> quaternions
+0.865  homomorph-example-z7 <-> rings-example-homo
+0.861  third-isomorphism-theorem <-> ring-second-isomorphism-theorem
+0.848  homomorph-example-zn <-> rings-example-continuous-function-homomorph
+0.847  homomorph-example-kernel <-> ring-kernel
+0.845  canonical-homomorphism <-> ring-canonical-homomorphism-def
+0.844  normal-example-abelian <-> quotient-ring-exists
+0.844  second-isomorphism-theorem <-> ring-third-isomorphism-theorem
+0.832  homomorph-example-kernel <-> ring-kernel-is-ideal
+0.832  center <-> ring-center
+0.831  integers-mod-6-multiplication <-> rings-example-integers
+0.830  natural-homomorphism <-> ring-canonical-homomorphism-def
+0.830  nonzero-complex-numbers-as-group <-> rings-example-integers
+0.829  homo_cyclic <-> rings-example-homo
+0.829  normal-example-factor_dn <-> quotient-ring-exists
+0.828  homomorph-theorem-1 <-> ring-canonical-homomorphism
+0.825  gl2-example <-> rings-example-m2
+0.825  groups-example-gl2-subgroup <-> rings-example-matrix
+0.823  groups-example-gl2-subgroup <-> rings-example-m2
+0.821  homomorph-example-zn <-> ring-homomorphism
+0.819  kernel <-> ring-canonical-homomorphism
+```
