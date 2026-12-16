@@ -56,7 +56,7 @@ def main() -> int:
 
     excluded = set()  # no earlier ring sample exists
     pool_all = [r for r in alignment if r["judson_concept_id"] not in excluded]
-    print(f"pool after excluding first sample: {len(pool_all)} / {len(alignment)}")
+    print(f"pool: {len(pool_all)} / {len(alignment)} (no prior ring sample to exclude)")
 
     def bucket(confidence: float) -> str:
         if confidence >= 0.85:
@@ -104,15 +104,14 @@ def main() -> int:
 
     digest = alignment_hash()
     lines = [
-        "# Alignment review sample v3",
+        "# Alignment review sample — ring theory (Brief 4)",
         "",
         f"alignment-sha256: {digest}",
         f"seed: {SEED}",
         "",
         "40 alignments drawn by seeded random from the FINAL ring-theory alignment,",
-        "stratified across labels and confidence buckets, excluding every concept",
-        "in the first sample. `lean_verified` shows the exact? status and the Lean",
-        "statement where one exists. Fill in the `verdict:` line with `ok`,",
+        "stratified across labels and confidence buckets. `lean_verified` shows",
+        "the exact? status and the Lean statement where one exists. Fill in the `verdict:` line with `ok`,",
         "`wrong`, or `unsure`.",
         "",
     ]

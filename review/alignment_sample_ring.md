@@ -1,12 +1,11 @@
-# Alignment review sample v3
+# Alignment review sample — ring theory (Brief 4)
 
 alignment-sha256: 0d3cfaf3acec59b74535d6662db13ffed1422ee6efee0f265e51eb1e8992c0d9
 seed: 20250615
 
 40 alignments drawn by seeded random from the FINAL ring-theory alignment,
-stratified across labels and confidence buckets, excluding every concept
-in the first sample. `lean_verified` shows the exact? status and the Lean
-statement where one exists. Fill in the `verdict:` line with `ok`,
+stratified across labels and confidence buckets. `lean_verified` shows
+the exact? status and the Lean statement where one exists. Fill in the `verdict:` line with `ok`,
 `wrong`, or `unsure`.
 
 ## 1. `commutative-ring` — proposed: **exact** (confidence 0.95)
