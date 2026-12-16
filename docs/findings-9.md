@@ -1,0 +1,159 @@
+# Findings 9 — write-up, generalisation mining, analogy boundaries, lattices
+
+*Status: in-progress synthesis — updated as results land. This file is the Brief 9 report.*
+
+## Part A — cleanup from the Brief 8 review
+
+### A1: dimension cluster retest
+
+The reviewer's correction was right: mathlib has `commRing_strongRankCondition` as a
+priority-200 instance for every nontrivial commutative ring — the Brief 8 check files
+lacked the import. Frozen retest (`brief-8-retest`):
+
+| candidate | Brief 8 outcome | retest outcome |
+|---|---|---|
+| t-dim-2 (tower law) | open (blocked at instance synthesis) | **verified — compiles clean** (multi-case proof handling degenerate rings; `finrank_subsingleton` subtlety: rank over a subsingleton ring is 1, not 0) |
+| t-dim-4 (rank-nullity) | open | documented: `HasRankNullity` exists but mathlib instances cover only division rings and commutative domains; the file itself carries a TODO for the strong-rank generalization. The boundary is real but differently shaped than reported — it is a missing-instance gap, not a missing-lemma gap. Agent proof attempt time-boxed. |
+| u-finrank-ext | open | **mathematically false**: Z[2sqrt2] is a strict sublattice of Z[sqrt2], both free of rank 2 over Z, so equal finrank plus inclusion does not force equality. (Formal counterexample pending.) |
+
+The Brief 8 "mathlib boundary" claim for the dimension cluster is therefore **reversed**:
+the library supports the tower law at the claimed generality; the failure was import scope.
+
+### A2/A3: rescoring (new-version artifacts)
+
+- `u-closure-induction` and `u-semiconj` rescored `ill_formed_after_test` — the disproofs
+  refuted mistranslations, not the original mathematics (dropped induction hypotheses;
+  `SemiconjBy.mul_right` does not multiply the semiconjugating element).
+- `s-normal-quotient-ring` rescored unfaithful — the Lean statement (an ideal is an
+  additive subgroup) is much weaker than the natural-language claim.
+- artifacts: `data/predictions_v2/d2_rescoring_brief9.jsonl`,
+  `final_outcomes_rescored.jsonl`, `d4_faithfulness.json` (102 candidates audited, 3 flagged).
+
+### A4: regression file + anti-reversion test
+
+`data/alignment/regression_corrections.jsonl` — 12 reviewer corrections with corrected
+realizations. `tests/test_regression_corrections.py` (4 passed): any later alignment version
+that reverts a corrected concept fails the test. Live regressions in fields_v3 were found
+and corrected (v3.1 overlay: internal `algEquivSplittingFieldAux` replaced by the genuine
+uniqueness API; `AdjoinRoot.algEquivOfEq` → `minpoly.algEquiv`; splitting-field lift
+corrections; scope corrections for `Transcendental`/`IsAlgebraic`/`LinearMap.ker`).
+
+### A5: review-sample format
+
+Generator fixed: audited `verified_full`/`verified_partial` vocabulary everywhere,
+mathlib statement texts included. `tests/test_review_sample_format.py` passes. Historical
+samples grandfathered; future samples (including order) satisfy the new format.
+
+---
+
+## Part B — generalisation mining
+
+### Pipeline
+
+- 14 weakening operators frozen before generation (`brief-9-freeze-operators`).
+- generation: wave 1 (288) + wave-2 neighbour expansion per the frozen "same module" rule;
+  volume caps pre-registered (5 per module/operator in wave 1, 2 in wave 2, unsupervised
+  byte order).
+- well-formedness gate (Lean elaboration with sorry): **247 well-formed candidates**
+  (pass rate about 31% — most failures are untyped existentials and binder artifacts of
+  pretty-printed statements; documented).
+- freeze 2: top 60 by the frozen ranking + disjoint random baseline 40
+  (`brief-9-freeze-candidates`). Guided/blind composition recorded: 20 guided, 80 blind
+  in the tested set — the blind-heavy composition reflects where weakening opportunities
+  actually live (aligned-concept realizations are mostly already fully general).
+
+### Shape analysis (documented post-hoc audit)
+
+| shape | count | meaning |
+|---|---|---|
+| proposition-shaped | 78 | real mathematical claims — testable |
+| typeclass-instance | 7 | does the instance exist under weaker assumptions — testable |
+| type/structure former | 15 | weakening a definition's typeclass — inhabitation is not a mathematical claim — **not testable in this pipeline** |
+
+The 15 formers are an honest pipeline limitation: the interesting question "does the
+construction still make sense under weaker assumptions" is not answerable by exact?/aesop,
+and the exact? "hits" on them were PEmpty-inhabitation junk. Documented, not silently dropped.
+
+### B3 outcomes (exact? phase, all 100)
+
+| exact outcome | count |
+|---|---|
+| already_general | 4 (all instance-glue aux proofs — mathematically thin) |
+| no_exact_hit | 79 |
+| not_testable_typevalued | 15 |
+| hit_junk_inhabitation | 1 |
+| needs_verification (Wedderburn artifact) | 1 |
+
+(aesop + agent + refutation phases: results below as they land.)
+
+---
+
+## Part C — the analogy-boundary map
+
+Consolidation of every transfer tested so far (Briefs 7-8), per dictionary pair
+(`data/boundaries/per_pair_consolidation.json`): most pairs hold broadly; failures
+concentrate in finitefield-finitering (the cyclic-units break) and opens concentrate in
+dimension-rank and galois pairs.
+
+Deliberate boundary probes (frozen search space, sha256 6ab4309490dbbb5d):
+
+| probe | structure | result |
+|---|---|---|
+| x^q = x (Fermat shape) | ZMod 4, q=4 | **breaks**: 2^4 = 0 != 2 — machine-decided |
+| x^q = x | ZMod 6 (squarefree), q=6 | **holds** — exhaustive decide — consistent with the squarefree pattern |
+| x^q = x | ZMod 8, q=8 | **breaks**: 2^8 != 2 |
+| unit group cyclic | (ZMod 8)x | every unit squares to 1 (Klein four) — independent confirmation of the Brief 8 break |
+
+Smallest counterexample found: ZMod 4 for the Fermat transfer (order 4 — the smallest
+non-squarefree ring in the frozen space).
+
+---
+
+## Part D — order theory
+
+### Scope
+
+Reported before extraction: core order scope 33 files / 1,935 declarations, about 0.35x group
+theory by declarations — under the 3x threshold. Refined (before alignment) to include
+`Order.Atoms` and `Order.Cover` — central to Judson's classification theorem. Final
+extraction: 6,523 raw declarations, 6,247 nodes / 89,011 edges.
+
+### Alignment (data/alignment/order/alignment.jsonl, 50 concepts)
+
+| label | count |
+|---|---|
+| exact | 26 |
+| reformulated | 14 |
+| none | 8 (all applied circuit content) |
+| partial | 2 |
+
+Terms align well (22/36 exact); results harder (4/14 exact) — consistent with earlier disciplines.
+
+**Key finding: the finite Boolean algebra classification theorem appears absent from mathlib.**
+Judson's theorem 7 — every finite Boolean algebra is isomorphic to the power set of its atoms —
+has no counterpart in the extracted order scope, though all the components (IsAtom, OrderIso,
+IsAtomic machinery, `BooleanAlgebra.le_iff_atom_le_imp`) exist. The corollary (cardinality 2^n)
+is likewise absent. A genuine gap candidate — no novelty claim, pending review.
+
+### Scoring with nulls
+
+18 testable Judson edges among aligned concepts (small chapter — small numbers):
+- Judson-to-mathlib confirmation within 1 hop: 5/18 (27.8%) vs null 3/18 (16.7%)
+- reverse rate 0.125 vs null 0.15 — below null; the chapter is too small for strong conclusions.
+
+### Bridges
+
+Galois connections are substantial in the order scope (62 GaloisConnection nodes, 144 edges).
+The subgroup/ideal lattices live in the algebra extractions, not the order scope — the
+order-algebra bridge is infrastructure-level in mathlib's organization.
+(Full correspondence-v3 integration deferred; documented limitation.)
+
+---
+
+## Process notes
+
+- freeze order verified: operators < candidates < first truth test; boundary
+  search space frozen before probes.
+- the exact? `[apply]` parsing bug from Brief 8 recurred in the first generalise harness run
+  and was corrected the same way — the durable lesson: always reparse offline.
+- blind second-model checks not run — no ANTHROPIC_API_KEY in environment (as in Briefs 3-8).

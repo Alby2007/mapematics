@@ -1,0 +1,220 @@
+{
+ "aligned_concepts": 29,
+ "breakdowns": {
+  "by_chapter": {
+   "boolean": {
+    "rate": 0.2778,
+    "total": 18,
+    "within_3": 5
+   }
+  },
+  "by_confidence": {
+   "high(>=0.9)": {
+    "rate": 0.2778,
+    "total": 18,
+    "within_3": 5
+   }
+  },
+  "by_dst_label": {
+   "exact": {
+    "rate": 0.2941,
+    "total": 17,
+    "within_3": 5
+   },
+   "reformulated": {
+    "rate": 0.0,
+    "total": 1,
+    "within_3": 0
+   }
+  },
+  "by_provenance": {
+   "llm": {
+    "rate": 0.2778,
+    "total": 18,
+    "within_3": 5
+   }
+  },
+  "by_relation": {
+   "proof_uses": {
+    "rate": 0.25,
+    "total": 12,
+    "within_3": 3
+   },
+   "statement_uses": {
+    "rate": 0.3333,
+    "total": 6,
+    "within_3": 2
+   }
+  },
+  "by_src_label": {
+   "exact": {
+    "rate": 0.1818,
+    "total": 11,
+    "within_3": 2
+   },
+   "reformulated": {
+    "rate": 0.4286,
+    "total": 7,
+    "within_3": 3
+   }
+  }
+ },
+ "counts": {
+  "judson_concept_edges_v1": 18,
+  "judson_concept_edges_v2": 18,
+  "mathlib_concept_edges_aligned": 40,
+  "missing_in_judson_candidates": 35,
+  "unconfirmed_candidates": 13
+ },
+ "metric1": {
+  "merged_adjacency": {
+   "rate_1": 0.2778,
+   "rate_2": 0.2778,
+   "rate_3": 0.2778,
+   "total": 18,
+   "within_1": 5,
+   "within_2": 5,
+   "within_3": 5
+  },
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.25,
+     "rate_2": 0.25,
+     "rate_3": 0.25,
+     "total": 12,
+     "within_1": 3,
+     "within_2": 3,
+     "within_3": 3
+    },
+    "statement_uses": {
+     "rate_1": 0.1667,
+     "rate_2": 0.1667,
+     "rate_3": 0.1667,
+     "total": 12,
+     "within_1": 2,
+     "within_2": 2,
+     "within_3": 2
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.3333,
+     "rate_2": 0.3333,
+     "rate_3": 0.3333,
+     "total": 6,
+     "within_1": 2,
+     "within_2": 2,
+     "within_3": 2
+    },
+    "statement_uses": {
+     "rate_1": 0.3333,
+     "rate_2": 0.3333,
+     "rate_3": 0.3333,
+     "total": 6,
+     "within_1": 2,
+     "within_2": 2,
+     "within_3": 2
+    }
+   }
+  },
+  "v1_vs_v2": {
+   "v1": {
+    "rate_1": 0.2778,
+    "rate_2": 0.2778,
+    "rate_3": 0.2778,
+    "total": 18,
+    "within_1": 5,
+    "within_2": 5,
+    "within_3": 5
+   },
+   "v2": {
+    "rate_1": 0.2778,
+    "rate_2": 0.2778,
+    "rate_3": 0.2778,
+    "total": 18,
+    "within_1": 5,
+    "within_2": 5,
+    "within_3": 5
+   }
+  }
+ },
+ "metric2": {
+  "judson_recovered": 5,
+  "null": {
+   "hits": 6,
+   "pairs": 40,
+   "rate": 0.15
+  },
+  "per_relation": {
+   "proof_uses": {
+    "rate": 0.125,
+    "recovered": 3,
+    "total": 24
+   },
+   "statement_uses": {
+    "rate": 0.125,
+    "recovered": 2,
+    "total": 16
+   }
+  },
+  "rate": 0.125,
+  "total_mathlib_edges": 40
+ },
+ "null_model": {
+  "merged_adjacency": {
+   "rate_1": 0.1667,
+   "rate_2": 0.1667,
+   "rate_3": 0.2222,
+   "total": 18,
+   "within_1": 3,
+   "within_2": 3,
+   "within_3": 4
+  },
+  "pairs": 18,
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.25,
+     "rate_2": 0.25,
+     "rate_3": 0.25,
+     "total": 12,
+     "within_1": 3,
+     "within_2": 3,
+     "within_3": 3
+    },
+    "statement_uses": {
+     "rate_1": 0.25,
+     "rate_2": 0.25,
+     "rate_3": 0.25,
+     "total": 12,
+     "within_1": 3,
+     "within_2": 3,
+     "within_3": 3
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.0,
+     "rate_2": 0.0,
+     "rate_3": 0.1667,
+     "total": 6,
+     "within_1": 0,
+     "within_2": 0,
+     "within_3": 1
+    },
+    "statement_uses": {
+     "rate_1": 0.0,
+     "rate_2": 0.0,
+     "rate_3": 0.0,
+     "total": 6,
+     "within_1": 0,
+     "within_2": 0,
+     "within_3": 0
+    }
+   }
+  },
+  "seed": 20240502,
+  "skipped_no_earlier_target": 0
+ }
+}

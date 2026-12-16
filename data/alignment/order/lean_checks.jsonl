@@ -1,0 +1,4 @@
+{"concept_id": "judson-boolean-lemma-4", "status": "verified", "lemma": "BooleanAlgebra.le_iff_atom_le_imp"}
+{"concept_id": "judson-boolean-theorem-1", "status": "verified", "lemma": "IsLUB.unique/IsLeast"}
+{"concept_id": "judson-boolean-theorem-2", "status": "verified", "lemma": "inf_sup_self"}
+{"concept_id": "judson-boolean-theorem-6", "status": "verified", "lemma": "compl_sup_distrib"}

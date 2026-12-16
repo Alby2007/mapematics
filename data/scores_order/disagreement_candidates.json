@@ -1,0 +1,245 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-lattice",
+   "relation": "statement_uses",
+   "src": "boolean-theorem-partial-order"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-least-upper-bound",
+   "relation": "proof_uses",
+   "src": "boolean-theorem-partial-order"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-partially-ordered-set",
+   "relation": "proof_uses",
+   "src": "boolean-theorem-partial-order"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "judson-boolean-lemma-1",
+   "relation": "proof_uses",
+   "src": "judson-boolean-lemma-4"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-join",
+   "relation": "statement_uses",
+   "src": "judson-boolean-theorem-2"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-lattice",
+   "relation": "statement_uses",
+   "src": "judson-boolean-theorem-2"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-least-upper-bound",
+   "relation": "proof_uses",
+   "src": "judson-boolean-theorem-2"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-meet",
+   "relation": "statement_uses",
+   "src": "judson-boolean-theorem-2"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 1.0,
+   "dst": "term-boolean-complemented",
+   "relation": "proof_uses",
+   "src": "judson-boolean-theorem-6"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 0.95,
+   "dst": "term-boolean-greatest-lower-bound",
+   "relation": "proof_uses",
+   "src": "boolean-theorem-partial-order"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 0.95,
+   "dst": "term-boolean-greatest-lower-bound",
+   "relation": "proof_uses",
+   "src": "judson-boolean-theorem-1"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 0.9,
+   "dst": "judson-boolean-theorem-1",
+   "relation": "proof_uses",
+   "src": "judson-boolean-theorem-2"
+  },
+  {
+   "chapter": "boolean",
+   "confidence": 0.9,
+   "dst": "judson-boolean-theorem-2",
+   "relation": "proof_uses",
+   "src": "judson-boolean-theorem-6"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "term-boolean-atom",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "judson-boolean-lemma-1"
+  },
+  {
+   "dst": "judson-boolean-theorem-6",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "judson-boolean-lemma-4"
+  },
+  {
+   "dst": "term-boolean-least-upper-bound",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "judson-boolean-theorem-1"
+  },
+  {
+   "dst": "term-boolean-boolean-algebra",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-theorem-6"
+  },
+  {
+   "dst": "term-boolean-atom",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "lemma-atoms"
+  },
+  {
+   "dst": "term-boolean-smallest-element",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "term-boolean-atom"
+  },
+  {
+   "dst": "term-boolean-largest-element",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-greatest-lower-bound"
+  },
+  {
+   "dst": "term-boolean-upper-bound",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-largest-element"
+  },
+  {
+   "dst": "term-boolean-lattice",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "term-boolean-lattice-homomorphism"
+  },
+  {
+   "dst": "term-boolean-smallest-element",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-least-upper-bound"
+  },
+  {
+   "dst": "term-boolean-lower-bound",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-smallest-element"
+  },
+  {
+   "dst": "term-boolean-partial-order",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-lemma-1"
+  },
+  {
+   "dst": "term-boolean-atom",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-lemma-4"
+  },
+  {
+   "dst": "term-boolean-partial-order",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-theorem-1"
+  },
+  {
+   "dst": "term-boolean-boolean-algebra",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "lemma-atoms"
+  },
+  {
+   "dst": "term-boolean-lower-bound",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-greatest-lower-bound"
+  },
+  {
+   "dst": "term-boolean-upper-bound",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "term-boolean-least-upper-bound"
+  },
+  {
+   "dst": "term-boolean-partially-ordered-set",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-lemma-1"
+  },
+  {
+   "dst": "term-boolean-boolean-algebra",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "judson-boolean-lemma-4"
+  },
+  {
+   "dst": "term-boolean-partially-ordered-set",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "judson-boolean-theorem-1"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "canonicalhom-canonicalhom": {
+  "holds": 2
+ },
+ "dimension-rank": {
+  "open": 4,
+  "holds": 1
+ },
+ "field-divisionring": {
+  "holds": 4
+ },
+ "finitefield-finitering": {
+  "fails": 1,
+  "holds": 3,
+  "open": 2
+ },
+ "firstisomorphism-firstisomorphism": {
+  "holds": 3
+ },
+ "fractionfield-localization": {
+  "holds": 3,
+  "open": 1
+ },
+ "galoisgroup-algebraautomorphisms": {
+  "holds": 1,
+  "open": 3
+ },
+ "group-ring": {
+  "excluded_circular": 2,
+  "holds": 2,
+  "open": 1
+ },
+ "homomorphism-ringhomomorphism": {
+  "holds": 8
+ },
+ "intermediatefield-subalgebra": {
+  "holds": 2,
+  "open": 2
+ },
+ "isomorphism-ringisomorphism": {
+  "holds": 4
+ },
+ "kernel-ringkernel": {
+  "holds": 6
+ },
+ "lineartransformation-endomorphism": {
+  "holds": 3
+ },
+ "normalsubgroup-ideal": {
+  "holds": 5,
+  "open": 1
+ },
+ "quotientgroup-quotientring": {
+  "holds": 4
+ },
+ "subgroup-subring": {
+  "holds": 7,
+  "open": 1
+ },
+ "units-ringunit": {
+  "holds": 4,
+  "open": 1
+ },
+ "unpaired": {
+  "holds": 10,
+  "fails": 1,
+  "ill_formed": 3,
+  "open": 1
+ },
+ "vectorspace-module": {
+  "holds": 2,
+  "excluded_circular": 1,
+  "open": 3
+ }
+}
