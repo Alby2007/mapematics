@@ -1,0 +1,78 @@
+{
+ "version": 2,
+ "frozen": "2026-12-17",
+ "extends": "data/boundaries/search_space.json v1 (frozen commit e60cf26); v1 structures remain in scope",
+ "structures": {
+  "commutative_rings": {
+   "zmod": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "products": [
+    "ZMod 2 × ZMod 2"
+   ],
+   "method": "decide over exhaustive enumeration where the type is a Fintype with decidable equality"
+  },
+  "noncommutative_rings": {
+   "matrix": "Matrix (Fin 2) (Fin 2) (ZMod 2)",
+   "upper_triangular": "upper-triangular 2x2 matrices over ZMod 2 (as a subring or explicit structure)",
+   "quaternion": "Quaternion ℚ (infinite division ring; used for division-ring breaks, not decide)",
+   "method": "decide for the finite matrix rings; manual/automation proofs for Quaternion ℚ"
+  },
+  "groups": {
+   "small": [
+    "ZMod n additive for n in 2..12",
+    "S3 = Equiv.Perm (Fin 3)",
+    "units of ZMod 8 (Klein four)",
+    "ZMod 2 × ZMod 2 additive"
+   ],
+   "method": "decide over exhaustive enumeration"
+  },
+  "modules": {
+   "zmod2_as_z_module": "ZMod 2 as a ℤ-module (module transfer tests)",
+   "zmodn_as_z_module": "ZMod n as a ℤ-module for n in 2..6",
+   "method": "decide for finite instances; explicit bases/rank arguments otherwise"
+  },
+  "fields": {
+   "finite": "ZMod p for prime p in the zmod list (finite-field side of transfers)",
+   "method": "decide"
+  }
+ },
+ "per_pair_protocol": "for each of the 19 pairs: up to 5 most-used source theorems by the Brief 9 consolidation counts, translated faithfully (Brief 8 A2 faithfulness rules), counterexamples searched only in the structures above",
+ "pairs": [
+  "canonicalhom-canonicalhom",
+  "dimension-rank",
+  "field-divisionring",
+  "finitefield-finitering",
+  "firstisomorphism-firstisomorphism",
+  "fractionfield-localization",
+  "galoisgroup-algebraautomorphisms",
+  "group-ring",
+  "homomorphism-ringhomomorphism",
+  "intermediatefield-subalgebra",
+  "isomorphism-ringisomorphism",
+  "kernel-ringkernel",
+  "lineartransformation-endomorphism",
+  "normalsubgroup-ideal",
+  "quotientgroup-quotientring",
+  "subgroup-subring",
+  "units-ringunit",
+  "unpaired",
+  "vectorspace-module"
+ ],
+ "outcome_vocabulary": [
+  "holds",
+  "fails",
+  "open"
+ ],
+ "a5_rule": "every row cites a Lean file and declaration and passes the consistency checker"
+}
