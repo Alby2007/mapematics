@@ -116,6 +116,6 @@ def extract : TermElabM Unit := do
   let written ← writtenRef.get
   IO.eprintln s!"mathlib raw extraction: wrote {written} of {scanned} in-scope declarations to {outPath}"
 
-end MathAtlasExtractFields
+end MathAtlasExtractOrder
 
 run_cmd liftTermElabM MathAtlasExtractOrder.extract

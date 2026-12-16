@@ -1,0 +1,100 @@
+{"id": "Ideal.Quotient.commRing|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "QuotientGroup.Quotient.commGroup|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "Ideal.Quotient.instRingQuotient|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "AlgebraicClosure|tc-field-to-divisionring", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "CommGroup.torsion|tc-commgroup-to-group", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Con.subgroup._proof_1|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Con.subgroup._proof_1|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "Con.subgroup._proof_2|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Con.subgroup._proof_3|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Con.subgroup._proof_3|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "DoubleCoset.Quotient|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "DoubleCoset.Quotient|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "FiniteField.card|tc-field-to-divisionring", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteField.frobeniusAlgEquivOfAlgebraic|tc-field-to-divisionring", "exact_outcome": "needs_verification", "suggestion": "exact fun K [DivisionRing K] [Fintype K] L [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] => AlgEquiv.refl", "note": "finite division ring is a field by Wedderburn — hit may be artifact of trunc capture; verify in agent phase"}
+{"id": "FiniteField.instIsCyclicAlgEquivOfFinite|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteField.isSplittingField_of_card_eq|tc-field-to-divisionring", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteField.nonempty_algHom_iff_finrank_dvd|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic|tc-field-to-divisionring", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.finrank_le_card|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.finrank_le_card|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.toAlgAutMulEquiv|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.toAlgAutMulEquiv|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "Group.Abelianization|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Group.Abelianization|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Group.FG|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Group.FG|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Group.isCyclic_prod_iff|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Ideal.Quotient.commSemiring|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "Ideal.irreducible_iff_isMaximal_span_singleton|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "InvMemClass.coe_inv._simp_2|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "InvMemClass.coe_inv|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "IsAlgClosed|tc-field-to-divisionring", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "IsAlgClosure.equiv|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "IsPGroup.center_nontrivial|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "IsPGroup.exists_card_eq|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "IsPGroup.iff_card|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "IsPGroup.isMulCommutative_of_card_eq_prime_sq|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "IsPGroup.isMulCommutative_of_card_eq_prime_sq|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "MulAction.orbitRel|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "MulAction.orbitRel|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "MulAut.conj|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "MulAut.conj|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "MulEquiv.isCyclic|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Polynomial.IsEisensteinAt.irreducible|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "Polynomial.SplittingField|tc-field-to-divisionring", "exact_outcome": "hit_junk_inhabitation", "note": "exact? inhabited with PEmpty — tail is Type-valued; reclassify not_testable", "suggestion": "exact fun {K} [DivisionRing K] a => PEmpty.{v + 1}"}
+{"id": "Polynomial.irreducible_of_eisenstein_criterion|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "PrincipalIdealRing.to_uniqueFactorizationMonoid|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "Prod.instGroup|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Prod.instGroup|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "QuotientGroup.Quotient.commGroup._proof_1|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "SemidirectProduct|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "SemidirectProduct|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Set.injOn_iff_map_eq_one|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Subgroup.toCommGroup._proof_1|tc-commgroup-to-group", "exact_outcome": "already_general", "suggestion": "exact fun {G} [Group G] => Subgroup.instSubgroupClass"}
+{"id": "Subgroup.toCommGroup|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "SubgroupClass.toCommGroup._proof_1|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "Sylow|tc-group-to-divisionmonoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "Sylow|tc-group-to-monoid", "exact_outcome": "not_testable_typevalued", "note": "weakened statement is a type/structure former; inhabitation is not a mathematical claim"}
+{"id": "basisOfLinearIndependentOfCardEqFinrank|tc-divisionring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "orderOf_dvd_natCard|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "AddMonoidHom.surjective_of_card_ker_le_div|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "LinearMap.finrank_le_finrank_of_surjective|tc-modulefinite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "AddGroup.primeFactors_exponent_eq_primeFactors_card|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "CommGroup.toCancelCommMonoid|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "Polynomial.isCoprime_iff_aeval_ne_zero|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.finrank_eq_card|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "isOfFinOrder_of_finite|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.isIntegral|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "IsSeparable.of_integral|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "RingEquiv.euclideanDomain._proof_2|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "AddAutAdditive._proof_1|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "Irreducible.not_isRoot_of_natDegree_ne_one|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.instFiniteDimensionalSubtypeMemSubfieldSubfield|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "Submodule.inductionOnRank|tc-isdomain-to-nozerodivisors", "exact_outcome": "no_exact_hit"}
+{"id": "orderOf_dvd_natCard|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "ExponentExists.isMulTorsion|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "smul_inv'|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "iterate_map_div|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "Ideal.eq_map_of_comap_eq_ker_sup|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "_private.Mathlib.GroupTheory.Perm.Cycle.Basic.0.Equiv.Perm.IsCycle.commute_iff'._simp_1_4|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteField.card_algHom_of_finrank_dvd|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "Equiv.Perm.perm_mapsTo_inl_iff_mapsTo_inr|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "Group.primeFactors_exponent_eq_primeFactors_card|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "Subgroup.exists_mem_sup|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "Ideal.finsuppTotal._proof_1|tc-commring-to-ring", "exact_outcome": "already_general", "suggestion": "exact fun {R} [Ring R] => RingHomCompTriple.ids"}
+{"id": "AddSubgroup.inertia._proof_1|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteDimensional.nonempty_linearEquiv_of_finrank_eq|tc-modulefinite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "FiniteDimensional.LinearEquiv.quotEquivOfEquiv._proof_2|tc-divisionring-to-ring", "exact_outcome": "already_general", "suggestion": "exact fun {K} [Ring K] => RingHomInvPair.ids"}
+{"id": "const_div_involutive._simp_2|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "FixedPoints.instFiniteDimensionalSubtypeMemSubfieldSubfield|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "AddMonoid.ExponentExists.of_finite|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "Polynomial.fintypeSubtypeMonicDvd._proof_1|tc-commring-to-ring", "exact_outcome": "no_exact_hit"}
+{"id": "Group.exponent_dvd_card|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
+{"id": "orderOf_pow|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "IsCyclic.ext|tc-group-to-divisionmonoid", "exact_outcome": "no_exact_hit"}
+{"id": "IsCyclic.ext|tc-finite-drop", "exact_outcome": "no_exact_hit"}
+{"id": "AlgHom.liftOfSurjective._proof_1|tc-commring-to-ring", "exact_outcome": "already_general", "suggestion": "exact fun {A} {B} [Ring A] [CommRing B] => RingHom.instRingHomClass"}
+{"id": "CommGroup.normalizer_eq_top|tc-commgroup-to-group", "exact_outcome": "no_exact_hit"}
+{"id": "AddSubgroup.inertia._proof_1|tc-group-to-monoid", "exact_outcome": "no_exact_hit"}
