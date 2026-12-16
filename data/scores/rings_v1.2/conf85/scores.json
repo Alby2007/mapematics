@@ -1,0 +1,255 @@
+{
+ "aligned_concepts": 81,
+ "breakdowns": {
+  "by_chapter": {
+   "domains": {
+    "rate": 0.5,
+    "total": 58,
+    "within_3": 29
+   },
+   "poly": {
+    "rate": 0.5263,
+    "total": 19,
+    "within_3": 10
+   },
+   "rings": {
+    "rate": 0.5,
+    "total": 38,
+    "within_3": 19
+   }
+  },
+  "by_confidence": {
+   "high(>=0.9)": {
+    "rate": 0.5283,
+    "total": 106,
+    "within_3": 56
+   },
+   "mid(0.7-0.9)": {
+    "rate": 0.2222,
+    "total": 9,
+    "within_3": 2
+   }
+  },
+  "by_dst_label": {
+   "exact": {
+    "rate": 0.4909,
+    "total": 110,
+    "within_3": 54
+   },
+   "more_specific": {
+    "rate": 1.0,
+    "total": 1,
+    "within_3": 1
+   },
+   "partial": {
+    "rate": 0.0,
+    "total": 1,
+    "within_3": 0
+   },
+   "reformulated": {
+    "rate": 1.0,
+    "total": 3,
+    "within_3": 3
+   }
+  },
+  "by_provenance": {
+   "llm": {
+    "rate": 0.5229,
+    "total": 109,
+    "within_3": 57
+   },
+   "xref": {
+    "rate": 0.1667,
+    "total": 6,
+    "within_3": 1
+   }
+  },
+  "by_relation": {
+   "proof_uses": {
+    "rate": 0.3269,
+    "total": 52,
+    "within_3": 17
+   },
+   "statement_uses": {
+    "rate": 0.6508,
+    "total": 63,
+    "within_3": 41
+   }
+  },
+  "by_src_label": {
+   "exact": {
+    "rate": 0.5094,
+    "total": 106,
+    "within_3": 54
+   },
+   "partial": {
+    "rate": 0.5,
+    "total": 4,
+    "within_3": 2
+   },
+   "reformulated": {
+    "rate": 0.4,
+    "total": 5,
+    "within_3": 2
+   }
+  }
+ },
+ "counts": {
+  "judson_concept_edges_v1": 6,
+  "judson_concept_edges_v2": 115,
+  "mathlib_concept_edges_aligned": 269,
+  "missing_in_judson_candidates": 214,
+  "unconfirmed_candidates": 57
+ },
+ "metric1": {
+  "merged_adjacency": {
+   "rate_1": 0.5043,
+   "rate_2": 0.5043,
+   "rate_3": 0.5043,
+   "total": 115,
+   "within_1": 58,
+   "within_2": 58,
+   "within_3": 58
+  },
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.3269,
+     "rate_2": 0.3269,
+     "rate_3": 0.3269,
+     "total": 52,
+     "within_1": 17,
+     "within_2": 17,
+     "within_3": 17
+    },
+    "statement_uses": {
+     "rate_1": 0.2115,
+     "rate_2": 0.2115,
+     "rate_3": 0.2115,
+     "total": 52,
+     "within_1": 11,
+     "within_2": 11,
+     "within_3": 11
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.5556,
+     "rate_2": 0.5556,
+     "rate_3": 0.5556,
+     "total": 63,
+     "within_1": 35,
+     "within_2": 35,
+     "within_3": 35
+    },
+    "statement_uses": {
+     "rate_1": 0.6032,
+     "rate_2": 0.6032,
+     "rate_3": 0.6032,
+     "total": 63,
+     "within_1": 38,
+     "within_2": 38,
+     "within_3": 38
+    }
+   }
+  },
+  "v1_vs_v2": {
+   "v1": {
+    "rate_1": 0.1667,
+    "rate_2": 0.1667,
+    "rate_3": 0.1667,
+    "total": 6,
+    "within_1": 1,
+    "within_2": 1,
+    "within_3": 1
+   },
+   "v2": {
+    "rate_1": 0.5043,
+    "rate_2": 0.5043,
+    "rate_3": 0.5043,
+    "total": 115,
+    "within_1": 58,
+    "within_2": 58,
+    "within_3": 58
+   }
+  }
+ },
+ "metric2": {
+  "judson_recovered": 55,
+  "null": {
+   "hits": 8,
+   "pairs": 269,
+   "rate": 0.0297
+  },
+  "per_relation": {
+   "proof_uses": {
+    "rate": 0.1133,
+    "recovered": 17,
+    "total": 150
+   },
+   "statement_uses": {
+    "rate": 0.3193,
+    "recovered": 38,
+    "total": 119
+   }
+  },
+  "rate": 0.2045,
+  "total_mathlib_edges": 269
+ },
+ "null_model": {
+  "merged_adjacency": {
+   "rate_1": 0.0957,
+   "rate_2": 0.1043,
+   "rate_3": 0.1043,
+   "total": 115,
+   "within_1": 11,
+   "within_2": 12,
+   "within_3": 12
+  },
+  "pairs": 115,
+  "per_relation": {
+   "proof_uses": {
+    "proof_uses": {
+     "rate_1": 0.0962,
+     "rate_2": 0.1154,
+     "rate_3": 0.1154,
+     "total": 52,
+     "within_1": 5,
+     "within_2": 6,
+     "within_3": 6
+    },
+    "statement_uses": {
+     "rate_1": 0.0769,
+     "rate_2": 0.0769,
+     "rate_3": 0.0769,
+     "total": 52,
+     "within_1": 4,
+     "within_2": 4,
+     "within_3": 4
+    }
+   },
+   "statement_uses": {
+    "proof_uses": {
+     "rate_1": 0.0635,
+     "rate_2": 0.0635,
+     "rate_3": 0.0635,
+     "total": 63,
+     "within_1": 4,
+     "within_2": 4,
+     "within_3": 4
+    },
+    "statement_uses": {
+     "rate_1": 0.0794,
+     "rate_2": 0.0794,
+     "rate_3": 0.0794,
+     "total": 63,
+     "within_1": 5,
+     "within_2": 5,
+     "within_3": 5
+    }
+   }
+  },
+  "seed": 20240502,
+  "skipped_no_earlier_target": 0
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "maximal-ideal-is-prime",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-irreducible-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "divisibility-ideal-inclusion",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "pid-irreducible-is-prime",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "poly",
+   "confidence": 1.0,
+   "dst": "polynomial-degree-additive",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "zeros-bounded-by-degree"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.99,
+   "dst": "euclidean-is-pid",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "euclidean-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.99,
+   "dst": "pid-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "euclidean-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.99,
+   "dst": "field-of-fractions",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "field-of-fractions-exists"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "field",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "finite-domain-is-field"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "integral-domain",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "finite-domain-is-field"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "maximal-ideal-iff-field",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "poly",
+   "confidence": 0.99,
+   "dst": "principal-ideal",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "polynomial-ring-pid"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "ring",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ring-arithmetic-identities"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "ring-kernel",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ring-kernel-is-ideal"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "gauss-lemma-primitive",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "content-multiplicative"
+  },
+  {
+   "category": null,
+   "chapter": "poly",
+   "confidence": 0.95,
+   "dst": "ring-homomorphism",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "evaluation-is-homomorphism"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "field-of-fractions-is-field",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-of-fractions-exists"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "integral-domain",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "field-of-fractions-exists"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "pid-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "ufd",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "field-polynomial-is-ufd"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "ideal",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "chinese-remainder-theorem"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-content",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "content-multiplicative"
+  },
+  {
+   "category": null,
+   "dst": "euclidean-is-pid",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cyclotomic-polynomial"
+  },
+  {
+   "category": null,
+   "dst": "associates",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "divisibility-ideal-inclusion"
+  },
+  {
+   "category": null,
+   "dst": "field-of-fractions",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "eisenstein-criterion"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "euclidean-is-pid"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "euclidean-is-ufd"
+  },
+  {
+   "category": null,
+   "dst": "euclidean-domain",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "field-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-content",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "gauss-lemma-primitive"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-ring",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "indeterminate"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-ring",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "integer-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "integers-ideals-principal"
+  },
+  {
+   "category": null,
+   "dst": "associates",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "irreducible-transfer-lemma"
+  },
+  {
+   "category": null,
+   "dst": "polynomial-ring",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "leading-coefficient"
+  },
+  {
+   "category": null,
+   "dst": "ideal",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "maximal-ideal"
+  },
+  {
+   "category": null,
+   "dst": "ideal",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "maximal-ideal-iff-field"
+  },
+  {
+   "category": null,
+   "dst": "ideal",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "dst": "leading-coefficient",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "monic-polynomial"
+  },
+  {
+   "category": null,
+   "dst": "associates",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "multivariate-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "dst": "integral-domain",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "pid-is-ufd"
+  }
+ ]
+}
