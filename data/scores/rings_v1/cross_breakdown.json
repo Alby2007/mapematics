@@ -1,0 +1,53 @@
+{
+ "all": {
+  "cross_discipline": {
+   "confirmed": 1,
+   "rate": 0.1111,
+   "total": 9
+  },
+  "other": {
+   "confirmed": 0,
+   "rate": null,
+   "total": 0
+  },
+  "within_discipline": {
+   "confirmed": 72,
+   "rate": 0.4417,
+   "total": 163
+  }
+ },
+ "conf85": {
+  "cross_discipline": {
+   "confirmed": 0,
+   "rate": 0.0,
+   "total": 6
+  },
+  "other": {
+   "confirmed": 0,
+   "rate": null,
+   "total": 0
+  },
+  "within_discipline": {
+   "confirmed": 55,
+   "rate": 0.514,
+   "total": 107
+  }
+ },
+ "leanfull": {
+  "cross_discipline": {
+   "confirmed": 0,
+   "rate": null,
+   "total": 0
+  },
+  "other": {
+   "confirmed": 0,
+   "rate": null,
+   "total": 0
+  },
+  "within_discipline": {
+   "confirmed": 1,
+   "rate": 0.1,
+   "total": 10
+  }
+ }
+}

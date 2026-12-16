@@ -1,0 +1,86 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "maximal-ideal-iff-field",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "gauss-lemma-primitive",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "content-multiplicative"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "pid-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "ufd-polynomial-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "integer-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.95,
+   "dst": "prime-ideal-iff-domain",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.9,
+   "dst": "ufd-polynomial-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-polynomial-ufd-again"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.9,
+   "dst": "ufd-polynomial-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "multivariate-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.85,
+   "dst": "content-multiplicative",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  }
+ ],
+ "mathlib_missing": []
+}

@@ -33,3 +33,9 @@ viewer/data/
 # Large regenerable embedding intermediates (outputs live in data/alignment/v3/retrieval.jsonl)
 cache/mathlib_vecs.npy
 cache/mathlib_vec_ids.json
+
+# Large regenerable bridge rankings (top-1000 excerpts are committed instead)
+data/bridges/analogies_statement.jsonl
+data/bridges/analogies_structural.jsonl
+data/bridges/analogies_mathlib.jsonl
+data/bridges/analogies_combined.jsonl
