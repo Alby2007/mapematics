@@ -1332,3 +1332,14 @@ documented as a consequence of the brief's caps interacting with the hole
 inventory, not a rules violation. Unification baseline: not produced (5 < 20),
 per the brief. No truth test (including exact?) has been run on any
 candidate as of this commit; the only compiles so far elaborate with sorry.
+
+### Post-freeze harness correction 1 (2026-12-16, testing in progress)
+
+The D1 exact? result parser missed the multiline output form
+`Try this:\n  [apply] exact <lemma>` — every early outcome was a false
+`not_known` negative. This is a measurement-harness bug of the same class
+as Brief 7's exact? parsing repair: frozen artifacts (dictionary,
+candidates, rankings, lists) are untouched, the correction affects only how
+raw Lean output is read, and it is documented here per the rules. The D1
+run was restarted with the corrected parser; the aborted run's outputs were
+discarded, not reinterpreted.
