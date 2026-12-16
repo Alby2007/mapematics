@@ -1,5 +1,7 @@
 # Alignment review sample — order theory (Brief 9)
 
+Reviewed by Claude Opus 5.5 (a different model from the one that made the alignments; not a human review). Claims checked against data/mathlib_order/nodes.jsonl and the pinned mathlib source.
+
 alignment-sha256: 3ac4fc2dfada809311b8d52e6614ec526406af5d096948a32828670c14e393e6
 seed: 20261216
 
@@ -21,7 +23,7 @@ lean_verified: not_applicable
 
 Justification: Synonym — same realization.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 2. `term-boolean-least-upper-bound` — proposed: **exact** (confidence 0.95)
@@ -38,7 +40,7 @@ lean_verified: not_applicable
 
 Justification: Judson: an upper bound below every upper bound. IsLUB s a is exactly this.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 3. `judson-boolean-lemma-4` — proposed: **exact** (confidence 0.9)
@@ -55,8 +57,8 @@ lean_verified: not_applicable
 
 Justification: Judson L4: x <= y iff every atom below x is below y. mathlib BooleanAlgebra.le_iff_atom_le_imp is exactly this.
 
-verdict: 
-note: 
+verdict: unsure
+note: Judson's lemma needs finiteness (it fails in an atomless Boolean algebra); mathlib's le_iff_atom_le_imp assumes IsAtomic. Content right, but the label should be more_general rather than exact.
 
 ## 4. `term-boolean-partial-order` — proposed: **exact** (confidence 0.95)
 
@@ -72,7 +74,7 @@ lean_verified: not_applicable
 
 Justification: Judson: reflexive, antisymmetric, transitive relation. mathlib PartialOrder bundles exactly these (extends Preorder with antisymmetry).
 
-verdict: 
+verdict: ok
 note: 
 
 ## 5. `judson-boolean-theorem-2` — proposed: **exact** (confidence 0.9)
@@ -93,8 +95,8 @@ lean_verified: not_applicable
 
 Justification: Judson T2: lattice laws — commutativity, associativity, idempotence, absorption. All are theorems of mathlib lattices: sup_comm/inf_comm, sup_assoc/inf_assoc, sup_idem/inf_idem, inf_sup_self/sup_inf_self.
 
-verdict: 
-note: 
+verdict: ok
+note: Multi-part lattice laws; related-role realizations cover every part.
 
 ## 6. `term-boolean-smallest-element` — proposed: **exact** (confidence 0.85)
 
@@ -114,7 +116,7 @@ lean_verified: not_applicable
 
 Justification: Dual.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 7. `term-boolean-reflexive` — proposed: **reformulated** (confidence 0.6)
@@ -131,7 +133,7 @@ lean_verified: not_applicable
 
 Justification: Reflexivity in mathlib lives as refl lemmas per relation and in typeclasses outside the extracted scope; no standalone scoped node. [boundary realization added: Reflexivity exists as the IsRefl typeclass family — outside the extracted scope (boundary realization).]
 
-verdict: 
+verdict: ok
 note: 
 
 ## 8. `term-boolean-atom` — proposed: **exact** (confidence 0.9)
@@ -148,7 +150,7 @@ lean_verified: not_applicable
 
 Justification: Judson: a nonzero element with nothing strictly between 0 and it. mathlib IsAtom a : a ne bot and forall b, b < a -> b = bot — exactly this.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 9. `boolean-theorem-distributive-lattice` — proposed: **reformulated** (confidence 0.75)
@@ -165,8 +167,8 @@ lean_verified: not_applicable
 
 Justification: Judson T4: the two distributive laws are equivalent in any lattice. In mathlib DistribLattice assumes one direction and derives the other inside the class construction; no standalone iff theorem in scope. [boundary realization added: The dual distributive law is derivable — mathlib sup_inf_left/inf_
 
-verdict: 
-note: 
+verdict: ok
+note: Reformulated is fair. The closer realization of the equivalence is DistribLattice.ofInfSupLe (build a distributive lattice from the other law).
 
 ## 10. `term-boolean-series-parallel-circuits` — proposed: **none** (confidence 0.95)
 
@@ -178,7 +180,7 @@ lean_verified: not_applicable
 
 Justification: Circuit terminology.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 11. `term-boolean-switch` — proposed: **none** (confidence 0.95)
@@ -191,7 +193,7 @@ lean_verified: not_applicable
 
 Justification: Applied circuit content — no mathematical realization in mathlib.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 12. `boolean-theorem-circuit` — proposed: **none** (confidence 0.9)
@@ -204,8 +206,8 @@ lean_verified: not_applicable
 
 Justification: Judson T8: circuit equivalence classes as switching functions — applied content outside mathlib scope.
 
-verdict: 
-note: 
+verdict: ok
+note: Arguably mathematics (switching functions Bool^n -> Bool form a Boolean algebra via the Pi instance), but none is defensible for the circuit framing.
 
 ## 13. `term-boolean-parallel` — proposed: **none** (confidence 0.95)
 
@@ -217,7 +219,7 @@ lean_verified: not_applicable
 
 Justification: Circuit terminology.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 14. `term-boolean-order-preserving` — proposed: **exact** (confidence 0.9)
@@ -234,7 +236,7 @@ lean_verified: not_applicable
 
 Justification: Order-preserving map — Monotone f.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 15. `term-boolean-transitive` — proposed: **reformulated** (confidence 0.6)
@@ -251,7 +253,7 @@ lean_verified: not_applicable
 
 Justification: Transitivity is le_trans, a field of Preorder. No standalone scoped realization. [boundary realization added: Transitivity exists as the IsTrans typeclass family — outside scope (boundary realization).]
 
-verdict: 
+verdict: ok
 note: 
 
 ## 16. `term-boolean-closed` — proposed: **none** (confidence 0.95)
@@ -264,7 +266,7 @@ lean_verified: not_applicable
 
 Justification: Circuit terminology.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 17. `term-boolean-open` — proposed: **none** (confidence 0.95)
@@ -277,7 +279,7 @@ lean_verified: not_applicable
 
 Justification: Circuit terminology — not mathematics in scope.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 18. `term-boolean-lattice` — proposed: **exact** (confidence 0.9)
@@ -294,7 +296,7 @@ lean_verified: not_applicable
 
 Justification: Judson: poset in which every pair has a lub and a glb. mathlib Lattice is the same content packaged as a typeclass with binary sup/inf.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 19. `term-boolean-power-set` — proposed: **reformulated** (confidence 0.55)
@@ -311,8 +313,8 @@ lean_verified: not_applicable
 
 Justification: Power set in mathlib is Set a itself; Set.powerset is outside the order scope. No single in-scope power-set constructor. [boundary realization added: The power set exists in mathlib as Set.powerset — outside the extracted order scope (boundary realization).]
 
-verdict: 
-note: 
+verdict: ok
+note: The order-theoretic realization is really the BooleanAlgebra instance on Set X; Set.powerset (the subsets of a given set) is a reasonable boundary node.
 
 ## 20. `term-boolean-largest-element` — proposed: **exact** (confidence 0.85)
 
@@ -332,7 +334,7 @@ lean_verified: not_applicable
 
 Justification: Largest element: IsGreatest; as a typeclass on the whole order it is OrderTop.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 21. `term-boolean-supremum` — proposed: **exact** (confidence 0.9)
@@ -349,8 +351,8 @@ lean_verified: not_applicable
 
 Justification: The supremum operation — mathlib sSup. Judson uses supremum for the lub itself; same notion, operationalized.
 
-verdict: 
-note: 
+verdict: wrong
+note: Judson's supremum is a synonym for least upper bound of a subset of any poset, i.e. IsLUB (already used in item 2). sSup is an operation that exists only in complete lattices (SupSet). Label should be exact -> IsLUB, or reformulated -> sSup.
 
 ## 22. `judson-boolean-theorem-1` — proposed: **exact** (confidence 0.95)
 
@@ -366,8 +368,8 @@ lean_verified: not_applicable
 
 Justification: Judson T1: the least upper bound of a subset, if it exists, is unique. IsLUB.unique : IsLUB s a -> IsLUB s b -> a = b is exactly this.
 
-verdict: 
-note: 
+verdict: ok
+note: IsLUB.unique covers the lub half; IsGLB.unique is the dual half.
 
 ## 23. `judson-boolean-theorem-6` — proposed: **exact** (confidence 0.9)
 
@@ -387,8 +389,8 @@ lean_verified: not_applicable
 
 Justification: Judson T6: De Morgan laws and involution — compl_sup/compl_inf (De Morgan), compl_compl (involution).
 
-verdict: 
-note: 
+verdict: ok
+note: Covers De Morgan and involution; the cancellation clause (a v b = a v c and a ^ b = a ^ c implies b = c) is eq_of_sup_eq_inf_eq in distributive lattices, missing from the realizations.
 
 ## 24. `term-boolean-infimum` — proposed: **exact** (confidence 0.9)
 
@@ -404,8 +406,8 @@ lean_verified: not_applicable
 
 Justification: Dual of sSup.
 
-verdict: 
-note: 
+verdict: wrong
+note: Same problem as item 21: infimum = greatest lower bound = IsGLB; sInf needs a complete lattice.
 
 ## 25. `term-boolean-isomorphism` — proposed: **exact** (confidence 0.9)
 
@@ -421,8 +423,8 @@ lean_verified: not_applicable
 
 Justification: Order-preserving bijection with order-preserving inverse — OrderIso is exactly the bundled order isomorphism.
 
-verdict: 
-note: 
+verdict: ok
+note: For lattices, bijections preserving meet and join are exactly order isomorphisms.
 
 ## 26. `term-boolean-boolean-algebra` — proposed: **exact** (confidence 0.95)
 
@@ -438,7 +440,7 @@ lean_verified: not_applicable
 
 Justification: Complemented distributive lattice — exact match.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 27. `term-boolean-lattice-homomorphism` — proposed: **exact** (confidence 0.9)
@@ -455,7 +457,7 @@ lean_verified: not_applicable
 
 Justification: Lattice homomorphism — LatticeHom.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 28. `term-boolean-greatest-lower-bound` — proposed: **exact** (confidence 0.95)
@@ -472,7 +474,7 @@ lean_verified: not_applicable
 
 Justification: Dual.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 29. `term-boolean-lower-bound` — proposed: **exact** (confidence 0.95)
@@ -489,7 +491,7 @@ lean_verified: not_applicable
 
 Justification: Dual of upper bound.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 30. `term-boolean-join` — proposed: **exact** (confidence 0.9)
@@ -506,8 +508,8 @@ lean_verified: not_applicable
 
 Justification: Join a v b is the binary supremum; mathlib SemilatticeSup axiomatizes exactly a join-semilattice.
 
-verdict: 
-note: 
+verdict: ok
+note: Class-for-operation match (SemilatticeSup for the binary join); acceptable, as in earlier samples.
 
 ## 31. `term-boolean-antisymmetric` — proposed: **reformulated** (confidence 0.6)
 
@@ -523,7 +525,7 @@ lean_verified: not_applicable
 
 Justification: Antisymmetry is a field of PartialOrder (le_antisymm), not a standalone scoped declaration. [boundary realization added: Antisymmetry exists as the IsAntisymm typeclass family — outside scope (boundary realization).]
 
-verdict: 
+verdict: ok
 note: 
 
 ## 32. `term-boolean-series` — proposed: **none** (confidence 0.95)
@@ -536,7 +538,7 @@ lean_verified: not_applicable
 
 Justification: Circuit terminology.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 33. `term-boolean-complemented` — proposed: **exact** (confidence 0.9)
@@ -553,7 +555,7 @@ lean_verified: not_applicable
 
 Justification: Judson: lattice with 0,1 in which every x has y with x v y = 1 and x ^ y = 0. mathlib ComplementedLattice is exactly existence of complements.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 34. `term-boolean-distributive` — proposed: **exact** (confidence 0.95)
@@ -570,7 +572,7 @@ lean_verified: not_applicable
 
 Justification: Distributive lattice — exact match.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 35. `term-boolean-meet` — proposed: **exact** (confidence 0.9)
@@ -587,7 +589,7 @@ lean_verified: not_applicable
 
 Justification: Dual — meet; SemilatticeInf.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 36. `term-boolean-upper-bound` — proposed: **exact** (confidence 0.95)
@@ -604,7 +606,7 @@ lean_verified: not_applicable
 
 Justification: Judson: b is an upper bound for A if a <= b for all a in A. mathlib upperBounds s is exactly the set of such elements.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 37. `term-boolean-boolean` — proposed: **none** (confidence 0.9)
@@ -617,8 +619,8 @@ lean_verified: not_applicable
 
 Justification: Bare adjective — no independent mathematical content to realize.
 
-verdict: 
-note: 
+verdict: unsure
+note: Extraction artifact: the 'Boolean' term comes from 'Boolean or switching function', which is real mathematics (Bool^n -> Bool). Should have merged into the switching-function concept rather than be labelled none.
 
 ## 38. `term-boolean-totally-ordered-set` — proposed: **exact** (confidence 0.95)
 
@@ -634,7 +636,7 @@ lean_verified: not_applicable
 
 Justification: Totally ordered set — mathlib LinearOrder.
 
-verdict: 
+verdict: ok
 note: 
 
 ## 39. `lemma-atoms` — proposed: **reformulated** (confidence 0.8)
@@ -651,8 +653,8 @@ lean_verified: not_applicable
 
 Justification: Judson L5: every element of a finite Boolean algebra is the join of the atoms below it. mathlib has eq_iff_atom_le_iff and CompleteAtomicBooleanAlgebra decomposition machinery, but the finite join-of-atoms statement is not a single scoped lemma.
 
-verdict: 
-note: 
+verdict: ok
+note: Reformulated is fair, but the exact content is in scope: CompleteAtomicBooleanAlgebra.toSetOfIsAtom has inverse S -> sSup S, and eq_setOfPred_le_sSup_and_isAtom (Order/Atoms.lean). A finite Boolean algebra is atomic (Finite.to_isAtomic).
 
 ## 40. `boolean-theorem-partial-order` — proposed: **reformulated** (confidence 0.8)
 
@@ -668,5 +670,5 @@ lean_verified: not_applicable
 
 Justification: Judson T3: a set with commutative idempotent operations satisfying absorption becomes a lattice via a <= b iff a v b = b. mathlib builds it the other way: SemilatticeSup DEFINES le as sup_eq — the same construction, but the converse direction is not a single theorem.
 
-verdict: 
-note: 
+verdict: wrong
+note: Lattice.mk' (Mathlib/Order/Lattice.lean line 206, in the extracted order nodes) is exactly Judson T3: a type with two commutative, associative, absorptive operations is a lattice. Missed exact counterpart; the SemilatticeSup realization is only related.

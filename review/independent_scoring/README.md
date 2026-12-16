@@ -9,4 +9,6 @@ These files are the independent reviewer's (Claude Opus 5.5) holdout lists and s
 
 The reviewer is a different AI model from the one that did the work, not a human mathematician. Holdout lists for later briefs stay private until those briefs are scored.
 
+The Brief 9 holdout list is **not yet released**, because some of its items are still untested; it will be released after Brief 10 is scored. The scoring itself is in `brief-9-scoring-results.md`.
+
 **Commit hashes:** Briefs 4 to 7 were scored before the history rewrite in Brief 8 Part 0, so the hashes they quote are pre-rewrite. `docs/history-rewrite.md` maps them to the current ones. Brief 8's hashes are post-rewrite. Paths like `holdout/...` refer to the reviewer's private copies; the released copies are the files in this folder.
