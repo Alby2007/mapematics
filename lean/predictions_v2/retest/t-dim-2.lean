@@ -37,4 +37,5 @@ theorem tower_law_rings {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
       have eST : Module.finrank S T = 1 := Module.finrank_subsingleton
       rw [hT0, hS0, eST, mul_zero]
     · -- both nontrivial: strong rank condition synthesizes, library tower law applies
+      rw [mul_comm]
       exact (Module.finrank_mul_finrank R S T).symm
