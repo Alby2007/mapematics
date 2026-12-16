@@ -1472,3 +1472,55 @@ operator), ordered by candidate id (name order) — unsupervised, no outcome
 information used. Resulting pool: 366 candidates
 (124 map-guided). The frozen per-module-per-operator cap of the tested list
 is thereby automatically satisfied.
+
+
+### brief-9 triviality gate note (2026-12-16, before freeze 2)
+
+The frozen triviality gate ("drop candidates whose weakened statement is
+unchanged after instance resolution") is implemented as follows: textual
+binder replacement guarantees the weakened statement differs from the
+original at the typeclass level; whether the ORIGINAL proof already goes
+through at the weaker level is not syntactically decidable and is exactly
+what the B3 exact?-test measures — those candidates surface as
+already_general rather than being dropped pre-freeze. This interpretation
+is frozen here before candidate freeze.
+
+
+### brief-9 wave-2 neighbour budget cap (2026-12-16, before any truth test)
+
+The neighbour expansion (correct reading of the frozen "same module" source
+rule) yielded 7816 raw candidates in wave 2 — far beyond compile budget.
+Volume control applied BEFORE any truth test and before gating: dedupe by
+weakened-statement text, then at most 2 candidates per (module, operator) in
+wave 2 (wave 1 — direct realizations — keeps 5). Neighbours are
+lower-priority sources than direct realizations; the tested-list cap of 5 is
+unaffected. Unsupervised: byte-order selection, no outcome information.
+
+
+### order-theory scope refinement (2026-12-16, before alignment)
+
+The initial extraction scope (the brief's named topics) missed
+Mathlib.Order.Atoms and Mathlib.Order.Cover — the covering relation and
+atoms, which are central to Judson's lattice chapter (the classification
+theorem is about atoms). Both are small files within the reported size
+class; the scope report of 33 files/0.35x group scope is unaffected
+materially. Refined BEFORE any alignment judgement, not outcome-driven.
+
+
+### brief-9 candidate freeze (2026-12-16) — freeze 2
+
+data/generalise/candidates.jsonl frozen BEFORE any truth test. sha256: 2dd74ed8352585f4c88f6a719501bc9f380111561856ca13e25ea324b95af885.
+Pool: 247 well-formed candidates (wave1 direct realizations +
+wave2 neighbours, gates documented). Top 60 by the frozen ranking formula;
+disjoint random baseline 40 (seed 20261216). Blind control = blind-kind
+members of the tested lists (44 in top, 36 in baseline —
+pool-reality sizing documented: full pool smaller than the brief's nominal
+80+40 because the well-formedness gate removed untyped-existential and
+non-elaborating pretty-printed statements at a 31% pass rate). Test order
+and list membership fixed here.
+
+
+Correction (same day, still pre-freeze): the wave-2 generator initially
+hardcoded kind=blind; kind is now assigned by the same dictionary-module
+evidence rule as wave 1 (0 rows reclassified before any freeze).
+Corrected freeze sha256: 2dd74ed8352585f4c88f6a719501bc9f380111561856ca13e25ea324b95af885. Guided in tested set: 20.

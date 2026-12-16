@@ -18,6 +18,8 @@ def orderScopePrefix (s : String) : Bool :=
   s == "Mathlib.Order.Bounds" || s.startsWith "Mathlib.Order.Bounds." ||
   s == "Mathlib.Order.Hom" || s.startsWith "Mathlib.Order.Hom." ||
   s == "Mathlib.Order.Basic" ||
+  s == "Mathlib.Order.Atoms" || s.startsWith "Mathlib.Order.Atoms." ||
+  s == "Mathlib.Order.Cover" || s.startsWith "Mathlib.Order.Cover." ||
   s == "Mathlib.Algebra.Ring.BooleanRing" ||
   s == "Mathlib.Order.BooleanRing" || s.startsWith "Mathlib.Order.BooleanRing."
 
