@@ -492,3 +492,26 @@ frozen group alignment row lists only `orderOf`; mathlib's additive and
 multiplicative versions are `to_additive` siblings with no dependency path
 between them. The concept layer is the canonical concept definition used in
 scoring, so E1 adopts it; both measurements now agree at 1/9.
+
+## Brief 5: pre-registered detector inclusion rule (B2)
+
+Registered BEFORE computing any Brief-5 rankings: a detector enters the
+combined ranking only if its real top-30 mean score beats its null model.
+Stated precisely: real top-30 mean must exceed (null top-30 mean + 2 standard
+deviations across randomisation trials), with at least 20 trials.
+
+Null models per detector:
+- structural: degree-preserving edge-swap randomisation of both graphs (as in
+  Brief 4).
+- mathlib unification: random group-concept/ring-concept pairs scored by the
+  same shared-closure computation (tests whether top pairs share more than
+  arbitrary pairs).
+- statement similarity: random cross-discipline pairs drawn from the same
+  embedding matrix (a weak null — max statistics beat it trivially — but it is
+  the honest available baseline; documented as weak).
+- proof reuse (B3): no null — it is a citation-conditioned ranking, not a
+  distributional measurement. It enters the combined ranking only if the
+  citation pairs score above the statement detector's own null baseline.
+
+The structural detector failed this rule in Brief 4 (real = null mean exactly)
+and stays excluded unless it passes on a rerun.
