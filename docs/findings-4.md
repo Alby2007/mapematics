@@ -40,6 +40,7 @@ fraction of mathlib concept edges recovered in Judson):
 |---|---|---|---|---|---|
 | group v3.1, all | 50.0% | 9.6% | 23.2% | 3.7% | 145 |
 | group v3.1, conf ≥ 0.85 | 59.7% | 7.7% | 29.1% | 4.3% | 91 |
+| group v3.1, verified_full | 14.3% | 0.0% | 10.0% | 0.0% | 23 |
 | **ring, all** | **44.2%** | **9.2%** | **10.9%** | **3.0%** | 100 |
 | **ring, conf ≥ 0.85** | **51.4%** | **9.3%** | **18.8%** | **4.7%** | 76 |
 | ring, verified_full | 10.0% | 0.0% | (n=19, noise) | | 19 |
