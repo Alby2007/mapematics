@@ -1,0 +1,29 @@
+{
+ "statement": {
+  "real_top30_mean": 0.8976,
+  "null_top30_mean": 0.8006,
+  "null_top30_sd": 0.00666,
+  "passes": true
+ },
+ "mathlib": {
+  "real_top30_mean": 0.6918,
+  "null_top30_mean": 0.6216,
+  "null_top30_sd": 0.00266,
+  "passes": true
+ },
+ "structural": {
+  "passes": false,
+  "note": "failed its null exactly in Brief 4 (real = null mean); excluded per the pre-registered rule"
+ },
+ "proofreuse": {
+  "passes": true,
+  "note": "no null \u2014 citation-conditioned ranking; passes iff citation pairs score above the statement null baseline",
+  "mean_top": 0.9108,
+  "baseline": 0.8139
+ },
+ "combined_detectors": [
+  "mathlib",
+  "proofreuse",
+  "statement"
+ ]
+}

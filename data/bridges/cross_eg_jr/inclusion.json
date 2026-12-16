@@ -1,0 +1,26 @@
+{
+ "statement": {
+  "real_top30_mean": 0.8374,
+  "null_top30_mean": 0.7724,
+  "null_top30_sd": 0.00536,
+  "passes": true
+ },
+ "mathlib": {
+  "real_top30_mean": 0.6914,
+  "null_top30_mean": 0.6225,
+  "null_top30_sd": 0.00197,
+  "passes": true
+ },
+ "structural": {
+  "passes": false,
+  "note": "failed its null exactly in Brief 4 (real = null mean); excluded per the pre-registered rule"
+ },
+ "proofreuse": {
+  "passes": false,
+  "note": "judson-only detector \u2014 Ernst has almost no proofs (inquiry-based)"
+ },
+ "combined_detectors": [
+  "mathlib",
+  "statement"
+ ]
+}
