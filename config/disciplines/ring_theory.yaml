@@ -38,6 +38,11 @@ concepts:
   out: data/concepts_rings/concepts.jsonl
 
 scores:
+  # scoring uses the ring-only alignment: the Part D table is ring theory as its
+  # own discipline, directly comparable to group theory. cross-discipline edges
+  # are analysed separately in E1 (data/bridges/) against the union graph —
+  # including them here contaminates the null-model universe and metric2 with
+  # intra-group mathlib edges that ring judson edges can never recover.
   out_dir: data/scores/rings_v1
   classifications: extract/scoring/disagreement_classification_rings.yaml
   judson_edges_v1: data/judson_rings/edges.xref.ring_scoring.jsonl

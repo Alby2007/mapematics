@@ -25,7 +25,9 @@ def ringScopePrefix (s : String) : Bool :=
   s == "Mathlib.Algebra.Polynomial.Basic" ||
   s == "Mathlib.Algebra.Polynomial.Div" ||
   s == "Mathlib.Algebra.Polynomial.Roots" ||
-  s == "Mathlib.Algebra.Polynomial.Degree" || s.startsWith "Mathlib.Algebra.Polynomial.Degree."
+  s == "Mathlib.Algebra.Polynomial.Degree" || s.startsWith "Mathlib.Algebra.Polynomial.Degree." ||
+  s == "Mathlib.RingTheory.Polynomial" || s.startsWith "Mathlib.RingTheory.Polynomial." ||
+  s == "Mathlib.Algebra.Polynomial.FieldDivision"
 
 def inScopeModule (module : Name) : Bool :=
   let s := module.toString

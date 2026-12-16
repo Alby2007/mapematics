@@ -44,8 +44,9 @@ def run(stage: str, cfg_path: str, cfg: dict) -> None:
     elif stage.startswith("score"):
         concepts = str(ROOT / cfg["concepts"]["out"])
         cls = str(ROOT / cfg["scores"]["classifications"])
+        scoring_align = str(ROOT / scfg_align) if (scfg_align := cfg["scores"].get("alignment")) else out_align
         base = [py, "-m", "extract.scoring.score", "--concepts", concepts,
-                "--alignment", out_align, "--classifications", cls]
+                "--alignment", scoring_align, "--classifications", cls]
         scfg = cfg["scores"]
         if scfg.get("judson_edges_v1"):
             base += ["--judson-edges-v1", str(ROOT / scfg["judson_edges_v1"])]

@@ -61,7 +61,10 @@ def scrape_docstring(lines: list[str], decl_line: int) -> str | None:
 
 
 def main() -> int:
-    nodes = load_jsonl(ROOT / "data/mathlib/nodes.jsonl")
+    import sys
+    nodes_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/mathlib/nodes.jsonl"
+    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data/mathlib/docstrings.json"
+    nodes = load_jsonl(nodes_path)
     file_cache: dict[str, list[str]] = {}
 
     def file_lines(rel: str) -> list[str] | None:
@@ -90,7 +93,7 @@ def main() -> int:
         elif node.get("tier") == "documented":
             misses += 1
 
-    (ROOT / "data/mathlib/docstrings.json").write_text(
+    out_path.write_text(
         json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"docstrings scraped: {len(out)}; documented-tier misses: {misses}")

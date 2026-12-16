@@ -90,11 +90,13 @@ def main() -> int:
             body = f"#check @{spec[1]}\n"
         elif kind == "instance":
             binders, target = spec[1], spec[2]
-            witness_theorem = f"check_{cid.replace('-', '_')}_instance"
+            witness_def = f"check_{cid.replace('-', '_')}_instance"
             prefix = (binders + " ") if binders else ""
-            # theorem (not example/def): instance types may depend on noncomputable
-            # constructions — theorems are not compiled to executable code.
-            body = f"theorem {witness_theorem} {prefix}: {target} := inferInstance\n"
+            # noncomputable def: instance types are Type-valued (not propositions,
+            # so theorem is rejected) and underlying constructions may be
+            # noncomputable (division algorithms use classical choice). the def
+            # compiles iff typeclass resolution finds the instance — the whole test.
+            body = f"noncomputable def {witness_def} {prefix}: {target} := inferInstance\n"
         elif kind == "exact":
             theorem_name = f"check_{cid.replace('-', '_')}_witness"
             body = f"theorem {theorem_name}{spec[2]} := by\n  exact {spec[1]}\n"

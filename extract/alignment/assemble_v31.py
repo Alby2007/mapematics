@@ -120,13 +120,15 @@ def main() -> int:
     coverage = yaml.safe_load(open(ROOT / acfg["coverage"], encoding="utf-8")) or {}
     lean_rows = load_jsonl(acfg["lean_checks"])
     nodes = {n["id"]: n for n in load_jsonl(cfg["mathlib"]["nodes"])}
-    concepts = {c["id"]: c for c in load_jsonl(ROOT / "data/concepts/v3/concepts.jsonl")}
+    concepts_path = cfg.get("concepts_source", "data/concepts/v3/concepts.jsonl")
+    concepts = {c["id"]: c for c in load_jsonl(ROOT / concepts_path)}
 
     # not-formalised registry from the specs
     import sys
     sys.path.insert(0, str(ROOT))
-    from extract.alignment.check_specs import NOT_FORMALISED
-    not_formalised_ids = set(NOT_FORMALISED)
+    specs_module = cfg.get("check_specs_module", "extract.alignment.check_specs")
+    import importlib
+    not_formalised_ids = set(getattr(importlib.import_module(specs_module), "NOT_FORMALISED", {}))
 
     none_evidence_ids = {e["judson_concept_id"] for e in load_jsonl(acfg.get("none_evidence", ""))}
 
