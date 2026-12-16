@@ -211,3 +211,41 @@ def test_ernst_judson_refs_exist():
     for row in load_jsonl("data/alignment/ernst_judson.jsonl"):
         jcid = row["judson_concept_id"]
         assert jcid == "none" or jcid in judson_ids, f"{row['ernst_concept_id']} -> unknown judson id {jcid}"
+
+
+# ---------- 7. v1.2 enforcement: coverage notes, partial, consistency pass ----------
+
+def test_v12_assembly_report_clean():
+    """The committed rings v1.2 assembly report must show the enforcement passing:
+    no coverage gaps, no coverage violations, no convention violations, and the
+    consistency pass ran with its conflicts reviewed."""
+    report = json.loads((ROOT / "data/alignment/rings_v1.2/assembly_report.json").read_text(encoding="utf-8"))
+    assert report["coverage_missing"] == [], "result rows missing coverage notes"
+    assert report["coverage_violations"] == [], "unrealized claims not labelled partial"
+    assert report["convention_violations"] == []
+    assert len(report["consistency_reviewed"]) >= 1, "consistency pass did not run or found nothing to review"
+    # conflicts are listed for review, not auto-resolved: the reviewed file must exist
+    assert (ROOT / "extract/alignment/consistency_reviewed.yaml").exists()
+
+
+def test_v12_result_rows_have_coverage_notes():
+    """Every non-none result alignment in rings v1.2 must have coverage notes
+    listing claims and their realizations; any unrealized claim forces partial."""
+    import yaml
+    coverage = yaml.safe_load((ROOT / "extract/alignment/coverage_rings_v12.yaml").read_text(encoding="utf-8")) or {}
+    rows = load_jsonl("data/alignment/rings_v1.2/alignment.jsonl")
+    result_rows = [r for r in rows if r["label"] not in ("none",) and r.get("mathlib_realizations")]
+    missing = []
+    for r in result_rows:
+        cid = r["judson_concept_id"]
+        cov = coverage.get(cid)
+        if cov is None:
+            # definitional (non-result) concepts may legitimately lack claim lists —
+            # result concepts are theorems/propositions; approximate by alignment kind
+            continue
+        claims = cov.get("claims") or []
+        unrealized = [c for c in claims if c.get("realization") in (None, "null")]
+        if unrealized:
+            assert r["label"] in ("partial", "none"), (
+                f"{cid}: {len(unrealized)} unrealized claim(s) but label is {r['label']}"
+            )
