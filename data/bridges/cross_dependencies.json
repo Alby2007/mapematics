@@ -1,0 +1,118 @@
+{
+ "judson_cross_edges": 11,
+ "judson_cross_lifted": 9,
+ "judson_cross_confirmed": 0,
+ "judson_cross_rate": 0.0,
+ "null_model": {
+  "trials": 200,
+  "seed": 20241215,
+  "confirmed": 1,
+  "rate": 0.005,
+  "description": "random ring-concept/group-concept pairs, same reachability computation"
+ },
+ "mathlib_side": {
+  "cross_edges_ring_to_group": 29995,
+  "top_group_declarations_depended_on": [
+   {
+    "node": "AddMonoid.toAddZeroClass",
+    "ring_dependents": 1859,
+    "statement": "{M : Type u_2} → [self : AddMonoid M] → AddZeroClass M"
+   },
+   {
+    "node": "Nat.instAddMonoid",
+    "ring_dependents": 1309,
+    "statement": "AddMonoid ℕ"
+   },
+   {
+    "node": "AddZeroClass.toAddZero",
+    "ring_dependents": 1150,
+    "statement": "{M : Type u_2} → [self : AddZeroClass M] → AddZero M"
+   },
+   {
+    "node": "Monoid.toNPow",
+    "ring_dependents": 880,
+    "statement": "{M : Type u_2} → [self : Monoid M] → NPow M"
+   },
+   {
+    "node": "NPow.toPow",
+    "ring_dependents": 879,
+    "statement": "{M : Type u_2} → [NPow M] → Pow M ℕ"
+   },
+   {
+    "node": "AddGroup.toSubNegMonoid",
+    "ring_dependents": 859,
+    "statement": "{A : Type u_2} → [self : AddGroup A] → SubNegMonoid A"
+   },
+   {
+    "node": "AddCommMonoid.toAddMonoid",
+    "ring_dependents": 820,
+    "statement": "{M : Type u_2} → [self : AddCommMonoid M] → AddMonoid M"
+   },
+   {
+    "node": "MulOneClass.toMulOne",
+    "ring_dependents": 818,
+    "statement": "{M : Type u_2} → [self : MulOneClass M] → MulOne M"
+   },
+   {
+    "node": "AddZero.toZero",
+    "ring_dependents": 775,
+    "statement": "{M : Type u_2} → [self : AddZero M] → Zero M"
+   },
+   {
+    "node": "SubNegMonoid.toSub",
+    "ring_dependents": 681,
+    "statement": "{G : Type u_2} → [self : SubNegMonoid G] → Sub G"
+   },
+   {
+    "node": "MulOne.toMul",
+    "ring_dependents": 516,
+    "statement": "{M : Type u_2} → [self : MulOne M] → Mul M"
+   },
+   {
+    "node": "Monoid.toMulOneClass",
+    "ring_dependents": 443,
+    "statement": "{M : Type u_2} → [self : Monoid M] → MulOneClass M"
+   },
+   {
+    "node": "SubtractionMonoid.toSubNegZeroMonoid",
+    "ring_dependents": 428,
+    "statement": "{α : Type u_1} → [SubtractionMonoid α] → SubNegZeroMonoid α"
+   },
+   {
+    "node": "SubNegZeroMonoid.toNegZeroClass",
+    "ring_dependents": 422,
+    "statement": "{G : Type u_2} → [self : SubNegZeroMonoid G] → NegZeroClass G"
+   },
+   {
+    "node": "MulOne.toOne",
+    "ring_dependents": 392,
+    "statement": "{M : Type u_2} → [self : MulOne M] → One M"
+   },
+   {
+    "node": "SubtractionCommMonoid.toSubtractionMonoid",
+    "ring_dependents": 380,
+    "statement": "{G : Type u_2} → [self : SubtractionCommMonoid G] → SubtractionMonoid G"
+   },
+   {
+    "node": "AddCommGroup.toDivisionAddCommMonoid",
+    "ring_dependents": 371,
+    "statement": "{G : Type u_1} → [AddCommGroup G] → SubtractionCommMonoid G"
+   },
+   {
+    "node": "NegZeroClass.toNeg",
+    "ring_dependents": 359,
+    "statement": "{G : Type u_2} → [self : NegZeroClass G] → Neg G"
+   },
+   {
+    "node": "SubNegMonoid.toAddMonoid",
+    "ring_dependents": 347,
+    "statement": "{G : Type u_2} → [self : SubNegMonoid G] → AddMonoid G"
+   },
+   {
+    "node": "AddCommMonoid",
+    "ring_dependents": 327,
+    "statement": "Type u_2 → Type u_2"
+   }
+  ]
+ }
+}

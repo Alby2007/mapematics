@@ -37,6 +37,7 @@
         <select id="concepts-version" style="display:none">
           <option value="concepts">alignment v2</option>
           <option value="concepts_v3">alignment v3</option>
+          <option value="concepts_combined">combined (group + ring)</option>
         </select>
     </span>
     <span id="status">choose a dataset</span>
@@ -97,6 +98,18 @@
         <option value="not_applicable">not_applicable</option>
       </select>
     </fieldset>
+    <fieldset id="fs-bridges" style="display:none">
+      <legend>bridges</legend>
+      <label><input type="checkbox" id="show-analogies" checked> analogy links (top 30)</label>
+      <label><input type="checkbox" id="discipline-color" checked> colour by discipline</label>
+      <div style="font-size:11px">
+        <span style="color:#42a5f5">&#9646;</span> group theory
+        <span style="color:#ef6c00">&#9646;</span> ring theory
+      </div>
+      <div style="font-size:11px">
+        <span style="color:#c62828">&#9646;</span> cross-discipline dependency
+      </div>
+    </fieldset>
     <div id="truncinfo" class="warn"></div>
   </div>
   <div id="cy"></div>
@@ -146,6 +159,10 @@ function leanPass(node) {
 }
 function nodePass(node) { return kindPass(node.kind) && tierPass(node) && groupPass(node) && leanPass(node); }
 function edgePass(i) {
+  if (flat.ekind && flat.ekind[i] === "analogy") {
+    const cb = $("show-analogies");
+    return !!(cb && cb.checked);
+  }
   const relBoxes = document.querySelectorAll(".rel");
   const provBoxes = document.querySelectorAll(".provcb");
   const relOk = [...relBoxes].some(b => +b.value === flat.rel[i] && b.checked);
@@ -157,13 +174,15 @@ function buildIndex(parsed) {
   nodes = parsed.nodes.map(r => ({
     id: r[0], kind: r[1], name: r[2], statement: r[3],
     location: r[4], tier: r[5], flags: r[6], group: r[7],
-    realizations: r[8] || null, alignLabel: r[9] || "", alignConf: r[10], alignJust: r[11] || "", leanVerified: r[12] || "", leanLemma: r[13] || ""
+    realizations: r[8] || null, alignLabel: r[9] || "", alignConf: r[10], alignJust: r[11] || "", leanVerified: r[12] || "", leanLemma: r[13] || "",
+    discipline: r[14] || ""
   }));
   const E = parsed.edges.length, N = nodes.length;
   flat = {
     src: new Int32Array(E), dst: new Int32Array(E),
     rel: new Uint8Array(E), prov: new Uint8Array(E),
-    conf: new Float32Array(E), ev: new Array(E)
+    conf: new Float32Array(E), ev: new Array(E),
+    ekind: new Array(E)
   };
   const idIndex = new Map(nodes.map((n, i) => [n.id, i]));
   adj = { out: Array.from({length: N}, () => []), in: Array.from({length: N}, () => []) };
@@ -171,6 +190,7 @@ function buildIndex(parsed) {
     const e = parsed.edges[i];
     flat.src[i] = e[0]; flat.dst[i] = e[1]; flat.rel[i] = e[2];
     flat.prov[i] = e[3]; flat.conf[i] = e[4]; flat.ev[i] = e[5];
+    flat.ekind[i] = e[6] || "dep";
     adj.out[e[0]].push(i);
     adj.in[e[1]].push(i);
   }
@@ -193,12 +213,15 @@ function setupFilters() {
   $("fs-tier").style.display = data.source === "mathlib" ? "" : "none";
   $("fs-agreement").style.display = data.source.startsWith("concepts") ? "" : "none";
   $("fs-lean").style.display = data.source.startsWith("concepts") ? "" : "none";
+  $("fs-bridges").style.display = data.source === "concepts_combined" ? "" : "none";
   $("concepts-version").style.display = data.source.startsWith("concepts") ? "" : "none";
   $("concepts-version").value = data.source;
   document.querySelectorAll(".kindcb,.provcb,.rel,input[name=tier]").forEach(el => el.onchange = render);
   $("group-select").onchange = render;
   $("agree-color").onchange = render;
   $("lean-filter").onchange = render;
+  $("show-analogies").onchange = render;
+  $("discipline-color").onchange = render;
   $("concepts-version").onchange = e => loadDataset(e.target.value);
 }
 
@@ -260,14 +283,17 @@ function render() {
   $("truncinfo").textContent = sel.truncated || sel.chosen.size >= NODE_CAP ?
     `truncated at ${NODE_CAP} nodes / ${EDGE_CAP} edges — refine filters or focus a node` : "";
   const elements = [];
+  const disciplineOn = data.source === "concepts_combined" && $("discipline-color") && $("discipline-color").checked;
   for (const i of sel.chosen) {
+    const dclass = disciplineOn && nodes[i].discipline ? " disc-" + nodes[i].discipline : "";
     elements.push({ data: { id: nodes[i].id, label: nodes[i].name.length > 42 ? nodes[i].name.slice(0, 40) + "…" : nodes[i].name },
-      classes: nodes[i].kind + (i === idIndex.get(focusId) ? " focus" : "") });
+      classes: nodes[i].kind + dclass + (i === idIndex.get(focusId) ? " focus" : "") });
   }
   for (const ei of sel.edgeSet) {
     elements.push({ data: {
       id: "e" + ei, source: nodes[flat.src[ei]].id, target: nodes[flat.dst[ei]].id,
-      rel: flat.rel[ei], prov: flat.prov[ei]
+      rel: flat.rel[ei], prov: flat.prov[ei], ekind: flat.ekind ? flat.ekind[ei] : "dep",
+      cross: (flat.ev && flat.ev[ei] === "cross") ? 1 : 0
     }});
   }
   if (cy) cy.destroy();
@@ -294,7 +320,18 @@ function render() {
         "arrow-scale": 0.7, "curve-style": "bezier"
       }},
       { selector: "edge[rel = 1]", style: { "line-style": "dashed" } },
-      ...edgeColorStyles
+      { selector: ".disc-group", style: { "background-color": "#42a5f5" } },
+      { selector: ".disc-ring", style: { "background-color": "#ef6c00" } },
+      ...edgeColorStyles,
+      // cross-discipline dependencies and analogy links come last so their
+      // colours win over the agreement colouring at equal specificity
+      { selector: "edge[cross = 1]", style: {
+        "line-color": "#c62828", "target-arrow-color": "#c62828", "width": 2.5
+      }},
+      { selector: "edge[ekind = 'analogy']", style: {
+        "line-color": "#8e24aa", "width": 1.5, "line-style": "dashed",
+        "target-arrow-shape": "none", "curve-style": "unbundled-bezier", "opacity": 0.75
+      }}
     ],
     layout: { name: "cose", animate: false, nodeRepulsion: 8000, idealEdgeLength: 60, numIter: 1000 }
   });

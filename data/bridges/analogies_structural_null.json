@@ -1,0 +1,10 @@
+{
+ "trials": 25,
+ "seed": 20241215,
+ "method": "edge swaps preserving exact in/out degree sequences of both graphs",
+ "null_top1_mean": 0.9966,
+ "null_top1_max": 0.9987,
+ "null_top10_mean_of_means": 0.9945,
+ "real_top1": 0.9966,
+ "real_top10_mean": 0.9941
+}
