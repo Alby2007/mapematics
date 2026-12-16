@@ -1,0 +1,15 @@
+docs/findings-9.md:25: outcome claim without Lean citation: refuted mistranslations, not the original mathematics (dropped induction hypothe
+docs/findings-9.md:93: outcome claim without Lean citation: | refuted | 3 | 2 | 5 |
+docs/findings-9.md:104: outcome claim without Lean citation: 1. **The naive quotient-ring weakening fails at exactly mathlib's own boundary.*
+docs/findings-9.md:126: outcome claim without Lean citation: | isOfFinOrder_of_finite finite-drop | **refuted** | machine-verified: Multiplic
+docs/findings-9.md:127: outcome claim without Lean citation: | orderOf_dvd_natCard group-to-monoid | **refuted** | machine-verified: orderOf 
+docs/findings-9.md:129: outcome claim without Lean citation: | QuotientGroup.Quotient.commGroup._proof_1 commgroup-to-group | **refuted** | m
+docs/findings-9.md:130: outcome claim without Lean citation: | SubgroupClass.toCommGroup._proof_1 commgroup-to-group | **refuted** | machine-
+docs/findings-9.md:144: outcome claim without Lean citation: | | testable | resolved (already_general+refuted+proved) | rate |
+docs/findings-9.md:168: outcome claim without Lean citation: | x^q = x | ZMod 6 (squarefree), q=6 | **holds** — exhaustive decide — consisten
+docs/findings-9.md:220: outcome claim without Lean citation: - freeze order verified: operators < candidates < first truth test; boundary
+docs/findings-9.md:249: outcome claim without Lean citation: 1. **A new machine-checked boundary family**: the Fermat-shape transfer x^q = x 
+docs/findings-9.md:251: outcome claim without Lean citation: must satisfy Carmichael-type congruences — is itself machine-verified at ZMod 6 
+docs/findings-9.md:255: outcome claim without Lean citation: mid-refactor toward. The naive weakening fails; the refined one is already upstr
+docs/findings-9.md:274: outcome claim without Lean citation: verified operators < candidates < first truth test; boundary search frozen befor
+14 violations
