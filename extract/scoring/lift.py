@@ -25,7 +25,7 @@ def load_jsonl(path):
 
 def build_concept_index(concepts):
     """node id -> set of concept ids, per source, over all realization roles."""
-    index = {"mathlib": defaultdict(set), "judson": defaultdict(set)}
+    index = defaultdict(lambda: defaultdict(set))
     for concept in concepts:
         for realization in concept["realizations"]:
             index[realization["source"]][realization["node_id"]].add(concept["id"])

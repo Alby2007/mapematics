@@ -26,14 +26,14 @@ from .lift import build_concept_index, lift_edges, load_jsonl, reachable_within
 SEED = 20240502
 
 
-def concept_order(concepts, judson_node_order):
-    """Book order position of a concept = position of its earliest judson realization."""
+def concept_order(concepts, judson_node_order, srckey="judson"):
+    """Book order position of a concept = position of its earliest textbook realization."""
     order = {}
     for concept in concepts:
         positions = [
             judson_node_order[r["node_id"]]
             for r in concept["realizations"]
-            if r["source"] == "judson" and r["node_id"] in judson_node_order
+            if r["source"] == srckey and r["node_id"] in judson_node_order
         ]
         if positions:
             order[concept["id"]] = min(positions)
@@ -75,6 +75,8 @@ def main() -> int:
                         help="only score concepts whose alignment is verified_full")
     parser.add_argument("--classifications", type=Path, default=None,
                         help="override the disagreement classification yaml (v3 uses its own copy)")
+    parser.add_argument("--source", default="judson",
+                        help="textbook source key for edge lifting (judson or ernst)")
     args = parser.parse_args()
 
     concepts = load_jsonl(args.concepts)
@@ -88,7 +90,8 @@ def main() -> int:
 
     judson_node_order = {n["id"]: i for i, n in enumerate(judson_nodes)}
     judson_node_by_id = {n["id"]: n for n in judson_nodes}
-    order = concept_order(concepts, judson_node_order)
+    srckey = args.source
+    order = concept_order(concepts, judson_node_order, srckey)
     index = build_concept_index(concepts)
 
     def passes_subset_filter(cid: str) -> bool:
@@ -107,7 +110,7 @@ def main() -> int:
         c["id"]
         for c in concepts
         if any(r["source"] == "mathlib" for r in c["realizations"])
-        and any(r["source"] == "judson" for r in c["realizations"])
+        and any(r["source"] == srckey for r in c["realizations"])
         and passes_subset_filter(c["id"])
     )
     aligned_set = set(aligned)
@@ -115,8 +118,8 @@ def main() -> int:
 
     # lift graphs
     lifted_mathlib = lift_edges(mathlib_edges, index, "mathlib")
-    lifted_judson_v1 = lift_edges(judson_v1, index, "judson")
-    lifted_judson_v2 = lift_edges(judson_v2, index, "judson")
+    lifted_judson_v1 = lift_edges(judson_v1, index, srckey)
+    lifted_judson_v2 = lift_edges(judson_v2, index, srckey)
 
     # per-relation adjacency for mathlib
     adj_mathlib = {"statement_uses": defaultdict(set), "proof_uses": defaultdict(set), "merged": defaultdict(set)}

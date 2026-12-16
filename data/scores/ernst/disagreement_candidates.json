@@ -1,0 +1,298 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "families",
+   "confidence": 0.99,
+   "dst": "ernst-alternating-group",
+   "relation": "statement_uses",
+   "src": "ernst-an-is-group"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-commutative-group",
+   "relation": "statement_uses",
+   "src": "ernst-associative"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "relation": "statement_uses",
+   "src": "ernst-cancellation-law"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "relation": "statement_uses",
+   "src": "ernst-commutative-ring"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-integral-domain",
+   "relation": "statement_uses",
+   "src": "ernst-finite-domain-is-field"
+  },
+  {
+   "chapter": "products_quotients",
+   "confidence": 0.99,
+   "dst": "ernst-isomorphic",
+   "relation": "statement_uses",
+   "src": "ernst-fundamental-theorem-abelian"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-generated-subgroup",
+   "relation": "statement_uses",
+   "src": "ernst-generated-is-subgroup"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-inverse",
+   "relation": "statement_uses",
+   "src": "ernst-inverse-of-product"
+  },
+  {
+   "chapter": "subgroups_isomorphisms",
+   "confidence": 0.99,
+   "dst": "ernst-isomorphism-group",
+   "relation": "statement_uses",
+   "src": "ernst-isomorphic"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-kernel",
+   "relation": "statement_uses",
+   "src": "ernst-kernel-absorption"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "relation": "statement_uses",
+   "src": "ernst-ring-arithmetic-identities"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-homomorphism",
+   "relation": "statement_uses",
+   "src": "ernst-ring-first-isomorphism-theorem"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "relation": "statement_uses",
+   "src": "ernst-ring-unity"
+  },
+  {
+   "chapter": "families",
+   "confidence": 0.99,
+   "dst": "ernst-permutation-group",
+   "relation": "statement_uses",
+   "src": "ernst-sn-is-group"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "relation": "statement_uses",
+   "src": "ernst-unique-identity"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "relation": "statement_uses",
+   "src": "ernst-unique-inverse"
+  },
+  {
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-unit",
+   "relation": "statement_uses",
+   "src": "ernst-units-form-group"
+  },
+  {
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-inverse",
+   "relation": "statement_uses",
+   "src": "intro_groups-theorem-6"
+  },
+  {
+   "chapter": "subgroups_isomorphisms",
+   "confidence": 0.99,
+   "dst": "ernst-generated-subgroup",
+   "relation": "statement_uses",
+   "src": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s"
+  },
+  {
+   "chapter": "cosets_lagrange_normal",
+   "confidence": 0.95,
+   "dst": "cosets_lagrange_normal-theorem-3",
+   "relation": "statement_uses",
+   "src": "cosets_lagrange_normal-corollary-1"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-corollary-1"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-corollary-3"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-1"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-13"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-14"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-2"
+  },
+  {
+   "dst": "cosets_lagrange_normal-theorem-coset-representative",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-3"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-4"
+  },
+  {
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-9"
+  },
+  {
+   "dst": "cosets_lagrange_normal-corollary-1",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-coset-representative"
+  },
+  {
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "ernst-abelian-implies-normal"
+  },
+  {
+   "dst": "ernst-kernel-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-alternating-group"
+  },
+  {
+   "dst": "ernst-kernel-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-an-is-group"
+  },
+  {
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-canonical-projection"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-cayleys-theorem"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-conjugate-subgroup"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-conjugation-isomorphism"
+  },
+  {
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-correspondence-theorem"
+  },
+  {
+   "dst": "ernst-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-coset"
+  },
+  {
+   "dst": "cosets_lagrange_normal-corollary-1",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-coset-multiplication-well-defined"
+  }
+ ]
+}

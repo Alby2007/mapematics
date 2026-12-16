@@ -1,0 +1,27 @@
+{
+ "canonical_in_both": 115,
+ "judson_canonical_edges": 136,
+ "ernst_canonical_edges": 263,
+ "consensus_edges": 73,
+ "null_overlap_mean": 15.39,
+ "null_overlap_max": 26,
+ "judson_share_reproduced": 0.5368,
+ "ernst_share_reproduced": 0.2776,
+ "confirmation": {
+  "consensus": {
+   "hits": 41,
+   "total": 73,
+   "rate": 0.5616
+  },
+  "judson_only": {
+   "hits": 35,
+   "total": 63,
+   "rate": 0.5556
+  },
+  "ernst_only": {
+   "hits": 28,
+   "total": 190,
+   "rate": 0.1474
+  }
+ }
+}

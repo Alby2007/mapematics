@@ -1,0 +1,378 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": null,
+   "chapter": "families",
+   "confidence": 0.99,
+   "dst": "ernst-alternating-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-an-is-group"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-commutative-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-associative"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-cancellation-law"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-commutative-ring"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-integral-domain",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-finite-domain-is-field"
+  },
+  {
+   "category": null,
+   "chapter": "products_quotients",
+   "confidence": 0.99,
+   "dst": "ernst-isomorphic",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-fundamental-theorem-abelian"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-generated-subgroup",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-generated-is-subgroup"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-inverse",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-inverse-of-product"
+  },
+  {
+   "category": null,
+   "chapter": "subgroups_isomorphisms",
+   "confidence": 0.99,
+   "dst": "ernst-isomorphism-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-isomorphic"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-kernel",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-kernel-absorption"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-ring-arithmetic-identities"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-homomorphism",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-ring-first-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-ring-unity"
+  },
+  {
+   "category": null,
+   "chapter": "families",
+   "confidence": 0.99,
+   "dst": "ernst-permutation-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-sn-is-group"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-unique-identity"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-unique-inverse"
+  },
+  {
+   "category": null,
+   "chapter": "intro_rings",
+   "confidence": 0.99,
+   "dst": "ernst-ring-unit",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "ernst-units-form-group"
+  },
+  {
+   "category": null,
+   "chapter": "intro_groups",
+   "confidence": 0.99,
+   "dst": "ernst-inverse",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "intro_groups-theorem-6"
+  },
+  {
+   "category": null,
+   "chapter": "subgroups_isomorphisms",
+   "confidence": 0.99,
+   "dst": "ernst-generated-subgroup",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s"
+  },
+  {
+   "category": null,
+   "chapter": "cosets_lagrange_normal",
+   "confidence": 0.95,
+   "dst": "cosets_lagrange_normal-theorem-3",
+   "evidence": null,
+   "relation": "statement_uses",
+   "src": "cosets_lagrange_normal-corollary-1"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-corollary-1"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-corollary-3"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-1"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-13"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-14"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-2"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-theorem-coset-representative",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-3"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-4"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-9"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cosets_lagrange_normal-theorem-coset-representative"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "ernst-abelian-implies-normal"
+  },
+  {
+   "category": null,
+   "dst": "ernst-kernel-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-alternating-group"
+  },
+  {
+   "category": null,
+   "dst": "ernst-kernel-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-an-is-group"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-canonical-projection"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-cayleys-theorem"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-conjugate-subgroup"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-conjugation-isomorphism"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-theorem-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-correspondence-theorem"
+  },
+  {
+   "category": null,
+   "dst": "ernst-group",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "ernst-coset"
+  },
+  {
+   "category": null,
+   "dst": "cosets_lagrange_normal-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "ernst-coset-multiplication-well-defined"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "cross_discipline_concept_edges": 15,
+ "node_level_cross_edges": 18,
+ "mathlib_confirmed_hop1": 1,
+ "mathlib_confirmed_within3": 1,
+ "pairs": [
+  {
+   "src": "ernst-commutative-ring",
+   "dst": "ernst-commutative-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-division-ring",
+   "dst": "ernst-inverse",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-quotient-ring",
+   "dst": "ernst-quotient-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring",
+   "dst": "ernst-associative",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring",
+   "dst": "ernst-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-arithmetic-identities",
+   "dst": "ernst-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-arithmetic-identities",
+   "dst": "ernst-inverse",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-canonical-projection",
+   "dst": "ernst-canonical-projection",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-first-isomorphism-theorem",
+   "dst": "ernst-first-isomorphism-theorem",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-homomorphism",
+   "dst": "ernst-homomorphism-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-homomorphism",
+   "dst": "ernst-kernel-group",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-unit",
+   "dst": "ernst-inverse",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-ring-unity",
+   "dst": "ernst-identity",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-subring",
+   "dst": "ernst-subgroup",
+   "hops_merged": null
+  },
+  {
+   "src": "ernst-units-form-group",
+   "dst": "ernst-group",
+   "hops_merged": 1
+  }
+ ],
+ "note": "no proof_uses edges exist in Ernst (inquiry-based) \u2014 all cross links are statement-level"
+}

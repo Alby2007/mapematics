@@ -58,7 +58,7 @@ def main() -> int:
             jcid, label, conf, note = ALL_MATCHES[cid]
             rows.append({
                 "ernst_concept_id": cid, "judson_concept_id": jcid, "label": label,
-                "confidence": str(conf), "note": note, "provenance": "agent",
+                "confidence": float(conf), "note": note, "provenance": "agent",
             })
             continue
         # problem-sequence inheritance: map block id -> concept id first
@@ -73,7 +73,7 @@ def main() -> int:
                 jcid, label, conf, note = ALL_MATCHES[target_concept]
                 rows.append({
                     "ernst_concept_id": cid, "judson_concept_id": jcid, "label": label,
-                    "confidence": str(round(float(conf) - 0.15, 2)),
+                    "confidence": round(float(conf) - 0.15, 2),
                     "note": f"inherited via build-up sequence to {target_concept}: {note}",
                     "provenance": "sequence-inheritance",
                 })
@@ -84,7 +84,7 @@ def main() -> int:
                   if kind == "problem" else "worked example — no Judson counterpart")
         rows.append({
             "ernst_concept_id": cid, "judson_concept_id": "none", "label": "none",
-            "confidence": "0.8", "note": reason, "provenance": "mechanical",
+            "confidence": 0.8, "note": reason, "provenance": "mechanical",
         })
         mechanical += 1
 
