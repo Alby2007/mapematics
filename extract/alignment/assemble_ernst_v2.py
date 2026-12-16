@@ -20,6 +20,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ernst_v2_fixes import FIXES, DOWNGRADES, JUSTIFICATION_REWRITES
+from check_specs_ernst import CHECK_STATUS, HYPOTHESIS_AUDIT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -107,6 +108,14 @@ def main():
         for m in row.get('mathlib_realizations', []):
             if m['node_id'] not in nodes:
                 violations.append(f'{cid}: realization {m["node_id"]} not in mathlib scope')
+
+        # Brief 6 A3: audited full/partial lean vocabulary (replaces v1's
+        # plain 'verified').
+        if cid in CHECK_STATUS:
+            row['lean_verified'] = CHECK_STATUS[cid]
+            row['hypothesis_audit'] = HYPOTHESIS_AUDIT[cid]
+        elif row.get('lean_verified') == 'verified':
+            violations.append(f'{cid}: plain-verified status with no audit entry')
 
         if row['label'] == 'none':
             stats['none_count'] += 1

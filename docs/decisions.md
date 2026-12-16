@@ -570,3 +570,95 @@ judson references verified against the frozen inventories) using shared
 mathlib realizations and statement similarity as evidence inputs, per the
 brief's part (c). The mechanical candidate generation was used only to
 check coverage, never to assign labels.
+
+## Brief 6: like-with-like book-to-book matching (A1)
+
+The independent review found 17/30 correct in the first book-to-book sample,
+with three failure patterns. New rules, enforced by tests:
+
+1. **Match like with like first.** Results match results, definitions match
+   definitions. A cross-kind match is allowed only when no same-kind
+   counterpart exists, and then the label is at most `partial`, never
+   `exact`. (16 exact cross-kind matches existed in v1; zero in v2.)
+2. **Inheritance is not a match.** Build-up sequence problems no longer
+   inherit their target theorem's match. Each problem gets its own judgment;
+   the sequence relationship is recorded as a separate `builds_toward` link
+   in `data/alignment/ernst_judson_v2/builds_toward.jsonl` (22 links), which
+   is never counted as a match anywhere.
+3. **Neighbours are `none`, not `partial`.** `partial` requires a shared
+   claim. Book-to-book matches carry claim coverage notes: claims on both
+   sides, which are shared. Generality labels (more_general/more_specific)
+   apply as in mathlib alignment.
+
+Result of re-matching: canonical v2 has 106 both-books concepts (v1: 115)
+and 76 exact matches (v1: 97). The drop is stricter honesty, not data loss —
+E2 consensus edges went UP to 80 (v1: 73), because the surviving matches are
+the real correspondences.
+
+## Brief 6: Ernst mathlib alignment v2 (A2)
+
+The independent review found 30/40 correct. The ten wrong items were fixed
+with reviewer-verified declarations; coverage authoring then exposed the
+same patterns in further rows (bare definitions cited as realizations,
+bundled claims half-covered, wrong lemmas). The v2 alignment enforces:
+
+- coverage notes on every aligned result row (150 rows); any unrealized
+  claim caps the label at `partial`; all-null means `none`.
+- a build-failing placeholder-text check on justifications (21 v1 rows had
+  placeholder text such as "check exact mathlib name at assembly").
+
+Distribution shift: exact 150ish -> 129, none 274 -> 288, partial 0 -> 22.
+Notable corrections: ring first isomorphism theorem uses
+`RingHom.quotientKerEquivRange` (no surjectivity — Ernst's statement has
+none); S_n group structure is `Equiv.Perm.permGroup` (was `Pi.group`!);
+uniqueness-of-identity rows are `none` (the cited `unique_one` is about
+`Unique`-typed default values); abelian-implies-normal is `none` (the
+subgroup-normality instance for commutative groups is out of scope).
+
+## Brief 6: hypothesis audit and lean status vocabulary (A3)
+
+Every Lean check carries a hypothesis audit: the Lean hypotheses, the source
+conditions, any unmatched hypothesis flagged, and a resolution note. A
+flagged check cannot be `verified_full` until resolved in the note. Statuses
+are `verified_full` / `verified_partial` across ALL sources (ernst v1 had
+regressed to plain `verified`). Per the brief: ring arithmetic identities
+(2 of 6 claims), cancellation (one side of the iff), and prime-order-cyclic
+(verifies IsCyclic, not the stronger isomorphism Ernst states) are partial.
+The ring first-isomorphism witness now uses `quotientKerEquivRange` without
+the unfaithful `Function.Surjective` hypothesis, and witness files carry the
+source statement in their comment (the v1 generator iterated SPECS only, so
+witness comments were empty).
+
+Residual known issue, documented not fixed: the JUDSON rings v1.2 alignment
+uses `RingHom.quotientKerEquivOfSurjective` for the same theorem although
+Judson's statement also concludes to the image. Judson v1.2 is a frozen
+output; the correct fix is a future rings v1.3 (out of Brief 6 scope).
+
+## Brief 6: detector inclusion rule v2 (A5) — pre-registered BEFORE computing
+
+A detector joins the combined ranking only if BOTH:
+
+1. it passes its null (the existing per-detector permutation test), AND
+2. its top 100 overlaps with at least one other passing detector's top 100
+   by more than chance (permutation test on overlap size: the overlap must
+   exceed the 95th percentile of the overlap distribution under random
+   relabelling of the candidate universe).
+
+Rationale: Brief 5's mathlib detector passed its null in every run yet found
+no known analogies in any top 30 and degraded the combined ranking every
+time. Passing a generic null is not evidence a detector detects anything
+recognizable. The overlap condition is a minimal cross-validation: detectors
+that find REAL structure should agree with each other above chance.
+
+The mathlib detector is reported separately as experimental either way.
+
+Fixture tests enforce both conditions: a synthetic detector that passes its
+null but has chance-level overlap must be EXCLUDED; one passing both must be
+INCLUDED.
+
+## Brief 6: every rate gets a null (A4)
+
+E2 v2 reports hop-1 and hop-≤3 confirmation, each with its own permutation
+null (1000 shuffles of the realization assignment). Legacy frozen scores
+files predate the rule and are explicitly grandfathered in the test; every
+new scores file must pair rates with nulls.

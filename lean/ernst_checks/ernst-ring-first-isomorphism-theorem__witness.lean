@@ -215,9 +215,9 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
--- Ernst (ernst-ring-first-isomorphism-theorem): 
+-- Ernst (intro_rings theorem 11): If $\phi:R\to S$ is a ring homomorphism, then $\ker(\phi)$ is an ideal of $R$ and $R/\ker(\phi)\cong \phi(R)$.
 
 -- witness check (exact)
-theorem check_ernst_ring_first_isomorphism_theorem_witness  {R S : Type*} [Ring R] [Ring S] (f : R →+* S) (hf : Function.Surjective f) :
-    Nonempty (R ⧸ RingHom.ker f ≃+* S) := by
-  exact ⟨RingHom.quotientKerEquivOfSurjective hf⟩
+theorem check_ernst_ring_first_isomorphism_theorem_witness  {R S : Type*} [Ring R] [Ring S] (f : R →+* S) :
+    Nonempty (R ⧸ RingHom.ker f ≃+* ↥f.range) := by
+  exact ⟨RingHom.quotientKerEquivRange f⟩

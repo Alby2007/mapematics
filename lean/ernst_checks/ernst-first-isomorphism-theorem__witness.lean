@@ -215,7 +215,7 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
--- Ernst (ernst-first-isomorphism-theorem): 
+-- Ernst (homomorphisms theorem 9): Let $G_1$ and $G_2$ be groups and suppose $\phi:G_1\to G_2$ is a homomorphism. Then \[ G_1/\ker(\phi)\cong \phi(G_1). \] If $\phi$ is onto, then \[ G_1/\ker(\phi)\cong G_2. \]
 
 -- witness check (exact)
 theorem check_ernst_first_isomorphism_theorem_witness  {G H : Type*} [Group G] [Group H] (f : G →* H) :

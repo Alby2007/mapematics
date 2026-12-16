@@ -89,9 +89,9 @@ SPECS: dict[str, list[str]] = {
 WITNESSES: dict[str, tuple] = {
     "ernst-ring-first-isomorphism-theorem": (
         "exact",
-        "⟨RingHom.quotientKerEquivOfSurjective hf⟩",
-        "  {R S : Type*} [Ring R] [Ring S] (f : R →+* S) (hf : Function.Surjective f) :\n"
-        "    Nonempty (R ⧸ RingHom.ker f ≃+* S)",
+        "⟨RingHom.quotientKerEquivRange f⟩",
+        "  {R S : Type*} [Ring R] [Ring S] (f : R →+* S) :\n"
+        "    Nonempty (R ⧸ RingHom.ker f ≃+* ↥f.range)",
     ),
     "ernst-first-isomorphism-theorem": (
         "exact",
@@ -120,4 +120,131 @@ COVERAGE_NOTES: dict[str, dict] = {
             {"claim": "index equals |G|/|H|", "covered_by": "not in this check — index form is a separate mathlib lemma"},
         ],
     },
+}
+
+
+# ---------------------------------------------------------------------------
+# Brief 6 A3: hypothesis audit + full/partial status vocabulary.
+#
+# For every check: the hypotheses in the Lean statement, the conditions in
+# Ernst's statement, any Lean hypothesis with no counterpart in the source
+# (flagged), and the resolution. A flagged check cannot be verified_full
+# until the flag is resolved in a note.
+# ---------------------------------------------------------------------------
+
+HYPOTHESIS_AUDIT: dict[str, dict] = {
+    "ernst-finite-domain-is-field": {
+        "lean_hypotheses": ["CommRing D", "IsDomain D", "Finite D"],
+        "source_conditions": ["D is a finite integral domain"],
+        "flags": [],
+        "note": "Ernst's integral domains are commutative rings with unity and "
+                "no zero divisors (config/sources/ernst.yaml); CommRing matches. "
+                "mathlib IsDomain adds nontriviality, part of the textbook "
+                "definition of a domain.",
+    },
+    "ernst-maximal-iff-field": {
+        "lean_hypotheses": ["CommRing R"],
+        "source_conditions": ["R is a commutative ring with 1"],
+        "flags": [],
+        "note": "mathlib CommRing is unital and commutative; matches.",
+    },
+    "ernst-prime-iff-domain": {
+        "lean_hypotheses": ["CommRing R"],
+        "source_conditions": ["R is a commutative ring with 1"],
+        "flags": [],
+        "note": "as above.",
+    },
+    "ernst-maximal-is-prime": {
+        "lean_hypotheses": ["CommRing R", "h : M.IsMaximal"],
+        "source_conditions": ["R is a commutative ring with 1", "M maximal"],
+        "flags": [],
+        "note": "hypotheses match exactly.",
+    },
+    "ernst-kernel-is-normal": {
+        "lean_hypotheses": ["Group G", "Group H", "f : G →* H"],
+        "source_conditions": ["G1, G2 groups", "phi a homomorphism"],
+        "flags": [],
+        "note": "no extra hypotheses.",
+    },
+    "ernst-cancellation-law": {
+        "lean_hypotheses": ["Group G", "h : a * b = a * c"],
+        "source_conditions": ["G a group"],
+        "flags": [],
+        "note": "the check verifies ONE direction of the iff (left cancellation "
+                "only); Ernst states both directions as an iff. One-sided: "
+                "verified_partial.",
+    },
+    "ernst-lagrange": {
+        "lean_hypotheses": ["Group G", "Finite G"],
+        "source_conditions": ["G a finite group"],
+        "flags": [],
+        "note": "Finite G is exactly Ernst's finiteness condition. The check is "
+                "the divisibility claim, which is Ernst's whole statement.",
+    },
+    "ernst-order-divides": {
+        "lean_hypotheses": ["Group G", "Fintype G"],
+        "source_conditions": ["G a finite group"],
+        "flags": ["Fintype-vs-Finite"],
+        "note": "RESOLVED: Fintype is mathlib's computable finiteness instance; "
+                "for a finite group in the textbook sense the hypotheses are "
+                "equivalent, so this is not an extra assumption.",
+    },
+    "ernst-prime-order-cyclic": {
+        "lean_hypotheses": ["Group G", "Fact (Nat.Prime p)", "hcard : Nat.card G = p"],
+        "source_conditions": ["p prime", "G of order p"],
+        "flags": [],
+        "note": "Fact is mathlib's instance packaging of primality, not an extra "
+                "hypothesis. BUT the conclusion verifies IsCyclic G, not the "
+                "stronger G ~= Z_p that Ernst states — verified_partial.",
+    },
+    "ernst-injective-iff-trivial-kernel": {
+        "lean_hypotheses": ["Group G", "Group H", "f : G →* H"],
+        "source_conditions": ["G1, G2 groups", "phi a homomorphism"],
+        "flags": [],
+        "note": "iff matches Ernst's iff exactly.",
+    },
+    "ernst-ring-arithmetic-identities": {
+        "lean_hypotheses": ["Ring R"],
+        "source_conditions": ["R a ring"],
+        "flags": [],
+        "note": "the checks verify 2 of Ernst's 6 identities (a*0=0, 0*a=0); "
+                "the sign identities are not in the Ernst checks — verified_partial.",
+    },
+    "ernst-first-isomorphism-theorem": {
+        "lean_hypotheses": ["Group G", "Group H", "f : G →* H"],
+        "source_conditions": ["G1, G2 groups", "phi a homomorphism"],
+        "flags": [],
+        "note": "witness realizes G/ker f ~= range f exactly as Ernst states "
+                "(no surjectivity hypothesis).",
+    },
+    "ernst-ring-first-isomorphism-theorem": {
+        "lean_hypotheses": ["Ring R", "Ring S", "f : R →+* S"],
+        "source_conditions": ["phi : R -> S a ring homomorphism"],
+        "flags": [],
+        "note": "Brief 6 A3 FIX: the witness now uses quotientKerEquivRange "
+                "(R/ker f ~= range f) with NO surjectivity hypothesis, matching "
+                "Ernst's statement. The v1 witness added Function.Surjective, "
+                "verifying an easier statement — unfaithful. Note: mathlib's "
+                "Ring is unital while Ernst's rings need not be; documented "
+                "convention difference, counted faithful for the conditional "
+                "statement.",
+    },
+}
+
+# verified_full / verified_partial per checked concept (Brief 6 A3 vocabulary,
+# matching the judson v3.1 and rings v1.2 usage).
+CHECK_STATUS: dict[str, str] = {
+    "ernst-finite-domain-is-field": "verified_full",
+    "ernst-maximal-iff-field": "verified_full",
+    "ernst-prime-iff-domain": "verified_full",
+    "ernst-maximal-is-prime": "verified_full",
+    "ernst-kernel-is-normal": "verified_full",
+    "ernst-cancellation-law": "verified_partial",
+    "ernst-lagrange": "verified_full",
+    "ernst-order-divides": "verified_full",
+    "ernst-prime-order-cyclic": "verified_partial",
+    "ernst-injective-iff-trivial-kernel": "verified_full",
+    "ernst-ring-arithmetic-identities": "verified_partial",
+    "ernst-first-isomorphism-theorem": "verified_full",
+    "ernst-ring-first-isomorphism-theorem": "verified_full",
 }

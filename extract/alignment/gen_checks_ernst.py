@@ -29,7 +29,7 @@ def ernst_statements() -> dict:
             row = json.loads(line)
             ernst_nodes[row["id"]] = row
     out = {}
-    for cid in SPECS:
+    for cid in list(SPECS) + list(WITNESSES):
         concept = concepts.get(cid, {})
         stmt = ""
         for r in concept.get("realizations", []):
