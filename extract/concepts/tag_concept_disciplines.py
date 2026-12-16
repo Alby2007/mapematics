@@ -25,13 +25,15 @@ for ch in ("fields", "finite", "galois"):
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("data/concepts_fields"))
+    parser.add_argument("--file", default="judson_concepts.jsonl",
+        help="concepts file within --data to tag in place (concepts.jsonl for the merged build)")
     parser.add_argument("--parsed", type=Path, default=Path("data/judson_fields/parsed_blocks.json"))
     args = parser.parse_args(argv)
 
     parsed = json.load(open(args.parsed, encoding="utf-8"))
     node_disc = {r["id"]: DISC.get(r.get("chapter")) for r in parsed["records"]}
 
-    path = args.data / "judson_concepts.jsonl"
+    path = args.data / args.file
     rows = [json.loads(l) for l in path.open(encoding="utf-8") if l.strip()]
     stats = {}
     mixed = []

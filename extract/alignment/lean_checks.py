@@ -198,7 +198,7 @@ def main() -> int:
     parser.add_argument("--only", type=str, default=None, help="comma-separated concept ids")
     args = parser.parse_args()
 
-    files = sorted(args.checks_dir.glob("*.lean"))
+    files = sorted(args.checks_dir.resolve().glob("*.lean"))
     files = [f for f in files if not f.stem.startswith("probe")]
     if args.only:
         wanted = set(args.only.split(","))

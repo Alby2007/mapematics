@@ -13,7 +13,7 @@ SPECS: dict[str, list[str]] = {
     "tower-law": [
         "  (F E K : Type*) [Field F] [Field E] [Field K]\n"
         "    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :\n"
-        "    Module.finrank E K * Module.finrank F E = Module.finrank F K",
+        "    Module.finrank F E * Module.finrank E K = Module.finrank F K",
     ],
 
     # order of the Galois group equals the degree of the extension
@@ -93,13 +93,22 @@ SPECS: dict[str, list[str]] = {
 }
 
 WITNESSES: dict[str, tuple] = {
+    # order of a finite field is a prime power — exact? cannot construct the
+    # existential witness, so verify by direct application of FiniteField.card
+    "finite-field-order": (
+        "exact",
+        "FiniteField.card K p",
+        "  (K : Type*) [Field K] [Fintype K] (p : ℕ) [CharP K p] :\n"
+        "    ∃ n : ℕ, Nat.Prime p ∧ Fintype.card K = p ^ n",
+    ),
+
     # splitting fields are unique up to isomorphism: the canonical construction
     # is algebra-isomorphic to mathlib's SplittingField type
     "splitting-field-uniqueness": (
         "exact",
         "⟨Polynomial.SplittingField.algEquivSplittingFieldAux f⟩",
         "  {F : Type*} [Field F] (f : Polynomial F) :\n"
-        "    Nonempty (f.SplittingField ≃ₐ[F] Polynomial.SplittingFieldAux f.natDegree)",
+        "    Nonempty (f.SplittingField ≃ₐ[F] Polynomial.SplittingFieldAux f.natDegree f)",
     ),
 }
 
