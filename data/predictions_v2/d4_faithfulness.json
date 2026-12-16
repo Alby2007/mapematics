@@ -1,0 +1,821 @@
+[
+ {
+  "id": "t-can-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.mk'",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-iso-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MulEquiv.symm",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-iso-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 3,
+  "source_decl": "MulEquiv.trans",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-8",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.range",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-iso-3",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": "MulEquiv.ofBijective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fiso-1",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.quotientKerEquivRange",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.normal_ker",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-2",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.Normal.conj_mem",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-quot-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.Quotient.group",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.map_one",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-5",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.map_inv",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-dim-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 11,
+  "source_decl": "Module.finrank_mul_finrank",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-4",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 3,
+  "source_decl": "frobenius",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-grp-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 1,
+  "source_decl": "mul_assoc",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-grp-4",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "mul_left_injective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-1",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.mem_closure",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-can-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.mk'_eq_one_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fiso-2",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.quotientKerEquivOfSurjective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fiso-3",
+  "generator": "transfer",
+  "named_hypotheses": 4,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.ker_eq_bot_of_injective_iso",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-3",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "Subgroup.normal_of_surjective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-4",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "Subgroup.Normal.comap",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-5",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.Normal.conjAct_fixed_point",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-norm-6",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "Subgroup.normal_core",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-quot-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.mk'_surjective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-quot-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.eq'_iff_mem",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-quot-4",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "QuotientGroup.mk'_ker",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.ker_eq_bot_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.ker_eq_top_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 1,
+  "source_decl": "MonoidHom.ker_id",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-4",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 3,
+  "source_decl": "MonoidHom.ker_comp_of_injective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-5",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.ker_le_comap",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-ker-6",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.mem_ker",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.map_mul",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-3",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 4,
+  "source_decl": "MonoidHom.comp_assoc",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-4",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.comp_id",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-6",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.map_pow",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-hom-7",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.eq_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-constructible-ring",
+  "generator": "structural",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-cyclic-ring",
+  "generator": "structural",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-directproduct-ring",
+  "generator": "structural",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-galois-degree",
+  "generator": "structural",
+  "named_hypotheses": 0,
+  "instance_binders": 6,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-ideal-intersection",
+  "generator": "structural",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-kernel-iso",
+  "generator": "structural",
+  "named_hypotheses": 2,
+  "instance_binders": 2,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-minpoly-char",
+  "generator": "structural",
+  "named_hypotheses": 4,
+  "instance_binders": 4,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-normal-quotient-ring",
+  "generator": "structural",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": null,
+  "faithfulness": "unfaithful",
+  "note": "UNFAITHFUL: natural language claims additive-group quotient isomorphism; Lean statement only constructs the additive subgroup structure"
+ },
+ {
+  "id": "s-tower-ring",
+  "generator": "structural",
+  "named_hypotheses": 0,
+  "instance_binders": 9,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "s-units-product",
+  "generator": "structural",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": null,
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-dim-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 1,
+  "source_decl": "Module.finrank_self",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-dim-3",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 4,
+  "source_decl": "mk_eq_mk_of_basis",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-dim-4",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 11,
+  "source_decl": "rank_nullity",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-dim-5",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 5,
+  "source_decl": "finrank_span_singleton",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "finite_field_units_cyclic",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 3,
+  "source_decl": "finite_field_units_cyclic",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 4,
+  "source_decl": "FiniteField.order",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-5",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 4,
+  "source_decl": "frobenius_injective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fin-6",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 4,
+  "source_decl": "finite_field_subfields",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fld-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "mul_inv_cancel",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fld-2",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Polynomial.natDegree_prod",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fld-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "finite_field_units_cyclic",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-fld-4",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Polynomial.degree_eq_zero",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-frac-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 2,
+  "source_decl": "FractionRing.isField",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-frac-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "FractionRing.injective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-frac-3",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": "FractionRing.universal",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-frac-4",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 1,
+  "source_decl": "FractionRing.exists_iff_ne_zero",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-gal-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 4,
+  "source_decl": "AlgEquiv.group",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-gal-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 8,
+  "source_decl": "card_aut_eq_finrank_galois",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-gal-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 6,
+  "source_decl": "fixed_field",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-gal-4",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 7,
+  "source_decl": "finite_dimensional_aut_group",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-int-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 3,
+  "source_decl": "IntermediateField.mem_bot",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-int-2",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 3,
+  "source_decl": "IntermediateField.intermediate_field_lattice",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-int-3",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 8,
+  "source_decl": "IntermediateField.finrank_le",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-int-4",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 4,
+  "source_decl": "adjoin_simple",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-lin-1",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 3,
+  "source_decl": "Module.End.mul_apply",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-lin-2",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 10,
+  "source_decl": "LinearMap.comp_apply",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-lin-4",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 6,
+  "source_decl": "LinearMap.ker_eq_bot_of_injective",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "Module.finrank_self",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-2",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 3,
+  "source_decl": "Submodule.smul_mem",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-3",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 5,
+  "source_decl": "Module.Basis.exists",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-4",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 3,
+  "source_decl": "subspace_add_mem",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-5",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 3,
+  "source_decl": "linear_independent_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-vsm-6",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 4,
+  "source_decl": "Module.Basis.smul_mem_span",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "u-closure-induction",
+  "generator": "unification",
+  "named_hypotheses": 5,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.closure_induction\u2082",
+  "faithfulness": "unfaithful",
+  "note": "UNFAITHFUL: source induction principle quantifies hypotheses over both arguments simultaneously; prediction weakened to generator-set-only hypotheses"
+ },
+ {
+  "id": "u-finrank-ext",
+  "generator": "unification",
+  "named_hypotheses": 2,
+  "instance_binders": 7,
+  "source_decl": "Subalgebra.eq_of_le_of_finrank_eq",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "u-ker-characterization",
+  "generator": "unification",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "MonoidHom.ker_eq_bot_iff",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "u-linearindependent-alghom",
+  "generator": "unification",
+  "named_hypotheses": 1,
+  "instance_binders": 6,
+  "source_decl": "linearIndependent_toLinearMap",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "u-semiconj",
+  "generator": "unification",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "SemiconjBy.mul_right",
+  "faithfulness": "unfaithful",
+  "note": "UNFAITHFUL: source lemmas SemiconjBy.mul_right/sub_right combine two semiconjugations with fixed a; prediction multiplies a, x, y by the same z \u2014 no mathlib source"
+ },
+ {
+  "id": "t-iso-4",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": "MulEquiv.map_one_inv",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-grp-1",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "pow_add",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-grp-3",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "mul_inv_cancel",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-grp-5",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "inv_mul_cancel",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-uni-1",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Units.val_mul",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-uni-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "Units.val_inv_eq_inv_val",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-uni-4",
+  "generator": "transfer",
+  "named_hypotheses": 0,
+  "instance_binders": 1,
+  "source_decl": "Units.isUnit_units_mul",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-uni-5",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 2,
+  "source_decl": "Units.mul_left_inj",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-uni-6",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Units.conj_pow",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-2",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.closure_mono",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-3",
+  "generator": "transfer",
+  "named_hypotheses": 1,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.subset_closure",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-4",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.mem_closure_singleton",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-5",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 3,
+  "source_decl": "Subgroup.map_map",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-6",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 3,
+  "source_decl": "Subgroup.comap_comap",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-7",
+  "generator": "transfer",
+  "named_hypotheses": 3,
+  "instance_binders": 2,
+  "source_decl": "Subgroup.map_le_iff_le_comap",
+  "faithfulness": "unflagged"
+ },
+ {
+  "id": "t-sub-8",
+  "generator": "transfer",
+  "named_hypotheses": 2,
+  "instance_binders": 1,
+  "source_decl": "Subgroup.mem_bot",
+  "faithfulness": "unflagged"
+ }
+]

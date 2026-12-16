@@ -58,6 +58,14 @@ def main():
             for c in load_jsonl(cp):
                 concepts[c["id"]] = c
 
+    # A5: mathlib statement texts, restored per the v3-review correction
+    mathlib_stmts = {}
+    for np_ in ("data/mathlib_fields1/nodes.full.jsonl", "data/mathlib_fields1/nodes.jsonl"):
+        if (ROOT / np_).exists():
+            for n in load_jsonl(np_):
+                if n.get("name") and n.get("statement") and n["name"] not in mathlib_stmts:
+                    mathlib_stmts[n["name"]] = n["statement"]
+
     lean_checks = {}
     lc = ROOT / "data/alignment/fields_v3/lean_checks.jsonl"
     if lc.exists():
@@ -85,10 +93,21 @@ def main():
             lines.append("> " + concept["statement"][:600].replace("\n", " "))
             lines.append("")
         for rz in (r.get("mathlib_realizations") or [])[:2]:
-            lines.append(f"mathlib `{rz['node_id']}` ({rz.get('role', '?')})")
+            lines.append(f"mathlib `{rz['node_id']}` ({rz.get('role', '?')}):")
             lines.append("")
-        lc_row = lean_checks.get(r["judson_concept_id"])
-        lines.append(f"lean_verified: {lc_row['status'] if lc_row else r.get('lean_verified', 'not_applicable')}")
+            stmt = mathlib_stmts.get(rz["node_id"])
+            if stmt:
+                lines.append("> " + str(stmt)[:400].replace("\n", " "))
+            else:
+                lines.append("> (statement text unavailable in extraction data)")
+            lines.append("")
+        # A5: the audited full/partial vocabulary lives on the alignment row;
+        # the raw lean_checks status ('verified') is never emitted
+        status = r.get("lean_verified", "not_applicable")
+        if status == "verified":
+            audit = r.get("lean_hypothesis_audit") or {}
+            status = "verified_partial" if audit.get("flags") else "verified_full"
+        lines.append(f"lean_verified: {status}")
         lines.append("")
         lines.append(f"Justification: {r.get('justification', '')[:300]}")
         lines.append("")

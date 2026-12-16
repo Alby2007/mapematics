@@ -1,0 +1,109 @@
+{
+ "transcendental-number": {
+  "label": "reformulated",
+  "confidence": 0.85,
+  "justification": "Transcendental (Mathlib/RingTheory/Algebraic/Defs.lean) is a boundary node in the data; a transcendental number over Q is Transcendental Q x. Corrects the false absence claim (A4 regression fix, first flagged fields v1 item 39).",
+  "mathlib_realizations": [
+   {
+    "node_id": "Transcendental",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "algebraic-number": {
+  "justification": "element-level IsAlgebraic Q x (boundary node); Algebra.IsAlgebraic is the extension-level predicate \u2014 corrects the element/extension mix-up (A4, first flagged fields v1 items 4, 34).",
+  "mathlib_realizations": [
+   {
+    "node_id": "IsAlgebraic",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "splitting-field-uniqueness": {
+  "mathlib_realizations": [
+   {
+    "node_id": "Polynomial.IsSplittingField.algEquiv",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ],
+  "lean_verified": "not_applicable",
+  "justification": "realization corrected to Polynomial.IsSplittingField.algEquiv \u2014 uniqueness up to isomorphism (A4: algEquivSplittingFieldAux is an internal implementation equivalence; the prior lean check measured the wrong statement, so verified status is withdrawn pending recheck)."
+ },
+ "kernel-of-transformation": {
+  "label": "exact",
+  "confidence": 0.9,
+  "justification": "LinearMap.ker IS a boundary node in the extraction data (Mathlib/Algebra/Module/Submodule/Ker.lean) \u2014 corrects the false absence/scope claim (A4, repeat of the Brief 6 linear-transformation error).",
+  "mathlib_realizations": [
+   {
+    "node_id": "LinearMap.ker",
+    "role": "defines",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "transposition-and-p-cycle-generate": {
+  "label": "reformulated",
+  "confidence": 0.8,
+  "justification": "Equiv.Perm.closure_prime_cycle_swap (Mathlib/GroupTheory/Perm/Closure.lean) is in the extracted data and is exactly this theorem \u2014 corrects the false scope claim (A4).",
+  "mathlib_realizations": [
+   {
+    "node_id": "Equiv.Perm.closure_prime_cycle_swap",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "galois-group": {
+  "justification": "G(E/F) is the type of F-algebra automorphisms of E \u2014 AlgEquiv (a boundary node in the data); IntermediateField.fixingSubgroup is a subgroup construction, not the Galois group (A4).",
+  "mathlib_realizations": [
+   {
+    "node_id": "AlgEquiv",
+    "role": "defines",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "splitting-field-isomorphism-extension": {
+  "justification": "isomorphisms extend to splitting fields via Polynomial.IsSplittingField.lift / Polynomial.SplittingField.lift (in the data); adjoin_rootSet is generation by roots, not extension (A4).",
+  "mathlib_realizations": [
+   {
+    "node_id": "Polynomial.IsSplittingField.lift",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   },
+   {
+    "node_id": "Polynomial.SplittingField.lift",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ },
+ "field-isomorphism-extension-lemma": {
+  "justification": "conjugate elements give isomorphic simple extensions via minpoly.algEquiv; AdjoinRoot.algEquivOfEq (equivalence of AdjoinRoot of equal polynomials) removed \u2014 wrong lemma, first flagged fields v1 item 33 (A4).",
+  "mathlib_realizations": [
+   {
+    "node_id": "minpoly.algEquiv",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   },
+   {
+    "node_id": "IntermediateField.algHomAdjoinIntegralEquiv",
+    "role": "characterizes",
+    "seed": false,
+    "source": "mathlib"
+   }
+  ]
+ }
+}
