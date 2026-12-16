@@ -1,0 +1,1289 @@
+{
+ "t-iso-2": {
+  "id": "t-iso-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 50.8,
+  "errors": [
+   "predictions_v2\\d1\\t-iso-2.lean:5:50: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-iso-2.lean:5:50: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fiso-1": {
+  "id": "t-fiso-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.4,
+  "errors": [
+   "predictions_v2\\d1\\t-fiso-1.lean:5:47: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fiso-1.lean:5:47: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-iso-3": {
+  "id": "t-iso-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.5,
+  "errors": [
+   "predictions_v2\\d1\\t-iso-3.lean:5:42: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-iso-3.lean:5:42: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-iso-1": {
+  "id": "t-iso-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.6,
+  "errors": [
+   "predictions_v2\\d1\\t-iso-1.lean:4:63: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-iso-1.lean:4:63: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-can-1": {
+  "id": "t-can-1",
+  "exact_hit": true,
+  "lemma": "Ideal.Quotient.mk",
+  "closed": true,
+  "elapsed": 55.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Exists.intro (Ideal.Quotient.mk I) (congrFun rfl)\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Exists.intro (Ideal.Quotient.mk I) (congrFun rfl)",
+  "witness_note": "compound proof; substantive head extracted; full: Exists.intro (Ideal.Quotient.mk I) (congrFun rfl)"
+ },
+ "t-hom-8": {
+  "id": "t-hom-8",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.3,
+  "errors": [
+   "predictions_v2\\d1\\t-hom-8.lean:4:55: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-hom-8.lean:4:55: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-norm-2": {
+  "id": "t-norm-2",
+  "exact_hit": true,
+  "lemma": "Ideal.mul_mem_left",
+  "closed": true,
+  "elapsed": 54.0,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.mul_mem_left I r hx\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.mul_mem_left I r hx"
+ },
+ "t-hom-2": {
+  "id": "t-hom-2",
+  "exact_hit": true,
+  "lemma": "RingHom.map_one",
+  "closed": true,
+  "elapsed": 54.3,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.map_one f\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.map_one f"
+ },
+ "t-norm-1": {
+  "id": "t-norm-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 58.5,
+  "errors": [
+   "predictions_v2\\d1\\t-norm-1.lean:4:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-norm-1.lean:4:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-quot-1": {
+  "id": "t-quot-1",
+  "exact_hit": true,
+  "lemma": "Ideal.Quotient.ring",
+  "closed": true,
+  "elapsed": 54.9,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Classical.not_forall_not.mp fun a => a (Ideal.Quotient.ring I) trivial\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Classical.not_forall_not.mp fun a => a (Ideal.Quotient.ring I) trivial",
+  "witness_note": "compound proof; substantive head extracted; full: Classical.not_forall_not.mp fun a => a (Ideal.Quotient.ring I) trivial"
+ },
+ "t-hom-5": {
+  "id": "t-hom-5",
+  "exact_hit": true,
+  "lemma": "RingHom.map_neg",
+  "closed": true,
+  "elapsed": 54.8,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.map_neg f x\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.map_neg f x"
+ },
+ "t-dim-2": {
+  "id": "t-dim-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 80.5,
+  "errors": [
+   "predictions_v2\\d1\\t-dim-2.lean:6:71: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
+  ],
+  "raw_tail": "tions_v2\\d1\\t-dim-2.lean:6:71: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-grp-2": {
+  "id": "t-grp-2",
+  "exact_hit": true,
+  "lemma": "mul_assoc",
+  "closed": true,
+  "elapsed": 53.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact mul_assoc x y z\n",
+  "outcome": "circular",
+  "reason": "exact? closed with the source declaration or its twin",
+  "lemma_full": "mul_assoc x y z"
+ },
+ "t-sub-1": {
+  "id": "t-sub-1",
+  "exact_hit": true,
+  "lemma": "Subring.mem_closure",
+  "closed": true,
+  "elapsed": 53.8,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.mem_closure\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.mem_closure"
+ },
+ "t-fin-4": {
+  "id": "t-fin-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 55.4,
+  "errors": [
+   "predictions_v2\\d1\\t-fin-4.lean:5:44: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fin-4.lean:5:44: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-can-2": {
+  "id": "t-can-2",
+  "exact_hit": true,
+  "lemma": "Ideal.Quotient.eq_zero_iff_mem",
+  "closed": true,
+  "elapsed": 54.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.Quotient.eq_zero_iff_mem\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.Quotient.eq_zero_iff_mem"
+ },
+ "t-grp-4": {
+  "id": "t-grp-4",
+  "exact_hit": false,
+  "lemma": "mul_left_cancel\u2080",
+  "closed": false,
+  "elapsed": 63.7,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact fun a_1 => mul_left_cancel\u2080 ha a_1\n",
+  "outcome": "known_in_mathlib",
+  "reason": "exact? found no closing lemma",
+  "lemma_full": "fun a_1 => mul_left_cancel\u2080 ha a_1",
+  "witness_note": "compound proof; substantive head extracted; full: fun a_1 => mul_left_cancel\u2080 ha a_1"
+ },
+ "t-fiso-2": {
+  "id": "t-fiso-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 59.5,
+  "errors": [
+   "predictions_v2\\d1\\t-fiso-2.lean:4:66: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fiso-2.lean:4:66: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-norm-3": {
+  "id": "t-norm-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 50.8,
+  "errors": [
+   "predictions_v2\\d1\\t-norm-3.lean:5:57: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-norm-3.lean:5:57: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fiso-3": {
+  "id": "t-fiso-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 52.0,
+  "errors": [
+   "predictions_v2\\d1\\t-fiso-3.lean:5:42: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fiso-3.lean:5:42: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-norm-4": {
+  "id": "t-norm-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 51.9,
+  "errors": [
+   "predictions_v2\\d1\\t-norm-4.lean:4:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-norm-4.lean:4:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-norm-5": {
+  "id": "t-norm-5",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 51.7,
+  "errors": [
+   "predictions_v2\\d1\\t-norm-5.lean:4:54: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-norm-5.lean:4:54: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-norm-6": {
+  "id": "t-norm-6",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 58.3,
+  "errors": [
+   "predictions_v2\\d1\\t-norm-6.lean:4:72: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-norm-6.lean:4:72: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-quot-2": {
+  "id": "t-quot-2",
+  "exact_hit": true,
+  "lemma": "Ideal.Quotient.mk_surjective",
+  "closed": true,
+  "elapsed": 54.0,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.Quotient.mk_surjective\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.Quotient.mk_surjective"
+ },
+ "t-quot-4": {
+  "id": "t-quot-4",
+  "exact_hit": true,
+  "lemma": "Ideal.mk_ker",
+  "closed": true,
+  "elapsed": 51.4,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.mk_ker\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.mk_ker"
+ },
+ "t-quot-3": {
+  "id": "t-quot-3",
+  "exact_hit": true,
+  "lemma": "Ideal.Quotient.mk_eq_mk_iff_sub_mem",
+  "closed": true,
+  "elapsed": 52.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.Quotient.mk_eq_mk_iff_sub_mem x y\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.Quotient.mk_eq_mk_iff_sub_mem x y"
+ },
+ "t-ker-1": {
+  "id": "t-ker-1",
+  "exact_hit": true,
+  "lemma": "RingHom.injective_iff_ker_eq_bot",
+  "closed": true,
+  "elapsed": 51.9,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Iff.symm (RingHom.injective_iff_ker_eq_bot f)\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Iff.symm (RingHom.injective_iff_ker_eq_bot f)",
+  "witness_note": "compound proof; substantive head extracted; full: Iff.symm (RingHom.injective_iff_ker_eq_bot f)"
+ },
+ "t-ker-2": {
+  "id": "t-ker-2",
+  "exact_hit": true,
+  "lemma": "Submodule.eq_top_iff'",
+  "closed": true,
+  "elapsed": 53.0,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Submodule.eq_top_iff'\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Submodule.eq_top_iff'"
+ },
+ "t-ker-3": {
+  "id": "t-ker-3",
+  "exact_hit": false,
+  "lemma": "RingHom.injective_iff_ker_eq_bot",
+  "closed": false,
+  "elapsed": 55.7,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact (RingHom.injective_iff_ker_eq_bot (RingHom.id R)).mp fun \u2983a\u2081 a\u2082\u2984 a => a\n",
+  "outcome": "known_in_mathlib",
+  "reason": "exact? found no closing lemma",
+  "lemma_full": "(RingHom.injective_iff_ker_eq_bot (RingHom.id R)).mp fun \u2983a\u2081 a\u2082\u2984 a => a",
+  "witness_note": "compound proof; substantive head extracted; full: (RingHom.injective_iff_ker_eq_bot (RingHom.id R)).mp fun \u2983a\u2081 a\u2082\u2984 a => a"
+ },
+ "t-ker-4": {
+  "id": "t-ker-4",
+  "exact_hit": true,
+  "lemma": "RingHom.ker_comp_of_injective",
+  "closed": true,
+  "elapsed": 52.7,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.ker_comp_of_injective f hg\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.ker_comp_of_injective f hg"
+ },
+ "t-ker-5": {
+  "id": "t-ker-5",
+  "exact_hit": true,
+  "lemma": "Ideal.ker_le_comap",
+  "closed": true,
+  "elapsed": 51.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Ideal.ker_le_comap f\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Ideal.ker_le_comap f"
+ },
+ "t-hom-1": {
+  "id": "t-hom-1",
+  "exact_hit": true,
+  "lemma": "RingHom.map_mul",
+  "closed": true,
+  "elapsed": 50.1,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.map_mul f x y\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.map_mul f x y"
+ },
+ "t-ker-6": {
+  "id": "t-ker-6",
+  "exact_hit": true,
+  "lemma": "RingHom.mem_ker",
+  "closed": true,
+  "elapsed": 51.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.mem_ker\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.mem_ker"
+ },
+ "t-hom-3": {
+  "id": "t-hom-3",
+  "exact_hit": true,
+  "lemma": "RingHom.comp_assoc",
+  "closed": true,
+  "elapsed": 51.8,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.comp_assoc f g h\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.comp_assoc f g h"
+ },
+ "t-hom-4": {
+  "id": "t-hom-4",
+  "exact_hit": true,
+  "lemma": "RingHom.comp_id",
+  "closed": true,
+  "elapsed": 54.3,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.comp_id f\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.comp_id f"
+ },
+ "t-hom-6": {
+  "id": "t-hom-6",
+  "exact_hit": true,
+  "lemma": "RingHom.map_pow",
+  "closed": true,
+  "elapsed": 52.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.map_pow f x n\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.map_pow f x n"
+ },
+ "t-hom-7": {
+  "id": "t-hom-7",
+  "exact_hit": true,
+  "lemma": "RingHom.ext_iff",
+  "closed": true,
+  "elapsed": 51.3,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact RingHom.ext_iff\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "RingHom.ext_iff"
+ },
+ "s-cyclic-ring": {
+  "id": "s-cyclic-ring",
+  "exact_hit": true,
+  "lemma": "ZMod.instIsAddCyclic",
+  "closed": true,
+  "elapsed": 50.7,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact ZMod.instIsAddCyclic n\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "ZMod.instIsAddCyclic n"
+ },
+ "s-constructible-ring": {
+  "id": "s-constructible-ring",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 52.9,
+  "errors": [
+   "predictions_v2\\d1\\s-constructible-ring.lean:5:107: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\s-constructible-ring.lean:5:107: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "s-directproduct-ring": {
+  "id": "s-directproduct-ring",
+  "exact_hit": true,
+  "lemma": "Prod.instRing",
+  "closed": true,
+  "elapsed": 52.1,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Classical.not_forall_not.mp fun a => a Prod.instRing trivial\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Classical.not_forall_not.mp fun a => a Prod.instRing trivial",
+  "witness_note": "compound proof; substantive head extracted; full: Classical.not_forall_not.mp fun a => a Prod.instRing trivial"
+ },
+ "s-galois-degree": {
+  "id": "s-galois-degree",
+  "exact_hit": true,
+  "lemma": "IsGalois.card_aut_eq_finrank",
+  "closed": true,
+  "elapsed": 56.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact IsGalois.card_aut_eq_finrank F E\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "IsGalois.card_aut_eq_finrank F E"
+ },
+ "s-ideal-intersection": {
+  "id": "s-ideal-intersection",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 57.1,
+  "errors": [
+   "predictions_v2\\d1\\s-ideal-intersection.lean:4:55: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\s-ideal-intersection.lean:4:55: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "s-kernel-iso": {
+  "id": "s-kernel-iso",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.6,
+  "errors": [
+   "predictions_v2\\d1\\s-kernel-iso.lean:5:51: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\s-kernel-iso.lean:5:51: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "s-normal-quotient-ring": {
+  "id": "s-normal-quotient-ring",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.7,
+  "errors": [
+   "predictions_v2\\d1\\s-normal-quotient-ring.lean:4:56: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\s-normal-quotient-ring.lean:4:56: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "s-tower-ring": {
+  "id": "s-tower-ring",
+  "exact_hit": true,
+  "lemma": "Module.Finite.trans",
+  "closed": true,
+  "elapsed": 55.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Module.Finite.trans S T\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Module.Finite.trans S T"
+ },
+ "s-minpoly-char": {
+  "id": "s-minpoly-char",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 64.5,
+  "errors": [
+   "predictions_v2\\d1\\s-minpoly-char.lean:5:74: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\s-minpoly-char.lean:5:74: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "s-units-product": {
+  "id": "s-units-product",
+  "exact_hit": false,
+  "lemma": "Prod.isUnit_iff",
+  "closed": false,
+  "elapsed": 54.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact fun x => Prod.isUnit_iff\n",
+  "outcome": "known_in_mathlib",
+  "reason": "exact? found no closing lemma",
+  "lemma_full": "fun x => Prod.isUnit_iff",
+  "witness_note": "compound proof; substantive head extracted; full: fun x => Prod.isUnit_iff"
+ },
+ "t-dim-3": {
+  "id": "t-dim-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.7,
+  "errors": [
+   "predictions_v2\\d1\\t-dim-3.lean:6:28: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-dim-3.lean:6:28: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fin-1": {
+  "id": "t-fin-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 53.8,
+  "errors": [
+   "predictions_v2\\d1\\t-fin-1.lean:4:22: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fin-1.lean:4:22: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-dim-1": {
+  "id": "t-dim-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 78.2,
+  "errors": [
+   "predictions_v2\\d1\\t-dim-1.lean:4:33: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+  ],
+  "raw_tail": "dictions_v2\\d1\\t-dim-1.lean:4:33: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-dim-4": {
+  "id": "t-dim-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 68.2,
+  "errors": [
+   "predictions_v2\\d1\\t-dim-4.lean:7:87: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+  ],
+  "raw_tail": "dictions_v2\\d1\\t-dim-4.lean:7:87: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-dim-5": {
+  "id": "t-dim-5",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 71.5,
+  "errors": [
+   "predictions_v2\\d1\\t-dim-5.lean:6:54: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+  ],
+  "raw_tail": "dictions_v2\\d1\\t-dim-5.lean:6:54: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fin-2": {
+  "id": "t-fin-2",
+  "exact_hit": true,
+  "lemma": "instIsCyclicUnitsOfFinite",
+  "closed": true,
+  "elapsed": 57.3,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact instIsCyclicUnitsOfFinite\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "instIsCyclicUnitsOfFinite"
+ },
+ "t-fin-3": {
+  "id": "t-fin-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 55.9,
+  "errors": [
+   "predictions_v2\\d1\\t-fin-3.lean:4:64: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "2\\d1\\t-fin-3.lean:3:8: warning: Overlapping instance parameters in `finite_domain_card_primepow`:\n\n\u26a0\ufe0f `[IsDomain R]` and `[Nontrivial R]` each imply `[Nontrivial R]`.\n\ud83d\udca1\ufe0f Of these, `[Nontrivial R]` may be removed.\n\nNote: This linter can be disabled with `set_option linter.overlappingInstances false`\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fin-5": {
+  "id": "t-fin-5",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 53.1,
+  "errors": [
+   "predictions_v2\\d1\\t-fin-5.lean:5:50: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fin-5.lean:5:50: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fin-6": {
+  "id": "t-fin-6",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.2,
+  "errors": [
+   "predictions_v2\\d1\\t-fin-6.lean:5:44: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fin-6.lean:5:44: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-fld-1": {
+  "id": "t-fld-1",
+  "exact_hit": true,
+  "lemma": "mul_inv_cancel\u2080",
+  "closed": true,
+  "elapsed": 57.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact mul_inv_cancel\u2080 hx\n",
+  "outcome": "known_in_mathlib",
+  "reason": "exact? closed with the source declaration or its twin",
+  "lemma_full": "mul_inv_cancel\u2080 hx"
+ },
+ "t-fld-2": {
+  "id": "t-fld-2",
+  "exact_hit": true,
+  "lemma": "Polynomial.natDegree_mul",
+  "closed": true,
+  "elapsed": 56.7,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Polynomial.natDegree_mul hp hq\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Polynomial.natDegree_mul hp hq"
+ },
+ "t-fld-3": {
+  "id": "t-fld-3",
+  "exact_hit": true,
+  "lemma": "instIsCyclicUnitsOfFinite",
+  "closed": true,
+  "elapsed": 58.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact instIsCyclicUnitsOfFinite\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "instIsCyclicUnitsOfFinite"
+ },
+ "t-fld-4": {
+  "id": "t-fld-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 58.3,
+  "errors": [
+   "predictions_v2\\d1\\t-fld-4.lean:5:19: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-fld-4.lean:5:19: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-frac-1": {
+  "id": "t-frac-1",
+  "exact_hit": true,
+  "lemma": "Localization.AtPrime.isLocalRing",
+  "closed": true,
+  "elapsed": 55.4,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Classical.not_forall_not.mp fun a => a (Localization.AtPrime.isLocalRing P) trivial\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Classical.not_forall_not.mp fun a => a (Localization.AtPrime.isLocalRing P) trivial",
+  "witness_note": "compound proof; substantive head extracted; full: Classical.not_forall_not.mp fun a => a (Localization.AtPrime.isLocalRing P) trivial"
+ },
+ "t-frac-2": {
+  "id": "t-frac-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.2,
+  "errors": [
+   "predictions_v2\\d1\\t-frac-2.lean:5:61: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-frac-2.lean:5:61: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-frac-3": {
+  "id": "t-frac-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.9,
+  "errors": [
+   "predictions_v2\\d1\\t-frac-3.lean:5:87: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-frac-3.lean:5:87: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-frac-4": {
+  "id": "t-frac-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 57.7,
+  "errors": [
+   "predictions_v2\\d1\\t-frac-4.lean:5:99: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-frac-4.lean:5:99: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-gal-1": {
+  "id": "t-gal-1",
+  "exact_hit": true,
+  "lemma": "AlgEquiv.aut",
+  "closed": true,
+  "elapsed": 58.8,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Classical.not_forall_not.mp fun a => a AlgEquiv.aut trivial\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Classical.not_forall_not.mp fun a => a AlgEquiv.aut trivial",
+  "witness_note": "compound proof; substantive head extracted; full: Classical.not_forall_not.mp fun a => a AlgEquiv.aut trivial"
+ },
+ "t-gal-2": {
+  "id": "t-gal-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 53.6,
+  "errors": [
+   "predictions_v2\\d1\\t-gal-2.lean:5:77: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-gal-2.lean:5:77: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-gal-3": {
+  "id": "t-gal-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 53.4,
+  "errors": [
+   "predictions_v2\\d1\\t-gal-3.lean:5:68: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-gal-3.lean:5:68: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-gal-4": {
+  "id": "t-gal-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.2,
+  "errors": [
+   "predictions_v2\\d1\\t-gal-4.lean:5:29: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-gal-4.lean:5:29: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-int-1": {
+  "id": "t-int-1",
+  "exact_hit": true,
+  "lemma": "Subalgebra.algebraMap_mem",
+  "closed": true,
+  "elapsed": 50.4,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subalgebra.algebraMap_mem T r\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subalgebra.algebraMap_mem T r"
+ },
+ "t-int-2": {
+  "id": "t-int-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 55.9,
+  "errors": [
+   "predictions_v2\\d1\\t-int-2.lean:5:61: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-int-2.lean:5:61: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-int-3": {
+  "id": "t-int-3",
+  "exact_hit": true,
+  "lemma": "Module.finrank_bot_le_finrank_of_isScalarTower",
+  "closed": true,
+  "elapsed": 57.4,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Module.finrank_bot_le_finrank_of_isScalarTower R (\u21a5T) S\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Module.finrank_bot_le_finrank_of_isScalarTower R (\u21a5T) S"
+ },
+ "t-int-4": {
+  "id": "t-int-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 53.0,
+  "errors": [
+   "predictions_v2\\d1\\t-int-4.lean:4:85: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-int-4.lean:4:85: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-lin-1": {
+  "id": "t-lin-1",
+  "exact_hit": true,
+  "lemma": "Module.End.instRing",
+  "closed": true,
+  "elapsed": 54.0,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Classical.not_forall_not.mp fun a => a Module.End.instRing trivial\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Classical.not_forall_not.mp fun a => a Module.End.instRing trivial",
+  "witness_note": "compound proof; substantive head extracted; full: Classical.not_forall_not.mp fun a => a Module.End.instRing trivial"
+ },
+ "t-lin-2": {
+  "id": "t-lin-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.8,
+  "errors": [
+   "predictions_v2\\d1\\t-lin-2.lean:6:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-lin-2.lean:6:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-lin-4": {
+  "id": "t-lin-4",
+  "exact_hit": true,
+  "lemma": "LinearMap.ker_eq_bot",
+  "closed": true,
+  "elapsed": 55.3,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact LinearMap.ker_eq_bot\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "LinearMap.ker_eq_bot"
+ },
+ "t-vsm-1": {
+  "id": "t-vsm-1",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.4,
+  "errors": [
+   "predictions_v2\\d1\\t-vsm-1.lean:4:49: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-vsm-1.lean:4:49: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-vsm-2": {
+  "id": "t-vsm-2",
+  "exact_hit": true,
+  "lemma": "Submodule.smul_mem",
+  "closed": true,
+  "elapsed": 56.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Submodule.smul_mem N r hx\n",
+  "outcome": "circular",
+  "reason": "exact? closed with the source declaration or its twin",
+  "lemma_full": "Submodule.smul_mem N r hx"
+ },
+ "t-vsm-3": {
+  "id": "t-vsm-3",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.8,
+  "errors": [
+   "predictions_v2\\d1\\t-vsm-3.lean:5:57: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-vsm-3.lean:5:57: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-vsm-4": {
+  "id": "t-vsm-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 54.4,
+  "errors": [
+   "predictions_v2\\d1\\t-vsm-4.lean:5:56: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-vsm-4.lean:5:56: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-vsm-5": {
+  "id": "t-vsm-5",
+  "exact_hit": true,
+  "lemma": "linearIndependent_iff'",
+  "closed": true,
+  "elapsed": 56.0,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact linearIndependent_iff'\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "linearIndependent_iff'"
+ },
+ "t-vsm-6": {
+  "id": "t-vsm-6",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 57.0,
+  "errors": [
+   "predictions_v2\\d1\\t-vsm-6.lean:5:71: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-vsm-6.lean:5:71: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "u-finrank-ext": {
+  "id": "u-finrank-ext",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 59.7,
+  "errors": [
+   "predictions_v2\\d1\\u-finrank-ext.lean:7:16: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\u-finrank-ext.lean:7:16: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "u-closure-induction": {
+  "id": "u-closure-induction",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 77.3,
+  "errors": [
+   "predictions_v2\\d1\\u-closure-induction.lean:9:21: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\u-closure-induction.lean:9:21: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "u-ker-characterization": {
+  "id": "u-ker-characterization",
+  "exact_hit": true,
+  "lemma": "injective_iff_map_eq_zero",
+  "closed": true,
+  "elapsed": 57.2,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Iff.symm (injective_iff_map_eq_zero f)\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Iff.symm (injective_iff_map_eq_zero f)",
+  "witness_note": "compound proof; substantive head extracted; full: Iff.symm (injective_iff_map_eq_zero f)"
+ },
+ "u-semiconj": {
+  "id": "u-semiconj",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 58.3,
+  "errors": [
+   "predictions_v2\\d1\\u-semiconj.lean:5:82: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\u-semiconj.lean:5:82: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-iso-4": {
+  "id": "t-iso-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 60.7,
+  "errors": [
+   "predictions_v2\\d1\\t-iso-4.lean:4:78: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-iso-4.lean:4:78: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "u-linearindependent-alghom": {
+  "id": "u-linearindependent-alghom",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 80.9,
+  "errors": [
+   "predictions_v2\\d1\\u-linearindependent-alghom.lean:6:55: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+  ],
+  "raw_tail": "nearindependent-alghom.lean:6:55: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-grp-1": {
+  "id": "t-grp-1",
+  "exact_hit": true,
+  "lemma": "pow_add",
+  "closed": true,
+  "elapsed": 57.9,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact pow_add x m n\n",
+  "outcome": "circular",
+  "reason": "exact? closed with the source declaration or its twin",
+  "lemma_full": "pow_add x m n"
+ },
+ "t-grp-3": {
+  "id": "t-grp-3",
+  "exact_hit": true,
+  "lemma": "isUnit_iff_exists.mp",
+  "closed": true,
+  "elapsed": 59.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact isUnit_iff_exists.mp hx\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "isUnit_iff_exists.mp hx"
+ },
+ "t-grp-5": {
+  "id": "t-grp-5",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 59.3,
+  "errors": [
+   "predictions_v2\\d1\\t-grp-5.lean:4:41: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-grp-5.lean:4:41: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-uni-1": {
+  "id": "t-uni-1",
+  "exact_hit": false,
+  "lemma": "IsUnit.mul_right_iff",
+  "closed": false,
+  "elapsed": 55.1,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact (IsUnit.mul_right_iff hy).mpr hx\n",
+  "outcome": "known_in_mathlib",
+  "reason": "exact? found no closing lemma",
+  "lemma_full": "(IsUnit.mul_right_iff hy).mpr hx",
+  "witness_note": "compound proof; substantive head extracted; full: (IsUnit.mul_right_iff hy).mpr hx"
+ },
+ "t-uni-2": {
+  "id": "t-uni-2",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 58.4,
+  "errors": [
+   "predictions_v2\\d1\\t-uni-2.lean:4:52: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-uni-2.lean:4:52: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-uni-4": {
+  "id": "t-uni-4",
+  "exact_hit": true,
+  "lemma": "isUnit_one",
+  "closed": true,
+  "elapsed": 57.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact isUnit_one\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "isUnit_one"
+ },
+ "t-uni-6": {
+  "id": "t-uni-6",
+  "exact_hit": true,
+  "lemma": "IsUnit.pow",
+  "closed": true,
+  "elapsed": 57.1,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact IsUnit.pow n hx\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "IsUnit.pow n hx"
+ },
+ "t-sub-2": {
+  "id": "t-sub-2",
+  "exact_hit": true,
+  "lemma": "Subring.closure_mono",
+  "closed": true,
+  "elapsed": 54.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.closure_mono h\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.closure_mono h"
+ },
+ "t-uni-5": {
+  "id": "t-uni-5",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 68.8,
+  "errors": [
+   "predictions_v2\\d1\\t-uni-5.lean:4:32: error: found a proof, but the corresponding tactic failed:"
+  ],
+  "raw_tail": " the corresponding tactic failed:\n  (expose_names; exact fun a_1 => (fun {M} [Monoid M] {a b c} h => (IsUnit.mul_right_inj h).mp) ha a_1)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-sub-3": {
+  "id": "t-sub-3",
+  "exact_hit": true,
+  "lemma": "Subring.subset_closure",
+  "closed": true,
+  "elapsed": 53.1,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.subset_closure\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.subset_closure"
+ },
+ "t-sub-4": {
+  "id": "t-sub-4",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 59.9,
+  "errors": [
+   "predictions_v2\\d1\\t-sub-4.lean:4:38: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-sub-4.lean:4:38: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ },
+ "t-sub-5": {
+  "id": "t-sub-5",
+  "exact_hit": true,
+  "lemma": "Subring.map_map",
+  "closed": true,
+  "elapsed": 57.5,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.map_map s g f\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.map_map s g f"
+ },
+ "t-sub-6": {
+  "id": "t-sub-6",
+  "exact_hit": true,
+  "lemma": "Subring.comap_comap",
+  "closed": true,
+  "elapsed": 54.4,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.comap_comap t g f\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.comap_comap t g f"
+ },
+ "t-sub-7": {
+  "id": "t-sub-7",
+  "exact_hit": true,
+  "lemma": "Subring.map_le_iff_le_comap",
+  "closed": true,
+  "elapsed": 54.6,
+  "errors": [],
+  "raw_tail": "Try this:\n  [apply] exact Subring.map_le_iff_le_comap\n",
+  "outcome": "known_in_mathlib",
+  "reason": "closed by non-source lemma; target-concept check recorded in review",
+  "lemma_full": "Subring.map_le_iff_le_comap"
+ },
+ "t-sub-8": {
+  "id": "t-sub-8",
+  "exact_hit": false,
+  "lemma": null,
+  "closed": false,
+  "elapsed": 56.1,
+  "errors": [
+   "predictions_v2\\d1\\t-sub-8.lean:4:25: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+  ],
+  "raw_tail": "predictions_v2\\d1\\t-sub-8.lean:4:25: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n",
+  "outcome": "not_known",
+  "reason": "exact? found no closing lemma"
+ }
+}

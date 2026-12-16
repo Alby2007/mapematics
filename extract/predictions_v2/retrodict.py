@@ -66,13 +66,19 @@ def run_exact(cand, timeout=300):
             encoding="utf-8", errors="replace",
         )
         out = proc.stdout
-        # exact? success: "Try this: exact <lemma>" and no error lines about the tactic
-        m = re.search(r"Try this: exact ([A-Za-z0-9_.']+)", out)
+        # exact? success output is multiline: "Try this:\n  [apply] exact <lemma> <args>"
+        # (the [apply] prefix variant appears when exact? applies the lemma). Capture the
+        # declaration token right after 'exact'.
+        m = re.search(r"Try this:\s*\n\s*(?:\[[a-z]+\]\s*)?exact\s+(@?[A-Za-z0-9_.']+)", out)
+        if m and m.group(1).startswith("fun"):
+            m = None  # a lambda proof is not a library lemma — treat as no hit
         errors = [l for l in out.splitlines() if "error" in l.lower()]
         closed = bool(m) and not any("exact?" in e or "unsolved" in e.lower() for e in errors)
+        mf = re.search(r"Try this:\s*\n\s*(?:\[[a-z]+\]\s*)?exact\s+(.+)", out)
         return {"id": cand["id"], "exact_hit": bool(m), "lemma": m.group(1) if m else None,
+                "lemma_full": mf.group(1).strip()[:200] if mf else None,
                 "closed": closed, "elapsed": round(time.time() - t0, 1),
-                "errors": errors[:3], "raw_tail": out[-300:]}
+                "errors": errors[:3], "raw_tail": out[-500:]}
     except subprocess.TimeoutExpired:
         return {"id": cand["id"], "exact_hit": False, "lemma": None, "closed": False,
                 "elapsed": timeout, "errors": ["timeout"], "raw_tail": ""}
@@ -111,10 +117,28 @@ def run_d1(candidates, workers=6):
     return results
 
 
+def run_d1_checkpointed(candidates, workers=6):
+    """Resumable: writes results incrementally, skips completed ids."""
+    outpath = ROOT / "data/predictions_v2/d1_results.json"
+    results = json.load(open(outpath)) if outpath.exists() else {}
+    todo = [c for c in candidates if c["id"] not in results]
+    print(f"{len(results)} already done, {len(todo)} to go")
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(run_exact, c): c for c in todo}
+        for fut in as_completed(futs):
+            r = fut.result()
+            c = futs[fut]
+            cls = classify(c, r)
+            results[r["id"]] = {**r, **cls}
+            json.dump(results, open(outpath, "w"), indent=1)  # checkpoint every completion
+            print(f"  {r['id']}: {cls['outcome']}{(' — ' + r['lemma']) if r.get('lemma') else ''} ({r['elapsed']}s)", flush=True)
+    return results
+
+
 if __name__ == "__main__":
     rows = [json.loads(l) for l in open(ROOT / "data/predictions_v2/candidates_v2.jsonl", encoding="utf-8")]
     print(f"D1 retrodiction on {len(rows)} candidates")
-    res = run_d1(rows, workers=6)
+    res = run_d1_checkpointed(rows, workers=6)
     json.dump(res, open(ROOT / "data/predictions_v2/d1_results.json", "w"), indent=1)
     counts = {}
     for r in res.values():

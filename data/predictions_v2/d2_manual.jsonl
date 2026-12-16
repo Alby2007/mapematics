@@ -1,0 +1,1 @@
+{"id": "t-fin-1", "outcome": "disproved", "method": "counterexample", "file": "lean/predictions_v2/agent/t-fin-1_disproof.lean", "note": "ZMod 8 units are Klein four: every unit squares to 1 (decide), card = 4, so no generator exists — orderOf contradiction. Breaks the finitefield-finitering pair's cyclicity analogy."}

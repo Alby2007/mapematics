@@ -1343,3 +1343,14 @@ candidates, rankings, lists) are untouched, the correction affects only how
 raw Lean output is read, and it is documented here per the rules. The D1
 run was restarted with the corrected parser; the aborted run's outputs were
 discarded, not reinterpreted.
+
+### D2 classification rule (fixed before D2 starts, 2026-12-16)
+
+exact? is heuristic and misses lemmas. If the D2 agent phase closes a goal
+with a SINGLE library lemma applied verbatim (i.e. the lemma was in mathlib
+all along), the outcome is recorded as `known_in_mathlib` with method note
+`agent_exact_miss` — NOT proved_not_in_mathlib — and counted separately in
+the retrodiction table as exact?-misses. `proved_not_in_mathlib` is reserved
+for proofs requiring genuine composition (multiple lemmas, construction,
+or case analysis). This prevents inflating the novelty count with library
+content exact? failed to retrieve.
