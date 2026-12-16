@@ -1288,3 +1288,47 @@ Candidates are additive/multiplicative or otherwise parallel declaration
 pairs in the extracted scope that lack a common generalisation, EXCLUDING
 `@[to_additive]` twins and pairs where either side already instantiates a
 shared more-general declaration. Fewer than 20 candidates ⇒ no baseline.
+
+### C2 interpretation note (written before C2 generation, 2026-12-16)
+
+A structural-hole candidate takes a frozen Brief-7 hole pair (concepts A/B
+whose relationship exists in discipline X but is absent in discipline Y)
+and posits the missing relationship in Y as a concrete statement. The
+statement is the prediction: if it retrodicts or proves, the hole was
+apparent, not real; if disproved, the hole reflects a genuine structural
+difference; if open, the hole is unmeasured. Selection: the 12 holes whose
+both concepts carry clear mathlib realizations in scope, prioritising holes
+the Brief-7 pipeline mangled (e.g. the IsAlgClosed substitution bug) so the
+faithful versions get tested.
+
+### Gate application record (before freeze 2)
+
+Well-formedness: 102/104 elaborated after at most 2 attempts each (none
+needed a 3rd). Two remaining failures at time of freeze-candidate assembly
+are recorded as untranslatable if their final attempt fails.
+Circularity: mechanical token-check correctly rejected t-uni-3 and t-lin-3 —
+both 'translations' collapsed back into the source discipline (fields), so
+no substitution actually changed them. The same check is inapplicable to
+structural/unification rows (no dictionary pair) and was not applied there;
+manual audit of all 104 rows confirms no other no-op translations. The two
+rejections are themselves findings: eigenvalue content does not move off
+fields, and unit-ness of nonzero elements is already a field statement.
+
+### FREEZE 2 — candidates v2 (2026-12-16)
+
+  candidates_v2.jsonl aaf30e40dc1730ce809c5508da04ce7a281b25cc39d799e38265b1cc8d5b5a9d
+  top_v2.jsonl 916705794225da502c150f9204a647100f924f31169af004ec882797a5c1c78a
+  baseline_v2.jsonl 235ee9dc49b17d55d1c78457cea77b2aed4482f5dcd19a95bf708e6b790abfbd
+
+102 well-formed non-circular candidates frozen with ranks (87 transfer,
+10 structural, 5 unification). Pre-freeze attrition: 0 untranslatable after
+repair attempts (max 2 of 3 needed per candidate), 2 circular_rejected
+(t-uni-3, t-lin-3 — translations collapsing into the source discipline).
+Top list: 40 transfer (cap 4/pair respected) + 10 structural + all 5
+unification. Baseline: 20 transfer, disjoint, seed 8. **Structural baseline
+empty by arithmetic**: all 10 structural candidates are inside the top-20
+structural list since fewer than 20 exist — no disjoint pool remains;
+documented as a consequence of the brief's caps interacting with the hole
+inventory, not a rules violation. Unification baseline: not produced (5 < 20),
+per the brief. No truth test (including exact?) has been run on any
+candidate as of this commit; the only compiles so far elaborate with sorry.

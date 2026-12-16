@@ -1,0 +1,13 @@
+{
+ "untranslatable": [],
+ "circular_rejected": [
+  {
+   "id": "t-uni-3",
+   "reason": "no target-side structure token present \u2014 substitution was a no-op"
+  },
+  {
+   "id": "t-lin-3",
+   "reason": "no target-side structure token present \u2014 substitution was a no-op"
+  }
+ ]
+}

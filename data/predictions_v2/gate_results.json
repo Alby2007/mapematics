@@ -1,0 +1,1044 @@
+{
+ "t-ker-1": {
+  "id": "t-ker-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.9,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-ker-2": {
+  "id": "t-ker-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.1,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-ker-3": {
+  "id": "t-ker-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.8,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-ker-4": {
+  "id": "t-ker-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.6,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-ker-5": {
+  "id": "t-ker-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.4,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-ker-6": {
+  "id": "t-ker-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.6,
+  "stdout_tail": "predictions_v2\\gates\\t-ker-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "kernel-ringkernel",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-1": {
+  "id": "t-hom-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.4,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-2": {
+  "id": "t-hom-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.1,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-3": {
+  "id": "t-hom-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.9,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-4": {
+  "id": "t-hom-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.7,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-5": {
+  "id": "t-hom-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.8,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-6": {
+  "id": "t-hom-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.9,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-7": {
+  "id": "t-hom-7",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.1,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-7.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-hom-8": {
+  "id": "t-hom-8",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.1,
+  "stdout_tail": "predictions_v2\\gates\\t-hom-8.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "homomorphism-ringhomomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-1": {
+  "id": "t-norm-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.9,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-2": {
+  "id": "t-norm-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.1,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-3": {
+  "id": "t-norm-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.2,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-4": {
+  "id": "t-norm-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.0,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-5": {
+  "id": "t-norm-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.9,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-norm-6": {
+  "id": "t-norm-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.4,
+  "stdout_tail": "predictions_v2\\gates\\t-norm-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "normalsubgroup-ideal",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-quot-1": {
+  "id": "t-quot-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.2,
+  "stdout_tail": "predictions_v2\\gates\\t-quot-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "quotientgroup-quotientring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-quot-2": {
+  "id": "t-quot-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.9,
+  "stdout_tail": "predictions_v2\\gates\\t-quot-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "quotientgroup-quotientring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-quot-3": {
+  "id": "t-quot-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.5,
+  "stdout_tail": "predictions_v2\\gates\\t-quot-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "quotientgroup-quotientring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-quot-4": {
+  "id": "t-quot-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.1,
+  "stdout_tail": "predictions_v2\\gates\\t-quot-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "quotientgroup-quotientring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fiso-1": {
+  "id": "t-fiso-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.1,
+  "stdout_tail": "predictions_v2\\gates\\t-fiso-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "firstisomorphism-firstisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fiso-2": {
+  "id": "t-fiso-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.8,
+  "stdout_tail": "predictions_v2\\gates\\t-fiso-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "firstisomorphism-firstisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fiso-3": {
+  "id": "t-fiso-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.4,
+  "stdout_tail": "predictions_v2\\gates\\t-fiso-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "firstisomorphism-firstisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-can-1": {
+  "id": "t-can-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.2,
+  "stdout_tail": "predictions_v2\\gates\\t-can-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "canonicalhom-canonicalhom",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-can-2": {
+  "id": "t-can-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.2,
+  "stdout_tail": "predictions_v2\\gates\\t-can-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "canonicalhom-canonicalhom",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-iso-1": {
+  "id": "t-iso-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 26.8,
+  "stdout_tail": "predictions_v2\\gates\\t-iso-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "isomorphism-ringisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-iso-2": {
+  "id": "t-iso-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.4,
+  "stdout_tail": "predictions_v2\\gates\\t-iso-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "isomorphism-ringisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-iso-3": {
+  "id": "t-iso-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.8,
+  "stdout_tail": "predictions_v2\\gates\\t-iso-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "isomorphism-ringisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-iso-4": {
+  "id": "t-iso-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.9,
+  "stdout_tail": "predictions_v2\\gates\\t-iso-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "isomorphism-ringisomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-1": {
+  "id": "t-sub-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.5,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-2": {
+  "id": "t-sub-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.6,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-3": {
+  "id": "t-sub-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.2,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-4": {
+  "id": "t-sub-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 21.9,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-5": {
+  "id": "t-sub-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.2,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-6": {
+  "id": "t-sub-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.2,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-7": {
+  "id": "t-sub-7",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.4,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-7.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-sub-8": {
+  "id": "t-sub-8",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.4,
+  "stdout_tail": "predictions_v2\\gates\\t-sub-8.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "subgroup-subring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-uni-1": {
+  "id": "t-uni-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.7,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-uni-2": {
+  "id": "t-uni-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.3,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-uni-3": {
+  "id": "t-uni-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.2,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": true,
+  "circular_reason": "no target-side structure token present \u2014 substitution was a no-op"
+ },
+ "t-uni-4": {
+  "id": "t-uni-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.3,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-uni-5": {
+  "id": "t-uni-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.9,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-uni-6": {
+  "id": "t-uni-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.8,
+  "stdout_tail": "predictions_v2\\gates\\t-uni-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "units-ringunit",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-grp-1": {
+  "id": "t-grp-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.3,
+  "stdout_tail": "predictions_v2\\gates\\t-grp-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "group-ring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-grp-2": {
+  "id": "t-grp-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 21.6,
+  "stdout_tail": "predictions_v2\\gates\\t-grp-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "group-ring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-grp-3": {
+  "id": "t-grp-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.5,
+  "stdout_tail": "predictions_v2\\gates\\t-grp-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "group-ring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-grp-4": {
+  "id": "t-grp-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.4,
+  "stdout_tail": "predictions_v2\\gates\\t-grp-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "group-ring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-grp-5": {
+  "id": "t-grp-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.2,
+  "stdout_tail": "predictions_v2\\gates\\t-grp-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "group-ring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-1": {
+  "id": "t-vsm-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.1,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-2": {
+  "id": "t-vsm-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.5,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-3": {
+  "id": "t-vsm-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 21.6,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-4": {
+  "id": "t-vsm-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.8,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-5": {
+  "id": "t-vsm-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.8,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-vsm-6": {
+  "id": "t-vsm-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.3,
+  "stdout_tail": "predictions_v2\\gates\\t-vsm-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "vectorspace-module",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-dim-1": {
+  "id": "t-dim-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.2,
+  "stdout_tail": "predictions_v2\\gates\\t-dim-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "dimension-rank",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-dim-2": {
+  "id": "t-dim-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.6,
+  "stdout_tail": "predictions_v2\\gates\\t-dim-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "dimension-rank",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-dim-3": {
+  "id": "t-dim-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.3,
+  "stdout_tail": "predictions_v2\\gates\\t-dim-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "dimension-rank",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-dim-4": {
+  "id": "t-dim-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.9,
+  "stdout_tail": "predictions_v2\\gates\\t-dim-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "dimension-rank",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-dim-5": {
+  "id": "t-dim-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.8,
+  "stdout_tail": "predictions_v2\\gates\\t-dim-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "dimension-rank",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-lin-1": {
+  "id": "t-lin-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.6,
+  "stdout_tail": "predictions_v2\\gates\\t-lin-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "lineartransformation-endomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-lin-2": {
+  "id": "t-lin-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.8,
+  "stdout_tail": "predictions_v2\\gates\\t-lin-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "lineartransformation-endomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-lin-3": {
+  "id": "t-lin-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.5,
+  "stdout_tail": "predictions_v2\\gates\\t-lin-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "lineartransformation-endomorphism",
+  "circular": true,
+  "circular_reason": "no target-side structure token present \u2014 substitution was a no-op"
+ },
+ "t-lin-4": {
+  "id": "t-lin-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.2,
+  "stdout_tail": "predictions_v2\\gates\\t-lin-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "lineartransformation-endomorphism",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fld-1": {
+  "id": "t-fld-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.7,
+  "stdout_tail": "predictions_v2\\gates\\t-fld-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "field-divisionring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fld-2": {
+  "id": "t-fld-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.6,
+  "stdout_tail": "predictions_v2\\gates\\t-fld-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "field-divisionring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fld-3": {
+  "id": "t-fld-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.6,
+  "stdout_tail": "predictions_v2\\gates\\t-fld-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "field-divisionring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fld-4": {
+  "id": "t-fld-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.6,
+  "stdout_tail": "predictions_v2\\gates\\t-fld-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "field-divisionring",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-1": {
+  "id": "t-fin-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.5,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-2": {
+  "id": "t-fin-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.3,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-3": {
+  "id": "t-fin-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.2,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-3.lean:3:8: warning: declaration uses `sorry`\npredictions_v2\\gates\\t-fin-3.lean:3:8: warning: Overlapping instance parameters in `finite_domain_card_primepow`:\n\n\u26a0\ufe0f `[IsDomain R]` and `[Nontrivial R]` each imply `[Nontrivial R]`.\n\ud83d\udca1\ufe0f Of these, `[Nontrivial R]` may be removed.\n\nNote: This linter can be disabled with `set_option linter.overlappingInstances false`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-4": {
+  "id": "t-fin-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.5,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-5": {
+  "id": "t-fin-5",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.1,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-5.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-fin-6": {
+  "id": "t-fin-6",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.1,
+  "stdout_tail": "predictions_v2\\gates\\t-fin-6.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "finitefield-finitering",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-int-1": {
+  "id": "t-int-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.9,
+  "stdout_tail": "predictions_v2\\gates\\t-int-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "intermediatefield-subalgebra",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-int-2": {
+  "id": "t-int-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.7,
+  "stdout_tail": "predictions_v2\\gates\\t-int-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "intermediatefield-subalgebra",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-int-3": {
+  "id": "t-int-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.6,
+  "stdout_tail": "predictions_v2\\gates\\t-int-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "intermediatefield-subalgebra",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-int-4": {
+  "id": "t-int-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.8,
+  "stdout_tail": "predictions_v2\\gates\\t-int-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "intermediatefield-subalgebra",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-frac-1": {
+  "id": "t-frac-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.2,
+  "stdout_tail": "predictions_v2\\gates\\t-frac-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "fractionfield-localization",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-frac-2": {
+  "id": "t-frac-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.2,
+  "stdout_tail": "predictions_v2\\gates\\t-frac-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "fractionfield-localization",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-frac-3": {
+  "id": "t-frac-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.1,
+  "stdout_tail": "predictions_v2\\gates\\t-frac-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "fractionfield-localization",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-frac-4": {
+  "id": "t-frac-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 21.4,
+  "stdout_tail": "predictions_v2\\gates\\t-frac-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "fractionfield-localization",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-gal-1": {
+  "id": "t-gal-1",
+  "ok": true,
+  "errors": [],
+  "elapsed": 21.8,
+  "stdout_tail": "predictions_v2\\gates\\t-gal-1.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "galoisgroup-algebraautomorphisms",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-gal-2": {
+  "id": "t-gal-2",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.2,
+  "stdout_tail": "predictions_v2\\gates\\t-gal-2.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "galoisgroup-algebraautomorphisms",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-gal-3": {
+  "id": "t-gal-3",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.2,
+  "stdout_tail": "predictions_v2\\gates\\t-gal-3.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "galoisgroup-algebraautomorphisms",
+  "circular": false,
+  "circular_reason": null
+ },
+ "t-gal-4": {
+  "id": "t-gal-4",
+  "ok": true,
+  "errors": [],
+  "elapsed": 27.0,
+  "stdout_tail": "predictions_v2\\gates\\t-gal-4.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": "galoisgroup-algebraautomorphisms",
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-minpoly-char": {
+  "id": "s-minpoly-char",
+  "ok": true,
+  "errors": [],
+  "elapsed": 19.7,
+  "stdout_tail": "predictions_v2\\gates\\s-minpoly-char.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-kernel-iso": {
+  "id": "s-kernel-iso",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.8,
+  "stdout_tail": "predictions_v2\\gates\\s-kernel-iso.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-tower-ring": {
+  "id": "s-tower-ring",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.0,
+  "stdout_tail": "predictions_v2\\gates\\s-tower-ring.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-galois-degree": {
+  "id": "s-galois-degree",
+  "ok": true,
+  "errors": [],
+  "elapsed": 23.3,
+  "stdout_tail": "predictions_v2\\gates\\s-galois-degree.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null,
+  "audit_note": "token-check misapplied to non-transfer generator; manual audit: statement posits missing intra-discipline relationship, not a translation no-op"
+ },
+ "s-constructible-ring": {
+  "id": "s-constructible-ring",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.6,
+  "stdout_tail": "predictions_v2\\gates\\s-constructible-ring.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-cyclic-ring": {
+  "id": "s-cyclic-ring",
+  "ok": true,
+  "errors": [],
+  "elapsed": 22.2,
+  "stdout_tail": "predictions_v2\\gates\\s-cyclic-ring.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null,
+  "audit_note": "token-check misapplied to non-transfer generator; manual audit: statement posits missing intra-discipline relationship, not a translation no-op"
+ },
+ "s-normal-quotient-ring": {
+  "id": "s-normal-quotient-ring",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.5,
+  "stdout_tail": "predictions_v2\\gates\\s-normal-quotient-ring.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-units-product": {
+  "id": "s-units-product",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.8,
+  "stdout_tail": "predictions_v2\\gates\\s-units-product.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-ideal-intersection": {
+  "id": "s-ideal-intersection",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.2,
+  "stdout_tail": "predictions_v2\\gates\\s-ideal-intersection.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "s-directproduct-ring": {
+  "id": "s-directproduct-ring",
+  "ok": true,
+  "errors": [],
+  "elapsed": 25.0,
+  "stdout_tail": "predictions_v2\\gates\\s-directproduct-ring.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "u-closure-induction": {
+  "id": "u-closure-induction",
+  "ok": true,
+  "errors": [],
+  "elapsed": 19.5,
+  "stdout_tail": "predictions_v2\\gates\\u-closure-induction.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "u-finrank-ext": {
+  "id": "u-finrank-ext",
+  "ok": true,
+  "errors": [],
+  "elapsed": 24.6,
+  "stdout_tail": "predictions_v2\\gates\\u-finrank-ext.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "u-linearindependent-alghom": {
+  "id": "u-linearindependent-alghom",
+  "ok": true,
+  "errors": [],
+  "elapsed": 19.2,
+  "stdout_tail": "predictions_v2\\gates\\u-linearindependent-alghom.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "u-semiconj": {
+  "id": "u-semiconj",
+  "ok": true,
+  "errors": [],
+  "elapsed": 18.5,
+  "stdout_tail": "predictions_v2\\gates\\u-semiconj.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ },
+ "u-ker-characterization": {
+  "id": "u-ker-characterization",
+  "ok": true,
+  "errors": [],
+  "elapsed": 18.8,
+  "stdout_tail": "predictions_v2\\gates\\u-ker-characterization.lean:3:8: warning: declaration uses `sorry`\n",
+  "pair_id": null,
+  "circular": false,
+  "circular_reason": null
+ }
+}
