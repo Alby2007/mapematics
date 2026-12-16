@@ -1,0 +1,301 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "vect",
+   "confidence": 1.0,
+   "dst": "spanning-independence-comparison",
+   "relation": "proof_uses",
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "rings",
+   "confidence": 1.0,
+   "dst": "chinese-remainder-lemma",
+   "relation": "proof_uses",
+   "src": "chinese-remainder-theorem"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-2"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-3"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-theorem-theorem-11",
+   "relation": "proof_uses",
+   "src": "euler-theorem"
+  },
+  {
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "simple-extension-basis",
+   "relation": "proof_uses",
+   "src": "field-isomorphism-extension-lemma"
+  },
+  {
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "simple-extension-isomorphism",
+   "relation": "proof_uses",
+   "src": "field-isomorphism-extension-lemma"
+  },
+  {
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "finite-extensions-algebraic",
+   "relation": "proof_uses",
+   "src": "finite-extension-characterizations"
+  },
+  {
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "separable-derivative-test",
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "splitting-field-uniqueness",
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "freshmans-dream",
+   "relation": "proof_uses",
+   "src": "finite-field-galois-group-cyclic"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-order-equals-degree",
+   "relation": "proof_uses",
+   "src": "finite-field-galois-group-cyclic"
+  },
+  {
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "fundamental-theorem-finite-abelian-groups",
+   "relation": "proof_uses",
+   "src": "finite-field-multiplicative-cyclic"
+  },
+  {
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "maximal-ideal-iff-irreducible",
+   "relation": "proof_uses",
+   "src": "fundamental-theorem-of-field-theory"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "fixed-field-of-galois-group",
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "actions-proposition-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-lemma-gset"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-1"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "extension-field",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraic-closure"
+  },
+  {
+   "dst": "field",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "algebraic-closure-existence"
+  },
+  {
+   "dst": "extension-field",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraic-elements-form-field"
+  },
+  {
+   "dst": "field",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraically-closed"
+  },
+  {
+   "dst": "algebraic-closure",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "algebraically-closed-linear-factors"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "dst": "even-permutation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "dst": "binary-operation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "dst": "module-over-ring",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "dst": "module-over-ring",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "basis-vector-space"
+  },
+  {
+   "dst": "actions-proposition-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "dst": "binary-operation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cancellation-laws"
+  },
+  {
+   "dst": "cosets-theorem-theorem-2",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "dst": "divides",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "dst": "cauchy-theorem",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "dst": "faithful-action",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cayley-theorem"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  }
+ ]
+}

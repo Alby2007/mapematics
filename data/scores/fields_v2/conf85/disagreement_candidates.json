@@ -1,0 +1,297 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "separable-derivative-test",
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "fundamental-theorem-finite-abelian-groups",
+   "relation": "proof_uses",
+   "src": "finite-field-multiplicative-cyclic"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "fixed-field-of-galois-group",
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "relation": "proof_uses",
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "center-of-p-group-nontrivial",
+   "relation": "proof_uses",
+   "src": "groups-of-order-p2-abelian"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "lagrange-theorem",
+   "relation": "proof_uses",
+   "src": "orbit-stabilizer-theorem"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "maximal-ideal-is-prime",
+   "relation": "proof_uses",
+   "src": "pid-irreducible-is-prime"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "divisibility-ideal-inclusion",
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "pid-irreducible-is-prime",
+   "relation": "proof_uses",
+   "src": "pid-is-ufd"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "chapter": "poly",
+   "confidence": 1.0,
+   "dst": "polynomial-degree-additive",
+   "relation": "proof_uses",
+   "src": "zeros-bounded-by-degree"
+  },
+  {
+   "chapter": "actions",
+   "confidence": 0.99,
+   "dst": "stabilizer-subgroup",
+   "relation": "statement_uses",
+   "src": "actions-proposition-2"
+  },
+  {
+   "chapter": "vect",
+   "confidence": 0.99,
+   "dst": "basis-vector-space",
+   "relation": "statement_uses",
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.99,
+   "dst": "group",
+   "relation": "statement_uses",
+   "src": "cancellation-laws"
+  },
+  {
+   "chapter": "sylow",
+   "confidence": 0.99,
+   "dst": "subgroup",
+   "relation": "statement_uses",
+   "src": "cauchy-theorem"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "actions-proposition-2",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-lemma-gset"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "dst": "extension-field",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraic-closure"
+  },
+  {
+   "dst": "field",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraically-closed"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "dst": "even-permutation",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "dst": "isomorphic-groups",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "dst": "module-over-ring",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "dst": "module-over-ring",
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "basis-vector-space"
+  },
+  {
+   "dst": "finite-group",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "dst": "divides",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "dst": "cauchy-theorem",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  },
+  {
+   "dst": "divides",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "center-of-p-group-nontrivial"
+  },
+  {
+   "dst": "group",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "centralizer"
+  },
+  {
+   "dst": "field",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "char-p-contains-zp"
+  },
+  {
+   "dst": "field",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "char-zero-contains-rationals"
+  },
+  {
+   "dst": "ideal",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "chinese-remainder-theorem"
+  },
+  {
+   "dst": "group-of-units",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "conjugate-elements"
+  }
+ ]
+}

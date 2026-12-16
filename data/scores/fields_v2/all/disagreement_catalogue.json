@@ -1,0 +1,381 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": null,
+   "chapter": "vect",
+   "confidence": 1.0,
+   "dst": "spanning-independence-comparison",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "actions-lemma-gset",
+   "evidence": "mathlib proves Burnside by direct orbit cardinality counting, not via the conjugate-stabilizer lemma Judson uses",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "actions",
+   "confidence": 1.0,
+   "dst": "orbit-stabilizer-theorem",
+   "evidence": "mathlib's proof sums fixed points over the orbit decomposition directly; the orbit-stabilizer card equation is not on its dependency chain within 3 hops",
+   "relation": "proof_uses",
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 1.0,
+   "dst": "chinese-remainder-lemma",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "chinese-remainder-theorem"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "evidence": "isCyclic_of_prime_card argues directly from cardinality in mathlib rather than citing the order-divides theorem as a separate step",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "evidence": "the partition theorem was aligned to the quotient group instance, which is constructed independently of leftCoset_eq_iff",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-2"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-lemma-theorem-1",
+   "evidence": "same as above: the coset-count theorem's realization does not connect to the coset equality lemma in mathlib",
+   "relation": "proof_uses",
+   "src": "cosets-theorem-theorem-3"
+  },
+  {
+   "category": "different_proof_route",
+   "chapter": "cyclic",
+   "confidence": 1.0,
+   "dst": "cyclic-proposition-subgrp-order",
+   "evidence": "mathlib's orderOf_pow is proved by nat divisibility manipulation, not by invoking pow_eq_one-iff-dvd as a named step",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-cyclic-orders"
+  },
+  {
+   "category": "generality_artifact",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-theorem-theorem-11",
+   "evidence": "pow_card_eq_one is generic finite-group theory; the totient content of Euler's theorem lives in ZMod machinery outside the scope",
+   "relation": "proof_uses",
+   "src": "euler-theorem"
+  },
+  {
+   "category": null,
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "simple-extension-basis",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-isomorphism-extension-lemma"
+  },
+  {
+   "category": null,
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "simple-extension-isomorphism",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-isomorphism-extension-lemma"
+  },
+  {
+   "category": null,
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "finite-extensions-algebraic",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-extension-characterizations"
+  },
+  {
+   "category": null,
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "separable-derivative-test",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "category": null,
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "splitting-field-uniqueness",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-existence-uniqueness"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "freshmans-dream",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-galois-group-cyclic"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-order-equals-degree",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-galois-group-cyclic"
+  },
+  {
+   "category": null,
+   "chapter": "finite",
+   "confidence": 1.0,
+   "dst": "fundamental-theorem-finite-abelian-groups",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "finite-field-multiplicative-cyclic"
+  },
+  {
+   "category": null,
+   "chapter": "fields",
+   "confidence": 1.0,
+   "dst": "maximal-ideal-iff-irreducible",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "fundamental-theorem-of-field-theory"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "fixed-field-of-galois-group",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 1.0,
+   "dst": "galois-group-permutes-roots",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-extension-characterizations"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "actions-proposition-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-lemma-gset"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency, invisible at textbook level",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-1"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "actions-proposition-2"
+  },
+  {
+   "category": null,
+   "dst": "extension-field",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraic-closure"
+  },
+  {
+   "category": null,
+   "dst": "field",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "algebraic-closure-existence"
+  },
+  {
+   "category": null,
+   "dst": "extension-field",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraic-elements-form-field"
+  },
+  {
+   "category": null,
+   "dst": "field",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "algebraically-closed"
+  },
+  {
+   "category": null,
+   "dst": "algebraic-closure",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "algebraically-closed-linear-factors"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "finite-group",
+   "evidence": "finiteness of A_n is a typeclass instance in mathlib and never worth stating in the book",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "even-permutation",
+   "evidence": "A_n is the even permutations by definition; mathlib's simplicity proof threads through sign machinery, the book's through 3-cycles",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "alternating-group-simple"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "binary-operation",
+   "evidence": "ambient dependence on the multiplication structure",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "automorphism"
+  },
+  {
+   "category": null,
+   "dst": "module-over-ring",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "basis-cardinality-invariance"
+  },
+  {
+   "category": null,
+   "dst": "module-over-ring",
+   "evidence": null,
+   "relations": [
+    "statement_uses"
+   ],
+   "src": "basis-vector-space"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "actions-proposition-1",
+   "evidence": "the orbit partition being an equivalence is used silently in the book's counting argument",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "burnside-counting-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "binary-operation",
+   "evidence": "ambient structure dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cancellation-laws"
+  },
+  {
+   "category": null,
+   "dst": "cosets-theorem-theorem-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "canonical-homomorphism"
+  },
+  {
+   "category": null,
+   "dst": "divides",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cauchy-theorem"
+  },
+  {
+   "category": "alignment_error",
+   "dst": "cauchy-theorem",
+   "evidence": "both concepts share the same realization node exists_prime_orderOf_dvd_card; the edge arises from the additive-twin linkage, not real content",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "faithful-action",
+   "evidence": "faithfulness of the regular action is obvious in the book's treatment; mathlib makes it an explicit typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "cayley-theorem"
+  },
+  {
+   "category": "trivial_omitted",
+   "dst": "group",
+   "evidence": "ambient typeclass dependency",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "center"
+  }
+ ]
+}

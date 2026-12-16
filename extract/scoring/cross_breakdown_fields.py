@@ -46,6 +46,9 @@ def concept_order_map(concepts, judson_node_order):
     return order
 
 
+from extract.scoring.small_sample import annotate_rate
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-hops", type=int, default=3)
@@ -115,13 +118,24 @@ def main(argv=None) -> int:
             if tot:
                 null1_rates.append(n1 / tot)
                 null3_rates.append(n3 / tot)
-        return {
+        result = {
             "edges": len(testable),
             "rate_hop1": round(hit1 / len(testable), 4) if testable else None,
             "null_hop1": round(sum(null1_rates) / len(null1_rates), 4) if null1_rates else None,
             "rate_hop3": round(hit3 / len(testable), 4) if testable else None,
             "null_hop3": round(sum(null3_rates) / len(null3_rates), 4) if null3_rates else None,
         }
+        # Brief 7 A4: small-sample rule — rates under 20 items carry exact
+        # p-values against their nulls and a Clopper-Pearson interval, and get
+        # no interpretive claim in the findings
+        if testable and len(testable) < 20:
+            n1 = sum(null1_rates) / len(null1_rates) if null1_rates else None
+            n3 = sum(null3_rates) / len(null3_rates) if null3_rates else None
+            if n1 is not None:
+                result["hop1_annotation"] = annotate_rate(hit1, len(testable), round(n1, 4))
+            if n3 is not None:
+                result["hop3_annotation"] = annotate_rate(hit3, len(testable), round(n3, 4))
+        return result
 
     out = {}
     for (d1, d2), edges in sorted(pair_edges.items()):

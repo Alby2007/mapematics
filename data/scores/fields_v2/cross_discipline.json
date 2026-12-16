@@ -1,0 +1,482 @@
+{
+  "field_theory->group_theory": {
+    "either_relation": {
+      "edges": 16,
+      "hop1_annotation": {
+        "ci95": [
+          0.152,
+          0.6457
+        ],
+        "hits": 6,
+        "no_interpretation": true,
+        "null_rate": 0.0125,
+        "p_value": 0.0,
+        "rate": 0.375,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 16
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.152,
+          0.6457
+        ],
+        "hits": 6,
+        "no_interpretation": true,
+        "null_rate": 0.0281,
+        "p_value": 0.0,
+        "rate": 0.375,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 16
+      },
+      "null_hop1": 0.0125,
+      "null_hop3": 0.0281,
+      "rate_hop1": 0.375,
+      "rate_hop3": 0.375
+    },
+    "proof": {
+      "edges": 9,
+      "hop1_annotation": {
+        "ci95": [
+          0.212,
+          0.863
+        ],
+        "hits": 5,
+        "no_interpretation": true,
+        "null_rate": 0.0167,
+        "p_value": 0.0,
+        "rate": 0.5556,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 9
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.212,
+          0.863
+        ],
+        "hits": 5,
+        "no_interpretation": true,
+        "null_rate": 0.0444,
+        "p_value": 0.0,
+        "rate": 0.5556,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 9
+      },
+      "null_hop1": 0.0167,
+      "null_hop3": 0.0444,
+      "rate_hop1": 0.5556,
+      "rate_hop3": 0.5556
+    },
+    "statement": {
+      "edges": 8,
+      "hop1_annotation": {
+        "ci95": [
+          0.0319,
+          0.6509
+        ],
+        "hits": 2,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 0.0,
+        "rate": 0.25,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 8
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0319,
+          0.6509
+        ],
+        "hits": 2,
+        "no_interpretation": true,
+        "null_rate": 0.0187,
+        "p_value": 0.0091,
+        "rate": 0.25,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 8
+      },
+      "null_hop1": 0.0,
+      "null_hop3": 0.0187,
+      "rate_hop1": 0.25,
+      "rate_hop3": 0.25
+    },
+    "total_edges": 24
+  },
+  "field_theory->linear_algebra": {
+    "either_relation": {
+      "edges": 9,
+      "hop1_annotation": {
+        "ci95": [
+          0.0,
+          0.3363
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0611,
+        "p_value": 0.567,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "lower",
+        "total": 9
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0,
+          0.3363
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0944,
+        "p_value": 0.4097,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "lower",
+        "total": 9
+      },
+      "null_hop1": 0.0611,
+      "null_hop3": 0.0944,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "proof": {
+      "edges": 9,
+      "hop1_annotation": {
+        "ci95": [
+          0.0,
+          0.3363
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0944,
+        "p_value": 0.4097,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "lower",
+        "total": 9
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0,
+          0.3363
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.1111,
+        "p_value": 0.3465,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "lower",
+        "total": 9
+      },
+      "null_hop1": 0.0944,
+      "null_hop3": 0.1111,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 9
+  },
+  "field_theory->ring_theory": {
+    "either_relation": {
+      "edges": 25,
+      "null_hop1": 0.054,
+      "null_hop3": 0.062,
+      "rate_hop1": 0.2,
+      "rate_hop3": 0.2
+    },
+    "proof": {
+      "edges": 19,
+      "hop1_annotation": {
+        "ci95": [
+          0.0338,
+          0.3958
+        ],
+        "hits": 3,
+        "no_interpretation": true,
+        "null_rate": 0.0579,
+        "p_value": 0.094,
+        "rate": 0.1579,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 19
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0338,
+          0.3958
+        ],
+        "hits": 3,
+        "no_interpretation": true,
+        "null_rate": 0.0658,
+        "p_value": 0.1257,
+        "rate": 0.1579,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 19
+      },
+      "null_hop1": 0.0579,
+      "null_hop3": 0.0658,
+      "rate_hop1": 0.1579,
+      "rate_hop3": 0.1579
+    },
+    "statement": {
+      "edges": 7,
+      "hop1_annotation": {
+        "ci95": [
+          0.0367,
+          0.7096
+        ],
+        "hits": 2,
+        "no_interpretation": true,
+        "null_rate": 0.0214,
+        "p_value": 0.009,
+        "rate": 0.2857,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 7
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0367,
+          0.7096
+        ],
+        "hits": 2,
+        "no_interpretation": true,
+        "null_rate": 0.0357,
+        "p_value": 0.0237,
+        "rate": 0.2857,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 7
+      },
+      "null_hop1": 0.0214,
+      "null_hop3": 0.0357,
+      "rate_hop1": 0.2857,
+      "rate_hop3": 0.2857
+    },
+    "total_edges": 37
+  },
+  "group_theory->ring_theory": {
+    "either_relation": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "proof": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 1
+  },
+  "linear_algebra->group_theory": {
+    "either_relation": {
+      "edges": 1,
+      "hop1_annotation": {
+        "ci95": [
+          0.0,
+          0.975
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0,
+          0.975
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "proof": {
+      "edges": 1,
+      "hop1_annotation": {
+        "ci95": [
+          0.0,
+          0.975
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0,
+          0.975
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 0,
+      "null_hop1": null,
+      "null_hop3": null,
+      "rate_hop1": null,
+      "rate_hop3": null
+    },
+    "total_edges": 1
+  },
+  "ring_theory->group_theory": {
+    "either_relation": {
+      "edges": 9,
+      "hop1_annotation": {
+        "ci95": [
+          0.0028,
+          0.4825
+        ],
+        "hits": 1,
+        "no_interpretation": true,
+        "null_rate": 0.0056,
+        "p_value": 0.0493,
+        "rate": 0.1111,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 9
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0028,
+          0.4825
+        ],
+        "hits": 1,
+        "no_interpretation": true,
+        "null_rate": 0.0056,
+        "p_value": 0.0493,
+        "rate": 0.1111,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 9
+      },
+      "null_hop1": 0.0056,
+      "null_hop3": 0.0056,
+      "rate_hop1": 0.1111,
+      "rate_hop3": 0.1111
+    },
+    "proof": {
+      "edges": 8,
+      "hop1_annotation": {
+        "ci95": [
+          0.0,
+          0.3694
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 8
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.0,
+          0.3694
+        ],
+        "hits": 0,
+        "no_interpretation": true,
+        "null_rate": 0.0,
+        "p_value": 1.0,
+        "rate": 0.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 8
+      },
+      "null_hop1": 0.0,
+      "null_hop3": 0.0,
+      "rate_hop1": 0.0,
+      "rate_hop3": 0.0
+    },
+    "statement": {
+      "edges": 1,
+      "hop1_annotation": {
+        "ci95": [
+          0.025,
+          1.0
+        ],
+        "hits": 1,
+        "no_interpretation": true,
+        "null_rate": 0.05,
+        "p_value": 0.05,
+        "rate": 1.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "hop3_annotation": {
+        "ci95": [
+          0.025,
+          1.0
+        ],
+        "hits": 1,
+        "no_interpretation": true,
+        "null_rate": 0.05,
+        "p_value": 0.05,
+        "rate": 1.0,
+        "small_sample": true,
+        "tail": "upper",
+        "total": 1
+      },
+      "null_hop1": 0.05,
+      "null_hop3": 0.05,
+      "rate_hop1": 1.0,
+      "rate_hop3": 1.0
+    },
+    "total_edges": 10
+  }
+}

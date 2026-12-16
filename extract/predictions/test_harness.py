@@ -48,9 +48,11 @@ def lean_env():
 
 def compile_file(path: Path, timeout: int) -> dict:
     t0 = time.time()
+    lake = str(ELAN_BIN / "lake.exe") if (ELAN_BIN / "lake.exe").exists() else "lake"
+    rel = path.relative_to(ROOT / "lean") if str(path).startswith(str(ROOT)) else path
     try:
         proc = subprocess.run(
-            ["lake", "env", "lean", str(path)],
+            [lake, "env", "lean", str(rel)],
             cwd=ROOT / "lean", env=lean_env(),
             capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace",
         )
@@ -96,12 +98,12 @@ def test_prediction(row: dict) -> dict:
     write_check(path, stmt, "exact?", f"check_{pid.replace('-', '_')}")
     r1 = compile_file(path, TIMEOUT_EXACT)
     outcome["exact_phase"] = {"elapsed": r1["elapsed"], "timeout": r1["timeout"]}
-    stmt_err = re.search(r"^(.*?):(\d+):(\d+): error", r1.stdout or "", re.M)
+    stmt_err = re.search(r"^(.*?):(\d+):(\d+): error", r1["stdout"] or "", re.M)
     if r1["timeout"]:
         outcome.update(outcome="open", reason="exact_timeout", file=str(path.relative_to(ROOT)))
         return outcome
-    if r1["rc"] == 0 or "unsolved goals" not in (r1.stdout + r1.stderr):
-        sug = exact_suggestions(r1.stdout)
+    if r1["rc"] == 0 or "unsolved goals" not in (r1["stdout"] + r1["stderr"]):
+        sug = exact_suggestions(r1["stdout"])
         if r1["rc"] == 0 and sug:
             outcome.update(outcome="known_in_mathlib", lemma=sug[0],
                            file=str(path.relative_to(ROOT)), elapsed=r1["elapsed"])
@@ -115,9 +117,9 @@ def test_prediction(row: dict) -> dict:
     # distinguish statement-elaboration errors from exact? failure:
     # errors positioned in the statement region (before the tactic) mean the
     # statement itself does not typecheck
-    errors = re.findall(r"error[:\s]", (r1.stdout or "") + (r1.stderr or ""))
-    if stmt_err and "unsolved goals" not in r1.stdout:
-        outcome.update(outcome="ill_formed", reason="elaboration:" + (r1.stdout or "")[:160].replace("\n", " "),
+    errors = re.findall(r"error[:\s]", (r1["stdout"] or "") + (r1["stderr"] or ""))
+    if stmt_err and "unsolved goals" not in r1["stdout"]:
+        outcome.update(outcome="ill_formed", reason="elaboration:" + (r1["stdout"] or "")[:160].replace("\n", " "),
                        file=str(path.relative_to(ROOT)))
         return outcome
 
@@ -125,7 +127,7 @@ def test_prediction(row: dict) -> dict:
     write_check(path, stmt, "aesop", f"check_{pid.replace('-', '_')}")
     r2 = compile_file(path, TIMEOUT_AESOP)
     outcome["automation_phase"] = {"elapsed": r2["elapsed"], "timeout": r2["timeout"]}
-    if not r2["timeout"] and r2["rc"] == 0 and not re.search(r"error", r2.stdout or ""):
+    if not r2["timeout"] and r2["rc"] == 0 and not re.search(r"error", r2["stdout"] or ""):
         outcome.update(outcome="proved_not_in_mathlib", method="aesop",
                        file=str(path.relative_to(ROOT)), elapsed=r1["elapsed"] + r2["elapsed"])
         return outcome

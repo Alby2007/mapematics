@@ -14,13 +14,11 @@ SPECS: dict[str, list[str]] = {
         "  (F E K : Type*) [Field F] [Field E] [Field K]\n"
         "    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :\n"
         "    Module.finrank F E * Module.finrank E K = Module.finrank F K",
-    ],
-
-    # order of the Galois group equals the degree of the extension
-    "galois-group-order-equals-degree": [
-        "  (F E : Type*) [Field F] [Field E] [Algebra F E]\n"
-        "    [FiniteDimensional F E] [IsGalois F E] :\n"
-        "    Nat.card Gal(E/F) = Module.finrank F E",
+        # Judson's second claim: K is a finite extension of F (Brief 7 A3)
+        "  (F E K : Type*) [Field F] [Field E] [Field K]\n"
+        "    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K]\n"
+        "    [FiniteDimensional F E] [FiniteDimensional E K] :\n"
+        "    FiniteDimensional F K",
     ],
 
     # fundamental theorem of Galois theory — both directions as separate goals
@@ -96,13 +94,31 @@ WITNESSES: dict[str, tuple] = {
         "    ∃ n : ℕ+, Nat.Prime p ∧ Fintype.card K = p ^ (n : ℕ)",
     ),
 
-    # splitting fields are unique up to isomorphism: the canonical construction
-    # is algebra-isomorphic to mathlib's SplittingField type
+    # splitting fields are unique up to isomorphism — Brief 7 A3: the faithful
+    # shape. Judson: ANY splitting field of p is isomorphic to any other. mathlib:
+    # any splitting field L of f is algebra-isomorphic to the canonical
+    # f.SplittingField (Polynomial.IsSplittingField.algEquiv), which is exactly
+    # 'unique up to isomorphism'. The v1 witness checked the internal
+    # SplittingField/SplittingFieldAux implementation equivalence instead.
     "splitting-field-uniqueness": (
         "exact",
-        "⟨Polynomial.SplittingField.algEquivSplittingFieldAux f⟩",
-        "  {F : Type*} [Field F] (f : Polynomial F) :\n"
-        "    Nonempty (f.SplittingField ≃ₐ[F] Polynomial.SplittingFieldAux f.natDegree f)",
+        "⟨Polynomial.IsSplittingField.algEquiv L f⟩",
+        "  {F : Type*} [Field F] {L : Type*} [Field L] [Algebra F L]\n"
+        "    (f : Polynomial F) [Polynomial.IsSplittingField F L f] :\n"
+        "    Nonempty (L ≃ₐ[F] f.SplittingField)",
+    ),
+
+    # order of the Galois group equals degree — Brief 7 A3: states JUDSON's
+    # hypotheses (splitting field, no repeated roots); the proof bridges to
+    # IsGalois inside Lean rather than substituting the hypothesis.
+    "galois-group-order-equals-degree": (
+        "exact",
+        "(by haveI : IsGalois F E := IsGalois.of_separable_splitting_field hsep; "
+        "exact IsGalois.card_aut_eq_finrank F E)",
+        "  (F E : Type*) [Field F] [Field E] [Algebra F E]\n"
+        "    (f : Polynomial F) [FiniteDimensional F E]\n"
+        "    [Polynomial.IsSplittingField F E f] (hsep : f.Separable) :\n"
+        "    Nat.card Gal(E/F) = Module.finrank F E",
     ),
 }
 
@@ -142,23 +158,30 @@ COVERAGE_NOTES: dict[str, dict] = {
 
 HYPOTHESIS_AUDIT: dict[str, dict] = {
     "tower-law": {
-        "lean_hypotheses": ["Field F/E/K", "Algebra instances", "IsScalarTower F E K"],
+        "lean_hypotheses": ["Field F/E/K", "Algebra instances", "IsScalarTower F E K",
+                            "FiniteDimensional F E and FiniteDimensional E K (goal 2 only)"],
         "source_conditions": ["E a finite extension of F", "K a finite extension of E"],
         "flags": [],
-        "note": "Judson assumes finite extensions; mathlib's theorem needs no finiteness "
-                "(finrank is 0 for infinite dimension), so the check is strictly stronger "
-                "on hypotheses and verifies the same equation. The check omits finiteness — "
-                "it does not add any hypothesis absent from the source.",
+        "substitutions": [],
+        "note": "goal 1 is the degree equation (mathlib's theorem needs no finiteness — "
+                "finrank is 0 for infinite dimension — strictly stronger on hypotheses). "
+                "Brief 7 A3: goal 2 added for Judson's second claim 'K is a finite "
+                "extension of F' — both of Judson's claims are now checked.",
     },
     "galois-group-order-equals-degree": {
-        "lean_hypotheses": ["FiniteDimensional F E", "IsGalois F E"],
+        "lean_hypotheses": ["FiniteDimensional F E", "Polynomial.IsSplittingField F E f",
+                            "hsep : f.Separable"],
         "source_conditions": ["E the splitting field of f(x) over F", "f(x) has no repeated roots"],
-        "flags": ["IsGalois-vs-splitting-field"],
-        "note": "RESOLVED: Judson's hypotheses (splitting field of a polynomial without repeated "
-                "roots) are exactly the concrete presentation of a finite Galois extension — "
-                'no repeated roots\' is separability, and the splitting field of a separable '
-                "polynomial is normal and separable, i.e. IsGalois. The packaging differs but "
-                "no extra mathematical assumption is made.",
+        "flags": [],
+        "substitutions": [],
+        "note": "Brief 7 A3: the check now STATES Judson's hypotheses directly — 'no repeated "
+                "roots' is exactly mathlib's Separable, and IsSplittingField is the "
+                "splitting-field condition. The former IsGalois substitution is removed: "
+                "the proof bridges separable splitting field to IsGalois inside Lean "
+                "(instance inference through IsGalois.of_separable_splitting_field), so no "
+                "substitution remains. Finite-dimensionality is a consequence of being a "
+                "splitting field, kept explicit as a binder convenience, not a substituted "
+                "condition.",
     },
     "fundamental-theorem-of-galois-theory": {
         "lean_hypotheses": ["FiniteDimensional F E", "IsGalois F E"],
@@ -237,12 +260,15 @@ HYPOTHESIS_AUDIT: dict[str, dict] = {
         "note": "exact match — Judson's relatively-prime condition is IsCoprime.",
     },
     "splitting-field-uniqueness": {
-        "lean_hypotheses": ["Field F", "f polynomial over F"],
-        "source_conditions": ["p(x) in F[x]"],
+        "lean_hypotheses": ["Field F", "L a field extension of F", "Polynomial.IsSplittingField F L f"],
+        "source_conditions": ["p(x) in F[x]", "the extension is a splitting field of p"],
         "flags": [],
-        "note": "the witness verifies uniqueness up to algebra isomorphism against mathlib's "
-                "canonical SplittingFieldAux construction; Judson's 'unique up to isomorphism' "
-                "is exactly this content.",
+        "substitutions": [],
+        "note": "Brief 7 A3: the faithful shape — ANY splitting field L of f is "
+                "algebra-isomorphic to the canonical f.SplittingField "
+                "(Polynomial.IsSplittingField.algEquiv), exactly Judson's 'unique up to "
+                "isomorphism'. The v1 witness verified the internal SplittingField/"
+                "SplittingFieldAux implementation equivalence instead.",
     },
 }
 
