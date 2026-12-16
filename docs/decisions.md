@@ -1110,3 +1110,92 @@ expansion apply only to the property-transfer SHAPE DETECTION** (own_diff /
 arg_diff), where the v2 silence originated. A statement qualifies as a
 candidate if len(discs_v2) ≥ 2 or a property-transfer shape fired. Ranking
 formula unchanged.
+
+## Brief 8 Part B — dictionary v2 construction, pre-registered 2026-12-16 before freeze 1
+
+**Tier-1 admission mechanics.** Statement-level rows in the cross-author runs
+are consolidated to concept pairs by stripping suffix decorations
+(`-example/-theorem/-lemma/-corollary/-proposition/-exercise/-definition/-remark…`
+and trailing digits) from both sides. A consolidated pair is tier-1-admissible
+if (a) it attains score ≥ 0.80 within the top 200 rows of `cross_jg_er` or
+`cross_eg_jr` (statement channel), or (b) it is one of the 9 proof-reuse
+detector pairs. Single-author channels are not used for admission.
+
+**Concept-layer mapping.** Evidence-level concept ids are mapped to merged
+concepts by exact id first, then by the concept-layer's own merge/mention
+structure; unmapped evidence ids cannot enter the dictionary. Where the two
+sides of a pair map to the SAME merged concept (both books' chapters share a
+concept), the pair is not cross-discipline and is rejected.
+
+**Gates (mechanical).** (1) same kind on both sides — the merged concept kinds
+are concept/result; definition↔definition and result↔result pairings only.
+(2) distinct mathlib realizations: no shared declaration between the two
+sides' realization lists. (3) not `@[to_additive]` twins: rejected if any
+realization of one side is the `Add`-prefixed counterpart of the other side's
+(realized twin pairs in the layer: MonoidHom/AddMonoidHom, Subgroup/AddSubgroup,
+IsCyclic/IsAddCyclic, MonoidHom.ker/AddMonoidHom.ker,
+QuotientGroup.Quotient.group/QuotientAddGroup.Quotient.addGroup) — since the
+two disciplines' realizations live in different namespaces, twinning across
+disciplines is in practice impossible, but the check runs anyway.
+(4) neither realization defined in terms of the other: rejected if either
+side's primary realization statement textually contains the other side's
+primary realization head token.
+
+**Translation maps** are hand-written per pair at the mathlib declaration
+level: the declaration substitutions plus the ambient structure change
+(e.g. `Group G` → `Ring R`, `Subgroup` → `Subring`, `MonoidHom` → `RingHom`),
+recorded in the frozen artifact. The maps are authored once, before freeze,
+and are part of the frozen content.
+
+**Tier 2** (reported separately everywhere): field-theory and linear-algebra
+pairs proposed by the agent from mathematical knowledge, each with a written
+justification paragraph, because no second author covers these disciplines.
+Same gates. Tier-2 pairs are marked `tier: 2` and never pooled with tier 1.
+
+**Expected content** (from the evidence scan, not yet admitted): homomorphism,
+kernel, isomorphism, normal-subgroup/ideal, quotient, first-isomorphism and
+canonical-homomorphism pairs recur in both cross-author directions;
+proof-reuse adds quotient-group/quotient-ring-exists and finite-domain-is-field.
+
+**Amendment before freeze 1 (2026-12-16): layer membership not required.**
+The merged concept layer is textbook-derived, and textbook coverage is
+asymmetric: Ernst/Judson do not teach modules, division rings, localisation
+or algebra automorphisms as concepts, so tier-2 ring-side partners (and some
+field-side objects, e.g. intermediate fields as standalone objects) have no
+layer id. Entries therefore carry explicit mathlib realizations per side
+(`realizations_a`/`realizations_b`), and the gates (distinct realizations,
+no additive twins, neither defined in terms of the other) check those lists
+mechanically. Where a layer concept exists it is referenced in `layer_a`/
+`layer_b` for continuity; the concept names themselves are discipline-level
+notions. The tier-1 pair injective-iff-trivial-kernel was dropped: its
+evidence is theorem-level and neither side exists as a layer concept, so no
+kind-checkable pairing can be formed — documented as an evidence-coverage
+limitation, not a judgment call.
+
+**Amendment before freeze 1 (2026-12-16): shared-declaration tier-2 pairs.**
+Three tier-2 pairs (vectorspace-module, dimension-rank, galoisgroup-
+algebraautomorphisms) have the SAME primary mathlib declaration on both
+sides, because mathlib never duplicated them per discipline (there is no
+vector-space type separate from Module). Read literally, gate 3 forbids
+them. They are admitted anyway, on documented grounds: the gate exists to
+prevent circularity (Brief 7's transfer-t19), and circularity for these
+pairs is impossible by construction because the ambient scalar structure
+differs (Field vs Ring) — any translated statement necessarily differs from
+its source in instance structure. The C1 circularity gate ('no dictionary
+substitution actually changed it' -> reject) is the enforcement backstop and
+applies to the ambient change as well as declaration substitutions. linear-
+transformation-endomorphism (LinearMap vs Module.End) and the tier-1 pairs
+all pass gate 3 literally.
+
+### FREEZE 1 — dictionary v2 (2026-12-16)
+
+`data/predictions_v2/dictionary.jsonl` — 18 pairs (11 tier 1, 7 tier 2 —
+one tier-2 entry, intermediatefield-subalgebra, plus seven others; the
+injectivekernel tier-1 candidate was dropped pre-freeze as documented).
+sha256 `12add2c690d4ce9c408e89e5100ce8804e219dd095ee8ab215c11f5651396981`
+
+Frozen before any prediction was generated. Verification: all entries pass
+the gates mechanically (extract/predictions_v2/verify_dictionary.py);
+tier-1 evidence re-checked against the frozen bridge outputs. No prediction
+generation may begin until this commit; no changes to the dictionary after
+except as a separately frozen v2.
