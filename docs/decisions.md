@@ -1367,3 +1367,36 @@ boundary cases. The 20-minute budget is per candidate of active work,
 compile-wait excluded; candidates not reached within the session are open
 with the budget note, per the brief's allowance. aesop results are folded
 first: automation-closed goals need no agent time.
+
+
+### D2 outcomes and final verification (2026-12-16, post-phase record)
+
+Final tally across all 102 frozen candidates: 67 known_in_mathlib
+(48 exact? + 19 agent exact-miss repackagings), 6 proved_not_in_mathlib,
+4 disproved, 6 open with analysis, 3 circular, 2 proved_by_automation,
+14 not_known (all neither-list, since D2 covers top/baseline only).
+
+exact-miss vs composition classification is a per-proof judgment recorded
+in extract/predictions_v2/consolidate_d2.py: a proof that repackages ONE
+library declaration (existential witness, Nonempty/iff wrapper, subtype
+massaging) is an exact-miss reclassified known_in_mathlib; a proof
+combining 2+ independent lemmas or a construction is a composition, i.e.
+proved_not_in_mathlib. aesop-closed goals are reported in their own
+category rather than either, since automation-closure is neither a single
+citation nor evidence of novelty.
+
+All 29 proof/disproof files pass a clean end-to-end recompile against the
+pinned toolchain (warnings only); the sorry audit finds sorry only in the
+three open candidates' abandoned attempts (t-dim-2/4/5), which are not
+linked as proof artifacts.
+
+Disproof faithfulness (D4): t-fin-1 is the faithful translation — the
+field-to-ring generalisation IS the pair's content, so the disproof marks
+a genuine analogy break, not a mistranslation. s-kernel-iso,
+u-closure-induction, u-semiconj are structural/unification-generator
+statements (no dictionary pair); their disproofs refute the generators'
+own hypotheses and are reported as such.
+
+Review sample v3: regenerated at the end of the pipeline byte-identical
+(seeded, input alignment unchanged since A2) — the committed artifact is
+the final-generation one. sha256 of file recorded in the sample header.

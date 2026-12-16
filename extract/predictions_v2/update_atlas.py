@@ -26,8 +26,14 @@ def main():
                       or l.get("evidence", {}).get("version") != 2]
 
     added = 0
+    finals = {}
+    fp = ROOT / "data/predictions_v2/final_outcomes.jsonl"
+    if fp.exists():
+        for line in open(fp, encoding="utf-8"):
+            r = json.loads(line)
+            finals[r["id"]] = r
     for c in cands:
-        outcome = d1.get(c["id"], {}).get("outcome", "untested")
+        outcome = finals.get(c["id"], {}).get("final_outcome") or d1.get(c["id"], {}).get("outcome", "untested")
         if c["id"] in d2:
             outcome = d2[c["id"]].get("outcome", outcome)
         pair = c.get("pair_id")

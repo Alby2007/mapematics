@@ -1,10 +1,118 @@
 {
- "u-semiconj_disproof": {
-  "rc": 1,
-  "output": "predictions_v2/agent/u-semiconj_disproof.lean:22:6: error: Tactic `decide` proved that the proposition\n  (!![0, 0; 0, 1] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0]) \u2260\n    (!![0, 0; 1, 1] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0])\nis false\npredictions_v2/agent/u-semiconj_disproof.lean:23:14: error: Application type mismatch: The argument\n  h2\nhas type\n  ((@of (Fin 2) (Fin 2) (ZMod 2)) ![![0, 0], ![0, 1]] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0]) =\n    (!![0, 0; 1, 1] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0])\nbut is expected to have type\n  ((@of (Fin 2) (Fin 2) \u2115) ![![0, 0], ![0, 1]] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0]) =\n    (!![0, 0; 1, 1] - !![0, 1; 0, 0]) * (!![0, 0; 0, 1] - !![0, 1; 0, 0])\nin the application\n  hne h2"
+ "s-constructible-ring": {
+  "rc": 0,
+  "output": ""
+ },
+ "s-ideal-intersection": {
+  "rc": 0,
+  "output": "predictions_v2/agent/s-ideal-intersection.lean:3:74: warning: Variable name `hs` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hs\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\npredictions_v2/agent/s-ideal-intersection.lean:5:15: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "s-kernel-iso_disproof": {
+  "rc": 0,
+  "output": ""
+ },
+ "s-minpoly-char": {
+  "rc": 0,
+  "output": ""
+ },
+ "s-normal-quotient-ring": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-dim-3": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-fin-1_disproof": {
+  "rc": 0,
+  "output": ""
  },
  "t-fin-3": {
-  "rc": 1,
-  "output": "the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\npredictions_v2/agent/t-fin-3.lean:11:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat \u2115+ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  \u2115+\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\npredictions_v2/agent/t-fin-3.lean:11:24: error: Type mismatch\n  Nat.eq_zero_of_not_pos hn0\nhas type\n  \u2191n = 0\nbut is expected to have type\n  n = 0\npredictions_v2/agent/t-fin-3.lean:12:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a ^ 0\nin the target expression\n  Fintype.card R = p ^ \u21910\n\ncase refine_1.refine_2\nR : Type u_1\ninst\u271d\u00b3 : CommRing R\ninst\u271d\u00b2 : IsDomain R\ninst\u271d\u00b9 : Finite R\ninst\u271d : Nontrivial R\nthis\u271d : Fintype R\nthis : Field R\np : \u2115\nhp : CharP R p\nn : \u2115+\nhpn : Nat.Prime p\nhcard\u271d : Fintype.card R = p ^ \u2191n\nhn0 : \u00ac\u2191n > 0\nhcard : Fintype.card R = p ^ \u21910\nhnz : n = 0\n\u22a2 False\npredictions_v2/agent/t-fin-3.lean:3:8: warning: Overlapping instance parameters in `finite_domain_card_primepow`:\n\n\u26a0\ufe0f `[IsDomain R]` and `[Nontrivial R]` each imply `[Nontrivial R]`.\n\ud83d\udca1\ufe0f Of these, `[Nontrivial R]` may be removed.\n\nNote: This linter can be disabled with `set_option linter.overlappingInstances false`"
+  "rc": 0,
+  "output": "predictions_v2/agent/t-fin-3.lean:5:2: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\npredictions_v2/agent/t-fin-3.lean:6:2: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\npredictions_v2/agent/t-fin-3.lean:3:8: warning: Overlapping instance parameters in `finite_domain_card_primepow`:\n\n\u26a0\ufe0f `[IsDomain R]` and `[Nontrivial R]` each imply `[Nontrivial R]`.\n\ud83d\udca1\ufe0f Of these, `[Nontrivial R]` may be removed.\n\nNote: This linter can be disabled with `set_option linter.overlappingInstances false`"
+ },
+ "t-fin-4": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-fiso-1": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-fiso-2": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-fiso-3": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-fld-4": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-frac-3": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-frac-4": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-hom-8": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-hom-8.lean:5:16: warning: Variable name `y` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _y\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-iso-1": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-iso-2": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-iso-2.lean:6:20: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-iso-3": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-iso-3.lean:6:35: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-iso-4": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-iso-4.lean:4:25: warning: Variable name `hx` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hx\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-lin-2": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-lin-2.lean:7:17: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-norm-1": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-norm-1.lean:5:22: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-norm-3": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-norm-3.lean:6:22: warning: Variable name `y` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _y\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-norm-4": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-norm-4.lean:5:24: warning: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "t-norm-6": {
+  "rc": 0,
+  "output": ""
+ },
+ "t-vsm-1": {
+  "rc": 0,
+  "output": "predictions_v2/agent/t-vsm-1.lean:4:7: warning: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+ },
+ "u-closure_disproof": {
+  "rc": 0,
+  "output": "predictions_v2/agent/u-closure_disproof.lean:26:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```"
+ },
+ "u-linearindependent-alghom": {
+  "rc": 0,
+  "output": ""
+ },
+ "u-semiconj_disproof": {
+  "rc": 0,
+  "output": ""
  }
 }

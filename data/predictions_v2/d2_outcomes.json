@@ -211,29 +211,25 @@
   "id": "t-dim-1",
   "outcome": "open",
   "method": "analysed",
-  "note": "FALSE for general rings (IBN failure: End of infinite-dim space has finrank self != 1); counterexample formalization beyond budget",
-  "proof_file": "lean/predictions_v2/agent/t-dim-1.lean"
+  "note": "FALSE for general rings (IBN failure: End of infinite-dim space has finrank self != 1); counterexample formalization beyond budget"
  },
  "t-dim-2": {
   "id": "t-dim-2",
   "outcome": "open",
   "method": "analysed",
-  "note": "nontrivial case is exactly Module.finrank_mul_finrank; degenerate subsingleton-ring case blocked on missing mathlib API for trivial-ring modules",
-  "proof_file": "lean/predictions_v2/agent/t-dim-2.lean"
+  "note": "nontrivial case is exactly Module.finrank_mul_finrank; degenerate subsingleton-ring case blocked on missing mathlib API for trivial-ring modules"
  },
  "t-dim-4": {
   "id": "t-dim-4",
   "outcome": "open",
   "method": "analysed",
-  "note": "splitting argument requires projectivity machinery assembly beyond budget; HasRankNullity instance coverage uncertain",
-  "proof_file": "lean/predictions_v2/agent/t-dim-4.lean"
+  "note": "splitting argument requires projectivity machinery assembly beyond budget; HasRankNullity instance coverage uncertain"
  },
  "t-dim-5": {
   "id": "t-dim-5",
   "outcome": "open",
   "method": "analysed",
-  "note": "true via torsion-freeness of free modules over domains; mathlib torsion API surface uncertain within budget",
-  "proof_file": "lean/predictions_v2/agent/t-dim-5.lean"
+  "note": "true via torsion-freeness of free modules over domains; mathlib torsion API surface uncertain within budget"
  },
  "t-gal-2": {
   "id": "t-gal-2",
@@ -246,5 +242,12 @@
   "outcome": "open",
   "method": "analysed",
   "note": "true for fields by dimension argument; general commutative-ring version depends on missing rank-condition instances"
+ },
+ "u-semiconj": {
+  "id": "u-semiconj",
+  "outcome": "disproved",
+  "method": "counterexample",
+  "note": "M2(ZMod 2): a=x=e22, y=!![0,0;1,1], z=e12; subtraction does not preserve semiconjugation",
+  "proof_file": "lean/predictions_v2/agent/u-semiconj_disproof.lean"
  }
 }
