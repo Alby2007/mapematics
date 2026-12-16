@@ -1,0 +1,63 @@
+{
+ "GroupTheory.QuotientGroup.Defs": [
+  "QuotientGroup.Quotient.group",
+  "QuotientGroup.mk'"
+ ],
+ "RingTheory.Ideal.Quotient.Defs": [
+  "Ideal.Quotient.instRingQuotient",
+  "Ideal.Quotient.mk"
+ ],
+ "GroupTheory.QuotientGroup.Basic": [
+  "QuotientGroup.quotientKerEquivRange"
+ ],
+ "RingTheory.Ideal.Quotient.Operations": [
+  "RingHom.quotientKerEquivOfSurjective"
+ ],
+ "Algebra.Group.Defs": [
+  "Group"
+ ],
+ "Algebra.Ring.Defs": [
+  "Ring"
+ ],
+ "Algebra.Group.Hom.Defs": [
+  "MonoidHom"
+ ],
+ "Algebra.Ring.Hom.Defs": [
+  "RingHom"
+ ],
+ "Algebra.Group.Equiv.Defs": [
+  "MulEquiv"
+ ],
+ "Algebra.Ring.Equiv": [
+  "RingEquiv"
+ ],
+ "Algebra.Group.Subgroup.Ker": [
+  "MonoidHom.ker"
+ ],
+ "RingTheory.Ideal.Maps": [
+  "RingHom.ker"
+ ],
+ "Algebra.Group.Subgroup.Defs": [
+  "Subgroup",
+  "Subgroup.Normal"
+ ],
+ "RingTheory.Ideal.Defs": [
+  "Ideal"
+ ],
+ "Algebra.Ring.Subring.Defs": [
+  "Subring"
+ ],
+ "Algebra.Group.Units.Defs": [
+  "IsUnit",
+  "Units"
+ ],
+ "LinearAlgebra.Dimension.Finrank": [
+  "Module.finrank"
+ ],
+ "GroupTheory.MonoidLocalization.Basic": [
+  "Localization"
+ ],
+ "FieldTheory.IntermediateField.Basic": [
+  "IntermediateField"
+ ]
+}

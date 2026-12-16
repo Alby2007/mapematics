@@ -1,0 +1,29 @@
+{
+  "block_count": 24,
+  "node_count": 60,
+  "skipped_xrefs": [
+    {
+      "dst": "boolean-figure-partial-order",
+      "relation": "statement_uses",
+      "src": "boolean-example-power-set-subset"
+    },
+    {
+      "dst": "boolean-figure-poset-divisors-24",
+      "relation": "statement_uses",
+      "src": "boolean-example-poset-divisors-24"
+    },
+    {
+      "dst": "boolean-figure-circuit-2",
+      "relation": "statement_uses",
+      "src": "boolean-example-switching-circuit"
+    },
+    {
+      "dst": "boolean-figure-circuit-2",
+      "relation": "statement_uses",
+      "src": "boolean-example-circuit"
+    }
+  ],
+  "term_count": 36,
+  "theorem_like_count": 14,
+  "xref_edge_count": 7
+}

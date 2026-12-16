@@ -1,0 +1,7 @@
+{"confidence":1.0,"dst":"boolean-example-p-order-not-unique","provenance":"xref","relation":"statement_uses","src":"boolean-example-poset-divisors-24"}
+{"confidence":1.0,"dst":"boolean-example-poset-divisors-24","provenance":"xref","relation":"statement_uses","src":"boolean-example-poset-gcd"}
+{"confidence":1.0,"dst":"boolean-theorem-partial-order","provenance":"xref","relation":"proof_uses","src":"judson-boolean-theorem-5"}
+{"confidence":1.0,"dst":"boolean-theorem-distributive-lattice","provenance":"xref","relation":"proof_uses","src":"judson-boolean-theorem-5"}
+{"confidence":1.0,"dst":"boolean-lemma-partial-order-equivalence","provenance":"xref","relation":"proof_uses","src":"judson-boolean-lemma-4"}
+{"confidence":1.0,"dst":"boolean-lemma-zero-vee","provenance":"xref","relation":"proof_uses","src":"lemma-atoms"}
+{"confidence":1.0,"dst":"lemma-atoms","provenance":"xref","relation":"proof_uses","src":"boolean-theorem-classification-boolean-algebra"}

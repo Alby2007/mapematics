@@ -1,0 +1,1928 @@
+{
+  "chapters": [
+    {
+      "id": "boolean",
+      "title": "Lattices and Boolean Algebras"
+    }
+  ],
+  "records": [
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-relation",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "relation",
+      "order": 0,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "We begin the study of lattices and Boolean algebras by generalizing the idea of inequality. Recall that a relation on a set $X$ is a subset of $X \\times X$. A relation $P$ on $X$ is called a partial orderPartial order of $X$ if it satisfies the following axioms. The relation is reflexive: $(a, a) \\in P$ for all $a \\in X$. The relation is antisymmetric: if $(a,b) \\in P$ and $(b,a) \\in P$, then $a = b$. The relation is transitive: if $(a, b) \\in P$ and $(b, c) \\in P$, then $(a, c) \\in P$. We will usually write $a \\preceq b$ to mean $(a, b) \\in P$ unless some symbol is naturally associated with a particular partial order, such as $a \\leq b$ with integers $a$ and $b$, or $A \\subset B$ with sets $A$ and $B$. A set $X$ together with a partial order $\\preceq$ is called a Partially ordered setpartially ordered set, or Posetdefinition ofposet. $a \\preceq b$ $a$ is less than $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-partial-order",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "partial order",
+      "order": 1,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "We begin the study of lattices and Boolean algebras by generalizing the idea of inequality. Recall that a relation on a set $X$ is a subset of $X \\times X$. A relation $P$ on $X$ is called a partial orderPartial order of $X$ if it satisfies the following axioms. The relation is reflexive: $(a, a) \\in P$ for all $a \\in X$. The relation is antisymmetric: if $(a,b) \\in P$ and $(b,a) \\in P$, then $a = b$. The relation is transitive: if $(a, b) \\in P$ and $(b, c) \\in P$, then $(a, c) \\in P$. We will usually write $a \\preceq b$ to mean $(a, b) \\in P$ unless some symbol is naturally associated with a particular partial order, such as $a \\leq b$ with integers $a$ and $b$, or $A \\subset B$ with sets $A$ and $B$. A set $X$ together with a partial order $\\preceq$ is called a Partially ordered setpartially ordered set, or Posetdefinition ofposet. $a \\preceq b$ $a$ is less than $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-reflexive",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "reflexive",
+      "order": 2,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "The relation is reflexive: $(a, a) \\in P$ for all $a \\in X$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-antisymmetric",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "antisymmetric",
+      "order": 3,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "The relation is antisymmetric: if $(a,b) \\in P$ and $(b,a) \\in P$, then $a = b$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-transitive",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "transitive",
+      "order": 4,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "The relation is transitive: if $(a, b) \\in P$ and $(b, c) \\in P$, then $(a, c) \\in P$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-partially-ordered-set",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "partially ordered set",
+      "order": 5,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "We begin the study of lattices and Boolean algebras by generalizing the idea of inequality. Recall that a relation on a set $X$ is a subset of $X \\times X$. A relation $P$ on $X$ is called a partial orderPartial order of $X$ if it satisfies the following axioms. The relation is reflexive: $(a, a) \\in P$ for all $a \\in X$. The relation is antisymmetric: if $(a,b) \\in P$ and $(b,a) \\in P$, then $a = b$. The relation is transitive: if $(a, b) \\in P$ and $(b, c) \\in P$, then $(a, c) \\in P$. We will usually write $a \\preceq b$ to mean $(a, b) \\in P$ unless some symbol is naturally associated with a particular partial order, such as $a \\leq b$ with integers $a$ and $b$, or $A \\subset B$ with sets $A$ and $B$. A set $X$ together with a partial order $\\preceq$ is called a Partially ordered setpartially ordered set, or Posetdefinition ofposet. $a \\preceq b$ $a$ is less than $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-poset",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "poset",
+      "order": 6,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "We begin the study of lattices and Boolean algebras by generalizing the idea of inequality. Recall that a relation on a set $X$ is a subset of $X \\times X$. A relation $P$ on $X$ is called a partial orderPartial order of $X$ if it satisfies the following axioms. The relation is reflexive: $(a, a) \\in P$ for all $a \\in X$. The relation is antisymmetric: if $(a,b) \\in P$ and $(b,a) \\in P$, then $a = b$. The relation is transitive: if $(a, b) \\in P$ and $(b, c) \\in P$, then $(a, c) \\in P$. We will usually write $a \\preceq b$ to mean $(a, b) \\in P$ unless some symbol is naturally associated with a particular partial order, such as $a \\leq b$ with integers $a$ and $b$, or $A \\subset B$ with sets $A$ and $B$. A set $X$ together with a partial order $\\preceq$ is called a Partially ordered setpartially ordered set, or Posetdefinition ofposet. $a \\preceq b$ $a$ is less than $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-z-less-equal",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "The set of integers (or rationals or reals) is a poset where $a \\leq b$ has the usual meaning for two integers $a$ and $b$ in ${\\mathbb Z}$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "The set of integers (or rationals or reals) is a poset where $a \\leq b$ has the usual meaning for two integers $a$ and $b$ in ${\\mathbb Z}$."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 1",
+      "order": 7,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "The set of integers (or rationals or reals) is a poset where $a \\leq b$ has the usual meaning for two integers $a$ and $b$ in ${\\mathbb Z}$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-power-set-subset",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $X$ be any set. We will define the power setPower set of $X$ to be the set of all subsets of $X$. We denote the power set of $X$ by ${\\mathcal P}(X)$. For example, let $X = \\{ a, b, c \\}$. Then ${\\mathcal P}(X)$ is the set of all subsets of the set $\\{ a, b, c \\}$: $& \\emptyset & & \\{ a \\} & & \\{ b \\} & & \\{ c \\} &$ $& \\{ a, b \\} & & \\{ a, c\\} & &\\{ b, c\\} & & \\{ a, b, c \\}. &$ On any power set of a set $X$, set inclusion, $\\subset$, is a partial order. We can represent the order on $\\{ a, b, c \\}$ schematically by a diagram such as the one in [xref:boolean-figure-partial-order]."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $X$ be any set. We will define the power setPower set of $X$ to be the set of all subsets of $X$. We denote the power set of $X$ by ${\\mathcal P}(X)$. For example, let $X = \\{ a, b, c \\}$. Then ${\\mathcal P}(X)$ is the set of all subsets of the set $\\{ a, b, c \\}$: $& \\emptyset & & \\{ a \\} & & \\{ b \\} & & \\{ c \\} &$ $& \\{ a, b \\} & & \\{ a, c\\} & &\\{ b, c\\} & & \\{ a, b, c \\}. &$ On any power set of a set $X$, set inclusion, $\\subset$, is a partial order. We can represent the order on $\\{ a, b, c \\}$ schematically by a diagram such as the one in [reference omitted]."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 2",
+      "order": 8,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $X$ be any set. We will define the power setPower set of $X$ to be the set of all subsets of $X$. We denote the power set of $X$ by ${\\mathcal P}(X)$. For example, let $X = \\{ a, b, c \\}$. Then ${\\mathcal P}(X)$ is the set of all subsets of the set $\\{ a, b, c \\}$: $& \\emptyset & & \\{ a \\} & & \\{ b \\} & & \\{ c \\} &$ $& \\{ a, b \\} & & \\{ a, c\\} & &\\{ b, c\\} & & \\{ a, b, c \\}. &$ On any power set of a set $X$, set inclusion, $\\subset$, is a partial order. We can represent the order on $\\{ a, b, c \\}$ schematically by a diagram such as the one in the referenced result.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": [
+          "boolean-figure-partial-order"
+        ]
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-example-power-set-subset"
+      ],
+      "id": "term-boolean-power-set",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "power set",
+      "order": 9,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $X$ be any set. We will define the power setPower set of $X$ to be the set of all subsets of $X$. We denote the power set of $X$ by ${\\mathcal P}(X)$. For example, let $X = \\{ a, b, c \\}$. Then ${\\mathcal P}(X)$ is the set of all subsets of the set $\\{ a, b, c \\}$: $& \\emptyset & & \\{ a \\} & & \\{ b \\} & & \\{ c \\} &$ $& \\{ a, b \\} & & \\{ a, c\\} & &\\{ b, c\\} & & \\{ a, b, c \\}. &$ On any power set of a set $X$, set inclusion, $\\subset$, is a partial order. We can represent the order on $\\{ a, b, c \\}$ schematically by a diagram such as the one in the referenced result.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-subgroup-poset",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $G$ be a group. The set of subgroups of $G$ is a poset, where the partial order is set inclusion."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $G$ be a group. The set of subgroups of $G$ is a poset, where the partial order is set inclusion."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 3",
+      "order": 10,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $G$ be a group. The set of subgroups of $G$ is a poset, where the partial order is set inclusion.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-p-order-not-unique",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "There can be more than one partial order on a particular set. We can form a partial order on ${\\mathbb N}$ by $a \\preceq b$ if $a \\mid b$. The relation is certainly reflexive since $a \\mid a$ for all $a \\in {\\mathbb N}$. If $m \\mid n$ and $n \\mid m$, then $m = n$; hence, the relation is also antisymmetric. The relation is transitive, because if $m \\mid n$ and $n \\mid p$, then $m \\mid p$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "There can be more than one partial order on a particular set. We can form a partial order on ${\\mathbb N}$ by $a \\preceq b$ if $a \\mid b$. The relation is certainly reflexive since $a \\mid a$ for all $a \\in {\\mathbb N}$. If $m \\mid n$ and $n \\mid m$, then $m = n$; hence, the relation is also antisymmetric. The relation is transitive, because if $m \\mid n$ and $n \\mid p$, then $m \\mid p$."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 4",
+      "order": 11,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "There can be more than one partial order on a particular set. We can form a partial order on ${\\mathbb N}$ by $a \\preceq b$ if $a \\mid b$. The relation is certainly reflexive since $a \\mid a$ for all $a \\in {\\mathbb N}$. If $m \\mid n$ and $n \\mid m$, then $m = n$; hence, the relation is also antisymmetric. The relation is transitive, because if $m \\mid n$ and $n \\mid p$, then $m \\mid p$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-poset-divisors-24",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $X = \\{ 1, 2, 3, 4, 6, 8, 12, 24 \\}$ be the set of divisors of $24$ with the partial order defined in [xref:boolean-example-p-order-not-unique]. [xref:boolean-figure-poset-divisors-24] shows the partial order on $X$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $X = \\{ 1, 2, 3, 4, 6, 8, 12, 24 \\}$ be the set of divisors of $24$ with the partial order defined in [reference omitted]. [reference omitted] shows the partial order on $X$."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 5",
+      "order": 12,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $X = \\{ 1, 2, 3, 4, 6, 8, 12, 24 \\}$ be the set of divisors of $24$ with the partial order defined in the referenced result. the referenced result shows the partial order on $X$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": [
+          "boolean-example-p-order-not-unique",
+          "boolean-figure-poset-divisors-24"
+        ]
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-upper-bound",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "upper bound",
+      "order": 13,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-least-upper-bound",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "least upper bound",
+      "order": 14,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-supremum",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "supremum",
+      "order": 15,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-lower-bound",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "lower bound",
+      "order": 16,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-greatest-lower-bound",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "greatest lower bound",
+      "order": 17,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-infimum",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "infimum",
+      "order": 18,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a subset of a poset $X$. An element $u$ in $X$ is an upper boundUpper bound of $Y$ if $a \\preceq u$ for every element $a \\in Y$. If $u$ is an upper bound of $Y$ such that $u \\preceq v$ for every other upper bound $v$ of $Y$, then $u$ is called a least upper boundLeast upper bound or supremumSupremum of $Y$. An element $l$ in $X$ is said to be a lower boundLower bound of $Y$ if $l \\preceq a$ for all $a \\in Y$. If $l$ is a lower bound of $Y$ such that $k \\preceq l$ for every other lower bound $k$ of $Y$, then $l$ is called a greatest lower boundGreatest lower bound or infimumInfimum of $Y$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-poset-gcd",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $Y = \\{ 2, 3, 4, 6 \\}$ be contained in the set $X$ of [xref:boolean-example-poset-divisors-24]. Then $Y$ has upper bounds $12$ and $24$, with $12$ as a least upper bound. The only lower bound is $1$; hence, it must be a greatest lower bound."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $Y = \\{ 2, 3, 4, 6 \\}$ be contained in the set $X$ of [reference omitted]. Then $Y$ has upper bounds $12$ and $24$, with $12$ as a least upper bound. The only lower bound is $1$; hence, it must be a greatest lower bound."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 6",
+      "order": 19,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y = \\{ 2, 3, 4, 6 \\}$ be contained in the set $X$ of the referenced result. Then $Y$ has upper bounds $12$ and $24$, with $12$ as a least upper bound. The only lower bound is $1$; hence, it must be a greatest lower bound.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": [
+          "boolean-example-poset-divisors-24"
+        ]
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-theorem-1",
+      "input": {
+        "with_xrefs": {
+          "proof": "Let $u_1$ and $u_2$ be least upper bounds for $Y$. By the definition of the least upper bound, $u_1 \\preceq u$ for all upper bounds $u$ of $Y$. In particular, $u_1 \\preceq u_2$. Similarly, $u_2 \\preceq u_1$. Therefore, $u_1 = u_2$ by antisymmetry. A similar argument show that the greatest lower bound is unique.",
+          "statement": "Let $Y$ be a nonempty subset of a poset $X$. If $Y$ has a least upper bound, then $Y$ has a unique least upper bound. If $Y$ has a greatest lower bound, then $Y$ has a unique greatest lower bound."
+        },
+        "without_xrefs": {
+          "proof": "Let $u_1$ and $u_2$ be least upper bounds for $Y$. By the definition of the least upper bound, $u_1 \\preceq u$ for all upper bounds $u$ of $Y$. In particular, $u_1 \\preceq u_2$. Similarly, $u_2 \\preceq u_1$. Therefore, $u_1 = u_2$ by antisymmetry. A similar argument show that the greatest lower bound is unique.",
+          "statement": "Let $Y$ be a nonempty subset of a poset $X$. If $Y$ has a least upper bound, then $Y$ has a unique least upper bound. If $Y$ has a greatest lower bound, then $Y$ has a unique greatest lower bound."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 1",
+      "order": 20,
+      "proof": "Let $u_1$ and $u_2$ be least upper bounds for $Y$. By the definition of the least upper bound, $u_1 \\preceq u$ for all upper bounds $u$ of $Y$. In particular, $u_1 \\preceq u_2$. Similarly, $u_2 \\preceq u_1$. Therefore, $u_1 = u_2$ by antisymmetry. A similar argument show that the greatest lower bound is unique.",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $Y$ be a nonempty subset of a poset $X$. If $Y$ has a least upper bound, then $Y$ has a unique least upper bound. If $Y$ has a greatest lower bound, then $Y$ has a unique greatest lower bound.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-lattice",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "lattice",
+      "order": 21,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "On many posets it is possible to define binary operations by using the greatest lower bound and the least upper bound of two elements. A latticeLatticedefinition of is a poset $L$ such that every pair of elements in $L$ has a least upper bound and a greatest lower bound. The least upper bound of $a, b \\in L$ is called the joinJoin of $a$ and $b$ and is denoted by $a \\vee b$. $a \\vee b$ join of $a$ and $b$ The greatest lower bound of $a, b \\in L$ is called the meetMeet of $a$ and $b$ and is denoted by $a \\wedge b$. $a \\wedge b$ meet of $a$ and $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-join",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "join",
+      "order": 22,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "On many posets it is possible to define binary operations by using the greatest lower bound and the least upper bound of two elements. A latticeLatticedefinition of is a poset $L$ such that every pair of elements in $L$ has a least upper bound and a greatest lower bound. The least upper bound of $a, b \\in L$ is called the joinJoin of $a$ and $b$ and is denoted by $a \\vee b$. $a \\vee b$ join of $a$ and $b$ The greatest lower bound of $a, b \\in L$ is called the meetMeet of $a$ and $b$ and is denoted by $a \\wedge b$. $a \\wedge b$ meet of $a$ and $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-poset"
+      ],
+      "id": "term-boolean-meet",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "meet",
+      "order": 23,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "On many posets it is possible to define binary operations by using the greatest lower bound and the least upper bound of two elements. A latticeLatticedefinition of is a poset $L$ such that every pair of elements in $L$ has a least upper bound and a greatest lower bound. The least upper bound of $a, b \\in L$ is called the joinJoin of $a$ and $b$ and is denoted by $a \\vee b$. $a \\vee b$ join of $a$ and $b$ The greatest lower bound of $a, b \\in L$ is called the meetMeet of $a$ and $b$ and is denoted by $a \\wedge b$. $a \\wedge b$ meet of $a$ and $b$",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-lub-glb",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $X$ be a set. Then the power set of $X$, ${\\mathcal P}(X)$, is a lattice. For two sets $A$ and $B$ in ${\\mathcal P}(X)$, the least upper bound of $A$ and $B$ is $A \\cup B$. Certainly $A \\cup B$ is an upper bound of $A$ and $B$, since $A \\subset A \\cup B$ and $B \\subset A \\cup B$. If $C$ is some other set containing both $A$ and $B$, then $C$ must contain $A \\cup B$; hence, $A \\cup B$ is the least upper bound of $A$ and $B$. Similarly, the greatest lower bound of $A$ and $B$ is $A \\cap B$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $X$ be a set. Then the power set of $X$, ${\\mathcal P}(X)$, is a lattice. For two sets $A$ and $B$ in ${\\mathcal P}(X)$, the least upper bound of $A$ and $B$ is $A \\cup B$. Certainly $A \\cup B$ is an upper bound of $A$ and $B$, since $A \\subset A \\cup B$ and $B \\subset A \\cup B$. If $C$ is some other set containing both $A$ and $B$, then $C$ must contain $A \\cup B$; hence, $A \\cup B$ is the least upper bound of $A$ and $B$. Similarly, the greatest lower bound of $A$ and $B$ is $A \\cap B$."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 7",
+      "order": 24,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $X$ be a set. Then the power set of $X$, ${\\mathcal P}(X)$, is a lattice. For two sets $A$ and $B$ in ${\\mathcal P}(X)$, the least upper bound of $A$ and $B$ is $A \\cup B$. Certainly $A \\cup B$ is an upper bound of $A$ and $B$, since $A \\subset A \\cup B$ and $B \\subset A \\cup B$. If $C$ is some other set containing both $A$ and $B$, then $C$ must contain $A \\cup B$; hence, $A \\cup B$ is the least upper bound of $A$ and $B$. Similarly, the greatest lower bound of $A$ and $B$ is $A \\cap B$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-subgroup-lattice",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Let $G$ be a group and suppose that $X$ is the set of subgroups of $G$. Then $X$ is a poset ordered by set-theoretic inclusion, $\\subset$. The set of subgroups of $G$ is also a lattice. If $H$ and $K$ are subgroups of $G$, the greatest lower bound of $H$ and $K$ is $H \\cap K$. The set $H \\cup K$ may not be a subgroup of $G$. We leave it as an exercise to show that the least upper bound of $H$ and $K$ is the subgroup generated by $H \\cup K$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Let $G$ be a group and suppose that $X$ is the set of subgroups of $G$. Then $X$ is a poset ordered by set-theoretic inclusion, $\\subset$. The set of subgroups of $G$ is also a lattice. If $H$ and $K$ are subgroups of $G$, the greatest lower bound of $H$ and $K$ is $H \\cap K$. The set $H \\cup K$ may not be a subgroup of $G$. We leave it as an exercise to show that the least upper bound of $H$ and $K$ is the subgroup generated by $H \\cup K$."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 8",
+      "order": 25,
+      "proof": "",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $G$ be a group and suppose that $X$ is the set of subgroups of $G$. Then $X$ is a poset ordered by set-theoretic inclusion, $\\subset$. The set of subgroups of $G$ is also a lattice. If $H$ and $K$ are subgroups of $G$, the greatest lower bound of $H$ and $K$ is $H \\cap K$. The set $H \\cup K$ may not be a subgroup of $G$. We leave it as an exercise to show that the least upper bound of $H$ and $K$ is the subgroup generated by $H \\cup K$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-theorem-2",
+      "input": {
+        "with_xrefs": {
+          "proof": "By the Principle of Duality, we need only prove the first statement in each part. (1) By definition $a \\vee b$ is the least upper bound of $\\{ a, b\\}$, and $b \\vee a$ is the least upper bound of $\\{ b, a \\}$; however, $\\{ a, b\\} = \\{ b, a \\}$. (2) We will show that $a \\vee ( b \\vee c)$ and $(a \\vee b) \\vee c$ are both least upper bounds of $\\{ a, b, c \\}$. Let $d = a \\vee b$. Then $c \\preceq d \\vee c = (a \\vee b) \\vee c$. We also know that a \\preceq a \\vee b =d \\preceq d \\vee c = (a \\vee b) \\vee c. A similar argument demonstrates that $b \\preceq (a \\vee b) \\vee c$. Therefore, $(a \\vee b) \\vee c$ is an upper bound of $\\{ a, b, c \\}$. We now need to show that $(a \\vee b) \\vee c$ is the least upper bound of $\\{ a, b, c\\}$. Let $u$ be some other upper bound of $\\{ a, b, c \\}$. Then $a \\preceq u$ and $b \\preceq u$; hence, $d = a \\vee b \\preceq u$. Since $c \\preceq u$, it follows that $(a \\vee b) \\vee c = d \\vee c \\preceq u$. Therefore, $(a \\vee b) \\vee c$ must be the least upper bound of $\\{ a, b, c\\}$. The argument that shows $a \\vee ( b \\vee c)$ is the least upper bound of $\\{ a, b, c \\}$ is the same. Consequently, $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$. (3) The join of $a$ and $a$ is the least upper bound of $\\{ a \\}$; hence, $a \\vee a = a$. (4) Let $d = a \\wedge b$. Then $a \\preceq a \\vee d$. On the other hand, $d = a \\wedge b \\preceq a$, and so $a \\vee d \\preceq a$. Therefore, $a \\vee ( a \\wedge b) = a$.",
+          "statement": "If $L$ is a lattice, then the binary operations $\\vee$ and $\\wedge$ satisfy the following properties for $a, b, c \\in L$. Commutative laws: $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$. Associative laws: $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge (b \\wedge c) = (a \\wedge b) \\wedge c$. Idempotent laws: $a \\vee a = a$ and $a \\wedge a = a$. Absorption laws: $a \\vee (a \\wedge b) = a$ and $a \\wedge ( a \\vee b ) =a$."
+        },
+        "without_xrefs": {
+          "proof": "By the Principle of Duality, we need only prove the first statement in each part. (1) By definition $a \\vee b$ is the least upper bound of $\\{ a, b\\}$, and $b \\vee a$ is the least upper bound of $\\{ b, a \\}$; however, $\\{ a, b\\} = \\{ b, a \\}$. (2) We will show that $a \\vee ( b \\vee c)$ and $(a \\vee b) \\vee c$ are both least upper bounds of $\\{ a, b, c \\}$. Let $d = a \\vee b$. Then $c \\preceq d \\vee c = (a \\vee b) \\vee c$. We also know that a \\preceq a \\vee b =d \\preceq d \\vee c = (a \\vee b) \\vee c. A similar argument demonstrates that $b \\preceq (a \\vee b) \\vee c$. Therefore, $(a \\vee b) \\vee c$ is an upper bound of $\\{ a, b, c \\}$. We now need to show that $(a \\vee b) \\vee c$ is the least upper bound of $\\{ a, b, c\\}$. Let $u$ be some other upper bound of $\\{ a, b, c \\}$. Then $a \\preceq u$ and $b \\preceq u$; hence, $d = a \\vee b \\preceq u$. Since $c \\preceq u$, it follows that $(a \\vee b) \\vee c = d \\vee c \\preceq u$. Therefore, $(a \\vee b) \\vee c$ must be the least upper bound of $\\{ a, b, c\\}$. The argument that shows $a \\vee ( b \\vee c)$ is the least upper bound of $\\{ a, b, c \\}$ is the same. Consequently, $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$. (3) The join of $a$ and $a$ is the least upper bound of $\\{ a \\}$; hence, $a \\vee a = a$. (4) Let $d = a \\wedge b$. Then $a \\preceq a \\vee d$. On the other hand, $d = a \\wedge b \\preceq a$, and so $a \\vee d \\preceq a$. Therefore, $a \\vee ( a \\wedge b) = a$.",
+          "statement": "If $L$ is a lattice, then the binary operations $\\vee$ and $\\wedge$ satisfy the following properties for $a, b, c \\in L$. Commutative laws: $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$. Associative laws: $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge (b \\wedge c) = (a \\wedge b) \\wedge c$. Idempotent laws: $a \\vee a = a$ and $a \\wedge a = a$. Absorption laws: $a \\vee (a \\wedge b) = a$ and $a \\wedge ( a \\vee b ) =a$."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 2",
+      "order": 26,
+      "proof": "By the Principle of Duality, we need only prove the first statement in each part. (1) By definition $a \\vee b$ is the least upper bound of $\\{ a, b\\}$, and $b \\vee a$ is the least upper bound of $\\{ b, a \\}$; however, $\\{ a, b\\} = \\{ b, a \\}$. (2) We will show that $a \\vee ( b \\vee c)$ and $(a \\vee b) \\vee c$ are both least upper bounds of $\\{ a, b, c \\}$. Let $d = a \\vee b$. Then $c \\preceq d \\vee c = (a \\vee b) \\vee c$. We also know that a \\preceq a \\vee b =d \\preceq d \\vee c = (a \\vee b) \\vee c. A similar argument demonstrates that $b \\preceq (a \\vee b) \\vee c$. Therefore, $(a \\vee b) \\vee c$ is an upper bound of $\\{ a, b, c \\}$. We now need to show that $(a \\vee b) \\vee c$ is the least upper bound of $\\{ a, b, c\\}$. Let $u$ be some other upper bound of $\\{ a, b, c \\}$. Then $a \\preceq u$ and $b \\preceq u$; hence, $d = a \\vee b \\preceq u$. Since $c \\preceq u$, it follows that $(a \\vee b) \\vee c = d \\vee c \\preceq u$. Therefore, $(a \\vee b) \\vee c$ must be the least upper bound of $\\{ a, b, c\\}$. The argument that shows $a \\vee ( b \\vee c)$ is the least upper bound of $\\{ a, b, c \\}$ is the same. Consequently, $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$. (3) The join of $a$ and $a$ is the least upper bound of $\\{ a \\}$; hence, $a \\vee a = a$. (4) Let $d = a \\wedge b$. Then $a \\preceq a \\vee d$. On the other hand, $d = a \\wedge b \\preceq a$, and so $a \\vee d \\preceq a$. Therefore, $a \\vee ( a \\wedge b) = a$.",
+      "section": "boolean-subsection-poset",
+      "statement": "If $L$ is a lattice, then the binary operations $\\vee$ and $\\wedge$ satisfy the following properties for $a, b, c \\in L$. Commutative laws: $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$. Associative laws: $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge (b \\wedge c) = (a \\wedge b) \\wedge c$. Idempotent laws: $a \\vee a = a$ and $a \\wedge a = a$. Absorption laws: $a \\vee (a \\wedge b) = a$ and $a \\wedge ( a \\vee b ) =a$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-theorem-partial-order",
+      "input": {
+        "with_xrefs": {
+          "proof": "We first show that $L$ is a poset under $\\preceq$. Since $a \\vee a = a$, $a \\preceq a$ and $\\preceq$ is reflexive. To show that $\\preceq$ is antisymmetric, let $a \\preceq b$ and $b \\preceq a$. Then $a \\vee b = b$ and $b \\vee a = a$. By the commutative law, $b = a \\vee b = b \\vee a = a$. Finally, we must show that $\\preceq$ is transitive. Let $a \\preceq b$ and $b \\preceq c$. Then $a \\vee b = b$ and $b \\vee c = c$. Thus, a \\vee c = a \\vee (b \\vee c ) = ( a \\vee b) \\vee c = b \\vee c = c, or $a \\preceq c$. To show that $L$ is a lattice, we must prove that $a \\vee b$ and $a \\wedge b$ are, respectively, the least upper and greatest lower bounds of $a$ and $b$. Since $a=(a \\vee b) \\wedge a = a \\wedge (a \\vee b)$, it follows that $a \\preceq a \\vee b$. Similarly, $b \\preceq a \\vee b$. Therefore, $a \\vee b$ is an upper bound for $a$ and $b$. Let $u$ be any other upper bound of both $a$ and $b$. Then $a \\preceq u$ and $b \\preceq u$. But $a \\vee b \\preceq u$ since (a \\vee b) \\vee u = a \\vee (b \\vee u) = a \\vee u = u. The proof that $a \\wedge b$ is the greatest lower bound of $a$ and $b$ is left as an exercise.",
+          "statement": "Let $L$ be a nonempty set with two binary operations $\\vee$ and $\\wedge$ satisfying the commutative, associative, idempotent, and absorption laws. We can define a partial order on $L$ by $a \\preceq b$ if $a \\vee b = b$. Furthermore, $L$ is a lattice with respect to $\\preceq$ if for all $a, b \\in L$, we define the least upper bound and greatest lower bound of $a$ and $b$ by $a \\vee b$ and $a \\wedge b$, respectively."
+        },
+        "without_xrefs": {
+          "proof": "We first show that $L$ is a poset under $\\preceq$. Since $a \\vee a = a$, $a \\preceq a$ and $\\preceq$ is reflexive. To show that $\\preceq$ is antisymmetric, let $a \\preceq b$ and $b \\preceq a$. Then $a \\vee b = b$ and $b \\vee a = a$. By the commutative law, $b = a \\vee b = b \\vee a = a$. Finally, we must show that $\\preceq$ is transitive. Let $a \\preceq b$ and $b \\preceq c$. Then $a \\vee b = b$ and $b \\vee c = c$. Thus, a \\vee c = a \\vee (b \\vee c ) = ( a \\vee b) \\vee c = b \\vee c = c, or $a \\preceq c$. To show that $L$ is a lattice, we must prove that $a \\vee b$ and $a \\wedge b$ are, respectively, the least upper and greatest lower bounds of $a$ and $b$. Since $a=(a \\vee b) \\wedge a = a \\wedge (a \\vee b)$, it follows that $a \\preceq a \\vee b$. Similarly, $b \\preceq a \\vee b$. Therefore, $a \\vee b$ is an upper bound for $a$ and $b$. Let $u$ be any other upper bound of both $a$ and $b$. Then $a \\preceq u$ and $b \\preceq u$. But $a \\vee b \\preceq u$ since (a \\vee b) \\vee u = a \\vee (b \\vee u) = a \\vee u = u. The proof that $a \\wedge b$ is the greatest lower bound of $a$ and $b$ is left as an exercise.",
+          "statement": "Let $L$ be a nonempty set with two binary operations $\\vee$ and $\\wedge$ satisfying the commutative, associative, idempotent, and absorption laws. We can define a partial order on $L$ by $a \\preceq b$ if $a \\vee b = b$. Furthermore, $L$ is a lattice with respect to $\\preceq$ if for all $a, b \\in L$, we define the least upper bound and greatest lower bound of $a$ and $b$ by $a \\vee b$ and $a \\wedge b$, respectively."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 3",
+      "order": 27,
+      "proof": "We first show that $L$ is a poset under $\\preceq$. Since $a \\vee a = a$, $a \\preceq a$ and $\\preceq$ is reflexive. To show that $\\preceq$ is antisymmetric, let $a \\preceq b$ and $b \\preceq a$. Then $a \\vee b = b$ and $b \\vee a = a$. By the commutative law, $b = a \\vee b = b \\vee a = a$. Finally, we must show that $\\preceq$ is transitive. Let $a \\preceq b$ and $b \\preceq c$. Then $a \\vee b = b$ and $b \\vee c = c$. Thus, a \\vee c = a \\vee (b \\vee c ) = ( a \\vee b) \\vee c = b \\vee c = c, or $a \\preceq c$. To show that $L$ is a lattice, we must prove that $a \\vee b$ and $a \\wedge b$ are, respectively, the least upper and greatest lower bounds of $a$ and $b$. Since $a=(a \\vee b) \\wedge a = a \\wedge (a \\vee b)$, it follows that $a \\preceq a \\vee b$. Similarly, $b \\preceq a \\vee b$. Therefore, $a \\vee b$ is an upper bound for $a$ and $b$. Let $u$ be any other upper bound of both $a$ and $b$. Then $a \\preceq u$ and $b \\preceq u$. But $a \\vee b \\preceq u$ since (a \\vee b) \\vee u = a \\vee (b \\vee u) = a \\vee u = u. The proof that $a \\wedge b$ is the greatest lower bound of $a$ and $b$ is left as an exercise.",
+      "section": "boolean-subsection-poset",
+      "statement": "Let $L$ be a nonempty set with two binary operations $\\vee$ and $\\wedge$ satisfying the commutative, associative, idempotent, and absorption laws. We can define a partial order on $L$ by $a \\preceq b$ if $a \\vee b = b$. Furthermore, $L$ is a lattice with respect to $\\preceq$ if for all $a, b \\in L$, we define the least upper bound and greatest lower bound of $a$ and $b$ by $a \\vee b$ and $a \\wedge b$, respectively.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-boolean-algebras"
+      ],
+      "id": "term-boolean-largest-element",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "largest element",
+      "order": 28,
+      "proof": "",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "Let us investigate the example of the power set, ${\\mathcal P}(X)$, of a set $X$ more closely. The power set is a lattice that is ordered by inclusion. By the definition of the power set, the largest element in ${\\mathcal P}(X)$ is $X$ itself and the smallest element is $\\emptyset$, the empty set. For any set $A$ in ${\\mathcal P}(X)$, we know that $A \\cap X = A$ and $A \\cup \\emptyset = A$. This suggests the following definition for lattices. An element $I$ in a poset $X$ is a largest elementPosetlargest element in if $a \\preceq I$ for all $a \\in X$. $I$ largest element in a lattice An element $O$ is a smallest elementPosetsmallest element in of $X$ if $O \\preceq a$ for all $a \\in X$. $O$ smallest element in a lattice",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-boolean-algebras"
+      ],
+      "id": "term-boolean-smallest-element",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "smallest element",
+      "order": 29,
+      "proof": "",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "Let us investigate the example of the power set, ${\\mathcal P}(X)$, of a set $X$ more closely. The power set is a lattice that is ordered by inclusion. By the definition of the power set, the largest element in ${\\mathcal P}(X)$ is $X$ itself and the smallest element is $\\emptyset$, the empty set. For any set $A$ in ${\\mathcal P}(X)$, we know that $A \\cap X = A$ and $A \\cup \\emptyset = A$. This suggests the following definition for lattices. An element $I$ in a poset $X$ is a largest elementPosetlargest element in if $a \\preceq I$ for all $a \\in X$. $I$ largest element in a lattice An element $O$ is a smallest elementPosetsmallest element in of $X$ if $O \\preceq a$ for all $a \\in X$. $O$ smallest element in a lattice",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-boolean-algebras"
+      ],
+      "id": "term-boolean-complemented",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "complemented",
+      "order": 30,
+      "proof": "",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "Let $A$ be in ${\\mathcal P}(X)$. Recall that the complement of $A$ is A' = X \\setminus A = \\{ x: x \\in X \\text{ and } x \\notin A \\}. We know that $A \\cup A' = X$ and $A \\cap A' = \\emptyset$. We can generalize this example for lattices. A lattice $L$ with a largest element $I$ and a smallest element $O$ is complementedLatticecompleted if for each $a \\in L$, there exists an $a'$ such that $a \\vee a' = I$ and $a \\wedge a' = O$. $a'$ complement of $a$ in a lattice",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-boolean-algebras"
+      ],
+      "id": "term-boolean-distributive",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "distributive",
+      "order": 31,
+      "proof": "",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "In a lattice $L$, the binary operations $\\vee$ and $\\wedge$ satisfy commutative and associative laws; however, they need not satisfy the distributive law a \\wedge ( b \\vee c ) = (a \\wedge b ) \\vee ( a \\wedge c ); however, in ${\\mathcal P}(X)$ the distributive law is satisfied since A \\cap ( B \\cup C ) = (A \\cap B ) \\cup ( A \\cap C ) for $A, B, C \\in {\\mathcal P}(X)$. We will say that a lattice $L$ is distributiveLatticedistributive if the following distributive law holds: a \\wedge ( b \\vee c ) = (a \\wedge b ) \\vee ( a \\wedge c ) for all $a, b, c \\in L$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-theorem-distributive-lattice",
+      "input": {
+        "with_xrefs": {
+          "proof": "Let us assume that $L$ is a distributive lattice. $a \\vee ( b \\wedge c ) & = [a \\vee (a \\wedge c) ] \\vee ( b \\wedge c )$ $& = a \\vee [(a \\wedge c) \\vee ( b \\wedge c )]$ $& = a \\vee [(c \\wedge a) \\vee ( c \\wedge b )]$ $& = a \\vee [c \\wedge ( a \\vee b )]$ $& = a \\vee [( a \\vee b ) \\wedge c ]$ $& = [( a \\vee b ) \\wedge a ] \\vee [(a \\vee b) \\wedge c ]$ $& = ( a \\vee b ) \\wedge ( a \\vee c )$. The converse follows directly from the Duality Principle.",
+          "statement": "A lattice $L$ is distributive if and only if a \\vee ( b \\wedge c ) = ( a \\vee b ) \\wedge ( a \\vee c ) for all $a, b, c \\in L$."
+        },
+        "without_xrefs": {
+          "proof": "Let us assume that $L$ is a distributive lattice. $a \\vee ( b \\wedge c ) & = [a \\vee (a \\wedge c) ] \\vee ( b \\wedge c )$ $& = a \\vee [(a \\wedge c) \\vee ( b \\wedge c )]$ $& = a \\vee [(c \\wedge a) \\vee ( c \\wedge b )]$ $& = a \\vee [c \\wedge ( a \\vee b )]$ $& = a \\vee [( a \\vee b ) \\wedge c ]$ $& = [( a \\vee b ) \\wedge a ] \\vee [(a \\vee b) \\wedge c ]$ $& = ( a \\vee b ) \\wedge ( a \\vee c )$. The converse follows directly from the Duality Principle.",
+          "statement": "A lattice $L$ is distributive if and only if a \\vee ( b \\wedge c ) = ( a \\vee b ) \\wedge ( a \\vee c ) for all $a, b, c \\in L$."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 4",
+      "order": 32,
+      "proof": "Let us assume that $L$ is a distributive lattice. $a \\vee ( b \\wedge c ) & = [a \\vee (a \\wedge c) ] \\vee ( b \\wedge c )$ $& = a \\vee [(a \\wedge c) \\vee ( b \\wedge c )]$ $& = a \\vee [(c \\wedge a) \\vee ( c \\wedge b )]$ $& = a \\vee [c \\wedge ( a \\vee b )]$ $& = a \\vee [( a \\vee b ) \\wedge c ]$ $& = [( a \\vee b ) \\wedge a ] \\vee [(a \\vee b) \\wedge c ]$ $& = ( a \\vee b ) \\wedge ( a \\vee c )$. The converse follows directly from the Duality Principle.",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "A lattice $L$ is distributive if and only if a \\vee ( b \\wedge c ) = ( a \\vee b ) \\wedge ( a \\vee c ) for all $a, b, c \\in L$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-boolean-algebras"
+      ],
+      "id": "term-boolean-boolean-algebra",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "Boolean algebra",
+      "order": 33,
+      "proof": "",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "A Boolean algebraBoolean algebradefinition of is a lattice $B$ with a greatest element $I$ and a smallest element $O$ such that $B$ is both distributive and complemented. The power set of $X$, ${\\mathcal P}(X)$, is our prototype for a Boolean algebra. As it turns out, it is also one of the most important Boolean algebras. The following theorem allows us to characterize Boolean algebras in terms of the binary relations $\\vee$ and $\\wedge$ without mention of the fact that a Boolean algebra is a poset.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-theorem-5",
+      "input": {
+        "with_xrefs": {
+          "proof": "Let $B$ be a set satisfying (1)(5) in the theorem. One of the idempotent laws is satisfied since $a & = a \\vee O$ $& = a \\vee (a \\wedge a')$ $& = (a \\vee a) \\wedge (a \\vee a')$ $& = (a \\vee a ) \\wedge I$ $& = a \\vee a$. Observe that I \\vee b = (b \\vee b' ) \\vee b = (b' \\vee b ) \\vee b = b' \\vee (b \\vee b) = b' \\vee b = I. Consequently, the first of the two absorption laws holds, since $a \\vee (a \\wedge b) & = (a \\wedge I) \\vee (a \\wedge b)$ $& = a \\wedge (I \\vee b)$ $& = a \\wedge I$ $& = a$. The other idempotent and absorption laws are proven similarly. Since $B$ also satisfies (1)(3), the conditions of [xref:boolean-theorem-partial-order] are met; therefore, $B$ must be a lattice. Condition (4) tells us that $B$ is a distributive lattice. For $a \\in B$, $O \\vee a = a$; hence, $O \\preceq a$ and $O$ is the smallest element in $B$. To show that $I$ is the largest element in $B$, we will first show that $a \\vee b = b$ is equivalent to $a \\wedge b = a$. Since $a \\vee I = a$ for all $a \\in B$, using the absorption laws we can determine that a \\vee I =(a \\wedge I) \\vee I = I \\vee ( I \\wedge a) = I or $a \\preceq I$ for all $a$ in $B$. Finally, since we know that $B$ is complemented by (5), $B$ must be a Boolean algebra. Conversely, suppose that $B$ is a Boolean algebra. Let $I$ and $O$ be the greatest and least elements in $B$, respectively. If we define $a \\vee b$ and $a \\wedge b$ as least upper and greatest lower bounds of $\\{ a, b\\}$, then $B$ is a Boolean algebra by [xref:boolean-theorem-partial-order], [xref:boolean-theorem-distributive-lattice], and our hypothesis.",
+          "statement": "A set $B$ is a Boolean algebra if and only if there exist binary operations $\\vee$ and $\\wedge$ on $B$ satisfying the following axioms. $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$ for $a, b \\in B$. $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge ( b \\wedge c) = (a \\wedge b) \\wedge c$ for $a, b, c \\in B$. $a \\wedge ( b \\vee c ) = (a \\wedge b ) \\vee ( a \\wedge c )$ and $a \\vee ( b \\wedge c ) = (a \\vee b ) \\wedge ( a \\vee c )$ for $a, b, c \\in B$. There exist elements $I$ and $O$ such that $a \\vee O = a$ and $a \\wedge I = a$ for all $a \\in B$. For every $a \\in B$ there exists an $a' \\in B$ such that $a \\vee a' = I$ and $a \\wedge a' = O$."
+        },
+        "without_xrefs": {
+          "proof": "Let $B$ be a set satisfying (1)(5) in the theorem. One of the idempotent laws is satisfied since $a & = a \\vee O$ $& = a \\vee (a \\wedge a')$ $& = (a \\vee a) \\wedge (a \\vee a')$ $& = (a \\vee a ) \\wedge I$ $& = a \\vee a$. Observe that I \\vee b = (b \\vee b' ) \\vee b = (b' \\vee b ) \\vee b = b' \\vee (b \\vee b) = b' \\vee b = I. Consequently, the first of the two absorption laws holds, since $a \\vee (a \\wedge b) & = (a \\wedge I) \\vee (a \\wedge b)$ $& = a \\wedge (I \\vee b)$ $& = a \\wedge I$ $& = a$. The other idempotent and absorption laws are proven similarly. Since $B$ also satisfies (1)(3), the conditions of [reference omitted] are met; therefore, $B$ must be a lattice. Condition (4) tells us that $B$ is a distributive lattice. For $a \\in B$, $O \\vee a = a$; hence, $O \\preceq a$ and $O$ is the smallest element in $B$. To show that $I$ is the largest element in $B$, we will first show that $a \\vee b = b$ is equivalent to $a \\wedge b = a$. Since $a \\vee I = a$ for all $a \\in B$, using the absorption laws we can determine that a \\vee I =(a \\wedge I) \\vee I = I \\vee ( I \\wedge a) = I or $a \\preceq I$ for all $a$ in $B$. Finally, since we know that $B$ is complemented by (5), $B$ must be a Boolean algebra. Conversely, suppose that $B$ is a Boolean algebra. Let $I$ and $O$ be the greatest and least elements in $B$, respectively. If we define $a \\vee b$ and $a \\wedge b$ as least upper and greatest lower bounds of $\\{ a, b\\}$, then $B$ is a Boolean algebra by [reference omitted], [reference omitted], and our hypothesis.",
+          "statement": "A set $B$ is a Boolean algebra if and only if there exist binary operations $\\vee$ and $\\wedge$ on $B$ satisfying the following axioms. $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$ for $a, b \\in B$. $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge ( b \\wedge c) = (a \\wedge b) \\wedge c$ for $a, b, c \\in B$. $a \\wedge ( b \\vee c ) = (a \\wedge b ) \\vee ( a \\wedge c )$ and $a \\vee ( b \\wedge c ) = (a \\vee b ) \\wedge ( a \\vee c )$ for $a, b, c \\in B$. There exist elements $I$ and $O$ such that $a \\vee O = a$ and $a \\wedge I = a$ for all $a \\in B$. For every $a \\in B$ there exists an $a' \\in B$ such that $a \\vee a' = I$ and $a \\wedge a' = O$."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 5",
+      "order": 34,
+      "proof": "Let $B$ be a set satisfying (1)(5) in the theorem. One of the idempotent laws is satisfied since $a & = a \\vee O$ $& = a \\vee (a \\wedge a')$ $& = (a \\vee a) \\wedge (a \\vee a')$ $& = (a \\vee a ) \\wedge I$ $& = a \\vee a$. Observe that I \\vee b = (b \\vee b' ) \\vee b = (b' \\vee b ) \\vee b = b' \\vee (b \\vee b) = b' \\vee b = I. Consequently, the first of the two absorption laws holds, since $a \\vee (a \\wedge b) & = (a \\wedge I) \\vee (a \\wedge b)$ $& = a \\wedge (I \\vee b)$ $& = a \\wedge I$ $& = a$. The other idempotent and absorption laws are proven similarly. Since $B$ also satisfies (1)(3), the conditions of the referenced result are met; therefore, $B$ must be a lattice. Condition (4) tells us that $B$ is a distributive lattice. For $a \\in B$, $O \\vee a = a$; hence, $O \\preceq a$ and $O$ is the smallest element in $B$. To show that $I$ is the largest element in $B$, we will first show that $a \\vee b = b$ is equivalent to $a \\wedge b = a$. Since $a \\vee I = a$ for all $a \\in B$, using the absorption laws we can determine that a \\vee I =(a \\wedge I) \\vee I = I \\vee ( I \\wedge a) = I or $a \\preceq I$ for all $a$ in $B$. Finally, since we know that $B$ is complemented by (5), $B$ must be a Boolean algebra. Conversely, suppose that $B$ is a Boolean algebra. Let $I$ and $O$ be the greatest and least elements in $B$, respectively. If we define $a \\vee b$ and $a \\wedge b$ as least upper and greatest lower bounds of $\\{ a, b\\}$, then $B$ is a Boolean algebra by the referenced result, the referenced result, and our hypothesis.",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "A set $B$ is a Boolean algebra if and only if there exist binary operations $\\vee$ and $\\wedge$ on $B$ satisfying the following axioms. $a \\vee b = b \\vee a$ and $a \\wedge b = b \\wedge a$ for $a, b \\in B$. $a \\vee ( b \\vee c) = (a \\vee b) \\vee c$ and $a \\wedge ( b \\wedge c) = (a \\wedge b) \\wedge c$ for $a, b, c \\in B$. $a \\wedge ( b \\vee c ) = (a \\wedge b ) \\vee ( a \\wedge c )$ and $a \\vee ( b \\wedge c ) = (a \\vee b ) \\wedge ( a \\vee c )$ for $a, b, c \\in B$. There exist elements $I$ and $O$ such that $a \\vee O = a$ and $a \\wedge I = a$ for all $a \\in B$. For every $a \\in B$ there exists an $a' \\in B$ such that $a \\vee a' = I$ and $a \\wedge a' = O$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [
+          "boolean-theorem-partial-order",
+          "boolean-theorem-distributive-lattice"
+        ],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-theorem-6",
+      "input": {
+        "with_xrefs": {
+          "proof": "We will prove only (2). The rest of the identities are left as exercises. For $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$, we have $b & = b \\vee (b \\wedge a)$ $& = b \\vee (a \\wedge b)$ $& = b \\vee (a \\wedge c)$ $& = ( b \\vee a) \\wedge ( b \\vee c)$ $& = ( a \\vee b) \\wedge ( b \\vee c)$ $& = ( a \\vee c) \\wedge ( b \\vee c)$ $& = ( c \\vee a ) \\wedge ( c\\vee b )$ $& = c \\vee (a \\wedge b)$ $& = c \\vee ( a \\wedge c )$ $& = c \\vee ( c \\wedge a )$ $& = c$.",
+          "statement": "Let $B$ be a Boolean algebra. Then $a \\vee I = I$ and $a \\wedge O = O$ for all $a \\in B$. If $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$ for $a, b, c \\in B$, then $b = c$. If $a \\vee b = I$ and $a \\wedge b = O$, then $b = a'$. $(a')'=a$ for all $a \\in B$. $I' = O$ and $O' = I$. $(a \\vee b)' = a' \\wedge b'$ and $(a \\wedge b)' = a' \\vee b'$ De Morgan's lawsfor Boolean algebras(De Morgan's Laws)."
+        },
+        "without_xrefs": {
+          "proof": "We will prove only (2). The rest of the identities are left as exercises. For $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$, we have $b & = b \\vee (b \\wedge a)$ $& = b \\vee (a \\wedge b)$ $& = b \\vee (a \\wedge c)$ $& = ( b \\vee a) \\wedge ( b \\vee c)$ $& = ( a \\vee b) \\wedge ( b \\vee c)$ $& = ( a \\vee c) \\wedge ( b \\vee c)$ $& = ( c \\vee a ) \\wedge ( c\\vee b )$ $& = c \\vee (a \\wedge b)$ $& = c \\vee ( a \\wedge c )$ $& = c \\vee ( c \\wedge a )$ $& = c$.",
+          "statement": "Let $B$ be a Boolean algebra. Then $a \\vee I = I$ and $a \\wedge O = O$ for all $a \\in B$. If $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$ for $a, b, c \\in B$, then $b = c$. If $a \\vee b = I$ and $a \\wedge b = O$, then $b = a'$. $(a')'=a$ for all $a \\in B$. $I' = O$ and $O' = I$. $(a \\vee b)' = a' \\wedge b'$ and $(a \\wedge b)' = a' \\vee b'$ De Morgan's lawsfor Boolean algebras(De Morgan's Laws)."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 6",
+      "order": 35,
+      "proof": "We will prove only (2). The rest of the identities are left as exercises. For $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$, we have $b & = b \\vee (b \\wedge a)$ $& = b \\vee (a \\wedge b)$ $& = b \\vee (a \\wedge c)$ $& = ( b \\vee a) \\wedge ( b \\vee c)$ $& = ( a \\vee b) \\wedge ( b \\vee c)$ $& = ( a \\vee c) \\wedge ( b \\vee c)$ $& = ( c \\vee a ) \\wedge ( c\\vee b )$ $& = c \\vee (a \\wedge b)$ $& = c \\vee ( a \\wedge c )$ $& = c \\vee ( c \\wedge a )$ $& = c$.",
+      "section": "boolean-section-boolean-algebras",
+      "statement": "Let $B$ be a Boolean algebra. Then $a \\vee I = I$ and $a \\wedge O = O$ for all $a \\in B$. If $a \\vee b = a \\vee c$ and $a \\wedge b = a \\wedge c$ for $a, b, c \\in B$, then $b = c$. If $a \\vee b = I$ and $a \\wedge b = O$, then $b = a'$. $(a')'=a$ for all $a \\in B$. $I' = O$ and $O' = I$. $(a \\vee b)' = a' \\wedge b'$ and $(a \\wedge b)' = a' \\vee b'$ De Morgan's lawsfor Boolean algebras(De Morgan's Laws).",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-finite-algebras"
+      ],
+      "id": "term-boolean-finite-boolean-algebra",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "finite Boolean algebra",
+      "order": 36,
+      "proof": "",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "A Boolean algebra is a finite Boolean algebraBoolean algebrafinite if it contains a finite number of elements as a set. Finite Boolean algebras are particularly nice since we can classify them up to isomorphism.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-finite-algebras"
+      ],
+      "id": "term-boolean-isomorphism",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "isomorphism",
+      "order": 37,
+      "proof": "",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $B$ and $C$ be Boolean algebras. A bijective map $\\phi: B \\rightarrow C$ is an isomorphismBoolean algebraisomorphismIsomorphismof Boolean algebras of Boolean algebras if $\\phi( a \\vee b ) & = \\phi(a) \\vee \\phi(b)$ $\\phi( a \\wedge b ) & = \\phi(a) \\wedge \\phi(b)$ for all $a$ and $b$ in $B$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-subsection-finite-algebras"
+      ],
+      "id": "term-boolean-atom",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "atom",
+      "order": 38,
+      "proof": "",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "We will show that any finite Boolean algebra is isomorphic to the Boolean algebra obtained by taking the power set of some finite set $X$. We will need a few lemmas and definitions before we prove this result. Let $B$ be a finite Boolean algebra. An element $a \\in B$ is an atomAtomBoolean algebraatom in a of $B$ if $a \\neq O$ and $a \\wedge b = a$ for all $b \\in B$ with $b \\neq O$. Equivalently, $a$ is an atom of $B$ if there is no $b \\in B$ with $b \\neq O$ distinct from $a$ such that $O \\preceq b \\preceq a$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-lemma-1",
+      "input": {
+        "with_xrefs": {
+          "proof": "If $b$ is an atom, let $a =b$. Otherwise, choose an element $b_1$, not equal to $O$ or $b$, such that $b_1 \\preceq b$. We are guaranteed that this is possible since $b$ is not an atom. If $b_1$ is an atom, then we are done. If not, choose $b_2$, not equal to $O$ or $b_1$, such that $b_2 \\preceq b_1$. Again, if $b_2$ is an atom, let $a = b_2$. Continuing this process, we can obtain a chain O \\preceq \\cdots \\preceq b_3 \\preceq b_2 \\preceq b_1 \\preceq b. Since $B$ is a finite Boolean algebra, this chain must be finite. That is, for some $k$, $b_k$ is an atom. Let $a = b_k$.",
+          "statement": "Let $B$ be a finite Boolean algebra. If $b$ is a element of $B$ with $b \\neq O$, then there is an atom $a$ in $B$ such that $a \\preceq b$."
+        },
+        "without_xrefs": {
+          "proof": "If $b$ is an atom, let $a =b$. Otherwise, choose an element $b_1$, not equal to $O$ or $b$, such that $b_1 \\preceq b$. We are guaranteed that this is possible since $b$ is not an atom. If $b_1$ is an atom, then we are done. If not, choose $b_2$, not equal to $O$ or $b_1$, such that $b_2 \\preceq b_1$. Again, if $b_2$ is an atom, let $a = b_2$. Continuing this process, we can obtain a chain O \\preceq \\cdots \\preceq b_3 \\preceq b_2 \\preceq b_1 \\preceq b. Since $B$ is a finite Boolean algebra, this chain must be finite. That is, for some $k$, $b_k$ is an atom. Let $a = b_k$.",
+          "statement": "Let $B$ be a finite Boolean algebra. If $b$ is a element of $B$ with $b \\neq O$, then there is an atom $a$ in $B$ such that $a \\preceq b$."
+        }
+      },
+      "is_block": true,
+      "kind": "lemma",
+      "name": "Lattices and Boolean Algebras: lemma 1",
+      "order": 39,
+      "proof": "If $b$ is an atom, let $a =b$. Otherwise, choose an element $b_1$, not equal to $O$ or $b$, such that $b_1 \\preceq b$. We are guaranteed that this is possible since $b$ is not an atom. If $b_1$ is an atom, then we are done. If not, choose $b_2$, not equal to $O$ or $b_1$, such that $b_2 \\preceq b_1$. Again, if $b_2$ is an atom, let $a = b_2$. Continuing this process, we can obtain a chain O \\preceq \\cdots \\preceq b_3 \\preceq b_2 \\preceq b_1 \\preceq b. Since $B$ is a finite Boolean algebra, this chain must be finite. That is, for some $k$, $b_k$ is an atom. Let $a = b_k$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $B$ be a finite Boolean algebra. If $b$ is a element of $B$ with $b \\neq O$, then there is an atom $a$ in $B$ such that $a \\preceq b$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-lemma-zero-vee",
+      "input": {
+        "with_xrefs": {
+          "proof": "Since $a \\wedge b$ is the greatest lower bound of $a$ and $b$, we know that $a \\wedge b \\preceq a$. Hence, either $a \\wedge b = a$ or $a \\wedge b = O$. However, if $a \\wedge b = a$, then either $a \\preceq b$ or $a = O$. In either case we have a contradiction because $a$ and $b$ are both atoms; therefore, $a \\wedge b = O$.",
+          "statement": "Let $a$ and $b$ be atoms in a finite Boolean algebra $B$ such that $a \\neq b$. Then $a \\wedge b = O$."
+        },
+        "without_xrefs": {
+          "proof": "Since $a \\wedge b$ is the greatest lower bound of $a$ and $b$, we know that $a \\wedge b \\preceq a$. Hence, either $a \\wedge b = a$ or $a \\wedge b = O$. However, if $a \\wedge b = a$, then either $a \\preceq b$ or $a = O$. In either case we have a contradiction because $a$ and $b$ are both atoms; therefore, $a \\wedge b = O$.",
+          "statement": "Let $a$ and $b$ be atoms in a finite Boolean algebra $B$ such that $a \\neq b$. Then $a \\wedge b = O$."
+        }
+      },
+      "is_block": true,
+      "kind": "lemma",
+      "name": "Lattices and Boolean Algebras: lemma 2",
+      "order": 40,
+      "proof": "Since $a \\wedge b$ is the greatest lower bound of $a$ and $b$, we know that $a \\wedge b \\preceq a$. Hence, either $a \\wedge b = a$ or $a \\wedge b = O$. However, if $a \\wedge b = a$, then either $a \\preceq b$ or $a = O$. In either case we have a contradiction because $a$ and $b$ are both atoms; therefore, $a \\wedge b = O$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $a$ and $b$ be atoms in a finite Boolean algebra $B$ such that $a \\neq b$. Then $a \\wedge b = O$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-lemma-partial-order-equivalence",
+      "input": {
+        "with_xrefs": {
+          "proof": "(1) $\\Rightarrow$ (2). If $a \\preceq b$, then $a \\vee b = b$. Therefore, $a \\wedge b' & = a \\wedge (a \\vee b)'$ $& = a \\wedge ( a' \\wedge b')$ $& = ( a \\wedge a') \\wedge b'$ $& = O \\wedge b'$ $& = O$. (2) $\\Rightarrow$ (3). If $a \\wedge b' = O$, then $a' \\vee b = (a \\wedge b')' = O' = I$. (3) $\\Rightarrow$ (1). If $a' \\vee b = I$, then $a & = a \\wedge (a' \\vee b)$ $& = (a \\wedge a') \\vee (a \\wedge b)$ $& = O \\vee (a \\wedge b)$ $& = a \\wedge b$. Thus, $a \\preceq b$.",
+          "statement": "Let $B$ be a Boolean algebra and $a, b \\in B$. The following statements are equivalent. $a \\preceq b$. $a \\wedge b' = O$. $a' \\vee b = I$."
+        },
+        "without_xrefs": {
+          "proof": "(1) $\\Rightarrow$ (2). If $a \\preceq b$, then $a \\vee b = b$. Therefore, $a \\wedge b' & = a \\wedge (a \\vee b)'$ $& = a \\wedge ( a' \\wedge b')$ $& = ( a \\wedge a') \\wedge b'$ $& = O \\wedge b'$ $& = O$. (2) $\\Rightarrow$ (3). If $a \\wedge b' = O$, then $a' \\vee b = (a \\wedge b')' = O' = I$. (3) $\\Rightarrow$ (1). If $a' \\vee b = I$, then $a & = a \\wedge (a' \\vee b)$ $& = (a \\wedge a') \\vee (a \\wedge b)$ $& = O \\vee (a \\wedge b)$ $& = a \\wedge b$. Thus, $a \\preceq b$.",
+          "statement": "Let $B$ be a Boolean algebra and $a, b \\in B$. The following statements are equivalent. $a \\preceq b$. $a \\wedge b' = O$. $a' \\vee b = I$."
+        }
+      },
+      "is_block": true,
+      "kind": "lemma",
+      "name": "Lattices and Boolean Algebras: lemma 3",
+      "order": 41,
+      "proof": "(1) $\\Rightarrow$ (2). If $a \\preceq b$, then $a \\vee b = b$. Therefore, $a \\wedge b' & = a \\wedge (a \\vee b)'$ $& = a \\wedge ( a' \\wedge b')$ $& = ( a \\wedge a') \\wedge b'$ $& = O \\wedge b'$ $& = O$. (2) $\\Rightarrow$ (3). If $a \\wedge b' = O$, then $a' \\vee b = (a \\wedge b')' = O' = I$. (3) $\\Rightarrow$ (1). If $a' \\vee b = I$, then $a & = a \\wedge (a' \\vee b)$ $& = (a \\wedge a') \\vee (a \\wedge b)$ $& = O \\vee (a \\wedge b)$ $& = a \\wedge b$. Thus, $a \\preceq b$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $B$ be a Boolean algebra and $a, b \\in B$. The following statements are equivalent. $a \\preceq b$. $a \\wedge b' = O$. $a' \\vee b = I$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-lemma-4",
+      "input": {
+        "with_xrefs": {
+          "proof": "By [xref:boolean-lemma-partial-order-equivalence], $b \\wedge c' \\neq O$. Hence, there exists an atom $a$ such that $a \\preceq b \\wedge c'$. Consequently, $a \\preceq b$ and $a \\not\\preceq c$.",
+          "statement": "Let $B$ be a Boolean algebra and $b$ and $c$ be elements in $B$ such that $b \\not\\preceq c$. Then there exists an atom $a \\in B$ such that $a \\preceq b$ and $a \\not\\preceq c$."
+        },
+        "without_xrefs": {
+          "proof": "By [reference omitted], $b \\wedge c' \\neq O$. Hence, there exists an atom $a$ such that $a \\preceq b \\wedge c'$. Consequently, $a \\preceq b$ and $a \\not\\preceq c$.",
+          "statement": "Let $B$ be a Boolean algebra and $b$ and $c$ be elements in $B$ such that $b \\not\\preceq c$. Then there exists an atom $a \\in B$ such that $a \\preceq b$ and $a \\not\\preceq c$."
+        }
+      },
+      "is_block": true,
+      "kind": "lemma",
+      "name": "Lattices and Boolean Algebras: lemma 4",
+      "order": 42,
+      "proof": "By the referenced result, $b \\wedge c' \\neq O$. Hence, there exists an atom $a$ such that $a \\preceq b \\wedge c'$. Consequently, $a \\preceq b$ and $a \\not\\preceq c$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $B$ be a Boolean algebra and $b$ and $c$ be elements in $B$ such that $b \\not\\preceq c$. Then there exists an atom $a \\in B$ such that $a \\preceq b$ and $a \\not\\preceq c$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [
+          "boolean-lemma-partial-order-equivalence"
+        ],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "lemma-atoms",
+      "input": {
+        "with_xrefs": {
+          "proof": "Let $b_1 = a_1 \\vee \\cdots \\vee a_n$. Since $a_i \\preceq b$ for each $i$, we know that $b_1 \\preceq b$. If we can show that $b \\preceq b_1$, then the lemma is true by antisymmetry. Assume $b \\not\\preceq b_1$. Then there exists an atom $a$ such that $a \\preceq b$ and $a \\not\\preceq b_1$. Since $a$ is an atom and $a \\preceq b$, we can deduce that $a = a_i$ for some $a_i$. However, this is impossible since $a \\preceq b_1$. Therefore, $b \\preceq b_1$. Now suppose that $b = a_1 \\vee \\cdots \\vee a_n$. If $a$ is an atom less than $b$, a = a \\wedge b = a \\wedge( a_1 \\vee \\cdots \\vee a_n ) = (a \\wedge a_1) \\vee \\cdots \\vee ( a \\wedge a_n ). But each term is $O$ or $a$ with $a \\wedge a_i$ occurring for only one $a_i$. Hence, by [xref:boolean-lemma-zero-vee], $a = a_i$ for some $i$.",
+          "statement": "Let $b \\in B$ and $a_1, \\ldots, a_n$ be the atoms of $B$ such that $a_i \\preceq b$. Then $b = a_1 \\vee \\cdots \\vee a_n$. Furthermore, if $a, a_1, \\ldots, a_n$ are atoms of $B$ such that $a \\preceq b$, $a_i \\preceq b$, and $b = a \\vee a_1 \\vee \\cdots \\vee a_n$, then $a = a_i$ for some $i = 1, \\ldots, n$."
+        },
+        "without_xrefs": {
+          "proof": "Let $b_1 = a_1 \\vee \\cdots \\vee a_n$. Since $a_i \\preceq b$ for each $i$, we know that $b_1 \\preceq b$. If we can show that $b \\preceq b_1$, then the lemma is true by antisymmetry. Assume $b \\not\\preceq b_1$. Then there exists an atom $a$ such that $a \\preceq b$ and $a \\not\\preceq b_1$. Since $a$ is an atom and $a \\preceq b$, we can deduce that $a = a_i$ for some $a_i$. However, this is impossible since $a \\preceq b_1$. Therefore, $b \\preceq b_1$. Now suppose that $b = a_1 \\vee \\cdots \\vee a_n$. If $a$ is an atom less than $b$, a = a \\wedge b = a \\wedge( a_1 \\vee \\cdots \\vee a_n ) = (a \\wedge a_1) \\vee \\cdots \\vee ( a \\wedge a_n ). But each term is $O$ or $a$ with $a \\wedge a_i$ occurring for only one $a_i$. Hence, by [reference omitted], $a = a_i$ for some $i$.",
+          "statement": "Let $b \\in B$ and $a_1, \\ldots, a_n$ be the atoms of $B$ such that $a_i \\preceq b$. Then $b = a_1 \\vee \\cdots \\vee a_n$. Furthermore, if $a, a_1, \\ldots, a_n$ are atoms of $B$ such that $a \\preceq b$, $a_i \\preceq b$, and $b = a \\vee a_1 \\vee \\cdots \\vee a_n$, then $a = a_i$ for some $i = 1, \\ldots, n$."
+        }
+      },
+      "is_block": true,
+      "kind": "lemma",
+      "name": "Lattices and Boolean Algebras: lemma 5",
+      "order": 43,
+      "proof": "Let $b_1 = a_1 \\vee \\cdots \\vee a_n$. Since $a_i \\preceq b$ for each $i$, we know that $b_1 \\preceq b$. If we can show that $b \\preceq b_1$, then the lemma is true by antisymmetry. Assume $b \\not\\preceq b_1$. Then there exists an atom $a$ such that $a \\preceq b$ and $a \\not\\preceq b_1$. Since $a$ is an atom and $a \\preceq b$, we can deduce that $a = a_i$ for some $a_i$. However, this is impossible since $a \\preceq b_1$. Therefore, $b \\preceq b_1$. Now suppose that $b = a_1 \\vee \\cdots \\vee a_n$. If $a$ is an atom less than $b$, a = a \\wedge b = a \\wedge( a_1 \\vee \\cdots \\vee a_n ) = (a \\wedge a_1) \\vee \\cdots \\vee ( a \\wedge a_n ). But each term is $O$ or $a$ with $a \\wedge a_i$ occurring for only one $a_i$. Hence, by the referenced result, $a = a_i$ for some $i$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $b \\in B$ and $a_1, \\ldots, a_n$ be the atoms of $B$ such that $a_i \\preceq b$. Then $b = a_1 \\vee \\cdots \\vee a_n$. Furthermore, if $a, a_1, \\ldots, a_n$ are atoms of $B$ such that $a \\preceq b$, $a_i \\preceq b$, and $b = a \\vee a_1 \\vee \\cdots \\vee a_n$, then $a = a_i$ for some $i = 1, \\ldots, n$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [
+          "boolean-lemma-zero-vee"
+        ],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-theorem-classification-boolean-algebra",
+      "input": {
+        "with_xrefs": {
+          "proof": "We will show that $B$ is isomorphic to ${\\mathcal P}(X)$, where $X$ is the set of atoms of $B$. Let $a \\in B$. By [xref:lemma-atoms], we can write $a$ uniquely as $a = a_1 \\vee \\cdots \\vee a_n$ for $a_1, \\ldots, a_n \\in X$. Consequently, we can define a map $\\phi: B \\rightarrow {\\mathcal P}(X)$ by \\phi(a) = \\phi( a_1 \\vee \\cdots \\vee a_n ) = \\{a_1, \\ldots, a_n \\}. Clearly, $\\phi$ is onto. Now let $a = a_1 \\vee \\cdots \\vee a_n$ and $b = b_1 \\vee \\cdots \\vee b_m$ be elements in $B$, where each $a_i$ and each $b_i$ is an atom. If $\\phi(a) = \\phi(b)$, then $\\{a_1, \\ldots, a_n \\} = \\{b_1, \\ldots, b_m \\}$ and $a = b$. Consequently, $\\phi$ is injective. The join of $a$ and $b$ is preserved by $\\phi$ since $\\phi(a \\vee b) & = \\phi( a_1 \\vee \\cdots \\vee a_n \\vee b_1 \\vee \\cdots \\vee b_m )$ $& = \\{ a_1, \\ldots, a_n, b_1, \\ldots, b_m \\}$ $& = \\{ a_1, \\ldots, a_n \\} \\cup \\{ b_1, \\ldots, b_m \\}$ $& = \\phi( a_1 \\vee \\cdots \\vee a_n ) \\cup \\phi( b_1 \\wedge \\cdots \\vee b_m )$ $& = \\phi(a) \\cup \\phi(b)$. Similarly, $\\phi( a \\wedge b ) = \\phi(a) \\cap \\phi(b)$.",
+          "statement": "Let $B$ be a finite Boolean algebra. Then there exists a set $X$ such that $B$ is isomorphic to ${\\mathcal P}(X)$."
+        },
+        "without_xrefs": {
+          "proof": "We will show that $B$ is isomorphic to ${\\mathcal P}(X)$, where $X$ is the set of atoms of $B$. Let $a \\in B$. By [reference omitted], we can write $a$ uniquely as $a = a_1 \\vee \\cdots \\vee a_n$ for $a_1, \\ldots, a_n \\in X$. Consequently, we can define a map $\\phi: B \\rightarrow {\\mathcal P}(X)$ by \\phi(a) = \\phi( a_1 \\vee \\cdots \\vee a_n ) = \\{a_1, \\ldots, a_n \\}. Clearly, $\\phi$ is onto. Now let $a = a_1 \\vee \\cdots \\vee a_n$ and $b = b_1 \\vee \\cdots \\vee b_m$ be elements in $B$, where each $a_i$ and each $b_i$ is an atom. If $\\phi(a) = \\phi(b)$, then $\\{a_1, \\ldots, a_n \\} = \\{b_1, \\ldots, b_m \\}$ and $a = b$. Consequently, $\\phi$ is injective. The join of $a$ and $b$ is preserved by $\\phi$ since $\\phi(a \\vee b) & = \\phi( a_1 \\vee \\cdots \\vee a_n \\vee b_1 \\vee \\cdots \\vee b_m )$ $& = \\{ a_1, \\ldots, a_n, b_1, \\ldots, b_m \\}$ $& = \\{ a_1, \\ldots, a_n \\} \\cup \\{ b_1, \\ldots, b_m \\}$ $& = \\phi( a_1 \\vee \\cdots \\vee a_n ) \\cup \\phi( b_1 \\wedge \\cdots \\vee b_m )$ $& = \\phi(a) \\cup \\phi(b)$. Similarly, $\\phi( a \\wedge b ) = \\phi(a) \\cap \\phi(b)$.",
+          "statement": "Let $B$ be a finite Boolean algebra. Then there exists a set $X$ such that $B$ is isomorphic to ${\\mathcal P}(X)$."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 7",
+      "order": 44,
+      "proof": "We will show that $B$ is isomorphic to ${\\mathcal P}(X)$, where $X$ is the set of atoms of $B$. Let $a \\in B$. By the referenced result, we can write $a$ uniquely as $a = a_1 \\vee \\cdots \\vee a_n$ for $a_1, \\ldots, a_n \\in X$. Consequently, we can define a map $\\phi: B \\rightarrow {\\mathcal P}(X)$ by \\phi(a) = \\phi( a_1 \\vee \\cdots \\vee a_n ) = \\{a_1, \\ldots, a_n \\}. Clearly, $\\phi$ is onto. Now let $a = a_1 \\vee \\cdots \\vee a_n$ and $b = b_1 \\vee \\cdots \\vee b_m$ be elements in $B$, where each $a_i$ and each $b_i$ is an atom. If $\\phi(a) = \\phi(b)$, then $\\{a_1, \\ldots, a_n \\} = \\{b_1, \\ldots, b_m \\}$ and $a = b$. Consequently, $\\phi$ is injective. The join of $a$ and $b$ is preserved by $\\phi$ since $\\phi(a \\vee b) & = \\phi( a_1 \\vee \\cdots \\vee a_n \\vee b_1 \\vee \\cdots \\vee b_m )$ $& = \\{ a_1, \\ldots, a_n, b_1, \\ldots, b_m \\}$ $& = \\{ a_1, \\ldots, a_n \\} \\cup \\{ b_1, \\ldots, b_m \\}$ $& = \\phi( a_1 \\vee \\cdots \\vee a_n ) \\cup \\phi( b_1 \\wedge \\cdots \\vee b_m )$ $& = \\phi(a) \\cup \\phi(b)$. Similarly, $\\phi( a \\wedge b ) = \\phi(a) \\cap \\phi(b)$.",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "Let $B$ be a finite Boolean algebra. Then there exists a set $X$ such that $B$ is isomorphic to ${\\mathcal P}(X)$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [
+          "lemma-atoms"
+        ],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "generated_id"
+      ],
+      "id": "judson-boolean-corollary-1",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "The order of any finite Boolean algebra must be $2^n$ for some positive integer $n$."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "The order of any finite Boolean algebra must be $2^n$ for some positive integer $n$."
+        }
+      },
+      "is_block": true,
+      "kind": "corollary",
+      "name": "Lattices and Boolean Algebras: corollary 1",
+      "order": 45,
+      "proof": "",
+      "section": "boolean-subsection-finite-algebras",
+      "statement": "The order of any finite Boolean algebra must be $2^n$ for some positive integer $n$.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-switch",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "switch",
+      "order": 46,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "A switchSwitchdefinition of is a device, located at some point in an electrical circuit, that controls the flow of current through the circuit. Each switch has two possible states: it can be Switchopenopen, and not allow the passage of current through the circuit, or a it can be Switchclosedclosed, and allow the passage of current. These states are mutually exclusive. We require that every switch be in one state or the othera switch cannot be open and closed at the same time. Also, if one switch is always in the same state as another, we will denote both by the same letter; that is, two switches that are both labeled with the same letter $a$ will always be open at the same time and closed at the same time.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-open",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "open",
+      "order": 47,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "A switchSwitchdefinition of is a device, located at some point in an electrical circuit, that controls the flow of current through the circuit. Each switch has two possible states: it can be Switchopenopen, and not allow the passage of current through the circuit, or a it can be Switchclosedclosed, and allow the passage of current. These states are mutually exclusive. We require that every switch be in one state or the othera switch cannot be open and closed at the same time. Also, if one switch is always in the same state as another, we will denote both by the same letter; that is, two switches that are both labeled with the same letter $a$ will always be open at the same time and closed at the same time.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-closed",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "closed",
+      "order": 48,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "A switchSwitchdefinition of is a device, located at some point in an electrical circuit, that controls the flow of current through the circuit. Each switch has two possible states: it can be Switchopenopen, and not allow the passage of current through the circuit, or a it can be Switchclosedclosed, and allow the passage of current. These states are mutually exclusive. We require that every switch be in one state or the othera switch cannot be open and closed at the same time. Also, if one switch is always in the same state as another, we will denote both by the same letter; that is, two switches that are both labeled with the same letter $a$ will always be open at the same time and closed at the same time.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-series",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "series",
+      "order": 49,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "Given two switches, we can construct two fundamental types of circuits. Two switches $a$ and $b$ are in seriesCircuitseries if they make up a circuit of the type that is illustrated in the referenced result. Current can pass between the terminals $A$ and $B$ in a series circuit only if both of the switches $a$ and $b$ are closed. We will denote this combination of switches by $a \\wedge b$. Two switches $a$ and $b$ are in parallelCircuitparallel if they form a circuit of the type that appears in the referenced result. In the case of a parallel circuit, current can pass between $A$ and $B$ if either one of the switches is closed. We denote a parallel combination of circuits $a$ and $b$ by $a \\vee b$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-parallel",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "parallel",
+      "order": 50,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "Given two switches, we can construct two fundamental types of circuits. Two switches $a$ and $b$ are in seriesCircuitseries if they make up a circuit of the type that is illustrated in the referenced result. Current can pass between the terminals $A$ and $B$ in a series circuit only if both of the switches $a$ and $b$ are closed. We will denote this combination of switches by $a \\wedge b$. Two switches $a$ and $b$ are in parallelCircuitparallel if they form a circuit of the type that appears in the referenced result. In the case of a parallel circuit, current can pass between $A$ and $B$ if either one of the switches is closed. We denote a parallel combination of circuits $a$ and $b$ by $a \\vee b$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean-section-algebra-of-circuits"
+      ],
+      "id": "term-boolean-series-parallel-circuits",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "series-parallel circuits",
+      "order": 51,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "We can build more complicated electrical circuits out of series and parallel circuits by replacing any switch in the circuit with one of these two fundamental types of circuits. Circuits constructed in this manner are called Circuitseries-parallelseries-parallel circuits.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-switching-circuit",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Every Boolean expression represents a switching circuit. For example, given the expression $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b)$, we can construct the circuit in [xref:boolean-figure-circuit-2]."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Every Boolean expression represents a switching circuit. For example, given the expression $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b)$, we can construct the circuit in [reference omitted]."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 9",
+      "order": 52,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "Every Boolean expression represents a switching circuit. For example, given the expression $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b)$, we can construct the circuit in the referenced result.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": [
+          "boolean-figure-circuit-2"
+        ]
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-theorem-circuit",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "The set of all circuits is a Boolean algebra."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "The set of all circuits is a Boolean algebra."
+        }
+      },
+      "is_block": true,
+      "kind": "theorem",
+      "name": "Lattices and Boolean Algebras: theorem 8",
+      "order": 53,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "The set of all circuits is a Boolean algebra.",
+      "theorem_like": true,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [],
+      "id": "boolean-example-circuit",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": "Given a complex circuit, we can now apply the techniques of Boolean algebra to reduce it to a simpler one. Consider the circuit in [xref:boolean-figure-circuit-2]. Since $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b) & = (a \\vee b) \\wedge (a \\vee b) \\wedge (a \\vee b')$ $& = (a \\vee b) \\wedge (a \\vee b')$ $& = a \\vee ( b \\wedge b')$ $& = a \\vee O$ $& = a$, we can replace the more complicated circuit with a circuit containing the single switch $a$ and achieve the same function."
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": "Given a complex circuit, we can now apply the techniques of Boolean algebra to reduce it to a simpler one. Consider the circuit in [reference omitted]. Since $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b) & = (a \\vee b) \\wedge (a \\vee b) \\wedge (a \\vee b')$ $& = (a \\vee b) \\wedge (a \\vee b')$ $& = a \\vee ( b \\wedge b')$ $& = a \\vee O$ $& = a$, we can replace the more complicated circuit with a circuit containing the single switch $a$ and achieve the same function."
+        }
+      },
+      "is_block": true,
+      "kind": "example",
+      "name": "Lattices and Boolean Algebras: example 10",
+      "order": 54,
+      "proof": "",
+      "section": "boolean-section-algebra-of-circuits",
+      "statement": "Given a complex circuit, we can now apply the techniques of Boolean algebra to reduce it to a simpler one. Consider the circuit in the referenced result. Since $(a \\vee b) \\wedge (a \\vee b') \\wedge (a \\vee b) & = (a \\vee b) \\wedge (a \\vee b) \\wedge (a \\vee b')$ $& = (a \\vee b) \\wedge (a \\vee b')$ $& = a \\vee ( b \\wedge b')$ $& = a \\vee O$ $& = a$, we can replace the more complicated circuit with a circuit containing the single switch $a$ and achieve the same function.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": [
+          "boolean-figure-circuit-2"
+        ]
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean"
+      ],
+      "id": "term-boolean-totally-ordered-set",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "totally ordered set",
+      "order": 55,
+      "proof": "",
+      "section": "boolean",
+      "statement": "Let $X$ be a poset such that for every $a$ and $b$ in $X$, either $a \\preceq b$ or $b \\preceq a$. Then $X$ is said to be a totally ordered set. Is $a \\mid b$ a total order on ${\\mathbb N}$? Prove that ${\\mathbb N}$, ${\\mathbb Z}$, ${\\mathbb Q}$, and ${\\mathbb R}$ are totally ordered sets under the usual ordering $\\leq$.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean"
+      ],
+      "id": "term-boolean-order-preserving",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "order-preserving",
+      "order": 56,
+      "proof": "",
+      "section": "boolean",
+      "statement": "Let $X$ and $Y$ be posets. A map $\\phi: X \\rightarrow Y$ is order-preserving if $a \\preceq b$ implies that $\\phi(a) \\preceq \\phi(b)$. Let $L$ and $M$ be lattices. A map $\\psi: L \\rightarrow M$ is a lattice homomorphism if $\\psi( a \\vee b ) = \\psi(a) \\vee \\psi(b)$ and $\\psi( a \\wedge b ) = \\psi(a) \\wedge \\psi(b)$. Show that every lattice homomorphism is order-preserving, but that it is not the case that every order-preserving homomorphism is a lattice homomorphism.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean"
+      ],
+      "id": "term-boolean-lattice-homomorphism",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "lattice homomorphism",
+      "order": 57,
+      "proof": "",
+      "section": "boolean",
+      "statement": "Let $X$ and $Y$ be posets. A map $\\phi: X \\rightarrow Y$ is order-preserving if $a \\preceq b$ implies that $\\phi(a) \\preceq \\phi(b)$. Let $L$ and $M$ be lattices. A map $\\psi: L \\rightarrow M$ is a lattice homomorphism if $\\psi( a \\vee b ) = \\psi(a) \\vee \\psi(b)$ and $\\psi( a \\wedge b ) = \\psi(a) \\wedge \\psi(b)$. Show that every lattice homomorphism is order-preserving, but that it is not the case that every order-preserving homomorphism is a lattice homomorphism.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean"
+      ],
+      "id": "term-boolean-boolean",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "Boolean",
+      "order": 58,
+      "proof": "",
+      "section": "boolean",
+      "statement": "A BooleanBoolean functionFunctionBoolean or switching function on $n$ variablesSwitching functionFunctionswitching is a map $f: \\{O, I\\}^n \\rightarrow \\{ 0, I\\}$. A Boolean polynomial is a special type of Boolean function: it is any type of Boolean expression formed from a finite combination of variables $x_1, \\ldots, x_n$ together with $O$ and $I$, using the operations $\\vee$, $\\wedge$, and $'$. The values of the functions are defined in the referenced result. Write a program to evaluate Boolean polynomials.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    },
+    {
+      "chapter": "boolean",
+      "chapter_title": "Lattices and Boolean Algebras",
+      "file": "src/boolean.xml",
+      "flags": [
+        "inline_term",
+        "generated_id",
+        "defined_in:boolean"
+      ],
+      "id": "term-boolean-switching-function-on-n-variables",
+      "input": {
+        "with_xrefs": {
+          "proof": "",
+          "statement": ""
+        },
+        "without_xrefs": {
+          "proof": "",
+          "statement": ""
+        }
+      },
+      "is_block": false,
+      "kind": "term",
+      "name": "switching function on n variables",
+      "order": 59,
+      "proof": "",
+      "section": "boolean",
+      "statement": "A BooleanBoolean functionFunctionBoolean or switching function on $n$ variablesSwitching functionFunctionswitching is a map $f: \\{O, I\\}^n \\rightarrow \\{ 0, I\\}$. A Boolean polynomial is a special type of Boolean function: it is any type of Boolean expression formed from a finite combination of variables $x_1, \\ldots, x_n$ together with $O$ and $I$, using the operations $\\vee$, $\\wedge$, and $'$. The values of the functions are defined in the referenced result. Write a program to evaluate Boolean polynomials.",
+      "theorem_like": false,
+      "xrefs": {
+        "proof": [],
+        "statement": []
+      }
+    }
+  ]
+}

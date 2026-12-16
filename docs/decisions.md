@@ -1462,3 +1462,13 @@ sha256: 6ab4309490dbbb5de0b63a64f66c1415f59158cdedb423d846b7a1a48cdcfcb0. Struct
 source theorems by mathlib edge count; exhaustive decide where finite-carrier
 instances exist, witness-only rows marked non-exhaustive; faithfulness per
 A2 — counterexamples to mistranslations do not count.
+
+
+### brief-9 generation volume cap (2026-12-16, before any truth test)
+
+Raw generation yielded 2043 candidates — beyond compile budget. Deterministic
+volume control applied BEFORE gating: at most 5 candidates per (module,
+operator), ordered by candidate id (name order) — unsupervised, no outcome
+information used. Resulting pool: 366 candidates
+(124 map-guided). The frozen per-module-per-operator cap of the tested list
+is thereby automatically satisfied.

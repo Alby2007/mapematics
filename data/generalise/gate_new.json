@@ -1,0 +1,824 @@
+{
+ "AlgEquiv.quotientBot_mk|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgEquiv.quotientBot_symm_mk|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.coe_fieldRange|tc-field-to-divisionring": {
+  "wellformed": false,
+  "error_lines": [
+   13,
+   12
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.equivFieldRange._proof_1|tc-field-to-divisionring": {
+  "wellformed": false,
+  "error_lines": [
+   16,
+   16
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.equivFieldRange._proof_2|tc-field-to-divisionring": {
+  "wellformed": false,
+  "error_lines": [
+   20,
+   19
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.equivFieldRange.match_1|tc-field-to-divisionring": {
+  "wellformed": false,
+  "error_lines": [
+   25,
+   24
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.equivFieldRange_apply_coe|tc-field-to-divisionring": {
+  "wellformed": false,
+  "error_lines": [
+   30,
+   29
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.liftOfSurjective._proof_1|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.liftOfSurjective._proof_2|tc-commring-to-ring": {
+  "wellformed": false,
+  "error_lines": [
+   37,
+   36
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "AlgHom.liftOfSurjective._proof_3|tc-commring-to-ring": {
+  "wellformed": false,
+  "error_lines": [
+   41,
+   40
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.casesOn|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   48
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.casesOn|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   56
+  ],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.mk|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.mk|tc-group-to-monoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.mul_comm|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_0.lean"
+ },
+ "CommGroup.recOn|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   8
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.recOn|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   16
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.rec|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   23
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.rec|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   30
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.toCancelCommMonoid._proof_1|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.toCancelCommMonoid.eq_1|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   38
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.toCancelCommMonoid|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "CommGroup.toCommMonoid|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.mem_subgroup_iff._simp_2|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   47,
+   47
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.mem_subgroup_iff._simp_2|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   50,
+   50
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.mem_subgroup_iff|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   53,
+   53
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.mem_subgroup_iff|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   56,
+   56
+  ],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.subgroup._proof_1|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.subgroup._proof_1|tc-group-to-monoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.subgroup._proof_2|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_1.lean"
+ },
+ "Con.subgroup._proof_2|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   4
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Con.subgroup._proof_3|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Con.subgroup._proof_3|tc-group-to-monoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Group.inv_mul_cancel|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Group.inv_mul_cancel|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   16
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.Quotient.commRing._proof_1|tc-commring-to-ring": {
+  "wellformed": false,
+  "error_lines": [
+   19
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.Quotient.commSemiring._proof_1|tc-commring-to-ring": {
+  "wellformed": false,
+  "error_lines": [
+   22
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.Quotient.commSemiring|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.coe_mem_inertia|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   28,
+   29,
+   29
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.coe_mem_inertia|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   32,
+   33,
+   33
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.eq_map_of_comap_eq_ker_sup|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.inertia|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   40
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.inertia|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   43
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.map_eq_iff_sup_ker_eq_of_surjective|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.map_radical_of_surjective|tc-commring-to-ring": {
+  "wellformed": false,
+  "error_lines": [
+   51,
+   51
+  ],
+  "batch": "gate_batch_2.lean"
+ },
+ "Ideal.mem_inertia|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   5
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "Ideal.mem_inertia|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   9
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "InvMemClass.coe_inv._simp_2|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_3.lean"
+ },
+ "InvMemClass.coe_inv._simp_2|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   16,
+   16
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "InvMemClass.coe_inv|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_3.lean"
+ },
+ "InvMemClass.coe_inv|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   24,
+   24
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.apply_ofInjective_symm|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   29,
+   29,
+   29
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.apply_ofInjective_symm|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   33,
+   33,
+   33
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_comp_rangeRestrict|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   36,
+   36
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_comp_rangeRestrict|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   39,
+   39
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_ker|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   42
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_ker|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   45
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_rangeRestrict|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   48,
+   48
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_rangeRestrict|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   51,
+   51
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.coe_range|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   54
+  ],
+  "batch": "gate_batch_3.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_9|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   4,
+   4
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'._proof_1|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'._proof_1|tc-group-to-monoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'.eq_1|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   24,
+   24,
+   24
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'.eq_1|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   29,
+   29,
+   29
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'_apply|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   33,
+   33
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'_apply|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   37,
+   37
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MonoidHom.mk'|tc-group-to-monoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.isDomain|tc-isdomain-to-nozerodivisors": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.map_div|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.map_div|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   58
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.map_inv|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.map_inv|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   64
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "MulEquiv.map_range_powMonoidHom|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   68
+  ],
+  "batch": "gate_batch_5.lean"
+ },
+ "SubgroupClass.toCommGroup.eq_1|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   5,
+   5,
+   5
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "Submonoid.isLocalizationMap_id|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   8
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "Submonoid.isLocalizationMap_iff_bijective|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   12,
+   12
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "Submonoid.isLocalizationMap_of_group|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   16
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "Subring.instIsDomainSubtypeMem|tc-isdomain-to-nozerodivisors": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "Subring.toCommRing._proof_1|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "Subring.toCommRing|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "SubringClass.instIsDomainSubtypeMem|tc-isdomain-to-nozerodivisors": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "SubringClass.toCommRing._proof_1|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "SubringClass.toCommRing|tc-commring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "_private.Mathlib.Algebra.Group.Subgroup.Ker.0.Subgroup.subgroupOf_map_powMonoidHom_eq_range._proof_1_2|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "_private.Mathlib.Algebra.Group.Subgroup.Ker.0.Subgroup.subgroupOf_map_powMonoidHom_eq_range._proof_1_3|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   44
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "_private.Mathlib.GroupTheory.MonoidLocalization.Basic.0.Submonoid.isLocalizationMap_iff_bijective.match_1_3|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   48
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "_private.Mathlib.GroupTheory.MonoidLocalization.Basic.0.Submonoid.isLocalizationMap_iff_bijective.match_1_5|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   52,
+   52,
+   52
+  ],
+  "batch": "gate_batch_7.lean"
+ },
+ "iterate_map_div|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_7.lean"
+ },
+ "QuotientGroup.Quotient.commGroup._proof_1|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "QuotientGroup.Quotient.commGroup._proof_2|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   7
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "QuotientGroup.Quotient.commGroup.eq_1|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   11,
+   11
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "RingHom.ker_isMaximal_of_surjective|tc-divisionring-to-ring": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "Set.injOn_iff_map_eq_one|tc-group-to-divisionmonoid": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "Set.injOn_iff_map_eq_one|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   25,
+   23
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.Normal.casesOn|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   30
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.Normal.casesOn|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   37,
+   39
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.Normal.conj_mem'|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   42
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.Normal.conj_mem'|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   45,
+   45
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.subgroupOf_map_powMonoidHom_eq_range|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   49
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.toCommGroup._proof_1|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.toCommGroup.eq_1|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   55,
+   55,
+   55
+  ],
+  "batch": "gate_batch_6.lean"
+ },
+ "Subgroup.toCommGroup|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "SubgroupClass.toCommGroup._proof_1|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_6.lean"
+ },
+ "MonoidHom.coe_range|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   4
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_1|tc-commgroup-to-group": {
+  "wellformed": true,
+  "error_lines": [],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_1|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   11,
+   11
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_1|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   15,
+   15
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_5|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   20,
+   20
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_5|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   23,
+   24
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_5|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   27,
+   28
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_7|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   32,
+   32
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_7|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   41,
+   41
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_7|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   51,
+   51
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_8|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   65,
+   66
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_8|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   70,
+   70
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_8|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   79,
+   79
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_9|tc-commgroup-to-group": {
+  "wellformed": false,
+  "error_lines": [
+   89,
+   89,
+   89
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "MonoidHom.domRestrictHomKerEquiv._proof_9|tc-group-to-divisionmonoid": {
+  "wellformed": false,
+  "error_lines": [
+   98,
+   98
+  ],
+  "batch": "gate_batch_4.lean"
+ },
+ "iterate_map_div|tc-group-to-monoid": {
+  "wellformed": false,
+  "error_lines": [
+   5,
+   5
+  ],
+  "batch": "gate_batch_8.lean"
+ }
+}

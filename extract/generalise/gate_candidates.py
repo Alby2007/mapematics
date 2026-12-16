@@ -1,5 +1,10 @@
 """Well-formedness gate: batch-compile candidates, each as `example : stmt := by sorry`.
 
+BUGFIX (same-day, before any freeze): the first run matched error lines with
+`[^:]+:line` which fails on Windows drive-letter paths (C:\...), silently
+reporting 288/288 well-formed. Fixed to match `.lean:line` — pre-freeze
+harness repair, no candidate data affected.
+
 Batches of 15 per file; parses errors per-candidate via the marker comments.
 Output: data/generalise/gate_results.json with per-candidate verdicts.
 """
@@ -52,7 +57,7 @@ def parse_results(output, cands):
     lines = output.split('\n')
     errlines = []
     for l in lines:
-        m = re.match(r'[^:]+:(\d+):\d+: error', l)
+        m = re.search(r'\.lean:(\d+):\d+: error', l)
         if m:
             errlines.append(int(m.group(1)))
     return errlines
@@ -76,7 +81,10 @@ def _record(fp, out, results):
 
 
 def main():
-    cands = [json.loads(l) for l in open(ROOT / 'data/generalise/raw_candidates.jsonl', encoding='utf-8')]
+    import sys as _sys
+    src = _sys.argv[1] if len(_sys.argv) > 1 else 'data/generalise/raw_candidates.jsonl'
+    out_name = _sys.argv[2] if len(_sys.argv) > 2 else 'data/generalise/gate_results.json'
+    cands = [json.loads(l) for l in open(ROOT / src, encoding='utf-8')]
     outdir = LEAN / 'generalise' / 'gate'
     files = write_batches(cands, outdir)
     print(f'{len(files)} batch files for {len(cands)} candidates', flush=True)
@@ -94,7 +102,7 @@ def main():
             _record(fp, out, results)
             done = sum(1 for v in results.values() if v['wellformed'])
             print(f'{fp.name}: cumulative wellformed {done}/{len(results)}', flush=True)
-            json.dump(results, open(ROOT / 'data/generalise/gate_results.json', 'w'), indent=1)
+            json.dump(results, open(ROOT / out_name, 'w'), indent=1)
     if False:
         pass
     for fi, fp in enumerate([]):
@@ -118,7 +126,7 @@ def main():
         done = sum(1 for v in results.values() if v['wellformed'])
         print(f'{fp.name}: cumulative wellformed {done}/{len(results)}', flush=True)
         # checkpoint after every batch
-        json.dump(results, open(ROOT / 'data/generalise/gate_results.json', 'w'), indent=1)
+        json.dump(results, open(ROOT / out_name, 'w'), indent=1)
     wf = sum(1 for v in results.values() if v['wellformed'])
     print(f'gate complete: {wf}/{len(results)} well-formed')
 

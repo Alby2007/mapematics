@@ -79,16 +79,46 @@ def main():
             for rd in pair.get(side, []):
                 map_decls.setdefault(rd, []).append(pair['pair_id'] + ':tier' + str(pair['tier']))
 
+    # neighbour rule (frozen): declarations sharing a module with a dictionary
+    # realization carry the pair as motivating evidence
+    map_mods = {}
+    for d in map_decls:
+        if d in stmts and stmts[d].get('module', '?') != '?':
+            map_mods.setdefault(stmts[d]['module'], []).extend(map_decls[d])
+
+    def evidence_for(d, module):
+        if d in map_decls:
+            return ';'.join(map_decls[d]), True
+        if module in map_mods:
+            ev = sorted(set(map_mods[module]))
+            return ';'.join(ev[:2]) + ':neighbour', True
+        return 'blind', False
+
+    # source pool: aligned-concept realizations PLUS neighbours in map modules
+    # (frozen rule: sources include direct mathlib neighbours)
+    pool = {}
+    for disc, decls in inv.items():
+        for d in decls:
+            pool[d] = disc
+    for mod in map_mods:
+        for name, info in stmts.items():
+            if info.get('module') == mod and name not in pool:
+                pool[name] = 'neighbour:' + mod
+    print(f'source pool: {len(pool)} declarations')
+
     out = []
     seen = set()
     n_map, n_blind = 0, 0
-    for disc, decls in inv.items():
+    for d, disc in pool.items():
+        if True:
+            pass
+    for disc, decls in [('_pool', list(pool))]:
         for d in decls:
             if d not in stmts:
                 continue
             info = stmts[d]
             raw = normalize_universes(info['statement'])
-            guided = d in map_decls
+            disc = pool.get(d, '?')
             # typeclass weakening operators
             for op_id, transforms in TC_TRANSFORMS.items():
                 cls_from, cls_to = transforms[0]
@@ -104,7 +134,8 @@ def main():
                 if cid in seen:
                     continue
                 seen.add(cid)
-                evidence = ';'.join(map_decls[d]) if guided else 'blind'
+                ev_text, guided = evidence_for(d, stmts[d].get('module', '?'))
+                evidence = ev_text
                 out.append({
                     'id': cid, 'source_decl': d, 'operator': op_id,
                     'kind': 'map_guided' if guided else 'blind',
@@ -127,7 +158,8 @@ def main():
                 if cid in seen:
                     continue
                 seen.add(cid)
-                evidence = ';'.join(map_decls[d]) if guided else 'blind'
+                ev_text, guided = evidence_for(d, stmts[d].get('module', '?'))
+                evidence = ev_text
                 out.append({
                     'id': cid, 'source_decl': d, 'operator': op_id,
                     'kind': 'map_guided' if guided else 'blind',

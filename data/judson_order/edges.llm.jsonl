@@ -1,0 +1,51 @@
+{"src": "judson-boolean-theorem-1", "dst": "term-boolean-least-upper-bound", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "proof: \"By the definition of the least upper bound\""}
+{"src": "judson-boolean-theorem-1", "dst": "term-boolean-greatest-lower-bound", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "dual argument for glb uniqueness"}
+{"src": "judson-boolean-theorem-1", "dst": "term-boolean-antisymmetric", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"Therefore u1 = u2 by antisymmetry\""}
+{"src": "judson-boolean-theorem-1", "dst": "term-boolean-partially-ordered-set", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "poset X in the statement"}
+{"src": "judson-boolean-theorem-2", "dst": "term-boolean-lattice", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "L a lattice"}
+{"src": "judson-boolean-theorem-2", "dst": "term-boolean-join", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "operations vee/wedge"}
+{"src": "judson-boolean-theorem-2", "dst": "term-boolean-meet", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "operations vee/wedge"}
+{"src": "judson-boolean-theorem-2", "dst": "judson-boolean-theorem-1", "relation": "proof_uses", "confidence": 0.9, "provenance": "llm", "evidence": "equality of two least upper bounds requires uniqueness (theorem 1)"}
+{"src": "judson-boolean-theorem-2", "dst": "term-boolean-least-upper-bound", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "proof argues via upper bounds throughout"}
+{"src": "judson-boolean-theorem-2", "dst": "term-boolean-antisymmetric", "relation": "proof_uses", "confidence": 0.9, "provenance": "llm", "evidence": "equality of the two lubs of {a,b,c} by mutual bound"}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-reflexive", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"a preceq a and preceq is reflexive\""}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-antisymmetric", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "antisymmetry proof step"}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-transitive", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "transitivity proof step"}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-partially-ordered-set", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"We first show L is a poset\""}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-lattice", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "L is a lattice conclusion"}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-least-upper-bound", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "proves vee is the lub"}
+{"src": "boolean-theorem-partial-order", "dst": "term-boolean-greatest-lower-bound", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "glb part left as exercise but invoked"}
+{"src": "boolean-theorem-distributive-lattice", "dst": "judson-boolean-theorem-2", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "commutative/associative/absorption laws applied stepwise in the chain of equalities"}
+{"src": "boolean-theorem-distributive-lattice", "dst": "term-boolean-distributive", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "distributive lattice definition"}
+{"src": "boolean-theorem-distributive-lattice", "dst": "term-boolean-lattice", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "L a lattice"}
+{"src": "judson-boolean-theorem-5", "dst": "boolean-theorem-partial-order", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"the conditions of [boolean-theorem-partial-order] are met\" (explicit xref)"}
+{"src": "judson-boolean-theorem-5", "dst": "boolean-theorem-distributive-lattice", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"by [boolean-theorem-partial-order], [boolean-theorem-distributive-lattice], and our hypothesis\" (explicit xref)"}
+{"src": "judson-boolean-theorem-5", "dst": "term-boolean-complemented", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"since we know that B is complemented by (5)\""}
+{"src": "judson-boolean-theorem-5", "dst": "term-boolean-largest-element", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "I shown largest"}
+{"src": "judson-boolean-theorem-5", "dst": "term-boolean-smallest-element", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "O shown smallest"}
+{"src": "judson-boolean-theorem-5", "dst": "term-boolean-boolean-algebra", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "Boolean algebra definition both directions"}
+{"src": "judson-boolean-theorem-6", "dst": "judson-boolean-theorem-5", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "proof chains absorption/distributive/identity axioms of theorem 5"}
+{"src": "judson-boolean-theorem-6", "dst": "term-boolean-complemented", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "complement a-prime used throughout"}
+{"src": "judson-boolean-theorem-6", "dst": "judson-boolean-theorem-2", "relation": "proof_uses", "confidence": 0.9, "provenance": "llm", "evidence": "absorption and commutative laws applied"}
+{"src": "judson-boolean-lemma-1", "dst": "term-boolean-atom", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "atom definition drives the descent"}
+{"src": "judson-boolean-lemma-1", "dst": "term-boolean-finite-boolean-algebra", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"Since B is a finite Boolean algebra, this chain must be finite\""}
+{"src": "boolean-lemma-zero-vee", "dst": "term-boolean-atom", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "atoms a, b central"}
+{"src": "boolean-lemma-zero-vee", "dst": "term-boolean-greatest-lower-bound", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"a wedge b is the greatest lower bound\""}
+{"src": "boolean-lemma-partial-order-equivalence", "dst": "judson-boolean-theorem-6", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "De Morgan law (a vee b)\u2032 = a\u2032 wedge b\u2032 applied in (1)=>(2)"}
+{"src": "boolean-lemma-partial-order-equivalence", "dst": "judson-boolean-theorem-5", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "complement/identity axioms throughout"}
+{"src": "judson-boolean-lemma-4", "dst": "boolean-lemma-partial-order-equivalence", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"By [boolean-lemma-partial-order-equivalence], b wedge c-prime neq O\" (explicit xref)"}
+{"src": "judson-boolean-lemma-4", "dst": "judson-boolean-lemma-1", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"there exists an atom a such that a preceq b wedge c-prime\" \u2014 the atom-existence lemma applied to the nonzero element b wedge c-prime"}
+{"src": "lemma-atoms", "dst": "judson-boolean-lemma-4", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"there exists an atom a such that a preceq b and a not-preceq b1\" \u2014 exactly lemma 4"}
+{"src": "lemma-atoms", "dst": "boolean-lemma-zero-vee", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"by [boolean-lemma-zero-vee], a = a_i\" (explicit xref)"}
+{"src": "lemma-atoms", "dst": "term-boolean-antisymmetric", "relation": "proof_uses", "confidence": 0.95, "provenance": "llm", "evidence": "\"then the lemma is true by antisymmetry\""}
+{"src": "lemma-atoms", "dst": "term-boolean-atom", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "atoms in statement"}
+{"src": "boolean-theorem-classification-boolean-algebra", "dst": "lemma-atoms", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "\"By [lemma-atoms], we can write a uniquely as a join of atoms\" (explicit xref)"}
+{"src": "boolean-theorem-classification-boolean-algebra", "dst": "term-boolean-isomorphism", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "phi shown bijective structure-preserving"}
+{"src": "boolean-theorem-classification-boolean-algebra", "dst": "term-boolean-power-set", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "isomorphic to P(X)"}
+{"src": "boolean-theorem-classification-boolean-algebra", "dst": "term-boolean-finite-boolean-algebra", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "finite Boolean algebra hypothesis"}
+{"src": "boolean-theorem-classification-boolean-algebra", "dst": "boolean-lemma-zero-vee", "relation": "proof_uses", "confidence": 0.85, "provenance": "llm", "evidence": "uniqueness of atom decomposition rests on distinct atoms meeting to zero (via lemma-atoms)"}
+{"src": "judson-boolean-corollary-1", "dst": "boolean-theorem-classification-boolean-algebra", "relation": "proof_uses", "confidence": 1.0, "provenance": "llm", "evidence": "immediate from isomorphism with P(X): |P(X)| = 2^|X|"}
+{"src": "boolean-theorem-circuit", "dst": "term-boolean-boolean-algebra", "relation": "statement_uses", "confidence": 1.0, "provenance": "llm", "evidence": "Boolean algebra in conclusion"}
+{"src": "boolean-theorem-circuit", "dst": "term-boolean-series", "relation": "statement_uses", "confidence": 0.95, "provenance": "llm", "evidence": "series circuits"}
+{"src": "boolean-theorem-circuit", "dst": "term-boolean-parallel", "relation": "statement_uses", "confidence": 0.95, "provenance": "llm", "evidence": "parallel circuits"}
+{"src": "boolean-theorem-circuit", "dst": "term-boolean-switch", "relation": "statement_uses", "confidence": 0.9, "provenance": "llm", "evidence": "switches"}
