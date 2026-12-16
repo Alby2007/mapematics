@@ -62,3 +62,6 @@ data/bridges/judson_alone/statement.jsonl
 data/bridges/judson_alone/mathlib.jsonl
 data/bridges/judson_alone/combined.jsonl
 data/bridges/judson_alone/proofreuse.jsonl
+
+# working artifacts: extraction caches, cloned sources, logs
+cache/
