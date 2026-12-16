@@ -65,6 +65,10 @@ def slugify(label: str) -> str:
 
 def parse_chapter(path: Path, chapter: str, discipline: str):
     text = path.read_text(encoding="utf-8", errors="replace")
+    # strip latex comments before anything else: the source contains
+    # commented-out duplicate environments that must not parse.
+    # (a % not preceded by a backslash starts a comment to end of line)
+    text = re.sub(r"(?m)(?<!\\)%[^\n]*", "", text)
     nodes = []
     edges = []
     labels = {}  # latex label -> node id

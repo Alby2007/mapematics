@@ -183,14 +183,10 @@ intro_groups-theorem-unique-soln:
   p: []
 intro_groups-theorem-6:
   s:
-  - [term-intro_groups-group, 0.9, group property]
-  p: []
-intro_groups-theorem-7:
-  s:
   - [term-intro_groups-inverse, 0.99, inverse of inverse]
   - [term-intro_groups-group, 0.9, in groups]
   p: []
-intro_groups-theorem-8:
+intro_groups-theorem-7:
   s:
   - [term-intro_groups-inverse, 0.99, inverse of a product reverses order]
   - [term-intro_groups-group, 0.9, in groups]
@@ -282,7 +278,7 @@ intro_groups-problem-introducing-v4:
   - [term-intro_groups-binary-operation, 0.8, rectangle symmetries]
   - [term-intro_groups-group, 0.8, V4 as a group]
   p: []
-intro_groups-theorem-11:
+intro_groups-theorem-10:
   s:
   - [term-intro_groups-group, 0.95, latin-square property of group tables]
   - [intro_groups-theorem-unique-soln, 0.85, unique solutions force each element once per row]
@@ -335,12 +331,12 @@ intro_groups-problem-54:
   s:
   - [term-intro_groups-cayley-diagram, 0.9, non-diagrams fail group properties]
   p: []
-intro_groups-theorem-12:
+intro_groups-theorem-11:
   s:
   - [term-intro_groups-cayley-diagram, 0.95, arrow uniqueness in diagrams]
   - [intro_groups-theorem-unique-soln, 0.8, unique solutions force uniqueness]
   p: []
-intro_groups-theorem-13:
+intro_groups-theorem-12:
   s:
   - [term-intro_groups-cayley-diagram, 0.95, connectedness]
   - [term-intro_groups-generating-set, 0.9, generation is what connects the diagram]
@@ -350,7 +346,7 @@ intro_groups-problem-55:
   - [term-intro_groups-cayley-diagram, 0.9, equal words as paths]
   - [term-intro_groups-word, 0.85, words]
   p: []
-intro_groups-theorem-14:
+intro_groups-theorem-13:
   s:
   - [term-intro_groups-cayley-diagram, 0.95, cycles in finite diagrams]
   p: []

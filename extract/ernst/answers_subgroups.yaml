@@ -261,7 +261,7 @@ subgroups_isomorphisms-problem-41:
 subgroups_isomorphisms-problem-42:
   s:
   - [term-intro_groups-group, 0.85, order-4 tables]
-  - [intro_groups-theorem-11, 0.8, the latin square property constrains tables]
+  - [intro_groups-theorem-10, 0.8, the latin square property constrains tables]
   p: []
 subgroups_isomorphisms-theorem-image-of-cyclic-group:
   s:

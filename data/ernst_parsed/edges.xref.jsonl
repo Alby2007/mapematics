@@ -25,7 +25,6 @@
 {"confidence": 1.0, "cross_discipline": false, "dst": "subgroups_isomorphisms-problem-lattice-d3", "provenance": "xref", "relation": "statement_uses", "src": "subgroups_isomorphisms-problem-21"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "intro_groups-problem-make-cayley-diagrams", "provenance": "xref", "relation": "statement_uses", "src": "subgroups_isomorphisms-problem-21"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "provenance": "xref", "relation": "statement_uses", "src": "subgroups_isomorphisms-problem-43"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-computing-orders", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-cyclic-or-not"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-cyclic-or-not", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-computing-orders"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-subgroup-generated-by-matrix", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-10"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-theorem-order-of-power", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-19"}
@@ -37,12 +36,12 @@
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-s4", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-42"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-cayley-diagrams-for-s4", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-60"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-more-cayley-diagrams-for-s4", "provenance": "xref", "relation": "statement_uses", "src": "families-problem-60"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "products_quotients-theorem-product-of-subgroups", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-10"}
+{"confidence": 1.0, "cross_discipline": false, "dst": "products_quotients-theorem-product-of-subgroups", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-9"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-problem-left-cosets-d3", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-bad-quotient"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-problem-normal-in-d3", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-14"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-theorem-index2", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-14"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-cayley-diagrams-for-a4", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-15"}
-{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-problem-not-normal-in-a4", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-15"}
+{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-problem-normal-in-d3", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-13"}
+{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-theorem-index2", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-13"}
+{"confidence": 1.0, "cross_discipline": false, "dst": "families-problem-cayley-diagrams-for-a4", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-14"}
+{"confidence": 1.0, "cross_discipline": false, "dst": "cosets_lagrange_normal-problem-not-normal-in-a4", "provenance": "xref", "relation": "statement_uses", "src": "products_quotients-problem-14"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "homomorphisms-problem-homomorphism", "provenance": "xref", "relation": "statement_uses", "src": "homomorphisms-problem-3"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "homomorphisms-theorem-trivial-homomorphism", "provenance": "xref", "relation": "statement_uses", "src": "homomorphisms-problem-4"}
 {"confidence": 1.0, "cross_discipline": false, "dst": "homomorphisms-problem-q8to-v4", "provenance": "xref", "relation": "statement_uses", "src": "homomorphisms-problem-11"}

@@ -1,7 +1,7 @@
 {
  "cosets_lagrange_normal": {
   "discipline": "group",
-  "environments": 43,
+  "environments": 41,
   "file": "CosetsLagrangeNormal",
   "labels": 13,
   "proofs": 0,
@@ -25,7 +25,7 @@
  },
  "intro_groups": {
   "discipline": "group",
-  "environments": 83,
+  "environments": 82,
   "file": "IntroGroups",
   "labels": 31,
   "proofs": 0,
@@ -36,12 +36,12 @@
   "environments": 57,
   "file": "IntroRings",
   "labels": 5,
-  "proofs": 1,
+  "proofs": 0,
   "terms": 25
  },
  "products_quotients": {
   "discipline": "group",
-  "environments": 52,
+  "environments": 50,
   "file": "ProductsQuotients",
   "labels": 6,
   "proofs": 0,
@@ -57,8 +57,8 @@
  },
  "totals": {
   "cross_discipline_refs": 0,
-  "nodes": 519,
+  "nodes": 514,
   "unresolved_refs": 13,
-  "xref_edges": 51
+  "xref_edges": 50
  }
 }
