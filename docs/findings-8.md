@@ -288,6 +288,24 @@ outcomes: all 4 disproofs and 5 of 6 compositions are in it.
 (t-dim-3 of the same cluster was proved — an exact-miss on
 `Module.Basis.indexEquiv`.)
 
+## Part F — final publication record
+
+Pushed to <https://github.com/Alby2007/mapematics>, no force-push anywhere:
+
+| ref | commit |
+|---|---|
+| `master` / `brief-8` | `e19c7f6a2bf64ccc92f5857d9eebc775fcd1836a` |
+| `brief-8-freeze-dictionary` | `f81a14655d92c3c918d341f088cc7a79863f74ad` |
+| `brief-8-freeze-candidates` | `c4b1fe75652b091cb5d48048c2115b2febc466dc` |
+| `group-theory-v3.1` (pre-existing) | `0bebe1b13eba023e9cdbaed90157df93c98d078c` |
+
+Part-0 rechecks on the final history: no credential-pattern matches (the
+only hits are the test file's own pattern literals), no blobs over 50 MB
+in any commit, licences as recorded in Part 0. Freeze ordering on GitHub:
+`f81a146` (dictionary, also its own tag) precedes `c4b1fe7` (candidates)
+precedes the first `lean/predictions_v2/d1` test-file commit — verifiable
+in the remote history as pushed.
+
 ## Notes
 
 - Blind checks skipped again: no `ANTHROPIC_API_KEY` present.
