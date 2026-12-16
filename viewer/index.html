@@ -39,6 +39,8 @@
           <option value="concepts_v3">alignment v3</option>
           <option value="concepts_ring">ring theory (v1.1)</option>
           <option value="concepts_combined">combined (group + ring)</option>
+          <option value="concepts_ernst">ernst (inquiry-based)</option>
+          <option value="concepts_canonical">canonical (both books)</option>
         </select>
     </span>
     <span id="status">choose a dataset</span>
@@ -356,7 +358,7 @@ function realizationBlock(realizations, source) {
   const rows = realizations.filter(r => r.source === source);
   if (!rows.length) return `(no ${source} realizations)\n`;
   return rows.map(r =>
-    `  [${r.role}] ${r.node_id}\n    ${escapeHtml((r.statement || "").slice(0, 300))}`
+    `  [${r.role || "realizes"}] ${r.node_id || r.concept_id}\n    ${escapeHtml((r.statement || "").slice(0, 300))}`
   ).join("\n") + "\n";
 }
 
@@ -378,6 +380,8 @@ function showDetails(id) {
       (n.alignConf != null ? `  confidence ${(+n.alignConf).toFixed(2)}` : "") +
       (n.alignJust ? `\njustification: ${escapeHtml(n.alignJust)}` : "") +
       `\n\n--- judson realizations (${j.length}) ---\n` + realizationBlock(n.realizations, "judson") +
+      (n.realizations.some(r => r.source === "ernst") ?
+        `\n--- ernst realizations (${n.realizations.filter(r => r.source === "ernst").length}) ---\n` + realizationBlock(n.realizations, "ernst") : "") +
       `\n--- mathlib realizations (${m.length}) ---\n` + realizationBlock(n.realizations, "mathlib") +
       `\n--- outgoing (depends on), ${out.length} ---\n` + out.map(ei => edgeLine(ei, true)).join("\n") +
       `\n--- incoming (depended on by), ${inn.length} ---\n` + inn.map(ei => edgeLine(ei, false)).join("\n") +
