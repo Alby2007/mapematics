@@ -1,0 +1,37 @@
+# Source configuration: Dana C. Ernst, An Inquiry-Based Approach to Abstract Algebra.
+# Pinned: github.com/dcernst/IBL-AbstractAlgebra ConstructionZone @ 4938b98fd1d26d18d040e410ae88a5be42eeb05e
+# The conventions block records how THIS SOURCE uses terms that differ between
+# authors (Brief 5 Part A1).
+name: ernst
+title: "An Inquiry-Based Approach to Abstract Algebra"
+author: "Dana C. Ernst"
+
+conventions:
+  # Ernst's rings do NOT require a multiplicative identity: IntroRings def 1 is
+  # abelian-group addition + associative multiplication + distributivity, the
+  # same convention as Judson. "ring with 1" is a separate stronger definition,
+  # and Ernst explicitly requires 1 != 0 for division rings, integral domains,
+  # and the maximal/prime ideal sections.
+  rings_unital: false
+  # Ring homomorphisms need not preserve 1 even when both rings have one;
+  # Problem 15 of IntroRings has students prove phi(1_R) is the identity of the
+  # IMAGE only — the onto subtlety is explicit in the text.
+  ring_homs_unital: false
+  # Ideals are two-sided unless otherwise stated (left/right defined but the
+  # unqualified word means two-sided).
+  ideals: two-sided
+  # Ernst's "ring with 1" does not globally require 1 != 0 (the zero ring is
+  # explicitly discussed as a ring with 1 in Example 1!), but division rings,
+  # integral domains and the ideal sections assume 1 != 0 locally.
+  ring_with_unity_nontrivial: false
+  # Ernst's integral domains are commutative by definition.
+  integral_domain_commutative: true
+  # Ernst's fields are commutative (commutative division ring).
+  field_commutative: true
+  # Group homomorphisms are unital in consequence, not by axiom — same as mathlib.
+  # Ernst's groups always have identity (standard).
+  groups_unital: true
+
+notes:
+  - "Ernst is inquiry-based: most results are problems for students, without proofs. The graph has statement_uses edges but almost no proof_uses edges."
+  - "Coverage: groups through the First Isomorphism Theorem (+ second/third/correspondence stated), rings through quotients by maximal and prime ideals. No Sylow theory, no polynomial rings, no UFDs."

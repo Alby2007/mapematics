@@ -1,0 +1,26 @@
+# Ernst alignment table, batch 4: the concepts missed in batches 1-3.
+
+GROUP_THEOREMS4 = {
+    "families-corollary-4": ("exact", [("IsOfFinOrder.pow_eq_pow_iff_modEq", "states")], 0.9,
+        "equal powers iff congruent mod the order — the modEq form of the power criterion", None),
+    "families-corollary-8": ("reformulated", [("Subgroup.zpowers", "characterizes")], 0.8,
+        "rotations form a (cyclic) subgroup of Dn — the zpowers of the rotation is a subgroup by construction", None),
+    "families-definition-4": ("exact", [("Equiv.Perm", "defines")], 0.9,
+        "Sn is the permutation type Equiv.Perm on n letters", None),
+    "families-definition-integers-modn": ("exact", [("ZMod", "defines")], 0.9,
+        "Zn is mathlib's ZMod n; Un is its unit group", None),
+    "families-theorem-25": ("exact", [("DihedralGroup", "characterizes")], 0.85,
+        "Dn is a non-abelian group of order 2n — mathlib's DihedralGroup card and group structure", None),
+    "families-theorem-27": ("reformulated", [("DihedralGroup", "characterizes")], 0.8,
+        "the dihedral relations r^n = 1, s^2 = 1, srs = r^{-1} — mathlib's DihedralGroup is defined by exactly these relations",
+        None),
+    "families-theorem-generators-dn": ("reformulated", [("DihedralGroup", "characterizes")], 0.8,
+        "r and s generate Dn — mathlib defines DihedralGroup by the rotation/reflection presentation", None),
+    "families-theorem-mod-divisiblity": ("exact", [("Int.modEq_iff_dvd", "states")], 0.9,
+        "congruence iff divisibility of difference — the modEq characterization", None),
+    "families-theorem-zn-iso-to-rn": ("reformulated", [("IsCyclic.unique_zpow_zmod", "states")], 0.85,
+        "Zn iso to the rotation group — both are cyclic of order n; mathlib classifies cyclic groups by zmod instead",
+        None),
+    "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s": ("exact", [("Subgroup.closure", "states")], 0.95,
+        "the generated subgroup is the smallest containing S — exactly the closure construction's defining property", None),
+}
