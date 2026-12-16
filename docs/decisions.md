@@ -1453,3 +1453,12 @@ Candidate rules frozen in advance (B2):
   with NO map guidance (operators tc-* only), disjoint from both
 - every candidate records its motivating map evidence (dictionary pair,
   analogy score, or 'blind')
+
+
+### brief-9 boundary-search freeze (2026-12-16) — pre-registration
+
+data/boundaries/search_space.json frozen BEFORE any boundary search runs.
+sha256: 6ab4309490dbbb5de0b63a64f66c1415f59158cdedb423d846b7a1a48cdcfcb0. Structures and sizes per file; per-pair budget 10 most-used
+source theorems by mathlib edge count; exhaustive decide where finite-carrier
+instances exist, witness-only rows marked non-exhaustive; faithfulness per
+A2 — counterexamples to mistranslations do not count.

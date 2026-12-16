@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "frozen": "2026-12-16",
+ "structures": {
+  "groups": {
+   "small": [
+    "ZMod 2 as additive",
+    "ZMod 3 as additive",
+    "ZMod 4 as additive",
+    "ZMod 6 as additive",
+    "ZMod 8 as additive",
+    "S3 (Equiv.Perm (Fin 3))",
+    "units of ZMod 8 (Klein four)",
+    "quaternion-like order-8 if encodable"
+   ],
+   "method": "decide over finite carriers where instances exist; explicit witness enumeration otherwise",
+   "max_order": 8
+  },
+  "rings": {
+   "small": [
+    "ZMod 2",
+    "ZMod 4",
+    "ZMod 6",
+    "ZMod 8",
+    "ZMod 2 x ZMod 2",
+    "upper triangular 2x2 over ZMod 2 (noncommutative, order 8)",
+    "sequence ring N -> ZMod 2 (infinite \u2014 witness-only for non-Hopfian type)"
+   ],
+   "matrix_rings": [
+    "Matrix (Fin 2) (Fin 2) (ZMod 2)"
+   ],
+   "max_order": 16
+  },
+  "fields": {
+   "small": [
+    "ZMod 2",
+    "ZMod 3",
+    "ZMod 5",
+    "ZMod 7",
+    "GF(4) via ZMod2[x]/(x^2+x+1) where encodable",
+    "Q",
+    "ZModp 2 via ZMod"
+   ],
+   "division": [
+    "Quaternion over Q or R (for Field->DivisionRing transfers, per Wedderburn no finite noncommutative counterexamples exist)"
+   ],
+   "max_order": 8
+  },
+  "modules_linear": {
+   "small": [
+    "Fin 2 -> ZMod 2",
+    "Fin 3 -> ZMod 2",
+    "ZMod 2 x ZMod 2 as ZMod-2 module",
+    "Z as Z-module where decide impossible \u2014 witness-only"
+   ],
+   "max_dim": 3
+  }
+ },
+ "per_pair_budget": {
+  "source_theorems": 10,
+  "selection": "most-used source theorems by mathlib edge count in the extraction scope, ties broken by name",
+  "translation": "same faithfulness rules as A2 \u2014 a counterexample to a mistranslation does not count"
+ },
+ "outcome_vocabulary": [
+  "holds",
+  "fails",
+  "open",
+  "ill_formed_after_test"
+ ],
+ "note": "exhaustive means decide over the enumerated finite carrier; witness-only rows are marked non-exhaustive"
+}
