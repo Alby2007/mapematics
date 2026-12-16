@@ -1400,3 +1400,10 @@ own hypotheses and are reported as such.
 Review sample v3: regenerated at the end of the pipeline byte-identical
 (seeded, input alignment unchanged since A2) — the committed artifact is
 the final-generation one. sha256 of file recorded in the sample header.
+
+
+### Test-suite state at the brief-8 tag (2026-12-16)
+
+Full suite: 141 passed, 1 skipped (the skip is the API-key-dependent blind
+check). Brief-8-specific tests: 17 passed. Recorded here so the write-up
+can cite it.

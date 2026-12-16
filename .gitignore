@@ -87,3 +87,5 @@ data/mathlib_rings/edges.jsonl
 data/bridges/fields_analogy/statement.jsonl
 data/.upload_state.json
 .vscode/
+paper/node_modules/
+paper/package-lock.json
