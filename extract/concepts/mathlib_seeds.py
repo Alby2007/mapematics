@@ -33,7 +33,12 @@ def main() -> int:
     parser.add_argument("--resolution", type=Path, default=Path("data/mathlib/yaml_resolution.json"))
     parser.add_argument("--nodes", type=Path, default=Path("data/mathlib/nodes.jsonl"))
     parser.add_argument("--out", type=Path, default=Path("data/concepts/mathlib_seed_concepts.jsonl"))
+    parser.add_argument("--topic-keywords", default="group",
+        help="comma-separated lowercase keywords; a topic matches if any keyword appears in it")
+    parser.add_argument("--id-prefix", default="",
+        help="prefix for seed concept ids (fields build uses 'ml-' to namespace them)")
     args = parser.parse_args()
+    keywords = tuple(k.strip() for k in args.topic_keywords.split(",") if k.strip())
 
     resolution = json.loads(args.resolution.read_text(encoding="utf-8"))
     nodes = {n["id"]: n for n in load_jsonl(args.nodes)}
@@ -44,7 +49,7 @@ def main() -> int:
         if entry["status"] != "resolved":
             skipped["unresolved"] += 1
             continue
-        if "group" not in entry["topic"].lower():
+        if not any(k in entry["topic"].lower() for k in keywords):
             skipped["not_group_topic"] += 1
             continue
         node = nodes.get(entry["value"])
@@ -52,7 +57,7 @@ def main() -> int:
             skipped["not_in_graph"] += 1
             continue
         leaf = entry["topic"].split(">")[-1].strip()
-        slug = slugify(leaf)
+        slug = args.id_prefix + slugify(leaf)
         concept = concepts.setdefault(
             slug,
             {
