@@ -41,3 +41,15 @@ for anyone reproducing the analyses without rerunning extraction.
 | data/mathlib_rings3/nodes.full.jsonl | 25748354 | 65ad1c533e03c63cf30435d648c6cca296af9578397ce533361588baa69dd874 |
 | data/mathlib_rings3/nodes.jsonl | 16284185 | e33b4afecacf86006c94063612217ac32fa6a8e33393de339f5a1a6e28c5d5cd |
 | data/mathlib_rings3/raw_environment.jsonl | 54485047 | 6a3973e23c39af159d474a5e93575c69d0b599af10a2320cfcbfcb59c637d34d |
+
+
+Brief 9 additions (order-theory extraction outputs — also carried in git
+for completeness, uploaded here for consistency):
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/mathlib_order/raw_environment.jsonl | 5157899 | 1cf972937959f7180cc285426b2281e1b60704287101873b9096cfce3be18036 |
+| data/mathlib_order/nodes.jsonl | 1850775 | cbbe98af7032fc19d63dc1174c6bb8fa06c3c297949f1dd8ab466f30f5d3ff36 |
+| data/mathlib_order/nodes.full.jsonl | 3134234 | 70770829661ba4bff9bfd01c4fca8d192502f59cdd0be4d947b85755e5daec9b |
+| data/mathlib_order/edges.jsonl | 10519550 | bf89d21474d4628db91490fd345d675696305258dee56b8f5f5d632349e2eddc |
+| data/mathlib_order/edges.full.jsonl | 19491759 | d1160a2045441b2e0fe65271c65e80d9e329c719adb95f662419eed1af261f81 |

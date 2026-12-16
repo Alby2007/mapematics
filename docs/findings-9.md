@@ -204,3 +204,43 @@ order-algebra bridge is infrastructure-level in mathlib's organization.
 - the exact? `[apply]` parsing bug from Brief 8 recurred in the first generalise harness run
   and was corrected the same way — the durable lesson: always reparse offline.
 - blind second-model checks not run — no ANTHROPIC_API_KEY in environment (as in Briefs 3-8).
+
+
+---
+
+## Limitations specific to this brief
+
+1. **The agent phase did not run for 78 open candidates** — the outcome table is
+   severely censored. All B5 comparisons are preliminary; the guided-vs-blind rates
+   (0.15 vs 0.047 on resolved testable candidates) measure cheap exact?-visible
+   resolutions, not the full distribution.
+2. The 15 type/structure-former candidates expose a pipeline blind spot: weakening a
+   definition's typeclass is not a testable proposition in this design. The interesting
+   form of that question — does the construction still make sense — needs a different
+   harness.
+3. Hypothesis-dropping operators barely generated: pretty-printed statements rarely
+   carry explicit Finite/Fintype binders in extractable positions.
+4. Order-theory scoring rests on 18 edges — the chapter is small; null comparisons are
+   indicative at best. Correspondence-v3 bridge integration deferred.
+5. Blind second-model checks never run — no ANTHROPIC_API_KEY (as in Briefs 3-8).
+6. The two quotient refutations are mathematically certain but formally incomplete
+   (time-boxed) — see decisions.md.
+
+## What the brief adds despite the censoring
+
+1. **A new machine-checked boundary family**: the Fermat-shape transfer x^q = x fails in
+   ZMod 4 (order 4 — smallest) and ZMod 8, and the probe-driven correction — the exponent
+   must satisfy Carmichael-type congruences — is itself machine-verified at ZMod 6 with
+   the corrected exponent 3. The probe caught a wrong hand-conjecture during this brief.
+2. **The quotient-instance boundary is exactly mathlib's own in-progress boundary**:
+   Ring (R ⧸ I) at general rings needs the IsTwoSided hypothesis the pinned library is
+   mid-refactor toward. The naive weakening fails; the refined one is already upstream —
+   the canonical already-generalized-in-refined-form outcome.
+3. **The finite Boolean algebra classification theorem appears absent from mathlib** —
+   components present, classification missing. The strongest gap candidate of the
+   order-theory extraction, pending independent review (no novelty claim).
+4. **The dimension-cluster boundary claim of Brief 8 is reversed** — the tower law
+   verifies at full generality once imports are correct; rank-nullity's real boundary is
+   instance coverage, not lemmas.
+5. Order theory aligns at the familiar rate (26/50 exact, terms much easier than results),
+   and its four checkable results verify on exactly the predicted mathlib lemmas.
