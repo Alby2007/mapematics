@@ -11,8 +11,11 @@ Same format and faithfulness rules as check_specs_rings / check_specs_ernst:
 SPECS: dict[str, list[str]] = {
     # tower law: [K:F] = [K:E][E:F] for finite extensions (Judson fields-theorem-tower-indices)
     "tower-law": [
+        # Brief 8 A2: goal 1 now also carries Judson's finiteness hypotheses,
+        # so both parts check the source claim's exact hypothesis structure
         "  (F E K : Type*) [Field F] [Field E] [Field K]\n"
-        "    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :\n"
+        "    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K]\n"
+        "    [FiniteDimensional F E] [FiniteDimensional E K] :\n"
         "    Module.finrank F E * Module.finrank E K = Module.finrank F K",
         # Judson's second claim: K is a finite extension of F (Brief 7 A3)
         "  (F E K : Type*) [Field F] [Field E] [Field K]\n"
@@ -163,10 +166,11 @@ HYPOTHESIS_AUDIT: dict[str, dict] = {
         "source_conditions": ["E a finite extension of F", "K a finite extension of E"],
         "flags": [],
         "substitutions": [],
-        "note": "goal 1 is the degree equation (mathlib's theorem needs no finiteness — "
-                "finrank is 0 for infinite dimension — strictly stronger on hypotheses). "
-                "Brief 7 A3: goal 2 added for Judson's second claim 'K is a finite "
-                "extension of F' — both of Judson's claims are now checked.",
+        "note": "Brief 8 A2: goal 1 now carries the finiteness hypotheses as well, so "
+                "both goals state Judson's exact hypothesis structure — 'E finite over F, "
+                "K finite over E'. (mathlib's degree equation needs no finiteness since "
+                "finrank is 0 in infinite dimension, but the check now matches the source "
+                "rather than the stronger generalization.) Both claims verified.",
     },
     "galois-group-order-equals-degree": {
         "lean_hypotheses": ["FiniteDimensional F E", "Polynomial.IsSplittingField F E f",

@@ -1199,3 +1199,13 @@ the gates mechanically (extract/predictions_v2/verify_dictionary.py);
 tier-1 evidence re-checked against the frozen bridge outputs. No prediction
 generation may begin until this commit; no changes to the dictionary after
 except as a separately frozen v2.
+
+### A2 concepts-cascade decision (2026-12-16, pre-dating freeze 1 commit)
+
+The fields v3 alignment corrects realizations of six concepts and the
+tower-law hypotheses but changes no concept inventory, no concept-to-
+discipline assignments and no merged-concept structure. The downstream
+concepts cascade (merged concepts, rescoring) was therefore not rerun for
+v3: its inputs are structurally identical to v2's except for realization
+labels, which the cascade does not consume. If a future brief changes
+concept structure, the cascade reruns from that version forward.

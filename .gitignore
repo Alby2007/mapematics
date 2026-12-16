@@ -86,3 +86,4 @@ data/mathlib_rings/edges.full.jsonl
 data/mathlib_rings/edges.jsonl
 data/bridges/fields_analogy/statement.jsonl
 data/.upload_state.json
+.vscode/
