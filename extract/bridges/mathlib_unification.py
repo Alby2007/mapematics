@@ -104,6 +104,27 @@ def main() -> int:
     def idf(node):
         return math.log(total_nodes / (1 + indeg.get(node, 0)))
 
+    # B1 (Brief 5): exclude structure projections and typeclass axioms entirely.
+    # - projections: parent-class projections named `.to<Something>` (mechanical)
+    # - typeclass axioms: leaf names of the algebraic axiom fields, fixed documented list
+    import re as _re
+    PROJECTION = _re.compile(r"\.to[A-Z]")
+    AXIOM_LEAVES = {
+        "mul_assoc", "add_assoc", "one_mul", "mul_one", "zero_add", "add_zero",
+        "add_comm", "mul_comm", "left_distrib", "right_distrib", "mul_add", "add_mul",
+        "neg_add_cancel", "add_neg_cancel", "sub_eq_add_neg", "nsmul_eq_mul", "npow_eq_pow",
+        "inv_mul_cancel", "mul_inv_cancel", "add_left_neg", "zero_mul", "mul_zero",
+        "add_left_comm", "add_right_comm", "mul_left_comm", "mul_right_comm",
+    }
+
+    def is_excluded(node):
+        if PROJECTION.search(node):
+            return True
+        leaf = node.split(".")[-1]
+        if leaf in AXIOM_LEAVES:
+            return True
+        return False
+
     max_idf = math.log(total_nodes)
     # closures still counted for reporting
     popularity = defaultdict(int)
@@ -119,7 +140,7 @@ def main() -> int:
     for gid in group_ids:
         gclo = closures[gid]
         for rid in ring_ids:
-            shared = set(gclo) & set(closures[rid])
+            shared = {s for s in (set(gclo) & set(closures[rid])) if not is_excluded(s)}
             if not shared:
                 continue
             # best shared declaration by inverse-document-frequency

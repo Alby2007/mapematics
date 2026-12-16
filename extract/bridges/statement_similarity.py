@@ -60,20 +60,31 @@ def load_concepts() -> tuple[dict, dict]:
     return group, ring
 
 
+_MODEL = None
+
+
+def embed_texts(texts: list[str], already_masked: bool = False):
+    """Embed texts with the fixed model (BAAI/bge-small-en-v1.5), L2-normalised.
+    Shared by the statement detector and the proof-reuse detector (B3)."""
+    import numpy as np
+    global _MODEL
+    if _MODEL is None:
+        from fastembed import TextEmbedding
+        _MODEL = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
+    masked = [t[:1200] if already_masked else mask_text(t)[:1200] for t in texts]
+    vecs = list(_MODEL.embed(masked))
+    arr = np.array(vecs)
+    norms = np.linalg.norm(arr, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    return arr / norms
+
+
 def main() -> int:
     group, ring = load_concepts()
     print(f"concepts with statements: {len(group)} group, {len(ring)} ring")
 
-    from fastembed import TextEmbedding
-    model = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
-
-    def embed(texts: list[str]) -> np.ndarray:
-        masked = [mask_text(t)[:1200] for t in texts]
-        vecs = list(model.embed(masked))
-        arr = np.array(vecs)
-        norms = np.linalg.norm(arr, axis=1, keepdims=True)
-        norms[norms == 0] = 1.0
-        return arr / norms
+    def embed(texts: list[str]):
+        return embed_texts(texts)
 
     gids = sorted(group)
     rids = sorted(ring)

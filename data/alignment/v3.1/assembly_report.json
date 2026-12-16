@@ -37,6 +37,228 @@
   }
  ],
  "ambient_violations": [],
+ "consistency_conflicts": [
+  {
+   "node": "DihedralGroup",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "dihedral-group",
+     "reformulated"
+    ],
+    [
+     "permute-example-d4-group",
+     "more_general"
+    ],
+    [
+     "permute-theorem-dn-generator",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "Equiv.Perm",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "permutation",
+     "exact"
+    ],
+    [
+     "permutation-group",
+     "reformulated"
+    ],
+    [
+     "symmetric-group",
+     "exact"
+    ]
+   ]
+  },
+  {
+   "node": "IsCyclic",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "cyclic-generator",
+     "reformulated"
+    ],
+    [
+     "cyclic-group",
+     "exact"
+    ]
+   ]
+  },
+  {
+   "node": "IsPGroup",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "p-group",
+     "exact"
+    ],
+    [
+     "p-subgroup",
+     "reformulated"
+    ],
+    [
+     "struct-lemma-p-group-order",
+     "reformulated"
+    ],
+    [
+     "sylow-corollary-1",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "MulAction.stabilizer",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "actions-proposition-2",
+     "reformulated"
+    ],
+    [
+     "stabilizer-subgroup",
+     "exact"
+    ]
+   ]
+  },
+  {
+   "node": "MulEquiv",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "isomorphic-groups",
+     "reformulated"
+    ],
+    [
+     "isomorphism",
+     "exact"
+    ]
+   ]
+  },
+  {
+   "node": "MulEquiv.symm",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "isomorph-theorem-1",
+     "partial"
+    ],
+    [
+     "isomorph-theorem-5",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "QuotientGroup.Quotient.group",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "cosets-theorem-theorem-2",
+     "reformulated"
+    ],
+    [
+     "normal-theorem-2",
+     "exact"
+    ],
+    [
+     "quotient-group",
+     "exact"
+    ]
+   ]
+  },
+  {
+   "node": "Subgroup.closure",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "generating-set",
+     "exact"
+    ],
+    [
+     "struct-proposition-1",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "alternatingGroup",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "alternating-group",
+     "exact"
+    ],
+    [
+     "even-permutation",
+     "exact"
+    ],
+    [
+     "permute-theorem-4",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "exists_prime_orderOf_dvd_card",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "cauchy-theorem",
+     "exact"
+    ],
+    [
+     "cauchy-theorem-abelian-case",
+     "more_general"
+    ]
+   ]
+  },
+  {
+   "node": "isCyclic_of_prime_card",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "cosets-corollary-theorem-7",
+     "exact"
+    ],
+    [
+     "isomorph-theorem-4",
+     "reformulated"
+    ]
+   ]
+  },
+  {
+   "node": "zmodCyclicMulEquiv",
+   "problem": "same declaration, differing labels across concepts",
+   "uses": [
+    [
+     "isomorph-theorem-2",
+     "exact"
+    ],
+    [
+     "isomorph-theorem-3",
+     "exact"
+    ],
+    [
+     "isomorph-theorem-4",
+     "reformulated"
+    ]
+   ]
+  }
+ ],
+ "convention_violations": [],
+ "coverage_missing": [
+  "actions-proposition-1",
+  "actions-proposition-2",
+  "cosets-theorem-theorem-3",
+  "isomorph-theorem-7",
+  "permute-theorem-4",
+  "permute-theorem-dn-generator"
+ ],
+ "coverage_violations": [],
  "label_counts": {
   "exact": 95,
   "more_general": 8,
