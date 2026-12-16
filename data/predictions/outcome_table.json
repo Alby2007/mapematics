@@ -1,0 +1,34 @@
+{
+  "table": {
+    "baseline_v1": {
+      "structural": {
+        "ill_formed": 20
+      },
+      "transfer": {
+        "ill_formed": 20
+      },
+      "unification": {
+        "ill_formed": 3,
+        "known_in_mathlib": 4
+      }
+    },
+    "frozen_v1": {
+      "structural": {
+        "ill_formed": 39,
+        "open": 1
+      },
+      "transfer": {
+        "ill_formed": 39,
+        "known_in_mathlib": 1
+      },
+      "unification": {
+        "ill_formed": 3,
+        "known_in_mathlib": 4
+      }
+    }
+  },
+  "tested": {
+    "baseline_v1": 47,
+    "frozen_v1": 87
+  }
+}

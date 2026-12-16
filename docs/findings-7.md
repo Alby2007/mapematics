@@ -177,8 +177,96 @@ experiment measures precisely how far the mechanical translation reaches.
 
 ## Part C: outcomes
 
-*(populated when the test runs complete — see data/predictions/outcomes_*.jsonl)*
+Both lists fully tested (exact? then aesop per the frozen budgets; the
+disproof phase ran on the sole open prediction).
+
+**Outcome table — frozen top list (87 predictions):**
+
+| generator | known_in_mathlib | proved_not_in_mathlib | disproved | open | ill_formed |
+|---|---|---|---|---|---|
+| transfer (40) | 1 | 0 | 0 | 0 | 39 |
+| structural (40) | 0 | 0 | 1 | 0 | 39 |
+| unification (7) | 4* | 0 | 0 | 0 | 3 |
+| total | 5 | 0 | 1 | 0 | 81 |
+
+**Random baseline (47 predictions):**
+
+| generator | known_in_mathlib | proved_not_in_mathlib | disproved | open | ill_formed |
+|---|---|---|---|---|---|
+| transfer (20) | 0 | 0 | 0 | 0 | 20 |
+| structural (20) | 0 | 0 | 0 | 0 | 20 |
+| unification (7) | 4* | 0 | 0 | 0 | 3 |
+
+(\*) the unification `known_in_mathlib` rows are **vacuous as prediction
+tests**: the frozen artifact is the verbatim type of the existing
+declarations, and exact? closes it with the original declaration itself
+(e.g. `Irreducible.of_map` proves the instance statement of
+`Irreducible.of_map`). They verify the scaffolding, not the generalisation
+prediction; the generalisation existence question is not mechanizable by
+exact?/automation and no agent-phase generalisation was found. Counted
+honestly they are opens with verified instances. Note also the unification
+baseline overlaps the top list necessarily — only 7 candidates exist.
+
+**The substantive results:**
+
+1. **transfer-t19 — known_in_mathlib.** The transfer engine took the
+   field/ring-theory result *if f divides f′·g then every root of f is a
+   root of g* and correctly predicted the ring-side statement; exact? closed
+   it with `Polynomial.isRoot_of_isRoot_of_dvd_derivative_mul`. The map
+   predicted real mathematics — and it was already in mathlib, which is
+   exactly what a working discovery pipeline should mostly produce.
+
+2. **structural-t20 — disproved, the one false analogue.** The structural
+   hole `algebraically-closed ↔ field` synthesized *every element of every
+   field is a square* — the translation of "in an algebraically closed field
+   every element is a square" with the IsAlgClosed hypothesis dropped by the
+   mechanical substitution. Counterexample verified in Lean
+   (`lean/predictions/agent/structural-t20_disproof.lean`): **2 is not a
+   square in ZMod 3**, closed by `decide`. The disproof marks precisely
+   where the mechanical analogy breaks: it cannot see hypotheses, only head
+   declarations.
+
+**The dominant outcome is ill-formedness — and that is the finding.**
+
+81/87 frozen predictions (93%) never produced a testable statement. The
+breakdown of the elaboration failures is the quantitative measure of how far
+the mechanical map reaches:
+
+- 33 instance-synthesis failures — `Subring.center G` under `[CommGroup G]`:
+  the missing `group ↔ ring` ambient-class translation (it scored 0.745 in
+  the evidence, just under the calibrated 0.75 bar) means transferred
+  statements keep the source discipline's class on a carrier the target
+  discipline's structures cannot use. This single missing dictionary entry
+  accounts for a plurality of all failures.
+- arity/sort mismatches (`Polynomial.X` applied as a function, `Subgroup α`
+  where `Set` expected) — textual substitution cannot see implicit-argument
+  structure.
+- duplicate-binder artifacts (`[Field k] [Field k]`) — cosmetic but
+  diagnostic of the substitution's blindness to the existing context.
+- 3 unification rows ill-formed because the extraction's pretty types
+  contain the omission token `⋯` — the statements were truncated at
+  extraction time, a data-quality limitation independent of the generators.
+
+**What the top-vs-baseline comparison says:** the ranking shows weak positive
+signal within noise — transfer top-list 1/40 known vs baseline 0/20, but the
+samples are tiny and dominated by ill-formedness in both. The honest summary:
+the ranking cannot be evaluated at this yield; the bottleneck is upstream,
+in translation mechanics. The next iteration's highest-value fix is
+unambiguous: ambient-class translation (or equivalently, mining the target
+declaration's usage instances) would convert the largest ill-formed class
+into testable statements. This is recorded in decisions.md as the primary
+informed refinement for any future v2 freeze — no v2 was run in this brief.
+
+**Agent proof phase:** vacuous — no prediction survived exact?/automation
+into the open state except structural-t20, which was disproved instead.
+`open` is an honest outcome per the brief; the phase budget was never needed.
 
 ## Part D: atlas and review sample
 
-*(populated at the end)*
+- atlas: predictions render as the fourth link type (dotted), coloured by
+  outcome — green known_in_mathlib, blue proved_not_in_mathlib, red
+  disproved, grey ill-formed.
+- `review/alignment_sample_fields_v2.md`: 40 items, zero overlap with the
+  first sample (verified mechanically), verdicts blank, hash-pinned to the
+  v2 alignment — awaiting the independent reviewer like its predecessors.
+

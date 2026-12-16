@@ -961,3 +961,40 @@ material.
 - B4 audit at freeze time: 27/87 frozen ill-formed (all structural rows without
   synthesizable statements), 19/47 baseline ill-formed. They stay in the lists
   and count as failures per the brief.
+
+### Part C outcome record (post-testing, no pre-registered content altered)
+
+Testing completed on both frozen lists. Final outcome counts:
+
+- frozen_v1 (87): known_in_mathlib 5, disproved 1, ill_formed 81, open 0,
+  proved_not_in_mathlib 0
+- baseline_v1 (47): known_in_mathlib 4, ill_formed 43
+
+Post-freeze corrections confined to TEST MACHINERY (legal — generators,
+rankings and frozen lists untouched):
+
+1. harness routing: exact? failures on well-formed statements were initially
+   misclassified as elaboration ill-formed; fixed and the one affected row
+   (structural-t20) retested — it reached open and was then disproved.
+2. lemma parsing: exact?'s multi-line fun-wrapped suggestion format was not
+   captured in the first pass; the consolidation pass recompiled the affected
+   files and backfilled lemma names. No outcome changed because of this.
+3. structural-t20 outcome recorded as `disproved` after the agent-phase
+   counterexample (2 is not a square in ZMod 3, closed by decide in
+   lean/predictions/agent/structural-t20_disproof.lean).
+
+Vacuity note on unification: the frozen artifact for unification predictions
+is the verbatim instance types; exact? closes them with the original
+declarations themselves. These rows are reported as known_in_mathlib in the
+outcome files (that is literally what the pipeline produced) and counted as
+scaffolding-verified/prediction-open in findings-7.md.
+
+Primary informed refinement for any future v2 freeze (recorded, NOT
+implemented in this brief): ambient-class translation — the absence of
+group<->ring (evidence 0.745 vs the 0.75 bar) accounts for the largest
+ill-formed class (33 instance-synthesis failures). A v2 would mine usage
+instances of target declarations from mathlib itself rather than relying on
+dictionary coverage alone. Per the freeze rules this must be separately
+frozen and reported alongside v1 if ever run.
+
+Blind checks (Brief 3 Part F): skipped again — no ANTHROPIC_API_KEY present.
