@@ -1,0 +1,38 @@
+{
+ "fixes_applied": [
+  "algebraic-closure",
+  "algebraic-closure-existence",
+  "algebraic-element",
+  "algebraic-elements-form-field",
+  "degree-bounded-by-group-order",
+  "dimension-characterizations",
+  "direct-sum-vector-spaces",
+  "dual-basis",
+  "dual-space",
+  "extension-by-radicals",
+  "field-isomorphism-extension-lemma",
+  "fields-corollary-algebraic-numbers-field",
+  "finite-field-galois-group-cyclic",
+  "fundamental-theorem-of-field-theory",
+  "radical-extension-solvable-group",
+  "root-multiplicity",
+  "solvable-by-radicals",
+  "solvable-by-radicals-solvable-group",
+  "spanning-independence-comparison",
+  "transcendental-element"
+ ],
+ "label_distribution": {
+  "exact": 53,
+  "more_general": 5,
+  "none": 70,
+  "partial": 5,
+  "reformulated": 24
+ },
+ "lean_distribution": {
+  "not_applicable": 141,
+  "not_formalised": 3,
+  "verified_full": 9,
+  "verified_partial": 4
+ },
+ "rows": 157
+}

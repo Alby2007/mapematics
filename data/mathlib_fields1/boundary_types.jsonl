@@ -1,0 +1,834 @@
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.AbsoluteValue.Basic","name":"AbsoluteValue","statement":"(R : Type u_4) → (S : Type u_5) → [Semiring R] → [Semiring S] → [PartialOrder S] → Type (max u_4 u_5)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Add","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Add.add","statement":"{α : Type u} → [self : Add α] → α → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Dynamics.PeriodicPts.Defs","name":"AddAction.period","statement":"{α : Type v} → {M : Type u} → [inst : AddMonoid M] → [AddAction M α] → M → α → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Defs","name":"AddCommGroupWithOne","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Defs","name":"AddCommMonoidWithOne","statement":"Type u_2 → Type u_2"}
+{"flags":["instance"],"kind":"instance","module":"Mathlib.Data.Nat.Cast.Defs","name":"AddCommMonoidWithOne.toAddMonoidWithOne","statement":"{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Defs","name":"AddGroupWithOne","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Defs","name":"AddGroupWithOne.intCast_negSucc._autoParam","statement":"Syntax"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Defs","name":"AddGroupWithOne.intCast_ofNat._autoParam","statement":"Syntax"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddLeftMono","statement":"(M : Type u_1) → [Add M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddLeftReflectLE","statement":"(M : Type u_1) → [Add M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddLeftStrictMono","statement":"(M : Type u_1) → [Add M] → [LT M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra","statement":"(R : Type u_8) → Type u_9 → [Semiring R] → Type (max u_8 u_9)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra.coeff","statement":"{R : Type u_8} → {M : Type u_9} → [inst : Semiring R] → AddMonoidAlgebra R M → M →₀ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra.erase","statement":"{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → M → AddMonoidAlgebra R M → AddMonoidAlgebra R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra.ofCoeff","statement":"{R : Type u_8} → {M : Type u_9} → [inst : Semiring R] → (M →₀ R) → AddMonoidAlgebra R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra.single","statement":"{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → M → R → AddMonoidAlgebra R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Degree","name":"AddMonoidAlgebra.supDegree","statement":"{R : Type u_1} →\n  {A : Type u_3} →\n    {B : Type u_5} →\n      [inst : Semiring R] → [inst_1 : SemilatticeSup B] → [OrderBot B] → (A → B) → AddMonoidAlgebra R A → B"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"AddMonoidAlgebra.update","statement":"{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → M → R → AddMonoidAlgebra R M → AddMonoidAlgebra R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Defs","name":"AddMonoidWithOne","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Defs","name":"AddMonoidWithOne.natCast_succ._autoParam","statement":"Syntax"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Defs","name":"AddMonoidWithOne.natCast_zero._autoParam","statement":"Syntax"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"AddOpposite.op","statement":"{α : Type u_1} → α → αᵃᵒᵖ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"AddOpposite.opEquiv","statement":"{α : Type u_1} → α ≃ αᵃᵒᵖ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"AddOpposite.unop","statement":"{α : Type u_1} → αᵃᵒᵖ → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddRightMono","statement":"(M : Type u_1) → [Add M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddRightReflectLE","statement":"(M : Type u_1) → [Add M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"AddRightStrictMono","statement":"(M : Type u_1) → [Add M] → [LT M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Lattice","name":"AddSubgroup.toIntSubmodule","statement":"{M : Type u_3} → [inst : AddCommGroup M] → AddSubgroup M ≃o Submodule ℤ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Submonoid","name":"AddSubmonoid.nonneg","statement":"(M : Type u_1) → [inst : AddMonoid M] → [inst_1 : Preorder M] → [AddLeftMono M] → AddSubmonoid M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Lattice","name":"AddSubmonoid.toNatSubmodule","statement":"{M : Type u_3} → [inst : AddCommMonoid M] → AddSubmonoid M ≃o Submodule ℕ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot","statement":"{R : Type u_1} → [inst : CommRing R] → Polynomial R → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.Minpoly.toAdjoin","statement":"(R : Type u_1) →\n  {S : Type u_2} →\n    [inst : CommRing R] →\n      [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → AdjoinRoot (minpoly R x) →ₐ[R] ↥R[x]"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.algEquivOfEq","statement":"(R : Type u_1) →\n  {S : Type u_2} →\n    [inst : CommRing R] →\n      [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (f g : Polynomial S) → f = g → AdjoinRoot f ≃ₐ[R] AdjoinRoot g"}
+{"flags":["instance"],"kind":"instance","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.instField","statement":"{K : Type u_5} → [inst : Field K] → {f : Polynomial K} → [Fact (Irreducible f)] → Field (AdjoinRoot f)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.of","statement":"{R : Type u_1} → [inst : CommRing R] → (f : Polynomial R) → R →+* AdjoinRoot f"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.powerBasis","statement":"{K : Type u_5} → [inst : Field K] → {f : Polynomial K} → f ≠ 0 → PowerBasis K (AdjoinRoot f)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AdjoinRoot","name":"AdjoinRoot.root","statement":"{R : Type u_1} → [inst : CommRing R] → (f : Polynomial R) → AdjoinRoot f"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Equiv","name":"AlgEquiv.refl","statement":"{R : Type uR} →\n  {A₁ : Type uA₁} → [inst : CommSemiring R] → [inst_1 : Semiring A₁] → [inst_2 : Algebra R A₁] → A₁ ≃ₐ[R] A₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Tower","name":"AlgEquiv.restrictScalarsHom","statement":"(R : Type u) →\n  {S : Type v} →\n    {A : Type w} →\n      [inst : CommSemiring R] →\n        [inst_1 : CommSemiring S] →\n          [inst_2 : Semiring A] →\n            [inst_3 : Algebra R S] →\n              [inst_4 : Algebra S A] → [inst_5 : Algebra R A] → [IsScalarTower R S A] → (A ≃ₐ[S] A) →* A ≃ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Equiv","name":"AlgEquiv.symm","statement":"{R : Type uR} →\n  {A₁ : Type uA₁} →\n    {A₂ : Type uA₂} →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A₁] →\n          [inst_2 : Semiring A₂] → [inst_3 : Algebra R A₁] → [inst_4 : Algebra R A₂] → (A₁ ≃ₐ[R] A₂) → A₂ ≃ₐ[R] A₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Equiv","name":"AlgEquivClass","statement":"(F : Type u_1) →\n  (R : outParam (Type u_2)) →\n    (A : outParam (Type u_3)) →\n      (B : outParam (Type u_4)) →\n        [inst : CommSemiring R] →\n          [inst_1 : Semiring A] → [inst_2 : Semiring B] → [Algebra R A] → [Algebra R B] → [EquivLike F A B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AlgebraTower","name":"AlgHom.domRestrict","statement":"{A : Type u_3} →\n  (B : Type u_4) →\n    {C : Type u_5} →\n      {D : Type u_6} →\n        [inst : CommSemiring A] →\n          [inst_1 : CommSemiring C] →\n            [inst_2 : CommSemiring D] →\n              [inst_3 : Algebra A C] →\n                [inst_4 : Algebra A D] →\n                  [inst_5 : CommSemiring B] →\n                    [inst_6 : Algebra A B] → [inst_7 : Algebra B C] → [IsScalarTower A B C] → (C →ₐ[A] D) → B →ₐ[A] D"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"AlgHom.id","statement":"(R : Type u) → (A : Type v) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → A →ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Tower","name":"AlgHom.restrictScalars","statement":"(R : Type u) →\n  {S : Type v} →\n    {A : Type w} →\n      {B : Type u₁} →\n        [inst : CommSemiring R] →\n          [inst_1 : CommSemiring S] →\n            [inst_2 : Semiring A] →\n              [inst_3 : Semiring B] →\n                [inst_4 : Algebra R S] →\n                  [inst_5 : Algebra S A] →\n                    [inst_6 : Algebra S B] →\n                      [inst_7 : Algebra R A] →\n                        [inst_8 : Algebra R B] → [IsScalarTower R S A] → [IsScalarTower R S B] → (A →ₐ[S] B) → A →ₐ[R] B"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"AlgHom.toLinearMap","statement":"{R : Type u} →\n  {A : Type v} →\n    {B : Type w} →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Semiring B] → [inst_3 : Algebra R A] → [inst_4 : Algebra R B] → (A →ₐ[R] B) → A →ₗ[R] B"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"AlgHomClass","statement":"(F : Type u_1) →\n  (R : outParam (Type u_2)) →\n    (A : outParam (Type u_3)) →\n      (B : outParam (Type u_4)) →\n        [inst : CommSemiring R] →\n          [inst_1 : Semiring A] → [inst_2 : Semiring B] → [Algebra R A] → [Algebra R B] → [FunLike F A B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Defs","name":"Algebra","statement":"(R : Type u) → (A : Type v) → [CommSemiring R] → [Semiring A] → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.EssentialFiniteness","name":"Algebra.EssFiniteType","statement":"(R : Type u_1) → (S : Type u_2) → [inst : CommRing R] → [inst_1 : CommRing S] → [Algebra R S] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Etale.Basic","name":"Algebra.Etale","statement":"(R : Type u) → (A : Type v) → [inst : CommRing R] → [inst_1 : CommRing A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.FinitePresentation","name":"Algebra.FinitePresentation","statement":"(R : Type w₁) → (A : Type w₂) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Algebraic.Defs","name":"Algebra.IsAlgebraic","statement":"(R : Type u) → (A : Type v) → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Central.Defs","name":"Algebra.IsCentral","statement":"(K : Type u) → [inst : CommSemiring K] → (D : Type v) → [inst_1 : Semiring D] → [Algebra K D] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Epi","name":"Algebra.IsEpi","statement":"(R : Type u_1) → (A : Type u_2) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.Algebra.Defs","name":"Algebra.IsIntegral","statement":"(R : Type u_1) → (A : Type u_2) → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Extension.Presentation.Submersive","name":"Algebra.PreSubmersivePresentation","statement":"(R : Type u) →\n  (S : Type v) →\n    Type w → Type t → [inst : CommRing R] → [inst_1 : CommRing S] → [Algebra R S] → Type (max (max (max t u) v) w)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.TensorProduct.Basic","name":"Algebra.TensorProduct.includeLeftRingHom","statement":"{R : Type uR} →\n  {A : Type uA} →\n    {B : Type uB} →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Algebra R A] → [inst_3 : Semiring B] → [inst_4 : Algebra R B] → A →+* TensorProduct R A B"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.TensorProduct.Basic","name":"Algebra.TensorProduct.includeRight","statement":"{R : Type uR} →\n  {A : Type uA} →\n    {B : Type uB} →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Algebra R A] → [inst_3 : Semiring B] → [inst_4 : Algebra R B] → B →ₐ[R] TensorProduct R A B"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.TensorProduct.Maps","name":"Algebra.TensorProduct.lift","statement":"{R : Type uR} →\n  {S : Type uS} →\n    {A : Type uA} →\n      {B : Type uB} →\n        {C : Type uC} →\n          [inst : CommSemiring R] →\n            [inst_1 : CommSemiring S] →\n              [inst_2 : Algebra R S] →\n                [inst_3 : Semiring A] →\n                  [inst_4 : Algebra R A] →\n                    [inst_5 : Algebra S A] →\n                      [inst_6 : IsScalarTower R S A] →\n                        [inst_7 : Semiring B] →\n                          [inst_8 : Algebra R B] →\n                            [inst_9 : Semiring C] →\n                              [inst_10 : Algebra S C] →\n                                [inst_11 : Algebra R C] →\n                                  [IsScalarTower R S C] →\n                                    (f : A →ₐ[S] C) →\n                                      (g : B →ₐ[R] C) →\n                                        (∀ (x : A) (y : B), Commute (f x) (g y)) → TensorProduct R A B →ₐ[S] C"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Algebraic.Defs","name":"Algebra.Transcendental","statement":"(R : Type u) → (A : Type v) → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Lattice","name":"Algebra.adjoin","statement":"(R : Type u) →\n  {A : Type v} → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → Set A → Subalgebra R A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Basic","name":"Algebra.algebraMapSubmonoid","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] → (S : Type u_4) → [inst_1 : Semiring S] → [Algebra R S] → Submonoid R → Submonoid S"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.IntegralRestrict","name":"Algebra.intNorm","statement":"(A : Type u_1) →\n  (B : Type u_6) →\n    [inst : CommRing A] →\n      [inst_1 : CommRing B] →\n        [inst_2 : Algebra A B] →\n          [IsIntegrallyClosed A] →\n            [IsDomain A] →\n              [IsDomain B] → [IsIntegrallyClosed B] → [Algebra.IsIntegral A B] → [Module.IsTorsionFree A B] → B →* A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Defs","name":"Algebra.linearMap","statement":"(R : Type u) → (A : Type w) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → R →ₗ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Bilinear","name":"Algebra.lmul","statement":"(R : Type u_1) →\n  (A : Type u_2) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → A →ₐ[R] Module.End R A"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Norm.Defs","name":"Algebra.norm","statement":"(R : Type u_1) → {S : Type u_2} → [inst : CommRing R] → [inst_1 : Ring S] → [Algebra R S] → S →* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"Algebra.ofId","statement":"(R : Type u) → (A : Type v) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → R →ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Trace.Defs","name":"Algebra.trace","statement":"(R : Type u_1) → (S : Type u_2) → [inst : CommRing R] → [inst_1 : CommRing S] → [inst_2 : Algebra R S] → S →ₗ[R] R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AlgebraicIndependent.Basic","name":"Algebra.trdeg","statement":"(R : Type u_2) → (A : Type v) → [inst : CommRing R] → [inst_1 : CommRing A] → [Algebra R A] → Cardinal.{v}"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AlgebraicIndependent.Defs","name":"AlgebraicIndependent","statement":"{ι : Type u_1} →\n  (R : Type u_3) → {A : Type u_4} → (ι → A) → [inst : CommRing R] → [inst_1 : CommRing A] → [Algebra R A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"Antitone","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Archimedean.Defs","name":"Archimedean","statement":"(R : Type u_2) → [AddCommMonoid R] → [PartialOrder R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Archimedean.Class","name":"ArchimedeanClass","statement":"(M : Type u_1) → [inst : AddCommGroup M] → [inst_1 : LinearOrder M] → [IsOrderedAddMonoid M] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Archimedean.Class","name":"ArchimedeanClass.mk","statement":"{M : Type u_1} →\n  [inst : AddCommGroup M] → [inst_1 : LinearOrder M] → [inst_2 : IsOrderedAddMonoid M] → M → ArchimedeanClass M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Archimedean.Class","name":"ArchimedeanClass.orderHom","statement":"{M : Type u_1} →\n  [inst : AddCommGroup M] →\n    [inst_1 : LinearOrder M] →\n      [inst_2 : IsOrderedAddMonoid M] →\n        {N : Type u_2} →\n          [inst_3 : AddCommGroup N] →\n            [inst_4 : LinearOrder N] →\n              [inst_5 : IsOrderedAddMonoid N] → (M →+o N) → ArchimedeanClass M →o ArchimedeanClass N"}
+{"flags":[],"kind":"definition","module":"Mathlib.NumberTheory.ArithmeticFunction.Moebius","name":"ArithmeticFunction.moebius","statement":"ArithmeticFunction ℤ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Associated","name":"Associated","statement":"{M : Type u_1} → [Monoid M] → M → M → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Associated","name":"Associates","statement":"(M : Type u_4) → [Monoid M] → Type u_4"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Associated","name":"Associates.mk","statement":"{M : Type u_4} → [inst : Monoid M] → M → Associates M"}
+{"flags":[],"kind":"definition","module":"Batteries.Util.LibraryNote","name":"Batteries.Util.LibraryNote","statement":"Type"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Bounds.Defs","name":"BddAbove","statement":"{α : Type u_1} → [LE α] → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Bool","statement":"Type"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.BooleanAlgebra.Defs","name":"BooleanAlgebra","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Notation","name":"Bot","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Hom.BoundedLattice","name":"BoundedLatticeHom","statement":"(α : Type u_6) →\n  (β : Type u_7) → [inst : Lattice α] → [inst_1 : Lattice β] → [BoundedOrder α] → [BoundedOrder β] → Type (max u_6 u_7)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Hom.BoundedLattice","name":"BoundedLatticeHom.id","statement":"(α : Type u_2) → [inst : Lattice α] → [inst_1 : BoundedOrder α] → BoundedLatticeHom α α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.BoundedOrder.Basic","name":"BoundedOrder","statement":"(α : Type u) → [LE α] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Bracket","name":"Bracket","statement":"Type u_1 → Type u_2 → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Tactic.Lift","name":"CanLift","statement":"(α : Sort u_1) → (β : Sort u_2) → outParam (β → α) → outParam (α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Canonical.Defs","name":"CanonicallyOrderedAdd","statement":"(α : Type u_1) → [Add α] → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Canonical.Defs","name":"CanonicallyOrderedMul","statement":"(α : Type u_1) → [Mul α] → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Defs","name":"Cardinal","statement":"Type (u + 1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Defs","name":"Cardinal.aleph0","statement":"Cardinal.{u}"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Defs","name":"Cardinal.lift","statement":"Cardinal.{v} → Cardinal.{max v u}"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Defs","name":"Cardinal.mk","statement":"Type u → Cardinal.{u}"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Defs","name":"Cardinal.sum","statement":"{ι : Type u_1} → (ι → Cardinal.{u_2}) → Cardinal.{max u_2 u_1}"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.ENat","name":"Cardinal.toENat","statement":"Cardinal.{u} →+*o ℕ∞"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.ToNat","name":"Cardinal.toNat","statement":"Cardinal.{u_1} →*₀ ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Action","name":"CategoryTheory.ActionCategory","statement":"(M : Type u_1) → [inst : Monoid M] → (X : Type u) → [MulAction M X] → Type (max 0 u)"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Category.Basic","name":"CategoryTheory.CategoryStruct.comp","statement":"{obj : Type u} → [self : CategoryTheory.CategoryStruct.{v, u} obj] → {X Y Z : obj} → (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z)"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Category.Basic","name":"CategoryTheory.CategoryStruct.id","statement":"{obj : Type u} → [self : CategoryTheory.CategoryStruct.{v, u} obj] → (X : obj) → X ⟶ X"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.ConcreteCategory.Basic","name":"CategoryTheory.ConcreteCategory.hom","statement":"{C : Type u} →\n  {inst : CategoryTheory.Category.{v, u} C} →\n    {FC : outParam (C → C → Type u_1)} →\n      {CC : outParam (C → Type w)} →\n        {inst_1 : outParam ((X Y : C) → FunLike (FC X Y) (CC X) (CC Y))} →\n          [self : CategoryTheory.ConcreteCategory C FC] → {X Y : C} → (X ⟶ Y) → FC X Y"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Endomorphism","name":"CategoryTheory.End","statement":"{C : Type u} → [CategoryTheory.CategoryStruct.{v, u} C] → C → Type v"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Functor.Basic","name":"CategoryTheory.Functor","statement":"(C : Type u₁) →\n  [CategoryTheory.Category.{v₁, u₁} C] → (D : Type u₂) → [CategoryTheory.Category.{v₂, u₂} D] → Type (max v₁ v₂ u₁ u₂)"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.Groupoid","name":"CategoryTheory.Groupoid","statement":"Type u → Type (max u (v + 1))"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.IsConnected","name":"CategoryTheory.IsConnected","statement":"(J : Type u₁) → [CategoryTheory.Category.{v₁, u₁} J] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.CategoryTheory.SingleObj","name":"CategoryTheory.SingleObj","statement":"Type u_1 → Type"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.CharP.Defs","name":"CharP","statement":"(R : Type u_2) → [AddMonoidWithOne R] → outParam ℕ → Prop"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.CharP.Lemmas","name":"CharP.char_is_prime","statement":"∀ (R : Type u_1) [inst : Ring R] [NoZeroDivisors R] [Nontrivial R] [Finite R] (p : ℕ) [CharP R p], Nat.Prime p"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.CharZero.Defs","name":"CharZero","statement":"(R : Type u_1) → [AddMonoidWithOne R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.ClassGroup.Basic","name":"ClassGroup","statement":"(R : Type u_1) → [inst : CommRing R] → [IsDomain R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Classical.choice","statement":"{α : Sort u} → Nonempty α → α"}
+{"flags":[],"kind":"definition","module":"Init.Classical","name":"Classical.choose","statement":"{α : Sort u} → {p : α → Prop} → (∃ x, p x) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Group.ClosedSubgroup","name":"ClosedSubgroup","statement":"(G : Type u) → [Group G] → [TopologicalSpace G] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Closure","name":"ClosureOperator","statement":"(α : Type u_1) → [Preorder α] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Disjoint","name":"Codisjoint","statement":"{α : Type u_1} → [inst : PartialOrder α] → [OrderTop α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"Coe","statement":"semiOutParam (Sort u) → Sort v → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"CoeFun","statement":"(α : Sort u) → outParam (α → Sort v) → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"CoeHead","statement":"Sort u → semiOutParam (Sort v) → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"CoeOut","statement":"Sort u → semiOutParam (Sort v) → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"CoeSort","statement":"Sort u → outParam (Sort v) → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Init.Coe","name":"CoeTC","statement":"Sort u → Sort v → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Control.Basic","name":"CommApplicative","statement":"(m : Type u → Type v) → [Applicative m] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"CommGroupWithZero","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"CommMonoidWithZero","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.CompTypeclasses","name":"CompTriple","statement":"{M : Type u_1} → {N : Type u_2} → {P : Type u_3} → (M → N) → (N → P) → outParam (M → P) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.CompTypeclasses","name":"CompTriple.IsId","statement":"{M : Type u_1} → (M → M) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Defs.Filter","name":"CompactSpace","statement":"(X : Type u_1) → [TopologicalSpace X] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Notation","name":"Compl","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Disjoint","name":"ComplementedLattice","statement":"(α : Type u_2) → [inst : Lattice α] → [BoundedOrder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.CompleteLattice.Defs","name":"CompleteLattice","statement":"Type u_4 → Type u_4"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.CompleteLattice.Defs","name":"CompleteSemilatticeInf","statement":"Type u_4 → Type u_4"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Defs.Basic","name":"Continuous","statement":"{X : Type u} → {Y : Type v} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Countable.Defs","name":"Countable","statement":"Sort u → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"CovariantClass","statement":"(M : Type u_1) → (N : Type u_2) → (M → N → N) → (N → N → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.List.Cycle","name":"Cycle","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.DFinsupp.BigOperators","name":"DFinsupp.sumAddHom","statement":"{ι : Type u} →\n  {γ : Type w} →\n    {β : ι → Type v} →\n      [DecidableEq ι] →\n        [inst : (i : ι) → AddZeroClass (β i)] →\n          [inst_1 : AddCommMonoid γ] → ((i : ι) → β i →+ γ) → (Π₀ (i : ι), β i) →+ γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.FunLike.Basic","name":"DFunLike.coe","statement":"{F : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Decidable","statement":"Prop → Type"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"DecidableEq","statement":"Sort u → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"DecidableLE","statement":"(α : Type u) → [LE α] → Type (max 0 u)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"DecidableLT","statement":"(α : Type u) → [LT α] → Type (max 0 u)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"DecidablePred","statement":"{α : Sort u} → (α → Prop) → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"DecidableRel","statement":"{α : Sort u} → {β : Sort v} → (α → β → Prop) → Sort (max (max 1 u) v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Divisibility.Basic","name":"DecompositionMonoid","statement":"(α : Type u_1) → [Semigroup α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Basic","name":"DenselyOrdered","statement":"(α : Type u_5) → [LT α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Derivation.DifferentialRing","name":"Differential","statement":"(R : Type u_1) → [CommRing R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Derivation.DifferentialRing","name":"Differential.ContainConstants","statement":"(A : Type u_1) → (B : Type u_2) → [inst : CommRing A] → [inst_1 : CommRing B] → [Algebra A B] → [Differential B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Derivation.DifferentialRing","name":"DifferentialAlgebra","statement":"(A : Type u_1) →\n  (B : Type u_2) →\n    [inst : CommRing A] → [inst_1 : CommRing B] → [Algebra A B] → [Differential A] → [Differential B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.DirectSum.Basic","name":"DirectSum","statement":"(ι : Type v) → (β : ι → Type w) → [(i : ι) → AddCommMonoid (β i)] → Type (max w v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Directed","name":"Directed","statement":"{α : Type u_1} → {ι : Sort u_3} → (α → α → Prop) → (ι → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Directed","name":"DirectedOn","statement":"{α : Type u_1} → (α → α → Prop) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Order","name":"DiscreteTopology","statement":"(α : Type u_2) → [t : TopologicalSpace α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Disjoint","name":"Disjoint","statement":"{α : Type u_1} → [inst : PartialOrder α] → [OrderBot α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"DistribMulAction","statement":"(M : Type u_12) → (A : Type u_13) → [Monoid M] → [AddMonoid A] → Type (max u_12 u_13)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"DistribMulAction.toAddMonoidEnd","statement":"(M : Type u_1) →\n  (A : Type u_7) → [inst : Monoid M] → [inst_1 : AddMonoid A] → [DistribMulAction M A] → M →* AddMonoid.End A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Basic","name":"DistribMulAction.toLinearEquiv","statement":"(R : Type u_1) →\n  {S : Type u_4} →\n    (M : Type u_5) →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : _root_.Module R M] →\n            [inst_3 : Group S] → [inst_4 : DistribMulAction S M] → [SMulCommClass S R M] → S → M ≃ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"DistribSMul","statement":"Type u_12 → (A : Type u_13) → [AddZeroClass A] → Type (max u_12 u_13)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.End","name":"DistribSMul.toLinearMap","statement":"(R : Type u_1) →\n  {S : Type u_3} →\n    (M : Type u_4) →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : _root_.Module R M] → [inst_3 : DistribSMul S M] → [SMulCommClass S R M] → S → M →ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Div","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Defs","name":"DivisionRing","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Defs","name":"DivisionSemiring","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Dvd.dvd","statement":"{α : Type u_1} → [self : Dvd α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Divisibility","name":"DvdNotUnit","statement":"{α : Type u_1} → [CommMonoidWithZero α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Finite","name":"ENat.card","statement":"Type u_3 → ℕ∞"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.FunLike.Embedding","name":"EmbeddingLike","statement":"(F : Sort u_1) → (α : outParam (Sort u_2)) → (β : outParam (Sort u_3)) → [FunLike F α β] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Encodable.Basic","name":"Encodable","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv","statement":"Sort u_1 → Sort u_2 → Sort (max (max 1 u_1) u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.Perm","statement":"Sort u_1 → Sort (max 1 u_1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Basic","name":"Equiv.Perm.extendDomain","statement":"{α' : Type u_8} → {β' : Type u_9} → Equiv.Perm α' → {p : β' → Prop} → [DecidablePred p] → α' ≃ Subtype p → Equiv.Perm β'"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.Perm.prodExtendRight","statement":"{α₁ : Type u_9} → {β₁ : Type u_10} → [DecidableEq α₁] → α₁ → Equiv.Perm β₁ → Equiv.Perm (α₁ × β₁)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.Perm.sigmaCongrRight","statement":"{α : Type u_1} → {β : α → Type u_2} → ((a : α) → Equiv.Perm (β a)) → Equiv.Perm ((a : α) × β a)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Sum","name":"Equiv.Perm.sumCongr","statement":"{α : Type u_9} → {β : Type u_10} → Equiv.Perm α → Equiv.Perm β → Equiv.Perm (α ⊕ β)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.curry","statement":"(α : Type u_9) → (β : Type u_10) → (γ : Sort u_11) → (α × β → γ) ≃ (α → β → γ)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.ofBijective","statement":"{α : Sort u} → {β : Sort v} → (f : α → β) → Function.Bijective f → α ≃ β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Set","name":"Equiv.ofInjective","statement":"{α : Sort u_3} → {β : Type u_4} → (f : α → β) → Function.Injective f → α ≃ ↑(Set.range f)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Option","name":"Equiv.optionCongr","statement":"{α : Type u_1} → {β : Type u_2} → α ≃ β → Option α ≃ Option β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.permCongr","statement":"{α' : Type u_1} → {β' : Type u_2} → α' ≃ β' → Equiv.Perm α' ≃ Equiv.Perm β'"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.prodAssoc","statement":"(α : Type u_9) → (β : Type u_10) → (γ : Type u_11) → (α × β) × γ ≃ α × β × γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.prodCongrLeft","statement":"{α₁ : Type u_9} → {β₁ : Type u_11} → {β₂ : Type u_12} → (α₁ → β₁ ≃ β₂) → β₁ × α₁ ≃ β₂ × α₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.prodCongrRight","statement":"{α₁ : Type u_9} → {β₁ : Type u_11} → {β₂ : Type u_12} → (α₁ → β₁ ≃ β₂) → α₁ × β₁ ≃ α₁ × β₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.prodProdProdComm","statement":"(α : Type u_9) → (β : Type u_10) → (γ : Type u_11) → (δ : Type u_12) → (α × β) × γ × δ ≃ (α × γ) × β × δ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.refl","statement":"(α : Sort u_1) → α ≃ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Option","name":"Equiv.removeNone","statement":"{α : Type u_1} → {β : Type u_2} → Option α ≃ Option β → α ≃ β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Prod","name":"Equiv.sumArrowEquivProdArrow","statement":"(α : Type u_9) → (β : Type u_10) → (γ : Type u_11) → (α ⊕ β → γ) ≃ (α → γ) × (β → γ)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Sum","name":"Equiv.sumComm","statement":"(α : Type u_9) → (β : Type u_10) → α ⊕ β ≃ β ⊕ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Basic","name":"Equiv.swap","statement":"{α : Sort u_1} → [DecidableEq α] → α → α → Equiv.Perm α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.symm","statement":"{α : Sort u} → {β : Sort v} → α ≃ β → β ≃ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Embedding.Basic","name":"Equiv.toEmbedding","statement":"{α : Sort u} → {β : Sort v} → α ≃ β → α ↪ β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.Defs","name":"Equiv.trans","statement":"{α : Sort u} → {β : Sort v} → {γ : Sort w} → α ≃ β → β ≃ γ → α ≃ γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.FunLike.Equiv","name":"EquivLike","statement":"Sort u_1 → outParam (Sort u_2) → outParam (Sort u_3) → Sort (max (max (max 1 u_1) u_2) u_3)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.FunLike.Equiv","name":"EquivLike.inv","statement":"{E : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (Sort u_3)} → [self : EquivLike E α β] → E → β → α"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Equivalence","statement":"{α : Sort u} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Radical.Basic","name":"EuclideanDomain.divRadical","statement":"{E : Type u_1} → [inst : EuclideanDomain E] → [NormalizationMonoid E] → [UniqueFactorizationMonoid E] → E → E"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE","name":"ExistsAddOfLE","statement":"(α : Type u) → [Add α] → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.CharP.Defs","name":"ExpChar","statement":"(R : Type u_1) → [AddMonoidWithOne R] → ℕ → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Logic.Basic","name":"Fact","statement":"Prop → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"False","statement":"Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Defs","name":"Field","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Basic","name":"Field.FG","statement":"(L : Type v) → [DivisionRing L] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Filter.TendstoCofinite","name":"Filter.TendstoCofinite","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Filter.AtTopBot.Defs","name":"Filter.atBot","statement":"{α : Type u_2} → [Preorder α] → Filter α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Filter.AtTopBot.Defs","name":"Filter.atTop","statement":"{α : Type u_2} → [Preorder α] → Filter α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Filter.Cofinite","name":"Filter.cofinite","statement":"{α : Type u_2} → Filter α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Filter.Bases.Basic","name":"FilterBasis","statement":"Type u_5 → Type u_5"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Fin","statement":"ℕ → Type"}
+{"flags":[],"kind":"definition","module":"Init.Data.Fin.Basic","name":"Fin.castAdd","statement":"{n : ℕ} → (m : ℕ) → Fin n → Fin (n + m)"}
+{"flags":[],"kind":"definition","module":"Init.Data.Fin.Basic","name":"Fin.castLE","statement":"{n m : ℕ} → n ≤ m → Fin n → Fin m"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.Tuple.Basic","name":"Fin.cons","statement":"{n : ℕ} → {α : Fin (n + 1) → Sort u} → α 0 → ((i : Fin n) → α i.succ) → (i : Fin (n + 1)) → α i"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.Tuple.Basic","name":"Fin.init","statement":"{n : ℕ} → {α : Fin (n + 1) → Sort u_1} → ((i : Fin (n + 1)) → α i) → (i : Fin n) → α i.castSucc"}
+{"flags":[],"kind":"definition","module":"Init.Data.Fin.Basic","name":"Fin.last","statement":"(n : ℕ) → Fin (n + 1)"}
+{"flags":[],"kind":"definition","module":"Init.Data.Fin.Basic","name":"Fin.natAdd","statement":"{m : ℕ} → (n : ℕ) → Fin m → Fin (n + m)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.Embedding","name":"Fin.natAdd_castLEEmb","statement":"{n m : ℕ} → n ≤ m → Fin n ↪ Fin m"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.Tuple.Basic","name":"Fin.snoc","statement":"{n : ℕ} → {α : Fin (n + 1) → Sort u_1} → ((i : Fin n) → α i.castSucc) → α (Fin.last n) → (i : Fin (n + 1)) → α i"}
+{"flags":[],"kind":"definition","module":"Init.Data.Fin.Basic","name":"Fin.subNat","statement":"{n : ℕ} → (m : ℕ) → (i : Fin (n + m)) → m ≤ ↑i → Fin n"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.Tuple.Basic","name":"Fin.tail","statement":"{n : ℕ} → {α : Fin (n + 1) → Sort u} → ((i : Fin (n + 1)) → α i) → (i : Fin n) → α i.succ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Finite.Defs","name":"Finite","statement":"Sort u_3 → Prop"}
+{"flags":[],"kind":"theorem","module":"Mathlib.RingTheory.IntegralDomain","name":"Finite.isField_of_domain","statement":"∀ (R : Type u_3) [inst : CommRing R] [IsDomain R] [Finite R], IsField R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Category.Grp.FiniteGrp","name":"FiniteGrp","statement":"Type (u + 1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Multiplicity","name":"FiniteMultiplicity","statement":"{α : Type u_1} → [Monoid α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.KrullDimension.Basic","name":"FiniteRingKrullDim","statement":"(R : Type u_3) → [CommSemiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Defs","name":"Finset","statement":"Type u_3 → Type u_3"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Icc","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrder α] → α → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Ici","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrderTop α] → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Ico","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrder α] → α → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Iic","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrderBot α] → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Iio","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrderBot α] → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Ioc","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrder α] → α → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Ioi","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrderTop α] → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"Finset.Ioo","statement":"{α : Type u_1} → [inst : Preorder α] → [LocallyFiniteOrder α] → α → α → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Empty","name":"Finset.Nonempty","statement":"{α : Type u_1} → Finset α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Card","name":"Finset.card","statement":"{α : Type u_1} → Finset α → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Insert","name":"Finset.cons","statement":"{α : Type u_1} → (a : α) → (s : Finset α) → a ∉ s → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Image","name":"Finset.image","statement":"{α : Type u_1} → {β : Type u_2} → [DecidableEq β] → (α → β) → Finset α → Finset β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Lattice.Fold","name":"Finset.inf","statement":"{α : Type u_2} → {β : Type u_3} → [inst : SemilatticeInf α] → [OrderTop α] → Finset β → (β → α) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Lattice.Fold","name":"Finset.inf'","statement":"{α : Type u_2} → {β : Type u_3} → [SemilatticeInf α] → (s : Finset β) → s.Nonempty → (β → α) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Image","name":"Finset.map","statement":"{α : Type u_1} → {β : Type u_2} → (α ↪ β) → Finset α → Finset β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Max","name":"Finset.max","statement":"{α : Type u_1} → [LinearOrder α] → Finset α → WithBot α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Max","name":"Finset.max'","statement":"{α : Type u_1} → [LinearOrder α] → (s : Finset α) → s.Nonempty → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Max","name":"Finset.min","statement":"{α : Type u_1} → [LinearOrder α] → Finset α → WithTop α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Max","name":"Finset.min'","statement":"{α : Type u_1} → [LinearOrder α] → (s : Finset α) → s.Nonempty → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Powerset","name":"Finset.powersetCard","statement":"{α : Type u_1} → ℕ → Finset α → Finset (Finset α)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Preimage","name":"Finset.preimage","statement":"{α : Type u} → {β : Type v} → (s : Finset β) → (f : α → β) → Set.InjOn f (f ⁻¹' ↑s) → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Range","name":"Finset.range","statement":"ℕ → Finset ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Lattice.Fold","name":"Finset.sup","statement":"{α : Type u_2} → {β : Type u_3} → [inst : SemilatticeSup α] → [OrderBot α] → Finset β → (β → α) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finset.Lattice.Fold","name":"Finset.sup'","statement":"{α : Type u_2} → {β : Type u_3} → [SemilatticeSup α] → (s : Finset β) → s.Nonempty → (β → α) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fintype.Defs","name":"Finset.univ","statement":"{α : Type u_1} → [Fintype α] → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp","statement":"Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.comapDomain","statement":"{α : Type u_1} →\n  {β : Type u_2} →\n    {M : Type u_5} → [inst : Zero M] → (f : α → β) → (l : β →₀ M) → Set.InjOn f (f ⁻¹' ↑l.support) → α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.comapDomain.addMonoidHom","statement":"{α : Type u_1} →\n  {β : Type u_2} → {M : Type u_5} → [inst : AddZeroClass M] → {f : α → β} → Function.Injective f → (β →₀ M) →+ α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.domCongr","statement":"{α : Type u_1} → {β : Type u_2} → {M : Type u_5} → [inst : AddCommMonoid M] → α ≃ β → (α →₀ M) ≃+ (β →₀ M)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp.embDomain","statement":"{α : Type u_1} → {β : Type u_2} → {M : Type u_4} → [inst : Zero M] → (α ↪ β) → (α →₀ M) → β →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.equivMapDomain","statement":"{α : Type u_1} → {β : Type u_2} → {M : Type u_5} → [inst : Zero M] → α ≃ β → (α →₀ M) → β →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Single","name":"Finsupp.erase","statement":"{α : Type u_1} → {M : Type u_4} → [inst : Zero M] → α → (α →₀ M) → α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.filter","statement":"{α : Type u_1} → {M : Type u_5} → [inst : Zero M] → (p : α → Prop) → [DecidablePred p] → (α →₀ M) → α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.mapDomain","statement":"{α : Type u_1} → {β : Type u_2} → {M : Type u_5} → [inst : AddCommMonoid M] → (α → β) → (α →₀ M) → β →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp.mapRange","statement":"{α : Type u_1} →\n  {M : Type u_4} → {N : Type u_5} → [inst : Zero M] → [inst_1 : Zero N] → (f : M → N) → f 0 = 0 → (α →₀ M) → α →₀ N"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp.mapRange.equiv","statement":"{ι : Type u_3} →\n  {M : Type u_4} → {N : Type u_5} → [inst : Zero M] → [inst_1 : Zero N] → (e : M ≃ N) → e 0 = 0 → (ι →₀ M) ≃ (ι →₀ N)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp.onFinset","statement":"{α : Type u_1} → {M : Type u_4} → [inst : Zero M] → (s : Finset α) → (f : α → M) → (∀ (a : α), f a ≠ 0 → a ∈ s) → α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Defs","name":"Finsupp.onFinsetSupport","statement":"{α : Type u_1} → {M : Type u_4} → [Zero M] → Finset α → (α → M) → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Single","name":"Finsupp.single","statement":"{α : Type u_1} → {M : Type u_4} → [inst : Zero M] → α → M → α →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Finsupp.Basic","name":"Finsupp.subtypeDomain","statement":"{α : Type u_1} → {M : Type u_5} → [inst : Zero M] → (p : α → Prop) → (α →₀ M) → Subtype p →₀ M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fintype.Defs","name":"Fintype","statement":"Type u_3 → Type u_3"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fintype.Card","name":"Fintype.card","statement":"(α : Type u_3) → [Fintype α] → ℕ"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Data.Fintype.Perm","name":"Fintype.card_perm","statement":"∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α], Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fintype.Pi","name":"Fintype.piFinset","statement":"{α : Type u_1} → [DecidableEq α] → [Fintype α] → {δ : α → Type u_4} → ((a : α) → Finset (δ a)) → Finset ((a : α) → δ a)"}
+{"flags":[],"kind":"definition","module":"Mathlib.ModelTheory.Algebra.Field.IsAlgClosed","name":"FirstOrder.Language.Theory.ACF","statement":"ℕ → FirstOrder.Language.ring.Theory"}
+{"flags":[],"kind":"definition","module":"Mathlib.ModelTheory.Algebra.Ring.Basic","name":"FirstOrder.Language.ring","statement":"FirstOrder.Language"}
+{"flags":[],"kind":"definition","module":"Mathlib.ModelTheory.Algebra.Ring.Basic","name":"FirstOrder.Ring.CompatibleRing","statement":"(R : Type u_2) → [Add R] → [Mul R] → [Neg R] → [One R] → [Zero R] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Preorder.Chain","name":"Flag","statement":"(α : Type u_4) → [LE α] → Type u_4"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.FractionRing","name":"FractionRing","statement":"(R : Type u_1) → [CommRing R] → Type u_1"}
+{"flags":["instance"],"kind":"instance","module":"Mathlib.RingTheory.Localization.FractionRing","name":"FractionRing.field","statement":"(A : Type u_4) → [inst : CommRing A] → [IsDomain A] → Field (FractionRing A)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeAddMonoid","statement":"Type u_6 → Type u_6"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeAddMonoid.lift","statement":"{α : Type u_1} → {M : Type u_4} → [inst : AddMonoid M] → (α → M) ≃ (FreeAddMonoid α →+ M)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeAddMonoid.of","statement":"{α : Type u_1} → α → FreeAddMonoid α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeMonoid","statement":"Type u_6 → Type u_6"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeMonoid.lift","statement":"{α : Type u_1} → {M : Type u_4} → [inst : Monoid M] → (α → M) ≃ (FreeMonoid α →* M)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FreeMonoid.Basic","name":"FreeMonoid.of","statement":"{α : Type u_1} → α → FreeMonoid α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.FunLike.Basic","name":"FunLike","statement":"Sort u_1 → Sort u_2 → Sort u_3 → Sort (max (max (max 1 u_1) u_2) u_3)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Defs","name":"Function.Bijective","statement":"{α : Sort u₁} → {β : Sort u₂} → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Conjugate","name":"Function.Commute","statement":"{α : Type u_1} → (α → α) → (α → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Embedding.Basic","name":"Function.Embedding.subtype","statement":"{α : Sort u_1} → (p : α → Prop) → Subtype p ↪ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Exact.Basic","name":"Function.Exact","statement":"{M : Type u_2} → {N : Type u_4} → {P : Type u_6} → (M → N) → (N → P) → [Zero P] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.FiniteSupport.Defs","name":"Function.HasFiniteMulSupport","statement":"{α : Type u_1} → {M : Type u_2} → [One M] → (α → M) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.Injective","statement":"{α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Basic","name":"Function.Involutive","statement":"{α : Sort u_1} → (α → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Defs","name":"Function.IsFixedPt","statement":"{α : Type u₁} → (α → α) → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Dynamics.PeriodicPts.Defs","name":"Function.IsPeriodicPt","statement":"{α : Type u_1} → (α → α) → ℕ → α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.LeftInverse","statement":"{α : Sort u_1} → {β : Sort u_2} → (β → α) → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.RightInverse","statement":"{α : Sort u_1} → {β : Sort u_2} → (β → α) → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Conjugate","name":"Function.Semiconj","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → (α → α) → (β → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.Surjective","statement":"{α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Function.const","statement":"{α : Sort u} → (β : Sort v) → α → β → α"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.curry","statement":"{α : Type u_1} → {β : Type u_2} → {φ : Sort u_3} → (α × β → φ) → α → β → φ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Basic","name":"Function.eval","statement":"{α : Sort u_1} → {β : α → Sort u_4} → (x : α) → ((x : α) → β x) → β x"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Basic","name":"Function.extend","statement":"{α : Sort u_1} → {β : Sort u_2} → {γ : Sort u_3} → (α → β) → (α → γ) → (β → γ) → β → γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Dynamics.FixedPoints.Defs","name":"Function.fixedPoints","statement":"{α : Type u_1} → (α → α) → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Dynamics.PeriodicPts.Defs","name":"Function.minimalPeriod","statement":"{α : Type u_1} → (α → α) → α → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Support","name":"Function.mulSupport","statement":"{ι : Type u_1} → {M : Type u_3} → [One M] → (ι → M) → Set ι"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Defs","name":"Function.onFun","statement":"{α : Sort u₁} → {β : Sort u₂} → {φ : Sort u₃} → (β → β → φ) → (α → β) → α → α → φ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Defs","name":"Function.prod","statement":"{ι : Sort u_3} → {α : ι → Type u_1} → {β : ι → Type u_2} → ((i : ι) → α i) → ((i : ι) → β i) → (i : ι) → α i × β i"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Support","name":"Function.support","statement":"{ι : Type u_1} → {M : Type u_3} → [Zero M] → (ι → M) → Set ι"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Basic","name":"Function.surjInv","statement":"{α : Sort u} → {β : Sort v} → {f : α → β} → Function.Surjective f → β → α"}
+{"flags":[],"kind":"definition","module":"Init.Data.Function","name":"Function.uncurry","statement":"{α : Type u_1} → {β : Type u_2} → {φ : Sort u_3} → (α → β → φ) → α × β → φ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Basic","name":"Function.update","statement":"{α : Sort u} → {β : α → Sort v} → [DecidableEq α] → ((a : α) → β a) → (a' : α) → β a' → (a : α) → β a"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"GCDMonoid","statement":"(α : Type u_2) → [CommMonoidWithZero α] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.GaloisConnection.Defs","name":"GaloisCoinsertion","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → (β → α) → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.GaloisConnection.Defs","name":"GaloisConnection","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → (β → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.GaloisConnection.Defs","name":"GaloisInsertion","statement":"{α : Type u_1} → {β : Type u_2} → [Preorder α] → [Preorder β] → (α → β) → (β → α) → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.BooleanAlgebra.Defs","name":"GeneralizedBooleanAlgebra","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Inseparable","name":"GeneralizingMap","statement":"{X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.FilterBasis","name":"GroupFilterBasis","statement":"(G : Type u) → [Group G] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"GroupWithZero","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"HAdd.hAdd","statement":"{α : Type u} → {β : Type v} → {γ : outParam (Type w)} → [self : HAdd α β γ] → α → β → γ"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"HMul.hMul","statement":"{α : Type u} → {β : Type v} → {γ : outParam (Type w)} → [self : HMul α β γ] → α → β → γ"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"HSMul.hSMul","statement":"{α : Type u} → {β : Type v} → {γ : outParam (Type w)} → [self : HSMul α β γ] → α → β → γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity","name":"HasEnoughRootsOfUnity","statement":"(M : Type u_1) → [CommMonoid M] → ℕ → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Quotient","name":"HasQuotient","statement":"outParam (Type u) → Type v → Type (max (u + 1) (v + 1))"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Finiteness.Defs","name":"Ideal.FG","statement":"{R : Type u_1} → [inst : Semiring R] → Ideal R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Kleene","name":"IdemCommSemiring","statement":"Type u_5 → Type u_5"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Bounds.Defs","name":"InfSet","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Hom.BoundedLattice","name":"InfTopHom","statement":"(α : Type u_6) → (β : Type u_7) → [Min α] → [Min β] → [Top α] → [Top β] → Type (max u_6 u_7)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Finite.Defs","name":"Infinite","statement":"Sort u_3 → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Inhabited","statement":"Sort u → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Init.Data.Int.Basic","name":"Int.cast","statement":"{R : Type u} → [IntCast R] → ℤ → R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Lemmas","name":"Int.castAddHom","statement":"(α : Type u_4) → [inst : AddGroupWithOne α] → ℤ →+ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Lemmas","name":"Int.castRingHom","statement":"(α : Type u_2) → [inst : NonAssocRing α] → ℤ →+* α"}
+{"flags":[],"kind":"definition","module":"Init.Data.Int.Basic","name":"Int.negSucc","statement":"ℕ → ℤ"}
+{"flags":[],"kind":"definition","module":"Init.Data.Int.Basic","name":"Int.ofNat","statement":"ℕ → ℤ"}
+{"flags":[],"kind":"definition","module":"Init.Data.Int.Basic","name":"IntCast","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Data.Int.Basic","name":"IntCast.intCast","statement":"{R : Type u} → [self : IntCast R] → ℤ → R"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Inv","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Inv.inv","statement":"{α : Type u} → [self : Inv α] → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.InvariantBasisNumber","name":"InvariantBasisNumber","statement":"(R : Type u) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.DirectedInverseSystem","name":"InverseSystem","statement":"{ι : Type u_1} → [inst : Preorder ι] → {F : ι → Type u_4} → (⦃i j : ι⦄ → i ≤ j → F j → F i) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.DirectedInverseSystem","name":"InverseSystem.limit","statement":"{ι : Type u_1} →\n  [inst : Preorder ι] → {F : ι → Type u_4} → (⦃i j : ι⦄ → i ≤ j → F j → F i) → (i : ι) → Set ((l : ↑(Set.Iio i)) → F ↑l)"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.Prime.Defs","name":"Irreducible.prime","statement":"∀ {M : Type u_1} [inst : CommMonoidWithZero M] [DecompositionMonoid M] {a : M}, Irreducible a → Prime a"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.AbsoluteValue.Basic","name":"IsAbsoluteValue","statement":"{S : Type u_4} → [Semiring S] → [PartialOrder S] → {R : Type u_5} → [Semiring R] → (R → S) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsAddLeftRegular","statement":"{R : Type u_1} → [Add R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsAddRegular","statement":"{R : Type u_2} → [Add R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsAddRightRegular","statement":"{R : Type u_1} → [Add R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Algebraic.Defs","name":"IsAlgebraic","statement":"(R : Type u) → {A : Type v} → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → A → Prop"}
+{"flags":[],"kind":"theorem","module":"Mathlib.RingTheory.Algebraic.Integral","name":"IsAlgebraic.of_finite","statement":"∀ (R : Type u_3) {A : Type u_4} [inst : CommRing R] [Nontrivial R] [inst_2 : Ring A] [inst_3 : Algebra R A] (e : A)\n  [Module.Finite R A], IsAlgebraic R e"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.IsIntegral.AlmostIntegral","name":"IsAlmostIntegral","statement":"(R : Type u_1) → {S : Type u_2} → [inst : CommRing R] → [inst_1 : CommRing S] → [Algebra R S] → S → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Artinian.Defs","name":"IsArtinianRing","statement":"(R : Type u_1) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Atoms","name":"IsAtom","statement":"{α : Type u_2} → [inst : Preorder α] → [OrderBot α] → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Atoms","name":"IsAtomistic","statement":"(α : Type u_2) → [inst : PartialOrder α] → [OrderBot α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IsTensorProduct","name":"IsBaseChange","statement":"{R : Type u_1} →\n  {M : Type v₁} →\n    {N : Type v₂} →\n      (S : Type v₃) →\n        [inst : AddCommMonoid M] →\n          [inst_1 : AddCommMonoid N] →\n            [inst_2 : CommSemiring R] →\n              [inst_3 : CommSemiring S] →\n                [inst_4 : Algebra R S] →\n                  [inst_5 : _root_.Module R M] →\n                    [inst_6 : _root_.Module R N] →\n                      [inst_7 : _root_.Module S N] → [IsScalarTower R S N] → (M →ₗ[R] N) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"IsCancelMulZero","statement":"(M₀ : Type u) → [Mul M₀] → [Zero M₀] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Preorder.Chain","name":"IsChain","statement":"{α : Type u_1} → (α → α → Prop) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Defs.Basic","name":"IsClosed","statement":"{X : Type u} → [TopologicalSpace X] → Set X → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Atoms","name":"IsCoatom","statement":"{α : Type u_2} → [inst : Preorder α] → [OrderTop α] → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Atoms","name":"IsCoatomic","statement":"(α : Type u_2) → [inst : PartialOrder α] → [OrderTop α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.CompactlyGenerated.Basic","name":"IsCompactElement","statement":"{α : Type u_2} → [Preorder α] → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.CompactlyGenerated.Basic","name":"IsCompactlyGenerated","statement":"(α : Type u_3) → [Preorder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Disjoint","name":"IsCompl","statement":"{α : Type u_1} → [inst : PartialOrder α] → [BoundedOrder α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.SetLike.Basic","name":"IsConcreteLE","statement":"(A : Type u_1) → (B : outParam (Type u_2)) → [Membership B A] → [LE A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Coprime.Basic","name":"IsCoprime","statement":"{R : Type u} → [CommSemiring R] → R → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.DedekindDomain.Basic","name":"IsDedekindDomain","statement":"(A : Type u_2) → [CommRing A] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas","name":"IsDedekindDomain.HeightOneSpectrum","statement":"(R : Type u_1) → [CommRing R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation","name":"IsDedekindDomain.HeightOneSpectrum.valuation","statement":"{R : Type u_1} →\n  [inst : CommRing R] →\n    [IsDedekindDomain R] →\n      (K : Type u_2) →\n        [inst_2 : Field K] →\n          [inst_3 : Algebra R K] →\n            [IsFractionRing R K] → IsDedekindDomain.HeightOneSpectrum R → Valuation K (WithZero (Multiplicative ℤ))"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Directed","name":"IsDirectedOrder","statement":"(α : Type u_5) → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.IsEmpty.Defs","name":"IsEmpty","statement":"Sort u → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Unbundled","name":"IsEquiv","statement":"(α : Sort u_1) → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.IsField","name":"IsField","statement":"(R : Type u) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.FractionRing","name":"IsFractionRing","statement":"(R : Type u_6) → [inst : CommSemiring R] → (K : Type u_7) → [inst_1 : CommSemiring K] → [Algebra R K] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.NumDen","name":"IsFractionRing.den","statement":"(A : Type u_1) →\n  [inst : CommRing A] →\n    [IsDomain A] →\n      [UniqueFactorizationMonoid A] →\n        {K : Type u_2} → [inst_3 : Field K] → [inst_4 : Algebra A K] → [IsFractionRing A K] → K → ↥(nonZeroDivisors A)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.FractionRing","name":"IsFractionRing.liftAlgHom","statement":"{R : Type u_1} →\n  [inst : CommRing R] →\n    {A : Type u_4} →\n      [inst_1 : CommRing A] →\n        {K : Type u_5} →\n          [inst_2 : Field K] →\n            {L : Type u_7} →\n              [inst_3 : Field L] →\n                [inst_4 : Algebra A K] →\n                  [IsFractionRing A K] →\n                    [inst_6 : Algebra R A] →\n                      [inst_7 : Algebra R K] →\n                        [IsScalarTower R A K] →\n                          [inst_9 : Algebra R L] → {g : A →ₐ[R] L} → Function.Injective ⇑g → K →ₐ[R] L"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.NumDen","name":"IsFractionRing.num","statement":"(A : Type u_1) →\n  [inst : CommRing A] →\n    [IsDomain A] →\n      [UniqueFactorizationMonoid A] →\n        {K : Type u_2} → [inst_3 : Field K] → [inst_4 : Algebra A K] → [IsFractionRing A K] → K → A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"IsGCDMonoid","statement":"(α : Type u_2) → [CommMonoidWithZero α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IsGaloisGroup.Defs","name":"IsGaloisGroup","statement":"(G : Type u_1) →\n  (A : Type u_2) →\n    (B : Type u_4) →\n      [inst : Group G] →\n        [inst_1 : CommSemiring A] → [inst_2 : Semiring B] → [Algebra A B] → [MulSemiringAction G B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IsGaloisGroup.Basic","name":"IsGaloisGroup.mulEquivAlgEquiv","statement":"(G : Type u_1) →\n  [inst : Group G] →\n    (A : Type u_2) →\n      (B : Type u_3) →\n        [inst_1 : CommRing A] →\n          [inst_2 : CommRing B] →\n            [IsDomain B] →\n              [inst_4 : Algebra A B] →\n                [inst_5 : MulSemiringAction G B] → [IsGaloisGroup G A B] → [Finite G] → G ≃* B ≃ₐ[A] B"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs","name":"IsIntegral","statement":"(R : Type u_1) → {A : Type u_3} → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → A → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Defs","name":"IsIntegralClosure","statement":"(A : Type u_1) →\n  (R : Type u_2) →\n    (B : Type u_3) →\n      [inst : CommRing R] → [inst_1 : CommSemiring A] → [inst_2 : CommRing B] → [Algebra R B] → [Algebra A B] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.IntegralClosure.IntegrallyClosed","name":"IsIntegrallyClosed","statement":"(R : Type u_1) → [CommRing R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Bounds.Defs","name":"IsLeast","statement":"{α : Type u_1} → [LE α] → Set α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"IsLeftCancelMulZero","statement":"(M₀ : Type u) → [Mul M₀] → [Zero M₀] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsLeftRegular","statement":"{R : Type u_1} → [Mul R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.LocalRing.Defs","name":"IsLocalRing","statement":"(R : Type u_1) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.LocalRing.ResidueField.Defs","name":"IsLocalRing.ResidueField","statement":"(R : Type u_1) → [inst : CommRing R] → [IsLocalRing R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs","name":"IsLocalRing.maximalIdeal","statement":"(R : Type u_1) → [inst : CommSemiring R] → [IsLocalRing R] → Ideal R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.LocalRing.ResidueField.Defs","name":"IsLocalRing.residue","statement":"(R : Type u_1) → [inst : CommRing R] → [inst_1 : IsLocalRing R] → R →+* IsLocalRing.ResidueField R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Defs","name":"IsLocalization","statement":"{R : Type u_4} →\n  [inst : CommSemiring R] → Submonoid R → (S : Type u_5) → [inst_1 : CommSemiring S] → [Algebra R S] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.AtPrime.Basic","name":"IsLocalization.AtPrime","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (S : Type u_2) → [inst_1 : CommSemiring S] → [Algebra R S] → (P : Ideal R) → [hp : P.IsPrime] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Away.Basic","name":"IsLocalization.Away","statement":"{R : Type u_1} → [inst : CommSemiring R] → R → (S : Type u_4) → [inst_1 : CommSemiring S] → [Algebra R S] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Integer","name":"IsLocalization.IsInteger","statement":"(R : Type u_1) → [inst : CommSemiring R] → {S : Type u_2} → [inst_1 : CommSemiring S] → [Algebra R S] → S → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Basic","name":"IsLocalization.algEquiv","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (M : Submonoid R) →\n      (S : Type u_2) →\n        [inst_1 : CommSemiring S] →\n          [inst_2 : Algebra R S] →\n            [IsLocalization M S] →\n              (Q : Type u_4) → [inst_4 : CommSemiring Q] → [inst_5 : Algebra R Q] → [IsLocalization M Q] → S ≃ₐ[R] Q"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Integer","name":"IsLocalization.finsetIntegerMultiple","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (M : Submonoid R) →\n      {S : Type u_2} →\n        [inst_1 : CommSemiring S] →\n          [inst_2 : Algebra R S] → [IsLocalization M S] → [DecidableEq R] → Finset S → Finset R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Integral","name":"IsLocalization.integerNormalization","statement":"{R : Type u_1} →\n  [inst : CommRing R] →\n    (M : Submonoid R) →\n      {S : Type u_2} →\n        [inst_1 : CommRing S] → [inst_2 : Algebra R S] → [IsLocalization M S] → Polynomial S → Polynomial R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.Defs","name":"IsLocalization.mk'","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    {M : Submonoid R} →\n      (S : Type u_2) → [inst_1 : CommSemiring S] → [inst_2 : Algebra R S] → [IsLocalization M S] → R → ↥M → S"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LocalizedModule.Basic","name":"IsLocalizedModule","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    {M : Type u_2} →\n      {M' : Type u_3} →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : AddCommMonoid M'] →\n            [inst_3 : _root_.Module R M] → [inst_4 : _root_.Module R M'] → Submonoid R → (M →ₗ[R] M') → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Preorder.Chain","name":"IsMaxChain","statement":"{α : Type u_1} → (α → α → Prop) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.ModularLattice","name":"IsModularLattice","statement":"(α : Type u_2) → [Lattice α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Basic","name":"IsNilpotent","statement":"{R : Type u_3} → [Zero R] → [Pow R ℕ] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Noetherian.Defs","name":"IsNoetherian","statement":"(R : Type u_1) → (M : Type u_2) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Noetherian.Defs","name":"IsNoetherianRing","statement":"(R : Type u_1) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Ring.Basic","name":"IsNonarchimedean","statement":"{R : Type u_3} → [LinearOrder R] → {α : Type u_4} → [Add α] → (α → R) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Defs.Basic","name":"IsOpen","statement":"{X : Type u} → [TopologicalSpace X] → Set X → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Defs","name":"IsOrderedAddMonoid","statement":"(α : Type u_2) → [AddCommMonoid α] → [Preorder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Defs","name":"IsOrderedCancelAddMonoid","statement":"(α : Type u_2) → [AddCommMonoid α] → [Preorder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Defs","name":"IsOrderedCancelMonoid","statement":"(α : Type u_2) → [CommMonoid α] → [Preorder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Defs","name":"IsOrderedMonoid","statement":"(α : Type u_2) → [CommMonoid α] → [Preorder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Ring.Defs","name":"IsOrderedRing","statement":"(R : Type u_1) → [Semiring R] → [PartialOrder R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.IsPrimePow","name":"IsPrimePow","statement":"{R : Type u_1} → [CommMonoidWithZero R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots","name":"IsPrimitiveRoot","statement":"{M : Type u_1} → [CommMonoid M] → M → ℕ → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Nilpotent.Defs","name":"IsRadical","statement":"{R : Type u_1} → [Dvd R] → [Pow R ℕ] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Basic","name":"IsReduced","statement":"(R : Type u_5) → [Zero R] → [Pow R ℕ] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsRegular","statement":"{R : Type u_1} → [Mul R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Divisibility.Units","name":"IsRelPrime","statement":"{α : Type u_1} → [Monoid α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"IsRightCancelMulZero","statement":"(M₀ : Type u) → [Mul M₀] → [Zero M₀] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.Defs","name":"IsRightRegular","statement":"{R : Type u_1} → [Mul R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.SMul","name":"IsSMulRegular","statement":"{R : Type u_1} → (M : Type u_3) → [SMul R M] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"IsScalarTower.toAlgHom","statement":"(R : Type u_1) →\n  (S : Type u_2) →\n    (A : Type u_3) →\n      [inst : CommSemiring R] →\n        [inst_1 : CommSemiring S] →\n          [inst_2 : Semiring A] →\n            [inst_3 : Algebra R S] → [inst_4 : Algebra S A] → [inst_5 : Algebra R A] → [IsScalarTower R S A] → S →ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Atoms","name":"IsSimpleOrder","statement":"(α : Type u_4) → [inst : LE α] → [BoundedOrder α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.SimpleRing.Defs","name":"IsSimpleRing","statement":"(R : Type u_1) → [NonUnitalNonAssocRing R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Matrix.Mul","name":"IsStablyFiniteRing","statement":"(R : Type u_7) → [MulOne R] → [AddCommMonoid R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Module.Defs","name":"IsStrictOrderedModule","statement":"(α : Type u_1) → (β : Type u_2) → [SMul α β] → [Preorder α] → [Preorder β] → [Zero α] → [Zero β] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Ring.Defs","name":"IsStrictOrderedRing","statement":"(R : Type u_1) → [Semiring R] → [PartialOrder R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Group.Defs","name":"IsTopologicalGroup","statement":"(G : Type u_4) → [TopologicalSpace G] → [Group G] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Connected.TotallyDisconnected","name":"IsTotallySeparated","statement":"{α : Type u} → [TopologicalSpace α] → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Unbundled","name":"IsTrans","statement":"(α : Sort u_1) → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.AlgebraicIndependent.Defs","name":"IsTranscendenceBasis","statement":"{ι : Type u_1} →\n  (R : Type u_3) → {A : Type u_4} → [inst : CommRing R] → [inst_1 : CommRing A] → [Algebra R A] → (ι → A) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Regular.SMul","name":"IsVAddRegular","statement":"{R : Type u_1} → (M : Type u_3) → [VAdd R M] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"LE.le","statement":"{α : Type u} → [self : LE α] → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelSeries","name":"LTSeries","statement":"(α : Type u_1) → [Preorder α] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Lattice","name":"Lattice","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Control.Lawful.Basic","name":"LawfulMonad","statement":"(m : Type u → Type v) → [Monad m] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Lie.OfAssociative","name":"LieAlgebra.ad","statement":"(R : Type u) →\n  (L : Type v) → [inst : CommRing R] → [inst_1 : LieRing L] → [inst_2 : LieAlgebra R L] → L →ₗ⁅R⁆ Module.End R L"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Determinant","name":"LinearEquiv.det","statement":"{R : Type u_1} →\n  [inst : CommRing R] → {M : Type u_2} → [inst_1 : AddCommGroup M] → [inst_2 : _root_.Module R M] → (M ≃ₗ[R] M) →* Rˣ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Basic","name":"LinearEquiv.neg","statement":"(R : Type u_1) →\n  {M : Type u_5} → [inst : Semiring R] → [inst_1 : AddCommGroup M] → [inst_2 : _root_.Module R M] → M ≃ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Equiv","name":"LinearEquiv.ofEq","statement":"{R : Type u_1} →\n  {M : Type u_4} →\n    [inst : Semiring R] →\n      [inst_1 : AddCommMonoid M] → {module_M : _root_.Module R M} → (p q : Submodule R M) → p = q → ↥p ≃ₗ[R] ↥q"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Equiv","name":"LinearEquiv.ofInjective","statement":"{R : Type u_1} →\n  {R₂ : Type u_2} →\n    {M : Type u_4} →\n      {M₂ : Type u_6} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring R₂] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                {module_M : _root_.Module R M} →\n                  {module_M₂ : _root_.Module R₂ M₂} →\n                    {σ₁₂ : R →+* R₂} →\n                      {σ₂₁ : R₂ →+* R} →\n                        (f : M →ₛₗ[σ₁₂] M₂) →\n                          [inst_4 : RingHomInvPair σ₁₂ σ₂₁] →\n                            [inst_5 : RingHomInvPair σ₂₁ σ₁₂] → Function.Injective ⇑f → M ≃ₛₗ[σ₁₂] ↥f.range"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Equiv","name":"LinearEquiv.ofTop","statement":"{R : Type u_1} →\n  {M : Type u_4} →\n    [inst : Semiring R] →\n      [inst_1 : AddCommMonoid M] → {module_M : _root_.Module R M} → (p : Submodule R M) → p = ⊤ → ↥p ≃ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Defs","name":"LinearEquiv.refl","statement":"(R : Type u_1) →\n  (M : Type u_7) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → M ≃ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Basic","name":"LinearEquiv.restrictScalars","statement":"(R : Type u_1) →\n  {S : Type u_4} →\n    {M : Type u_5} →\n      {M₂ : Type u_7} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring S] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R M₂] →\n                    [inst_6 : _root_.Module S M] →\n                      [inst_7 : _root_.Module S M₂] → [LinearMap.CompatibleSMul M M₂ R S] → (M ≃ₗ[S] M₂) → M ≃ₗ[R] M₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.Defs","name":"LinearMap","statement":"{R : Type u_14} →\n  {S : Type u_15} →\n    [inst : Semiring R] →\n      [inst_1 : Semiring S] →\n        (R →+* S) →\n          (M : Type u_16) →\n            (M₂ : Type u_17) →\n              [inst_2 : AddCommMonoid M] →\n                [inst_3 : AddCommMonoid M₂] → [_root_.Module R M] → [_root_.Module S M₂] → Type (max u_16 u_17)"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.BilinearMap","name":"LinearMap.BilinForm","statement":"(R : Type u_2) →\n  [inst : CommSemiring R] → (M : Type u_5) → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Type (max u_2 u_5)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.Defs","name":"LinearMap.CompatibleSMul","statement":"(M : Type u_8) →\n  (M₂ : Type u_10) →\n    [inst : AddCommMonoid M] →\n      [inst_1 : AddCommMonoid M₂] →\n        (R : Type u_14) →\n          (S : Type u_15) →\n            [inst_2 : Semiring S] → [SMul R M] → [_root_.Module S M] → [SMul R M₂] → [_root_.Module S M₂] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.LinearMap","name":"LinearMap.codRestrict","statement":"{R : Type u_1} →\n  {R₂ : Type u_2} →\n    {M : Type u_4} →\n      {M₂ : Type u_5} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring R₂] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R₂ M₂] →\n                    {σ₁₂ : R →+* R₂} →\n                      (p : Submodule R₂ M₂) → (f : M →ₛₗ[σ₁₂] M₂) → (∀ (c : M), f c ∈ p) → M →ₛₗ[σ₁₂] ↥p"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Determinant","name":"LinearMap.det","statement":"{M : Type u_2} →\n  [inst : AddCommGroup M] → {A : Type u_5} → [inst_1 : CommRing A] → [inst_2 : _root_.Module A M] → (M →ₗ[A] M) →* A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.Defs","name":"LinearMap.id","statement":"{R : Type u_1} →\n  {M : Type u_8} → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → M →ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Prod","name":"LinearMap.inl","statement":"(R : Type u) →\n  (M : Type v) →\n    (M₂ : Type w) →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : AddCommMonoid M₂] → [inst_3 : _root_.Module R M] → [inst_4 : _root_.Module R M₂] → M →ₗ[R] M × M₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Prod","name":"LinearMap.inr","statement":"(R : Type u) →\n  (M : Type v) →\n    (M₂ : Type w) →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : AddCommMonoid M₂] → [inst_3 : _root_.Module R M] → [inst_4 : _root_.Module R M₂] → M₂ →ₗ[R] M × M₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Ker","name":"LinearMap.ker","statement":"{R : Type u_1} →\n  {R₂ : Type u_2} →\n    {M : Type u_5} →\n      {M₂ : Type u_6} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring R₂] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R₂ M₂] → {τ₁₂ : R →+* R₂} → (M →ₛₗ[τ₁₂] M₂) → Submodule R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Map","name":"LinearMap.lTensor","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (M : Type u_4) →\n      {N : Type u_5} →\n        {P : Type u_6} →\n          [inst_1 : AddCommMonoid M] →\n            [inst_2 : AddCommMonoid N] →\n              [inst_3 : AddCommMonoid P] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R N] →\n                    [inst_6 : _root_.Module R P] → (N →ₗ[R] P) → TensorProduct R M N →ₗ[R] TensorProduct R M P"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Projection","name":"LinearMap.linearProjOfIsCompl","statement":"{R : Type u_1} →\n  [inst : Ring R] →\n    {E : Type u_2} →\n      [inst_1 : AddCommGroup E] →\n        [inst_2 : _root_.Module R E] →\n          (q : Submodule R E) →\n            {F : Type u_7} →\n              [inst_3 : AddCommGroup F] →\n                [inst_4 : _root_.Module R F] → (i : F →ₗ[R] E) → Function.Injective ⇑i → IsCompl i.range q → E →ₗ[R] F"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.BilinearMap","name":"LinearMap.lsmul","statement":"(R : Type u_2) →\n  [inst : CommSemiring R] →\n    (M : Type u_5) → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → R →ₗ[R] M →ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Pi","name":"LinearMap.lsum","statement":"(R : Type u) →\n  {M : Type v} →\n    {ι : Type x} →\n      [inst : Semiring R] →\n        (φ : ι → Type i) →\n          [inst_1 : (i : ι) → AddCommMonoid (φ i)] →\n            [inst_2 : (i : ι) → _root_.Module R (φ i)] →\n              [DecidableEq ι] →\n                (S : Type u_1) →\n                  [inst_4 : AddCommMonoid M] →\n                    [inst_5 : _root_.Module R M] →\n                      [Fintype ι] →\n                        [inst_7 : Semiring S] →\n                          [inst_8 : _root_.Module S M] →\n                            [inst_9 : SMulCommClass R S M] → ((i : ι) → φ i →ₗ[R] M) ≃ₗ[S] ((i : ι) → φ i) →ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Bilinear","name":"LinearMap.mul","statement":"(R : Type u_1) →\n  (A : Type u_2) →\n    [inst : CommSemiring R] →\n      [inst_1 : NonUnitalNonAssocSemiring A] →\n        [inst_2 : _root_.Module R A] → [SMulCommClass R A A] → [IsScalarTower R A A] → A →ₗ[R] A →ₗ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.Defs","name":"LinearMap.mulLeft","statement":"(R : Type u_14) →\n  {A : Type u_15} →\n    [inst : Semiring R] →\n      [inst_1 : NonUnitalNonAssocSemiring A] → [inst_2 : _root_.Module R A] → [SMulCommClass R A A] → A → A →ₗ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Pi","name":"LinearMap.pi","statement":"{R : Type u_1} →\n  {M₂ : Type u_3} →\n    {ι : Type u_5} →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M₂] →\n          [inst_2 : _root_.Module R M₂] →\n            {φ : ι → Type u_7} →\n              [inst_3 : (i : ι) → AddCommMonoid (φ i)] →\n                [inst_4 : (i : ι) → _root_.Module R (φ i)] → ((i : ι) → M₂ →ₗ[R] φ i) → M₂ →ₗ[R] (i : ι) → φ i"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Map","name":"LinearMap.rTensor","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (M : Type u_4) →\n      {N : Type u_5} →\n        {P : Type u_6} →\n          [inst_1 : AddCommMonoid M] →\n            [inst_2 : AddCommMonoid N] →\n              [inst_3 : AddCommMonoid P] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R N] →\n                    [inst_6 : _root_.Module R P] → (N →ₗ[R] P) → TensorProduct R N M →ₗ[R] TensorProduct R P M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Pi","name":"LinearMap.single","statement":"(R : Type u) →\n  {ι : Type x} →\n    [inst : Semiring R] →\n      (φ : ι → Type i) →\n        [inst_1 : (i : ι) → AddCommMonoid (φ i)] →\n          [inst_2 : (i : ι) → _root_.Module R (φ i)] → [DecidableEq ι] → (i : ι) → φ i →ₗ[R] (i : ι) → φ i"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Matrix.ToLin","name":"LinearMap.toMatrix","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    {m : Type u_3} →\n      {n : Type u_4} →\n        [Fintype n] →\n          [Finite m] →\n            [DecidableEq n] →\n              {M₁ : Type u_5} →\n                {M₂ : Type u_6} →\n                  [inst_4 : AddCommMonoid M₁] →\n                    [inst_5 : AddCommMonoid M₂] →\n                      [inst_6 : _root_.Module R M₁] →\n                        [inst_7 : _root_.Module R M₂] →\n                          Module.Basis n R M₁ → Module.Basis m R M₂ → (M₁ →ₗ[R] M₂) ≃ₗ[R] Matrix m n R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.LinearOrder","name":"LinearOrder","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.GroupWithZero.Canonical","name":"LinearOrderedCommGroupWithZero","statement":"Type u_3 → Type u_3"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.GroupWithZero.Canonical","name":"LinearOrderedCommMonoidWithZero","statement":"Type u_3 → Type u_3"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"List","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Batteries.Data.List.Basic","name":"List.Disjoint","statement":"{α : Type u_1} → List α → List α → Prop"}
+{"flags":[],"kind":"definition","module":"Batteries.Data.List.Basic","name":"List.IsChain","statement":"{α : Type u_1} → (α → α → Prop) → List α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.Pairwise","statement":"{α : Type u} → (α → α → Prop) → List α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Vector.Defs","name":"List.Vector","statement":"Type u → ℕ → Type (max 0 u)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Vector.Defs","name":"List.Vector.nil","statement":"{α : Type u_1} → List.Vector α 0"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.drop","statement":"{α : Type u} → ℕ → List α → List α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.filter","statement":"{α : Type u} → (α → Bool) → List α → List α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.foldr","statement":"{α : Type u} → {β : Type v} → (α → β → β) → β → List α → β"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.idxOf","statement":"{α : Type u} → [BEq α] → α → List α → ℕ"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"List.length","statement":"{α : Type u_1} → List α → ℕ"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"List.map","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → List α → List β"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.OfFn","name":"List.ofFn","statement":"{α : Type u_1} → {n : ℕ} → (Fin n → α) → List α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.prod","statement":"{α : Type u_1} → [Mul α] → [One α] → List α → α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.range","statement":"ℕ → List ℕ"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.replicate","statement":"{α : Type u} → ℕ → α → List α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.sum","statement":"{α : Type u_1} → [Add α] → [Zero α] → List α → α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.take","statement":"{α : Type u} → ℕ → List α → List α"}
+{"flags":[],"kind":"definition","module":"Init.Data.List.Basic","name":"List.zipWith","statement":"{α : Type u} → {β : Type v} → {γ : Type w} → (α → β → γ) → List α → List β → List γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.AtPrime.Basic","name":"Localization.AtPrime","statement":"{R : Type u_1} → [inst : CommSemiring R] → (P : Ideal R) → [hp : P.IsPrime] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Localization.AtPrime.Basic","name":"Localization.localRingHom","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    {P : Type u_3} →\n      [inst_1 : CommSemiring P] →\n        (I : Ideal R) →\n          [hI : I.IsPrime] →\n            (J : Ideal P) →\n              [inst_2 : J.IsPrime] →\n                (f : R →+* P) → I = Ideal.comap f J → Localization.AtPrime I →+* Localization.AtPrime J"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LocalizedModule.AtPrime","name":"LocalizedModule.AtPrime","statement":"{R : Type u_1} →\n  [inst : CommSemiring R] →\n    (P : Ideal R) → [P.IsPrime] → (M : Type u_2) → [inst_2 : AddCommMonoid M] → [_root_.Module R M] → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"LocallyFiniteOrder","statement":"(α : Type u_1) → [Preorder α] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"LocallyFiniteOrderBot","statement":"(α : Type u_1) → [Preorder α] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Finset.Defs","name":"LocallyFiniteOrderTop","statement":"(α : Type u_1) → [Preorder α] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Matrix.Defs","name":"Matrix","statement":"Type u → Type u' → Type v → Type (max u u' v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Matrix.Diagonal","name":"Matrix.diagonal","statement":"{n : Type u_3} → {α : Type v} → [DecidableEq n] → [Zero α] → (n → α) → Matrix n n α"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Matrix.Defs","name":"Matrix.reindex","statement":"{l : Type u_1} →\n  {m : Type u_2} → {n : Type u_3} → {o : Type u_4} → {α : Type v} → m ≃ l → n ≃ o → Matrix m n α ≃ Matrix l o α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.VecNotation","name":"Matrix.vecCons","statement":"{α : Type u} → {n : ℕ} → α → (Fin n → α) → Fin n.succ → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.VecNotation","name":"Matrix.vecHead","statement":"{α : Type u} → {n : ℕ} → (Fin n.succ → α) → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fin.VecNotation","name":"Matrix.vecTail","statement":"{α : Type u} → {n : ℕ} → (Fin n.succ → α) → Fin n → α"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Max","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Unbundled","name":"Maximal","statement":"{α : Type u_1} → [LE α] → (α → Prop) → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Unbundled","name":"MaximalFor","statement":"{ι : Sort u_1} → {α : Type u_2} → [LE α] → (ι → Prop) → (ι → α) → ι → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Spectrum.Maximal.Defs","name":"MaximalSpectrum","statement":"(R : Type u_1) → [CommSemiring R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Membership","statement":"outParam (Type u) → Type v → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Min","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Unbundled","name":"Minimal","statement":"{α : Type u_1} → [LE α] → (α → Prop) → α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Mod","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Defs","name":"Module","statement":"(R : Type u) → (M : Type v) → [Semiring R] → [AddCommMonoid M] → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Dual.Defs","name":"Module.Dual","statement":"(R : Type u_3) →\n  (M : Type u_4) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Type (max u_4 u_3)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.End","name":"Module.End","statement":"(R : Type u) → (M : Type v) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Type v"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.LinearMap.End","name":"Module.End.smulLeft","statement":"{R : Type u_1} →\n  {M : Type u_4} →\n    [inst : Semiring R] →\n      [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → (α : R) → α ∈ Set.center R → Module.End R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Finiteness.Defs","name":"Module.Finite","statement":"(R : Type u_1) → (M : Type u_3) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Flat.Basic","name":"Module.Flat","statement":"(R : Type u) → (M : Type v) → [inst : CommSemiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Torsion.Basic","name":"Module.IsTorsion","statement":"(R : Type u_1) → (M : Type u_2) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Torsion.Basic","name":"Module.IsTorsionBySet","statement":"(R : Type u_1) → (M : Type u_2) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Set R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Torsion.Free","name":"Module.IsTorsionFree","statement":"(R : Type u_1) → (M : Type u_3) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Basic","name":"Module.compHom.toLinearEquiv","statement":"{R : Type u_9} → {S : Type u_10} → [inst : Semiring R] → [inst_1 : Semiring S] → (g : R ≃+* S) → R ≃ₗ[R] S"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Monad","statement":"(Type u → Type v) → Type (max (u + 1) v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MonoidAlgebra.Defs","name":"MonoidAlgebra","statement":"(R : Type u_8) → Type u_9 → [Semiring R] → Type (max u_8 u_9)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MonoidWithZero","statement":"Type u → Type u"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MonoidWithZero.mul_zero","statement":"∀ {M₀ : Type u} [self : MonoidWithZero M₀] (a : M₀), a * 0 = 0"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Hom","name":"MonoidWithZeroHomClass","statement":"(F : Type u_7) →\n  (α : outParam (Type u_8)) →\n    (β : outParam (Type u_9)) → [MulZeroOneClass α] → [MulZeroOneClass β] → [FunLike F α β] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"Monotone","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"MonotoneOn","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Mul","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Mul.mul","statement":"{α : Type u} → [self : Mul α] → α → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Dynamics.PeriodicPts.Defs","name":"MulAction.period","statement":"{α : Type v} → {M : Type u} → [inst : Monoid M] → [MulAction M α] → M → α → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"MulActionWithZero","statement":"(M₀ : Type u_2) → (A : Type u_7) → [MonoidWithZero M₀] → [Zero A] → Type (max u_2 u_7)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Archimedean.Defs","name":"MulArchimedean","statement":"(R : Type u_2) → [CommMonoid R] → [PartialOrder R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MulDivCancelClass","statement":"(M₀ : Type u_2) → [MonoidWithZero M₀] → [Div M₀] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"MulLeftMono","statement":"(M : Type u_1) → [Mul M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"MulLeftStrictMono","statement":"(M : Type u_1) → [Mul M] → [LT M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"MulOpposite.op","statement":"{α : Type u_1} → α → αᵐᵒᵖ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"MulOpposite.opEquiv","statement":"{α : Type u_1} → α ≃ αᵐᵒᵖ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Equiv.Opposite","name":"MulOpposite.opLinearEquiv","statement":"(R : Type u) →\n  {M : Type v} → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → M ≃ₗ[R] Mᵐᵒᵖ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Opposites","name":"MulOpposite.unop","statement":"{α : Type u_1} → αᵐᵒᵖ → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"MulRightMono","statement":"(M : Type u_1) → [Mul M] → [LE M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs","name":"MulRightStrictMono","statement":"(M : Type u_1) → [Mul M] → [LT M] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Equiv","name":"MulSemiringAction.toAlgAut","statement":"(G : Type u_1) →\n  (R : Type u_2) →\n    (A : Type u_3) →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Algebra R A] →\n            [inst_3 : Group G] → [inst_4 : MulSemiringAction G A] → [SMulCommClass G R A] → G →* A ≃ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Hom","name":"MulSemiringAction.toAlgHom","statement":"{M : Type u_1} →\n  (R : Type u_2) →\n    (A : Type u_3) →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Algebra R A] →\n            [inst_3 : Monoid M] → [inst_4 : MulSemiringAction M A] → [SMulCommClass M R A] → M → A →ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MulZeroClass","statement":"Type u → Type u"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MulZeroClass.zero_mul","statement":"∀ {M₀ : Type u} [self : MulZeroClass M₀] (a : M₀), 0 * a = 0"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"MulZeroOneClass","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.Defs","name":"Multiset","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.ZeroCons","name":"Multiset.Rel","statement":"{α : Type u_1} → {β : Type v} → (α → β → Prop) → Multiset α → Multiset β → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.Count","name":"Multiset.count","statement":"{α : Type u_1} → [DecidableEq α] → α → Multiset α → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.Filter","name":"Multiset.filter","statement":"{α : Type u_1} → (p : α → Prop) → [DecidablePred p] → Multiset α → Multiset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.MapFold","name":"Multiset.map","statement":"{α : Type u_1} → {β : Type v} → (α → β) → Multiset α → Multiset β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Multiset.Replicate","name":"Multiset.replicate","statement":"{α : Type u_1} → ℕ → α → Multiset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Basic","name":"MvPolynomial","statement":"Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Basic","name":"MvPolynomial.C","statement":"{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → R →+* MvPolynomial σ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Basic","name":"MvPolynomial.X","statement":"{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → σ → MvPolynomial σ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Eval","name":"MvPolynomial.aeval","statement":"{R : Type u} →\n  {S₁ : Type v} →\n    {σ : Type u_1} →\n      [inst : CommSemiring R] →\n        [inst_1 : CommSemiring S₁] → [inst_2 : Algebra R S₁] → (σ → S₁) → MvPolynomial σ R →ₐ[R] S₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.MvPolynomial.Symmetric.Defs","name":"MvPolynomial.esymm","statement":"(σ : Type u_5) → (R : Type u_6) → [inst : CommSemiring R] → [Fintype σ] → ℕ → MvPolynomial σ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Eval","name":"MvPolynomial.eval","statement":"{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → (σ → R) → MvPolynomial σ R →+* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Expand","name":"MvPolynomial.expand","statement":"{σ : Type u_1} → {R : Type u_3} → [inst : CommSemiring R] → ℕ → MvPolynomial σ R →ₐ[R] MvPolynomial σ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Eval","name":"MvPolynomial.map","statement":"{R : Type u} →\n  {S₁ : Type v} →\n    {σ : Type u_1} →\n      [inst : CommSemiring R] → [inst_1 : CommSemiring S₁] → (R →+* S₁) → MvPolynomial σ R →+* MvPolynomial σ S₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Eval","name":"MvPolynomial.mapAlgHom","statement":"{R : Type u} →\n  {S₁ : Type v} →\n    {S₂ : Type w} →\n      {σ : Type u_1} →\n        [inst : CommSemiring R] →\n          [inst_1 : CommSemiring S₁] →\n            [inst_2 : CommSemiring S₂] →\n              [inst_3 : Algebra R S₁] →\n                [inst_4 : Algebra R S₂] → (S₁ →ₐ[R] S₂) → MvPolynomial σ S₁ →ₐ[R] MvPolynomial σ S₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.PDeriv","name":"MvPolynomial.pderiv","statement":"{R : Type u} → {σ : Type v} → [inst : CommSemiring R] → σ → Derivation R (MvPolynomial σ R) (MvPolynomial σ R)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.MvPolynomial.Rename","name":"MvPolynomial.rename","statement":"{σ : Type u_1} →\n  {τ : Type u_2} → {R : Type u_4} → [inst : CommSemiring R] → (σ → τ) → MvPolynomial σ R →ₐ[R] MvPolynomial τ R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.MvPolynomial.Basic","name":"MvPolynomial.restrictDegree","statement":"(σ : Type u) → (R : Type v) → [inst : CommSemiring R] → ℕ → Submodule R (MvPolynomial σ R)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.TensorProduct.MvPolynomial","name":"MvPolynomial.tensorEquivSum","statement":"(R : Type u) →\n  [inst : CommSemiring R] →\n    (σ : Type u_1) →\n      (ι : Type u_2) →\n        (S : Type u_3) →\n          [inst_1 : CommSemiring S] →\n            [inst_2 : Algebra R S] → TensorProduct R (MvPolynomial σ S) (MvPolynomial ι R) ≃ₐ[S] MvPolynomial (σ ⊕ ι) S"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Nullstellensatz","name":"MvPolynomial.zeroLocus","statement":"{k : Type u_1} →\n  (K : Type u_2) →\n    [inst : Field k] → [inst_1 : Field K] → [Algebra k K] → {σ : Type u_3} → Ideal (MvPolynomial σ k) → Set (σ → K)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Prime.Defs","name":"Nat.Prime","statement":"ℕ → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.SetTheory.Cardinal.Finite","name":"Nat.card","statement":"Type u_3 → ℕ"}
+{"flags":[],"kind":"definition","module":"Init.Data.Cast","name":"Nat.cast","statement":"{R : Type u} → [NatCast R] → ℕ → R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Basic","name":"Nat.castAddMonoidHom","statement":"(α : Type u_3) → [inst : AddMonoidWithOne α] → ℕ →+ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Cast.Basic","name":"Nat.castRingHom","statement":"(α : Type u_1) → [inst : NonAssocSemiring α] → ℕ →+* α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Find","name":"Nat.find","statement":"{p : ℕ → Prop} → [DecidablePred p] → (∃ n, p n) → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Nat.Totient","name":"Nat.totient","statement":"ℕ → ℕ"}
+{"flags":[],"kind":"definition","module":"Init.Data.Cast","name":"NatCast","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Data.NeZero","name":"NeZero","statement":"{R : Type u_1} → [Zero R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Neg","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Neg.neg","statement":"{α : Type u} → [self : Neg α] → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Max","name":"NoBotOrder","statement":"(α : Type u_3) → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Max","name":"NoMaxOrder","statement":"(α : Type u_3) → [LT α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Max","name":"NoMinOrder","statement":"(α : Type u_3) → [LT α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Max","name":"NoTopOrder","statement":"(α : Type u_3) → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"NoZeroDivisors","statement":"(M₀ : Type u_2) → [Mul M₀] → [Zero M₀] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubring.Defs","name":"NonUnitalSubring","statement":"(R : Type u) → [NonUnitalNonAssocRing R] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubring.Basic","name":"NonUnitalSubring.centralizer","statement":"{R : Type u_1} → [inst : NonUnitalRing R] → Set R → NonUnitalSubring R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubring.Defs","name":"NonUnitalSubringClass","statement":"(S : Type u_1) → (R : Type u) → [NonUnitalNonAssocRing R] → [SetLike S R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubsemiring.Defs","name":"NonUnitalSubsemiring","statement":"(R : Type u) → [NonUnitalNonAssocSemiring R] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubsemiring.Basic","name":"NonUnitalSubsemiring.center","statement":"(R : Type u) → [inst : NonUnitalNonAssocSemiring R] → NonUnitalSubsemiring R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubsemiring.Basic","name":"NonUnitalSubsemiring.closure","statement":"{R : Type u} → [inst : NonUnitalNonAssocSemiring R] → Set R → NonUnitalSubsemiring R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.NonUnitalSubsemiring.Defs","name":"NonUnitalSubsemiringClass","statement":"(S : Type u_1) → (R : outParam (Type u)) → [NonUnitalNonAssocSemiring R] → [SetLike S R] → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Nonempty","statement":"Sort u → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Hom.Basic","name":"NonnegHomClass","statement":"(F : Type u_4) → (α : outParam (Type u_5)) → (β : outParam (Type u_6)) → [Zero β] → [LE β] → [FunLike F α β] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Nontrivial.Defs","name":"Nontrivial","statement":"Type u_3 → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"NormalizationMonoid","statement":"(α : Type u_2) → [MonoidWithZero α] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"NormalizedGCDMonoid","statement":"(α : Type u_2) → [CommMonoidWithZero α] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Northcott","name":"Northcott","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → [LE β] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.NumberTheory.NumberField.Basic","name":"NumberField","statement":"(K : Type u_1) → [Field K] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.NumberTheory.NumberField.Basic","name":"NumberField.RingOfIntegers","statement":"(K : Type u_1) → [Field K] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"OfNat.ofNat","statement":"{α : Type u} → (x : ℕ) → [self : OfNat α x] → α"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"One","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"One.one","statement":"{α : Type u} → [self : One α] → α"}
+{"flags":["instance"],"kind":"instance","module":"Init.Data.Zero","name":"One.toOfNat1","statement":"{α : Type u_1} → [One α] → OfNat α 1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Opposite","name":"Opposite.unop","statement":"{α : Sort u} → αᵒᵖ → α"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Option","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Option.map","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → Option α → Option β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.SuccPred.Limit","name":"Order.IsSuccPrelimit","statement":"{α : Type u_1} → [LT α] → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.KrullDimension","name":"Order.coheight","statement":"{α : Type u_1} → [Preorder α] → α → ℕ∞"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.KrullDimension","name":"Order.height","statement":"{α : Type u_1} → [Preorder α] → α → ℕ∞"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.SuccPred.Basic","name":"Order.succ","statement":"{α : Type u_1} → [inst : Preorder α] → [SuccOrder α] → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.BoundedOrder.Basic","name":"OrderBot","statement":"(α : Type u) → [LE α] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.OrderDual","name":"OrderDual.ofDual","statement":"{α : Type u_1} → αᵒᵈ ≃ α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.OrderDual","name":"OrderDual.toDual","statement":"{α : Type u_1} → α ≃ αᵒᵈ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.BoundedOrder.Basic","name":"OrderTop","statement":"(α : Type u) → [LE α] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Order.Sub.Defs","name":"OrderedSub","statement":"(α : Type u_2) → [LE α] → [Add α] → [Sub α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.OrzechProperty","name":"OrzechProperty","statement":"(R : Type u) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"PEmpty","statement":"Sort u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"PUnit","statement":"Sort u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"PUnit.unit","statement":"PUnit.{u}"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Pairwise","name":"Pairwise","statement":"{α : Type u_1} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.PartialEquiv","name":"PartialEquiv","statement":"Type u_5 → Type u_6 → Type (max u_5 u_6)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Equiv.PartialEquiv","name":"PartialEquiv.refl","statement":"(α : Type u_5) → PartialEquiv α α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.PartialOrder","name":"PartialOrder","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Function.Defs","name":"Pi.map","statement":"{ι : Sort u_1} → {α : ι → Sort u_2} → {β : ι → Sort u_3} → ((i : ι) → α i → β i) → ((i : ι) → α i) → (i : ι) → β i"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Pi.Basic","name":"Pi.mulSingle","statement":"{ι : Type u_1} → {M : ι → Type u_4} → [(i : ι) → One (M i)] → [DecidableEq ι] → (i : ι) → M i → (j : ι) → M j"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Pi.Basic","name":"Pi.single","statement":"{ι : Type u_1} → {M : ι → Type u_4} → [(i : ι) → Zero (M i)] → [DecidableEq ι] → (i : ι) → M i → (j : ι) → M j"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.StdBasis","name":"Pi.spanSubset","statement":"(R : Type u_2) → {η : Type u_4} → [inst : Semiring R] → [Finite η] → Set η → Submodule R (η → R)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Eval.Defs","name":"Polynomial.IsRoot","statement":"{R : Type u} → [inst : Semiring R] → Polynomial R → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Monic","name":"Polynomial.MonicDegreeEq","statement":"(R : Type u) → ℕ → [Semiring R] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Sequence","name":"Polynomial.Sequence","statement":"(R : Type u_1) → [Semiring R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.AlgebraMap","name":"Polynomial.aeval","statement":"{R : Type u} →\n  {A : Type z} → [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → A → Polynomial R →ₐ[R] A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Coeff","name":"Polynomial.constantCoeff","statement":"{R : Type u} → [inst : Semiring R] → Polynomial R →+* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Derivative","name":"Polynomial.derivative","statement":"{R : Type u} → [inst : Semiring R] → Polynomial R →ₗ[R] Polynomial R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Eval.Defs","name":"Polynomial.eval","statement":"{R : Type u} → [inst : Semiring R] → R → Polynomial R → R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Eval.Defs","name":"Polynomial.evalRingHom","statement":"{R : Type u} → [inst : CommSemiring R] → R → Polynomial R →+* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Expand","name":"Polynomial.expand","statement":"(R : Type u) → [inst : CommSemiring R] → ℕ → Polynomial R →ₐ[R] Polynomial R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Lifts","name":"Polynomial.lifts","statement":"{R : Type u} → [inst : Semiring R] → {S : Type v} → [inst_1 : Semiring S] → (R →+* S) → Subsemiring (Polynomial S)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Eval.Defs","name":"Polynomial.map","statement":"{R : Type u} → {S : Type v} → [inst : Semiring R] → [inst_1 : Semiring S] → (R →+* S) → Polynomial R → Polynomial S"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.AlgebraMap","name":"Polynomial.mapAlg","statement":"(R : Type u) →\n  [inst : CommSemiring R] →\n    (S : Type v) → [inst_1 : Semiring S] → [inst_2 : Algebra R S] → Polynomial R →ₐ[R] Polynomial S"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Eval.Defs","name":"Polynomial.mapRingHom","statement":"{R : Type u} → {S : Type v} → [inst : Semiring R] → [inst_1 : Semiring S] → (R →+* S) → Polynomial R →+* Polynomial S"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Reverse","name":"Polynomial.reflect","statement":"{R : Type u_1} → [inst : Semiring R] → ℕ → Polynomial R → Polynomial R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Taylor","name":"Polynomial.taylor","statement":"{R : Type u_1} → [inst : Semiring R] → R → Polynomial R →ₗ[R] Polynomial R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Polynomial.Taylor","name":"Polynomial.taylorEquiv","statement":"{R : Type u_1} → [inst : CommRing R] → R → Polynomial R ≃ₐ[R] Polynomial R"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Pow","statement":"Type u → Type v → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerBasis","name":"PowerBasis","statement":"(R : Type u_6) → (S : Type u_7) → [inst : CommRing R] → [inst_1 : Ring S] → [Algebra R S] → Type (max u_6 u_7)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries","statement":"Type u_1 → Type (max u_1 0)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries.C","statement":"{R : Type u_1} → [inst : Semiring R] → R →+* PowerSeries R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries.coeff","statement":"{R : Type u_1} → [inst : Semiring R] → ℕ → PowerSeries R →ₗ[R] R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries.constantCoeff","statement":"{R : Type u_1} → [inst : Semiring R] → PowerSeries R →+* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.GaussNorm","name":"PowerSeries.gaussNorm","statement":"{R : Type u_1} → [Semiring R] → (R → ℝ) → ℝ → PowerSeries R → ℝ"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.WellKnown","name":"PowerSeries.invOneSubPow","statement":"(S : Type u_1) → [inst : CommRing S] → ℕ → (PowerSeries S)ˣ"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries.map","statement":"{R : Type u_1} →\n  [inst : Semiring R] → {S : Type u_2} → [inst_1 : Semiring S] → (R →+* S) → PowerSeries R →+* PowerSeries S"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.PowerSeries.Basic","name":"PowerSeries.monomial","statement":"{R : Type u_1} → [inst : Semiring R] → ℕ → R →ₗ[R] PowerSeries R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.PartialOrder","name":"Preorder","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Prime.Defs","name":"Prime","statement":"{M : Type u_1} → [CommMonoidWithZero M] → M → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Spectrum.Prime.Defs","name":"PrimeSpectrum","statement":"(R : Type u_1) → [CommSemiring R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Spectrum.Prime.RingHom","name":"PrimeSpectrum.comap","statement":"{R : Type u_1} →\n  {S : Type u_2} → [inst : CommSemiring R] → [inst_1 : CommSemiring S] → (R →+* S) → PrimeSpectrum S → PrimeSpectrum R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Spectrum.Prime.Basic","name":"PrimeSpectrum.zeroLocus","statement":"{R : Type u} → [inst : CommSemiring R] → Set R → Set (PrimeSpectrum R)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Prod.fst","statement":"{α : Type u} → {β : Type v} → α × β → α"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Prod.map","statement":"{α₁ : Type u₁} → {α₂ : Type u₂} → {β₁ : Type v₁} → {β₂ : Type v₂} → (α₁ → α₂) → (β₁ → β₂) → α₁ × β₁ → α₂ × β₂"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Prod.snd","statement":"{α : Type u} → {β : Type v} → α × β → β"}
+{"flags":[],"kind":"definition","module":"Init.Data.Prod","name":"Prod.swap","statement":"{α : Type u_1} → {β : Type u_2} → α × β → β × α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","name":"ProfiniteGrp","statement":"Type (u + 1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","name":"ProfiniteGrp.limit","statement":"{J : Type v} →\n  [inst : CategoryTheory.SmallCategory J] → CategoryTheory.Functor J ProfiniteGrp.{max v u} → ProfiniteGrp.{max v u}"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Pure.pure","statement":"{f : Type u → Type v} → [self : Pure f] → {α : Type u} → α → f α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Basic","name":"Quiver","statement":"Type u → Type (max u (v + 1))"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Arborescence","name":"Quiver.Arborescence","statement":"(V : Type u) → [Quiver V] → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Subquiver","name":"Quiver.Labelling","statement":"(V : Type u) → [Quiver V] → Sort u_1 → Sort (imax (u + 1) (u + 1) (u_2 + 1) u_1)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Path","name":"Quiver.Path","statement":"{V : Type u} → [Quiver V] → V → V → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Arborescence","name":"Quiver.RootedConnected","statement":"{V : Type u} → [Quiver V] → V → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Symmetric","name":"Quiver.Symmetrify","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Arborescence","name":"Quiver.root","statement":"(V : Type u) → [inst : Quiver V] → [Quiver.Arborescence V] → V"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.ConnectedComponent","name":"Quiver.wideSubquiverSymmetrify","statement":"{V : Type u_1} → [inst : Quiver V] → WideSubquiver (Quiver.Symmetrify V) → WideSubquiver V"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Quot","statement":"{α : Sort u} → (α → α → Prop) → Sort u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Quot.lift","statement":"{α : Sort u} → {r : α → α → Prop} → {β : Sort v} → (f : α → β) → (∀ (a b : α), r a b → f a = f b) → Quot r → β"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Quot.liftOn","statement":"{α : Sort u} → {β : Sort v} → {r : α → α → Prop} → Quot r → (f : α → β) → (∀ (a b : α), r a b → f a = f b) → β"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Quot.map","statement":"{α : Sort u_1} →\n  {β : Sort u_2} →\n    {ra : α → α → Prop} → {rb : β → β → Prop} → (f : α → β) → (∀ ⦃a b : α⦄, ra a b → rb (f a) (f b)) → Quot ra → Quot rb"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Quot.mk","statement":"{α : Sort u} → (r : α → α → Prop) → α → Quot r"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Quotient","statement":"{α : Sort u} → Setoid α → Sort u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Quotient.liftOn'","statement":"{α : Sort u_1} → {φ : Sort u_4} → {s₁ : Setoid α} → Quotient s₁ → (f : α → φ) → (∀ (a b : α), s₁ a b → f a = f b) → φ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Quotient.map'","statement":"{α : Sort u_1} →\n  {β : Sort u_2} →\n    {s₁ : Setoid α} → {s₂ : Setoid β} → (f : α → β) → (∀ (a b : α), s₁ a b → s₂ (f a) (f b)) → Quotient s₁ → Quotient s₂"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Quotient.mk'","statement":"{α : Sort u} → [s : Setoid α] → α → Quotient s"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Quotient.mk''","statement":"{α : Sort u_1} → {s₁ : Setoid α} → α → Quotient s₁"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Quotient.out","statement":"{α : Sort u_1} → {s : Setoid α} → Quotient s → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.InvariantBasisNumber","name":"RankCondition","statement":"(R : Type u) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Rat.Basic","name":"Rat","statement":"Type"}
+{"flags":[],"kind":"definition","module":"Batteries.Classes.RatCast","name":"Rat.cast","statement":"{K : Type u} → [RatCast K] → ℚ → K"}
+{"flags":[],"kind":"definition","module":"Init.Data.Rat.Basic","name":"Rat.divInt","statement":"ℤ → ℤ → ℚ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Analysis.Complex.Exponential","name":"Real.exp","statement":"ℝ → ℝ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelIso.Basic","name":"RelIso.symm","statement":"{α : Type u_1} → {β : Type u_2} → {r : α → α → Prop} → {s : β → β → Prop} → r ≃r s → s ≃r r"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelSeries","name":"RelSeries.head","statement":"{α : Type u_1} → {r : SetRel α α} → RelSeries r → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelSeries","name":"RelSeries.last","statement":"{α : Type u_1} → {r : SetRel α α} → RelSeries r → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelSeries","name":"RelSeries.toList","statement":"{α : Type u_1} → {r : SetRel α α} → RelSeries r → List α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Relation","name":"Relation.EqvGen","statement":"{α : Type u_1} → (α → α → Prop) → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Relation","name":"Relation.Join","statement":"{α : Type u_1} → (α → α → Prop) → α → α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Relator","name":"Relator.LiftFun","statement":"{α : Sort u₁} →\n  {β : Sort u₂} → {γ : Sort v₁} → {δ : Sort v₂} → (α → β → Prop) → (γ → δ → Prop) → (α → γ) → (β → δ) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Data.Repr","name":"Repr","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.DedekindDomain.Basic","name":"Ring.DimensionLEOne","statement":"(R : Type u_1) → [CommRing R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.KrullDimension.Basic","name":"Ring.KrullDimLE","statement":"ℕ → (R : Type u_1) → [CommSemiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Units.Basic","name":"Ring.inverse","statement":"{M₀ : Type u_2} → [MonoidWithZero M₀] → M₀ → M₀"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Jacobson.Radical","name":"Ring.jacobson","statement":"(R : Type u_1) → [inst : Ring R] → Ideal R"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Congruence.Defs","name":"RingCon","statement":"(R : Type u_1) → [Add R] → [Mul R] → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Defs","name":"SDiv","statement":"outParam (Type u_1) → Type u_2 → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"SMul","statement":"Type u → Type v → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"SMul.smul","statement":"{M : Type u} → {α : Type v} → [self : SMul M α] → M → α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"SMulWithZero","statement":"(M₀ : Type u_2) → (A : Type u_7) → [Zero M₀] → [Zero A] → Type (max u_2 u_7)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"SMulZeroClass","statement":"Type u_12 → (A : Type u_13) → [Zero A] → Type (max u_12 u_13)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.Defs","name":"SemigroupWithZero","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Lattice","name":"SemilatticeInf","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Defs.Lattice","name":"SemilatticeSup","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Defs","name":"Set","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.BijOn","statement":"{α : Type u} → {β : Type v} → (α → β) → Set α → Set β → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.EqOn","statement":"{α : Type u} → {β : Type v} → (α → β) → (α → β) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Finite.Defs","name":"Set.Finite","statement":"{α : Type u} → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Icc","statement":"{α : Type u_1} → [Preorder α] → α → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Ici","statement":"{α : Type u_1} → [Preorder α] → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Ico","statement":"{α : Type u_1} → [Preorder α] → α → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Iic","statement":"{α : Type u_1} → [Preorder α] → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Iio","statement":"{α : Type u_1} → [Preorder α] → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.InjOn","statement":"{α : Type u} → {β : Type v} → (α → β) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Interval.Set.Defs","name":"Set.Ioo","statement":"{α : Type u_1} → [Preorder α] → α → α → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.LeftInvOn","statement":"{α : Type u} → {β : Type v} → (β → α) → (α → β) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.MapsTo","statement":"{α : Type u} → {β : Type v} → (α → β) → Set α → Set β → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Defs","name":"Set.Nonempty","statement":"{α : Type u} → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.SurjOn","statement":"{α : Type u} → {β : Type v} → (α → β) → Set α → Set β → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Restrict","name":"Set.codRestrict","statement":"{α : Type u_1} → {ι : Sort u_4} → (f : ι → α) → (s : Set α) → (∀ (x : ι), f x ∈ s) → ι → ↑s"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.graphOn","statement":"{α : Type u} → {β : Type v} → (α → β) → Set α → Set (α × β)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.image2","statement":"{α : Type u} → {β : Type v} → {γ : Type w} → (α → β → γ) → Set α → Set β → Set γ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Defs","name":"Set.ofPred","statement":"{α : Type u} → (α → Prop) → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.PowersetCard","name":"Set.powersetCard","statement":"(α : Type u_1) → ℕ → Set (Finset α)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Operations","name":"Set.range","statement":"{α : Type u} → {ι : Sort u_1} → (ι → α) → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Fintype.Sets","name":"Set.toFinset","statement":"{α : Type u_1} → (s : Set α) → [Fintype ↑s] → Finset α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Set.Defs","name":"Set.univ","statement":"{α : Type u} → Set α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.SetLike.Basic","name":"SetLike","statement":"Type u_1 → outParam (Type u_2) → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.SetLike.Basic","name":"SetLike.coe","statement":"{A : Type u_1} → {B : outParam (Type u_2)} → [self : SetLike A B] → A → Set B"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Setoid","statement":"Sort u → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Setoid.Partition","name":"Setoid.IsPartition","statement":"{α : Type u_1} → Set (Set α) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Setoid.Basic","name":"Setoid.comap","statement":"{α : Type u_1} → {β : Type u_2} → (α → β) → Setoid β → Setoid α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Small.Defs","name":"Shrink","statement":"(α : Type v) → [Small.{w, v} α] → Type w"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Sigma.Basic","name":"Sigma.curry","statement":"{α : Type u_1} →\n  {β : α → Type u_4} → {γ : (a : α) → β a → Type u_7} → ((x : Sigma β) → γ x.fst x.snd) → (x : α) → (y : β x) → γ x y"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Sigma.fst","statement":"{α : Type u} → {β : α → Type v} → Sigma β → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Sigma.Basic","name":"Sigma.map","statement":"{α₁ : Type u_2} →\n  {α₂ : Type u_3} →\n    {β₁ : α₁ → Type u_5} → {β₂ : α₂ → Type u_6} → (f₁ : α₁ → α₂) → ((a : α₁) → β₁ a → β₂ (f₁ a)) → Sigma β₁ → Sigma β₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Sigma.Basic","name":"Sigma.uncurry","statement":"{α : Type u_1} →\n  {β : α → Type u_4} → {γ : (a : α) → β a → Type u_7} → ((x : α) → (y : β x) → γ x y) → (x : Sigma β) → γ x.fst x.snd"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Sign.Defs","name":"SignType.sign","statement":"{α : Type u_1} → [Zero α] → [inst : Preorder α] → [DecidableLT α] → α →o SignType"}
+{"flags":[],"kind":"definition","module":"Mathlib.Logic.Small.Defs","name":"Small","statement":"Type v → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Inseparable","name":"SpecializingMap","statement":"{X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Squarefree.Basic","name":"Squarefree","statement":"{R : Type u_1} → [Monoid R] → R → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Defs","name":"Star","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Star.Basic","name":"StarAddMonoid","statement":"(R : Type u) → [AddMonoid R] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Star.Basic","name":"StarHomClass","statement":"(F : Type u_1) → (R : outParam (Type u_2)) → (S : outParam (Type u_3)) → [Star R] → [Star S] → [FunLike F R S] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Star.Basic","name":"StarMul","statement":"(R : Type u) → [Mul R] → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.Associative","statement":"{α : Sort u} → (α → α → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.Commutative","statement":"{α : Sort u} → (α → α → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.IdempotentOp","statement":"{α : Sort u} → (α → α → α) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.LawfulIdentity","statement":"{α : Sort u} → (α → α → α) → outParam α → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.Refl","statement":"{α : Sort u} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.Symm","statement":"{α : Sort u} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Std.Total","statement":"{α : Sort u} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"StrictAnti","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"StrictMono","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Monotone.Defs","name":"StrictMonoOn","statement":"{α : Type u} → {β : Type v} → [Preorder α] → [Preorder β] → (α → β) → Set α → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"StrongNormalizationMonoid","statement":"(α : Type u_2) → [CommMonoidWithZero α] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GCDMonoid.Basic","name":"StrongNormalizedGCDMonoid","statement":"(α : Type u_2) → [CommMonoidWithZero α] → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.InvariantBasisNumber","name":"StrongRankCondition","statement":"(R : Type u) → [Semiring R] → Prop"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Sub","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Basic","name":"Subalgebra","statement":"(R : Type u) → (A : Type v) → [inst : CommSemiring R] → [inst_1 : Semiring A] → [Algebra R A] → Type v"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Basic","name":"Subalgebra.inclusion","statement":"{R : Type u} →\n  {A : Type v} →\n    [inst : CommSemiring R] →\n      [inst_1 : Semiring A] → [inst_2 : Algebra R A] → {S T : Subalgebra R A} → S ≤ T → ↥S →ₐ[R] ↥T"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Basic","name":"Subalgebra.map","statement":"{R : Type u} →\n  {A : Type v} →\n    {B : Type w} →\n      [inst : CommSemiring R] →\n        [inst_1 : Semiring A] →\n          [inst_2 : Algebra R A] →\n            [inst_3 : Semiring B] → [inst_4 : Algebra R B] → (A →ₐ[R] B) → Subalgebra R A → Subalgebra R B"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Tower","name":"Subalgebra.restrictScalars","statement":"(R : Type u) →\n  {S : Type v} →\n    {A : Type w} →\n      [inst : CommSemiring R] →\n        [inst_1 : CommSemiring S] →\n          [inst_2 : Semiring A] →\n            [inst_3 : Algebra R S] →\n              [inst_4 : Algebra S A] → [inst_5 : Algebra R A] → [IsScalarTower R S A] → Subalgebra S A → Subalgebra R A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Algebra.Subalgebra.Basic","name":"Subalgebra.toSubmodule","statement":"{R : Type u} →\n  {A : Type v} →\n    [inst : CommSemiring R] → [inst_1 : Semiring A] → [inst_2 : Algebra R A] → Subalgebra R A ↪o Submodule R A"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Defs","name":"Subfield","statement":"(K : Type u) → [DivisionRing K] → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Basic","name":"Subfield.closure","statement":"{K : Type u} → [inst : DivisionRing K] → Set K → Subfield K"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Basic","name":"Subfield.comap","statement":"{K : Type u} → {L : Type v} → [inst : DivisionRing K] → [inst_1 : DivisionRing L] → (K →+* L) → Subfield L → Subfield K"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Basic","name":"Subfield.map","statement":"{K : Type u} → {L : Type v} → [inst : DivisionRing K] → [inst_1 : DivisionRing L] → (K →+* L) → Subfield K → Subfield L"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Field.Subfield.Defs","name":"SubfieldClass","statement":"(S : Type u_1) → (K : Type u_2) → [DivisionRing K] → [SetLike S K] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Defs","name":"Submodule","statement":"(R : Type u) → (M : Type v) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [_root_.Module R M] → Type v"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Quotient.Defs","name":"Submodule.Quotient.mk","statement":"{R : Type u_1} →\n  {M : Type u_2} →\n    [inst : Ring R] → [inst_1 : AddCommGroup M] → [inst_2 : _root_.Module R M] → {p : Submodule R M} → M → M ⧸ p"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Map","name":"Submodule.comap","statement":"{R : Type u_1} →\n  {R₂ : Type u_2} →\n    {M : Type u_4} →\n      {M₂ : Type u_5} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring R₂] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R₂ M₂] → {σ₁₂ : R →+* R₂} → (M →ₛₗ[σ₁₂] M₂) → Submodule R₂ M₂ → Submodule R M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Quotient.Basic","name":"Submodule.factor","statement":"{R : Type u_1} →\n  {M : Type u_2} →\n    [inst : Ring R] →\n      [inst_1 : AddCommGroup M] → [inst_2 : _root_.Module R M] → {p p' : Submodule R M} → p ≤ p' → M ⧸ p →ₗ[R] M ⧸ p'"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.LinearMap","name":"Submodule.inclusion","statement":"{R : Type u_1} →\n  {M : Type u_2} →\n    [inst : Semiring R] →\n      [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → {p p' : Submodule R M} → p ≤ p' → ↥p →ₗ[R] ↥p'"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Map","name":"Submodule.map","statement":"{R : Type u_1} →\n  {R₂ : Type u_2} →\n    {M : Type u_4} →\n      {M₂ : Type u_5} →\n        [inst : Semiring R] →\n          [inst_1 : Semiring R₂] →\n            [inst_2 : AddCommMonoid M] →\n              [inst_3 : AddCommMonoid M₂] →\n                [inst_4 : _root_.Module R M] →\n                  [inst_5 : _root_.Module R₂ M₂] →\n                    {σ₁₂ : R →+* R₂} → [RingHomSurjective σ₁₂] → (M →ₛₗ[σ₁₂] M₂) → Submodule R M → Submodule R₂ M₂"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Quotient.Basic","name":"Submodule.mapQ","statement":"{R : Type u_1} →\n  {M : Type u_2} →\n    [inst : Ring R] →\n      [inst_1 : AddCommGroup M] →\n        [inst_2 : _root_.Module R M] →\n          (p : Submodule R M) →\n            {R₂ : Type u_3} →\n              {M₂ : Type u_4} →\n                [inst_3 : Ring R₂] →\n                  [inst_4 : AddCommGroup M₂] →\n                    [inst_5 : _root_.Module R₂ M₂] →\n                      {τ₁₂ : R →+* R₂} →\n                        (q : Submodule R₂ M₂) → (f : M →ₛₗ[τ₁₂] M₂) → p ≤ Submodule.comap f q → M ⧸ p →ₛₗ[τ₁₂] M₂ ⧸ q"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.Quotient.Defs","name":"Submodule.mkQ","statement":"{R : Type u_1} →\n  {M : Type u_2} →\n    [inst : Ring R] → [inst_1 : AddCommGroup M] → [inst_2 : _root_.Module R M] → (p : Submodule R M) → M →ₗ[R] M ⧸ p"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.RestrictScalars","name":"Submodule.restrictScalars","statement":"(S : Type u_1) →\n  {R : Type u_2} →\n    {M : Type u_3} →\n      [inst : Semiring R] →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : Semiring S] →\n            [inst_3 : _root_.Module S M] →\n              [inst_4 : _root_.Module R M] → [inst_5 : SMul S R] → [IsScalarTower S R M] → Submodule R M → Submodule S M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.SpanRank","name":"Submodule.spanFinrank","statement":"{R : Type u_1} →\n  {M : Type u} → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → Submodule R M → ℕ"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.SpanRank","name":"Submodule.spanRank","statement":"{R : Type u_1} →\n  {M : Type u} →\n    [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → Submodule R M → Cardinal.{u}"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.LinearMap","name":"Submodule.subtype","statement":"{R : Type u} →\n  {M : Type v} →\n    [inst : Semiring R] → [inst_1 : AddCommMonoid M] → {module_M : _root_.Module R M} → (p : Submodule R M) → ↥p →ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Defs","name":"Submodule.toAddSubgroup","statement":"{R : Type u} →\n  {M : Type v} →\n    [inst : Ring R] → [inst_1 : AddCommGroup M] → {module_M : _root_.Module R M} → Submodule R M → AddSubgroup M"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Torsion.Basic","name":"Submodule.torsion","statement":"(R : Type u_1) →\n  (M : Type u_2) → [inst : CommSemiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → Submodule R M"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Subsingleton","statement":"Sort u → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Module.Submodule.Basic","name":"Subspace","statement":"(R : Type u) → (M : Type v) → [inst : DivisionRing R] → [inst_1 : AddCommGroup M] → [_root_.Module R M] → Type v"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Subtype","statement":"{α : Sort u} → (α → Prop) → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Subtype.val","statement":"{α : Sort u} → {p : α → Prop} → Subtype p → α"}
+{"flags":[],"kind":"definition","module":"Init.Data.Sum.Basic","name":"Sum.elim","statement":"{α : Type u_1} → {β : Type u_2} → {γ : Sort u_3} → (α → γ) → (β → γ) → α ⊕ β → γ"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Sum.inl","statement":"{α : Type u} → {β : Type v} → α → α ⊕ β"}
+{"flags":[],"kind":"definition","module":"Init.Core","name":"Sum.inr","statement":"{α : Type u} → {β : Type v} → β → α ⊕ β"}
+{"flags":[],"kind":"definition","module":"Init.Data.Sum.Basic","name":"Sum.map","statement":"{α : Type u_1} → {α' : Type u_2} → {β : Type u_3} → {β' : Type u_4} → (α → α') → (β → β') → α ⊕ β → α' ⊕ β'"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Bounds.Defs","name":"SupSet","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Separation.Hausdorff","name":"T2Space","statement":"(X : Type u) → [TopologicalSpace X] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Defs","name":"TensorProduct","statement":"(R : Type u_1) →\n  [inst : CommSemiring R] →\n    (M : Type u_5) →\n      (N : Type u_6) →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : AddCommMonoid N] → [_root_.Module R M] → [_root_.Module R N] → Type (max u_5 u_6)"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Associator","name":"TensorProduct.lid","statement":"(R : Type u_1) →\n  [inst : CommSemiring R] →\n    (M : Type u_4) → [inst_1 : AddCommMonoid M] → [inst_2 : _root_.Module R M] → TensorProduct R R M ≃ₗ[R] M"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Defs","name":"TensorProduct.mk","statement":"(R : Type u_1) →\n  [inst : CommSemiring R] →\n    (M : Type u_5) →\n      (N : Type u_6) →\n        [inst_1 : AddCommMonoid M] →\n          [inst_2 : AddCommMonoid N] →\n            [inst_3 : _root_.Module R M] → [inst_4 : _root_.Module R N] → M →ₗ[R] N →ₗ[R] TensorProduct R M N"}
+{"flags":[],"kind":"definition","module":"Mathlib.LinearAlgebra.TensorProduct.Pi","name":"TensorProduct.piLeft","statement":"(R : Type u_1) →\n  [inst : CommSemiring R] →\n    (N : Type u_3) →\n      [inst_1 : AddCommMonoid N] →\n        [inst_2 : _root_.Module R N] →\n          {ι : Type u_4} →\n            (M : ι → Type u_5) →\n              [inst_3 : (i : ι) → AddCommMonoid (M i)] →\n                [inst_4 : (i : ι) → _root_.Module R (M i)] →\n                  [Fintype ι] →\n                    [DecidableEq ι] → TensorProduct R ((i : ι) → M i) N ≃ₗ[R] (i : ι) → TensorProduct R (M i) N"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.Notation","name":"Top","statement":"Type u_1 → Type u_1"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Defs.Basic","name":"TopologicalSpace","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Connected.TotallyDisconnected","name":"TotallySeparatedSpace","statement":"(α : Type u) → [TopologicalSpace α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Algebraic.Defs","name":"Transcendental","statement":"(R : Type u) → {A : Type v} → [inst : CommRing R] → [inst_1 : Ring A] → [Algebra R A] → A → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Quot","name":"Trunc","statement":"Sort u → Sort u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"ULift","statement":"Type s → Type (max s r)"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"ULift.down","statement":"{α : Type s} → ULift.{r, s} α → α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.UniformSpace.Defs","name":"UniformSpace","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Unique","name":"Unique","statement":"Sort u → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Radical.Basic","name":"UniqueFactorizationMonoid.radical","statement":"{M : Type u_1} → [inst : CommMonoidWithZero M] → [NormalizationMonoid M] → [UniqueFactorizationMonoid M] → M → M"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Unit","statement":"Type"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Defs","name":"VAdd","statement":"Type u → Type v → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Defs","name":"VAdd.vadd","statement":"{G : Type u} → {P : Type v} → [self : VAdd G P] → G → P → P"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.Notation.Defs","name":"VSub","statement":"outParam (Type u_1) → Type u_2 → Type (max u_1 u_2)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Valuation.Basic","name":"Valuation","statement":"(R : Type u_3) → (Γ₀ : Type u_4) → [LinearOrderedCommMonoidWithZero Γ₀] → [Ring R] → Type (max u_3 u_4)"}
+{"flags":[],"kind":"definition","module":"Mathlib.RingTheory.Valuation.Basic","name":"Valuation.IsTrivialOn","statement":"{Γ₀ : Type u_4} →\n  [inst : LinearOrderedCommMonoidWithZero Γ₀] →\n    {B : Type u_7} →\n      (A : Type u_8) → [inst_1 : CommSemiring A] → [inst_2 : Ring B] → [Algebra A B] → Valuation B Γ₀ → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Valued.ValuationTopology","name":"Valued","statement":"(R : Type u) → [Ring R] → (Γ₀ : outParam (Type v)) → [LinearOrderedCommGroupWithZero Γ₀] → Type (max u v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Valued.ValuedField","name":"Valued.extensionValuation","statement":"{K : Type u_1} →\n  [inst : Field K] →\n    {Γ₀ : Type u_2} →\n      [inst_1 : LinearOrderedCommGroupWithZero Γ₀] → [hv : Valued K Γ₀] → Valuation (UniformSpace.Completion K) Γ₀"}
+{"flags":[],"kind":"definition","module":"Mathlib.Topology.Algebra.Valued.ValuationTopology","name":"Valued.v","statement":"{R : Type u} →\n  {inst : Ring R} →\n    {Γ₀ : outParam (Type v)} → {inst_1 : LinearOrderedCommGroupWithZero Γ₀} → [self : Valued R Γ₀] → Valuation R Γ₀"}
+{"flags":[],"kind":"definition","module":"Init.WF","name":"WellFounded","statement":"{α : Sort u} → (α → α → Prop) → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelClasses","name":"WellFoundedGT","statement":"(α : Type u_1) → [LT α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.RelClasses","name":"WellFoundedLT","statement":"(α : Type u_1) → [LT α] → Prop"}
+{"flags":[],"kind":"definition","module":"Init.WF","name":"WellFoundedRelation","statement":"Sort u → Sort (max 1 u)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.WellQuasiOrder","name":"WellQuasiOrderedLE","statement":"(α : Type u_3) → [LE α] → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Subquiver","name":"WideSubquiver","statement":"(V : Type u_1) → [Quiver V] → Type (max u_1 v)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Combinatorics.Quiver.Subquiver","name":"WideSubquiver.toType","statement":"(V : Type u) → [inst : Quiver V] → WideSubquiver V → Type u"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.TypeTags","name":"WithBot","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.TypeTags","name":"WithBot.some","statement":"{α : Type u_1} → α → WithBot α"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.TypeTags","name":"WithTop","statement":"Type u_2 → Type u_2"}
+{"flags":[],"kind":"definition","module":"Mathlib.Order.TypeTags","name":"WithTop.recTopCoe","statement":"{α : Type u_1} → {C : WithTop α → Sort u_2} → C ⊤ → ((a : α) → C ↑a) → (n : WithTop α) → C n"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.GroupWithZero.WithZero","name":"WithZero.exp","statement":"{M : Type u_5} → M → WithZero (Multiplicative M)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Basic.Logic.Basic","name":"Xor","statement":"Prop → Prop → Prop"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.ZMod.Defs","name":"ZMod","statement":"ℕ → Type"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.ZMod.Aut","name":"ZMod.AddAutEquivUnits","statement":"(n : ℕ) → AddAut (ZMod n) ≃+ Additive (ZMod n)ˣ"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Data.Nat.Totient","name":"ZMod.card_units_eq_totient","statement":"∀ (n : ℕ) [NeZero n] [inst : Fintype (ZMod n)ˣ], Fintype.card (ZMod n)ˣ = n.totient"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.ZMod.Basic","name":"ZMod.castHom","statement":"{n m : ℕ} → m ∣ n → (R : Type u_2) → [inst : Ring R] → [CharP R m] → ZMod n →+* R"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.ZMod.Basic","name":"ZMod.unitOfCoprime","statement":"{n : ℕ} → (x : ℕ) → x.Coprime n → (ZMod n)ˣ"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Zero","statement":"Type u → Type u"}
+{"flags":[],"kind":"definition","module":"Init.Prelude","name":"Zero.zero","statement":"{α : Type u} → [self : Zero α] → α"}
+{"flags":["instance"],"kind":"instance","module":"Mathlib.RingTheory.IntegralDomain","name":"instIsCyclicUnitsOfFinite","statement":"∀ {R : Type u_1} [inst : CommRing R] [IsDomain R] [Finite Rˣ], IsCyclic Rˣ"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.CharP.Frobenius","name":"iterateFrobenius_add_apply","statement":"∀ (R : Type u_1) [inst : CommSemiring R] (p m n : ℕ) [inst_1 : ExpChar R p] (x : R),\n  (iterateFrobenius R p (m + n)) x = (iterateFrobenius R p m) ((iterateFrobenius R p n) x)"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.Module.Defs","name":"neg_smul","statement":"∀ {R : Type u_1} {M : Type u_2} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : _root_.Module R M] (r : R) (x : M),\n  -r • x = -(r • x)"}
+{"flags":[],"kind":"definition","module":"Mathlib.Algebra.CharP.Defs","name":"ringChar","statement":"(R : Type u_1) → [NonAssocSemiring R] → ℕ"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"smul_zero","statement":"∀ {M : Type u_1} {A : Type u_7} [inst : Zero A] [inst_1 : SMulZeroClass M A] (a : M), a • 0 = 0"}
+{"flags":[],"kind":"theorem","module":"Mathlib.Algebra.GroupWithZero.Action.Defs","name":"zero_smul","statement":"∀ (M₀ : Type u_2) {A : Type u_7} [inst : Zero M₀] [inst_1 : Zero A] [inst_2 : SMulWithZero M₀ A] (m : A), 0 • m = 0"}
+{"flags":[],"kind":"definition","module":"Mathlib.Data.Int.Cast.Lemmas","name":"zpowersHom","statement":"(α : Type u_2) → [inst : Group α] → α ≃ (Multiplicative ℤ →* α)"}

@@ -1,0 +1,10 @@
+{"concept": "conjugate-elements-field", "note": "no standalone same-minimal-polynomial conjugate predicate found; conjugates appear only via group conjugation (AddGroup.addConjugatesOfSet \u2014 wrong context) or Galois orbits", "probed": ["conjugate", "minpoly conjugate", "gal orbit"]}
+{"concept": "constructible-number", "note": "geometric constructibility absent from the extraction scope entirely \u2014 zero construct* declarations", "probed": ["construct", "straightedge", "compass"]}
+{"concept": "constructible-quadratic-towers", "note": "as constructible-number: zero construct* declarations in scope", "probed": ["construct", "quadratic tower"]}
+{"concept": "fields-corollary-6", "note": "constructible numbers are algebraic \u2014 same absence as constructible-number", "probed": ["construct"]}
+{"concept": "fields-lemma-2", "note": "square roots of constructible numbers \u2014 same absence", "probed": ["construct"]}
+{"concept": "fields-lemma-3", "note": "lines/circles coefficients \u2014 same absence", "probed": ["construct"]}
+{"concept": "fields-lemma-lines-and-circles", "note": "intersections in quadratic extensions \u2014 same absence", "probed": ["construct"]}
+{"concept": "normal-radical-closure", "note": "solvableByRad exists but no normal-closure-of-radical-extension construction found in scope", "probed": ["normal radical", "radical closure", "solvableByRad normal"]}
+{"concept": "vandermonde-determinant", "note": "zero vander* declarations in the graph \u2014 Vandermonde matrix theory is outside the extraction scope entirely (not even boundary)", "probed": ["vander"]}
+{"concept": "vandermonde-matrix", "note": "as vandermonde-determinant", "probed": ["vander"]}
