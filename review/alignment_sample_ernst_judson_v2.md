@@ -1,5 +1,7 @@
 # Alignment review sample — Ernst to Judson, book-to-book v2 (Brief 6)
 
+Reviewed by Claude Opus 5.5 (a different model from the one that made the alignments; not a human review). Same verdicts as the .claude.md copy.
+
 alignment-sha256: 9cfc28c51547b5701c2624eafa866eac028bb2800602582f7eb31bc72972a2b1
 seed: 20260702
 
@@ -19,7 +21,7 @@ Judson (Isomorphisms: corollary 1):
 
 Note: uniqueness up to isomorphism is the classification theorem restated
 
-verdict:
+verdict: ok
 
 
 ## 2. `ernst-third-isomorphism-theorem` ↔ `third-isomorphism-theorem` — proposed: **exact** (confidence 0.99)
@@ -34,7 +36,7 @@ Judson (Third Isomorphism Theorem):
 
 Note: the same theorem
 
-verdict:
+verdict: ok
 
 
 ## 3. `ernst-ring-cancellation` ↔ `cancellation-iff-domain` — proposed: **partial** (confidence 0.8)
@@ -49,7 +51,8 @@ Judson (cancellation iff integral domain):
 
 Note: ernst's cancellation fact is one direction of judson's characterisation
 
-verdict:
+verdict: ok
+note: Fair partial.
 
 
 ## 4. `ernst-subgroup-criterion` ↔ `groups-proposition-subgroup` — proposed: **reformulated** (confidence 0.85)
@@ -64,7 +67,7 @@ Judson (Groups: proposition 9):
 
 Note: the two-step and one-step subgroup criteria — same content, different form
 
-verdict:
+verdict: ok
 
 
 ## 5. `ernst-subring` ↔ `subring` — proposed: **exact** (confidence 0.95)
@@ -79,7 +82,7 @@ Judson (subring):
 
 Note: same definition
 
-verdict:
+verdict: ok
 
 
 ## 6. `ernst-ring-homomorphism` ↔ `ring-homomorphism` — proposed: **exact** (confidence 0.95)
@@ -94,7 +97,7 @@ Judson (ring homomorphism):
 
 Note: same definition; neither book requires preserving 1
 
-verdict:
+verdict: ok
 
 
 ## 7. `ernst-kernel-absorption` ↔ `ring-kernel-is-ideal` — proposed: **partial** (confidence 0.85)
@@ -109,7 +112,7 @@ Judson (kernel of a ring homomorphism is an ideal):
 
 Note: the absorption half of kernel-is-ideal
 
-verdict:
+verdict: ok
 
 
 ## 8. `ernst-unique-inverse` ↔ `groups-proposition-3` — proposed: **exact** (confidence 0.9)
@@ -124,7 +127,7 @@ Judson (Groups: proposition 3):
 
 Note: same proposition
 
-verdict:
+verdict: ok
 
 
 ## 9. `ernst-cyclic-implies-abelian` ↔ `cyclic-theorem-abelian` — proposed: **exact** (confidence 0.95)
@@ -139,7 +142,7 @@ Judson (Cyclic Groups: theorem 2):
 
 Note: verbatim
 
-verdict:
+verdict: ok
 
 
 ## 10. `ernst-commutative-ring` ↔ `commutative-ring` — proposed: **exact** (confidence 0.95)
@@ -154,7 +157,7 @@ Judson (commutative ring):
 
 Note: same definition
 
-verdict:
+verdict: ok
 
 
 ## 11. `products_quotients-theorem-4` ↔ `isomorph-theorem-7` — proposed: **more_general** (confidence 0.85)
@@ -169,7 +172,7 @@ Judson (Isomorphisms: proposition 1):
 
 Note: ernst's n-ary version generalizes judson's binary theorem
 
-verdict:
+verdict: ok
 
 
 ## 12. `intro_rings-problem-10` ↔ `none` — proposed: **none** (confidence 0.8)
@@ -180,7 +183,7 @@ Ernst (intro_rings problem 10):
 
 Note: computational exercise — no individual Judson counterpart
 
-verdict:
+verdict: ok
 
 
 ## 13. `ernst-ring-arithmetic-identities` ↔ `ring-arithmetic-identities` — proposed: **exact** (confidence 0.95)
@@ -195,7 +198,7 @@ Judson (ring arithmetic identities):
 
 Note: the same three identities
 
-verdict:
+verdict: ok
 
 
 ## 14. `products_quotients-problem-20` ↔ `none` — proposed: **none** (confidence 0.8)
@@ -206,7 +209,7 @@ Ernst (products_quotients problem 20):
 
 Note: computational exercise — no individual Judson counterpart
 
-verdict:
+verdict: ok
 
 
 ## 15. `subgroups_isomorphisms-theorem-smallest-subgroup-containing-s` ↔ `cyclic-theorem-subgroup` — proposed: **more_general** (confidence 0.85)
@@ -221,7 +224,7 @@ Judson (Cyclic Groups: theorem 1):
 
 Note: ernst's arbitrary-S version
 
-verdict:
+verdict: ok
 
 
 ## 16. `ernst-correspondence-theorem` ↔ `correspondence-theorem` — proposed: **exact** (confidence 0.95)
@@ -236,7 +239,7 @@ Judson (Correspondence Theorem):
 
 Note: the full lattice isomorphism theorem in both; ernst's statement bundles more of the lattice properties explicitly
 
-verdict:
+verdict: ok
 
 
 ## 17. `ernst-inverse-of-product` ↔ `groups-proposition-inverse-of-products` — proposed: **exact** (confidence 0.95)
@@ -251,7 +254,7 @@ Judson (Groups: proposition 4):
 
 Note: same proposition
 
-verdict:
+verdict: ok
 
 
 ## 18. `ernst-prime-order-cyclic` ↔ `isomorph-theorem-4` — proposed: **exact** (confidence 0.9)
@@ -266,7 +269,7 @@ Judson (Isomorphisms: corollary 1):
 
 Note: verbatim
 
-verdict:
+verdict: ok
 
 
 ## 19. `ernst-maximal-ideal` ↔ `maximal-ideal` — proposed: **exact** (confidence 0.95)
@@ -281,7 +284,7 @@ Judson (maximal ideal):
 
 Note: same definition
 
-verdict:
+verdict: ok
 
 
 ## 20. `ernst-exponent-laws` ↔ `groups-theorem-exponent-laws` — proposed: **partial** (confidence 0.9)
@@ -296,7 +299,7 @@ Judson (Groups: theorem 1):
 
 Note: ernst states the single-element laws; judson bundles the mixed-product laws as well
 
-verdict:
+verdict: ok
 
 
 ## 21. `products_quotients-theorem-8` ↔ `isomorph-theorem-lcm` — proposed: **more_general** (confidence 0.85)
@@ -311,7 +314,7 @@ Judson (Isomorphisms: theorem 6):
 
 Note: ernst's n-factor version
 
-verdict:
+verdict: ok
 
 
 ## 22. `intro_groups-problem-3-different-spins` ↔ `none` — proposed: **none** (confidence 0.8)
@@ -322,7 +325,7 @@ Ernst (intro_groups problem 3):
 
 Note: computational exercise — no individual Judson counterpart
 
-verdict:
+verdict: ok
 
 
 ## 23. `cosets_lagrange_normal-corollary-1` ↔ `cosets-theorem-theorem-2` — proposed: **exact** (confidence 0.85)
@@ -337,7 +340,7 @@ Judson (Cosets and Lagrange's Theorem: theorem 1):
 
 Note: review fix: matched to judson's partition theorem, not the left-right count theorem
 
-verdict:
+verdict: ok
 
 
 ## 24. `intro_rings-problem-15` ↔ `ring-homomorphism-properties` — proposed: **partial** (confidence 0.7)
@@ -352,7 +355,8 @@ Judson (ring homomorphism properties):
 
 Note: ernst's image-version needs no surjectivity; judson's unital-propagation claim is the surjective case — overlapping but differently conditioned
 
-verdict:
+verdict: ok
+note: Fair partial: Judson's onto case follows from Ernst's image version.
 
 
 ## 25. `products_quotients-theorem-23` ↔ `groups-of-order-p2-abelian` — proposed: **partial** (confidence 0.7)
@@ -367,7 +371,8 @@ Judson (Group Actions: corollary 1):
 
 Note: overlapping content in the p^2 special case
 
-verdict:
+verdict: wrong
+note: No shared claim: Ernst's |G| = pq implies Z(G) trivial or G abelian doesn't state Judson's 'order p^2 implies abelian' without an extra theorem (p-groups have nontrivial centre). By the rule, that's none.
 
 
 ## 26. `ernst-ring-first-isomorphism-theorem` ↔ `ring-first-isomorphism-theorem` — proposed: **exact** (confidence 0.99)
@@ -382,7 +387,7 @@ Judson (first isomorphism theorem for rings):
 
 Note: the same theorem; crucially WITHOUT surjectivity in both books
 
-verdict:
+verdict: ok
 
 
 ## 27. `ernst-cayleys-theorem` ↔ `cayley-theorem` — proposed: **more_specific** (confidence 0.9)
@@ -397,7 +402,7 @@ Judson (Cayley):
 
 Note: ernst states the finite case with the concrete S_n target
 
-verdict:
+verdict: ok
 
 
 ## 28. `families-theorem-generators-dn` ↔ `permute-theorem-dn-generator` — proposed: **partial** (confidence 0.8)
@@ -412,7 +417,7 @@ Judson (Permutation Groups: theorem 6):
 
 Note: the rotation-reflection generation is shared
 
-verdict:
+verdict: ok
 
 
 ## 29. `ernst-normal-subgroup` ↔ `normal-subgroup` — proposed: **exact** (confidence 0.95)
@@ -427,7 +432,7 @@ Judson (normal subgroup):
 
 Note: same definition
 
-verdict:
+verdict: ok
 
 
 ## 30. `ernst-crt-groups` ↔ `isomorph-corollary-relatively-prime` — proposed: **more_specific** (confidence 0.9)
@@ -442,5 +447,5 @@ Judson (Isomorphisms: corollary 3):
 
 Note: ernst states the two-factor case
 
-verdict:
+verdict: ok
 

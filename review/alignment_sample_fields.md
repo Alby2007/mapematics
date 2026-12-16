@@ -1,5 +1,7 @@
 # Alignment review sample — fields / linear algebra (Brief 6)
 
+Reviewed by Claude Opus 5.5 (a different model from the one that made the alignments; not a human review). Same verdicts as the .claude.md copy.
+
 alignment-sha256: 1a6e8e1687985392f6f2a0477be77b37ace2d0b42b28b07518b929a68553111d
 seed: 20260614
 
@@ -23,7 +25,8 @@ lean_verified: not_applicable
 
 Justification: AlgebraicClosure k is the algebraic closure of k as a type — mathlib's definition packages existence into the type itself, matching Judson's notion exactly in content
 
-verdict:
+verdict: wrong
+note: Judson defines the algebraic closure of F *in E* (the elements of E algebraic over F), plus 'algebraically closed'. AlgebraicClosure k is the absolute closure. The relative notion is algebraicClosure (Mathlib/FieldTheory/AlgebraicClosure.lean, in the data); 'algebraically closed' is IsAlgClosed.
 
 ## 2. `algebraic-closure-existence` — proposed: **exact** (confidence 0.8)
 
@@ -43,7 +46,8 @@ lean_verified: not_applicable
 
 Justification: every field has an algebraic closure — mathlib's AlgebraicClosure k is the constructed type; uniqueness up to isomorphism is part of the bundled Judson statement and is covered by the algebraic closure's universal property
 
-verdict:
+verdict: wrong
+note: The uniqueness claim is mapped to the AlgebraicClosure construction, which doesn't state uniqueness. IsAlgClosure.equiv (in the data) is the uniqueness-up-to-isomorphism result.
 
 ## 3. `algebraic-element` — proposed: **exact** (confidence 0.85)
 
@@ -59,7 +63,8 @@ lean_verified: not_applicable
 
 Justification: alpha algebraic over F — a zero of a nonzero polynomial over F — is exactly IsIntegral F alpha for the algebra (the integral-element predicate), modulo the nonzero-polynomial phrasing mathlib makes precise
 
-verdict:
+verdict: wrong
+note: IsAlgebraic (boundary node in the data) is exactly 'root of a nonzero polynomial'. IsIntegral (monic polynomial) only coincides over a field, so at best reformulated.
 
 ## 4. `algebraic-elements-form-field` — proposed: **exact** (confidence 0.8)
 
@@ -78,7 +83,8 @@ lean_verified: not_applicable
 
 Justification: algebraic elements over F form a subfield of E — mathlib: the algebraic closure of F in E is a subalgebra/intermediate field by the IsAlgebraic algebra machinery (boundary-class realization)
 
-verdict:
+verdict: wrong
+note: Algebra.IsAlgebraic is the predicate that a whole extension is algebraic, not the statement that the algebraic elements form a subfield. algebraicClosure F E (in the data) is that subfield.
 
 ## 5. `algebraic-extension` — proposed: **exact** (confidence 0.85)
 
@@ -94,7 +100,7 @@ lean_verified: not_applicable
 
 Justification: an extension in which every element is algebraic is exactly the class Algebra.IsAlgebraic F E
 
-verdict:
+verdict: ok
 
 ## 6. `degree-bounded-by-group-order` — proposed: **exact** (confidence 0.8)
 
@@ -113,7 +119,8 @@ lean_verified: not_applicable
 
 Justification: [E:F] <= |G| for the fixed field of a finite group — mathlib's linear independence of characters machinery gives the degree/group-order relations
 
-verdict:
+verdict: wrong
+note: Wrong lemma: IsGalois.card_fixingSubgroup_eq_finrank is a Galois-case equality. The exact match, FixedPoints.finrank_le_card (Mathlib/FieldTheory/Fixed.lean), is in the data.
 
 ## 7. `finite-extensions-algebraic` — proposed: **exact** (confidence 0.85)
 
@@ -139,7 +146,7 @@ theorem check_finite_extensions_algebraic  (F E : Type*) [Field F] [Field E] [Al
 
 Justification: finite-dimensional extensions are algebraic — IsAlgebraic.of_finite (boundary node: finite-dimensional algebras are algebraic)
 
-verdict:
+verdict: ok
 
 ## 8. `finite-extensions-simple` — proposed: **exact** (confidence 0.8)
 
@@ -158,7 +165,7 @@ lean_verified: not_applicable
 
 Justification: finite extensions of finite fields are simple — special case of the primitive element theorem (finite fields are perfect); mathlib's primitive element machinery covers it
 
-verdict:
+verdict: ok
 
 ## 9. `finite-field-characteristic` — proposed: **exact** (confidence 0.85)
 
@@ -177,7 +184,7 @@ lean_verified: not_applicable
 
 Justification: a finite field has prime characteristic — CharP.char_is_prime gives primality of the characteristic for fields; finiteness forces the positive-characteristic case (boundary node)
 
-verdict:
+verdict: ok
 
 ## 10. `finite-field-existence-uniqueness` — proposed: **exact** (confidence 0.85)
 
@@ -201,7 +208,7 @@ lean_verified: not_formalised
 
 Justification: existence and uniqueness of GF(p^n) as the splitting field of x^(p^n) - x — GaloisField constructs it; the splitting-field characterization is FiniteField.isSplittingField machinery
 
-verdict:
+verdict: ok
 
 ## 11. `finite-field-galois-group-cyclic` — proposed: **exact** (confidence 0.8)
 
@@ -227,7 +234,8 @@ theorem check_finite_field_galois_group_cyclic  (K L : Type*) [Field K] [Field L
 
 Justification: the Galois group of a finite-field extension is cyclic (generated by Frobenius) — mathlib's cyclic-automorphism instance for finite fields
 
-verdict:
+verdict: wrong
+note: 'cyclic of order k': the order claim has no realization and Lean is verified_partial, so by the coverage rule the label should be partial.
 
 ## 12. `finite-field-order` — proposed: **exact** (confidence 0.85)
 
@@ -257,7 +265,8 @@ theorem check_finite_field_order_witness  (K : Type*) [Field K] [Fintype K] (p :
 
 Justification: a finite field of characteristic p has order p^n — FiniteField.card / card' exactly: cardinality equals p raised to the finrank over the prime subfield
 
-verdict:
+verdict: ok
+note: Witness check is faithful.
 
 ## 13. `finite-field-units-cyclic` — proposed: **exact** (confidence 0.85)
 
@@ -276,7 +285,8 @@ lean_verified: not_applicable
 
 Justification: the multiplicative group of a finite field is cyclic — the same instance instantiated at the full unit group
 
-verdict:
+verdict: ok
+note: Note: this is a key group/field correspondence, yet it's missing from the correspondence ranking (instance-shaped types aren't detected).
 
 ## 14. `fixed-set-is-subfield` — proposed: **exact** (confidence 0.85)
 
@@ -295,7 +305,7 @@ lean_verified: not_applicable
 
 Justification: the fixed set of automorphisms is a subfield — mathlib's fixedField IS an intermediate field by construction
 
-verdict:
+verdict: ok
 
 ## 15. `formal-derivative` — proposed: **exact** (confidence 0.9)
 
@@ -311,7 +321,7 @@ lean_verified: not_applicable
 
 Justification: the formal derivative is Polynomial.derivative — boundary node in this extraction, but the definition itself is in scope transitively
 
-verdict:
+verdict: ok
 
 ## 16. `freshmans-dream` — proposed: **exact** (confidence 0.85)
 
@@ -337,7 +347,7 @@ theorem check_freshmans_dream  {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime]
 
 Justification: (a+b)^(p^n) = a^(p^n) + b^(p^n) in characteristic p — mathlib: the Frobenius iterate is additive because it is a ring homomorphism (iterateFrobenius_add_apply or the frobeniusAlgHom map_add)
 
-verdict:
+verdict: ok
 
 ## 17. `fundamental-theorem-of-field-theory` — proposed: **exact** (confidence 0.85)
 
@@ -361,7 +371,8 @@ lean_verified: not_formalised
 
 Justification: for irreducible p, AdjoinRoot p (F[x]/<p>) is a field (instField) in which AdjoinRoot.root is a zero of p — exactly Kronecker's construction; mathlib packages the extension as the quotient type directly
 
-verdict:
+verdict: wrong
+note: The coverage note restates Judson's claim as 'for irreducible p', but Judson's theorem is for any nonconstant p. AdjoinRoot.instField needs irreducibility, so the realization covers a narrower statement.
 
 ## 18. `galois-group-order-equals-degree` — proposed: **exact** (confidence 0.9)
 
@@ -388,7 +399,8 @@ theorem check_galois_group_order_equals_degree  (F E : Type*) [Field F] [Field E
 
 Justification: |G(E/F)| = [E:F] for Galois extensions — exactly IsGalois.card_aut_eq_finrank
 
-verdict:
+verdict: ok
+note: But the Lean check assumes IsGalois instead of Judson's 'splitting field of a polynomial with no repeated roots'. IsGalois.of_separable_splitting_field bridges them; without it, verified_full overclaims, and the hypothesis audit should have flagged this.
 
 ## 19. `module-over-ring` — proposed: **exact** (confidence 0.9)
 
@@ -404,7 +416,7 @@ lean_verified: not_applicable
 
 Justification: Judson's module over a ring is exactly mathlib's Module R M — the rare case where the typeclass-generality matches the textbook exactly
 
-verdict:
+verdict: ok
 
 ## 20. `normal-extension` — proposed: **exact** (confidence 0.85)
 
@@ -420,7 +432,7 @@ lean_verified: not_applicable
 
 Justification: mathlib's Normal F E class (every minimal polynomial of an element of E splits in E) is exactly Judson's normal extension
 
-verdict:
+verdict: ok
 
 ## 21. `primitive-element-theorem` — proposed: **exact** (confidence 0.9)
 
@@ -447,7 +459,7 @@ theorem check_primitive_element_theorem  (F E : Type*) [Field F] [Field E] [Alge
 
 Justification: finite separable extensions are simple — exactly Field.exists_primitive_element
 
-verdict:
+verdict: ok
 
 ## 22. `spanning-independence-comparison` — proposed: **exact** (confidence 0.8)
 
@@ -466,7 +478,8 @@ lean_verified: not_applicable
 
 Justification: n spanning vectors bound the size of any independent set — mathlib's basis cardinality comparison lemmas; the exact finite form exists in the Dimension files
 
-verdict:
+verdict: wrong
+note: Basis.card_le_card_of_linearIndependent_aux is an auxiliary lemma about coordinate vectors in R^n. linearIndependent_le_span (in the data) is the general statement.
 
 ## 23. `linearly-independent` — proposed: **more_general** (confidence 0.9)
 
@@ -484,7 +497,7 @@ lean_verified: not_applicable
 
 Justification: LinearIndependent R v is exactly independence of the family v, for modules over any semiring — strictly more general than Judson's field-scoped definition
 
-verdict:
+verdict: ok
 
 ## 24. `vector-space` — proposed: **more_general** (confidence 0.9)
 
@@ -502,7 +515,7 @@ lean_verified: not_applicable
 
 Justification: a vector space over F is exactly a module over the field F; mathlib has no separate VectorSpace structure — Module over a division ring/field is the realization, strictly more general (any semiring of scalars)
 
-verdict:
+verdict: ok
 
 ## 25. `bch-bound` — proposed: **none** (confidence 0.9)
 
@@ -516,7 +529,7 @@ lean_verified: not_applicable
 
 Justification: the BCH minimum-distance bound — coding theory outside mathlib scope
 
-verdict:
+verdict: ok
 
 ## 26. `cyclic-code` — proposed: **none** (confidence 0.9)
 
@@ -530,7 +543,7 @@ lean_verified: not_applicable
 
 Justification: coding theory is outside mathlib's algebra scope entirely; no realization
 
-verdict:
+verdict: ok
 
 ## 27. `fields-example-cube-root-not-splitting` — proposed: **none** (confidence 0.6)
 
@@ -544,7 +557,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 28. `fields-example-isomorph` — proposed: **none** (confidence 0.6)
 
@@ -558,7 +571,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 29. `galois-example-field-lattice` — proposed: **none** (confidence 0.6)
 
@@ -572,7 +585,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 30. `vect-example-space-cont-func` — proposed: **none** (confidence 0.6)
 
@@ -586,7 +599,7 @@ lean_verified: not_applicable
 
 Justification: worked example instantiating definitions; mathlib has no worked-example registry to align it to
 
-verdict:
+verdict: ok
 
 ## 31. `dimension-characterizations` — proposed: **partial** (confidence 0.75)
 
@@ -607,7 +620,8 @@ lean_verified: not_applicable
 
 Justification: three bundled claims: n independent vectors form a basis, n spanning vectors form a basis, independent sets extend to bases. mathlib has linearIndependent_of_independent (first two close to basis criteria) and exists_finset_linearIndependent... for extension; the extension claim is the one most clearly present (basis extension theorems), the exact dim-n forms are scattered
 
-verdict:
+verdict: wrong
+note: Label partial is right, but both covered claims are mapped to the bare definition Module.finrank, which doesn't state either. Result claims need lemmas (rule A2).
 
 ## 32. `finite-extension-characterizations` — proposed: **partial** (confidence 0.75)
 
@@ -631,7 +645,8 @@ lean_verified: not_applicable
 
 Justification: three-way equivalence: finite iff finitely generated by algebraics iff tower of simple algebraics. mathlib has both directions essentially (finite dimensional implies algebraic; finitely generated algebraic extensions are finite) but not as one packaged iff-chain
 
-verdict:
+verdict: ok
+note: Correctly partial; coverage of the first claim is loose.
 
 ## 33. `field-isomorphism-extension-lemma` — proposed: **reformulated** (confidence 0.75)
 
@@ -650,7 +665,8 @@ lean_verified: not_formalised
 
 Justification: extending a field isomorphism to simple algebraic extensions root-by-root — mathlib has the adjoin-root equivalences and the algHom extension machinery; the exact one-root-at-a-time isomorphism extension is scattered across IsGalois/AdjoinRoot files rather than one lemma
 
-verdict:
+verdict: wrong
+note: AdjoinRoot.algEquivOfEq is an equivalence between AdjoinRoot of equal polynomials, not the isomorphism extension lemma. minpoly.algEquiv / IntermediateField.algHomAdjoinIntegralEquiv (in the data) are much closer.
 
 ## 34. `fields-corollary-algebraic-numbers-field` — proposed: **reformulated** (confidence 0.75)
 
@@ -669,7 +685,8 @@ lean_verified: not_applicable
 
 Justification: algebraic numbers form a field — a specialization of the algebraic-elements theorem to Q in C; mathlib has no standalone algebraic-numbers type in scope, so this is the specialization of the general result
 
-verdict:
+verdict: wrong
+note: Same mistake as item 4: Algebra.IsAlgebraic is not 'the algebraic elements form a field'. algebraicClosure is.
 
 ## 35. `finite-extension` — proposed: **reformulated** (confidence 0.8)
 
@@ -685,7 +702,8 @@ lean_verified: not_applicable
 
 Justification: a finite extension is one with finite finrank over the base; mathlib uses the FiniteDimensional typeclass and [E:F] is Module.finrank F E — the degree is a defined function but 'finite extension' is a typeclass, not a definition
 
-verdict:
+verdict: ok
+note: FiniteDimensional would be slightly more precise.
 
 ## 36. `linear-combination` — proposed: **reformulated** (confidence 0.8)
 
@@ -701,7 +719,7 @@ lean_verified: not_applicable
 
 Justification: mathlib reformulates linear combinations as finitely-supported coefficient functions with Finsupp.linearCombination; the finite-sum form is a theorem about it, not the definition
 
-verdict:
+verdict: ok
 
 ## 37. `separable-derivative-test` — proposed: **reformulated** (confidence 0.85)
 
@@ -727,7 +745,8 @@ theorem check_separable_derivative_test  {F : Type*} [Field F] (f : Polynomial F
 
 Justification: f separable iff coprime to its derivative — in mathlib this IS the definition of separable (Polynomial.separable_def: Separable f ↔ IsCoprime f (derivative f)); Judson's theorem direction is reversed, since he defines separable by distinct roots and proves the coprime criterion
 
-verdict:
+verdict: ok
+note: Excellent note on the definition direction reversing.
 
 ## 38. `spanning-set` — proposed: **reformulated** (confidence 0.85)
 
@@ -743,7 +762,7 @@ lean_verified: not_applicable
 
 Justification: mathlib's primitive is the span operator (smallest submodule containing the set); 'S spans V' is the proposition Submodule.span R s = top, not a defined term
 
-verdict:
+verdict: ok
 
 ## 39. `transcendental-element` — proposed: **reformulated** (confidence 0.75)
 
@@ -759,7 +778,8 @@ lean_verified: not_applicable
 
 Justification: transcendental is the negation of algebraic; mathlib has no separate transcendence predicate in scope — it is the failure of IsIntegral
 
-verdict:
+verdict: wrong
+note: False absence claim: Transcendental is in the data (boundary node, Mathlib/RingTheory/Algebraic/Defs.lean).
 
 ## 40. `vect-proposition-3` — proposed: **reformulated** (confidence 0.8)
 
@@ -778,4 +798,4 @@ lean_verified: not_applicable
 
 Justification: uniqueness of coefficients for independent vectors is mathlib's LinearIndependent characterization via injective repr/linear combinations — reformulated through the Finsupp machinery
 
-verdict:
+verdict: ok
