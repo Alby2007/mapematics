@@ -1,0 +1,64 @@
+{
+ "cosets_lagrange_normal": {
+  "discipline": "group",
+  "environments": 43,
+  "file": "CosetsLagrangeNormal",
+  "labels": 13,
+  "proofs": 0,
+  "terms": 6
+ },
+ "families": {
+  "discipline": "group",
+  "environments": 125,
+  "file": "Families",
+  "labels": 32,
+  "proofs": 1,
+  "terms": 6
+ },
+ "homomorphisms": {
+  "discipline": "group",
+  "environments": 31,
+  "file": "Homomorphisms",
+  "labels": 9,
+  "proofs": 0,
+  "terms": 2
+ },
+ "intro_groups": {
+  "discipline": "group",
+  "environments": 83,
+  "file": "IntroGroups",
+  "labels": 31,
+  "proofs": 0,
+  "terms": 16
+ },
+ "intro_rings": {
+  "discipline": "ring",
+  "environments": 57,
+  "file": "IntroRings",
+  "labels": 5,
+  "proofs": 1,
+  "terms": 25
+ },
+ "products_quotients": {
+  "discipline": "group",
+  "environments": 52,
+  "file": "ProductsQuotients",
+  "labels": 6,
+  "proofs": 0,
+  "terms": 0
+ },
+ "subgroups_isomorphisms": {
+  "discipline": "group",
+  "environments": 69,
+  "file": "SubgroupsIsomorphisms",
+  "labels": 16,
+  "proofs": 0,
+  "terms": 4
+ },
+ "totals": {
+  "cross_discipline_refs": 0,
+  "nodes": 519,
+  "unresolved_refs": 13,
+  "xref_edges": 51
+ }
+}

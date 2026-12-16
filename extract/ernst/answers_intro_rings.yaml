@@ -1,0 +1,316 @@
+# Layer-2 agent extraction for Ernst IntroRings (hand-authored, Brief 5 Part C).
+# Same schema as the judson answer files: per block, s: statement_uses and
+# p: proof_uses lists of [target, confidence, reason]. Ernst has almost no
+# proofs, so p: is nearly always empty — the edges are statement-level.
+# cross_discipline edges (ring -> group) are the most important content.
+
+intro_rings-definition-1:
+  s:
+  - [term-intro_rings-ring, 0.99, the definition introduces the ring concept]
+  - [term-intro_groups-group, 0.95, "(R,+) is required to be an abelian group — additive group structure is a direct prerequisite"]
+  - [term-intro_groups-associative, 0.9, multiplication associativity is the group-theoretic axiom carried over]
+  - [term-intro_rings-distributive-property, 0.95, the distributive property is named in the definition]
+  - [term-intro_rings-addition, 0.9, addition as a named operation]
+  - [term-intro_rings-multiplication, 0.9, multiplication as a named operation]
+  p: []
+intro_rings-example-1:
+  s:
+  - [term-intro_rings-ring, 0.95, examples of rings instantiate the definition]
+  - [term-intro_rings-commutative, 0.9, the zero ring is described as commutative]
+  - [term-intro_rings-division-ring, 0.85, the zero ring is contrasted with division rings]
+  p: []
+intro_rings-problem-1:
+  s:
+  - [term-intro_rings-ring, 0.95, Z is justified as a ring]
+  - [term-intro_rings-commutative, 0.9, commutative ring with 1]
+  - [term-intro_rings-unit, 0.85, multiplicative inverses asked after]
+  p: []
+intro_rings-theorem-1:
+  s:
+  - [term-intro_rings-ring, 0.99, arithmetic identities in any ring]
+  - [term-intro_groups-inverse, 0.9, additive inverse notation and properties]
+  - [term-intro_groups-group, 0.85, the proofs use the additive group structure]
+  p: []
+intro_rings-definition-2:
+  s:
+  - [term-intro_rings-ring, 0.99, commutative is a property of rings]
+  - [term-intro_rings-commutative, 0.95, introduces the term]
+  - [term-intro_groups-commutative, 0.8, "same word as the group-theoretic notion — analogous, not identical"]
+  p: []
+intro_rings-definition-3:
+  s:
+  - [term-intro_rings-ring, 0.99, identity is a property a ring may have]
+  - [term-intro_rings-identity, 0.95, introduces the term]
+  - [term-intro_rings-ring-with-1, 0.95, ring with 1 terminology]
+  - [term-intro_groups-identity, 0.85, multiplicative identity parallels the group identity concept]
+  p: []
+intro_rings-definition-4:
+  s:
+  - [term-intro_rings-ring-with-1, 0.95, division rings are rings with 1]
+  - [term-intro_rings-division-ring, 0.99, introduces the term]
+  - [term-intro_groups-inverse, 0.85, multiplicative inverses parallel group inverses]
+  p: []
+intro_rings-definition-5:
+  s:
+  - [term-intro_rings-division-ring, 0.95, a field is a commutative division ring]
+  - [term-intro_rings-field, 0.99, introduces the term]
+  - [term-intro_rings-commutative, 0.9, commutativity required]
+  p: []
+intro_rings-definition-6:
+  s:
+  - [term-intro_rings-zero-divisor, 0.99, introduces the term]
+  - [term-intro_rings-ring, 0.9, elements of a ring]
+  p: []
+intro_rings-definition-7:
+  s:
+  - [term-intro_rings-unit, 0.99, introduces the unit concept]
+  - [term-intro_rings-ring-with-1, 0.9, units require an identity]
+  - [term-intro_groups-inverse, 0.8, multiplicative inverse notion]
+  p: []
+intro_rings-definition-8:
+  s:
+  - [term-intro_rings-integral-domain, 0.99, introduces the term]
+  - [term-intro_rings-zero-divisor, 0.95, no zero divisors is the defining property]
+  - [term-intro_rings-commutative, 0.9, commutativity required]
+  p: []
+intro_rings-definition-9:
+  s:
+  - [term-intro_rings-subring, 0.99, introduces the term]
+  - [term-subgroups_isomorphisms-subgroup, 0.95, a subring is a subgroup under addition — direct group dependence]
+  - [term-intro_rings-ring, 0.9, of a ring]
+  p: []
+intro_rings-definition-10:
+  s:
+  - [term-intro_rings-ring-homomorphism, 0.99, introduces the term]
+  - [term-intro_rings-kernel, 0.95, kernel defined alongside]
+  - [term-intro_rings-isomorphism, 0.9, bijective homomorphism]
+  - [term-homomorphisms-homomorphism, 0.85, parallels the group homomorphism definition]
+  - [term-homomorphisms-kernel, 0.8, parallel kernel notion]
+  p: []
+intro_rings-definition-11:
+  s:
+  - [term-intro_rings-ideal, 0.99, introduces ideals]
+  - [term-intro_rings-left-ideal, 0.95, left ideal variant]
+  - [term-intro_rings-right-ideal, 0.95, right ideal variant]
+  - [term-intro_rings-subring, 0.95, ideals are subrings with absorption]
+  - [term-intro_rings-two-sided-ideal, 0.9, two-sided terminology]
+  p: []
+intro_rings-definition-12:
+  s:
+  - [term-intro_rings-ideal-generated-by-a, 0.99, introduces generated ideals]
+  - [term-intro_rings-principal-ideal, 0.95, principal ideal case]
+  - [term-intro_rings-ideal, 0.95, smallest ideal containing A]
+  p: []
+intro_rings-definition-13:
+  s:
+  - [term-intro_rings-maximal-ideal, 0.99, introduces the term]
+  - [term-intro_rings-ideal, 0.95, maximality among ideals]
+  p: []
+intro_rings-definition-14:
+  s:
+  - [term-intro_rings-prime-ideal, 0.99, introduces the term]
+  - [term-intro_rings-ideal, 0.95, primality is a property of ideals]
+  p: []
+intro_rings-theorem-2:
+  s:
+  - [term-intro_rings-ring-with-1, 0.95, uniqueness of identity in rings with 1]
+  - [term-intro_rings-identity, 0.9, the multiplicative identity itself]
+  p: []
+intro_rings-theorem-4:
+  s:
+  - [term-intro_rings-unit, 0.99, U(R) is the set of units]
+  - [term-intro_groups-group, 0.95, the units form a group — direct group-structure dependence]
+  p: []
+intro_rings-theorem-5:
+  s:
+  - [term-intro_rings-integral-domain, 0.99, finite integral domains]
+  - [term-intro_rings-field, 0.95, are fields]
+  p: []
+intro_rings-theorem-7:
+  s:
+  - [term-intro_rings-kernel, 0.99, kernel absorption property]
+  - [term-intro_rings-ring-homomorphism, 0.95, of a ring homomorphism]
+  p: []
+intro_rings-theorem-8:
+  s:
+  - [term-intro_rings-ideal, 0.99, quotients are by ideals]
+  - [term-intro_rings-ring, 0.9, the quotient is a ring]
+  - [products_quotients-theorem-quotient-grp, 0.9, the additive quotient group R/I exists by the group-theoretic quotient construction — direct cross-discipline dependence]
+  p: []
+intro_rings-theorem-9:
+  s:
+  - [intro_rings-theorem-8, 0.9, the quotient ring construction]
+  - [term-intro_rings-commutative, 0.9, commutativity inherited]
+  p: []
+intro_rings-theorem-10:
+  s:
+  - [term-intro_rings-ideal, 0.99, intersection of ideals is an ideal]
+  p: []
+intro_rings-theorem-11:
+  s:
+  - [term-intro_rings-ring-homomorphism, 0.99, first isomorphism theorem for rings]
+  - [term-intro_rings-kernel, 0.95, kernel as ideal]
+  - [term-intro_rings-ideal, 0.9, kernel is an ideal]
+  - [homomorphisms-theorem-9, 0.9, the group first isomorphism theorem — the ring version parallels it directly and its additive part depends on it]
+  - [intro_rings-theorem-8, 0.85, the quotient ring construction]
+  p: []
+intro_rings-theorem-12:
+  s:
+  - [term-intro_rings-ideal, 0.95, natural projection by an ideal]
+  - [homomorphisms-theorem-canonical-projection, 0.9, the canonical projection parallels the group version and depends on it additively]
+  - [intro_rings-theorem-8, 0.85, quotient ring operations]
+  p: []
+intro_rings-theorem-13:
+  s:
+  - [term-intro_rings-ideal, 0.95, ideal equals R iff contains a unit]
+  - [term-intro_rings-unit, 0.9, units witness the whole ring]
+  p: []
+intro_rings-theorem-14:
+  s:
+  - [term-intro_rings-field, 0.95, fields characterized by trivial ideals]
+  - [term-intro_rings-ideal, 0.95, only (0) and R]
+  - [intro_rings-theorem-13, 0.85, uses the unit characterization]
+  p: []
+intro_rings-theorem-15:
+  s:
+  - [term-intro_rings-maximal-ideal, 0.99, proper ideals extend to maximal ones]
+  - [term-intro_rings-ideal, 0.9, ideal chains]
+  p: []
+intro_rings-corollary-2:
+  s:
+  - [term-intro_rings-maximal-ideal, 0.99, maximal ideals are prime]
+  - [term-intro_rings-prime-ideal, 0.95, primality]
+  p: []
+intro_rings-corollary-hom-from-field:
+  s:
+  - [term-intro_rings-field, 0.95, homomorphisms from fields inject]
+  - [term-intro_rings-ring-homomorphism, 0.95, nonzero ring homomorphism]
+  - [term-intro_rings-kernel, 0.85, kernel triviality]
+  p: []
+intro_rings-example-2:
+  s:
+  - [term-intro_rings-subring, 0.95, subring chain examples]
+  p: []
+intro_rings-example-3:
+  s:
+  - [term-intro_rings-ring-homomorphism, 0.95, when scaling maps are homomorphisms]
+  p: []
+intro_rings-example-5:
+  s:
+  - [term-intro_rings-ideal, 0.95, ideals of Z are principal]
+  - [term-intro_rings-maximal-ideal, 0.9, maximal corresponds to primes]
+  - [term-intro_rings-principal-ideal, 0.9, nZ form]
+  p: []
+intro_rings-example-6:
+  s:
+  - [term-intro_rings-maximal-ideal, 0.95, testing maximality via quotients]
+  - [intro_rings-theorem-8, 0.85, quotient rings]
+  p: []
+intro_rings-example-7:
+  s:
+  - [term-intro_rings-prime-ideal, 0.95, zero ideal prime in domains]
+  - [term-intro_rings-integral-domain, 0.9, domain property]
+  p: []
+intro_rings-example-8:
+  s:
+  - [term-intro_rings-prime-ideal, 0.95, prime not maximal example]
+  - [term-intro_rings-maximal-ideal, 0.9, contrast with maximality]
+  p: []
+intro_rings-problem-2:
+  s:
+  - [term-intro_rings-ring, 0.95, Zn as a ring]
+  - [term-intro_rings-commutative, 0.85, commutative with 1]
+  p: []
+intro_rings-problem-4:
+  s:
+  - [term-intro_rings-zero-divisor, 0.9, zero divisor properties in Zn]
+  - [term-intro_rings-ring, 0.8, ring properties]
+  p: []
+intro_rings-problem-5:
+  s:
+  - [term-intro_groups-commutative, 0.85, why addition must be abelian — a group-theoretic question]
+  - [term-intro_rings-distributive-property, 0.9, the distributive expansion forces abelianness]
+  p: []
+intro_rings-problem-6:
+  s:
+  - [term-intro_rings-zero-divisor, 0.95, finding zero divisors in Z10]
+  p: []
+intro_rings-problem-7:
+  s:
+  - [term-intro_rings-zero-divisor, 0.95, zero divisors in Z5]
+  p: []
+intro_rings-problem-8:
+  s:
+  - [term-intro_rings-ring, 0.85, ring equation solving vs group cancellation]
+  - [term-intro_groups-group, 0.8, the comparison with groups is explicit in the problem text]
+  p: []
+intro_rings-problem-9:
+  s:
+  - [term-intro_rings-unit, 0.95, units of Z20]
+  - [term-intro_rings-zero-divisor, 0.9, zero divisors of Z20]
+  p: []
+intro_rings-problem-10:
+  s:
+  - [term-intro_rings-zero-divisor, 0.9, neither zero divisor nor unit]
+  - [term-intro_rings-unit, 0.85, units]
+  p: []
+intro_rings-problem-11:
+  s:
+  - [term-intro_rings-subring, 0.95, S a subring of Z10]
+  - [term-intro_rings-ring-with-1, 0.85, identity question — note the subring has a DIFFERENT identity]
+  p: []
+intro_rings-problem-12:
+  s:
+  - [term-intro_rings-subring, 0.95, annihilator-like set is a subring]
+  p: []
+intro_rings-problem-13:
+  s:
+  - [term-intro_rings-subring, 0.9, union of subrings question]
+  p: []
+intro_rings-problem-14:
+  s:
+  - [term-intro_rings-ring-homomorphism, 0.95, testing the homomorphism properties]
+  p: []
+intro_rings-problem-15:
+  s:
+  - [term-intro_rings-ring-homomorphism, 0.95, image of 1 is identity of image — the onto/unity subtlety]
+  - [term-intro_rings-subring, 0.85, the image is a subring]
+  p: []
+intro_rings-problem-16:
+  s:
+  - [term-intro_rings-principal-ideal, 0.95, "(2,x) is not principal"]
+  - [term-intro_rings-ideal-generated-by-a, 0.9, generated ideals]
+  p: []
+intro_rings-example-principal-ideals:
+  s:
+  - [term-intro_rings-principal-ideal, 0.99, all ideals of Z are principal]
+  - [term-intro_rings-ideal, 0.95, nZ are the only ideals]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, "the text says ideals of Z are principal since these are the only subgroups — explicit cross-discipline reasoning"]
+  p: []
+intro_rings-problem-z10-ring:
+  s:
+  - [term-intro_rings-unit, 0.9, multiplicative inverses in Z10]
+  p: []
+intro_rings-theorem-16:
+  s:
+  - [term-intro_rings-maximal-ideal, 0.99, maximal iff quotient is a field]
+  - [term-intro_rings-field, 0.95, field quotient]
+  - [intro_rings-theorem-8, 0.85, the quotient ring construction]
+  p: []
+intro_rings-theorem-17:
+  s:
+  - [term-intro_rings-prime-ideal, 0.99, prime iff quotient is a domain]
+  - [term-intro_rings-integral-domain, 0.95, domain quotient]
+  - [intro_rings-theorem-8, 0.85, the quotient ring construction]
+  p: []
+intro_rings-theorem-kernelsubring:
+  s:
+  - [term-intro_rings-kernel, 0.95, kernel is a subring]
+  - [term-intro_rings-subring, 0.95, image and kernel as subrings]
+  - [term-intro_rings-ring-homomorphism, 0.9, of a ring homomorphism]
+  p: []
+intro_rings-theorem-ring-cancellation:
+  s:
+  - [term-intro_rings-zero-divisor, 0.99, cancellation holds away from zero divisors]
+  - [term-intro_rings-ring, 0.85, ring arithmetic]
+  p: []
