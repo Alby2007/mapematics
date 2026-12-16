@@ -92,11 +92,24 @@ def main() -> int:
                 break
         return None
 
+    # Realization universe: the CONCEPT layer's mathlib realizations, not the
+    # alignment rows. This matches scoring semantics exactly (lift + reachability
+    # at concept level) and matters in practice: the union concept layer folds
+    # `addOrderOf` into `order-of-element` (the additive sibling, a legitimate
+    # realization) while the frozen group alignment row lists only `orderOf` —
+    # and mathlib's additive/multiplicative versions are to_additive siblings
+    # with no dependency path between them. Using alignment rows here reported
+    # 0/9 where concept-level scoring reported 1/9; the concept layer is the
+    # canonical concept definition used everywhere else, so it is authoritative.
+    union_concepts = [json.loads(l) for l in
+                      open(ROOT / "data/concepts_rings/concepts.union.jsonl", encoding="utf-8") if l.strip()]
+    concept_reals_map = {
+        c["id"]: [r["node_id"] for r in c.get("realizations", []) if r["source"] == "mathlib"]
+        for c in union_concepts
+    }
+
     def concept_reals(cid):
-        rec = alignment.get(cid)
-        if not rec:
-            return []
-        return [r["node_id"] for r in rec.get("mathlib_realizations", [])]
+        return concept_reals_map.get(cid, [])
 
     # --- 1. per-edge confirmation ---
     reports = []

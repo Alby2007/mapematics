@@ -481,3 +481,14 @@ methodological fix, not tuning against any analogy list.
 to the frozen ring alignment; staleness test enforced; verdicts left empty for
 independent review. No API key was present, so the Brief 3 Part F blind checks
 were skipped again (as the brief instructs).
+
+### E1 realization universe (reconciliation)
+
+E1 cross-edge confirmation uses the union CONCEPT layer's mathlib realizations,
+not alignment rows. Originally it used alignment rows and reported 0/9 while
+union-aware scoring reported 1/9. Root cause: the union concept layer folds
+`addOrderOf` into `order-of-element` (legitimate additive sibling) while the
+frozen group alignment row lists only `orderOf`; mathlib's additive and
+multiplicative versions are `to_additive` siblings with no dependency path
+between them. The concept layer is the canonical concept definition used in
+scoring, so E1 adopts it; both measurements now agree at 1/9.

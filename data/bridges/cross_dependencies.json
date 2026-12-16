@@ -1,8 +1,8 @@
 {
  "judson_cross_edges": 11,
  "judson_cross_lifted": 9,
- "judson_cross_confirmed": 0,
- "judson_cross_rate": 0.0,
+ "judson_cross_confirmed": 1,
+ "judson_cross_rate": 0.1111,
  "null_model": {
   "trials": 200,
   "seed": 20241215,

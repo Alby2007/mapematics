@@ -87,14 +87,21 @@ in the cyclic-groups chapter explicitly cites the polynomial-zeros corollary
 proved later in the book. Genuine feature of the text, enforced as the single
 whitelisted exception in the test suite.
 
-Confirmation (strict realization reachability within 3 hops in the union graph):
-**0 of 9 lifted cross edges confirm**, against a null of 0.5%. Read carefully:
-this does NOT mean mathlib's ring theory fails to build on its group theory —
-the mathlib side shows the opposite (below). It means mathlib does not prove
-the specific ring results *through the specific group theorems Judson cites*.
-The dependency exists, but it is routed through the typeclass plumbing, not
-through the textbook's theorem-level path — the same different-proof-route
-effect as within disciplines, amplified.
+Confirmation (concept-level realization reachability within 3 hops in the union
+graph — the same semantics as scoring): **1 of 9 lifted cross edges confirms**,
+against a null of 0.5%. The one confirmation is genuinely instructive:
+`characteristic-order-lemma → order-of-element` at hop 1, via
+`CharP.addOrderOf_one → addOrderOf`. It only appears when realizations are taken
+from the concept layer rather than the frozen alignment rows — the concept layer
+folds `addOrderOf` (the additive sibling) into `order-of-element`, while the
+frozen group row lists only `orderOf`, and mathlib's additive/multiplicative
+versions are `to_additive` siblings with no dependency path between them.
+Read carefully: this does NOT mean mathlib's ring theory fails to build on its
+group theory — the mathlib side shows the opposite (below). It means mathlib
+does not prove the specific ring results *through the specific group theorems
+Judson cites*. The dependency exists, but it is routed through the typeclass
+plumbing, not through the textbook's theorem-level path — the same
+different-proof-route effect as within disciplines, amplified.
 
 mathlib side: **29,995 cross edges** from ring-theory declarations to
 group-theory declarations in the union graph. The most-depended-on group
@@ -179,11 +186,14 @@ shallow. Detector columns in the jsonl make clear which signal drove each pair.
    analysis) only became obvious after seeing the contamination. A real
    methodology lesson for the third discipline: subset construction must be
    discipline-pure even when the underlying graph is shared.
-2. **Cross-edge confirmation is essentially zero** even though the mathlib-side
-   structural dependency is massive (29,995 edges). Textbook citations are
-   theorem-level; mathlib's reuse is typeclass-level. The map of mathematics
-   these data produce is *not* the textbook's map, and the difference is
-   architectural, not accidental.
+2. **Cross-edge confirmation is nearly zero** (1 of 9) even though the
+   mathlib-side structural dependency is massive (29,995 edges). Textbook
+   citations are theorem-level; mathlib's reuse is typeclass-level. The one
+   confirmation survives only through an additive/multiplicative sibling
+   realization that the frozen alignment doesn't even list — which says the
+   residual signal lives in notation-level machinery, not theorem-level reuse.
+   The map of mathematics these data produce is *not* the textbook's map, and
+   the difference is architectural, not accidental.
 3. **31/31 lean checks verify** — far better than group theory's first-pass
    rate. Partly the witness modes doing their job, partly ring theory in
    mathlib being more instance-driven (the EuclideanDomain→PID→UFD chain
