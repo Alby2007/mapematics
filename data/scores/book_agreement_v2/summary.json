@@ -1,0 +1,61 @@
+{
+ "schema": "brief6",
+ "canonical_in_both": 106,
+ "judson_canonical_edges": 134,
+ "ernst_canonical_edges": 216,
+ "consensus_edges": 80,
+ "null_overlap_mean": 14.87,
+ "null_overlap_max": 24,
+ "judson_share_reproduced": 0.597,
+ "ernst_share_reproduced": 0.3704,
+ "confirmation": {
+  "consensus": {
+   "hop1": {
+    "hits": 48,
+    "total": 80,
+    "rate": 0.6,
+    "null_rate": 0.03,
+    "null_max": 0.0875
+   },
+   "hop_le3": {
+    "hits": 48,
+    "total": 80,
+    "rate": 0.6,
+    "null_rate": 0.0358,
+    "null_max": 0.1125
+   }
+  },
+  "judson_only": {
+   "hop1": {
+    "hits": 31,
+    "total": 54,
+    "rate": 0.5741,
+    "null_rate": 0.0349,
+    "null_max": 0.1296
+   },
+   "hop_le3": {
+    "hits": 31,
+    "total": 54,
+    "rate": 0.5741,
+    "null_rate": 0.04,
+    "null_max": 0.1111
+   }
+  },
+  "ernst_only": {
+   "hop1": {
+    "hits": 25,
+    "total": 136,
+    "rate": 0.1838,
+    "null_rate": 0.0224,
+    "null_max": 0.0588
+   },
+   "hop_le3": {
+    "hits": 26,
+    "total": 136,
+    "rate": 0.1912,
+    "null_rate": 0.0241,
+    "null_max": 0.0662
+   }
+  }
+ }
+}

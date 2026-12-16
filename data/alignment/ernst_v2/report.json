@@ -1,0 +1,15 @@
+{
+  "total_rows": 464,
+  "label_distribution": {
+    "reformulated": 25,
+    "exact": 129,
+    "none": 288,
+    "partial": 22
+  },
+  "stats": {
+    "fixed": 49,
+    "downgraded": 12,
+    "unchanged": 403,
+    "none_count": 288
+  }
+}

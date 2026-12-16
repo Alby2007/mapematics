@@ -1,0 +1,916 @@
+# Coverage notes for every non-none Ernst result alignment (Brief 6 A2).
+# Same schema as coverage_rings_v12.yaml: each claim records which mathlib
+# realization covers it (`realization`, or null). Any claim with realization
+# null forces label partial (or none if no claim is realized).
+# `part` refers to lean-check parts where a check exists; ernst checks are
+# scoped to the bridge region only, so most rows have part: null.
+
+cosets_lagrange_normal-corollary-1:
+  claims:
+  - part: null
+    realization: QuotientGroup.leftRel
+    text: the left cosets of H partition G
+  - part: null
+    realization: QuotientGroup.leftRel
+    text: the right cosets of H partition G
+cosets_lagrange_normal-corollary-3:
+  claims:
+  - part: null
+    realization: isCyclic_of_prime_card
+    text: there is exactly one group of prime order p up to isomorphism
+cosets_lagrange_normal-theorem-1:
+  claims:
+  - part: null
+    realization: null
+    text: in an abelian group, left cosets equal right cosets
+cosets_lagrange_normal-theorem-13:
+  claims:
+  - part: null
+    realization: Subgroup.normalizer
+    text: the normalizer N_G(H) is a subgroup of G
+cosets_lagrange_normal-theorem-14:
+  claims:
+  - part: null
+    realization: Subgroup.normal_in_normalizer
+    text: H is normal in its normalizer N_G(H)
+  - part: null
+    realization: Subgroup.le_normalizer_of_normal
+    text: N_G(H) is the largest subgroup of G in which H is normal
+cosets_lagrange_normal-theorem-2:
+  claims:
+  - part: null
+    realization: QuotientGroup.leftRel
+    text: a ~L b iff a^-1 b in H is an equivalence relation
+  - part: null
+    realization: QuotientGroup.leftRel
+    text: a ~R b iff a b^-1 in H is an equivalence relation
+cosets_lagrange_normal-theorem-3:
+  claims:
+  - part: null
+    realization: QuotientGroup.eq_class_eq_leftCoset
+    text: the equivalence class of a under ~L is the left coset aH
+  - part: null
+    realization: null
+    text: the class under ~R is the right coset Ha
+cosets_lagrange_normal-theorem-4:
+  claims:
+  - part: null
+    realization: Subgroup.leftCosetEquivSubgroup
+    text: the map h |-> ah is a bijection from H to aH
+cosets_lagrange_normal-theorem-9:
+  claims:
+  - part: null
+    realization: Subgroup.normal_bot
+    text: the trivial subgroup is normal in G
+  - part: null
+    realization: Subgroup.normal_top
+    text: G is normal in itself
+cosets_lagrange_normal-theorem-coset-representative:
+  claims:
+  - part: null
+    realization: null
+    text: a is in aH (and in Ha)
+  - part: null
+    realization: leftCoset_eq_iff
+    text: b in aH iff aH = bH (and the right-coset analogue)
+  - part: null
+    realization: null
+    text: if a in H then aH = H = Ha
+  - part: null
+    realization: null
+    text: if a not in H then ah not in H for all h
+ernst-abelian-implies-normal:
+  claims:
+  - part: null
+    realization: null
+    text: every subgroup of an abelian group is normal
+ernst-an-is-group:
+  claims:
+  - part: null
+    realization: alternatingGroup
+    text: A_n is a group under composition (a subgroup of S_n)
+  - part: null
+    realization: card_alternatingGroup
+    text: A_n has order n!/2
+ernst-cancellation-law:
+  claims:
+  - part: '1'
+    realization: mul_left_cancel
+    text: gx = gy implies x = y
+  - part: '1'
+    realization: mul_right_cancel
+    text: xg = yg implies x = y
+ernst-canonical-projection:
+  claims:
+  - part: null
+    realization: QuotientGroup.mk'
+    text: the map g |-> gH is a homomorphism
+  - part: null
+    realization: QuotientGroup.ker_mk'
+    text: its kernel is H
+ernst-cayleys-theorem:
+  claims:
+  - part: null
+    realization: Equiv.Perm.subgroupOfMulAction
+    text: every finite group embeds in a permutation group
+  - part: null
+    realization: MulAction.toPerm_injective
+    text: order-n groups embed in S_n
+ernst-conjugation-isomorphism:
+  claims:
+  - part: null
+    realization: MulAut.conj
+    text: conjugation by g is an isomorphism from G to G
+ernst-correspondence-theorem:
+  claims:
+  - part: null
+    realization: QuotientGroup.comapMk'OrderIso
+    text: subgroups containing N are in bijection with subgroups of G/N
+  - part: null
+    realization: QuotientGroup.comapMk'OrderIso
+    text: normality is preserved under the correspondence
+  - part: null
+    realization: QuotientGroup.comapMk'OrderIso
+    text: index and lattice properties of the correspondence
+ernst-coset-multiplication-well-defined:
+  claims:
+  - part: null
+    realization: QuotientGroup.Quotient.group
+    text: if H is normal, left coset multiplication is well defined
+  - part: null
+    realization: null
+    text: conversely, well-definedness forces normality
+ernst-cosets-same-size:
+  claims:
+  - part: null
+    realization: Subgroup.leftCosetEquivSubgroup
+    text: left cosets have the same cardinality as H
+  - part: null
+    realization: null
+    text: right cosets have the same cardinality as H
+ernst-crt-groups:
+  claims:
+  - part: null
+    realization: Group.isCyclic_prod_iff
+    text: Z_m x Z_n cyclic iff coprime orders (iff-direction content)
+  - part: null
+    realization: zmodCyclicMulEquiv
+    text: cyclic implies isomorphic to Z_mn
+ernst-cyclic-classification:
+  claims:
+  - part: null
+    realization: zmodCyclicMulEquiv
+    text: infinite cyclic groups are isomorphic to Z
+  - part: null
+    realization: zmodCyclicMulEquiv
+    text: finite cyclic groups of order n are isomorphic to Z_n
+ernst-cyclic-implies-abelian:
+  claims:
+  - part: null
+    realization: IsCyclic.commGroup
+    text: cyclic groups are abelian
+ernst-direct-product-group:
+  claims:
+  - part: null
+    realization: Prod.instGroup
+    text: the direct product of two groups is a group under componentwise multiplication
+  - part: null
+    realization: Prod.instGroup
+    text: identity and inverse are componentwise
+ernst-disjoint-cycles-commute:
+  claims:
+  - part: null
+    realization: Equiv.Perm.Disjoint.commute
+    text: disjoint cycles commute
+ernst-exponent-laws:
+  claims:
+  - part: null
+    realization: zpow_add
+    text: g^n g^m = g^(n+m)
+  - part: null
+    realization: zpow_neg
+    text: (g^n)^-1 = g^-n
+  - part: null
+    realization: zpow_mul
+    text: (g^n)^m = g^(nm)
+ernst-field-iff-trivial-ideals:
+  claims:
+  - part: null
+    realization: Ideal.eq_bot_or_top
+    text: a field has only the ideals (0) and R
+  - part: null
+    realization: Ring.isField_iff_isSimpleOrder_ideal
+    text: a commutative ring with 1 whose only ideals are (0) and R is a field
+ernst-finite-cyclic-classification:
+  claims:
+  - part: null
+    realization: zmodCyclicMulEquiv
+    text: finite cyclic groups are isomorphic to Z_n (hence to R_n / S_2 / trivial for small n)
+ernst-finite-domain-is-field:
+  claims:
+  - part: '1'
+    realization: Finite.isField_of_domain
+    text: every finite integral domain is a field
+ernst-first-isomorphism-theorem:
+  claims:
+  - part: '1'
+    realization: QuotientGroup.quotientKerEquivRange
+    text: G/ker phi is isomorphic to phi(G)
+  - part: '1'
+    realization: QuotientGroup.quotientKerEquivRange
+    text: 'surjective case: G/ker phi is isomorphic to G_2'
+ernst-fundamental-theorem-abelian:
+  claims:
+  - part: null
+    realization: AddCommGroup.equiv_directSum_zmod_of_finite
+    text: finitely generated abelian groups decompose as products of prime-power cyclics and Z^k
+  - part: null
+    realization: null
+    text: uniqueness up to rearrangement
+ernst-generated-is-subgroup:
+  claims:
+  - part: null
+    realization: Subgroup.closure
+    text: the subgroup generated by a subset is a subgroup
+ernst-hom-from-field-injective:
+  claims:
+  - part: null
+    realization: RingHom.injective
+    text: a nonzero ring homomorphism from a field is injective
+ernst-homomorphism-properties:
+  claims:
+  - part: null
+    realization: MonoidHom.map_one
+    text: phi(e) = e
+  - part: null
+    realization: MonoidHom.map_inv
+    text: phi(g^-1) = phi(g)^-1
+  - part: null
+    realization: MonoidHom.range
+    text: the image of a subgroup is a subgroup
+  - part: null
+    realization: null
+    text: the inverse image of a subgroup is a subgroup
+ernst-ideal-iff-contains-unit:
+  claims:
+  - part: null
+    realization: Ideal.eq_top_iff_one
+    text: an ideal containing a unit equals R
+  - part: null
+    realization: Ideal.eq_top_iff_one
+    text: conversely I = R implies it contains a unit
+ernst-ideal-intersection:
+  claims:
+  - part: null
+    realization: Ideal.mem_inf
+    text: the intersection of two ideals is an ideal
+ernst-ideals-contained-in-maximal:
+  claims:
+  - part: null
+    realization: Ideal.exists_le_maximal
+    text: every proper ideal is contained in a maximal ideal
+ernst-index-two-normal:
+  claims:
+  - part: null
+    realization: Subgroup.normal_of_index_eq_two
+    text: subgroups of index 2 are normal
+ernst-infinite-cyclic-is-z:
+  claims:
+  - part: null
+    realization: zmodCyclicMulEquiv
+    text: infinite cyclic groups are isomorphic to Z
+ernst-injective-iff-trivial-kernel:
+  claims:
+  - part: '1'
+    realization: MonoidHom.ker_eq_bot_iff
+    text: phi injective iff kernel trivial
+ernst-inverse-of-product:
+  claims:
+  - part: null
+    realization: mul_inv_rev
+    text: (gh)^-1 = h^-1 g^-1
+ernst-isomorphism-equivalence:
+  claims:
+  - part: null
+    realization: MulEquiv.refl
+    text: isomorphism is reflexive
+  - part: null
+    realization: MulEquiv.symm
+    text: isomorphism is symmetric
+  - part: null
+    realization: MulEquiv.trans
+    text: isomorphism is transitive
+ernst-kernel-absorption:
+  claims:
+  - part: null
+    realization: RingHom.ker
+    text: the kernel absorbs multiplication by ring elements
+ernst-kernel-is-normal:
+  claims:
+  - part: '1'
+    realization: MonoidHom.normal_ker
+    text: the kernel of a homomorphism is a normal subgroup
+ernst-kernel-is-subring:
+  claims:
+  - part: null
+    realization: RingHom.rangeS
+    text: the image phi(R) is a subring of S
+  - part: null
+    realization: null
+    text: the kernel is a subring of R
+ernst-lagrange:
+  claims:
+  - part: '1'
+    realization: Subgroup.card_subgroup_dvd_card
+    text: '|H| divides |G| for finite G'
+ernst-maximal-iff-field:
+  claims:
+  - part: '1'
+    realization: Ideal.Quotient.maximal_ideal_iff_isField_quotient
+    text: M maximal iff R/M is a field
+ernst-maximal-is-prime:
+  claims:
+  - part: '1'
+    realization: Ideal.IsMaximal.isPrime
+    text: maximal ideals are prime
+ernst-normal-iff-conjugation:
+  claims:
+  - part: null
+    realization: Subgroup.normal_iff_map_conj_eq
+    text: H normal iff gHg^-1 = H for all g (both directions)
+ernst-order-divides:
+  claims:
+  - part: '1'
+    realization: orderOf_dvd_card
+    text: the order of an element divides the group order
+ernst-order-of-permutation:
+  claims:
+  - part: null
+    realization: Equiv.Perm.Disjoint.orderOf
+    text: the order of a product of disjoint cycles is the lcm of the lengths
+ernst-order-of-power:
+  claims:
+  - part: null
+    realization: orderOf_pow
+    text: order of g^m in a cyclic group of order n is n/gcd(n,m)
+ernst-power-criterion:
+  claims:
+  - part: null
+    realization: IsOfFinOrder.pow_eq_pow_iff_modEq
+    text: g^i = g^j iff the order divides i-j
+ernst-prime-iff-domain:
+  claims:
+  - part: '1'
+    realization: Ideal.Quotient.isDomain_iff_prime
+    text: P prime iff R/P is an integral domain
+ernst-prime-order-cyclic:
+  claims:
+  - part: '1'
+    realization: isCyclic_of_prime_card
+    text: groups of prime order are isomorphic to Z_p
+ernst-quotient-group:
+  claims:
+  - part: null
+    realization: QuotientGroup.Quotient.group
+    text: cosets of a normal subgroup form a group under coset multiplication
+ernst-quotient-ring:
+  claims:
+  - part: null
+    realization: Ideal.Quotient.ring
+    text: R/I is a ring under the coset operations
+  - part: null
+    realization: null
+    text: 'converse: well-defined operations force I to be an ideal'
+ernst-ring-arithmetic-identities:
+  claims:
+  - part: '1'
+    realization: MulZeroClass.zero_mul
+    text: 0a = a0 = 0
+  - part: '1'
+    realization: neg_mul
+    text: (-a)b = a(-b) = -(ab)
+  - part: null
+    realization: neg_mul_neg
+    text: (-a)(-b) = ab
+ernst-ring-cancellation:
+  claims:
+  - part: null
+    realization: mul_left_cancel₀
+    text: cancellation by a non-zero-divisor
+ernst-ring-canonical-projection:
+  claims:
+  - part: null
+    realization: Ideal.Quotient.mk_surjective
+    text: the projection is a surjective ring homomorphism
+  - part: null
+    realization: Ideal.Quotient.eq_zero_iff_mem
+    text: its kernel is I
+ernst-ring-first-isomorphism-theorem:
+  claims:
+  - part: null
+    realization: RingHom.ker
+    text: ker phi is an ideal of R
+  - part: '1'
+    realization: RingHom.quotientKerEquivRange
+    text: R/ker phi is isomorphic to phi(R) — NO surjectivity hypothesis
+ernst-second-isomorphism-theorem:
+  claims:
+  - part: null
+    realization: QuotientGroup.quotientInfEquivProdNormalQuotient
+    text: HN is a subgroup, H n N normal in H, H/(H n N) ~= HN/N
+  - part: null
+    realization: null
+    text: N normal in HN
+ernst-sn-is-group:
+  claims:
+  - part: null
+    realization: Equiv.Perm.permGroup
+    text: S_n is a group under composition
+  - part: null
+    realization: Fintype.card_perm
+    text: '|S_n| = n!'
+ernst-standard-quotients:
+  claims:
+  - part: null
+    realization: ZMod
+    text: Z/nZ isomorphic to Z_n
+  - part: null
+    realization: null
+    text: S_n/A_n isomorphic to Z_2
+  - part: null
+    realization: null
+    text: R/nR trivial
+ernst-subgroup-criterion:
+  claims:
+  - part: null
+    realization: Subgroup.ofDiv
+    text: nonempty subset closed under operation and inverses is a subgroup
+ernst-subgroup-intersection:
+  claims:
+  - part: null
+    realization: Subgroup.coe_inf
+    text: the intersection of two subgroups is a subgroup
+  - part: null
+    realization: null
+    text: it is the largest subgroup contained in both
+ernst-subgroups-of-cyclic:
+  claims:
+  - part: null
+    realization: Subgroup.isCyclic
+    text: subgroups of cyclic groups are cyclic
+ernst-subgroups-of-z:
+  claims:
+  - part: null
+    realization: Int.subgroup_cyclic
+    text: subgroups of Z are exactly nZ
+ernst-third-isomorphism-theorem:
+  claims:
+  - part: null
+    realization: QuotientGroup.quotientQuotientEquivQuotient
+    text: G/H ~= (G/K)/(H/K)
+  - part: null
+    realization: null
+    text: H/K normal in G/K
+ernst-transpositions-generate:
+  claims:
+  - part: null
+    realization: Equiv.Perm.closure_isSwap
+    text: every permutation is a product of transpositions
+  - part: null
+    realization: null
+    text: adjacent transpositions suffice
+ernst-trivial-subgroup:
+  claims:
+  - part: null
+    realization: Subgroup.instBot
+    text: '{e} is a subgroup of G'
+ernst-un-is-group:
+  claims:
+  - part: null
+    realization: Units.instCommGroupUnits
+    text: U_n is an abelian group under multiplication mod n
+ernst-unique-identity:
+  claims:
+  - part: null
+    realization: null
+    text: the identity of a group is unique
+ernst-unique-inverse:
+  claims:
+  - part: null
+    realization: eq_inv_of_mul_eq_one_left
+    text: each element has a unique inverse
+ernst-unique-solution:
+  claims:
+  - part: null
+    realization: eq_mul_inv_iff_mul_eq
+    text: ax = b and xa = b have unique solutions
+ernst-units-form-group:
+  claims:
+  - part: null
+    realization: Units.instGroup
+    text: the units of a ring form a group under multiplication
+ernst-zm-zn-cyclic:
+  claims:
+  - part: null
+    realization: Group.isCyclic_prod_iff
+    text: Z_m x Z_n cyclic iff coprime orders
+ernst-zn-is-group:
+  claims:
+  - part: null
+    realization: ZMod.instIsAddCyclic
+    text: Z_n is a cyclic group under addition mod n
+families-corollary-3:
+  claims:
+  - part: null
+    realization: orderOf_dvd_iff_pow_eq_one
+    text: g^k = e implies the order divides k
+families-corollary-4:
+  claims:
+  - part: null
+    realization: IsOfFinOrder.pow_eq_pow_iff_modEq
+    text: g^i = g^j iff i congruent j mod the order
+families-corollary-7:
+  claims:
+  - part: null
+    realization: isSimpleGroup_of_prime_card
+    text: prime-order cyclic groups have no proper nontrivial subgroups
+families-corollary-8:
+  claims:
+  - part: null
+    realization: null
+    text: R_n is a subgroup of D_n
+families-corollary-9:
+  claims:
+  - part: null
+    realization: Equiv.Perm.closure_isSwap
+    text: transpositions generate S_n
+  - part: null
+    realization: null
+    text: adjacent transpositions generate S_n
+families-corollary-finite-group-finite-exponent:
+  claims:
+  - part: null
+    realization: isOfFinOrder_of_finite
+    text: elements of finite groups have finite order
+families-corollary-generator-relatively-prime:
+  claims:
+  - part: null
+    realization: Nat.Coprime.orderOf_pow
+    text: g^k generates a cyclic group of order n iff gcd(k,n) = 1
+families-corollary-order-smallest-exponent:
+  claims:
+  - part: null
+    realization: orderOf_eq_iff
+    text: the order of g is the smallest positive n with g^n = e
+families-theorem-10:
+  claims:
+  - part: null
+    realization: null
+    text: R_n is cyclic
+families-theorem-12:
+  claims:
+  - part: null
+    realization: null
+    text: the generated subgroup is infinite iff all powers are distinct
+families-theorem-22:
+  claims:
+  - part: null
+    realization: Commute.orderOf_mul_eq_mul_orderOf_of_coprime
+    text: order of a product of commuting elements with coprime orders is the product
+families-theorem-23:
+  claims:
+  - part: null
+    realization: Commute.exists_orderOf_eq_lcm
+    text: maximal element order is divisible by all element orders in finite abelian groups
+families-theorem-25:
+  claims:
+  - part: null
+    realization: DihedralGroup.nat_card
+    text: D_n has order 2n
+  - part: null
+    realization: null
+    text: D_n is non-abelian
+families-theorem-27:
+  claims:
+  - part: null
+    realization: DihedralGroup.orderOf_r
+    text: rotation r has order n (r^i has order n/gcd)
+  - part: null
+    realization: DihedralGroup.orderOf_sr
+    text: reflections have order 2
+  - part: null
+    realization: null
+    text: the rotation-reflection relation srs = r^-1 and expansions
+families-theorem-30:
+  claims:
+  - part: null
+    realization: Equiv.Perm.IsCycle.orderOf
+    text: a k-cycle has order k
+families-theorem-34:
+  claims:
+  - part: null
+    realization: Equiv.Perm.sign_prod_list_swap
+    text: the identity as a product of transpositions needs an even number
+families-theorem-35:
+  claims:
+  - part: null
+    realization: Equiv.Perm.sign
+    text: parity of transposition representations is well defined
+families-theorem-4:
+  claims:
+  - part: null
+    realization: null
+    text: no proper nontrivial subgroups implies cyclic
+families-theorem-5:
+  claims:
+  - part: null
+    realization: orderOf_inv
+    text: '|g| = |g^-1|'
+families-theorem-6:
+  claims:
+  - part: null
+    realization: Int.ediv_emod_unique
+    text: 'integer division algorithm: unique quotient and remainder'
+families-theorem-8:
+  claims:
+  - part: null
+    realization: Subgroup.mem_zpowers_iff
+    text: the first n powers are distinct and exhaust the cyclic subgroup
+families-theorem-finite-group-finite-exponent:
+  claims:
+  - part: null
+    realization: IsOfFinOrder
+    text: the generated subgroup is finite iff some positive power is trivial
+families-theorem-generators-dn:
+  claims:
+  - part: null
+    realization: DihedralGroup
+    text: D_n is generated by a rotation and a reflection
+  - part: null
+    realization: null
+    text: D_n is generated by two adjacent reflections
+families-theorem-mod-divisiblity:
+  claims:
+  - part: null
+    realization: Int.modEq_iff_dvd
+    text: i congruent j mod n iff n divides i-j
+families-theorem-subgroup-generated-by-inverse:
+  claims:
+  - part: null
+    realization: Subgroup.zpowers_inv
+    text: <g> = <g^-1>
+families-theorem-subgroups-gcd:
+  claims:
+  - part: null
+    realization: null
+    text: <g^m> = <g^k> iff gcd(m,n) = gcd(k,n)
+families-theorem-zn-iso-to-rn:
+  claims:
+  - part: null
+    realization: null
+    text: Z_n isomorphic to R_n (small cases to S_2 / trivial)
+homomorphisms-problem-2:
+  claims:
+  - part: null
+    realization: MonoidHom.fst
+    text: the projection of a product onto a factor is a homomorphism
+homomorphisms-theorem-10:
+  claims:
+  - part: null
+    realization: null
+    text: '|phi(G1)| divides |G1| for finite G1'
+homomorphisms-theorem-3:
+  claims:
+  - part: null
+    realization: null
+    text: '|phi(H)| divides |G2| for finite G2'
+homomorphisms-theorem-order-image:
+  claims:
+  - part: null
+    realization: orderOf_map_dvd
+    text: '|phi(g)| divides |g|'
+homomorphisms-theorem-same-image:
+  claims:
+  - part: null
+    realization: null
+    text: phi(a) = phi(b) iff a in b ker(phi) iff a ker(phi) = b ker(phi)
+homomorphisms-theorem-trivial-homomorphism:
+  claims:
+  - part: null
+    realization: MonoidHom.one_apply
+    text: the constant-e map is a homomorphism
+intro_groups-problem-32:
+  claims:
+  - part: null
+    realization: mul_left_cancel
+    text: cancellation in multiplicative form
+intro_groups-problem-33:
+  claims:
+  - part: null
+    realization: zpow_add
+    text: power addition laws in additive or multiplicative form
+intro_groups-problem-34:
+  claims:
+  - part: null
+    realization: mul_pow
+    text: (gh)^n = g^n h^n in abelian groups
+intro_groups-theorem-10:
+  claims:
+  - part: null
+    realization: mul_left_injective
+    text: each element appears exactly once per row and column of the group table
+intro_groups-theorem-6:
+  claims:
+  - part: null
+    realization: inv_inv
+    text: (g^-1)^-1 = g
+intro_groups-theorem-function-comp-associative:
+  claims:
+  - part: null
+    realization: Function.comp_assoc
+    text: function composition is associative
+intro_rings-problem-15:
+  claims:
+  - part: null
+    realization: RingHom.map_one
+    text: phi(1_R) is the multiplicative identity of the image
+intro_rings-theorem-2:
+  claims:
+  - part: null
+    realization: null
+    text: the multiplicative identity is unique
+  - part: null
+    realization: neg_eq_neg_one_mul
+    text: -a = (-1)a
+intro_rings-theorem-9:
+  claims:
+  - part: null
+    realization: Ideal.Quotient.commRing
+    text: R/I is commutative when R is commutative
+products_quotients-problem-9:
+  claims:
+  - part: null
+    realization: Subgroup.prod
+    text: the product of subgroups is a subgroup of the product
+products_quotients-theorem-10:
+  claims:
+  - part: null
+    realization: Group.isCyclic_prod_iff
+    text: product of Z_mi cyclic and isomorphic to Z_product iff pairwise coprime
+products_quotients-theorem-11:
+  claims:
+  - part: null
+    realization: null
+    text: Z_m decomposes as the product of prime-power cyclic factors
+products_quotients-theorem-16:
+  claims:
+  - part: null
+    realization: Subgroup.index_eq_card
+    text: '|G/H| = [G:H]'
+  - part: null
+    realization: Subgroup.card_mul_index
+    text: 'finite case: |G/H| = |G|/|H|'
+products_quotients-theorem-17:
+  claims:
+  - part: null
+    realization: QuotientGroup.quotientBot
+    text: G/{e} isomorphic to G
+  - part: null
+    realization: null
+    text: G/G isomorphic to {e}
+products_quotients-theorem-19:
+  claims:
+  - part: null
+    realization: QuotientGroup.Quotient.commGroup
+    text: quotients of abelian groups are abelian
+products_quotients-theorem-2:
+  claims:
+  - part: null
+    realization: MulEquiv.prodComm
+    text: G1 x G2 isomorphic to G2 x G1
+products_quotients-theorem-20:
+  claims:
+  - part: null
+    realization: isCyclic_of_surjective
+    text: quotients of cyclic groups are cyclic
+products_quotients-theorem-21:
+  claims:
+  - part: null
+    realization: Subgroup.instNormalCenter
+    text: the center is normal in G
+products_quotients-theorem-22:
+  claims:
+  - part: null
+    realization: commGroupOfCyclicCenterQuotient
+    text: G/Z(G) cyclic implies G abelian
+products_quotients-theorem-3:
+  claims:
+  - part: null
+    realization: MulEquiv.prodUnique
+    text: '{e} x G isomorphic to G'
+  - part: null
+    realization: MulEquiv.uniqueProd
+    text: G x {e} isomorphic to G
+products_quotients-theorem-4:
+  claims:
+  - part: null
+    realization: Pi.group
+    text: the n-fold direct product is a group under componentwise multiplication
+products_quotients-theorem-5:
+  claims:
+  - part: null
+    realization: Nat.card_prod
+    text: the order of a product is the product of the orders
+products_quotients-theorem-8:
+  claims:
+  - part: null
+    realization: Prod.orderOf_mk
+    text: order of a tuple is the lcm of the component orders
+products_quotients-theorem-product-abelian-groups:
+  claims:
+  - part: null
+    realization: Pi.commGroup
+    text: product abelian if each factor abelian
+  - part: null
+    realization: null
+    text: conversely, product abelian implies each factor abelian
+products_quotients-theorem-product-of-subgroups:
+  claims:
+  - part: null
+    realization: Subgroup.prod
+    text: the product of subgroups is a subgroup of the product
+subgroups_isomorphisms-problem-38:
+  claims:
+  - part: null
+    realization: zpowersHom
+    text: infinite cyclic groups embed power maps (zpowers structure)
+subgroups_isomorphisms-problem-n-z:
+  claims:
+  - part: null
+    realization: Int.subgroup_cyclic
+    text: nZ is a subgroup of Z (and cyclic)
+subgroups_isomorphisms-theorem-14:
+  claims:
+  - part: null
+    realization: MulEquiv.symm
+    text: the inverse of an isomorphism is an isomorphism
+subgroups_isomorphisms-theorem-15:
+  claims:
+  - part: null
+    realization: MulEquiv.trans
+    text: composites of isomorphisms are isomorphisms
+subgroups_isomorphisms-theorem-18:
+  claims:
+  - part: null
+    realization: null
+    text: isomorphic images of abelian groups are abelian
+subgroups_isomorphisms-theorem-19:
+  claims:
+  - part: null
+    realization: Subgroup.map
+    text: isomorphic images of subgroups are subgroups
+subgroups_isomorphisms-theorem-5:
+  claims:
+  - part: null
+    realization: null
+    text: subgroups of abelian groups are abelian
+subgroups_isomorphisms-theorem-6:
+  claims:
+  - part: null
+    realization: Subgroup.center
+    text: the center is an abelian subgroup of G
+subgroups_isomorphisms-theorem-7:
+  claims:
+  - part: null
+    realization: Subgroup.closure_mono
+    text: redundant generators can be dropped from a generating set
+subgroups_isomorphisms-theorem-hom-id:
+  claims:
+  - part: null
+    realization: MonoidHom.map_one
+    text: isomorphisms map the identity to the identity
+subgroups_isomorphisms-theorem-hom-inverse:
+  claims:
+  - part: null
+    realization: MonoidHom.map_inv
+    text: isomorphisms map inverses to inverses
+subgroups_isomorphisms-theorem-image-of-cyclic-group:
+  claims:
+  - part: null
+    realization: MulEquiv.isCyclic
+    text: isomorphic images of cyclic groups are cyclic
+subgroups_isomorphisms-theorem-improper-subgroup:
+  claims:
+  - part: null
+    realization: Subgroup.instTop
+    text: G is a subgroup of itself
+subgroups_isomorphisms-theorem-smallest-subgroup-containing-s:
+  claims:
+  - part: null
+    realization: Subgroup.closure
+    text: <S> is the smallest subgroup containing S
+subgroups_isomorphisms-theorem-subgroup-generated-union:
+  claims:
+  - part: null
+    realization: Subgroup.closure_union
+    text: the subgroup generated by a union is the smallest containing both
