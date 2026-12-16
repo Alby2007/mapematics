@@ -1,0 +1,1000 @@
+{"detectors": {"statement": 0.9169}, "group_concept": "ernst-kernel-group", "ring_concept": "rings-example-homo", "score": 0.9169}
+{"detectors": {"statement": 0.9149}, "group_concept": "homomorphisms-problem-5", "ring_concept": "rings-example-homo", "score": 0.9149}
+{"detectors": {"statement": 0.9127}, "group_concept": "ernst-isomorphism-group", "ring_concept": "ring-homomorphism", "score": 0.9127}
+{"detectors": {"statement": 0.9028}, "group_concept": "homomorphisms-problem-15", "ring_concept": "rings-example-homo", "score": 0.9028}
+{"detectors": {"statement": 0.8947}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "rings-example-homo", "score": 0.8947}
+{"detectors": {"statement": 0.8888}, "group_concept": "ernst-homomorphism-group", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8888}
+{"detectors": {"statement": 0.8873}, "group_concept": "homomorphisms-problem-10", "ring_concept": "evaluation-homomorphisms", "score": 0.8873}
+{"detectors": {"statement": 0.8838}, "group_concept": "ernst-homomorphism-group", "ring_concept": "evaluation-homomorphisms", "score": 0.8838}
+{"detectors": {"statement": 0.8796}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "ring-homomorphism", "score": 0.8796}
+{"detectors": {"statement": 0.8791}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "rings-example-matrix", "score": 0.8791}
+{"detectors": {"statement": 0.8774}, "group_concept": "ernst-homomorphism-group", "ring_concept": "ring-homomorphism", "score": 0.8774}
+{"detectors": {"statement": 0.874}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.874}
+{"detectors": {"statement": 0.8732}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "rings-example-subring-chain", "score": 0.8732}
+{"detectors": {"statement": 0.8722}, "group_concept": "homomorphisms-problem-10", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8722}
+{"detectors": {"statement": 0.869}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "evaluation-homomorphisms", "score": 0.869}
+{"detectors": {"statement": 0.8678}, "group_concept": "ernst-subgroup-intersection", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.8678}
+{"detectors": {"statement": 0.8666}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-homomorphism-properties", "score": 0.8666}
+{"detectors": {"statement": 0.8666}, "group_concept": "homomorphisms-problem-4", "ring_concept": "ring-kernel", "score": 0.8666}
+{"detectors": {"statement": 0.8641}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "rings-example-m2", "score": 0.8641}
+{"detectors": {"statement": 0.8616}, "group_concept": "ernst-homomorphism-group", "ring_concept": "ring-isomorphism", "score": 0.8616}
+{"detectors": {"statement": 0.8572}, "group_concept": "homomorphisms-problem-2", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8572}
+{"detectors": {"mathlib": 0.7929, "statement": 0.9193}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "ring-homomorphism-properties", "score": 0.8561}
+{"detectors": {"statement": 0.8527}, "group_concept": "ernst-homomorphism-group", "ring_concept": "rings-example-homo", "score": 0.8527}
+{"detectors": {"statement": 0.8527}, "group_concept": "homomorphisms-problem-4", "ring_concept": "ring-kernel-is-ideal", "score": 0.8527}
+{"detectors": {"mathlib": 0.8322, "statement": 0.872}, "group_concept": "ernst-homomorphic-property", "ring_concept": "ring-homomorphism-properties", "score": 0.8521}
+{"detectors": {"mathlib": 0.7929, "statement": 0.9092}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-homomorphism-properties", "score": 0.851}
+{"detectors": {"statement": 0.8508}, "group_concept": "ernst-isomorphic", "ring_concept": "ring-homomorphism", "score": 0.8508}
+{"detectors": {"statement": 0.8503}, "group_concept": "ernst-isomorphism-group", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8503}
+{"detectors": {"statement": 0.85}, "group_concept": "homomorphisms-problem-2", "ring_concept": "evaluation-homomorphisms", "score": 0.85}
+{"detectors": {"statement": 0.8498}, "group_concept": "homomorphisms-problem-2", "ring_concept": "rings-example-homo", "score": 0.8498}
+{"detectors": {"statement": 0.8439}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-m2", "score": 0.8439}
+{"detectors": {"statement": 0.8416}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.8416}
+{"detectors": {"mathlib": 0.7679, "statement": 0.9144}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "ring-homomorphism-properties", "score": 0.8411}
+{"detectors": {"statement": 0.8404}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "rings-example-homo", "score": 0.8404}
+{"detectors": {"statement": 0.8382}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.8382}
+{"detectors": {"statement": 0.8355}, "group_concept": "ernst-isomorphic", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8355}
+{"detectors": {"mathlib": 0.7679, "statement": 0.9018}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-homomorphism-properties", "score": 0.8348}
+{"detectors": {"mathlib": 0.7929, "statement": 0.8764}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.8346}
+{"detectors": {"statement": 0.8345}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-homomorphism-properties", "score": 0.8345}
+{"detectors": {"statement": 0.8333}, "group_concept": "homomorphisms-problem-10", "ring_concept": "rings-example-homo", "score": 0.8333}
+{"detectors": {"statement": 0.8328}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.8328}
+{"detectors": {"statement": 0.8328}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "rings-example-homo", "score": 0.8328}
+{"detectors": {"mathlib": 0.8432, "statement": 0.8222}, "group_concept": "subgroups_isomorphisms-theorem-hom-id", "ring_concept": "ring-homomorphism-properties", "score": 0.8327}
+{"detectors": {"statement": 0.8323}, "group_concept": "homomorphisms-problem-15", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8323}
+{"detectors": {"statement": 0.8293}, "group_concept": "homomorphisms-problem-3", "ring_concept": "ring-kernel", "score": 0.8293}
+{"detectors": {"statement": 0.8271}, "group_concept": "ernst-homomorphic-property", "ring_concept": "ring-homomorphism", "score": 0.8271}
+{"detectors": {"mathlib": 0.7679, "statement": 0.886}, "group_concept": "ernst-canonical-projection", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.827}
+{"detectors": {"statement": 0.8268}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "evaluation-homomorphisms", "score": 0.8268}
+{"detectors": {"statement": 0.8263}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8263}
+{"detectors": {"statement": 0.8254}, "group_concept": "homomorphisms-problem-2", "ring_concept": "evaluation-is-homomorphism", "score": 0.8254}
+{"detectors": {"statement": 0.8241}, "group_concept": "ernst-homomorphic-property", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8241}
+{"detectors": {"statement": 0.8236}, "group_concept": "ernst-isomorphism-group", "ring_concept": "evaluation-homomorphisms", "score": 0.8236}
+{"detectors": {"statement": 0.8234}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-homomorphism-properties", "score": 0.8234}
+{"detectors": {"statement": 0.8231}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8231}
+{"detectors": {"statement": 0.8226}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "rings-example-homo", "score": 0.8226}
+{"detectors": {"statement": 0.8224}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-zn", "score": 0.8224}
+{"detectors": {"statement": 0.8207}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "evaluation-homomorphisms", "score": 0.8207}
+{"detectors": {"statement": 0.8189}, "group_concept": "products_quotients-problem-1", "ring_concept": "rings-example-zn", "score": 0.8189}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8688}, "group_concept": "ernst-generated-is-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.8183}
+{"detectors": {"statement": 0.817}, "group_concept": "ernst-isomorphic", "ring_concept": "rings-example-homo", "score": 0.817}
+{"detectors": {"statement": 0.8167}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.8167}
+{"detectors": {"statement": 0.8165}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-canonical-homomorphism", "score": 0.8165}
+{"detectors": {"statement": 0.8165}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "domains-example-rational-polys", "score": 0.8165}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8646}, "group_concept": "ernst-kernel-group", "ring_concept": "ring-canonical-homomorphism", "score": 0.8162}
+{"detectors": {"statement": 0.8155}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-homomorphism-properties", "score": 0.8155}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8604}, "group_concept": "ernst-canonical-projection", "ring_concept": "ring-canonical-homomorphism", "score": 0.8141}
+{"detectors": {"statement": 0.8118}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "rings-example-homo", "score": 0.8118}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8481}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.808}
+{"detectors": {"statement": 0.8074}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.8074}
+{"detectors": {"statement": 0.8071}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-noncommutative", "score": 0.8071}
+{"detectors": {"statement": 0.8064}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "rings-example-homo", "score": 0.8064}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8446}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.8062}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8446}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.8062}
+{"detectors": {"statement": 0.8051}, "group_concept": "families-theorem-mod-divisiblity", "ring_concept": "chinese-remainder-theorem", "score": 0.8051}
+{"detectors": {"statement": 0.8051}, "group_concept": "homomorphisms-problem-2", "ring_concept": "ring-homomorphism", "score": 0.8051}
+{"detectors": {"statement": 0.8046}, "group_concept": "homomorphisms-problem-3", "ring_concept": "ring-kernel-is-ideal", "score": 0.8046}
+{"detectors": {"statement": 0.8044}, "group_concept": "ernst-homomorphic-property", "ring_concept": "rings-example-homo", "score": 0.8044}
+{"detectors": {"statement": 0.8041}, "group_concept": "ernst-identity", "ring_concept": "polynomial-ring-is-ring", "score": 0.8041}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8392}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.8035}
+{"detectors": {"statement": 0.8034}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "ring-of-quotients", "score": 0.8034}
+{"detectors": {"statement": 0.8027}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "rings-example-integers", "score": 0.8027}
+{"detectors": {"statement": 0.8019}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-field", "score": 0.8019}
+{"detectors": {"statement": 0.8007}, "group_concept": "ernst-canonical-projection", "ring_concept": "evaluation-homomorphisms", "score": 0.8007}
+{"detectors": {"statement": 0.8}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8}
+{"detectors": {"statement": 0.7995}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-kernel", "score": 0.7995}
+{"detectors": {"statement": 0.7992}, "group_concept": "ernst-isomorphic", "ring_concept": "evaluation-homomorphisms", "score": 0.7992}
+{"detectors": {"statement": 0.7992}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "rings-example-homo", "score": 0.7992}
+{"detectors": {"mathlib": 0.7929, "statement": 0.8041}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-homomorphism-properties", "score": 0.7985}
+{"detectors": {"mathlib": 0.7929, "statement": 0.8032}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "ring-homomorphism-properties", "score": 0.798}
+{"detectors": {"statement": 0.7977}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "rings-example-noncommutative", "score": 0.7977}
+{"detectors": {"statement": 0.7975}, "group_concept": "intro_groups-problem-30", "ring_concept": "domains-example-not-a-ufd", "score": 0.7975}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8271}, "group_concept": "homomorphisms-problem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.7975}
+{"detectors": {"statement": 0.797}, "group_concept": "ernst-isomorphism-group", "ring_concept": "rings-example-homo", "score": 0.797}
+{"detectors": {"statement": 0.7967}, "group_concept": "ernst-homomorphic-property", "ring_concept": "evaluation-homomorphisms", "score": 0.7967}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8254}, "group_concept": "families-theorem-subgroup-generated-by-inverse", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7966}
+{"detectors": {"statement": 0.7965}, "group_concept": "ernst-normal-subgroup", "ring_concept": "integers-ideals-principal", "score": 0.7965}
+{"detectors": {"statement": 0.796}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-homomorphism-properties", "score": 0.796}
+{"detectors": {"statement": 0.796}, "group_concept": "homomorphisms-problem-16", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.796}
+{"detectors": {"statement": 0.7955}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "rings-example-homo", "score": 0.7955}
+{"detectors": {"statement": 0.795}, "group_concept": "ernst-canonical-projection", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.795}
+{"detectors": {"statement": 0.795}, "group_concept": "ernst-direct-product-group", "ring_concept": "ring-of-quotients", "score": 0.795}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8214}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7946}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8207}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "ring-homomorphism-properties", "score": 0.7943}
+{"detectors": {"statement": 0.7943}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7943}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8194}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "ring-canonical-homomorphism", "score": 0.7937}
+{"detectors": {"mathlib": 0.8322, "statement": 0.7548}, "group_concept": "ernst-homomorphic-property", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7935}
+{"detectors": {"statement": 0.793}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "rings-example-homo", "score": 0.793}
+{"detectors": {"statement": 0.793}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.793}
+{"detectors": {"statement": 0.7928}, "group_concept": "homomorphisms-problem-12", "ring_concept": "rings-example-homo", "score": 0.7928}
+{"detectors": {"mathlib": 0.8432, "statement": 0.7417}, "group_concept": "subgroups_isomorphisms-theorem-hom-id", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7925}
+{"detectors": {"statement": 0.7918}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "evaluation-homomorphisms", "score": 0.7918}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8152}, "group_concept": "homomorphisms-problem-2", "ring_concept": "ring-canonical-homomorphism", "score": 0.7916}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8148}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7913}
+{"detectors": {"statement": 0.7906}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "evaluation-is-homomorphism", "score": 0.7906}
+{"detectors": {"statement": 0.7906}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-canonical-homomorphism", "score": 0.7906}
+{"detectors": {"mathlib": 0.7679, "statement": 0.812}, "group_concept": "products_quotients-problem-9", "ring_concept": "divisibility-ideal-inclusion", "score": 0.79}
+{"detectors": {"statement": 0.7898}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-zn", "score": 0.7898}
+{"detectors": {"statement": 0.7898}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7898}
+{"detectors": {"statement": 0.7898}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "quotient-ring-exists", "score": 0.7898}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8113}, "group_concept": "ernst-kernel-group", "ring_concept": "ring-homomorphism-properties", "score": 0.7896}
+{"detectors": {"statement": 0.7893}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7893}
+{"detectors": {"statement": 0.7891}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "rings-example-homo", "score": 0.7891}
+{"detectors": {"statement": 0.7891}, "group_concept": "intro_groups-example-1", "ring_concept": "rings-example-noncommutative", "score": 0.7891}
+{"detectors": {"statement": 0.7889}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-kernel", "score": 0.7889}
+{"detectors": {"statement": 0.7886}, "group_concept": "ernst-group", "ring_concept": "polynomial-ring-is-ring", "score": 0.7886}
+{"detectors": {"statement": 0.7886}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7886}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8091}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7885}
+{"detectors": {"statement": 0.7881}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7881}
+{"detectors": {"statement": 0.7881}, "group_concept": "ernst-subgroup-intersection", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7881}
+{"detectors": {"statement": 0.7881}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-homomorphism-properties", "score": 0.7881}
+{"detectors": {"statement": 0.7879}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "rings-example-homo", "score": 0.7879}
+{"detectors": {"statement": 0.7876}, "group_concept": "intro_groups-problem-34", "ring_concept": "rings-example-matrix", "score": 0.7876}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8071}, "group_concept": "homomorphisms-problem-2", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7875}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8069}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7874}
+{"detectors": {"statement": 0.7869}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "rings-example-homo", "score": 0.7869}
+{"detectors": {"statement": 0.7866}, "group_concept": "ernst-normal-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7866}
+{"detectors": {"statement": 0.7864}, "group_concept": "ernst-finite-cyclic-classification", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7864}
+{"detectors": {"statement": 0.7861}, "group_concept": "intro_groups-example-1", "ring_concept": "rings-example-matrix", "score": 0.7861}
+{"detectors": {"statement": 0.7859}, "group_concept": "ernst-canonical-projection", "ring_concept": "evaluation-is-homomorphism", "score": 0.7859}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8037}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7858}
+{"detectors": {"statement": 0.7854}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "rings-example-homo", "score": 0.7854}
+{"detectors": {"statement": 0.7844}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "multiplicative-subset", "score": 0.7844}
+{"detectors": {"statement": 0.7844}, "group_concept": "ernst-normal-subgroup", "ring_concept": "prime-ideal-iff-domain", "score": 0.7844}
+{"detectors": {"statement": 0.7842}, "group_concept": "ernst-kernel-group", "ring_concept": "derivative", "score": 0.7842}
+{"detectors": {"statement": 0.7842}, "group_concept": "ernst-canonical-projection", "ring_concept": "rings-example-homo", "score": 0.7842}
+{"detectors": {"statement": 0.7842}, "group_concept": "ernst-permutation-group", "ring_concept": "finite-domain-is-field", "score": 0.7842}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8002}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "ring-center", "score": 0.784}
+{"detectors": {"statement": 0.7839}, "group_concept": "ernst-normal-subgroup", "ring_concept": "maximal-ideal-iff-field", "score": 0.7839}
+{"detectors": {"mathlib": 0.7679, "statement": 0.8}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7839}
+{"detectors": {"statement": 0.7839}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "quaternions", "score": 0.7839}
+{"detectors": {"statement": 0.7834}, "group_concept": "families-problem-7", "ring_concept": "polynomial-ring-is-ring", "score": 0.7834}
+{"detectors": {"mathlib": 0.7679, "statement": 0.797}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7824}
+{"detectors": {"statement": 0.7822}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "rings-example-homo", "score": 0.7822}
+{"detectors": {"statement": 0.7819}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "evaluation-homomorphisms", "score": 0.7819}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7945}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-canonical-homomorphism", "score": 0.7812}
+{"detectors": {"statement": 0.7812}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-homomorphism-properties", "score": 0.7812}
+{"detectors": {"statement": 0.7805}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-kernel-is-ideal", "score": 0.7805}
+{"detectors": {"statement": 0.7805}, "group_concept": "ernst-kernel-group", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7805}
+{"detectors": {"statement": 0.7802}, "group_concept": "homomorphisms-problem-2", "ring_concept": "evaluation-homomorphism", "score": 0.7802}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7896}, "group_concept": "ernst-canonical-projection", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7787}
+{"detectors": {"statement": 0.7785}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-q-sqrt2", "score": 0.7785}
+{"detectors": {"statement": 0.7768}, "group_concept": "ernst-kernel-group", "ring_concept": "evaluation-homomorphisms", "score": 0.7768}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7852}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "ring-homomorphism-properties", "score": 0.7765}
+{"detectors": {"statement": 0.7763}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-zn", "score": 0.7763}
+{"detectors": {"statement": 0.776}, "group_concept": "ernst-crt-groups", "ring_concept": "rings-example-zn", "score": 0.776}
+{"detectors": {"statement": 0.7758}, "group_concept": "products_quotients-problem-17", "ring_concept": "quotient-ring-exists", "score": 0.7758}
+{"detectors": {"statement": 0.7755}, "group_concept": "homomorphisms-problem-11", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7755}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7832}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "ring-canonical-homomorphism", "score": 0.7755}
+{"detectors": {"statement": 0.775}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-canonical-homomorphism", "score": 0.775}
+{"detectors": {"statement": 0.7745}, "group_concept": "families-theorem-6", "ring_concept": "chinese-remainder-theorem", "score": 0.7745}
+{"detectors": {"statement": 0.7738}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7738}
+{"detectors": {"statement": 0.7731}, "group_concept": "ernst-normal-subgroup", "ring_concept": "rings-example-principal-ideal", "score": 0.7731}
+{"detectors": {"statement": 0.7728}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "evaluation-homomorphisms", "score": 0.7728}
+{"detectors": {"statement": 0.7726}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ring-finitely-generated", "score": 0.7726}
+{"detectors": {"statement": 0.7723}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7723}
+{"detectors": {"statement": 0.7723}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "evaluation-is-homomorphism", "score": 0.7723}
+{"detectors": {"statement": 0.7723}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-matrix", "score": 0.7723}
+{"detectors": {"statement": 0.7718}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "rings-example-homo", "score": 0.7718}
+{"detectors": {"statement": 0.7716}, "group_concept": "ernst-commutative-group", "ring_concept": "ring", "score": 0.7716}
+{"detectors": {"statement": 0.7716}, "group_concept": "subgroups_isomorphisms-problem-10", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7716}
+{"detectors": {"statement": 0.7711}, "group_concept": "subgroups_isomorphisms-theorem-7", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7711}
+{"detectors": {"statement": 0.7708}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7708}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7738}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-canonical-homomorphism", "score": 0.7708}
+{"detectors": {"statement": 0.7704}, "group_concept": "ernst-trivial-subgroup", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7704}
+{"detectors": {"statement": 0.7696}, "group_concept": "families-theorem-12", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7696}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7711}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7695}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7699}, "group_concept": "families-theorem-22", "ring_concept": "chinese-remainder-theorem", "score": 0.7689}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7696}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.7687}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7681}, "group_concept": "families-theorem-finite-group-finite-exponent", "ring_concept": "divisibility-ideal-inclusion", "score": 0.768}
+{"detectors": {"statement": 0.7679}, "group_concept": "products_quotients-problem-2", "ring_concept": "rings-example-zn", "score": 0.7679}
+{"detectors": {"statement": 0.7676}, "group_concept": "products_quotients-problem-19", "ring_concept": "quotient-ring-exists", "score": 0.7676}
+{"detectors": {"statement": 0.7676}, "group_concept": "ernst-associative", "ring_concept": "ring", "score": 0.7676}
+{"detectors": {"statement": 0.7671}, "group_concept": "homomorphisms-problem-10", "ring_concept": "derivative", "score": 0.7671}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7662}, "group_concept": "families-theorem-8", "ring_concept": "divisibility-ideal-inclusion", "score": 0.767}
+{"detectors": {"statement": 0.7669}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-canonical-homomorphism", "score": 0.7669}
+{"detectors": {"statement": 0.7669}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7669}
+{"detectors": {"statement": 0.7667}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-canonical-homomorphism", "score": 0.7667}
+{"detectors": {"statement": 0.7667}, "group_concept": "subgroups_isomorphisms-theorem-subgroup-generated-union", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7667}
+{"detectors": {"statement": 0.7664}, "group_concept": "products_quotients-problem-26", "ring_concept": "quotient-ring-exists", "score": 0.7664}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7644}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7662}
+{"detectors": {"statement": 0.7662}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7662}
+{"detectors": {"statement": 0.7657}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7657}
+{"detectors": {"mathlib": 0.7929, "statement": 0.737}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "ring-homomorphism-properties", "score": 0.765}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7622}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.765}
+{"detectors": {"statement": 0.7649}, "group_concept": "ernst-group", "ring_concept": "rings-example-subring-chain", "score": 0.7649}
+{"detectors": {"statement": 0.7649}, "group_concept": "ernst-group", "ring_concept": "cancellation-iff-domain", "score": 0.7649}
+{"detectors": {"mathlib": 0.7679, "statement": 0.762}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7649}
+{"detectors": {"statement": 0.7647}, "group_concept": "ernst-isomorphism-equivalence", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7647}
+{"detectors": {"statement": 0.7642}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "ring-of-quotients", "score": 0.7642}
+{"detectors": {"statement": 0.7642}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7642}
+{"detectors": {"mathlib": 0.7679, "statement": 0.76}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7639}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7595}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7637}
+{"detectors": {"statement": 0.7634}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "evaluation-homomorphisms", "score": 0.7634}
+{"detectors": {"statement": 0.7632}, "group_concept": "homomorphisms-problem-4", "ring_concept": "rings-example-homo", "score": 0.7632}
+{"detectors": {"statement": 0.763}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.763}
+{"detectors": {"mathlib": 0.7679, "statement": 0.758}, "group_concept": "families-theorem-subgroups-gcd", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7629}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7578}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.7628}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7578}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "integers-ideals-principal", "score": 0.7628}
+{"detectors": {"statement": 0.7627}, "group_concept": "ernst-normal-subgroup", "ring_concept": "nilpotent", "score": 0.7627}
+{"detectors": {"statement": 0.7625}, "group_concept": "ernst-crt-groups", "ring_concept": "rings-example-homo", "score": 0.7625}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7563}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7621}
+{"detectors": {"statement": 0.762}, "group_concept": "homomorphisms-problem-4", "ring_concept": "ring-canonical-homomorphism", "score": 0.762}
+{"detectors": {"statement": 0.762}, "group_concept": "homomorphisms-problem-3", "ring_concept": "ring-canonical-homomorphism", "score": 0.762}
+{"detectors": {"statement": 0.7617}, "group_concept": "ernst-normal-subgroup", "ring_concept": "rings-example-z12-ideal", "score": 0.7617}
+{"detectors": {"statement": 0.7617}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-homo", "score": 0.7617}
+{"detectors": {"statement": 0.7617}, "group_concept": "ernst-normal-subgroup", "ring_concept": "principal-ideal", "score": 0.7617}
+{"detectors": {"statement": 0.7615}, "group_concept": "homomorphisms-problem-10", "ring_concept": "multiplicative-subset", "score": 0.7615}
+{"detectors": {"statement": 0.761}, "group_concept": "homomorphisms-problem-16", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.761}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7538}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "ring-canonical-homomorphism", "score": 0.7608}
+{"detectors": {"statement": 0.7607}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7607}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7533}, "group_concept": "subgroups_isomorphisms-theorem-subgroup-generated-union", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7606}
+{"detectors": {"statement": 0.7605}, "group_concept": "subgroups_isomorphisms-problem-informal-subgroup-criterion", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7605}
+{"detectors": {"statement": 0.7602}, "group_concept": "homomorphisms-problem-15", "ring_concept": "evaluation-homomorphisms", "score": 0.7602}
+{"detectors": {"statement": 0.7602}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "evaluation-homomorphisms", "score": 0.7602}
+{"detectors": {"statement": 0.76}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "domains-example-not-a-ufd", "score": 0.76}
+{"detectors": {"statement": 0.76}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.76}
+{"detectors": {"statement": 0.7597}, "group_concept": "homomorphisms-problem-12", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7597}
+{"detectors": {"statement": 0.7595}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-canonical-homomorphism", "score": 0.7595}
+{"detectors": {"statement": 0.7595}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "evaluation-homomorphisms", "score": 0.7595}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7504}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-canonical-homomorphism", "score": 0.7591}
+{"detectors": {"statement": 0.759}, "group_concept": "homomorphisms-problem-16", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.759}
+{"detectors": {"statement": 0.7588}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-integers", "score": 0.7588}
+{"detectors": {"statement": 0.7585}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7585}
+{"detectors": {"statement": 0.7583}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "evaluation-homomorphisms", "score": 0.7583}
+{"detectors": {"statement": 0.7583}, "group_concept": "homomorphisms-problem-3", "ring_concept": "rings-example-homo", "score": 0.7583}
+{"detectors": {"statement": 0.758}, "group_concept": "homomorphisms-problem-10", "ring_concept": "evaluation-is-homomorphism", "score": 0.758}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7472}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7575}
+{"detectors": {"statement": 0.7575}, "group_concept": "subgroups_isomorphisms-theorem-subgroup-generated-union", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7575}
+{"detectors": {"statement": 0.7573}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-homomorphism", "score": 0.7573}
+{"detectors": {"mathlib": 1.0, "statement": 0.5143}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "integers-ideals-principal", "score": 0.7572}
+{"detectors": {"statement": 0.757}, "group_concept": "products_quotients-problem-17", "ring_concept": "domains-example-not-a-ufd", "score": 0.757}
+{"detectors": {"statement": 0.7568}, "group_concept": "ernst-subgroup", "ring_concept": "subring-criterion", "score": 0.7568}
+{"detectors": {"statement": 0.7568}, "group_concept": "families-problem-24", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7568}
+{"detectors": {"statement": 0.7565}, "group_concept": "ernst-inverse", "ring_concept": "polynomial-ring-is-ring", "score": 0.7565}
+{"detectors": {"statement": 0.7565}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-gaussian-integers", "score": 0.7565}
+{"detectors": {"statement": 0.7565}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7565}
+{"detectors": {"statement": 0.7563}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "gaussian-integers", "score": 0.7563}
+{"detectors": {"statement": 0.7558}, "group_concept": "ernst-commutative-group", "ring_concept": "rings-example-matrix", "score": 0.7558}
+{"detectors": {"statement": 0.7558}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7558}
+{"detectors": {"statement": 0.7556}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-homomorphism", "score": 0.7556}
+{"detectors": {"mathlib": 0.7679, "statement": 0.743}, "group_concept": "products_quotients-theorem-21", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7554}
+{"detectors": {"statement": 0.7553}, "group_concept": "subgroups_isomorphisms-problem-38", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7553}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7422}, "group_concept": "products_quotients-theorem-2", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7551}
+{"detectors": {"statement": 0.7551}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7551}
+{"detectors": {"statement": 0.7551}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "ring-homomorphism-properties", "score": 0.7551}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7412}, "group_concept": "ernst-kernel-group", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7546}
+{"detectors": {"statement": 0.7543}, "group_concept": "products_quotients-problem-9", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7543}
+{"detectors": {"statement": 0.7543}, "group_concept": "subgroups_isomorphisms-theorem-15", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7543}
+{"detectors": {"statement": 0.7541}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7541}
+{"detectors": {"statement": 0.7538}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7538}
+{"detectors": {"statement": 0.7536}, "group_concept": "subgroups_isomorphisms-problem-informal-subgroup-criterion", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7536}
+{"detectors": {"statement": 0.7531}, "group_concept": "ernst-canonical-projection", "ring_concept": "evaluation-homomorphism", "score": 0.7531}
+{"detectors": {"statement": 0.7526}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7526}
+{"detectors": {"mathlib": 0.7679, "statement": 0.737}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7525}
+{"detectors": {"statement": 0.7523}, "group_concept": "intro_groups-example-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7523}
+{"detectors": {"statement": 0.7521}, "group_concept": "homomorphisms-problem-11", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7521}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7353}, "group_concept": "ernst-subgroup-criterion", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7516}
+{"detectors": {"statement": 0.7516}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7516}
+{"detectors": {"statement": 0.7516}, "group_concept": "products_quotients-problem-15", "ring_concept": "rings-example-zn", "score": 0.7516}
+{"detectors": {"statement": 0.7516}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "rings-example-homo", "score": 0.7516}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7351}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-homomorphism-properties", "score": 0.7515}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7351}, "group_concept": "subgroups_isomorphisms-theorem-18", "ring_concept": "ring-homomorphism-properties", "score": 0.7515}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7348}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7514}
+{"detectors": {"statement": 0.7511}, "group_concept": "subgroups_isomorphisms-problem-10", "ring_concept": "multiplicative-subset", "score": 0.7511}
+{"detectors": {"statement": 0.7511}, "group_concept": "ernst-trivial-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7511}
+{"detectors": {"statement": 0.7509}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7509}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7336}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7507}
+{"detectors": {"statement": 0.7506}, "group_concept": "subgroups_isomorphisms-problem-41", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7506}
+{"detectors": {"mathlib": 1.0, "statement": 0.5012}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "euclidean-is-ufd", "score": 0.7506}
+{"detectors": {"statement": 0.7504}, "group_concept": "subgroups_isomorphisms-problem-38", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7504}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7326}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7502}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7324}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7501}
+{"detectors": {"statement": 0.7499}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-subring-chain", "score": 0.7499}
+{"detectors": {"statement": 0.7499}, "group_concept": "ernst-zm-zn-cyclic", "ring_concept": "rings-example-zn", "score": 0.7499}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7316}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7497}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7316}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7497}
+{"detectors": {"statement": 0.7496}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7496}
+{"detectors": {"statement": 0.7496}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-integers", "score": 0.7496}
+{"detectors": {"statement": 0.7494}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7494}
+{"detectors": {"statement": 0.7491}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-homomorphism", "score": 0.7491}
+{"detectors": {"statement": 0.7491}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "rings-example-homo", "score": 0.7491}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7301}, "group_concept": "products_quotients-theorem-8", "ring_concept": "divisibility-ideal-inclusion", "score": 0.749}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7301}, "group_concept": "ernst-power-criterion", "ring_concept": "divisibility-ideal-inclusion", "score": 0.749}
+{"detectors": {"statement": 0.7489}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7489}
+{"detectors": {"statement": 0.7486}, "group_concept": "products_quotients-problem-9", "ring_concept": "multiplicative-subset", "score": 0.7486}
+{"detectors": {"statement": 0.7486}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "multiplicative-subset", "score": 0.7486}
+{"detectors": {"statement": 0.7486}, "group_concept": "ernst-un-is-group", "ring_concept": "multiplicative-subset", "score": 0.7486}
+{"detectors": {"statement": 0.7484}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-homomorphism-properties", "score": 0.7484}
+{"detectors": {"statement": 0.7481}, "group_concept": "homomorphisms-problem-5", "ring_concept": "evaluation-is-homomorphism", "score": 0.7481}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7274}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7477}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7269}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7474}
+{"detectors": {"statement": 0.7469}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7469}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7257}, "group_concept": "products_quotients-theorem-11", "ring_concept": "prime-ideal-iff-domain", "score": 0.7468}
+{"detectors": {"statement": 0.7467}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-kernel", "score": 0.7467}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7255}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "ring-homomorphism-properties", "score": 0.7467}
+{"detectors": {"statement": 0.7464}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7464}
+{"detectors": {"statement": 0.7462}, "group_concept": "products_quotients-problem-7", "ring_concept": "rings-example-zn", "score": 0.7462}
+{"detectors": {"statement": 0.7462}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-homo", "score": 0.7462}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7245}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-homomorphism-properties", "score": 0.7462}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7245}, "group_concept": "ernst-kernel-group", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7462}
+{"detectors": {"statement": 0.7459}, "group_concept": "ernst-subgroup-criterion", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7459}
+{"detectors": {"statement": 0.7457}, "group_concept": "products_quotients-problem-17", "ring_concept": "field-of-fractions-exists", "score": 0.7457}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7232}, "group_concept": "homomorphisms-problem-2", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7456}
+{"detectors": {"statement": 0.7454}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "gaussian-integers", "score": 0.7454}
+{"detectors": {"statement": 0.7454}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "rings-example-matrix-z2", "score": 0.7454}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7225}, "group_concept": "ernst-quotient-group", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7452}
+{"detectors": {"statement": 0.7444}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7444}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7208}, "group_concept": "products_quotients-theorem-10", "ring_concept": "eisenstein-criterion", "score": 0.7443}
+{"detectors": {"statement": 0.7442}, "group_concept": "intro_groups-problem-15", "ring_concept": "rings-example-matrix", "score": 0.7442}
+{"detectors": {"statement": 0.744}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "rings-example-gaussian-integers", "score": 0.744}
+{"detectors": {"statement": 0.744}, "group_concept": "families-problem-u12", "ring_concept": "divides", "score": 0.744}
+{"detectors": {"statement": 0.744}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.744}
+{"detectors": {"statement": 0.744}, "group_concept": "ernst-group", "ring_concept": "ring", "score": 0.744}
+{"detectors": {"statement": 0.744}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.744}
+{"detectors": {"statement": 0.7437}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "evaluation-homomorphisms", "score": 0.7437}
+{"detectors": {"statement": 0.7437}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7437}
+{"detectors": {"statement": 0.7437}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7437}
+{"detectors": {"statement": 0.7432}, "group_concept": "ernst-group", "ring_concept": "ring-arithmetic-identities", "score": 0.7432}
+{"detectors": {"statement": 0.7432}, "group_concept": "products_quotients-theorem-4", "ring_concept": "ring-of-quotients", "score": 0.7432}
+{"detectors": {"statement": 0.743}, "group_concept": "subgroups_isomorphisms-theorem-hom-id", "ring_concept": "rings-example-homo", "score": 0.743}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7178}, "group_concept": "products_quotients-theorem-11", "ring_concept": "chinese-remainder-theorem", "score": 0.7428}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7176}, "group_concept": "cosets_lagrange_normal-theorem-coset-representative", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7427}
+{"detectors": {"statement": 0.7425}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7425}
+{"detectors": {"statement": 0.7425}, "group_concept": "families-problem-9", "ring_concept": "domains-example-not-a-ufd", "score": 0.7425}
+{"detectors": {"statement": 0.7425}, "group_concept": "homomorphisms-problem-12", "ring_concept": "ring-homomorphism-properties", "score": 0.7425}
+{"detectors": {"statement": 0.7425}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7425}
+{"detectors": {"statement": 0.7422}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-noncommutative", "score": 0.7422}
+{"detectors": {"statement": 0.7422}, "group_concept": "families-problem-22", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7422}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7161}, "group_concept": "intro_groups-problem-34", "ring_concept": "divisibility-ideal-inclusion", "score": 0.742}
+{"detectors": {"statement": 0.742}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-matrix", "score": 0.742}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7156}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "ring-homomorphism-properties", "score": 0.7417}
+{"detectors": {"statement": 0.7412}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "multiplicative-subset", "score": 0.7412}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7144}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7411}
+{"detectors": {"statement": 0.741}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "ring-homomorphism", "score": 0.741}
+{"detectors": {"statement": 0.741}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.741}
+{"detectors": {"statement": 0.7407}, "group_concept": "homomorphisms-problem-14", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7407}
+{"detectors": {"statement": 0.7405}, "group_concept": "homomorphisms-theorem-trivial-homomorphism", "ring_concept": "evaluation-homomorphism", "score": 0.7405}
+{"detectors": {"statement": 0.7405}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "evaluation-homomorphisms", "score": 0.7405}
+{"detectors": {"statement": 0.7405}, "group_concept": "ernst-subgroup", "ring_concept": "rings-example-subring-chain", "score": 0.7405}
+{"detectors": {"statement": 0.7405}, "group_concept": "subgroups_isomorphisms-theorem-7", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7405}
+{"detectors": {"statement": 0.7403}, "group_concept": "ernst-normal-subgroup", "ring_concept": "polynomial-ring-pid", "score": 0.7403}
+{"detectors": {"statement": 0.74}, "group_concept": "ernst-normal-subgroup", "ring_concept": "maximal-ideal-is-prime", "score": 0.74}
+{"detectors": {"statement": 0.7398}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "quaternions", "score": 0.7398}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7114}, "group_concept": "ernst-crt-groups", "ring_concept": "ring-homomorphism-properties", "score": 0.7396}
+{"detectors": {"statement": 0.7393}, "group_concept": "homomorphisms-problem-14", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7393}
+{"detectors": {"statement": 0.739}, "group_concept": "families-problem-64", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.739}
+{"detectors": {"mathlib": 1.0, "statement": 0.4776}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "euclidean-is-pid", "score": 0.7388}
+{"detectors": {"statement": 0.7388}, "group_concept": "families-example-1", "ring_concept": "domains-example-not-a-ufd", "score": 0.7388}
+{"detectors": {"statement": 0.7388}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-principal-ideal", "score": 0.7388}
+{"detectors": {"statement": 0.7388}, "group_concept": "ernst-generated-is-subgroup", "ring_concept": "multiplicative-subset", "score": 0.7388}
+{"detectors": {"statement": 0.7388}, "group_concept": "ernst-identity", "ring_concept": "cancellation-iff-domain", "score": 0.7388}
+{"detectors": {"statement": 0.7385}, "group_concept": "products_quotients-problem-1", "ring_concept": "domains-example-not-a-ufd", "score": 0.7385}
+{"detectors": {"statement": 0.7385}, "group_concept": "ernst-unique-identity", "ring_concept": "cancellation-iff-domain", "score": 0.7385}
+{"detectors": {"statement": 0.7383}, "group_concept": "ernst-subgroup", "ring_concept": "subring", "score": 0.7383}
+{"detectors": {"statement": 0.738}, "group_concept": "families-problem-24", "ring_concept": "divisibility-ideal-inclusion", "score": 0.738}
+{"detectors": {"statement": 0.7378}, "group_concept": "families-problem-14", "ring_concept": "domains-example-not-a-ufd", "score": 0.7378}
+{"detectors": {"statement": 0.7378}, "group_concept": "ernst-quotient-group", "ring_concept": "ring-of-quotients", "score": 0.7378}
+{"detectors": {"statement": 0.7378}, "group_concept": "products_quotients-theorem-3", "ring_concept": "ring-of-quotients", "score": 0.7378}
+{"detectors": {"statement": 0.7375}, "group_concept": "intro_groups-problem-15", "ring_concept": "rings-example-m2", "score": 0.7375}
+{"detectors": {"statement": 0.7375}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-of-quotients", "score": 0.7375}
+{"detectors": {"statement": 0.7375}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-homomorphism", "score": 0.7375}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7067}, "group_concept": "families-corollary-4", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7373}
+{"detectors": {"statement": 0.737}, "group_concept": "subgroups_isomorphisms-problem-lattice-d3", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.737}
+{"detectors": {"statement": 0.7368}, "group_concept": "intro_groups-problem-25", "ring_concept": "ring-arithmetic-identities", "score": 0.7368}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7052}, "group_concept": "cosets_lagrange_normal-theorem-4", "ring_concept": "ring-homomorphism-properties", "score": 0.7366}
+{"detectors": {"statement": 0.7366}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ring-correspondence-theorem", "score": 0.7366}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7047}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7363}
+{"detectors": {"statement": 0.7363}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "evaluation-homomorphisms", "score": 0.7363}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7047}, "group_concept": "subgroups_isomorphisms-theorem-7", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7363}
+{"detectors": {"statement": 0.7363}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-m2", "score": 0.7363}
+{"detectors": {"statement": 0.7363}, "group_concept": "ernst-permutation-group", "ring_concept": "rings-example-subring-chain", "score": 0.7363}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7045}, "group_concept": "products_quotients-theorem-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7362}
+{"detectors": {"statement": 0.7361}, "group_concept": "intro_groups-problem-25", "ring_concept": "ring-of-quotients", "score": 0.7361}
+{"detectors": {"statement": 0.7361}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-homomorphism", "score": 0.7361}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7042}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7361}
+{"detectors": {"statement": 0.7358}, "group_concept": "products_quotients-theorem-2", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7358}
+{"detectors": {"statement": 0.7358}, "group_concept": "ernst-unique-identity", "ring_concept": "polynomial-ring-is-ring", "score": 0.7358}
+{"detectors": {"statement": 0.7356}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "domains-example-q-xy", "score": 0.7356}
+{"detectors": {"statement": 0.7356}, "group_concept": "ernst-generated-subgroup", "ring_concept": "ring-of-quotients", "score": 0.7356}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7033}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7356}
+{"detectors": {"statement": 0.7353}, "group_concept": "intro_groups-problem-30", "ring_concept": "ring-arithmetic-identities", "score": 0.7353}
+{"detectors": {"statement": 0.7353}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring", "score": 0.7353}
+{"detectors": {"statement": 0.7353}, "group_concept": "ernst-canonical-projection", "ring_concept": "ring-homomorphism", "score": 0.7353}
+{"detectors": {"statement": 0.7348}, "group_concept": "ernst-finite-cyclic-classification", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7348}
+{"detectors": {"statement": 0.7346}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-subring-chain", "score": 0.7346}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7013}, "group_concept": "families-theorem-22", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7346}
+{"detectors": {"statement": 0.7346}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7346}
+{"detectors": {"statement": 0.7346}, "group_concept": "cosets_lagrange_normal-problem-9", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7346}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7008}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7343}
+{"detectors": {"mathlib": 0.7679, "statement": 0.7003}, "group_concept": "subgroups_isomorphisms-theorem-18", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7341}
+{"detectors": {"statement": 0.7338}, "group_concept": "families-problem-17", "ring_concept": "rings-example-subring-chain", "score": 0.7338}
+{"detectors": {"statement": 0.7338}, "group_concept": "ernst-normal-subgroup", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.7338}
+{"detectors": {"statement": 0.7336}, "group_concept": "homomorphisms-problem-4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7336}
+{"detectors": {"statement": 0.7336}, "group_concept": "ernst-normal-subgroup", "ring_concept": "maximal-ideal", "score": 0.7336}
+{"detectors": {"statement": 0.7336}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-nz-ideal", "score": 0.7336}
+{"detectors": {"statement": 0.7336}, "group_concept": "ernst-homomorphism-group", "ring_concept": "evaluation-is-homomorphism", "score": 0.7336}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6988}, "group_concept": "products_quotients-theorem-19", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7333}
+{"detectors": {"statement": 0.7333}, "group_concept": "intro_groups-example-example-table1", "ring_concept": "rings-example-noncommutative", "score": 0.7333}
+{"detectors": {"statement": 0.7331}, "group_concept": "ernst-zn-is-group", "ring_concept": "multiplicative-subset", "score": 0.7331}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6983}, "group_concept": "subgroups_isomorphisms-theorem-19", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7331}
+{"detectors": {"statement": 0.7331}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7331}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6983}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7331}
+{"detectors": {"statement": 0.7329}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "ring-of-integers-localized-at", "score": 0.7329}
+{"detectors": {"statement": 0.7329}, "group_concept": "homomorphisms-problem-14", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7329}
+{"detectors": {"statement": 0.7326}, "group_concept": "intro_groups-problem-23", "ring_concept": "rings-example-matrix", "score": 0.7326}
+{"detectors": {"statement": 0.7326}, "group_concept": "cosets_lagrange_normal-corollary-3", "ring_concept": "local-ring", "score": 0.7326}
+{"detectors": {"statement": 0.7326}, "group_concept": "subgroups_isomorphisms-problem-10", "ring_concept": "polynomial-ring-is-ring", "score": 0.7326}
+{"detectors": {"statement": 0.7324}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "domains-example-not-a-ufd", "score": 0.7324}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6968}, "group_concept": "ernst-exponent-laws", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7324}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6956}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-homomorphism-properties", "score": 0.7317}
+{"detectors": {"statement": 0.7316}, "group_concept": "ernst-identity", "ring_concept": "ring-arithmetic-identities", "score": 0.7316}
+{"detectors": {"statement": 0.7316}, "group_concept": "subgroups_isomorphisms-problem-38", "ring_concept": "rings-example-homo", "score": 0.7316}
+{"detectors": {"statement": 0.7316}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7316}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6951}, "group_concept": "families-corollary-generator-relatively-prime", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7315}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6951}, "group_concept": "ernst-trivial-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.7315}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6949}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "ring-homomorphism-properties", "score": 0.7314}
+{"detectors": {"statement": 0.7314}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "evaluation-is-homomorphism", "score": 0.7314}
+{"detectors": {"statement": 0.7314}, "group_concept": "ernst-infinite-cyclic-is-z", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7314}
+{"detectors": {"statement": 0.7311}, "group_concept": "ernst-normal-subgroup", "ring_concept": "pid-maximal-iff-irreducible", "score": 0.7311}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6944}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.7311}
+{"detectors": {"statement": 0.7309}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7309}
+{"detectors": {"statement": 0.7309}, "group_concept": "families-problem-22", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7309}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6936}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7308}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6929}, "group_concept": "families-theorem-5", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7304}
+{"detectors": {"statement": 0.7304}, "group_concept": "products_quotients-problem-2", "ring_concept": "domains-example-not-a-ufd", "score": 0.7304}
+{"detectors": {"statement": 0.7304}, "group_concept": "products_quotients-theorem-4", "ring_concept": "rings-example-zn", "score": 0.7304}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6926}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.7303}
+{"detectors": {"statement": 0.7301}, "group_concept": "products_quotients-problem-26", "ring_concept": "rings-example-zn", "score": 0.7301}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6924}, "group_concept": "families-theorem-22", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7301}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6922}, "group_concept": "families-theorem-subgroup-generated-by-inverse", "ring_concept": "ring-homomorphism-properties", "score": 0.73}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6919}, "group_concept": "ernst-conjugate-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7299}
+{"detectors": {"statement": 0.7299}, "group_concept": "subgroups_isomorphisms-problem-17", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7299}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6917}, "group_concept": "intro_groups-problem-33", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7298}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6917}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7298}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6912}, "group_concept": "homomorphisms-theorem-same-image", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7295}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6909}, "group_concept": "ernst-power-criterion", "ring_concept": "chinese-remainder-theorem", "score": 0.7294}
+{"detectors": {"statement": 0.7294}, "group_concept": "homomorphisms-problem-12", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7294}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6902}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "ring-homomorphism-properties", "score": 0.729}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6899}, "group_concept": "ernst-unique-inverse", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7289}
+{"detectors": {"statement": 0.7289}, "group_concept": "products_quotients-problem-17", "ring_concept": "domains-example-rational-polys", "score": 0.7289}
+{"detectors": {"statement": 0.7287}, "group_concept": "families-problem-4", "ring_concept": "domains-example-not-a-ufd", "score": 0.7287}
+{"detectors": {"statement": 0.7287}, "group_concept": "ernst-normal-subgroup", "ring_concept": "quotient-ring-exists", "score": 0.7287}
+{"detectors": {"statement": 0.7287}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "evaluation-is-homomorphism", "score": 0.7287}
+{"detectors": {"statement": 0.7284}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7284}
+{"detectors": {"statement": 0.7284}, "group_concept": "ernst-isomorphism-equivalence", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7284}
+{"detectors": {"statement": 0.7282}, "group_concept": "subgroups_isomorphisms-problem-15", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7282}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6885}, "group_concept": "families-corollary-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7282}
+{"detectors": {"statement": 0.7282}, "group_concept": "products_quotients-theorem-11", "ring_concept": "multiplicative-subset", "score": 0.7282}
+{"detectors": {"statement": 0.7282}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7282}
+{"detectors": {"statement": 0.7282}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-isomorphism", "score": 0.7282}
+{"detectors": {"statement": 0.7279}, "group_concept": "families-problem-14", "ring_concept": "rings-example-subring-chain", "score": 0.7279}
+{"detectors": {"statement": 0.7279}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7279}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6877}, "group_concept": "ernst-crt-groups", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7278}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6875}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "ring-canonical-homomorphism", "score": 0.7277}
+{"detectors": {"statement": 0.7277}, "group_concept": "families-problem-17", "ring_concept": "rings-example-matrix", "score": 0.7277}
+{"detectors": {"statement": 0.7274}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "rings-example-zn", "score": 0.7274}
+{"detectors": {"mathlib": 0.7679, "statement": 0.687}, "group_concept": "products_quotients-theorem-20", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7274}
+{"detectors": {"statement": 0.7274}, "group_concept": "families-problem-subgroup-generated-by-matrix", "ring_concept": "domains-example-not-a-ufd", "score": 0.7274}
+{"detectors": {"statement": 0.7272}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7272}
+{"detectors": {"statement": 0.7272}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7272}
+{"detectors": {"statement": 0.7272}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "rings-example-homo", "score": 0.7272}
+{"detectors": {"statement": 0.7272}, "group_concept": "families-example-1", "ring_concept": "rings-example-zn", "score": 0.7272}
+{"detectors": {"statement": 0.7272}, "group_concept": "families-problem-24", "ring_concept": "ring-finitely-generated", "score": 0.7272}
+{"detectors": {"statement": 0.7272}, "group_concept": "ernst-un-is-group", "ring_concept": "ring-of-quotients", "score": 0.7272}
+{"detectors": {"statement": 0.7269}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-nz-ideal", "score": 0.7269}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6857}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7268}
+{"detectors": {"statement": 0.7267}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-matrix", "score": 0.7267}
+{"detectors": {"statement": 0.7267}, "group_concept": "families-problem-finite-pos-exps", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7267}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6852}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7266}
+{"detectors": {"mathlib": 0.7679, "statement": 0.685}, "group_concept": "subgroups_isomorphisms-theorem-7", "ring_concept": "ring-homomorphism-properties", "score": 0.7264}
+{"detectors": {"statement": 0.7264}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-integers", "score": 0.7264}
+{"detectors": {"statement": 0.7264}, "group_concept": "ernst-homomorphism-group", "ring_concept": "ring-kernel", "score": 0.7264}
+{"detectors": {"statement": 0.7262}, "group_concept": "homomorphisms-problem-16", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7262}
+{"detectors": {"statement": 0.7262}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "rings-example-homo", "score": 0.7262}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6845}, "group_concept": "families-corollary-order-smallest-exponent", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7262}
+{"detectors": {"statement": 0.7262}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-of-integers-localized-at", "score": 0.7262}
+{"detectors": {"mathlib": 0.7679, "statement": 0.684}, "group_concept": "products_quotients-theorem-3", "ring_concept": "ring-homomorphism-properties", "score": 0.7259}
+{"detectors": {"statement": 0.7259}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-isomorphism", "score": 0.7259}
+{"detectors": {"statement": 0.7257}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7257}
+{"detectors": {"statement": 0.7257}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "char-p-contains-zp", "score": 0.7257}
+{"detectors": {"statement": 0.7255}, "group_concept": "families-problem-abelian-does-not-imply-cyclic", "ring_concept": "rings-example-matrix", "score": 0.7255}
+{"detectors": {"statement": 0.7255}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7255}
+{"detectors": {"statement": 0.7255}, "group_concept": "products_quotients-problem-13", "ring_concept": "quotient-ring-exists", "score": 0.7255}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6828}, "group_concept": "ernst-normal-iff-conjugation", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7253}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6828}, "group_concept": "ernst-inverse-of-product", "ring_concept": "ring-homomorphism-properties", "score": 0.7253}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6823}, "group_concept": "intro_groups-problem-34", "ring_concept": "ring-homomorphism-properties", "score": 0.7251}
+{"detectors": {"statement": 0.725}, "group_concept": "families-problem-1", "ring_concept": "multiplicative-subset", "score": 0.725}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6815}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7247}
+{"detectors": {"statement": 0.7247}, "group_concept": "subgroups_isomorphisms-problem-22", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7247}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6808}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.7243}
+{"detectors": {"statement": 0.7242}, "group_concept": "products_quotients-theorem-3", "ring_concept": "multiplicative-subset", "score": 0.7242}
+{"detectors": {"statement": 0.7242}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ideal", "score": 0.7242}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6798}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7238}
+{"detectors": {"statement": 0.7237}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7237}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6793}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7236}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6793}, "group_concept": "ernst-canonical-projection", "ring_concept": "ring-homomorphism-properties", "score": 0.7236}
+{"detectors": {"statement": 0.7232}, "group_concept": "intro_groups-problem-34", "ring_concept": "domains-example-not-a-ufd", "score": 0.7232}
+{"detectors": {"statement": 0.7232}, "group_concept": "families-problem-u12", "ring_concept": "integer-polynomial-is-ufd", "score": 0.7232}
+{"detectors": {"statement": 0.723}, "group_concept": "ernst-direct-product-group", "ring_concept": "multiplicative-subset", "score": 0.723}
+{"detectors": {"statement": 0.723}, "group_concept": "intro_groups-problem-30", "ring_concept": "polynomial-ring-is-ring", "score": 0.723}
+{"detectors": {"statement": 0.7227}, "group_concept": "intro_groups-problem-25", "ring_concept": "rings-example-matrix", "score": 0.7227}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6776}, "group_concept": "ernst-generated-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7227}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6776}, "group_concept": "products_quotients-theorem-11", "ring_concept": "eisenstein-criterion", "score": 0.7227}
+{"detectors": {"statement": 0.7225}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7225}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6771}, "group_concept": "ernst-crt-groups", "ring_concept": "ring-canonical-homomorphism", "score": 0.7225}
+{"detectors": {"statement": 0.7225}, "group_concept": "families-theorem-12", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7225}
+{"detectors": {"statement": 0.7225}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "multiplicative-subset", "score": 0.7225}
+{"detectors": {"statement": 0.7225}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "ring-of-integers-localized-at", "score": 0.7225}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6769}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-canonical-homomorphism", "score": 0.7224}
+{"detectors": {"statement": 0.7222}, "group_concept": "intro_groups-problem-25", "ring_concept": "ring", "score": 0.7222}
+{"detectors": {"statement": 0.7222}, "group_concept": "ernst-isomorphic", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7222}
+{"detectors": {"statement": 0.7222}, "group_concept": "products_quotients-theorem-10", "ring_concept": "rings-example-zn", "score": 0.7222}
+{"detectors": {"statement": 0.7222}, "group_concept": "subgroups_isomorphisms-problem-informal-subgroup-criterion", "ring_concept": "ring-homomorphism-properties", "score": 0.7222}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6764}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7221}
+{"detectors": {"statement": 0.722}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "poly-example-integral-domains", "score": 0.722}
+{"detectors": {"statement": 0.722}, "group_concept": "families-problem-17", "ring_concept": "rings-example-noncommutative", "score": 0.722}
+{"detectors": {"statement": 0.7218}, "group_concept": "families-theorem-6", "ring_concept": "chinese-remainder-lemma", "score": 0.7218}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6756}, "group_concept": "products_quotients-theorem-10", "ring_concept": "prime-ideal-iff-domain", "score": 0.7218}
+{"detectors": {"statement": 0.7213}, "group_concept": "homomorphisms-problem-5", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7213}
+{"detectors": {"statement": 0.7213}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "char-p-contains-zp", "score": 0.7213}
+{"detectors": {"statement": 0.721}, "group_concept": "families-corollary-7", "ring_concept": "local-ring", "score": 0.721}
+{"detectors": {"statement": 0.721}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.721}
+{"detectors": {"statement": 0.7208}, "group_concept": "subgroups_isomorphisms-problem-39", "ring_concept": "ring-isomorphism", "score": 0.7208}
+{"detectors": {"statement": 0.7208}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7208}
+{"detectors": {"statement": 0.7208}, "group_concept": "families-theorem-subgroup-generated-by-inverse", "ring_concept": "rings-example-principal-ideal", "score": 0.7208}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6737}, "group_concept": "ernst-conjugate-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.7208}
+{"detectors": {"statement": 0.7208}, "group_concept": "intro_groups-example-example-table1", "ring_concept": "rings-example-matrix", "score": 0.7208}
+{"detectors": {"statement": 0.7208}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7208}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6729}, "group_concept": "subgroups_isomorphisms-theorem-subgroup-generated-union", "ring_concept": "ring-homomorphism-properties", "score": 0.7204}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6729}, "group_concept": "ernst-unique-inverse", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7204}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6727}, "group_concept": "products_quotients-theorem-10", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7203}
+{"detectors": {"statement": 0.7203}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "rings-example-nz-ideal", "score": 0.7203}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6724}, "group_concept": "families-corollary-4", "ring_concept": "ring-homomorphism-properties", "score": 0.7201}
+{"detectors": {"statement": 0.72}, "group_concept": "subgroups_isomorphisms-problem-22", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.72}
+{"detectors": {"statement": 0.72}, "group_concept": "products_quotients-theorem-10", "ring_concept": "char-p-contains-zp", "score": 0.72}
+{"detectors": {"statement": 0.72}, "group_concept": "products_quotients-theorem-10", "ring_concept": "rings-example-homo", "score": 0.72}
+{"detectors": {"statement": 0.7198}, "group_concept": "families-example-1", "ring_concept": "rings-example-noncommutative", "score": 0.7198}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6717}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-canonical-homomorphism", "score": 0.7198}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6717}, "group_concept": "products_quotients-theorem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.7198}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6714}, "group_concept": "families-corollary-3", "ring_concept": "polynomial-division-algorithm", "score": 0.7197}
+{"detectors": {"statement": 0.7195}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "multiplicative-subset", "score": 0.7195}
+{"detectors": {"statement": 0.7195}, "group_concept": "products_quotients-problem-22", "ring_concept": "rings-example-zn", "score": 0.7195}
+{"detectors": {"statement": 0.7195}, "group_concept": "intro_groups-problem-introducing-v4", "ring_concept": "rings-example-noncommutative", "score": 0.7195}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6712}, "group_concept": "ernst-trivial-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7195}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6709}, "group_concept": "products_quotients-theorem-17", "ring_concept": "ring-canonical-homomorphism", "score": 0.7194}
+{"detectors": {"statement": 0.7193}, "group_concept": "families-problem-6", "ring_concept": "rings-example-noncommutative", "score": 0.7193}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6704}, "group_concept": "ernst-trivial-subgroup", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7192}
+{"detectors": {"statement": 0.719}, "group_concept": "products_quotients-problem-13", "ring_concept": "rings-example-homo", "score": 0.719}
+{"detectors": {"statement": 0.719}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.719}
+{"detectors": {"statement": 0.719}, "group_concept": "intro_groups-example-1", "ring_concept": "ring", "score": 0.719}
+{"detectors": {"mathlib": 0.7929, "statement": 0.645}, "group_concept": "ernst-isomorphism-equivalence", "ring_concept": "ring-homomorphism-properties", "score": 0.719}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6702}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "divisibility-ideal-inclusion", "score": 0.719}
+{"detectors": {"statement": 0.719}, "group_concept": "homomorphisms-problem-15", "ring_concept": "multiplicative-subset", "score": 0.719}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6702}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.719}
+{"detectors": {"mathlib": 0.7679, "statement": 0.67}, "group_concept": "ernst-conjugate-subgroup", "ring_concept": "ring-center", "score": 0.7189}
+{"detectors": {"statement": 0.7188}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-kernel", "score": 0.7188}
+{"detectors": {"statement": 0.7185}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7185}
+{"detectors": {"statement": 0.7185}, "group_concept": "subgroups_isomorphisms-problem-23", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7185}
+{"detectors": {"mathlib": 0.7326, "statement": 0.704}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "quotient-ring-exists", "score": 0.7183}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6685}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "ring-homomorphism-properties", "score": 0.7182}
+{"detectors": {"statement": 0.7181}, "group_concept": "intro_groups-problem-32", "ring_concept": "polynomial-ring-is-ring", "score": 0.7181}
+{"detectors": {"statement": 0.7181}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7181}
+{"detectors": {"statement": 0.7178}, "group_concept": "subgroups_isomorphisms-problem-38", "ring_concept": "char-p-contains-zp", "score": 0.7178}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6677}, "group_concept": "ernst-crt-groups", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7178}
+{"detectors": {"statement": 0.7176}, "group_concept": "products_quotients-problem-13", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7176}
+{"detectors": {"statement": 0.7176}, "group_concept": "families-example-1", "ring_concept": "rings-example-z12-ideal", "score": 0.7176}
+{"detectors": {"statement": 0.7176}, "group_concept": "families-problem-24", "ring_concept": "multiplicative-subset", "score": 0.7176}
+{"detectors": {"mathlib": 0.7679, "statement": 0.667}, "group_concept": "ernst-third-isomorphism-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7174}
+{"detectors": {"statement": 0.7173}, "group_concept": "intro_groups-problem-alternate-d3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7173}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6667}, "group_concept": "products_quotients-theorem-17", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7173}
+{"detectors": {"statement": 0.7173}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "local-ring", "score": 0.7173}
+{"detectors": {"statement": 0.7173}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7173}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6667}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7173}
+{"detectors": {"statement": 0.7171}, "group_concept": "products_quotients-problem-9", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7171}
+{"detectors": {"statement": 0.7168}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-zp-field", "score": 0.7168}
+{"detectors": {"statement": 0.7168}, "group_concept": "products_quotients-theorem-23", "ring_concept": "ring-of-integers-localized-at", "score": 0.7168}
+{"detectors": {"statement": 0.7168}, "group_concept": "homomorphisms-problem-4", "ring_concept": "derivative", "score": 0.7168}
+{"detectors": {"statement": 0.7168}, "group_concept": "intro_groups-problem-35", "ring_concept": "polynomial-ring-is-ring", "score": 0.7168}
+{"detectors": {"statement": 0.7168}, "group_concept": "ernst-quotient-group", "ring_concept": "multiplicative-subset", "score": 0.7168}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6653}, "group_concept": "ernst-power-criterion", "ring_concept": "polynomial-division-algorithm", "score": 0.7166}
+{"detectors": {"statement": 0.7163}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7163}
+{"detectors": {"statement": 0.7163}, "group_concept": "intro_groups-problem-34", "ring_concept": "rings-example-integers", "score": 0.7163}
+{"detectors": {"statement": 0.7161}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "evaluation-homomorphisms", "score": 0.7161}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6638}, "group_concept": "ernst-quotient-group", "ring_concept": "ring-homomorphism-properties", "score": 0.7158}
+{"detectors": {"statement": 0.7156}, "group_concept": "ernst-normal-subgroup", "ring_concept": "rings-example-prime-ideal", "score": 0.7156}
+{"detectors": {"statement": 0.7156}, "group_concept": "homomorphisms-problem-14", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7156}
+{"detectors": {"statement": 0.7156}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7156}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6633}, "group_concept": "products_quotients-theorem-22", "ring_concept": "ring-center", "score": 0.7156}
+{"detectors": {"statement": 0.7156}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7156}
+{"detectors": {"statement": 0.7153}, "group_concept": "subgroups_isomorphisms-problem-16", "ring_concept": "ring-center", "score": 0.7153}
+{"detectors": {"statement": 0.7153}, "group_concept": "products_quotients-theorem-23", "ring_concept": "prime-ideal-iff-domain", "score": 0.7153}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6628}, "group_concept": "ernst-exponent-laws", "ring_concept": "ring-homomorphism-properties", "score": 0.7153}
+{"detectors": {"statement": 0.7151}, "group_concept": "intro_groups-problem-revisiting-d4", "ring_concept": "ring", "score": 0.7151}
+{"detectors": {"statement": 0.7151}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "multiplicative-subset", "score": 0.7151}
+{"detectors": {"statement": 0.7148}, "group_concept": "ernst-infinite-cyclic-is-z", "ring_concept": "rings-example-homo", "score": 0.7148}
+{"detectors": {"statement": 0.7148}, "group_concept": "homomorphisms-problem-13", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7148}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6618}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-canonical-homomorphism", "score": 0.7148}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6618}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-homomorphism-properties", "score": 0.7148}
+{"detectors": {"statement": 0.7148}, "group_concept": "families-problem-24", "ring_concept": "local-ring", "score": 0.7148}
+{"detectors": {"statement": 0.7148}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7148}
+{"detectors": {"statement": 0.7146}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-kernel-is-ideal", "score": 0.7146}
+{"detectors": {"statement": 0.7146}, "group_concept": "products_quotients-problem-14", "ring_concept": "rings-example-zn", "score": 0.7146}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6613}, "group_concept": "cosets_lagrange_normal-theorem-2", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7146}
+{"detectors": {"statement": 0.7146}, "group_concept": "ernst-inverse", "ring_concept": "cancellation-iff-domain", "score": 0.7146}
+{"detectors": {"statement": 0.7146}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-noncommutative", "score": 0.7146}
+{"detectors": {"statement": 0.7146}, "group_concept": "intro_groups-problem-34", "ring_concept": "rings-example-q-sqrt2", "score": 0.7146}
+{"detectors": {"statement": 0.7144}, "group_concept": "ernst-group", "ring_concept": "rings-example-zn", "score": 0.7144}
+{"detectors": {"statement": 0.7144}, "group_concept": "subgroups_isomorphisms-problem-37", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7144}
+{"detectors": {"statement": 0.7144}, "group_concept": "homomorphisms-problem-13", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7144}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6606}, "group_concept": "ernst-generated-is-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.7142}
+{"detectors": {"statement": 0.7141}, "group_concept": "ernst-zm-zn-cyclic", "ring_concept": "ring-of-integers-localized-at", "score": 0.7141}
+{"detectors": {"statement": 0.7141}, "group_concept": "subgroups_isomorphisms-problem-23", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7141}
+{"detectors": {"statement": 0.7141}, "group_concept": "ernst-normal-subgroup", "ring_concept": "local-ring", "score": 0.7141}
+{"detectors": {"statement": 0.7141}, "group_concept": "products_quotients-theorem-10", "ring_concept": "multiplicative-subset", "score": 0.7141}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6601}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "divisibility-ideal-inclusion", "score": 0.714}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6593}, "group_concept": "cosets_lagrange_normal-theorem-4", "ring_concept": "ring-canonical-homomorphism", "score": 0.7136}
+{"detectors": {"statement": 0.7136}, "group_concept": "intro_groups-problem-35", "ring_concept": "rings-example-principal-ideal", "score": 0.7136}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6593}, "group_concept": "ernst-cyclic-implies-abelian", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7136}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6591}, "group_concept": "ernst-abelian-implies-normal", "ring_concept": "ring-homomorphism-properties", "score": 0.7135}
+{"detectors": {"statement": 0.7134}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7134}
+{"detectors": {"statement": 0.7134}, "group_concept": "products_quotients-theorem-11", "ring_concept": "ufd", "score": 0.7134}
+{"detectors": {"statement": 0.7134}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "ring-homomorphism-properties", "score": 0.7134}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6586}, "group_concept": "families-theorem-finite-group-finite-exponent", "ring_concept": "ring-homomorphism-properties", "score": 0.7132}
+{"detectors": {"statement": 0.7131}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-subring-chain", "score": 0.7131}
+{"detectors": {"statement": 0.7131}, "group_concept": "ernst-normal-subgroup", "ring_concept": "trivial-ideals", "score": 0.7131}
+{"detectors": {"statement": 0.7131}, "group_concept": "ernst-group", "ring_concept": "rings-example-integers", "score": 0.7131}
+{"detectors": {"statement": 0.7131}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7131}
+{"detectors": {"statement": 0.7131}, "group_concept": "ernst-inverse", "ring_concept": "associates", "score": 0.7131}
+{"detectors": {"statement": 0.7131}, "group_concept": "products_quotients-theorem-23", "ring_concept": "gauss-lemma-monic", "score": 0.7131}
+{"detectors": {"statement": 0.7129}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-subring-chain", "score": 0.7129}
+{"detectors": {"statement": 0.7126}, "group_concept": "families-problem-9", "ring_concept": "integer-polynomial-is-ufd", "score": 0.7126}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6571}, "group_concept": "products_quotients-theorem-8", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.7125}
+{"detectors": {"statement": 0.7124}, "group_concept": "subgroups_isomorphisms-theorem-18", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7124}
+{"detectors": {"statement": 0.7124}, "group_concept": "subgroups_isomorphisms-problem-39", "ring_concept": "rings-example-homo", "score": 0.7124}
+{"detectors": {"statement": 0.7124}, "group_concept": "products_quotients-problem-17", "ring_concept": "ring-of-quotients", "score": 0.7124}
+{"detectors": {"statement": 0.7121}, "group_concept": "ernst-zn-is-group", "ring_concept": "ring-of-integers-localized-at", "score": 0.7121}
+{"detectors": {"statement": 0.7119}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "rings-example-homo", "score": 0.7119}
+{"detectors": {"statement": 0.7119}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "subring-criterion", "score": 0.7119}
+{"detectors": {"statement": 0.7119}, "group_concept": "ernst-prime-order-cyclic", "ring_concept": "rings-example-z12-ideal", "score": 0.7119}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6556}, "group_concept": "ernst-injective-iff-trivial-kernel", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7118}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6554}, "group_concept": "cosets_lagrange_normal-theorem-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7116}
+{"detectors": {"statement": 0.7116}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7116}
+{"detectors": {"statement": 0.7116}, "group_concept": "ernst-infinite-cyclic-is-z", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7116}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6554}, "group_concept": "cosets_lagrange_normal-theorem-3", "ring_concept": "ring-homomorphism-properties", "score": 0.7116}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6552}, "group_concept": "products_quotients-theorem-21", "ring_concept": "ring-center", "score": 0.7115}
+{"detectors": {"statement": 0.7114}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "rings-example-integer-ideal", "score": 0.7114}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6549}, "group_concept": "ernst-cyclic-classification", "ring_concept": "ring-homomorphism-properties", "score": 0.7114}
+{"detectors": {"statement": 0.7114}, "group_concept": "products_quotients-problem-26", "ring_concept": "rings-example-noncommutative", "score": 0.7114}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6549}, "group_concept": "ernst-order", "ring_concept": "ring-homomorphism-properties", "score": 0.7114}
+{"detectors": {"statement": 0.7114}, "group_concept": "families-problem-u12", "ring_concept": "domains-example-not-a-ufd", "score": 0.7114}
+{"detectors": {"statement": 0.7114}, "group_concept": "products_quotients-theorem-2", "ring_concept": "ring-of-quotients", "score": 0.7114}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6547}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7113}
+{"detectors": {"statement": 0.7111}, "group_concept": "families-problem-1", "ring_concept": "rings-example-noncommutative", "score": 0.7111}
+{"detectors": {"statement": 0.7111}, "group_concept": "families-problem-u10", "ring_concept": "integer-polynomial-is-ufd", "score": 0.7111}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6544}, "group_concept": "subgroups_isomorphisms-theorem-subgroup-generated-union", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7111}
+{"detectors": {"statement": 0.7109}, "group_concept": "cosets_lagrange_normal-theorem-2", "ring_concept": "multiplicative-subset", "score": 0.7109}
+{"detectors": {"statement": 0.7109}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "evaluation-homomorphisms", "score": 0.7109}
+{"detectors": {"statement": 0.7107}, "group_concept": "products_quotients-problem-8", "ring_concept": "rings-example-zn", "score": 0.7107}
+{"detectors": {"statement": 0.7107}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "subring-criterion", "score": 0.7107}
+{"detectors": {"statement": 0.7107}, "group_concept": "ernst-isomorphic", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.7107}
+{"detectors": {"statement": 0.7107}, "group_concept": "ernst-isomorphism-equivalence", "ring_concept": "multiplicative-subset", "score": 0.7107}
+{"detectors": {"statement": 0.7107}, "group_concept": "subgroups_isomorphisms-theorem-18", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7107}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6534}, "group_concept": "families-theorem-23", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7107}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6529}, "group_concept": "products_quotients-theorem-3", "ring_concept": "chinese-remainder-theorem", "score": 0.7104}
+{"detectors": {"statement": 0.7104}, "group_concept": "subgroups_isomorphisms-theorem-6", "ring_concept": "rings-example-homo", "score": 0.7104}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6527}, "group_concept": "products_quotients-theorem-17", "ring_concept": "ring-homomorphism-properties", "score": 0.7103}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6527}, "group_concept": "products_quotients-theorem-20", "ring_concept": "ring-homomorphism-properties", "score": 0.7103}
+{"detectors": {"statement": 0.7102}, "group_concept": "homomorphisms-problem-15", "ring_concept": "rings-example-noncommutative", "score": 0.7102}
+{"detectors": {"mathlib": 0.6473, "statement": 0.7731}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7102}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6519}, "group_concept": "products_quotients-theorem-11", "ring_concept": "content-multiplicative", "score": 0.7099}
+{"detectors": {"statement": 0.7099}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "ring-arithmetic-identities", "score": 0.7099}
+{"detectors": {"statement": 0.7099}, "group_concept": "products_quotients-problem-17", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7099}
+{"detectors": {"statement": 0.7097}, "group_concept": "subgroups_isomorphisms-problem-13", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7097}
+{"detectors": {"statement": 0.7097}, "group_concept": "subgroups_isomorphisms-problem-39", "ring_concept": "ring-homomorphism", "score": 0.7097}
+{"detectors": {"statement": 0.7097}, "group_concept": "products_quotients-problem-7", "ring_concept": "domains-example-not-a-ufd", "score": 0.7097}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6515}, "group_concept": "products_quotients-theorem-product-of-subgroups", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7097}
+{"detectors": {"statement": 0.7097}, "group_concept": "products_quotients-theorem-22", "ring_concept": "rings-example-zn", "score": 0.7097}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6515}, "group_concept": "cosets_lagrange_normal-theorem-4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7097}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6512}, "group_concept": "ernst-inverse-of-product", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7095}
+{"detectors": {"statement": 0.7094}, "group_concept": "products_quotients-problem-1", "ring_concept": "poly-example-integral-domains", "score": 0.7094}
+{"detectors": {"mathlib": 0.7679, "statement": 0.651}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-canonical-homomorphism", "score": 0.7094}
+{"detectors": {"statement": 0.7094}, "group_concept": "homomorphisms-problem-5", "ring_concept": "evaluation-homomorphisms", "score": 0.7094}
+{"detectors": {"statement": 0.7092}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7092}
+{"detectors": {"statement": 0.7092}, "group_concept": "families-corollary-generator-relatively-prime", "ring_concept": "relatively-prime", "score": 0.7092}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6505}, "group_concept": "intro_groups-problem-33", "ring_concept": "gauss-lemma-primitive", "score": 0.7092}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6505}, "group_concept": "ernst-subgroup-intersection", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7092}
+{"detectors": {"statement": 0.7089}, "group_concept": "ernst-direct-product-group", "ring_concept": "rings-example-zn", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "intro_groups-theorem-10", "ring_concept": "finite-domain-is-field", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-homomorphism", "score": 0.7089}
+{"detectors": {"statement": 0.7087}, "group_concept": "homomorphisms-problem-q8to-v4", "ring_concept": "ring-isomorphism", "score": 0.7087}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6495}, "group_concept": "families-theorem-5", "ring_concept": "ring-homomorphism-properties", "score": 0.7087}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6492}, "group_concept": "subgroups_isomorphisms-theorem-7", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7086}
+{"detectors": {"statement": 0.7084}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "multiplicative-subset", "score": 0.7084}
+{"detectors": {"mathlib": 0.7679, "statement": 0.649}, "group_concept": "ernst-subgroup-criterion", "ring_concept": "ring-homomorphism-properties", "score": 0.7084}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6487}, "group_concept": "ernst-cyclic-implies-abelian", "ring_concept": "ring-homomorphism-properties", "score": 0.7083}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6487}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "ring-homomorphism-properties", "score": 0.7083}
+{"detectors": {"statement": 0.7082}, "group_concept": "families-problem-9", "ring_concept": "rings-example-zn", "score": 0.7082}
+{"detectors": {"statement": 0.7082}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "ring-homomorphism", "score": 0.7082}
+{"detectors": {"statement": 0.7082}, "group_concept": "intro_groups-problem-25", "ring_concept": "associates", "score": 0.7082}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6485}, "group_concept": "products_quotients-theorem-19", "ring_concept": "ring-homomorphism-properties", "score": 0.7082}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6482}, "group_concept": "products_quotients-theorem-10", "ring_concept": "chinese-remainder-theorem", "score": 0.7081}
+{"detectors": {"statement": 0.7079}, "group_concept": "families-theorem-finite-group-finite-exponent", "ring_concept": "finite-domain-is-field", "score": 0.7079}
+{"detectors": {"statement": 0.7079}, "group_concept": "ernst-infinite-cyclic-is-z", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7079}
+{"detectors": {"statement": 0.7077}, "group_concept": "families-theorem-finite-group-finite-exponent", "ring_concept": "subring-criterion", "score": 0.7077}
+{"detectors": {"statement": 0.7077}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "rings-example-homo", "score": 0.7077}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6475}, "group_concept": "products_quotients-theorem-11", "ring_concept": "rational-roots-theorem", "score": 0.7077}
+{"detectors": {"mathlib": 0.7679, "statement": 0.647}, "group_concept": "subgroups_isomorphisms-theorem-18", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7074}
+{"detectors": {"statement": 0.7074}, "group_concept": "families-problem-7", "ring_concept": "ring-arithmetic-identities", "score": 0.7074}
+{"detectors": {"mathlib": 0.7679, "statement": 0.647}, "group_concept": "products_quotients-theorem-21", "ring_concept": "ring-homomorphism-properties", "score": 0.7074}
+{"detectors": {"statement": 0.7074}, "group_concept": "families-problem-23", "ring_concept": "polynomial-degree-additive", "score": 0.7074}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6468}, "group_concept": "ernst-subgroup-intersection", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7073}
+{"detectors": {"statement": 0.7072}, "group_concept": "families-problem-22", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7072}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6465}, "group_concept": "subgroups_isomorphisms-theorem-5", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7072}
+{"detectors": {"statement": 0.7072}, "group_concept": "homomorphisms-problem-16", "ring_concept": "rings-example-homo", "score": 0.7072}
+{"detectors": {"statement": 0.7072}, "group_concept": "products_quotients-problem-21", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7072}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6463}, "group_concept": "products_quotients-theorem-22", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7071}
+{"detectors": {"statement": 0.707}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.707}
+{"detectors": {"statement": 0.707}, "group_concept": "families-problem-22", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.707}
+{"detectors": {"statement": 0.707}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.707}
+{"detectors": {"statement": 0.707}, "group_concept": "subgroups_isomorphisms-problem-5", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.707}
+{"detectors": {"statement": 0.707}, "group_concept": "ernst-isomorphic", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.707}
+{"detectors": {"statement": 0.707}, "group_concept": "homomorphisms-problem-10", "ring_concept": "evaluation-homomorphism", "score": 0.707}
+{"detectors": {"mathlib": 0.5332, "statement": 0.8806}, "group_concept": "ernst-homomorphism-group", "ring_concept": "ring-homomorphism-properties", "score": 0.7069}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6458}, "group_concept": "ernst-finite-cyclic-classification", "ring_concept": "ring-homomorphism-properties", "score": 0.7068}
+{"detectors": {"statement": 0.7067}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7067}
+{"detectors": {"statement": 0.7065}, "group_concept": "subgroups_isomorphisms-theorem-image-of-cyclic-group", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7065}
+{"detectors": {"mathlib": 0.7679, "statement": 0.645}, "group_concept": "cosets_lagrange_normal-theorem-3", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7065}
+{"detectors": {"statement": 0.7065}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-kernel-is-ideal", "score": 0.7065}
+{"detectors": {"statement": 0.7062}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "ring-homomorphism", "score": 0.7062}
+{"detectors": {"statement": 0.7062}, "group_concept": "families-example-4", "ring_concept": "domains-example-not-a-ufd", "score": 0.7062}
+{"detectors": {"statement": 0.7062}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "domains-example-not-a-ufd", "score": 0.7062}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6443}, "group_concept": "ernst-inverse-of-product", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7061}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6438}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "ring-canonical-homomorphism", "score": 0.7058}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6436}, "group_concept": "ernst-abelian-implies-normal", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7057}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6433}, "group_concept": "families-corollary-4", "ring_concept": "gauss-lemma-primitive", "score": 0.7056}
+{"detectors": {"mathlib": 0.6079, "statement": 0.8032}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7055}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6431}, "group_concept": "subgroups_isomorphisms-theorem-19", "ring_concept": "ring-homomorphism-properties", "score": 0.7055}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6431}, "group_concept": "families-theorem-subgroups-gcd", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7055}
+{"detectors": {"statement": 0.7055}, "group_concept": "products_quotients-problem-16", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7055}
+{"detectors": {"statement": 0.7055}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "rings-example-homo", "score": 0.7055}
+{"detectors": {"statement": 0.7052}, "group_concept": "families-corollary-7", "ring_concept": "ring-of-integers-localized-at", "score": 0.7052}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6423}, "group_concept": "cosets_lagrange_normal-theorem-14", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7051}
+{"detectors": {"statement": 0.705}, "group_concept": "ernst-group", "ring_concept": "ring-homomorphism-properties", "score": 0.705}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6421}, "group_concept": "ernst-crt-groups", "ring_concept": "prime-ideal-iff-domain", "score": 0.705}
+{"detectors": {"statement": 0.705}, "group_concept": "ernst-zm-zn-cyclic", "ring_concept": "multiplicative-subset", "score": 0.705}
+{"detectors": {"statement": 0.705}, "group_concept": "subgroups_isomorphisms-theorem-hom-inverse", "ring_concept": "rings-example-homo", "score": 0.705}
+{"detectors": {"statement": 0.705}, "group_concept": "ernst-normal-subgroup", "ring_concept": "ring-kernel-is-ideal", "score": 0.705}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6418}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "ring-homomorphism-properties", "score": 0.7049}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6418}, "group_concept": "families-theorem-23", "ring_concept": "polynomial-division-algorithm", "score": 0.7049}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6418}, "group_concept": "cosets_lagrange_normal-corollary-1", "ring_concept": "ring-homomorphism-properties", "score": 0.7049}
+{"detectors": {"statement": 0.7047}, "group_concept": "homomorphisms-problem-16", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7047}
+{"detectors": {"statement": 0.7047}, "group_concept": "subgroups_isomorphisms-problem-13", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7047}
+{"detectors": {"statement": 0.7047}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "field-of-fractions-exists", "score": 0.7047}
+{"detectors": {"statement": 0.7047}, "group_concept": "families-theorem-zn-iso-to-rn", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.7047}
+{"detectors": {"statement": 0.7047}, "group_concept": "products_quotients-problem-26", "ring_concept": "ring-of-quotients", "score": 0.7047}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6413}, "group_concept": "families-theorem-22", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.7046}
+{"detectors": {"statement": 0.7045}, "group_concept": "families-problem-1", "ring_concept": "domains-example-not-a-ufd", "score": 0.7045}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6411}, "group_concept": "families-corollary-3", "ring_concept": "chinese-remainder-theorem", "score": 0.7045}
+{"detectors": {"statement": 0.7045}, "group_concept": "intro_groups-problem-revisiting-d4", "ring_concept": "polynomial-ring-is-ring", "score": 0.7045}
+{"detectors": {"statement": 0.7045}, "group_concept": "intro_groups-example-1", "ring_concept": "poly-example-division", "score": 0.7045}
+{"detectors": {"statement": 0.7042}, "group_concept": "families-problem-24", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7042}
+{"detectors": {"statement": 0.7042}, "group_concept": "subgroups_isomorphisms-problem-17", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7042}
+{"detectors": {"statement": 0.7042}, "group_concept": "families-problem-7", "ring_concept": "characteristic-order-lemma", "score": 0.7042}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6404}, "group_concept": "families-theorem-8", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7041}
+{"detectors": {"statement": 0.704}, "group_concept": "homomorphisms-problem-15", "ring_concept": "integral-domain", "score": 0.704}
+{"detectors": {"statement": 0.704}, "group_concept": "homomorphisms-problem-15", "ring_concept": "commutative-ring", "score": 0.704}
+{"detectors": {"statement": 0.704}, "group_concept": "subgroups_isomorphisms-problem-17", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.704}
+{"detectors": {"statement": 0.704}, "group_concept": "families-problem-23", "ring_concept": "polynomial-ring-is-ring", "score": 0.704}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6401}, "group_concept": "ernst-generated-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.704}
+{"detectors": {"statement": 0.704}, "group_concept": "families-theorem-22", "ring_concept": "greatest-common-divisor-of-a-and-b-in-d", "score": 0.704}
+{"detectors": {"statement": 0.704}, "group_concept": "families-problem-22", "ring_concept": "rings-example-homo", "score": 0.704}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6399}, "group_concept": "products_quotients-theorem-3", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7039}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6396}, "group_concept": "homomorphisms-theorem-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7037}
+{"detectors": {"statement": 0.7037}, "group_concept": "ernst-sn-is-group", "ring_concept": "ring-of-quotients", "score": 0.7037}
+{"detectors": {"statement": 0.7037}, "group_concept": "intro_groups-problem-introducing-v4", "ring_concept": "quaternions", "score": 0.7037}
+{"detectors": {"statement": 0.7035}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.7035}
+{"detectors": {"statement": 0.7033}, "group_concept": "subgroups_isomorphisms-theorem-hom-id", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7033}
+{"detectors": {"statement": 0.7033}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "rings-example-homo", "score": 0.7033}
+{"detectors": {"statement": 0.7033}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "evaluation-is-homomorphism", "score": 0.7033}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6381}, "group_concept": "homomorphisms-theorem-order-image", "ring_concept": "divisibility-ideal-inclusion", "score": 0.703}
+{"detectors": {"statement": 0.703}, "group_concept": "families-problem-u12", "ring_concept": "rings-example-noncommutative", "score": 0.703}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6381}, "group_concept": "products_quotients-theorem-8", "ring_concept": "ring-homomorphism-properties", "score": 0.703}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6379}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7029}
+{"detectors": {"statement": 0.7028}, "group_concept": "products_quotients-problem-17", "ring_concept": "ring-canonical-homomorphism", "score": 0.7028}
+{"detectors": {"statement": 0.7028}, "group_concept": "ernst-permutation-group", "ring_concept": "boolean-ring", "score": 0.7028}
+{"detectors": {"statement": 0.7028}, "group_concept": "intro_groups-problem-34", "ring_concept": "rings-example-zn", "score": 0.7028}
+{"detectors": {"statement": 0.7028}, "group_concept": "intro_groups-problem-35", "ring_concept": "ring-center", "score": 0.7028}
+{"detectors": {"statement": 0.7028}, "group_concept": "subgroups_isomorphisms-problem-43", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7028}
+{"detectors": {"statement": 0.7028}, "group_concept": "products_quotients-theorem-10", "ring_concept": "ring-of-integers-localized-at", "score": 0.7028}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6369}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7024}
+{"detectors": {"statement": 0.7023}, "group_concept": "intro_groups-problem-revisiting-d3", "ring_concept": "ring", "score": 0.7023}
+{"detectors": {"statement": 0.7023}, "group_concept": "ernst-correspondence-theorem", "ring_concept": "evaluation-is-homomorphism", "score": 0.7023}
+{"detectors": {"statement": 0.7023}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "polynomial-degree-additive", "score": 0.7023}
+{"detectors": {"statement": 0.7023}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-field", "score": 0.7023}
+{"detectors": {"statement": 0.7023}, "group_concept": "ernst-zm-zn-cyclic", "ring_concept": "rings-example-homo", "score": 0.7023}
+{"detectors": {"statement": 0.702}, "group_concept": "families-problem-34", "ring_concept": "polynomial-ring-is-ring", "score": 0.702}
+{"detectors": {"statement": 0.702}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "domains-example-not-a-ufd", "score": 0.702}
+{"detectors": {"statement": 0.702}, "group_concept": "subgroups_isomorphisms-problem-17", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.702}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6362}, "group_concept": "cosets_lagrange_normal-theorem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.702}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6362}, "group_concept": "families-corollary-4", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.702}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6359}, "group_concept": "products_quotients-theorem-2", "ring_concept": "chinese-remainder-theorem", "score": 0.7019}
+{"detectors": {"statement": 0.7018}, "group_concept": "products_quotients-problem-1", "ring_concept": "ring-of-quotients", "score": 0.7018}
+{"detectors": {"statement": 0.7018}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "fractions-operations-well-defined", "score": 0.7018}
+{"detectors": {"statement": 0.7018}, "group_concept": "homomorphisms-theorem-10", "ring_concept": "ring-homomorphism", "score": 0.7018}
+{"detectors": {"statement": 0.7015}, "group_concept": "products_quotients-problem-17", "ring_concept": "ring-homomorphism-properties", "score": 0.7015}
+{"detectors": {"statement": 0.7015}, "group_concept": "subgroups_isomorphisms-problem-41", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7015}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6349}, "group_concept": "families-corollary-4", "ring_concept": "prime-ideal-iff-domain", "score": 0.7014}
+{"detectors": {"statement": 0.7013}, "group_concept": "families-problem-u12", "ring_concept": "rings-example-homo", "score": 0.7013}
+{"detectors": {"statement": 0.7013}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7013}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6347}, "group_concept": "families-corollary-order-smallest-exponent", "ring_concept": "chinese-remainder-theorem", "score": 0.7013}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6344}, "group_concept": "ernst-quotient-group", "ring_concept": "ring-canonical-homomorphism", "score": 0.7012}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6344}, "group_concept": "ernst-crt-groups", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7012}
+{"detectors": {"statement": 0.701}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-homomorphism", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "rings-example-homo", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "products_quotients-problem-9", "ring_concept": "local-ring", "score": 0.701}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6342}, "group_concept": "ernst-order-divides", "ring_concept": "divisibility-ideal-inclusion", "score": 0.701}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6339}, "group_concept": "families-theorem-subgroup-generated-by-inverse", "ring_concept": "ring-center", "score": 0.7009}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6334}, "group_concept": "ernst-subgroup-intersection", "ring_concept": "ring-homomorphism-properties", "score": 0.7007}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6334}, "group_concept": "ernst-finite-cyclic-classification", "ring_concept": "characteristic-order-lemma", "score": 0.7007}
+{"detectors": {"statement": 0.7005}, "group_concept": "ernst-un-is-group", "ring_concept": "local-ring", "score": 0.7005}
+{"detectors": {"statement": 0.7005}, "group_concept": "subgroups_isomorphisms-problem-informal-subgroup-criterion", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7005}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6327}, "group_concept": "products_quotients-theorem-11", "ring_concept": "polynomial-division-algorithm", "score": 0.7003}
+{"detectors": {"statement": 0.7003}, "group_concept": "families-problem-23", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.7003}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6327}, "group_concept": "ernst-order-of-power", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7003}
+{"detectors": {"statement": 0.7003}, "group_concept": "families-problem-24", "ring_concept": "finite-domain-is-field", "score": 0.7003}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6327}, "group_concept": "products_quotients-theorem-2", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7003}
+{"detectors": {"statement": 0.7003}, "group_concept": "homomorphisms-problem-3", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7003}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6325}, "group_concept": "products_quotients-theorem-11", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.7002}
+{"detectors": {"statement": 0.7}, "group_concept": "intro_groups-example-1", "ring_concept": "quaternions", "score": 0.7}
+{"detectors": {"statement": 0.7}, "group_concept": "families-example-1", "ring_concept": "domains-example-q-xy", "score": 0.7}
+{"detectors": {"mathlib": 0.7679, "statement": 0.632}, "group_concept": "ernst-abelian-implies-normal", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6999}
+{"detectors": {"statement": 0.6998}, "group_concept": "products_quotients-theorem-11", "ring_concept": "local-ring", "score": 0.6998}
+{"detectors": {"statement": 0.6998}, "group_concept": "products_quotients-problem-3", "ring_concept": "rings-example-zn", "score": 0.6998}
+{"detectors": {"statement": 0.6998}, "group_concept": "ernst-an-is-group", "ring_concept": "multiplicative-subset", "score": 0.6998}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6317}, "group_concept": "ernst-an-is-group", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6998}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6315}, "group_concept": "ernst-subgroup-criterion", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6997}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6315}, "group_concept": "ernst-first-isomorphism-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6997}
+{"detectors": {"statement": 0.6996}, "group_concept": "homomorphisms-problem-12", "ring_concept": "ring-canonical-homomorphism", "score": 0.6996}
+{"detectors": {"statement": 0.6996}, "group_concept": "subgroups_isomorphisms-theorem-11", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6996}
+{"detectors": {"statement": 0.6996}, "group_concept": "ernst-kernel-group", "ring_concept": "ring-homomorphism", "score": 0.6996}
+{"detectors": {"mathlib": 0.828, "statement": 0.571}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "quotient-ring", "score": 0.6995}
+{"detectors": {"mathlib": 0.7679, "statement": 0.631}, "group_concept": "ernst-subgroups-of-cyclic", "ring_concept": "ring-homomorphism-properties", "score": 0.6994}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6307}, "group_concept": "ernst-subgroups-of-cyclic", "ring_concept": "cancellation-iff-domain", "score": 0.6993}
+{"detectors": {"statement": 0.6993}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6993}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6305}, "group_concept": "cosets_lagrange_normal-theorem-4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6992}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6305}, "group_concept": "families-theorem-8", "ring_concept": "gauss-lemma-primitive", "score": 0.6992}
+{"detectors": {"statement": 0.6991}, "group_concept": "families-theorem-finite-group-finite-exponent", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6991}
+{"detectors": {"statement": 0.6991}, "group_concept": "ernst-sn-is-group", "ring_concept": "rings-example-homo", "score": 0.6991}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6302}, "group_concept": "products_quotients-theorem-2", "ring_concept": "maximal-ideal-iff-field", "score": 0.6991}
+{"detectors": {"statement": 0.6991}, "group_concept": "intro_groups-example-3", "ring_concept": "rings-example-principal-ideal", "score": 0.6991}
+{"detectors": {"mathlib": 0.7679, "statement": 0.63}, "group_concept": "intro_groups-problem-33", "ring_concept": "polynomial-division-algorithm", "score": 0.6989}
+{"detectors": {"statement": 0.6988}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-kernel-is-ideal", "score": 0.6988}
+{"detectors": {"statement": 0.6988}, "group_concept": "cosets_lagrange_normal-problem-9", "ring_concept": "local-ring", "score": 0.6988}
+{"detectors": {"statement": 0.6988}, "group_concept": "ernst-crt-groups", "ring_concept": "char-p-contains-zp", "score": 0.6988}
+{"detectors": {"statement": 0.6988}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "evaluation-is-homomorphism", "score": 0.6988}
+{"detectors": {"statement": 0.6986}, "group_concept": "ernst-cayleys-theorem", "ring_concept": "finite-domain-is-field", "score": 0.6986}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6293}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6986}
+{"detectors": {"statement": 0.6986}, "group_concept": "ernst-identity", "ring_concept": "rings-example-principal-ideal", "score": 0.6986}
+{"detectors": {"statement": 0.6986}, "group_concept": "products_quotients-problem-26", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6986}
+{"detectors": {"statement": 0.6986}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6986}
+{"detectors": {"mathlib": 0.7679, "statement": 0.629}, "group_concept": "subgroups_isomorphisms-theorem-improper-subgroup", "ring_concept": "ring-center", "score": 0.6984}
+{"detectors": {"statement": 0.6983}, "group_concept": "ernst-identity", "ring_concept": "rings-example-subring-chain", "score": 0.6983}
+{"detectors": {"statement": 0.6983}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "evaluation-is-homomorphism", "score": 0.6983}
+{"detectors": {"statement": 0.6983}, "group_concept": "products_quotients-problem-19", "ring_concept": "ring-of-quotients", "score": 0.6983}
+{"detectors": {"statement": 0.6981}, "group_concept": "subgroups_isomorphisms-problem-36", "ring_concept": "ring-of-quotients", "score": 0.6981}
+{"detectors": {"statement": 0.6981}, "group_concept": "ernst-zm-zn-cyclic", "ring_concept": "domains-example-not-a-ufd", "score": 0.6981}
+{"detectors": {"statement": 0.6981}, "group_concept": "families-problem-14", "ring_concept": "rings-example-zn", "score": 0.6981}
+{"detectors": {"statement": 0.6981}, "group_concept": "homomorphisms-problem-10", "ring_concept": "ring-of-quotients", "score": 0.6981}
+{"detectors": {"statement": 0.6981}, "group_concept": "intro_groups-problem-revisiting-d4", "ring_concept": "multiplicative-subset", "score": 0.6981}
+{"detectors": {"statement": 0.6981}, "group_concept": "ernst-conjugate-subgroup", "ring_concept": "multiplicative-subset", "score": 0.6981}
+{"detectors": {"statement": 0.6978}, "group_concept": "families-example-4", "ring_concept": "rings-example-subring-chain", "score": 0.6978}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6278}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "maximal-ideal-iff-field", "score": 0.6978}
+{"detectors": {"statement": 0.6978}, "group_concept": "homomorphisms-problem-15", "ring_concept": "ring-isomorphism", "score": 0.6978}
+{"detectors": {"statement": 0.6978}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "evaluation-homomorphisms", "score": 0.6978}
+{"detectors": {"statement": 0.6978}, "group_concept": "intro_groups-problem-30", "ring_concept": "rings-example-matrix-z2", "score": 0.6978}
+{"detectors": {"mathlib": 0.9044, "statement": 0.4911}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "field-polynomial-is-ufd", "score": 0.6978}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6275}, "group_concept": "intro_groups-problem-33", "ring_concept": "ufd-polynomial-is-ufd", "score": 0.6977}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6273}, "group_concept": "intro_groups-problem-33", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6976}
+{"detectors": {"statement": 0.6976}, "group_concept": "ernst-isomorphic", "ring_concept": "ring-of-polynomials-in", "score": 0.6976}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6273}, "group_concept": "ernst-subgroups-of-cyclic", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6976}
+{"detectors": {"mathlib": 0.7679, "statement": 0.627}, "group_concept": "families-corollary-order-smallest-exponent", "ring_concept": "gauss-lemma-primitive", "score": 0.6975}
+{"detectors": {"statement": 0.6973}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-integer-ideal", "score": 0.6973}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6268}, "group_concept": "ernst-coset-multiplication-well-defined", "ring_concept": "ring-center", "score": 0.6973}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6268}, "group_concept": "ernst-power-criterion", "ring_concept": "ring-homomorphism-properties", "score": 0.6973}
+{"detectors": {"statement": 0.6971}, "group_concept": "subgroups_isomorphisms-problem-22", "ring_concept": "multiplicative-subset", "score": 0.6971}
+{"detectors": {"statement": 0.6971}, "group_concept": "subgroups_isomorphisms-problem-subgroups-d4", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6971}
+{"detectors": {"statement": 0.6971}, "group_concept": "ernst-isomorphism-group", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6971}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6263}, "group_concept": "ernst-power-criterion", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6971}
+{"detectors": {"statement": 0.6971}, "group_concept": "products_quotients-problem-3", "ring_concept": "rings-example-matrix", "score": 0.6971}
+{"detectors": {"mathlib": 0.7679, "statement": 0.626}, "group_concept": "families-corollary-finite-group-finite-exponent", "ring_concept": "divisibility-ideal-inclusion", "score": 0.697}
+{"detectors": {"statement": 0.6968}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "quotient-ring", "score": 0.6968}
+{"detectors": {"statement": 0.6968}, "group_concept": "ernst-normal-subgroup", "ring_concept": "rings-example-integer-ideal", "score": 0.6968}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6258}, "group_concept": "ernst-coset", "ring_concept": "ring-homomorphism-properties", "score": 0.6968}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6258}, "group_concept": "cosets_lagrange_normal-theorem-9", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6968}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6256}, "group_concept": "cosets_lagrange_normal-theorem-14", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6967}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6253}, "group_concept": "families-theorem-subgroups-gcd", "ring_concept": "gauss-lemma-primitive", "score": 0.6966}
+{"detectors": {"statement": 0.6966}, "group_concept": "families-problem-34", "ring_concept": "rings-example-system-mod-4-5-9-7", "score": 0.6966}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6253}, "group_concept": "ernst-unique-solution", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6966}
+{"detectors": {"statement": 0.6966}, "group_concept": "intro_groups-problem-two-groups-of-order-12", "ring_concept": "rings-example-noncommutative", "score": 0.6966}
+{"detectors": {"statement": 0.6963}, "group_concept": "products_quotients-problem-1", "ring_concept": "rings-example-matrix", "score": 0.6963}
+{"detectors": {"statement": 0.6963}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "polynomial-ring-is-ring", "score": 0.6963}
+{"detectors": {"statement": 0.6963}, "group_concept": "products_quotients-theorem-8", "ring_concept": "ring-of-quotients", "score": 0.6963}
+{"detectors": {"mathlib": 0.828, "statement": 0.5644}, "group_concept": "products_quotients-theorem-20", "ring_concept": "factor-theorem", "score": 0.6962}
+{"detectors": {"statement": 0.6961}, "group_concept": "intro_groups-problem-two-groups-of-order-12", "ring_concept": "rings-example-system-mod-4-5-9-7", "score": 0.6961}
+{"detectors": {"statement": 0.6961}, "group_concept": "ernst-fundamental-theorem-abelian", "ring_concept": "ring-of-quotients", "score": 0.6961}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6243}, "group_concept": "ernst-generated-is-subgroup", "ring_concept": "ring-center", "score": 0.6961}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6241}, "group_concept": "products_quotients-theorem-11", "ring_concept": "primitive-polynomial", "score": 0.696}
+{"detectors": {"statement": 0.6959}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "rings-example-zn", "score": 0.6959}
+{"detectors": {"statement": 0.6959}, "group_concept": "products_quotients-problem-17", "ring_concept": "rings-example-integers", "score": 0.6959}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6236}, "group_concept": "products_quotients-theorem-2", "ring_concept": "prime-ideal-iff-domain", "score": 0.6957}
+{"detectors": {"statement": 0.6956}, "group_concept": "intro_groups-problem-35", "ring_concept": "ring", "score": 0.6956}
+{"detectors": {"statement": 0.6956}, "group_concept": "products_quotients-problem-8", "ring_concept": "rings-example-noncommutative", "score": 0.6956}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6233}, "group_concept": "families-corollary-4", "ring_concept": "chinese-remainder-theorem", "score": 0.6956}
+{"detectors": {"statement": 0.6956}, "group_concept": "intro_groups-problem-introducing-d4", "ring_concept": "rings-example-solve-system", "score": 0.6956}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6231}, "group_concept": "products_quotients-theorem-11", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6955}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6231}, "group_concept": "families-corollary-4", "ring_concept": "eisenstein-criterion", "score": 0.6955}
+{"detectors": {"statement": 0.6954}, "group_concept": "products_quotients-problem-19", "ring_concept": "rings-example-system-mod-4-5-9-7", "score": 0.6954}
+{"detectors": {"statement": 0.6954}, "group_concept": "products_quotients-problem-1", "ring_concept": "rings-example-integers", "score": 0.6954}
+{"detectors": {"statement": 0.6954}, "group_concept": "ernst-inverse", "ring_concept": "rings-example-integers", "score": 0.6954}
+{"detectors": {"statement": 0.6951}, "group_concept": "ernst-associative", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6951}
+{"detectors": {"statement": 0.6951}, "group_concept": "ernst-second-isomorphism-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6951}
+{"detectors": {"statement": 0.6951}, "group_concept": "homomorphisms-problem-16", "ring_concept": "ring-homomorphism-properties", "score": 0.6951}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6221}, "group_concept": "ernst-kernel-is-normal", "ring_concept": "divisibility-ideal-inclusion", "score": 0.695}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6221}, "group_concept": "products_quotients-problem-9", "ring_concept": "pid-maximal-iff-irreducible", "score": 0.695}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6221}, "group_concept": "ernst-exponent-laws", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.695}
+{"detectors": {"statement": 0.6949}, "group_concept": "ernst-inverse", "ring_concept": "rings-example-principal-ideal", "score": 0.6949}
+{"detectors": {"statement": 0.6949}, "group_concept": "intro_groups-problem-24", "ring_concept": "ring", "score": 0.6949}
+{"detectors": {"statement": 0.6949}, "group_concept": "families-problem-1", "ring_concept": "rings-example-principal-ideal", "score": 0.6949}
+{"detectors": {"statement": 0.6949}, "group_concept": "products_quotients-theorem-23", "ring_concept": "polynomial-degree-additive", "score": 0.6949}
+{"detectors": {"statement": 0.6949}, "group_concept": "ernst-subgroup-criterion", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6949}
+{"detectors": {"statement": 0.6946}, "group_concept": "ernst-generated-subgroup", "ring_concept": "multiplicative-subset", "score": 0.6946}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6214}, "group_concept": "subgroups_isomorphisms-theorem-smallest-subgroup-containing-s", "ring_concept": "ring-center", "score": 0.6946}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6214}, "group_concept": "families-theorem-23", "ring_concept": "chinese-remainder-theorem", "score": 0.6946}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6214}, "group_concept": "families-theorem-23", "ring_concept": "maximal-ideal-iff-field", "score": 0.6946}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6211}, "group_concept": "families-corollary-3", "ring_concept": "ring-homomorphism-properties", "score": 0.6945}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6211}, "group_concept": "products_quotients-theorem-10", "ring_concept": "rational-roots-theorem", "score": 0.6945}
+{"detectors": {"statement": 0.6944}, "group_concept": "products_quotients-problem-24", "ring_concept": "content-multiplicative", "score": 0.6944}
+{"detectors": {"statement": 0.6944}, "group_concept": "ernst-sn-is-group", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6944}
+{"detectors": {"statement": 0.6944}, "group_concept": "ernst-generated-subgroup", "ring_concept": "rings-example-zn", "score": 0.6944}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6206}, "group_concept": "cosets_lagrange_normal-theorem-13", "ring_concept": "ring-center", "score": 0.6942}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6206}, "group_concept": "ernst-index-two-normal", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6942}
+{"detectors": {"statement": 0.6941}, "group_concept": "homomorphisms-problem-3", "ring_concept": "evaluation-is-homomorphism", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "rings-example-homo", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "ernst-permutation-group", "ring_concept": "subring", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "ernst-isomorphism-group", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "families-problem-57", "ring_concept": "domains-example-not-a-ufd", "score": 0.6941}
+{"detectors": {"mathlib": 0.6473, "statement": 0.7407}, "group_concept": "ernst-isomorphism-equivalence", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.694}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6201}, "group_concept": "products_quotients-theorem-8", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.694}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6201}, "group_concept": "ernst-cosets-same-size", "ring_concept": "ring-homomorphism-properties", "score": 0.694}
+{"detectors": {"statement": 0.6939}, "group_concept": "subgroups_isomorphisms-example-1", "ring_concept": "multiplicative-subset", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "domains-example-not-a-ufd", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "products_quotients-problem-13", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "homomorphisms-problem-12", "ring_concept": "char-p-contains-zp", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "ernst-subgroups-of-z", "ring_concept": "domains-example-rational-polys", "score": 0.6939}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6199}, "group_concept": "ernst-lagrange", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "ring", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "subgroups_isomorphisms-theorem-14", "ring_concept": "ring-homomorphism", "score": 0.6939}
+{"detectors": {"statement": 0.6936}, "group_concept": "intro_groups-problem-24", "ring_concept": "rings-example-q-sqrt2", "score": 0.6936}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6194}, "group_concept": "ernst-exponent-laws", "ring_concept": "polynomial-division-algorithm", "score": 0.6936}
+{"detectors": {"statement": 0.6934}, "group_concept": "families-problem-1", "ring_concept": "ring-of-quotients", "score": 0.6934}
+{"detectors": {"statement": 0.6934}, "group_concept": "homomorphisms-problem-homomorphism", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6934}
+{"detectors": {"statement": 0.6934}, "group_concept": "families-problem-26", "ring_concept": "rational-polynomial-integer-form", "score": 0.6934}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6186}, "group_concept": "families-theorem-22", "ring_concept": "factor-theorem", "score": 0.6933}
+{"detectors": {"statement": 0.6931}, "group_concept": "products_quotients-problem-cosets-in-infinite-groups", "ring_concept": "rings-example-homo", "score": 0.6931}
+{"detectors": {"statement": 0.6931}, "group_concept": "subgroups_isomorphisms-problem-n-z", "ring_concept": "rings-example-noncommutative", "score": 0.6931}
+{"detectors": {"statement": 0.6931}, "group_concept": "subgroups_isomorphisms-problem-14", "ring_concept": "indeterminates-with-coefficients-in", "score": 0.6931}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6182}, "group_concept": "families-theorem-5", "ring_concept": "gauss-lemma-primitive", "score": 0.693}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6179}, "group_concept": "families-corollary-generator-relatively-prime", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6929}
+{"detectors": {"statement": 0.6929}, "group_concept": "ernst-homomorphism-properties", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6929}
+{"detectors": {"statement": 0.6929}, "group_concept": "ernst-unique-solution", "ring_concept": "polynomial-ring-is-ring", "score": 0.6929}
+{"detectors": {"statement": 0.6929}, "group_concept": "subgroups_isomorphisms-problem-46", "ring_concept": "ring-homomorphism-properties", "score": 0.6929}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6177}, "group_concept": "ernst-conjugation-isomorphism", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6928}
+{"detectors": {"statement": 0.6926}, "group_concept": "homomorphisms-problem-15", "ring_concept": "rings-example-subring-chain", "score": 0.6926}
+{"detectors": {"statement": 0.6926}, "group_concept": "homomorphisms-problem-5", "ring_concept": "ring-homomorphism", "score": 0.6926}
+{"detectors": {"statement": 0.6926}, "group_concept": "ernst-un-is-group", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.6926}
+{"detectors": {"statement": 0.6924}, "group_concept": "products_quotients-problem-9", "ring_concept": "ring-finitely-generated", "score": 0.6924}
+{"detectors": {"statement": 0.6924}, "group_concept": "products_quotients-problem-24", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6924}
+{"detectors": {"statement": 0.6924}, "group_concept": "ernst-zn-is-group", "ring_concept": "ring-of-quotients", "score": 0.6924}
+{"detectors": {"mathlib": 0.7679, "statement": 0.6169}, "group_concept": "products_quotients-theorem-22", "ring_concept": "ring-homomorphism-properties", "score": 0.6924}

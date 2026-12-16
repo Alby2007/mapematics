@@ -49,3 +49,16 @@ data/mathlib_rings3/edges.jsonl
 data/mathlib_rings3/edges.full.jsonl
 data/mathlib_rings3/raw_environment.jsonl
 data/mathlib_rings3/extract_log.txt
+data/bridges/ernst_alone/statement.jsonl
+data/bridges/ernst_alone/mathlib.jsonl
+data/bridges/ernst_alone/combined.jsonl
+data/bridges/cross_jg_er/statement.jsonl
+data/bridges/cross_jg_er/mathlib.jsonl
+data/bridges/cross_jg_er/combined.jsonl
+data/bridges/cross_eg_jr/statement.jsonl
+data/bridges/cross_eg_jr/mathlib.jsonl
+data/bridges/cross_eg_jr/combined.jsonl
+data/bridges/judson_alone/statement.jsonl
+data/bridges/judson_alone/mathlib.jsonl
+data/bridges/judson_alone/combined.jsonl
+data/bridges/judson_alone/proofreuse.jsonl

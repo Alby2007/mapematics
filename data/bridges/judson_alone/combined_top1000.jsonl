@@ -1,0 +1,1000 @@
+{"detectors": {"statement": 0.9815}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.9815}
+{"detectors": {"statement": 0.9811}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.9811}
+{"detectors": {"statement": 0.9302}, "group_concept": "homomorph-example-zn", "ring_concept": "rings-example-homo", "score": 0.9302}
+{"detectors": {"mathlib": 0.7694, "proofreuse": 1.0, "statement": 0.9738}, "group_concept": "first-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.9144}
+{"detectors": {"statement": 0.9066}, "group_concept": "homomorph-example-kernel", "ring_concept": "rings-example-homo", "score": 0.9066}
+{"detectors": {"mathlib": 0.7694, "proofreuse": 1.0, "statement": 0.8995}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-canonical-homomorphism", "score": 0.8896}
+{"detectors": {"statement": 0.8893}, "group_concept": "homomorph-example-gn", "ring_concept": "rings-example-homo", "score": 0.8893}
+{"detectors": {"statement": 0.8845}, "group_concept": "groups-example-quaterions", "ring_concept": "quaternions", "score": 0.8845}
+{"detectors": {"statement": 0.88}, "group_concept": "groups-example-quaterions", "ring_concept": "rings-example-noncommutative", "score": 0.88}
+{"detectors": {"statement": 0.8794}, "group_concept": "quaternion-group", "ring_concept": "quaternions", "score": 0.8794}
+{"detectors": {"statement": 0.8651}, "group_concept": "homomorph-example-z7", "ring_concept": "rings-example-homo", "score": 0.8651}
+{"detectors": {"statement": 0.8609}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.8609}
+{"detectors": {"statement": 0.8483}, "group_concept": "homomorph-example-zn", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.8483}
+{"detectors": {"statement": 0.8468}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-kernel", "score": 0.8468}
+{"detectors": {"mathlib": 0.7694, "statement": 0.9213}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.8453}
+{"detectors": {"statement": 0.8442}, "group_concept": "normal-example-abelian", "ring_concept": "quotient-ring-exists", "score": 0.8442}
+{"detectors": {"statement": 0.8438}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.8438}
+{"detectors": {"statement": 0.8324}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-kernel-is-ideal", "score": 0.8324}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8944}, "group_concept": "center", "ring_concept": "ring-center", "score": 0.8319}
+{"detectors": {"statement": 0.8312}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-integers", "score": 0.8312}
+{"detectors": {"mathlib": 0.7343, "statement": 0.926}, "group_concept": "natural-homomorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.8301}
+{"detectors": {"statement": 0.8297}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-integers", "score": 0.8297}
+{"detectors": {"statement": 0.8291}, "group_concept": "homo_cyclic", "ring_concept": "rings-example-homo", "score": 0.8291}
+{"detectors": {"statement": 0.8287}, "group_concept": "normal-example-factor_dn", "ring_concept": "quotient-ring-exists", "score": 0.8287}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8869}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-canonical-homomorphism", "score": 0.8281}
+{"detectors": {"statement": 0.8251}, "group_concept": "gl2-example", "ring_concept": "rings-example-m2", "score": 0.8251}
+{"detectors": {"statement": 0.8247}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-matrix", "score": 0.8247}
+{"detectors": {"statement": 0.8234}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-m2", "score": 0.8234}
+{"detectors": {"statement": 0.821}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-homomorphism", "score": 0.821}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8686}, "group_concept": "kernel", "ring_concept": "ring-canonical-homomorphism", "score": 0.819}
+{"detectors": {"statement": 0.8183}, "group_concept": "group-of-units", "ring_concept": "rings-example-integers", "score": 0.8183}
+{"detectors": {"statement": 0.8124}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-isomorphism", "score": 0.8124}
+{"detectors": {"mathlib": 0.7343, "statement": 0.8867}, "group_concept": "natural-homomorphism", "ring_concept": "ring-canonical-homomorphism", "score": 0.8105}
+{"detectors": {"statement": 0.8098}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-integers", "score": 0.8098}
+{"detectors": {"statement": 0.8098}, "group_concept": "homomorph-example-circle-group", "ring_concept": "rings-example-homo", "score": 0.8098}
+{"detectors": {"mathlib": 0.7694, "statement": 0.847}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.8082}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8448}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.8071}
+{"detectors": {"statement": 0.8057}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-homomorphism-properties", "score": 0.8057}
+{"detectors": {"statement": 0.8035}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-kernel", "score": 0.8035}
+{"detectors": {"statement": 0.8017}, "group_concept": "kernel", "ring_concept": "rings-example-homo", "score": 0.8017}
+{"detectors": {"statement": 0.7978}, "group_concept": "normal-example-abelian", "ring_concept": "integers-ideals-principal", "score": 0.7978}
+{"detectors": {"statement": 0.7937}, "group_concept": "homomorph-example-circle-group", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7937}
+{"detectors": {"statement": 0.7929}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7929}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8161}, "group_concept": "first-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7927}
+{"detectors": {"statement": 0.7921}, "group_concept": "groups-example-zn-arithmetic-laws", "ring_concept": "rings-example-integers", "score": 0.7921}
+{"detectors": {"mathlib": 0.3759, "proofreuse": 1.0, "statement": 1.0}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-kernel-is-ideal", "score": 0.792}
+{"detectors": {"statement": 0.7915}, "group_concept": "quaternion-group", "ring_concept": "rings-example-noncommutative", "score": 0.7915}
+{"detectors": {"statement": 0.7911}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-canonical-homomorphism", "score": 0.7911}
+{"detectors": {"statement": 0.7903}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-nz-ideal", "score": 0.7903}
+{"detectors": {"statement": 0.7899}, "group_concept": "struct-example-infinite-groups", "ring_concept": "domains-example-rational-polys", "score": 0.7899}
+{"detectors": {"statement": 0.7893}, "group_concept": "homomorph-example-kernel", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7893}
+{"detectors": {"statement": 0.7884}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-canonical-homomorphism", "score": 0.7884}
+{"detectors": {"statement": 0.7882}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-canonical-homomorphism", "score": 0.7882}
+{"detectors": {"statement": 0.7876}, "group_concept": "groups-proposition-subgroup", "ring_concept": "subring-criterion", "score": 0.7876}
+{"detectors": {"mathlib": 0.7694, "statement": 0.8051}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7872}
+{"detectors": {"statement": 0.7852}, "group_concept": "homomorph-example-gn", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7852}
+{"detectors": {"statement": 0.784}, "group_concept": "homomorphism", "ring_concept": "ring-homomorphism", "score": 0.784}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7986}, "group_concept": "kernel", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.784}
+{"detectors": {"statement": 0.7823}, "group_concept": "groups-example-sl2", "ring_concept": "rings-example-m2", "score": 0.7823}
+{"detectors": {"statement": 0.7807}, "group_concept": "homomorph-example-zn", "ring_concept": "evaluation-homomorphisms", "score": 0.7807}
+{"detectors": {"statement": 0.7799}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-kernel", "score": 0.7799}
+{"detectors": {"statement": 0.7799}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-homomorphism-properties", "score": 0.7799}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7903}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7798}
+{"detectors": {"statement": 0.7795}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7795}
+{"detectors": {"statement": 0.7793}, "group_concept": "normal-example-abelian", "ring_concept": "poly-example-xy", "score": 0.7793}
+{"detectors": {"statement": 0.7787}, "group_concept": "normal-example-factor-z3", "ring_concept": "rings-example-nz-ideal", "score": 0.7787}
+{"detectors": {"statement": 0.7777}, "group_concept": "homomorphism", "ring_concept": "ring-isomorphism", "score": 0.7777}
+{"detectors": {"statement": 0.7775}, "group_concept": "cyclic-example-z6", "ring_concept": "rings-example-subring-chain", "score": 0.7775}
+{"detectors": {"statement": 0.7766}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-kernel-is-ideal", "score": 0.7766}
+{"detectors": {"mathlib": 0.7942, "statement": 0.7563}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-homomorphism-properties", "score": 0.7752}
+{"detectors": {"statement": 0.7736}, "group_concept": "homomorph-theorem-1", "ring_concept": "rings-example-homo", "score": 0.7736}
+{"detectors": {"statement": 0.7732}, "group_concept": "isomorphism", "ring_concept": "ring-homomorphism", "score": 0.7732}
+{"detectors": {"statement": 0.773}, "group_concept": "homo_cyclic", "ring_concept": "ring-isomorphism", "score": 0.773}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7748}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7721}
+{"detectors": {"statement": 0.772}, "group_concept": "cyclic-corollary-1", "ring_concept": "rings-example-subring-chain", "score": 0.772}
+{"detectors": {"mathlib": 0.7343, "statement": 0.809}, "group_concept": "normal-theorem-2", "ring_concept": "quotient-ring-exists", "score": 0.7716}
+{"detectors": {"statement": 0.7716}, "group_concept": "permute-example-s5", "ring_concept": "rings-example-noncommutative", "score": 0.7716}
+{"detectors": {"statement": 0.7712}, "group_concept": "general-linear-group", "ring_concept": "rings-example-m2", "score": 0.7712}
+{"detectors": {"statement": 0.771}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-integers", "score": 0.771}
+{"detectors": {"statement": 0.7703}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-kernel-is-ideal", "score": 0.7703}
+{"detectors": {"statement": 0.7697}, "group_concept": "matrix-example-determinant", "ring_concept": "rings-example-m2", "score": 0.7697}
+{"detectors": {"statement": 0.7687}, "group_concept": "homo_cyclic", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7687}
+{"detectors": {"statement": 0.7687}, "group_concept": "cyclic-example-z6", "ring_concept": "rings-example-zn", "score": 0.7687}
+{"detectors": {"statement": 0.7687}, "group_concept": "integers-as-group", "ring_concept": "rings-example-gaussian-integers", "score": 0.7687}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7665}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7679}
+{"detectors": {"mathlib": 0.7942, "statement": 0.7417}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-homomorphism-properties", "score": 0.7679}
+{"detectors": {"statement": 0.7675}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-homomorphism-properties", "score": 0.7675}
+{"detectors": {"statement": 0.7673}, "group_concept": "normal-subgroup", "ring_concept": "maximal-ideal", "score": 0.7673}
+{"detectors": {"statement": 0.7673}, "group_concept": "normal-theorem-2", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7673}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7646}, "group_concept": "kernel", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.767}
+{"detectors": {"statement": 0.7669}, "group_concept": "homo_cyclic", "ring_concept": "ring-homomorphism", "score": 0.7669}
+{"detectors": {"statement": 0.7667}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-subring-chain", "score": 0.7667}
+{"detectors": {"mathlib": 0.7343, "statement": 0.7974}, "group_concept": "natural-homomorphism", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7658}
+{"detectors": {"statement": 0.7653}, "group_concept": "normal-example-abelian", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7653}
+{"detectors": {"statement": 0.7646}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7646}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7592}, "group_concept": "kernel", "ring_concept": "ring-homomorphism-properties", "score": 0.7643}
+{"detectors": {"statement": 0.7642}, "group_concept": "cyclic-example-z3", "ring_concept": "domains-example-not-a-ufd", "score": 0.7642}
+{"detectors": {"statement": 0.7634}, "group_concept": "groups-proposition-8", "ring_concept": "subring-criterion", "score": 0.7634}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7567}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.763}
+{"detectors": {"statement": 0.7622}, "group_concept": "integers-as-group", "ring_concept": "rings-example-integers", "score": 0.7622}
+{"detectors": {"statement": 0.7618}, "group_concept": "correspondence-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7618}
+{"detectors": {"statement": 0.7616}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-nz-ideal", "score": 0.7616}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7531}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7612}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7524}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7609}
+{"detectors": {"statement": 0.7608}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-zn", "score": 0.7608}
+{"detectors": {"statement": 0.7594}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-matrix", "score": 0.7594}
+{"detectors": {"statement": 0.7592}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-canonical-homomorphism", "score": 0.7592}
+{"detectors": {"statement": 0.7585}, "group_concept": "isomorphic-groups", "ring_concept": "ring-homomorphism", "score": 0.7585}
+{"detectors": {"statement": 0.7575}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-integers", "score": 0.7575}
+{"detectors": {"statement": 0.7571}, "group_concept": "orthogonal-group-2-example", "ring_concept": "rings-example-noncommutative", "score": 0.7571}
+{"detectors": {"statement": 0.7563}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-zn", "score": 0.7563}
+{"detectors": {"statement": 0.7551}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "domains-example-not-a-ufd", "score": 0.7551}
+{"detectors": {"statement": 0.7545}, "group_concept": "isomorph-example-units", "ring_concept": "rings-example-homo", "score": 0.7545}
+{"detectors": {"statement": 0.7537}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-canonical-homomorphism", "score": 0.7537}
+{"detectors": {"statement": 0.7533}, "group_concept": "normal-example-factor-s3", "ring_concept": "quotient-ring-exists", "score": 0.7533}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7349}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7522}
+{"detectors": {"statement": 0.7504}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-kernel-is-ideal", "score": 0.7504}
+{"detectors": {"statement": 0.7504}, "group_concept": "isomorph-example-z4", "ring_concept": "rings-example-homo", "score": 0.7504}
+{"detectors": {"statement": 0.7502}, "group_concept": "normal-example-s3", "ring_concept": "quotient-ring-exists", "score": 0.7502}
+{"detectors": {"statement": 0.75}, "group_concept": "klein-four-group", "ring_concept": "rings-example-zn", "score": 0.75}
+{"detectors": {"statement": 0.7496}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7496}
+{"detectors": {"statement": 0.7494}, "group_concept": "normal-subgroup", "ring_concept": "ideal", "score": 0.7494}
+{"detectors": {"statement": 0.7486}, "group_concept": "canonical-homomorphism", "ring_concept": "rings-example-homo", "score": 0.7486}
+{"detectors": {"statement": 0.748}, "group_concept": "cyclic-example-2n", "ring_concept": "domains-example-not-a-ufd", "score": 0.748}
+{"detectors": {"mathlib": 1.0, "statement": 0.4951}, "group_concept": "struct-theorem-2", "ring_concept": "pid-satisfies-acc", "score": 0.7476}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7256}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "maximal-ideal-iff-field", "score": 0.7475}
+{"detectors": {"statement": 0.7461}, "group_concept": "klein-four-group", "ring_concept": "rings-example-subring-chain", "score": 0.7461}
+{"detectors": {"statement": 0.7461}, "group_concept": "simple-group", "ring_concept": "rings-example-z12-ideal", "score": 0.7461}
+{"detectors": {"statement": 0.7457}, "group_concept": "normal-example-abelian", "ring_concept": "maximal-ideal-iff-field", "score": 0.7457}
+{"detectors": {"statement": 0.7455}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-noncommutative", "score": 0.7455}
+{"detectors": {"mathlib": 0.7942, "statement": 0.6955}, "group_concept": "first-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.7448}
+{"detectors": {"statement": 0.7441}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-zn", "score": 0.7441}
+{"detectors": {"mathlib": 1.0, "statement": 0.488}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "integers-ideals-principal", "score": 0.744}
+{"detectors": {"mathlib": 1.0, "statement": 0.4876}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "euclidean-is-pid", "score": 0.7438}
+{"detectors": {"statement": 0.7419}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-subring-chain", "score": 0.7419}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7138}, "group_concept": "normal-theorem-2", "ring_concept": "ring-canonical-homomorphism", "score": 0.7416}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7126}, "group_concept": "first-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.741}
+{"detectors": {"statement": 0.741}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "ring-arithmetic-identities", "score": 0.741}
+{"detectors": {"statement": 0.7402}, "group_concept": "homomorph-example-kernel", "ring_concept": "evaluation-homomorphisms", "score": 0.7402}
+{"detectors": {"statement": 0.7402}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7402}
+{"detectors": {"statement": 0.7402}, "group_concept": "natural-homomorphism", "ring_concept": "rings-example-homo", "score": 0.7402}
+{"detectors": {"statement": 0.74}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-noncommutative", "score": 0.74}
+{"detectors": {"statement": 0.7398}, "group_concept": "homomorph-example-gn", "ring_concept": "evaluation-homomorphisms", "score": 0.7398}
+{"detectors": {"statement": 0.7392}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-principal-ideal", "score": 0.7392}
+{"detectors": {"statement": 0.739}, "group_concept": "klein-four-group", "ring_concept": "rings-example-integers", "score": 0.739}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7087}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "ring-canonical-homomorphism", "score": 0.739}
+{"detectors": {"statement": 0.7388}, "group_concept": "cyclic-example-z16", "ring_concept": "rings-example-zn", "score": 0.7388}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7063}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7378}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7055}, "group_concept": "normal-theorem-2", "ring_concept": "maximal-ideal-iff-field", "score": 0.7374}
+{"detectors": {"statement": 0.737}, "group_concept": "integers-as-group", "ring_concept": "gaussian-integers", "score": 0.737}
+{"detectors": {"statement": 0.7368}, "group_concept": "homomorph-example-g2-to-r", "ring_concept": "ring-canonical-homomorphism", "score": 0.7368}
+{"detectors": {"statement": 0.7368}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-nz-ideal", "score": 0.7368}
+{"detectors": {"statement": 0.7368}, "group_concept": "normal-example-factor-z3", "ring_concept": "rings-example-integer-ideal", "score": 0.7368}
+{"detectors": {"statement": 0.7368}, "group_concept": "group-of-units", "ring_concept": "domains-example-not-a-ufd", "score": 0.7368}
+{"detectors": {"statement": 0.7364}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "rings-example-principal-ideal", "score": 0.7364}
+{"detectors": {"statement": 0.7364}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-gaussian-integers", "score": 0.7364}
+{"detectors": {"mathlib": 0.7694, "statement": 0.7032}, "group_concept": "centralizer", "ring_concept": "ring-center", "score": 0.7363}
+{"detectors": {"statement": 0.7354}, "group_concept": "simple-group", "ring_concept": "local-ring", "score": 0.7354}
+{"detectors": {"statement": 0.7347}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7347}
+{"detectors": {"statement": 0.7345}, "group_concept": "special-linear-group", "ring_concept": "rings-example-m2", "score": 0.7345}
+{"detectors": {"statement": 0.7345}, "group_concept": "homomorph-example-zn", "ring_concept": "evaluation-is-homomorphism", "score": 0.7345}
+{"detectors": {"statement": 0.7341}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-integers", "score": 0.7341}
+{"detectors": {"statement": 0.7337}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "quotient-ring-exists", "score": 0.7337}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6967}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.733}
+{"detectors": {"statement": 0.7327}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "domains-example-not-a-ufd", "score": 0.7327}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6959}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7326}
+{"detectors": {"statement": 0.7325}, "group_concept": "isomorph-example-d6-product", "ring_concept": "rings-example-noncommutative", "score": 0.7325}
+{"detectors": {"statement": 0.7323}, "group_concept": "isomorph-example-rational", "ring_concept": "rings-example-homo", "score": 0.7323}
+{"detectors": {"statement": 0.7319}, "group_concept": "groups-example-subgroup-h", "ring_concept": "domains-example-not-a-ufd", "score": 0.7319}
+{"detectors": {"statement": 0.7319}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "multiplicative-subset", "score": 0.7319}
+{"detectors": {"statement": 0.7315}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "rings-example-homo", "score": 0.7315}
+{"detectors": {"statement": 0.7311}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-integers", "score": 0.7311}
+{"detectors": {"statement": 0.7305}, "group_concept": "permute-theorem-dn-generator", "ring_concept": "rings-example-zn", "score": 0.7305}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6912}, "group_concept": "cyclic-corollary-1", "ring_concept": "integers-ideals-principal", "score": 0.7303}
+{"detectors": {"statement": 0.7301}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-noncommutative", "score": 0.7301}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6906}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-homomorphism-properties", "score": 0.73}
+{"detectors": {"statement": 0.7299}, "group_concept": "normal-example-factor-s3", "ring_concept": "rings-example-nz-ideal", "score": 0.7299}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6904}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7299}
+{"detectors": {"statement": 0.7299}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-gaussian-integers", "score": 0.7299}
+{"detectors": {"statement": 0.7295}, "group_concept": "isomorph-corollary-relatively-prime", "ring_concept": "chinese-remainder-theorem", "score": 0.7295}
+{"detectors": {"statement": 0.7295}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-q-sqrt2", "score": 0.7295}
+{"detectors": {"statement": 0.729}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-principal-ideal", "score": 0.729}
+{"detectors": {"statement": 0.729}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-zn", "score": 0.729}
+{"detectors": {"statement": 0.7286}, "group_concept": "normal-example-abelian", "ring_concept": "polynomial-ring-pid", "score": 0.7286}
+{"detectors": {"statement": 0.728}, "group_concept": "group-of-units", "ring_concept": "rings-example-zn", "score": 0.728}
+{"detectors": {"statement": 0.7278}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-noncommutative", "score": 0.7278}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6863}, "group_concept": "commutator-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7278}
+{"detectors": {"statement": 0.7276}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-gaussian-integers", "score": 0.7276}
+{"detectors": {"statement": 0.7276}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-subring-chain", "score": 0.7276}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6855}, "group_concept": "cyclic-theorem-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7274}
+{"detectors": {"statement": 0.7268}, "group_concept": "struct-example-infinite-groups", "ring_concept": "domains-example-q-xy", "score": 0.7268}
+{"detectors": {"statement": 0.7266}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-gaussian-integers", "score": 0.7266}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6835}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7264}
+{"detectors": {"statement": 0.7264}, "group_concept": "homomorph-theorem-1", "ring_concept": "evaluation-homomorphisms", "score": 0.7264}
+{"detectors": {"statement": 0.7262}, "group_concept": "normal-example-abelian", "ring_concept": "ring-kernel-is-ideal", "score": 0.7262}
+{"detectors": {"statement": 0.7262}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-integer-ideal", "score": 0.7262}
+{"detectors": {"statement": 0.726}, "group_concept": "permute-example-s4-nonabelian", "ring_concept": "rings-example-noncommutative", "score": 0.726}
+{"detectors": {"statement": 0.7258}, "group_concept": "klein-four-group", "ring_concept": "domains-example-not-a-ufd", "score": 0.7258}
+{"detectors": {"statement": 0.7252}, "group_concept": "groups-example-sl2", "ring_concept": "rings-example-matrix", "score": 0.7252}
+{"detectors": {"mathlib": 1.0, "statement": 0.4502}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "euclidean-is-ufd", "score": 0.7251}
+{"detectors": {"statement": 0.7248}, "group_concept": "cyclic-example-u9", "ring_concept": "rings-example-zn", "score": 0.7248}
+{"detectors": {"statement": 0.7246}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-matrix", "score": 0.7246}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6796}, "group_concept": "homomorphic-image", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7245}
+{"detectors": {"statement": 0.7244}, "group_concept": "group-of-units", "ring_concept": "rings-example-gaussian-integers", "score": 0.7244}
+{"detectors": {"statement": 0.7242}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-kernel", "score": 0.7242}
+{"detectors": {"statement": 0.724}, "group_concept": "simple-group", "ring_concept": "rings-example-nz-ideal", "score": 0.724}
+{"detectors": {"mathlib": 0.4586, "statement": 0.989}, "group_concept": "correspondence-theorem", "ring_concept": "ring-correspondence-theorem", "score": 0.7238}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6768}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-canonical-homomorphism", "score": 0.7231}
+{"detectors": {"statement": 0.7227}, "group_concept": "normal-example-abelian", "ring_concept": "prime-ideal-iff-domain", "score": 0.7227}
+{"detectors": {"statement": 0.7225}, "group_concept": "struct-example-z-series", "ring_concept": "integers-ideals-principal", "score": 0.7225}
+{"detectors": {"statement": 0.7223}, "group_concept": "groups-example-subgroup-h", "ring_concept": "multiplicative-subset", "score": 0.7223}
+{"detectors": {"statement": 0.7223}, "group_concept": "homo_cyclic", "ring_concept": "evaluation-homomorphisms", "score": 0.7223}
+{"detectors": {"statement": 0.7223}, "group_concept": "homomorph-example-circle-group", "ring_concept": "evaluation-homomorphisms", "score": 0.7223}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6749}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7221}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6743}, "group_concept": "correspondence-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7218}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6731}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7212}
+{"detectors": {"statement": 0.7211}, "group_concept": "isomorph-example-real", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7211}
+{"detectors": {"statement": 0.7211}, "group_concept": "group-of-units", "ring_concept": "gaussian-integers", "score": 0.7211}
+{"detectors": {"statement": 0.7209}, "group_concept": "normal-example-abelian", "ring_concept": "local-ring", "score": 0.7209}
+{"detectors": {"statement": 0.7209}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-matrix", "score": 0.7209}
+{"detectors": {"statement": 0.7207}, "group_concept": "cyclic-example-2n", "ring_concept": "domains-example-rational-polys", "score": 0.7207}
+{"detectors": {"statement": 0.7199}, "group_concept": "homomorph-example-g2-to-r", "ring_concept": "ring-kernel-is-ideal", "score": 0.7199}
+{"detectors": {"statement": 0.7199}, "group_concept": "gl2-example", "ring_concept": "rings-example-matrix", "score": 0.7199}
+{"detectors": {"mathlib": 0.8291, "statement": 0.6098}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7195}
+{"detectors": {"statement": 0.7193}, "group_concept": "homomorph-example-circle-group", "ring_concept": "ring-homomorphism", "score": 0.7193}
+{"detectors": {"mathlib": 0.7694, "statement": 0.669}, "group_concept": "normal-theorem-2", "ring_concept": "prime-ideal-iff-domain", "score": 0.7192}
+{"detectors": {"mathlib": 0.7694, "statement": 0.668}, "group_concept": "homomorphic-image", "ring_concept": "ring-canonical-homomorphism", "score": 0.7187}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6678}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7186}
+{"detectors": {"statement": 0.7183}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-integers", "score": 0.7183}
+{"detectors": {"statement": 0.7183}, "group_concept": "cyclic-example-z6", "ring_concept": "rings-example-field", "score": 0.7183}
+{"detectors": {"statement": 0.7181}, "group_concept": "homomorph-example-circle-group", "ring_concept": "ring-isomorphism", "score": 0.7181}
+{"detectors": {"statement": 0.7181}, "group_concept": "sylow-example-group-56", "ring_concept": "domains-example-not-a-ufd", "score": 0.7181}
+{"detectors": {"statement": 0.7179}, "group_concept": "actions-example-gl2", "ring_concept": "rings-example-matrix", "score": 0.7179}
+{"detectors": {"mathlib": 0.7942, "statement": 0.6414}, "group_concept": "second-sylow-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7178}
+{"detectors": {"statement": 0.7175}, "group_concept": "homomorph-example-z7", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7175}
+{"detectors": {"statement": 0.7175}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-integer-ideal", "score": 0.7175}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6654}, "group_concept": "quotient-group", "ring_concept": "prime-ideal-iff-domain", "score": 0.7174}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6642}, "group_concept": "quotient-group", "ring_concept": "maximal-ideal-iff-field", "score": 0.7168}
+{"detectors": {"statement": 0.7164}, "group_concept": "normal-theorem-2", "ring_concept": "rings-example-nz-ideal", "score": 0.7164}
+{"detectors": {"statement": 0.7164}, "group_concept": "groups-example-subgroup-h", "ring_concept": "gaussian-integers", "score": 0.7164}
+{"detectors": {"statement": 0.7162}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-noncommutative", "score": 0.7162}
+{"detectors": {"statement": 0.7162}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7162}
+{"detectors": {"statement": 0.716}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "gaussian-integers", "score": 0.716}
+{"detectors": {"statement": 0.7154}, "group_concept": "homomorphic-image", "ring_concept": "ring-homomorphism", "score": 0.7154}
+{"detectors": {"statement": 0.7154}, "group_concept": "orthogonal-group-2-example", "ring_concept": "rings-example-m2", "score": 0.7154}
+{"detectors": {"statement": 0.715}, "group_concept": "integers-as-group", "ring_concept": "rings-example-zn", "score": 0.715}
+{"detectors": {"statement": 0.715}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.715}
+{"detectors": {"statement": 0.715}, "group_concept": "normal-subgroup", "ring_concept": "integers-ideals-principal", "score": 0.715}
+{"detectors": {"statement": 0.7148}, "group_concept": "homomorph-theorem-1", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7148}
+{"detectors": {"statement": 0.7146}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "domains-example-rational-polys", "score": 0.7146}
+{"detectors": {"statement": 0.7144}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-field", "score": 0.7144}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6593}, "group_concept": "alternating-group-simple", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7143}
+{"detectors": {"statement": 0.7142}, "group_concept": "homomorphism", "ring_concept": "rings-example-homo", "score": 0.7142}
+{"detectors": {"statement": 0.714}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "divides", "score": 0.714}
+{"detectors": {"statement": 0.7138}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-subring-chain", "score": 0.7138}
+{"detectors": {"statement": 0.7138}, "group_concept": "cyclic-example-s3-not-cyclic", "ring_concept": "rings-example-subring-chain", "score": 0.7138}
+{"detectors": {"statement": 0.7134}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-prime-ideal", "score": 0.7134}
+{"detectors": {"statement": 0.7134}, "group_concept": "homo_cyclic", "ring_concept": "ring-homomorphism-properties", "score": 0.7134}
+{"detectors": {"statement": 0.7132}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-homomorphism-properties", "score": 0.7132}
+{"detectors": {"statement": 0.7128}, "group_concept": "normal-example-factor_dn", "ring_concept": "poly-example-xy", "score": 0.7128}
+{"detectors": {"statement": 0.7124}, "group_concept": "p-group", "ring_concept": "ring-of-integers-localized-at", "score": 0.7124}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6552}, "group_concept": "cyclic-corollary-1", "ring_concept": "ring-homomorphism-properties", "score": 0.7123}
+{"detectors": {"statement": 0.7122}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-noncommutative", "score": 0.7122}
+{"detectors": {"statement": 0.7118}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7118}
+{"detectors": {"statement": 0.7114}, "group_concept": "groups-proposition-zn-equiv-classes", "ring_concept": "multiplicative-subset", "score": 0.7114}
+{"detectors": {"statement": 0.7114}, "group_concept": "isomorph-example-z2n", "ring_concept": "ring", "score": 0.7114}
+{"detectors": {"statement": 0.7107}, "group_concept": "cyclic-theorem-subgroup", "ring_concept": "rings-example-principal-ideal", "score": 0.7107}
+{"detectors": {"statement": 0.7103}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.7103}
+{"detectors": {"mathlib": 0.7942, "statement": 0.6257}, "group_concept": "homomorph-theorem-1", "ring_concept": "prime-ideal-iff-domain", "score": 0.71}
+{"detectors": {"statement": 0.7097}, "group_concept": "permute-example-s5", "ring_concept": "rings-example-matrix-z2", "score": 0.7097}
+{"detectors": {"mathlib": 0.7942, "statement": 0.6251}, "group_concept": "isomorph-theorem-5", "ring_concept": "ring-homomorphism-properties", "score": 0.7096}
+{"detectors": {"statement": 0.7095}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "local-ring", "score": 0.7095}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5897}, "group_concept": "struct-theorem-2", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7094}
+{"detectors": {"statement": 0.7093}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-zn", "score": 0.7093}
+{"detectors": {"statement": 0.7093}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "gaussian-integers", "score": 0.7093}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6493}, "group_concept": "commutator-subgroup", "ring_concept": "ring-center", "score": 0.7093}
+{"detectors": {"statement": 0.7093}, "group_concept": "cyclic-example-repeated-squares", "ring_concept": "rings-example-2134x1531", "score": 0.7093}
+{"detectors": {"statement": 0.7089}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "associates", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "isomorph-example-z6-product", "ring_concept": "rings-example-zn", "score": 0.7089}
+{"detectors": {"statement": 0.7089}, "group_concept": "orthogonal-group-2-example", "ring_concept": "quaternions", "score": 0.7089}
+{"detectors": {"statement": 0.7087}, "group_concept": "homomorph-example-g2-to-r", "ring_concept": "rings-example-homo", "score": 0.7087}
+{"detectors": {"statement": 0.7087}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "domains-example-not-a-ufd", "score": 0.7087}
+{"detectors": {"statement": 0.7087}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-matrix", "score": 0.7087}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6477}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7085}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6475}, "group_concept": "correspondence-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7084}
+{"detectors": {"statement": 0.7083}, "group_concept": "canonical-homomorphism", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7083}
+{"detectors": {"statement": 0.7083}, "group_concept": "homomorph-example-kernel", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7083}
+{"detectors": {"statement": 0.7081}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-gaussian-integers", "score": 0.7081}
+{"detectors": {"statement": 0.7079}, "group_concept": "isomorph-theorem-5", "ring_concept": "ring-homomorphism", "score": 0.7079}
+{"detectors": {"statement": 0.7079}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-matrix", "score": 0.7079}
+{"detectors": {"statement": 0.7079}, "group_concept": "isomorph-theorem-1", "ring_concept": "rings-example-homo", "score": 0.7079}
+{"detectors": {"statement": 0.7077}, "group_concept": "normal-example-factor_dn", "ring_concept": "multiplicative-subset", "score": 0.7077}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6459}, "group_concept": "quotient-group", "ring_concept": "ring-canonical-homomorphism", "score": 0.7076}
+{"detectors": {"statement": 0.7075}, "group_concept": "permute-example-s5", "ring_concept": "rings-example-matrix", "score": 0.7075}
+{"detectors": {"statement": 0.7073}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "prime-ideal-iff-domain", "score": 0.7073}
+{"detectors": {"statement": 0.7073}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "domains-example-q-xy", "score": 0.7073}
+{"detectors": {"statement": 0.7071}, "group_concept": "natural-homomorphism", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.7071}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6448}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "maximal-ideal-is-prime", "score": 0.7071}
+{"detectors": {"statement": 0.7071}, "group_concept": "normal-subgroup", "ring_concept": "principal-ideal", "score": 0.7071}
+{"detectors": {"statement": 0.7067}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "evaluation-homomorphisms", "score": 0.7067}
+{"detectors": {"statement": 0.7059}, "group_concept": "normal-example-factor-z3", "ring_concept": "rings-example-prime-ideal", "score": 0.7059}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6424}, "group_concept": "kernel", "ring_concept": "prime-ideal-iff-domain", "score": 0.7059}
+{"detectors": {"statement": 0.7059}, "group_concept": "homomorph-example-third-isomorphism", "ring_concept": "rings-example-homo", "score": 0.7059}
+{"detectors": {"statement": 0.7059}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-m2", "score": 0.7059}
+{"detectors": {"statement": 0.7057}, "group_concept": "isomorph-theorem-4", "ring_concept": "ring-of-integers-localized-at", "score": 0.7057}
+{"detectors": {"mathlib": 0.7942, "statement": 0.6168}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-homomorphism-properties", "score": 0.7055}
+{"detectors": {"statement": 0.7052}, "group_concept": "cyclic-corollary-1", "ring_concept": "rings-example-nz-ideal", "score": 0.7052}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6408}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "divisibility-ideal-inclusion", "score": 0.7051}
+{"detectors": {"statement": 0.705}, "group_concept": "isomorph-example-r2-product", "ring_concept": "ring-arithmetic-identities", "score": 0.705}
+{"detectors": {"statement": 0.705}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-correspondence-theorem", "score": 0.705}
+{"detectors": {"statement": 0.7048}, "group_concept": "p-group", "ring_concept": "rings-example-zn", "score": 0.7048}
+{"detectors": {"statement": 0.7048}, "group_concept": "isomorph-example-r2-product", "ring_concept": "ring-of-quotients", "score": 0.7048}
+{"detectors": {"statement": 0.7048}, "group_concept": "cyclic-example-u9", "ring_concept": "domains-example-not-a-ufd", "score": 0.7048}
+{"detectors": {"mathlib": 0.7694, "statement": 0.64}, "group_concept": "cyclic-theorem-subgroup", "ring_concept": "ring-center", "score": 0.7047}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6397}, "group_concept": "normal-theorem-2", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7046}
+{"detectors": {"statement": 0.7046}, "group_concept": "homomorph-example-g2-to-r", "ring_concept": "ring-kernel", "score": 0.7046}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6391}, "group_concept": "first-sylow-theorem", "ring_concept": "prime-ideal-iff-domain", "score": 0.7042}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6389}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7041}
+{"detectors": {"statement": 0.704}, "group_concept": "homomorph-example-circle-group", "ring_concept": "ring-homomorphism-properties", "score": 0.704}
+{"detectors": {"statement": 0.7038}, "group_concept": "integers-mod-5-example", "ring_concept": "domains-example-not-a-ufd", "score": 0.7038}
+{"detectors": {"statement": 0.7038}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.7038}
+{"detectors": {"statement": 0.7038}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "ring-of-integers-localized-at", "score": 0.7038}
+{"detectors": {"statement": 0.7036}, "group_concept": "integers-mod-n", "ring_concept": "rings-example-noncommutative", "score": 0.7036}
+{"detectors": {"statement": 0.7036}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-zn", "score": 0.7036}
+{"detectors": {"statement": 0.7036}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-finitely-generated", "score": 0.7036}
+{"detectors": {"statement": 0.7034}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-gaussian-integers", "score": 0.7034}
+{"detectors": {"statement": 0.7032}, "group_concept": "sylow-example-group-48", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7032}
+{"detectors": {"statement": 0.703}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.703}
+{"detectors": {"statement": 0.703}, "group_concept": "cyclic-example-z6", "ring_concept": "domains-example-not-a-ufd", "score": 0.703}
+{"detectors": {"statement": 0.703}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-integer-ideal", "score": 0.703}
+{"detectors": {"statement": 0.7026}, "group_concept": "normal-example-factor-z3", "ring_concept": "rings-example-z12-ideal", "score": 0.7026}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6355}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.7024}
+{"detectors": {"statement": 0.7022}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "evaluation-is-homomorphism", "score": 0.7022}
+{"detectors": {"statement": 0.702}, "group_concept": "canonical-homomorphism", "ring_concept": "evaluation-homomorphisms", "score": 0.702}
+{"detectors": {"statement": 0.702}, "group_concept": "struct-example-normal-series", "ring_concept": "rings-example-subring-chain", "score": 0.702}
+{"detectors": {"statement": 0.702}, "group_concept": "simple-group", "ring_concept": "multiplicative-subset", "score": 0.702}
+{"detectors": {"statement": 0.7018}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-homo", "score": 0.7018}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5742}, "group_concept": "permute-theorem-5", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7017}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5742}, "group_concept": "struct-theorem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.7017}
+{"detectors": {"statement": 0.7016}, "group_concept": "natural-homomorphism", "ring_concept": "evaluation-homomorphisms", "score": 0.7016}
+{"detectors": {"statement": 0.7016}, "group_concept": "permute-theorem-4", "ring_concept": "multiplicative-subset", "score": 0.7016}
+{"detectors": {"statement": 0.7016}, "group_concept": "matrix-example-linear-transform", "ring_concept": "rings-example-m2", "score": 0.7016}
+{"detectors": {"statement": 0.7016}, "group_concept": "commutator-subgroup", "ring_concept": "rings-example-principal-ideal", "score": 0.7016}
+{"detectors": {"statement": 0.7016}, "group_concept": "normal-example-factor_dn", "ring_concept": "local-ring", "score": 0.7016}
+{"detectors": {"statement": 0.7014}, "group_concept": "permute-example-s5", "ring_concept": "rings-example-subring-chain", "score": 0.7014}
+{"detectors": {"statement": 0.7012}, "group_concept": "isomorph-example-real", "ring_concept": "rings-example-homo", "score": 0.7012}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6328}, "group_concept": "cosets-theorem-4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.7011}
+{"detectors": {"statement": 0.701}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-principal-ideal", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-zp-field", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "cayley-group-table-example", "ring_concept": "rings-example-homo", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-isomorphism", "score": 0.701}
+{"detectors": {"statement": 0.701}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-field", "score": 0.701}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6322}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "maximal-ideal-iff-field", "score": 0.7008}
+{"detectors": {"statement": 0.7008}, "group_concept": "commutator-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.7008}
+{"detectors": {"mathlib": 0.7694, "statement": 0.632}, "group_concept": "cyclic-theorem-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.7007}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6318}, "group_concept": "normal-theorem-2", "ring_concept": "trivial-ideals", "score": 0.7006}
+{"detectors": {"statement": 0.7006}, "group_concept": "normal-example-abelian", "ring_concept": "ring-canonical-homomorphism", "score": 0.7006}
+{"detectors": {"statement": 0.7006}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "maximal-ideal", "score": 0.7006}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6308}, "group_concept": "permute-lemma-identity-even-trans", "ring_concept": "ring-homomorphism-properties", "score": 0.7001}
+{"detectors": {"statement": 0.6998}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-trivial-ideal", "score": 0.6998}
+{"detectors": {"statement": 0.6998}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-integer-ideal", "score": 0.6998}
+{"detectors": {"mathlib": 0.7694, "statement": 0.63}, "group_concept": "normal-theorem-2", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6997}
+{"detectors": {"statement": 0.6996}, "group_concept": "cyclic-example-2n", "ring_concept": "poly-example-integral-domains", "score": 0.6996}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6296}, "group_concept": "struct-proposition-1", "ring_concept": "ring-homomorphism-properties", "score": 0.6995}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6292}, "group_concept": "cosets-theorem-4", "ring_concept": "ring-canonical-homomorphism", "score": 0.6993}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6288}, "group_concept": "isomorph-theorem-4", "ring_concept": "ring-homomorphism-properties", "score": 0.6991}
+{"detectors": {"statement": 0.6991}, "group_concept": "klein-four-group", "ring_concept": "rings-example-noncommutative", "score": 0.6991}
+{"detectors": {"statement": 0.6989}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "quaternions", "score": 0.6989}
+{"detectors": {"statement": 0.6989}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-homo", "score": 0.6989}
+{"detectors": {"mathlib": 0.7343, "statement": 0.6635}, "group_concept": "correspondence-theorem", "ring_concept": "quotient-ring-exists", "score": 0.6989}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6279}, "group_concept": "cosets-theorem-4", "ring_concept": "ring-homomorphism-properties", "score": 0.6987}
+{"detectors": {"statement": 0.6987}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "ring-of-quotients", "score": 0.6987}
+{"detectors": {"statement": 0.6987}, "group_concept": "homomorph-theorem-1", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6987}
+{"detectors": {"statement": 0.6987}, "group_concept": "normal-example-factor-s3", "ring_concept": "domains-example-not-a-ufd", "score": 0.6987}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6277}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-canonical-homomorphism", "score": 0.6986}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6273}, "group_concept": "third-isomorphism-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6983}
+{"detectors": {"statement": 0.6983}, "group_concept": "groups-example-subgroup-h", "ring_concept": "rings-example-subring-chain", "score": 0.6983}
+{"detectors": {"statement": 0.6983}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-homomorphism", "score": 0.6983}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6273}, "group_concept": "second-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6983}
+{"detectors": {"statement": 0.6979}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-of-quotients", "score": 0.6979}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6263}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "trivial-ideals", "score": 0.6978}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6257}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6975}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5659}, "group_concept": "permute-theorem-5", "ring_concept": "ring-center", "score": 0.6975}
+{"detectors": {"statement": 0.6971}, "group_concept": "struct-example-infinite-groups", "ring_concept": "domains-example-not-a-ufd", "score": 0.6971}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6249}, "group_concept": "center-of-p-group-nontrivial", "ring_concept": "ring-center", "score": 0.6971}
+{"detectors": {"statement": 0.6969}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-homo", "score": 0.6969}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6243}, "group_concept": "second-isomorphism-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6968}
+{"detectors": {"statement": 0.6967}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6967}
+{"detectors": {"statement": 0.6967}, "group_concept": "isomorph-theorem-5", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6967}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6241}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6967}
+{"detectors": {"statement": 0.6965}, "group_concept": "integers-mod-5-example", "ring_concept": "gaussian-integers", "score": 0.6965}
+{"detectors": {"statement": 0.6965}, "group_concept": "cosets-example-z6-cosets", "ring_concept": "rings-example-noncommutative", "score": 0.6965}
+{"detectors": {"statement": 0.6963}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-trivial-ideal", "score": 0.6963}
+{"detectors": {"statement": 0.6963}, "group_concept": "kernel", "ring_concept": "local-ring", "score": 0.6963}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6229}, "group_concept": "permute-theorem-1", "ring_concept": "ring-homomorphism-properties", "score": 0.6961}
+{"detectors": {"statement": 0.6959}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "maximal-ideal-iff-field", "score": 0.6959}
+{"detectors": {"statement": 0.6959}, "group_concept": "isomorph-corollary-relatively-prime", "ring_concept": "pid-satisfies-acc", "score": 0.6959}
+{"detectors": {"statement": 0.6959}, "group_concept": "group-of-units", "ring_concept": "divides", "score": 0.6959}
+{"detectors": {"statement": 0.6957}, "group_concept": "quotient-group", "ring_concept": "rings-example-nz-ideal", "score": 0.6957}
+{"detectors": {"statement": 0.6957}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6957}
+{"detectors": {"statement": 0.6957}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-zn", "score": 0.6957}
+{"detectors": {"statement": 0.6957}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "trivial-ideals", "score": 0.6957}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6214}, "group_concept": "homomorph-theorem-1", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6954}
+{"detectors": {"statement": 0.6953}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "rings-example-nz-ideal", "score": 0.6953}
+{"detectors": {"statement": 0.6953}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-field", "score": 0.6953}
+{"detectors": {"statement": 0.6951}, "group_concept": "normal-theorem-2", "ring_concept": "local-ring", "score": 0.6951}
+{"detectors": {"statement": 0.6951}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-subring-chain", "score": 0.6951}
+{"detectors": {"statement": 0.6951}, "group_concept": "groups-example-zn-arithmetic-laws", "ring_concept": "domains-example-not-a-ufd", "score": 0.6951}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6206}, "group_concept": "homomorph-theorem-1", "ring_concept": "maximal-ideal-iff-field", "score": 0.695}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6204}, "group_concept": "semidirect-product", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6949}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6198}, "group_concept": "isomorph-theorem-4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6946}
+{"detectors": {"statement": 0.6945}, "group_concept": "normal-example-factor_dn", "ring_concept": "domains-example-rational-polys", "score": 0.6945}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6196}, "group_concept": "second-isomorphism-theorem", "ring_concept": "maximal-ideal-iff-field", "score": 0.6945}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6192}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6943}
+{"detectors": {"mathlib": 0.7694, "statement": 0.619}, "group_concept": "kernel", "ring_concept": "maximal-ideal-iff-field", "score": 0.6942}
+{"detectors": {"statement": 0.6941}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "gaussian-integers", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "poly-example-integral-domains", "score": 0.6941}
+{"detectors": {"statement": 0.6941}, "group_concept": "correspondence-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6941}
+{"detectors": {"statement": 0.6939}, "group_concept": "permute-example-s4", "ring_concept": "domains-example-not-a-ufd", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "groups-example-quaterions", "ring_concept": "rings-example-matrix-z2", "score": 0.6939}
+{"detectors": {"statement": 0.6939}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6939}
+{"detectors": {"mathlib": 0.905, "statement": 0.4827}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "field-polynomial-is-ufd", "score": 0.6939}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6184}, "group_concept": "cauchy-theorem-abelian-case", "ring_concept": "characteristic-order-lemma", "score": 0.6939}
+{"detectors": {"statement": 0.6937}, "group_concept": "normal-example-abelian", "ring_concept": "ring-correspondence-theorem", "score": 0.6937}
+{"detectors": {"statement": 0.6937}, "group_concept": "actions-example-gl2", "ring_concept": "ring-arithmetic-identities", "score": 0.6937}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6172}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "prime-ideal-iff-domain", "score": 0.6933}
+{"detectors": {"statement": 0.6932}, "group_concept": "homomorph-example-zn", "ring_concept": "ring-kernel-is-ideal", "score": 0.6932}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6166}, "group_concept": "permute-theorem-4", "ring_concept": "divisibility-ideal-inclusion", "score": 0.693}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6166}, "group_concept": "permute-theorem-1", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.693}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6164}, "group_concept": "normal-theorem-2", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6929}
+{"detectors": {"statement": 0.6928}, "group_concept": "cyclic-example-z16", "ring_concept": "domains-example-not-a-ufd", "score": 0.6928}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6159}, "group_concept": "sylow-corollary-1", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6927}
+{"detectors": {"statement": 0.6926}, "group_concept": "cyclic-example-complex-add", "ring_concept": "domains-example-not-a-ufd", "score": 0.6926}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6157}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.6926}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6157}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "ring-homomorphism-properties", "score": 0.6926}
+{"detectors": {"statement": 0.6924}, "group_concept": "groups-example-quaterions", "ring_concept": "rings-example-matrix", "score": 0.6924}
+{"detectors": {"statement": 0.6924}, "group_concept": "normal-example-factor-z3", "ring_concept": "quotient-ring-exists", "score": 0.6924}
+{"detectors": {"statement": 0.6924}, "group_concept": "special-linear-group", "ring_concept": "rings-example-matrix", "score": 0.6924}
+{"detectors": {"mathlib": 0.7942, "statement": 0.5903}, "group_concept": "cyclic-proposition-subgrp-order", "ring_concept": "characteristic-order-lemma", "score": 0.6923}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6149}, "group_concept": "second-isomorphism-theorem", "ring_concept": "trivial-ideals", "score": 0.6921}
+{"detectors": {"statement": 0.692}, "group_concept": "homomorph-example-third-isomorphism", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.692}
+{"detectors": {"statement": 0.6918}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-noncommutative", "score": 0.6918}
+{"detectors": {"statement": 0.6916}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "ring", "score": 0.6916}
+{"detectors": {"statement": 0.6916}, "group_concept": "cyclic-example-z6", "ring_concept": "rings-example-integers", "score": 0.6916}
+{"detectors": {"statement": 0.6916}, "group_concept": "klein-four-group", "ring_concept": "rings-example-field", "score": 0.6916}
+{"detectors": {"statement": 0.6916}, "group_concept": "isomorph-example-z6-product", "ring_concept": "rings-example-noncommutative", "score": 0.6916}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5541}, "group_concept": "permute-theorem-5", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.6916}
+{"detectors": {"statement": 0.6914}, "group_concept": "normal-example-abelian", "ring_concept": "ideal", "score": 0.6914}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6135}, "group_concept": "cauchy-theorem", "ring_concept": "prime-ideal-iff-domain", "score": 0.6914}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6131}, "group_concept": "first-sylow-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6912}
+{"detectors": {"statement": 0.6912}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "rings-example-integer-ideal", "score": 0.6912}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5531}, "group_concept": "permute-theorem-5", "ring_concept": "ring-homomorphism-properties", "score": 0.6911}
+{"detectors": {"statement": 0.691}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-z12-ideal", "score": 0.691}
+{"detectors": {"statement": 0.691}, "group_concept": "struct-example-finite-groups", "ring_concept": "finite-domain-is-field", "score": 0.691}
+{"detectors": {"statement": 0.691}, "group_concept": "isomorph-example-real", "ring_concept": "evaluation-is-homomorphism", "score": 0.691}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6127}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "pid-maximal-iff-irreducible", "score": 0.691}
+{"detectors": {"statement": 0.691}, "group_concept": "normal-example-factor_dn", "ring_concept": "domains-example-not-a-ufd", "score": 0.691}
+{"detectors": {"statement": 0.691}, "group_concept": "isomorph-example-real", "ring_concept": "ring-isomorphism", "score": 0.691}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6125}, "group_concept": "kernel", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6909}
+{"detectors": {"statement": 0.6908}, "group_concept": "simple-group", "ring_concept": "domains-example-not-a-ufd", "score": 0.6908}
+{"detectors": {"statement": 0.6906}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-noncommutative", "score": 0.6906}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6115}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6904}
+{"detectors": {"statement": 0.6904}, "group_concept": "cyclic-example-2n", "ring_concept": "ring-arithmetic-identities", "score": 0.6904}
+{"detectors": {"statement": 0.6902}, "group_concept": "integers-mod-n", "ring_concept": "rings-example-zn", "score": 0.6902}
+{"detectors": {"statement": 0.69}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.69}
+{"detectors": {"statement": 0.69}, "group_concept": "isomorph-example-not-isomorph", "ring_concept": "rings-example-homo", "score": 0.69}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6103}, "group_concept": "cayley-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6898}
+{"detectors": {"statement": 0.6896}, "group_concept": "normal-example-factor_dn", "ring_concept": "quaternions", "score": 0.6896}
+{"detectors": {"statement": 0.6896}, "group_concept": "kernel", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6896}
+{"detectors": {"statement": 0.6894}, "group_concept": "group-of-units", "ring_concept": "associates", "score": 0.6894}
+{"detectors": {"statement": 0.6894}, "group_concept": "cyclic-example-2n", "ring_concept": "domains-example-q-xy", "score": 0.6894}
+{"detectors": {"statement": 0.6894}, "group_concept": "isomorph-example-r2-product", "ring_concept": "polynomial-ring-is-ring", "score": 0.6894}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6092}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-homomorphism-properties", "score": 0.6893}
+{"detectors": {"statement": 0.6892}, "group_concept": "isomorph-theorem-1", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6892}
+{"detectors": {"statement": 0.6892}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-zn", "score": 0.6892}
+{"detectors": {"statement": 0.6892}, "group_concept": "normal-example-factor_dn", "ring_concept": "integers-ideals-principal", "score": 0.6892}
+{"detectors": {"mathlib": 0.7694, "statement": 0.609}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6892}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6088}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "ring-center", "score": 0.6891}
+{"detectors": {"statement": 0.689}, "group_concept": "permute-example-s5", "ring_concept": "rings-example-m2", "score": 0.689}
+{"detectors": {"statement": 0.689}, "group_concept": "sylow-example-group-48", "ring_concept": "domains-example-not-a-ufd", "score": 0.689}
+{"detectors": {"statement": 0.6888}, "group_concept": "actions-example-gl2", "ring_concept": "rings-example-noncommutative", "score": 0.6888}
+{"detectors": {"mathlib": 0.7343, "statement": 0.6432}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "quotient-ring-exists", "score": 0.6887}
+{"detectors": {"statement": 0.6886}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6886}
+{"detectors": {"statement": 0.6886}, "group_concept": "permute-example-s4-nonabelian", "ring_concept": "rings-example-matrix", "score": 0.6886}
+{"detectors": {"mathlib": 0.7343, "statement": 0.6426}, "group_concept": "second-isomorphism-theorem", "ring_concept": "quotient-ring-exists", "score": 0.6884}
+{"detectors": {"statement": 0.6882}, "group_concept": "isomorph-example-real", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6882}
+{"detectors": {"statement": 0.6882}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "multiplicative-subset", "score": 0.6882}
+{"detectors": {"statement": 0.688}, "group_concept": "example-group-99-subgroups", "ring_concept": "domains-example-not-a-ufd", "score": 0.688}
+{"detectors": {"statement": 0.688}, "group_concept": "struct-example-z-series", "ring_concept": "rings-example-nz-ideal", "score": 0.688}
+{"detectors": {"statement": 0.688}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.688}
+{"detectors": {"statement": 0.6878}, "group_concept": "normal-example-s3", "ring_concept": "maximal-ideal-iff-field", "score": 0.6878}
+{"detectors": {"statement": 0.6878}, "group_concept": "homomorphism", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6878}
+{"detectors": {"statement": 0.6876}, "group_concept": "isomorph-theorem-1", "ring_concept": "evaluation-homomorphisms", "score": 0.6876}
+{"detectors": {"statement": 0.6876}, "group_concept": "normal-example-s3", "ring_concept": "domains-example-not-a-ufd", "score": 0.6876}
+{"detectors": {"statement": 0.6876}, "group_concept": "normal-example-factor_dn", "ring_concept": "prime-ideal-iff-domain", "score": 0.6876}
+{"detectors": {"statement": 0.6876}, "group_concept": "homo_cyclic", "ring_concept": "evaluation-is-homomorphism", "score": 0.6876}
+{"detectors": {"statement": 0.6876}, "group_concept": "matrix-orthogonal", "ring_concept": "rings-example-noncommutative", "score": 0.6876}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6056}, "group_concept": "inner-automorphism", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6875}
+{"detectors": {"statement": 0.6873}, "group_concept": "integers-as-group", "ring_concept": "rings-example-noncommutative", "score": 0.6873}
+{"detectors": {"statement": 0.6873}, "group_concept": "orthogonal-group-2-example", "ring_concept": "domains-example-not-a-ufd", "score": 0.6873}
+{"detectors": {"statement": 0.6871}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6871}
+{"detectors": {"statement": 0.6871}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6871}
+{"detectors": {"statement": 0.6869}, "group_concept": "homomorphic-image", "ring_concept": "rings-example-homo", "score": 0.6869}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6041}, "group_concept": "permute-theorem-even-and-odd", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6868}
+{"detectors": {"statement": 0.6867}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "ring-arithmetic-identities", "score": 0.6867}
+{"detectors": {"statement": 0.6867}, "group_concept": "first-isomorphism-theorem", "ring_concept": "rings-example-homo", "score": 0.6867}
+{"detectors": {"statement": 0.6865}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6865}
+{"detectors": {"statement": 0.6865}, "group_concept": "permute-example-cycle-products", "ring_concept": "rings-example-noncommutative", "score": 0.6865}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6033}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6863}
+{"detectors": {"statement": 0.6861}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-zn", "score": 0.6861}
+{"detectors": {"statement": 0.6861}, "group_concept": "cyclic-example-z16", "ring_concept": "rings-example-noncommutative", "score": 0.6861}
+{"detectors": {"statement": 0.6861}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6861}
+{"detectors": {"statement": 0.6859}, "group_concept": "isomorph-example-d6-product", "ring_concept": "rings-example-zn", "score": 0.6859}
+{"detectors": {"statement": 0.6855}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6855}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5411}, "group_concept": "struct-theorem-2", "ring_concept": "coefficients", "score": 0.6851}
+{"detectors": {"statement": 0.6851}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-gaussian-integers", "score": 0.6851}
+{"detectors": {"statement": 0.6851}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "integers-ideals-principal", "score": 0.6851}
+{"detectors": {"statement": 0.6851}, "group_concept": "sylow-example-group-pn", "ring_concept": "rings-example-z12-ideal", "score": 0.6851}
+{"detectors": {"mathlib": 0.7694, "statement": 0.6003}, "group_concept": "cauchy-theorem", "ring_concept": "eisenstein-criterion", "score": 0.6848}
+{"detectors": {"statement": 0.6847}, "group_concept": "isomorph-example-z2xz3", "ring_concept": "domains-example-not-a-ufd", "score": 0.6847}
+{"detectors": {"statement": 0.6847}, "group_concept": "isomorph-example-z4", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6847}
+{"detectors": {"statement": 0.6845}, "group_concept": "homomorphism", "ring_concept": "evaluation-homomorphism", "score": 0.6845}
+{"detectors": {"statement": 0.6845}, "group_concept": "cayley-group-table-example", "ring_concept": "rings-example-noncommutative", "score": 0.6845}
+{"detectors": {"statement": 0.6845}, "group_concept": "normal-theorem-2", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6845}
+{"detectors": {"statement": 0.6845}, "group_concept": "permute-example-transpositions", "ring_concept": "rings-example-zn", "score": 0.6845}
+{"detectors": {"statement": 0.6845}, "group_concept": "isomorph-example-real", "ring_concept": "evaluation-homomorphisms", "score": 0.6845}
+{"detectors": {"statement": 0.6843}, "group_concept": "permute-example-s4", "ring_concept": "rings-example-noncommutative", "score": 0.6843}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5991}, "group_concept": "permute-theorem-5", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6842}
+{"detectors": {"statement": 0.6841}, "group_concept": "normal-example-abelian", "ring_concept": "principal-ideal", "score": 0.6841}
+{"detectors": {"statement": 0.6841}, "group_concept": "simple-group", "ring_concept": "ring-of-integers-localized-at", "score": 0.6841}
+{"detectors": {"statement": 0.6841}, "group_concept": "cyclic-example-u9", "ring_concept": "rings-example-gaussian-integers", "score": 0.6841}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5987}, "group_concept": "semidirect-product", "ring_concept": "ring-homomorphism-properties", "score": 0.684}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5985}, "group_concept": "normal-theorem-2", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6839}
+{"detectors": {"mathlib": 0.6104, "statement": 0.7569}, "group_concept": "euler-theorem", "ring_concept": "chinese-remainder-theorem", "score": 0.6837}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5978}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6836}
+{"detectors": {"statement": 0.6835}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-field", "score": 0.6835}
+{"detectors": {"statement": 0.6835}, "group_concept": "normal-example-s3", "ring_concept": "local-ring", "score": 0.6835}
+{"detectors": {"statement": 0.6831}, "group_concept": "permute-example-s4", "ring_concept": "rings-example-field", "score": 0.6831}
+{"detectors": {"statement": 0.6831}, "group_concept": "general-linear-group", "ring_concept": "rings-example-matrix", "score": 0.6831}
+{"detectors": {"mathlib": 0.7343, "statement": 0.6316}, "group_concept": "canonical-homomorphism", "ring_concept": "quotient-ring-exists", "score": 0.683}
+{"detectors": {"statement": 0.6829}, "group_concept": "normal-theorem-2", "ring_concept": "rings-example-integer-ideal", "score": 0.6829}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5964}, "group_concept": "trivial-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6829}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5964}, "group_concept": "permute-theorem-even-and-odd", "ring_concept": "ring-homomorphism-properties", "score": 0.6829}
+{"detectors": {"statement": 0.6829}, "group_concept": "normal-example-s3", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6829}
+{"detectors": {"statement": 0.6829}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-matrix", "score": 0.6829}
+{"detectors": {"mathlib": 0.7694, "statement": 0.596}, "group_concept": "cyclic-theorem-cyclic-orders", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6827}
+{"detectors": {"statement": 0.6825}, "group_concept": "permute-example-s4", "ring_concept": "rings-example-subring-chain", "score": 0.6825}
+{"detectors": {"statement": 0.6825}, "group_concept": "groups-proposition-zn-equiv-classes", "ring_concept": "divides", "score": 0.6825}
+{"detectors": {"mathlib": 0.6302, "statement": 0.7347}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "prime-ideal-iff-domain", "score": 0.6825}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5954}, "group_concept": "second-isomorphism-theorem", "ring_concept": "prime-ideal-iff-domain", "score": 0.6824}
+{"detectors": {"statement": 0.6823}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "ring-finitely-generated", "score": 0.6823}
+{"detectors": {"statement": 0.6823}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-z12-ideal", "score": 0.6823}
+{"detectors": {"mathlib": 0.7694, "statement": 0.595}, "group_concept": "alternating-group-simple", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6822}
+{"detectors": {"mathlib": 0.7942, "statement": 0.5702}, "group_concept": "third-sylow-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6822}
+{"detectors": {"statement": 0.6821}, "group_concept": "normal-example-s3", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6821}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5948}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-center", "score": 0.6821}
+{"detectors": {"statement": 0.6821}, "group_concept": "normal-example-abelian", "ring_concept": "maximal-ideal-is-prime", "score": 0.6821}
+{"detectors": {"statement": 0.6819}, "group_concept": "simple-group", "ring_concept": "prime-ideal-iff-domain", "score": 0.6819}
+{"detectors": {"statement": 0.6819}, "group_concept": "groups-proposition-zn-equiv-classes", "ring_concept": "ring-of-quotients", "score": 0.6819}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5942}, "group_concept": "cyclic-corollary-1", "ring_concept": "trivial-ideals", "score": 0.6818}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5344}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-center", "score": 0.6818}
+{"detectors": {"statement": 0.6817}, "group_concept": "integers-as-group", "ring_concept": "domains-example-not-a-ufd", "score": 0.6817}
+{"detectors": {"statement": 0.6817}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-finitely-generated", "score": 0.6817}
+{"detectors": {"mathlib": 0.8291, "statement": 0.534}, "group_concept": "cyclic-corollary-1", "ring_concept": "quotient-ring", "score": 0.6816}
+{"detectors": {"mathlib": 0.7343, "statement": 0.6288}, "group_concept": "natural-homomorphism", "ring_concept": "quotient-ring-exists", "score": 0.6815}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5936}, "group_concept": "correspondence-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6815}
+{"detectors": {"statement": 0.6814}, "group_concept": "struct-example-z-series", "ring_concept": "poly-example-xy", "score": 0.6814}
+{"detectors": {"statement": 0.6814}, "group_concept": "normal-example-factor_dn", "ring_concept": "maximal-ideal-iff-field", "score": 0.6814}
+{"detectors": {"statement": 0.6814}, "group_concept": "normal-example-abelian", "ring_concept": "rings-example-principal-ideal", "score": 0.6814}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5934}, "group_concept": "homomorphic-image", "ring_concept": "ring-homomorphism-properties", "score": 0.6814}
+{"detectors": {"statement": 0.6814}, "group_concept": "klein-four-group", "ring_concept": "rings-example-m2", "score": 0.6814}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5926}, "group_concept": "cauchy-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.681}
+{"detectors": {"statement": 0.681}, "group_concept": "permute-theorem-4", "ring_concept": "ring-of-quotients", "score": 0.681}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5924}, "group_concept": "permute-theorem-even-and-odd", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6809}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5921}, "group_concept": "double-coset", "ring_concept": "ring-homomorphism-properties", "score": 0.6808}
+{"detectors": {"statement": 0.6804}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6804}
+{"detectors": {"statement": 0.6804}, "group_concept": "integers-as-group", "ring_concept": "poly-example-integral-domains", "score": 0.6804}
+{"detectors": {"statement": 0.6804}, "group_concept": "klein-four-group", "ring_concept": "rings-example-matrix", "score": 0.6804}
+{"detectors": {"statement": 0.6802}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-matrix", "score": 0.6802}
+{"detectors": {"statement": 0.6802}, "group_concept": "normal-example-factor_dn", "ring_concept": "quotient-ring", "score": 0.6802}
+{"detectors": {"statement": 0.6802}, "group_concept": "isomorph-example-z2n", "ring_concept": "gaussian-integers", "score": 0.6802}
+{"detectors": {"statement": 0.68}, "group_concept": "kernel", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.68}
+{"detectors": {"statement": 0.68}, "group_concept": "integers-mod-5-example", "ring_concept": "ring-of-integers-localized-at", "score": 0.68}
+{"detectors": {"statement": 0.68}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-matrix", "score": 0.68}
+{"detectors": {"statement": 0.6798}, "group_concept": "sylow-example-group-48", "ring_concept": "rings-example-trivial-ideal", "score": 0.6798}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5899}, "group_concept": "quotient-group", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6796}
+{"detectors": {"statement": 0.6796}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "ring", "score": 0.6796}
+{"detectors": {"mathlib": 0.7942, "statement": 0.5649}, "group_concept": "second-sylow-theorem", "ring_concept": "eisenstein-criterion", "score": 0.6795}
+{"detectors": {"mathlib": 0.7343, "proofreuse": 0.5318, "statement": 0.7724}, "group_concept": "quotient-group", "ring_concept": "quotient-ring-exists", "score": 0.6795}
+{"detectors": {"statement": 0.6794}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "pid-satisfies-acc", "score": 0.6794}
+{"detectors": {"statement": 0.6794}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-field", "score": 0.6794}
+{"detectors": {"statement": 0.6794}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "rings-example-trivial-ideal", "score": 0.6794}
+{"detectors": {"statement": 0.6794}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-homomorphism-properties", "score": 0.6794}
+{"detectors": {"statement": 0.6792}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-subring-chain", "score": 0.6792}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5891}, "group_concept": "quotient-group", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6792}
+{"detectors": {"statement": 0.679}, "group_concept": "simple-group", "ring_concept": "rings-example-integers", "score": 0.679}
+{"detectors": {"statement": 0.679}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-homo", "score": 0.679}
+{"detectors": {"statement": 0.679}, "group_concept": "normal-subgroup", "ring_concept": "trivial-ideals", "score": 0.679}
+{"detectors": {"statement": 0.6788}, "group_concept": "homomorph-example-g2-to-r", "ring_concept": "ring-homomorphism-properties", "score": 0.6788}
+{"detectors": {"statement": 0.6788}, "group_concept": "isomorph-example-z6-product", "ring_concept": "rings-example-homo", "score": 0.6788}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5881}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "trivial-ideals", "score": 0.6787}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5881}, "group_concept": "alternating-group-simple", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6787}
+{"detectors": {"statement": 0.6786}, "group_concept": "isomorph-example-real", "ring_concept": "ring-homomorphism", "score": 0.6786}
+{"detectors": {"statement": 0.6786}, "group_concept": "homomorphism", "ring_concept": "evaluation-homomorphisms", "score": 0.6786}
+{"detectors": {"statement": 0.6786}, "group_concept": "isomorph-example-units", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6786}
+{"detectors": {"statement": 0.6786}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6786}
+{"detectors": {"statement": 0.6784}, "group_concept": "homomorph-example-z7", "ring_concept": "evaluation-homomorphisms", "score": 0.6784}
+{"detectors": {"statement": 0.6784}, "group_concept": "isomorph-theorem-5", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6784}
+{"detectors": {"statement": 0.6784}, "group_concept": "normal-example-factor-z3", "ring_concept": "domains-example-not-a-ufd", "score": 0.6784}
+{"detectors": {"statement": 0.6782}, "group_concept": "group-of-units", "ring_concept": "multiplicative-subset", "score": 0.6782}
+{"detectors": {"statement": 0.6782}, "group_concept": "group-of-units", "ring_concept": "rings-example-subring-chain", "score": 0.6782}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5869}, "group_concept": "actions-proposition-2", "ring_concept": "ring-center", "score": 0.6781}
+{"detectors": {"statement": 0.678}, "group_concept": "integers-mod-5-example", "ring_concept": "rings-example-subring-chain", "score": 0.678}
+{"detectors": {"statement": 0.678}, "group_concept": "integers-as-group", "ring_concept": "rings-example-field", "score": 0.678}
+{"detectors": {"mathlib": 0.6798, "statement": 0.676}, "group_concept": "normal-theorem-2", "ring_concept": "polynomial-ring-pid", "score": 0.6779}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5862}, "group_concept": "actions-lemma-gset", "ring_concept": "ring-homomorphism-properties", "score": 0.6778}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5264}, "group_concept": "cyclic-corollary-1", "ring_concept": "polynomial-division-algorithm", "score": 0.6778}
+{"detectors": {"statement": 0.6778}, "group_concept": "normal-example-factor_dn", "ring_concept": "principal-ideal", "score": 0.6778}
+{"detectors": {"mathlib": 0.7694, "statement": 0.586}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "ring-homomorphism-properties", "score": 0.6777}
+{"detectors": {"statement": 0.6776}, "group_concept": "cyclic-corollary-1", "ring_concept": "rings-example-integer-ideal", "score": 0.6776}
+{"detectors": {"statement": 0.6776}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "pid-satisfies-acc", "score": 0.6776}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5854}, "group_concept": "kernel", "ring_concept": "maximal-ideal-is-prime", "score": 0.6774}
+{"detectors": {"statement": 0.6774}, "group_concept": "circle-group", "ring_concept": "rings-example-integers", "score": 0.6774}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5854}, "group_concept": "homomorph-theorem-1", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6774}
+{"detectors": {"mathlib": 0.6496, "statement": 0.705}, "group_concept": "isomorph-theorem-5", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6773}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5848}, "group_concept": "isomorph-theorem-4", "ring_concept": "prime-ideal-iff-domain", "score": 0.6771}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5848}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6771}
+{"detectors": {"statement": 0.677}, "group_concept": "isomorph-example-real", "ring_concept": "ring-canonical-homomorphism", "score": 0.677}
+{"detectors": {"statement": 0.677}, "group_concept": "homomorph-example-gl2", "ring_concept": "rings-example-m2", "score": 0.677}
+{"detectors": {"statement": 0.6768}, "group_concept": "isomorph-example-real", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6768}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5838}, "group_concept": "cauchy-theorem-abelian-case", "ring_concept": "prime-ideal-iff-domain", "score": 0.6766}
+{"detectors": {"statement": 0.6764}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "divides", "score": 0.6764}
+{"detectors": {"statement": 0.6764}, "group_concept": "normal-example-factor_dn", "ring_concept": "pid", "score": 0.6764}
+{"detectors": {"statement": 0.6764}, "group_concept": "isomorph-example-z2xz3", "ring_concept": "rings-example-matrix", "score": 0.6764}
+{"detectors": {"statement": 0.6764}, "group_concept": "actions-example-gl2", "ring_concept": "rings-example-m2", "score": 0.6764}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5832}, "group_concept": "normal-theorem-2", "ring_concept": "maximal-ideal-is-prime", "score": 0.6763}
+{"detectors": {"statement": 0.6762}, "group_concept": "normal-example-factor-s3", "ring_concept": "rings-example-integer-ideal", "score": 0.6762}
+{"detectors": {"statement": 0.6762}, "group_concept": "isomorph-example-d6-product", "ring_concept": "rings-example-matrix", "score": 0.6762}
+{"detectors": {"statement": 0.676}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-zn", "score": 0.676}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5818}, "group_concept": "groups-theorem-exponent-laws", "ring_concept": "coefficients", "score": 0.6756}
+{"detectors": {"statement": 0.6755}, "group_concept": "integers-as-group", "ring_concept": "rings-example-subring-chain", "score": 0.6755}
+{"detectors": {"statement": 0.6755}, "group_concept": "natural-homomorphism", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6755}
+{"detectors": {"statement": 0.6753}, "group_concept": "homomorph-example-gl2", "ring_concept": "rings-example-homo", "score": 0.6753}
+{"detectors": {"statement": 0.6753}, "group_concept": "isomorph-example-d6-product", "ring_concept": "rings-example-homo", "score": 0.6753}
+{"detectors": {"statement": 0.6753}, "group_concept": "cyclic-product-coprime-order", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6753}
+{"detectors": {"statement": 0.6753}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "polynomial-ring-is-ring", "score": 0.6753}
+{"detectors": {"statement": 0.6749}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-prime-ideal", "score": 0.6749}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5205}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-homomorphism-properties", "score": 0.6748}
+{"detectors": {"statement": 0.6747}, "group_concept": "sylow-example-group-48", "ring_concept": "rings-example-z12-ideal", "score": 0.6747}
+{"detectors": {"statement": 0.6747}, "group_concept": "isomorphic-groups", "ring_concept": "rings-example-homo", "score": 0.6747}
+{"detectors": {"statement": 0.6747}, "group_concept": "normal-lemma-2-normal-3cycle", "ring_concept": "ring-finitely-generated", "score": 0.6747}
+{"detectors": {"statement": 0.6745}, "group_concept": "permute-example-cycle-notation", "ring_concept": "rings-example-noncommutative", "score": 0.6745}
+{"detectors": {"mathlib": 0.3759, "statement": 0.9731}, "group_concept": "kernel", "ring_concept": "ring-kernel-is-ideal", "score": 0.6745}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5793}, "group_concept": "isomorph-theorem-4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6743}
+{"detectors": {"statement": 0.6743}, "group_concept": "circle-group", "ring_concept": "domains-example-not-a-ufd", "score": 0.6743}
+{"detectors": {"statement": 0.6741}, "group_concept": "isomorph-example-r2-product", "ring_concept": "ring-homomorphism-properties", "score": 0.6741}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5789}, "group_concept": "cosets-lemma-theorem-1", "ring_concept": "ring-homomorphism-properties", "score": 0.6741}
+{"detectors": {"statement": 0.6739}, "group_concept": "struct-example-refinement", "ring_concept": "rings-example-subring-chain", "score": 0.6739}
+{"detectors": {"statement": 0.6739}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-subring-chain", "score": 0.6739}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5785}, "group_concept": "cosets-lemma-theorem-1", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6739}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5785}, "group_concept": "quotient-group", "ring_concept": "ring-homomorphism-properties", "score": 0.6739}
+{"detectors": {"statement": 0.6737}, "group_concept": "orthogonal-group", "ring_concept": "rings-example-m2", "score": 0.6737}
+{"detectors": {"statement": 0.6735}, "group_concept": "permute-example-cycle-products", "ring_concept": "rings-example-matrix-z2", "score": 0.6735}
+{"detectors": {"statement": 0.6731}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "local-ring", "score": 0.6731}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5767}, "group_concept": "third-isomorphism-theorem", "ring_concept": "trivial-ideals", "score": 0.673}
+{"detectors": {"statement": 0.6729}, "group_concept": "normal-subgroup", "ring_concept": "prime-ideal", "score": 0.6729}
+{"detectors": {"statement": 0.6729}, "group_concept": "isomorph-theorem-9", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6729}
+{"detectors": {"statement": 0.6729}, "group_concept": "cyclic-corollary-1", "ring_concept": "domains-example-not-a-ufd", "score": 0.6729}
+{"detectors": {"statement": 0.6727}, "group_concept": "struct-example-abelian-540", "ring_concept": "domains-example-not-a-ufd", "score": 0.6727}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5759}, "group_concept": "cyclic-corollary-1", "ring_concept": "euclidean-is-pid", "score": 0.6726}
+{"detectors": {"statement": 0.6725}, "group_concept": "isomorph-theorem-4", "ring_concept": "rings-example-homo", "score": 0.6725}
+{"detectors": {"statement": 0.6725}, "group_concept": "normal-example-factor_dn", "ring_concept": "ring-homomorphism-properties", "score": 0.6725}
+{"detectors": {"statement": 0.6725}, "group_concept": "normal-example-factor_dn", "ring_concept": "domains-example-q-xy", "score": 0.6725}
+{"detectors": {"statement": 0.6725}, "group_concept": "right-regular-representation", "ring_concept": "ring-canonical-homomorphism", "score": 0.6725}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5755}, "group_concept": "permute-theorem-1", "ring_concept": "coefficients", "score": 0.6724}
+{"detectors": {"statement": 0.6723}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-field", "score": 0.6723}
+{"detectors": {"statement": 0.6723}, "group_concept": "homomorph-example-zn", "ring_concept": "evaluation-homomorphism", "score": 0.6723}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5153}, "group_concept": "struct-theorem-2", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6722}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5749}, "group_concept": "actions-proposition-2", "ring_concept": "ring-homomorphism-properties", "score": 0.6721}
+{"detectors": {"statement": 0.6719}, "group_concept": "struct-example-finite-groups", "ring_concept": "rings-example-subring-chain", "score": 0.6719}
+{"detectors": {"statement": 0.6719}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-noncommutative", "score": 0.6719}
+{"detectors": {"mathlib": 0.7694, "statement": 0.574}, "group_concept": "cayley-theorem", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6717}
+{"detectors": {"mathlib": 0.7694, "statement": 0.574}, "group_concept": "first-sylow-theorem", "ring_concept": "eisenstein-criterion", "score": 0.6717}
+{"detectors": {"statement": 0.6717}, "group_concept": "cyclic-example-z6", "ring_concept": "domains-example-rational-polys", "score": 0.6717}
+{"detectors": {"mathlib": 0.7694, "statement": 0.574}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "prime-ideal-iff-domain", "score": 0.6717}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5736}, "group_concept": "left-regular-representation", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6715}
+{"detectors": {"statement": 0.6713}, "group_concept": "integers-as-group", "ring_concept": "ring-of-integers-localized-at", "score": 0.6713}
+{"detectors": {"statement": 0.6713}, "group_concept": "cyclic-example-2n", "ring_concept": "quaternions", "score": 0.6713}
+{"detectors": {"mathlib": 0.905, "statement": 0.4376}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "polynomial-ring-pid", "score": 0.6713}
+{"detectors": {"statement": 0.6711}, "group_concept": "normal-example-factor-z3", "ring_concept": "local-ring", "score": 0.6711}
+{"detectors": {"statement": 0.6711}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "ring-of-integers-localized-at", "score": 0.6711}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5726}, "group_concept": "fermat-little-theorem", "ring_concept": "rational-roots-theorem", "score": 0.671}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5726}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "quotient-ring", "score": 0.671}
+{"detectors": {"statement": 0.6709}, "group_concept": "isomorph-example-d6-product", "ring_concept": "rings-example-subring-chain", "score": 0.6709}
+{"detectors": {"statement": 0.6709}, "group_concept": "sylow-example-group-pn", "ring_concept": "domains-example-not-a-ufd", "score": 0.6709}
+{"detectors": {"statement": 0.6709}, "group_concept": "groups-example-subgroup-h", "ring_concept": "ring-of-quotients", "score": 0.6709}
+{"detectors": {"statement": 0.6707}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-matrix", "score": 0.6707}
+{"detectors": {"statement": 0.6707}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-integers", "score": 0.6707}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5718}, "group_concept": "permute-theorem-4", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6706}
+{"detectors": {"statement": 0.6705}, "group_concept": "first-isomorphism-theorem", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6705}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5716}, "group_concept": "permute-theorem-4", "ring_concept": "ring-homomorphism-properties", "score": 0.6705}
+{"detectors": {"statement": 0.6703}, "group_concept": "first-isomorphism-theorem", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6703}
+{"detectors": {"statement": 0.6701}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-canonical-homomorphism", "score": 0.6701}
+{"detectors": {"statement": 0.6701}, "group_concept": "klein-four-group", "ring_concept": "rings-example-homo", "score": 0.6701}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5706}, "group_concept": "permute-proposition-2", "ring_concept": "ring-homomorphism-properties", "score": 0.67}
+{"detectors": {"statement": 0.6699}, "group_concept": "homomorph-example-circle-group", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6699}
+{"detectors": {"statement": 0.6699}, "group_concept": "subgroup", "ring_concept": "rings-example-subring-chain", "score": 0.6699}
+{"detectors": {"statement": 0.6697}, "group_concept": "normal-subgroup", "ring_concept": "maximal-ideal-is-prime", "score": 0.6697}
+{"detectors": {"mathlib": 0.7694, "statement": 0.57}, "group_concept": "struct-proposition-1", "ring_concept": "ring-center", "score": 0.6697}
+{"detectors": {"statement": 0.6697}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "ideal", "score": 0.6697}
+{"detectors": {"statement": 0.6694}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-zn", "score": 0.6694}
+{"detectors": {"mathlib": 0.7942, "statement": 0.5443}, "group_concept": "third-sylow-theorem", "ring_concept": "eisenstein-criterion", "score": 0.6693}
+{"detectors": {"mathlib": 0.7694, "statement": 0.569}, "group_concept": "cyclic-theorem-cyclic-subgroups", "ring_concept": "ring-center", "score": 0.6692}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5688}, "group_concept": "normal-theorem-2", "ring_concept": "ring-homomorphism-properties", "score": 0.6691}
+{"detectors": {"statement": 0.669}, "group_concept": "sylow-theorem-pq-cyclic", "ring_concept": "local-ring", "score": 0.669}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5686}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-canonical-homomorphism", "score": 0.669}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5683}, "group_concept": "third-isomorphism-theorem", "ring_concept": "maximal-ideal-iff-field", "score": 0.6689}
+{"detectors": {"statement": 0.6688}, "group_concept": "normal-example-abelian", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6688}
+{"detectors": {"statement": 0.6688}, "group_concept": "simple-group", "ring_concept": "trivial-ideals", "score": 0.6688}
+{"detectors": {"statement": 0.6688}, "group_concept": "sylow-example-group-48", "ring_concept": "rings-example-integer-ideal", "score": 0.6688}
+{"detectors": {"statement": 0.6686}, "group_concept": "simple-group", "ring_concept": "rings-example-subring-chain", "score": 0.6686}
+{"detectors": {"statement": 0.6686}, "group_concept": "normal-example-abelian", "ring_concept": "ring-finitely-generated", "score": 0.6686}
+{"detectors": {"statement": 0.6682}, "group_concept": "normal-subgroup", "ring_concept": "rings-example-trivial-ideal", "score": 0.6682}
+{"detectors": {"statement": 0.6682}, "group_concept": "cyclic-example-2n", "ring_concept": "gaussian-integers", "score": 0.6682}
+{"detectors": {"statement": 0.6682}, "group_concept": "struct-example-z-series", "ring_concept": "rings-example-gaussian-integers", "score": 0.6682}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5669}, "group_concept": "cosets-lemma-theorem-1", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6681}
+{"detectors": {"statement": 0.668}, "group_concept": "isomorph-theorem-4", "ring_concept": "char-p-contains-zp", "score": 0.668}
+{"detectors": {"statement": 0.668}, "group_concept": "groups-proposition-8", "ring_concept": "cancellation-iff-domain", "score": 0.668}
+{"detectors": {"statement": 0.668}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-gaussian-integers", "score": 0.668}
+{"detectors": {"statement": 0.668}, "group_concept": "simple-group", "ring_concept": "maximal-ideal-is-prime", "score": 0.668}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5665}, "group_concept": "euler-theorem", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6679}
+{"detectors": {"statement": 0.6678}, "group_concept": "cyclic-example-s3-not-cyclic", "ring_concept": "rings-example-field", "score": 0.6678}
+{"detectors": {"statement": 0.6678}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-finitely-generated", "score": 0.6678}
+{"detectors": {"statement": 0.6678}, "group_concept": "isomorphism", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6678}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5663}, "group_concept": "second-sylow-theorem", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6678}
+{"detectors": {"mathlib": 0.6104, "statement": 0.7252}, "group_concept": "fermat-little-theorem", "ring_concept": "eisenstein-criterion", "score": 0.6678}
+{"detectors": {"statement": 0.6676}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "rings-example-homo", "score": 0.6676}
+{"detectors": {"statement": 0.6676}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "local-ring", "score": 0.6676}
+{"detectors": {"statement": 0.6676}, "group_concept": "normal-example-s3", "ring_concept": "rings-example-trivial-ideal", "score": 0.6676}
+{"detectors": {"mathlib": 0.6583, "statement": 0.677}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-canonical-homomorphism", "score": 0.6676}
+{"detectors": {"statement": 0.6676}, "group_concept": "groups-example-subgroup-h", "ring_concept": "ring-of-integers-localized-at", "score": 0.6676}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5657}, "group_concept": "double-coset", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6675}
+{"detectors": {"statement": 0.6674}, "group_concept": "isomorph-theorem-2", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6674}
+{"detectors": {"statement": 0.6674}, "group_concept": "matrix-inverse-matrix", "ring_concept": "rings-example-m2", "score": 0.6674}
+{"detectors": {"statement": 0.6674}, "group_concept": "cyclic-example-u9", "ring_concept": "rings-example-subring-chain", "score": 0.6674}
+{"detectors": {"statement": 0.6674}, "group_concept": "kernel", "ring_concept": "evaluation-homomorphisms", "score": 0.6674}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5655}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.6674}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5653}, "group_concept": "cyclic-proposition-subgrp-order", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6673}
+{"detectors": {"statement": 0.6672}, "group_concept": "special-linear-group", "ring_concept": "multiplicative-subset", "score": 0.6672}
+{"detectors": {"statement": 0.6672}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-subring-chain", "score": 0.6672}
+{"detectors": {"statement": 0.6672}, "group_concept": "permute-theorem-1", "ring_concept": "ring-of-quotients", "score": 0.6672}
+{"detectors": {"statement": 0.667}, "group_concept": "permute-example-s4", "ring_concept": "rings-example-homo", "score": 0.667}
+{"detectors": {"statement": 0.667}, "group_concept": "permute-example-transpositions", "ring_concept": "rings-example-noncommutative", "score": 0.667}
+{"detectors": {"statement": 0.667}, "group_concept": "isomorphic-groups", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.667}
+{"detectors": {"statement": 0.6668}, "group_concept": "cyclic-example-2n", "ring_concept": "divides", "score": 0.6668}
+{"detectors": {"statement": 0.6668}, "group_concept": "homomorph-theorem-1", "ring_concept": "local-ring", "score": 0.6668}
+{"detectors": {"statement": 0.6668}, "group_concept": "cyclic-example-complex-add", "ring_concept": "poly-example-integral-domains", "score": 0.6668}
+{"detectors": {"statement": 0.6668}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "ring-of-integers-localized-at", "score": 0.6668}
+{"detectors": {"statement": 0.6668}, "group_concept": "simple-group", "ring_concept": "rings-example-prime-ideal", "score": 0.6668}
+{"detectors": {"mathlib": 0.8291, "statement": 0.5043}, "group_concept": "permute-theorem-5", "ring_concept": "coefficients", "score": 0.6667}
+{"detectors": {"statement": 0.6666}, "group_concept": "groups-proposition-5", "ring_concept": "cancellation-iff-domain", "score": 0.6666}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5639}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "ring-center", "score": 0.6666}
+{"detectors": {"statement": 0.6666}, "group_concept": "heisenberg-group", "ring_concept": "rings-example-noncommutative", "score": 0.6666}
+{"detectors": {"mathlib": 0.7343, "statement": 0.5987}, "group_concept": "third-isomorphism-theorem", "ring_concept": "quotient-ring-exists", "score": 0.6665}
+{"detectors": {"statement": 0.6664}, "group_concept": "isomorph-corollary-4", "ring_concept": "eisenstein-criterion", "score": 0.6664}
+{"detectors": {"statement": 0.6664}, "group_concept": "roots-of-unity", "ring_concept": "domains-example-not-a-ufd", "score": 0.6664}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5635}, "group_concept": "cyclic-corollary-1", "ring_concept": "maximal-ideal-is-prime", "score": 0.6664}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5635}, "group_concept": "cosets-theorem-4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6664}
+{"detectors": {"statement": 0.6664}, "group_concept": "permute-example-cycle-notation", "ring_concept": "rings-example-matrix-z2", "score": 0.6664}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5633}, "group_concept": "cosets-lemma-theorem-1", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6663}
+{"detectors": {"statement": 0.6662}, "group_concept": "groups-example-subgroup-h", "ring_concept": "domains-example-rational-polys", "score": 0.6662}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5631}, "group_concept": "third-isomorphism-theorem", "ring_concept": "prime-ideal-iff-domain", "score": 0.6662}
+{"detectors": {"statement": 0.6662}, "group_concept": "isomorphism", "ring_concept": "rings-example-homo", "score": 0.6662}
+{"detectors": {"statement": 0.6658}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "multiplicative-subset", "score": 0.6658}
+{"detectors": {"statement": 0.6656}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6656}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5616}, "group_concept": "actions-lemma-gset", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6655}
+{"detectors": {"statement": 0.6654}, "group_concept": "subgroup", "ring_concept": "ring-of-quotients", "score": 0.6654}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5614}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6654}
+{"detectors": {"statement": 0.6654}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-field", "score": 0.6654}
+{"detectors": {"statement": 0.6652}, "group_concept": "orthogonal-matrix", "ring_concept": "rings-example-m2", "score": 0.6652}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5608}, "group_concept": "permute-theorem-1", "ring_concept": "ring-center", "score": 0.6651}
+{"detectors": {"statement": 0.665}, "group_concept": "struct-example-composition-series", "ring_concept": "rings-example-subring-chain", "score": 0.665}
+{"detectors": {"statement": 0.665}, "group_concept": "cyclic-example-s3-not-cyclic", "ring_concept": "domains-example-not-a-ufd", "score": 0.665}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5606}, "group_concept": "groups-proposition-3", "ring_concept": "divisibility-ideal-inclusion", "score": 0.665}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5604}, "group_concept": "cauchy-theorem", "ring_concept": "polynomial-division-algorithm", "score": 0.6649}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5602}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "maximal-ideal-is-prime", "score": 0.6648}
+{"detectors": {"mathlib": 0.7694, "statement": 0.56}, "group_concept": "actions-lemma-gset", "ring_concept": "gauss-lemma-primitive", "score": 0.6647}
+{"detectors": {"statement": 0.6646}, "group_concept": "matrix-example-on-preserves-length", "ring_concept": "rings-example-noncommutative", "score": 0.6646}
+{"detectors": {"statement": 0.6646}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "maximal-ideal-iff-field", "score": 0.6646}
+{"detectors": {"statement": 0.6646}, "group_concept": "first-isomorphism-theorem", "ring_concept": "evaluation-homomorphisms", "score": 0.6646}
+{"detectors": {"statement": 0.6644}, "group_concept": "cyclic-example-complex-add", "ring_concept": "domains-example-gaussian-valuation", "score": 0.6644}
+{"detectors": {"statement": 0.6644}, "group_concept": "normal-theorem-normal-equivalents", "ring_concept": "multiplicative-subset", "score": 0.6644}
+{"detectors": {"statement": 0.6644}, "group_concept": "cyclic-proposition-3", "ring_concept": "rings-example-subring-chain", "score": 0.6644}
+{"detectors": {"statement": 0.6644}, "group_concept": "isomorphism", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6644}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5592}, "group_concept": "cyclic-proposition-subgrp-order", "ring_concept": "polynomial-division-algorithm", "score": 0.6643}
+{"detectors": {"statement": 0.6642}, "group_concept": "cyclic-example-2n", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.6642}
+{"detectors": {"mathlib": 0.7694, "statement": 0.559}, "group_concept": "groups-proposition-3", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6642}
+{"detectors": {"statement": 0.6642}, "group_concept": "p-group", "ring_concept": "rings-example-zp-field", "score": 0.6642}
+{"detectors": {"statement": 0.6642}, "group_concept": "matrix-theorem-4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6642}
+{"detectors": {"statement": 0.664}, "group_concept": "isomorph-example-z2xz3", "ring_concept": "rings-example-zn", "score": 0.664}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5586}, "group_concept": "cyclic-corollary-1", "ring_concept": "divisibility-ideal-inclusion", "score": 0.664}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5584}, "group_concept": "commutator-subgroup", "ring_concept": "maximal-ideal-is-prime", "score": 0.6639}
+{"detectors": {"statement": 0.6638}, "group_concept": "kernel", "ring_concept": "field-of-fractions-exists", "score": 0.6638}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5582}, "group_concept": "cauchy-theorem", "ring_concept": "characteristic-order-lemma", "score": 0.6638}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5578}, "group_concept": "kernel", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6636}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5578}, "group_concept": "isomorph-theorem-2", "ring_concept": "integer-polynomial-is-ufd", "score": 0.6636}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5578}, "group_concept": "cauchy-theorem", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6636}
+{"detectors": {"statement": 0.6635}, "group_concept": "right-regular-representation", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6635}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5576}, "group_concept": "isomorph-theorem-4", "ring_concept": "ring-canonical-homomorphism", "score": 0.6635}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5576}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "ring-kernel", "score": 0.6635}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5576}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-center", "score": 0.6635}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5574}, "group_concept": "struct-theorem-2", "ring_concept": "ring-kernel", "score": 0.6634}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5572}, "group_concept": "permute-theorem-4", "ring_concept": "ring-center", "score": 0.6633}
+{"detectors": {"statement": 0.6633}, "group_concept": "normal-subgroup", "ring_concept": "right-ideals", "score": 0.6633}
+{"detectors": {"statement": 0.6631}, "group_concept": "cyclic-example-2n", "ring_concept": "multiplicative-subset", "score": 0.6631}
+{"detectors": {"statement": 0.6631}, "group_concept": "circle-group", "ring_concept": "rings-example-field", "score": 0.6631}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5568}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "maximal-ideal-is-prime", "score": 0.6631}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5566}, "group_concept": "commutator-subgroup", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.663}
+{"detectors": {"statement": 0.6629}, "group_concept": "groups-example-sl2", "ring_concept": "rings-example-noncommutative", "score": 0.6629}
+{"detectors": {"mathlib": 0.8291, "statement": 0.4967}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.6629}
+{"detectors": {"statement": 0.6629}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-homo", "score": 0.6629}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5561}, "group_concept": "sylow-lemma-hk-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.6628}
+{"detectors": {"statement": 0.6627}, "group_concept": "isomorphic-groups", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-prime-ideal", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "permute-example-s4", "ring_concept": "rings-example-matrix", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "normal-example-s3", "ring_concept": "prime-ideal-iff-domain", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "struct-example-abelian-540", "ring_concept": "rings-example-homo", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "isomorph-corollary-relatively-prime", "ring_concept": "eisenstein-criterion", "score": 0.6627}
+{"detectors": {"statement": 0.6627}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-integers", "score": 0.6627}
+{"detectors": {"statement": 0.6625}, "group_concept": "p-group", "ring_concept": "rings-example-homo", "score": 0.6625}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5557}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "prime-ideal-iff-domain", "score": 0.6625}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5557}, "group_concept": "cosets-theorem-theorem-2", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6625}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5557}, "group_concept": "isomorph-theorem-4", "ring_concept": "eisenstein-criterion", "score": 0.6625}
+{"detectors": {"statement": 0.6625}, "group_concept": "example-group-99-subgroups", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6625}
+{"detectors": {"statement": 0.6625}, "group_concept": "trivial-subgroup", "ring_concept": "rings-example-trivial-ideal", "score": 0.6625}
+{"detectors": {"statement": 0.6625}, "group_concept": "normal-example-s3", "ring_concept": "ring-kernel-is-ideal", "score": 0.6625}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5557}, "group_concept": "sylow-corollary-1", "ring_concept": "ring-homomorphism-properties", "score": 0.6625}
+{"detectors": {"statement": 0.6623}, "group_concept": "matrix-orthogonal", "ring_concept": "rings-example-m2", "score": 0.6623}
+{"detectors": {"statement": 0.6623}, "group_concept": "matrix-example-determinant", "ring_concept": "rings-example-matrix", "score": 0.6623}
+{"detectors": {"statement": 0.6623}, "group_concept": "normal-lemma-3-normal-3cycle", "ring_concept": "prime-ideal-iff-domain", "score": 0.6623}
+{"detectors": {"statement": 0.6623}, "group_concept": "sylow-example-group-56", "ring_concept": "domains-example-q-xy", "score": 0.6623}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5549}, "group_concept": "canonical-homomorphism", "ring_concept": "prime-ideal-iff-domain", "score": 0.6621}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5549}, "group_concept": "cyclic-proposition-subgrp-order", "ring_concept": "ring-homomorphism-properties", "score": 0.6621}
+{"detectors": {"statement": 0.6621}, "group_concept": "struct-example-infinite-groups", "ring_concept": "rings-example-subring-chain", "score": 0.6621}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5549}, "group_concept": "cyclic-theorem-cyclic-subgroups", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6621}
+{"detectors": {"statement": 0.6621}, "group_concept": "groups-proposition-zn-equiv-classes", "ring_concept": "rings-example-noncommutative", "score": 0.6621}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5547}, "group_concept": "permute-proposition-2", "ring_concept": "divisibility-ideal-inclusion", "score": 0.662}
+{"detectors": {"statement": 0.6619}, "group_concept": "subgroup", "ring_concept": "rings-example-trivial-ideal", "score": 0.6619}
+{"detectors": {"statement": 0.6619}, "group_concept": "group-of-units", "ring_concept": "ring-of-integers-localized-at", "score": 0.6619}
+{"detectors": {"mathlib": 0.4586, "statement": 0.8651}, "group_concept": "canonical-homomorphism", "ring_concept": "ring-kernel-is-ideal", "score": 0.6619}
+{"detectors": {"statement": 0.6619}, "group_concept": "subgroup", "ring_concept": "multiplicative-subset", "score": 0.6619}
+{"detectors": {"statement": 0.6619}, "group_concept": "isomorph-example-z2xz2", "ring_concept": "rings-example-matrix", "score": 0.6619}
+{"detectors": {"mathlib": 0.9282, "statement": 0.3952}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "pid-is-ufd", "score": 0.6617}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5537}, "group_concept": "cosets-corollary-theorem-8", "ring_concept": "ring-homomorphism-properties", "score": 0.6615}
+{"detectors": {"statement": 0.6615}, "group_concept": "matrix-proposition-1", "ring_concept": "ring-of-polynomials-in-two-indeterminates-x-and-y-with-coefficients-in", "score": 0.6615}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5535}, "group_concept": "groups-theorem-exponent-laws", "ring_concept": "indeterminate", "score": 0.6614}
+{"detectors": {"statement": 0.6613}, "group_concept": "isomorph-example-real", "ring_concept": "multiplicative-subset", "score": 0.6613}
+{"detectors": {"statement": 0.6613}, "group_concept": "groups-proposition-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6613}
+{"detectors": {"statement": 0.6611}, "group_concept": "simple-group", "ring_concept": "rings-example-matrix", "score": 0.6611}
+{"detectors": {"statement": 0.6611}, "group_concept": "struct-example-z-series", "ring_concept": "gaussian-integers", "score": 0.6611}
+{"detectors": {"statement": 0.6611}, "group_concept": "double-coset", "ring_concept": "field-of-fractions-is-field", "score": 0.6611}
+{"detectors": {"statement": 0.6611}, "group_concept": "groups-example-sl2", "ring_concept": "multiplicative-subset", "score": 0.6611}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5529}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6611}
+{"detectors": {"statement": 0.6611}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "nilpotent", "score": 0.6611}
+{"detectors": {"statement": 0.6609}, "group_concept": "struct-example-infinite-groups", "ring_concept": "ring-finitely-generated", "score": 0.6609}
+{"detectors": {"statement": 0.6609}, "group_concept": "cyclic-example-u9", "ring_concept": "integer-polynomial-is-ufd", "score": 0.6609}
+{"detectors": {"statement": 0.6609}, "group_concept": "normal-theorem-2", "ring_concept": "ring-finitely-generated", "score": 0.6609}
+{"detectors": {"statement": 0.6609}, "group_concept": "sylow-example-group-pn", "ring_concept": "local-ring", "score": 0.6609}
+{"detectors": {"mathlib": 0.8291, "statement": 0.4927}, "group_concept": "fundamental-theorem-finite-abelian-groups", "ring_concept": "cyclotomic-polynomial", "score": 0.6609}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5523}, "group_concept": "quotient-group", "ring_concept": "maximal-ideal-is-prime", "score": 0.6608}
+{"detectors": {"statement": 0.6607}, "group_concept": "isomorph-theorem-1", "ring_concept": "ring-homomorphism", "score": 0.6607}
+{"detectors": {"statement": 0.6607}, "group_concept": "integers-mod-n", "ring_concept": "rings-example-2134x1531", "score": 0.6607}
+{"detectors": {"statement": 0.6607}, "group_concept": "permute-theorem-4", "ring_concept": "subring-criterion", "score": 0.6607}
+{"detectors": {"mathlib": 0.8291, "statement": 0.4917}, "group_concept": "struct-theorem-2", "ring_concept": "euclidean-is-pid", "score": 0.6604}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5511}, "group_concept": "stabilizer-subgroup", "ring_concept": "ring-center", "score": 0.6602}
+{"detectors": {"statement": 0.6601}, "group_concept": "struct-lemma-direct-product-p-groups", "ring_concept": "rings-example-zn", "score": 0.6601}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5509}, "group_concept": "first-sylow-theorem", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6601}
+{"detectors": {"statement": 0.6601}, "group_concept": "homomorph-example-z7", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6601}
+{"detectors": {"statement": 0.6601}, "group_concept": "isomorph-example-z2xz2", "ring_concept": "domains-example-not-a-ufd", "score": 0.6601}
+{"detectors": {"statement": 0.6599}, "group_concept": "struct-example-z-series", "ring_concept": "multiplicative-subset", "score": 0.6599}
+{"detectors": {"statement": 0.6599}, "group_concept": "isomorph-example-z2n", "ring_concept": "domains-example-rational-polys", "score": 0.6599}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5504}, "group_concept": "inner-automorphism", "ring_concept": "ring-homomorphism-properties", "score": 0.6599}
+{"detectors": {"statement": 0.6597}, "group_concept": "groups-proposition-zn-equiv-classes", "ring_concept": "associates", "score": 0.6597}
+{"detectors": {"mathlib": 0.7694, "statement": 0.55}, "group_concept": "cyclic-theorem-subgroup", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6597}
+{"detectors": {"statement": 0.6597}, "group_concept": "integers-as-group", "ring_concept": "domains-example-gaussian-valuation", "score": 0.6597}
+{"detectors": {"statement": 0.6597}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "rings-example-field", "score": 0.6597}
+{"detectors": {"statement": 0.6597}, "group_concept": "integers-mod-6-multiplication", "ring_concept": "rings-example-matrix", "score": 0.6597}
+{"detectors": {"mathlib": 0.7694, "statement": 0.55}, "group_concept": "groups-theorem-exponent-laws", "ring_concept": "ring-homomorphism-properties", "score": 0.6597}
+{"detectors": {"statement": 0.6597}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6597}
+{"detectors": {"statement": 0.6597}, "group_concept": "isomorph-example-r2-product", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6597}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5498}, "group_concept": "fermat-little-theorem", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6596}
+{"detectors": {"statement": 0.6595}, "group_concept": "homomorph-example-gl2", "ring_concept": "rings-example-continuous-function-homomorph", "score": 0.6595}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5496}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "factor-theorem", "score": 0.6595}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5494}, "group_concept": "isomorph-theorem-3", "ring_concept": "ring-canonical-homomorphism", "score": 0.6594}
+{"detectors": {"statement": 0.6593}, "group_concept": "isomorph-example-z4", "ring_concept": "evaluation-is-homomorphism", "score": 0.6593}
+{"detectors": {"statement": 0.6593}, "group_concept": "matrix-example-determinant", "ring_concept": "rings-example-noncommutative", "score": 0.6593}
+{"detectors": {"statement": 0.6593}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-homomorphism", "score": 0.6593}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5492}, "group_concept": "cyclic-theorem-cyclic-orders", "ring_concept": "coefficients", "score": 0.6593}
+{"detectors": {"statement": 0.6593}, "group_concept": "orthogonal-group-2-example", "ring_concept": "rings-example-matrix", "score": 0.6593}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5492}, "group_concept": "homomorph-proposition-homorphism-subgroup", "ring_concept": "maximal-ideal-iff-field", "score": 0.6593}
+{"detectors": {"statement": 0.6593}, "group_concept": "permute-example-s5", "ring_concept": "domains-example-not-a-ufd", "score": 0.6593}
+{"detectors": {"statement": 0.6591}, "group_concept": "cyclic-product-coprime-order", "ring_concept": "rings-example-homo", "score": 0.6591}
+{"detectors": {"statement": 0.6591}, "group_concept": "simple-group", "ring_concept": "rings-example-trivial-ideal", "score": 0.6591}
+{"detectors": {"statement": 0.6591}, "group_concept": "homomorph-example-circle-group", "ring_concept": "ring-canonical-homomorphism", "score": 0.6591}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5488}, "group_concept": "commutator-subgroup", "ring_concept": "ring-homomorphism-properties", "score": 0.6591}
+{"detectors": {"statement": 0.6591}, "group_concept": "alternating-group-simple", "ring_concept": "local-ring", "score": 0.6591}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5486}, "group_concept": "trivial-subgroup", "ring_concept": "ring-center", "score": 0.659}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5486}, "group_concept": "homomorphic-image", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.659}
+{"detectors": {"statement": 0.6589}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "rings-example-q-sqrt2", "score": 0.6589}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5484}, "group_concept": "groups-proposition-inverse-of-products", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6589}
+{"detectors": {"statement": 0.6589}, "group_concept": "cyclic-example-z3", "ring_concept": "rings-example-noncommutative", "score": 0.6589}
+{"detectors": {"statement": 0.6587}, "group_concept": "normal-example-factor_dn", "ring_concept": "rings-example-field", "score": 0.6587}
+{"detectors": {"mathlib": 0.8291, "statement": 0.4882}, "group_concept": "normal-lemma-1-normal-3cycle", "ring_concept": "coefficients", "score": 0.6587}
+{"detectors": {"statement": 0.6587}, "group_concept": "groups-example-zn-arithmetic-laws", "ring_concept": "rings-example-z12-ideal", "score": 0.6587}
+{"detectors": {"statement": 0.6587}, "group_concept": "normal-example-factor-z3", "ring_concept": "rings-example-noncommutative", "score": 0.6587}
+{"detectors": {"statement": 0.6587}, "group_concept": "isomorphic-series", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6587}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5476}, "group_concept": "semidirect-product", "ring_concept": "ring-center", "score": 0.6585}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5476}, "group_concept": "inner-automorphism", "ring_concept": "ring-canonical-homomorphism", "score": 0.6585}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5474}, "group_concept": "cauchy-theorem", "ring_concept": "chinese-remainder-theorem", "score": 0.6584}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5472}, "group_concept": "third-isomorphism-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6583}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5472}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "factor-theorem", "score": 0.6583}
+{"detectors": {"statement": 0.6583}, "group_concept": "isomorph-example-z4", "ring_concept": "ring-first-isomorphism-theorem", "score": 0.6583}
+{"detectors": {"mathlib": 0.5824, "statement": 0.7341}, "group_concept": "quotient-group", "ring_concept": "quotient-ring", "score": 0.6582}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5466}, "group_concept": "cauchy-theorem-abelian-case", "ring_concept": "factor-theorem", "score": 0.658}
+{"detectors": {"statement": 0.6579}, "group_concept": "cyclic-proposition-3", "ring_concept": "ring-center", "score": 0.6579}
+{"detectors": {"statement": 0.6579}, "group_concept": "struct-example-z-series", "ring_concept": "rings-example-integers", "score": 0.6579}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5464}, "group_concept": "second-isomorphism-theorem", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6579}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5462}, "group_concept": "alternating-group-simple", "ring_concept": "maximal-ideal-is-prime", "score": 0.6578}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5462}, "group_concept": "alternating-group-simple", "ring_concept": "ring-homomorphism-properties", "score": 0.6578}
+{"detectors": {"statement": 0.6576}, "group_concept": "matrix-orthogonal", "ring_concept": "rings-example-matrix-z2", "score": 0.6576}
+{"detectors": {"statement": 0.6576}, "group_concept": "normal-subgroup", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6576}
+{"detectors": {"statement": 0.6576}, "group_concept": "normal-example-abelian", "ring_concept": "domains-example-rational-polys", "score": 0.6576}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5456}, "group_concept": "quotient-group", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.6575}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5456}, "group_concept": "conjugate-elements", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6575}
+{"detectors": {"statement": 0.6574}, "group_concept": "permute-example-s4-nonabelian", "ring_concept": "rings-example-matrix-z2", "score": 0.6574}
+{"detectors": {"statement": 0.6574}, "group_concept": "sylow-example-group-20-not-simple", "ring_concept": "rings-example-system-mod-4-5-9-7", "score": 0.6574}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5452}, "group_concept": "commutator-subgroup", "ring_concept": "pid-maximal-iff-irreducible", "score": 0.6573}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5452}, "group_concept": "quotient-group", "ring_concept": "primitive-polynomial", "score": 0.6573}
+{"detectors": {"statement": 0.6572}, "group_concept": "isomorph-corollary-relatively-prime", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "isomorphism", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "isomorph-example-z2n", "ring_concept": "rings-example-integer-ideal", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "normal-example-factor_dn", "ring_concept": "field-of-fractions-exists", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "permute-example-s5", "ring_concept": "ring-arithmetic-identities", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "groups-example-zn-arithmetic-laws", "ring_concept": "multiplicative-subset", "score": 0.6572}
+{"detectors": {"statement": 0.6572}, "group_concept": "homomorphism", "ring_concept": "ring-kernel", "score": 0.6572}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5445}, "group_concept": "permute-theorem-even-and-odd", "ring_concept": "ring-canonical-homomorphism-def", "score": 0.657}
+{"detectors": {"statement": 0.657}, "group_concept": "normal-example-factor_dn", "ring_concept": "polynomial-ring-pid", "score": 0.657}
+{"detectors": {"statement": 0.657}, "group_concept": "isomorph-theorem-4", "ring_concept": "rings-example-zp-field", "score": 0.657}
+{"detectors": {"statement": 0.657}, "group_concept": "groups-example-gl2-subgroup", "ring_concept": "rings-example-gaussian-integers", "score": 0.657}
+{"detectors": {"statement": 0.6568}, "group_concept": "integers-mod-n", "ring_concept": "poly-example-integral-domains", "score": 0.6568}
+{"detectors": {"statement": 0.6568}, "group_concept": "normal-example-factor-s3", "ring_concept": "ring-third-isomorphism-theorem", "score": 0.6568}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5441}, "group_concept": "cyclic-theorem-cyclic-subgroups", "ring_concept": "integers-ideals-principal", "score": 0.6568}
+{"detectors": {"statement": 0.6568}, "group_concept": "normal-example-s3", "ring_concept": "integers-ideals-principal", "score": 0.6568}
+{"detectors": {"statement": 0.6568}, "group_concept": "normal-example-abelian", "ring_concept": "pid", "score": 0.6568}
+{"detectors": {"statement": 0.6566}, "group_concept": "commutator-subgroup", "ring_concept": "ring-finitely-generated", "score": 0.6566}
+{"detectors": {"statement": 0.6564}, "group_concept": "normal-example-factor-s3", "ring_concept": "local-ring", "score": 0.6564}
+{"detectors": {"statement": 0.6564}, "group_concept": "normal-example-factor_dn", "ring_concept": "ideal", "score": 0.6564}
+{"detectors": {"statement": 0.6564}, "group_concept": "groups-proposition-8", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6564}
+{"detectors": {"statement": 0.6564}, "group_concept": "struct-example-z-series", "ring_concept": "local-ring", "score": 0.6564}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5433}, "group_concept": "cauchy-theorem", "ring_concept": "maximal-ideal-iff-irreducible", "score": 0.6563}
+{"detectors": {"statement": 0.6562}, "group_concept": "homomorph-example-gl2", "ring_concept": "rings-example-matrix", "score": 0.6562}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5429}, "group_concept": "cauchy-theorem-abelian-case", "ring_concept": "ring-homomorphism-properties", "score": 0.6561}
+{"detectors": {"statement": 0.656}, "group_concept": "groups-example-multiplicative-subgroup", "ring_concept": "poly-example-factor", "score": 0.656}
+{"detectors": {"mathlib": 0.7942, "statement": 0.5177}, "group_concept": "first-sylow-theorem", "ring_concept": "rational-roots-theorem", "score": 0.6559}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5425}, "group_concept": "second-sylow-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6559}
+{"detectors": {"mathlib": 0.8291, "statement": 0.4827}, "group_concept": "struct-theorem-2", "ring_concept": "multivariate-polynomial-is-ufd", "score": 0.6559}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5425}, "group_concept": "semidirect-product", "ring_concept": "prime-ideal-iff-domain", "score": 0.6559}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5423}, "group_concept": "alternating-group-simple", "ring_concept": "ring-center", "score": 0.6558}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5423}, "group_concept": "groups-of-order-p2-abelian", "ring_concept": "prime-ideal-iff-domain", "score": 0.6558}
+{"detectors": {"statement": 0.6558}, "group_concept": "sylow-example-5-sylow-subgroups", "ring_concept": "multiplicative-subset", "score": 0.6558}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5421}, "group_concept": "second-isomorphism-theorem", "ring_concept": "maximal-ideal-is-prime", "score": 0.6557}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5421}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6557}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5419}, "group_concept": "cauchy-theorem-abelian-case", "ring_concept": "divisibility-ideal-inclusion", "score": 0.6556}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5417}, "group_concept": "cayley-theorem", "ring_concept": "ring-canonical-homomorphism", "score": 0.6555}
+{"detectors": {"statement": 0.6554}, "group_concept": "nonzero-complex-numbers-as-group", "ring_concept": "multiplicative-subset", "score": 0.6554}
+{"detectors": {"statement": 0.6554}, "group_concept": "permutation-group", "ring_concept": "ring-of-quotients", "score": 0.6554}
+{"detectors": {"statement": 0.6554}, "group_concept": "orthogonal-group-2-example", "ring_concept": "rings-example-matrix-z2", "score": 0.6554}
+{"detectors": {"statement": 0.6554}, "group_concept": "normal-example-factor-s3", "ring_concept": "rings-example-principal-ideal", "score": 0.6554}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5413}, "group_concept": "cyclic-theorem-cyclic-orders", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6553}
+{"detectors": {"statement": 0.6552}, "group_concept": "homomorph-example-gn", "ring_concept": "ring-isomorphism", "score": 0.6552}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5411}, "group_concept": "first-sylow-theorem", "ring_concept": "ring-homomorphism-properties", "score": 0.6552}
+{"detectors": {"statement": 0.6552}, "group_concept": "p-subgroup", "ring_concept": "multiplicative-subset", "score": 0.6552}
+{"detectors": {"statement": 0.6552}, "group_concept": "isomorphic-groups", "ring_concept": "ring-second-isomorphism-theorem", "score": 0.6552}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5411}, "group_concept": "canonical-homomorphism", "ring_concept": "maximal-ideal-iff-field", "score": 0.6552}
+{"detectors": {"statement": 0.655}, "group_concept": "groups-example-zn-arithmetic-laws", "ring_concept": "domains-example-gaussian-valuation", "score": 0.655}
+{"detectors": {"statement": 0.655}, "group_concept": "integers-as-group", "ring_concept": "rings-example-matrix", "score": 0.655}
+{"detectors": {"statement": 0.655}, "group_concept": "struct-example-z-series", "ring_concept": "rings-example-subring-chain", "score": 0.655}
+{"detectors": {"statement": 0.655}, "group_concept": "gl2-example", "ring_concept": "rings-example-noncommutative", "score": 0.655}
+{"detectors": {"statement": 0.655}, "group_concept": "cyclic-example-2n", "ring_concept": "rings-example-q-sqrt2", "score": 0.655}
+{"detectors": {"mathlib": 0.7694, "statement": 0.5405}, "group_concept": "sylow-theorem-commutator-subgroup-theorem", "ring_concept": "polynomial-gcd-linear-combination", "score": 0.6549}
+{"detectors": {"statement": 0.6548}, "group_concept": "simple-group", "ring_concept": "rings-example-homo", "score": 0.6548}
+{"detectors": {"statement": 0.6548}, "group_concept": "cyclic-proposition-3", "ring_concept": "integral-domain", "score": 0.6548}
+{"detectors": {"statement": 0.6548}, "group_concept": "simple-group", "ring_concept": "integers-ideals-principal", "score": 0.6548}
+{"detectors": {"statement": 0.6548}, "group_concept": "cyclic-example-z3", "ring_concept": "domains-example-rational-polys", "score": 0.6548}
+{"detectors": {"statement": 0.6548}, "group_concept": "integers-mod-n", "ring_concept": "rings-example-gaussian-integers", "score": 0.6548}
+{"detectors": {"statement": 0.6548}, "group_concept": "cyclic-proposition-3", "ring_concept": "commutative-ring", "score": 0.6548}
+{"detectors": {"statement": 0.6546}, "group_concept": "kernel", "ring_concept": "multiplicative-subset", "score": 0.6546}
+{"detectors": {"statement": 0.6546}, "group_concept": "cyclic-example-z16", "ring_concept": "rings-example-nz-ideal", "score": 0.6546}
+{"detectors": {"statement": 0.6546}, "group_concept": "linear-transformation", "ring_concept": "rings-example-m2", "score": 0.6546}
