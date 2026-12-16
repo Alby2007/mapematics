@@ -1,0 +1,302 @@
+# Layer-2 extraction for Ernst SubgroupsIsomorphisms (hand-authored, Brief 5).
+
+subgroups_isomorphisms-problem-1:
+  s:
+  - [term-intro_groups-group, 0.85, anticipating the subgroup definition]
+  p: []
+subgroups_isomorphisms-problem-r4-in-d4:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, comparing diagrams of R4 and D4]
+  p: []
+subgroups_isomorphisms-problem-r4-subgroup-d-4:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, copies of R4 inside D4 — subgroup intuition]
+  p: []
+subgroups_isomorphisms-definition-1:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.99, introduces the subgroup definition]
+  - [term-intro_groups-group, 0.95, a subgroup is a group in its own right]
+  - [term-intro_groups-binary-operation, 0.9, under the inherited operation]
+  p: []
+subgroups_isomorphisms-problem-informal-subgroup-criterion:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, which axioms to check]
+  - [term-intro_groups-group, 0.85, axioms]
+  p: []
+subgroups_isomorphisms-theorem-subgroup-criterion:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.99, the two-step subgroup criterion]
+  - [term-intro_groups-inverse, 0.9, closure under inverses]
+  - [term-intro_groups-binary-operation, 0.85, closure under the operation]
+  p: []
+subgroups_isomorphisms-theorem-trivial-subgroup:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.99, the trivial subgroup]
+  - [term-intro_groups-identity, 0.9, the identity element]
+  p: []
+subgroups_isomorphisms-problem-5:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.85, trivial subgroup diagram]
+  p: []
+subgroups_isomorphisms-theorem-improper-subgroup:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, G is a subgroup of itself]
+  p: []
+subgroups_isomorphisms-theorem-smallest-subgroup-containing-s:
+  s:
+  - [term-intro_groups-group-generated-by-s, 0.99, the generated subgroup is smallest]
+  - [term-subgroups_isomorphisms-subgroup, 0.95, subgroup]
+  p: []
+subgroups_isomorphisms-example-1:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.85, cyclic subgroup example]
+  p: []
+subgroups_isomorphisms-problem-6:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.85, generated subgroup diagram]
+  p: []
+subgroups_isomorphisms-problem-7:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.8, trivial subgroup of D3]
+  p: []
+subgroups_isomorphisms-problem-subgroups-d4:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, testing subsets of D4]
+  p: []
+subgroups_isomorphisms-problem-9:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.8, Q8 diagram reading]
+  p: []
+subgroups_isomorphisms-problem-10:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.85, vector subgroups of R3]
+  p: []
+subgroups_isomorphisms-problem-n-z:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, even integers form a subgroup]
+  - [subgroups_isomorphisms-theorem-subgroup-criterion, 0.85, via the criterion]
+  p: []
+subgroups_isomorphisms-problem-12:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.8, subgroups of D8]
+  p: []
+subgroups_isomorphisms-problem-13:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.85, finite subgroups of nonzero reals]
+  p: []
+subgroups_isomorphisms-problem-14:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, different operations mean not a subgroup]
+  p: []
+subgroups_isomorphisms-theorem-5:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, subgroups of abelian groups are abelian]
+  - [term-intro_groups-commutative, 0.85, abelianness]
+  p: []
+subgroups_isomorphisms-problem-15:
+  s:
+  - [subgroups_isomorphisms-theorem-5, 0.9, converse question]
+  p: []
+subgroups_isomorphisms-theorem-6:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.95, the center is an abelian subgroup]
+  - [term-intro_groups-commutative, 0.8, abelian]
+  p: []
+subgroups_isomorphisms-problem-16:
+  s:
+  - [subgroups_isomorphisms-theorem-6, 0.85, computing centers]
+  p: []
+subgroups_isomorphisms-theorem-7:
+  s:
+  - [term-intro_groups-group-generated-by-s, 0.95, redundant generators]
+  p: []
+subgroups_isomorphisms-theorem-subgroup-intersection:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.99, intersection of subgroups is a subgroup]
+  - [subgroups_isomorphisms-theorem-subgroup-criterion, 0.8, via the criterion]
+  p: []
+subgroups_isomorphisms-problem-17:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, union need not be a subgroup]
+  p: []
+subgroups_isomorphisms-theorem-subgroup-generated-union:
+  s:
+  - [term-intro_groups-group-generated-by-s, 0.95, generated union is the smallest containing subgroup]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroup]
+  p: []
+subgroups_isomorphisms-problem-18:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of R5]
+  p: []
+subgroups_isomorphisms-problem-19:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of R6]
+  p: []
+subgroups_isomorphisms-problem-lattice-d3:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of D3]
+  p: []
+subgroups_isomorphisms-problem-21:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of S3]
+  p: []
+subgroups_isomorphisms-problem-22:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of D4]
+  p: []
+subgroups_isomorphisms-problem-23:
+  s:
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroups of Q8]
+  p: []
+subgroups_isomorphisms-problem-24:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, same diagram different generators — isomorphism intuition]
+  p: []
+subgroups_isomorphisms-theorem-10:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, matchings preserve order and generator count]
+  - [term-intro_groups-order, 0.85, same order]
+  p: []
+subgroups_isomorphisms-problem-25:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, matching question D4 vs Spin]
+  p: []
+subgroups_isomorphisms-problem-26:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, R4 vs V4]
+  p: []
+subgroups_isomorphisms-problem-27:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, D3 vs R6]
+  p: []
+subgroups_isomorphisms-problem-28:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, matching among R8 D4 Q8]
+  p: []
+subgroups_isomorphisms-problem-29:
+  s:
+  - [term-intro_groups-group, 0.8, light switch group]
+  p: []
+subgroups_isomorphisms-problem-30:
+  s:
+  - [term-intro_groups-group, 0.8, three switches]
+  p: []
+subgroups_isomorphisms-problem-31:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.8, table coloring comparison]
+  p: []
+subgroups_isomorphisms-problem-32:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, matching implies identical coloring]
+  p: []
+subgroups_isomorphisms-problem-33:
+  s:
+  - [subgroups_isomorphisms-problem-32, 0.9, converse question]
+  p: []
+subgroups_isomorphisms-problem-34:
+  s:
+  - [term-intro_groups-generating-set, 0.85, generating sets transport across matchings]
+  p: []
+subgroups_isomorphisms-theorem-11:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, matching iff identical table coloring]
+  p: []
+subgroups_isomorphisms-definition-iso:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.99, introduces isomorphism]
+  - [term-subgroups_isomorphisms-isomorphism, 0.99, the isomorphism map]
+  - [term-subgroups_isomorphisms-homomorphic-property, 0.95, the homomorphic property]
+  - [term-intro_groups-group, 0.9, between groups]
+  p: []
+subgroups_isomorphisms-problem-35:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, classifying small groups up to iso]
+  p: []
+subgroups_isomorphisms-problem-36:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.9, R additive vs positive reals multiplicative]
+  p: []
+subgroups_isomorphisms-problem-37:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.9, testing isomorphism maps]
+  p: []
+subgroups_isomorphisms-problem-38:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, Z iso to 2Z]
+  p: []
+subgroups_isomorphisms-theorem-hom-id:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, isomorphisms preserve identity]
+  - [term-intro_groups-identity, 0.9, identities]
+  p: []
+subgroups_isomorphisms-theorem-hom-inverse:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, isomorphisms preserve inverses]
+  - [term-intro_groups-inverse, 0.9, inverses]
+  p: []
+subgroups_isomorphisms-theorem-14:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, inverse map is an isomorphism]
+  p: []
+subgroups_isomorphisms-theorem-15:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, composition of isomorphisms]
+  p: []
+subgroups_isomorphisms-theorem-16:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.95, isomorphism is an equivalence relation]
+  p: []
+subgroups_isomorphisms-problem-39:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.85, single-element groups isomorphic]
+  p: []
+subgroups_isomorphisms-problem-40:
+  s:
+  - [term-intro_groups-group, 0.85, order-2 group table forced]
+  p: []
+subgroups_isomorphisms-problem-41:
+  s:
+  - [term-intro_groups-group, 0.85, order-3 table]
+  p: []
+subgroups_isomorphisms-problem-42:
+  s:
+  - [term-intro_groups-group, 0.85, order-4 tables]
+  - [intro_groups-theorem-11, 0.8, the latin square property constrains tables]
+  p: []
+subgroups_isomorphisms-theorem-image-of-cyclic-group:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, isomorphic image of cyclic is cyclic]
+  - [term-intro_groups-generating-set, 0.8, generation]
+  p: []
+subgroups_isomorphisms-problem-43:
+  s:
+  - [subgroups_isomorphisms-theorem-image-of-cyclic-group, 0.9, converse]
+  p: []
+subgroups_isomorphisms-theorem-18:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, abelian preserved]
+  - [term-intro_groups-commutative, 0.85, abelian]
+  p: []
+subgroups_isomorphisms-theorem-19:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, images of subgroups are subgroups]
+  - [term-subgroups_isomorphisms-subgroup, 0.9, subgroup]
+  p: []
+subgroups_isomorphisms-problem-44:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.8, conjugation maps]
+  p: []
+subgroups_isomorphisms-theorem-20:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.95, conjugation is an isomorphism]
+  - [term-intro_groups-inverse, 0.8, uses inverses]
+  p: []
+subgroups_isomorphisms-problem-45:
+  s:
+  - [term-subgroups_isomorphisms-isomorphism, 0.85, dropping one-to-one or onto]
+  p: []
+subgroups_isomorphisms-problem-46:
+  s:
+  - [term-subgroups_isomorphisms-isomorphic, 0.85, subgroup lattices of isomorphic groups]
+  - [term-subgroups_isomorphisms-subgroup, 0.8, lattices]
+  p: []

@@ -1,0 +1,370 @@
+# Layer-2 agent extraction for Ernst IntroGroups (hand-authored, Brief 5 Part C).
+# Statement edges mainly; p: empty throughout (no proofs in the book).
+
+intro_groups-problem-number-spinpossible-boards:
+  s: []
+  p: []
+intro_groups-problem-counting-spins:
+  s: []
+  p: []
+intro_groups-problem-3-different-spins:
+  s:
+  - [term-intro_groups-word, 0.9, words consisting of spins]
+  p: []
+intro_groups-problem-4:
+  s:
+  - [term-intro_groups-word, 0.9, net action of a word]
+  p: []
+intro_groups-problem-braid-relation:
+  s:
+  - [term-intro_groups-word, 0.85, shorter equivalent words]
+  p: []
+intro_groups-problem-6:
+  s:
+  - [term-intro_groups-word, 0.9, composition of net actions]
+  p: []
+intro_groups-problem-7:
+  s:
+  - [term-intro_groups-identity, 0.9, identity function exists]
+  p: []
+intro_groups-problem-kindergarten-algorthim:
+  s: []
+  p: []
+intro_groups-problem-9:
+  s: []
+  p: []
+intro_groups-problem-10:
+  s:
+  - [term-intro_groups-inverse, 0.85, undoing a scramble is inversion]
+  p: []
+intro_groups-problem-11:
+  s:
+  - [term-intro_groups-commutative, 0.85, order of application commuting]
+  p: []
+intro_groups-problem-12:
+  s:
+  - [term-intro_groups-minimal-generating-set, 0.9, minimal generating sets]
+  - [term-intro_groups-generating-set, 0.9, generating sets]
+  p: []
+intro_groups-problem-13:
+  s:
+  - [term-intro_groups-generating-set, 0.85, expressing spins in the set T]
+  p: []
+intro_groups-problem-14:
+  s:
+  - [term-intro_groups-minimal-generating-set, 0.9, minimality question for T]
+  p: []
+intro_groups-definition-1:
+  s:
+  - [term-intro_groups-binary-operation, 0.99, introduces the term]
+  p: []
+intro_groups-example-1:
+  s:
+  - [term-intro_groups-binary-operation, 0.95, examples of binary operations]
+  p: []
+intro_groups-problem-15:
+  s:
+  - [term-intro_groups-binary-operation, 0.95, testing matrix operations]
+  p: []
+intro_groups-problem-16:
+  s:
+  - [term-intro_groups-binary-operation, 0.95, union/intersection as operations]
+  p: []
+intro_groups-problem-17:
+  s:
+  - [term-intro_groups-binary-operation, 0.95, min as operation]
+  p: []
+intro_groups-problem-introducing-r4:
+  s:
+  - [term-intro_groups-binary-operation, 0.8, composition of rotations]
+  p: []
+intro_groups-problem-introducing-d3:
+  s:
+  - [term-intro_groups-binary-operation, 0.8, composition of symmetries]
+  p: []
+intro_groups-problem-introducing-d4:
+  s:
+  - [intro_groups-problem-introducing-d3, 0.85, same construction for the square]
+  p: []
+intro_groups-problem-introducing-s3:
+  s:
+  - [term-intro_groups-binary-operation, 0.8, permutation composition]
+  p: []
+intro_groups-problem-22:
+  s:
+  - [term-intro_groups-binary-operation, 0.9, composition is not an operation on the spins themselves]
+  p: []
+intro_groups-definition-2:
+  s:
+  - [term-intro_groups-binary-operation, 0.95, associativity/commutativity are properties of operations]
+  - [term-intro_groups-associative, 0.99, introduces associative]
+  - [term-intro_groups-commutative, 0.99, introduces commutative]
+  p: []
+intro_groups-problem-23:
+  s:
+  - [term-intro_groups-commutative, 0.95, examples of commutative operations]
+  p: []
+intro_groups-problem-24:
+  s:
+  - [term-intro_groups-commutative, 0.85, the exponent-square condition is commutativity-related]
+  p: []
+intro_groups-problem-25:
+  s:
+  - [term-intro_groups-associative, 0.9, testing associativity]
+  - [term-intro_groups-commutative, 0.85, and commutativity]
+  p: []
+intro_groups-theorem-function-comp-associative:
+  s:
+  - [term-intro_groups-associative, 0.95, function composition is associative]
+  - [term-intro_groups-binary-operation, 0.9, an operation on functions]
+  p: []
+intro_groups-example-example-table1:
+  s:
+  - [term-intro_groups-binary-operation, 0.85, operation tables]
+  p: []
+intro_groups-problem-table:
+  s:
+  - [term-intro_groups-binary-operation, 0.85, reading a table]
+  p: []
+intro_groups-problem-27:
+  s:
+  - [term-intro_groups-commutative, 0.9, table symmetry for commutativity]
+  p: []
+intro_groups-definition-group:
+  s:
+  - [term-intro_groups-group, 0.99, introduces the group definition]
+  - [term-intro_groups-binary-operation, 0.95, built on binary operations]
+  - [term-intro_groups-associative, 0.95, associativity axiom]
+  - [term-intro_groups-identity, 0.95, identity axiom]
+  - [term-intro_groups-inverse, 0.95, inverse axiom]
+  p: []
+intro_groups-problem-28:
+  s:
+  - [term-intro_groups-group, 0.9, closure is redundant given the operation type]
+  - [term-intro_groups-binary-operation, 0.85, operations are already closed]
+  p: []
+intro_groups-problem-29:
+  s:
+  - [term-intro_groups-group, 0.95, verifying the axioms for the puzzle groups]
+  - [term-intro_groups-order, 0.85, orders of groups]
+  p: []
+intro_groups-problem-30:
+  s:
+  - [term-intro_groups-group, 0.95, testing which pairs are groups]
+  p: []
+intro_groups-theorem-unique-id:
+  s:
+  - [term-intro_groups-group, 0.99, identity unique in groups]
+  - [term-intro_groups-identity, 0.95, the identity element]
+  p: []
+intro_groups-problem-31:
+  s:
+  - [term-intro_groups-group, 0.9, trivial group]
+  - [term-intro_groups-order, 0.85, order 1]
+  p: []
+intro_groups-theorem-3:
+  s:
+  - [term-intro_groups-group, 0.99, cancellation law in groups]
+  - [term-intro_groups-inverse, 0.9, cancellation uses inverses]
+  p: []
+intro_groups-problem-32:
+  s:
+  - [intro_groups-theorem-3, 0.9, the cancellation law fails for reals under multiplication]
+  p: []
+intro_groups-theorem-unique-inverse:
+  s:
+  - [term-intro_groups-group, 0.99, inverses unique]
+  - [term-intro_groups-inverse, 0.95, the inverse]
+  p: []
+intro_groups-theorem-unique-soln:
+  s:
+  - [term-intro_groups-group, 0.99, equations gx=h have unique solutions]
+  - [intro_groups-theorem-3, 0.85, uniqueness follows cancellation]
+  p: []
+intro_groups-theorem-6:
+  s:
+  - [term-intro_groups-group, 0.9, group property]
+  p: []
+intro_groups-theorem-7:
+  s:
+  - [term-intro_groups-inverse, 0.99, inverse of inverse]
+  - [term-intro_groups-group, 0.9, in groups]
+  p: []
+intro_groups-theorem-8:
+  s:
+  - [term-intro_groups-inverse, 0.99, inverse of a product reverses order]
+  - [term-intro_groups-group, 0.9, in groups]
+  p: []
+intro_groups-definition-exponents:
+  s:
+  - [term-intro_groups-group, 0.95, exponent notation in groups]
+  - [term-intro_groups-inverse, 0.85, negative exponents via inverses]
+  p: []
+intro_groups-theorem-exponents:
+  s:
+  - [intro_groups-definition-exponents, 0.95, laws of exponents use the notation]
+  - [term-intro_groups-group, 0.9, in groups]
+  p: []
+intro_groups-problem-33:
+  s:
+  - [intro_groups-theorem-exponents, 0.95, the exponent laws reinterpreted additively — the multiplicative/additive parallel]
+  p: []
+intro_groups-problem-34:
+  s:
+  - [term-intro_groups-commutative, 0.9, (ab)^2 = a^2 b^2 requires commutativity]
+  p: []
+intro_groups-definition-5:
+  s:
+  - [term-intro_groups-word, 0.99, introduces words]
+  - [term-intro_groups-group, 0.9, in a group]
+  - [term-intro_groups-inverse, 0.85, inverses in words]
+  p: []
+intro_groups-example-3:
+  s:
+  - [term-intro_groups-word, 0.9, examples of words]
+  p: []
+intro_groups-theorem-subgroup-generated-by-s:
+  s:
+  - [term-intro_groups-group-generated-by-s, 0.99, the generated subgroup]
+  - [term-intro_groups-group, 0.9, is itself a group]
+  - [term-intro_groups-generates, 0.9, generation]
+  p: []
+intro_groups-definition-6:
+  s:
+  - [term-intro_groups-generating-set, 0.99, introduces generating sets]
+  - [term-intro_groups-group-generated-by-s, 0.9, generation]
+  p: []
+intro_groups-example-4:
+  s:
+  - [term-intro_groups-generating-set, 0.9, spin generating sets]
+  p: []
+intro_groups-problem-35:
+  s:
+  - [term-intro_groups-generating-set, 0.9, R4 generated by rotation]
+  p: []
+intro_groups-problem-revisiting-d3:
+  s:
+  - [term-intro_groups-generating-set, 0.9, D3 generation by rotation and reflection]
+  - [term-intro_groups-word, 0.85, words in r and s]
+  p: []
+intro_groups-problem-alternate-d3:
+  s:
+  - [intro_groups-problem-revisiting-d3, 0.85, alternate generating set for D3]
+  - [term-intro_groups-generating-set, 0.85, generation]
+  p: []
+intro_groups-problem-revisiting-d4:
+  s:
+  - [term-intro_groups-generating-set, 0.85, D4 generation]
+  p: []
+intro_groups-problem-revisiting-s3:
+  s:
+  - [term-intro_groups-generating-set, 0.85, S3 generation by adjacent swaps]
+  p: []
+intro_groups-problem-40:
+  s:
+  - [term-intro_groups-minimal-generating-set, 0.9, Z generated by 1]
+  - [term-intro_groups-generating-set, 0.85, cyclic generation]
+  p: []
+intro_groups-problem-41:
+  s:
+  - [term-intro_groups-generating-set, 0.9, tables from generators]
+  p: []
+intro_groups-problem-42:
+  s:
+  - [term-intro_groups-inverse, 0.85, inverses readable from tables]
+  p: []
+intro_groups-problem-introducing-s2:
+  s:
+  - [term-intro_groups-binary-operation, 0.8, permutation composition for two coins]
+  p: []
+intro_groups-problem-introducing-v4:
+  s:
+  - [term-intro_groups-binary-operation, 0.8, rectangle symmetries]
+  - [term-intro_groups-group, 0.8, V4 as a group]
+  p: []
+intro_groups-theorem-11:
+  s:
+  - [term-intro_groups-group, 0.95, latin-square property of group tables]
+  - [intro_groups-theorem-unique-soln, 0.85, unique solutions force each element once per row]
+  p: []
+intro_groups-problem-v4not-r4coloring:
+  s:
+  - [term-intro_groups-group, 0.8, table comparison V4 vs R4]
+  p: []
+intro_groups-problem-46:
+  s:
+  - [term-intro_groups-group, 0.8, small spin group]
+  p: []
+intro_groups-problem-47:
+  s:
+  - [term-intro_groups-word, 0.85, words for a scramble]
+  p: []
+intro_groups-problem-cayley-alt-spin1x2:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, Cayley diagram reading]
+  p: []
+intro_groups-definition-7:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.99, introduces Cayley diagrams]
+  - [term-intro_groups-generating-set, 0.95, diagrams relative to generating sets]
+  - [term-intro_groups-group, 0.9, of a group]
+  p: []
+intro_groups-problem-introducing-r6:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, R6 diagram]
+  - [term-intro_groups-generating-set, 0.85, generated by rotation]
+  p: []
+intro_groups-problem-make-cayley-diagrams:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, constructing diagrams]
+  p: []
+intro_groups-problem-51:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, diagrams of Z]
+  p: []
+intro_groups-problem-two-groups-of-order-12:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.85, comparing diagrams]
+  p: []
+intro_groups-problem-changing-generators-for-cayley-diagram:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, generator dependence of diagrams]
+  - [term-intro_groups-generating-set, 0.85, different generating sets]
+  p: []
+intro_groups-problem-54:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, non-diagrams fail group properties]
+  p: []
+intro_groups-theorem-12:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.95, arrow uniqueness in diagrams]
+  - [intro_groups-theorem-unique-soln, 0.8, unique solutions force uniqueness]
+  p: []
+intro_groups-theorem-13:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.95, connectedness]
+  - [term-intro_groups-generating-set, 0.9, generation is what connects the diagram]
+  p: []
+intro_groups-problem-55:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, equal words as paths]
+  - [term-intro_groups-word, 0.85, words]
+  p: []
+intro_groups-theorem-14:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.95, cycles in finite diagrams]
+  p: []
+intro_groups-problem-56:
+  s:
+  - [term-intro_groups-generating-set, 0.9, inverses of generators generate]
+  - [term-intro_groups-inverse, 0.85, inverse elements]
+  p: []
+intro_groups-problem-57:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, cyclic group diagrams]
+  p: []
+intro_groups-problem-58:
+  s:
+  - [term-intro_groups-cayley-diagram, 0.9, abelian diagrams have commuting arrows]
+  - [term-intro_groups-commutative, 0.85, commutativity]
+  p: []
