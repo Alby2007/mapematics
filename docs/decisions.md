@@ -1407,3 +1407,22 @@ the final-generation one. sha256 of file recorded in the sample header.
 Full suite: 141 passed, 1 skipped (the skip is the API-key-dependent blind
 check). Brief-8-specific tests: 17 passed. Recorded here so the write-up
 can cite it.
+
+
+### brief-8-retest freeze (2026-12-16) — pre-registration
+
+Per the independent review, the dimension-cluster "mathlib boundary" claim
+in findings-8 is wrong: `commRing_strongRankCondition` exists in
+`Mathlib/LinearAlgebra/FreeModule/StrongRankCondition.lean` (line 39) for
+every nontrivial commutative ring; my earlier grep used a pattern that
+missed the `public instance (priority := 200)` declaration form, and the
+probe files furthermore never stated the instance goal correctly.
+
+Re-test scope, frozen before any new compile: exactly the three candidates
+t-dim-2, t-dim-4, u-finrank-ext, retested with `import Mathlib` (which
+includes the strong-rank-condition instance chain) plus the corrected
+instance knowledge. No other candidates are retested; no frozen artifact
+of Brief 8 changes. Outcomes are reported as a separately frozen re-test
+in a NEW findings note, never by editing findings-8. The re-test may use
+case splits on Nontrivial inside proofs (the frozen statements are
+unchanged); instances may be supplied manually inside proofs.
