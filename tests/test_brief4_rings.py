@@ -239,3 +239,26 @@ def test_cross_dependencies_report():
     assert rep["judson_cross_edges"] >= 10
     assert "null_model" in rep and rep["null_model"]["trials"] >= 100
     assert rep["mathlib_side"]["cross_edges_ring_to_group"] > 0
+
+
+# ---------- review sample hash check ----------
+
+def test_review_sample_ring_matches_alignment():
+    """The ring review sample must be generated from the CURRENT ring alignment:
+    the sha256 in its header must match, and every item's label must match the
+    alignment row. A stale sample fails this test — regenerate with
+    scripts/build_review_sample_ring.py."""
+    import hashlib
+    sample = (ROOT / "review/alignment_sample_ring.md").read_text(encoding="utf-8")
+    m = re.search(r"alignment-sha256: ([0-9a-f]{64})", sample)
+    assert m, "sample header lacks alignment hash"
+    digest = hashlib.sha256((RING_ALIGN / "alignment.jsonl").read_bytes()).hexdigest()
+    assert m.group(1) == digest, (
+        "ring review sample is stale: regenerate with scripts/build_review_sample_ring.py"
+    )
+    rows = {r["judson_concept_id"]: r for r in load_jsonl(RING_ALIGN / "alignment.jsonl")}
+    items = re.findall(r"^## \d+\. `([^`]+)` — proposed: \*\*(\w+)\*\*", sample, re.M)
+    assert len(items) == 40, f"expected 40 items, found {len(items)}"
+    for cid, label in items:
+        assert cid in rows, f"{cid} not in alignment"
+        assert rows[cid]["label"] == label, f"{cid}: sample says {label}, alignment says {rows[cid]['label']}"
