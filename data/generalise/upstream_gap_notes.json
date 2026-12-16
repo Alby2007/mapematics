@@ -1,0 +1,34 @@
+[
+ {
+  "candidate": "Con.subgroup._proof_1|tc-group-to-divisionmonoid",
+  "current_lemma": "embedded in Con.subgroup (Mathlib/GroupTheory/QuotientGroup/Defs.lean), group-level",
+  "proposed_generalisation": "kernel-class closure properties for congruences on monoids",
+  "proof": "lean/generalise/agent/con_monoid.lean \u2014 compiles sorry-free on pinned mathlib",
+  "target_file": "Mathlib/GroupTheory/Congruence/Basic.lean or QuotientGroup/Defs.lean",
+  "upstream_check": "current master (checked via raw.githubusercontent, 2026-12-16): still group-only"
+ },
+ {
+  "candidate": "Con.subgroup._proof_1|tc-group-to-monoid",
+  "current_lemma": "embedded in Con.subgroup (Mathlib/GroupTheory/QuotientGroup/Defs.lean), group-level",
+  "proposed_generalisation": "kernel-class closure properties for congruences on monoids",
+  "proof": "lean/generalise/agent/con_monoid.lean \u2014 compiles sorry-free on pinned mathlib",
+  "target_file": "Mathlib/GroupTheory/Congruence/Basic.lean or QuotientGroup/Defs.lean",
+  "upstream_check": "current master (checked via raw.githubusercontent, 2026-12-16): still group-only"
+ },
+ {
+  "candidate": "Con.subgroup._proof_3|tc-group-to-divisionmonoid",
+  "current_lemma": "embedded in Con.subgroup (Mathlib/GroupTheory/QuotientGroup/Defs.lean), group-level",
+  "proposed_generalisation": "kernel-class closure properties for congruences on monoids",
+  "proof": "lean/generalise/agent/con_monoid.lean \u2014 compiles sorry-free on pinned mathlib",
+  "target_file": "Mathlib/GroupTheory/Congruence/Basic.lean or QuotientGroup/Defs.lean",
+  "upstream_check": "current master (checked via raw.githubusercontent, 2026-12-16): still group-only"
+ },
+ {
+  "candidate": "Con.subgroup._proof_3|tc-group-to-monoid",
+  "current_lemma": "embedded in Con.subgroup (Mathlib/GroupTheory/QuotientGroup/Defs.lean), group-level",
+  "proposed_generalisation": "kernel-class closure properties for congruences on monoids",
+  "proof": "lean/generalise/agent/con_monoid.lean \u2014 compiles sorry-free on pinned mathlib",
+  "target_file": "Mathlib/GroupTheory/Congruence/Basic.lean or QuotientGroup/Defs.lean",
+  "upstream_check": "current master (checked via raw.githubusercontent, 2026-12-16): still group-only"
+ }
+]
