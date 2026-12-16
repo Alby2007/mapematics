@@ -65,3 +65,18 @@ data/bridges/judson_alone/proofreuse.jsonl
 
 # working artifacts: extraction caches, cloned sources, logs
 cache/
+
+# Brief 6 fields mathlib graph: large regenerable outputs (same convention)
+data/mathlib_fields1/nodes.jsonl
+data/mathlib_fields1/nodes.full.jsonl
+data/mathlib_fields1/edges.jsonl
+data/mathlib_fields1/edges.full.jsonl
+data/mathlib_fields1/raw_environment.jsonl
+
+# Brief 6 bridge rankings: large regenerable outputs (excerpts committed instead)
+data/bridges/fields_analogy/statement.jsonl
+data/bridges/fields_analogy/mathlib.jsonl
+data/bridges/fields_analogy/combined.jsonl
+data/bridges/correspondences_combined.jsonl
+data/bridges/correspondences_mathlib.jsonl
+data/mathlib_fields1/yaml_resolution.json
