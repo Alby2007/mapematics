@@ -215,6 +215,20 @@ def main() -> int:
     def earlier_targets(src):
         return [c for c in aligned_ordered if order[c] < order.get(src, 0)]
 
+    null_rows_v1 = []
+    rng_v1 = random.Random(SEED + 7)
+    for row in m1_v1:
+        candidates = earlier_targets(row["src"])
+        candidates = [c for c in candidates if c != row["dst"]]
+        if not candidates:
+            continue
+        target = rng_v1.choice(candidates)
+        hops = {}
+        for adj_key in ("statement_uses", "proof_uses", "merged"):
+            hops[adj_key] = reachable_within(adj_mathlib[adj_key], row["src"], target, 3)
+        null_rows_v1.append({"src": row["src"], "dst": target, "relation": row["relation"], "hops": hops})
+    null_v1_summary = summarize_hops(null_rows_v1, "merged")
+
     null_rows = []
     skipped = 0
     for row in m1_v2:
@@ -227,7 +241,15 @@ def main() -> int:
         hops = {}
         for adj_key in ("statement_uses", "proof_uses", "merged"):
             hops[adj_key] = reachable_within(adj_mathlib[adj_key], row["src"], target, 3)
-        null_rows.append({"src": row["src"], "dst": target, "relation": row["relation"], "hops": hops})
+        # copy the breakdown keys of the originating row: null rows stratify
+        # 1:1 with the real rows they were drawn for (Brief 6 A4 — every rate
+        # gets a null, including breakdown strata)
+        null_rows.append({
+            "src": row["src"], "dst": target, "relation": row["relation"], "hops": hops,
+            "chapter": row.get("chapter"), "src_label": row.get("src_label"),
+            "dst_label": row.get("dst_label"), "provenance": row.get("provenance"),
+            "max_confidence": row.get("max_confidence"),
+        })
     null_summary = {
         "seed": SEED,
         "pairs": len(null_rows),
@@ -242,9 +264,23 @@ def main() -> int:
         },
     }
 
+    # nulls embedded per variant dict: every rate carries its null as a sibling
+    metric1_summary["v1_vs_v2"]["v1"]["null"] = null_v1_summary
+    metric1_summary["v1_vs_v2"]["v2"]["null"] = null_summary["merged_adjacency"]
+    # headline rates carry their nulls as siblings too (Brief 6 A4)
+    metric1_summary["merged_adjacency"]["null"] = null_summary["merged_adjacency"]
+    for relation in ("statement_uses", "proof_uses"):
+        for adj_key in ("statement_uses", "proof_uses"):
+            metric1_summary["per_relation"][relation][adj_key]["null"] = (
+                null_summary["per_relation"].get(relation, {}).get(adj_key)
+            )
+
     # null for metric 2: random aligned pairs, does judson have a direct edge
+    # (relation-aware: the hit test uses the originating row's relation, and
+    # per-relation nulls are stratified on it — Brief 6 A4)
     null2_hits = 0
     null2_total = 0
+    null2_by_rel = defaultdict(lambda: [0, 0])
     rng2 = random.Random(SEED + 1)
     for row in m2_rows:
         candidates = earlier_targets(row["src"])
@@ -252,13 +288,19 @@ def main() -> int:
             continue
         target = rng2.choice(candidates)
         null2_total += 1
+        null2_by_rel[row["relation"]][1] += 1
         if target in adj_judson[row["relation"]].get(row["src"], set()):
             null2_hits += 1
+            null2_by_rel[row["relation"]][0] += 1
     metric2_summary["null"] = {
         "pairs": null2_total,
         "hits": null2_hits,
         "rate": round(null2_hits / null2_total, 4) if null2_total else None,
     }
+    for relation in ("statement_uses", "proof_uses"):
+        hits_n, total_n = null2_by_rel.get(relation, [0, 0])
+        if relation in metric2_summary["per_relation"]:
+            metric2_summary["per_relation"][relation]["null"] = round(hits_n / total_n, 4) if total_n else None
 
     # --- breakdowns for metric 1 (merged adjacency, within 3 hops) ---
     def breakdown(rows, keyfn):
@@ -271,13 +313,21 @@ def main() -> int:
             result[str(key)] = {"total": len(group), "within_3": hits, "rate": round(hits / len(group), 4)}
         return result
 
+    def with_nulls(real, nulls, keyfn):
+        out = breakdown(real, keyfn)
+        null_groups = breakdown(nulls, keyfn)
+        for key, rec in out.items():
+            nrec = null_groups.get(key)
+            rec["null"] = nrec["rate"] if nrec else None
+        return out
+
     breakdowns = {
-        "by_relation": breakdown(m1_v2, lambda r: r["relation"]),
-        "by_provenance": breakdown(m1_v2, lambda r: r["provenance"]),
-        "by_chapter": breakdown(m1_v2, lambda r: r["chapter"]),
-        "by_src_label": breakdown(m1_v2, lambda r: r["src_label"]),
-        "by_dst_label": breakdown(m1_v2, lambda r: r["dst_label"]),
-        "by_confidence": breakdown(m1_v2, lambda r: confidence_bucket(r["max_confidence"])),
+        "by_relation": with_nulls(m1_v2, null_rows, lambda r: r["relation"]),
+        "by_provenance": with_nulls(m1_v2, null_rows, lambda r: r["provenance"]),
+        "by_chapter": with_nulls(m1_v2, null_rows, lambda r: r["chapter"]),
+        "by_src_label": with_nulls(m1_v2, null_rows, lambda r: r["src_label"]),
+        "by_dst_label": with_nulls(m1_v2, null_rows, lambda r: r["dst_label"]),
+        "by_confidence": with_nulls(m1_v2, null_rows, lambda r: confidence_bucket(r["max_confidence"])),
     }
 
     # --- disagreement candidates ---

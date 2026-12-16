@@ -124,6 +124,10 @@ def test_every_rate_has_a_null():
     """Convention: any key ending in _rate or named rate/confirmation in a
     scores summary must have a sibling key with suffix _null or null_mean."""
     def scan(obj, path, problems, file):
+        # the null model's own rates ARE nulls; they cannot and need not
+        # carry nulls themselves
+        if "null" in path:
+            return
         if isinstance(obj, dict):
             keys = set(obj)
             for k in keys:
@@ -237,3 +241,133 @@ def test_detector_inclusion_fixtures():
     # boundary: overlap with the SECOND passing detector counts too
     r = detector_included(True, rng_a, [chance_b, heavy_b], universe)
     assert r["included"], r
+
+
+# ---------- Part B/C additions: fields pipeline ------------------------------
+
+def test_fields_hypothesis_audit_complete():
+    import sys
+    sys.path.insert(0, str(ROOT / "extract/alignment"))
+    from check_specs_fields import HYPOTHESIS_AUDIT, CHECK_STATUS, SPECS, WITNESSES
+
+    checked = set(SPECS) | set(WITNESSES)
+    for cid in checked:
+        assert cid in HYPOTHESIS_AUDIT, f"no hypothesis audit for {cid}"
+        audit = HYPOTHESIS_AUDIT[cid]
+        assert audit["lean_hypotheses"], f"empty audit for {cid}"
+        assert audit["source_conditions"], f"empty source conditions for {cid}"
+        assert "note" in audit and audit["note"], f"no audit note for {cid}"
+    for cid, status in CHECK_STATUS.items():
+        audit = HYPOTHESIS_AUDIT.get(cid, {})
+        flags = audit.get("flags", [])
+        unresolved = [f for f in flags if "RESOLVED" not in audit.get("note", "")]
+        if unresolved:
+            assert status != "verified_full", (
+                f"{cid}: flagged ({unresolved}) but status {status}")
+
+
+def test_fields_lean_vocabulary_and_compile_consistency():
+    allowed = {"verified_full", "verified_partial", "failed", "not_formalised", "not_applicable"}
+    rows = {r["judson_concept_id"]: r for r in load_jsonl("data/alignment/fields_v1/alignment.jsonl")}
+    bad = set()
+    for r in rows.values():
+        v = r.get("lean_verified")
+        if v is not None and v not in allowed:
+            bad.add(v)
+    assert not bad, f"nonstandard lean statuses in fields alignment: {bad}"
+    # compile reality: every row claiming verified_full/partial has its checks
+    # verified in the merged compile results, and the lemma names the realization
+    checks = {}
+    for r in load_jsonl("data/alignment/fields_v1/lean_checks_merged.jsonl"):
+        checks.setdefault(r["concept_id"], []).append(r)
+    for cid, row in rows.items():
+        if row.get("lean_verified") in ("verified_full", "verified_partial"):
+            assert cid in checks, f"{cid}: claims {row['lean_verified']} but no compile record"
+            assert all(c["status"] == "verified" for c in checks[cid]), (
+                f"{cid}: compile not verified: {[(c['part'], c['status']) for c in checks[cid]]}")
+            assert all(c.get("lemma") for c in checks[cid]), f"{cid}: verified without naming the closing lemma"
+
+
+def test_fields_witness_files_carry_source_statements():
+    import re
+    for f in (ROOT / "lean/fields_checks").glob("*witness*.lean"):
+        text = f.read_text(encoding="utf-8")
+        comments = [ln for ln in text.splitlines() if ln.startswith("--")]
+        assert any("Judson" in c and len(c) > 40 for c in comments), (
+            f"{f.name}: witness file missing the source statement comment")
+
+
+def test_fields_sample_hash_pinned():
+    import re as re_
+    text = (ROOT / "review/alignment_sample_fields.md").read_text(encoding="utf-8")
+    m = re_.search(r"alignment-sha256: ([0-9a-f]{64})", text)
+    assert m, "sample missing the hash pin"
+    import hashlib
+    digest = hashlib.sha256((ROOT / "data/alignment/fields_v1/alignment.jsonl").read_bytes()).hexdigest()
+    assert m.group(1) == digest, "sample hash does not match the current alignment — regenerate the sample"
+    assert "verdict: ok" not in text and "verdict: wrong" not in text, "verdicts must be blank"
+    n_items = len(re_.findall(r"^## \d+\.", text, flags=re_.M))
+    assert n_items == 40, f"expected 40 items, found {n_items}"
+
+
+def test_fields_alignment_no_placeholders():
+    for r in load_jsonl("data/alignment/fields_v1/alignment.jsonl"):
+        just = (r.get("justification") or "").lower()
+        for pat in ("todo", "at assembly", "fixme", "exact mathlib name"):
+            assert pat not in just, f"{r['judson_concept_id']}: placeholder '{pat}' in justification"
+
+
+def test_fields_coverage_enforcement():
+    rows = load_jsonl("data/alignment/fields_v1/alignment.jsonl")
+    concepts = {c["id"]: c for c in load_jsonl("data/concepts_fields/judson_concepts.jsonl")}
+    full = {"exact", "reformulated", "more_general"}
+    for r in rows:
+        cid = r["judson_concept_id"]
+        kind = concepts.get(cid, {}).get("kind")
+        if r["label"] == "none" or kind != "result":
+            continue
+        cov = r.get("coverage")
+        assert cov, f"{cid}: result-kind non-none row missing coverage"
+        claims = cov["claims"]
+        nulls = sum(1 for cl in claims if cl.get("realization") is None)
+        if nulls == len(claims):
+            raise AssertionError(f"{cid}: all claims unrealized but label {r['label']}")
+        if r["label"] in full:
+            assert nulls == 0, f"{cid}: {nulls} unrealized claims but full label {r['label']}"
+
+
+def test_cross_discipline_breakdown_has_nulls():
+    import json
+    data = json.loads((ROOT / "data/scores/fields_v1/cross_discipline.json").read_text(encoding="utf-8"))
+    for pair, rec in data.items():
+        for relation in ("statement", "proof", "either_relation"):
+            r = rec[relation]
+            if r["rate_hop1"] is not None:
+                assert r["null_hop1"] is not None, f"{pair}/{relation}: hop-1 rate without null"
+            if r["rate_hop3"] is not None:
+                assert r["null_hop3"] is not None, f"{pair}/{relation}: hop-3 rate without null"
+
+
+def test_correspondence_outputs_exist_and_ranked():
+    rows = load_jsonl("data/bridges/correspondences_combined.jsonl")
+    assert rows, "no correspondence ranking"
+    scores = [r["score"] for r in rows]
+    assert scores == sorted(scores, reverse=True), "combined ranking not sorted by score"
+    for r in rows[:20]:
+        assert r["n_disciplines"] >= 2, f"{r['key']}: top-20 entry spans fewer than 2 disciplines"
+        assert r["forms"], f"{r['key']}: no correspondence form recorded"
+    # both signal files exist per the brief
+    assert (ROOT / "data/bridges/correspondences_textbook.jsonl").exists()
+    assert (ROOT / "data/bridges/correspondences_mathlib.jsonl").exists()
+
+
+def test_atlas_dataset_three_bridge_types():
+    import json
+    data = json.loads((ROOT / "viewer/data/atlas.json").read_text(encoding="utf-8"))
+    types = {l["type"] for l in data["links"]}
+    assert types == {"dependency", "analogy", "correspondence"}, f"atlas missing bridge types: {types}"
+    for n in data["nodes"]:
+        assert n["discipline"] in {"group_theory", "ring_theory", "field_theory", "linear_algebra"}
+    # every link carries clickable evidence
+    for l in data["links"]:
+        assert l.get("evidence"), f"link {l['src']}->{l['dst']} has no evidence"
