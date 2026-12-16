@@ -90,8 +90,8 @@ and the exact? "hits" on them were PEmpty-inhabitation junk. Documented, not sil
 |---|---|---|---|
 | already_general | 2 | 4 | 6 |
 | generalisation_proved | 4 | 0 | 4 |
-| refuted | 1 | 2 | 3 |
-| open | 37 | 34 | 71 |
+| refuted | 3 | 2 | 5 |
+| open | 33 | 36 | 69 |
 | not_testable (type/former) | 16 | 0 | 16 |
 
 (agent phase partial — results below.)
@@ -126,6 +126,8 @@ Structural findings that do not depend on the censored mass:
 | isOfFinOrder_of_finite finite-drop | **refuted** | machine-verified: Multiplicative ℕ is a LeftCancelMonoid whose generator has infinite order |
 | orderOf_dvd_natCard group-to-monoid | **refuted** | machine-verified: orderOf 2 = 0 in the multiplicative monoid of ZMod 4 (powers never return to 1), and 0 does not divide 4 — Lagrange divisibility is a genuine group-to-monoid boundary |
 | field-to-divisionring family (3 candidates) | open, Wedderburn-documented | all carry finiteness hypotheses, so the weakening is vacuous-of-novelty: true but neither provable nor refutable without invoking Wedderburn |
+| QuotientGroup.Quotient.commGroup._proof_1 commgroup-to-group | **refuted** | machine-verified: zpowers(swap 0 1) in Perm(Fin 3) is not normal — conjugation by swap 1 2 yields swap 0 2 ∉ the order-2 subgroup (`probe_normal.lean`). "Every subgroup is normal" is exactly where commutativity is essential |
+| SubgroupClass.toCommGroup._proof_1 commgroup-to-group | **refuted** | machine-verified: Perm(Fin 3) as its own subgroup is noncommutative — swap products differ by decide (`batch5.lean`) |
 
 ### B4: upstream checks
 
@@ -141,7 +143,7 @@ the brief — these go to the independent reviewer first.
 
 | | testable | resolved (already_general+refuted+proved) | rate |
 |---|---|---|---|
-| map-guided | 20 | 7 | 0.35 |
+| map-guided | 20 | 9 | 0.45 |
 | blind | 64 | 6 | 0.094 |
 
 Guided candidates resolve at triple the blind rate — but resolution here is dominated by
