@@ -41,6 +41,10 @@ def alignment_files():
         p = ROOT / 'data/alignment' / name
         if p.exists():
             out.append(p)
+    # order theory: only v2 counts as latest (v1 is frozen with reviewed errors)
+    p = ROOT / 'data/alignment/order/alignment_v2.jsonl'
+    if p.exists():
+        out.append(p)
     return sorted(set(out))
 
 
@@ -73,6 +77,10 @@ class TestRegressionCorrections(unittest.TestCase):
         must_exist = {
             'transcendental-number': 'Transcendental',
             'transposition-p-cycle-generate': 'closure_prime_cycle_swap',
+            # order corrections (Brief 10 A3, brief-9 review): these concepts have
+            # verified mathlib realizations and must never again be empty/absent
+            'boolean-theorem-classification-boolean-algebra': 'toSetOfIsAtom',
+            'boolean-lemma-zero-vee': 'inf_eq_bot_of_ne',
         }
         files = alignment_files()
         self.assertTrue(files, 'no alignment files found')
@@ -84,6 +92,46 @@ class TestRegressionCorrections(unittest.TestCase):
                     just = str(row.get('justification', '')).lower()
                     if label == 'none' and ('no ' in just or 'not ' in just or 'absence' in just):
                         violations.append(f'{concept} reverted to false absence in {fp.name}')
+        self.assertEqual([], violations)
+
+    def test_order_v2_corrected_realizations_present(self):
+        """The brief-9-review order corrections must appear in alignment_v2 with
+        the correct mathlib realizations, and the wrong ones must be gone."""
+        fp = ROOT / 'data/alignment/order/alignment_v2.jsonl'
+        if not fp.exists():
+            self.skipTest('order alignment v2 not built yet')
+        rows = {}
+        for line in fp.read_text(encoding='utf-8').splitlines():
+            row = json.loads(line)
+            rows[row['judson_concept_id']] = row
+        expected = {
+            'boolean-theorem-classification-boolean-algebra': ('toSetOfIsAtom', 'more_general'),
+            'boolean-lemma-zero-vee': ('inf_eq_bot_of_ne', 'exact'),
+            'boolean-theorem-partial-order': ("Lattice.mk'", 'exact'),
+            'term-boolean-supremum': ('IsLUB', 'reformulated'),
+            'term-boolean-infimum': ('IsGLB', 'reformulated'),
+        }
+        violations = []
+        for cid, (needle, label) in expected.items():
+            row = rows.get(cid)
+            if row is None:
+                violations.append(f'{cid} missing from v2')
+                continue
+            reals = [str(m.get('node_id', m)) if isinstance(m, dict) else str(m)
+                     for m in row.get('mathlib_realizations', [])]
+            if not any(needle in r for r in reals):
+                violations.append(f'{cid}: {needle} not in realizations {reals}')
+            if row.get('label') != label:
+                violations.append(f'{cid}: label {row.get("label")} != {label}')
+        # wrong realizations must not recur
+        for cid, bad in [('term-boolean-supremum', 'sSup'), ('term-boolean-infimum', 'sInf')]:
+            row = rows.get(cid)
+            if row:
+                reals = [str(m.get('node_id', m)) if isinstance(m, dict) else str(m)
+                         for m in row.get('mathlib_realizations', [])]
+                # sSup as a bare node id is wrong; IsLUB may legitimately mention sSup lemmas elsewhere
+                if any(r == bad or r.endswith('.' + bad) for r in reals):
+                    violations.append(f'{cid}: wrong realization {bad} still primary')
         self.assertEqual([], violations)
 
     def test_no_wrong_lemma_reversions(self):

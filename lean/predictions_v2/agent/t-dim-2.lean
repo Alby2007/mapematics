@@ -1,3 +1,8 @@
+/-
+SUPERSEDED: this pre-retest version contains a `sorry` and must not be cited.
+Use lean/predictions_v2/retest/t-dim-2.lean instead (sorry-free, three-case analysis).
+Marked in Brief 10 Part A2 per the independent review.
+-/
 import Mathlib
 
 theorem tower_law_rings {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
