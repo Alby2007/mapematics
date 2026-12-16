@@ -515,3 +515,58 @@ Null models per detector:
 
 The structural detector failed this rule in Brief 4 (real = null mean exactly)
 and stays excluded unless it passes on a rerun.
+
+## Brief 5: Ernst source pin and vendoring
+
+Ernst's IBL-AbstractAlgebra pinned at commit
+`4938b98fd1d26d18d040e410ae88a5be42eeb05e`. The `ConstructionZone` directory
+changes during teaching semesters, so the seven relevant chapter files are
+vendored into `data/ernst/` (pin recorded in `data/ernst/PIN.md`) and the
+parser reads only the vendored copies. License CC BY-SA 4.0.
+
+## Brief 5: LaTeX parsing
+
+Ernst is LaTeX, not PreTeXt. `extract/ernst/parse_latex.py` parses
+theorem-like environments (shared theorem counter across kinds), `\label` /
+`\ref` pairs, and emphasis-marked defined terms. Commented-out environments
+are stripped before parsing — the source contains commented duplicates that
+otherwise produce duplicate node ids (this was a real bug, caught by the
+fixture test). Output schema matches the judson node/edge shapes so the
+downstream pipeline is source-agnostic. Fixture test: five hand-checked
+environments with expected labels and refs (tests/test_brief5.py).
+
+## Brief 5: Ernst conventions
+
+Recorded in `config/sources/ernst.yaml`: rings are NOT required to have a 1,
+ring homomorphisms are NOT required to preserve 1, ideals are two-sided —
+the same conventions as Judson, verified against the source text. The
+convention check (no `exact` alignment on unital mathlib structure types
+without a `convention_mismatch` flag) applies to both books, with
+`ring-unity` / `ernst-ring-unity` as documented definitional exemptions
+(the concept is itself about the unital specialization).
+
+## Brief 5: rarity weighting for the mathlib detector (B1)
+
+Shared declarations are weighted by inverse document frequency over the
+whole union-scope mathlib graph: idf = log(N / (1 + in-degree)). Structure
+projections (`.to<X>`) and the algebraic typeclass axiom leaves
+(mul_assoc, zero_add, ...) are excluded entirely — the pre-B1 top 30 was
+nothing but those. Weighting documented in extract/bridges/run_e3.py.
+
+## Brief 5: mechanical-problem policy for the Ernst alignment
+
+Ernst poses most content as problems. Problems with general mathematical
+statements are aligned individually like theorems; purely computational
+exercises ("find the order of this matrix") are labelled `none` with a
+documented mechanical reason rather than hand-aligned. 246 of 464 rows are
+mechanical; they are excluded from scoring subsets by confidence filtering.
+Problems in build-up sequences inherit their target theorem's book-to-book
+match at reduced confidence (provenance: sequence-inheritance, 21 rows).
+
+## Brief 5: canonical matching is agent judgement, not embedding lookup
+
+The book-to-book matches were hand-authored (197 substantive matches, all
+judson references verified against the frozen inventories) using shared
+mathlib realizations and statement similarity as evidence inputs, per the
+brief's part (c). The mechanical candidate generation was used only to
+check coverage, never to assign labels.
