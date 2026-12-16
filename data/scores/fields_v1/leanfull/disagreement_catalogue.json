@@ -1,0 +1,189 @@
+{
+ "judson_unconfirmed": [
+  {
+   "category": "different_proof_route",
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "evidence": "isCyclic_of_prime_card argues directly from cardinality in mathlib rather than citing the order-divides theorem as a separate step",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "category": "alignment_error",
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "evidence": "the p-group-order concept was aligned only to the IsPGroup class itself, too thin a realization to carry the dependency",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "maximal-ideal-iff-field",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "groups",
+   "confidence": 0.98,
+   "dst": "groups-proposition-3",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "groups-proposition-inverse-of-products"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "gauss-lemma-primitive",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "content-multiplicative"
+  },
+  {
+   "category": null,
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-abelian"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "pid-is-ufd",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "field-polynomial-is-ufd"
+  },
+  {
+   "category": null,
+   "chapter": "rings",
+   "confidence": 0.95,
+   "dst": "prime-ideal-iff-domain",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "category": null,
+   "chapter": "galois",
+   "confidence": 0.9,
+   "dst": "tower-law",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "category": null,
+   "chapter": "struct",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "category": null,
+   "chapter": "isomorph",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-lcm"
+  },
+  {
+   "category": null,
+   "chapter": "domains",
+   "confidence": 0.85,
+   "dst": "content-multiplicative",
+   "evidence": null,
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  }
+ ],
+ "mathlib_missing": [
+  {
+   "category": null,
+   "dst": "primitive-element-theorem",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "category": null,
+   "dst": "groups-proposition-5",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "groups-theorem-exponent-laws"
+  },
+  {
+   "category": null,
+   "dst": "struct-lemma-p-group-order",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "category": null,
+   "dst": "sylow-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "category": null,
+   "dst": "struct-lemma-p-group-order",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "sylow-corollary-1"
+  },
+  {
+   "category": null,
+   "dst": "normal-theorem-2",
+   "evidence": null,
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "third-isomorphism-theorem"
+  },
+  {
+   "category": null,
+   "dst": "sylow-corollary-1",
+   "evidence": null,
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  }
+ ]
+}

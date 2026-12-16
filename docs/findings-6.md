@@ -132,6 +132,10 @@ Kronecker/finite-field-existence, the isomorphism-extension plumbing).
 | judson→mathlib, conf85 (432 edges) | **50.7%** | 4.9% | **52.1%** | 6.7% |
 | mathlib→judson recovery, all | 14.9% | 1.9% | — | — |
 
+The leanfull variant (edges whose source concept is verified_full) covers
+only 15 edges — the verified population is concentrated in group theory —
+13.3% vs null 0.0%, too small to read as anything but a consistency check.
+
 Per-chapter confirmation (hop ≤ 3, with per-stratum nulls now embedded in the
 scores file): vect 29.4% (null 0.0%), fields 14.3% (null 5.4%), finite 30.0%
 (null 6.7%), galois 40.4% (null 8.5%). The fields chapter is the hardest —

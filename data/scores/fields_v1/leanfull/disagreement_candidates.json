@@ -1,0 +1,149 @@
+{
+ "judson_unconfirmed_top20": [
+  {
+   "chapter": "cosets",
+   "confidence": 1.0,
+   "dst": "cosets-corollary-theorem-6",
+   "relation": "proof_uses",
+   "src": "cosets-corollary-theorem-7"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 1.0,
+   "dst": "cauchy-theorem-abelian-case",
+   "relation": "proof_uses",
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 1.0,
+   "dst": "irreducible-transfer-lemma",
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  },
+  {
+   "chapter": "rings",
+   "confidence": 0.99,
+   "dst": "maximal-ideal-iff-field",
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "chapter": "groups",
+   "confidence": 0.98,
+   "dst": "groups-proposition-3",
+   "relation": "proof_uses",
+   "src": "groups-proposition-inverse-of-products"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "gauss-lemma-primitive",
+   "relation": "proof_uses",
+   "src": "content-multiplicative"
+  },
+  {
+   "chapter": "cyclic",
+   "confidence": 0.95,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "cyclic-theorem-abelian"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 0.95,
+   "dst": "pid-is-ufd",
+   "relation": "proof_uses",
+   "src": "field-polynomial-is-ufd"
+  },
+  {
+   "chapter": "rings",
+   "confidence": 0.95,
+   "dst": "prime-ideal-iff-domain",
+   "relation": "proof_uses",
+   "src": "maximal-ideal-is-prime"
+  },
+  {
+   "chapter": "galois",
+   "confidence": 0.9,
+   "dst": "tower-law",
+   "relation": "proof_uses",
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "chapter": "struct",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "cauchy-theorem-abelian-case"
+  },
+  {
+   "chapter": "isomorph",
+   "confidence": 0.85,
+   "dst": "groups-theorem-exponent-laws",
+   "relation": "proof_uses",
+   "src": "isomorph-theorem-lcm"
+  },
+  {
+   "chapter": "domains",
+   "confidence": 0.85,
+   "dst": "content-multiplicative",
+   "relation": "proof_uses",
+   "src": "ufd-polynomial-is-ufd"
+  }
+ ],
+ "mathlib_missing_top20": [
+  {
+   "dst": "primitive-element-theorem",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "galois-group-order-equals-degree"
+  },
+  {
+   "dst": "groups-proposition-5",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "groups-theorem-exponent-laws"
+  },
+  {
+   "dst": "struct-lemma-p-group-order",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  },
+  {
+   "dst": "sylow-corollary-1",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "struct-lemma-p-group-order"
+  },
+  {
+   "dst": "struct-lemma-p-group-order",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "sylow-corollary-1"
+  },
+  {
+   "dst": "normal-theorem-2",
+   "relations": [
+    "proof_uses",
+    "statement_uses"
+   ],
+   "src": "third-isomorphism-theorem"
+  },
+  {
+   "dst": "sylow-corollary-1",
+   "relations": [
+    "proof_uses"
+   ],
+   "src": "second-sylow-theorem"
+  }
+ ]
+}
