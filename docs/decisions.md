@@ -1619,3 +1619,17 @@ Label-permutation nulls are misspecified for shape-based correspondence
 detection (they destroy disciplinary coherence and inflate cross counts).
 Reported with raw numbers; degree-preserving edge-swap nulls on the dependency
 graph are the right design, queued for Brief 11.
+
+
+## Brief 11 time plan (written at start, 2026-12-17)
+
+| part | planned window | clock times (local) |
+|---|---|---|
+| Part 0 sync + reviewer files | 01:15-01:20 | done 01:17 |
+| Part A fixes (A1-A6) | 01:20-02:15 | hard stop 02:20 (one-hour budget incl. Part 0) |
+| Part B freeze 1 (operators + witnesses) | interleaved with A1/A2 | target 01:50 |
+| Part B freeze 2 (candidates + order + plan) | 01:50-02:20 | target 02:20 |
+| Part B harness build | 02:20-03:00 | |
+| Part B the run itself | 03:00 onwards | the rest of the session, frozen order, stop recorded wherever it falls |
+
+Actual times recorded at the end in findings-11.
