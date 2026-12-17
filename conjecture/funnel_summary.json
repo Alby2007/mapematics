@@ -1,0 +1,22 @@
+{
+ "guided": {
+  "generated": 3000,
+  "fitted": 1853,
+  "survived_falsification": 1315,
+  "falsified": 538,
+  "survived_triviality": 1141,
+  "definitional_killed": 174,
+  "survived_redundancy": 1101,
+  "redundant_dropped": 40
+ },
+ "blind": {
+  "generated": 3000,
+  "fitted": 1712,
+  "survived_falsification": 860,
+  "falsified": 852,
+  "survived_triviality": 809,
+  "definitional_killed": 51,
+  "survived_redundancy": 792,
+  "redundant_dropped": 17
+ }
+}

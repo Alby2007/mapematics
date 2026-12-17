@@ -1,0 +1,50 @@
+{
+ "guided": {
+  "gustafson": {
+   "status": "found",
+   "c": 0.625,
+   "stage": "survivor"
+  },
+  "k_eq_n": {
+   "status": "weaker",
+   "note": "grammar cannot express the biconditional; covered in weaker form by the comm_prob implication family"
+  },
+  "involution_parity": {
+   "status": "not found"
+  },
+  "frobenius_m2": {
+   "status": "not found",
+   "note": "identical mathematical content for m=2"
+  },
+  "abelianization_lagrange": {
+   "expected": "killed as definitional",
+   "total_in_funnel": 3,
+   "killed": 0,
+   "status": "UNEXPECTED SURVIVOR"
+  }
+ },
+ "blind": {
+  "gustafson": {
+   "status": "found",
+   "c": 0.625,
+   "stage": "survivor"
+  },
+  "k_eq_n": {
+   "status": "weaker",
+   "note": "grammar cannot express the biconditional; covered in weaker form by the comm_prob implication family"
+  },
+  "involution_parity": {
+   "status": "not found"
+  },
+  "frobenius_m2": {
+   "status": "not found",
+   "note": "identical mathematical content for m=2"
+  },
+  "abelianization_lagrange": {
+   "expected": "killed as definitional",
+   "total_in_funnel": 1,
+   "killed": 0,
+   "status": "UNEXPECTED SURVIVOR"
+  }
+ }
+}

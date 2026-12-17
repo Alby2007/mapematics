@@ -1,0 +1,17 @@
+{
+ "primary": {
+  "measure": "survival after falsification among fitted",
+  "guided": "1315/1853",
+  "blind": "860/1712",
+  "guided_rate": 0.7096600107933081,
+  "blind_rate": 0.5023364485981309,
+  "fisher_one_sided_map_helps": 3.471127372719411e-37
+ },
+ "secondary": {
+  "measure": "end-to-end candidate rate per 3000 generated",
+  "guided": 1101,
+  "blind": 792,
+  "fisher_one_sided_map_helps": 5.153046208069514e-18
+ },
+ "power": "with 1853+1712 fitted candidates and survival rates in the 5-20% range, the test has power 0.8 only for absolute differences of roughly 8-15 percentage points; smaller map effects cannot be detected \u2014 a null result does not rule out weak effects"
+}

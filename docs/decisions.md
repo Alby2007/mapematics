@@ -1814,3 +1814,25 @@ rule (generic concepts + >95th-percentile degree barred from evidence paths),
 both arms discarded unfiltered and regenerated. Local tag moved to the
 corrected freeze; nothing was ever pushed. Lesson carried forward: absence
 claims in this project always require the protocol, even inside scaffolding.
+
+## Brief 14 — actuals (written at end, ~20:45 UTC)
+
+- Part 0 sync: done 13:59. Reviewer file committed as-is.
+- GAP install: 45 min incl. IPv4-forcing retry; smallgrp library gap found later (+30 min
+  lost to silent process death before diagnosis).
+- Freeze 1 (objects/invariants): committed 184ab7b. Invariant validation 108/108 hand-checks.
+  Implementation erratum disclosed: order-1 trivial-group prime-divisor crash fixed post-freeze;
+  invariant definitions unchanged.
+- Training compute: 7,012/7,012 rows, ~20 min wall, 8-way parallel WSL.
+- Freeze 2 (generators): corrected after reviewer-caught absence-protocol failure; final
+  commit 80773fc. Both arms 3000 (B1800/D600/I600), blind byte-reproducible from seed.
+- Test compute: 8,747/8,747 rows. aut pass: 586/586 for orders <= 64; NA elsewhere —
+  coverage gap, aut conjectures cannot survive the funnel and don't.
+- Fitting: vectorized LP; guided 1853/3000, blind 1712/3000 training-valid.
+- Funnel run once with frozen rules; output reported as-produced.
+- Calibration: 1/4 + 1 weaker — below threshold. Candidate list formally unreliable per protocol.
+- Comparison: primary p = 3.5e-37 map-helps, BUT confounded — see findings-14 section 5.
+- The frozen triviality rules' gaps (positive-constant lower bounds, divisibility hyp-forcing,
+  target-in-feature rearrangements) were NOT patched post-hoc — the rules doc itself states
+  additions would invalidate the run. They are reported as measured funnel-failure modes.
+- Total: ~7h vs ~8h planned outer boundary; push before 21:30 hard stop.
