@@ -78,3 +78,22 @@ artifacts, already uploaded above.
 | data/generalise_v3/test_order.json | 3087 | 12fc52f6fbeeb5268802ebc48562803a69692c159f33cd6a51816f08909773c3 |
 | data/generalise_v3/witnesses.jsonl | 2893 | 27cf32debcb6619272b4aad82900f4a8d5a71903f3be06139aea6c0274061732 |
 | viewer/data/atlas.json | 413621 | d8ddd6ab4789995fd33473ab64b0f5a7ee17e12ab7daea6d3e63e930c375b7dd |
+
+## Brief 12 additions
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/generalise_v4/calibration.json | 4623 | d72154ac9d89c2bf47ca04fa5651d83f416ac1dfde2747c142efe2d53647d041 |
+| data/generalise_v4/witnesses.jsonl | 3513 | 77e33c4e0ec9d913292ecdf49b0aa61030e7882f5fb5deb5a3e7e763c57bc535 |
+| data/generalise_v4/tactics.json | 1144 | e3036b285d1c3558c948a6be75decee71dc8a839a5a33154e14bd51bd5bf752f |
+| data/generalise_v4/analysis_plan.json | 2479 | 241ced7ec1d4d554d407e5fc96564816fb1b6cd2687c67129178430da21344e1 |
+| data/generalise_v4/power_prerun.json | 1004 | 78a5e8202931ba5149ff14264526a94101beed709d51b0ac963fbacd98d95fa7 |
+| data/generalise_v4/census_pool.jsonl | 85491 | f9a21322cac59edff6a8c06e1ecd4f4cffea4387aefbb0f9e780846ed477d337 |
+| data/generalise_v4/gate_results.json | 20290 | ead29bf63d5b7794128f6797cebda30e6fed6b07786099e2313fc8f044590c62 |
+| data/generalise_v4/census_log.jsonl | 1423075 | 6dc40be4e3a7d901f9a23b803f26a204b2835b3503096980ac9bfae0d0fc41a5 |
+| data/generalise_v4/census_rollup.json | 44426 | e51f812f3bd316c94815748828ad1bbc976a2dae9479f8710edbee97cb036a69 |
+| data/generalise_v4/census_report.json | 6998 | 7dec075f9b33c368621c482c8d908a26ba7a481155fd07bacf00916eb2aeb9c2 |
+| data/generalise_v4/hit_verification.json | 5206 | 7aba12c078e0db1fde3fb1fc252937d4b6c6c3e779db5fa09e946813135d4fc7 |
+| data/generalise_v4/agent_arms.jsonl | 15218 | e76736793ef1d3bc294b179b05ad84a25f776547fbe8d7de1c802a00163af728 |
+| data/generalise_v4/agent_log.jsonl | 1286 | 96559a919e382be84f43557fde20dea1e07ff411ba546f54dbde62be3de37b7f |
+| viewer/data/atlas.json | 463086 | 759ddd4ba40992cf4cfb5fd9e54c0426480b9aec944baf16a591fadd050911e0 |
