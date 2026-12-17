@@ -109,3 +109,10 @@ No API key check was performed in this session — recorded as required by the b
 - Mechanical tier 2 never fired — the harness instantiation machinery is too weak for real witness shapes. The witness library value was as a menu, not as automation.
 - pos13 overrun means effort was not perfectly equal across candidates; the sensitivity analysis covers it.
 - The random frozen order clustered blind positions in the middle — immaterial for the completed run, but it demonstrates that any stopped-early analysis of a frozen order can be badly misleading.
+
+## Final record
+
+- Final commit before tagging: `9691f973e00eaeacdca71a7a7bed2b45966ca6af`
+- Tags: `brief-11`, `brief-11-freeze-operators`, `brief-11-freeze-candidates`
+- Full test suite: 176 passed, 1 skipped at the final commit
+- Dataset upload: 12 files to cybercatcatcher/mapematics-data, MANIFEST updated
