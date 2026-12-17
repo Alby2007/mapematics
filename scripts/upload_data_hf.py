@@ -103,6 +103,10 @@ def main():
         f.write("| path | size (bytes) | sha256 |\n|---|---|---|\n")
         for r in rows:
             f.write(f"| {r['path']} | {r['size']} | {r['sha256']} |\n")
+        # preserve manually-maintained additions sections (Brief 9-13)
+        if os.path.exists(MANIFEST + '.additions'):
+            with open(MANIFEST + '.additions', encoding='utf-8') as af:
+                f.write('\n' + af.read().strip() + '\n')
     print(f"manifest written, revision {rev[:12]}", flush=True)
     return 0
 

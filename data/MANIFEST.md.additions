@@ -1,0 +1,61 @@
+Brief 9 additions (order-theory extraction outputs â€” also carried in git
+for completeness, uploaded here for consistency):
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/mathlib_order/raw_environment.jsonl | 5157899 | 1cf972937959f7180cc285426b2281e1b60704287101873b9096cfce3be18036 |
+| data/mathlib_order/nodes.jsonl | 1850775 | cbbe98af7032fc19d63dc1174c6bb8fa06c3c297949f1dd8ab466f30f5d3ff36 |
+| data/mathlib_order/nodes.full.jsonl | 3134234 | 70770829661ba4bff9bfd01c4fca8d192502f59cdd0be4d947b85755e5daec9b |
+| data/mathlib_order/edges.jsonl | 10519550 | bf89d21474d4628db91490fd345d675696305258dee56b8f5f5d632349e2eddc |
+| data/mathlib_order/edges.full.jsonl | 19491759 | d1160a2045441b2e0fe65271c65e80d9e329c719adb95f662419eed1af261f81 |
+
+
+Brief 10 additions:
+
+No new large regenerable outputs were produced â€” the v2 generalisation artifacts
+(1.6M total) and order-bridge outputs (126K) are small enough for git and are
+carried in the repository. The Brief 9 order-extraction files remain the large
+artifacts, already uploaded above.
+
+## Brief 11 additions
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/generalise_v3/analysis_plan.json | 1613 | aea9f1e2412e79babb461a6aff416567fa8add7c4385a82753fbed4b30dcf8ed |
+| data/generalise_v3/arms.jsonl | 3822 | 5b27deb8e71115eabbe253b20f1f3ae0d717127d8ea22f6327d0d1129be57a22 |
+| data/generalise_v3/attempt_log.jsonl | 70092 | d39a64717b05740a8f5cfd2a32a7d93b7f7cbc8fcccc30012f49163d161a49df |
+| data/generalise_v3/b5_fisher.json | 412 | 8c1bd99e06e7bcb6efdd44994a6938a97bbd6909f6d1915dfa0138a8b0af4340 |
+| data/generalise_v3/b5_results.json | 1626 | 2759869d8775c569657cbbef0be4e4833185540e75395954cf7cb2e6e2158c38 |
+| data/generalise_v3/candidates.jsonl | 29244 | 27ac4697d282194303e8435638ea2adf7fadb7342702ce531a5d9d3c3f501f78 |
+| data/generalise_v3/operators.jsonl | 5648 | f44ced7d006d64c24e5c949b3b34911077ccdc2e171452cd700bb77985e2db0a |
+| data/generalise_v3/outcomes.jsonl | 10341 | 24ece0dd12873d6e3e16499a7f2ebabcee946574ed17e30b65a110d02422fcbe |
+| data/generalise_v3/pool.jsonl | 167192 | d371dc200b904289df6d5eeba244179fb6fe7581314441cd9864839c2edb57b5 |
+| data/generalise_v3/test_order.json | 3087 | 12fc52f6fbeeb5268802ebc48562803a69692c159f33cd6a51816f08909773c3 |
+| data/generalise_v3/witnesses.jsonl | 2893 | 27cf32debcb6619272b4aad82900f4a8d5a71903f3be06139aea6c0274061732 |
+| viewer/data/atlas.json | 413621 | d8ddd6ab4789995fd33473ab64b0f5a7ee17e12ab7daea6d3e63e930c375b7dd |
+
+## Brief 12 additions
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/generalise_v4/calibration.json | 4623 | d72154ac9d89c2bf47ca04fa5651d83f416ac1dfde2747c142efe2d53647d041 |
+| data/generalise_v4/witnesses.jsonl | 3513 | 77e33c4e0ec9d913292ecdf49b0aa61030e7882f5fb5deb5a3e7e763c57bc535 |
+| data/generalise_v4/tactics.json | 1144 | e3036b285d1c3558c948a6be75decee71dc8a839a5a33154e14bd51bd5bf752f |
+| data/generalise_v4/analysis_plan.json | 2479 | 241ced7ec1d4d554d407e5fc96564816fb1b6cd2687c67129178430da21344e1 |
+| data/generalise_v4/power_prerun.json | 1004 | 78a5e8202931ba5149ff14264526a94101beed709d51b0ac963fbacd98d95fa7 |
+| data/generalise_v4/census_pool.jsonl | 85491 | f9a21322cac59edff6a8c06e1ecd4f4cffea4387aefbb0f9e780846ed477d337 |
+| data/generalise_v4/gate_results.json | 20290 | ead29bf63d5b7794128f6797cebda30e6fed6b07786099e2313fc8f044590c62 |
+| data/generalise_v4/census_log.jsonl | 1423075 | 6dc40be4e3a7d901f9a23b803f26a204b2835b3503096980ac9bfae0d0fc41a5 |
+| data/generalise_v4/census_rollup.json | 44426 | e51f812f3bd316c94815748828ad1bbc976a2dae9479f8710edbee97cb036a69 |
+| data/generalise_v4/census_report.json | 6998 | 7dec075f9b33c368621c482c8d908a26ba7a481155fd07bacf00916eb2aeb9c2 |
+| data/generalise_v4/hit_verification.json | 5206 | 7aba12c078e0db1fde3fb1fc252937d4b6c6c3e779db5fa09e946813135d4fc7 |
+| data/generalise_v4/agent_arms.jsonl | 15218 | e76736793ef1d3bc294b179b05ad84a25f776547fbe8d7de1c802a00163af728 |
+| data/generalise_v4/agent_log.jsonl | 1286 | 96559a919e382be84f43557fde20dea1e07ff411ba546f54dbde62be3de37b7f |
+| viewer/data/atlas.json | 463086 | 759ddd4ba40992cf4cfb5fd9e54c0426480b9aec944baf16a591fadd050911e0 |
+
+## Brief 13 additions
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/generalise_v5/agent_log.jsonl | 26854 | dbf782a165e198659ab480c20f8f751818ff8a00ad501af7424a68bcd2f40b4d |
+| data/generalise_v5/faithfulness_report.jsonl | 3596 | bf6c9079f45f9c68cdbb10298f9dffdc3d40a4ac01d789c6a5584959e344c68e |

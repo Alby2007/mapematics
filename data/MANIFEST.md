@@ -42,8 +42,7 @@ for anyone reproducing the analyses without rerunning extraction.
 | data/mathlib_rings3/nodes.jsonl | 16284185 | e33b4afecacf86006c94063612217ac32fa6a8e33393de339f5a1a6e28c5d5cd |
 | data/mathlib_rings3/raw_environment.jsonl | 54485047 | 6a3973e23c39af159d474a5e93575c69d0b599af10a2320cfcbfcb59c637d34d |
 
-
-Brief 9 additions (order-theory extraction outputs — also carried in git
+Brief 9 additions (order-theory extraction outputs â€” also carried in git
 for completeness, uploaded here for consistency):
 
 | path | size (bytes) | sha256 |
@@ -57,7 +56,7 @@ for completeness, uploaded here for consistency):
 
 Brief 10 additions:
 
-No new large regenerable outputs were produced — the v2 generalisation artifacts
+No new large regenerable outputs were produced â€” the v2 generalisation artifacts
 (1.6M total) and order-bridge outputs (126K) are small enough for git and are
 carried in the repository. The Brief 9 order-extraction files remain the large
 artifacts, already uploaded above.
