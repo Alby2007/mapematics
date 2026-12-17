@@ -1553,3 +1553,69 @@ green). Deferred with disclosure: full correspondence-v3 integration for the fou
 bridge directions (the mathlib-organization finding — subgroup/ideal lattices live in
 algebra modules — is recorded instead), the hypothesis-audit pass on all rows, and the
 analogy-detector runs.
+
+
+## Brief 10 additions
+
+### Operators v2 (freeze brief-10-freeze-operators)
+
+14 operators frozen, sha256:16 `56bb5b8933fb42ac`. Brief 9 typeclass/dropping
+operators kept; added statement-rewriting operators: rw-roots-to-evalset
+(multiset roots -> eval-set with ncard/encard, statable over division rings),
+rw-ideal-twosided / rw-ideal-left (two-sidedness explicit in plain rings),
+rw-eval-sidedness (left/right variants), tc-finite-drop-guarded
+(card_degenerate_risk tagging; Nat.card = 0 proofs are `degenerate`).
+
+### Source exclusion rule (A4)
+
+Compiler-generated declarations are excluded from source inventories:
+`_proof_N`, `_eq_N`, `match_N`, auto-generated instance fields. Known gap,
+documented: mathlib's newer `.eq_N` naming (no leading underscore) slips the
+regex; `Polynomial.div.eq_1` entered the v2 pool and was caught downstream as
+trivial. The rule text covers both spellings going forward.
+
+### Triviality rule (A4)
+
+A generalisation_proved whose proof is a direct application of one or two
+existing lemmas or structure fields on the weakened types is `trivial`.
+Proof length and lemmas used are recorded for checkability.
+
+### Candidate freeze v2 (freeze brief-10-freeze-candidates)
+
+candidates.jsonl sha256:16 `bb64f5744f40a434` (120 candidates), arms.jsonl
+sha256:16 `e04c0109850890e5` (60 guided + 60 blind, stratified by operator),
+test_order.json sha256:16 `86fbcbb614f26f1a` (interleaved, seeded). The testing
+harness never reads arms.jsonl (test enforced). Analysis plan pre-registered:
+primary metric = rate of non-trivial resolutions among attempted candidates per
+arm, one-sided Fisher exact, stratified by operator; nulls are reportable.
+
+### Boundary search space v2 (freeze brief-10-freeze-boundary-search)
+
+search_space.json sha256:16 `5c11979b34e23db3`. Covers all 19 dictionary pairs;
+structures include ZMod n up to 12, ZMod 2 x ZMod 2, S3, Matrix (Fin 2) (Fin 2)
+(ZMod 2), upper-triangular 2x2 over ZMod 2, ZMod 2 as a ℤ-module, Quaternion ℚ.
+
+### Absence-claim protocol (A3)
+
+Any absence/missing/gap/blocked claim in findings, notes, alignment
+justifications or the report requires a claim ID with a search record in
+data/absence_claims.jsonl: whole-tree name search (with to_additive and
+Finite/Fintype/Complete variants), statement-shape search via exact?/apply?
+after hypothesis conversion, project-extraction node check, and current-master
+search when the claim supports a contribution. Lesson recorded: searches must
+include `abbrev` declarations and structure-instantiation paths — the
+Judson-Thm-7 miss happened because Fintype.toCompleteAtomicBooleanAlgebra is an
+abbreviation, invisible to instance/lemma grep.
+
+### Stop position record
+
+Agent attempts stopped at frozen-order position 16 (session budget). Censoring
+hits both arms equally per the interleaved order; guided 8 / blind 12 attempted.
+Positions 16-119 are censored, not failed.
+
+### Null-design limitation (D2)
+
+Label-permutation nulls are misspecified for shape-based correspondence
+detection (they destroy disciplinary coherence and inflate cross counts).
+Reported with raw numbers; degree-preserving edge-swap nulls on the dependency
+graph are the right design, queued for Brief 11.
