@@ -1,0 +1,6 @@
+{
+  "stop_position": 16,
+  "stopped_after": "v2-0381|Polynomial.associated_of_dvd_of_natDegree_le|tc-field-to-commring-domain",
+  "reason": "session time budget exhausted; censoring hits both arms equally per the pre-registered interleaved order",
+  "recorded": "2026-12-17T00:08:37.272685+00:00"
+}

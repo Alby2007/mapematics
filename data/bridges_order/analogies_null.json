@@ -1,0 +1,8 @@
+{
+  "trials": 10,
+  "seed": 20261217,
+  "method": "algebra-statement shuffle over the restricted scan window",
+  "null_mean": 3666.6,
+  "null_max": 4337,
+  "real": 3373
+}

@@ -1,0 +1,37 @@
+{
+  "per_arm": {
+    "guided": {
+      "total": 60,
+      "attempted": 8,
+      "resolved": 0,
+      "outcomes": {
+        "open": 6,
+        "censored": 52,
+        "equivalent_by_wedderburn": 2
+      }
+    },
+    "blind": {
+      "total": 60,
+      "attempted": 12,
+      "resolved": 1,
+      "outcomes": {
+        "trivial": 2,
+        "open": 9,
+        "censored": 48,
+        "already_general": 1
+      }
+    }
+  },
+  "fisher_table": [
+    [
+      0,
+      8
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "fisher_p_one_sided": 1.0,
+  "note": "primary metric among attempted; censoring at position 16 per stop_record.json"
+}
