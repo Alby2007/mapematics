@@ -53,3 +53,11 @@ for completeness, uploaded here for consistency):
 | data/mathlib_order/nodes.full.jsonl | 3134234 | 70770829661ba4bff9bfd01c4fca8d192502f59cdd0be4d947b85755e5daec9b |
 | data/mathlib_order/edges.jsonl | 10519550 | bf89d21474d4628db91490fd345d675696305258dee56b8f5f5d632349e2eddc |
 | data/mathlib_order/edges.full.jsonl | 19491759 | d1160a2045441b2e0fe65271c65e80d9e329c719adb95f662419eed1af261f81 |
+
+
+Brief 10 additions:
+
+No new large regenerable outputs were produced — the v2 generalisation artifacts
+(1.6M total) and order-bridge outputs (126K) are small enough for git and are
+carried in the repository. The Brief 9 order-extraction files remain the large
+artifacts, already uploaded above.

@@ -4,7 +4,7 @@ Review sample over alignment/order v2, which incorporates the A3 absence-claim
 protocol corrections (Judson Thm 7 -> CompleteAtomicBooleanAlgebra.toSetOfIsAtom,
 Lemma 2 -> IsAtom.inf_eq_bot_of_ne, Thm 3 -> Lattice.mk', IsLUB/IsGLB supremum fixes).
 
-alignment-sha256: 2ed45f67a1307f73c3c69c6d82de5934364e141042eab141ea41bb738e3968e3
+alignment-sha256: af27de264606843c7e3307780434dda3de68de7d2a05f822b24c93c53cdf15c5
 seed: 20261217
 
 40 alignments drawn by seeded random. Selection rule: ALL 14 result-level
@@ -23,7 +23,11 @@ Textbook:
 
 > We begin the study of lattices and Boolean algebras by generalizing the idea of inequality. Recall that a relation on a set $X$ is a subset of $X \times X$. A relation $P$ on $X$ is called a partial orderPartial order of $X$ if it satisfies the following axioms. The relation is reflexive: $(a, a) \in P$ for all $a \in X$. The relation is antisymmetric: if $(a,b) \in P$ and $(b,a) \in P$, then $a = b$. The relation is transitive: if $(a, b) \in P$ and $(b, c) \in P$, then $(a, c) \in P$. We will usually write $a \preceq b$ to mean $(a, b) \in P$ unless some symbol is naturally associated with a
 
-Justification: A binary relation in mathlib is `Rel a a : a -> a -> Prop` — the curried function type, with no single typeclass realization in the order scope. Boundary-level concept.
+mathlib `Rel` (boundary):
+
+> (statement unavailable in extraction data)
+
+Justification: A binary relation in mathlib is `Rel a a : a -> a -> Prop` — the curried function type, with no single typeclass realization in the order scope. Boundary-level concept. Realization recorded at boundary level per the justification. [A3 protocol: no absence claim made — the curried function type exists in core mathlib]
 
 verdict: 
 note: 
@@ -74,7 +78,11 @@ Textbook:
 
 > A set $B$ is a Boolean algebra if and only if there exist binary operations $\vee$ and $\wedge$ on $B$ satisfying the following axioms. $a \vee b = b \vee a$ and $a \wedge b = b \wedge a$ for $a, b \in B$. $a \vee ( b \vee c) = (a \vee b) \vee c$ and $a \wedge ( b \wedge c) = (a \wedge b) \wedge c$ for $a, b, c \in B$. $a \wedge ( b \vee c ) = (a \wedge b ) \vee ( a \wedge c )$ and $a \vee ( b \wedge c ) = (a \vee b ) \wedge ( a \vee c )$ for $a, b, c \in B$. There exist elements $I$ and $O$ such that $a \vee O = a$ and $a \wedge I = a$ for all $a \in B$. For every $a \in B$ there exists an $a
 
-Justification: Judson T5: equivalent axiomatizations of Boolean algebras. mathlib fixes one axiomatization; no comparison theorem.
+mathlib `BooleanAlgebra.mk` (partial):
+
+> {α : Type u} →   [toDistribLattice : DistribLattice α] →     [toCompl : Compl α] →       [toSDiff : SDiff α] →         [toHImp : HImp α] →           [toTop : Top α] →             [toBot : Bot α] →               (∀ (x : α), x ⊓ xᶜ ≤ ⊥) →                 (∀ (x : α), ⊤ ≤ x ⊔ xᶜ) →                   (∀ (a : α), a ≤ ⊤) →                     (∀ (a : α), ⊥ ≤ a) →                       autoParam (∀ (x y :
+
+Justification: Judson T5: equivalent axiomatizations of Boolean algebras. mathlib fixes one axiomatization; no comparison theorem. [A3-008]
 
 verdict: 
 note: 
@@ -117,7 +125,15 @@ Textbook:
 
 > Let $B$ be a Boolean algebra and $a, b \in B$. The following statements are equivalent. $a \preceq b$. $a \wedge b' = O$. $a' \vee b = I$.
 
-Justification: Judson L3: x <= y iff x ^ y = x iff x v y = y. These are general lattice facts inf_eq_left/sup_eq_right — present but as lattice lemmas, not Boolean-specific.
+mathlib `inf_eq_left` (partial):
+
+> (statement unavailable in extraction data)
+
+mathlib `sup_eq_right` (partial):
+
+> (statement unavailable in extraction data)
+
+Justification: Judson L3: x <= y iff x ^ y = x iff x v y = y. These are general lattice facts inf_eq_left/sup_eq_right — present but as lattice lemmas, not Boolean-specific. Realizations recorded: the general lattice lemmas inf_eq_left / sup_eq_right.
 
 verdict: 
 note: 
@@ -134,7 +150,7 @@ mathlib `sup_inf_left` (boundary):
 
 > (statement unavailable in extraction data)
 
-Justification: Judson T4: the two distributive laws are equivalent in any lattice. In mathlib DistribLattice assumes one direction and derives the other inside the class construction (sup_inf_left and its dual); the equivalence is represented through the class itself rather than a standalone iff in the extracted s
+Justification: Judson T4: the two distributive laws are equivalent in any lattice. In mathlib DistribLattice assumes one direction and derives the other inside the class construction (sup_inf_left and its dual); the equivalence is represented through the class itself rather than a standalone iff in the extracted scope. Reworded in v2 final: positive form, no absence claim.
 
 verdict: 
 note: 
@@ -189,7 +205,7 @@ mathlib `Fintype.toCompleteAtomicBooleanAlgebra` (supporting):
 
 > (statement unavailable in extraction data)
 
-Justification: Corrected in v2 (A3-001): the v1 claim of absence was false. CompleteAtomicBooleanAlgebra.toSetOfIsAtom (Order/Atoms.lean:584) is the order-iso onto the power set of atoms, strictly more general (no finiteness needed); the finite case follows via Fintype.toCompleteAtomicBooleanAlgebra (Data/Fintype/
+Justification: Corrected in v2 (A3-001): the v1 claim of absence was false. CompleteAtomicBooleanAlgebra.toSetOfIsAtom (Order/Atoms.lean:584) is the order-iso onto the power set of atoms, strictly more general (no finiteness needed); the finite case follows via Fintype.toCompleteAtomicBooleanAlgebra (Data/Fintype/Order.lean:137). Both pinned; the first is in the project extraction.
 
 verdict: 
 note: 
@@ -398,7 +414,11 @@ Textbook:
 
 > A BooleanBoolean functionFunctionBoolean or switching function on $n$ variablesSwitching functionFunctionswitching is a map $f: \{O, I\}^n \rightarrow \{ 0, I\}$. A Boolean polynomial is a special type of Boolean function: it is any type of Boolean expression formed from a finite combination of variables $x_1, \ldots, x_n$ together with $O$ and $I$, using the operations $\vee$, $\wedge$, and $'$. The values of the functions are defined in the referenced result. Write a program to evaluate Boolean polynomials.
 
-Justification: A switching function is a Boolean function Bool^n -> Bool — exists as a type but not as a named concept in scope.
+mathlib `Bool` (boundary):
+
+> (statement unavailable in extraction data)
+
+Justification: A switching function is a Boolean function Bool^n -> Bool — exists as a type but not as a named concept in scope. Realization at boundary level: the function type Bool^n -> Bool exists without a scoped name.
 
 verdict: 
 note: 

@@ -61,10 +61,14 @@ def parse(path, out):
     text = path.read_text(encoding='utf-8')
     lines = text.split('\n')
     cand_lines = {}
+    cids = []
     for i, l in enumerate(lines, 1):
         m = re.match(r'-- CANDIDATE (\S+)', l)
         if m:
-            cand_lines[m.group(1)] = (i, i + 3)  # example + tactic lines span
+            cids.append((m.group(1), i))
+    for k, (cid, start) in enumerate(cids):
+        end = cids[k + 1][1] - 1 if k + 1 < len(cids) else len(lines)
+        cand_lines[cid] = (start, end)
     results = {}
     # extract error lines and Try-this suggestions with positions
     errors = {}
@@ -73,16 +77,18 @@ def parse(path, out):
     trythis = {}
     for m in re.finditer(re.escape(path.name) + r':(\d+):(\d+): warning: Try this:\s*(exact[^\n]*)', out):
         trythis[int(m.group(1))] = m.group(3)[:160]
+    # exact?/aesop success emits a position-less "Try this" info block and NO error;
+    # failure emits an error at the tactic line. Statement elaboration errors land
+    # inside the candidate span. Rule: hit iff no error line within the span.
+    # Multiline statements are safe under this rule (errors anywhere in-span count).
     for cid, (start, end) in cand_lines.items():
-        hit = None
         err = None
-        for ln in range(start, end + 1):
-            if ln in trythis:
-                hit = trythis[ln]
+        for ln in range(start, end + 2):
             if ln in errors:
                 err = errors[ln]
-        results[cid] = {'result': 'hit' if hit else ('error' if err else 'no_hit'),
-                        'proof': hit or '', 'error': err or ''}
+                break
+        results[cid] = {'result': 'no_hit' if err else 'hit',
+                        'proof': '', 'error': err or ''}
     return results
 
 
