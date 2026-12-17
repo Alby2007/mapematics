@@ -1,0 +1,9 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+240,201,240,36,4,15,16,60,416,53,15,116,23,9,1789,3,2,,0,1,60,15,1,,false,false,false,true,true,false,false,false,true
+240,202,240,48,4,15,16,30,1200,104,23,140,95,8,1933,4,2,,0,1,60,15,1,,false,false,false,true,true,false,false,false,true
+240,203,240,80,20,4,60,30,184,30,9,64,15,8,4179,2,2,,0,1,80,1,1,,false,false,false,false,true,false,false,false,true
+240,204,240,40,5,16,15,30,208,16,22,64,15,6,2667,3,2,,0,1,80,1,1,,false,false,false,false,true,false,false,false,true
+240,205,240,96,24,5,48,30,676,166,21,112,47,8,2765,4,2,,0,1,120,5,1,,false,false,false,true,true,false,false,false,true
+240,206,240,120,40,3,80,30,472,166,19,80,31,8,3213,4,2,,0,1,120,3,1,,false,false,false,true,true,false,false,false,true
+240,207,240,72,8,15,16,30,1288,115,23,152,127,8,2445,4,2,,0,1,120,15,1,,false,false,false,true,true,false,false,false,true
+240,208,240,240,240,1,240,30,268,268,17,64,15,8,4557,4,1,1,1,1,240,1,1,,true,false,true,true,true,false,false,false,true

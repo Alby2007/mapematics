@@ -1,0 +1,13 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+152,1,152,44,4,19,8,152,26,7,20,25,1,7,4381,2,2,,0,4,76,19,1,,false,false,false,true,true,false,false,false,true
+152,2,152,152,152,1,152,152,8,8,2,8,1,8,14749,1,1,1,1,4,152,1,1,,true,true,true,true,true,false,false,false,true
+152,3,152,41,2,38,4,76,66,9,22,44,1,6,4077,2,2,,0,2,76,19,1,,false,false,false,true,true,false,false,false,true
+152,4,152,44,4,19,8,76,106,11,22,63,39,6,4001,2,2,,0,2,76,19,1,,false,false,false,true,true,false,false,false,true
+152,5,152,41,2,38,4,76,146,9,22,82,77,6,3925,2,2,,0,2,76,19,1,,false,false,false,true,true,false,false,false,true
+152,6,152,44,4,19,8,76,70,13,22,46,3,5,2705,2,2,,0,2,76,19,1,,false,false,false,true,true,false,false,false,true
+152,7,152,41,2,38,4,76,110,9,22,65,41,5,2629,2,2,,0,2,76,19,1,,false,false,false,true,true,false,false,false,true
+152,8,152,152,152,1,152,76,16,16,4,12,3,6,7889,2,1,1,1,2,152,1,1,,true,false,true,true,true,false,false,false,true
+152,9,152,95,38,2,76,76,20,12,4,14,5,6,6517,2,2,2,2,2,152,1,1,,false,false,true,true,true,false,false,false,true
+152,10,152,95,38,2,76,76,12,12,4,10,1,6,9261,2,2,2,2,2,152,1,1,,false,false,true,true,true,false,false,false,true
+152,11,152,44,4,19,8,38,230,21,26,84,79,4,2553,3,2,,0,1,76,19,1,,false,false,false,true,true,false,false,false,true
+152,12,152,152,152,1,152,38,32,32,8,16,7,4,5145,3,1,1,1,1,152,1,1,,true,false,true,true,true,false,false,false,true

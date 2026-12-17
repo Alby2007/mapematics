@@ -1,0 +1,16 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+228,1,228,18,2,19,12,228,84,8,21,80,1,8,2435,2,2,,0,2,38,19,1,,false,false,false,true,true,false,false,false,true
+228,2,228,36,4,19,12,228,66,9,21,63,1,9,5027,2,2,,0,2,76,1,1,,false,false,false,true,true,false,false,false,true
+228,3,228,114,38,3,76,228,16,10,5,14,1,10,15435,2,2,,0,2,114,3,1,,false,false,false,true,true,false,false,false,true
+228,4,228,66,6,19,12,228,48,10,21,46,1,10,8267,2,2,,0,2,114,19,1,,false,false,false,true,true,false,false,false,true
+228,5,228,60,2,57,4,228,88,9,23,65,1,9,7659,2,2,,0,2,114,57,1,,false,false,false,true,true,false,false,false,true
+228,6,228,228,228,1,228,228,12,12,3,12,1,12,26411,1,1,1,1,2,228,1,1,,true,true,true,true,true,false,false,false,true
+228,7,228,18,2,19,12,114,164,12,23,118,39,6,1903,2,2,,0,1,38,19,1,,false,false,false,true,true,false,false,false,true
+228,8,228,33,1,57,4,114,212,10,25,105,79,7,4839,2,2,,0,1,57,57,1,,false,false,false,true,true,false,false,false,true
+228,9,228,36,4,19,12,114,110,15,23,84,3,6,3199,2,2,,0,1,76,1,1,,false,false,false,true,true,false,false,false,true
+228,10,228,76,19,4,57,114,20,6,6,16,3,6,10633,2,2,,0,1,76,1,1,,false,false,false,false,true,false,false,false,true
+228,11,228,28,1,76,3,114,110,5,24,84,3,5,2857,2,2,,0,1,76,1,1,,false,false,false,false,true,false,false,false,true
+228,12,228,66,6,19,12,114,128,14,23,84,39,8,7735,2,2,,0,1,114,19,1,,false,false,false,true,true,false,false,false,true
+228,13,228,114,38,3,76,114,32,14,7,20,7,8,11319,2,2,,0,1,114,3,1,,false,false,false,true,true,false,false,false,true
+228,14,228,60,2,57,4,114,248,11,25,122,115,8,7431,2,2,,0,1,114,57,1,,false,false,false,true,true,false,false,false,true
+228,15,228,228,228,1,228,114,20,20,5,16,3,8,16807,2,1,1,1,1,228,1,1,,true,false,true,true,true,false,false,false,true

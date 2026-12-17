@@ -1,0 +1,17 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+126,1,126,21,3,7,18,126,36,8,9,32,7,8,1533,2,2,,0,3,21,7,1,,false,false,false,true,true,false,false,false,true
+126,2,126,30,6,7,18,126,24,10,9,22,1,10,2037,2,2,,0,3,42,1,1,,false,false,false,true,true,false,false,false,true
+126,3,126,42,7,9,14,126,32,8,5,24,9,8,3397,2,2,,0,3,63,9,1,,false,false,false,true,true,false,false,false,true
+126,4,126,45,9,7,18,126,30,9,9,27,7,9,3477,2,2,,0,3,63,7,1,,false,false,false,true,true,false,false,false,true
+126,5,126,33,1,63,2,126,110,7,11,69,63,7,2749,2,2,,0,3,63,63,1,,false,false,false,true,true,false,false,false,true
+126,6,126,126,126,1,126,126,12,12,3,12,1,12,7869,1,1,1,1,3,126,1,1,,true,true,true,true,true,false,false,false,true
+126,7,126,21,3,7,18,42,84,14,12,60,7,6,777,2,2,,0,1,21,7,1,,false,false,false,true,true,false,false,false,true
+126,8,126,15,1,21,6,42,76,9,12,52,3,7,937,2,2,,0,1,21,3,1,,false,false,false,true,true,false,false,false,true
+126,9,126,12,1,21,6,42,100,8,12,67,21,6,721,2,2,,0,1,21,21,1,,false,false,false,true,true,false,false,false,true
+126,10,126,30,6,7,18,42,72,16,12,50,1,8,1281,2,2,,0,1,42,1,1,,false,false,false,true,true,false,false,false,true
+126,11,126,45,9,7,18,42,60,18,12,45,7,6,1425,2,2,,0,1,63,7,1,,false,false,false,true,true,false,false,false,true
+126,12,126,63,21,3,42,42,28,12,6,22,3,8,2881,2,2,,0,1,63,3,1,,false,false,false,true,true,false,false,false,true
+126,13,126,36,3,21,6,42,76,10,12,52,21,6,1369,2,2,,0,1,63,21,1,,false,false,false,true,true,false,false,false,true
+126,14,126,42,7,9,14,42,56,14,14,28,9,6,1849,3,2,,0,1,63,9,1,,false,false,false,true,true,false,false,false,true
+126,15,126,33,1,63,2,42,188,13,20,73,63,5,1201,3,2,,0,1,63,63,1,,false,false,false,true,true,false,false,false,true
+126,16,126,126,126,1,126,42,24,24,6,20,1,8,3225,2,1,1,1,1,126,1,1,,true,false,true,true,true,false,false,false,true

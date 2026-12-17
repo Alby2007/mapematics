@@ -14,7 +14,8 @@ def write_driver(ostart, oend, outfile_wsl, idsfile_wsl=None, tag="x"):
     with open(os.path.join(WREPO, "conjecture", "gap", "driver_template.g"), encoding="utf-8") as f:
         tpl = f.read()
     idsline = f'IDSFILE := "{idsfile_wsl}";' if idsfile_wsl else ""
-    body = (tpl.replace("__OSTART__", str(ostart)).replace("__OEND__", str(oend))
+    body = (tpl.replace("__OSTART__", str(ostart) if ostart is not None else "0")
+               .replace("__OEND__", str(oend) if oend is not None else "0")
                .replace("__OUTFILE__", outfile_wsl).replace("__IDSLINE__", idsline)
                .replace("__GPATH__", GAPDIR))
     path = os.path.join(WREPO, "conjecture", "gap", f"driver_{tag}.g")
@@ -26,7 +27,7 @@ def write_driver(ostart, oend, outfile_wsl, idsfile_wsl=None, tag="x"):
 def run_gap(driver_wsl, timeout_s=3600):
     return subprocess.Popen(
         ["wsl", "-d", "Ubuntu", "--", "bash", "-c",
-         f"timeout {timeout_s} gap -q -A '{driver_wsl}' < /dev/null > /dev/null 2>&1"],
+         f"timeout {timeout_s} gap -q '{driver_wsl}' < /dev/null > /dev/null 2>&1"],
     )
 
 

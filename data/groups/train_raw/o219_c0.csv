@@ -1,0 +1,3 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+219,1,219,27,1,73,3,219,76,3,74,75,0,3,5695,2,2,,0,1,73,73,1,,false,false,false,true,true,false,false,false,true
+219,2,219,219,219,1,219,219,4,4,2,4,0,4,36799,1,1,1,1,1,219,1,1,,true,true,true,true,true,false,false,false,true

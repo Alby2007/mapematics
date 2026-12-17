@@ -1,0 +1,17 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+100,1,100,28,2,25,4,100,37,7,6,31,1,7,1763,2,2,,0,10,50,25,1,,false,false,false,true,true,false,false,false,true
+100,2,100,100,100,1,100,100,9,9,2,9,1,9,5731,1,1,1,1,10,100,1,1,,true,true,true,true,true,false,false,false,true
+100,3,100,10,1,25,4,100,65,5,6,53,25,5,771,2,2,,0,5,25,25,1,,false,false,false,true,true,false,false,false,true
+100,4,100,28,2,25,4,50,99,9,8,56,51,6,1663,2,2,,0,5,50,25,1,,false,false,false,true,true,false,false,false,true
+100,5,100,100,100,1,100,50,15,15,4,12,3,6,3647,2,1,1,1,5,100,1,1,,true,false,true,true,true,false,false,false,true
+100,6,100,40,10,5,20,20,28,10,7,24,1,6,1203,2,2,,0,2,50,5,1,,false,false,false,true,true,false,false,false,true
+100,7,100,28,2,25,4,20,72,17,31,39,1,5,563,3,2,,0,2,50,25,1,,false,false,false,true,true,false,false,false,true
+100,8,100,100,100,1,100,20,24,24,7,21,1,6,1331,2,1,1,1,2,100,1,1,,true,false,true,true,true,false,false,false,true
+100,9,100,25,5,5,20,20,32,8,7,27,5,6,1171,2,2,,0,1,25,5,1,,false,false,false,true,true,false,false,false,true
+100,10,100,13,1,25,4,20,56,7,11,42,5,5,531,2,2,,0,1,25,25,1,,false,false,false,true,true,false,false,false,true
+100,11,100,10,1,25,4,20,120,10,31,57,25,4,371,3,2,,0,1,25,25,1,,false,false,false,true,true,false,false,false,true
+100,12,100,10,1,25,4,20,100,6,11,57,25,4,371,2,2,,0,1,25,25,1,,false,false,false,true,true,false,false,false,true
+100,13,100,16,1,25,4,10,124,10,13,52,35,4,591,2,2,,0,1,25,25,1,,false,false,false,true,true,false,false,false,true
+100,14,100,40,10,5,20,10,52,14,9,34,11,4,783,2,2,,0,1,50,5,1,,false,false,false,true,true,false,false,false,true
+100,15,100,28,2,25,4,10,184,19,33,64,51,4,463,3,2,,0,1,50,25,1,,false,false,false,true,true,false,false,false,true
+100,16,100,100,100,1,100,10,40,40,9,28,3,4,847,2,1,1,1,1,100,1,1,,true,false,true,true,true,false,false,false,true

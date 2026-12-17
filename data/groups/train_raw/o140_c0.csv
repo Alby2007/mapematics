@@ -1,0 +1,12 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+140,1,140,56,14,5,28,140,20,10,7,18,1,10,4429,2,2,,0,2,70,5,1,,false,false,false,true,true,false,false,false,true
+140,2,140,50,10,7,20,140,24,10,9,22,1,10,3885,2,2,,0,2,70,7,1,,false,false,false,true,true,false,false,false,true
+140,3,140,38,2,35,4,140,56,9,13,43,1,9,2989,2,2,,0,2,70,35,1,,false,false,false,true,true,false,false,false,true
+140,4,140,140,140,1,140,140,12,12,3,12,1,12,9933,1,1,1,1,2,140,1,1,,true,true,true,true,true,false,false,false,true
+140,5,140,35,7,5,28,140,28,8,7,24,5,8,3053,2,2,,0,1,35,5,1,,false,false,false,true,true,false,false,false,true
+140,6,140,17,1,35,4,140,64,7,13,49,5,7,1613,2,2,,0,1,35,35,1,,false,false,false,true,true,false,false,false,true
+140,7,140,20,1,35,4,70,128,10,15,63,47,7,1697,2,2,,0,1,35,35,1,,false,false,false,true,true,false,false,false,true
+140,8,140,50,10,7,20,70,56,14,11,36,15,8,3297,2,2,,0,1,70,7,1,,false,false,false,true,true,false,false,false,true
+140,9,140,56,14,5,28,70,44,14,9,28,11,8,3569,2,2,,0,1,70,5,1,,false,false,false,true,true,false,false,false,true
+140,10,140,38,2,35,4,70,152,11,15,78,71,8,2849,2,2,,0,1,70,35,1,,false,false,false,true,true,false,false,false,true
+140,11,140,140,140,1,140,70,20,20,5,16,3,8,6321,2,1,1,1,1,140,1,1,,true,false,true,true,true,false,false,false,true

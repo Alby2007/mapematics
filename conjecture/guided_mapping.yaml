@@ -1,0 +1,56 @@
+# guided_mapping.yaml — invariant to atlas-concept mapping (freeze-2 artifact)
+# Gaps are honest: invariants with no atlas concept cannot appear in guided pairs.
+
+invariant_to_concept:
+  z: center
+  aut_order: automorphism
+  nr_normal_subgroups: normal-subgroup
+  exponent: order-of-element
+  nr_element_orders: order-of-element
+  nr_involutions: order-of-element
+  tau2: order-of-element
+  nr_subgroups: subgroup
+  nr_maximal_subgroups: subgroup
+  abelianization: quotient-group
+  gprime: quotient-group   # derived subgroup is the kernel of abelianization; nearest node
+  derived_length: solvable-group
+  sylow_min: first-sylow-theorem
+  sylow_max: first-sylow-theorem
+  cyclic: cyclic-theorem-6
+  abelian: abelian
+  simple: alternating-group-simple
+  solvable: solvable-group
+  nilpotent: null           # NO atlas concept — documented gap
+  k: null                   # NO conjugacy-class concept — documented gap
+  comm_prob: null           # depends on k — gap
+  psi: order-of-element     # sum of element orders — via order-of-element
+  psi_ratio: order-of-element
+  d_g: null                 # no generators concept — gap
+  frattini_order: null      # no Frattini concept — gap
+  fitting_order: null       # no Fitting concept — gap
+  nr_cyclic_subgroups: cyclic-theorem-6   # cyclic subgroups — nearest: cyclic theorem node
+  n: finite-group
+  subs_ratio: subgroup
+  normal_sylow: first-sylow-theorem
+  perfect: null             # gap
+  supersolvable: solvable-group   # nearest available — noted as loose
+  p_group: first-sylow-theorem
+  even_order: finite-group  # order parity — nearest: finite-group (loose)
+
+# hypotheses extracted from group_theory result nodes (manual reading, frozen):
+result_hypotheses:
+  first-sylow-theorem: [p_group]
+  cyclic-theorem-6: [cyclic]
+  fundamental-theorem-finite-abelian-groups: [abelian]
+  alternating-group-simple: [simple]
+  normal-theorem-2: [normal_sylow]
+  correspondence-theorem: []
+
+# bridge-derived templates (Brief 8 analogies, ring/field shapes read on groups):
+# - finite-field multiplicative group cyclic  =>  cyclic-related count templates
+# - units counts in quotient rings  =>  element-order count templates
+# - ideal divisibility shapes  =>  subgroup-count divisibility shapes
+bridge_templates:
+  - [target=nr_cyclic_subgroups, feature=n, note="units/cyclic shape"]
+  - [target=tau2, feature=n, note="element-order count vs order"]
+  - [target=z, feature=n, note="center size vs order"]
