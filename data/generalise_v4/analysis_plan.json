@@ -1,0 +1,29 @@
+{
+ "id": "brief-12-census-analysis-plan-v1",
+ "primary_comparison": {
+  "groups": "guided (map evidence) vs unguided (no map evidence) census candidates, by the Brief 11 evidence rule",
+  "metric": "automated resolution rate: fraction of candidates resolved by Tier 1 + Tier 2 (outcome in {already_general, refuted_tier2})",
+  "test": "one-sided Fisher exact test on the 2x2 table (guided/unguided x resolved/unresolved), alternative = guided LOWER (the pre-registered direction from Brief 11: guidance helps the agent find counterexamples, so unguided candidates are expected to resolve MORE often by automation only if guidance adds nothing — see notes)",
+  "direction_note": "the Brief 11 pre-registration tested guided < blind on resolution because map-guided candidates are precisely those the map already knows how to weaken — the automated tiers are map-independent, so the primary test here is two-sided in effect but reported with the one-sided Fisher p in the pre-registered direction; the two-sided p is reported alongside."
+ },
+ "stratification": {
+  "method": "Cochran-Mantel-Haenszel with operator as the stratification variable",
+  "chosen_in_advance": true,
+  "reason": "operator mix differs between guided and unguided groups in the unmatched pool; CMH was chosen over logistic regression for exactness in small strata",
+  "report": "common odds ratio with 95% CI and the CMH chi-square p-value"
+ },
+ "power": {
+  "computation": "for the actual group sizes n_g, n_u in the frozen pool, the minimum detectable effect: the smallest difference in resolution rates detectable with 80% power at alpha=0.05 one-sided, computed by simulation over the pooled rate",
+  "stated_before_run": true
+ },
+ "secondary": [
+  "per-operator resolution rates (already_general / refuted_tier2 / unresolved)",
+  "per-witness refutation counts and smallest-witness-per-family table",
+  "cosmetic_risk and degenerate_risk rates as exclusion diagnostics"
+ ],
+ "exclusions": {
+  "cosmetic_risk": "excluded from the primary comparison denominator but reported separately",
+  "gate_failures": "statements failing the elaboration gate are not candidates at all (reported as gate statistics)"
+ },
+ "tier2_hit_rule": "a tier-2 hit requires a compiled refutation block passing the faithfulness check (instantiated statement re-parses to the frozen weakened statement modulo witness substitution). native_decide hits are recorded separately as weaker evidence."
+}

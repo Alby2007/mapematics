@@ -1,0 +1,160 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:7:2: error: failed to synthesize
+  Decidable ¬∀ (H : Subgroup (Equiv.Perm (Fin 3))), H.Normal
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:11:2: error: failed to synthesize
+  Decidable ¬∀ (H : Subgroup (Equiv.Perm (Fin 3))), H.Normal
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:14:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:18:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:23:2: error: Tactic `decide` failed to reduce
+  @decide (¬∀ (x : ZMod 4), orderOf x ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Finset.decidableDforallFinset`, `Fintype.decidableForallFintype`, `List.decidableBAll`, `Multiset.decidableDforallMultiset`, `Multiset.decidableForallMultiset`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf ↑⟨(fun i => i) ⟨0, ⋯⟩, ⋯⟩).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:27:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:30:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:34:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:38:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:42:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:43:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:48:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2 ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf 2).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:53:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:56:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:61:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:66:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:71:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:73:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:78:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0 ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf 0).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:83:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:86:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:91:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:96:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:101:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:103:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:108:2: error: failed to synthesize
+  Decidable ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:113:2: error: failed to synthesize
+  Decidable ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:116:60: error: unsolved goals
+⊢ ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:123:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:133:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:136:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:141:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:146:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:151:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:158:2: error: failed to synthesize
+  Decidable ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:163:2: error: failed to synthesize
+  Decidable ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:166:83: error: unsolved goals
+⊢ ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:173:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:178:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:183:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:188:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:191:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:196:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:203:2: error: failed to synthesize
+  Decidable
+    ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+        C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+          C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:208:2: error: failed to synthesize
+  Decidable
+    ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+        C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+          C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:211:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch3.lean:216:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }

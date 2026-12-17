@@ -1,0 +1,23 @@
+{
+ "frozen_tactic_list": [
+  "decide",
+  "native_decide",
+  "norm_num",
+  "simp",
+  "simp [isOfFinOrder_iff_pow_eq_one]",
+  "rw [Ideal.isPrime_iff]; tauto",
+  "rw [orderOf_zero]; norm_num",
+  "tauto"
+ ],
+ "notes": {
+  "decide": "kernel evaluation — sound, no caveats",
+  "native_decide": "compiled evaluation — RECORDED as weaker evidence per the brief",
+  "simp [isOfFinOrder_iff_pow_eq_one]": "lemma-guided normalization — hit in calibration (cal-3)",
+  "rw [Ideal.isPrime_iff]; tauto": "class-unfolding + propositional closure — hit in calibration (cal-5)",
+  "rw [orderOf_zero]; norm_num": "orderOf-zero rewrite + arithmetic — hit in calibration (cal-2), requires witness instance preludes for Nontrivial-by-Fact types",
+  "excluded": {
+   "aesop": "never fired in 14 calibration iterations; high timeout cost at census scale"
+  }
+ },
+ "uniformity": "every probe instantiation of every census candidate receives every tactic in this list, in this order, with identical timeouts. No per-candidate or per-family selection. The list was fixed by calibration before the census freeze and may not change after."
+}

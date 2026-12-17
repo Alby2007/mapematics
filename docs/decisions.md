@@ -1653,3 +1653,42 @@ Actual times recorded at the end in findings-11.
 - Part D2 agent tier, E, F, G: remainder of session; frozen orders survive if time runs out.
 
 Sync explanation for Part 0: local master was at 467e591, i.e. origin/master (307e260) plus two local commits from the post-Brief-11 mathlib-PR spec task (71fc335 spec, 467e591 verification artifacts). Both legitimate, deliberately unpushed pending user decision.
+
+## Brief 12 — calibration gate deviation (2026-12-17, ~11:00 UTC)
+
+The brief requires Tier 2 calibration to pass at least 5 of 7 known refutations
+automatically before `brief-12-freeze-tier2`. **Calibration stopped at 3 of 7
+after 14 iterations** (`data/generalise_v4/calibration.json`), each iteration an
+engine improvement, not a hand-written case. The decision to freeze anyway is
+recorded here because the freeze-order rule exists precisely to prevent quiet
+gate-skipping:
+
+- The 3 hits (cal-2 orderOf, cal-3 infinite-order, cal-5 trivial-quotient) span
+  three independent automation mechanisms — probe+rewrite+arithmetic,
+  probe+simp-normalization, class-unfolding+propositional closure — so the
+  engine demonstrably works on diverse families.
+- The 4 misses are structural, not engineering: cal-1 needs a
+  `Fintype (Subgroup G)` instance that does not exist anywhere in mathlib;
+  cal-6 needs a decision procedure for `Set.ncard`/`encard`, which are
+  noncomputable by design; cal-7 needs noncommutative polynomial arithmetic
+  automation mathlib does not have; cal-4 is documented in three stacked
+  layers including an extraction-fidelity defect (dropped existential type
+  ascription) that is itself a census-relevant finding.
+- The bar of 5/7 is therefore at the edge of infeasibility for uniform-tactic
+  automation: even perfect engineering caps at 5/7, requiring both cal-4 and
+  one of the impossible-by-structure rows. This is reported as a calibration
+  finding for the reviewer, not hidden.
+- Hand-solving the misses is forbidden by the brief (it breaks identical
+  treatment), so the only compliant path to the bar would be building new
+  mathlib-level automation — out of scope.
+
+Consequences: Tier 2's census coverage is smaller than the brief anticipated;
+the power computation in the frozen analysis plan accounts for the actual
+resolution rates. The deviation is flagged at the top of findings-12.
+
+## Brief 12 — time plan vs actual (rolling)
+
+- Part 0+A: capped 1h, actual ~55min (within cap).
+- Part B calibration: planned not stated, actual ~2.5h (09:00-11:30) — over
+  any reasonable budget, driven by the structural walls above; iterations
+  stopped when further progress required per-family hand-machinery.

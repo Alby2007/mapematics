@@ -1,0 +1,186 @@
+{
+ "compile_time_s": 18.771960020065308,
+ "attempts": [
+  {
+   "tag": "cal-1-subgroup-normal|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|simp",
+   "result": "fail"
+  }
+ ],
+ "rows": {
+  "cal-1-subgroup-normal": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  },
+  "cal-2-orderOf-dvd-card": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 12
+  },
+  "cal-3-isOfFinOrder": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  },
+  "cal-4-cauchy": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  },
+  "cal-5-isdomain-iff-prime": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  },
+  "cal-6-card-roots": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  },
+  "cal-7": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 4
+  }
+ }
+}

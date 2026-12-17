@@ -1,0 +1,94 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:8:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:8:87: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+this : Fact (1 < 2)
+x : ∃ x, orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:13:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:11:84: error: unsolved goals
+this : Fact (1 < 2)
+⊢ ∀ (x : ZMod 2), ¬orderOf x = 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:18:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:18:39: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:16:84: error: unsolved goals
+this : Fact True
+x : ZMod 2
+a : orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:23:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:23:79: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:21:84: error: unsolved goals
+this : Fact True
+x : ZMod 2
+a : orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:26:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:33:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:38:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:43:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:41:149: error: unsolved goals
+case left
+a : X ^ 2 - 1 = 0
+⊢ False
+
+case right
+a : {x | x ^ 2 - 1 = 0}.Finite
+⊢ (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:46:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:51:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:58:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:56:104: error: unsolved goals
+a :
+  X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+    C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:61:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch9.lean:68:2: error: failed to synthesize
+  Decidable
+    ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+        C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+          C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

@@ -1,0 +1,480 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:7:2: error: failed to synthesize
+  Decidable ¬∀ (H : Subgroup (Equiv.Perm (Fin 3))), H.Normal
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:11:2: error: failed to synthesize
+  Decidable ¬∀ (H : Subgroup (Equiv.Perm (Fin 3))), H.Normal
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:14:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:18:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:23:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:22:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:27:2: error: Tactic `tauto` failed
+
+⊢ ¬∀ (H : Subgroup (Equiv.Perm (Fin 3))), H.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:30:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:31:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:34:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:38:65: error: unsolved goals
+⊢ ∃ x, ¬x.Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:39:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:39:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:43:2: error: Tactic `decide` failed to reduce
+  @decide (¬∀ (x : ZMod 4), orderOf x ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Finset.decidableDforallFinset`, `Fintype.decidableForallFintype`, `List.decidableBAll`, `Multiset.decidableDforallMultiset`, `Multiset.decidableForallMultiset`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf ↑⟨(fun i => i) ⟨0, ⋯⟩, ⋯⟩).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:47:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:50:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:54:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:59:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:58:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:63:2: error: Tactic `tauto` failed
+
+⊢ ¬∀ (x : ZMod 4), orderOf x ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:66:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:67:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:70:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:74:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:75:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:75:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:78:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:82:65: error: unsolved goals
+⊢ ∃ x, ¬orderOf x ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:83:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:88:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2 ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf 2).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:93:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:96:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:101:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:108:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:106:65: error: unsolved goals
+a : orderOf 2 ∣ 4
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:113:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf 2 ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:116:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:118:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:121:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:126:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:128:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:128:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:131:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:136:65: error: unsolved goals
+⊢ ¬orderOf 2 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:138:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:143:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0 ∣ Nat.card (ZMod 4)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, `Nat.decEq`, and `Nat.decidable_dvd`, reduction got stuck at
+  (Nat.card (ZMod 4) % orderOf 0).beq 0
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:148:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:151:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:156:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:163:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:161:65: error: unsolved goals
+a : orderOf 0 ∣ 4
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:168:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf 0 ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:171:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:173:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:176:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:181:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:183:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:183:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:186:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:191:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:193:8: warning: This simp argument is unused:
+  orderOf_eq_zero_iff'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:198:2: error: failed to synthesize
+  Decidable ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:203:2: error: failed to synthesize
+  Decidable ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:206:60: error: unsolved goals
+⊢ ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:213:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:218:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:216:60: error: unsolved goals
+a : IsOfFinOrder (Multiplicative.ofAdd 1)
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:223:2: error: Tactic `tauto` failed
+
+⊢ ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:228:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:231:60: error: unsolved goals
+⊢ ¬IsOfFinOrder (Multiplicative.ofAdd 1)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:238:2: error: simp_all made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:248:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:251:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:256:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:261:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:266:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:271:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:276:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:281:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:286:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:291:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:298:2: error: failed to synthesize
+  Decidable ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:303:2: error: failed to synthesize
+  Decidable ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:306:83: error: unsolved goals
+⊢ ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:313:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:318:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:316:83: error: unsolved goals
+a : NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:323:2: error: Tactic `tauto` failed
+
+⊢ ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:328:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:331:83: error: unsolved goals
+⊢ ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:338:2: error: simp_all made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:343:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:348:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:353:2: error: failed to synthesize
+  Decidable
+    ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:356:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:361:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:368:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:366:149: error: unsolved goals
+case left
+a : X ^ 2 - 1 = 0
+⊢ False
+
+case right
+a : {x | x ^ 2 - 1 = 0}.Finite
+⊢ (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:373:2: error: Tactic `tauto` failed
+
+⊢ ¬(X ^ 2 - 1 ≠ 0 → {x | eval x (X ^ 2 - 1) = 0}.Finite ∧ {x | eval x (X ^ 2 - 1) = 0}.ncard ≤ (X ^ 2 - 1).natDegree)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:376:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:378:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:381:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:386:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:388:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:388:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:393:2: error: failed to synthesize
+  Decidable
+    ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+        C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+          C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:398:2: error: failed to synthesize
+  Decidable
+    ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+        C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+          C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:401:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:406:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:413:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:411:104: error: unsolved goals
+a :
+  X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+    C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:418:2: error: Tactic `tauto` failed
+
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X -
+        C (eval { re := 0, imI := 0, imJ := 1, imK := 0 } (C { re := 0, imI := 1, imJ := 0, imK := 0 } * X))
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:421:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:423:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:426:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:431:104: error: unsolved goals
+⊢ ¬X - C { re := 0, imI := 0, imJ := 1, imK := 0 } ∣
+      C { re := 0, imI := 1, imJ := 0, imK := 0 } * X - C { re := 0, imI := 0, imJ := 0, imK := 1 }
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:433:12: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:433:26: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:436:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:441:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:446:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:451:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:456:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:461:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:466:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:471:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch4.lean:476:53: error: typeclass instance problem is stuck
+  Monoid (?m.12 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.

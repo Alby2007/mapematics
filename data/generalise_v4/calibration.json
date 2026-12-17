@@ -1,0 +1,56 @@
+{
+ "brief": "brief-12 B2 calibration",
+ "pass_mark": "at least 5 of 7 automatic",
+ "result": "3 of 7 automatic — BELOW BAR, see per-family analysis",
+ "iterations": 14,
+ "rows": {
+  "cal-1-subgroup-normal": {
+   "hit": false,
+   "witness": "Equiv.Perm (Fin 3)",
+   "analysis": "STRUCTURAL: no Fintype (Subgroup G) instance exists anywhere in mathlib (verified by grep over the pin), so the universally-quantified-over-subgroups statement has no decision procedure and decide/native_decide cannot start. Probe mode with an explicit non-normal subgroup (zpowers of a transposition) fails because membership in zpowers is undecidable and proving non-normality requires exhibiting a conjugating element — witness-construction, not evaluation."
+  },
+  "cal-2-orderOf-dvd-card": {
+   "hit": true,
+   "witness": "ZMod 4",
+   "probe": {
+    "x": "(0 : ZMod 4)"
+   },
+   "tactic": "haveI : Fact (1 < 4) := ⟨by decide⟩; rw [orderOf_zero]; norm_num",
+   "analysis": "orderOf is noncomputable so decide/native_decide can never reduce it (native_decide fails to compile; kernel decide reduction gets stuck). The winning path: probe x = 0, rewrite with orderOf_zero (needs MonoidWithZero + Nontrivial; the ZMod nontriviality instance needs Fact (1 < n) which the witness library supplies as an instance prelude), then norm_num closes ¬ 0 ∣ 4. The instance prelude is uniform witness-library data, not a hand-written proof step."
+  },
+  "cal-3-isOfFinOrder": {
+   "hit": true,
+   "witness": "Multiplicative ℕ",
+   "probe": {
+    "x": "(Multiplicative.ofAdd 1)"
+   },
+   "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+   "analysis": "undecidable on an infinite type, but simp with the unfolding lemma closes it: the simp set reduces ofAdd-powers to natural-number arithmetic. Fully automatic."
+  },
+  "cal-4-cauchy": {
+   "hit": false,
+   "witness": "ZMod 2 as group with zero",
+   "analysis": "THREE stacked obstructions, each documented: (1) the as-written DivisionMonoid weakening has no instances on any zero-containing witness — division monoids are group-like, so the briefs ZMod-2-as-group-with-zero intent only makes sense as GroupWithZero (variant tested); (2) the extracted statement drops the inner existential type ascription (∃ x vs ∃ x : G), which leaves the post-instantiation statement elaboration-stuck — an extraction-fidelity defect, also seen in the census gate work; (3) even with both repaired, the automation reduces the goal to the two fin_cases subgoals orderOf 0 ≠ 2 and orderOf 1 ≠ 2 in numeral form, but rw [orderOf_zero]/[orderOf_one] fails to fire because fin_cases emits raw coerced-fin representations and the numeral normalization leaves forms the rewrite patterns do not match syntactically."
+  },
+  "cal-5-isdomain-iff-prime": {
+   "hit": true,
+   "witness": "ZMod 2",
+   "probe": {
+    "I": "⊤"
+   },
+   "tactic": "rw [Ideal.isPrime_iff]; tauto",
+   "analysis": "the trivial-quotient refutation of Brief 11 pos27, now fully automatic: rewriting the IsPrime class into its explicit definition exposes ⊤ ≠ ⊤ as a conjunct, and tauto closes propositionally (it can apply the inequality to rfl). A second hit chain exists (intro h; exact (h.mp inferInstance).1 rfl) but is shape-specific and was not frozen."
+  },
+  "cal-6-card-roots": {
+   "hit": false,
+   "witness": "ZMod 8",
+   "analysis": "STRUCTURAL: Set.ncard/Set.encard are noncomputable (choice-based), so no decision procedure exists for the root-count comparison, and the toFinset reduction path does not reach kernel-evaluable form in this shape. Polynomial-root-counting is one of the two families the brief flagged as possibly resistant — confirmed resistant, documented rather than hand-solved."
+  },
+  "cal-7-xsubc-quaternion": {
+   "hit": false,
+   "witness": "Quaternion ℚ",
+   "analysis": "STRUCTURAL: divisibility of polynomials over a noncommutative ring has no automation support in mathlib — the counterexample turns on coefficient-order arithmetic (ij ≠ ji) that no uniform tactic performs. Second resistant polynomial family, documented rather than hand-solved."
+  }
+ },
+ "design_note": "The three hits span the three distinct automation mechanisms the engine implements: finite evaluation is IMPOSSIBLE for all seven rows (decide never fires anywhere); probe + rewrite + arithmetic closure (cal-2), probe + simp normalization (cal-3), probe + class-unfolding + propositional closure (cal-5). The frozen tactic list therefore centers on probe-mode chains, with decide retained for statements whose instances are genuinely decidable."
+}

@@ -1,0 +1,445 @@
+{
+ "compile_time_s": 20.625020265579224,
+ "attempts": [
+  {
+   "tag": "cal-1-subgroup-normal|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-1-subgroup-normal|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|norm_num [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|simp [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x0|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|norm_num [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|simp [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card-x2|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|norm_num [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|simp [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-2-orderOf-dvd-card|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp [isOfFinOrder_iff_pow_eq_one]",
+   "result": "hit"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp [orderOf_eq_zero_iff']",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-3-isOfFinOrder|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy-gwz|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-4-cauchy|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|simp [Ideal.IsPrime]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-5-isdomain-iff-prime|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-6-card-roots|tauto",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|aesop",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|native_decide",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|norm_num",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|norm_num [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|simp",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|simp [orderOf_zero]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|simp_all [orderOf_zero, orderOf_one]",
+   "result": "fail"
+  },
+  {
+   "tag": "cal-7-xsubc-quaternion|tauto",
+   "result": "fail"
+  }
+ ],
+ "rows": {
+  "cal-1-subgroup-normal": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 9
+  },
+  "cal-2-orderOf-dvd-card": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 33
+  },
+  "cal-3-isOfFinOrder": {
+   "hit": true,
+   "hit_blocks": [
+    "cal-3-isOfFinOrder|simp [isOfFinOrder_iff_pow_eq_one]"
+   ],
+   "n_attempts": 11
+  },
+  "cal-4-cauchy": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 9
+  },
+  "cal-4-cauchy-gwz": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 9
+  },
+  "cal-5-isdomain-iff-prime": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 10
+  },
+  "cal-6-card-roots": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 9
+  },
+  "cal-7": {
+   "hit": false,
+   "hit_blocks": [],
+   "n_attempts": 9
+  }
+ }
+}

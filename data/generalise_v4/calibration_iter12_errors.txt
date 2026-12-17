@@ -1,0 +1,136 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:8:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:8:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:6:84: error: unsolved goals
+case «0»
+this : Fact True
+⊢ ¬orderOf 0 = 2
+
+case «1»
+this : Fact True
+⊢ ¬orderOf 1 = 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:8:124: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:8:138: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:13:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:13:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:11:84: error: unsolved goals
+case «0»
+this : Fact (1 < 2)
+⊢ ¬orderOf 0 = 2
+
+case «1»
+this : Fact (1 < 2)
+⊢ ¬orderOf 1 = 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:18:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:18:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:16:84: error: unsolved goals
+case «0»
+this : Fact True
+hx : orderOf 0 = 2
+⊢ False
+
+case «1»
+this : Fact True
+hx : orderOf 1 = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:18:127: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:18:141: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:23:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:23:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:21:84: error: unsolved goals
+case «0»
+this : Fact (1 < 2)
+⊢ ¬orderOf 0 = 2
+
+case «1»
+this : Fact (1 < 2)
+⊢ ¬orderOf 1 = 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:23:120: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [orderOf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch12.lean:23:134: warning: This simp argument is unused:
+  orderOf_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [orderOf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

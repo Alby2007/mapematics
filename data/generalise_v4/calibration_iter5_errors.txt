@@ -1,0 +1,65 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:8:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+
+⊢ ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:13:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+
+⊢ ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+
+⊢ ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:21:65: error: unsolved goals
+⊢ ¬orderOf 0 ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:26:65: error: unsolved goals
+⊢ ¬orderOf Zero.zero ∣ 4
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:28:8: warning: This simp argument is unused:
+  orderOf_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:33:2: error: `show` tactic failed, pattern
+  ¬0 ∣ 4
+is not definitionally equal to target
+  ¬orderOf Zero.zero ∣ Nat.card (ZMod 4)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:33:23: error: unexpected token 'from'; expected command
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:38:9: error: Tactic `unfold` failed to unfold `Ideal.IsPrime` in
+  ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:43:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:48:16: error: Tactic `tauto` failed
+
+⊢ ¬((NoZeroDivisors (ZMod 2 ⧸ ⊤) → ⊤.IsPrime) ∧ (⊤.IsPrime → NoZeroDivisors (ZMod 2 ⧸ ⊤)))
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:53:21: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.24 = ?m.24
+but is expected to have type
+  NoZeroDivisors (ZMod 2 ⧸ ⊤)
+in the application
+  h.mp rfl
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:58:48: error: Invalid projection: Projections cannot be used on functions, and
+  hp
+has function type
+  ⊤.IsPrime → NoZeroDivisors (ZMod 2 ⧸ ⊤)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:61:83: error: unsolved goals
+⊢ ¬(NoZeroDivisors (ZMod 2 ⧸ ⊤) ↔ ⊤.IsPrime)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:68:2: error: failed to synthesize
+  Decidable ¬(Subgroup.zpowers (Equiv.swap 0 1)).Normal
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:71:65: error: unsolved goals
+⊢ ¬(Subgroup.zpowers (Equiv.swap 0 1)).Normal
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:78:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:83:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch5.lean:81:65: error: unsolved goals
+a : (Subgroup.zpowers (Equiv.swap 0 1)).Normal
+⊢ False

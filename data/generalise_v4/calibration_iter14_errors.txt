@@ -1,0 +1,72 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:8:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:8:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:6:84: error: unsolved goals
+case «0»
+this : Fact (1 < 2)
+⊢ orderOf ⟨0, ⋯⟩ ≠ 2
+
+case «1»
+this : Fact (1 < 2)
+⊢ orderOf ⟨1, ⋯⟩ ≠ 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:13:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:13:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:11:84: error: unsolved goals
+case «0»
+this : Fact (1 < 2)
+⊢ orderOf 0 ≠ 2
+
+case «1»
+this : Fact (1 < 2)
+⊢ orderOf 1 ≠ 2
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:13:125: warning: This simp argument is unused:
+  ZMod.natCast_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.zero_eta, Fin.mk_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:18:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:18:79: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch14.lean:18:114: error: 'change' tactic failed, pattern
+  ¬orderOf 0 = 2
+is not definitionally equal to target
+  orderOf ((fun i => i) ⟨1, ⋯⟩) ≠ 2

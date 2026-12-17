@@ -1,0 +1,14 @@
+{"id": "s3", "type_expr": "Equiv.Perm (Fin 3)", "classes": ["Group", "Fintype"], "finite": true, "note": "symmetric group on 3 letters — smallest nonabelian group"}
+{"id": "zmod2", "type_expr": "ZMod 2", "classes": ["CommRing", "Field", "Fintype", "Ring", "CommGroup-with-zero"], "finite": true, "note": "also usable as a group with zero (multiplicative)"}
+{"id": "zmod3", "type_expr": "ZMod 3", "classes": ["CommRing", "Field", "Fintype"], "finite": true, "note": ""}
+{"id": "zmod4", "type_expr": "ZMod 4", "classes": ["CommRing", "Ring", "Monoid-mult", "Fintype"], "finite": true, "note": "composite characteristic; multiplicative monoid non-group"}
+{"id": "zmod6", "type_expr": "ZMod 6", "classes": ["CommRing", "Ring", "Fintype"], "finite": true, "note": ""}
+{"id": "zmod8", "type_expr": "ZMod 8", "classes": ["CommRing", "Ring", "Fintype"], "finite": true, "note": "X^2-1 has four roots 1,3,5,7"}
+{"id": "zmod2xzmod2", "type_expr": "ZMod 2 × ZMod 2", "classes": ["CommRing", "Ring", "Fintype"], "finite": true, "note": ""}
+{"id": "multnat", "type_expr": "Multiplicative ℕ", "classes": ["Monoid", "LeftCancelMonoid"], "finite": false, "probes": {"default": ["(Multiplicative.ofAdd 1)", "(Multiplicative.ofAdd 2)", "1"]}, "note": "infinite order elements exist"}
+{"id": "multint", "type_expr": "Multiplicative ℤ", "classes": ["Group"], "finite": false, "probes": {"default": ["(Multiplicative.ofAdd 1)", "(Multiplicative.ofAdd (-1))", "1"]}, "note": ""}
+{"id": "matzmod2", "type_expr": "Matrix (Fin 2) (Fin 2) (ZMod 2)", "classes": ["Ring", "Fintype"], "finite": true, "note": "smallest noncommutative finite ring"}
+{"id": "uppertri", "type_expr": "{M : Matrix (Fin 2) (Fin 2) (ZMod 2) // M 1 0 = 0}", "classes": ["Ring"], "finite": true, "note": "upper-triangular 2x2 over ZMod 2 — noncommutative with zero divisors", "experimental": true}
+{"id": "quaternion", "type_expr": "Quaternion ℚ", "classes": ["DivisionRing", "Ring"], "finite": false, "probes": {"default": ["Quaternion.i", "Quaternion.j", "Quaternion.k", "(1 + Quaternion.i)"]}, "note": "no finite noncommutative division rings exist"}
+{"id": "trivialring", "type_expr": "PUnit", "classes": ["Ring", "CommRing", "Fintype"], "finite": true, "note": "the trivial ring — degenerate NoZeroDivisors via subsingleton"}
+{"id": "natinf", "type_expr": "ℕ∞", "classes": ["CommSemiring"], "finite": false, "note": "non-cancellative semiring with no zero divisors (infinity absorbing)"}

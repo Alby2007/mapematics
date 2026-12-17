@@ -1,0 +1,84 @@
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:8:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:8:88: error: Application type mismatch: The argument
+  ∃ x, orderOf x = 2
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type ?u.22
+of sort `Type (?u.22 + 1)` in the application
+  Fintype (∃ x, orderOf x = 2)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:6:84: error: unsolved goals
+this : Fact (1 < 2)
+x : ∃ x, orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:8:100: error: expected token
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:13:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:13:87: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+this : Fact (1 < 2)
+x : ∃ x, orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:13:103: error: expected token
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:18:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:18:88: error: Application type mismatch: The argument
+  ∃ x, orderOf x = 2
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type ?u.22
+of sort `Type (?u.22 + 1)` in the application
+  Fintype (∃ x, orderOf x = 2)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:16:84: error: unsolved goals
+this : Fact (1 < 2)
+x : ∃ x, orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:18:100: error: expected token
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:23:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:23:87: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+this : Fact (1 < 2)
+x : ∃ x, orderOf x = 2
+⊢ False
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:23:103: error: expected token
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:26:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.card)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:31:149: error: unsolved goals
+⊢ ¬X ^ 2 - 1 = 0 ∧ ({x | x ^ 2 - 1 = 0}.Finite → (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard)
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:38:2: error: `simp` made no progress
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:43:2: warning: aesop: failed to prove the goal after exhaustive search.
+C:\Users\alber\CascadeProjects\maths\lean\tier2\cal_batch10.lean:41:149: error: unsolved goals
+case left
+a : X ^ 2 - 1 = 0
+⊢ False
+
+case right
+a : {x | x ^ 2 - 1 = 0}.Finite
+⊢ (X ^ 2 - 1).natDegree < {x | x ^ 2 - 1 = 0}.ncard

@@ -1,0 +1,67 @@
+[
+ {
+  "id": "cal-1-subgroup-normal",
+  "family": "every subgroup normal, CommGroup to Group",
+  "weakened_stmt": "∀ {G : Type u} [inst : Group G] (H : Subgroup G), H.Normal",
+  "witness": "s3",
+  "mode": "finite"
+ },
+ {
+  "id": "cal-2-orderOf-dvd-card",
+  "family": "orderOf_dvd_natCard, Group to Monoid",
+  "weakened_stmt": "∀ {G : Type u_1} [inst : Monoid G] (x : G), orderOf x ∣ Nat.card G",
+  "witness": "zmod4",
+  "mode": "finite"
+ },
+ {
+  "id": "cal-3-isOfFinOrder",
+  "family": "isOfFinOrder_of_finite, finiteness dropped",
+  "weakened_stmt": "∀ {G : Type u} [inst : LeftCancelMonoid G] (x : G), IsOfFinOrder x",
+  "witness": "multnat",
+  "mode": "probe",
+  "probes": {
+   "x": "(Multiplicative.ofAdd 1)"
+  }
+ },
+ {
+  "id": "cal-4-cauchy",
+  "family": "exists_prime_orderOf_dvd_card, Group to DivisionMonoid",
+  "weakened_stmt": "∀ {G : Type u_1} [inst : DivisionMonoid G] [inst2 : Fintype G] (p : ℕ) [Fact (Nat.Prime p)], p ∣ Nat.card G → ∃ x, orderOf x = p",
+  "witness": "zmod2",
+  "mode": "probe",
+  "probes": {
+   "p": "2"
+  }
+ },
+ {
+  "id": "cal-5-isdomain-iff-prime",
+  "family": "isDomain_iff_prime to NoZeroDivisors",
+  "weakened_stmt": "∀ {R : Type u_3} [inst : Ring R] (I : Ideal R) [inst_1 : I.IsTwoSided], NoZeroDivisors (R ⧸ I) ↔ I.IsPrime",
+  "witness": "zmod2",
+  "mode": "probe",
+  "probes": {
+   "I": "⊤"
+  }
+ },
+ {
+  "id": "cal-6-card-roots",
+  "family": "card_roots encard rewrite, to Ring",
+  "weakened_stmt": "∀ {R : Type u} [inst : Ring R] (p : Polynomial R), p ≠ 0 → ({x | Polynomial.eval x p = 0}).Finite ∧ Set.ncard {x | Polynomial.eval x p = 0} ≤ p.natDegree",
+  "witness": "zmod8",
+  "mode": "probe",
+  "probes": {
+   "p": "(X ^ 2 - 1)"
+  }
+ },
+ {
+  "id": "cal-7-xsubc-quaternion",
+  "family": "X_sub_C_dvd_sub_C_eval, CommRing to Ring",
+  "weakened_stmt": "∀ {R : Type u} [inst : Ring R] (p : Polynomial R) (a : R), (X - C a) ∣ (p - C (eval a p))",
+  "witness": "quaternion",
+  "mode": "probe",
+  "probes": {
+   "p": "(C Quaternion.i * X)",
+   "a": "Quaternion.j"
+  }
+ }
+]
