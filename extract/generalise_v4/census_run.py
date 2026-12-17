@@ -49,7 +49,7 @@ def compile_file(relpath):
     env['PYTHONIOENCODING'] = 'utf-8'
     t0 = time.time()
     try:
-        p = subprocess.run([LAKE, 'env', 'lean', relpath], capture_output=True, text=True,
+        p = subprocess.run([LAKE, 'env', 'lean', '-D', 'maxErrors=1000000', relpath], capture_output=True, text=True,
                            encoding='utf-8', errors='replace', timeout=COMPILE_TIMEOUT,
                            env=env, cwd=LEAN_DIR)
         out = (p.stdout or '') + (p.stderr or '')
@@ -69,7 +69,7 @@ def write_gate_batches(rows, outdir):
     files = []
     for bi in range(0, len(rows), GATE_BATCH):
         chunk = rows[bi:bi + GATE_BATCH]
-        lines = ['import Mathlib', '']
+        lines = ['import Mathlib', 'set_option maxErrors 1000000', '']
         for i, c in enumerate(chunk):
             lines.append(f'-- @@{c["gate_id"]}')
             stmt = c['weakened_stmt']
@@ -137,6 +137,14 @@ def tier2_blocks(cand):
     typevars = [b for b in binders if b['kind'] == 'type']
     if not typevars:
         return blocks
+    if len(typevars) != 1 or len(typevars[0]['names']) != 1:
+        # INSTANTIATION-COMPLETENESS guard: the frozen witness design instantiates
+        # exactly one type variable. Multi-variable statements (e.g. F/K/L algebra
+        # towers) would leave free type identifiers in the body — a hit on such a
+        # block would not be a ground instance of the frozen weakened statement
+        # (auto-implicit capture made several compile vacuously in invalid run 2).
+        # Out of tier-2 scope by frozen design; they remain reachable by tier 1.
+        return blocks
     tv = typevars[0]['names'][0] if typevars[0]['names'] else None
     for w in WITNESSES:
         wtype = w['type_expr']
@@ -192,7 +200,7 @@ def tier2_blocks(cand):
 
 
 def write_candidate_file(cand, outdir):
-    lines = ['import Mathlib', 'open Polynomial', 'open scoped Quaternion', '']
+    lines = ['import Mathlib', 'set_option maxErrors 1000000', 'open Polynomial', 'open scoped Quaternion', '']
     tags = []
     for tag, lean in tier1_blocks(cand):
         lines.append(f'-- TAG: {tag}')
@@ -213,6 +221,9 @@ def write_candidate_file(cand, outdir):
 
 
 def attribute(out, tags, srctext):
+    if out.strip() == 'TIMEOUT' or 'maximum number of errors' in out:
+        # a truncated compile contains no valid per-block information: never count hits
+        return {t: 'invalid_truncated' for t in tags}
     lines = srctext.split('\n')
     tagline = {}
     for i, l in enumerate(lines, 1):

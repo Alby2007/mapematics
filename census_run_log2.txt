@@ -1,1 +1,9 @@
 census re-run (harness-repaired): 116 candidates
+20/116 in 166s
+40/116 in 289s
+60/116 in 417s
+80/116 in 564s
+100/116 in 718s
+ALL compiled in 804s
+rollup: tier1 3, tier2 20, unresolved 93
+DONE

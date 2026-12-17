@@ -34,7 +34,8 @@ def outcomes(roll, pool):
             oc = 'refuted_tier2'
         else:
             oc = 'unresolved'
-        out[gid] = {**v, 'outcome': oc}
+        scope = 'tier2_in_scope' if v.get('n_tier2_blocks', 0) > 0 else 'tier2_out_of_scope'
+        out[gid] = {**v, 'outcome': oc, 'tier2_scope': scope}
     return out
 
 
@@ -148,6 +149,8 @@ def main():
 
     report = {
         'n_candidates': len(oc),
+        'tier2_scope': {'in_scope': sum(1 for v in oc.values() if v['tier2_scope'] == 'tier2_in_scope'),
+                        'out_of_scope': sum(1 for v in oc.values() if v['tier2_scope'] == 'tier2_out_of_scope')},
         'outcome_census': {k: sum(1 for v in oc.values() if v['outcome'] == k)
                            for k in ('already_general', 'refuted_tier2', 'unresolved')},
         'cosmetic_excluded': len(cosmetic),

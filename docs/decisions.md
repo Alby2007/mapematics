@@ -1719,3 +1719,42 @@ Lesson folded forward: hit verification must include a spot-check that the
 compiled block text matches the intended instantiation BEFORE any analysis
 consumes hit data — the faithfulness test now checks re-parsing, and the
 arity artifact would have been caught by it had the test existed pre-run.
+
+## Brief 12 — census harness, root-cause completion: maxErrors truncation (2026-12-17, ~13:45 UTC)
+
+The arity-bug repair (previous entry) did NOT eliminate the vacuous hits —
+the re-run still showed every tactic "hitting" everywhere (1,316 hit blocks).
+Root-caused definitively by inspecting raw compiler output: **Lean 4's
+`maxErrors` option defaults to 100; on reaching it the compiler prints
+"maximum number of errors (100) reached, exiting" and STOPS ELABORATING THE
+FILE ENTIRELY.** Census batch files carry ~170 blocks each; the cap was hit
+around line 581 of 932. Blocks past the cutoff are never elaborated, emit no
+errors, and the span attribution counts them as hits — the vacuity mechanism
+in full. Corollaries verified: tier-1 blocks sit at the top of each file
+(lines 5-10), before any cutoff, so tier-1 results were never contaminated;
+compile times of ~40 s/file reflected only ~60% of each file being elaborated;
+the gate batches (15 simple sorry-examples each) are exposed only in the
+benign direction (worst case a non-elaborating candidate wrongly passes into
+the unresolved bucket, affecting both comparison arms identically — documented,
+not redone, because the pool freeze is immutable).
+
+Repair: `set_option maxErrors 1000000` at the head of every generated batch
+file (candidates and gate). A smoke compile confirmed errors then reach the
+end of the file. The census is being re-run a third time with both repairs
+(arity completeness + maxErrors) in place; runs one and two are archived as
+invalid (`census_log.invalid-arity-bug.jsonl` for run one; run two's log was
+overwritten in place before analysis consumed it — noted for transparency).
+
+Calibration impact assessment: calibration hits cal-2/cal-3/cal-5 were all
+verified by direct inspection of error lines within their spans, and the
+calibration batches were small enough that truncation was unlikely — but this
+retroactively means some calibration "fail" blocks may never have been
+elaborated in the larger iterations, so the 3/7 outcome is, if anything,
+conservative. Frozen calibration stands as documented; the point is moot for
+the census because the census re-runs everything with the repaired harness.
+
+Additional lesson folded forward: batch-compile attribution is only valid
+when every block is provably elaborated. The verification protocol now
+includes: (a) absence of the truncation marker in compiler output, (b) errors
+reaching the final block of the file or a compile clean of errors, (c) any
+hit recompiling standalone. Tests enforce the first two for the final run.

@@ -1,0 +1,9 @@
+census run 3 (maxErrors + arity + completeness repaired): 116 candidates
+20/116 in 192s
+40/116 in 326s
+60/116 in 463s
+80/116 in 619s
+100/116 in 781s
+ALL compiled in 894s; truncated files: 0
+rollup: tier1 3, tier2 4, unresolved 109
+DONE

@@ -1,0 +1,7 @@
+import Mathlib
+open Polynomial
+open scoped Quaternion
+
+example : ∃ (x : (Matrix (Fin 2) (Fin 2) (ZMod 2))), ¬ (IsOfFinOrder x) := by
+  refine ⟨(0 : Matrix (Fin 2) (Fin 2) (ZMod 2)), ?_⟩
+  decide

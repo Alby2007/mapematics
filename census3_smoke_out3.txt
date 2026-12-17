@@ -1,0 +1,1369 @@
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:8:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:12:2: warning: aesop: failed to prove the goal after exhaustive search.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:11:89: error: unsolved goals
+G : Type u_1
+inst : DivisionMonoid G
+x : G
+⊢ orderOf x⁻¹ = orderOf x
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:16:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:18:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:22:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:24:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:28:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:27:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:34:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:33:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:40:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:39:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:42:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:46:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:48:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+this : Fact (1 < 2)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:52:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:51:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:58:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:60:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 2)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:64:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:66:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 1⁻¹ = orderOf 1) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 1⁻¹).beq (orderOf 1)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:70:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:72:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:76:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:75:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:82:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:81:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:88:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:87:59: error: unsolved goals
+this : Fact (1 < 2)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:90:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:94:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:96:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 1⁻¹ = orderOf 1
+
+this : Fact (1 < 2)
+⊢ ¬orderOf 1⁻¹ = orderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:100:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf 1⁻¹ = orderOf 1
+
+this : Fact (1 < 2)
+⊢ ¬orderOf 1⁻¹ = orderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:106:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:108:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 2)
+⊢ ¬orderOf 1⁻¹ = orderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:112:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:114:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:118:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:120:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:124:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:123:59: error: unsolved goals
+this : Fact (1 < 3)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:130:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:129:59: error: unsolved goals
+this : Fact (1 < 3)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:136:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:135:59: error: unsolved goals
+this : Fact (1 < 3)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:138:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:142:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:144:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+this : Fact (1 < 3)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:148:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:147:59: error: unsolved goals
+this : Fact (1 < 3)
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:154:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:156:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 3)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:160:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:162:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2⁻¹ = orderOf 2) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 2⁻¹).beq (orderOf 2)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:166:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:168:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:172:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:171:59: error: unsolved goals
+this : Fact (1 < 3)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:178:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:180:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:184:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:186:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:190:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:192:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 3)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:196:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:198:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 3)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:202:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:204:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 3)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:208:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:210:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:214:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:216:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:220:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:219:59: error: unsolved goals
+this : Fact (1 < 4)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:226:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:225:59: error: unsolved goals
+this : Fact (1 < 4)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:232:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:231:59: error: unsolved goals
+this : Fact (1 < 4)
+⊢ ∃ n, 0 < n ∧ 0⁻¹ ^ n = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:238:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:240:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+this : Fact (1 < 4)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:244:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:243:59: error: unsolved goals
+this : Fact (1 < 4)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:250:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:252:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 4)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:256:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:258:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2⁻¹ = orderOf 2) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 2⁻¹).beq (orderOf 2)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:262:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:264:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:268:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:267:59: error: unsolved goals
+this : Fact (1 < 4)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:274:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:276:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:280:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:282:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:286:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:288:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 4)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:292:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:294:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 4)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:298:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:300:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 4)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:304:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:306:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:310:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:312:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:316:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:315:59: error: unsolved goals
+this : Fact (1 < 6)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:322:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:321:59: error: unsolved goals
+this : Fact (1 < 6)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:328:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:327:59: error: unsolved goals
+this : Fact (1 < 6)
+⊢ ∃ n, 0 < n ∧ 0⁻¹ ^ n = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:334:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:336:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+this : Fact (1 < 6)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:340:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:339:59: error: unsolved goals
+this : Fact (1 < 6)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:346:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:348:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 6)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:352:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:354:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2⁻¹ = orderOf 2) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 2⁻¹).beq (orderOf 2)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:358:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:360:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:364:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:363:59: error: unsolved goals
+this : Fact (1 < 6)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:370:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:372:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:376:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:378:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:382:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:384:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 6)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:388:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:390:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 6)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:394:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:396:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 6)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:400:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:402:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:406:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:408:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:412:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:411:59: error: unsolved goals
+this : Fact (1 < 8)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:418:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:417:59: error: unsolved goals
+this : Fact (1 < 8)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:424:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:423:59: error: unsolved goals
+this : Fact (1 < 8)
+⊢ ∃ n, 0 < n ∧ 0⁻¹ ^ n = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:430:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:432:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+this : Fact (1 < 8)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:436:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:435:59: error: unsolved goals
+this : Fact (1 < 8)
+⊢ IsOfFinOrder 0⁻¹
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:442:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:444:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 8)
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:448:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:450:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 2⁻¹ = orderOf 2) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 2⁻¹).beq (orderOf 2)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:454:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:456:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:460:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:459:59: error: unsolved goals
+this : Fact (1 < 8)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:466:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:468:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:472:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:474:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:478:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:480:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.32
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 8)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:484:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:486:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf 2⁻¹ = orderOf 2
+
+this : Fact (1 < 8)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:490:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:492:2: error: Tactic `tauto` failed
+
+this : Fact (1 < 8)
+⊢ ¬orderOf 2⁻¹ = orderOf 2
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:497:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf (0, 0)⁻¹ = orderOf (0, 0)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf (0, 0)⁻¹).beq (orderOf (0, 0))
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:502:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:505:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:510:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:515:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:517:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:522:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.25
+in the target expression
+  ¬orderOf (0, 0)⁻¹ = orderOf (0, 0)
+
+⊢ ¬orderOf (0, 0)⁻¹ = orderOf (0, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:527:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf (0, 0)⁻¹ = orderOf (0, 0)
+
+⊢ ¬orderOf (0, 0)⁻¹ = orderOf (0, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:532:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf (0, 0)⁻¹ = orderOf (0, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:537:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf (1, 0)⁻¹ = orderOf (1, 0)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf (1, 0)⁻¹).beq (orderOf (1, 0))
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:542:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:545:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:550:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:555:68: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:557:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:562:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.25
+in the target expression
+  ¬orderOf (1, 0)⁻¹ = orderOf (1, 0)
+
+⊢ ¬orderOf (1, 0)⁻¹ = orderOf (1, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:567:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf (1, 0)⁻¹ = orderOf (1, 0)
+
+⊢ ¬orderOf (1, 0)⁻¹ = orderOf (1, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:572:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf (1, 0)⁻¹ = orderOf (1, 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:575:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:580:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:582:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:585:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:585:69: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = addOrderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:590:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:590:69: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = addOrderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:595:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:595:69: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = addOrderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:597:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:600:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:605:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:610:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv (Multiplicative ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:612:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf sorry = orderOf (Multiplicative.ofAdd 1)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:617:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf (Multiplicative.ofAdd 1)⁻¹).beq (orderOf (Multiplicative.ofAdd 1))
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:622:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:625:69: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:630:69: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:635:69: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:637:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:642:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.19
+in the target expression
+  ¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)
+
+⊢ ¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:647:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)
+
+⊢ ¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:652:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf (Multiplicative.ofAdd 1)⁻¹ = orderOf (Multiplicative.ofAdd 1)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:657:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf 0⁻¹ = orderOf 0) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf 0⁻¹).beq (orderOf 0)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:662:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:665:84: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:670:84: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:675:84: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:677:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:682:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.29
+in the target expression
+  ¬orderOf 0⁻¹ = orderOf 0
+
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:685:84: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:692:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf 0⁻¹ = orderOf 0
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:697:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 })
+    instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹).beq (orderOf { re := 0, imI := 1, imJ := 0, imK := 0 })
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:702:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:705:65: error: unsolved goals
+⊢ ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:712:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:717:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:722:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.33
+in the target expression
+  ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+
+⊢ ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:727:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+
+⊢ ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:732:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 0, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:737:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 })
+    instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹).beq (orderOf { re := 0, imI := 0, imJ := 1, imK := 0 })
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:742:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:745:65: error: unsolved goals
+⊢ ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:752:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:757:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:762:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.33
+in the target expression
+  ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+
+⊢ ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:767:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+
+⊢ ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:772:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }⁻¹ = orderOf { re := 0, imI := 0, imJ := 1, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:777:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 })
+    instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹).beq (orderOf { re := 1, imI := 1, imJ := 0, imK := 0 })
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:782:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:785:65: error: unsolved goals
+⊢ ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:792:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:797:2: error: `simp` made no progress
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:802:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.33
+in the target expression
+  ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+
+⊢ ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:807:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  orderOf 0
+in the target expression
+  ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+
+⊢ ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:812:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }⁻¹ = orderOf { re := 1, imI := 1, imJ := 0, imK := 0 }
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:817:2: error: Tactic `decide` failed to reduce
+  @decide (¬orderOf PUnit.unit⁻¹ = orderOf PUnit.unit) instDecidableNot
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat`, `instDecidableNot`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at
+  (orderOf PUnit.unit⁻¹).beq (orderOf PUnit.unit)
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:822:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:825:56: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:830:56: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:835:56: error: unsolved goals
+⊢ False
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:837:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:842:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.IsPrime ?m.15
+in the target expression
+  ¬orderOf PUnit.unit⁻¹ = orderOf PUnit.unit
+
+⊢ ¬orderOf PUnit.unit⁻¹ = orderOf PUnit.unit
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:847:6: error: failed to synthesize
+  Nontrivial PUnit.{u_1 + 1}
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:852:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf PUnit.unit⁻¹ = orderOf PUnit.unit
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:855:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:860:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:862:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:865:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:865:55: error: unsolved goals
+⊢ ¬sorry () = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:870:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:870:55: error: unsolved goals
+⊢ ¬sorry () = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:875:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:875:55: error: unsolved goals
+⊢ ¬sorry () = 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:877:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:880:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:885:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:890:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:892:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf sorry = orderOf 1
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:895:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:900:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:902:2: error: Tactic `native_decide` failed. Error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'orderOf', which is 'noncomputable'
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:905:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:905:55: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = orderOf ⊤
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:910:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:910:55: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = orderOf ⊤
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:915:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:915:55: error: unsolved goals
+⊢ ¬orderOf (sorry ()) = orderOf ⊤
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:917:8: warning: This simp argument is unused:
+  isOfFinOrder_iff_pow_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:920:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:925:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:930:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ℕ∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+census3test/cand_v2-0443_orderOf_inv_tc-group-to-divisionmonoid.lean:932:2: error: Tactic `tauto` failed
+
+⊢ ¬orderOf sorry = orderOf ⊤

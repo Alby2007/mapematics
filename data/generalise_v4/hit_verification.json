@@ -1,0 +1,242 @@
+[
+ {
+  "hit": [
+   "v2-0010|Ideal.Quotient.isDomain_iff_prime|tc-isdomain-to-nozerodivisors",
+   "trivialring",
+   "[\"\\u22a4\"]"
+  ],
+  "tactic": "rw [Ideal.isPrime_iff]; tauto",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "Ideal.Quotient.isDomain_iff_prime",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0010|Ideal.Quotient.isDomain_iff_prime|tc-isdomain-to-nozerodivisors",
+   "zmod2",
+   "[\"\\u22a4\"]"
+  ],
+  "tactic": "rw [Ideal.isPrime_iff]; tauto",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "Ideal.Quotient.isDomain_iff_prime",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0010|Ideal.Quotient.isDomain_iff_prime|tc-isdomain-to-nozerodivisors",
+   "zmod4",
+   "[\"\\u22a4\"]"
+  ],
+  "tactic": "rw [Ideal.isPrime_iff]; tauto",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "Ideal.Quotient.isDomain_iff_prime",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0168|isOfFinOrder_of_finite|tc-finite-drop",
+   "multint",
+   "[\"(Multiplicative.ofAdd 1)\"]"
+  ],
+  "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "isOfFinOrder_of_finite",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0168|isOfFinOrder_of_finite|tc-finite-drop",
+   "multnat",
+   "[\"(Multiplicative.ofAdd 1)\"]"
+  ],
+  "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "isOfFinOrder_of_finite",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0168|isOfFinOrder_of_finite|tc-finite-drop",
+   "zmod2",
+   "[\"(0 : ZMod 2)\"]"
+  ],
+  "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "isOfFinOrder_of_finite",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0168|isOfFinOrder_of_finite|tc-finite-drop",
+   "zmod2xzmod2",
+   "[\"(0, 0)\"]"
+  ],
+  "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "isOfFinOrder_of_finite",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0168|isOfFinOrder_of_finite|tc-finite-drop",
+   "zmod2xzmod2",
+   "[\"(1, 0)\"]"
+  ],
+  "tactic": "simp [isOfFinOrder_iff_pow_eq_one]",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "isOfFinOrder_of_finite",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "matzmod2",
+   "[\"(0 : Matrix (Fin 2) (Fin 2) (ZMod 2))\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "zmod2",
+   "[\"(0 : ZMod 2)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "zmod3",
+   "[\"(0 : ZMod 3)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "zmod4",
+   "[\"(0 : ZMod 4)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "zmod6",
+   "[\"(0 : ZMod 6)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0287|orderOf_dvd_natCard|tc-group-to-divisionmonoid",
+   "zmod8",
+   "[\"(0 : ZMod 8)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "matzmod2",
+   "[\"(0 : Matrix (Fin 2) (Fin 2) (ZMod 2))\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "zmod2",
+   "[\"(0 : ZMod 2)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "zmod3",
+   "[\"(0 : ZMod 3)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "zmod4",
+   "[\"(0 : ZMod 4)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "zmod6",
+   "[\"(0 : ZMod 6)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ },
+ {
+  "hit": [
+   "v2-0288|orderOf_dvd_natCard|tc-group-to-monoid",
+   "zmod8",
+   "[\"(0 : ZMod 8)\"]"
+  ],
+  "tactic": "norm_num",
+  "arity_ok": null,
+  "recompiles": true,
+  "source": "orderOf_dvd_natCard",
+  "ok": true
+ }
+]

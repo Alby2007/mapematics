@@ -109,5 +109,55 @@ def test_earlier_frozen_outputs_unchanged():
     for path, tag in [('data/generalise_v4/calibration.json', 'brief-12-freeze-tier2')]:
         r = subprocess.run(['git', 'show', f'{tag}:{path}'], capture_output=True, cwd=ROOT)
         current = open(os.path.join(ROOT, path), 'rb').read()
-        assert r.stdout == current or r.returncode != 0, (
+        # compare modulo line-ending conversion: git normalizes LF/CRLF in blobs
+        # via autocrlf on Windows checkouts — content equality is what freeze means
+        assert r.stdout.replace(bytes([13, 10]), bytes([10])) == current.replace(bytes([13, 10]), bytes([10])) or r.returncode != 0, (
             f'{path} differs from its freeze commit — frozen outputs may not be modified')
+
+
+def test_census_log_has_no_truncated_files():
+    """No census candidate file may have been compiled under maxErrors truncation
+    or timeout — the mechanism that invalidated runs 1 and 2."""
+    logpath = os.path.join(DATA, 'census_log.jsonl')
+    if not os.path.exists(logpath):
+        return
+    log = [json.loads(l) for l in open(logpath, encoding='utf-8')]
+    bad = [r for r in log if r['result'] == 'invalid_truncated']
+    assert not bad, f'{len(bad)} blocks come from truncated compiles — invalid measurement'
+
+
+def test_census_tier2_scope_completeness():
+    """Every tier-2 hit candidate must be single-type-variable (instantiation
+    completeness) — multi-variable statements are out of tier-2 scope by design."""
+    logpath = os.path.join(DATA, 'census_log.jsonl')
+    if not os.path.exists(logpath):
+        return
+    sys.path.insert(0, os.path.join(ROOT, 'extract', 'generalise_v4'))
+    import tier2
+    log = [json.loads(l) for l in open(logpath, encoding='utf-8')]
+    pool = {p['gate_id']: p for p in
+            [json.loads(l) for l in open(os.path.join(DATA, 'census_pool.jsonl'), encoding='utf-8')]}
+    hits = [r for r in log if r['result'] == 'hit' and r['block'].startswith('TIER2')]
+    for h in hits:
+        binders, _ = tier2.parse_statement(pool[h['gate_id']]['weakened_stmt'])
+        tv = [b for b in binders if b['kind'] == 'type']
+        assert len(tv) == 1 and len(tv[0]['names']) == 1, (
+            f'tier-2 hit on multi-type-variable statement {h["gate_id"]} — '
+            'incomplete instantiation, not a ground instance')
+
+
+def test_census_hit_not_all_tactics_uniform():
+    """Vacuity signature check: if every tactic hits at similar rates, the
+    measurement is vacuous (the signature that exposed runs 1-2). Genuine hits
+    are tactic-selective because tactics differ in power."""
+    logpath = os.path.join(DATA, 'census_log.jsonl')
+    if not os.path.exists(logpath):
+        return
+    log = [json.loads(l) for l in open(logpath, encoding='utf-8')]
+    hits = [r for r in log if r['result'] == 'hit' and r['block'].startswith('TIER2')]
+    fails = [r for r in log if r['result'] == 'fail' and r['block'].startswith('TIER2')]
+    if len(hits) < 20:
+        return  # too few hits to meaningfully test the signature
+    rate = len(hits) / max(1, len(hits) + len(fails))
+    assert rate < 0.25, (f'tier-2 hit rate {rate:.2f} is implausibly high — '
+                         'vacuity signature (runs 1-2 were ~0.5+); investigate before analysis')

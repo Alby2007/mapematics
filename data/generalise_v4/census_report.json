@@ -1,9 +1,13 @@
 {
  "n_candidates": 116,
+ "tier2_scope": {
+  "in_scope": 35,
+  "out_of_scope": 81
+ },
  "outcome_census": {
   "already_general": 3,
-  "refuted_tier2": 20,
-  "unresolved": 93
+  "refuted_tier2": 4,
+  "unresolved": 109
  },
  "cosmetic_excluded": 5,
  "by_operator": {
@@ -19,23 +23,23 @@
   },
   "tc-finite-drop-guarded": {
    "already_general": 0,
-   "refuted_tier2": 1,
-   "unresolved": 2
+   "refuted_tier2": 0,
+   "unresolved": 3
   },
   "tc-isdomain-to-nozerodivisors": {
    "already_general": 0,
-   "refuted_tier2": 4,
-   "unresolved": 26
+   "refuted_tier2": 1,
+   "unresolved": 29
   },
   "tc-field-to-commring-domain": {
    "already_general": 0,
-   "refuted_tier2": 3,
-   "unresolved": 21
+   "refuted_tier2": 0,
+   "unresolved": 24
   },
   "tc-finite-drop": {
    "already_general": 0,
-   "refuted_tier2": 2,
-   "unresolved": 7
+   "refuted_tier2": 1,
+   "unresolved": 8
   },
   "tc-commring-to-ring": {
    "already_general": 0,
@@ -49,145 +53,278 @@
   },
   "tc-group-to-divisionmonoid": {
    "already_general": 0,
-   "refuted_tier2": 6,
-   "unresolved": 7
+   "refuted_tier2": 1,
+   "unresolved": 12
   },
   "tc-group-to-monoid": {
    "already_general": 0,
-   "refuted_tier2": 4,
-   "unresolved": 6
+   "refuted_tier2": 1,
+   "unresolved": 9
   }
  },
  "by_group": {
-  "?": {
-   "already_general": 3,
-   "refuted_tier2": 20,
-   "unresolved": 93
+  "ring_theory": {
+   "already_general": 0,
+   "refuted_tier2": 1,
+   "unresolved": 10
+  },
+  "group_theory": {
+   "already_general": 0,
+   "refuted_tier2": 2,
+   "unresolved": 13
+  },
+  "polynomial": {
+   "already_general": 1,
+   "refuted_tier2": 0,
+   "unresolved": 60
+  },
+  "fields": {
+   "already_general": 2,
+   "refuted_tier2": 0,
+   "unresolved": 10
+  },
+  "ideal_quotient": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 10
+  },
+  "linear_algebra": {
+   "already_general": 0,
+   "refuted_tier2": 1,
+   "unresolved": 6
   }
  },
  "by_module": {
-  "?": {
-   "already_general": 3,
-   "refuted_tier2": 20,
-   "unresolved": 93
+  "RingTheory.Ideal.Quotient.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 1,
+   "unresolved": 2
+  },
+  "Algebra.Polynomial.Roots": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 12
+  },
+  "GroupTheory.PGroup": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 5
+  },
+  "RingTheory.Polynomial.GaussLemma": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 11
+  },
+  "RingTheory.PrincipalIdealDomain": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Ideal.Span": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Polynomial.Eisenstein.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "Algebra.Polynomial.Div": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 11
+  },
+  "GroupTheory.OrderOfElement": {
+   "already_general": 0,
+   "refuted_tier2": 3,
+   "unresolved": 6
+  },
+  "FieldTheory.Finite.Basic": {
+   "already_general": 1,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "RingTheory.Polynomial.Eisenstein.Criterion": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "FieldTheory.Finite.GaloisField": {
+   "already_general": 1,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "GroupTheory.Sylow": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Ideal.Quotient.Nilpotent": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 3
+  },
+  "FieldTheory.Minpoly.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "Algebra.Group.Hom.Defs": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Polynomial.Cyclotomic.Roots": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 3
+  },
+  "RingTheory.Ideal.Quotient.Index": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 4
+  },
+  "FieldTheory.Separable": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "GroupTheory.SpecificGroups.Cyclic.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "RingTheory.Polynomial.Chebyshev": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 8
+  },
+  "RingTheory.Polynomial.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 7
+  },
+  "RingTheory.Ideal.Quotient.Operations": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "FieldTheory.IntermediateField.Adjoin.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "FieldTheory.Minpoly.Field": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Polynomial.IrreducibleRing": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "GroupTheory.SpecificGroups.Cyclic.Subgroup": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Polynomial.Tower": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "Algebra.Polynomial.FieldDivision": {
+   "already_general": 1,
+   "refuted_tier2": 0,
+   "unresolved": 7
+  },
+  "RingTheory.Polynomial.Content": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "Algebra.Group.Basic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "FieldTheory.Fixed": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "GroupTheory.SpecificGroups.Cyclic": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
+  },
+  "RingTheory.Polynomial.SeparableDegree": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 2
+  },
+  "RingTheory.Polynomial.Vieta": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 1
   }
  },
  "per_witness_refutations": {
-  "trivialring": 137,
+  "trivialring": 1,
   "zmod2": 10,
-  "zmod4": 25,
-  "matzmod2": 128,
-  "multint": 118,
-  "multnat": 75,
-  "natinf": 224,
-  "quaternion": 414,
-  "s3": 48,
-  "uppertri": 48,
-  "zmod2xzmod2": 34,
-  "zmod6": 46,
-  "zmod8": 60,
-  "zmod3": 18
+  "zmod4": 9,
+  "multint": 1,
+  "multnat": 1,
+  "zmod2xzmod2": 2,
+  "matzmod2": 8,
+  "zmod3": 8,
+  "zmod6": 8,
+  "zmod8": 8
  },
  "smallest_witness_per_family": {
   "tc-isdomain-to-nozerodivisors": {
-   "trivialring": 17,
+   "trivialring": 1,
    "zmod2": 1,
-   "zmod4": 17,
-   "matzmod2": 16,
-   "multint": 16,
-   "multnat": 10,
-   "natinf": 32,
-   "quaternion": 96,
-   "zmod3": 10,
-   "zmod6": 32,
-   "zmod8": 16
+   "zmod4": 1
   },
   "tc-finite-drop": {
-   "matzmod2": 16,
-   "multint": 16,
-   "multnat": 10,
-   "natinf": 24,
-   "quaternion": 32,
-   "s3": 8,
-   "trivialring": 16,
-   "uppertri": 8,
-   "zmod2xzmod2": 10,
-   "zmod6": 3,
-   "zmod8": 8,
-   "zmod2": 1
-  },
-  "tc-finite-drop-guarded": {
-   "quaternion": 12
-  },
-  "tc-field-to-commring-domain": {
-   "matzmod2": 16,
-   "multint": 16,
-   "multnat": 13,
-   "natinf": 24,
-   "quaternion": 80,
-   "s3": 8,
-   "trivialring": 16,
-   "uppertri": 8,
-   "zmod2xzmod2": 8,
-   "zmod6": 3,
-   "zmod8": 21
-  },
-  "tc-field-to-divisionring": {
-   "matzmod2": 8,
-   "multint": 8,
-   "multnat": 8,
-   "natinf": 8,
-   "quaternion": 8,
-   "s3": 8,
-   "trivialring": 8,
-   "uppertri": 8,
-   "zmod2xzmod2": 8
+   "multint": 1,
+   "multnat": 1,
+   "zmod2": 1,
+   "zmod2xzmod2": 2
   },
   "tc-group-to-divisionmonoid": {
-   "matzmod2": 44,
-   "natinf": 80,
-   "quaternion": 109,
-   "trivialring": 48,
+   "matzmod2": 4,
    "zmod2": 4,
    "zmod3": 4,
    "zmod4": 4,
    "zmod6": 4,
-   "zmod8": 11,
-   "multint": 39,
-   "multnat": 24,
-   "s3": 16,
-   "uppertri": 16,
-   "zmod2xzmod2": 8
+   "zmod8": 4
   },
   "tc-group-to-monoid": {
-   "matzmod2": 28,
-   "natinf": 56,
-   "quaternion": 77,
-   "trivialring": 32,
+   "matzmod2": 4,
    "zmod2": 4,
    "zmod3": 4,
    "zmod4": 4,
    "zmod6": 4,
-   "zmod8": 4,
-   "multint": 23,
-   "multnat": 10,
-   "s3": 8,
-   "uppertri": 8
+   "zmod8": 4
   }
  },
  "comparison": {
   "table_guided_resolved_unresolved": [
-   21,
-   27
+   6,
+   42
   ],
   "table_unguided_resolved_unresolved": [
-   2,
-   61
+   1,
+   62
   ],
-  "fisher_one_sided_prereg": 0.9999999952231189,
-  "fisher_two_sided": 1.2331046279629596e-07,
-  "cmh_chi2": 16.91422722499743,
-  "cmh_p": 3.9107368619627935e-05,
+  "fisher_one_sided_prereg": 0.9978321211726643,
+  "fisher_two_sided": 0.04122069059211029,
+  "cmh_chi2": 6.1200847345425675,
+  "cmh_p": 0.013365439392692307,
   "n_guided": 48,
   "n_unguided": 63
  }
