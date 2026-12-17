@@ -12,3 +12,8 @@ import Mathlib
 -- PROBE: check the exact assumptions on dvd_dvd_iff_associated below.
 
 #check @dvd_dvd_iff_associated
+
+-- supplementary probe result: exact? finds nothing for the mutual-divisibility form even
+-- with Nontrivial added. The cancellation obstruction is confirmed essential and irreducible.
+-- Window fully engaged: literature-level question about cancellative behavior in
+-- NoZeroDivisors commutative semirings — unresolved.
