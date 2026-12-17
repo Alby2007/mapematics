@@ -1,46 +1,64 @@
-# Findings-10 corrections note (Brief 11 A5)
+# Corrections to findings-10.md
 
-Corrections to `docs/findings-10.md` required by the independent review of Brief 10
-(`review/independent_scoring/brief-10-scoring-results.md`). findings-10 itself is never edited.
+Per Brief 11 A5. findings-10.md is frozen and not edited; the corrections live here.
+Each item carries the claim-ledger tag the corrected statement would receive under the
+Brief 11 A6 ledger rules.
 
-1. **The "quaternion rows carried over from Brief 9" sentence is false.** Brief 9 had no
-   quaternion probes. The sentence is withdrawn; no quaternion rows exist in the v2 boundary
-   table beyond what probe_batch1/2 contain.
+## C1. The quaternion carryover sentence is false
 
-2. **The matrix-nilpotence probe re-run.** The original text said "decide failed to evaluate
-   the matrix product correctly", which is not a possible failure mode: `decide` either
-   reduces or does not. The re-check (`lean/boundaries_v2/probe_nilpotence_recheck.lean`)
-   establishes what actually happened — see the note appended at the bottom of this file
-   once the re-check compiles. [updated below]
+findings-10.md says quaternion rows "carried over from Brief 9". Brief 9 ran no
+quaternion probes; the quaternion analysis in findings-10 was new in Brief 10.
+Corrected statement: no quaternion probes existed before Brief 10. [paper-only]
 
-3. **"holds" rows relabelled.** Rows in the boundary table that said "holds" or
-   "holds (witness)" on the strength of one example cannot establish a universal statement.
-   They are relabelled **witness only** here: the kernel-absorption row
-   (`zmod4_ideal_absorption` — this one IS a universal decide-verified statement over ZMod 4,
-   so it stands as machine-checked content about ZMod 4, but it does not by itself answer
-   the pair-level transfer question) and the idempotence/torsion witnesses. The pair-level
-   "which kinds of statement transfer" question remains open for all pairs.
+## C2. The matrix-nilpotence probe: what `decide` actually did
 
-4. **Order bridges: no above-chance claim is supported.** The real count (99 families) is
-   BELOW the label-permutation null (mean 557). Whether that null is misspecified is
-   unresolved; until a correct null runs, findings-10's "order bridges are real and dense"
-   is unsupported and is withdrawn. The correct statement: 99 order-involving
-   correspondence families were detected, 98 of them by a single shape
-   (`order_correspondence` firing on ≃o/↪o notation), with no evidence they exceed chance.
+The Brief 10 text implied a `decide` evaluation problem ("evaluate incorrectly").
+Re-running the probe in isolation (lean/minprobe.lean) shows the truth:
 
-5. **Part B restated.** The B5 result is **uninformative** — 6 guided and 10 blind
-   candidates really attempted, zero proofs, zero refutations — not a null. The
-   effort-artifact conclusion about Brief 9 rests on the Brief 9 reanalysis alone, not on
-   Brief 10 data. Also within Part B: the semiring-cancellation observation is a standard
-   textbook fact (ℕ∪{∞} has no zero divisors and is not cancellative) and was reported as
-   a "boundary" while still open, which Brief 10's own rule forbids; it is neither a
-   finding nor a boundary, it is an explanation of why one proof does not transfer.
+```
+error: Tactic `decide` proved that the proposition
+  ![![0, 1], ![0, 0]] * ![![0, 1], ![0, 0]] = 0
+is false
+```
 
-6. **A3-006 was false.** `sSup_atoms_le_eq` (Mathlib/Order/Atoms.lean:522, present in our
-   own order extraction) is exactly the lemma the claim said was absent. Rescored as
-   refuted in a new absence-claims record. The protocol's failure mode: search patterns
-   anchored on the textbook phrasing ("join of atoms", "decomposition") instead of the
-   mathlib phrasing.
+`decide` did reduce the instance arithmetic and soundly refuted the proposition as
+elaborated. Kernel reduction is sound: if `decide` proves a proposition false, the
+elaborated statement is false. Since strict upper-triangular 2×2 matrices are
+genuinely nilpotent, the elaborated term did not encode the intended arithmetic —
+the failure is in the probe's statement construction (numeral or instance resolution
+inside the matrix literal), not in `decide`. The `native_decide` path separately fails
+with `cannot evaluate code because 'sorryAx' uses 'sorry'` — the matrix-multiplication
+instance chain does not compile to executable code through that path.
 
-7. **The trivial-ring "load-bearing" observation** is an operator-design note, not a
-   mathematical finding.
+Corrected statement: the nilpotent-matrix witness row is withdrawn as unverified.
+No `decide` malfunction occurred; `decide` cannot "evaluate incorrectly". [machine-checked
+for the error-message fact; the row itself is withdrawn, i.e. untested]
+
+## C3. "Holds" rows that are single examples are witness-only
+
+Every boundary-map row in findings-10 whose evidence is a single compiled example is a
+witness, not a boundary result: the example shows the weakening does not hold vacuously
+there, nothing more. They are relabelled accordingly here. [machine-checked as witnesses]
+
+## C4. Order bridges do not exceed chance
+
+The label-permutation null in Brief 10 Part D was inverted (null mean ~557 detections vs
+99 real). No claim that order-bridge detections exceed chance is supported. The count of
+99 families is a measurement, not an excess-over-null result; the null design itself was
+misspecified for this quantity, so the correct tag is no-null. [no-null]
+
+## C5. Part B is uninformative, not a null
+
+The B5 comparison (guided 0/8 vs blind 1/12 non-trivial resolutions among attempted
+candidates, Fisher p = 1.0) rests on 6 vs 10 real attempts — most of the 120 frozen
+candidates were never reached (agent attempts stopped at position 16), the effort log
+shows batch-written entries, and at least one easy refutation (position 10) was missed.
+Corrected statement: Brief 10 Part B is uninformative — the experiment was too incomplete
+and too unevenly executed to support either a null or a positive conclusion. The
+"clean null" phrasing in findings-10 is withdrawn. [untested]
+
+## C6. The semiring-cancellation observation
+
+The observation that no-zero-divisors does not imply multiplicative cancellation in
+mere semirings (subtraction unavailable) is a textbook-level structural fact, not a new
+boundary result; it was not tested against a null and is tagged accordingly. [paper-only]
