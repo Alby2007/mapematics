@@ -41,8 +41,10 @@ def alignment_files():
         p = ROOT / 'data/alignment' / name
         if p.exists():
             out.append(p)
-    # order theory: only v2 counts as latest (v1 is frozen with reviewed errors)
-    p = ROOT / 'data/alignment/order/alignment_v2.jsonl'
+    # order theory: v3 is the latest (v1/v2 frozen with reviewed errors)
+    p = ROOT / 'data/alignment/order/alignment_v3.jsonl'
+    if not p.exists():
+        p = ROOT / 'data/alignment/order/alignment_v2.jsonl'
     if p.exists():
         out.append(p)
     return sorted(set(out))
