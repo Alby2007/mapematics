@@ -275,6 +275,16 @@ the order-chapter extraction yields only 14 result-level concepts in total, so
    insertions, submodule lattices). The null-design question is the open
    methodological problem.
 
+Late corrections driven by the test suite itself: the review-sample format
+test caught 5 affirmative-label rows in order alignment v2 whose justifications
+named mathlib counterparts never recorded in the realization fields (repaired);
+the theorem-5 row's absence justification was put through the protocol as
+A3-008 (verdict: substantiated by name-scope search, exact? not applicable to
+axiom-system quantification); the consistency checker caught a wrong citation
+in this file (the positive orderOf fact cited for a refuted row — corrected to
+the actual refutation declaration). The protocol stack policed its own brief,
+which is the strongest evidence it works.
+
 ## Provenance
 
 - Freezes: `brief-10-freeze-operators` (operators.jsonl), `brief-10-freeze-candidates`
