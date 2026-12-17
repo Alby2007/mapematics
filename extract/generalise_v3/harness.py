@@ -6,6 +6,12 @@ Per candidate, in the frozen order, strictly one at a time:
 
 The harness never reads arms.jsonl. The log is the state.
 """
+import sys as _sys
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 import datetime
 import json
 import os
@@ -168,8 +174,12 @@ def process_next():
         print('frozen order complete')
         return None
     c = candidates()[cid]
-    append_log({'candidate': cid, 'position': pos, 'event': 'start', 'time': now_iso()})
-    print(f'[{pos}] START {cid.split("|")[1][:55]} @ {now_iso()[11:19]}', flush=True)
+    done, _ = state()
+    if cid not in done or 'start' not in done[cid]:
+        append_log({'candidate': cid, 'position': pos, 'event': 'start', 'time': now_iso()})
+        print(f'[{pos}] START {cid.split("|")[1][:55]} @ {now_iso()[11:19]}', flush=True)
+    else:
+        print(f'[{pos}] RESUMING {cid.split("|")[1][:55]} (start already logged)', flush=True)
     ws = witnesses_for(c)
     WORK.mkdir(parents=True, exist_ok=True)
     fname = WORK / f'pos{pos:03d}.lean'
@@ -197,11 +207,12 @@ def close_window(cid, outcome, note, lean_file=None, decl=None, strategies=None,
     tier12 = done.get(cid, {}).get('tier12')
     if cursory is None:
         cursory = (not strategies or len(strategies) < 3) and lean_file is None
-    rec = {'candidate': cid, 'event': 'tier3', 'time': now_iso(),
+    pos = done.get(cid, {}).get('start', {}).get('position')
+    rec = {'candidate': cid, 'position': pos, 'event': 'tier3', 'time': now_iso(),
            'strategies': strategies or [], 'cursory': cursory,
            'lean_file': lean_file, 'decl': decl}
     append_log(rec)
-    append_log({'candidate': cid, 'event': 'end', 'time': now_iso(),
+    append_log({'candidate': cid, 'position': pos, 'event': 'end', 'time': now_iso(),
                 'outcome': outcome, 'note': note, 'lean_file': lean_file, 'decl': decl})
     print(f'  END {cid.split("|")[1][:45]} -> {outcome} (cursory={cursory})')
 
