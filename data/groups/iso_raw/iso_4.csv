@@ -196,3 +196,6 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 160,100795,160,100,40,2,80,20,188,76,8,48,15,6,1995,3,2,2,2,4,160,1,1,,false,false,true,true,true,false,false,false,true
 224,100796,224,140,56,2,112,28,188,76,8,48,15,6,4085,3,2,2,2,4,224,1,1,,false,false,true,true,true,false,false,false,true
 128,100797,128,80,32,2,64,4,3644,988,31,96,63,3,383,5,2,2,2,4,128,1,1,,false,false,true,true,true,false,false,true,true
+256,100798,256,160,64,2,128,8,1535,511,15,112,31,4,1471,4,2,2,2,16,256,1,1,,false,false,true,true,true,false,false,true,true
+64,100799,64,40,16,2,32,4,249,169,15,40,15,3,223,4,2,2,2,4,64,1,1,,false,false,true,true,true,false,false,true,true
+96,100800,96,60,24,2,48,12,108,76,8,40,7,6,777,3,2,2,2,4,96,1,1,,false,false,true,true,true,false,false,false,true

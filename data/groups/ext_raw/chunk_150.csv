@@ -27,3 +27,5 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 1152,81660,1152,102,8,72,16,12,5238,172,21,484,55,6,8631,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
 1152,82024,1152,102,8,72,16,12,4750,174,21,460,31,6,8967,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
 1152,82213,1152,120,8,72,16,36,2626,154,18,396,7,9,16883,4,2,,0,24,576,9,1,,false,false,false,true,true,false,false,false,true
+1152,82349,1152,102,8,72,16,12,3574,172,21,436,7,6,9303,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,82482,1152,96,8,72,16,12,3518,176,21,436,7,6,9303,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true

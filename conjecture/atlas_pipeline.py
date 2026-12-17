@@ -61,8 +61,22 @@ def load_all_rows():
     for r in stress:
         r["_source"] = "stress"
         rows.append(r)  # stress uses synthetic ids — never collide
+    # isoclinism direct products — synthetic idx space 100000+
+    iso_rows = []
+    diso = os.path.join(os.path.dirname(__file__), "..", "data", "groups", "iso_raw")
+    if os.path.isdir(diso):
+        paths = [os.path.join(diso, fn) for fn in sorted(os.listdir(diso)) if fn.endswith(".csv")]
+        iso_rows = load_rows(paths, "iso15")
+    n_iso = 0
+    for r in iso_rows:
+        if not r.get("order"):
+            continue
+        r = enrich(r)
+        r["_source"] = "iso15"
+        rows.append(r)
+        n_iso += 1
     return rows, {"train": len(train), "test14": len(test), "ext15_new": n_ext_new,
-                  "stress": len(stress), "total": len(rows)}
+                  "stress": len(stress), "iso15": n_iso, "total": len(rows)}
 
 
 def falsify(rows, entry):

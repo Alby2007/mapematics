@@ -20,3 +20,12 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 1152,106708,1152,153,12,24,48,24,3358,234,19,412,55,8,12759,4,2,,0,8,576,3,1,,false,false,false,true,true,false,false,false,true
 1152,107036,1152,120,4,72,16,24,5432,253,27,452,87,7,8887,4,2,,0,8,576,9,1,,false,false,false,true,true,false,false,false,true
 1152,107903,1152,144,12,24,48,24,4398,242,19,418,79,8,12855,4,2,,0,8,576,3,1,,false,false,false,true,true,false,false,false,true
+1152,107906,1152,180,12,24,48,24,3758,282,19,404,39,8,12439,4,2,,0,8,576,3,1,,false,false,false,true,true,false,false,false,true
+1152,107958,1152,84,4,72,16,24,4630,162,21,392,39,8,11863,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,108175,1152,132,8,72,16,24,7062,316,21,460,103,7,9111,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,108453,1152,90,4,72,16,24,6550,192,21,470,95,8,9847,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,108558,1152,96,4,72,16,24,6406,216,21,436,55,8,11319,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,108659,1152,120,4,72,16,24,9048,313,27,508,103,8,9111,4,2,,0,8,576,9,1,,false,false,false,true,true,false,false,false,true
+1152,109500,1152,162,4,72,16,24,4614,172,21,454,111,8,11799,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+1152,109523,1152,216,24,24,48,24,3406,290,19,412,71,8,12567,4,2,,0,8,576,3,1,,false,false,false,true,true,false,false,false,true
+1152,109816,1152,90,4,72,16,24,3670,164,21,398,23,8,10855,4,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
