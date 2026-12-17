@@ -1,7 +1,7 @@
 # Large regenerable outputs — HF dataset manifest
 
 Dataset: https://huggingface.co/datasets/cybercatcatcher/mapematics-data (private)
-Revision: `183a1de9c7d8ee4ddf91c208fd8ae0c232e18ba4`
+Revision: `5d3bce2bebc1ba3ee1ca91ae4aff7c04884f15d4`
 
 These files are regenerable pipeline outputs, gitignored or stripped
 from git history (see docs/history-rewrite.md). They complete the repo
@@ -18,6 +18,8 @@ for anyone reproducing the analyses without rerunning extraction.
 | data/bridges/fields_analogy/statement.jsonl | 75068133 | c601ded5882ec2f5ddf5dd8e82ae6c89e1df7184bc518dd6e58bd7b40ec22845 |
 | data/bridges/judson_alone/combined.jsonl | 7991567 | 0406ee1fa6c0a2045c5c8ebbbeb453e41195528464aa9205534f46e648889da5 |
 | data/bridges/judson_alone/statement.jsonl | 29318876 | 89097db2c4cc66ac3eff2dff2c08279191879a66490e340e3a35534a733f79e1 |
+| data/groups/test_table.csv | 1603919 | 4406849609e5d2aaf08961c6d31d322488688e6ef66f3b6db7e7cbff38a38b7d |
+| data/groups/train_table.csv | 1234060 | 3570e7cf19a0cf23d8077686d159ddaf488769dc8d985da47880c5eac29a978e |
 | data/mathlib/edges.full.jsonl | 165466573 | f61fd1257cb2d6978cf9d06e82f1e944efa181524006c10bafd5b346828ef3a0 |
 | data/mathlib/edges.jsonl | 90744067 | 5d7d1fa11f6cff5119d3276873b94513923361ded1804e405d07eac2101ef5be |
 | data/mathlib/environment_names.jsonl | 84665858 | 4aaef81448adcd46d07bc0ef3b728cebe9c65fd72b31f68a50f9a9dcf5057334 |
@@ -103,3 +105,23 @@ artifacts, already uploaded above.
 |---|---|---|
 | data/generalise_v5/agent_log.jsonl | 26854 | dbf782a165e198659ab480c20f8f751818ff8a00ad501af7424a68bcd2f40b4d |
 | data/generalise_v5/faithfulness_report.jsonl | 3596 | bf6c9079f45f9c68cdbb10298f9dffdc3d40a4ac01d789c6a5584959e344c68e |
+
+
+## Brief 14 additions (2026-04-26)
+
+Finite-group invariant tables and conjecture-run outputs. Small files are
+carried in git under `data/groups/` and `conjecture/`; the large assembled
+tables below are carried on the HF dataset:
+
+- `data/groups/train_table.csv` — all 7,012 groups of order <= 255, 31 invariants
+  each. Columns documented in `conjecture/FREEZE1.md`; junk-value policy: empty
+  means NA-outside-domain, never zero.
+- `data/groups/test_table.csv` — the frozen stratified sample of 8,747 groups of
+  orders 256-2000 (excluding 512, 768, 1024, 1280, 1536). Sampling rule and seed
+  in `data/groups/test_sample_manifest.json` (git).
+- `aut_order` is populated only for orders <= 64 (bounded pass); NA elsewhere —
+  documented coverage gap in docs/findings-14.md.
+
+Run outputs (in git, small): `conjecture/conjectures_{guided,blind}.jsonl`,
+`fitted_*.jsonl`, `funnel_*.jsonl`, `survivors_*.jsonl`, `calibration_report.json`,
+`comparison.json`, `candidate_sheet.md`, `candidates_for_review.md`.

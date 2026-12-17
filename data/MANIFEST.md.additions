@@ -59,3 +59,23 @@ artifacts, already uploaded above.
 |---|---|---|
 | data/generalise_v5/agent_log.jsonl | 26854 | dbf782a165e198659ab480c20f8f751818ff8a00ad501af7424a68bcd2f40b4d |
 | data/generalise_v5/faithfulness_report.jsonl | 3596 | bf6c9079f45f9c68cdbb10298f9dffdc3d40a4ac01d789c6a5584959e344c68e |
+
+
+## Brief 14 additions (2026-04-26)
+
+Finite-group invariant tables and conjecture-run outputs. Small files are
+carried in git under `data/groups/` and `conjecture/`; the large assembled
+tables below are carried on the HF dataset:
+
+- `data/groups/train_table.csv` — all 7,012 groups of order <= 255, 31 invariants
+  each. Columns documented in `conjecture/FREEZE1.md`; junk-value policy: empty
+  means NA-outside-domain, never zero.
+- `data/groups/test_table.csv` — the frozen stratified sample of 8,747 groups of
+  orders 256-2000 (excluding 512, 768, 1024, 1280, 1536). Sampling rule and seed
+  in `data/groups/test_sample_manifest.json` (git).
+- `aut_order` is populated only for orders <= 64 (bounded pass); NA elsewhere —
+  documented coverage gap in docs/findings-14.md.
+
+Run outputs (in git, small): `conjecture/conjectures_{guided,blind}.jsonl`,
+`fitted_*.jsonl`, `funnel_*.jsonl`, `survivors_*.jsonl`, `calibration_report.json`,
+`comparison.json`, `candidate_sheet.md`, `candidates_for_review.md`.

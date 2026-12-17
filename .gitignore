@@ -89,3 +89,7 @@ data/.upload_state.json
 .vscode/
 paper/node_modules/
 paper/package-lock.json
+
+# Brief 14 assembled invariant tables — regenerable, carried on HF dataset
+data/groups/train_table.csv
+data/groups/test_table.csv
