@@ -1,0 +1,15 @@
+{
+ "seed": 20261217,
+ "per_order": 12,
+ "excluded_orders": [
+  512,
+  768,
+  1024,
+  1280,
+  1536
+ ],
+ "n_orders": 1740,
+ "n_groups": 8747,
+ "n_chunks": 219,
+ "missing_count_orders": []
+}

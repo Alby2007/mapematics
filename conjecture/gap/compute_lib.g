@@ -50,11 +50,16 @@ ComputeDirect := function(G, o, i, out)
   frat := Size(FrattiniSubgroup(G));
   fit := Size(FittingSubgroup(G));
   primes := PrimeDivisors(o);
-  pmin := primes[1]; pmax := primes[Length(primes)];
-  P := SylowSubgroup(G, pmin);
-  smin := Index(G, Normalizer(G, P));
-  P := SylowSubgroup(G, pmax);
-  smax := Index(G, Normalizer(G, P));
+  if Length(primes) = 0 then
+    # trivial group: no prime divisors — sylow counts genuinely undefined (NA, never 0)
+    smin := ""; smax := "";
+  else
+    pmin := primes[1]; pmax := primes[Length(primes)];
+    P := SylowSubgroup(G, pmin);
+    smin := Index(G, Normalizer(G, P));
+    P := SylowSubgroup(G, pmax);
+    smax := Index(G, Normalizer(G, P));
+  fi;
   abelian := IsAbelian(G);
   cyclic := IsCyclic(G);
   supersolv := IsSupersolvableGroup(G);
