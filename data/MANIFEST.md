@@ -61,3 +61,20 @@ No new large regenerable outputs were produced — the v2 generalisation artifac
 (1.6M total) and order-bridge outputs (126K) are small enough for git and are
 carried in the repository. The Brief 9 order-extraction files remain the large
 artifacts, already uploaded above.
+
+## Brief 11 additions
+
+| path | size (bytes) | sha256 |
+|---|---|---|
+| data/generalise_v3/analysis_plan.json | 1613 | aea9f1e2412e79babb461a6aff416567fa8add7c4385a82753fbed4b30dcf8ed |
+| data/generalise_v3/arms.jsonl | 3822 | 5b27deb8e71115eabbe253b20f1f3ae0d717127d8ea22f6327d0d1129be57a22 |
+| data/generalise_v3/attempt_log.jsonl | 70092 | d39a64717b05740a8f5cfd2a32a7d93b7f7cbc8fcccc30012f49163d161a49df |
+| data/generalise_v3/b5_fisher.json | 412 | 8c1bd99e06e7bcb6efdd44994a6938a97bbd6909f6d1915dfa0138a8b0af4340 |
+| data/generalise_v3/b5_results.json | 1626 | 2759869d8775c569657cbbef0be4e4833185540e75395954cf7cb2e6e2158c38 |
+| data/generalise_v3/candidates.jsonl | 29244 | 27ac4697d282194303e8435638ea2adf7fadb7342702ce531a5d9d3c3f501f78 |
+| data/generalise_v3/operators.jsonl | 5648 | f44ced7d006d64c24e5c949b3b34911077ccdc2e171452cd700bb77985e2db0a |
+| data/generalise_v3/outcomes.jsonl | 10341 | 24ece0dd12873d6e3e16499a7f2ebabcee946574ed17e30b65a110d02422fcbe |
+| data/generalise_v3/pool.jsonl | 167192 | d371dc200b904289df6d5eeba244179fb6fe7581314441cd9864839c2edb57b5 |
+| data/generalise_v3/test_order.json | 3087 | 12fc52f6fbeeb5268802ebc48562803a69692c159f33cd6a51816f08909773c3 |
+| data/generalise_v3/witnesses.jsonl | 2893 | 27cf32debcb6619272b4aad82900f4a8d5a71903f3be06139aea6c0274061732 |
+| viewer/data/atlas.json | 413621 | d8ddd6ab4789995fd33473ab64b0f5a7ee17e12ab7daea6d3e63e930c375b7dd |

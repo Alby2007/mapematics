@@ -18,7 +18,7 @@ CLAIM_RE = re.compile(r'A3-\d{3}')
 # corrected in corrections notes, not edited. The protocol applies to text
 # written in this brief and later.
 SCAN_FILES = [
-    'docs/findings-9-corrections.md', 'docs/findings-10.md',
+    'docs/findings-9-corrections.md', 'docs/findings-10.md', 'docs/findings-11.md',
 ]
 ALIGNMENT_FILES = [
     'data/alignment/order/alignment_v2.jsonl',

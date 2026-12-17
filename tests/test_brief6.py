@@ -397,8 +397,8 @@ def test_atlas_dataset_three_bridge_types():
     # Brief 7 adds 'prediction' as a fourth link type; the three Brief 6
     # bridge types must all remain present and no other types may appear
     assert {"dependency", "analogy", "correspondence"} <= types, f"atlas missing bridge types: {types}"
-    # Brief 10 adds order_bridge as a fifth link type for order-theory bridges
-    assert types <= {"dependency", "analogy", "correspondence", "prediction", "order_bridge"}, f"unexpected link types: {types}"
+    # Brief 10 adds order_bridge as a fifth link type; Brief 11 adds generalisation_outcome as a sixth
+    assert types <= {"dependency", "analogy", "correspondence", "prediction", "order_bridge", "generalisation_outcome"}, f"unexpected link types: {types}"
     for n in data["nodes"]:
         # Brief 9 adds order_theory as a fifth discipline cluster plus
         # cross-cutting generalisation/boundary nodes

@@ -46,11 +46,11 @@ The frozen order was completed in one session: all 40 candidates processed, no r
 
 ### Proofs (compiled, no sorry; triviality/degeneracy/absence checks recorded)
 
-1. pos 4 `MvPolynomial.map_mvPolynomial_eq_eval₂` — finite-drop. Proved by ring-hom extensionality; finiteness spurious in the original proof. Absent on current master (A11-001). `lean/generalise_v3/agent/pos004.lean`
-2. pos 11 `Ideal.is_fg_degreeLE` — commring-to-ring. The original two-line noetherian proof transfers verbatim; commutativity spurious. Absent on master (A11-002). `pos011.lean`
-3. pos 13 `Ideal.Quotient.maximal_of_isField` — ideal-twosided. NOT verbatim: needs a genuine one-sidedness repair (the inverse must act on the left because ideals are left ideals). Absent on master (A11-003). `pos013.lean`. WINDOW OVERRUN flagged.
-4. pos 14 `Polynomial.disjoint_ker_aeval_of_isCoprime` — group-to-monoid on the module. Verbatim transfer; subtraction in M never used. Master still `[AddCommGroup M]` (A11-004). `pos014.lean`
-5. pos 16 `Polynomial.sup_aeval_range_eq_top_of_isCoprime` — same family. Verbatim transfer. Master still group-scoped (A11-005). `pos016.lean`
+1. pos 4 `MvPolynomial.map_mvPolynomial_eq_eval₂` — finite-drop. Proved by ring-hom extensionality; finiteness spurious in the original proof. Absent on current master (A3-009). `lean/generalise_v3/agent/pos004.lean`
+2. pos 11 `Ideal.is_fg_degreeLE` — commring-to-ring. The original two-line noetherian proof transfers verbatim; commutativity spurious. Absent on master (A3-010). `pos011.lean`
+3. pos 13 `Ideal.Quotient.maximal_of_isField` — ideal-twosided. NOT verbatim: needs a genuine one-sidedness repair (the inverse must act on the left because ideals are left ideals). Absent on master (A3-011). `pos013.lean`. WINDOW OVERRUN flagged.
+4. pos 14 `Polynomial.disjoint_ker_aeval_of_isCoprime` — group-to-monoid on the module. Verbatim transfer; subtraction in M never used. Master still `[AddCommGroup M]` (A3-012). `pos014.lean`
+5. pos 16 `Polynomial.sup_aeval_range_eq_top_of_isCoprime` — same family. Verbatim transfer. Master still group-scoped (A3-013). `pos016.lean`
 
 ### Refutations (compiled counterexamples with faithfulness checks)
 
@@ -88,7 +88,7 @@ Power honesty, per the pre-registration: with 20 per arm the design cannot detec
 
 | claim | tag | evidence |
 |---|---|---|
-| five specific statements are generalisations provable in the pin and absent from current mathlib master | machine-checked | pos004/011/013/014/016 .lean files; absence claims A11-001..005 |
+| five specific statements are generalisations provable in the pin and absent from current mathlib master | machine-checked | pos004/011/013/014/016 .lean files; absence claims A3-009..013 |
 | three specific weakened statements are false | machine-checked | pos024/027/037 counterexample files |
 | the trivial-ring and Multiplicative-N witness-library rows directly produced refutations | machine-checked | pos027/037 files |
 | division-ring forms of finite-field theorems close through Wedderburn | machine-checked | pos007/020/039 files |
