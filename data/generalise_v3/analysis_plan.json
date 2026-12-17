@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "frozen_with": "brief-11-freeze-candidates",
+  "primary_metric": "rate of non-trivial resolutions (generalisation_proved + refuted + already_general) per arm among NON-CURSORY attempted candidates; one-sided Fisher exact test, guided > blind",
+  "secondary": [
+    "the same metric broken out by tier (tier1 exact/aesop, tier2 witness decide, tier3 agent)",
+    "the same metric stratified by operator",
+    "cursory-attempt rates per arm (an effort check, not an outcome)"
+  ],
+  "power_statement": {
+    "arms": 20,
+    "note": "with 20 per arm, the Fisher exact test can only detect very large differences: if the blind arm resolves at 10%, the guided arm must resolve at about 55%+ for p<0.05; if blind resolves 0/20, guided needs about 7/20 (35%) for p~0.02. A null or small difference is UNINFORMATIVE, not evidence of no effect. This will be stated in the findings whatever the outcome.",
+    "interpretation_rule": "report effect size and Fisher p descriptively; no binary verdict below the detection threshold"
+  },
+  "censoring_rule": "if the session ends before the frozen order completes, the stop position is recorded; censored candidates count in neither arm's denominator; the NEXT brief continues the same frozen order from the stop position \u2014 never re-freeze",
+  "cursory_rule": "an agent-tier note with fewer than three distinct attempted strategies, or with no Lean file touched, is logged cursory and excluded from the primary denominator",
+  "wedderburn_note": "finite-field-to-divisionring candidates carrying finiteness are wedderburn-equivalent, not resolutions"
+}
