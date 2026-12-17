@@ -46,10 +46,21 @@ def run_arm(arm, train_rows, test_rows, stress_rows):
             survivors.append(c)
     print(f"[{arm}] survived falsification: {len(survivors)} "
           f"(falsified {len(falsified)}) in {time.time()-t0:.0f}s", flush=True)
-    # triviality
+    # triviality — plus the vacuity gate (T4 mechanics): implications/divisibility
+    # forms whose antecedent or scope never fires on ANY evaluation row are vacuous
+    train_tbl = Table(train_rows)
     nontriv, triv = [], []
     for c in survivors:
         killed, rule = triviality_check(c)
+        if not killed and c["form"] == "I":
+            scope_all, _ = eval_implication_v(c, test_tbl)
+            scope_tr, _ = eval_implication_v(c, train_tbl)
+            if int(scope_all.sum()) + int(scope_tr.sum()) == 0:
+                killed, rule = True, "T4: vacuous — antecedent never fires on any row"
+        if not killed and c["form"] in ("B", "D"):
+            # bounds/divisibility with tiny effective scope are not vacuous by design
+            # (n_fitted >= 5 enforced at fitting) — no extra gate
+            pass
         if killed:
             c["fate"] = f"definitional: {rule}"
             triv.append(c)

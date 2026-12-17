@@ -84,10 +84,29 @@ def load_rows(csv_paths, tag):
     return rows
 
 
+def merge_aut(rows):
+    d = os.path.join(os.path.dirname(__file__), "..", "data", "groups", "aut_raw")
+    if not os.path.isdir(d):
+        return rows
+    vals = {}
+    for fn in os.listdir(d):
+        if not fn.endswith(".csv"):
+            continue
+        with open(os.path.join(d, fn), encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("aut_order"):
+                    vals[(int(r["order"]), int(r["idx"]))] = int(r["aut_order"])
+    for row in rows:
+        key = (row["order"], row["idx"])
+        if key in vals:
+            row["aut_order"] = vals[key]
+    return rows
+
+
 def load_training():
     d = os.path.join(os.path.dirname(__file__), "..", "data", "groups", "train_raw")
     paths = [os.path.join(d, fn) for fn in sorted(os.listdir(d)) if fn.endswith(".csv")]
-    return load_rows(paths, "train")
+    return merge_aut(load_rows(paths, "train"))
 
 
 def load_test():
@@ -95,12 +114,12 @@ def load_test():
     if not os.path.isdir(d):
         return []
     paths = [os.path.join(d, fn) for fn in sorted(os.listdir(d)) if fn.endswith(".csv")]
-    return load_rows(paths, "test")
+    return merge_aut(load_rows(paths, "test"))
 
 
 def load_stress():
     p = os.path.join(os.path.dirname(__file__), "..", "data", "groups", "stress.csv")
-    return load_rows([p], "stress")
+    return merge_aut(load_rows([p], "stress"))
 
 
 if __name__ == "__main__":

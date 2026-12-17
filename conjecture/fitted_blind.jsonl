@@ -11,6 +11,7 @@
 {"form": "B", "target": "nr_element_orders", "feat": ["prod", "psi", "k"], "hyp": ["p_group", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "comm_prob", "feat": ["logprod", "nr_subgroups", "nr_normal_subgroups"], "hyp": ["abelian", "supersolvable"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 494}
 {"form": "B", "target": "z", "feat": ["prod", "abelianization", "gprime"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
+{"form": "B", "target": "sylow_max", "feat": ["sqrtprod", "aut_order", "z"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 63}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "sylow_max", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/9", "b": "7809119/4237488", "n_fitted": 7011}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "derived_length", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "1", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "comm_prob", "feat": ["prod", "nil_class", "nr_element_orders"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "19/243", "n_fitted": 3722}
@@ -28,6 +29,7 @@
 {"form": "B", "target": "sylow_max", "feat": ["logprod", "comm_prob", "subs_ratio"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 7011}
 {"form": "B", "target": "abelianization", "feat": ["sqrt", "fitting_order", null], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "271/16", "b": "-121298257/7840776", "n_fitted": 6998}
 {"form": "B", "target": "tau2", "feat": ["sqrt", "nr_subgroups", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "3/7", "b": "248582007/4072516", "n_fitted": 2824}
+{"form": "B", "target": "derived_length", "feat": ["sqrtprod", "frattini_order", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "3", "n_fitted": 579}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["ratio", "sylow_min", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "sylow_max", "feat": ["logratio", "frattini_order", "nr_maximal_subgroups"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "tau2", "feat": ["sqrt", "tau2", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "33/4", "b": "-33314829/1959490", "n_fitted": 7012}
@@ -41,10 +43,12 @@
 {"form": "B", "target": "d_g", "feat": ["sqrt", "abelianization", null], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "1/5", "b": "22741848/4800635", "n_fitted": 6849}
 {"form": "B", "target": "nil_class", "feat": ["sqrtratio", "psi", "nr_maximal_subgroups"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "1/16", "b": "17133573/4088464", "n_fitted": 3721}
 {"form": "B", "target": "k", "feat": ["sqrt", "n", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "243/14", "b": "-49539985/2197216", "n_fitted": 6728}
+{"form": "B", "target": "k", "feat": ["logprod", "nr_normal_subgroups", "aut_order"], "hyp": ["nilpotent", "p_group"], "direction": "ge", "arm": "blind", "m": "9/7", "b": "-13289449/6173356", "n_fitted": 369}
 {"form": "B", "target": "k", "feat": ["sqrtratio", "k", "nr_involutions"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "75/16", "b": "-37477863/6836552", "n_fitted": 6714}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "frattini_order", "frattini_order"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "3/13", "b": "11987633/12159121", "n_fitted": 3722}
 {"form": "B", "target": "psi", "feat": ["sqrt", "fitting_order", null], "hyp": ["normal_sylow", "p_group"], "direction": "ge", "arm": "blind", "m": "247/11", "b": "-634715201/9914003", "n_fitted": 2823}
 {"form": "B", "target": "nr_element_orders", "feat": ["ratio", "fitting_order", "psi"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "-1", "b": "2", "n_fitted": 6590}
+{"form": "B", "target": "aut_order", "feat": ["sqrtratio", "aut_order", "aut_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 586}
 {"form": "B", "target": "comm_prob", "feat": ["logratio", "nr_maximal_subgroups", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1/28", "n_fitted": 7011}
 {"form": "B", "target": "abelianization", "feat": ["id", "fitting_order", null], "hyp": ["even_order", "supersolvable"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 6309}
 {"form": "B", "target": "abelianization", "feat": ["sqrtprod", "n", "abelianization"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 494}
@@ -61,6 +65,7 @@
 {"form": "B", "target": "comm_prob", "feat": ["logratio", "nr_element_orders", "fitting_order"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 494}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "d_g", "sylow_max"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-64", "b": "20", "n_fitted": 254}
 {"form": "B", "target": "fitting_order", "feat": ["logratio", "derived_length", "psi"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "-133/13", "b": "-140167161/3441841", "n_fitted": 3721}
+{"form": "B", "target": "nr_involutions", "feat": ["ratio", "z", "aut_order"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "-7", "b": "1807/120", "n_fitted": 19}
 {"form": "B", "target": "d_g", "feat": ["sqrtratio", "nr_maximal_subgroups", "nr_subgroups"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "-53/15", "b": "7488301/3329285", "n_fitted": 6728}
 {"form": "B", "target": "sylow_min", "feat": ["ratio", "d_g", "comm_prob"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "frattini_order", "feat": ["id", "n", null], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
@@ -69,13 +74,17 @@
 {"form": "B", "target": "abelianization", "feat": ["log", "psi_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "psi", "feat": ["sqrtprod", "tau2", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "229/16", "b": "-612589109/14930352", "n_fitted": 7012}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "sylow_min", null], "hyp": ["abelian", "cyclic"], "direction": "le", "arm": "blind", "m": "-44", "b": "64", "n_fitted": 254}
+{"form": "B", "target": "aut_order", "feat": ["prod", "tau2", "z"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "2/15", "b": "0", "n_fitted": 539}
 {"form": "B", "target": "subs_ratio", "feat": ["log", "tau2", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "15/4", "b": "-11180439/2310536", "n_fitted": 2824}
 {"form": "B", "target": "gprime", "feat": ["sqrtprod", "frattini_order", "exponent"], "hyp": ["p_group", "supersolvable"], "direction": "le", "arm": "blind", "m": "16/11", "b": "48/11", "n_fitted": 2824}
 {"form": "B", "target": "psi", "feat": ["log", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "165/4", "b": "-81471143/1273352", "n_fitted": 7012}
+{"form": "B", "target": "psi", "feat": ["sqrtratio", "aut_order", "comm_prob"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "subs_ratio", "feat": ["ratio", "nr_maximal_subgroups", "nr_subgroups"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6998}
+{"form": "B", "target": "tau2", "feat": ["sqrtratio", "nr_cyclic_subgroups", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 579}
 {"form": "B", "target": "exponent", "feat": ["sqrt", "nil_class", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "2", "b": "0", "n_fitted": 3722}
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrtratio", "nr_element_orders", "nr_normal_subgroups"], "hyp": ["p_group", "simple"], "direction": "ge", "arm": "blind", "m": "-62", "b": "64", "n_fitted": 54}
 {"form": "B", "target": "sylow_min", "feat": ["sqrt", "nr_involutions", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
+{"form": "B", "target": "z", "feat": ["log", "aut_order", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 586}
 {"form": "B", "target": "tau2", "feat": ["id", "nr_cyclic_subgroups", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 3722}
 {"form": "B", "target": "d_g", "feat": ["log", "frattini_order", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "3/13", "b": "-171488/12159121", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["prod", "abelianization", "exponent"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "14", "b": "135/2", "n_fitted": 494}
@@ -91,6 +100,7 @@
 {"form": "B", "target": "fitting_order", "feat": ["id", "z", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "1", "b": "0", "n_fitted": 56}
 {"form": "B", "target": "comm_prob", "feat": ["ratio", "exponent", "abelianization"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "nil_class", "feat": ["sqrt", "nr_normal_subgroups", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3479}
+{"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "aut_order", "k"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "32", "n_fitted": 586}
 {"form": "B", "target": "psi_ratio", "feat": ["ratio", "k", "exponent"], "hyp": ["p_group", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 2824}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtratio", "nr_normal_subgroups", "n"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-11/10", "b": "10675403/9720900", "n_fitted": 7012}
 {"form": "B", "target": "n", "feat": ["logprod", "nr_normal_subgroups", "derived_length"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "121/13", "b": "-94753383/4094584", "n_fitted": 6997}
@@ -115,6 +125,7 @@
 {"form": "B", "target": "sylow_max", "feat": ["prod", "abelianization", "psi_ratio"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6997}
 {"form": "B", "target": "sylow_min", "feat": ["id", "z", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "sylow_max", "feat": ["id", "fitting_order", null], "hyp": ["abelian", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
+{"form": "B", "target": "k", "feat": ["ratio", "aut_order", "gprime"], "hyp": ["normal_sylow", "simple"], "direction": "ge", "arm": "blind", "m": "1", "b": "1", "n_fitted": 18}
 {"form": "B", "target": "fitting_order", "feat": ["sqrtprod", "z", "comm_prob"], "hyp": ["simple", "solvable"], "direction": "ge", "arm": "blind", "m": "16", "b": "-31270053/488857", "n_fitted": 54}
 {"form": "B", "target": "tau2", "feat": ["sqrt", "z", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "n", "feat": ["id", "psi", null], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6590}
@@ -124,18 +135,24 @@
 {"form": "B", "target": "sylow_min", "feat": ["log", "exponent", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
 {"form": "B", "target": "nr_element_orders", "feat": ["logratio", "nr_normal_subgroups", "sylow_max"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "-11/15", "b": "24088932/2524945", "n_fitted": 2823}
 {"form": "B", "target": "frattini_order", "feat": ["ratio", "z", "nr_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "psi_ratio", "feat": ["logratio", "aut_order", "nr_element_orders"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "127/2731", "n_fitted": 579}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "tau2", "abelianization"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "34/3", "b": "64", "n_fitted": 6590}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "nr_element_orders", "nr_element_orders"], "hyp": ["abelian", "solvable"], "direction": "ge", "arm": "blind", "m": "9/4", "b": "-7921949/3532688", "n_fitted": 494}
 {"form": "B", "target": "fitting_order", "feat": ["prod", "exponent", "d_g"], "hyp": ["nilpotent", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "1", "b": "0", "n_fitted": 3721}
 {"form": "B", "target": "subs_ratio", "feat": ["log", "abelianization", null], "hyp": ["normal_sylow", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 54}
+{"form": "B", "target": "sylow_max", "feat": ["logprod", "fitting_order", "aut_order"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 116}
+{"form": "B", "target": "gprime", "feat": ["log", "aut_order", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-5/6", "b": "289445075/4523316", "n_fitted": 586}
 {"form": "B", "target": "nr_subgroups", "feat": ["log", "d_g", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "64", "b": "2", "n_fitted": 56}
 {"form": "B", "target": "tau2", "feat": ["logratio", "sylow_max", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-12", "b": "-14583490/869131", "n_fitted": 6728}
+{"form": "B", "target": "nil_class", "feat": ["prod", "subs_ratio", "aut_order"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 18}
 {"form": "B", "target": "nr_involutions", "feat": ["sqrt", "nr_involutions", null], "hyp": ["nilpotent", "supersolvable"], "direction": "le", "arm": "blind", "m": "169/15", "b": "195919/6296625", "n_fitted": 3722}
 {"form": "B", "target": "d_g", "feat": ["logratio", "nr_normal_subgroups", "sylow_min"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrt", "subs_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "32", "b": "-64", "n_fitted": 7012}
 {"form": "B", "target": "z", "feat": ["log", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["sqrt", "fitting_order", null], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "53/15", "b": "-162489653/14292240", "n_fitted": 566}
 {"form": "B", "target": "d_g", "feat": ["logratio", "sylow_max", "derived_length"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "13/9", "b": "16634167/2375898", "n_fitted": 6589}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logratio", "nil_class", "nr_cyclic_subgroups"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "64", "b": "18358334/395983", "n_fitted": 54}
+{"form": "B", "target": "sylow_min", "feat": ["sqrt", "aut_order", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 368}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logratio", "sylow_max", "nr_cyclic_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-5/13", "b": "4818644/4305327", "n_fitted": 7011}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtprod", "frattini_order", "subs_ratio"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtratio", "nr_involutions", "derived_length"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1/25", "n_fitted": 6714}
@@ -161,10 +178,12 @@
 {"form": "B", "target": "derived_length", "feat": ["ratio", "n", "nr_element_orders"], "hyp": ["cyclic", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 54}
 {"form": "B", "target": "derived_length", "feat": ["sqrtprod", "sylow_max", "frattini_order"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6714}
 {"form": "B", "target": "tau2", "feat": ["ratio", "nil_class", "nr_normal_subgroups"], "hyp": ["abelian", "even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 329}
+{"form": "B", "target": "fitting_order", "feat": ["log", "aut_order", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 369}
 {"form": "B", "target": "gprime", "feat": ["sqrt", "psi_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "n", "feat": ["logprod", "sylow_max", "subs_ratio"], "hyp": [], "direction": "ge", "arm": "blind", "m": "52/5", "b": "-4458060/405623", "n_fitted": 7011}
 {"form": "B", "target": "nr_involutions", "feat": ["ratio", "z", "psi_ratio"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "-1/11", "b": "251/11", "n_fitted": 56}
 {"form": "B", "target": "nr_involutions", "feat": ["id", "d_g", null], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "127/7", "b": "0", "n_fitted": 494}
+{"form": "B", "target": "z", "feat": ["logratio", "aut_order", "nr_maximal_subgroups"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 579}
 {"form": "B", "target": "d_g", "feat": ["sqrtratio", "frattini_order", "z"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "n", "derived_length"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtratio", "comm_prob", "d_g"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "-289/8", "b": "184172123/7577936", "n_fitted": 3721}
@@ -176,9 +195,11 @@
 {"form": "B", "target": "nr_involutions", "feat": ["ratio", "subs_ratio", "subs_ratio"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "63", "b": "64", "n_fitted": 494}
 {"form": "B", "target": "exponent", "feat": ["logprod", "fitting_order", "d_g"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 2823}
 {"form": "B", "target": "sylow_max", "feat": ["id", "psi_ratio", null], "hyp": ["cyclic", "nilpotent"], "direction": "le", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 254}
+{"form": "B", "target": "aut_order", "feat": ["id", "derived_length", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "5", "b": "-4", "n_fitted": 585}
 {"form": "B", "target": "n", "feat": ["sqrtprod", "psi", "sylow_min"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "1", "b": "262087/978122", "n_fitted": 56}
 {"form": "B", "target": "nil_class", "feat": ["logratio", "sylow_max", "z"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
 {"form": "B", "target": "sylow_min", "feat": ["sqrtratio", "comm_prob", "abelianization"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
+{"form": "B", "target": "d_g", "feat": ["sqrtprod", "gprime", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "6", "n_fitted": 579}
 {"form": "B", "target": "tau2", "feat": ["logratio", "k", "derived_length"], "hyp": [], "direction": "le", "arm": "blind", "m": "463/13", "b": "28086443/6983639", "n_fitted": 6997}
 {"form": "B", "target": "sylow_max", "feat": ["logprod", "psi", "sylow_max"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "nil_class", "feat": ["log", "nr_element_orders", null], "hyp": [], "direction": "le", "arm": "blind", "m": "25/14", "b": "14039632/5559897", "n_fitted": 3722}
@@ -190,6 +211,7 @@
 {"form": "B", "target": "nr_involutions", "feat": ["sqrt", "nr_element_orders", null], "hyp": ["abelian", "p_group"], "direction": "le", "arm": "blind", "m": "490/11", "b": "165741187/2589576", "n_fitted": 126}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logprod", "nr_maximal_subgroups", "nr_normal_subgroups"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "37/7", "b": "-1887344/1149743", "n_fitted": 254}
 {"form": "B", "target": "gprime", "feat": ["sqrtratio", "psi_ratio", "sylow_max"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
+{"form": "B", "target": "nr_involutions", "feat": ["id", "aut_order", null], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 579}
 {"form": "B", "target": "sylow_max", "feat": ["sqrt", "abelianization", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "z", "nil_class"], "hyp": [], "direction": "le", "arm": "blind", "m": "1/2", "b": "63", "n_fitted": 3722}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtratio", "nr_normal_subgroups", "nr_normal_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 7012}
@@ -218,6 +240,7 @@
 {"form": "B", "target": "subs_ratio", "feat": ["sqrtratio", "sylow_min", "frattini_order"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrt", "k", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logprod", "nil_class", "sylow_max"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "13/3", "b": "4844341/2431014", "n_fitted": 3479}
+{"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtratio", "aut_order", "nr_maximal_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 585}
 {"form": "B", "target": "d_g", "feat": ["id", "comm_prob", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "-29/14", "b": "29/14", "n_fitted": 7012}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtratio", "nr_element_orders", "nr_cyclic_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-4/3", "b": "7/3", "n_fitted": 7012}
 {"form": "B", "target": "gprime", "feat": ["logprod", "fitting_order", "n"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
@@ -229,9 +252,11 @@
 {"form": "B", "target": "fitting_order", "feat": ["logratio", "z", "exponent"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "75/13", "b": "11057/10295558", "n_fitted": 494}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["id", "nr_subgroups", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "2", "n_fitted": 56}
 {"form": "B", "target": "abelianization", "feat": ["sqrtprod", "n", "nr_maximal_subgroups"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "59/5", "b": "14857505/231957", "n_fitted": 6590}
+{"form": "B", "target": "aut_order", "feat": ["prod", "psi_ratio", "aut_order"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "31/15", "b": "-64", "n_fitted": 447}
 {"form": "B", "target": "comm_prob", "feat": ["ratio", "comm_prob", "nil_class"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "9/8", "b": "35/128", "n_fitted": 3721}
 {"form": "B", "target": "nil_class", "feat": ["sqrtprod", "nr_element_orders", "tau2"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "0", "b": "6", "n_fitted": 3722}
 {"form": "B", "target": "sylow_max", "feat": ["logratio", "k", "subs_ratio"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 7011}
+{"form": "B", "target": "aut_order", "feat": ["sqrtratio", "nr_normal_subgroups", "k"], "hyp": [], "direction": "ge", "arm": "blind", "m": "466/11", "b": "-189290697/4576220", "n_fitted": 586}
 {"form": "B", "target": "comm_prob", "feat": ["ratio", "sylow_max", "comm_prob"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6997}
 {"form": "B", "target": "z", "feat": ["log", "abelianization", null], "hyp": [], "direction": "le", "arm": "blind", "m": "137/3", "b": "2", "n_fitted": 7012}
 {"form": "B", "target": "fitting_order", "feat": ["sqrt", "nr_subgroups", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "3/5", "b": "2/5", "n_fitted": 6998}
@@ -251,6 +276,7 @@
 {"form": "B", "target": "d_g", "feat": ["logratio", "abelianization", "nr_involutions"], "hyp": ["abelian", "cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 127}
 {"form": "B", "target": "d_g", "feat": ["id", "comm_prob", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "-17/16", "b": "913/448", "n_fitted": 6728}
 {"form": "B", "target": "psi_ratio", "feat": ["ratio", "comm_prob", "sylow_max"], "hyp": [], "direction": "le", "arm": "blind", "m": "9/14", "b": "5/14", "n_fitted": 7011}
+{"form": "B", "target": "k", "feat": ["sqrt", "aut_order", null], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "29/12", "b": "151/3", "n_fitted": 64}
 {"form": "B", "target": "psi_ratio", "feat": ["log", "fitting_order", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_subgroups", "feat": ["logratio", "nr_cyclic_subgroups", "psi"], "hyp": ["simple", "solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "abelianization", "feat": ["id", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
@@ -258,11 +284,13 @@
 {"form": "B", "target": "nr_involutions", "feat": ["log", "d_g", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "303/14", "b": "-18687/11087524", "n_fitted": 56}
 {"form": "B", "target": "n", "feat": ["sqrtratio", "nr_element_orders", "comm_prob"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "158/15", "b": "-51281179/3951675", "n_fitted": 56}
 {"form": "B", "target": "sylow_max", "feat": ["sqrt", "comm_prob", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
+{"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "aut_order", "n"], "hyp": ["p_group", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 369}
 {"form": "B", "target": "gprime", "feat": ["prod", "gprime", "k"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nil_class", "feat": ["logprod", "z", "n"], "hyp": [], "direction": "le", "arm": "blind", "m": "-1", "b": "8781919/726828", "n_fitted": 3722}
 {"form": "B", "target": "subs_ratio", "feat": ["logprod", "psi", "nr_subgroups"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "k", "feat": ["logratio", "exponent", "nil_class"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "359/13", "b": "-531334832/8299499", "n_fitted": 493}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "frattini_order", "k"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "2/13", "b": "-18560527/12741261", "n_fitted": 6998}
+{"form": "B", "target": "derived_length", "feat": ["sqrt", "aut_order", null], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "3", "n_fitted": 579}
 {"form": "B", "target": "z", "feat": ["sqrtprod", "derived_length", "k"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "175/11", "b": "1", "n_fitted": 6590}
 {"form": "B", "target": "nil_class", "feat": ["sqrtprod", "k", "frattini_order"], "hyp": ["p_group", "supersolvable"], "direction": "le", "arm": "blind", "m": "1/16", "b": "25308021/6472184", "n_fitted": 2824}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logratio", "tau2", "nr_cyclic_subgroups"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "-8/15", "b": "994169/768267", "n_fitted": 6728}
@@ -290,7 +318,10 @@
 {"form": "B", "target": "k", "feat": ["logprod", "nil_class", "fitting_order"], "hyp": ["nilpotent", "supersolvable"], "direction": "ge", "arm": "blind", "m": "27/10", "b": "-623803/180695", "n_fitted": 3721}
 {"form": "B", "target": "sylow_max", "feat": ["logratio", "abelianization", "subs_ratio"], "hyp": ["abelian", "even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 329}
 {"form": "B", "target": "derived_length", "feat": ["logratio", "nr_element_orders", "abelianization"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
+{"form": "B", "target": "nr_element_orders", "feat": ["sqrtratio", "k", "aut_order"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "-1", "b": "2", "n_fitted": 369}
 {"form": "B", "target": "sylow_max", "feat": ["log", "abelianization", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 7011}
+{"form": "B", "target": "aut_order", "feat": ["prod", "derived_length", "nr_maximal_subgroups"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-4", "b": "64", "n_fitted": 64}
+{"form": "B", "target": "exponent", "feat": ["logratio", "n", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "7/12", "b": "28780345/452552", "n_fitted": 586}
 {"form": "B", "target": "fitting_order", "feat": ["log", "z", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "181/4", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrtprod", "nil_class", "derived_length"], "hyp": [], "direction": "le", "arm": "blind", "m": "-3/10", "b": "70124082803/53420133030", "n_fitted": 3722}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "n", null], "hyp": ["cyclic", "even_order"], "direction": "le", "arm": "blind", "m": "5/4", "b": "8832763/3811264", "n_fitted": 127}
@@ -306,7 +337,10 @@
 {"form": "B", "target": "abelianization", "feat": ["logratio", "nr_cyclic_subgroups", "tau2"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "2/7", "b": "1115389/1137997", "n_fitted": 6998}
 {"form": "B", "target": "subs_ratio", "feat": ["logratio", "nr_element_orders", "derived_length"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 254}
 {"form": "B", "target": "k", "feat": ["id", "z", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "1", "b": "0", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["sqrtratio", "nr_cyclic_subgroups", "frattini_order"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "449/16", "b": "-279361985/7210184", "n_fitted": 19}
+{"form": "B", "target": "nil_class", "feat": ["sqrt", "aut_order", null], "hyp": ["cyclic", "even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 32}
 {"form": "B", "target": "nr_element_orders", "feat": ["id", "sylow_max", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "3/7", "b": "11/7", "n_fitted": 56}
+{"form": "B", "target": "aut_order", "feat": ["sqrt", "frattini_order", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "29/6", "b": "-30665261/5407638", "n_fitted": 586}
 {"form": "B", "target": "tau2", "feat": ["logprod", "n", "frattini_order"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6998}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "k", "subs_ratio"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "1/13", "b": "4213946/4231825", "n_fitted": 6998}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "n", "psi"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6998}
@@ -314,14 +348,18 @@
 {"form": "B", "target": "exponent", "feat": ["logratio", "k", "abelianization"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "sylow_max", "feat": ["log", "psi", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 7011}
 {"form": "B", "target": "derived_length", "feat": ["sqrt", "fitting_order", null], "hyp": ["p_group", "solvable"], "direction": "le", "arm": "blind", "m": "1/9", "b": "15060832/8641143", "n_fitted": 2824}
+{"form": "B", "target": "aut_order", "feat": ["prod", "nr_subgroups", "fitting_order"], "hyp": ["p_group", "simple"], "direction": "ge", "arm": "blind", "m": "1/2", "b": "-1", "n_fitted": 18}
 {"form": "B", "target": "exponent", "feat": ["id", "abelianization", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "8/3", "b": "64", "n_fitted": 3722}
 {"form": "B", "target": "exponent", "feat": ["sqrtprod", "fitting_order", "comm_prob"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "271/16", "b": "-121298257/7840776", "n_fitted": 255}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "nr_subgroups", "aut_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-30", "b": "16", "n_fitted": 586}
+{"form": "B", "target": "aut_order", "feat": ["sqrtprod", "k", "z"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "1/4", "b": "1/2", "n_fitted": 585}
 {"form": "B", "target": "sylow_min", "feat": ["id", "psi_ratio", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6997}
 {"form": "B", "target": "subs_ratio", "feat": ["ratio", "sylow_min", "derived_length"], "hyp": [], "direction": "ge", "arm": "blind", "m": "2/13", "b": "11/13", "n_fitted": 6997}
 {"form": "B", "target": "d_g", "feat": ["log", "nil_class", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "-37/15", "b": "84979441/11022105", "n_fitted": 3721}
 {"form": "B", "target": "nr_element_orders", "feat": ["id", "sylow_min", null], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "-1/9", "b": "62/3", "n_fitted": 6589}
 {"form": "B", "target": "z", "feat": ["prod", "nil_class", "z"], "hyp": ["p_group", "simple"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 54}
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "nr_normal_subgroups", "abelianization"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 6590}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["logratio", "aut_order", "nil_class"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "8/13", "b": "-3244699/2135237", "n_fitted": 446}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "n", "d_g"], "hyp": [], "direction": "le", "arm": "blind", "m": "83/16", "b": "41621007/1862440", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtratio", "frattini_order", "derived_length"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2823}
 {"form": "B", "target": "abelianization", "feat": ["id", "z", null], "hyp": ["abelian", "cyclic"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 255}
@@ -332,6 +370,7 @@
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["id", "d_g", null], "hyp": ["nilpotent", "p_group"], "direction": "ge", "arm": "blind", "m": "8", "b": "-17", "n_fitted": 2824}
 {"form": "B", "target": "z", "feat": ["sqrtratio", "sylow_max", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-303/16", "b": "431/32", "n_fitted": 7011}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["ratio", "nr_cyclic_subgroups", "frattini_order"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "9/7", "b": "283/14", "n_fitted": 6728}
+{"form": "B", "target": "nr_involutions", "feat": ["ratio", "frattini_order", "aut_order"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "-62", "b": "63", "n_fitted": 539}
 {"form": "B", "target": "derived_length", "feat": ["logratio", "nr_normal_subgroups", "nr_subgroups"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "derived_length", "feat": ["log", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "2/11", "b": "-74339/9908613", "n_fitted": 6998}
 {"form": "B", "target": "sylow_min", "feat": ["sqrtprod", "nr_involutions", "frattini_order"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2823}
@@ -342,9 +381,12 @@
 {"form": "B", "target": "abelianization", "feat": ["log", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "exponent", "feat": ["log", "exponent", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "181/4", "b": "1", "n_fitted": 2824}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logratio", "nr_normal_subgroups", "nr_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-131/15", "b": "-12387322/4921525", "n_fitted": 7012}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "comm_prob", "aut_order"], "hyp": ["normal_sylow", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 579}
 {"form": "B", "target": "tau2", "feat": ["sqrtprod", "nr_involutions", "n"], "hyp": [], "direction": "ge", "arm": "blind", "m": "3/7", "b": "-12536653/1204280", "n_fitted": 7012}
 {"form": "B", "target": "k", "feat": ["sqrt", "nr_subgroups", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "5/13", "b": "6751367/12143573", "n_fitted": 6998}
 {"form": "B", "target": "fitting_order", "feat": ["logprod", "z", "exponent"], "hyp": ["cyclic", "nilpotent"], "direction": "ge", "arm": "blind", "m": "69/5", "b": "-204195908/3192115", "n_fitted": 255}
+{"form": "B", "target": "aut_order", "feat": ["logprod", "sylow_min", "tau2"], "hyp": ["abelian", "even_order"], "direction": "ge", "arm": "blind", "m": "101/14", "b": "-6484525/1620676", "n_fitted": 78}
+{"form": "B", "target": "nr_subgroups", "feat": ["sqrtratio", "aut_order", "nr_element_orders"], "hyp": [], "direction": "le", "arm": "blind", "m": "203/12", "b": "57766813/902584", "n_fitted": 586}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "subs_ratio", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "5/4", "b": "342707/172953", "n_fitted": 56}
 {"form": "B", "target": "nr_subgroups", "feat": ["id", "nil_class", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "5", "b": "-4", "n_fitted": 3722}
 {"form": "B", "target": "sylow_max", "feat": ["prod", "nr_normal_subgroups", "fitting_order"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
@@ -366,10 +408,13 @@
 {"form": "B", "target": "tau2", "feat": ["sqrtratio", "n", "nr_element_orders"], "hyp": ["abelian", "p_group"], "direction": "le", "arm": "blind", "m": "18", "b": "-16", "n_fitted": 126}
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "exponent", "derived_length"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "frattini_order", "feat": ["id", "k", null], "hyp": [], "direction": "le", "arm": "blind", "m": "2/7", "b": "28", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["sqrt", "psi_ratio", null], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-4", "b": "64", "n_fitted": 64}
 {"form": "B", "target": "nr_involutions", "feat": ["sqrtratio", "gprime", "tau2"], "hyp": ["cyclic", "nilpotent"], "direction": "le", "arm": "blind", "m": "-41/12", "b": "41/12", "n_fitted": 255}
+{"form": "B", "target": "n", "feat": ["logratio", "aut_order", "nr_element_orders"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 579}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "fitting_order", "sylow_max"], "hyp": [], "direction": "le", "arm": "blind", "m": "283/14", "b": "438032005/6846854", "n_fitted": 7011}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["id", "fitting_order", null], "hyp": ["nilpotent", "solvable"], "direction": "le", "arm": "blind", "m": "1/2", "b": "63", "n_fitted": 3722}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "psi", null], "hyp": ["cyclic", "p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 70}
+{"form": "B", "target": "aut_order", "feat": ["sqrtprod", "aut_order", "d_g"], "hyp": ["cyclic", "normal_sylow"], "direction": "le", "arm": "blind", "m": "35/4", "b": "-31/4", "n_fitted": 63}
 {"form": "B", "target": "n", "feat": ["logratio", "sylow_min", "abelianization"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-835/16", "b": "-433029503/12671456", "n_fitted": 254}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtratio", "sylow_min", "abelianization"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "-5/12", "b": "1013453/998448", "n_fitted": 56}
 {"form": "B", "target": "subs_ratio", "feat": ["sqrtprod", "nr_subgroups", "comm_prob"], "hyp": [], "direction": "ge", "arm": "blind", "m": "10/11", "b": "-7819583/1931930", "n_fitted": 7012}
@@ -399,8 +444,10 @@
 {"form": "B", "target": "tau2", "feat": ["id", "nr_subgroups", null], "hyp": ["normal_sylow", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6589}
 {"form": "B", "target": "nil_class", "feat": ["ratio", "nr_element_orders", "z"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "nr_subgroups", "feat": ["id", "derived_length", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "9", "b": "-12", "n_fitted": 6714}
+{"form": "B", "target": "nil_class", "feat": ["logprod", "aut_order", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/16", "b": "-2078393/2797820", "n_fitted": 447}
 {"form": "B", "target": "k", "feat": ["prod", "nil_class", "nr_cyclic_subgroups"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "1/16", "b": "-63/8", "n_fitted": 3479}
 {"form": "B", "target": "nr_subgroups", "feat": ["logprod", "subs_ratio", "sylow_max"], "hyp": [], "direction": "ge", "arm": "blind", "m": "159/14", "b": "-142898339/12364408", "n_fitted": 7011}
+{"form": "B", "target": "n", "feat": ["ratio", "exponent", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 586}
 {"form": "B", "target": "sylow_min", "feat": ["log", "tau2", null], "hyp": ["cyclic", "normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 254}
 {"form": "B", "target": "derived_length", "feat": ["prod", "sylow_min", "psi_ratio"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 6997}
 {"form": "B", "target": "gprime", "feat": ["prod", "sylow_max", "comm_prob"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "-128/3", "b": "131/3", "n_fitted": 2823}
@@ -411,8 +458,11 @@
 {"form": "B", "target": "psi", "feat": ["logratio", "nr_cyclic_subgroups", "derived_length"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "514/15", "b": "-76919453/1201728", "n_fitted": 2823}
 {"form": "B", "target": "frattini_order", "feat": ["prod", "nr_element_orders", "sylow_min"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "k", "feat": ["prod", "tau2", "exponent"], "hyp": [], "direction": "le", "arm": "blind", "m": "179/3", "b": "64", "n_fitted": 7012}
+{"form": "B", "target": "nr_cyclic_subgroups", "feat": ["ratio", "aut_order", "psi"], "hyp": ["cyclic", "nilpotent"], "direction": "le", "arm": "blind", "m": "-100/9", "b": "109/9", "n_fitted": 64}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "psi_ratio", "abelianization"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "56/15", "b": "-52/15", "n_fitted": 6998}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "d_g", "nr_subgroups"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 369}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["ratio", "gprime", "nr_subgroups"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "-64", "b": "16", "n_fitted": 2824}
+{"form": "B", "target": "aut_order", "feat": ["sqrt", "d_g", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "99/2", "b": "-20089953/313888", "n_fitted": 585}
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "fitting_order", "fitting_order"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
 {"form": "B", "target": "k", "feat": ["sqrt", "comm_prob", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "-45/8", "b": "6944045/1048348", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["prod", "sylow_max", "psi"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
@@ -429,6 +479,7 @@
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logratio", "nr_maximal_subgroups", "fitting_order"], "hyp": ["nilpotent", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "z", "feat": ["logprod", "exponent", "fitting_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "353/13", "b": "821498609/12833769", "n_fitted": 6849}
 {"form": "B", "target": "z", "feat": ["sqrtprod", "nr_maximal_subgroups", "abelianization"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "142/9", "b": "30373/29403", "n_fitted": 6590}
+{"form": "B", "target": "sylow_max", "feat": ["ratio", "subs_ratio", "aut_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 585}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtprod", "derived_length", "nr_cyclic_subgroups"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1/25", "n_fitted": 6714}
 {"form": "B", "target": "nr_element_orders", "feat": ["logratio", "psi_ratio", "psi"], "hyp": ["abelian", "even_order"], "direction": "le", "arm": "blind", "m": "-2", "b": "-144922/734807", "n_fitted": 329}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtratio", "abelianization", "d_g"], "hyp": ["nilpotent", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 3721}
@@ -445,10 +496,13 @@
 {"form": "B", "target": "nil_class", "feat": ["sqrtratio", "nr_element_orders", "nr_maximal_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "tau2", "feat": ["id", "gprime", null], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "gprime", "feat": ["id", "exponent", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 494}
+{"form": "B", "target": "nr_involutions", "feat": ["sqrtprod", "subs_ratio", "aut_order"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 539}
 {"form": "B", "target": "sylow_min", "feat": ["prod", "nr_element_orders", "exponent"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "d_g", "feat": ["sqrtratio", "subs_ratio", "nr_normal_subgroups"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "-18/7", "b": "48742670/6160973", "n_fitted": 3722}
+{"form": "B", "target": "tau2", "feat": ["id", "aut_order", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 586}
 {"form": "B", "target": "psi", "feat": ["id", "fitting_order", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "107/7", "b": "-64", "n_fitted": 56}
 {"form": "B", "target": "sylow_max", "feat": ["logratio", "psi", "z"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "17/15", "b": "2247513/4075915", "n_fitted": 56}
+{"form": "B", "target": "subs_ratio", "feat": ["prod", "nr_cyclic_subgroups", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "2825/7", "n_fitted": 586}
 {"form": "B", "target": "k", "feat": ["log", "nil_class", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "74/15", "b": "17416903/11022105", "n_fitted": 3721}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "nr_element_orders", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "181/4", "b": "120545867/1883328", "n_fitted": 2824}
 {"form": "B", "target": "psi", "feat": ["sqrtratio", "nr_normal_subgroups", "derived_length"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "3/2", "b": "-2479227/1805996", "n_fitted": 6589}
@@ -479,9 +533,11 @@
 {"form": "B", "target": "nil_class", "feat": ["logratio", "psi_ratio", "k"], "hyp": [], "direction": "le", "arm": "blind", "m": "13/15", "b": "21197162/2069433", "n_fitted": 3722}
 {"form": "B", "target": "frattini_order", "feat": ["logprod", "k", "d_g"], "hyp": [], "direction": "le", "arm": "blind", "m": "50/3", "b": "-1889087/179043", "n_fitted": 7011}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "sylow_max", "abelianization"], "hyp": ["nilpotent", "p_group"], "direction": "le", "arm": "blind", "m": "18/5", "b": "43699473/1756300", "n_fitted": 2823}
+{"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "aut_order", "nr_maximal_subgroups"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 447}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "nr_subgroups", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "67/15", "b": "-26645309/12155070", "n_fitted": 255}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrt", "nil_class", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-1/2", "b": "3/2", "n_fitted": 3722}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "gprime", "d_g"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "17", "b": "64", "n_fitted": 6998}
+{"form": "B", "target": "sylow_max", "feat": ["ratio", "nr_maximal_subgroups", "aut_order"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 584}
 {"form": "B", "target": "frattini_order", "feat": ["logprod", "d_g", "z"], "hyp": [], "direction": "le", "arm": "blind", "m": "45/4", "b": "4584231/238724", "n_fitted": 7011}
 {"form": "B", "target": "nr_subgroups", "feat": ["logratio", "nil_class", "psi_ratio"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "37/9", "b": "11720161/5866110", "n_fitted": 493}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrt", "nr_maximal_subgroups", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "-1/14", "b": "246675134773/215108773334", "n_fitted": 6728}
@@ -498,6 +554,7 @@
 {"form": "B", "target": "z", "feat": ["log", "fitting_order", null], "hyp": [], "direction": "le", "arm": "blind", "m": "275/6", "b": "2771045/2702349", "n_fitted": 7012}
 {"form": "B", "target": "nr_involutions", "feat": ["sqrt", "sylow_min", null], "hyp": [], "direction": "le", "arm": "blind", "m": "63", "b": "64", "n_fitted": 7011}
 {"form": "B", "target": "nr_subgroups", "feat": ["logratio", "d_g", "nr_normal_subgroups"], "hyp": ["nilpotent", "simple"], "direction": "le", "arm": "blind", "m": "-64", "b": "-16774402/395983", "n_fitted": 54}
+{"form": "B", "target": "aut_order", "feat": ["logratio", "z", "psi"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "-33/4", "b": "-2251709/148460", "n_fitted": 566}
 {"form": "B", "target": "n", "feat": ["sqrtratio", "z", "gprime"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "271/16", "b": "-121298257/7840776", "n_fitted": 494}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["id", "comm_prob", null], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "-139/16", "b": "37633/3888", "n_fitted": 3722}
 {"form": "B", "target": "derived_length", "feat": ["id", "nil_class", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "1/2", "b": "1", "n_fitted": 3722}
@@ -514,8 +571,12 @@
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrtratio", "comm_prob", "sylow_min"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-27/4", "b": "35/4", "n_fitted": 7011}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "z", "nr_maximal_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "345/13", "b": "710938203/11109397", "n_fitted": 7012}
 {"form": "B", "target": "d_g", "feat": ["ratio", "frattini_order", "psi"], "hyp": [], "direction": "le", "arm": "blind", "m": "-7", "b": "1792/255", "n_fitted": 7012}
+{"form": "B", "target": "derived_length", "feat": ["prod", "aut_order", "nr_subgroups"], "hyp": ["p_group", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 18}
+{"form": "B", "target": "nr_involutions", "feat": ["sqrtratio", "n", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "-32", "b": "30748723/488061", "n_fitted": 586}
 {"form": "B", "target": "exponent", "feat": ["logprod", "psi", "n"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "93/5", "b": "1", "n_fitted": 6998}
 {"form": "B", "target": "gprime", "feat": ["ratio", "abelianization", "derived_length"], "hyp": ["p_group", "simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 54}
+{"form": "B", "target": "fitting_order", "feat": ["id", "aut_order", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 19}
+{"form": "B", "target": "frattini_order", "feat": ["sqrtratio", "aut_order", "frattini_order"], "hyp": ["nilpotent", "simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 18}
 {"form": "B", "target": "nr_involutions", "feat": ["logprod", "derived_length", "n"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "13", "b": "62648011/980045", "n_fitted": 3721}
 {"form": "B", "target": "nr_subgroups", "feat": ["log", "nr_cyclic_subgroups", null], "hyp": ["p_group", "solvable"], "direction": "ge", "arm": "blind", "m": "384/13", "b": "-826238576/12911665", "n_fitted": 2824}
 {"form": "B", "target": "frattini_order", "feat": ["logprod", "exponent", "d_g"], "hyp": ["even_order", "supersolvable"], "direction": "le", "arm": "blind", "m": "150/13", "b": "20423248/2548117", "n_fitted": 6309}
@@ -529,7 +590,9 @@
 {"form": "B", "target": "sylow_min", "feat": ["log", "comm_prob", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "-21/13", "b": "891181/903908", "n_fitted": 56}
 {"form": "B", "target": "d_g", "feat": ["log", "nr_element_orders", null], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "-37/15", "b": "125926291/13368435", "n_fitted": 6590}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtratio", "frattini_order", "nr_cyclic_subgroups"], "hyp": ["abelian", "simple"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1390568/29427", "n_fitted": 54}
+{"form": "B", "target": "frattini_order", "feat": ["id", "aut_order", null], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "0", "b": "32", "n_fitted": 566}
 {"form": "B", "target": "exponent", "feat": ["sqrtratio", "z", "subs_ratio"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "25/14", "b": "-2161907/2743286", "n_fitted": 6590}
+{"form": "B", "target": "d_g", "feat": ["logprod", "aut_order", "comm_prob"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "8/15", "b": "15586066/11022105", "n_fitted": 579}
 {"form": "B", "target": "fitting_order", "feat": ["sqrtratio", "z", "z"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 2824}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "gprime", "nil_class"], "hyp": [], "direction": "ge", "arm": "blind", "m": "20/11", "b": "-12364456/5379671", "n_fitted": 3722}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrt", "tau2", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 2824}
@@ -537,6 +600,7 @@
 {"form": "B", "target": "n", "feat": ["sqrtprod", "abelianization", "abelianization"], "hyp": ["cyclic", "solvable"], "direction": "ge", "arm": "blind", "m": "1", "b": "0", "n_fitted": 255}
 {"form": "B", "target": "sylow_min", "feat": ["logratio", "z", "psi"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "tau2", "feat": ["sqrtprod", "nr_maximal_subgroups", "gprime"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
+{"form": "B", "target": "frattini_order", "feat": ["logprod", "k", "aut_order"], "hyp": ["even_order", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 519}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["log", "d_g", null], "hyp": ["p_group", "solvable"], "direction": "ge", "arm": "blind", "m": "445/16", "b": "-292451787/12965408", "n_fitted": 2823}
 {"form": "B", "target": "nr_involutions", "feat": ["ratio", "sylow_max", "exponent"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "64", "b": "313/21", "n_fitted": 56}
 {"form": "B", "target": "tau2", "feat": ["log", "nr_subgroups", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "49/11", "b": "-1353607/1244518", "n_fitted": 56}
@@ -550,6 +614,7 @@
 {"form": "B", "target": "exponent", "feat": ["id", "psi_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "-1", "b": "2", "n_fitted": 7012}
 {"form": "B", "target": "frattini_order", "feat": ["id", "subs_ratio", null], "hyp": ["cyclic", "even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 127}
 {"form": "B", "target": "gprime", "feat": ["sqrtratio", "nr_maximal_subgroups", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "frattini_order", "feat": ["logprod", "gprime", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "-23/15", "b": "365607691/9780510", "n_fitted": 586}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["id", "fitting_order", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "2", "n_fitted": 56}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtprod", "derived_length", "tau2"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "-2/7", "b": "89389402/4368343", "n_fitted": 6714}
 {"form": "B", "target": "nr_element_orders", "feat": ["ratio", "frattini_order", "psi_ratio"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6728}
@@ -559,6 +624,7 @@
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "sylow_max", "derived_length"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 3721}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtprod", "sylow_min", "nil_class"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "derived_length", "feat": ["log", "n", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 6998}
+{"form": "B", "target": "comm_prob", "feat": ["id", "aut_order", null], "hyp": ["cyclic", "solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 64}
 {"form": "B", "target": "gprime", "feat": ["prod", "n", "gprime"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "168", "n_fitted": 7012}
 {"form": "B", "target": "frattini_order", "feat": ["prod", "nr_cyclic_subgroups", "psi"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logprod", "nr_maximal_subgroups", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "81/16", "b": "-109270991/9324112", "n_fitted": 6728}
@@ -566,11 +632,13 @@
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "derived_length", "psi_ratio"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3722}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrtprod", "subs_ratio", "n"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "gprime", "feat": ["logprod", "z", "nr_cyclic_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "119/5", "b": "15712473/245480", "n_fitted": 7012}
+{"form": "B", "target": "z", "feat": ["logratio", "aut_order", "nil_class"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 446}
 {"form": "B", "target": "frattini_order", "feat": ["logratio", "n", "exponent"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtprod", "abelianization", "nr_cyclic_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "83/16", "b": "405582949/6329592", "n_fitted": 7012}
 {"form": "B", "target": "nil_class", "feat": ["prod", "derived_length", "nr_maximal_subgroups"], "hyp": ["cyclic", "p_group"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 70}
 {"form": "B", "target": "nr_element_orders", "feat": ["id", "nr_maximal_subgroups", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "1/7", "b": "13/7", "n_fitted": 56}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "nr_cyclic_subgroups", "nr_cyclic_subgroups"], "hyp": ["normal_sylow", "supersolvable"], "direction": "ge", "arm": "blind", "m": "1/11", "b": "19/11", "n_fitted": 6589}
+{"form": "B", "target": "subs_ratio", "feat": ["logprod", "aut_order", "nr_element_orders"], "hyp": ["even_order", "normal_sylow"], "direction": "le", "arm": "blind", "m": "271/16", "b": "-860136803/85644048", "n_fitted": 533}
 {"form": "B", "target": "frattini_order", "feat": ["prod", "subs_ratio", "nr_cyclic_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "z", "feat": ["logratio", "nr_element_orders", "gprime"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "abelianization", "feat": ["logprod", "z", "k"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "275/12", "b": "8943655/8721936", "n_fitted": 6998}
@@ -581,14 +649,17 @@
 {"form": "B", "target": "sylow_min", "feat": ["log", "d_g", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
 {"form": "B", "target": "derived_length", "feat": ["sqrt", "tau2", null], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "k", "feat": ["logratio", "frattini_order", "nr_maximal_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-8/11", "b": "8877109/4456859", "n_fitted": 7011}
+{"form": "B", "target": "comm_prob", "feat": ["sqrtprod", "aut_order", "nr_subgroups"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "7/55", "n_fitted": 566}
 {"form": "B", "target": "derived_length", "feat": ["sqrt", "nr_subgroups", null], "hyp": ["cyclic", "supersolvable"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "subs_ratio", "feat": ["sqrtratio", "z", "k"], "hyp": ["nilpotent", "supersolvable"], "direction": "ge", "arm": "blind", "m": "-91/12", "b": "8086477/1293120", "n_fitted": 3722}
+{"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtprod", "aut_order", "subs_ratio"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "z", "feat": ["logratio", "nil_class", "nr_element_orders"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 3721}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtratio", "k", "nr_element_orders"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 254}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "tau2", null], "hyp": ["cyclic", "supersolvable"], "direction": "le", "arm": "blind", "m": "238/15", "b": "2546189/282845", "n_fitted": 255}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "nr_subgroups", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-15/11", "b": "163916248/6805513", "n_fitted": 7012}
 {"form": "B", "target": "exponent", "feat": ["id", "fitting_order", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 3722}
 {"form": "B", "target": "psi_ratio", "feat": ["id", "derived_length", null], "hyp": ["cyclic", "even_order"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 127}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "k", "nr_cyclic_subgroups"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "2", "b": "-1", "n_fitted": 64}
 {"form": "B", "target": "tau2", "feat": ["logprod", "nr_cyclic_subgroups", "z"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "0", "b": "2", "n_fitted": 255}
 {"form": "B", "target": "exponent", "feat": ["logratio", "psi", "comm_prob"], "hyp": [], "direction": "ge", "arm": "blind", "m": "12/5", "b": "-25791399/1557415", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["id", "nr_cyclic_subgroups", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "1/11", "b": "-41/33", "n_fitted": 6998}
@@ -599,6 +670,7 @@
 {"form": "B", "target": "comm_prob", "feat": ["sqrt", "gprime", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-1/14", "b": "15/14", "n_fitted": 7012}
 {"form": "B", "target": "frattini_order", "feat": ["prod", "fitting_order", "n"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6590}
 {"form": "B", "target": "nr_subgroups", "feat": ["logprod", "psi", "comm_prob"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/11", "b": "3819938/3836305", "n_fitted": 7012}
+{"form": "B", "target": "k", "feat": ["logratio", "z", "aut_order"], "hyp": ["abelian", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "-8/5", "b": "6155626/1979915", "n_fitted": 116}
 {"form": "B", "target": "derived_length", "feat": ["prod", "comm_prob", "comm_prob"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 255}
 {"form": "B", "target": "tau2", "feat": ["id", "n", null], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "1/2", "b": "64", "n_fitted": 6590}
 {"form": "B", "target": "d_g", "feat": ["logratio", "nr_subgroups", "nr_subgroups"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "-64", "b": "7", "n_fitted": 6849}
@@ -607,6 +679,7 @@
 {"form": "B", "target": "nil_class", "feat": ["logprod", "z", "exponent"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "1/11", "b": "-5453/726828", "n_fitted": 3722}
 {"form": "B", "target": "nr_element_orders", "feat": ["prod", "nr_subgroups", "abelianization"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "20", "n_fitted": 494}
 {"form": "B", "target": "n", "feat": ["log", "k", null], "hyp": ["simple", "supersolvable"], "direction": "le", "arm": "blind", "m": "773/15", "b": "-133526199/3959830", "n_fitted": 54}
+{"form": "B", "target": "aut_order", "feat": ["logratio", "aut_order", "derived_length"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "359/13", "b": "-531334832/8299499", "n_fitted": 538}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtratio", "nr_maximal_subgroups", "nr_subgroups"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
 {"form": "B", "target": "d_g", "feat": ["id", "d_g", null], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 2824}
 {"form": "B", "target": "subs_ratio", "feat": ["sqrtprod", "nil_class", "psi_ratio"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
@@ -617,23 +690,29 @@
 {"form": "B", "target": "abelianization", "feat": ["sqrt", "abelianization", null], "hyp": ["simple", "solvable"], "direction": "le", "arm": "blind", "m": "69/4", "b": "-3447097/154638", "n_fitted": 54}
 {"form": "B", "target": "nr_subgroups", "feat": ["prod", "tau2", "nr_subgroups"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3722}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrt", "nr_cyclic_subgroups", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/10", "b": "8339943/9601270", "n_fitted": 7012}
+{"form": "B", "target": "derived_length", "feat": ["ratio", "aut_order", "psi_ratio"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 538}
 {"form": "B", "target": "nr_subgroups", "feat": ["logprod", "nr_subgroups", "exponent"], "hyp": ["p_group", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "nr_involutions", "feat": ["id", "n", null], "hyp": [], "direction": "le", "arm": "blind", "m": "1/2", "b": "63", "n_fitted": 7012}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrt", "nil_class", null], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "-71/13", "b": "331/13", "n_fitted": 3722}
 {"form": "B", "target": "z", "feat": ["sqrtprod", "k", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "7/16", "b": "-33857057/8673216", "n_fitted": 7012}
 {"form": "B", "target": "gprime", "feat": ["sqrtprod", "n", "nr_element_orders"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtprod", "nr_maximal_subgroups", "k"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 254}
+{"form": "B", "target": "nr_subgroups", "feat": ["sqrtprod", "nil_class", "aut_order"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-8/3", "b": "68/3", "n_fitted": 64}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtratio", "aut_order", "exponent"], "hyp": ["p_group", "solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 369}
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtprod", "d_g", "k"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["log", "n", null], "hyp": [], "direction": "le", "arm": "blind", "m": "113/4", "b": "61723/3295572", "n_fitted": 7012}
 {"form": "B", "target": "nr_subgroups", "feat": ["logprod", "z", "nr_element_orders"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/6", "b": "4076731/4230876", "n_fitted": 7012}
 {"form": "B", "target": "nr_involutions", "feat": ["logprod", "nil_class", "tau2"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "13/9", "b": "-2881/2375898", "n_fitted": 54}
 {"form": "B", "target": "d_g", "feat": ["sqrt", "nr_cyclic_subgroups", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "2/9", "b": "-2/9", "n_fitted": 2824}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["id", "psi", null], "hyp": ["even_order", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6566}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtprod", "aut_order", "z"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 586}
 {"form": "B", "target": "frattini_order", "feat": ["logratio", "k", "nr_cyclic_subgroups"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 494}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logratio", "exponent", "derived_length"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 2823}
 {"form": "B", "target": "frattini_order", "feat": ["id", "comm_prob", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "-73/4", "b": "8975/972", "n_fitted": 2824}
+{"form": "B", "target": "aut_order", "feat": ["logratio", "abelianization", "n"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 64}
 {"form": "B", "target": "d_g", "feat": ["sqrtratio", "nr_involutions", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "2/11", "b": "-226198/4617525", "n_fitted": 7012}
 {"form": "B", "target": "psi_ratio", "feat": ["id", "sylow_max", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "-64", "b": "2835095/44287", "n_fitted": 493}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "nr_cyclic_subgroups", "abelianization"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "32/3", "b": "-32/3", "n_fitted": 369}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["logprod", "nr_maximal_subgroups", "sylow_max"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "9/13", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "exponent", "feat": ["sqrtprod", "gprime", "abelianization"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "69/4", "b": "-3447097/154638", "n_fitted": 56}
 {"form": "B", "target": "gprime", "feat": ["sqrtratio", "sylow_min", "nr_normal_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
@@ -648,6 +727,7 @@
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["id", "nr_normal_subgroups", null], "hyp": ["abelian", "normal_sylow"], "direction": "le", "arm": "blind", "m": "1/16", "b": "27", "n_fitted": 493}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrt", "comm_prob", null], "hyp": ["even_order", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "-19/13", "b": "45/13", "n_fitted": 6566}
 {"form": "B", "target": "fitting_order", "feat": ["sqrt", "psi", null], "hyp": ["simple", "solvable"], "direction": "ge", "arm": "blind", "m": "1", "b": "262087/978122", "n_fitted": 54}
+{"form": "B", "target": "d_g", "feat": ["id", "aut_order", null], "hyp": ["even_order", "solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "6", "n_fitted": 538}
 {"form": "B", "target": "tau2", "feat": ["id", "comm_prob", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 494}
 {"form": "B", "target": "abelianization", "feat": ["logprod", "nr_element_orders", "k"], "hyp": [], "direction": "le", "arm": "blind", "m": "201/5", "b": "3569009/3525730", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["id", "exponent", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
@@ -667,13 +747,16 @@
 {"form": "B", "target": "d_g", "feat": ["id", "nil_class", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-1", "b": "8", "n_fitted": 3722}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "sylow_max", "psi"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 7011}
 {"form": "B", "target": "d_g", "feat": ["id", "comm_prob", null], "hyp": ["simple", "solvable"], "direction": "le", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 54}
+{"form": "B", "target": "exponent", "feat": ["logratio", "aut_order", "fitting_order"], "hyp": ["simple", "solvable"], "direction": "le", "arm": "blind", "m": "64", "b": "1362853/21961", "n_fitted": 18}
 {"form": "B", "target": "nr_subgroups", "feat": ["ratio", "exponent", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6728}
+{"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtprod", "psi", "aut_order"], "hyp": ["abelian", "even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 78}
 {"form": "B", "target": "sylow_min", "feat": ["prod", "psi_ratio", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "psi_ratio", "nr_normal_subgroups"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "55/2", "b": "20041243/1467814", "n_fitted": 6849}
 {"form": "B", "target": "sylow_max", "feat": ["id", "sylow_min", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 254}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtprod", "k", "gprime"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 56}
 {"form": "B", "target": "derived_length", "feat": ["sqrt", "fitting_order", null], "hyp": ["cyclic", "nilpotent"], "direction": "ge", "arm": "blind", "m": "1/15", "b": "-1/15", "n_fitted": 255}
 {"form": "B", "target": "comm_prob", "feat": ["ratio", "psi", "nr_maximal_subgroups"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "13/253", "n_fitted": 6589}
+{"form": "B", "target": "comm_prob", "feat": ["logratio", "sylow_max", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 579}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "nr_element_orders", "comm_prob"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "64", "b": "-1", "n_fitted": 2824}
 {"form": "B", "target": "n", "feat": ["prod", "subs_ratio", "abelianization"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "165/14", "b": "3585/56", "n_fitted": 6728}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtratio", "nr_involutions", "n"], "hyp": ["abelian", "cyclic"], "direction": "le", "arm": "blind", "m": "64", "b": "1889516/119071", "n_fitted": 255}
@@ -692,6 +775,7 @@
 {"form": "B", "target": "tau2", "feat": ["prod", "n", "nr_normal_subgroups"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "22", "n_fitted": 56}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "nr_maximal_subgroups", "nr_cyclic_subgroups"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "-53/16", "b": "87463415/2560808", "n_fitted": 3721}
 {"form": "B", "target": "psi", "feat": ["logratio", "derived_length", "nil_class"], "hyp": ["normal_sylow", "supersolvable"], "direction": "ge", "arm": "blind", "m": "-64", "b": "3", "n_fitted": 3721}
+{"form": "B", "target": "nr_element_orders", "feat": ["sqrt", "aut_order", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "12", "n_fitted": 539}
 {"form": "B", "target": "derived_length", "feat": ["sqrtprod", "nr_involutions", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/16", "b": "-18041911/12077408", "n_fitted": 6998}
 {"form": "B", "target": "sylow_max", "feat": ["prod", "comm_prob", "frattini_order"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6589}
 {"form": "B", "target": "derived_length", "feat": ["id", "comm_prob", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "-13/6", "b": "13/6", "n_fitted": 2824}
@@ -705,6 +789,7 @@
 {"form": "B", "target": "derived_length", "feat": ["id", "comm_prob", null], "hyp": ["nilpotent", "supersolvable"], "direction": "le", "arm": "blind", "m": "-32/15", "b": "10/3", "n_fitted": 3722}
 {"form": "B", "target": "comm_prob", "feat": ["logprod", "nr_involutions", "tau2"], "hyp": ["abelian", "nilpotent"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 329}
 {"form": "B", "target": "z", "feat": ["id", "n", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["logratio", "z", "gprime"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "10/11", "b": "1611068/4355813", "n_fitted": 447}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtprod", "nr_element_orders", "nr_subgroups"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "nr_cyclic_subgroups", null], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "69/5", "b": "-13907223/1092800", "n_fitted": 6998}
 {"form": "B", "target": "psi", "feat": ["logprod", "psi_ratio", "exponent"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "-207/7", "b": "178093/178285", "n_fitted": 3722}
@@ -713,6 +798,7 @@
 {"form": "B", "target": "z", "feat": ["log", "n", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "n", "feat": ["sqrtprod", "tau2", "nr_element_orders"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "151/16", "b": "-298404727/14420368", "n_fitted": 255}
 {"form": "B", "target": "comm_prob", "feat": ["sqrt", "abelianization", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "sylow_min", "aut_order"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-1/16", "b": "19/4", "n_fitted": 63}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["logprod", "z", "nr_element_orders"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "1/6", "b": "4076731/4230876", "n_fitted": 3722}
 {"form": "B", "target": "nr_involutions", "feat": ["log", "gprime", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "11/3", "b": "-2069/164249", "n_fitted": 56}
 {"form": "B", "target": "sylow_min", "feat": ["sqrtratio", "k", "z"], "hyp": ["even_order", "p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2668}
@@ -730,14 +816,17 @@
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["prod", "d_g", "nr_maximal_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "230/7", "b": "2", "n_fitted": 7012}
 {"form": "B", "target": "k", "feat": ["id", "nr_element_orders", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "4/3", "b": "-1", "n_fitted": 7012}
 {"form": "B", "target": "tau2", "feat": ["sqrtprod", "tau2", "nr_subgroups"], "hyp": ["nilpotent", "p_group"], "direction": "ge", "arm": "blind", "m": "1/15", "b": "-19412351/7952850", "n_fitted": 2824}
+{"form": "B", "target": "sylow_max", "feat": ["logprod", "nr_maximal_subgroups", "aut_order"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 19}
 {"form": "B", "target": "exponent", "feat": ["log", "frattini_order", null], "hyp": ["abelian", "solvable"], "direction": "ge", "arm": "blind", "m": "13/9", "b": "3605798/3618963", "n_fitted": 494}
 {"form": "B", "target": "tau2", "feat": ["prod", "d_g", "nr_involutions"], "hyp": ["nilpotent", "supersolvable"], "direction": "ge", "arm": "blind", "m": "1/7", "b": "1", "n_fitted": 3722}
+{"form": "B", "target": "psi_ratio", "feat": ["prod", "abelianization", "aut_order"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 64}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "psi", null], "hyp": ["p_group", "simple"], "direction": "le", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "nr_involutions", "feat": ["prod", "nr_element_orders", "nr_involutions"], "hyp": [], "direction": "le", "arm": "blind", "m": "1/2", "b": "0", "n_fitted": 7012}
 {"form": "B", "target": "gprime", "feat": ["logratio", "gprime", "nr_normal_subgroups"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "19/7", "b": "102191777/3534923", "n_fitted": 3722}
 {"form": "B", "target": "frattini_order", "feat": ["ratio", "z", "abelianization"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["logratio", "sylow_max", "nil_class"], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "2/5", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "nr_subgroups", "feat": ["log", "tau2", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "13", "b": "-345577/18876", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["log", "k", null], "hyp": ["even_order", "p_group"], "direction": "ge", "arm": "blind", "m": "150/13", "b": "-124934971/5207488", "n_fitted": 340}
 {"form": "B", "target": "frattini_order", "feat": ["id", "z", null], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "1/7", "b": "324/7", "n_fitted": 494}
 {"form": "B", "target": "nil_class", "feat": ["sqrtratio", "nr_normal_subgroups", "d_g"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
 {"form": "B", "target": "sylow_min", "feat": ["logprod", "z", "n"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
@@ -762,12 +851,14 @@
 {"form": "B", "target": "nr_element_orders", "feat": ["sqrtprod", "nr_subgroups", "z"], "hyp": ["normal_sylow", "simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "gprime", "feat": ["sqrt", "nil_class", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "278/13", "b": "-226425020/11109397", "n_fitted": 3479}
 {"form": "B", "target": "sylow_min", "feat": ["ratio", "abelianization", "frattini_order"], "hyp": ["abelian", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 493}
+{"form": "B", "target": "z", "feat": ["sqrtratio", "frattini_order", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 579}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrt", "derived_length", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "41/15", "b": "-8481649/4890610", "n_fitted": 6998}
 {"form": "B", "target": "abelianization", "feat": ["sqrtprod", "n", "frattini_order"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "17/12", "b": "-5/12", "n_fitted": 255}
 {"form": "B", "target": "nr_involutions", "feat": ["sqrt", "fitting_order", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
 {"form": "B", "target": "derived_length", "feat": ["log", "comm_prob", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "-8/11", "b": "1407232/848661", "n_fitted": 3722}
 {"form": "B", "target": "gprime", "feat": ["sqrtratio", "nr_element_orders", "nr_involutions"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 329}
 {"form": "B", "target": "z", "feat": ["ratio", "z", "frattini_order"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "1", "b": "0", "n_fitted": 2824}
+{"form": "B", "target": "nr_element_orders", "feat": ["prod", "aut_order", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrt", "nr_maximal_subgroups", null], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "27/2", "b": "-25/2", "n_fitted": 6849}
 {"form": "B", "target": "psi", "feat": ["sqrt", "nr_maximal_subgroups", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "209/16", "b": "-18967621/968188", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["prod", "nil_class", "subs_ratio"], "hyp": ["simple", "supersolvable"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 54}
@@ -778,6 +869,7 @@
 {"form": "B", "target": "psi_ratio", "feat": ["logprod", "nr_element_orders", "nr_normal_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "exponent", "feat": ["id", "psi", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "subs_ratio", "nil_class"], "hyp": [], "direction": "le", "arm": "blind", "m": "-17/7", "b": "150112127/6847771", "n_fitted": 3721}
+{"form": "B", "target": "sylow_min", "feat": ["ratio", "aut_order", "nr_element_orders"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "31", "n_fitted": 585}
 {"form": "B", "target": "n", "feat": ["log", "sylow_max", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "101/14", "b": "3239531/1620676", "n_fitted": 7011}
 {"form": "B", "target": "psi_ratio", "feat": ["ratio", "subs_ratio", "fitting_order"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
 {"form": "B", "target": "subs_ratio", "feat": ["prod", "abelianization", "exponent"], "hyp": ["p_group", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
@@ -797,6 +889,7 @@
 {"form": "B", "target": "sylow_min", "feat": ["sqrtprod", "nil_class", "sylow_max"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "derived_length", "feat": ["ratio", "gprime", "sylow_min"], "hyp": ["abelian", "normal_sylow"], "direction": "le", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 493}
 {"form": "B", "target": "psi_ratio", "feat": ["ratio", "exponent", "psi_ratio"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "aut_order", "feat": ["log", "n", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "48/11", "b": "-17010536/2485747", "n_fitted": 117}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtratio", "derived_length", "frattini_order"], "hyp": ["abelian", "p_group"], "direction": "le", "arm": "blind", "m": "64", "b": "63", "n_fitted": 126}
 {"form": "B", "target": "frattini_order", "feat": ["prod", "nr_maximal_subgroups", "sylow_max"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 6728}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "abelianization", null], "hyp": ["abelian", "solvable"], "direction": "le", "arm": "blind", "m": "197/16", "b": "-173591513/15362032", "n_fitted": 494}
@@ -804,6 +897,7 @@
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["ratio", "abelianization", "z"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "1/10", "b": "19/10", "n_fitted": 6849}
 {"form": "B", "target": "derived_length", "feat": ["logprod", "subs_ratio", "nr_cyclic_subgroups"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 6998}
 {"form": "B", "target": "exponent", "feat": ["logprod", "tau2", "derived_length"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6997}
+{"form": "B", "target": "aut_order", "feat": ["sqrt", "subs_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "284/11", "b": "-74805263/2279002", "n_fitted": 586}
 {"form": "B", "target": "d_g", "feat": ["id", "d_g", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "1", "b": "0", "n_fitted": 6728}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtratio", "subs_ratio", "sylow_max"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2823}
 {"form": "B", "target": "subs_ratio", "feat": ["id", "fitting_order", null], "hyp": ["nilpotent"], "direction": "le", "arm": "blind", "m": "28", "b": "135/2", "n_fitted": 3722}
@@ -826,12 +920,18 @@
 {"form": "B", "target": "d_g", "feat": ["id", "derived_length", null], "hyp": [], "direction": "le", "arm": "blind", "m": "-1", "b": "8", "n_fitted": 6998}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrtratio", "gprime", "nr_subgroups"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "45/16", "b": "181171675/26296001072", "n_fitted": 2824}
 {"form": "B", "target": "exponent", "feat": ["sqrt", "subs_ratio", null], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3722}
+{"form": "B", "target": "aut_order", "feat": ["log", "nr_normal_subgroups", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "367/11", "b": "-20866609/326028", "n_fitted": 369}
 {"form": "B", "target": "sylow_min", "feat": ["logratio", "nr_subgroups", "sylow_max"], "hyp": [], "direction": "le", "arm": "blind", "m": "207/16", "b": "232814639/3636236", "n_fitted": 7011}
 {"form": "B", "target": "sylow_max", "feat": ["sqrt", "nr_cyclic_subgroups", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
+{"form": "B", "target": "aut_order", "feat": ["prod", "comm_prob", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "77/5", "b": "-419/10", "n_fitted": 586}
 {"form": "B", "target": "sylow_max", "feat": ["id", "tau2", null], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6997}
 {"form": "B", "target": "derived_length", "feat": ["prod", "sylow_max", "k"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 6997}
 {"form": "B", "target": "nil_class", "feat": ["sqrtratio", "n", "frattini_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/15", "b": "-1/15", "n_fitted": 3722}
 {"form": "B", "target": "nil_class", "feat": ["logratio", "gprime", "nr_involutions"], "hyp": [], "direction": "le", "arm": "blind", "m": "17/14", "b": "86832551/12616926", "n_fitted": 3479}
+{"form": "B", "target": "psi", "feat": ["logratio", "aut_order", "n"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "45/14", "b": "6364345/1220618", "n_fitted": 579}
+{"form": "B", "target": "frattini_order", "feat": ["logratio", "aut_order", "subs_ratio"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
+{"form": "B", "target": "exponent", "feat": ["logprod", "nr_subgroups", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 586}
+{"form": "B", "target": "aut_order", "feat": ["prod", "k", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logprod", "derived_length", "fitting_order"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 54}
 {"form": "B", "target": "fitting_order", "feat": ["logprod", "psi", "psi"], "hyp": [], "direction": "ge", "arm": "blind", "m": "4/7", "b": "-13886283/2132683", "n_fitted": 7012}
 {"form": "B", "target": "tau2", "feat": ["ratio", "nr_element_orders", "sylow_min"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
@@ -854,18 +954,23 @@
 {"form": "B", "target": "subs_ratio", "feat": ["id", "nr_normal_subgroups", null], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "1/16", "b": "-67/20", "n_fitted": 6849}
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrtratio", "d_g", "gprime"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "19", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "fitting_order", "feat": ["logratio", "psi_ratio", "exponent"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-359/13", "b": "-531334832/8299499", "n_fitted": 255}
+{"form": "B", "target": "nil_class", "feat": ["ratio", "aut_order", "sylow_max"], "hyp": ["p_group", "simple"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 18}
 {"form": "B", "target": "abelianization", "feat": ["logprod", "sylow_max", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "psi", "feat": ["log", "sylow_max", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-64", "b": "3", "n_fitted": 254}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrt", "nr_cyclic_subgroups", null], "hyp": ["cyclic", "supersolvable"], "direction": "le", "arm": "blind", "m": "6/5", "b": "-355203/901273", "n_fitted": 255}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "comm_prob", "aut_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-64", "b": "34/3", "n_fitted": 586}
+{"form": "B", "target": "aut_order", "feat": ["sqrtprod", "derived_length", "d_g"], "hyp": ["abelian", "normal_sylow"], "direction": "ge", "arm": "blind", "m": "169/14", "b": "-72979945/6591648", "n_fitted": 116}
 {"form": "B", "target": "abelianization", "feat": ["logprod", "abelianization", "tau2"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "731/16", "b": "-178956259/5837728", "n_fitted": 6728}
 {"form": "B", "target": "n", "feat": ["sqrt", "nr_maximal_subgroups", null], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "259/16", "b": "-227/16", "n_fitted": 56}
 {"form": "B", "target": "exponent", "feat": ["sqrtratio", "nr_maximal_subgroups", "nr_subgroups"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "9/7", "b": "1", "n_fitted": 3722}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrt", "sylow_max", null], "hyp": ["normal_sylow", "solvable"], "direction": "ge", "arm": "blind", "m": "6", "b": "-4", "n_fitted": 6849}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrtprod", "sylow_max", "psi"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrt", "gprime", null], "hyp": ["p_group", "solvable"], "direction": "ge", "arm": "blind", "m": "21/11", "b": "-1015563/1103960", "n_fitted": 2824}
+{"form": "B", "target": "frattini_order", "feat": ["sqrtratio", "sylow_min", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "64", "b": "13774112/665857", "n_fitted": 585}
 {"form": "B", "target": "derived_length", "feat": ["logratio", "comm_prob", "sylow_max"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 493}
 {"form": "B", "target": "nr_element_orders", "feat": ["log", "nr_element_orders", null], "hyp": ["abelian", "solvable"], "direction": "le", "arm": "blind", "m": "19/3", "b": "2634397/2565066", "n_fitted": 494}
 {"form": "B", "target": "nr_subgroups", "feat": ["log", "comm_prob", null], "hyp": ["nilpotent", "simple"], "direction": "le", "arm": "blind", "m": "-64", "b": "2", "n_fitted": 54}
+{"form": "B", "target": "aut_order", "feat": ["prod", "derived_length", "nr_subgroups"], "hyp": ["even_order", "nilpotent"], "direction": "ge", "arm": "blind", "m": "1/2", "b": "-4", "n_fitted": 406}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrtratio", "subs_ratio", "z"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 3722}
 {"form": "B", "target": "z", "feat": ["prod", "n", "n"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "0", "b": "251", "n_fitted": 56}
 {"form": "B", "target": "sylow_min", "feat": ["logratio", "sylow_max", "sylow_min"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "-20/11", "b": "1", "n_fitted": 6589}
@@ -876,9 +981,11 @@
 {"form": "B", "target": "nil_class", "feat": ["log", "nr_element_orders", null], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "25/14", "b": "14039632/5559897", "n_fitted": 3479}
 {"form": "B", "target": "gprime", "feat": ["sqrtprod", "nr_element_orders", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "tau2", "feat": ["id", "nr_maximal_subgroups", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
+{"form": "B", "target": "aut_order", "feat": ["logprod", "fitting_order", "nr_involutions"], "hyp": [], "direction": "ge", "arm": "blind", "m": "117/7", "b": "-337843859/5277202", "n_fitted": 539}
 {"form": "B", "target": "frattini_order", "feat": ["id", "k", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "z", "feat": ["logprod", "abelianization", "nil_class"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "835/16", "b": "-433029503/12671456", "n_fitted": 254}
 {"form": "B", "target": "sylow_min", "feat": ["sqrtratio", "z", "nr_subgroups"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 254}
+{"form": "B", "target": "nr_subgroups", "feat": ["sqrt", "aut_order", null], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "63/11", "b": "-41/11", "n_fitted": 19}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtprod", "n", "frattini_order"], "hyp": ["supersolvable"], "direction": "le", "arm": "blind", "m": "7/10", "b": "6382763/9922950", "n_fitted": 6590}
 {"form": "B", "target": "nr_involutions", "feat": ["ratio", "psi", "fitting_order"], "hyp": ["abelian", "normal_sylow"], "direction": "le", "arm": "blind", "m": "253/8", "b": "65533/1024", "n_fitted": 493}
 {"form": "B", "target": "k", "feat": ["logratio", "subs_ratio", "comm_prob"], "hyp": [], "direction": "ge", "arm": "blind", "m": "13/15", "b": "1", "n_fitted": 7012}
@@ -919,6 +1026,7 @@
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["prod", "nr_maximal_subgroups", "nr_cyclic_subgroups"], "hyp": ["even_order"], "direction": "le", "arm": "blind", "m": "1/12", "b": "129/2", "n_fitted": 6728}
 {"form": "B", "target": "comm_prob", "feat": ["logratio", "nr_cyclic_subgroups", "nr_element_orders"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1/25", "n_fitted": 6998}
 {"form": "B", "target": "sylow_min", "feat": ["logratio", "psi", "gprime"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "-25/12", "b": "71799737/2989497", "n_fitted": 56}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "aut_order", "sylow_max"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 584}
 {"form": "B", "target": "sylow_max", "feat": ["logratio", "psi", "gprime"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6589}
 {"form": "B", "target": "n", "feat": ["sqrtratio", "z", "subs_ratio"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "16", "b": "-64", "n_fitted": 494}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["sqrtprod", "nr_cyclic_subgroups", "exponent"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
@@ -933,15 +1041,18 @@
 {"form": "B", "target": "frattini_order", "feat": ["sqrt", "exponent", null], "hyp": ["normal_sylow", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["sqrt", "d_g", null], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "239/5", "b": "142192657/2354160", "n_fitted": 6998}
 {"form": "B", "target": "tau2", "feat": ["ratio", "frattini_order", "sylow_max"], "hyp": ["simple", "solvable"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 54}
+{"form": "B", "target": "nr_element_orders", "feat": ["sqrtprod", "aut_order", "sylow_min"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 539}
 {"form": "B", "target": "subs_ratio", "feat": ["logratio", "n", "d_g"], "hyp": ["simple", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 54}
 {"form": "B", "target": "abelianization", "feat": ["log", "nil_class", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "-64", "b": "2", "n_fitted": 493}
 {"form": "B", "target": "nr_element_orders", "feat": ["ratio", "nr_normal_subgroups", "d_g"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "-2", "b": "6", "n_fitted": 56}
+{"form": "B", "target": "aut_order", "feat": ["log", "psi_ratio", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "-93/2", "b": "-13625679/297062", "n_fitted": 586}
 {"form": "B", "target": "nr_element_orders", "feat": ["prod", "psi_ratio", "frattini_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "49/16", "b": "53179/4104", "n_fitted": 7012}
 {"form": "B", "target": "n", "feat": ["prod", "k", "d_g"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/7", "b": "0", "n_fitted": 7012}
 {"form": "B", "target": "psi_ratio", "feat": ["logprod", "derived_length", "sylow_min"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 54}
 {"form": "B", "target": "sylow_min", "feat": ["log", "nr_cyclic_subgroups", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "psi", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/16", "b": "15/16", "n_fitted": 7012}
 {"form": "B", "target": "k", "feat": ["id", "nr_maximal_subgroups", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "4", "b": "-2", "n_fitted": 255}
+{"form": "B", "target": "subs_ratio", "feat": ["prod", "aut_order", "nil_class"], "hyp": ["abelian", "even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 78}
 {"form": "B", "target": "nr_subgroups", "feat": ["ratio", "tau2", "nr_maximal_subgroups"], "hyp": ["solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6997}
 {"form": "B", "target": "nr_involutions", "feat": ["logratio", "psi_ratio", "z"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
 {"form": "B", "target": "k", "feat": ["sqrtprod", "nr_cyclic_subgroups", "fitting_order"], "hyp": ["simple", "solvable"], "direction": "le", "arm": "blind", "m": "61/5", "b": "-34578646/1547465", "n_fitted": 54}
@@ -952,10 +1063,13 @@
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrt", "nil_class", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "236/15", "b": "-39738487/2445305", "n_fitted": 3479}
 {"form": "B", "target": "nr_subgroups", "feat": ["ratio", "nil_class", "psi"], "hyp": ["p_group", "supersolvable"], "direction": "ge", "arm": "blind", "m": "3", "b": "1", "n_fitted": 2824}
 {"form": "B", "target": "d_g", "feat": ["prod", "exponent", "n"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
+{"form": "B", "target": "nil_class", "feat": ["prod", "z", "aut_order"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 18}
 {"form": "B", "target": "nil_class", "feat": ["logratio", "subs_ratio", "nr_involutions"], "hyp": ["abelian", "nilpotent"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 329}
 {"form": "B", "target": "nr_subgroups", "feat": ["logratio", "gprime", "gprime"], "hyp": ["simple", "supersolvable"], "direction": "le", "arm": "blind", "m": "-64", "b": "2", "n_fitted": 54}
+{"form": "B", "target": "tau2", "feat": ["logprod", "subs_ratio", "aut_order"], "hyp": ["p_group", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 369}
 {"form": "B", "target": "sylow_max", "feat": ["sqrtprod", "abelianization", "derived_length"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6589}
 {"form": "B", "target": "nr_element_orders", "feat": ["logprod", "exponent", "nr_involutions"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "5/12", "b": "1095056/646899", "n_fitted": 127}
+{"form": "B", "target": "comm_prob", "feat": ["sqrtratio", "comm_prob", "aut_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "15/16", "b": "2771717/47276304", "n_fitted": 586}
 {"form": "B", "target": "d_g", "feat": ["logprod", "frattini_order", "gprime"], "hyp": [], "direction": "le", "arm": "blind", "m": "-5/11", "b": "7", "n_fitted": 7012}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["ratio", "fitting_order", "nr_element_orders"], "hyp": [], "direction": "le", "arm": "blind", "m": "40/11", "b": "1768/77", "n_fitted": 7012}
 {"form": "B", "target": "tau2", "feat": ["ratio", "nr_normal_subgroups", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
@@ -965,9 +1079,12 @@
 {"form": "B", "target": "comm_prob", "feat": ["sqrtprod", "nr_element_orders", "gprime"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1/28", "n_fitted": 7012}
 {"form": "B", "target": "sylow_max", "feat": ["sqrt", "nr_maximal_subgroups", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["ratio", "nr_cyclic_subgroups", "exponent"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "2", "b": "-1", "n_fitted": 6590}
+{"form": "B", "target": "comm_prob", "feat": ["prod", "d_g", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "n", "feat": ["sqrtprod", "psi_ratio", "fitting_order"], "hyp": ["even_order", "p_group"], "direction": "ge", "arm": "blind", "m": "29/6", "b": "-30665261/5407638", "n_fitted": 2668}
+{"form": "B", "target": "frattini_order", "feat": ["sqrt", "aut_order", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 586}
 {"form": "B", "target": "tau2", "feat": ["id", "psi", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["sqrtprod", "sylow_max", "exponent"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6728}
+{"form": "B", "target": "nr_maximal_subgroups", "feat": ["prod", "n", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "63", "n_fitted": 586}
 {"form": "B", "target": "nil_class", "feat": ["logprod", "sylow_max", "nil_class"], "hyp": [], "direction": "ge", "arm": "blind", "m": "37/15", "b": "3197399/11022105", "n_fitted": 3721}
 {"form": "B", "target": "tau2", "feat": ["prod", "fitting_order", "subs_ratio"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 6728}
 {"form": "B", "target": "comm_prob", "feat": ["prod", "nr_normal_subgroups", "fitting_order"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
@@ -975,6 +1092,7 @@
 {"form": "B", "target": "subs_ratio", "feat": ["ratio", "nr_normal_subgroups", "exponent"], "hyp": ["cyclic", "solvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrt", "nr_element_orders", null], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 6590}
 {"form": "B", "target": "nil_class", "feat": ["prod", "fitting_order", "nr_maximal_subgroups"], "hyp": ["nilpotent", "p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "6", "n_fitted": 2824}
+{"form": "B", "target": "comm_prob", "feat": ["prod", "aut_order", "nr_element_orders"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 117}
 {"form": "B", "target": "derived_length", "feat": ["sqrtratio", "subs_ratio", "comm_prob"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 6998}
 {"form": "B", "target": "exponent", "feat": ["prod", "tau2", "nr_maximal_subgroups"], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2824}
 {"form": "B", "target": "nr_subgroups", "feat": ["log", "d_g", null], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "-64", "b": "2", "n_fitted": 254}
@@ -987,11 +1105,14 @@
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["ratio", "exponent", "psi_ratio"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6849}
 {"form": "B", "target": "psi", "feat": ["logprod", "abelianization", "subs_ratio"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "201/14", "b": "-422164881/9159794", "n_fitted": 6728}
 {"form": "B", "target": "frattini_order", "feat": ["logprod", "psi", "abelianization"], "hyp": ["cyclic"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 255}
+{"form": "B", "target": "exponent", "feat": ["ratio", "aut_order", "nr_subgroups"], "hyp": ["abelian", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 117}
 {"form": "B", "target": "frattini_order", "feat": ["log", "sylow_min", null], "hyp": ["nilpotent", "supersolvable"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 3721}
 {"form": "B", "target": "nr_subgroups", "feat": ["logprod", "n", "n"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/11", "b": "10435067/10483583", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["logratio", "gprime", "frattini_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "-2/13", "b": "2979259105/2975792118", "n_fitted": 7012}
 {"form": "B", "target": "frattini_order", "feat": ["sqrtratio", "exponent", "nr_cyclic_subgroups"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "127/15", "b": "452/15", "n_fitted": 6849}
+{"form": "B", "target": "d_g", "feat": ["logprod", "aut_order", "aut_order"], "hyp": ["simple"], "direction": "le", "arm": "blind", "m": "1/10", "b": "1313035/1259504", "n_fitted": 19}
 {"form": "B", "target": "nr_involutions", "feat": ["prod", "fitting_order", "k"], "hyp": ["abelian"], "direction": "le", "arm": "blind", "m": "0", "b": "127", "n_fitted": 494}
+{"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtprod", "nr_involutions", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 586}
 {"form": "B", "target": "fitting_order", "feat": ["logprod", "comm_prob", "nr_normal_subgroups"], "hyp": ["even_order", "solvable"], "direction": "ge", "arm": "blind", "m": "55/16", "b": "-7243563/4726808", "n_fitted": 6714}
 {"form": "B", "target": "exponent", "feat": ["logratio", "d_g", "z"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "2", "n_fitted": 3721}
 {"form": "B", "target": "nil_class", "feat": ["ratio", "fitting_order", "d_g"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 3721}
@@ -1014,6 +1135,7 @@
 {"form": "B", "target": "exponent", "feat": ["sqrt", "tau2", null], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "1/10", "b": "8339943/9601270", "n_fitted": 6590}
 {"form": "B", "target": "nr_involutions", "feat": ["ratio", "subs_ratio", "z"], "hyp": [], "direction": "le", "arm": "blind", "m": "140/13", "b": "25187/624", "n_fitted": 7012}
 {"form": "B", "target": "subs_ratio", "feat": ["logprod", "nr_subgroups", "comm_prob"], "hyp": ["simple"], "direction": "ge", "arm": "blind", "m": "61/14", "b": "-21496451/10627848", "n_fitted": 56}
+{"form": "B", "target": "abelianization", "feat": ["sqrt", "aut_order", null], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 539}
 {"form": "B", "target": "frattini_order", "feat": ["logprod", "sylow_max", "n"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7011}
 {"form": "B", "target": "nr_maximal_subgroups", "feat": ["logratio", "nr_subgroups", "psi_ratio"], "hyp": [], "direction": "le", "arm": "blind", "m": "43/4", "b": "65803597/1027648", "n_fitted": 7012}
 {"form": "B", "target": "nil_class", "feat": ["log", "nil_class", null], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "37/15", "b": "3197399/11022105", "n_fitted": 3721}
@@ -1061,6 +1183,7 @@
 {"form": "B", "target": "n", "feat": ["prod", "nr_cyclic_subgroups", "n"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "3/8", "b": "251/4", "n_fitted": 6849}
 {"form": "B", "target": "psi_ratio", "feat": ["sqrtratio", "psi", "abelianization"], "hyp": ["nilpotent"], "direction": "ge", "arm": "blind", "m": "0", "b": "727/44287", "n_fitted": 3722}
 {"form": "B", "target": "k", "feat": ["id", "gprime", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "frattini_order", "feat": ["prod", "derived_length", "aut_order"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "32", "n_fitted": 585}
 {"form": "B", "target": "sylow_max", "feat": ["logprod", "nil_class", "nr_subgroups"], "hyp": ["p_group"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 2823}
 {"form": "B", "target": "nr_subgroups", "feat": ["sqrtprod", "abelianization", "z"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "psi", "feat": ["prod", "d_g", "comm_prob"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "2", "b": "1", "n_fitted": 6590}
@@ -1070,10 +1193,13 @@
 {"form": "B", "target": "gprime", "feat": ["ratio", "gprime", "nr_subgroups"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "comm_prob", "feat": ["sqrtratio", "abelianization", "nr_cyclic_subgroups"], "hyp": ["supersolvable"], "direction": "ge", "arm": "blind", "m": "1/11", "b": "-11405/618986", "n_fitted": 6590}
 {"form": "B", "target": "sylow_max", "feat": ["ratio", "n", "nr_subgroups"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 6997}
+{"form": "B", "target": "aut_order", "feat": ["log", "k", null], "hyp": ["p_group"], "direction": "ge", "arm": "blind", "m": "150/13", "b": "-124934971/5207488", "n_fitted": 369}
 {"form": "B", "target": "psi", "feat": ["sqrtprod", "nr_subgroups", "fitting_order"], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "2/15", "b": "-18764441/6643200", "n_fitted": 494}
 {"form": "B", "target": "abelianization", "feat": ["logratio", "sylow_min", "fitting_order"], "hyp": ["normal_sylow"], "direction": "ge", "arm": "blind", "m": "-4/11", "b": "9194970/6499361", "n_fitted": 6849}
 {"form": "B", "target": "derived_length", "feat": ["logprod", "k", "exponent"], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/11", "b": "-5453/726828", "n_fitted": 6998}
+{"form": "B", "target": "fitting_order", "feat": ["log", "aut_order", null], "hyp": ["simple", "supersolvable"], "direction": "le", "arm": "blind", "m": "173/12", "b": "2", "n_fitted": 18}
 {"form": "B", "target": "subs_ratio", "feat": ["logratio", "sylow_min", "sylow_max"], "hyp": ["cyclic", "even_order"], "direction": "le", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 127}
+{"form": "B", "target": "psi_ratio", "feat": ["prod", "gprime", "aut_order"], "hyp": ["normal_sylow"], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 579}
 {"form": "B", "target": "psi_ratio", "feat": ["prod", "z", "abelianization"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_normal_subgroups", "feat": ["logratio", "sylow_max", "psi_ratio"], "hyp": ["nilpotent", "p_group"], "direction": "ge", "arm": "blind", "m": "25/13", "b": "25783549/12930736", "n_fitted": 2823}
 {"form": "B", "target": "gprime", "feat": ["ratio", "n", "n"], "hyp": ["abelian", "simple"], "direction": "ge", "arm": "blind", "m": "-63", "b": "64", "n_fitted": 54}
@@ -1082,7 +1208,9 @@
 {"form": "B", "target": "psi", "feat": ["ratio", "fitting_order", "subs_ratio"], "hyp": [], "direction": "ge", "arm": "blind", "m": "47/4", "b": "-64", "n_fitted": 7012}
 {"form": "B", "target": "k", "feat": ["prod", "nr_subgroups", "nr_subgroups"], "hyp": ["solvable"], "direction": "le", "arm": "blind", "m": "187/4", "b": "64", "n_fitted": 6998}
 {"form": "B", "target": "frattini_order", "feat": ["id", "fitting_order", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
+{"form": "B", "target": "derived_length", "feat": ["prod", "tau2", "aut_order"], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "4", "n_fitted": 585}
 {"form": "B", "target": "tau2", "feat": ["logprod", "nr_subgroups", "z"], "hyp": ["solvable", "supersolvable"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6590}
+{"form": "B", "target": "psi", "feat": ["sqrtratio", "aut_order", "derived_length"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "3", "n_fitted": 584}
 {"form": "B", "target": "sylow_max", "feat": ["log", "nr_subgroups", null], "hyp": [], "direction": "le", "arm": "blind", "m": "0", "b": "64", "n_fitted": 7011}
 {"form": "B", "target": "frattini_order", "feat": ["log", "sylow_min", null], "hyp": ["simple", "supersolvable"], "direction": "ge", "arm": "blind", "m": "-64", "b": "1", "n_fitted": 54}
 {"form": "B", "target": "exponent", "feat": ["sqrt", "nr_element_orders", null], "hyp": ["abelian"], "direction": "ge", "arm": "blind", "m": "187/14", "b": "-123935827/5981983", "n_fitted": 494}
@@ -1130,6 +1258,7 @@
 {"form": "B", "target": "derived_length", "feat": ["sqrt", "gprime", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/5", "b": "-532874/2098875", "n_fitted": 6998}
 {"form": "B", "target": "abelianization", "feat": ["sqrtprod", "exponent", "d_g"], "hyp": [], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 7012}
 {"form": "B", "target": "nr_cyclic_subgroups", "feat": ["sqrtratio", "gprime", "fitting_order"], "hyp": ["cyclic"], "direction": "le", "arm": "blind", "m": "-325/16", "b": "341/16", "n_fitted": 255}
+{"form": "B", "target": "aut_order", "feat": ["ratio", "abelianization", "fitting_order"], "hyp": [], "direction": "ge", "arm": "blind", "m": "-32", "b": "24", "n_fitted": 586}
 {"form": "B", "target": "derived_length", "feat": ["prod", "psi", "abelianization"], "hyp": ["even_order"], "direction": "ge", "arm": "blind", "m": "0", "b": "1", "n_fitted": 6714}
 {"form": "B", "target": "d_g", "feat": ["sqrt", "k", null], "hyp": [], "direction": "ge", "arm": "blind", "m": "1/15", "b": "-1/15", "n_fitted": 7012}
 {"form": "B", "target": "fitting_order", "feat": ["logratio", "n", "sylow_max"], "hyp": [], "direction": "le", "arm": "blind", "m": "43", "b": "12315124/734807", "n_fitted": 7011}
@@ -1142,6 +1271,7 @@
 {"form": "D", "a": "frattini_order", "feat": ["prod", "nr_subgroups", "nil_class"], "hyp": ["abelian", "simple"], "arm": "blind", "n_fitted": 54}
 {"form": "D", "a": "d_g", "feat": ["log", "sylow_max", null], "hyp": ["p_group"], "arm": "blind", "n_fitted": 2823}
 {"form": "D", "a": "nr_subgroups", "feat": ["ratio", "nr_cyclic_subgroups", "sylow_min"], "hyp": ["normal_sylow", "simple"], "arm": "blind", "n_fitted": 54}
+{"form": "D", "a": "aut_order", "feat": ["prod", "aut_order", "nr_element_orders"], "hyp": ["p_group"], "arm": "blind", "n_fitted": 369}
 {"form": "D", "a": 2, "feat": ["logratio", "tau2", "tau2"], "hyp": [], "arm": "blind", "n_fitted": 7012}
 {"form": "D", "a": "exponent", "feat": ["prod", "nr_subgroups", "n"], "hyp": [], "arm": "blind", "n_fitted": 7012}
 {"form": "D", "a": "psi_ratio", "feat": ["id", "nr_subgroups", null], "hyp": [], "arm": "blind", "n_fitted": 7012}
@@ -1160,12 +1290,14 @@
 {"form": "D", "a": "nr_normal_subgroups", "feat": ["id", "nr_normal_subgroups", null], "hyp": ["even_order"], "arm": "blind", "n_fitted": 6728}
 {"form": "D", "a": "nr_maximal_subgroups", "feat": ["logprod", "gprime", "sylow_max"], "hyp": ["abelian", "normal_sylow"], "arm": "blind", "n_fitted": 493}
 {"form": "D", "a": "psi_ratio", "feat": ["id", "nr_subgroups", null], "hyp": ["abelian", "p_group"], "arm": "blind", "n_fitted": 126}
+{"form": "D", "a": "derived_length", "feat": ["prod", "d_g", "aut_order"], "hyp": ["abelian", "supersolvable"], "arm": "blind", "n_fitted": 116}
 {"form": "D", "a": "sylow_min", "feat": ["id", "nr_involutions", null], "hyp": ["p_group"], "arm": "blind", "n_fitted": 2823}
 {"form": "D", "a": "sylow_min", "feat": ["prod", "gprime", "n"], "hyp": ["simple"], "arm": "blind", "n_fitted": 56}
 {"form": "D", "a": "d_g", "feat": ["id", "sylow_max", null], "hyp": ["cyclic"], "arm": "blind", "n_fitted": 254}
 {"form": "I", "inv": "subs_ratio", "prop": "simple", "hyp": ["even_order"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 6728}
 {"form": "I", "inv": "subs_ratio", "prop": "normal_sylow", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "psi_ratio", "prop": "abelian", "hyp": ["solvable"], "direction": "lt", "arm": "blind", "c": "0", "n_fitted": 6998}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": ["nilpotent"], "direction": "gt", "arm": "blind", "c": "20158709760", "n_fitted": 447}
 {"form": "I", "inv": "gprime", "prop": "nilpotent", "hyp": ["even_order"], "direction": "lt", "arm": "blind", "c": "3", "n_fitted": 6728}
 {"form": "I", "inv": "gprime", "prop": "abelian", "hyp": [], "direction": "gt", "arm": "blind", "c": "168", "n_fitted": 7012}
 {"form": "I", "inv": "exponent", "prop": "simple", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "254", "n_fitted": 6728}
@@ -1208,11 +1340,13 @@
 {"form": "I", "inv": "exponent", "prop": "normal_sylow", "hyp": ["abelian"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 494}
 {"form": "I", "inv": "frattini_order", "prop": "perfect", "hyp": ["supersolvable"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 6590}
 {"form": "I", "inv": "exponent", "prop": "abelian", "hyp": ["nilpotent"], "direction": "lt", "arm": "blind", "c": "3", "n_fitted": 3722}
+{"form": "I", "inv": "aut_order", "prop": "normal_sylow", "hyp": ["abelian"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 117}
 {"form": "I", "inv": "abelianization", "prop": "perfect", "hyp": ["cyclic", "nilpotent"], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 255}
 {"form": "I", "inv": "gprime", "prop": "p_group", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "168", "n_fitted": 6728}
 {"form": "I", "inv": "derived_length", "prop": "p_group", "hyp": [], "direction": "gt", "arm": "blind", "c": "4", "n_fitted": 6998}
 {"form": "I", "inv": "exponent", "prop": "p_group", "hyp": [], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_max", "prop": "simple", "hyp": ["p_group"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 2823}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": [], "direction": "gt", "arm": "blind", "c": "20158709760", "n_fitted": 586}
 {"form": "I", "inv": "frattini_order", "prop": "normal_sylow", "hyp": ["p_group"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 2824}
 {"form": "I", "inv": "frattini_order", "prop": "normal_sylow", "hyp": ["supersolvable"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 6590}
 {"form": "I", "inv": "nr_maximal_subgroups", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "3", "n_fitted": 7012}
@@ -1242,6 +1376,7 @@
 {"form": "I", "inv": "comm_prob", "prop": "even_order", "hyp": [], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "nr_element_orders", "prop": "perfect", "hyp": ["p_group"], "direction": "gt", "arm": "blind", "c": "8", "n_fitted": 2824}
 {"form": "I", "inv": "sylow_max", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7011}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": ["cyclic"], "direction": "gt", "arm": "blind", "c": "42", "n_fitted": 64}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "abelian", "hyp": [], "direction": "lt", "arm": "blind", "c": "2", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_max", "prop": "cyclic", "hyp": ["normal_sylow"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 6849}
 {"form": "I", "inv": "fitting_order", "prop": "cyclic", "hyp": [], "direction": "gt", "arm": "blind", "c": "252", "n_fitted": 7012}
@@ -1267,6 +1402,7 @@
 {"form": "I", "inv": "nr_cyclic_subgroups", "prop": "nilpotent", "hyp": [], "direction": "lt", "arm": "blind", "c": "5", "n_fitted": 7012}
 {"form": "I", "inv": "nr_cyclic_subgroups", "prop": "simple", "hyp": [], "direction": "gt", "arm": "blind", "c": "164", "n_fitted": 7012}
 {"form": "I", "inv": "psi_ratio", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "0", "n_fitted": 7012}
+{"form": "I", "inv": "aut_order", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "6", "n_fitted": 586}
 {"form": "I", "inv": "psi", "prop": "normal_sylow", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_max", "prop": "even_order", "hyp": ["p_group"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 2823}
 {"form": "I", "inv": "psi_ratio", "prop": "nilpotent", "hyp": [], "direction": "gt", "arm": "blind", "c": "8/13", "n_fitted": 7012}
@@ -1308,6 +1444,7 @@
 {"form": "I", "inv": "fitting_order", "prop": "p_group", "hyp": [], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 7012}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "perfect", "hyp": [], "direction": "gt", "arm": "blind", "c": "29212", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_max", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7011}
+{"form": "I", "inv": "aut_order", "prop": "even_order", "hyp": ["normal_sylow"], "direction": "gt", "arm": "blind", "c": "11232", "n_fitted": 579}
 {"form": "I", "inv": "abelianization", "prop": "supersolvable", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "nr_subgroups", "prop": "abelian", "hyp": ["nilpotent", "solvable"], "direction": "lt", "arm": "blind", "c": "6", "n_fitted": 3722}
 {"form": "I", "inv": "exponent", "prop": "cyclic", "hyp": ["p_group"], "direction": "gt", "arm": "blind", "c": "81", "n_fitted": 2824}
@@ -1323,11 +1460,13 @@
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "even_order", "hyp": ["nilpotent"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 3722}
 {"form": "I", "inv": "k", "prop": "even_order", "hyp": ["simple"], "direction": "gt", "arm": "blind", "c": "251", "n_fitted": 56}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "p_group", "hyp": ["supersolvable"], "direction": "lt", "arm": "blind", "c": "3", "n_fitted": 6590}
+{"form": "I", "inv": "aut_order", "prop": "normal_sylow", "hyp": [], "direction": "gt", "arm": "blind", "c": "120", "n_fitted": 586}
 {"form": "I", "inv": "comm_prob", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "1/16", "n_fitted": 7012}
 {"form": "I", "inv": "k", "prop": "solvable", "hyp": [], "direction": "lt", "arm": "blind", "c": "5", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_max", "prop": "cyclic", "hyp": [], "direction": "gt", "arm": "blind", "c": "64", "n_fitted": 7011}
 {"form": "I", "inv": "exponent", "prop": "p_group", "hyp": ["supersolvable"], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 6590}
 {"form": "I", "inv": "frattini_order", "prop": "solvable", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
+{"form": "I", "inv": "aut_order", "prop": "supersolvable", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "5760", "n_fitted": 539}
 {"form": "I", "inv": "nr_subgroups", "prop": "normal_sylow", "hyp": ["nilpotent"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 3722}
 {"form": "I", "inv": "psi_ratio", "prop": "supersolvable", "hyp": [], "direction": "gt", "arm": "blind", "c": "2/5", "n_fitted": 7012}
 {"form": "I", "inv": "psi_ratio", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "0", "n_fitted": 7012}
@@ -1362,6 +1501,7 @@
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "normal_sylow", "hyp": [], "direction": "gt", "arm": "blind", "c": "99", "n_fitted": 7012}
 {"form": "I", "inv": "tau2", "prop": "supersolvable", "hyp": ["normal_sylow"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 6849}
 {"form": "I", "inv": "psi_ratio", "prop": "nilpotent", "hyp": [], "direction": "gt", "arm": "blind", "c": "8/13", "n_fitted": 7012}
+{"form": "I", "inv": "aut_order", "prop": "cyclic", "hyp": [], "direction": "lt", "arm": "blind", "c": "6", "n_fitted": 586}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "perfect", "hyp": ["even_order"], "direction": "lt", "arm": "blind", "c": "2", "n_fitted": 6728}
 {"form": "I", "inv": "abelianization", "prop": "cyclic", "hyp": ["even_order", "p_group"], "direction": "gt", "arm": "blind", "c": "128", "n_fitted": 2668}
 {"form": "I", "inv": "comm_prob", "prop": "supersolvable", "hyp": [], "direction": "gt", "arm": "blind", "c": "1/3", "n_fitted": 7012}
@@ -1386,6 +1526,8 @@
 {"form": "I", "inv": "gprime", "prop": "abelian", "hyp": [], "direction": "gt", "arm": "blind", "c": "168", "n_fitted": 7012}
 {"form": "I", "inv": "z", "prop": "nilpotent", "hyp": ["solvable"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 6998}
 {"form": "I", "inv": "d_g", "prop": "normal_sylow", "hyp": ["simple"], "direction": "lt", "arm": "blind", "c": "2", "n_fitted": 56}
+{"form": "I", "inv": "aut_order", "prop": "abelian", "hyp": [], "direction": "gt", "arm": "blind", "c": "2064384", "n_fitted": 586}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": ["normal_sylow"], "direction": "gt", "arm": "blind", "c": "20158709760", "n_fitted": 579}
 {"form": "I", "inv": "nr_element_orders", "prop": "p_group", "hyp": ["cyclic", "nilpotent"], "direction": "gt", "arm": "blind", "c": "20", "n_fitted": 255}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "solvable", "hyp": [], "direction": "gt", "arm": "blind", "c": "10", "n_fitted": 7012}
 {"form": "I", "inv": "nr_element_orders", "prop": "simple", "hyp": [], "direction": "gt", "arm": "blind", "c": "20", "n_fitted": 7012}
@@ -1447,6 +1589,7 @@
 {"form": "I", "inv": "derived_length", "prop": "abelian", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "4", "n_fitted": 6714}
 {"form": "I", "inv": "nr_element_orders", "prop": "p_group", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "20", "n_fitted": 6728}
 {"form": "I", "inv": "n", "prop": "simple", "hyp": ["abelian", "cyclic"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 255}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": [], "direction": "gt", "arm": "blind", "c": "20158709760", "n_fitted": 586}
 {"form": "I", "inv": "nr_cyclic_subgroups", "prop": "cyclic", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "164", "n_fitted": 6728}
 {"form": "I", "inv": "sylow_max", "prop": "abelian", "hyp": ["p_group"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 2823}
 {"form": "I", "inv": "nr_maximal_subgroups", "prop": "perfect", "hyp": [], "direction": "gt", "arm": "blind", "c": "156", "n_fitted": 7012}
@@ -1468,6 +1611,7 @@
 {"form": "I", "inv": "exponent", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "sylow_min", "prop": "cyclic", "hyp": ["normal_sylow"], "direction": "gt", "arm": "blind", "c": "127", "n_fitted": 6849}
 {"form": "I", "inv": "nr_subgroups", "prop": "cyclic", "hyp": ["p_group"], "direction": "lt", "arm": "blind", "c": "5", "n_fitted": 2824}
+{"form": "I", "inv": "aut_order", "prop": "simple", "hyp": ["nilpotent", "normal_sylow"], "direction": "lt", "arm": "blind", "c": "2", "n_fitted": 446}
 {"form": "I", "inv": "n", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "derived_length", "prop": "perfect", "hyp": [], "direction": "gt", "arm": "blind", "c": "4", "n_fitted": 6998}
 {"form": "I", "inv": "tau2", "prop": "p_group", "hyp": ["nilpotent"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 3722}
@@ -1483,6 +1627,7 @@
 {"form": "I", "inv": "psi_ratio", "prop": "p_group", "hyp": [], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "psi", "prop": "perfect", "hyp": ["solvable"], "direction": "lt", "arm": "blind", "c": "3", "n_fitted": 6998}
 {"form": "I", "inv": "sylow_min", "prop": "perfect", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7011}
+{"form": "I", "inv": "aut_order", "prop": "normal_sylow", "hyp": ["cyclic"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 64}
 {"form": "I", "inv": "nr_maximal_subgroups", "prop": "simple", "hyp": ["abelian"], "direction": "gt", "arm": "blind", "c": "127", "n_fitted": 494}
 {"form": "I", "inv": "nr_cyclic_subgroups", "prop": "simple", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "164", "n_fitted": 6728}
 {"form": "I", "inv": "gprime", "prop": "even_order", "hyp": ["cyclic"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 255}
@@ -1498,12 +1643,14 @@
 {"form": "I", "inv": "nr_subgroups", "prop": "nilpotent", "hyp": [], "direction": "lt", "arm": "blind", "c": "6", "n_fitted": 7012}
 {"form": "I", "inv": "psi_ratio", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "0", "n_fitted": 7012}
 {"form": "I", "inv": "n", "prop": "perfect", "hyp": [], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 7012}
+{"form": "I", "inv": "aut_order", "prop": "even_order", "hyp": ["simple", "solvable"], "direction": "lt", "arm": "blind", "c": "2", "n_fitted": 18}
 {"form": "I", "inv": "fitting_order", "prop": "normal_sylow", "hyp": ["solvable"], "direction": "gt", "arm": "blind", "c": "36", "n_fitted": 6998}
 {"form": "I", "inv": "psi", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "n", "prop": "cyclic", "hyp": ["normal_sylow", "solvable"], "direction": "gt", "arm": "blind", "c": "254", "n_fitted": 6849}
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "cyclic", "hyp": ["solvable"], "direction": "gt", "arm": "blind", "c": "29212", "n_fitted": 6998}
 {"form": "I", "inv": "tau2", "prop": "simple", "hyp": ["supersolvable"], "direction": "gt", "arm": "blind", "c": "128", "n_fitted": 6590}
 {"form": "I", "inv": "psi", "prop": "perfect", "hyp": ["abelian", "normal_sylow"], "direction": "gt", "arm": "blind", "c": "62751", "n_fitted": 493}
+{"form": "I", "inv": "aut_order", "prop": "normal_sylow", "hyp": ["cyclic"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 64}
 {"form": "I", "inv": "tau2", "prop": "supersolvable", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "psi", "prop": "even_order", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "psi", "prop": "perfect", "hyp": ["solvable"], "direction": "gt", "arm": "blind", "c": "62751", "n_fitted": 6998}
@@ -1531,6 +1678,7 @@
 {"form": "I", "inv": "nr_normal_subgroups", "prop": "abelian", "hyp": ["normal_sylow", "p_group"], "direction": "gt", "arm": "blind", "c": "3132", "n_fitted": 2823}
 {"form": "I", "inv": "nil_class", "prop": "even_order", "hyp": ["p_group"], "direction": "lt", "arm": "blind", "c": "0", "n_fitted": 2824}
 {"form": "I", "inv": "subs_ratio", "prop": "normal_sylow", "hyp": ["simple"], "direction": "gt", "arm": "blind", "c": "179/16", "n_fitted": 56}
+{"form": "I", "inv": "aut_order", "prop": "normal_sylow", "hyp": ["nilpotent"], "direction": "gt", "arm": "blind", "c": "1", "n_fitted": 447}
 {"form": "I", "inv": "gprime", "prop": "abelian", "hyp": [], "direction": "gt", "arm": "blind", "c": "168", "n_fitted": 7012}
 {"form": "I", "inv": "frattini_order", "prop": "simple", "hyp": ["supersolvable"], "direction": "gt", "arm": "blind", "c": "81", "n_fitted": 6590}
 {"form": "I", "inv": "n", "prop": "p_group", "hyp": ["simple"], "direction": "gt", "arm": "blind", "c": "168", "n_fitted": 56}
@@ -1549,6 +1697,7 @@
 {"form": "I", "inv": "sylow_max", "prop": "perfect", "hyp": ["even_order"], "direction": "gt", "arm": "blind", "c": "64", "n_fitted": 6728}
 {"form": "I", "inv": "psi", "prop": "even_order", "hyp": [], "direction": "gt", "arm": "blind", "c": "62751", "n_fitted": 7012}
 {"form": "I", "inv": "comm_prob", "prop": "nilpotent", "hyp": ["supersolvable"], "direction": "gt", "arm": "blind", "c": "1/2", "n_fitted": 6590}
+{"form": "I", "inv": "aut_order", "prop": "even_order", "hyp": ["abelian", "supersolvable"], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 117}
 {"form": "I", "inv": "d_g", "prop": "p_group", "hyp": ["abelian"], "direction": "gt", "arm": "blind", "c": "6", "n_fitted": 494}
 {"form": "I", "inv": "fitting_order", "prop": "p_group", "hyp": [], "direction": "lt", "arm": "blind", "c": "1", "n_fitted": 7012}
 {"form": "I", "inv": "abelianization", "prop": "even_order", "hyp": [], "direction": "gt", "arm": "blind", "c": "255", "n_fitted": 7012}
