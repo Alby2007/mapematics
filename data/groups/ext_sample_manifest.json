@@ -1,0 +1,15 @@
+{
+ "master_seed": 20261217,
+ "rule": "odd orders 257-2000 exhaustive; even orders max(12, floor(2%)) cap 500 per-order Random(MASTER_SEED*100003+o).sample",
+ "excluded_orders": [
+  512,
+  768,
+  1024,
+  1280,
+  1536
+ ],
+ "n_groups": 12866,
+ "n_odd": 2875,
+ "n_even": 9991,
+ "n_chunks": 429
+}

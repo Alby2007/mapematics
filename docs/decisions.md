@@ -1836,3 +1836,28 @@ claims in this project always require the protocol, even inside scaffolding.
   target-in-feature rearrangements) were NOT patched post-hoc — the rules doc itself states
   additions would invalidate the run. They are reported as measured funnel-failure modes.
 - Total: ~7h vs ~8h planned outer boundary; push before 21:30 hard stop.
+
+## Brief 15 — time plan (written at start, ~09:00 local)
+
+| Part | Budget | Notes |
+|---|---|---|
+| 0 sync + housekeeping | 15 min | done — reviewer file, corrections register |
+| A counts + freeze 1 | 45 min | counts before any compute, sampling rule frozen with seed |
+| A extended compute | hard cap 4h wall, backgrounded | odd orders first, then heavy even sampling; record stopping point |
+| B freeze 2 + threshold compute | 60 min | runs on training data immediately — does NOT wait for A compute |
+| C calibration | 30 min | exact-rational checks vs 7 published rows |
+| D known-results check | 90 min | the decisive part; citations per survivor |
+| E map comparison | 30 min | linked vs unlinked triples |
+| F report | 60 min | findings-15 + candidates sheet |
+| G push | 30 min | scans, tags, HF upload |
+
+Key parallelization decision (pre-registered): thresholds c(x,P,H) are computed on the
+**training set only**, which already exists — so Parts B-E proceed while Part A compute
+runs in the background. Extended data is used solely for falsification (B2), pulled in
+as chunks complete. This does not violate freeze order: data sampling rule is frozen
+before any threshold computation, and falsification happens strictly after thresholds
+are computed and frozen.
+
+Hard outer boundary: end of day. If A compute cannot finish, record exactly where it
+stopped and falsify on what exists — partial falsification is honest, thin falsification
+is disclosed.
