@@ -1643,3 +1643,13 @@ Actual times recorded at the end in findings-11.
 - Outcome: the frozen order COMPLETED — 40/40. Census: 27 open, 5 generalisation_proved, 3 refuted, 3 equivalent_by_wedderburn, 2 not_testable.
 - B5 pre-registered: guided 3/20 vs blind 5/20 non-trivial resolutions; one-sided Fisher p = 0.88 — no evidence of map-guided advantage. Intermediate tallies were misleading (0/8 vs 5/10 at position 18) purely through random order clustering — documented as the partial-run hazard.
 - Brief-11 follow-ups for the next brief: fix the wellformedness gate to reject non-elaborating statements (pos17/pos29 pattern); mechanical tier-2 instantiation needs real work or honest downgrade; the 8-minute cap leaves most deep questions open — consider whether the cap or the resolution rate is the right trade-off.
+
+## Brief 12 — time plan (written at start, 06:58 UTC)
+
+- Part 0 + Part A: hard stop 07:58 UTC (one hour).
+- Part B (Tier 2 build + calibration): target 2-3 hours, done by ~11:00 UTC.
+- Part C (census freeze + run): the automated run is the session's core; timing depends on pool size.
+- Part D1 automated comparison: immediately after the census.
+- Part D2 agent tier, E, F, G: remainder of session; frozen orders survive if time runs out.
+
+Sync explanation for Part 0: local master was at 467e591, i.e. origin/master (307e260) plus two local commits from the post-Brief-11 mathlib-PR spec task (71fc335 spec, 467e591 verification artifacts). Both legitimate, deliberately unpushed pending user decision.

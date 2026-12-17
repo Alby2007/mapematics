@@ -6,7 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-TAGS = {'machine-checked', 'above-null', 'no-null', 'paper-only', 'untested'}
+TAGS = {'machine-checked', 'compiles', 'meaningful', 'above-null', 'no-null', 'paper-only', 'untested'}
+# ledger v2 (brief-12 A4): 'machine-checked' is split into 'compiles' (the Lean
+# is right) and 'meaningful' (non-trivial, non-cosmetic, non-degenerate, absent
+# upstream). Only 'meaningful' results may be called generalisations.
 OVERCLAIM_WORDS = re.compile(
     r'\b(clean|null.?result|genuine|real and dense|robust|strong evidence|confirms|establishes|established)\b',
     re.I)
@@ -65,3 +68,17 @@ class TestClaimsLedger(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+GENERALISATION_WORDS = re.compile(r'generalisations?', re.I)
+
+
+def test_only_meaningful_called_generalisation():
+    """Ledger v2: a row calling its result a 'generalisation' must be tagged meaningful."""
+    import json
+    from pathlib import Path
+    for f in Path('docs').glob('findings-1[2-9]*.md'):
+        rows = ledger_rows(f.read_text(encoding='utf-8'))
+        bad = [r['claim'][:70] for r in rows
+               if GENERALISATION_WORDS.search(r['claim']) and r['tag'] != 'meaningful']
+        assert not bad, f"{f}: non-meaningful rows using 'generalisation': {bad}"
