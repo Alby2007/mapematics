@@ -294,3 +294,12 @@ which is the strongest evidence it works.
 - No pull requests opened; nothing posted.
 - API key: not present — the Brief 3 Part F blind checks are skipped again.
 
+
+## Final hash and tags
+
+- content-final commit: `bdc68d8f732b59f62feb0972da49ff9d7379b478` (this note is
+  added in the push commit itself, one commit later — same convention as Brief 9)
+- tags: `brief-10` (push HEAD), `report-v2` (ec581ce), `brief-10-freeze-operators`
+  (e2576bb), `brief-10-freeze-candidates` (1ecce1d), `brief-10-freeze-boundary-search`
+  (43fa8d6)
+- test suite at closeout: 163 passed, 1 skipped
