@@ -76,3 +76,29 @@ Identical for both arms, applied in the brief's fixed order (falsification →
 definitional → redundancy → significance → known-check → candidate).
 The definitional-triviality rule list is frozen in conjecture/triviality_rules.md
 before the runs.
+## Correction (reviewer-caught, pre-evaluation)
+
+The original freeze-2 draft (commit e6215b8, never pushed, never filtered) mapped
+k, comm_prob, nilpotent, d_g and others to null without running the absence-claim
+protocol. The independent reviewer caught this: data/concepts/v3/concepts.jsonl
+contains conjugacy-class, class-equation, centralizer, conjugation-action,
+commutator-subgroup, nilpotent-group and derived-series. Correction applied before
+any filtering or evaluation:
+
+1. Absence protocol run on every null/loose entry — full search record:
+   conjecture/absence_report.md. Verdicts: k, comm_prob, d_g, nilpotent, gprime,
+   derived_length, nr_cyclic_subgroups all have concepts (mapping corrected);
+   frattini, fitting, perfect, supersolvable-exact, even_order-exact absences
+   CONFIRMED by the same protocol.
+2. guided_mapping.yaml rewritten, list-valued.
+3. Evidence graph corrected: atlas links + mathlib statement dependencies
+   (data/mathlib/edges.jsonl; direct edges and shared-statement co-usage between
+   realization nodes). HUB RULE: a concept may not appear in any distance<=2
+   evidence path — as intermediate or endpoint — if it is in the generic list
+   {finite-group, group, subgroup, set, type, monoid, ring, field, module,
+   vector-space} or its evidence-graph degree exceeds the 95th percentile.
+   Hubs make every pair look related; the evidence would mean nothing.
+4. Both arms' jsonl discarded unfiltered and regenerated with the corrected
+   freeze; blind seed unchanged. Guided coverage after correction: k 309,
+   comm_prob 533 (blind 289/255) — calibration items 1-2 now reachable
+   in both arms.

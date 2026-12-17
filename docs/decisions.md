@@ -1802,3 +1802,15 @@ Hard outer boundary: ~21:30 UTC. Junk-value rule (from reviewer + Alby): every i
 zero/undefined convention is documented in freeze 1; conjecture evaluation excludes or scopes
 groups where an involved invariant carries its junk value (e.g. nilpotency class of a
 non-nilpotent group), using explicit NA sentinels never folded to 0 silently.
+## Brief 14 — reviewer-caught pre-freeze correction (recorded before any evaluation)
+
+The first freeze-2 draft (e6215b8, never pushed) wrote the guided-arm concept
+mapping without running the absence-claim protocol: k, comm_prob, nilpotent,
+d_g, gprime, derived_length wrongly null/loose. The independent reviewer caught
+it before any filtering or evaluation. Corrected: absence protocol run and
+recorded (conjecture/absence_report.md), mapping fixed, evidence graph rebuilt
+from atlas links + mathlib statement dependencies with a written hub-exclusion
+rule (generic concepts + >95th-percentile degree barred from evidence paths),
+both arms discarded unfiltered and regenerated. Local tag moved to the
+corrected freeze; nothing was ever pushed. Lesson carried forward: absence
+claims in this project always require the protocol, even inside scaffolding.

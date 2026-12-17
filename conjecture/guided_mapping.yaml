@@ -1,43 +1,46 @@
-# guided_mapping.yaml — invariant to atlas-concept mapping (freeze-2 artifact)
-# Gaps are honest: invariants with no atlas concept cannot appear in guided pairs.
+# guided_mapping.yaml — CORRECTED after reviewer-caught absence-protocol failure.
+# Correction documented in conjecture/absence_report.md and decisions.md.
+# invariant_to_concept is now LIST-valued: an invariant may map to several concepts.
+# Absence-verified nulls remain null with the search record in absence_report.md.
 
 invariant_to_concept:
-  z: center
-  aut_order: automorphism
-  nr_normal_subgroups: normal-subgroup
-  exponent: order-of-element
-  nr_element_orders: order-of-element
-  nr_involutions: order-of-element
-  tau2: order-of-element
-  nr_subgroups: subgroup
-  nr_maximal_subgroups: subgroup
-  abelianization: quotient-group
-  gprime: quotient-group   # derived subgroup is the kernel of abelianization; nearest node
-  derived_length: solvable-group
-  sylow_min: first-sylow-theorem
-  sylow_max: first-sylow-theorem
-  cyclic: cyclic-theorem-6
-  abelian: abelian
-  simple: alternating-group-simple
-  solvable: solvable-group
-  nilpotent: null           # NO atlas concept — documented gap
-  k: null                   # NO conjugacy-class concept — documented gap
-  comm_prob: null           # depends on k — gap
-  psi: order-of-element     # sum of element orders — via order-of-element
-  psi_ratio: order-of-element
-  d_g: null                 # no generators concept — gap
-  frattini_order: null      # no Frattini concept — gap
-  fitting_order: null       # no Fitting concept — gap
-  nr_cyclic_subgroups: cyclic-theorem-6   # cyclic subgroups — nearest: cyclic theorem node
-  n: finite-group
-  subs_ratio: subgroup
-  normal_sylow: first-sylow-theorem
-  perfect: null             # gap
-  supersolvable: solvable-group   # nearest available — noted as loose
-  p_group: first-sylow-theorem
-  even_order: finite-group  # order parity — nearest: finite-group (loose)
+  z: [center]
+  aut_order: [automorphism]
+  nr_normal_subgroups: [normal-subgroup]
+  exponent: [order-of-element]
+  nr_element_orders: [order-of-element]
+  nr_involutions: [order-of-element]
+  tau2: [order-of-element]
+  nr_subgroups: [subgroup]
+  nr_maximal_subgroups: [subgroup]
+  abelianization: [quotient-group, commutator-subgroup]
+  gprime: [commutator-subgroup]          # CORRECTED (was loose quotient-group)
+  derived_length: [derived-series]       # CORRECTED (was loose solvable-group)
+  sylow_min: [first-sylow-theorem]
+  sylow_max: [first-sylow-theorem]
+  cyclic: [cyclic-theorem-6]
+  abelian: [abelian]
+  simple: [alternating-group-simple]
+  solvable: [solvable-group]
+  nilpotent: [nilpotent-group]           # CORRECTED (was null — concept exists)
+  nil_class: [nilpotent-group]           # added in correction — conditional on nilpotent
+  k: [conjugacy-class, class-equation]   # CORRECTED (was null — concepts exist)
+  comm_prob: [conjugacy-class, centralizer]  # CORRECTED (was null — concepts exist)
+  psi: [order-of-element]                # loose — no exact concept (absence-verified)
+  psi_ratio: [order-of-element]          # loose
+  d_g: [generating-set]                  # CORRECTED (was null — concept exists)
+  frattini_order: []                     # absence-verified null (frattini searches: 0 hits)
+  fitting_order: []                      # absence-verified null
+  nr_cyclic_subgroups: [cyclic-subgroup] # CORRECTED (was loose cyclic-theorem-6)
+  n: [finite-group]
+  subs_ratio: [subgroup]
+  normal_sylow: [first-sylow-theorem]
+  perfect: []                            # absence-verified null
+  supersolvable: [solvable-group]        # loose — absence-verified for exact concept
+  p_group: [first-sylow-theorem]
+  even_order: [finite-group]             # loose — absence-verified for exact concept
 
-# hypotheses extracted from group_theory result nodes (manual reading, frozen):
+# hypotheses extracted from group_theory result nodes (unchanged):
 result_hypotheses:
   first-sylow-theorem: [p_group]
   cyclic-theorem-6: [cyclic]
@@ -46,10 +49,6 @@ result_hypotheses:
   normal-theorem-2: [normal_sylow]
   correspondence-theorem: []
 
-# bridge-derived templates (Brief 8 analogies, ring/field shapes read on groups):
-# - finite-field multiplicative group cyclic  =>  cyclic-related count templates
-# - units counts in quotient rings  =>  element-order count templates
-# - ideal divisibility shapes  =>  subgroup-count divisibility shapes
 bridge_templates:
   - [target=nr_cyclic_subgroups, feature=n, note="units/cyclic shape"]
   - [target=tau2, feature=n, note="element-order count vs order"]

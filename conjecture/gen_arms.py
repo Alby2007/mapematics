@@ -111,22 +111,36 @@ def gen_blind():
 
 def gen_guided():
     mapping = load_mapping()
+    # list-valued corrected mapping, numerics only
     inv2c = {k: v for k, v in mapping["invariant_to_concept"].items() if v and k in NUMERICS}
-    adj = load_atlas_graph()
-    concepts = sorted(set(inv2c.values()))
-    pairs = dist2_pairs(adj, concepts)
+    concepts = sorted({c for cs in inv2c.values() for c in cs})
+    # corrected evidence graph: atlas links + mathlib co-usage/direct, hub-excluded
+    import evidence_graph as eg
+    adj_full, scanned = eg.build_graph(concepts)
+    degs = eg.degrees(adj_full, concepts)
+    dsorted = sorted(degs.values())
+    if dsorted:
+        cutoff = dsorted[min(len(dsorted) - 1, int(len(dsorted) * 0.95))]
+    else:
+        cutoff = 0
+    hubs = {c for c in concepts if c in eg.GENERIC_HUBS or degs.get(c, 0) > max(cutoff, 1)}
+    adj = {c: {nb for nb in nbs if nb not in hubs}
+           for c, nbs in adj_full.items() if c not in hubs}
+    pairs = dist2_pairs(adj, [c for c in concepts if c not in hubs])
     hyp_pool = hyp_pool_guided(mapping)
     rng = random.Random(202612171)  # fixed ordering seed for guided sampling
     # invert mapping: concept -> invariants
     c2inv = {}
-    for inv, c in inv2c.items():
-        c2inv.setdefault(c, []).append(inv)
+    for inv, cs in inv2c.items():
+        for c in cs:
+            c2inv.setdefault(c, []).append(inv)
 
     pair_list = []
     for (c1, c2), path in pairs.items():
         for i1 in c2inv.get(c1, []):
             for i2 in c2inv.get(c2, []):
-                pair_list.append((i1, i2, path))
+                if i1 != i2:
+                    pair_list.append((i1, i2, path))
     rng.shuffle(pair_list)
 
     out = []
