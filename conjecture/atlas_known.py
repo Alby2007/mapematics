@@ -100,6 +100,14 @@ def check_entry(e):
     if x == "cp" and hyp == "squarefree" and prop in ("abelian", "cyclic", "nilpotent", "nil_class_le2") and c >= Fraction(1, 2):
         return {"outcome": "implied", "cite": "Lescot 1987 + elementary cyclic structure",
                 "how": "cp > 1/2 forces nilpotent (Lescot); a squarefree nilpotent group is a direct product of prime-order cyclic Sylows, hence cyclic — all four properties coincide under squarefree"}
+    # |G'| <= 2 forces nilpotent class <= 2: C2 has trivial automorphism group so G' = C2 is central
+    if x == "ab_ratio" and prop in ("nilpotent", "nil_class_le2", "abelian", "cyclic") and c >= Fraction(1, 3):
+        return {"outcome": "implied", "cite": "elementary — Aut(C2) trivial",
+                "how": "ab_ratio > 1/3 means |G'| <= 2; a order-2 commutator subgroup is central (Aut(C2)=1), forcing nilpotency class <= 2; sharpness at S3 matches"}
+    # [G:Z] <= 5 forces G/Z = C2xC2 hence class <= 2: non-cyclic groups of order <= 5 are only C2xC2
+    if x == "z_ratio" and prop in ("nilpotent", "nil_class_le2") and c >= Fraction(1, 6):
+        return {"outcome": "implied", "cite": "elementary — G/Z non-cyclic",
+                "how": "z_ratio > 1/6 means [G:Z] <= 5; G/Z cannot be cyclic and the only non-cyclic order <= 5 is 4=C2xC2, abelian — so G' <= Z and class <= 2; sharpness at S3"}
     # cubefree cp > 1/2 => abelian: heavily constrained by Lescot's isoclinism classification;
     # exact status needs expert review — left as needs_review deliberately
     # order-60-boundary collapse: solvability thresholds for z_ratio/ab_ratio whose

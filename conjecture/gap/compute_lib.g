@@ -42,8 +42,15 @@ ComputeDirect := function(G, o, i, out)
   ncyc := cycsubs;
   ninv := inv2;
   nord := Length(distinctOrders);
-  dg := Length(MinimalGeneratingSet(G));
   solv := IsSolvableGroup(G);
+  if solv then
+    dg := Length(MinimalGeneratingSet(G));
+  else
+    # non-solvable: MinimalGeneratingSet errors. SmallGeneratingSet may be non-minimal;
+    # length 2 is certified exact (generating is generating), longer -> NA per junk policy
+    dg := Length(SmallGeneratingSet(G));
+    if dg > 2 then dg := ""; fi;
+  fi;
   if solv then dl := DerivedLength(G); else dl := ""; fi;
   nilp := IsNilpotentGroup(G);
   if nilp then nc := NilpotencyClassOfGroup(G); nc0 := nc; else nc := ""; nc0 := 0; fi;

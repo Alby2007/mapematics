@@ -15,3 +15,17 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 1920,239110,1920,80,4,240,8,120,3946,47,19,538,75,14,32923,3,4,,0,4,160,15,1,,false,false,false,false,true,false,false,false,true
 1920,240245,1920,52,2,480,4,120,6662,24,23,582,103,13,26203,2,4,,0,2,160,15,1,,false,false,false,false,true,false,false,false,true
 1920,240687,1920,144,32,120,16,120,2654,33,24,448,63,12,35883,2,,,0,8,32,5,6,,false,false,false,false,false,false,false,false,false
+1920,240823,1920,54,4,240,8,120,11836,34,28,760,223,10,16875,,,,0,4,16,15,6,,false,false,false,false,false,false,false,false,false
+1920,240913,1920,66,8,240,8,120,6476,30,28,680,143,10,17995,,,,0,4,16,15,6,,false,false,false,false,false,false,false,false,false
+1920,241001,1920,14,1,1920,1,60,2846,4,21,784,31,7,10623,2,,,0,32,32,5,96,,false,false,false,false,false,true,false,false,false
+1924,1,1924,592,74,13,148,1924,36,10,15,34,1,10,766475,2,2,,0,2,962,13,1,,false,false,false,true,true,false,false,false,true
+1924,2,1924,520,26,37,52,1924,84,10,39,82,1,10,674315,2,2,,0,2,962,37,1,,false,false,false,true,true,false,false,false,true
+1928,3,1928,1205,482,2,964,964,20,12,4,14,5,6,1098979,2,2,2,2,2,1928,1,1,,false,false,true,true,true,false,false,false,true
+1928,4,1928,1205,482,2,964,964,12,12,4,10,1,6,1561707,2,2,2,2,2,1928,1,1,,false,false,true,true,true,false,false,false,true
+1928,15,1928,38,1,241,8,1928,728,5,242,725,241,5,67963,2,2,,0,1,241,241,1,,false,false,false,true,true,false,false,false,true
+1932,2,1932,322,46,7,276,1932,72,16,10,64,1,16,328029,2,2,,0,2,322,7,1,,false,false,false,true,true,false,false,false,true
+1932,4,1932,460,92,7,276,1932,60,18,10,54,1,18,474045,2,2,,0,2,644,1,1,,false,false,false,true,true,false,false,false,true
+1932,5,1932,546,42,23,84,1932,112,20,26,108,1,20,513205,2,2,,0,2,966,23,1,,false,false,false,true,true,false,false,false,true
+1932,11,1932,486,2,483,4,1932,784,17,34,499,1,17,461685,2,2,,0,2,966,483,1,,false,false,false,true,true,false,false,false,true
+1932,18,1932,273,7,69,28,966,504,20,30,250,95,14,303193,2,2,,0,1,483,69,1,,false,false,false,true,true,false,false,false,true
+1932,20,1932,345,23,21,92,966,184,20,14,90,31,14,354393,2,2,,0,1,483,21,1,,false,false,false,true,true,false,false,false,true
