@@ -1,0 +1,24 @@
+{
+ "primary": {
+  "guided": [
+   0,
+   8
+  ],
+  "blind": [
+   5,
+   10
+  ]
+ },
+ "sensitivity": {
+  "guided": [
+   0,
+   8
+  ],
+  "blind": [
+   4,
+   9
+  ]
+ },
+ "fisher_p_primary": 0.03594771241830065,
+ "fisher_p_sensitivity": 0.08235294117647059
+}

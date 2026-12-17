@@ -1,0 +1,107 @@
+{
+ "stop_position": 18,
+ "per_arm": {
+  "guided": {
+   "nontriv": 1,
+   "total": 8,
+   "open": 7
+  },
+  "blind": {
+   "nontriv": 5,
+   "total": 10,
+   "open": 4
+  }
+ },
+ "detail": [
+  {
+   "position": 0,
+   "arm": "blind",
+   "outcome": "open"
+  },
+  {
+   "position": 1,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 2,
+   "arm": "blind",
+   "outcome": "open"
+  },
+  {
+   "position": 3,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 4,
+   "arm": "blind",
+   "outcome": "generalisation_proved"
+  },
+  {
+   "position": 5,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 6,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 7,
+   "arm": "guided",
+   "outcome": "equivalent_by_wedderburn"
+  },
+  {
+   "position": 8,
+   "arm": "blind",
+   "outcome": "open"
+  },
+  {
+   "position": 9,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 10,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 11,
+   "arm": "blind",
+   "outcome": "generalisation_proved"
+  },
+  {
+   "position": 12,
+   "arm": "guided",
+   "outcome": "open"
+  },
+  {
+   "position": 13,
+   "arm": "blind",
+   "outcome": "generalisation_proved"
+  },
+  {
+   "position": 14,
+   "arm": "blind",
+   "outcome": "generalisation_proved"
+  },
+  {
+   "position": 15,
+   "arm": "blind",
+   "outcome": "open"
+  },
+  {
+   "position": 16,
+   "arm": "blind",
+   "outcome": "generalisation_proved"
+  },
+  {
+   "position": 17,
+   "arm": "blind",
+   "outcome": "not_testable"
+  }
+ ]
+}
