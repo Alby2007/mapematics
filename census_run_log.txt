@@ -1,0 +1,4 @@
+census run starting: 116 candidates
+files written in 0s
+20/116 in 199s
+40/116 in 319s
