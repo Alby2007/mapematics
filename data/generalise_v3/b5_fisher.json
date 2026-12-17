@@ -1,24 +1,31 @@
 {
  "primary": {
   "guided": [
-   0,
-   8
+   3,
+   20
   ],
   "blind": [
    5,
-   10
+   20
   ]
  },
  "sensitivity": {
   "guided": [
-   0,
-   8
+   3,
+   20
   ],
   "blind": [
    4,
-   9
+   19
   ]
  },
- "fisher_p_primary": 0.03594771241830065,
- "fisher_p_sensitivity": 0.08235294117647059
+ "fisher_prereg": 0.8824418824418824,
+ "fisher_inverse_exploratory": 0.34738234738234736,
+ "census": {
+  "open": 27,
+  "generalisation_proved": 5,
+  "equivalent_by_wedderburn": 3,
+  "not_testable": 2,
+  "refuted": 3
+ }
 }

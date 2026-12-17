@@ -1633,3 +1633,13 @@ graph are the right design, queued for Brief 11.
 | Part B the run itself | 03:00 onwards | the rest of the session, frozen order, stop recorded wherever it falls |
 
 Actual times recorded at the end in findings-11.
+
+## Brief 11 — actual times and outcome record (appended at completion)
+
+- Part 0 + review-file commit: ~5 minutes from 01:15 UTC.
+- Part A hard stop was 02:20 UTC; the corrections note and nilpotence-probe rerun pushed Part A completion to ~02:25 UTC — an overrun, recorded honestly. Contributors: the encard/finiteness-conjunction rewrite of the root-set candidate and two compile iterations of the nilpotence probe.
+- Freeze 1 `brief-11-freeze-operators` and freeze 2 `brief-11-freeze-candidates` tagged as their own commits before any truth testing.
+- The run: positions 0-39 processed in the frozen order in-session. Harness-written start/end records for every position; windows non-overlapping; one flagged overrun (pos13, ~23 min) plus an early-session overrun at pos3 that ended `open` regardless.
+- Outcome: the frozen order COMPLETED — 40/40. Census: 27 open, 5 generalisation_proved, 3 refuted, 3 equivalent_by_wedderburn, 2 not_testable.
+- B5 pre-registered: guided 3/20 vs blind 5/20 non-trivial resolutions; one-sided Fisher p = 0.88 — no evidence of map-guided advantage. Intermediate tallies were misleading (0/8 vs 5/10 at position 18) purely through random order clustering — documented as the partial-run hazard.
+- Brief-11 follow-ups for the next brief: fix the wellformedness gate to reject non-elaborating statements (pos17/pos29 pattern); mechanical tier-2 instantiation needs real work or honest downgrade; the 8-minute cap leaves most deep questions open — consider whether the cap or the resolution rate is the right trade-off.
