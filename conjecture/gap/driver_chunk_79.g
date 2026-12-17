@@ -1,6 +1,6 @@
 # generated driver — parameters injected by python
 OSTART := 0;
 OEND := 0;
-OUTFILE := "/mnt/c/Users/alber/CascadeProjects/maths/data/groups/test_raw/chunk_79.csv";
-IDSFILE := "/mnt/c/Users/alber/CascadeProjects/maths/data/groups/test_ids/chunk_79.csv";
+OUTFILE := "/mnt/c/Users/alber/CascadeProjects/maths/data/groups/ext_raw/chunk_79.csv";
+IDSFILE := "/mnt/c/Users/alber/CascadeProjects/maths/data/groups/ext_ids_todo/chunk_79.csv";
 Read("/mnt/c/Users/alber/CascadeProjects/maths/conjecture/gap/compute_invariants.g");

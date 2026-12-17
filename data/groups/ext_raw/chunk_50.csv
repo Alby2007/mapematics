@@ -16,3 +16,16 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 576,3461,576,57,4,72,8,24,1420,62,13,230,75,8,5839,3,2,,0,8,144,9,1,,false,false,false,true,true,false,false,false,true
 576,3697,576,180,24,6,96,24,516,122,11,152,7,8,8407,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
 576,3700,576,117,12,24,24,24,644,86,11,176,7,8,7063,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
+576,3776,576,90,12,24,24,24,524,74,11,164,3,8,7135,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
+576,3816,576,144,24,12,48,24,604,122,11,154,15,8,8439,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
+576,3984,576,126,12,12,48,24,940,118,11,196,31,8,6471,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
+576,4028,576,90,12,24,24,24,836,82,11,196,31,8,6471,3,2,,0,8,288,3,1,,false,false,false,true,true,false,false,false,true
+576,4279,576,156,8,36,16,24,1342,127,19,214,3,8,5727,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4463,576,75,4,72,8,24,2070,87,19,260,111,8,4999,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4587,576,102,4,36,16,12,2278,139,19,280,79,6,3783,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4612,576,99,4,72,8,24,1262,119,19,198,3,7,4703,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4715,576,96,4,72,8,24,1966,107,19,260,79,8,5383,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4732,576,78,4,72,8,24,3126,103,19,318,163,8,4127,3,2,,0,8,288,9,1,,false,false,false,true,true,false,false,false,true
+576,4915,576,171,36,8,72,24,798,174,11,190,19,8,6975,3,2,3,3,8,576,1,1,,false,false,true,true,true,false,false,false,true
+576,5036,576,36,4,36,16,24,582,24,12,210,19,8,5087,2,3,,0,4,36,9,1,,false,false,false,false,true,false,false,false,true
+576,5145,576,48,4,18,32,48,342,31,12,138,3,8,6623,2,2,,0,4,72,9,1,,false,false,false,false,true,false,false,false,true

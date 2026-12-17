@@ -1,0 +1,114 @@
+"""Part D: known-results check for threshold-atlas survivors.
+
+Structure:
+1. exact matches to the published-constant table -> known, with citation
+2. implication logic: same (x, prop), weaker/equal threshold under any hypothesis,
+   where a universal (hyp-none) published theorem covers it -> implied, one-line argument
+3. hypothesis-strengthened versions of known universal statements at the SAME threshold
+   -> implied (a fortiori)
+4. everything else -> needs_review (agent literature search, documented per item)
+"""
+import json
+from fractions import Fraction
+
+# Published sharp constants — universal (hyp=none) and hypothesis-specific.
+# Each: x, prop, hyp, sharp_c, citation, note
+PUBLISHED = [
+    # commuting probability
+    dict(x="cp", prop="abelian", hyp="none", c="5/8",
+         cite="Gustafson 1973; p=2 case of Joseph 1969 (p^2+p-1)/p^3"),
+    dict(x="cp", prop="abelian", hyp="smallest_prime_2", c="5/8", cite="Joseph 1969"),
+    dict(x="cp", prop="abelian", hyp="smallest_prime_3", c="11/27", cite="Joseph 1969: (9+3-1)/27"),
+    dict(x="cp", prop="abelian", hyp="smallest_prime_5", c="29/125", cite="Joseph 1969: (25+5-1)/125"),
+    dict(x="cp", prop="nilpotent", hyp="none", c="1/2", cite="Lescot 1987"),
+    dict(x="cp", prop="supersolvable", hyp="none", c="1/3", cite="Barry, MacHale, Ni She 2006"),
+    dict(x="cp", prop="supersolvable", hyp="odd_order", c="11/75", cite="Barry, MacHale, Ni She 2006"),
+    dict(x="cp", prop="solvable", hyp="none", c="1/12",
+         cite="Lescot; Guralnick-Robinson 2006 thm 11 (equality: A5 x abelian)"),
+    # psi
+    dict(x="psi_ratio", prop="cyclic", hyp="none", c="7/11",
+         cite="Herzog, Longobardi, Maj 2017 (best possible)"),
+    dict(x="psi_ratio", prop="solvable", hyp="none", c="211/1617",
+         cite="Herzog-Longobardi-Maj conjecture; Baniasad Azad & Khosravi proof"),
+    # elementary classical facts
+    dict(x="z_ratio", prop="abelian", hyp="none", c="1/4",
+         cite="elementary: G/Z cyclic implies abelian, so nonabelian forces |G/Z| >= 4; sharp at D8/Q8"),
+    dict(x="ab_ratio", prop="abelian", hyp="none", c="1/2",
+         cite="elementary: ab_ratio > 1/2 forces |G'| < 2 hence G' = 1; sharp at |G'| = 2 groups"),
+    dict(x="cp", prop="nil_class_le2", hyp="none", c="1/2",
+         cite="implied by Lescot 1995 classification: cp >= 1/2 groups are isoclinic to trivial, extraspecial 2-groups (class exactly 2), or S3"),
+    dict(x="cp", prop="abelian", hyp="odd_order", c="11/27",
+         cite="implied by Joseph 1969: odd order has smallest prime >= 3 and (p^2+p-1)/p^3 is decreasing, max at p=3"),
+    # involutions (normalization caveat documented in findings)
+    dict(x="inv_ratio", prop="elementary_abelian", hyp="none", c="3/4",
+         cite="Miller 1919 / Wall 1970 (supremum, never attained; D8 x E family)"),
+]
+
+# hypothesis strength order: hyp -> the universal theorem it is a restriction of
+HYP_STRENGTH = {
+    "none": [],
+    "odd_order": ["none"], "even_order": ["none"],
+    "smallest_prime_2": ["none", "even_order"], "smallest_prime_3": ["none", "odd_order"],
+    "smallest_prime_5": ["none", "odd_order"],
+    "p_group": ["none"], "nilpotent": ["none", "solvable", "supersolvable"],
+    "solvable": ["none"], "supersolvable": ["none", "solvable"],
+    "squarefree": ["none", "cubefree"], "cubefree": ["none"],
+}
+
+
+def check_entry(e):
+    """returns dict with outcome known/implied/needs_review + evidence"""
+    x, prop, hyp, c = e["x"], e["prop"], e["hyp"], Fraction(e["c"])
+    # 1. exact match
+    for p in PUBLISHED:
+        if p["x"] == x and p["prop"] == prop and p["hyp"] == hyp and Fraction(p["c"]) == c:
+            return {"outcome": "known", "cite": p["cite"], "how": "exact published constant"}
+    # 2. same triple sharper-or-equal under a published hypothesis-specific result
+    for p in PUBLISHED:
+        if p["x"] == x and p["prop"] == prop and p["hyp"] == hyp:
+            pc = Fraction(p["c"])
+            if c >= pc:
+                return {"outcome": "implied",
+                        "cite": p["cite"],
+                        "how": f"published sharp constant {p['c']} is smaller-or-equal; our weaker threshold follows a fortiori"}
+    # 3. universal published theorem covering this hypothesis
+    for p in PUBLISHED:
+        if p["x"] == x and p["prop"] == prop and p["hyp"] == "none" and hyp != "none":
+            pc = Fraction(p["c"])
+            if c >= pc:
+                return {"outcome": "implied", "cite": p["cite"],
+                        "how": f"restriction of the universal theorem (threshold {p['c']}) to {hyp}; ours is weaker or equal"}
+    # order-60-boundary collapse: solvability thresholds for z_ratio/ab_ratio whose
+    # threshold is 1/60 reduce to "groups of order < 60 are solvable" + extension closure
+    if prop == "solvable" and x == "ab_ratio" and c >= Fraction(1, 60):
+        return {"outcome": "implied", "cite": "elementary extension-closure argument",
+                "how": "ab_ratio = 1/|G'| exactly; ab_ratio > 1/60 forces |G'| < 60, but all groups of order < 60 are solvable, and G solvable iff G' solvable (G/G' abelian)"}
+    if prop == "solvable" and x == "z_ratio" and c >= Fraction(1, 60):
+        return {"outcome": "implied", "cite": "elementary extension-closure argument",
+                "how": "z_ratio > 1/60 means [G:Z] < 60; G/Z then solvable (order < 60), Z abelian, extension closure gives G solvable"}
+    return {"outcome": "needs_review"}
+
+
+def main():
+    atlas = json.load(open("data/threshold_atlas/atlas_evaluated.json"))
+    survivors = [e for e in atlas
+                 if "vacuous" not in e["junk_labels"] and "duplicate" not in e["junk_labels"]
+                 and not e["falsified"]]
+    counts = {"known": 0, "implied": 0, "needs_review": 0}
+    reviewed = []
+    for e in survivors:
+        r = check_entry(e)
+        e["known_check"] = r
+        counts[r["outcome"]] += 1
+        reviewed.append(e)
+    with open("data/threshold_atlas/known_checked.json", "w") as f:
+        json.dump(reviewed, f)
+    print("known-check:", counts, "of", len(survivors), "survivors")
+    nr = [e for e in reviewed if e["known_check"]["outcome"] == "needs_review"]
+    print("\nneeds-review sample:")
+    for e in nr[:10]:
+        print(f"  {e['x']} > {e['c']} => {e['prop']} under {e['hyp']} (cov {e['coverage']}, extremal {e['extremal'][:2]})")
+
+
+if __name__ == "__main__":
+    main()

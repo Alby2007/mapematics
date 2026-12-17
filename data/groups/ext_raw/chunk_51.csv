@@ -16,3 +16,16 @@ order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,
 576,5762,576,78,4,36,16,12,1492,128,21,230,15,6,4471,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
 576,5763,576,72,4,36,16,12,1548,128,21,230,15,6,4471,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
 576,5770,576,96,8,18,32,12,2484,202,21,260,63,6,4231,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,5893,576,90,4,36,16,12,2316,140,21,260,63,6,4231,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,5930,576,90,4,18,32,12,2468,198,21,258,55,6,4199,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,5945,576,63,4,36,16,12,3876,142,21,300,115,6,3791,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6116,576,57,4,36,16,12,2604,120,21,288,67,6,3599,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6256,576,66,4,36,16,12,2612,168,21,236,39,6,4567,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6261,576,63,4,36,16,12,2724,150,21,254,75,6,4495,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6303,576,69,4,36,16,12,1868,128,21,248,51,6,4399,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6304,576,72,4,36,16,12,2284,130,21,266,87,6,4327,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6308,576,72,4,36,16,12,1884,136,21,254,39,6,4135,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6316,576,63,4,36,16,12,2172,126,21,266,51,6,3967,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6393,576,84,4,18,32,12,2500,192,21,260,63,6,4231,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6486,576,84,4,18,32,12,3620,192,21,290,111,6,3991,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
+576,6504,576,63,4,36,16,12,3916,138,21,302,123,6,3823,4,2,,0,4,144,9,1,,false,false,false,true,true,false,false,false,true
