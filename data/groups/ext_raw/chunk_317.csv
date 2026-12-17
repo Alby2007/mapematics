@@ -1,0 +1,17 @@
+order,idx,n,k,z,gprime,abelianization,exponent,nr_subgroups,nr_normal_subgroups,nr_maximal_subgroups,nr_cyclic_subgroups,nr_involutions,nr_element_orders,psi,d_g,derived_length,nil_class,nil_class_zero_conv,frattini_order,fitting_order,sylow_min,sylow_max,aut_order,abelian,cyclic,nilpotent,supersolvable,solvable,perfect,simple,p_group,normal_sylow
+1920,231438,1920,153,4,60,32,60,14116,550,39,686,151,12,29261,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,231985,1920,135,4,60,32,60,16164,548,39,786,367,12,29341,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,232000,1920,147,4,60,32,60,14980,544,39,720,207,12,27293,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,232494,1920,132,4,60,32,60,10292,546,39,630,95,12,31053,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,233495,1920,147,4,60,32,60,11076,548,39,680,175,12,30653,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,233581,1920,135,4,60,32,60,10724,544,39,642,95,12,28029,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,233982,1920,153,4,60,32,60,12036,540,39,678,135,12,27917,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,234291,1920,141,4,60,32,60,12516,540,39,708,199,12,29197,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,235545,1920,150,4,60,32,120,21076,628,39,636,191,15,35245,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,235807,1920,192,4,60,32,120,20468,740,39,716,399,14,31181,5,2,,0,4,480,15,1,,false,false,false,true,true,false,false,false,true
+1920,237166,1920,380,40,8,240,60,7470,424,21,400,47,12,48531,4,3,,0,2,640,1,1,,false,false,false,false,true,false,false,false,true
+1920,238207,1920,88,4,120,16,120,4640,66,15,528,31,11,21043,2,3,,0,4,160,15,1,,false,false,false,false,true,false,false,false,true
+1920,238897,1920,104,4,120,16,120,6098,83,19,576,127,13,29107,3,4,,0,4,160,15,1,,false,false,false,false,true,false,false,false,true
+1920,239110,1920,80,4,240,8,120,3946,47,19,538,75,14,32923,3,4,,0,4,160,15,1,,false,false,false,false,true,false,false,false,true
+1920,240245,1920,52,2,480,4,120,6662,24,23,582,103,13,26203,2,4,,0,2,160,15,1,,false,false,false,false,true,false,false,false,true
+1920,240687,1920,144,32,120,16,120,2654,33,24,448,63,12,35883,2,,,0,8,32,5,6,,false,false,false,false,false,false,false,false,false

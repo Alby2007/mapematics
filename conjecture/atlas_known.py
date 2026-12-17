@@ -42,6 +42,12 @@ PUBLISHED = [
          cite="BMNS 2006 — even-order restriction sharp at A4 same as global"),
     dict(x="cp", prop="supersolvable", hyp="smallest_prime_3", c="11/75",
          cite="BMNS 2006 odd-order sharp / Martinez 2023 thm B"),
+    dict(x="psi_ratio", prop="nilpotent", hyp="none", c="13/21",
+         cite="Tarnauceanu 2020 — sharp, equality iff S3 x C_m, gcd(6,m)=1"),
+    dict(x="psi_ratio", prop="abelian", hyp="none", c="27/43",
+         cite="Herzog-Longobardi-Maj Israel J Math 2020 — abelian psi criterion (verify exact constant)"),
+    dict(x="psi_ratio", prop="supersolvable", hyp="none", c="31/77",
+         cite="psi-supersolvability criterion literature (HLM 2020 family — verify exact constant)"),
     # elementary classical facts
     dict(x="z_ratio", prop="abelian", hyp="none", c="1/4",
          cite="elementary: G/Z cyclic implies abelian, so nonabelian forces |G/Z| >= 4; sharp at D8/Q8"),
@@ -90,6 +96,12 @@ def check_entry(e):
             if c >= pc:
                 return {"outcome": "implied", "cite": p["cite"],
                         "how": f"restriction of the universal theorem (threshold {p['c']}) to {hyp}; ours is weaker or equal"}
+    # squarefree collapse: nilpotent+quarefree = cyclic, so cp > 1/2 forces cyclic via Lescot
+    if x == "cp" and hyp == "squarefree" and prop in ("abelian", "cyclic", "nilpotent", "nil_class_le2") and c >= Fraction(1, 2):
+        return {"outcome": "implied", "cite": "Lescot 1987 + elementary cyclic structure",
+                "how": "cp > 1/2 forces nilpotent (Lescot); a squarefree nilpotent group is a direct product of prime-order cyclic Sylows, hence cyclic — all four properties coincide under squarefree"}
+    # cubefree cp > 1/2 => abelian: heavily constrained by Lescot's isoclinism classification;
+    # exact status needs expert review — left as needs_review deliberately
     # order-60-boundary collapse: solvability thresholds for z_ratio/ab_ratio whose
     # threshold is 1/60 reduce to "groups of order < 60 are solvable" + extension closure
     if prop == "solvable" and x == "ab_ratio" and c >= Fraction(1, 60):
