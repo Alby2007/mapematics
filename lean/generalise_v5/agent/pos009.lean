@@ -15,7 +15,8 @@ theorem pos9_proof : ∀ {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst
     rw [h1] at h_irr
     exact h_irr.not_isUnit isUnit_one
   · haveI lc : IsLeftCancelMulZero S := ⟨fun {a} ha x y h => by
-      have hmul : a * (x - y) = 0 := by rw [mul_sub, h, sub_self]
+      have h' : a * x = a * y := h
+      have hmul : a * (x - y) = 0 := by rw [mul_sub, h', sub_self]
       rcases eq_zero_or_eq_zero_of_mul_eq_zero hmul with h0 | h0
       · exact absurd h0 ha
       · exact sub_eq_zero.mp h0⟩
