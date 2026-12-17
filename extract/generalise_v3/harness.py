@@ -4,7 +4,7 @@ Per candidate, in the frozen order, strictly one at a time:
   start record -> tier1 compile (exact?+aesop) + tier2 witness probes in the
   same file -> tier3 agent window (8 minutes, harness-timed) -> end record.
 
-The harness never reads arms.jsonl. The log is the state.
+The harness never reads the arms file. The log is the state.
 """
 import sys as _sys
 try:
