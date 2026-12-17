@@ -1782,3 +1782,23 @@ Actuals recorded at close. Part A hard stop: 45 min from sync (10:21 UTC) = 11:0
   no rule impact), pos27/pos28 brief window overlap on a retried end, cursory mechanical flags at
   pos14/pos26 despite documented engagement.
 - Time total for the brief: roughly 3.5 h including analysis, reporting and packaging.
+## Brief 14 — time plan (written at start, 14:00 UTC)
+
+| Part | Budget | Notes |
+|---|---|---|
+| 0 sync + reviewer file | 10 min | done 13:59 |
+| A1 GAP install | hard cap 60 min | WSL Ubuntu route; if blown, valid stop after Part A per brief |
+| A2 object sets freeze 1 | 15 min | counts first, then freeze |
+| A3 invariants training set | 90 min compute | per-group time limits; junk-value design per reviewer/user warning |
+| A3 test set (sampled) + stress | 90 min compute | stratified sample — order 256 alone has 56092 groups |
+| freeze 1 commit | 10 min | |
+| B generators + freeze 2 | 75 min | grammar, two arms, equal budget |
+| C filtering funnel | 90 min | identical for both arms |
+| D calibration | concurrent with C | must rediscover 3+/4 before any candidates |
+| E report | 60 min | |
+| F push | 20 min | |
+
+Hard outer boundary: ~21:30 UTC. Junk-value rule (from reviewer + Alby): every invariant's
+zero/undefined convention is documented in freeze 1; conjecture evaluation excludes or scopes
+groups where an involved invariant carries its junk value (e.g. nilpotency class of a
+non-nilpotent group), using explicit NA sentinels never folded to 0 silently.
