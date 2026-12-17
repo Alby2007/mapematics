@@ -1768,3 +1768,17 @@ hit recompiling standalone. Tests enforce the first two for the final run.
 | Part C/D | final 40 min | findings-13, push with tags, HF upload |
 
 Actuals recorded at close. Part A hard stop: 45 min from sync (10:21 UTC) = 11:06 UTC.
+## Brief 13 — actuals (end of run)
+
+- Part 0+A: completed ~10:55 UTC, ~20 min under the 45-min cap.
+- Part B: positions 2–29 all closed 10:55–13:26 UTC (~2.5 h, vs ~4 h budgeted — resolutions close
+  before the floor; only unresolved windows pay the full 480+ s).
+- Final tally: 18 resolved_proof, 3 resolved_refutation, 7 unresolved. 149.4 min enforced window time.
+- Comparison (non-cursory): guided 10/13 vs unguided 11/13, one-sided map-helps Fisher p = 0.839 —
+  no map effect at real effort, consistent with the corrected Brief 12 conclusion.
+- Genuine generalisation candidates: pos4, pos15, pos18 (verbatim transfers; the field hypotheses
+  were unnecessary). Cosmetic recovery families account for the other 15 proofs.
+- Harness incidents disclosed in findings-13: snapshot-daemon digest bug at pos2 (resolved position,
+  no rule impact), pos27/pos28 brief window overlap on a retried end, cursory mechanical flags at
+  pos14/pos26 despite documented engagement.
+- Time total for the brief: roughly 3.5 h including analysis, reporting and packaging.

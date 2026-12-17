@@ -1,0 +1,28 @@
+{"seq": 2, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:4:137: error(lean.unknownIdentifier): Unknown identifier `pos2_proof`"]}
+{"seq": 3, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:62: error(lean.unknownIdentifier): Unknown identifier `pos3_proof`"]}
+{"seq": 4, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:63: error(lean.unknownIdentifier): Unknown identifier `pos4_proof`"]}
+{"seq": 5, "outcome": "resolved_refutation", "instance_checks": [{"class": "IsDomain", "type": "\u2124", "ok": true}], "faithfulness": "verified"}
+{"seq": 6, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:87: error(lean.unknownIdentifier): Unknown identifier `pos6_proof`"]}
+{"seq": 7, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:101: error(lean.unknownIdentifier): Unknown identifier `pos7_proof`"]}
+{"seq": 8, "outcome": "unresolved"}
+{"seq": 9, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:116: error(lean.unknownIdentifier): Unknown identifier `pos9_proof`"]}
+{"seq": 10, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:86: error(lean.unknownIdentifier): Unknown identifier `pos10_proof`"]}
+{"seq": 11, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:87: error(lean.unknownIdentifier): Unknown identifier `pos11_proof`"]}
+{"seq": 12, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:101: error(lean.unknownIdentifier): Unknown identifier `pos12_proof`"]}
+{"seq": 13, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:124: error(lean.unknownIdentifier): Unknown identifier `pos13_proof`"]}
+{"seq": 14, "outcome": "unresolved"}
+{"seq": 15, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:4:101: error(lean.unknownIdentifier): Unknown identifier `pos15_proof`"]}
+{"seq": 16, "outcome": "unresolved"}
+{"seq": 17, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:4:148: error(lean.unknownIdentifier): Unknown identifier `pos17_proof`"]}
+{"seq": 18, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:91: error(lean.unknownIdentifier): Unknown identifier `pos18_proof`"]}
+{"seq": 19, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:65: error(lean.unknownIdentifier): Unknown identifier `pos19_proof`"]}
+{"seq": 20, "outcome": "unresolved"}
+{"seq": 21, "outcome": "resolved_refutation", "instance_checks": [{"class": "IsDomain", "type": "\u2124", "ok": true}], "faithfulness": "verified"}
+{"seq": 22, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:62: error(lean.unknownIdentifier): Unknown identifier `pos22_proof`"]}
+{"seq": 23, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:6:103: error(lean.unknownIdentifier): Unknown identifier `pos23_proof`"]}
+{"seq": 24, "outcome": "resolved_refutation", "instance_checks": [{"class": "IsDomain", "type": "\u211a", "ok": true}, {"class": "IsDomain", "type": "\u2124", "ok": true}], "faithfulness": "verified"}
+{"seq": 25, "outcome": "unresolved"}
+{"seq": 26, "outcome": "unresolved"}
+{"seq": 27, "outcome": "unresolved"}
+{"seq": 28, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:5:121: error(lean.unknownIdentifier): Unknown identifier `pos28_proof`"]}
+{"seq": 29, "outcome": "resolved_proof", "faithfulness": "FAILED", "errors": [".lean:7:119: error(lean.unknownIdentifier): Unknown identifier `pos29_proof`"]}
