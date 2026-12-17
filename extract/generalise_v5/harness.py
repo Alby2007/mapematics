@@ -219,9 +219,9 @@ def end(seq, force_compile=True):
            'start_epoch': started,
            'elapsed_s': round(time.time() - started, 1),
            'outcome': outcome, 'resolved': resolved,
-           'compile_digest': sha(out.encode('utf-8', errors='replace')).hexdigest()[:16],
+           'compile_digest': sha(out.encode('utf-8', errors='replace'))[:16],
            'compile_s': round(compile_s, 1), 'compile_timed_out': timed_out,
-           'file_sha256': sha(filebytes).hexdigest(),
+           'file_sha256': sha(filebytes),
            'n_snapshots': len(snaps),
            'cursory': (not resolved) and len(snaps) < 3,
            'detail': detail}
@@ -238,7 +238,7 @@ def snapshot(seq):
         return False
     os.makedirs(snapdir, exist_ok=True)
     data = open(fp, 'rb').read()
-    h = sha(data).hexdigest()[:12]
+    h = sha(data)[:12]
     existing = {f for f in os.listdir(snapdir)} if os.path.isdir(snapdir) else set()
     name = f'{h}.lean'
     if name not in existing:
