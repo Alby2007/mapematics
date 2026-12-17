@@ -1692,3 +1692,30 @@ resolution rates. The deviation is flagged at the top of findings-12.
 - Part B calibration: planned not stated, actual ~2.5h (09:00-11:30) — over
   any reasonable budget, driven by the structural walls above; iterations
   stopped when further progress required per-family hand-machinery.
+
+## Brief 12 — census harness arity bug, repair and re-run (2026-12-17, ~12:50 UTC)
+
+Post-run verification of the first census run found the tier-2 hit rate
+implausibly uniform across tactics (every tactic "hitting" everywhere).
+Root cause: the probe-assignment logic accepted PARTIAL binder coverage —
+for a two-name binder group `(x y : R)` with a probe for `x` only, it emitted
+`refine ⟨vx, ?_⟩` against `∃ x y, ¬P`, a wrong-arity existential witness whose
+remaining goal is itself existential and closes spuriously. 1,385 of the hit
+blocks were vacuous artifacts; the frozen artifacts (pool, operators, witness
+library, tactics) are unaffected — the bug was in the run harness only.
+
+Repair: the complete-assignment rule — a binder group is probeable only if
+every name in it has a frozen probe value; otherwise no instantiation is
+generated for that witness. The invalid first run is archived as
+`census_log.invalid-arity-bug.jsonl` (never modified, never reported); the
+census was re-run with the repaired harness. Consequence: tier-2 coverage is
+sparser than the first run suggested, because the frozen probe lists cover
+only single-name standard binders (x, p, I, a) — multi-binder statements get
+no tier-2 blocks at all in this brief. This is a frozen-design limitation,
+disclosed rather than repaired post-freeze; widening probe coverage is a
+Brief 13 item.
+
+Lesson folded forward: hit verification must include a spot-check that the
+compiled block text matches the intended instantiation BEFORE any analysis
+consumes hit data — the faithfulness test now checks re-parsing, and the
+arity artifact would have been caught by it had the test existed pre-run.

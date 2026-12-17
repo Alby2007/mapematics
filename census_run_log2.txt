@@ -1,0 +1,1 @@
+census re-run (harness-repaired): 116 candidates

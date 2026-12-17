@@ -2,3 +2,10 @@ census run starting: 116 candidates
 files written in 0s
 20/116 in 199s
 40/116 in 319s
+60/116 in 445s
+80/116 in 601s
+100/116 in 765s
+ALL compiled in 852s
+census_log.jsonl written
+rollup: tier1 hits 3, tier2 hits 21, unresolved 92
+DONE

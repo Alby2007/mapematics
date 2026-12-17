@@ -148,11 +148,17 @@ def tier2_blocks(cand):
         # probe assignment: for each value binder, candidate probe values from the witness
         probe_options = []
         for b in vbinders:
-            opts = []
+            # COMPLETE-assignment rule: a binder group is probeable only if EVERY
+            # name in it has a probe value. Partial assignment produced wrong-arity
+            # existential witnesses (vacuous hits) — caught in post-run verification.
+            grp = []
+            complete = bool(b['names'])
             for n in b['names']:
                 if n in w.get('probes', {}):
-                    opts.append((n, w['probes'][n]))
-            probe_options.append(opts)
+                    grp.append((n, w['probes'][n]))
+                else:
+                    complete = False
+            probe_options.append(grp if complete else [])
         if any(not o for o in probe_options) and vbinders:
             # some binder has no probes — try probeless instantiation only when no value binders
             combos = []

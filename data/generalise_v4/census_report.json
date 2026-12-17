@@ -1,0 +1,194 @@
+{
+ "n_candidates": 116,
+ "outcome_census": {
+  "already_general": 3,
+  "refuted_tier2": 20,
+  "unresolved": 93
+ },
+ "cosmetic_excluded": 5,
+ "by_operator": {
+  "rw-ideal-twosided": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 7
+  },
+  "rw-roots-to-evalset-v3": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 5
+  },
+  "tc-finite-drop-guarded": {
+   "already_general": 0,
+   "refuted_tier2": 1,
+   "unresolved": 2
+  },
+  "tc-isdomain-to-nozerodivisors": {
+   "already_general": 0,
+   "refuted_tier2": 4,
+   "unresolved": 26
+  },
+  "tc-field-to-commring-domain": {
+   "already_general": 0,
+   "refuted_tier2": 3,
+   "unresolved": 21
+  },
+  "tc-finite-drop": {
+   "already_general": 0,
+   "refuted_tier2": 2,
+   "unresolved": 7
+  },
+  "tc-commring-to-ring": {
+   "already_general": 0,
+   "refuted_tier2": 0,
+   "unresolved": 5
+  },
+  "tc-field-to-divisionring": {
+   "already_general": 3,
+   "refuted_tier2": 0,
+   "unresolved": 7
+  },
+  "tc-group-to-divisionmonoid": {
+   "already_general": 0,
+   "refuted_tier2": 6,
+   "unresolved": 7
+  },
+  "tc-group-to-monoid": {
+   "already_general": 0,
+   "refuted_tier2": 4,
+   "unresolved": 6
+  }
+ },
+ "by_group": {
+  "?": {
+   "already_general": 3,
+   "refuted_tier2": 20,
+   "unresolved": 93
+  }
+ },
+ "by_module": {
+  "?": {
+   "already_general": 3,
+   "refuted_tier2": 20,
+   "unresolved": 93
+  }
+ },
+ "per_witness_refutations": {
+  "trivialring": 137,
+  "zmod2": 10,
+  "zmod4": 25,
+  "matzmod2": 128,
+  "multint": 118,
+  "multnat": 75,
+  "natinf": 224,
+  "quaternion": 414,
+  "s3": 48,
+  "uppertri": 48,
+  "zmod2xzmod2": 34,
+  "zmod6": 46,
+  "zmod8": 60,
+  "zmod3": 18
+ },
+ "smallest_witness_per_family": {
+  "tc-isdomain-to-nozerodivisors": {
+   "trivialring": 17,
+   "zmod2": 1,
+   "zmod4": 17,
+   "matzmod2": 16,
+   "multint": 16,
+   "multnat": 10,
+   "natinf": 32,
+   "quaternion": 96,
+   "zmod3": 10,
+   "zmod6": 32,
+   "zmod8": 16
+  },
+  "tc-finite-drop": {
+   "matzmod2": 16,
+   "multint": 16,
+   "multnat": 10,
+   "natinf": 24,
+   "quaternion": 32,
+   "s3": 8,
+   "trivialring": 16,
+   "uppertri": 8,
+   "zmod2xzmod2": 10,
+   "zmod6": 3,
+   "zmod8": 8,
+   "zmod2": 1
+  },
+  "tc-finite-drop-guarded": {
+   "quaternion": 12
+  },
+  "tc-field-to-commring-domain": {
+   "matzmod2": 16,
+   "multint": 16,
+   "multnat": 13,
+   "natinf": 24,
+   "quaternion": 80,
+   "s3": 8,
+   "trivialring": 16,
+   "uppertri": 8,
+   "zmod2xzmod2": 8,
+   "zmod6": 3,
+   "zmod8": 21
+  },
+  "tc-field-to-divisionring": {
+   "matzmod2": 8,
+   "multint": 8,
+   "multnat": 8,
+   "natinf": 8,
+   "quaternion": 8,
+   "s3": 8,
+   "trivialring": 8,
+   "uppertri": 8,
+   "zmod2xzmod2": 8
+  },
+  "tc-group-to-divisionmonoid": {
+   "matzmod2": 44,
+   "natinf": 80,
+   "quaternion": 109,
+   "trivialring": 48,
+   "zmod2": 4,
+   "zmod3": 4,
+   "zmod4": 4,
+   "zmod6": 4,
+   "zmod8": 11,
+   "multint": 39,
+   "multnat": 24,
+   "s3": 16,
+   "uppertri": 16,
+   "zmod2xzmod2": 8
+  },
+  "tc-group-to-monoid": {
+   "matzmod2": 28,
+   "natinf": 56,
+   "quaternion": 77,
+   "trivialring": 32,
+   "zmod2": 4,
+   "zmod3": 4,
+   "zmod4": 4,
+   "zmod6": 4,
+   "zmod8": 4,
+   "multint": 23,
+   "multnat": 10,
+   "s3": 8,
+   "uppertri": 8
+  }
+ },
+ "comparison": {
+  "table_guided_resolved_unresolved": [
+   21,
+   27
+  ],
+  "table_unguided_resolved_unresolved": [
+   2,
+   61
+  ],
+  "fisher_one_sided_prereg": 0.9999999952231189,
+  "fisher_two_sided": 1.2331046279629596e-07,
+  "cmh_chi2": 16.91422722499743,
+  "cmh_p": 3.9107368619627935e-05,
+  "n_guided": 48,
+  "n_unguided": 63
+ }
+}

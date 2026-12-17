@@ -144,7 +144,7 @@ def main():
         strata_map.setdefault(v['operator'], [[0, 0], [0, 0]])
         strata_map[v['operator']][grp][res] += 1
     strata = [tuple(map(tuple, s)) for s in strata_map.values()]
-    chi2, cmh_p = cmh([[(s[0][0], s[0][1]), (s[1][0], s[1][1])] for s in strata_map.values()])
+    chi2, cmh_p = cmh([(s[0][0], s[0][1], s[1][0], s[1][1]) for s in strata_map.values()])
 
     report = {
         'n_candidates': len(oc),
