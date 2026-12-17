@@ -22,7 +22,7 @@ def main():
     roll = json.load(open(os.path.join(ROOT, 'data/generalise_v4/census_rollup.json'), encoding='utf-8'))
     pool = [json.loads(l) for l in open(os.path.join(ROOT, 'data/generalise_v4/census_pool.jsonl'), encoding='utf-8')]
 
-    existing_ids = {l['id'] for l in atlas['links']}
+    existing_ids = {l.get('id') for l in atlas['links'] if 'id' in l}
     added = 0
     for p in pool:
         v = roll[p['gate_id']]
