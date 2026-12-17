@@ -1758,3 +1758,13 @@ when every block is provably elaborated. The verification protocol now
 includes: (a) absence of the truncation marker in compiler output, (b) errors
 reaching the final block of the file or a compile clean of errors, (c) any
 hit recompiling standalone. Tests enforce the first two for the final run.
+
+## Brief 13 — time plan (written at start, 2026-12-17 10:23 UTC)
+
+| part | budget | purpose |
+|---|---|---|
+| Part 0 + A | <= 45 min hard cap | sync, corrections note, enforced harness build + test + tag |
+| Part B | everything else | positions 2-29 of the frozen agent tier at enforced effort (28 positions x >= 8 min minimum = ~4h+ floor) |
+| Part C/D | final 40 min | findings-13, push with tags, HF upload |
+
+Actuals recorded at close. Part A hard stop: 45 min from sync (10:21 UTC) = 11:06 UTC.
