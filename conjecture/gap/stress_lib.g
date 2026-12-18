@@ -98,11 +98,20 @@ BuildGroup := function(spec)
     built := BuildFactor(toks);
     if G = fail then G := built; else G := DirectProduct(G, built); fi;
   od;
+  # normalise to pc representation: MinimalGeneratingSet and friends lack methods
+  # for matrix/perm-direct-product mixtes. All constructors here yield solvable groups.
+  if IsSolvableGroup(G) and not IsPcGroup(G) then
+    G := Image(IsomorphismPcGroup(G));
+  fi;
   return G;
 end;
 
 # selective computation: lattice-dependent quantities only when order <= LATCAP
-LATCAP := 8192;
+# (runner may lower the cap for resource reasons; freeze permits 8192 as the maximum)
+if not IsBoundGlobal("LATCAP") then
+  LATCAP := 8192;
+  BIND_GLOBAL("LATCAP", 8192);
+fi;
 
 HEADER := "spec\torder,k,z,gprime,nord,inv2,psi,cycsubs,nsub,nnorm,dg,dl,nc,tau,abelian,cyclic,nilpotent,supersolvable,solvable,p_group,normal_sylow_min,squarefree,cubefree,sp\n";
 

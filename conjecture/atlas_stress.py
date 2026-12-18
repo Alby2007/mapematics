@@ -143,10 +143,14 @@ def series_specs():
     return specs
 
 def near_extremal_bases(f, rows):
-    """top NEAR_CAP groups failing prop, satisfying strongest hyp, by invariant value."""
+    """top NEAR_CAP groups failing prop, satisfying strongest hyp, by invariant value.
+    Only real library groups usable as construction bases: stress/iso rows carry
+    synthetic ids and are excluded by source."""
     x, prop, hyp = f["x"], f["prop"], f["strongest_hyp"]
     hits = []
     for r in rows:
+        if r.get("_source") in ("stress", "iso15"):
+            continue
         if not r["_hyps"].get(hyp):
             continue
         if r["_props"].get(prop):
@@ -336,6 +340,12 @@ def main_generate():
     json.dump(meta, open(os.path.join(SPEC_DIR, "specs_meta.json"), "w"))
     print(f"specs generated: {len(specs)} (bases used: {basecount})")
 
+
 if __name__ == "__main__":
     if "--generate" in sys.argv:
         main_generate()
+    elif "--run" in sys.argv:
+        from atlas_stress_run import main_run
+        main_run()
+    elif "--run" in sys.argv:
+        main_run()
