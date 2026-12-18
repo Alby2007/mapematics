@@ -68,9 +68,14 @@ def load_all_rows():
         paths = [os.path.join(diso, fn) for fn in sorted(os.listdir(diso)) if fn.endswith(".csv")]
         iso_rows = load_rows(paths, "iso15")
     n_iso = 0
+    iso_seen = set()
     for r in iso_rows:
         if not r.get("order"):
             continue
+        key = (r["order"], r["idx"])
+        if key in iso_seen:
+            continue
+        iso_seen.add(key)
         r = enrich(r)
         r["_source"] = "iso15"
         rows.append(r)
