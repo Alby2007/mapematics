@@ -1,4 +1,4 @@
-import PsiQ2.Lemma24
+import PsiQ2.Thm9
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -57,3 +57,11 @@ import PsiQ2.Lemma24
 #print axioms PsiQ2.lemma24Statement_proved
 #print axioms PsiQ2.main_conditional_with_lemma24
 #print axioms PsiQ2.main_conditional
+#print axioms PsiQ2.zpower_case3_ratio_antitone
+#print axioms PsiQ2.zpower_case3_ratio_le_base
+#print axioms PsiQ2.zpower_case3_ratio_exact
+#print axioms PsiQ2.card_zpower_pair_case3
+#print axioms PsiQ2.psiRatio_case3_sylow_le
+#print axioms PsiQ2.false_of_primeIndexCase3_v2
+#print axioms PsiQ2.main_conditional_v2
+

@@ -7,3 +7,4 @@ import PsiQ2.Structure
 import PsiQ2.Main
 import PsiQ2.Assembly
 import PsiQ2.Lemma24
+import PsiQ2.Thm9
