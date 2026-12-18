@@ -2426,4 +2426,108 @@ lemma exists_eigen_order_prime_not_mem_of_fixed_generator_commutative
       ha0order hborder ha0central ha0A hbnot φ hφa0 hform hvpowk hkge2 hklt hconjb
     exact ⟨c, k, hcnot, hcorder, hφc, hpnotk⟩
 
+
+/-- Internal cyclic-maximal `p`-group structure under a nontrivial coprime
+automorphism fixing the maximal cyclic subgroup pointwise. -/
+lemma exists_direct_eigen_decomposition_of_prime_index_pgroup
+    {H : Type*} [Group H] [Fintype H] {p m : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    (hpH : IsPGroup p H) (A : Subgroup H) [IsCyclic A] [A.Normal]
+    (hAindex : A.index = p) (hnoncyc : ¬ IsCyclic H)
+    (φ : MulAut H) (hfixA : ∀ z : H, z ∈ A → φ z = z)
+    (hmcop : m.Coprime p) (hφm : φ ^ m = 1)
+    (hnontriv : ∃ x : H, φ x ≠ x) :
+    ∃ a c : H, ∃ e k : ℕ,
+      Subgroup.zpowers a = A ∧ orderOf a = p ^ e ∧ 1 ≤ e ∧
+      orderOf c = p ∧ c ∉ A ∧
+      Subgroup.zpowers a ⊓ Subgroup.zpowers c = ⊥ ∧
+      Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ ∧
+      Commute a c ∧ φ a = a ∧ φ c = c ^ k ∧ ¬ k ≡ 1 [MOD p] := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  obtain ⟨b, hbnot, hborder⟩ :=
+    exists_order_prime_not_mem_of_prime_index_pgroup hp hpodd hpH A hAindex hnoncyc
+  have hgenA : A ⊔ Subgroup.zpowers b = ⊤ :=
+    sup_zpowers_eq_top_of_prime_index hp A hAindex hbnot
+  by_cases hcommH : IsMulCommutative H
+  · obtain ⟨e0, hcardA0, -⟩ :=
+      exists_card_pow_of_prime_index_pgroup hp hpH A hAindex
+    have he0ge1 : 1 ≤ e0 := by
+      by_contra hlt
+      have he00 : e0 = 0 := by omega
+      have hcardA1 : Nat.card A = 1 := by
+        rw [hcardA0, he00]
+        simp
+      have hcm : Nat.card A * p = Nat.card H := by
+        rw [← hAindex]
+        exact Subgroup.card_mul_index A
+      have hcardHp : Nat.card H = p := by
+        rw [← hcm, hcardA1, one_mul]
+      exact hnoncyc (isCyclic_of_prime_card hcardHp)
+    obtain ⟨a0, hag⟩ := IsCyclic.exists_generator (α := A)
+    have hztop : Subgroup.zpowers a0 = ⊤ := (Subgroup.zpowers a0).eq_top_iff'.mpr hag
+    let a : H := a0
+    have haA : Subgroup.zpowers a = A := zpowers_coe_eq_of_zpowers_eq_top (A := A) hztop
+    have horder : orderOf a = p ^ e0 := by
+      dsimp [a]
+      rw [Subgroup.orderOf_coe]
+      rw [orderOf_eq_card_of_forall_mem_zpowers hag, hcardA0]
+    have haMem : a ∈ A := by
+      rw [← haA]
+      exact Subgroup.mem_zpowers a
+    have hφa : φ a = a := hfixA a haMem
+    have hgenz : Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ := by
+      rw [haA]
+      exact hgenA
+    obtain ⟨c, k, hcnot, hcorder, hφc, hpnotk⟩ :=
+      exists_eigen_order_prime_not_mem_of_fixed_generator_commutative hp hcommH haA horder
+        he0ge1 hborder hbnot hgenA φ hφa hmcop hφm
+    have hgenC : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ := by
+      rw [haA]
+      exact sup_zpowers_eq_top_of_prime_index hp A hAindex hcnot
+    have hcnotz : c ∉ Subgroup.zpowers a := by
+      rw [haA]
+      exact hcnot
+    have hinterCA : Subgroup.zpowers c ⊓ Subgroup.zpowers a = ⊥ :=
+      zpowers_inf_eq_bot_of_order_prime_not_mem hp hcorder hcnotz
+    have hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers c = ⊥ := by
+      rw [inf_comm]
+      exact hinterCA
+    have hcomm : Commute a c := isMulCommutative_iff.mp hcommH a c
+    have hknotmod : ¬ k ≡ 1 [MOD p] := by
+      intro hkmod
+      have hcpow : c ^ k = c := by
+        calc c ^ k = c ^ 1 := by
+              rw [pow_eq_pow_iff_modEq, hcorder]
+              exact hkmod
+          _ = c := pow_one c
+      have hfix : φ c = c := by rw [hφc, hcpow]
+      obtain ⟨x, hx⟩ := hnontriv
+      exact hx (mulAut_apply_eq_self_of_fixed_zpower_generators φ hgenC hφa hfix x)
+    exact ⟨a, c, e0, k, haA, horder, he0ge1, hcorder, hcnot, hinter, hgenC, hcomm,
+      hφa, hφc, hknotmod⟩
+  · obtain ⟨a, e, s, haA, horder, he, hconj, hcong, hsnotp⟩ :=
+      cyclic_prime_index_conj_exponent_ambient hp hpodd hpH A hAindex hcommH b hbnot
+    have haMem : a ∈ A := by
+      rw [← haA]
+      exact Subgroup.mem_zpowers a
+    have hφa : φ a = a := hfixA a haMem
+    have hgenz : Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ := by
+      rw [haA]
+      exact hgenA
+    obtain ⟨c, k, hcnot, hcorder, hinter, hgenC, hcomm, hφc, -⟩ :=
+      exists_commuting_eigenvector_of_prime_index_pgroup hp hpodd haA horder he
+        hborder hbnot hconj hcong hsnotp hAindex hgenA φ hφa hmcop hφm hnontriv
+    have hknotmod : ¬ k ≡ 1 [MOD p] := by
+      intro hkmod
+      have hcpow : c ^ k = c := by
+        calc c ^ k = c ^ 1 := by
+              rw [pow_eq_pow_iff_modEq, hcorder]
+              exact hkmod
+          _ = c := pow_one c
+      have hfix : φ c = c := by rw [hφc, hcpow]
+      obtain ⟨x, hx⟩ := hnontriv
+      exact hx (mulAut_apply_eq_self_of_fixed_zpower_generators φ hgenC hφa hfix x)
+    exact ⟨a, c, e, k, haA, horder, (by omega : 1 ≤ e), hcorder, hcnot, hinter, hgenC, hcomm,
+      hφa, hφc, hknotmod⟩
+
 end PsiQ2
