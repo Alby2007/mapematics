@@ -69,8 +69,8 @@ There is currently no `blueprint-sorry` row.
 | Draft Step 4b bounds and contradiction (A11) | `step4b_ratio_le` | proved | proof assembly | Proved conditionally on `H_AAI`; combines it with `z_bound`, `u_bound`, and `final_arith`. |
 | Draft Step 4 common branch | `step4_false` | proved | proof assembly | Proved conditionally on `H_AAI` and on the strong-induction hypothesis supplied as an argument; handles both centralising and noncentralising complements. |
 | Main conditional theorem | `main_conditional` | proved | `PsiQ2/Lemma24.lean` | Proved conditionally on `H_AAI`, `H_Thm9`, and `H_Thm31` only. The proof is complete and contains no `sorry`. The intermediate four-input assembly is retained as `main_conditional_with_lemma24`. |
-| Sharpness example `C7 ⋊ C9` | — | not started | optional for upper bound | Not needed for the inequality itself. |
-| Equality classification remark | — | not started | explicitly only a draft remark | Outside the brief’s main target. |
+| Sharpness example `C7 ⋊ C9` | `psiRatio_G63` | proved | `PsiQ2/Extremal.lean` | The explicit semidirect product `G63` has cardinality `63` (`card_G63`), is not nilpotent (`not_nilpotent_G63`), has action kernel of order `3` (`card_c9Action_ker`), and attains the bound. |
+| Equality classification | `equality_iff` | proved | `PsiQ2/Equality.lean` | Full if-and-only-if characterisation: `psiRatio G = 679/2623` exactly for `G ≃* (G63 × Multiplicative (ZMod m))` with `0 < m` coprime to `63` (`IsExtremal63`). Packaged with the bound as `main_sharp`. Supporting steps: `final_arith_eq`, `u_bound_eq`, `z_bound_eq`, `step4a_eq`, `step4b_eq`, `psiRatio_eq_of_isExtremal63`, and uniqueness of the action `semidirect_63_unique` with product sharpness `psiRatio_G63_prod`. |
 | First-principles proof of HLM Lemma 2.4 | `lemma24_case3_proved`, `lemma24Statement_proved` | proved | stretch task T3 | Proved from first principles. The key exact formula is `psi_zpower_case3_eq_centralizer_formula`; strictness comes from `centralizerIn_zpowers_b_ne_top` and `psi_lt_of_subgroup_ne_top`. |
 
 ## External inputs and independent later work
