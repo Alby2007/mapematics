@@ -1861,3 +1861,36 @@ are computed and frozen.
 Hard outer boundary: end of day. If A compute cannot finish, record exactly where it
 stopped and falsify on what exists — partial falsification is honest, thin falsification
 is disclosed.
+
+## Brief 15 — outcomes (written at completion, 2026-12-18)
+
+- Freeze order preserved: `brief-15-freeze-data` (6984916) before `brief-15-freeze-atlas`
+  (59f0f20), test-enforced. Thresholds computed on training data only and never recomputed;
+  the completed extended/iso data was used strictly for falsification (evaluation rerun
+  once after the extended compute finished — commit c0d859d — as the freeze permits).
+- Funnel: 898 triples, 552 non-vacuous, 542 non-duplicate, 380 survive, 162 falsified;
+  falsification first-counterexamples: ext15 66, test14 46, iso15 46, stress 4 — the
+  isoclinism stress rows earn their keep. All 380 survivors threshold-stable.
+- Calibration 6/7 exact (gate passed). The inv_ratio row's 95/127 is a finite-window
+  discretization of the Miller/Wall supremum, confirmed twice: falsified by the next
+  D8 x E family member at order 256 in the iso data, and the analogous nilpotent-family
+  rows at 127/191 refuted outright by S3 x C2^k at order 384.
+- Known-results check rebuilt as an inference engine (hypothesis weakening, property
+  closure, squarefree/cubefree nilpotent collapses) plus literature-verified derived
+  facts. Outcome: 26 known / 176 implied / 15 refuted / 163 candidate statements;
+  20 / 55 / 3 / 75 of 153 families. Literature identifications: Palfy-Simonyi 2026
+  (psi 187/547 odd abelian, psi 25/57 class-2 nilpotent), Rusin 1979 (cp 7/16 class-2),
+  Lescot 1995 (cp 1/2 class-2), Edmonds 1990/Edmonds-Norwood 2009 (inv squarefree/cubefree
+  rows force C2/C2^2 — tiny witness sets are theorems), Martinez 2023 monotonicity
+  (cp 5/21 odd), HLM exact cyclic constants f(q), Baniasad Azad-Khosravi 271/3647.
+- Refuted is a new outcome category, pre-registration did not anticipate it: statements
+  can survive all computed data and still be false — recorded prominently in findings-15
+  section 5 because it is the brief's most reusable methodological lesson.
+- Part E pre-registered comparison: candidate rate 39.0% linked vs 66.7% unlinked
+  (Fisher p = 2.5e-05); family level 45.3% vs 66.7%. Reported with the circularity
+  caveat (the map was built from documented evidence) — consistency, not validation.
+- Spec loss erratum: specs/math-atlas-brief-15.md was never committed; unrecoverable
+  (git history, dangling objects, pre-rewrite bundle all checked). Protocol reconstructed
+  from conjecture/FREEZE15_2.md. Lesson: commit specs at freeze time.
+- subs_ratio and cyc_ratio invariants wiped out entirely (all statements falsified);
+  nsub_ratio (Tarnauceanu's normality degree) is the subgroup-counting survivor.
