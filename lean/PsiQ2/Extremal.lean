@@ -469,4 +469,150 @@ theorem residual_hypotheses_G63_prod (m : ℕ) [NeZero m] (_hcop : m.Coprime 63)
         Prod.fst_surjective
     exact not_nilpotent_G63 this
 
+
+lemma c7gen_pow_val (x : C7) : x = c7gen ^ x.toAdd.val := by
+  rw [c7gen, ← ofAdd_nsmul x.toAdd.val (1 : ZMod 7), nsmul_eq_mul, mul_one,
+    ZMod.natCast_zmod_val]
+  exact (ofAdd_toAdd x).symm
+
+lemma c9gen_pow_val (x : C9) : x = c9gen ^ x.toAdd.val := by
+  rw [c9gen, ← ofAdd_nsmul x.toAdd.val (1 : ZMod 9), nsmul_eq_mul, mul_one,
+    ZMod.natCast_zmod_val]
+  exact (ofAdd_toAdd x).symm
+
+lemma hom_c9_ext {M : Type*} [Monoid M] {f g : C9 →* M} (h : f c9gen = g c9gen) :
+    f = g := by
+  apply MonoidHom.ext
+  intro x
+  rw [c9gen_pow_val x, map_pow, map_pow, h]
+
+lemma mulAut_c7_ext {α β : MulAut C7} (h : α c7gen = β c7gen) : α = β := by
+  apply DFunLike.ext
+  intro x
+  rw [c7gen_pow_val x, map_pow, map_pow, h]
+
+lemma cube_eq_one_mod_seven (t : ℕ) (ht : t < 7) (h : t ^ 3 ≡ 1 [MOD 7]) :
+    t = 1 ∨ t = 2 ∨ t = 4 := by
+  interval_cases t <;> simp_all [Nat.ModEq]
+
+
+
+/-- An automorphism of `C7` of order `3` is either the squaring automorphism
+or its square. -/
+theorem mulAut_c7_orderOf_three (α : MulAut C7) (hord : orderOf α = 3) :
+    α = c7AutTwo ∨ α = c7AutTwo ^ 2 := by
+  have h3 : α ^ 3 = 1 := by
+    rw [← hord]
+    exact pow_orderOf_eq_one α
+  have hne : α ≠ 1 := by
+    intro h1
+    rw [h1, orderOf_one] at hord
+    norm_num at hord
+  -- represent the value at the generator
+  set t := (α c7gen).toAdd.val with ht
+  have htlt : t < 7 := ZMod.val_lt _
+  have e1 : α c7gen = c7gen ^ t := c7gen_pow_val (α c7gen)
+  have hgen : (α ^ 3) c7gen = c7gen := by
+    rw [h3]
+    rfl
+  -- compute α^3 at the generator
+  have e2 : (α ^ 2) c7gen = c7gen ^ (t ^ 2) := by
+    have hs : (α ^ 2) c7gen = α (α c7gen) := by
+      rw [pow_two, MulAut.mul_apply]
+    rw [hs, e1, map_pow, e1, ← pow_mul, show t * t = t ^ 2 from (pow_two t).symm]
+  have e3 : (α ^ 3) c7gen = c7gen ^ (t ^ 3) := by
+    have hs : (α ^ 3) c7gen = (α ^ 2) (α c7gen) := by
+      rw [pow_succ, MulAut.mul_apply]
+    rw [hs, e1, map_pow, e2, ← pow_mul, show t ^ 2 * t = t ^ 3 from (pow_succ t 2).symm]
+  -- congruence at exponent level
+  have heq1 : c7gen ^ (t ^ 3) = c7gen ^ 1 :=
+    e3.symm.trans (by rw [hgen, pow_one])
+  have hmod : t ^ 3 ≡ 1 [MOD 7] := by
+    have h := (pow_eq_pow_iff_modEq (x := c7gen) (n := t ^ 3) (m := 1)).mp heq1
+    rwa [orderOf_c7gen] at h
+  have hcases := cube_eq_one_mod_seven t htlt hmod
+  -- exclude t = 1
+  have hne1 : t ≠ 1 := by
+    intro ht1
+    have hαgen : α c7gen = c7gen := by
+      rw [e1, ht1, pow_one]
+    have hα1 : α = 1 := by
+      apply mulAut_c7_ext (β := 1)
+      rw [hαgen]
+      rfl
+    exact hne hα1
+  rcases hcases with h1 | h2 | h4
+  · exact absurd h1 hne1
+  · left
+    apply mulAut_c7_ext
+    rw [e1, h2]
+    exact (c7AutTwo_apply c7gen).symm
+  · right
+    apply mulAut_c7_ext
+    rw [e1, h4]
+    have hcomp : (c7AutTwo ^ 2) c7gen = (c7gen ^ 2) ^ 2 := by
+      rw [pow_two, MulAut.mul_apply, c7AutTwo_apply, c7AutTwo_apply]
+    rw [hcomp, ← pow_mul]
+
+
+
+/-- The range of a hom out of `C9` is the zpowers of the generator image. -/
+lemma range_eq_zpowers_apply {M : Type*} [Group M] (φ : C9 →* M) :
+    φ.range = Subgroup.zpowers (φ c9gen) := by
+  calc
+    φ.range = Subgroup.map φ ⊤ := by rw [MonoidHom.range_eq_map]
+    _ = Subgroup.map φ (Subgroup.zpowers c9gen) := by rw [← zpowers_c9gen]
+    _ = Subgroup.zpowers (φ c9gen) := MonoidHom.map_zpowers φ c9gen
+
+/-- If the kernel of an action `C9 →* MulAut C7` has order `3`, the generator
+acts as an automorphism of order `3`. -/
+lemma orderOf_apply_c9gen_of_card_ker (φ : C9 →* MulAut C7)
+    (hker : Nat.card φ.ker = 3) :
+    orderOf (φ c9gen) = 3 := by
+  have hcard := Subgroup.card_ker_mul_card_range φ
+  rw [range_eq_zpowers_apply, Nat.card_zpowers] at hcard
+  have hdomain : Nat.card C9 = 9 := by simp [C9]
+  rw [hdomain, hker] at hcard
+  omega
+
+/-- The inversion automorphism of `C9`, coming from negation on `ZMod 9`. -/
+noncomputable def c9inv : C9 ≃* C9 :=
+  AddEquiv.toMultiplicative (AddEquiv.neg (ZMod 9))
+
+lemma c9inv_apply_gen : c9inv c9gen = c9gen⁻¹ := by
+  rw [c9inv, c9gen]
+  change Multiplicative.ofAdd ((AddEquiv.neg (ZMod 9)) 1) = _
+  rw [AddEquiv.neg_apply, ← ofAdd_neg]
+
+lemma c7AutTwo_inv : c7AutTwo⁻¹ = c7AutTwo ^ 2 := by
+  have h : c7AutTwo ^ 2 * c7AutTwo = 1 := by
+    rw [← pow_succ]
+    exact c7AutTwo_pow_three
+  exact inv_eq_of_mul_eq_one_right h
+
+
+
+/-- **Uniqueness of the extremal action**: any semidirect product of `C7` by
+`C9` acting with kernel of order `3` is isomorphic to `G63`. The two order-`3`
+automorphisms of `C7` give isomorphic semidirect products because they are
+interchanged by inversion of the acting group. -/
+theorem semidirect_63_unique (φ : C9 →* MulAut C7) (hker : Nat.card φ.ker = 3) :
+    Nonempty ((C7 ⋊[φ] C9) ≃* G63) := by
+  have hord : orderOf (φ c9gen) = 3 := orderOf_apply_c9gen_of_card_ker φ hker
+  rcases mulAut_c7_orderOf_three (φ c9gen) hord with h1 | h2
+  · have hφ : φ = c9Action := hom_c9_ext (by rw [h1, c9Action_gen])
+    subst hφ
+    exact ⟨MulEquiv.refl _⟩
+  · have hφ : φ = c9Action.comp c9inv := by
+      apply hom_c9_ext
+      rw [h2]
+      change c7AutTwo ^ 2 = c9Action (c9inv c9gen)
+      rw [c9inv_apply_gen, map_inv, c9Action_gen, ← c7AutTwo_inv]
+    subst hφ
+    have hcompat : ∀ g : C9, ((c9Action.comp c9inv) g).trans (MulEquiv.refl C7)
+        = (MulEquiv.refl C7).trans (c9Action (c9inv g)) := by
+      intro g
+      rfl
+    exact ⟨SemidirectProduct.congr (MulEquiv.refl C7) c9inv hcompat⟩
+
 end PsiQ2
