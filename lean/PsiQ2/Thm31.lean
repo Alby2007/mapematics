@@ -2818,4 +2818,41 @@ theorem thm31_trichotomy
       · calc orderOf aG = p ^ e := horderaG
           _ = p ^ ((e + 1) - 1) := by congr 1
 
+
+/-- The encoded Theorem 3.1 input is now proved. -/
+theorem thm31Statement_proved : Thm31Statement.{u} := by
+  intro G instG instF r hmax x hindex
+  by_cases hcard1 : Nat.card G = 1
+  · have hf1 : Fintype.card G = 1 := by
+      rw [← Nat.card_eq_fintype_card]
+      exact hcard1
+    obtain ⟨g0, hg0⟩ := Fintype.card_eq_one_iff.mp hf1
+    haveI : Subsingleton G := ⟨fun a b => by rw [hg0 a, hg0 b]⟩
+    let P : Sylow r G := default
+    have htop : (P : Subgroup G) = ⊤ := by
+      rw [Subgroup.eq_top_iff']
+      intro z
+      have hz1 : z = 1 := Subsingleton.elim z 1
+      rw [hz1]
+      exact one_mem _
+    refine ⟨P, ⊥, ?_, ?_, inferInstance, Or.inr (Or.inl Group.isNilpotent_of_subsingleton)⟩
+    · rw [htop]
+      infer_instance
+    · rw [htop]
+      exact Subgroup.isComplement'_top_bot
+  · have hmaxN : (Nat.card G).maxPrimeFac = r := by
+      rw [Nat.card_eq_fintype_card]
+      exact hmax
+    have hnpos : 0 < Nat.card G := Nat.card_pos
+    have hn1 : 1 < Nat.card G := by omega
+    have hp : r.Prime := by
+      have hmaxprime := Nat.prime_maxPrimeFac_of_one_lt (n := Nat.card G) hn1
+      rw [← hmaxN]
+      exact hmaxprime
+    exact thm31_trichotomy G hp hmaxN x hindex
+
+/-- The residual `q²` theorem, with the final prime-index input instantiated. -/
+theorem main (G : Type u) [Group G] [Fintype G] : ResidualQ2Statement G :=
+  main_conditional_v3 thm31Statement_proved G
+
 end PsiQ2
