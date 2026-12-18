@@ -2137,4 +2137,141 @@ lemma exists_commuting_eigenvector_of_prime_index_pgroup
       hconjc hcorder ha0order ha0central φ hφa hφc hφcne
   exact ⟨c, k, hcnot, hcorder, hinter, hgenC, hcomm, hφc, hconjc⟩
 
+
+lemma mem_normal_sylow_of_orderOf_prime_power
+    {G : Type*} [Group G] [Fintype G] {p e : ℕ} [Fact p.Prime]
+    (P : Sylow p G) [hPnormal : (P : Subgroup G).Normal]
+    {g : G} (hg : orderOf g = p ^ e) :
+    g ∈ (P : Subgroup G) := by
+  classical
+  have hpgroup : IsPGroup p (Subgroup.zpowers g) := by
+    apply IsPGroup.of_card (n := e)
+    rw [Nat.card_zpowers]
+    exact hg
+  obtain ⟨Q, hle⟩ := IsPGroup.exists_le_sylow hpgroup
+  letI := Sylow.unique_of_normal P hPnormal
+  have hQP : Q = P := Subsingleton.elim Q P
+  rw [hQP] at hle
+  exact hle (Subgroup.mem_zpowers g)
+
+
+
+lemma pow_pred_dvd_div_of_pow_dvd {p α n : ℕ} (hp : 0 < p) (hα : 1 ≤ α)
+    (h : p ^ α ∣ n) :
+    p ^ (α - 1) ∣ n / p := by
+  obtain ⟨t, ht⟩ := h
+  have hexp : p ^ α = p * p ^ (α - 1) := by
+    calc p ^ α = p ^ ((α - 1) + 1) := by congr 1; omega
+      _ = p ^ (α - 1) * p := pow_succ p (α - 1)
+      _ = p * p ^ (α - 1) := mul_comm _ _
+  have hn : n = p * (p ^ (α - 1) * t) := by
+    rw [ht, hexp, mul_assoc]
+  have hdiv : n / p = p ^ (α - 1) * t := Nat.div_eq_of_eq_mul_right hp hn
+  exact ⟨t, hdiv⟩
+
+lemma exists_prime_power_mem_normal_sylow_of_prime_index
+    {G : Type*} [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
+    (P : Sylow p G) [hPnormal : (P : Subgroup G).Normal]
+    (x : G) (hindex : (Subgroup.zpowers x).index = p) :
+    ∃ w : G, w ∈ Subgroup.zpowers x ∧ w ∈ (P : Subgroup G) ∧
+      orderOf w = p ^ ((Nat.card G).factorization p - 1) := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  let n : ℕ := Nat.card G
+  let α : ℕ := n.factorization p
+  let d : ℕ := p ^ (α - 1)
+  have hn_eq : Nat.card (Subgroup.zpowers x) * p = n := by
+    rw [← hindex]
+    exact Subgroup.card_mul_index _
+  have horderx_mul : orderOf x * p = n := by
+    rw [← Nat.card_zpowers x]
+    exact hn_eq
+  have hp_dvd_n : p ∣ n := by
+    rw [← horderx_mul]
+    exact dvd_mul_left p (orderOf x)
+  have hn_ne : n ≠ 0 := Nat.card_pos.ne'
+  have hαpos : 1 ≤ α := by
+    have hpos : 0 < n.factorization p := Nat.Prime.factorization_pos_of_dvd hp hn_ne hp_dvd_n
+    exact hpos
+  have hdvd_npow : p ^ α ∣ n := Nat.ordProj_dvd n p
+  have hdvd_div : d ∣ n / p := pow_pred_dvd_div_of_pow_dvd hp.pos hαpos hdvd_npow
+  have horderx_eq : orderOf x = n / p :=
+    Nat.eq_div_of_mul_eq_right hp.ne_zero (by rw [mul_comm]; exact horderx_mul)
+  have hdvd_order : d ∣ orderOf x := by
+    rw [horderx_eq]
+    exact hdvd_div
+  let q : ℕ := orderOf x / d
+  have hdpos : 0 < d := by
+    dsimp [d]
+    exact pow_pos hp.pos _
+  have hdel_order : d ≤ orderOf x := Nat.le_of_dvd (orderOf_pos x) hdvd_order
+  have hqpos : 0 < q := Nat.div_pos hdel_order hdpos
+  have hq_dvd : q ∣ orderOf x := Nat.div_dvd_of_dvd hdvd_order
+  let w : G := x ^ q
+  have horderw : orderOf w = d := by
+    calc orderOf w = orderOf x / q := orderOf_pow_of_dvd hqpos.ne' hq_dvd
+      _ = d := Nat.div_div_self hdvd_order (orderOf_pos x).ne'
+  refine ⟨w, ?_, ?_, ?_⟩
+  · exact Subgroup.npow_mem_zpowers x q
+  · exact mem_normal_sylow_of_orderOf_prime_power P horderw
+  · exact horderw
+
+
+
+lemma cyclic_prime_power_subgroupOf_sylow
+    {G : Type*} [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
+    (P : Sylow p G)
+    (x w : G) (hindex : (Subgroup.zpowers x).index = p)
+    (hwP : w ∈ (P : Subgroup G))
+    (horderw : orderOf w = p ^ ((Nat.card G).factorization p - 1)) :
+    IsCyclic ((Subgroup.zpowers w).subgroupOf (P : Subgroup G)) ∧
+      ((Subgroup.zpowers w).subgroupOf (P : Subgroup G)).Normal ∧
+      ((Subgroup.zpowers w).subgroupOf (P : Subgroup G)).index = p ∧
+      (∀ z : (Subgroup.zpowers w).subgroupOf (P : Subgroup G),
+        ((z : P) : G) ∈ Subgroup.zpowers w) := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  let n : ℕ := Nat.card G
+  let α : ℕ := n.factorization p
+  let A : Subgroup G := Subgroup.zpowers w
+  let A0 : Subgroup P := A.subgroupOf (P : Subgroup G)
+  have hAle : A ≤ (P : Subgroup G) := Subgroup.zpowers_le_of_mem hwP
+  have hcardA : Nat.card A = p ^ (α - 1) := by
+    dsimp [A]
+    rw [Nat.card_zpowers]
+    exact horderw
+  have hcardA0 : Nat.card A0 = p ^ (α - 1) := by
+    have hc := Nat.card_congr (Subgroup.subgroupOfEquivOfLe hAle).toEquiv
+    rw [hc]
+    exact hcardA
+  have hcardP : Nat.card P = p ^ α := by
+    change Nat.card (P : Subgroup G) = p ^ α
+    rw [← P.card_eq_multiplicity]
+  have hαpos : 1 ≤ α := by
+    have hn_eq : Nat.card (Subgroup.zpowers x) * p = n := by
+      rw [← hindex]
+      exact Subgroup.card_mul_index _
+    have hp_dvd_n : p ∣ n := by
+      rw [← hn_eq]
+      exact dvd_mul_left p _
+    exact Nat.Prime.factorization_pos_of_dvd hp Nat.card_pos.ne' hp_dvd_n
+  have hindexA0 : A0.index = p := by
+    have hmul := Subgroup.card_mul_index A0
+    rw [hcardA0, hcardP] at hmul
+    have hexp : p ^ α = p ^ (α - 1) * p := by
+      calc p ^ α = p ^ ((α - 1) + 1) := by congr 1; omega
+        _ = p ^ (α - 1) * p := pow_succ p (α - 1)
+    rw [hexp] at hmul
+    have hpos : 0 < p ^ (α - 1) := pow_pos hp.pos _
+    exact Nat.mul_left_cancel hpos hmul
+  have hnormal : A0.Normal := by
+    exact normal_of_prime_index_in_pgroup hp (P.isPGroup) A0 hindexA0
+  have hcyclic : IsCyclic A0 := by
+    exact (Subgroup.subgroupOfEquivOfLe hAle).isCyclic.mpr (Subgroup.isCyclic_zpowers w)
+  change IsCyclic A0 ∧ A0.Normal ∧ A0.index = p ∧
+    (∀ z : A0, ((z : P) : G) ∈ Subgroup.zpowers w)
+  refine ⟨hcyclic, hnormal, hindexA0, ?_⟩
+  intro z
+  exact z.2
+
 end PsiQ2
