@@ -1872,4 +1872,269 @@ lemma exists_eigen_order_prime_not_mem_of_fixed_generator
       ha0order hborder ha0central ha0A hbnot φ hφa0 hform hvpowk hkge2 hklt hconj
     exact ⟨c, k, hcnot, hcorder, hφc, hpnotk, hconjc⟩
 
+
+/-- In the modular (nonabelian) alternative, a coprime eigen-action that moves
+the eigenvector is impossible.  Hence the nonabelian alternative cannot occur
+under a nontrivial action; equivalently, the eigenvector commutes with the
+cyclic maximal generator. -/
+lemma commute_of_moved_eigenvector_of_prime_layer
+    {H : Type*} [Group H] [Fintype H] {p e s k : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {a c : H} (he : 2 ≤ e)
+    (hordera : orderOf a = p ^ e)
+    (hcong : s ≡ 1 [MOD p ^ (e - 1)])
+    (hsnotp : ¬ p ∣ s)
+    (hca : c * a * c⁻¹ = a ^ s)
+    (hcorder : orderOf c = p)
+    (ha0order : orderOf (a ^ (p ^ (e - 1))) = p)
+    (ha0central : ∀ z : H, Commute (a ^ (p ^ (e - 1))) z)
+    (φ : MulAut H) (hφa : φ a = a) (hφc : φ c = c ^ k)
+    (hφcne : φ c ≠ c) :
+    Commute a c := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  by_contra hnotcomm
+  have hsge1 : 1 ≤ s := by
+    by_contra hs0lt
+    have hs0 : s = 0 := by omega
+    exact hsnotp (hs0.symm ▸ dvd_zero p)
+  let q : ℕ := p ^ (e - 1)
+  let u : H := a ^ (s - 1)
+  have hca_factor : c * a * c⁻¹ = u * a := by
+    calc c * a * c⁻¹ = a ^ s := hca
+      _ = a ^ ((s - 1) + 1) := by
+        congr 1
+        omega
+      _ = a ^ (s - 1) * a := by rw [pow_add, pow_one]
+  have hq_dvd : q ∣ s - 1 := by
+    exact (Nat.modEq_iff_dvd' hsge1).mp hcong.symm
+  obtain ⟨w, hw⟩ := hq_dvd
+  have hu_eq_a0pow : u = (a ^ q) ^ w := by
+    dsimp [u]
+    calc a ^ (s - 1) = a ^ (q * w) := by rw [hw]
+      _ = (a ^ q) ^ w := pow_mul a q w
+  have hcentral : ∀ z : H, Commute u z := by
+    intro z
+    rw [hu_eq_a0pow]
+    exact (ha0central z).pow_left w
+  have hune : u ≠ 1 := by
+    intro hu1
+    apply hnotcomm
+    have hca_plain : c * a * c⁻¹ = a := by
+      rw [hu1, one_mul] at hca_factor
+      exact hca_factor
+    have hmul : c * a = a * c := by
+      calc c * a = (c * a * c⁻¹) * c := by group
+        _ = a * c := by rw [hca_plain]
+    exact hmul.symm
+  have hup : u ^ p = 1 := by
+    rw [hu_eq_a0pow]
+    calc ((a ^ q) ^ w) ^ p = (a ^ q) ^ (w * p) := (pow_mul (a ^ q) w p).symm
+      _ = (a ^ q) ^ (p * w) := by rw [mul_comm]
+      _ = ((a ^ q) ^ p) ^ w := pow_mul (a ^ q) p w
+      _ = 1 := by
+        have h0p : (a ^ (p ^ (e - 1))) ^ p = 1 := by
+          calc (a ^ (p ^ (e - 1))) ^ p =
+                (a ^ (p ^ (e - 1))) ^ orderOf (a ^ (p ^ (e - 1))) := by
+                  rw [ha0order]
+            _ = 1 := pow_orderOf_eq_one (a ^ (p ^ (e - 1)))
+        have h0pq : (a ^ q) ^ p = 1 := h0p
+        rw [h0pq, one_pow]
+  have huorder : orderOf u = p := orderOf_eq_prime hup hune
+  have hcne : c ≠ 1 := by
+    intro hc1
+    have horder1 : orderOf c = 1 := by rw [hc1]; exact orderOf_one
+    have hp1 : p = 1 := by rw [← hcorder, horder1]
+    exact hp.ne_one hp1
+  have hcpowpos : 0 < p ^ e := pow_pos hp.pos _
+  have hconjpow : c ^ k * a * (c ^ k)⁻¹ = u ^ k * a := by
+    simpa using conj_pow_pow_eq_central_factor_mul hcentral hca_factor 1 k
+  have hucommutator : u = (c * a * c⁻¹) * a⁻¹ := by
+    calc u = (u * a) * a⁻¹ := by group
+      _ = (c * a * c⁻¹) * a⁻¹ := by rw [← hca_factor]
+  have hφu_scale : φ u = u ^ k := by
+    calc φ u = φ ((c * a * c⁻¹) * a⁻¹) := by rw [hucommutator]
+      _ = (c ^ k * a * (c ^ k)⁻¹) * a⁻¹ := by
+        simp [map_mul, map_inv, hφc, hφa]
+      _ = (u ^ k * a) * a⁻¹ := by rw [hconjpow]
+      _ = u ^ k := by group
+  have hφu_fixed : φ u = u := by
+    rw [hu_eq_a0pow]
+    calc φ ((a ^ q) ^ w) = (φ (a ^ q)) ^ w := map_pow φ (a ^ q) w
+      _ = ((φ a) ^ q) ^ w := by rw [map_pow]
+      _ = (a ^ q) ^ w := by rw [hφa]
+  have hukeq : u ^ k = u := by
+    calc u ^ k = φ u := hφu_scale.symm
+      _ = u := hφu_fixed
+  have hkne0 : k ≠ 0 := by
+    intro hk0
+    have hφc1 : φ c = 1 := by
+      rw [hφc, hk0, pow_zero]
+    have hone : φ c = φ 1 := by
+      rw [hφc1, map_one]
+    exact hcne (φ.injective hone)
+  have hkge1 : 1 ≤ k := Nat.pos_of_ne_zero hkne0
+  have hknot1mod : ¬ k ≡ 1 [MOD p] := by
+    intro hkmod
+    apply hφcne
+    have hcpow : c ^ k = c := by
+      calc c ^ k = c ^ 1 := by
+            rw [pow_eq_pow_iff_modEq, hcorder]
+            exact hkmod
+        _ = c := pow_one c
+    rw [hφc, hcpow]
+  have hpowsplit : u ^ k = u ^ (k - 1) * u := by
+    calc u ^ k = u ^ ((k - 1) + 1) := by
+          congr 1
+          omega
+      _ = u ^ (k - 1) * u := by rw [pow_add, pow_one]
+  have hcancel : u ^ (k - 1) * u = 1 * u := by
+    rw [← hpowsplit]
+    rw [hukeq, one_mul]
+  have hukm1 : u ^ (k - 1) = 1 := mul_right_cancel hcancel
+  have hpdkm1 : p ∣ k - 1 := by
+    rw [← huorder]
+    exact orderOf_dvd_iff_pow_eq_one.mpr hukm1
+  have h1modk : 1 ≡ k [MOD p] := (Nat.modEq_iff_dvd' hkge1).mpr hpdkm1
+  exact hknot1mod h1modk.symm
+
+
+
+/-- In a subgroup of prime index, any order-`p` element outside the subgroup
+generates the whole group together with it. -/
+lemma zpowers_join_eq_top_of_order_prime_not_mem
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime)
+    {A : Subgroup H} {c : H}
+    (hAindex : A.index = p) (hcorder : orderOf c = p) (hcnot : c ∉ A) :
+    A ⊔ Subgroup.zpowers c = ⊤ := by
+  classical
+  let C : Subgroup H := Subgroup.zpowers c
+  have hinterCA : C ⊓ A = ⊥ := zpowers_inf_eq_bot_of_order_prime_not_mem hp hcorder hcnot
+  have hinterAC : A ⊓ C = ⊥ := by
+    rw [inf_comm]
+    exact hinterCA
+  let f : A × C → H := fun xz => (xz.1 : H) * (xz.2 : H)
+  have hinj : Function.Injective f := by
+    intro x y hxy
+    exact Subgroup.mul_injective_of_disjoint (disjoint_iff.mpr hinterAC) hxy
+  have hcardCnat : Nat.card C = p := by
+    dsimp [C]
+    rw [Nat.card_zpowers]
+    exact hcorder
+  have hcardC : Fintype.card C = p := by
+    simpa [Nat.card_eq_fintype_card] using hcardCnat
+  have hcardH : Fintype.card H = Fintype.card A * p := by
+    have hnat := Subgroup.card_mul_index A
+    rw [hAindex] at hnat
+    repeat rw [Nat.card_eq_fintype_card] at hnat
+    exact hnat.symm
+  have hcarddom : Fintype.card (A × C) = Fintype.card H := by
+    calc Fintype.card (A × C) = Fintype.card A * Fintype.card C := Fintype.card_prod A C
+      _ = Fintype.card A * p := by rw [hcardC]
+      _ = Fintype.card H := hcardH.symm
+  have hbij : Function.Bijective f :=
+    (Fintype.bijective_iff_injective_and_card f).mpr ⟨hinj, hcarddom⟩
+  rw [Subgroup.eq_top_iff']
+  intro x
+  obtain ⟨⟨u, v⟩, huv⟩ := hbij.2 x
+  have huA : (u : H) ∈ A ⊔ C := by
+    exact (le_sup_left : A ≤ A ⊔ C) u.2
+  have hvC : (v : H) ∈ A ⊔ C := by
+    exact (le_sup_right : C ≤ A ⊔ C) v.2
+  have hmem : (u : H) * (v : H) ∈ A ⊔ C := (A ⊔ C).mul_mem huA hvC
+  change (u : H) * (v : H) = x at huv
+  rwa [huv] at hmem
+
+
+/-- A pair of cyclic generators whose join is the whole group also has closure
+of the corresponding two-element set equal to the whole group. -/
+lemma closure_pair_eq_top_of_zpowers_join
+    {H : Type*} [Group H] {a c : H}
+    (hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤) :
+    Subgroup.closure {a, c} = ⊤ := by
+  have hset : ({a, c} : Set H) = {a} ∪ {c} := by
+    ext x
+    simp [or_comm]
+  calc Subgroup.closure {a, c} = Subgroup.closure ({a} ∪ {c}) := by rw [hset]
+    _ = Subgroup.closure {a} ⊔ Subgroup.closure {c} := Subgroup.closure_union _ _
+    _ = Subgroup.zpowers a ⊔ Subgroup.zpowers c := by
+      rw [Subgroup.zpowers_eq_closure a, Subgroup.zpowers_eq_closure c]
+    _ = ⊤ := hgen
+
+/-- An automorphism fixing both cyclic generators is the identity. -/
+lemma mulAut_apply_eq_self_of_fixed_zpower_generators
+    {H : Type*} [Group H] {a c : H} (φ : MulAut H)
+    (hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤)
+    (hφa : φ a = a) (hφcfix : φ c = c) (x : H) :
+    φ x = x := by
+  have hclosure := closure_pair_eq_top_of_zpowers_join hgen
+  have heq : (φ : H →* H) = MonoidHom.id H := by
+    apply MonoidHom.eq_of_eqOn_dense hclosure
+    intro x hx
+    simp only [MonoidHom.coe_id, id_eq]
+    simp at hx
+    rcases hx with rfl | rfl
+    · exact hφa
+    · exact hφcfix
+  exact congrFun (congrArg DFunLike.coe heq) x
+
+/-- The structural output of the prime-layer calculation: in the presence of a
+nontrivial coprime automorphism fixing the cyclic maximal generator, there is a
+commuting order-`p` complement generator which is an eigenvector for that
+automorphism. -/
+lemma exists_commuting_eigenvector_of_prime_index_pgroup
+    {H : Type*} [Group H] [Fintype H] {p e s m : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {A : Subgroup H} [A.Normal] {a b : H}
+    (haA : Subgroup.zpowers a = A)
+    (horder : orderOf a = p ^ e)
+    (he : 2 ≤ e)
+    (hborder : orderOf b = p)
+    (hbnot : b ∉ A)
+    (hconj : b * a * b⁻¹ = a ^ s)
+    (hcong : s ≡ 1 [MOD p ^ (e - 1)])
+    (hsnotp : ¬ p ∣ s)
+    (hAindex : A.index = p)
+    (hgen : A ⊔ Subgroup.zpowers b = ⊤)
+    (φ : MulAut H) (hφa : φ a = a)
+    (hmcop : m.Coprime p) (hφm : φ ^ m = 1)
+    (hnontriv : ∃ x : H, φ x ≠ x) :
+    ∃ c : H, ∃ k : ℕ, c ∉ A ∧ orderOf c = p ∧
+      Subgroup.zpowers a ⊓ Subgroup.zpowers c = ⊥ ∧
+      Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ ∧
+      Commute a c ∧ φ c = c ^ k ∧ c * a * c⁻¹ = a ^ s := by
+  classical
+  have hgenz : Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ := by
+    rw [haA]
+    exact hgen
+  have hsne0 : s ≠ 0 := by
+    intro hs0
+    exact hsnotp (hs0.symm ▸ dvd_zero p)
+  obtain ⟨ha0order, ha0central⟩ :=
+    central_prime_layer_of_conj_exponent hp he horder hcong hsne0 hconj hgenz
+  obtain ⟨c, k, hcnot, hcorder, hφc, hpnotk, hconjc⟩ :=
+    exists_eigen_order_prime_not_mem_of_fixed_generator hp hpodd haA horder he
+      hborder hbnot hconj hcong hsnotp hgen φ hφa hmcop hφm
+  have hAindexz : (Subgroup.zpowers a).index = p := by
+    rw [haA]
+    exact hAindex
+  have hcnotz : c ∉ Subgroup.zpowers a := by
+    rw [haA]
+    exact hcnot
+  have hgenC : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ :=
+    zpowers_join_eq_top_of_order_prime_not_mem hp hAindexz hcorder hcnotz
+  have hinterCA : Subgroup.zpowers c ⊓ Subgroup.zpowers a = ⊥ :=
+    zpowers_inf_eq_bot_of_order_prime_not_mem hp hcorder hcnotz
+  have hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers c = ⊥ := by
+    rw [inf_comm]
+    exact hinterCA
+  have hφcne : φ c ≠ c := by
+    by_cases hfix : φ c = c
+    · exfalso
+      obtain ⟨x, hx⟩ := hnontriv
+      exact hx (mulAut_apply_eq_self_of_fixed_zpower_generators φ hgenC hφa hfix x)
+    · exact hfix
+  have hcomm : Commute a c :=
+    commute_of_moved_eigenvector_of_prime_layer hp hpodd he horder hcong hsnotp
+      hconjc hcorder ha0order ha0central φ hφa hφc hφcne
+  exact ⟨c, k, hcnot, hcorder, hinter, hgenC, hcomm, hφc, hconjc⟩
+
 end PsiQ2
