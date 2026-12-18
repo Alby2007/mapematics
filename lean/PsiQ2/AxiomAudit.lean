@@ -1,4 +1,4 @@
-import PsiQ2.Thm9
+import PsiQ2.AAI
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -65,3 +65,21 @@ import PsiQ2.Thm9
 #print axioms PsiQ2.false_of_primeIndexCase3_v2
 #print axioms PsiQ2.main_conditional_v2
 
+#print axioms PsiQ2.card_le_psi
+#print axioms PsiQ2.card_lt_psi_of_nontrivial
+#print axioms PsiQ2.sum_coset_le_orderOf_mul_psi
+#print axioms PsiQ2.psi_le_mul_complement_and_eq_iff_centralizer
+#print axioms PsiQ2.centralizerIn_eq_top_iff_central
+#print axioms PsiQ2.psi_sylow_factor_bound
+#print axioms PsiQ2.sylow_normal_of_le_zpowers_prime_index
+#print axioms PsiQ2.exists_normal_cyclic_sylow_of_prime_index
+#print axioms PsiQ2.pow_le_prime_mul_totient_prime_pow
+#print axioms PsiQ2.maxPrimeFac_mul_totient_ge
+#print axioms PsiQ2.sq_div_maxPrimeFac_lt_psiC
+#print axioms PsiQ2.exists_orderOf_large_of_psiC_le
+#print axioms PsiQ2.exists_zpowers_index_lt_maxPrimeFac_of_psiC_le
+#print axioms PsiQ2.one_lt_card_sylow_of_dvd
+#print axioms PsiQ2.isCyclic_of_psiC_le_psi
+#print axioms PsiQ2.aai_strict
+#print axioms PsiQ2.aaiStatement_proved
+#print axioms PsiQ2.main_conditional_v3

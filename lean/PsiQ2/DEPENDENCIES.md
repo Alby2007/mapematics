@@ -37,7 +37,7 @@ There is currently no `blueprint-sorry` row.
 | Draft Step 3 trichotomy input | `Thm31Statement` | hypothesis | HLM Comm. Algebra 47 (2019), Theorem 3.1 | Encoded as `H_Thm31`; see the docstring in `Main.lean`. |
 | Draft Step 3 exceptional-case estimate | `lemma24Statement_proved` | proved | HLM Lemma 2.4, proved from first principles | The proposition `Lemma24Statement` is unchanged from the tightened odd-prime source encoding in `Main.lean`; it is now proved in `PsiQ2/Lemma24.lean` rather than assumed. |
 | Non-cyclic `f(q)` input | `Thm9Statement` | hypothesis | HLM Theorem 9 as attributed to arXiv:1901.09662 | Retained as exact documentation of the published theorem and as an input only to the legacy `main_conditional`; it is **no longer an input** to `main_conditional_v2`. |
-| AAI input | `AAIStatement` | hypothesis | Amiri–Jafarian Amiri–Isaacs 2009 | Encoded as `H_AAI`; equality case not needed and not encoded. |
+| AAI input | `AAIStatement`, `aaiStatement_proved` | proved | Amiri–Jafarian Amiri–Isaacs 2009; proof text used is the open UnB dissertation reproduction | The strict published theorem is proved as `aai_strict`; the encoded non-strict `AAIStatement` is derived from it as `aaiStatement_proved`. See `docs/aai_proof_map.md`. |
 | HLM Lemma 2.1 endpoint needed here | `hlmF_le_121_521` | proved | elementary algebra | Proves `hlmF r ≤ 121/521` for `r ≥ 5`. The full monotone-on-`[2,∞)` theorem is not separately formalized because the draft uses only this endpoint consequence. |
 | Largest prime at least five (A1) | `r_ge_five` | proved | elementary finite-group arithmetic | If the largest prime were `3`, the group would be a `3`-group and hence nilpotent. |
 | Step 3 case (iii): `P` noncyclic | `not_isCyclic_of_primeIndexCase3` | proved | assembly support | Uses the trivial intersection of the two cyclic factors and the subgroup lattice of a cyclic group. |
@@ -46,6 +46,14 @@ There is currently no `blueprint-sorry` row.
 | Case-(iii) Sylow ratio estimate (T2.1) | `psiRatio_case3_sylow_le` | proved | exact cyclic arithmetic from `psi_zpower_pair_eq_hlm` | For `P = ⟨a⟩ × ⟨b⟩` with `o(a)=r^(α−1)`, `o(b)=r`, `r` prime, `r ≥ 5`, and `α > 1`, proves `psi P / psiC (r^α) ≤ 121/521`. At `α = 2` the exact ratio is `hlmF r`; monotonicity in `α` gives the general case. |
 | Exceptional branch without Theorem 9 (T2.2) | `false_of_primeIndexCase3_v2` | proved | Brief 19 / T2 | Same exceptional-branch contradiction as before, but uses `psiRatio_case3_sylow_le` rather than `H_Thm9`. It still passes through the now first-principles-proved Lemma 2.4. |
 | Conditional theorem without Theorem 9 (T2.3) | `main_conditional_v2` | proved | `PsiQ2/Thm9.lean` | Proved conditionally on `H_AAI` and `H_Thm31` only. The original `main_conditional` and `main_conditional_with_lemma24` are unchanged. |
+| AAI Lemma A, complement-coset form | `sum_coset_le_orderOf_mul_psi` | proved | AAI proof reproduction, Lemma A | Gives the pointwise coset inequality and exact equality case for complement representatives; packaging differences are documented in `docs/aai_proof_map.md`. |
+| AAI Corollary B | `psi_sylow_factor_bound` | proved | AAI proof reproduction, Corollary B | For a normal cyclic Sylow subgroup, `psi G ≤ psi P * psi (G/P)`, with equality exactly when `P` is central. |
+| AAI Lemma C | `maxPrimeFac_mul_totient_ge` | proved | AAI proof reproduction, Lemma C | Division-free form `n ≤ maxPrimeFac n * totient n`, equivalent to `φ(n) ≥ n/p`. |
+| AAI Corollary D | `sq_div_maxPrimeFac_lt_psiC` | proved | AAI proof reproduction, Corollary D | Strict cyclic lower bound `n²/maxPrimeFac n < psiC n`. |
+| AAI small-index normal Sylow step | `exists_normal_cyclic_sylow_of_prime_index` | proved | AAI proof reproduction, main induction support | No oddness hypothesis is required. |
+| AAI cyclic-maximality induction | `isCyclic_of_psiC_le_psi` | proved | AAI proof reproduction, Theorem I | Strong induction on the group order; if `psiC |H| ≤ psi H` then `H` is cyclic. |
+| AAI strict theorem | `aai_strict` | proved | Amiri–Jafarian Amiri–Isaacs 2009 | Exact strict form: non-cyclic finite `H` implies `psi H < psiC |H|`. |
+| Conditional theorem without AAI or Theorem 9 | `main_conditional_v3` | proved | `PsiQ2/AAI.lean` | Proved conditionally on `H_Thm31` only. `aaiStatement_proved` instantiates the AAI argument of `main_conditional_v2`. |
 | Draft Step 3 nilpotent branch exclusion (A6) | `false_of_nilpotent_case` | proved | proof assembly | Direct contradiction with the non-nilpotence hypothesis. |
 | Schur–Zassenhaus complement existence | `Subgroup.exists_right_complement'_of_coprime` | proved in mathlib | mathlib pin | Available at the pin. |
 | Draft Step 4 complement extraction (A7) | `step4_setup` | proved | proof assembly | Extracts the complement and records cardinality, coprimality, oddness, `9 ∣ \|F\|`, and `minFac \|F\| = 3`. |
@@ -63,8 +71,8 @@ There is currently no `blueprint-sorry` row.
 
 ## External hypotheses and realistic later work
 
-* `H_AAI`: a research-level universal finite-group theorem. Formalizing it
-  would be a substantial independent project.
+* `H_AAI`: no longer external. The strict published theorem is proved as
+  `aai_strict`, and the encoded inequality is proved as `aaiStatement_proved`.
 * `H_Thm9`: likewise research-level, depending on detailed finite-group
   analysis. Large. It is no longer needed by the current `main_conditional_v2`
   development; the general statement remains unproved and is kept only as the
@@ -72,7 +80,8 @@ There is currently no `blueprint-sorry` row.
   `main_conditional`.
 * `H_Thm31`: a structural finite-group theorem. More localized than the two
   preceding items but still a significant formalization. It is one of the two
-  remaining inputs to `main_conditional_v2`.
+  remaining inputs to `main_conditional_v2`, and the only remaining input to
+  `main_conditional_v3`.
 * HLM Lemma 2.4 is no longer external: `lemma24Statement_proved` proves the
   unchanged source-encoded proposition from first principles.
 
@@ -83,12 +92,17 @@ all present at the pin.
 
 ## Statement-shape notes
 
-* The three remaining external statements are universe-polymorphic definitions
-  in `Main.lean`. `main_conditional` instantiates each at the same universe `u`
-  as the ambient group. This is the strength actually used for subgroups and
-  complements in the proof; it does not add any mathematical hypothesis. The
-  formerly external `Lemma24Statement` remains in `Main.lean` for exact
-  source-shape comparison, but is proved as `lemma24Statement_proved`.
+* The external statements are universe-polymorphic definitions in `Main.lean`.
+  `main_conditional` instantiates them at the same universe `u` as the ambient
+  group. This is the strength actually used for subgroups and complements in
+  the proof; it does not add any mathematical hypothesis. `Lemma24Statement`
+  remains in `Main.lean` for exact source-shape comparison and is proved as
+  `lemma24Statement_proved`; `AAIStatement` is proved as
+  `aaiStatement_proved`; `Thm9Statement` is retained only as source-shaped
+  documentation and for the legacy three-input theorem. The sole remaining
+  external input to the strongest current assembly, `main_conditional_v3`, is
+  `Thm31Statement`, whose exact source statement is documented in
+  `docs/thm31_source.md`.
 * `z_bound` includes oddness of `s`, as already documented in Brief 17.
 * Semidirect products are encoded internally by normal subgroup/complement
   pairs, and direct products in case (iii) are encoded by commutation,
