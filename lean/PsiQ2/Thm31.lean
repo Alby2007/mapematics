@@ -2274,4 +2274,156 @@ lemma cyclic_prime_power_subgroupOf_sylow
   intro z
   exact z.2
 
+
+lemma orderOf_pow_prime_pred {H : Type*} [Group H] [Fintype H]
+    {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e) {a : H}
+    (horder : orderOf a = p ^ e) :
+    orderOf (a ^ (p ^ (e - 1))) = p := by
+  have hgcd : (orderOf a).gcd (p ^ (e - 1)) = p ^ (e - 1) := by
+    rw [horder]
+    exact Nat.gcd_eq_right (pow_dvd_pow p (by omega : e - 1 ≤ e))
+  calc orderOf (a ^ (p ^ (e - 1))) = orderOf a / (orderOf a).gcd (p ^ (e - 1)) :=
+        orderOf_pow a
+    _ = p ^ e / p ^ (e - 1) := by
+      have hgcd' : (p ^ e).gcd (p ^ (e - 1)) = p ^ (e - 1) := by
+        rw [← horder]
+        exact hgcd
+      rw [horder, hgcd']
+    _ = p := by
+      have hexp : p ^ e = p ^ (e - 1) * p := by
+        calc p ^ e = p ^ ((e - 1) + 1) := by congr 1; omega
+          _ = p ^ (e - 1) * p := pow_succ p (e - 1)
+      rw [hexp]
+      exact Nat.mul_div_cancel_left p (pow_pos hp.pos _)
+
+/-- The commutative case of the prime-layer eigenvector calculation. -/
+lemma exists_eigen_order_prime_not_mem_of_fixed_generator_commutative
+    {H : Type*} [Group H] [Fintype H] {p e m : ℕ} (hp : p.Prime)
+    {A : Subgroup H} {a b : H}
+    (hcommH : IsMulCommutative H)
+    (haA : Subgroup.zpowers a = A)
+    (horder : orderOf a = p ^ e)
+    (he : 1 ≤ e)
+    (hborder : orderOf b = p)
+    (hbnot : b ∉ A)
+    (hgen : A ⊔ Subgroup.zpowers b = ⊤)
+    (φ : MulAut H) (hφa : φ a = a)
+    (hmcop : m.Coprime p) (hφm : φ ^ m = 1) :
+    ∃ c : H, ∃ k : ℕ, c ∉ A ∧ orderOf c = p ∧ φ c = c ^ k ∧ ¬ p ∣ k := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  let q : ℕ := p ^ (e - 1)
+  let a0 : H := a ^ q
+  have ha0order : orderOf a0 = p := by
+    dsimp [a0, q]
+    exact orderOf_pow_prime_pred hp he horder
+  have hcommutes : ∀ x y : H, x * y = y * x := isMulCommutative_iff.mp hcommH
+  have ha0central : ∀ z : H, Commute a0 z := by
+    intro z
+    exact hcommutes a0 z
+  have ha0A : a0 ∈ A := by
+    dsimp [a0]
+    rw [← haA]
+    exact Subgroup.npow_mem_zpowers a q
+  have hφa0 : φ a0 = a0 := by
+    dsimp [a0]
+    calc φ (a ^ q) = (φ a) ^ q := map_pow φ a q
+      _ = a ^ q := by rw [hφa]
+  have hφbnot : φ b ∉ A := not_mem_of_mulAut_mem_of_fixed_generator haA φ hφa hbnot
+  obtain ⟨i, j, hform0⟩ := exists_pow_mul_pow_eq_of_sup_eq_top haA hgen (φ b)
+  let v : ℕ := j
+  have hφborder : orderOf (φ b) = p := by
+    rw [φ.orderOf_eq b, hborder]
+  have hφbp : (φ b) ^ p = 1 := by
+    rw [← hφborder]
+    exact pow_orderOf_eq_one (φ b)
+  have hcommpow : (b ^ j * a ^ i) ^ p = (b ^ j) ^ p * (a ^ i) ^ p :=
+    (show Commute (b ^ j) (a ^ i) from hcommutes _ _).mul_pow p
+  have hbjp : (b ^ j) ^ p = 1 := by
+    calc (b ^ j) ^ p = b ^ (j * p) := (pow_mul b j p).symm
+      _ = b ^ (p * j) := by rw [mul_comm]
+      _ = (b ^ p) ^ j := pow_mul b p j
+      _ = 1 := by
+        have hbP : b ^ p = 1 := by
+          rw [← hborder]
+          exact pow_orderOf_eq_one b
+        rw [hbP, one_pow]
+  have haip : (a ^ i) ^ p = 1 := by
+    have hxpow : (b ^ j * a ^ i) ^ p = 1 := by rwa [← hform0]
+    rw [hcommpow, hbjp, one_mul] at hxpow
+    exact hxpow
+  have haip_exp : a ^ (p * i) = 1 := by
+    calc a ^ (p * i) = a ^ (i * p) := by rw [mul_comm]
+      _ = (a ^ i) ^ p := pow_mul a i p
+      _ = 1 := haip
+  have hpedvd : p ^ e ∣ p * i := by
+    rw [← horder]
+    exact orderOf_dvd_iff_pow_eq_one.mpr haip_exp
+  have hqdiv : q ∣ i := by
+    dsimp [q]
+    exact dvd_prime_power_pred_of_prime_power_dvd_mul hp he hpedvd
+  obtain ⟨t, ht⟩ := hqdiv
+  have haipow : a ^ i = a0 ^ t := by
+    calc a ^ i = a ^ (q * t) := by rw [ht]
+      _ = (a ^ q) ^ t := pow_mul a q t
+      _ = a0 ^ t := rfl
+  have hform : φ b = b ^ v * a0 ^ t := by
+    calc φ b = b ^ j * a ^ i := hform0
+      _ = b ^ j * a0 ^ t := by rw [haipow]
+      _ = b ^ v * a0 ^ t := rfl
+  change φ b = b ^ v * a0 ^ t at hform
+  have hpnotv : ¬ p ∣ v := by
+    intro hpv
+    obtain ⟨w, hw⟩ := hpv
+    have hvpow1 : b ^ v = 1 := by
+      calc b ^ v = b ^ (p * w) := by rw [hw]
+        _ = (b ^ p) ^ w := pow_mul b p w
+        _ = 1 := by
+          have hbP : b ^ p = 1 := by
+            rw [← hborder]
+            exact pow_orderOf_eq_one b
+          rw [hbP, one_pow]
+    have hφbA : φ b ∈ A := by
+      rw [hform, hvpow1, one_mul]
+      exact A.pow_mem ha0A t
+    exact hφbnot hφbA
+  let k : ℕ := v % p
+  have hklt : k < p := by
+    dsimp [k]
+    exact Nat.mod_lt v hp.pos
+  have hkne0 : k ≠ 0 := by
+    dsimp [k]
+    intro hk0
+    exact hpnotv (Nat.dvd_of_mod_eq_zero hk0)
+  have hkpos : 0 < k := Nat.pos_of_ne_zero hkne0
+  have hpnotk : ¬ p ∣ k := Nat.not_dvd_of_pos_of_lt hkpos hklt
+  have hvmod : v ≡ k [MOD p] := by
+    dsimp [k]
+    have hz : (v : ZMod p) = ((v % p : ℕ) : ZMod p) := (ZMod.natCast_mod v p).symm
+    exact (ZMod.natCast_eq_natCast_iff v (v % p) p).mp hz
+  have hvpowk : b ^ v = b ^ k := by
+    rw [pow_eq_pow_iff_modEq, hborder]
+    exact hvmod
+  by_cases hv1 : v ≡ 1 [MOD p]
+  · have htr0 : a0 ^ t = 1 := central_translation_trivial_of_unipotent hp ha0order
+      hborder φ hφa0 hform hv1 hmcop hφm
+    have hφbeigen : φ b = b ^ k := by
+      calc φ b = b ^ v * a0 ^ t := hform
+        _ = b ^ v := by rw [htr0, mul_one]
+        _ = b ^ k := hvpowk
+    exact ⟨b, k, hbnot, hborder, hφbeigen, hpnotk⟩
+  · have hkne1 : k ≠ 1 := by
+      intro hk1
+      apply hv1
+      calc v ≡ k [MOD p] := hvmod
+        _ = 1 := by rw [hk1]
+    have hkge2 : 2 ≤ k := by omega
+    have hconjb : b * a * b⁻¹ = a ^ 1 := by
+      calc b * a * b⁻¹ = a * b * b⁻¹ := by rw [hcommutes b a]
+        _ = a := by group
+        _ = a ^ 1 := (pow_one a).symm
+    obtain ⟨c, hcnot, hcorder, hφc, -⟩ := exists_eigenvector_of_nonunipotent_form hp
+      ha0order hborder ha0central ha0A hbnot φ hφa0 hform hvpowk hkge2 hklt hconjb
+    exact ⟨c, k, hcnot, hcorder, hφc, hpnotk⟩
+
 end PsiQ2
