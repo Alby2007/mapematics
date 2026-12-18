@@ -1,4 +1,4 @@
-import PsiQ2.Thm31
+import PsiQ2.Equality
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -177,3 +177,18 @@ import PsiQ2.Thm31
 #print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
 #print axioms PsiQ2.pgroup_cyclic_index_p
 #print axioms PsiQ2.main
+
+#print axioms PsiQ2.card_G63
+#print axioms PsiQ2.card_c9Action_ker
+#print axioms PsiQ2.psiRatio_G63
+#print axioms PsiQ2.not_nilpotent_G63
+#print axioms PsiQ2.semidirect_63_unique
+#print axioms PsiQ2.psiRatio_G63_prod
+#print axioms PsiQ2.final_arith_eq
+#print axioms PsiQ2.u_bound_eq
+#print axioms PsiQ2.z_bound_eq
+#print axioms PsiQ2.step4a_eq
+#print axioms PsiQ2.step4b_eq
+#print axioms PsiQ2.psiRatio_eq_of_isExtremal63
+#print axioms PsiQ2.equality_iff
+#print axioms PsiQ2.main_sharp
