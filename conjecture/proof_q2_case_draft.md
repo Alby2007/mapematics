@@ -111,7 +111,9 @@ minimality.
   most R(ℓ, a_ℓ) := ψ(C_{ℓ^{a_ℓ−1}})/ψ(C_{ℓ^{a_ℓ}}) = (ℓ^{2a_ℓ−1}+1)/(ℓ^{2a_ℓ+1}+1).
   R(ℓ,a) > R(ℓ,a+1) is equivalent after cross-multiplication to ℓ⁴+1 > 2ℓ²,
   i.e. (ℓ²−1)² > 0, so R decreases in a. For ℓ = 3 we have a_3 ≥ 2 (as 9 ∣ s),
-  giving at most R(3,2) = ψ(C3)/ψ(C9) = 7/61. For ℓ ≥ 5 it is at most
+  giving at most R(3,2) = ψ(C3)/ψ(C9) = 7/61. Since s is odd, ℓ ≠ 2 (this is
+  needed: for s = 18, d = 9 the ratio is 1/3; caught by the Lean formalisation).
+  For ℓ ≥ 5 it is at most
   R(ℓ,1) = 1/(ℓ²−ℓ+1) ≤ 1/21 < 7/61.
 
 Since ψ′ = (1−u)z + uc is increasing in z and c, and (1−u)·(7/61) + u is
