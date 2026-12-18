@@ -127,8 +127,8 @@ def main():
     lines.append("to ~2000 plus isoclinism stress products) with an exactly-reproduced constant — and")
     lines.append("every constant is sharp within that window by construction, since the extremal groups")
     lines.append("attain it while failing the conclusion. Survival is not evidence of truth: section 5")
-    lines.append("of the findings documents three families that survive all data yet are false in")
-    lines.append("general (explicit counterexamples at order 384). Treat each entry as a conjecture")
+    lines.append("of the findings documents seven families that survive all data yet are false in")
+    lines.append("general (counterexamples at orders 256-480). Treat each entry as a conjecture")
     lines.append("with an evidence package, prioritised by coverage and by how cleanly a literature")
     lines.append("attack route is visible.")
     lines.append("")
@@ -169,7 +169,7 @@ def main():
                 lines.append("- literature search: exact-constant and keyword searches run; nothing"
                              " located. See invariant-level note.")
             lines.append("")
-    with open("conjecture/candidates_for_review.md", "w") as f:
+    with open("conjecture/candidates_for_review.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print("candidates written:", len(cands), "families")
 
