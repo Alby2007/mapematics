@@ -16,8 +16,11 @@ NOTES = {
         "index <= 4, which does not bound generation by 2, and the two-parameter family "
         "C3^(b-1):(C3:C2^a) must be checked parameter by parameter. The extremal C2xC2xC2 "
         "(8,5) sits exactly at 15/43 and needs 3 generators; strict inequality excludes it. "
-        "Searched: 'sum of element orders generation', 'psi large 2-generated', Iorio-Trombetti "
-        "M-groups (psi' > 19/43). Nothing located bounding d(G) from psi'.",
+        "The full extremal set in-window is the coprime family at orders 8m (m odd): consistent "
+        "with C2^3 x Cm sharing both psi' = 15/43 (psi' is invariant under coprime cyclic "
+        "factors) and 3-generatedness. Searched: 'sum of element orders generation', "
+        "'psi large 2-generated', Iorio-Trombetti M-groups (psi' > 19/43). Nothing located "
+        "bounding d(G) from psi'.",
     ("psi_ratio", "metabelian", "99/301"):
         "Just below 1/3, outside the Palfy-Simonyi range. 99/301 appears as a bound value "
         "inside a Palfy-Simonyi proof but not as a classification constant. Extremals (24,3) "
