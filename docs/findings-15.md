@@ -7,12 +7,15 @@ Date: 2026-12-18 (final). Branch `master`. Freeze tags `brief-15-freeze-data` (6
 properties × 11 hypotheses, 380 survive falsification on 29,662 computed groups. Of the
 153 distinct mathematical facts these represent, 75 are fully accounted for by the
 literature (20 exact published constants, 55 implied by published or elementary
-arguments), 3 are *refuted* — false in general, surviving only inside the computed
-window — and 75 remain candidates with no located literature. The pre-registered map
-comparison shows statements whose concepts are near each other in the Brief 14 evidence
-graph are significantly more often literature-accounted (candidate rate 39% linked vs
-67% unlinked, Fisher p ≈ 2.5×10⁻⁵), a consistency result whose circularity caveat is
-discussed in §6. Nothing here is claimed new; the candidates are questions, not results.
+arguments), 7 are *refuted* — false in general, surviving only inside the computed
+window — and 71 remain candidates with no located literature. The 7 refuted families
+are all involution-density statements, killed by one elementary mechanism: the
+×C2-scaling artifact of §5, which applies to *every* unrestricted inv_ratio survivor.
+The pre-registered map comparison shows statements whose concepts are near each other
+in the Brief 14 evidence graph are significantly more often literature-accounted
+(candidate rate 37.5% linked vs 63.2% unlinked, Fisher p ≈ 1.9×10⁻⁴), a consistency
+result whose circularity caveat is discussed in §6. Nothing here is claimed new; the
+candidates are questions, not results.
 
 ## 1. Calibration (reported first, per protocol)
 
@@ -149,8 +152,9 @@ Per-invariant shape of the surviving atlas:
   spectrum-density invariant at all, so its 22 families are almost entirely candidates,
   including the striking high-end rows at 13/14 (extremal (192,1), a non-nilpotent
   group with exponent = order and 13 of 14 divisors realized).
-- **inv_ratio** — as §1: high rows explained or refuted; mid-range candidates
-  (79/191 ⇒ metabelian/supersolvable, extremal order 192) unexplored in literature.
+- **inv_ratio** — the cautionary invariant: every unrestricted survivor is refuted
+  by the scaling artifact (§5); the cubefree/squarefree rows are either theorems via
+  Edmonds or the only genuine candidates (19/35 ⇒ d_le2, 15/59, 3/11).
 - **nsub_ratio** — Tărnauceanu's normality degree ndeg(G) is exactly this invariant,
   and his density theorem (every real in [0,1] is a limit of normality degrees)
   constrains what sharpness can mean; no threshold-classification theorems located for
@@ -166,8 +170,8 @@ class ≤ 2 ⇒ metabelian, …) including the conditional collapses squarefree+
 cyclic and cubefree+nilpotent = abelian; then derived facts verified this session
 against the literature; everything else a candidate.
 
-Outcome over the 380 surviving statements: **26 known, 176 implied, 15 refuted,
-163 candidates** (family level: 20 / 55 / 3 / 75).
+Outcome over the 380 surviving statements: **26 known, 176 implied, 29 refuted,
+149 candidates** (family level: 20 / 55 / 7 / 71).
 
 The derived facts carry citations and proof sketches in the machine-readable ledger.
 Notable literature identifications this session:
@@ -194,16 +198,38 @@ Notable literature identifications this session:
   Burnside's obstruction of nonabelian order-p³ derived subgroups; Lagrange
   divisibility under sp5; no nonabelian nilpotent group below order 8).
 
-**The refuted families** (3 families, 15 statements) are the session's most important
-negative result: `inv_ratio > 127/191 ⇒ nilpotent / nil_class_le2 / normal_sylow_min`
-under none/even/sp2/solvable/supersolvable. They survive all 29,662 computed groups —
-yet are false: S3 × (C2)⁶ of order 384 has inv_ratio 255/383 > 127/191 (255·191 =
-48705 > 48641 = 127·383), is even, smallest-prime-2, solvable and supersolvable, but
-non-nilpotent with non-normal Sylow-2. The family S3 × (C2)ᵏ has ratio exactly 127/191
-at k = 5 (order 192 — the atlas extremal) increasing toward 2/3. The counterexample
-order 384 is barely outside the computed window. Lesson recorded: for invariants with
-direct-product scaling families, window-stability of a constant is not evidence of
-sharpness — the atlas's own isoclinism stress design is what makes this visible.
+**The refuted families** (7 families, 29 statements) are the session's most important
+negative result — and they are all one mechanism. Every unrestricted inv_ratio survivor
+(`nilpotent`/`nil_class_le2`/`normal_sylow_min` at 127/191, `metabelian`/`supersolvable`
+at 79/191, `metabelian` at 43/127 in p-groups, `solvable` at 63/239) is false in general:
+
+> Let X be the extremal group itself, attaining c exactly while failing the conclusion.
+> In X × (C2)ᵏ the involution counts multiply: inv = j(X)·2ᵏ − 1 where j(X) counts
+> identity-inclusive involutions, so inv_ratio = (j(X)·2ᵏ − 1)/(|X|·2ᵏ − 1), strictly
+> increasing in k toward j(X)/|X| — which always exceeds inv/(n−1) = c whenever X is
+> not elementary abelian. The property failure and every unrestricted hypothesis are
+> preserved under direct product with C2 (solvable/supersolvable/nilpotent are
+> product-closed; quotient-closed properties descend; a p-group with involutions is a
+> 2-group). Hence X × C2 already refutes most rows, at orders 256–480 — barely inside
+> or outside the computed window. The inv/(n−1) normalization is not multiplicative,
+> so **every constant attained by a non-elementary extremal is eventually exceeded by
+> its own product family**: no unrestricted inv_ratio threshold below the Wall regime
+> can be a theorem, however much finite data it survives.
+
+Concrete witnesses: 127/191-rows — X = (192,1542), X × C2 of order 384 has ratio
+255/383 (the S3 × (C2)ᵏ family, ratio exactly 127/191 at k = 5, limit 2/3); 79/191 —
+X = (192,1537), order 384, ratio 159/383 vs 0.41361; 43/127 — X = (128,928)
+non-metabelian 2-group, order 256, ratio 87/255; 63/239 — X = (240,190) non-solvable,
+order 480, the A5 × (C2)ᵏ family, ratio limit 4/15.
+
+The protected hypotheses are genuinely different mathematics: cubefree, squarefree,
+odd-order and smallest-prime-3/5 break the construction (the 2-exponent grows), and
+under them the surviving inv rows are either proven true via Edmonds' bound (§5 above:
+the squarefree/cubefree rows force G ∈ {C2, C2²}) or remain candidates. Lesson
+recorded: window-stability of a constant is not evidence of sharpness — and for
+non-multiplicative statistics the artifact is systematic, not accidental. The atlas's
+isoclinism stress design is what makes this visible; a pure library-only evaluation
+would have reported all 7 families as surviving conjectures.
 
 ## 6. The map comparison (Part E, pre-registered)
 
@@ -215,13 +241,17 @@ Statement level (380 survivors):
 
 | | candidate | accounted (known+implied) | refuted | candidate rate |
 |---|---|---|---|---|
-| linked (305) | 113 | 177 | 15 | 39.0% (excl. refuted) |
-| unlinked (75) | 50 | 25 | 0 | 66.7% |
+| linked (305) | 106 | 177 | 22 | 37.5% (excl. refuted) |
+| unlinked (75) | 43 | 25 | 7 | 63.2% |
 
-Fisher exact two-sided p ≈ 2.5×10⁻⁵. Family level (153 families): linked 53/117 =
-45.3% vs unlinked 22/33 = 66.7% — same direction, attenuated as expected from
-consolidation. Exact calibration hits: 5 of the 6 exact calibration (x, prop) pairs
-are linked in the map; ψ′–cyclic is the one unlinked exact hit.
+Fisher exact two-sided p ≈ 1.9×10⁻⁴ (excluding refuted; p ≈ 5.4×10⁻⁴ counting them
+with the accounted side). Family level (153 families): linked 51/115 = 44.3% vs
+unlinked 20/31 = 64.5% — same direction, attenuated and no longer significant under
+consolidation (Fisher p ≈ 0.067). Exact calibration hits: 5 of the 6 exact calibration
+(x, prop) pairs are linked in the map; ψ′–cyclic is the one unlinked exact hit.
+A side observation: 22 of the 29 refuted statements are linked — the map's near pairs
+are also where the sharp *false* thresholds live, consistent with linkage marking
+mathematically meaningful structure rather than truth.
 
 **Interpretation, with the pre-registered caveats.** Statements whose concepts sit
 close together in the evidence graph are significantly more often accounted for by
@@ -238,7 +268,7 @@ No stronger claim is made.
 
 ## 7. Candidates
 
-75 candidate families remain after the literature review, documented one per entry in
+71 candidate families remain after the literature review, documented one per entry in
 `conjecture/candidates_for_review.md` with statements, extremal groups, coverage,
 stability and literature-search notes. Nothing there is claimed new. Highlights:
 

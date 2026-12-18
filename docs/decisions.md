@@ -1877,18 +1877,24 @@ is disclosed.
   rows at 127/191 refuted outright by S3 x C2^k at order 384.
 - Known-results check rebuilt as an inference engine (hypothesis weakening, property
   closure, squarefree/cubefree nilpotent collapses) plus literature-verified derived
-  facts. Outcome: 26 known / 176 implied / 15 refuted / 163 candidate statements;
-  20 / 55 / 3 / 75 of 153 families. Literature identifications: Palfy-Simonyi 2026
+  facts. Outcome: 26 known / 176 implied / 29 refuted / 149 candidate statements;
+  20 / 55 / 7 / 71 of 153 families. Literature identifications: Palfy-Simonyi 2026
   (psi 187/547 odd abelian, psi 25/57 class-2 nilpotent), Rusin 1979 (cp 7/16 class-2),
   Lescot 1995 (cp 1/2 class-2), Edmonds 1990/Edmonds-Norwood 2009 (inv squarefree/cubefree
   rows force C2/C2^2 — tiny witness sets are theorems), Martinez 2023 monotonicity
   (cp 5/21 odd), HLM exact cyclic constants f(q), Baniasad Azad-Khosravi 271/3647.
-- Refuted is a new outcome category, pre-registration did not anticipate it: statements
-  can survive all computed data and still be false — recorded prominently in findings-15
-  section 5 because it is the brief's most reusable methodological lesson.
-- Part E pre-registered comparison: candidate rate 39.0% linked vs 66.7% unlinked
-  (Fisher p = 2.5e-05); family level 45.3% vs 66.7%. Reported with the circularity
-  caveat (the map was built from documented evidence) — consistency, not validation.
+- Refuted is a new outcome category, pre-registration did not anticipate it. Late in the
+  review the scaling artifact was generalized: inv_ratio is not multiplicative under
+  direct products (the n-1 normalization), so EVERY unrestricted inv survivor is refuted
+  by its own extremal's xC2 family — 7 families, 29 statements, counterexample orders
+  256-480 barely outside the computed window. Cubefree/squarefree/odd hypotheses break
+  the construction and those rows are either proven (Edmonds) or genuine candidates.
+  Statements can survive all computed data and still be false; for non-multiplicative
+  statistics the artifact is systematic. The most reusable methodological lesson.
+- Part E pre-registered comparison: candidate rate 37.5% linked vs 63.2% unlinked
+  (Fisher p = 1.9e-04); family level 44.3% vs 64.5% (p = 0.067, attenuated). Reported
+  with the circularity caveat (the map was built from documented evidence) —
+  consistency, not validation.
 - Spec loss erratum: specs/math-atlas-brief-15.md was never committed; unrecoverable
   (git history, dangling objects, pre-rewrite bundle all checked). Protocol reconstructed
   from conjecture/FREEZE15_2.md. Lesson: commit specs at freeze time.

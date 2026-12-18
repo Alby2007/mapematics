@@ -16,7 +16,7 @@ general (explicit counterexamples at order 384). Treat each entry as a conjectur
 with an evidence package, prioritised by coverage and by how cleanly a literature
 attack route is visible.
 
-Total: **75 candidate families** (of 153 surviving families; 20 known, 55 implied, 3 refuted).
+Total: **71 candidate families** (of 153 surviving families; 20 known, 55 implied, 3 refuted).
 
 ## psi_ratio — normalized sum of element orders psi'(G) = psi(G)/psi(C_n) (15 families)
 
@@ -429,7 +429,7 @@ Total: **75 candidate families** (of 153 surviving families; 20 known, 55 implie
 - threshold stable under train+extended recompute: True
 - literature search: exact-constant and keyword searches run; nothing located. See invariant-level note.
 
-## inv_ratio — involution density inv_ratio = |{x: x^2=1, x!=1}|/(n-1) (8 families)
+## inv_ratio — involution density inv_ratio = |{x: x^2=1, x!=1}|/(n-1) (4 families)
 
 ### inv_ratio 1. `inv_ratio(G) > 19/35` implies `d_le2`
 
@@ -438,49 +438,21 @@ Total: **75 candidate families** (of 153 surviving families; 20 known, 55 implie
 - threshold stable under train+extended recompute: True
 - literature search: exact-constant and keyword searches run; nothing located. See invariant-level note.
 
-### inv_ratio 2. `inv_ratio(G) > 79/191` implies `metabelian`
-
-- strongest hypothesis: `none`; variants: none, even_order, smallest_prime_2, solvable
-- witnesses in window: 338 groups; extremal (boundary, failing the conclusion): SmallGroup(192,1537)
-- threshold stable under train+extended recompute: True
-- literature search: Mid-range involution density. Wall 1970 / Edmonds-Norwood cover only the > 1/2 regime of the identity-inclusive proportion. Nothing located for structural conclusions below that regime. Extremal order 192.
-
-### inv_ratio 3. `inv_ratio(G) > 79/191` implies `supersolvable`
-
-- strongest hypothesis: `none`; variants: none, even_order, smallest_prime_2, solvable
-- witnesses in window: 338 groups; extremal (boundary, failing the conclusion): SmallGroup(192,1537)
-- threshold stable under train+extended recompute: True
-- literature search: same constant as the `metabelian` entry above — Mid-range involution density. Wall 1970 / Edmonds-Norwood cover only the > 1/2 regime of the identity-inclusive proportion. Nothing located for structural conclusions below that regime. Extremal order 192.
-
-### inv_ratio 4. `inv_ratio(G) > 43/127` implies `metabelian`
-
-- strongest hypothesis: `p_group`; variants: p_group, nilpotent, supersolvable
-- witnesses in window: 250 groups; extremal (boundary, failing the conclusion): SmallGroup(128,928)
-- threshold stable under train+extended recompute: True
-- literature search: exact-constant and keyword searches run; nothing located. See invariant-level note.
-
-### inv_ratio 5. `inv_ratio(G) > 3/11` implies `supersolvable`
+### inv_ratio 2. `inv_ratio(G) > 3/11` implies `supersolvable`
 
 - strongest hypothesis: `cubefree`; variants: cubefree
 - witnesses in window: 124 groups; extremal (boundary, failing the conclusion): SmallGroup(12,3)
 - threshold stable under train+extended recompute: True
 - literature search: exact-constant and keyword searches run; nothing located. See invariant-level note.
 
-### inv_ratio 6. `inv_ratio(G) > 63/239` implies `solvable`
-
-- strongest hypothesis: `none`; variants: none, even_order, smallest_prime_2
-- witnesses in window: 1197 groups; extremal (boundary, failing the conclusion): SmallGroup(240,190)
-- threshold stable under train+extended recompute: True
-- literature search: Low-density solvability threshold. Nothing located; note the density is close to what large simple groups can have, so the cubefree/even restrictions matter.
-
-### inv_ratio 7. `inv_ratio(G) > 15/59` implies `metabelian`
+### inv_ratio 3. `inv_ratio(G) > 15/59` implies `metabelian`
 
 - strongest hypothesis: `cubefree`; variants: cubefree
 - witnesses in window: 129 groups; extremal (boundary, failing the conclusion): SmallGroup(60,5)
 - threshold stable under train+extended recompute: True
 - literature search: exact-constant and keyword searches run; nothing located. See invariant-level note.
 
-### inv_ratio 8. `inv_ratio(G) > 15/59` implies `solvable`
+### inv_ratio 4. `inv_ratio(G) > 15/59` implies `solvable`
 
 - strongest hypothesis: `cubefree`; variants: cubefree
 - witnesses in window: 129 groups; extremal (boundary, failing the conclusion): SmallGroup(60,5)

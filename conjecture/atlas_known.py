@@ -276,20 +276,62 @@ def prop_closure(prop, hyp):
     return seen
 
 
+# Hypotheses preserved under direct product with C2^k (for a 2-group-free reason:
+# even-order/sp2 stay even-sp2; solvable/supersolvable/nilpotent are direct-product
+# closed; p_group stays a 2-group because any p-group with involutions is a 2-group).
+# cubefree/squarefree/odd/sp3/sp5 are NOT preserved (2-exponent grows) — rows under
+# those hypotheses are genuinely protected and several are proven true via Edmonds.
+SCALING_UNPROTECTED = {"none", "even_order", "smallest_prime_2", "solvable",
+                       "supersolvable", "p_group", "nilpotent"}
+
+
+def scaling_refutation(x, prop, hyp, c, extremal):
+    """inv_ratio scaling artifact: if X attains c exactly while failing the conclusion,
+    then X x C2^k has inv_ratio (j(X) 2^k - 1)/(|X| 2^k - 1) strictly increasing to
+    j(X)/|X| > c, and still fails the conclusion — so the statement is false in general,
+    regardless of how much finite data it survives. Returns the witness arithmetic or None."""
+    if x != "inv_ratio" or hyp not in SCALING_UNPROTECTED or not extremal:
+        return None
+    for gid in extremal[:4]:
+        n = gid[0]
+        inv = c * (n - 1)
+        if inv.denominator != 1:
+            continue
+        inv = int(inv)
+        if inv >= n - 1:
+            continue  # elementary abelian extremal cannot anchor the argument
+        j = inv + 1
+        # asymptote j/n > c exactly when n - 1 > inv, checked above
+        a, b = c.numerator, c.denominator
+        k = 0
+        while k < 40:
+            k += 1
+            t = 2 ** k
+            if Fraction(j * t - 1, n * t - 1) > c:
+                ce_order = n * t
+                ce_ratio = Fraction(j * t - 1, n * t - 1)
+                return (gid, k, ce_order, ce_ratio, j)
+    return None
+
+
 def refutation(e):
     """explicit general counterexamples for survivors whose only witnesses are small"""
     x, prop, hyp, c = e["x"], e["prop"], e["hyp"], Fraction(e["c"])
-    if (x == "inv_ratio" and c == Fraction(127, 191)
-            and prop in ("nilpotent", "nil_class_le2", "normal_sylow_min")
-            and hyp in ("none", "even_order", "smallest_prime_2", "solvable", "supersolvable")):
+    r = scaling_refutation(x, prop, hyp, c, e.get("extremal"))
+    if r is not None:
+        (o, i), k, ce_order, ce_ratio, j = r
         return {"outcome": "refuted",
-                "cite": "explicit counterexample construction (elementary)",
-                "how": "G = S3 x C2^6 of order 384 has 255 involutions: inv_ratio = 255/383 > 127/191 "
-                       "(255*191 = 48705 > 48641 = 127*383), is even, smallest-prime-2, solvable and supersolvable, "
-                       "but not nilpotent (S3 factor) — so class <= 2 fails and the Sylow-2 subgroup is not normal. "
-                       "More generally S3 x C2^k has inv_ratio (2^(k+2)-1)/(6*2^k - 1), equal to 127/191 at k = 5 "
-                       "and strictly increasing in k: the threshold is an artifact of the order <= 383 window, "
-                       "not a theorem. This is the normalized-involutions analogue of the Miller/Wall calibration caveat."}
+                "cite": "explicit counterexample construction (elementary scaling family)",
+                "how": f"extremal X = SmallGroup({o},{i}) attains {c} exactly while failing {prop}; "
+                       f"X x C2^{k} of order {ce_order} has inv_ratio {ce_ratio} = "
+                       f"{float(ce_ratio):.5f} > {c} = {float(c):.5f} and still fails {prop}, "
+                       f"since the property failure and the hypothesis are both preserved under "
+                       f"direct product with C2. The family ratios increase strictly toward "
+                       f"j(X)/|X| = {j}/{o}: the inv/(n-1) normalization is not multiplicative, "
+                       f"so every constant attained by a non-elementary extremal is eventually "
+                       f"exceeded by its own product family — a window artifact, not a theorem. "
+                       f"(The protected hypotheses cubefree/squarefree/odd/sp3/sp5 break this "
+                       f"construction and are unaffected.)"}
     return None
 
 
