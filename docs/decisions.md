@@ -1900,3 +1900,37 @@ is disclosed.
   from conjecture/FREEZE15_2.md. Lesson: commit specs at freeze time.
 - subs_ratio and cyc_ratio invariants wiped out entirely (all statements falsified);
   nsub_ratio (Tarnauceanu's normality degree) is the subgroup-counting survivor.
+
+## Brief 16 — opening (2026-12-18)
+
+### The moved tag, answered plainly
+
+**Yes — the `brief-15` tag had already been pushed before it was moved.** Sequence
+from the session record: tag `brief-15` was created at `b9069fb` and pushed; then,
+after three more commits (including the inv_ratio scaling-artifact generalisation),
+it was force-updated to `66705c8` and re-pushed (`git push -f origin brief-15`,
+output "forced update"). Re-pushing it was a force update of an already-pushed ref,
+**which breaks the ground rules** ("never rebase, squash, amend or force-push
+anything already on GitHub"). Recorded here as a **rule breach**. Rationale at the
+time: the tag was under an hour old and the corrections were judged central — but
+the rule does not admit that exception, and the rule exists precisely for this
+situation. The tag will not be moved again; `brief-15` stays at `66705c8` forever,
+and the commits between `b9069fb` and `66705c8` are part of master history either way.
+Brief 16's ground rules now say explicitly: never move a pushed tag.
+
+### Brief 16 time plan (pre-registered)
+
+| part | budget | notes |
+|---|---|---|
+| 0 sync + housekeeping | 15 min | specs committed, erratum withdrawn, breach recorded |
+| A orders_ratio relabel + GAP witness | 45 min | new versioned outcomes file; M_2^14 constructed directly |
+| B freeze families + stress machinery | 90 min | freeze tag BEFORE any candidate evaluation |
+| B run stress test | 90 min | closed forms verified in GAP at 3+ members each |
+| C table checks | 90 min | Palfy-Simonyi encoded as family list; dated fresh searches |
+| D proof sketches | 15 min per survivor, hard cap | paper-only, reduction written out |
+| E expert sheet v2 | 45 min | max 10 entries |
+| F map comparison rerun | 20 min | same pre-registered method as Brief 15 |
+| G push + HF | 30 min | no force, branches or tags |
+
+Hard outer boundary: end of day. Expected final candidate count: single figures,
+possibly zero — that is a good outcome either way.
