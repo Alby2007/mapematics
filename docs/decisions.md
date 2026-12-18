@@ -1934,3 +1934,55 @@ Brief 16's ground rules now say explicitly: never move a pushed tag.
 
 Hard outer boundary: end of day. Expected final candidate count: single figures,
 possibly zero — that is a good outcome either way.
+
+## Brief 16 — outcomes and actuals (2026-12-18)
+
+### What was decided
+
+Final v2 outcomes over the 380 surviving Brief-15 statements: **26 known /
+188 implied / 66 refuted / 100 needs-review**; families **20 / 57 / 18 / 58**
+of 153. Relabel log in `data/threshold_atlas/outcomes_v2.json` (49 relabels).
+Headline structural results:
+
+1. Every unrestricted orders_ratio row is false in general — Part A witnesses
+   GAP-verified (M_2^14 at order 16384, ratio 14/15 > 13/14; S3 x C8192 at
+   49152; S4 x C128 at 3072 for the 5/7 rows). The climbing is a non-coprime
+   interaction: coprime products preserve the ratio exactly (exact
+   multiplicativity, verified in GAP), which is why the squarefree/cubefree
+   rows are genuinely protected rather than merely unrefuted.
+2. cp, z_ratio, ab_ratio are exactly invariant under abelian direct factors
+   (GAP-verified on 3+ members each), so no product family can ever refute
+   them; psi' is coprime-multiplicative. The stress test's negative result for
+   these invariants is structural evidence, not window luck.
+3. The six psi' > 15/43 => d_le2 rows are implied by Palfy-Simonyi
+   (arXiv:2610.27846) plus structural 2-generatedness arguments; sporadics
+   GAP-verified, C2^3 sits exactly at the threshold.
+4. ab_ratio > 1/4 => supersolvable fell to an elementary proof (|G'| <= 3
+   forces prime-cyclic chief factors) — verified consistent across all 16k+
+   stress members.
+5. nsub rows: no refutation anywhere in the lattice-covered window (~5,800
+   lattice computations); suprema at 0.57-0.95 of threshold.
+6. Part F rerun: 28.7% vs 55.4% (Fisher p = 2.6e-4) — separation persists
+   after relabeling.
+
+### Time actuals vs plan
+
+| part | budget | actual | notes |
+|---|---|---|---|
+| 0 housekeeping | 15 min | ~15 min | as planned |
+| A relabel + witness | 45 min | ~2 h | fp/permutation constructions exploded to >5 GB memory before the pc-normalized construction; witness count grew row-specific |
+| B freeze + machinery | 90 min | ~90 min | freeze on time; constructor validation extra |
+| B run stress | 90 min | ~4 h wall | lattice dominated; restructured into fast/lattice passes; 2-heavy tail documented as coverage limit |
+| C table checks | 90 min | ~2 h | PDF extraction noise forced HTML re-read; cross-validated in GAP |
+| D sketches | 15 min/survivor | partial | done for the 8 sheet entries; one closed (ab 1/4) |
+| E sheet | 45 min | ~45 min | 8 entries |
+| F rerun | 20 min | ~15 min | |
+| G push | 30 min | | |
+
+### Rule-compliance notes
+
+- Freeze preceded all candidate evaluation (`brief-16-freeze-families` at
+  `ee0b324`; first evaluation after). One post-freeze generated-file correction
+  documented in corrections.md — implementation bug fix, rules unchanged.
+- No pushed ref was moved or force-updated this brief. `brief-15` untouched.
+- Nothing called new/novel/a discovery anywhere; no external posting.

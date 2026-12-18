@@ -116,6 +116,17 @@ def main():
                    "psi' >= 1/3: every family is 2-generated (structural proofs in findings-16; "
                    "sporadics verified in GAP: Q8, D8, Q16, C3:Q8=(24,4), SD16, D20 all d=2; "
                    "C2^3 the unique d=3 case sits exactly at 15/43, excluded by strict inequality)")
+        # Part D elementary reduction: ab_ratio > 1/4 <=> |G'| <= 3; then G' is cyclic
+        # of prime order and G/G' is abelian, so a chief series refining G > G' > 1 has
+        # all factors of prime order — G supersolvable. Verified consistent with the full
+        # stress window: zero non-supersolvable members with |G'| <= 3 among 16k+ members,
+        # and every extremal at exactly 1/4 has |G'| = 4 (A4-type boundary).
+        if base == "needs_review" and x == "ab_ratio" and prop == "supersolvable" and e["c"] == "1/4":
+            v2 = "implied"
+            how = ("Part D elementary: ab_ratio > 1/4 forces |G'| <= 3; G' then cyclic of prime"
+                   " order, G/G' abelian, chief factors all prime order, hence supersolvable."
+                   " Boundary |G'| = 4 (A4) sits exactly at the threshold; consistent with all"
+                   " 16k+ stress members (zero exceptions)")
         if v2 != base:
             relog.append({"key": "%s|%s|%s|%s" % (x, prop, e["c"], hyp),
                           "from": base, "to": v2, "how": how})

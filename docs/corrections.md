@@ -31,3 +31,25 @@ the search simply looked in the wrong places (git objects rather than the projec
 where briefs originate). The Brief 15 protocol as executed is the spec's protocol;
 the reconstruction note in decisions.md is superseded. The lesson stands in corrected
 form: commit specs at freeze time *into the repo*.
+
+## 2026-12-18 — post-freeze spec-file correction (Brief 16)
+
+The freeze commit `ee0b324` (tag `brief-16-freeze-families`) froze the family list
+and decision rules correctly, but the generated `specs_all.txt` committed with it
+contained 490 product specs whose base ids were synthetic iso/stress identifiers
+(e.g. `lib,10,805|cycl,243`), not SmallGroups-library ids — such members can never
+be constructed. These leaked in through a base-extraction implementation bug.
+The frozen mathematical rules did not change; the generated spec file was corrected
+post-freeze (16,697 -> 16,207 specs over 1,044 -> 1,029 valid bases) and the fix
+was committed in `6de6921` with a note. Recorded here per the ground rules: an
+implementation bug fix in generated data, not a rule change. No evaluation used
+the invalid specs (they would have failed construction anyway).
+
+## 2026-12-18 — lattice coverage scope note (Brief 16)
+
+The stress design computes subgroup lattices only for members of order <= 2048
+(pass structure documented in findings-16); large-member `nsub`/`nnorm` fields are
+-1 (missing) and treated as missing in evaluation, never as zero. In addition the
+2-heavy orders {512, ..., 2048} complete slowly; the nsub evidence window per row
+is the tested-member count recorded in `stress_v1.json` and quoted on the expert
+sheet. This is a coverage limitation, not a data error.

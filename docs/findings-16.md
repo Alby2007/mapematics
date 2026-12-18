@@ -141,8 +141,11 @@ Verification rows in `conjecture/gap/outlemma.csv` (D8, (21,1), (54,8) against
   product families mathematically cannot exceed the thresholds, and the series
   sit far below them. The per-family suprema are recorded per statement in
   `data/threshold_atlas/stress_v1.json` and quoted in the expert sheet.
-- nsub rows: lattice evaluation over orders ≤ 2048 (passes 2–3); the suprema
-  and any refutations are incorporated below as the passes complete.
+- nsub rows: lattice evaluation over orders ≤ 2048 — final coverage 5,774 of
+  16,207 members with full lattice data (the 2-heavy tail {512,…,2048} defeated
+  the batch workers; this coverage limit is documented in corrections.md).
+  No refutation appeared anywhere in the window; per-row tested-member counts
+  are recorded in stress_v1.json and quoted on the expert sheet.
 
 ## 3. Part C — table checks against the 2026 literature
 
@@ -272,10 +275,10 @@ What changed the picture:
   invariants, surviving 16,000+ stress members is structural evidence rather
   than window luck. The remaining candidate pool is concentrated exactly in
   these structurally-robust rows plus the lattice-limited nsub rows.
-- **nsub rows**: lattice computation over the full stress window to order 2048
-  produced no refutation; the per-family suprema (recorded in stress_v1.json)
-  sit at 0.57–0.95 of threshold — evidence of gaps, with the density caveat
-  documented.
+- **nsub rows**: lattice computation across 5,774 stress members (orders
+  ≤ 2048 window) produced no refutation; the per-family suprema (recorded in
+  stress_v1.json) sit at 0.57–0.95 of threshold — evidence of gaps, with the
+  density caveat and the coverage limit documented.
 
 ### Part F rerun (pre-registered, on relabeled outcomes)
 

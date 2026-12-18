@@ -59,12 +59,12 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `odd_order`, `smallest_prime_3`
 - **extremal groups** (ratio = 5/21 exactly): C7 : C3, C7 : C9, (63,3), C5 x (C7 : C3), (147,3), (189,1) …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 893 stress-test members satisfying the hypothesis and
+  targeted extensions) and 874 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
-  - `P1_x3^1`: supremum 5/21 ≈ 0.2381 (order 63)
-  - `P1_x3^2`: supremum 5/21 ≈ 0.2381 (order 189)
-  - `P1_x3^3`: supremum 5/21 ≈ 0.2381 (order 5103)
+  - `P1_x3^1`: supremum 5/21 ≈ 0.2381 (order 567)
+  - `P1_x3^2`: supremum 5/21 ≈ 0.2381 (order 567)
+  - `P1_x3^3`: supremum 5/21 ≈ 0.2381 (order 567)
   - `P1_x3^4`: supremum 5/21 ≈ 0.2381 (order 15309)
   - `P1_x3^5`: supremum 5/21 ≈ 0.2381 (order 15309)
   - `P1_x3^6`: supremum 5/21 ≈ 0.2381 (order 15309)
@@ -81,15 +81,15 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`
 - **extremal groups** (ratio = 99/301 exactly): SL(2,3), C5 x SL(2,3), C7 x SL(2,3)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 4457 stress-test members satisfying the hypothesis and
+  targeted extensions) and 4355 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
-  - `P1_x5^1`: supremum 99/301 ≈ 0.3289 (order 120)
+  - `P1_x5^1`: supremum 99/301 ≈ 0.3289 (order 840)
   - `P2_c125`: supremum 99/301 ≈ 0.3289 (order 3000)
-  - `P2_c25`: supremum 99/301 ≈ 0.3289 (order 18600)
+  - `P2_c25`: supremum 99/301 ≈ 0.3289 (order 600)
   - `P2_c625`: supremum 99/301 ≈ 0.3289 (order 15000)
-  - `P3_c11`: supremum 99/301 ≈ 0.3289 (order 10824)
-  - `P3_c13`: supremum 99/301 ≈ 0.3289 (order 19032)
+  - `P3_c11`: supremum 99/301 ≈ 0.3289 (order 264)
+  - `P3_c13`: supremum 99/301 ≈ 0.3289 (order 312)
   - … plus 48 further families, all at or below these values
 - **why it might be true**: 99/301 = ψ′(SL(2,3)) exactly, and SL(2,3) is metabelian — the threshold sits just below the Pálfy–Simonyi classification range (1/3), so close that their techniques plausibly reach it. Below 1/3 no complete classification exists.
 - **proof idea (time-boxed, paper-only)**: Extend the Pálfy–Simonyi case analysis one step (their exceptional-cases section already handles groups near SL(2,3)); alternatively characterize groups with ψ′ > 99/301 directly — the sporadic list suggests binary polyhedral structure is the boundary.
@@ -103,15 +103,15 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `squarefree`
 - **extremal groups** (ratio = 3/4 exactly): S3, D10, D14, C7 : C3, D22, D26 …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 571 stress-test members satisfying the hypothesis and
+  targeted extensions) and 516 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
   - `P1_x2^1`: supremum 3/4 ≈ 0.7500 (order 42)
-  - `P1_x3^1`: supremum 3/4 ≈ 0.7500 (order 78)
+  - `P1_x3^1`: supremum 3/4 ≈ 0.7500 (order 678)
   - `P1_x5^1`: supremum 3/4 ≈ 0.7500 (order 130)
-  - `P3_c11`: supremum 3/4 ≈ 0.7500 (order 154)
-  - `P3_c13`: supremum 3/4 ≈ 0.7500 (order 78)
-  - `P3_c15`: supremum 3/4 ≈ 0.7500 (order 210)
+  - `P3_c11`: supremum 3/4 ≈ 0.7500 (order 330)
+  - `P3_c13`: supremum 3/4 ≈ 0.7500 (order 715)
+  - `P3_c15`: supremum 3/4 ≈ 0.7500 (order 390)
   - … plus 16 further families, all at or below these values
 - **why it might be true**: Squarefree groups are metacyclic (Zassenhaus), so the question is purely arithmetic: in C_n ⋊ C_m with nm squarefree, can more than 3/4 of the divisor-count τ(nm) be realized as element orders? S3 sits exactly at 3/4.
 - **proof idea (time-boxed, paper-only)**: Element orders in metacyclic groups are explicit: ord(a^i b^j) depends on the action congruence. The divisor lattice of squarefree nm is a boolean algebra; the realizability constraints (a divisor d occurs as an order only if compatible with the action) look strong enough to cap the ratio — a finite case analysis on the action's fixed-point structure.
@@ -125,16 +125,16 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`, `supersolvable`
 - **extremal groups** (ratio = 13/16 exactly): C3 : C64
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 1560 stress-test members satisfying the hypothesis and
+  targeted extensions) and 4386 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
-  - `P1_x2^1`: supremum 31/40 ≈ 0.7750 (order 192)
-  - `P4_y2_1`: supremum 31/40 ≈ 0.7750 (order 192)
-  - `P1_x5^1`: supremum 3/4 ≈ 0.7500 (order 240)
-  - `P4_y5_1`: supremum 3/4 ≈ 0.7500 (order 240)
-  - `P1_x2^2`: supremum 29/40 ≈ 0.7250 (order 192)
-  - `P4_y4_2`: supremum 29/40 ≈ 0.7250 (order 192)
-  - … plus 48 further families, all at or below these values
+  - `P1_x5^1`: supremum 13/16 ≈ 0.8125 (order 960)
+  - `P4_y5_1`: supremum 13/16 ≈ 0.8125 (order 960)
+  - `P4_y7_1`: supremum 13/16 ≈ 0.8125 (order 1344)
+  - `P1_x2^1`: supremum 37/46 ≈ 0.8043 (order 384)
+  - `P4_y2_1`: supremum 37/46 ≈ 0.8043 (order 384)
+  - `P3_c11`: supremum 11/14 ≈ 0.7857 (order 1056)
+  - … plus 49 further families, all at or below these values
 - **why it might be true**: Normality degrees are dense in [0,1], yet no non-nilpotent group in the entire stress window (thousands of lattice computations) exceeds 13/16. The extremal structure suggests a real gap phenomenon.
 - **proof idea (time-boxed, paper-only)**: A non-nilpotent group has a non-normal Sylow subgroup with conjugates; counting the forced non-normal subgroups against the lattice size might yield a clean bound. Tărnăuceanu's ndeg papers give formulas for the comparison families.
 - **literature checked** (2026-12-18): Pálfy–Simonyi arXiv:2610.27846; Iorio–Trombetti
@@ -147,15 +147,15 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `odd_order`, `smallest_prime_3`
 - **extremal groups** (ratio = 85/301 exactly): C7 : C3, C5 x (C7 : C3), C11 x (C7 : C3)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 893 stress-test members satisfying the hypothesis and
+  targeted extensions) and 874 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
-  - `P1_x5^1`: supremum 85/301 ≈ 0.2824 (order 105)
+  - `P1_x5^1`: supremum 85/301 ≈ 0.2824 (order 1365)
   - `P2_c125`: supremum 85/301 ≈ 0.2824 (order 28875)
   - `P2_c25`: supremum 85/301 ≈ 0.2824 (order 525)
   - `P2_c625`: supremum 85/301 ≈ 0.2824 (order 13125)
   - `P3_c11`: supremum 85/301 ≈ 0.2824 (order 231)
-  - `P3_c13`: supremum 85/301 ≈ 0.2824 (order 8463)
+  - `P3_c13`: supremum 85/301 ≈ 0.2824 (order 273)
   - … plus 25 further families, all at or below these values
 - **why it might be true**: Odd-order rows adjacent to the 15/43 region; the nilpotency conclusion is the weak form of the odd-order structure the classification papers study.
 - **proof idea (time-boxed, paper-only)**: The Martinez-style coprime action estimates used for cp have ψ analogues (Iorio–Trombetti's modular-lattice reduction).
@@ -169,7 +169,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `p_group`, `nilpotent`
 - **extremal groups** (ratio = 5/32 exactly): (C4 x C4) : D8, (128,929), (128,930), (128,936), (128,937)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 310 stress-test members satisfying the hypothesis and
+  targeted extensions) and 288 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
   - `P1_x2^1`: supremum 5/32 ≈ 0.1562 (order 256)
@@ -191,7 +191,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `cubefree`
 - **extremal groups** (ratio = 3/11 exactly): A4
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 507 stress-test members satisfying the hypothesis and
+  targeted extensions) and 485 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
   - `S11_a4c3`: supremum 3/11 ≈ 0.2727 (order 12)
@@ -213,13 +213,13 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`
 - **extremal groups** (ratio = 1/12 exactly): SL(2,3), C2 x SL(2,3), (48,33), Q8 : C9, (72,25), (96,69) …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
-  targeted extensions) and 4457 stress-test members satisfying the hypothesis and
+  targeted extensions) and 4355 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
 - **infinite families survived** (suprema, evidence not proof):
   - `P1_x2^1`: supremum 1/12 ≈ 0.0833 (order 96)
-  - `P1_x2^2`: supremum 1/12 ≈ 0.0833 (order 192)
-  - `P1_x2^3`: supremum 1/12 ≈ 0.0833 (order 192)
-  - `P1_x2^4`: supremum 1/12 ≈ 0.0833 (order 1152)
+  - `P1_x2^2`: supremum 1/12 ≈ 0.0833 (order 576)
+  - `P1_x2^3`: supremum 1/12 ≈ 0.0833 (order 384)
+  - `P1_x2^4`: supremum 1/12 ≈ 0.0833 (order 384)
   - `P1_x2^5`: supremum 1/12 ≈ 0.0833 (order 2304)
   - `P1_x2^6`: supremum 1/12 ≈ 0.0833 (order 1536)
   - … plus 48 further families, all at or below these values
@@ -231,7 +231,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 ## Everything else
 
-59 families remain in `needs_review` after Brief 16's filters; the eight above are the
+58 families remain in `needs_review` after Brief 16's filters; the eight above are the
 ones we consider worth an expert's time. The rest — mostly z/ab-ratio rows at small
 constants, cubefree variants of settled unrestricted rows, and lattice-limited nsub
 rows — are recorded with full evidence in `data/threshold_atlas/outcomes_v2.json` and
