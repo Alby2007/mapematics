@@ -168,9 +168,11 @@ GROW_REGISTRY = {
     "SL(2,3)": {
         "decomposition": "Q8 : C3",
         "kernel_growth": "obstructed: kernel Q8 is not cyclic",
-        "complement_growth": "obstructed: Aut(Q8) = S4 has no element of order 9, "
-                             "so C3 cannot grow to C9 acting on Q8",
-        "verdict": "rigid — no cyclic-factor growth direction exists",
+        "complement_growth": "LIVE (corrected in 16d): C_(3^k) acts on Q8 through "
+                             "its C3 quotient — Q8 : C_(3^k) exists for all k. "
+                             "GAP-verified psi' decreasing: 837/2623, 7479/23521, "
+                             "67257/211603 -> 41/129, all below 99/301",
+        "verdict": "complement growth exists and decreases — extremal is a peak",
     },
     "C7:C9": {
         "decomposition": "C7 : C9",
@@ -191,8 +193,11 @@ GROW_REGISTRY = {
     "A4": {
         "decomposition": "V4 : C3",
         "kernel_growth": "obstructed: kernel V4 is not cyclic",
-        "complement_growth": "obstructed: Aut(V4) = S3 has no element of order 9",
-        "verdict": "rigid — no cyclic-factor growth direction exists",
+        "complement_growth": "LIVE (corrected in 16d): C_(3^k) acts on V4 through "
+                             "its C3 quotient. Members non-supersolvable but "
+                             "involutions stay fixed at 3 — inv_ratio decreases "
+                             "3/35, 3/107, 3/323",
+        "verdict": "complement growth exists and decreases — extremal is a peak",
     },
 }
 

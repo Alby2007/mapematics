@@ -1,0 +1,8 @@
+q8s3^2	order=72	psi=837	psic=2623	psiratio=837/2623	reduced=837/2623	inv=1	invratio=1/71	derlen=3	supersolvable=false	nilpotent=false
+v4s3^2	order=36	psi=265	psic=671	psiratio=265/671	reduced=265/671	inv=3	invratio=3/35	derlen=2	supersolvable=false	nilpotent=false
+q8s3^3	order=216	psi=7479	psic=23521	psiratio=7479/23521	reduced=7479/23521	inv=1	invratio=1/215	derlen=3	supersolvable=false	nilpotent=false
+v4s3^3	order=108	psi=2371	psic=6017	psiratio=2371/6017	reduced=2371/6017	inv=3	invratio=3/107	derlen=2	supersolvable=false	nilpotent=false
+q8s3^4	order=648	psi=67257	psic=211603	psiratio=67257/211603	reduced=67257/211603	inv=1	invratio=1/647	derlen=3	supersolvable=false	nilpotent=false
+v4s3^4	order=324	psi=21325	psic=54131	psiratio=21325/54131	reduced=21325/54131	inv=3	invratio=3/323	derlen=2	supersolvable=false	nilpotent=false
+q8s3^1	order=24	psi=99	psic=301	psiratio=99/301	reduced=99/301	inv=1	invratio=1/23	derlen=3	supersolvable=false	nilpotent=false
+v4s3^1	order=12	psi=31	psic=77	psiratio=31/77	reduced=31/77	inv=3	invratio=3/11	derlen=2	supersolvable=false	nilpotent=false

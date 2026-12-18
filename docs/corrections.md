@@ -53,3 +53,21 @@ The stress design computes subgroup lattices only for members of order <= 2048
 2-heavy orders {512, ..., 2048} complete slowly; the nsub evidence window per row
 is the tested-member count recorded in `stress_v1.json` and quoted on the expert
 sheet. This is a coverage limitation, not a data error.
+
+## 2026-12-18 — wrong "rigid extremal" claims in sheet v4 (Brief 16c)
+
+The first version of `candidates_for_review_v4.md` claimed SL(2,3) and A4 are
+"rigid" extremals with no cyclic-factor growth families, because Aut(Q8) and
+Aut(V4) have no elements of order 9. **This was wrong**: it silently demanded
+faithful actions. The acting cyclic group C_{3^k} can act non-faithfully
+through its C3 quotient — the same construction the stress generator itself
+uses (semiu family) and the construction behind the nsub refutation family.
+Q8 : C_{3^k} and V4 : C_{3^k} exist for all k. Corrected values GAP-verified in
+`conjecture/gap/verify_grow16d.csv`: the Q8 family has psi' 837/2623 (k=2),
+7479/23521 (k=3), 67257/211603 (k=4) decreasing towards 41/129, all below
+99/301; the V4 family keeps exactly 3 involutions, so inv_ratio decreases
+3/35, 3/107, 3/323. Both extremals are peaks of their growth families — the
+corrected conclusion is *stronger* evidence for entries 1 and 4, not weaker;
+but the intermediate reasoning error is recorded here. Sheet v4 corrected in
+place (it is the current living document; v3 and earlier are untouched in
+history). Error caught by the user.

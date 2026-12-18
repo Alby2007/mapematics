@@ -23,7 +23,7 @@ normal-Sylow targets; the cubefree rows survive because 2³ ∣ 2^k breaks
 cubefreeness — the now-familiar protection pattern. The lesson, now twice
 confirmed: *an extremal that can grow internally will eventually outgrow its
 own threshold*; conversely, the four entries below all have extremals whose
-growth directions are either obstructed or decreasing.
+growth directions are either decreasing or (in one case) not yet understood.
 
 ## The surviving entries
 
@@ -33,11 +33,14 @@ growth directions are either obstructed or decreasing.
   derived length at most 2.
 - **extremal** (equality): SL(2,3) — derived length exactly 3 — and its coprime
   cyclic multiples.
-- **growth stress (16c)**: the extremal is **rigid**. SL(2,3) = Q8 ⋊ C3: the
-  kernel is not cyclic, and the complement cannot grow because Aut(Q8) ≅ S4 has
-  no element of order 9 — there is no Q8 ⋊ C9. No cyclic-factor growth family
-  exists in either direction; the only families through the extremal are the
-  coprime echoes, which preserve ψ′ exactly and were already covered.
+- **growth stress (16c, corrected in 16d)**: the complement grows after all —
+  C_{3^k} acts on Q8 non-faithfully through its C3 quotient, so Q8 ⋊ C_{3^k}
+  exists for every k. GAP-computed (verify_grow16d.csv), all members derived
+  length 3 and non-supersolvable — valid potential counterexamples — yet ψ′
+  **decreases** away from the extremal: 837/2623 ≈ 0.3191 at k = 2 (order 72),
+  7479/23521 ≈ 0.3180 at k = 3, 67257/211603 ≈ 0.3178 at k = 4, converging
+  towards 41/129 ≈ 0.3178 — all strictly below 99/301 ≈ 0.3289. The extremal
+  is a peak of its own growth family, not a staircase point.
 - **data/family suprema**: survives the extended library and all frozen stress
   families (suprema at exactly 99/301, echo-attained — coprime multiplicativity
   makes attainment automatic, not independent evidence).
@@ -97,10 +100,14 @@ growth directions are either obstructed or decreasing.
 - **statement**: for G of cubefree order, if inv/(|G|−1) exceeds 3/11 then G is
   supersolvable.
 - **extremal** (equality): A4 — the unique boundary group in the data.
-- **growth stress (16c)**: the extremal is **rigid**. A4 = V4 ⋊ C3: the kernel
-  is not cyclic, and Aut(V4) ≅ S3 has no element of order 9 — no cyclic-factor
-  growth family exists. (The frozen families' non-echo suprema are far below:
-  0.10 vs 0.27.)
+- **growth stress (16c, corrected in 16d)**: the complement grows after all —
+  C_{3^k} acts on V4 through its C3 quotient, so V4 ⋊ C_{3^k} exists for every
+  k. These members are all **non-supersolvable** — valid potential
+  counterexamples — but the involution count never grows (the three involutions
+  live in V4; everything outside has order divisible by 3), so inv_ratio
+  strictly decreases: 3/35 ≈ 0.0857 at k = 2 (order 36), 3/107 at k = 3,
+  3/323 at k = 4 — all far below 3/11 ≈ 0.2727. A4 is a peak of its growth
+  family.
 - **literature**: nothing direct. Adjacent: Edmonds–Norwood at the high end;
   the cubefree structure theorem gives the skeleton; o(G) < 31/12 has A4 as
   the same kind of boundary (arXiv:2201.04760).
