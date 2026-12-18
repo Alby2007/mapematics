@@ -2,17 +2,25 @@
 
 Structure:
 1. exact matches to the published-constant table -> known, with citation
-2. implication logic: same (x, prop), weaker/equal threshold under any hypothesis,
-   where a universal (hyp-none) published theorem covers it -> implied, one-line argument
-3. hypothesis-strengthened versions of known universal statements at the SAME threshold
-   -> implied (a fortiori)
-4. everything else -> needs_review (agent literature search, documented per item)
+2. derived facts: mathematically justified implications (elementary arguments or
+   direct consequences of published classifications), each scoped to its hypothesis
+3. inference machinery:
+   - hypothesis weakening: a fact proven under hypothesis H covers any entry whose
+     hypothesis implies H (e.g. smallest_prime_3 -> odd_order -> none;
+     p_group -> nilpotent -> supersolvable -> solvable)
+   - property closure: a fact establishing property P also establishes every
+     property P implies (cyclic -> abelian -> nilpotent -> ...), plus the
+     conditional collapses squarefree+nilpotent=cyclic, cubefree+nilpotent=abelian
+   - threshold direction: entry c >= fact c means the entry is the weaker statement
+4. explicit counterexample constructions -> refuted (statement false in general,
+   surviving only because the counterexample lies beyond the computed order range)
+5. everything else -> needs_review (agent literature search, documented per item)
 """
 import json
 from fractions import Fraction
 
-# Published sharp constants — universal (hyp=none) and hypothesis-specific.
-# Each: x, prop, hyp, sharp_c, citation, note
+# Published sharp constants — exact matches only.
+# Each: x, prop, hyp, sharp_c, citation
 PUBLISHED = [
     # commuting probability
     dict(x="cp", prop="abelian", hyp="none", c="5/8",
@@ -20,104 +28,281 @@ PUBLISHED = [
     dict(x="cp", prop="abelian", hyp="smallest_prime_2", c="5/8", cite="Joseph 1969"),
     dict(x="cp", prop="abelian", hyp="smallest_prime_3", c="11/27", cite="Joseph 1969: (9+3-1)/27"),
     dict(x="cp", prop="abelian", hyp="smallest_prime_5", c="29/125", cite="Joseph 1969: (25+5-1)/125"),
-    dict(x="cp", prop="nilpotent", hyp="none", c="1/2", cite="Lescot 1987"),
-    dict(x="cp", prop="supersolvable", hyp="none", c="1/3", cite="Barry, MacHale, Ni She 2006"),
-    dict(x="cp", prop="supersolvable", hyp="odd_order", c="11/75", cite="Barry, MacHale, Ni She 2006"),
-    dict(x="cp", prop="solvable", hyp="none", c="1/12",
-         cite="Lescot; Guralnick-Robinson 2006 thm 11 (equality: A5 x abelian)"),
-    # psi
-    dict(x="psi_ratio", prop="cyclic", hyp="none", c="7/11",
-         cite="Herzog, Longobardi, Maj 2017 (best possible)"),
-    dict(x="psi_ratio", prop="solvable", hyp="none", c="211/1617",
-         cite="Herzog-Longobardi-Maj conjecture; Baniasad Azad & Khosravi proof"),
-    dict(x="cp", prop="metabelian", hyp="none", c="7/24",
-         cite="Heffernan, MacHale, Ni She 2014"),
+    dict(x="cp", prop="abelian", hyp="odd_order", c="11/27",
+         cite="Joseph 1969: odd order has smallest prime >= 3 and (p^2+p-1)/p^3 is decreasing in p"),
+    dict(x="cp", prop="nilpotent", hyp="none", c="1/2", cite="Lescot 1987/1995"),
     dict(x="cp", prop="nilpotent", hyp="smallest_prime_2", c="1/2",
-         cite="Lescot 1987 / Guralnick-Robinson 2006 — p=2 sharp at S3"),
+         cite="Lescot — p=2 sharpness at S3"),
     dict(x="cp", prop="nilpotent", hyp="smallest_prime_3", c="5/21",
          cite="Martinez 2023 thm A — sharp gn(p); extremal C7:C3 matches the paper's motivating example"),
     dict(x="cp", prop="nilpotent", hyp="smallest_prime_5", c="7/55",
          cite="Martinez 2023 thm A — sharp gn(p); extremal C11:C5 consistent"),
+    dict(x="cp", prop="supersolvable", hyp="none", c="1/3", cite="Barry, MacHale, Ni She 2006"),
+    dict(x="cp", prop="supersolvable", hyp="odd_order", c="11/75", cite="Barry, MacHale, Ni She 2006"),
     dict(x="cp", prop="supersolvable", hyp="smallest_prime_2", c="1/3",
          cite="BMNS 2006 — even-order restriction sharp at A4 same as global"),
     dict(x="cp", prop="supersolvable", hyp="smallest_prime_3", c="11/75",
          cite="BMNS 2006 odd-order sharp / Martinez 2023 thm B"),
+    dict(x="cp", prop="solvable", hyp="none", c="1/12",
+         cite="Lescot; Guralnick-Robinson 2006 thm 11 (equality: A5 x abelian)"),
+    dict(x="cp", prop="metabelian", hyp="none", c="7/24",
+         cite="Heffernan, MacHale, Ni She 2014"),
+    # psi (normalized sum of element orders)
+    dict(x="psi_ratio", prop="cyclic", hyp="none", c="7/11",
+         cite="Herzog, Longobardi, Maj 2018 JPAA (best possible)"),
+    dict(x="psi_ratio", prop="cyclic", hyp="odd_order", c="25/61",
+         cite="Herzog-Longobardi-Maj, IJAC 2021 thm 10: non-cyclic odd-order psi' <= 25/61, equality iff C3xC3xCk"),
+    dict(x="psi_ratio", prop="cyclic", hyp="smallest_prime_3", c="25/61",
+         cite="Herzog-Longobardi-Maj, JPAA 2021 thm 4: f(q) with q=3 gives 25/61, equality CqxCqxCk"),
+    dict(x="psi_ratio", prop="cyclic", hyp="smallest_prime_5", c="121/521",
+         cite="Herzog-Longobardi-Maj, JPAA 2021 thm 4: f(5) = 121/521"),
     dict(x="psi_ratio", prop="nilpotent", hyp="none", c="13/21",
-         cite="Tarnauceanu 2020 — sharp, equality iff S3 x C_m, gcd(6,m)=1"),
+         cite="Tarnauceanu 2021 Comm Algebra — sharp, equality iff S3 x C_m, gcd(6,m)=1"),
     dict(x="psi_ratio", prop="abelian", hyp="none", c="27/43",
-         cite="Herzog-Longobardi-Maj Israel J Math 2020 — abelian psi criterion (verify exact constant)"),
+         cite="Tarnauceanu 2021 — third largest value of psi'; above it only 7/11-family and cyclic"),
     dict(x="psi_ratio", prop="supersolvable", hyp="none", c="31/77",
-         cite="psi-supersolvability criterion literature (HLM 2020 family — verify exact constant)"),
-    # elementary classical facts
+         cite="Tarnauceanu conjecture proved by Baniasad Azad & Khosravi"),
+    dict(x="psi_ratio", prop="supersolvable", hyp="odd_order", c="271/3647",
+         cite="Baniasad Azad & Khosravi 2022 thm 1.1 — sharp for odd order, equality at order-75 group"),
+    dict(x="psi_ratio", prop="solvable", hyp="none", c="211/1617",
+         cite="Herzog-Longobardi-Maj conjecture; Baniasad Azad & Khosravi proof"),
+    # elementary classical facts (documented as calibration rows)
     dict(x="z_ratio", prop="abelian", hyp="none", c="1/4",
          cite="elementary: G/Z cyclic implies abelian, so nonabelian forces |G/Z| >= 4; sharp at D8/Q8"),
     dict(x="ab_ratio", prop="abelian", hyp="none", c="1/2",
          cite="elementary: ab_ratio > 1/2 forces |G'| < 2 hence G' = 1; sharp at |G'| = 2 groups"),
-    dict(x="cp", prop="nil_class_le2", hyp="none", c="1/2",
-         cite="implied by Lescot 1995 classification: cp >= 1/2 groups are isoclinic to trivial, extraspecial 2-groups (class exactly 2), or S3"),
-    dict(x="cp", prop="abelian", hyp="odd_order", c="11/27",
-         cite="implied by Joseph 1969: odd order has smallest prime >= 3 and (p^2+p-1)/p^3 is decreasing, max at p=3"),
-    # involutions (normalization caveat documented in findings)
+    # involutions (normalization caveat documented in findings — Wall/Edmonds count
+    # the identity as an involution; the atlas invariant does not)
     dict(x="inv_ratio", prop="elementary_abelian", hyp="none", c="3/4",
-         cite="Miller 1919 / Wall 1970 (supremum, never attained; D8 x E family)"),
+         cite="Miller 1919 / Wall 1970 / Edmonds-Norwood 2009 (supremum, never attained; D8 x E family)"),
 ]
 
-# hypothesis strength order: hyp -> the universal theorem it is a restriction of
-HYP_STRENGTH = {
+# Derived facts: each is a theorem-level consequence of published work or an
+# elementary argument, stated at the strongest hypothesis where the proof is known.
+# The inference machinery below restricts them to stronger hypotheses and closes
+# over implied properties.
+DERIVED = [
+    # --- commuting probability ---
+    dict(x="cp", prop="nil_class_le2", hyp="none", c="1/2",
+         cite="Lescot 1995 isoclinism classification",
+         how="cp > 1/2 strictly excludes the S3-isoclinic family (cp(S3) = 1/2 exactly, cp an isoclinism invariant); "
+             "the remaining families in Lescot's classification are abelian or extraspecial 2-groups, of class <= 2"),
+    dict(x="cp", prop="nil_class_le2", hyp="nilpotent", c="7/16",
+         cite="Rusin 1979 classification of groups with cp > 11/32",
+         how="Rusin's case analysis: values strictly above 7/16 arise only from class<=2 groups (G' <= Z) or the "
+             "non-nilpotent family with cp = 1/2 (G/Z ~ S3); the nilpotent or p-group hypothesis excludes the latter"),
+    # --- z_ratio (central index) ---
+    dict(x="z_ratio", prop="nil_class_le2", hyp="none", c="1/6",
+         cite="elementary — G/Z cannot be cyclic",
+         how="z_ratio > 1/6 means [G:Z] <= 5; G/Z non-cyclic and the only non-cyclic order <= 5 is 4 = C2xC2, "
+             "abelian — so G' <= Z and class <= 2"),
+    dict(x="z_ratio", prop="nil_class_le2", hyp="odd_order", c="1/21",
+         cite="elementary — smallest nonabelian odd-order group has order 21",
+         how="z_ratio > 1/21 means [G:Z] <= 20, odd; every odd-order group of order <= 20 is abelian, so class <= 2"),
+    dict(x="z_ratio", prop="nil_class_le2", hyp="smallest_prime_5", c="1/55",
+         cite="elementary — order-55 Frobenius group is the smallest nonabelian group with all prime factors >= 5",
+         how="z_ratio > 1/55 means [G:Z] <= 54 with prime factors >= 5; all such orders (1,5,7,...,49 incl. 25,35,49) "
+             "have only abelian groups, so class <= 2"),
+    dict(x="z_ratio", prop="solvable", hyp="none", c="1/60",
+         cite="elementary extension-closure argument",
+         how="z_ratio > 1/60 means [G:Z] < 60; G/Z then solvable (order < 60), Z abelian, extension closure gives G solvable"),
+    # --- ab_ratio (derived-subgroup index) ---
+    dict(x="ab_ratio", prop="nil_class_le2", hyp="none", c="1/3",
+         cite="elementary — Aut(C2) trivial",
+         how="ab_ratio > 1/3 means |G'| <= 2; an order-2 commutator subgroup is central (Aut(C2)=1), forcing class <= 2"),
+    dict(x="ab_ratio", prop="metabelian", hyp="none", c="1/8",
+         cite="elementary — S3 is complete, hence not a derived subgroup",
+         how="ab_ratio > 1/8 means |G'| <= 7; the only nonabelian order <= 7 is 6 (S3), and S3 is complete "
+             "(Z=1, Aut=Inn) so G' = S3 would force G' = [G',G'] = A4, contradiction; hence G' abelian"),
+    dict(x="ab_ratio", prop="metabelian", hyp="p_group", c="1/16",
+         cite="Burnside — a nonabelian group of order p^3 cannot be the derived subgroup of a p-group",
+         how="ab_ratio > 1/16 means |G'| <= 15, a p-power, hence <= 8 for p=2 and <= p^2 (abelian) for odd p; "
+             "the nonabelian order-8 groups cannot be derived subgroups of p-groups (Burnside: in a non-metabelian "
+             "p-group Z(G') is noncyclic), so G' is abelian"),
+    dict(x="ab_ratio", prop="nil_class_le2", hyp="odd_order", c="1/7",
+         cite="elementary — prime-order normal subgroup of an odd group is central",
+         how="ab_ratio > 1/7 means |G'| <= 6, odd, hence 1, 3 or 5 (prime); G/C_G(G') embeds in Aut(Cp) = C_(p-1), "
+             "a 2-power order group, trivial for odd G — so G' central, class <= 2"),
+    dict(x="ab_ratio", prop="nil_class_le2", hyp="smallest_prime_5", c="1/11",
+         cite="elementary — same centralness argument",
+         how="ab_ratio > 1/11 means |G'| <= 10 with prime factors >= 5, hence 1, 5 or 7 (prime); the image of G in "
+             "Aut(Cp) (order 4 or 6) must have order coprime to 2 and 3, hence trivial — G' central, class <= 2"),
+    dict(x="ab_ratio", prop="solvable", hyp="none", c="1/60",
+         cite="elementary extension-closure argument",
+         how="ab_ratio = 1/|G'| exactly; ab_ratio > 1/60 forces |G'| < 60, all groups of order < 60 are solvable, "
+             "and G solvable iff G' solvable (G/G' abelian)"),
+    # --- psi: consequences of the Palfy-Simonyi 2026 classification of psi' >= 1/3 ---
+    dict(x="psi_ratio", prop="abelian", hyp="odd_order", c="187/547",
+         cite="Palfy & Simonyi 2026 (arXiv:2610.27846) classification of groups with psi' >= 1/3",
+         how="in their Tables 1-2 the only odd-order groups with psi' >= 1/3 are the 3-group families "
+             "C3^(b-1):C3 and M(3^b), whose maximum value is exactly 187/547 at b=3 (order 27); all sporadic "
+             "examples are even-order. Hence a nonabelian odd group has psi' <= 187/547. Coprime cyclic direct "
+             "factors leave both psi' and abelianness invariant, so the reduction hypothesis of their theorem "
+             "does not affect the conclusion"),
+    dict(x="psi_ratio", prop="nil_class_le2", hyp="nilpotent", c="25/57",
+         cite="Palfy & Simonyi 2026 (arXiv:2610.27846) classification of groups with psi' >= 1/3",
+         how="the p-groups in their Tables 1-2 with psi' strictly above 25/57 are the abelian C(2^(a-1))xC2 "
+             "family, the modular M(2^a) and M(3^b) families, Q8 and D8 — all of class <= 2; Q16 (class 3) "
+             "sits exactly AT 25/57 and all higher-class 2-groups (Q32, SD16, D16) lie strictly below. "
+             "For nilpotent G the multiplicativity psi'(G) = product of psi'(P_p) over Sylows, each factor "
+             "<= 1, reduces the statement to the p-group case"),
+    # --- cp: Martinez odd-order nilpotency at the p=3 constant ---
+    dict(x="cp", prop="nilpotent", hyp="odd_order", c="5/21",
+         cite="Martinez 2023 thm A + monotonicity of gn in the smallest prime",
+         how="gn(p) = max over primes q >= p of fn(q) is non-increasing in p by construction; "
+             "gn(3) = fn(3) = 5/21 since fn(5) = 7/55 < 5/21 and fn(q) <= 1/q <= 1/7 < 5/21 for q >= 7. "
+             "An odd-order group has smallest prime q >= 3, so cp > 5/21 = gn(3) >= gn(q) forces nilpotency"),
+    # --- involutions: Edmonds' bound j(G) <= 2^(n-1)(m+1) for |G| = 2^a m ---
+    dict(x="inv_ratio", prop="cyclic", hyp="squarefree", c="3/5",
+         cite="Edmonds 1990 thm 4.1 via Edmonds-Norwood 2009 thm 3.8",
+         how="squarefree even order n = 2m: Edmonds gives inv+1 <= m+1, so inv_ratio > 3/5 forces "
+             "m > 3(2m-1)/5 hence m < 3, i.e. n = 2 and G = C2 (S3 sits exactly at 3/5)"),
+    dict(x="inv_ratio", prop="elementary_abelian", hyp="squarefree", c="3/5",
+         cite="Edmonds 1990 thm 4.1 via Edmonds-Norwood 2009 thm 3.8",
+         how="same argument: the only survivor is C2"),
+    dict(x="inv_ratio", prop="elementary_abelian", hyp="cubefree", c="7/11",
+         cite="Edmonds 1990 thm 4.1 via Edmonds-Norwood 2009 thm 3.8",
+         how="cubefree n = 2^a m, a in {1,2}: Edmonds gives inv+1 <= 2^(a-1)(m+1); inv_ratio > 7/11 forces "
+             "m < 7/3 (a=1) or m < 3 (a=2), so n in {2,4} and G is C2 or C2xC2 — elementary abelian "
+             "(D12 sits exactly at 7/11)"),
+]
+
+# Hypothesis implication: hyp -> hypotheses it logically implies (direct edges;
+# transitive closure computed below). p-groups are nilpotent; nilpotent groups are
+# supersolvable; odd-order groups are solvable (Feit-Thompson); squarefree groups
+# have all Sylows cyclic hence are supersolvable (Z-groups).
+HYP_EDGES = {
+    "even_order": ["none"],
+    "odd_order": ["none", "solvable"],
+    "smallest_prime_2": ["even_order"],
+    "smallest_prime_3": ["odd_order"],
+    "smallest_prime_5": ["odd_order"],
+    "p_group": ["nilpotent"],
+    "nilpotent": ["supersolvable"],
+    "supersolvable": ["solvable"],
+    "solvable": ["none"],
+    "squarefree": ["cubefree", "supersolvable"],
+    "cubefree": ["none"],
     "none": [],
-    "odd_order": ["none"], "even_order": ["none"],
-    "smallest_prime_2": ["none", "even_order"], "smallest_prime_3": ["none", "odd_order"],
-    "smallest_prime_5": ["none", "odd_order"],
-    "p_group": ["none"], "nilpotent": ["none", "solvable", "supersolvable"],
-    "solvable": ["none"], "supersolvable": ["none", "solvable"],
-    "squarefree": ["none", "cubefree"], "cubefree": ["none"],
+}
+
+# Property implication (unconditional). class <= 2 implies G' abelian (metabelian);
+# nilpotent implies all Sylows normal hence normal_sylow_min.
+PROP_IMPLIES = {
+    "cyclic": ["abelian", "d_le2"],
+    "abelian": ["nilpotent", "metabelian"],
+    "elementary_abelian": ["abelian"],
+    "nil_class_le2": ["nilpotent", "metabelian"],
+    "nilpotent": ["supersolvable", "normal_sylow_min"],
+    "metabelian": ["solvable"],
+    "supersolvable": ["solvable"],
+    "solvable": [],
+    "normal_sylow_min": [],
+    "d_le2": [],
 }
 
 
-def check_entry(e):
-    """returns dict with outcome known/implied/needs_review + evidence"""
+def _transitive(edges):
+    closure = {}
+    for k in edges:
+        seen, stack = set(), list(edges.get(k, []))
+        while stack:
+            x = stack.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            stack.extend(edges.get(x, []))
+        closure[k] = seen
+    return closure
+
+
+HYP_CLOSURE = _transitive(HYP_EDGES)
+
+
+def hyp_implies(hyp_stronger, hyp_weaker):
+    """does satisfying hyp_stronger logically imply satisfying hyp_weaker?"""
+    if hyp_stronger == hyp_weaker:
+        return True
+    return hyp_weaker in HYP_CLOSURE.get(hyp_stronger, set())
+
+
+def prop_closure(prop, hyp):
+    """all properties established once prop is known, under hypothesis hyp
+    (includes the squarefree/cubefree nilpotent collapses)"""
+    seen = {prop}
+    changed = True
+    while changed:
+        changed = False
+        for p in list(seen):
+            for q in PROP_IMPLIES.get(p, []):
+                if q not in seen:
+                    seen.add(q)
+                    changed = True
+        if "nilpotent" in seen:
+            if hyp_implies(hyp, "squarefree") and "cyclic" not in seen:
+                seen.add("cyclic")
+                changed = True
+            elif hyp_implies(hyp, "cubefree") and "abelian" not in seen:
+                seen.add("abelian")
+                changed = True
+    return seen
+
+
+def refutation(e):
+    """explicit general counterexamples for survivors whose only witnesses are small"""
     x, prop, hyp, c = e["x"], e["prop"], e["hyp"], Fraction(e["c"])
-    # 1. exact match
+    if (x == "inv_ratio" and c == Fraction(127, 191)
+            and prop in ("nilpotent", "nil_class_le2", "normal_sylow_min")
+            and hyp in ("none", "even_order", "smallest_prime_2", "solvable", "supersolvable")):
+        return {"outcome": "refuted",
+                "cite": "explicit counterexample construction (elementary)",
+                "how": "G = S3 x C2^6 of order 384 has 255 involutions: inv_ratio = 255/383 > 127/191 "
+                       "(255*191 = 48705 > 48641 = 127*383), is even, smallest-prime-2, solvable and supersolvable, "
+                       "but not nilpotent (S3 factor) — so class <= 2 fails and the Sylow-2 subgroup is not normal. "
+                       "More generally S3 x C2^k has inv_ratio (2^(k+2)-1)/(6*2^k - 1), equal to 127/191 at k = 5 "
+                       "and strictly increasing in k: the threshold is an artifact of the order <= 383 window, "
+                       "not a theorem. This is the normalized-involutions analogue of the Miller/Wall calibration caveat."}
+    return None
+
+
+def check_entry(e):
+    """returns dict with outcome known/implied/refuted/needs_review + evidence"""
+    x, prop, hyp, c = e["x"], e["prop"], e["hyp"], Fraction(e["c"])
+    # 0. explicit refutation dominates everything
+    r = refutation(e)
+    if r:
+        return r
+    # 1. exact published match
     for p in PUBLISHED:
         if p["x"] == x and p["prop"] == prop and p["hyp"] == hyp and Fraction(p["c"]) == c:
             return {"outcome": "known", "cite": p["cite"], "how": "exact published constant"}
-    # 2. same triple sharper-or-equal under a published hypothesis-specific result
-    for p in PUBLISHED:
-        if p["x"] == x and p["prop"] == prop and p["hyp"] == hyp:
-            pc = Fraction(p["c"])
-            if c >= pc:
-                return {"outcome": "implied",
-                        "cite": p["cite"],
-                        "how": f"published sharp constant {p['c']} is smaller-or-equal; our weaker threshold follows a fortiori"}
-    # 3. universal published theorem covering this hypothesis
-    for p in PUBLISHED:
-        if p["x"] == x and p["prop"] == prop and p["hyp"] == "none" and hyp != "none":
-            pc = Fraction(p["c"])
-            if c >= pc:
-                return {"outcome": "implied", "cite": p["cite"],
-                        "how": f"restriction of the universal theorem (threshold {p['c']}) to {hyp}; ours is weaker or equal"}
-    # squarefree collapse: nilpotent+quarefree = cyclic, so cp > 1/2 forces cyclic via Lescot
-    if x == "cp" and hyp == "squarefree" and prop in ("abelian", "cyclic", "nilpotent", "nil_class_le2") and c >= Fraction(1, 2):
-        return {"outcome": "implied", "cite": "Lescot 1987 + elementary cyclic structure",
-                "how": "cp > 1/2 forces nilpotent (Lescot); a squarefree nilpotent group is a direct product of prime-order cyclic Sylows, hence cyclic — all four properties coincide under squarefree"}
-    # |G'| <= 2 forces nilpotent class <= 2: C2 has trivial automorphism group so G' = C2 is central
-    if x == "ab_ratio" and prop in ("nilpotent", "nil_class_le2", "abelian", "cyclic") and c >= Fraction(1, 3):
-        return {"outcome": "implied", "cite": "elementary — Aut(C2) trivial",
-                "how": "ab_ratio > 1/3 means |G'| <= 2; a order-2 commutator subgroup is central (Aut(C2)=1), forcing nilpotency class <= 2; sharpness at S3 matches"}
-    # [G:Z] <= 5 forces G/Z = C2xC2 hence class <= 2: non-cyclic groups of order <= 5 are only C2xC2
-    if x == "z_ratio" and prop in ("nilpotent", "nil_class_le2") and c >= Fraction(1, 6):
-        return {"outcome": "implied", "cite": "elementary — G/Z non-cyclic",
-                "how": "z_ratio > 1/6 means [G:Z] <= 5; G/Z cannot be cyclic and the only non-cyclic order <= 5 is 4=C2xC2, abelian — so G' <= Z and class <= 2; sharpness at S3"}
-    # cubefree cp > 1/2 => abelian: heavily constrained by Lescot's isoclinism classification;
-    # exact status needs expert review — left as needs_review deliberately
-    # order-60-boundary collapse: solvability thresholds for z_ratio/ab_ratio whose
-    # threshold is 1/60 reduce to "groups of order < 60 are solvable" + extension closure
-    if prop == "solvable" and x == "ab_ratio" and c >= Fraction(1, 60):
-        return {"outcome": "implied", "cite": "elementary extension-closure argument",
-                "how": "ab_ratio = 1/|G'| exactly; ab_ratio > 1/60 forces |G'| < 60, but all groups of order < 60 are solvable, and G solvable iff G' solvable (G/G' abelian)"}
-    if prop == "solvable" and x == "z_ratio" and c >= Fraction(1, 60):
-        return {"outcome": "implied", "cite": "elementary extension-closure argument",
-                "how": "z_ratio > 1/60 means [G:Z] < 60; G/Z then solvable (order < 60), Z abelian, extension closure gives G solvable"}
+    # 2. implication through the fact table (published + derived), hypothesis
+    #    weakening, property closure and threshold direction
+    best = None
+    for f in PUBLISHED + DERIVED:
+        if f["x"] != x or not hyp_implies(hyp, f["hyp"]):
+            continue
+        if c < Fraction(f["c"]):
+            continue
+        if prop not in prop_closure(f["prop"], hyp):
+            continue
+        # prefer the fact with the largest constant, then the strongest hypothesis
+        key = (Fraction(f["c"]), -len(HYP_CLOSURE.get(f["hyp"], ())))
+        if best is None or key > best[0]:
+            best = (key, f)
+    if best is not None:
+        f = best[1]
+        chain = []
+        if prop != f["prop"]:
+            chain.append(f"{f['prop']} implies {prop}")
+        if hyp != f["hyp"]:
+            chain.append(f"restricted from {f['hyp']} to {hyp}")
+        if c != Fraction(f["c"]):
+            chain.append(f"our threshold {c} is weaker than the established {f['c']}")
+        how = f.get("how", "exact published constant")
+        if chain:
+            how = how + " [" + "; ".join(chain) + "]"
+        return {"outcome": "implied", "cite": f["cite"], "how": how}
     return {"outcome": "needs_review"}
 
 
@@ -126,7 +311,7 @@ def main():
     survivors = [e for e in atlas
                  if "vacuous" not in e["junk_labels"] and "duplicate" not in e["junk_labels"]
                  and not e["falsified"]]
-    counts = {"known": 0, "implied": 0, "needs_review": 0}
+    counts = {"known": 0, "implied": 0, "refuted": 0, "needs_review": 0}
     reviewed = []
     for e in survivors:
         r = check_entry(e)
