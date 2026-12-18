@@ -1,0 +1,11 @@
+lib,8,3
+lib,8,3|cycl,2
+lib,8,3|cycl,3
+lib,8,3|cycl,5
+lib,21,1
+lib,21,1|cycl,2
+lib,21,1|cycl,3
+lib,21,1|cycl,5
+lib,54,8
+lib,54,8|cycl,2
+lib,54,8|cycl,5

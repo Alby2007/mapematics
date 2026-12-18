@@ -1,0 +1,8 @@
+lib,162,12
+lib,162,12|cycl,2
+lib,162,12|cycl,4
+lib,162,12|cycl,8
+lib,162,14
+lib,162,14|cycl,2
+lib,162,14|cycl,4
+lib,162,14|cycl,8

@@ -1,0 +1,10 @@
+spec	order,k,z,gprime,nord,inv2,psi,cycsubs,nsub,nnorm,dg,dl,nc,tau,abelian,cyclic,nilpotent,supersolvable,solvable,p_group,normal_sylow_min,squarefree,cubefree,sp
+mod,2,4	16,10,4,2,4,3,87,8,11,9,2,2,2,5,false,false,true,true,true,true,true,false,false,2
+mod,2,14	16384,10240,4096,2,14,3,89478487,28,-1,-1,2,2,2,15,false,false,true,true,true,true,true,false,false,2
+dih,16384	16384,4099,2,4096,14,8193,44755627,8206,-1,-1,2,2,13,15,false,false,true,true,true,true,true,false,false,2
+quat,32	32,11,2,8,5,1,235,13,20,8,2,2,4,6,false,false,true,true,true,true,true,false,false,2
+sd,5	32,11,2,8,5,9,219,17,28,8,2,2,4,6,false,false,true,true,true,true,true,false,false,2
+semi,2,4	32,20,8,2,5,3,343,10,14,12,2,2,2,6,false,false,true,true,true,true,true,false,false,2
+frob,7,3	21,5,1,7,3,0,85,9,10,3,2,2,99,4,false,false,false,true,true,false,false,true,true,3
+heis,3	27,11,3,3,2,0,79,14,19,7,2,2,2,4,false,false,true,true,true,true,true,false,false,3
+lib,192,1|cycl,16	3072,1536,512,3,13,3,180225,172,352,259,2,2,99,22,false,false,false,true,true,false,false,false,false,2

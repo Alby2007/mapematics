@@ -1,0 +1,10 @@
+mod,2,4
+mod,2,14
+dih,16384
+quat,32
+sd,5
+semi,2,4
+frob,7,3
+heis,3
+lib,192,1|cycl,16
+s3|cycl,32

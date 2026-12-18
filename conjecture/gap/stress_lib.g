@@ -7,6 +7,15 @@ StripWS := function(s)
   return s;
 end;
 
+DicN := function(n)
+  local F, a, b, G, iso;
+  F := FreeGroup("a","b");
+  a := F.1; b := F.2;
+  G := F / [ a^(2*n), b^2*a^(-n), b*a*b^(-1)*a ];
+  iso := IsomorphismPcGroup(G);
+  return Image(iso);
+end;
+
 SemidirectCyclicAction := function(n, u, m)
   # C_n (pc) semidirect C_m acting as x -> x^u, requires u^m = 1 mod n
   local C, A, au, a0, g, Km, hom;
@@ -15,9 +24,10 @@ SemidirectCyclicAction := function(n, u, m)
   g := MinimalGeneratingSet(C)[1];
   a0 := fail;
   for au in Elements(A) do
-    if Order(au) = m and Image(au, g) = g^u then a0 := au; break; fi;
+    if Image(au, g) = g^u then a0 := au; break; fi;
   od;
   if a0 = fail then Error("no automorphism of order ", m, " acting as ", u); fi;
+  # note: m need not equal Order(a0) — non-faithful actions are valid semidirects
   Km := CyclicGroup(IsPcGroup, m);
   hom := GroupHomomorphismByImages(Km, A, [GeneratorsOfGroup(Km)[1]], [a0]);
   return SemidirectProduct(Km, hom, C);
@@ -74,6 +84,13 @@ BuildFactor := function(tok)
     return Group(
       [[1,1,0],[0,1,0],[0,0,1]]*One(GF(p)),
       [[1,0,0],[0,1,1],[0,0,1]]*One(GF(p)));
+  elif kind = "dic" then
+    # dicyclic Dic_n order 4n: <a,b | a^(2n), b^2=a^n, bab^-1=a^-1>
+    n := EvalString(tok[2]);
+    return DicN(n);
+  elif kind = "semiu" then
+    # semidirect C_n . C_m with action x -> x^u (possibly non-faithful): semiu,n,u,m
+    return SemidirectCyclicAction(EvalString(tok[2]), EvalString(tok[3]), EvalString(tok[4]));
   elif kind = "frobpow" then
     # (C_p)^k . C_q as affine group over GF(p^k): translations + scalar mult by order-q element
     p := EvalString(tok[2]); k := EvalString(tok[3]); q := EvalString(tok[4]);

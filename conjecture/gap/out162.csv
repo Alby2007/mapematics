@@ -1,0 +1,9 @@
+spec	order,k,z,gprime,nord,inv2,psi,cycsubs,nsub,nnorm,dg,dl,nc,tau,abelian,cyclic,nilpotent,supersolvable,solvable,p_group,normal_sylow_min,squarefree,cubefree,sp
+lib,162,12	162,22,3,27,6,9,1663,50,88,8,2,3,99,10,false,false,false,true,true,false,false,false,false,2
+lib,162,12|cycl,2	324,44,6,27,6,19,3891,100,232,18,2,3,99,15,false,false,false,true,true,false,false,false,false,2
+lib,162,12|cycl,4	648,88,12,27,9,19,12803,150,376,28,2,3,99,20,false,false,false,true,true,false,false,false,false,2
+lib,162,12|cycl,8	1296,176,24,27,12,19,48451,200,520,38,2,3,99,25,false,false,false,true,true,false,false,false,false,2
+lib,162,14	162,22,3,27,6,9,1447,62,106,8,2,3,99,10,false,false,false,true,true,false,false,false,false,2
+lib,162,14|cycl,2	324,44,6,27,6,19,3243,124,268,18,2,3,99,15,false,false,false,true,true,false,false,false,false,2
+lib,162,14|cycl,4	648,88,12,27,9,19,10427,186,430,28,2,3,99,20,false,false,false,true,true,false,false,false,false,2
+lib,162,14|cycl,8	1296,176,24,27,12,19,39163,248,592,38,2,3,99,25,false,false,false,true,true,false,false,false,false,2

@@ -1,0 +1,5 @@
+mod,2,8
+dih,256
+s3|cycl,8192
+s3|cycl,2048
+lib,24,12|cycl,128

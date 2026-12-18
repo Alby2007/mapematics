@@ -1,0 +1,9 @@
+C3 x D6 (a=1,b=2)	cycl,3|semiu,3,2,2	order 18	d 2	nilp false	metabelian dl 2
+C9 x D6 (a=1,b=3)	cycl,9|semiu,3,2,2	order 54	d 2	nilp false	metabelian dl 2
+C3 x (C3.C4) (a=2,b=2)	cycl,3|semiu,3,2,4	order 36	d 2	nilp false	metabelian dl 2
+C9 x (C3.C8) (a=3,b=3)	cycl,9|semiu,3,2,8	order 216	d 2	nilp false	metabelian dl 2
+D6 (a=1,b=1)	semiu,3,2,2	order 6	d 2	nilp false	metabelian dl 2
+A4 (b=1)	frobpow,2,2,3	order 12	d 2	nilp false	metabelian dl 2
+C2 x D6 (a=2)	cycl,2|lib,6,1	order 12	d 2	nilp false	metabelian dl 2
+C4 x D6 (a=3)	cycl,4|lib,6,1	order 24	d 2	nilp false	metabelian dl 2
+C16 x D6 (a=5)	cycl,16|lib,6,1	order 96	d 2	nilp false	metabelian dl 2

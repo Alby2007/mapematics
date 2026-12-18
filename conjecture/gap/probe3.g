@@ -1,0 +1,12 @@
+Read("/mnt/c/Users/alber/CascadeProjects/maths/conjecture/gap/stress_lib.g");
+G := BuildGroup("frobpow,2,2,3");
+Print("frobpow 2,2,3: order ", Size(G), " id ", IdGroup(G), " (expect [12,3]=A4)\n");
+G := BuildGroup("frobpow,2,3,7");
+Print("frobpow 2,3,7: order ", Size(G), " id ", IdGroup(G), "\n");
+G := BuildGroup("frobpow,3,2,2");
+Print("frobpow 3,2,2: order ", Size(G), " id ", IdGroup(G), "\n");
+G := BuildGroup("extra5,2,+");
+Print("extra5 2+: order ", Size(G), " id ", IdGroup(G), "\n");
+G := BuildGroup("extra5,2,-");
+Print("extra5 2-: order ", Size(G), " id ", IdGroup(G), "\n");
+quit;

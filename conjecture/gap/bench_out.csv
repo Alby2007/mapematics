@@ -1,0 +1,5 @@
+spec	order,k,z,gprime,nord,inv2,psi,cycsubs,nsub,nnorm,dg,dl,nc,tau,abelian,cyclic,nilpotent,supersolvable,solvable,p_group,normal_sylow_min,squarefree,cubefree,sp
+lib,48,49|lib,8,4	384,80,8,8,6,31,3111,160,3522,234,4,2,99,16,false,false,false,false,true,false,true,false,false,2
+lib,605,3|lib,3,1	1815,231,33,11,8,0,180187,70,76,12,2,2,99,12,false,false,false,true,true,false,true,false,true,3
+lib,12,3|cycl,3|cycl,3|cycl,3|cycl,3|cycl,3	2916,972,243,4,4,3,10921,1460,283160,59296,6,2,99,21,false,false,false,false,true,false,true,false,false,2
+lib,238,1|cycl,2|cycl,2|cycl,2|cycl,2	3808,1360,272,7,8,127,425061,288,5180,882,5,2,99,24,false,false,false,true,true,false,false,false,false,2
