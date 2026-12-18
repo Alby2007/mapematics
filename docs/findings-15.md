@@ -238,7 +238,7 @@ No stronger claim is made.
 
 ## 7. Candidates
 
-83 → 75 candidate families survive literature review, documented one per entry in
+75 candidate families remain after the literature review, documented one per entry in
 `conjecture/candidates_for_review.md` with statements, extremal groups, coverage,
 stability and literature-search notes. Nothing there is claimed new. Highlights:
 
