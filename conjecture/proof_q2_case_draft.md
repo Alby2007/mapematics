@@ -6,6 +6,12 @@ gap found; presentation fixes applied below).
 Not checked by any group theorist. Candidate, pending expert review.** One cited result (Theorem 3.1 of [13]) has
 not been read in the original; see "Open dependency" below.
 
+**Lean status (Brief 18, 2026-12-18).** The whole argument is formalised in
+`lean/PsiQ2/` as `PsiQ2.main_conditional` (q = 3 case), with no `sorry`, proved
+conditionally on three explicit hypotheses: AAI, HLM Thm 9, and HLM Thm 3.1 as
+quoted below. HLM Lemma 2.4 is proved in Lean, not assumed. Independently
+rebuilt by the reviewer from a fresh clone; axiom audit clean.
+
 ## Statement
 
 **Proposition.** Let G be a non-nilpotent group of odd order n, let q be the
