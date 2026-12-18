@@ -42,10 +42,27 @@ fi
 echo "== running axiom audit =="
 "$LAKE" env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
 cat .lake/psiq2-axiom-audit.out
-if grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
-    .lake/psiq2-axiom-audit.out | grep -q .; then
-  echo "unexpected axiom audit output" >&2
-  exit 1
-fi
+python3 - .lake/psiq2-axiom-audit.out <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+pattern = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]", re.S)
+entries = list(pattern.finditer(text))
+if not entries:
+    print("unexpected axiom audit output", file=sys.stderr)
+    sys.exit(1)
+residue = pattern.sub("", text)
+if residue.strip():
+    print("unexpected axiom audit output", file=sys.stderr)
+    sys.exit(1)
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+for match in entries:
+    axioms = {" ".join(part.split()) for part in match.group(2).split(",")}
+    if not axioms <= allowed:
+        print("unexpected axiom audit output", file=sys.stderr)
+        sys.exit(1)
+PY
 
 echo "PsiQ2 integrity checks passed"
