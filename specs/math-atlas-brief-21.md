@@ -127,7 +127,13 @@ Brief 16e T3. Using GAP and exact arithmetic:
 2. Report the five largest ψ′ values per q and their structure descriptions,
    so near-misses from other configurations (for example an action coming from
    a prime larger than q) are visible.
-3. Do not formalise anything for T4.
+3. The reviewer's restricted calculation (only groups of the form
+   (C_p ⋊ C_ℓ) × cyclic, ℓ ≥ q prime, p the smallest prime ≡ 1 mod ℓ) says B(q)
+   is **not** the general answer: for q = 17, 19, 31, 37, 43, … a configuration
+   with ℓ > q (for example (C₄₇ ⋊ C₂₃) × C_{q²}) beats B(q). Those groups are
+   far outside the SmallGroups range, so do not search for them; just note in
+   the report whether anything in range contradicts B(q) for q = 3, 5, 7.
+4. Do not formalise anything for T4.
 
 ## Report
 
