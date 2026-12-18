@@ -2530,4 +2530,126 @@ lemma exists_direct_eigen_decomposition_of_prime_index_pgroup
     exact ⟨a, c, e, k, haA, horder, (by omega : 1 ≤ e), hcorder, hcnot, hinter, hgenC, hcomm,
       hφa, hφc, hknotmod⟩
 
+
+lemma mulAut_conjNormal_apply_eq_self_of_commute
+    {G : Type*} [Group G] {P : Subgroup G} [P.Normal] {y z : G}
+    (hcomm : Commute z y) (hz : z ∈ P) :
+    MulAut.conjNormal (G := G) (H := P) y ⟨z, hz⟩ = ⟨z, hz⟩ := by
+  apply Subtype.ext
+  simp only [MulAut.conjNormal_apply]
+  have hyz : y * z = z * y := hcomm.symm.eq
+  calc y * z * y⁻¹ = (z * y) * y⁻¹ := by rw [hyz]
+    _ = z := by group
+
+lemma map_zpowers_subtype {G : Type*} [Group G] {P : Subgroup G} (a : P) :
+    (Subgroup.zpowers a).map P.subtype = Subgroup.zpowers (a : G) := by
+  rw [MonoidHom.map_zpowers]
+  rfl
+
+lemma zpowers_pair_sup_subtype_eq {G : Type*} [Group G] {P : Subgroup G}
+    {a c : P}
+    (hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤) :
+    Subgroup.zpowers (a : G) ⊔ Subgroup.zpowers (c : G) = P := by
+  have hmapsup : ((Subgroup.zpowers a ⊔ Subgroup.zpowers c).map P.subtype) =
+      (Subgroup.zpowers a).map P.subtype ⊔ (Subgroup.zpowers c).map P.subtype :=
+    Subgroup.map_sup _ _ _
+  rw [hgen, Subgroup.map_top, map_zpowers_subtype, map_zpowers_subtype] at hmapsup
+  rw [Subgroup.range_subtype] at hmapsup
+  exact hmapsup.symm
+
+lemma zpowers_pair_inf_subtype_eq_bot {G : Type*} [Group G] {P : Subgroup G}
+    {a c : P}
+    (hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers c = ⊥) :
+    Subgroup.zpowers (a : G) ⊓ Subgroup.zpowers (c : G) = ⊥ := by
+  apply le_antisymm
+  · intro x hx
+    rcases hx with ⟨hxa, hxc⟩
+    have hxamap : x ∈ (Subgroup.zpowers a).map P.subtype := by
+      rw [map_zpowers_subtype]
+      exact hxa
+    have hxcmap : x ∈ (Subgroup.zpowers c).map P.subtype := by
+      rw [map_zpowers_subtype]
+      exact hxc
+    obtain ⟨za, hza, hfza⟩ := Subgroup.mem_map.mp hxamap
+    obtain ⟨zc, hzc, hfzc⟩ := Subgroup.mem_map.mp hxcmap
+    have hzac : za = zc := by
+      apply Subtype.coe_injective
+      exact hfza.trans hfzc.symm
+    have hzinf : za ∈ Subgroup.zpowers a ⊓ Subgroup.zpowers c := ⟨hza, hzac ▸ hzc⟩
+    rw [hinter] at hzinf
+    have za1 : za = 1 := hzinf
+    change x = 1
+    calc x = (za : G) := hfza.symm
+      _ = 1 := by rw [za1]; rfl
+  · exact bot_le
+
+/-- If `y` generates `K` in the ambient group, the corresponding element of the
+subgroup type generates `K` internally. -/
+lemma zpowers_subtype_eq_top_of_zpowers_eq
+    {G : Type*} [Group G] {K : Subgroup G} {y : G}
+    (hyK : Subgroup.zpowers y = K) :
+    let yK : K := ⟨y, by rw [← hyK]; exact Subgroup.mem_zpowers y⟩
+    Subgroup.zpowers yK = ⊤ := by
+  classical
+  let yK : K := ⟨y, by rw [← hyK]; exact Subgroup.mem_zpowers y⟩
+  change Subgroup.zpowers yK = ⊤
+  rw [Subgroup.eq_top_iff']
+  intro z
+  have hzG : (z : G) ∈ Subgroup.zpowers y := by
+    rw [hyK]
+    exact z.2
+  obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp hzG
+  apply Subgroup.mem_zpowers_iff.mpr
+  refine ⟨n, ?_⟩
+  apply Subtype.ext
+  change ((yK : K) ^ n : K) = (z : G)
+  change ((yK : G) ^ n) = (z : G)
+  exact hn
+
+lemma commute_of_mulAut_conjNormal_apply_eq_self
+    {G : Type*} [Group G] {P : Subgroup G} [P.Normal] {y : G}
+    {z : P} (h : MulAut.conjNormal (G := G) (H := P) y z = z) :
+    Commute (z : G) y := by
+  have hv := congrArg Subtype.val h
+  have hconj : y * (z : G) * y⁻¹ = (z : G) := by
+    simpa [MulAut.conjNormal_apply] using hv
+  calc (z : G) * y = (y * (z : G) * y⁻¹) * y := by rw [hconj]
+    _ = y * (z : G) := by group
+
+/-- A generating complement element that moves no element of a normal Sylow
+subgroup makes the whole ambient group nilpotent. -/
+lemma exists_moved_sylow_element_of_nonnilpotent
+    {G : Type*} [Group G] [Fintype G] {p : ℕ} [Fact p.Prime]
+    (P : Sylow p G) [P.Normal] {K : Subgroup G} [IsCyclic K] {y : G}
+    (hcomp : Subgroup.IsComplement' (P : Subgroup G) K)
+    (hyK : Subgroup.zpowers y = K)
+    (hnonnil : ¬ Group.IsNilpotent G) :
+    ∃ z : P, MulAut.conjNormal (G := G) (H := (P : Subgroup G)) y z ≠ z := by
+  classical
+  by_contra hnone
+  push_neg at hnone
+  apply hnonnil
+  have hymem : y ∈ K := by
+    rw [← hyK]
+    exact Subgroup.mem_zpowers y
+  let yK : K := ⟨y, hymem⟩
+  have hytop : Subgroup.zpowers yK = ⊤ := by
+    dsimp [yK]
+    exact zpowers_subtype_eq_top_of_zpowers_eq hyK
+  have hcenty : yK ∈ centralizerIn (P : Subgroup G) K := by
+    rw [mem_centralizerIn]
+    intro z
+    exact (commute_of_mulAut_conjNormal_apply_eq_self (hnone z)).eq
+  have hZtop : centralizerIn (P : Subgroup G) K = ⊤ := by
+    apply top_le_iff.mp
+    rw [← hytop]
+    exact Subgroup.zpowers_le_of_mem hcenty
+  have hcentral : ∀ f : K, f ∈ centralizerIn (P : Subgroup G) K := by
+    intro f
+    rw [hZtop]
+    trivial
+  haveI : Group.IsNilpotent P := IsPGroup.isNilpotent P.isPGroup
+  exact Group.nilpotent_of_mulEquiv
+    (mulEquivProdOfCentralisingComplement (G := G) hcomp hcentral)
+
 end PsiQ2
