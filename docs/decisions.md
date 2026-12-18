@@ -1986,3 +1986,23 @@ Headline structural results:
   documented in corrections.md — implementation bug fix, rules unchanged.
 - No pushed ref was moved or force-updated this brief. `brief-15` untouched.
 - Nothing called new/novel/a discovery anywhere; no external posting.
+
+## Brief 16b — outcomes (2026-12-18)
+
+Short finishing brief triggered by the independent review's exact-constant search
+finding. Total elapsed: one session (~3 h), no time plan needed at this scale;
+actuals: searches ~40 min, proofs ~50 min, verification ~40 min, sheet/push the rest.
+
+- Entry 1 (cp 5/21 class 2, odd): **implied** — Das–Nath 2011 Thm 4.3 was in the
+  literature all along; only the exact-constant search found it.
+- Entry 3 (squarefree orders 3/4 cyclic): **implied** (elementary proof,
+  proofs_16b.md Proof 2; GAP-exhaustive over squarefree orders <= 255).
+- Entry 8 (z 1/12 metabelian): **implied** (elementary proof, Proof 1;
+  GAP-exhaustive over orders <= 255).
+- Entry 5: narrowed to the q^2 residual case by HLM 2019 Thm A; data shows the
+  residual extremal family C7:C9 at 679/2623, far below threshold.
+- outcomes_v3.json: statements 26 known / 195 implied / 66 refuted /
+  93 needs-review; families 20/60/18/55. Expert sheet v3 has 5 entries.
+- Lesson recorded: exact-constant and extremal-name search is a distinct,
+  necessary pass — the earlier thematic searches missed a paper containing the
+  exact constant in its main theorem.

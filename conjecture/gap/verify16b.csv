@@ -1,0 +1,9 @@
+nonabelian_le11	6,1;8,3;8,4;10,1
+casecheck	6,1	nilclass=na	indexGZ=6	derlen=2	centralquot_order=6
+casecheck	8,3	nilclass=2	indexGZ=4	derlen=2	centralquot_order=4
+casecheck	8,4	nilclass=2	indexGZ=4	derlen=2	centralquot_order=4
+casecheck	10,1	nilclass=na	indexGZ=10	derlen=2	centralquot_order=10
+sl23	z=2	index=12	derlen=3	coprime_echo_expected_zratio=1/12
+proof2_squarefree_le255	total_noncyclic=132	above3/4=0	at3/4=99	below=33
+proof1_le255	tested=1448	nonmetabelian=0	violations=
+q8_capability	groups_le255_with_central_quot_Q8=0
