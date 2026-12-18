@@ -1,4 +1,4 @@
-import PsiQ2.AAI
+import PsiQ2.Thm31
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -55,7 +55,15 @@ import PsiQ2.AAI
 #print axioms PsiQ2.centralizerIn_zpowers_b_ne_top
 #print axioms PsiQ2.lemma24_case3_proved
 #print axioms PsiQ2.lemma24Statement_proved
+#print axioms PsiQ2.exists_mul_add_pow_one_add
+#print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
+#print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+#print axioms PsiQ2.pgroup_cyclic_index_p
 #print axioms PsiQ2.main_conditional_with_lemma24
+#print axioms PsiQ2.exists_mul_add_pow_one_add
+#print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
+#print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+#print axioms PsiQ2.pgroup_cyclic_index_p
 #print axioms PsiQ2.main_conditional
 #print axioms PsiQ2.zpower_case3_ratio_antitone
 #print axioms PsiQ2.zpower_case3_ratio_le_base
@@ -63,6 +71,10 @@ import PsiQ2.AAI
 #print axioms PsiQ2.card_zpower_pair_case3
 #print axioms PsiQ2.psiRatio_case3_sylow_le
 #print axioms PsiQ2.false_of_primeIndexCase3_v2
+#print axioms PsiQ2.exists_mul_add_pow_one_add
+#print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
+#print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+#print axioms PsiQ2.pgroup_cyclic_index_p
 #print axioms PsiQ2.main_conditional_v2
 
 #print axioms PsiQ2.card_le_psi
@@ -82,4 +94,86 @@ import PsiQ2.AAI
 #print axioms PsiQ2.isCyclic_of_psiC_le_psi
 #print axioms PsiQ2.aai_strict
 #print axioms PsiQ2.aaiStatement_proved
+#print axioms PsiQ2.exists_mul_add_pow_one_add
+#print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
+#print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+#print axioms PsiQ2.pgroup_cyclic_index_p
 #print axioms PsiQ2.main_conditional_v3
+
+#print axioms PsiQ2.isPrimePow_of_minFac_eq_maxPrimeFac
+#print axioms PsiQ2.isPGroup_of_minFac_eq_maxPrimeFac
+#print axioms PsiQ2.sylow_complement_in_zpowers_of_prime_index
+#print axioms PsiQ2.maxPrimeFac_complement_sylow_eq
+#print axioms PsiQ2.sylow_map_subtype_of_complement
+#print axioms PsiQ2.exists_normal_sylow_of_cyclic_smaller_sylow
+#print axioms PsiQ2.sylow_normal_of_cyclic_smaller_sylow
+#print axioms PsiQ2.isCyclic_sylow_of_exists_cyclic
+#print axioms PsiQ2.thm31_split
+#print axioms PsiQ2.modEq_one_prime_pow_pred_of_pow_prime_modEq_one
+#print axioms PsiQ2.mulAut_pow_apply_eq_pow
+#print axioms PsiQ2.modEq_one_prime_pow_pred_of_mulAut
+#print axioms PsiQ2.not_prime_pow_dvd_cyclotomic_sum_of_modEq_one
+#print axioms PsiQ2.pow_mul_eq_central_factor_aux
+#print axioms PsiQ2.pow_mul_eq_central_factor
+#print axioms PsiQ2.pow_mul_eq_mul_pow_of_central_factor_prime
+#print axioms PsiQ2.normal_of_prime_index_in_pgroup
+#print axioms PsiQ2.exists_not_mem_of_prime_index
+#print axioms PsiQ2.sup_zpowers_eq_top_of_prime_index
+#print axioms PsiQ2.exists_card_pow_of_prime_index_in_noncommutative_pgroup
+#print axioms PsiQ2.cyclic_prime_index_conj_exponent
+#print axioms PsiQ2.exists_central_factor_of_conj_exponent
+#print axioms PsiQ2.correction_factor_of_central_factor
+#print axioms PsiQ2.mem_zpowers_pow_of_order_le_prime_pow
+#print axioms PsiQ2.orderOf_pow_le_of_no_order_prime_outside
+#print axioms PsiQ2.exists_order_prime_outside_of_correction
+#print axioms PsiQ2.exists_card_pow_of_prime_index_pgroup
+#print axioms PsiQ2.zpowers_coe_eq_of_zpowers_eq_top
+#print axioms PsiQ2.cyclic_prime_index_conj_exponent_ambient
+#print axioms PsiQ2.exists_order_prime_not_mem_of_exponent_data
+#print axioms PsiQ2.exists_order_prime_not_mem_of_prime_index_card_prime_sq
+#print axioms PsiQ2.cyclic_prime_index_conj_exponent_commutative
+#print axioms PsiQ2.exists_order_prime_not_mem_of_prime_index_pgroup
+#print axioms PsiQ2.conj_pow_pow_eq_central_factor_mul
+#print axioms PsiQ2.pow_pair_eq_mul_pow_of_central_factor_prime
+#print axioms PsiQ2.exists_pow_mul_pow_eq_of_sup_eq_top
+#print axioms PsiQ2.zpowers_inf_eq_bot_of_order_prime_not_mem
+#print axioms PsiQ2.exists_conj_exponent_data_of_prime_index_pgroup
+#print axioms PsiQ2.dvd_prime_power_pred_of_prime_power_dvd_mul
+#print axioms PsiQ2.mem_closure_prime_layer_of_pow_eq_one
+#print axioms PsiQ2.central_prime_layer_of_conj_exponent
+#print axioms PsiQ2.exists_prime_layer_form_of_pow_eq_one
+#print axioms PsiQ2.exists_mul_modEq_of_coprime_prime
+#print axioms PsiQ2.central_translation_trivial_of_unipotent
+#print axioms PsiQ2.conj_eq_of_mul_central_right
+#print axioms PsiQ2.exists_eigenvector_of_nonunipotent_form
+#print axioms PsiQ2.not_mem_of_mulAut_mem_of_fixed_generator
+#print axioms PsiQ2.exists_eigen_order_prime_not_mem_of_fixed_generator
+#print axioms PsiQ2.commute_of_moved_eigenvector_of_prime_layer
+#print axioms PsiQ2.zpowers_join_eq_top_of_order_prime_not_mem
+#print axioms PsiQ2.closure_pair_eq_top_of_zpowers_join
+#print axioms PsiQ2.mulAut_apply_eq_self_of_fixed_zpower_generators
+#print axioms PsiQ2.exists_commuting_eigenvector_of_prime_index_pgroup
+#print axioms PsiQ2.mem_normal_sylow_of_orderOf_prime_power
+#print axioms PsiQ2.pow_pred_dvd_div_of_pow_dvd
+#print axioms PsiQ2.exists_prime_power_mem_normal_sylow_of_prime_index
+#print axioms PsiQ2.cyclic_prime_power_subgroupOf_sylow
+#print axioms PsiQ2.orderOf_pow_prime_pred
+#print axioms PsiQ2.exists_eigen_order_prime_not_mem_of_fixed_generator_commutative
+#print axioms PsiQ2.exists_direct_eigen_decomposition_of_prime_index_pgroup
+#print axioms PsiQ2.mulAut_conjNormal_apply_eq_self_of_commute
+#print axioms PsiQ2.map_zpowers_subtype
+#print axioms PsiQ2.zpowers_pair_sup_subtype_eq
+#print axioms PsiQ2.zpowers_pair_inf_subtype_eq_bot
+#print axioms PsiQ2.zpowers_subtype_eq_top_of_zpowers_eq
+#print axioms PsiQ2.commute_of_mulAut_conjNormal_apply_eq_self
+#print axioms PsiQ2.exists_moved_sylow_element_of_nonnilpotent
+#print axioms PsiQ2.odd_of_maxPrimeFac_of_nonnilpotent
+#print axioms PsiQ2.mulAut_conjNormal_apply_eq_self_of_commute_subtype
+#print axioms PsiQ2.thm31_trichotomy
+#print axioms PsiQ2.thm31Statement_proved
+
+#print axioms PsiQ2.exists_mul_add_pow_one_add
+#print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
+#print axioms PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+#print axioms PsiQ2.pgroup_cyclic_index_p
+#print axioms PsiQ2.main

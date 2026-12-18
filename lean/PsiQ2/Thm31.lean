@@ -2819,6 +2819,258 @@ theorem thm31_trichotomy
           _ = p ^ ((e + 1) - 1) := by congr 1
 
 
+lemma exists_mul_add_pow_one_add (m d j : ℕ) (hqq : m ∣ d * d) :
+    ∃ t : ℕ, (1 + d) ^ j = 1 + j * d + t * m := by
+  induction j with
+  | zero => exact ⟨0, by simp⟩
+  | succ j ih =>
+      obtain ⟨t, ht⟩ := ih
+      obtain ⟨r, hr⟩ := hqq
+      refine ⟨j * r + t * (1 + d), ?_⟩
+      calc (1 + d) ^ (j + 1) = (1 + d) ^ j * (1 + d) := pow_succ (1 + d) j
+        _ = (1 + j * d + t * m) * (1 + d) := by rw [ht]
+        _ = 1 + (j + 1) * d + (j * r + t * (1 + d)) * m := by
+          have hd : d * d = m * r := hr
+          nlinarith
+
+/-- Scale an outside prime-order generator so that its conjugation exponent on
+the cyclic maximal subgroup is the standard modular-group exponent. -/
+lemma conjugation_exponent_normal_form_of_noncommute
+    {H : Type*} [Group H] [Fintype H] {p e s : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {a b : H} (he : 2 ≤ e)
+    (horder : orderOf a = p ^ e)
+    (hconj : b * a * b⁻¹ = a ^ s)
+    (hcong : s ≡ 1 [MOD p ^ (e - 1)])
+    (hsnotp : ¬ p ∣ s)
+    (hnotcomm : ¬ Commute a b) :
+    ∃ j : ℕ, p.Coprime j ∧
+      (b ^ j) * a * (b ^ j)⁻¹ = a ^ (1 + p ^ (e - 1)) := by
+  classical
+  let q : ℕ := p ^ (e - 1)
+  have hsge1 : 1 ≤ s := by
+    by_contra hlt
+    have hs0 : s = 0 := by omega
+    exact hsnotp (hs0.symm ▸ dvd_zero p)
+  have hqpos : 0 < q := pow_pos hp.pos _
+  have hdvdsub : q ∣ s - 1 := by
+    dsimp [q]
+    exact (Nat.modEq_iff_dvd' hsge1).mp hcong.symm
+  obtain ⟨l, hl⟩ := hdvdsub
+  have hs_eq : s = 1 + q * l := by
+    calc s = 1 + (s - 1) := by omega
+      _ = 1 + q * l := by rw [hl]
+  have hpq : p * q = p ^ e := by
+    dsimp [q]
+    calc p * p ^ (e - 1) = p ^ 1 * p ^ (e - 1) := by rw [pow_one]
+      _ = p ^ (1 + (e - 1)) := (pow_add p 1 (e - 1)).symm
+      _ = p ^ e := by congr 1; omega
+  have hqq : p ^ e ∣ (q * l) * (q * l) := by
+    have hqsq : p ^ e ∣ q * q := by
+      have hqqpow : q * q = p ^ (2 * (e - 1)) := by
+        dsimp [q]
+        rw [← pow_add, ← two_mul]
+      rw [hqqpow]
+      exact pow_dvd_pow p (by omega)
+    exact hqsq.trans ⟨l * l, by ring⟩
+  have hplnot : ¬ p ∣ l := by
+    intro hpl
+    apply hnotcomm
+    obtain ⟨u, hu⟩ := hpl
+    have hcongfull : s ≡ 1 [MOD p ^ e] := by
+      have hsform : s = 1 + u * p ^ e := by
+        calc s = 1 + q * l := hs_eq
+          _ = 1 + q * (p * u) := by rw [hu]
+          _ = 1 + u * p ^ e := by
+            congr 1
+            calc q * (p * u) = (p * q) * u := by ring
+              _ = p ^ e * u := by rw [hpq]
+              _ = u * p ^ e := mul_comm _ _
+      rw [hsform]
+      exact (Nat.modEq_zero_iff_dvd.mpr ⟨u, by rw [mul_comm]⟩).add_left 1
+    have hconjplain : b * a * b⁻¹ = a := by
+      calc b * a * b⁻¹ = a ^ s := hconj
+        _ = a ^ 1 := by
+          rw [pow_eq_pow_iff_modEq, horder]
+          exact hcongfull
+        _ = a := pow_one a
+    have hmul : b * a = a * b := by
+      calc b * a = (b * a * b⁻¹) * b := by group
+        _ = a * b := by rw [hconjplain]
+    exact hmul.symm
+  have hlcop : l.Coprime p := ((Nat.Prime.coprime_iff_not_dvd hp).mpr hplnot).symm
+  obtain ⟨j, hjmod⟩ := exists_mul_modEq_of_coprime_prime hp (d := l) (t := 1) hlcop
+  have hjcop' : p.Coprime j := by
+    rw [Nat.Prime.coprime_iff_not_dvd hp]
+    intro hdiv
+    have hzeroj : j ≡ 0 [MOD p] := Nat.modEq_zero_iff_dvd.mpr hdiv
+    have hzeroprod : j * l ≡ 0 [MOD p] := by
+      have hmul := hzeroj.mul_right l
+      simpa using hmul
+    have h10 : (1 : ℕ) ≡ 0 [MOD p] := hjmod.trans hzeroprod
+    exact hp.ne_one (Nat.dvd_one.mp (Nat.modEq_zero_iff_dvd.mp h10))
+  refine ⟨j, hjcop', ?_⟩
+  obtain ⟨t, ht⟩ := exists_mul_add_pow_one_add (p ^ e) (q * l) j hqq
+  have hsj : s ^ j = 1 + j * (q * l) + t * p ^ e := by
+    rw [hs_eq]
+    exact ht
+  have hjpos : 0 < j := by
+    by_contra hnot
+    have hj0 : j = 0 := by omega
+    rw [hj0] at hjmod
+    simp at hjmod
+    exact hp.ne_one (Nat.dvd_one.mp (Nat.modEq_zero_iff_dvd.mp hjmod))
+  have hlpos : 0 < l := Nat.pos_of_ne_zero (fun hl0 => hplnot (hl0.symm ▸ dvd_zero p))
+  have hjlpos : 1 ≤ j * l := Nat.succ_le_of_lt (Nat.mul_pos hjpos hlpos)
+  obtain ⟨u, hu⟩ := (Nat.modEq_iff_dvd' hjlpos).mp hjmod
+  have hjl : j * l = 1 + p * u := by omega
+  have hsjnorm : s ^ j = (1 + q) + (u + t) * p ^ e := by
+    nlinarith [hsj, hjl, hpq]
+  have hpe1 : a ^ (p ^ e) = 1 := by
+    rw [← horder]
+    exact pow_orderOf_eq_one a
+  have hpow_congr : a ^ (s ^ j) = a ^ (1 + q) := by
+    calc a ^ (s ^ j) = a ^ ((1 + q) + (u + t) * p ^ e) := by rw [hsjnorm]
+      _ = a ^ (1 + q) * a ^ ((u + t) * p ^ e) := by rw [pow_add]
+      _ = a ^ (1 + q) * (a ^ (p ^ e)) ^ (u + t) := by
+        congr 1
+        rw [mul_comm (u + t) (p ^ e), pow_mul]
+      _ = a ^ (1 + q) := by rw [hpe1, one_pow, mul_one]
+  have hφ : (MulAut.conj b) a = a ^ s := hconj
+  have hiter : ((MulAut.conj b) ^ j) a = a ^ (s ^ j) :=
+    mulAut_pow_apply_eq_pow (MulAut.conj b) a s j hφ
+  have hact : (MulAut.conj (b ^ j)) a = a ^ (1 + q) := by
+    calc (MulAut.conj (b ^ j)) a = ((MulAut.conj b) ^ j) a := by rw [map_pow]
+      _ = a ^ (s ^ j) := hiter
+      _ = a ^ (1 + q) := hpow_congr
+  change (b ^ j) * a * (b ^ j)⁻¹ = a ^ (1 + q)
+  exact hact
+
+/-- A coprime power of a finite-order element generates the same cyclic
+subgroup. -/
+lemma zpowers_pow_eq_zpowers_of_orderOf_coprime
+    {H : Type*} [Group H] [Fintype H] {b : H} {j : ℕ}
+    (h : (orderOf b).Coprime j) :
+    Subgroup.zpowers (b ^ j) = Subgroup.zpowers b := by
+  classical
+  have hbjorder : orderOf (b ^ j) = orderOf b := h.orderOf_pow
+  apply Subgroup.eq_of_le_of_card_ge
+  · exact Subgroup.zpowers_le_of_mem (Subgroup.npow_mem_zpowers b j)
+  · rw [Nat.card_zpowers, Nat.card_zpowers, hbjorder]
+
+/-- **Gorenstein 5.3.4, cyclic-maximal odd `p`-group classification.**  This is
+the project's own proof of the classification input used in HLM Theorem 3.1.
+The modular alternative is recorded by the equivalent standard conjugation
+exponent `1 + p^(e-1)`. -/
+theorem pgroup_cyclic_index_p
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    (hpH : IsPGroup p H) (A : Subgroup H) [IsCyclic A]
+    (hAindex : A.index = p) :
+    IsCyclic H ∨
+      (∃ a b : H, ∃ e : ℕ,
+        Subgroup.zpowers a = A ∧ orderOf a = p ^ e ∧ orderOf b = p ∧ b ∉ A ∧
+        Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥ ∧
+        Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ ∧ Commute a b) ∨
+      (∃ a b : H, ∃ e : ℕ,
+        Subgroup.zpowers a = A ∧ orderOf a = p ^ e ∧ 2 ≤ e ∧ orderOf b = p ∧ b ∉ A ∧
+        Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥ ∧
+        Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ ∧ ¬ Commute a b ∧
+        b * a * b⁻¹ = a ^ (1 + p ^ (e - 1))) := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  haveI : A.Normal := normal_of_prime_index_in_pgroup hp hpH A hAindex
+  by_cases hcy : IsCyclic H
+  · exact Or.inl hcy
+  · obtain ⟨e0, hcardA0, hcardH0⟩ :=
+      exists_card_pow_of_prime_index_pgroup hp hpH A hAindex
+    obtain ⟨b0, hb0not, hb0order⟩ :=
+      exists_order_prime_not_mem_of_prime_index_pgroup hp hpodd hpH A hAindex hcy
+    have hb0interA : Subgroup.zpowers b0 ⊓ A = ⊥ :=
+      zpowers_inf_eq_bot_of_order_prime_not_mem hp hb0order hb0not
+    have hgenAb0 : A ⊔ Subgroup.zpowers b0 = ⊤ :=
+      sup_zpowers_eq_top_of_prime_index hp A hAindex hb0not
+    by_cases he1 : e0 = 1
+    · -- the elementary abelian order-`p²` case
+      have hcommH : IsMulCommutative H := by
+        have hcardsq : Nat.card H = p ^ 2 := by
+          rw [hcardH0, he1]
+        exact IsPGroup.isMulCommutative_of_card_eq_prime_sq hcardsq
+      obtain ⟨a0, hag⟩ := IsCyclic.exists_generator (α := A)
+      let a : H := a0
+      have hztop : Subgroup.zpowers a0 = ⊤ := (Subgroup.zpowers a0).eq_top_iff'.mpr hag
+      have haA : Subgroup.zpowers a = A := zpowers_coe_eq_of_zpowers_eq_top (A := A) hztop
+      have hordera : orderOf a = p ^ 1 := by
+        dsimp [a]
+        rw [Subgroup.orderOf_coe, orderOf_eq_card_of_forall_mem_zpowers hag, hcardA0, he1]
+      have hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers b0 = ⊤ := by
+        rw [haA]
+        exact hgenAb0
+      have hinterCA : Subgroup.zpowers b0 ⊓ Subgroup.zpowers a = ⊥ := by
+        rw [haA]
+        exact hb0interA
+      have hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers b0 = ⊥ := by
+        rw [inf_comm]
+        exact hinterCA
+      refine Or.inr (Or.inl ⟨a, b0, 1, haA, hordera, hb0order, hb0not, hinter, hgen, ?_⟩)
+      exact isMulCommutative_iff.mp hcommH a b0
+    · -- exponent at least two: use the conjugation exponent data
+      have he0ge2 : 2 ≤ e0 := by
+        have he0ne0 : e0 ≠ 0 := by
+          intro he00
+          have hcardprime : Nat.card H = p := by
+            rw [hcardH0, he00]
+            simp
+          exact hcy (isCyclic_of_prime_card hcardprime)
+        omega
+      have hcardbig : p ^ 2 ≤ Nat.card A := by
+        rw [hcardA0]
+        exact pow_le_pow_right₀ hp.pos he0ge2
+      obtain ⟨a, e, s, haA, hordera, he, hconj, hcong, hsnotp⟩ :=
+        exists_conj_exponent_data_of_prime_index_pgroup hp hpodd hpH A hAindex hcardbig b0 hb0not
+      have hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers b0 = ⊤ := by
+        rw [haA]
+        exact hgenAb0
+      have hinterCA : Subgroup.zpowers b0 ⊓ Subgroup.zpowers a = ⊥ := by
+        rw [haA]
+        exact hb0interA
+      have hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers b0 = ⊥ := by
+        rw [inf_comm]
+        exact hinterCA
+      by_cases hcommab : Commute a b0
+      · exact Or.inr (Or.inl ⟨a, b0, e, haA, hordera, hb0order, hb0not, hinter, hgen, hcommab⟩)
+      · obtain ⟨j, hjcop, hnormalconj⟩ :=
+          conjugation_exponent_normal_form_of_noncommute hp hpodd he hordera hconj hcong hsnotp hcommab
+        let b : H := b0 ^ j
+        have hordercop : (orderOf b0).Coprime j := by
+          rw [hb0order]
+          exact hjcop
+        have hbjorder : orderOf b = p := by
+          dsimp [b]
+          rw [hordercop.orderOf_pow, hb0order]
+        have hzpow : Subgroup.zpowers b = Subgroup.zpowers b0 := by
+          dsimp [b]
+          exact zpowers_pow_eq_zpowers_of_orderOf_coprime hordercop
+        have hbjnot : b ∉ A := by
+          intro hbjmem
+          have hzle : Subgroup.zpowers b ≤ A := Subgroup.zpowers_le_of_mem hbjmem
+          rw [hzpow] at hzle
+          exact hb0not (hzle (Subgroup.mem_zpowers b0))
+        have hgenj : Subgroup.zpowers a ⊔ Subgroup.zpowers b = ⊤ := by
+          rw [hzpow]
+          exact hgen
+        have hinterj : Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥ := by
+          rw [hzpow]
+          exact hinter
+        have hnotcommj : ¬ Commute a b := by
+          intro hcj
+          apply hcommab
+          -- since the power generates the same cyclic subgroup, `b0` is a power of `b`
+          have hb0mem : b0 ∈ Subgroup.zpowers b := by
+            rw [hzpow]
+            exact Subgroup.mem_zpowers b0
+          exact commute_of_mem_zpowers_of_commute hcj (Subgroup.mem_zpowers a) hb0mem
+        exact Or.inr (Or.inr ⟨a, b, e, haA, hordera, he, hbjorder, hbjnot, hinterj, hgenj,
+          hnotcommj, hnormalconj⟩)
+
 /-- The encoded Theorem 3.1 input is now proved. -/
 theorem thm31Statement_proved : Thm31Statement.{u} := by
   intro G instG instF r hmax x hindex
