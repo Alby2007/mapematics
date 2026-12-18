@@ -74,9 +74,17 @@ The argument follows the proof of Theorem A in \[5\], which uses the hypothesis 
 
 For G = C<sub>7</sub> ⋊ C<sub>9</sub> with action kernel of order 3, we have u = 7/43, z = ψ(C<sub>3</sub>)/ψ(C<sub>9</sub>) = 7/61 and c = 1. Directly, ψ(G) = 43 · 7 + 7 · 54 = 679 and ψ(C<sub>63</sub>) = 43 · 61 = 2623.
 
-**Conjecture 3.** *Equality holds in Theorem 1 if and only if G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1.*
+**Theorem 3.** *Equality holds in Theorem 1 if and only if G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1, where C<sub>9</sub> acts on C<sub>7</sub> with kernel of order 3.*
 
-Every group of odd order at most 2000 in the scope of Theorem 1 satisfies the bound, and exactly ten attain it, all of this form (orders 63m for m = 1, 5, 11, 13, 17, 19, 23, 25, 29, 31). The proof above suggests the route: run the same induction with ≥ in place of \>. Equality in (4b) forces P ≅ C<sub>7</sub>, F cyclic and \[F : Z\] = 3 with 9 ∥ \|F\|. What remains is to write out the absorption of central cyclic factors.
+*Proof.* Write G<sub>63</sub> = C<sub>7</sub> ⋊ C<sub>9</sub> for the group of Section 4. If G ≅ G<sub>63</sub> × C<sub>m</sub> with (m, 63) = 1, then ψ(G) = ψ(G<sub>63</sub>)ψ(C<sub>m</sub>) and ψ(C<sub>n</sub>) = ψ(C<sub>63</sub>)ψ(C<sub>m</sub>) by coprimality, so ψ′(G) = ψ′(G<sub>63</sub>) = 679/2623.
+
+For the converse we induct on n, running the argument of Section 3 with the weak inequality ψ′(G) ≥ 679/2623 in place of the strict one. Step 1 is unchanged: the index bound \[G : ⟨x⟩\] \< 2r is already strict, because (2623/2037)(r + 1) \< 2r. Steps 2 and 3 go through as before, and the exceptional case of (T4) is impossible because it forces ψ′(G) \< 121/521 \< 679/2623. We reach Step 4 with P a cyclic normal Sylow r-subgroup, r ≥ 5, and G = P ⋊ F with 9 ∣ s = \|F\|.
+
+> (4a) If Z = F, then ψ′(F) = ψ′(G) = 679/2623, and F is odd, non-nilpotent, has smallest prime divisor 3, satisfies 9 ∣ \|F\| and has smaller order than G. By induction F ≅ G<sub>63</sub> × C<sub>m′</sub> with (m′, 63) = 1. Since 7 ∣ \|F\| and (\|F\|, r) = 1, we have r ≠ 7, and r ≠ 3 as before. Now P is cyclic of order r<sup>a</sup> and central, so G = P × F ≅ G<sub>63</sub> × C<sub>m′</sub> × C<sub>r<sup>a</sup></sub> ≅ G<sub>63</sub> × C<sub>m′r<sup>a</sup></sub> with (m′r<sup>a</sup>, 63) = 1.
+>
+> (4b) If Z \< F, then ψ′(G) = (1 − u)z + uc = 679/2623 with u ≤ 7/43, z ≤ 7/61 and c ≤ 1. The expression is strictly increasing in z, since 1 − u \> 0, and in c, since u \> 0; and at the boundary values it is strictly increasing in u, since there c − z \> 0. So equality forces u = 7/43, z = 7/61 and c = 1. Since u decreases strictly in r and in a, u = 7/43 forces r = 7 and \|P\| = 7. By (T3), c = 1 forces F cyclic. In the factorisation of the bound for z over the primes ℓ ∣ s, every factor is at most 1, the factor 7/61 requires ℓ = 3 with 9 ∥ s and \[s : d\] = 3, and every other strict factor is smaller than 7/61; so z = 7/61 forces \[F : Z\] = 3 and 9 ∥ \|F\|. Write \|F\| = 9m with (m, 3) = 1. Then F ≅ C<sub>9</sub> × C<sub>m</sub>, and 7 ∤ m because P is the Sylow 7-subgroup. The 3′-part C<sub>m</sub> of F lies in Z, so it centralises P, while the C<sub>9</sub> factor acts on P ≅ C<sub>7</sub> with kernel of order 3. Of the two automorphisms of C<sub>7</sub> of order 3, one is the inverse of the other, and replacing the generator of C<sub>9</sub> by its inverse shows the two semidirect products are isomorphic. Hence P ⋊ C<sub>9</sub> ≅ G<sub>63</sub> and G ≅ G<sub>63</sub> × C<sub>m</sub> with (m, 63) = 1. ∎
+
+Every group of odd order at most 2000 in the scope of Theorem 1 satisfies the bound, and exactly ten attain it, all of this form (orders 63m for m = 1, 5, 11, 13, 17, 19, 23, 25, 29, 31), in agreement with Theorem 3.
 
 ## 5. Formal verification
 
@@ -88,7 +96,7 @@ theorem PsiQ2.main (G : Type u) [Group G] [Fintype G] : ResidualQ2Statement G
 
 where ResidualQ2Statement G says: if \|G\| is odd, its smallest prime factor is 3, 9 divides \|G\| and G is not nilpotent, then ψ(G)/ψ(\|G\|) ≤ 679/2623, with ψ(G) defined as the sum of orderOf g over g ∈ G and ψ(m) proved equal to ψ of an actual cyclic group of order m. The theorem takes no hypotheses beyond these, and \#print axioms reports only Lean’s standard axioms (propext, Classical.choice, Quot.sound). There is no sorry, no native_decide and no additional axiom. The formalisation proves all of the following:
 
-- (T1), (T2) and the cyclic estimates u ≤ 7/43, z ≤ 7/61 and the computation (2.1).
+- (T1), (T2) and the cyclic estimates u ≤ 7/43, z ≤ 7/61 and the computation (2.1), together with their equality cases u = 7/43, z = 7/61.
 
 - The theorem of Amiri, Jafarian Amiri and Isaacs (T3), in its strict form, following the reproduction of the proof in \[6\].
 
@@ -96,9 +104,21 @@ where ResidualQ2Statement G says: if \|G\| is odd, its smallest prime factor is 
 
 - Theorem 3.1 of \[3\] (T4) in full, including K ≤ X. Its proof needs the structure of p-groups, p odd, with a cyclic subgroup of index p; this was proved directly, not taken from a reference, and a Maschke-type step was replaced by an explicit eigenvector argument.
 
-The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorem 1 only. Corollary 2 additionally relies on \[4\] and \[5\], and Conjecture 3 is not formalised.
+Theorem 3 is formalised as equality_iff, an if and only if statement characterising the equality case, and the bound and the characterisation are packaged together as main_sharp:
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-20 (commit 74caf54), Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+```lean
+theorem PsiQ2.equality_iff (G : Type u) [Group G] [Fintype G] :
+    psiRatio G = 679 / 2623 ↔ IsExtremal63 G
+
+theorem PsiQ2.main_sharp (G : Type u) [Group G] [Fintype G] :
+    psiRatio G ≤ 679 / 2623 ∧ (psiRatio G = 679 / 2623 ↔ IsExtremal63 G)
+```
+
+(hypotheses as in Theorem 1 omitted here), where IsExtremal63 G says that G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> for some m ≥ 1 with (m, 63) = 1. Both depend only on Lean’s standard axioms.
+
+The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorems 1 and 3. Corollary 2 additionally relies on \[4\] and \[5\], which we have not formalised.
+
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-21, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
 
 ## 6. How the result was found
 
