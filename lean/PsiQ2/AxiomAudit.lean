@@ -1,4 +1,4 @@
-import PsiQ2.Assembly
+import PsiQ2.Lemma24
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -42,4 +42,18 @@ import PsiQ2.Assembly
 #print axioms PsiQ2.step4a_false_of_centralising_complement
 #print axioms PsiQ2.step4_false
 #print axioms PsiQ2.false_of_nilpotent_case
+#print axioms PsiQ2.orderOf_mul_eq_lcm_of_commute_zpowers_inf_bot
+#print axioms PsiQ2.psi_zpower_pair_eq_hlm
+#print axioms PsiQ2.psi_lt_of_subgroup_ne_top
+#print axioms PsiQ2.zpowerConjAction_fixedPointFree_of_not_centralizing
+#print axioms PsiQ2.orderOf_mul_eq_orderOf_of_fixedPointFree_of_action
+#print axioms PsiQ2.sum_lcm_zpower_pair_eq
+#print axioms PsiQ2.psi_eq_sum_zpower_triple
+#print axioms PsiQ2.sum_zpower_triple_cosets_noncentral
+#print axioms PsiQ2.sum_zpower_triple_cosets_central
+#print axioms PsiQ2.psi_zpower_case3_eq_centralizer_formula
+#print axioms PsiQ2.centralizerIn_zpowers_b_ne_top
+#print axioms PsiQ2.lemma24_case3_proved
+#print axioms PsiQ2.lemma24Statement_proved
+#print axioms PsiQ2.main_conditional_with_lemma24
 #print axioms PsiQ2.main_conditional

@@ -8,8 +8,10 @@ import Mathlib.Tactic.FieldSimp
 # Assembly of the conditional residual `q²` proof
 
 This file contains the structural induction and the named assembly lemmas used
-in the proof of `main_conditional`.  External published inputs remain explicit
-hypotheses of the main theorem; they are never assumed globally.
+in the proof of `main_conditional_with_lemma24`.  External published inputs
+remain explicit hypotheses of that intermediate theorem; they are never assumed
+globally.  `PsiQ2/Lemma24.lean` discharges the Lemma 2.4 input and defines the
+final three-input `main_conditional`.
 -/
 
 attribute [local instance] Fintype.ofFinite
@@ -668,10 +670,11 @@ theorem false_of_nilpotent_case
   hnonnil hnil
 
 /-- The residual `q²` theorem, proved conditionally on the four explicitly
-named published inputs.  The hypotheses are universe-local to `u`, which is
-exactly the strength needed for the subgroups and complements occurring in the
-proof. -/
-theorem main_conditional
+named published inputs.  This intermediate form keeps HLM Lemma 2.4 as a
+hypothesis; the proved first-principles version is supplied in `Lemma24.lean`.
+The hypotheses are universe-local to `u`, which is exactly the strength
+needed for the subgroups and complements occurring in the proof. -/
+theorem main_conditional_with_lemma24
     (H_AAI : AAIStatement.{u})
     (H_Thm9 : Thm9Statement.{u})
     (H_Thm31 : Thm31Statement.{u})

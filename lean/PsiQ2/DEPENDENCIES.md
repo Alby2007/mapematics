@@ -35,14 +35,14 @@ There is currently no `blueprint-sorry` row.
 | Draft Step 2 (A3) | `exists_normal_cyclic_sylow_of_small_index` | proved | stage 4 / T-Step2 | Slightly more general than the draft row: it needs only that `r` is a prime divisor of the odd group order, not explicitly that `r` is the largest prime divisor. |
 | Index-divisibility arithmetic in draft Step 3 (A4) | `zpowers_index_eq_of_dvd_of_lt_two_mul` | proved | stage 5 support | Positive index `<2r` divisible by prime `r` equals `r`. |
 | Draft Step 3 trichotomy input | `Thm31Statement` | hypothesis | HLM Comm. Algebra 47 (2019), Theorem 3.1 | Encoded as `H_Thm31`; see the docstring in `Main.lean`. |
-| Draft Step 3 exceptional-case estimate input | `Lemma24Statement` | hypothesis | HLM Lemma 2.4 | Encoded as `H_Lemma24`; see the docstring in `Main.lean`. Tightened in Brief 18 to assume `r.Prime` and `r ≠ 2`, matching the odd-prime source. |
+| Draft Step 3 exceptional-case estimate | `lemma24Statement_proved` | proved | HLM Lemma 2.4, proved from first principles | The proposition `Lemma24Statement` is unchanged from the tightened odd-prime source encoding in `Main.lean`; it is now proved in `PsiQ2/Lemma24.lean` rather than assumed. |
 | Non-cyclic `f(q)` input | `Thm9Statement` | hypothesis | HLM Theorem 9 as attributed to arXiv:1901.09662 | Encoded as `H_Thm9`; see the docstring in `Main.lean`. |
 | AAI input | `AAIStatement` | hypothesis | Amiri–Jafarian Amiri–Isaacs 2009 | Encoded as `H_AAI`; equality case not needed and not encoded. |
 | HLM Lemma 2.1 endpoint needed here | `hlmF_le_121_521` | proved | elementary algebra | Proves `hlmF r ≤ 121/521` for `r ≥ 5`. The full monotone-on-`[2,∞)` theorem is not separately formalized because the draft uses only this endpoint consequence. |
 | Largest prime at least five (A1) | `r_ge_five` | proved | elementary finite-group arithmetic | If the largest prime were `3`, the group would be a `3`-group and hence nilpotent. |
 | Step 3 case (iii): `P` noncyclic | `not_isCyclic_of_primeIndexCase3` | proved | assembly support | Uses the trivial intersection of the two cyclic factors and the subgroup lattice of a cyclic group. |
 | Step 3 case (iii): least prime of `P` | `minFac_card_sylow_of_not_cyclic` | proved | assembly support | The noncyclic Sylow `r`-subgroup has cardinal a positive power of `r`. |
-| Draft Step 3 exceptional branch assembly (A5) | `false_of_primeIndexCase3` | proved | proof assembly | Proved conditionally on `H_Thm9` and `H_Lemma24`; combines them with coprime cyclic arithmetic and `hlmF_le_121_521`. |
+| Draft Step 3 exceptional branch assembly (A5) | `false_of_primeIndexCase3` | proved | proof assembly | The intermediate lemma still takes `H_Lemma24` as an explicit argument and is proved conditionally on it and `H_Thm9`; in the final theorem that argument is instantiated by `lemma24Statement_proved`. |
 | Draft Step 3 nilpotent branch exclusion (A6) | `false_of_nilpotent_case` | proved | proof assembly | Direct contradiction with the non-nilpotence hypothesis. |
 | Schur–Zassenhaus complement existence | `Subgroup.exists_right_complement'_of_coprime` | proved in mathlib | mathlib pin | Available at the pin. |
 | Draft Step 4 complement extraction (A7) | `step4_setup` | proved | proof assembly | Extracts the complement and records cardinality, coprimality, oddness, `9 ∣ \|F\|`, and `minFac \|F\| = 3`. |
@@ -53,10 +53,10 @@ There is currently no `blueprint-sorry` row.
 | Draft Step 4b ratio rewriting (A10) | `psiRatio_eq_centralizer_ratio_form` | proved | proof assembly | Converts the proved sum identity into `(1-u)z+uc`. |
 | Draft Step 4b bounds and contradiction (A11) | `step4b_ratio_le` | proved | proof assembly | Proved conditionally on `H_AAI`; combines it with `z_bound`, `u_bound`, and `final_arith`. |
 | Draft Step 4 common branch | `step4_false` | proved | proof assembly | Proved conditionally on `H_AAI` and on the strong-induction hypothesis supplied as an argument; handles both centralising and noncentralising complements. |
-| Main conditional theorem | `main_conditional` | proved | `PsiQ2/Assembly.lean` | Proved conditionally on `H_AAI`, `H_Thm9`, `H_Thm31`, and `H_Lemma24`. The proof is complete and contains no `sorry`. |
+| Main conditional theorem | `main_conditional` | proved | `PsiQ2/Lemma24.lean` | Proved conditionally on `H_AAI`, `H_Thm9`, and `H_Thm31` only. The proof is complete and contains no `sorry`. The intermediate four-input assembly is retained as `main_conditional_with_lemma24`. |
 | Sharpness example `C7 ⋊ C9` | — | not started | optional for upper bound | Not needed for the inequality itself. |
 | Equality classification remark | — | not started | explicitly only a draft remark | Outside the brief’s main target. |
-| First-principles proof of HLM Lemma 2.4 | — | not started | stretch task T3 | Not yet attempted; see the report for the assessment. |
+| First-principles proof of HLM Lemma 2.4 | `lemma24_case3_proved`, `lemma24Statement_proved` | proved | stretch task T3 | Proved from first principles. The key exact formula is `psi_zpower_case3_eq_centralizer_formula`; strictness comes from `centralizerIn_zpowers_b_ne_top` and `psi_lt_of_subgroup_ne_top`. |
 
 ## External hypotheses and realistic later work
 
@@ -66,8 +66,8 @@ There is currently no `blueprint-sorry` row.
   analysis. Large.
 * `H_Thm31`: a structural finite-group theorem. More localized than the two
   preceding items but still a significant formalization.
-* `H_Lemma24`: localized element-order computation in the exceptional
-  semidirect shape; probably the smallest of the four, but still nontrivial.
+* HLM Lemma 2.4 is no longer external: `lemma24Statement_proved` proves the
+  unchanged source-encoded proposition from first principles.
 
 No needed API was identified that exists on current mathlib master but is absent
 at the pinned revision. In particular Schur–Zassenhaus, the Sylow congruence,
@@ -76,10 +76,12 @@ all present at the pin.
 
 ## Statement-shape notes
 
-* The four external statements are universe-polymorphic definitions in
-  `Main.lean`. `main_conditional` instantiates each at the same universe `u` as
-  the ambient group. This is the strength actually used for subgroups and
-  complements in the proof; it does not add any mathematical hypothesis.
+* The three remaining external statements are universe-polymorphic definitions
+  in `Main.lean`. `main_conditional` instantiates each at the same universe `u`
+  as the ambient group. This is the strength actually used for subgroups and
+  complements in the proof; it does not add any mathematical hypothesis. The
+  formerly external `Lemma24Statement` remains in `Main.lean` for exact
+  source-shape comparison, but is proved as `lemma24Statement_proved`.
 * `z_bound` includes oddness of `s`, as already documented in Brief 17.
 * Semidirect products are encoded internally by normal subgroup/complement
   pairs, and direct products in case (iii) are encoded by commutation,

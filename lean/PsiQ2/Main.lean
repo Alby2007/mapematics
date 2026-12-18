@@ -7,8 +7,11 @@ import Mathlib.GroupTheory.Nilpotent
 
 This file gives precise Lean encodings of the external results used by the
 reviewer-drafted proof.  They are propositions and explicit hypotheses, never
-assumptions.  The conditional assembly theorem `main_conditional` is proved in
-`PsiQ2/Assembly.lean` with these four propositions as explicit hypotheses.
+assumptions.  The intermediate assembly theorem
+`main_conditional_with_lemma24` is proved in `PsiQ2/Assembly.lean`; in
+`PsiQ2/Lemma24.lean`, HLM Lemma 2.4 is proved from first principles and the
+final `main_conditional` retains only the other three propositions as explicit
+hypotheses.
 -/
 
 attribute [local instance] Fintype.ofFinite
