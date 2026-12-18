@@ -2652,4 +2652,170 @@ lemma exists_moved_sylow_element_of_nonnilpotent
   exact Group.nilpotent_of_mulEquiv
     (mulEquivProdOfCentralisingComplement (G := G) hcomp hcentral)
 
+
+lemma odd_of_maxPrimeFac_of_nonnilpotent
+    {G : Type*} [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
+    (hmax : (Nat.card G).maxPrimeFac = p)
+    (hnonnil : ¬ Group.IsNilpotent G) : Odd p := by
+  classical
+  by_cases hp2 : p = 2
+  · exfalso
+    apply hnonnil
+    have hn1 : Nat.card G ≠ 1 := by
+      intro h1
+      have hm : (Nat.card G).maxPrimeFac = 1 := by
+        rw [h1]
+        exact Nat.maxPrimeFac_one
+      rw [hmax] at hm
+      exact hp.ne_one hm
+    have hminprime : (Nat.card G).minFac.Prime := Nat.minFac_prime hn1
+    have hmindvd : (Nat.card G).minFac ∣ Nat.card G := Nat.minFac_dvd _
+    have hminle : (Nat.card G).minFac ≤ p := by
+      have hle := Nat.le_maxPrimeFac Nat.card_pos.ne' hminprime hmindvd
+      rwa [hmax] at hle
+    have hmin2 : (Nat.card G).minFac = 2 := by
+      have hge := hminprime.two_le
+      rw [hp2] at hminle
+      omega
+    have hpg : IsPGroup 2 G := by
+      have hp2prime : Nat.Prime 2 := hp2 ▸ hp
+      have hmax2 : (Nat.card G).maxPrimeFac = 2 := hp2 ▸ hmax
+      exact isPGroup_of_minFac_eq_maxPrimeFac G hp2prime hmin2 hmax2
+    exact IsPGroup.isNilpotent hpg
+  · exact hp.odd_of_ne_two hp2
+
+lemma mulAut_conjNormal_apply_eq_self_of_commute_subtype
+    {G : Type*} [Group G] {P : Subgroup G} [P.Normal] {y : G} {z : P}
+    (hcomm : Commute (z : G) y) :
+    MulAut.conjNormal (G := G) (H := P) y z = z := by
+  apply Subtype.ext
+  simp only [MulAut.conjNormal_apply]
+  have hyz : y * (z : G) = (z : G) * y := hcomm.symm.eq
+  calc y * (z : G) * y⁻¹ = ((z : G) * y) * y⁻¹ := by rw [hyz]
+    _ = (z : G) := by group
+
+/-- HLM Theorem 3.1, full trichotomy. -/
+theorem thm31_trichotomy
+    (G : Type u) [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
+    (hmax : (Nat.card G).maxPrimeFac = p)
+    (x : G) (hindex : (Subgroup.zpowers x).index = p) :
+    ∃ P : Sylow p G, ∃ F : Subgroup G,
+      (P : Subgroup G).Normal ∧ Subgroup.IsComplement' (P : Subgroup G) F ∧
+      IsCyclic F ∧
+        (IsCyclic P ∨ Group.IsNilpotent G ∨
+          PrimeIndexCase3 p (P : Subgroup G) F) := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  obtain ⟨P, K, hPnormal, hcomp, hKcyc, hKX⟩ := thm31_split G hp hmax x hindex
+  refine ⟨P, K, hPnormal, hcomp, hKcyc, ?_⟩
+  by_cases hPcyclic : IsCyclic P
+  · exact Or.inl hPcyclic
+  · by_cases hnil : Group.IsNilpotent G
+    · exact Or.inr (Or.inl hnil)
+    · refine Or.inr (Or.inr ?_)
+      have hpodd : Odd p := odd_of_maxPrimeFac_of_nonnilpotent hp hmax hnil
+      obtain ⟨y, hyK⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq K).mp hKcyc
+      obtain ⟨w, hwX, hwP, horderw⟩ :=
+        exists_prime_power_mem_normal_sylow_of_prime_index hp P x hindex
+      have hA0props := cyclic_prime_power_subgroupOf_sylow hp P x w hindex hwP horderw
+      let A0 : Subgroup P := (Subgroup.zpowers w).subgroupOf (P : Subgroup G)
+      rcases hA0props with ⟨hA0cyc, hA0normal, hA0index, hA0mem⟩
+      letI : IsCyclic A0 := hA0cyc
+      letI : A0.Normal := hA0normal
+      let φ : MulAut P := MulAut.conjNormal (G := G) (H := (P : Subgroup G)) y
+      have hymemK : y ∈ K := by
+        rw [← hyK]
+        exact Subgroup.mem_zpowers y
+      have hyX : y ∈ Subgroup.zpowers x := hKX hymemK
+      have hfixA : ∀ z : P, z ∈ A0 → φ z = z := by
+        intro z hz
+        let zA : A0 := ⟨z, hz⟩
+        have hzW : ((zA : P) : G) ∈ Subgroup.zpowers w := hA0mem zA
+        have hzX : ((zA : P) : G) ∈ Subgroup.zpowers x :=
+          (Subgroup.zpowers_le_of_mem hwX) hzW
+        have hcomm : Commute (z : G) y := by
+          change Commute (((zA : P) : G)) y
+          exact commute_of_mem_zpowers_of_commute (Commute.refl x) hzX hyX
+        dsimp [φ]
+        exact mulAut_conjNormal_apply_eq_self_of_commute_subtype hcomm
+      have hcardFidx : Nat.card K = (P : Subgroup G).index := hcomp.card_right
+      have hcopidx : (Nat.card P).Coprime (P : Subgroup G).index := P.card_coprime_index
+      have hcopPK : (Nat.card P).Coprime (Nat.card K) := by
+        rw [hcardFidx]
+        exact hcopidx
+      have hn_eq : Nat.card K = Nat.card K := rfl
+      have hαpos : 1 ≤ (Nat.card G).factorization p := by
+        have hnmul : Nat.card (Subgroup.zpowers x) * p = Nat.card G := by
+          rw [← hindex]
+          exact Subgroup.card_mul_index _
+        have hpdvd : p ∣ Nat.card G := by
+          rw [← hnmul]
+          exact dvd_mul_left p _
+        exact Nat.Prime.factorization_pos_of_dvd hp Nat.card_pos.ne' hpdvd
+      have hcardPpow : Nat.card P = p ^ (Nat.card G).factorization p := by
+        change Nat.card (P : Subgroup G) = _
+        rw [← P.card_eq_multiplicity]
+      have hpcopK : p.Coprime (Nat.card K) := by
+        rw [hcardPpow] at hcopPK
+        exact Nat.Coprime.coprime_dvd_left (dvd_pow_self p (by omega : (Nat.card G).factorization p ≠ 0)) hcopPK
+      have hmcop : (Nat.card K).Coprime p := hpcopK.symm
+      have hφm : φ ^ (Nat.card K) = 1 := by
+        have hmapdiv : orderOf φ ∣ orderOf y :=
+          orderOf_map_dvd (MulAut.conjNormal (G := G) (H := (P : Subgroup G))) y
+        have hydiv : orderOf y ∣ Nat.card K := by
+          have h := orderOf_dvd_natCard (⟨y, hymemK⟩ : K)
+          change orderOf ((⟨y, hymemK⟩ : K) : G) ∣ Nat.card K
+          rw [Subgroup.orderOf_coe]
+          exact h
+        have hdiv : orderOf φ ∣ Nat.card K := hmapdiv.trans hydiv
+        exact orderOf_dvd_iff_pow_eq_one.mp hdiv
+      have hnontriv : ∃ z : P, φ z ≠ z := by
+        dsimp [φ]
+        exact exists_moved_sylow_element_of_nonnilpotent P hcomp hyK hnil
+      obtain ⟨a, c, e, k, haA, hordera, he, hcorder, hcnot, hinter, hgenC,
+        hcommac, hφa, hφc, hknot⟩ :=
+        exists_direct_eigen_decomposition_of_prime_index_pgroup hp hpodd P.isPGroup A0
+          hA0index hPcyclic φ hfixA hmcop hφm hnontriv
+      -- transport the internal direct decomposition to the ambient group
+      let aG : G := a
+      let cG : G := c
+      have hsupG : Subgroup.zpowers aG ⊔ Subgroup.zpowers cG = (P : Subgroup G) := by
+        dsimp [aG, cG]
+        exact zpowers_pair_sup_subtype_eq hgenC
+      have hinterG : Subgroup.zpowers aG ⊓ Subgroup.zpowers cG = ⊥ := by
+        dsimp [aG, cG]
+        exact zpowers_pair_inf_subtype_eq_bot hinter
+      have hcommG : Commute aG cG := by
+        have hv := congrArg Subtype.val hcommac.eq
+        dsimp [aG, cG]
+        exact hv
+      have horderaG : orderOf aG = p ^ e := by
+        dsimp [aG]
+        rw [Subgroup.orderOf_coe]
+        exact hordera
+      have hcorderG : orderOf cG = p := by
+        dsimp [cG]
+        rw [Subgroup.orderOf_coe]
+        exact hcorder
+      have hya : y * aG * y⁻¹ = aG := by
+        have hv := congrArg Subtype.val hφa
+        dsimp [aG]
+        simpa [φ, MulAut.conjNormal_apply] using hv
+      have hyc : y * cG * y⁻¹ = cG ^ k := by
+        have hv := congrArg Subtype.val hφc
+        dsimp [cG]
+        simpa [φ, MulAut.conjNormal_apply] using hv
+      have hycop : (orderOf y).Coprime p := by
+        have hydiv : orderOf y ∣ Nat.card K := by
+          have h := orderOf_dvd_natCard (⟨y, hymemK⟩ : K)
+          change orderOf ((⟨y, hymemK⟩ : K) : G) ∣ Nat.card K
+          rw [Subgroup.orderOf_coe]
+          exact h
+        exact Nat.Coprime.coprime_dvd_left hydiv hmcop
+      refine ⟨hPnormal, hcomp, aG, cG, y, e + 1, k, hsupG, hyK, ?_, ?_, hcorderG,
+        hycop, hcommG, hinterG, hya, hyc, hknot⟩
+      · omega
+      · calc orderOf aG = p ^ e := horderaG
+          _ = p ^ ((e + 1) - 1) := by congr 1
+
 end PsiQ2
