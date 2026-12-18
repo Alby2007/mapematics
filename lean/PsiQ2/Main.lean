@@ -90,17 +90,19 @@ def Thm31Statement : Prop :=
           (IsCyclic P ∨ Group.IsNilpotent G ∨
             PrimeIndexCase3 r (P : Subgroup G) F)
 
-/-- **H_Lemma24.** Herzog, Longobardi and Maj, Lemma 2.4, as quoted in the
-draft:
+/-- **H_Lemma24.** Herzog, Longobardi and Maj, arXiv:1905.12291, Lemma 2.4:
 
-"`G = (⟨a⟩×⟨b⟩) ⋊ ⟨y⟩` as in Theorem 3.1 case (iii), `p` odd ⇒
-`ψ(G) < ψ(⟨a⟩×⟨b⟩) ψ(⟨y⟩)`."
+"Let `G = (⟨a⟩ × ⟨b⟩) ⋊ ⟨y⟩`, where `p` is an odd prime number and
+`o(a) = p^(α−1)` for some integer `α > 1`, `o(b) = p`, `(o(y), p) = 1`,
+`a^y = a` and `b^y = b^r` for some integer `r` not congruent to `1` modulo
+`p`. Then `ψ(G) < ψ(⟨a⟩ × ⟨b⟩) ψ(⟨y⟩)`."
 
 In the internal encoding the two factors are exactly `P` and `F`, so the right
-hand side is `psi P * psi F`; the prime is named `r` rather than `p`.  No
-stronger arithmetic or structural conclusion is included. -/
+hand side is `psi P * psi F`; the prime is named `r` rather than `p`, while the
+source's exponent is the variable `k` here.  No stronger arithmetic or
+structural conclusion is included. -/
 def Lemma24Statement : Prop :=
-  ∀ {G : Type u} [Group G] [Fintype G] {r : ℕ}, r ≠ 2 →
+  ∀ {G : Type u} [Group G] [Fintype G] {r : ℕ}, r.Prime → r ≠ 2 →
     ∀ {P F : Subgroup G}, PrimeIndexCase3 r P F →
       psi G < psi P * psi F
 
