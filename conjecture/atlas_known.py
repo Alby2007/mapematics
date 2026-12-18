@@ -146,6 +146,34 @@ DERIVED = [
              "sits exactly AT 25/57 and all higher-class 2-groups (Q32, SD16, D16) lie strictly below. "
              "For nilpotent G the multiplicativity psi'(G) = product of psi'(P_p) over Sylows, each factor "
              "<= 1, reduces the statement to the p-group case"),
+    # --- psi: chained consequence for class 2 at the Tarnauceanu threshold ---
+    dict(x="psi_ratio", prop="nil_class_le2", hyp="none", c="13/21",
+         cite="Tarnauceanu 2021 + Palfy-Simonyi 2026 tables",
+         how="psi' > 13/21 forces nilpotent (Tarnauceanu). A nilpotent G of class >= 3 has some Sylow P of "
+             "class >= 3; the Palfy-Simonyi tables show class>=3 p-groups have psi' <= 25/57 (Q16 exactly at "
+             "the boundary, Q32/SD16/D16 below), so psi'(G) = product of psi'(P_p) <= psi'(P) <= 25/57 < 13/21 "
+             "— contradiction. Hence class <= 2"),
+    # --- small-index elementary facts visible in the survivor table ---
+    dict(x="ab_ratio", prop="nil_class_le2", hyp="nilpotent", c="1/4",
+         cite="elementary — normal order-p subgroups of p-groups are central",
+         how="ab_ratio > 1/4 means |G'| <= 3. For nilpotent G = product of Sylows, G' is a single prime-order "
+             "factor C2 or C3 inside one Sylow; a normal subgroup of prime order in a p-group is central, "
+             "hence G' <= Z(G) and class <= 2"),
+    dict(x="z_ratio", prop="nil_class_le2", hyp="nilpotent", c="1/8",
+         cite="elementary — no nonabelian nilpotent group of order <= 7",
+         how="z_ratio > 1/8 means [G:Z] <= 7; G/Z is nilpotent and all nilpotent groups of order <= 7 are "
+             "abelian, so G' <= Z and class <= 2"),
+    dict(x="z_ratio", prop="abelian", hyp="odd_order", c="1/9",
+         cite="elementary — smallest noncyclic odd-order group has order 9",
+         how="z_ratio > 1/9 means [G:Z] <= 8, odd, hence prime or 1 — G/Z would be cyclic, impossible for "
+             "nonabelian G; so G is abelian"),
+    dict(x="ab_ratio", prop="abelian", hyp="smallest_prime_5", c="1/5",
+         cite="elementary — Lagrange divisibility",
+         how="ab_ratio > 1/5 means |G'| <= 4, but |G'| divides |G| whose prime factors are all >= 5, so |G'| = 1"),
+    dict(x="z_ratio", prop="abelian", hyp="smallest_prime_5", c="1/25",
+         cite="elementary — Lagrange divisibility",
+         how="z_ratio > 1/25 means [G:Z] <= 24 with all prime factors >= 5, hence 1 or prime — G/Z cyclic, "
+             "impossible for nonabelian G; so G is abelian"),
     # --- cp: Martinez odd-order nilpotency at the p=3 constant ---
     dict(x="cp", prop="nilpotent", hyp="odd_order", c="5/21",
          cite="Martinez 2023 thm A + monotonicity of gn in the smallest prime",
@@ -190,7 +218,7 @@ HYP_EDGES = {
 # nilpotent implies all Sylows normal hence normal_sylow_min.
 PROP_IMPLIES = {
     "cyclic": ["abelian", "d_le2"],
-    "abelian": ["nilpotent", "metabelian"],
+    "abelian": ["nilpotent", "nil_class_le2", "metabelian"],
     "elementary_abelian": ["abelian"],
     "nil_class_le2": ["nilpotent", "metabelian"],
     "nilpotent": ["supersolvable", "normal_sylow_min"],

@@ -26,9 +26,12 @@ def consolidate(atlas):
         grp.sort(key=lambda e: HYP_STRENGTH.index(e["hyp"]) if e["hyp"] in HYP_STRENGTH else 99)
         best = grp[0]
         outcomes = {e["known_check"]["outcome"] for e in grp}
-        # family outcome: known if any member is mechanically known; implied if any implied;
+        # family outcome: refuted dominates (a false statement is false);
+        # then known if any member is mechanically known; implied if any implied;
         # else needs_review/candidate
-        if "known" in outcomes:
+        if "refuted" in outcomes:
+            fam_outcome = "refuted"
+        elif "known" in outcomes:
             fam_outcome = "known"
         elif "implied" in outcomes:
             fam_outcome = "implied"
