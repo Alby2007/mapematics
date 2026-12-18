@@ -68,6 +68,8 @@ def order_of_spec_estimate(spec):
             n *= int(tok[1]) ** 3
         elif k == "extra5":
             n *= int(tok[1]) ** 5
+        elif k == "dic":
+            n *= 4 * int(tok[1])
         elif k == "frobpow":
             n *= (int(tok[1]) ** int(tok[2])) * int(tok[3])
     return n
@@ -254,9 +256,11 @@ def parse_member(line):
     return {"spec": spec, "order": n, "inv": inv, "props": props, "hyps": hyps, "iv": iv}
 
 def load_members():
-    rows = []
+    """load all stress output rows; dedupe by spec, preferring rows that carry
+    lattice data (nsub != -1) over fast-pass rows for the same member."""
+    best = {}
     if not os.path.isdir(OUT_DIR):
-        return rows
+        return []
     for fn in sorted(os.listdir(OUT_DIR)):
         if not fn.endswith(".csv"):
             continue
@@ -265,10 +269,19 @@ def load_members():
                 if line.startswith("spec\t") or len(line) < 5:
                     continue
                 try:
-                    rows.append(parse_member(line))
+                    m = parse_member(line)
                 except Exception as e:
                     print("parse failure:", line[:80], e)
-    return rows
+                    continue
+                cur = best.get(m["spec"])
+                if cur is None:
+                    best[m["spec"]] = m
+                else:
+                    cur_lat = cur["iv"].get("nsub", -1) not in (-1, "-1")
+                    new_lat = m["iv"].get("nsub", -1) not in (-1, "-1")
+                    if new_lat and not cur_lat:
+                        best[m["spec"]] = m
+    return list(best.values())
 
 def evaluate(members, verbose=True):
     """apply frozen decision rules to every needs_review statement variant"""
