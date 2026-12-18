@@ -1,0 +1,12 @@
+k3	order=24	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_n\
+ormal=true	abelian=false	nilpotent=false	2generated=true
+k4	order=48	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_n\
+ormal=true	abelian=false	nilpotent=false	2generated=true
+k5	order=96	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_n\
+ormal=true	abelian=false	nilpotent=false	2generated=true
+k6	order=192	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_\
+normal=true	abelian=false	nilpotent=false	2generated=true
+k7	order=384	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_\
+normal=true	abelian=false	nilpotent=false	2generated=true
+k8	order=768	solvable=true	supersolvable=true	derlen=2	syl2_normal=false	syl3_\
+normal=true	abelian=false	nilpotent=false	2generated=true

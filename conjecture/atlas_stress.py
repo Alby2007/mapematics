@@ -142,7 +142,59 @@ def series_specs():
         add(spec, "S11_a4c3")
     for n in range(3, 401):
         add(f"dih,{2*n}", "S12_dihn")
+    # S14 grow-cyclic-factor families (added in Brief 16c after the nsub 13/16
+    # refutation showed extremals must be stress-grown internally, not just
+    # product-multiplied). Construction semiu,n,u,m = C_n : C_m with action
+    # x -> x^u; u values verified in python (order exactly as required).
+    # 14a: the validation family — C3 : C_(2^k) inversion, refutes nsub rows
+    for k in range(3, 13):
+        add(f"semiu,3,2,{2**k}", "S14a_c3s2k")
+    # 14b: complement growth of C7:C3 — C7 : C_(3^j) non-faithful through C3
+    for j in range(2, 8):
+        add(f"semiu,7,2,{3**j}", "S14b_c7s3j")
+    # 14c: kernel growth — C_(7^i) : C3 faithful order-3 action
+    for i, u in [(1, 2), (2, 18), (3, 18)]:
+        add(f"semiu,{7**i},{u},3", "S14c_c7is3")
+    # 14d: both directions grown one step
+    for (i, u, j) in [(2, 18, 2), (3, 18, 2), (2, 18, 3)]:
+        add(f"semiu,{7**i},{u},{3**j}", "S14d_mixed")
     return specs
+
+
+# Registry of extremal cyclic-factor decompositions and their growth
+# obstructions, used by the 16c grow-stress report. Each entry records why
+# growth does or does not exist — the obstruction analysis is the point.
+GROW_REGISTRY = {
+    "SL(2,3)": {
+        "decomposition": "Q8 : C3",
+        "kernel_growth": "obstructed: kernel Q8 is not cyclic",
+        "complement_growth": "obstructed: Aut(Q8) = S4 has no element of order 9, "
+                             "so C3 cannot grow to C9 acting on Q8",
+        "verdict": "rigid — no cyclic-factor growth direction exists",
+    },
+    "C7:C9": {
+        "decomposition": "C7 : C9",
+        "kernel_growth": "C49 : C3, C343 : C3 — faithful order-3 action exists "
+                         "(u=18 of order 3 mod 49, mod 343)",
+        "complement_growth": "C7 : C27, C7 : C81, ... — non-faithful through the "
+                             "C3 quotient (u=2 of order 3 mod 7)",
+        "verdict": "both directions live — families S14b/c/d",
+    },
+    "(128,928)=(C4xC4):D8": {
+        "decomposition": "(C4 x C4) : D8",
+        "kernel_growth": "obstructed at this generator's generality: kernel not cyclic "
+                         "(growing one C4 factor requires extending the D8 action — "
+                         "no canonical choice)",
+        "complement_growth": "obstructed: complement D8 not cyclic",
+        "verdict": "rigid for this generator",
+    },
+    "A4": {
+        "decomposition": "V4 : C3",
+        "kernel_growth": "obstructed: kernel V4 is not cyclic",
+        "complement_growth": "obstructed: Aut(V4) = S3 has no element of order 9",
+        "verdict": "rigid — no cyclic-factor growth direction exists",
+    },
+}
 
 def near_extremal_bases(f, rows):
     """top NEAR_CAP groups failing prop, satisfying strongest hyp, by invariant value.

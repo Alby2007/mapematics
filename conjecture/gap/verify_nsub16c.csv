@@ -1,0 +1,12 @@
+c3sc8	k=3	order=24	nsub=10	nnorm=7	ratio=7/10	pred=7/10	match=true	nilpotent=f\
+alse	id=24,1
+c3sc16	k=4	order=48	nsub=12	nnorm=9	ratio=9/12	pred=9/12	match=true	nilpotent=\
+false	id=48,1
+c3sc32	k=5	order=96	nsub=14	nnorm=11	ratio=11/14	pred=11/14	match=true	nilpote\
+nt=false	id=96,1
+c3sc64	k=6	order=192	nsub=16	nnorm=13	ratio=13/16	pred=13/16	match=true	nilpot\
+ent=false	id=192,1
+c3sc128	k=7	order=384	nsub=18	nnorm=15	ratio=15/18	pred=15/18	match=true	nilpo\
+tent=false	id=384,1
+c3sc256	k=8	order=768	nsub=20	nnorm=17	ratio=17/20	pred=17/20	match=true	nilpo\
+tent=false	id=768,56093
