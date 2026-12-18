@@ -6,12 +6,13 @@ gap found; presentation fixes applied below).
 Not checked by any group theorist. Candidate, pending expert review.** Theorem 3.1 of [13] has now been read in
 the original; see "Open dependency" below.
 
-**Lean status (Brief 19, 2026-12-18).** The whole argument is formalised in
-`lean/PsiQ2/` as `PsiQ2.main_conditional_v3` (q = 3 case), with no `sorry`,
-proved conditionally on **one** hypothesis: HLM Thm 3.1, encoded in a form
-weaker than the published statement. AAI is proved in Lean (strict form), HLM
-Lemma 2.4 is proved in Lean, and Thm 9 is no longer used (the case (iii) bound is
-computed directly). Independently rebuilt by the reviewer; axiom audit clean.
+**Lean status (Brief 20, 2026-12-18).** The q = 3 case is proved in Lean
+**with no external inputs**: `PsiQ2.main : ∀ G, ResidualQ2Statement G`, axioms
+propext, Classical.choice, Quot.sound only. AAI, HLM Lemma 2.4, HLM Thm 3.1 and
+the classification of odd p-groups with a cyclic maximal subgroup are all
+formalised along the way; Thm 9 is not used. Independently rebuilt by the
+reviewer. The q ≥ 5 case below (one line from HLM Thm 9) and the equality
+remark are not formalised.
 
 ## Statement
 

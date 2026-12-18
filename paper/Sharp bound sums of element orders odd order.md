@@ -1,0 +1,127 @@
+# A sharp bound for sums of element orders in non-nilpotent groups of odd order
+
+Albert Jemmett
+
+*Draft, December 2026. Not yet reviewed by specialists.*
+
+## Abstract
+
+> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality for C<sub>7</sub> ⋊ C<sub>9</sub>. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The main theorem is formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index.
+
+## 1. Introduction
+
+Amiri, Jafarian Amiri and Isaacs \[1\] introduced ψ(G) = Σ<sub>x∈G</sub> o(x) and proved that ψ(G) ≤ ψ(C<sub>n</sub>) for every group of order n, with equality only for the cyclic group. Since then the normalised quantity ψ′(G) has been used to detect structure. Herzog, Longobardi and Maj showed that ψ′(G) ≤ 7/11 for non-cyclic G \[2\] and found the sharp non-cyclic bound in terms of the smallest prime divisor \[4\]. Tărnăuceanu \[7\] showed that ψ′(G) \> 13/21 forces G to be nilpotent.
+
+For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cyclic of odd order n = qm, where q is the smallest prime divisor of n and (m, q) = 1, then ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. Their Corollary C also covers n = mq<sup>α</sup> for every α, but those bounds concern all non-cyclic groups and are attained by nilpotent ones (for q = 3 and α = 2 the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61). We could not find a sharp bound for non-nilpotent groups with q<sup>2</sup> ∣ n. This note gives one.
+
+**Theorem 1.** *Let G be a group of odd order n whose smallest prime divisor is 3, and suppose 9 ∣ n. If G is not nilpotent, then ψ′(G) ≤ 679/2623 ≈ 0.2589. The bound is attained by C<sub>7</sub> ⋊ C<sub>9</sub>, where C<sub>9</sub> acts on C<sub>7</sub> with kernel of order 3.*
+
+**Corollary 2.** *Let G be a group of odd order. If ψ′(G) \> 85/301, then G is nilpotent. If G is not nilpotent and ψ′(G) = 85/301, then G ≅ (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m</sub> with (m, 42) = 1.*
+
+*Proof.* Let q be the smallest prime divisor of \|G\| and suppose G is not nilpotent, so not cyclic. If q ≥ 5, the bound of \[4\] gives ψ′(G) ≤ f(q) ≤ f(5) = 121/521, where f(x) = (x<sup>4</sup> + x<sup>3</sup> − x<sup>2</sup> + 1)/(x<sup>5</sup> + 1). If q = 3 and 9 ∣ \|G\|, Theorem 1 gives ψ′(G) ≤ 679/2623. Both values are below 85/301. The remaining case, q = 3 exactly dividing \|G\|, is Theorem A of \[5\], including its equality statement. ∎
+
+Corollary 2 is the odd-order counterpart of the 13/21 criterion. Theorem 1 is the ingredient not covered by \[4\] and \[5\]; the corollary also uses those two results, which we have not formalised.
+
+## 2. Tools
+
+Throughout, n = \|G\|. Following \[5\] we write ψ(m) = ψ(C<sub>m</sub>); for a prime p and a ≥ 1, ψ(p<sup>a</sup>) = (p<sup>2a+1</sup> + 1)/(p + 1). The function m ↦ ψ(m) is multiplicative, and ψ is multiplicative over direct products of groups of coprime order. We use the following results.
+
+- **(T1)** \[5, Lemma 2.3(4)\] If q and p are the smallest and largest prime divisors of n, then ψ(C<sub>n</sub>) ≥ q n<sup>2</sup>/(p + 1).
+
+- **(T2)** \[5, Lemma 2.3(6)\] Let G = P ⋊ F, where P is a cyclic p-group, (p, \|F\|) = 1 and Z = C<sub>F</sub>(P). Then ψ(G) = ψ(P)ψ(Z) + \|P\| · ψ(F ∖ Z).
+
+- **(T3)** \[1\] ψ(H) ≤ ψ(\|H\|) for every finite group H, with equality only if H is cyclic.
+
+- **(T4)** \[3, Theorem 3.1\] Let r be the largest prime divisor of \|G\| and suppose G has a cyclic subgroup X of index r. Then G = P ⋊ K with P the Sylow r-subgroup and K ≤ X. Moreover G is nilpotent, or P is cyclic, or G = (⟨a⟩ × ⟨b⟩) ⋊ ⟨y⟩ with K = ⟨y⟩, o(a) = r<sup>α−1</sup> for some α ≥ 2, o(b) = r, (o(y), r) = 1, a<sup>y</sup> = a and b<sup>y</sup> = b<sup>k</sup> with k ≢ 1 (mod r).
+
+- **(T5)** \[5, Lemma 2.4\] In the last case of (T4), with r odd, ψ(G) \< ψ(⟨a⟩ × ⟨b⟩) ψ(⟨y⟩).
+
+We also need one computation. For H = ⟨a⟩ × ⟨b⟩ as in (T4), counting element orders gives ψ(H) = (r − 1)<sup>2</sup> + r ψ(⟨a⟩), so
+
+ψ(H)/ψ(r<sup>α</sup>) = ((r − 1)<sup>2</sup>(r + 1) + r<sup>2α</sup> + r)/(r<sup>2α+1</sup> + 1).
+
+For α = 2 this equals f(r), and it does not increase with α. Since f is decreasing, for r ≥ 5 we get ψ(H)/ψ(r<sup>α</sup>) ≤ f(5) = 121/521. (2.1)
+
+## 3. Proof of Theorem 1
+
+Suppose the theorem fails and let G be a counterexample of least order: G is odd, non-nilpotent, has smallest prime divisor 3, satisfies 9 ∣ n, and ψ′(G) \> 679/2623. Let r be the largest prime divisor of n. A group of prime-power order is nilpotent, so r ≥ 5.
+
+**Step 1: an element of small index.** By (T1), ψ(G) \> (679/2623)(3/(r + 1)) n<sup>2</sup>. As ψ(G) is a sum of n element orders, some x ∈ G has o(x) \> (2037/2623) n/(r + 1), so \[G : ⟨x⟩\] \< (2623/2037)(r + 1) \< 2r.
+
+**Step 2: r ∤ \[G : ⟨x⟩\].** Then ⟨x⟩ contains a Sylow r-subgroup P, which is cyclic, and ⟨x⟩ ≤ N<sub>G</sub>(P). So \[G : N<sub>G</sub>(P)\] is less than 2r and congruent to 1 mod r, hence equal to 1 or r + 1. The latter is even while n is odd, so P ⊴ G. Go to Step 4.
+
+**Step 3: r ∣ \[G : ⟨x⟩\].** Then \[G : ⟨x⟩\] = r and (T4) applies. G is not nilpotent. In the exceptional case, (T5), (2.1) and coprimality give ψ(G) \< ψ(H)ψ(o(y)) ≤ (121/521) ψ(n), so ψ′(G) \< 121/521 \< 679/2623, a contradiction. Otherwise P is a cyclic normal Sylow r-subgroup. Go to Step 4.
+
+**Step 4: P cyclic and normal.** By the Schur-Zassenhaus theorem G = P ⋊ F with s = \|F\| = n/\|P\|. Since r ≠ 3, 9 ∣ s. Let Z = C<sub>F</sub>(P).
+
+> (4a) If Z = F, then G = P × F and ψ′(G) = ψ′(F). Now F is odd, non-nilpotent, has smallest prime divisor 3, satisfies 9 ∣ \|F\| and has smaller order than G. This contradicts minimality.
+>
+> (4b) If Z \< F, set u = \|P\|/ψ(P), z = ψ(Z)/ψ(C<sub>s</sub>) and c = ψ(F)/ψ(C<sub>s</sub>). By (T2) and ψ(C<sub>n</sub>) = ψ(P)ψ(C<sub>s</sub>),
+
+ψ′(G) = (1 − u) z + u c.
+
+> First, c ≤ 1 by (T3). Second, some element of F acts nontrivially on P, so F induces an automorphism of P of some odd prime order ℓ, and ℓ ≠ r because (r, \|F\|) = 1. As ℓ divides \|Aut P\| = r<sup>a−1</sup>(r − 1), where \|P\| = r<sup>a</sup>, we get ℓ ∣ r − 1, and since r − 1 is even, r − 1 ≥ 2ℓ ≥ 6. Hence r ≥ 7 and u = r<sup>a</sup>(r + 1)/(r<sup>2a+1</sup> + 1) ≤ 7/43, because u decreases in both r and a. Third, by (T3), ψ(Z) ≤ ψ(C<sub>d</sub>) with d = \|Z\| a proper divisor of the odd number s. The ratio ψ(C<sub>d</sub>)/ψ(C<sub>s</sub>) factors over primes ℓ ∣ s, and at least one factor is at most R(ℓ, b) = (ℓ<sup>2b−1</sup> + 1)/(ℓ<sup>2b+1</sup> + 1), where ℓ<sup>b</sup> ∥ s. R decreases in b, because R(ℓ, b) \> R(ℓ, b + 1) reduces to (ℓ<sup>2</sup> − 1)<sup>2</sup> \> 0. For ℓ = 3 we have b ≥ 2, giving at most ψ(C<sub>3</sub>)/ψ(C<sub>9</sub>) = 7/61; for ℓ ≥ 5 the factor is at most 1/21. So z ≤ 7/61.
+>
+> Since (1 − u)z + uc increases in z and c, and (1 − u)(7/61) + u increases in u,
+
+ψ′(G) ≤ (1 − 7/43)(7/61) + 7/43 = 679/2623,
+
+> a contradiction. ∎
+
+The argument follows the proof of Theorem A in \[5\], which uses the hypothesis that 3 divides n exactly once to pass to G/P by induction and conclude that F is cyclic. That induction fails when 9 ∣ n, since G/P may be a non-cyclic nilpotent group with large ψ′. Step (4b) avoids it: the estimate needs nothing about F beyond (T3).
+
+## 4. Sharpness and the equality case
+
+For G = C<sub>7</sub> ⋊ C<sub>9</sub> with action kernel of order 3, we have u = 7/43, z = ψ(C<sub>3</sub>)/ψ(C<sub>9</sub>) = 7/61 and c = 1. Directly, ψ(G) = 43 · 7 + 7 · 54 = 679 and ψ(C<sub>63</sub>) = 43 · 61 = 2623.
+
+**Conjecture 3.** *Equality holds in Theorem 1 if and only if G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1.*
+
+Every group of odd order at most 2000 in the scope of Theorem 1 satisfies the bound, and exactly ten attain it, all of this form (orders 63m for m = 1, 5, 11, 13, 17, 19, 23, 25, 29, 31). The proof above suggests the route: run the same induction with ≥ in place of \>. Equality in (4b) forces P ≅ C<sub>7</sub>, F cyclic and \[F : Z\] = 3 with 9 ∥ \|F\|. What remains is to write out the absorption of central cyclic factors.
+
+## 5. Formal verification
+
+Theorem 1 is formalised in Lean 4 with mathlib \[8\] as
+
+```lean
+theorem PsiQ2.main (G : Type u) [Group G] [Fintype G] : ResidualQ2Statement G
+```
+
+where ResidualQ2Statement G says: if \|G\| is odd, its smallest prime factor is 3, 9 divides \|G\| and G is not nilpotent, then ψ(G)/ψ(\|G\|) ≤ 679/2623, with ψ(G) defined as the sum of orderOf g over g ∈ G and ψ(m) proved equal to ψ of an actual cyclic group of order m. The theorem takes no hypotheses beyond these, and \#print axioms reports only Lean’s standard axioms (propext, Classical.choice, Quot.sound). There is no sorry, no native_decide and no additional axiom. The formalisation proves all of the following:
+
+- (T1), (T2) and the cyclic estimates u ≤ 7/43, z ≤ 7/61 and the computation (2.1).
+
+- The theorem of Amiri, Jafarian Amiri and Isaacs (T3), in its strict form, following the reproduction of the proof in \[6\].
+
+- (T5), from first principles.
+
+- Theorem 3.1 of \[3\] (T4) in full, including K ≤ X. Its proof needs the structure of p-groups, p odd, with a cyclic subgroup of index p; this was proved directly, not taken from a reference, and a Maschke-type step was replaced by an explicit eigenvector argument.
+
+The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorem 1 only. Corollary 2 additionally relies on \[4\] and \[5\], and Conjecture 3 is not formalised.
+
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-20 (commit 74caf54), Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+
+## 6. How the result was found
+
+The statement came from a computational survey. For invariants such as ψ′ and the commuting probability, we computed over the GAP small groups library the largest value attained by a group lacking a given property (nilpotent, supersolvable, and so on), under side conditions such as odd order. Each resulting threshold was then tested against infinite families that could approach it from below, since several thresholds that hold on all small groups turn out to fail in larger groups. The bound 679/2623 survived these tests, all odd orders up to 2000 were checked exhaustively, and the proof above was then written and formalised.
+
+## 7. Use of AI and acknowledgements
+
+This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proof of Theorem 1 is machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
+
+## References
+
+1.  H. Amiri, S. M. Jafarian Amiri and I. M. Isaacs, Sums of element orders in finite groups, Comm. Algebra 37 (2009), 2978-2980.
+
+2.  M. Herzog, P. Longobardi and M. Maj, An exact upper bound for sums of element orders in non-cyclic finite groups, J. Pure Appl. Algebra 222 (2018), 1628-1642.
+
+3.  M. Herzog, P. Longobardi and M. Maj, Sums of element orders in groups of order 2m with m odd, Comm. Algebra 47 (2019), 2035-2048.
+
+4.  M. Herzog, P. Longobardi and M. Maj, The second maximal groups with respect to the sum of element orders, J. Pure Appl. Algebra 225 (2021), 106531. arXiv:1901.09662.
+
+5.  M. Herzog, P. Longobardi and M. Maj, Sums of element orders in groups of odd order, Internat. J. Algebra Comput. (2021), doi:10.1142/S021819672140004X. arXiv:1905.12291.
+
+6.  A. V. Marques, Sobre a soma das ordens de elementos de um grupo finito, MSc dissertation, Universidade de Brasília, 2020.
+
+7.  M. Tărnăuceanu, A criterion for nilpotency of a finite group by the sum of element orders, arXiv:1903.09744.
+
+8.  The mathlib Community, The Lean mathematical library, Proc. CPP 2020, 367-381.
