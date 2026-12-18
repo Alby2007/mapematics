@@ -1,0 +1,272 @@
+{
+  "groups_checked": 689,
+  "q_values": [
+    3,
+    5,
+    7
+  ],
+  "bounds": {
+    "3": {
+      "B": "679/2623",
+      "p": 7,
+      "u": "7/43",
+      "z": "7/61",
+      "B_float": 0.25886389630194434
+    },
+    "5": {
+      "B": "7831/57831",
+      "p": 11,
+      "u": "11/111",
+      "z": "21/521",
+      "B_float": 0.13541180335806055
+    },
+    "7": {
+      "B": "31547/569371",
+      "p": 29,
+      "u": "29/813",
+      "z": "43/2101",
+      "B_float": 0.055406755876221306
+    }
+  },
+  "violations_count": 0,
+  "violations": [],
+  "equality_count": 13,
+  "equality_groups": [
+    {
+      "order": 63,
+      "idx": 1,
+      "q": 3,
+      "psi": 679,
+      "psic": 2623,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C7 : C9"
+    },
+    {
+      "order": 275,
+      "idx": 1,
+      "q": 5,
+      "psi": 7831,
+      "psic": 57831,
+      "psi_ratio": "7831/57831",
+      "bound": "7831/57831",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C11 : C25"
+    },
+    {
+      "order": 315,
+      "idx": 1,
+      "q": 3,
+      "psi": 14259,
+      "psic": 55083,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C5 x (C7 : C9)"
+    },
+    {
+      "order": 693,
+      "idx": 1,
+      "q": 3,
+      "psi": 75369,
+      "psic": 291153,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C11 x (C7 : C9)"
+    },
+    {
+      "order": 819,
+      "idx": 1,
+      "q": 3,
+      "psi": 106603,
+      "psic": 411811,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C13 x (C7 : C9)"
+    },
+    {
+      "order": 1071,
+      "idx": 1,
+      "q": 3,
+      "psi": 185367,
+      "psic": 716079,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C17 x (C7 : C9)"
+    },
+    {
+      "order": 1197,
+      "idx": 1,
+      "q": 3,
+      "psi": 232897,
+      "psic": 899689,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C19 x (C7 : C9)"
+    },
+    {
+      "order": 1421,
+      "idx": 1,
+      "q": 7,
+      "psi": 94641,
+      "psic": 1708113,
+      "psi_ratio": "31547/569371",
+      "bound": "31547/569371",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C29 : C49"
+    },
+    {
+      "order": 1449,
+      "idx": 1,
+      "q": 3,
+      "psi": 344253,
+      "psic": 1329861,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C23 x (C7 : C9)"
+    },
+    {
+      "order": 1575,
+      "idx": 1,
+      "q": 3,
+      "psi": 353759,
+      "psic": 1366583,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C25 x (C7 : C9)"
+    },
+    {
+      "order": 1827,
+      "idx": 2,
+      "q": 3,
+      "psi": 552027,
+      "psic": 2132499,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C29 x (C7 : C9)"
+    },
+    {
+      "order": 1925,
+      "idx": 1,
+      "q": 5,
+      "psi": 336733,
+      "psic": 2486733,
+      "psi_ratio": "7831/57831",
+      "bound": "7831/57831",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C7 x (C11 : C25)"
+    },
+    {
+      "order": 1953,
+      "idx": 1,
+      "q": 3,
+      "psi": 632149,
+      "psic": 2442013,
+      "psi_ratio": "679/2623",
+      "bound": "679/2623",
+      "bound_ok": true,
+      "is_equality": true,
+      "structure": "C31 x (C7 : C9)"
+    }
+  ],
+  "top5_per_q": {
+    "3": [
+      {
+        "order": 63,
+        "idx": 1,
+        "psi_ratio": "679/2623",
+        "structure": "C7 : C9"
+      },
+      {
+        "order": 315,
+        "idx": 1,
+        "psi_ratio": "679/2623",
+        "structure": "C5 x (C7 : C9)"
+      },
+      {
+        "order": 693,
+        "idx": 1,
+        "psi_ratio": "679/2623",
+        "structure": "C11 x (C7 : C9)"
+      },
+      {
+        "order": 819,
+        "idx": 1,
+        "psi_ratio": "679/2623",
+        "structure": "C13 x (C7 : C9)"
+      },
+      {
+        "order": 1071,
+        "idx": 1,
+        "psi_ratio": "679/2623",
+        "structure": "C17 x (C7 : C9)"
+      }
+    ],
+    "5": [
+      {
+        "order": 275,
+        "idx": 1,
+        "psi_ratio": "7831/57831",
+        "structure": "C11 : C25"
+      },
+      {
+        "order": 1925,
+        "idx": 1,
+        "psi_ratio": "7831/57831",
+        "structure": "C7 x (C11 : C25)"
+      },
+      {
+        "order": 1375,
+        "idx": 6,
+        "psi_ratio": "195331/1445331",
+        "structure": "C11 : C125"
+      },
+      {
+        "order": 775,
+        "idx": 1,
+        "psi_ratio": "35051/485051",
+        "structure": "C31 : C25"
+      },
+      {
+        "order": 1025,
+        "idx": 1,
+        "psi_ratio": "54961/854961",
+        "structure": "C41 : C25"
+      }
+    ],
+    "7": [
+      {
+        "order": 1421,
+        "idx": 1,
+        "psi_ratio": "31547/569371",
+        "structure": "C29 : C49"
+      },
+      {
+        "order": 1421,
+        "idx": 3,
+        "psi_ratio": "14495/569371",
+        "structure": "C7 x (C29 : C7)"
+      }
+    ]
+  }
+}
