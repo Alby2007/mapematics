@@ -1,4 +1,4 @@
-import PsiQ2.Main
+import PsiQ2.Assembly
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -30,3 +30,16 @@ import PsiQ2.Main
 #print axioms PsiQ2.hlmF_five
 #print axioms PsiQ2.hlmF_le_121_521
 #print axioms PsiQ2.psiRatio_eq_of_centralising_complement
+#print axioms PsiQ2.r_ge_five
+#print axioms PsiQ2.step4_setup
+#print axioms PsiQ2.not_nilpotent_of_centralising_complement
+#print axioms PsiQ2.r_ge_seven_of_not_centralised
+#print axioms PsiQ2.psiRatio_eq_centralizer_ratio_form
+#print axioms PsiQ2.step4b_ratio_le
+#print axioms PsiQ2.not_isCyclic_of_primeIndexCase3
+#print axioms PsiQ2.minFac_card_sylow_of_not_cyclic
+#print axioms PsiQ2.false_of_primeIndexCase3
+#print axioms PsiQ2.step4a_false_of_centralising_complement
+#print axioms PsiQ2.step4_false
+#print axioms PsiQ2.false_of_nilpotent_case
+#print axioms PsiQ2.main_conditional

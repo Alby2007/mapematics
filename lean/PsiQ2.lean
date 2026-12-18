@@ -5,3 +5,4 @@ import PsiQ2.Cyclic
 import PsiQ2.Semidirect
 import PsiQ2.Structure
 import PsiQ2.Main
+import PsiQ2.Assembly

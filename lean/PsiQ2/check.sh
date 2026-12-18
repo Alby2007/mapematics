@@ -27,10 +27,20 @@ if grep -RInE '^[[:space:]]*import[[:space:]]+PsiQ2\.Blueprint\b' \
 fi
 
 echo "== building the complete PsiQ2 library, including Blueprint as a separate module =="
-lake build
+if command -v lake >/dev/null 2>&1; then
+  LAKE=lake
+elif [ -x ../.tools/elan-home/bin/lake ]; then
+  LAKE=../.tools/elan-home/bin/lake
+elif [ -x ../.tools/elan-home/bin/lake.exe ]; then
+  LAKE=../.tools/elan-home/bin/lake.exe
+else
+  echo "lake executable not found" >&2
+  exit 1
+fi
+"$LAKE" build
 
 echo "== running axiom audit =="
-lake env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
+"$LAKE" env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
 cat .lake/psiq2-axiom-audit.out
 if grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
     .lake/psiq2-axiom-audit.out | grep -q .; then
