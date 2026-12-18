@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "== scanning non-blueprint files for forbidden proof artifacts =="
+bad=0
+for file in PsiQ2/*.lean; do
+  base="$(basename "$file")"
+  if [ "$base" = "Blueprint.lean" ]; then
+    continue
+  fi
+  if grep -En '\b(sorry|admit|axiom|native_decide|implemented_by|unsafe)\b|debug\.skipKernelTC' "$file"; then
+    echo "forbidden artifact in $file" >&2
+    bad=1
+  fi
+done
+if [ "$bad" -ne 0 ]; then
+  exit 1
+fi
+
+echo "== checking that Blueprint is not imported =="
+if grep -RInE '^[[:space:]]*import[[:space:]]+PsiQ2\.Blueprint\b' \
+    PsiQ2.lean PsiQ2 --exclude=Blueprint.lean; then
+  echo "PsiQ2.Blueprint must not be imported" >&2
+  exit 1
+fi
+
+echo "== building the complete PsiQ2 library, including Blueprint as a separate module =="
+lake build
+
+echo "== running axiom audit =="
+lake env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
+cat .lake/psiq2-axiom-audit.out
+if grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
+    .lake/psiq2-axiom-audit.out | grep -q .; then
+  echo "unexpected axiom audit output" >&2
+  exit 1
+fi
+
+echo "PsiQ2 integrity checks passed"

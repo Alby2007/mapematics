@@ -1,0 +1,7 @@
+-- Root module for the PsiQ2 formalisation blueprint.
+-- `Blueprint.lean` is deliberately not imported here.
+import PsiQ2.Defs
+import PsiQ2.Cyclic
+import PsiQ2.Semidirect
+import PsiQ2.Structure
+import PsiQ2.Main
