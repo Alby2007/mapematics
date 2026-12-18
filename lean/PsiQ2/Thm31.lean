@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.Transfer
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.RingTheory.ZMod.UnitsCyclic
 import Mathlib.NumberTheory.Multiplicity
+import Mathlib.Algebra.Group.Subgroup.Pointwise
 
 /-!
 # HLM Theorem 3.1 infrastructure
@@ -23,6 +24,7 @@ of the standard class-two collection calculation.
 namespace PsiQ2
 
 open Subgroup
+open scoped Pointwise
 
 lemma isPrimePow_of_minFac_eq_maxPrimeFac {n : ℕ} (hn : n ≠ 1)
     (h : n.minFac = n.maxPrimeFac) : IsPrimePow n := by
@@ -703,5 +705,586 @@ lemma cyclic_prime_index_conj_exponent
     rw [hgcd] at hpgcd
     exact hp.ne_one (Nat.dvd_one.mp hpgcd)
   exact ⟨a, e, s, hztop, horder, he, hsym, hcong, hsnotp⟩
+
+
+/-- The commutator factor attached to a cyclic-maximal conjugation exponent is
+central and has exponent dividing `p`. -/
+lemma exists_central_factor_of_conj_exponent
+    {H : Type*} [Group H] [Fintype H] {p e s : ℕ} (hp : p.Prime)
+    (he : 2 ≤ e) {a c : H}
+    (horder : orderOf a = p ^ e)
+    (hcong : s ≡ 1 [MOD p ^ (e - 1)])
+    (hsne0 : s ≠ 0)
+    (hconj : c * a * c⁻¹ = a ^ s)
+    (hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤) :
+    ∃ u : H, u = a ^ (s - 1) ∧ u ^ p = 1 ∧
+      (∀ z : H, Commute u z) ∧ c * a * c⁻¹ = u * a := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  have hsge1 : 1 ≤ s := Nat.pos_of_ne_zero hsne0
+  let u : H := a ^ (s - 1)
+  have hdvdsub : p ^ (e - 1) ∣ s - 1 :=
+    (Nat.modEq_iff_dvd' hsge1).mp hcong.symm
+  have hdvdmul : p ^ e ∣ (s - 1) * p := by
+    have h := Nat.mul_dvd_mul_right hdvdsub p
+    have hpow : p ^ (e - 1) * p = p ^ e := by
+      rw [← pow_succ]
+      congr 1
+      omega
+    rwa [hpow] at h
+  have hup : u ^ p = 1 := by
+    dsimp [u]
+    rw [← pow_mul]
+    rw [← horder] at hdvdmul
+    exact orderOf_dvd_iff_pow_eq_one.mp hdvdmul
+  have hca : c * a * c⁻¹ = u * a := by
+    calc c * a * c⁻¹ = a ^ s := hconj
+      _ = u * a := by
+        dsimp [u]
+        symm
+        calc a ^ (s - 1) * a = a ^ (s - 1 + 1) := by rw [pow_succ]
+          _ = a ^ s := by congr 1; omega
+  have he1pos : 0 < e - 1 := by omega
+  have hpmod : p ∣ p ^ (e - 1) := dvd_pow_self p he1pos.ne'
+  have hs1modp : s ≡ 1 [MOD p] := hcong.of_dvd hpmod
+  have hpdvdsub : p ∣ s - 1 := (Nat.modEq_iff_dvd' hsge1).mp hs1modp.symm
+  obtain ⟨t, ht⟩ := hpdvdsub
+  have hseq : s = 1 + p * t := by omega
+  have hu_pow_s : u ^ s = u := by
+    calc u ^ s = u ^ (1 + p * t) := by rw [hseq]
+      _ = u * (u ^ p) ^ t := by rw [pow_add, pow_mul, pow_one]
+      _ = u := by rw [hup, one_pow, mul_one]
+  have hcuconj : c * u * c⁻¹ = u := by
+    dsimp [u]
+    calc c * a ^ (s - 1) * c⁻¹ = (MulAut.conj c) (a ^ (s - 1)) := rfl
+      _ = ((MulAut.conj c) a) ^ (s - 1) := map_pow (MulAut.conj c) a (s - 1)
+      _ = (c * a * c⁻¹) ^ (s - 1) := rfl
+      _ = (a ^ s) ^ (s - 1) := by rw [hconj]
+      _ = u ^ s := by
+        dsimp [u]
+        rw [← pow_mul, mul_comm s (s - 1), pow_mul]
+      _ = u := hu_pow_s
+  have hccomm : Commute c u := by
+    change c * u = u * c
+    calc c * u = (c * u * c⁻¹) * c := by group
+      _ = u * c := by rw [hcuconj]
+  have hzpowers_a : Subgroup.zpowers a ≤ Subgroup.centralizer {u} := by
+    intro x hx
+    rw [mem_centralizer_singleton_iff]
+    have hxP : x ∈ Submonoid.powers a := mem_powers_iff_mem_zpowers.mpr hx
+    obtain ⟨m, rfl⟩ := hxP
+    exact ((Commute.refl a).pow_left m).pow_right (s - 1)
+  have hzpowers_c : Subgroup.zpowers c ≤ Subgroup.centralizer {u} := by
+    intro x hx
+    rw [mem_centralizer_singleton_iff]
+    have hxP : x ∈ Submonoid.powers c := mem_powers_iff_mem_zpowers.mpr hx
+    obtain ⟨m, rfl⟩ := hxP
+    exact hccomm.pow_left m
+  have hcentop : Subgroup.centralizer {u} = ⊤ := by
+    apply (eq_top_iff).mpr
+    rw [← hgen]
+    exact sup_le hzpowers_a hzpowers_c
+  have hcentral : ∀ z : H, Commute u z := by
+    intro z
+    have hz : z ∈ Subgroup.centralizer {u} := by rw [hcentop]; exact mem_top z
+    exact (mem_centralizer_singleton_iff.mp hz).symm
+  exact ⟨u, rfl, hup, hcentral, hca⟩
+
+
+
+/-- The correction relation for a positive power of the cyclic generator. -/
+lemma correction_factor_of_central_factor
+    {H : Type*} [Group H] {a c u : H} (i : ℕ)
+    (hcentral : ∀ z : H, Commute u z)
+    (hca : c * a * c⁻¹ = u * a) :
+    (a ^ i) * c = (u ^ i)⁻¹ * c * (a ^ i) := by
+  have hconjpow : c * (a ^ i) * c⁻¹ = u ^ i * a ^ i := by
+    calc c * (a ^ i) * c⁻¹ = (MulAut.conj c) (a ^ i) := rfl
+      _ = ((MulAut.conj c) a) ^ i := map_pow (MulAut.conj c) a i
+      _ = (c * a * c⁻¹) ^ i := rfl
+      _ = (u * a) ^ i := by rw [hca]
+      _ = u ^ i * a ^ i := (hcentral a).mul_pow i
+  have hright : c * (a ^ i) = u ^ i * (a ^ i) * c := by
+    calc c * (a ^ i) = (c * (a ^ i) * c⁻¹) * c := by group
+      _ = (u ^ i * a ^ i) * c := by rw [hconjpow]
+      _ = u ^ i * (a ^ i) * c := by group
+  have hleft : (u ^ i)⁻¹ * c * (a ^ i) = a ^ i * c := by
+    calc (u ^ i)⁻¹ * c * (a ^ i) = (u ^ i)⁻¹ * (c * (a ^ i)) := by group
+      _ = (u ^ i)⁻¹ * (u ^ i * (a ^ i) * c) := by rw [hright]
+      _ = a ^ i * c := by group
+  exact hleft.symm
+
+
+
+/-- In a cyclic `p`-power group, elements of sufficiently small order lie in
+the subgroup of `p`-th powers. -/
+lemma mem_zpowers_pow_of_order_le_prime_pow
+    {H : Type*} [Group H] [Fintype H] {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e)
+    {a x : H} (horder : orderOf a = p ^ e)
+    (hxmem : x ∈ Subgroup.zpowers a)
+    (hxord : orderOf x ≤ p ^ (e - 1)) :
+    x ∈ Subgroup.zpowers (a ^ p) := by
+  classical
+  have hxP : x ∈ Submonoid.powers a := mem_powers_iff_mem_zpowers.mpr hxmem
+  obtain ⟨j, rfl⟩ := hxP
+  have hpj : p ∣ j := by
+    by_contra hpj
+    have hcop : (p ^ e).Coprime j := by
+      exact ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpj).pow_left e
+    have hordpow : orderOf (a ^ j) = p ^ e := by
+      rw [orderOf_pow, horder]
+      rw [hcop.gcd_eq_one, Nat.div_one]
+    have hle : p ^ e ≤ p ^ (e - 1) := by rwa [← hordpow]
+    have hlt : p ^ (e - 1) < p ^ e := by
+      exact pow_lt_pow_right₀ hp.one_lt (by omega)
+    exact (not_lt_of_ge hle) hlt
+  obtain ⟨k, hk⟩ := hpj
+  have hpow : a ^ j = (a ^ p) ^ k := by
+    rw [hk, ← pow_mul]
+  change a ^ j ∈ Subgroup.zpowers (a ^ p)
+  rw [hpow]
+  exact mem_powers_iff_mem_zpowers.mp ⟨k, rfl⟩
+
+
+
+/-- If no element outside `A` has order exactly `p`, then the `p`-th power of
+an outside element has order at most `p^(e-1)`. -/
+lemma orderOf_pow_le_of_no_order_prime_outside
+    {H : Type*} [Group H] [Fintype H] {p e : ℕ} (hp : p.Prime)
+    {A : Subgroup H} {c : H}
+    (hcard : Fintype.card H = p ^ (e + 1))
+    (hcnot : c ∉ A)
+    (hno : ∀ x : H, x ∉ A → orderOf x ≠ p)
+    (hnoncyc : ¬ IsCyclic H) :
+    orderOf (c ^ p) ≤ p ^ (e - 1) := by
+  classical
+  have hdvd : orderOf c ∣ p ^ (e + 1) := by
+    rw [← hcard]
+    exact orderOf_dvd_card
+  obtain ⟨l, hlle, hlo⟩ := (Nat.dvd_prime_pow hp).mp hdvd
+  have hcne : c ≠ 1 := by
+    intro h
+    exact hcnot (h.symm ▸ A.one_mem)
+  have hlne0 : l ≠ 0 := by
+    intro hl0
+    have hor1 : orderOf c = 1 := by simpa [hl0] using hlo
+    exact hcne (orderOf_eq_one_iff.mp hor1)
+  have hlne1 : l ≠ 1 := by
+    intro hl1
+    have horp : orderOf c = p := by simpa [hl1] using hlo
+    exact hno c hcnot horp
+  have hlneTop : l ≠ e + 1 := by
+    intro hltop
+    have horcard : orderOf c = Fintype.card H := by rw [hlo, hltop, hcard]
+    have horcardNat : orderOf c = Nat.card H := by
+      rwa [Nat.card_eq_fintype_card]
+    exact hnoncyc (isCyclic_of_orderOf_eq_card c horcardNat)
+  have hlge1 : 1 ≤ l := Nat.pos_of_ne_zero hlne0
+  have hleg : l ≤ e := by omega
+  have hgcd : (p ^ l).gcd p = p := Nat.gcd_eq_right (dvd_pow_self p hlne0)
+  have hord : orderOf (c ^ p) = p ^ (l - 1) := by
+    rw [orderOf_pow, hlo, hgcd]
+    simpa using Nat.pow_div hlge1 hp.pos
+  rw [hord]
+  exact pow_le_pow_right₀ hp.pos (by omega)
+
+
+
+/-- Once the `p`-th power of an outside generator lies in the `p`-th powers of
+the cyclic maximal subgroup, the central-factor correction produces an outside
+element of order exactly `p`. -/
+lemma exists_order_prime_outside_of_correction
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {A : Subgroup H} {a c u : H}
+    (haA : Subgroup.zpowers a = A)
+    (hcnot : c ∉ A)
+    (hcentral : ∀ z : H, Commute u z)
+    (hca : c * a * c⁻¹ = u * a)
+    (hup : u ^ p = 1)
+    (hcp : c ^ p ∈ Subgroup.zpowers (a ^ p)) :
+    ∃ b : H, b ∉ A ∧ orderOf b = p := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  have hpP : c ^ p ∈ Submonoid.powers (a ^ p) := mem_powers_iff_mem_zpowers.mpr hcp
+  obtain ⟨k, hk⟩ := hpP
+  have hzinv : (a ^ k)⁻¹ ∈ Subgroup.zpowers a :=
+    (Subgroup.zpowers a).inv_mem (Subgroup.npow_mem_zpowers a k)
+  have hpinv : (a ^ k)⁻¹ ∈ Submonoid.powers a := mem_powers_iff_mem_zpowers.mpr hzinv
+  obtain ⟨i, hi⟩ := hpinv
+  let d : H := a ^ i
+  let v : H := (u ^ i)⁻¹
+  have hdc : d * c = v * c * d := by
+    dsimp [d, v]
+    exact correction_factor_of_central_factor (H := H) i hcentral hca
+  have hvc : ∀ z : H, Commute v z := by
+    intro z
+    dsimp [v]
+    exact ((hcentral z).pow_left i).inv_left
+  have huip : (u ^ i) ^ p = 1 := by
+    calc (u ^ i) ^ p = u ^ (i * p) := (pow_mul u i p).symm
+      _ = u ^ (p * i) := by rw [mul_comm]
+      _ = (u ^ p) ^ i := pow_mul u p i
+      _ = 1 := by rw [hup, one_pow]
+  have hvp : v ^ p = 1 := by
+    dsimp [v]
+    rw [inv_pow, huip, inv_one]
+  have hbpower : (c * d) ^ p = c ^ p * d ^ p :=
+    pow_mul_eq_mul_pow_of_central_factor_prime hp hpodd hvc hvp hdc
+  have hdA : d ∈ A := by
+    dsimp [d]
+    rw [← haA]
+    exact Subgroup.npow_mem_zpowers a i
+  have hcpowinv : d ^ p = (c ^ p)⁻¹ := by
+    have hi' : a ^ i = (a ^ k)⁻¹ := by
+      change a ^ i = (a ^ k)⁻¹
+      exact hi
+    have hcycle : (a ^ k) ^ p = (a ^ p) ^ k := by
+      calc (a ^ k) ^ p = a ^ (k * p) := (pow_mul a k p).symm
+        _ = a ^ (p * k) := by rw [mul_comm]
+        _ = (a ^ p) ^ k := pow_mul a p k
+    calc d ^ p = (a ^ i) ^ p := rfl
+      _ = ((a ^ k)⁻¹) ^ p := by rw [hi']
+      _ = ((a ^ k) ^ p)⁻¹ := inv_pow (a ^ k) p
+      _ = ((a ^ p) ^ k)⁻¹ := by rw [hcycle]
+      _ = (c ^ p)⁻¹ := by rw [← hk]
+  have hbP : (c * d) ^ p = 1 := by
+    rw [hbpower, hcpowinv, mul_inv_cancel]
+  have hbnot : c * d ∉ A := by
+    intro hb
+    have hcA : c ∈ A := by
+      have hmul := A.mul_mem hb (A.inv_mem hdA)
+      convert hmul using 1
+      group
+    exact hcnot hcA
+  have hbne : c * d ≠ 1 := by
+    intro hb1
+    exact hbnot (hb1.symm ▸ A.one_mem)
+  exact ⟨c * d, hbnot, orderOf_eq_prime hbP hbne⟩
+
+
+
+/-- Prime-power cardinalities for a prime-index subgroup of a finite
+`p`-group. -/
+lemma exists_card_pow_of_prime_index_pgroup
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime)
+    (hpH : IsPGroup p H) (A : Subgroup H) (hAindex : A.index = p) :
+    ∃ e : ℕ, Nat.card A = p ^ e ∧ Nat.card H = p ^ (e + 1) := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  obtain ⟨n, hcardH0⟩ := IsPGroup.iff_card.mp hpH
+  have hcm : Nat.card A * p = Nat.card H := by
+    rw [← hAindex]
+    exact Subgroup.card_mul_index A
+  have hdvd : Nat.card A ∣ p ^ n := by
+    use p
+    exact hcardH0.symm.trans hcm.symm
+  obtain ⟨e, -, hcardA⟩ := (Nat.dvd_prime_pow hp).mp hdvd
+  have hcardH : Nat.card H = p ^ (e + 1) := by
+    rw [← hcm, hcardA, pow_succ]
+  exact ⟨e, hcardA, hcardH⟩
+
+/-- Ambient form of the subgroup generator of a cyclic subgroup. -/
+lemma zpowers_coe_eq_of_zpowers_eq_top
+    {H : Type*} [Group H] {A : Subgroup H} {a : A}
+    (hz : Subgroup.zpowers a = ⊤) :
+    Subgroup.zpowers (a : H) = A := by
+  have hm := MonoidHom.map_zpowers A.subtype a
+  rw [hz] at hm
+  calc Subgroup.zpowers (a : H) = Subgroup.map A.subtype ⊤ := hm.symm
+    _ = A.subtype.range := Subgroup.map_top A.subtype
+    _ = A := Subgroup.range_subtype A
+
+/-- Ambient-generator form of the conjugation exponent congruence for a
+noncommutative odd `p`-group with a cyclic subgroup of prime index. -/
+lemma cyclic_prime_index_conj_exponent_ambient
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    (hpH : IsPGroup p H) (A : Subgroup H) [IsCyclic A] [A.Normal]
+    (hAindex : A.index = p)
+    (hnab : ¬ IsMulCommutative H) (c : H) (hc : c ∉ A) :
+    ∃ a : H, ∃ e s : ℕ,
+      Subgroup.zpowers a = A ∧ orderOf a = p ^ e ∧ 2 ≤ e ∧
+      c * a * c⁻¹ = a ^ s ∧
+      s ≡ 1 [MOD p ^ (e - 1)] ∧ ¬ p ∣ s := by
+  classical
+  obtain ⟨a0, e, s, hztop, horder0, he, hsym0, hcong, hsnotp⟩ :=
+    cyclic_prime_index_conj_exponent hp hpodd hpH A hAindex hnab c hc
+  let a : H := a0
+  have haA : Subgroup.zpowers a = A := zpowers_coe_eq_of_zpowers_eq_top (A := A) hztop
+  have horder : orderOf a = p ^ e := by
+    dsimp [a]
+    rw [Subgroup.orderOf_coe]
+    exact horder0
+  have hconj : c * a * c⁻¹ = a ^ s := by
+    have hco := congrArg (fun x : A => (x : H)) hsym0
+    change (c * (a0 : H) * c⁻¹) = ((a0 ^ s : A) : H) at hco
+    simpa [a] using hco
+  exact ⟨a, e, s, haA, horder, he, hconj, hcong, hsnotp⟩
+
+
+
+/-- The power-correction argument, packaged in terms of a conjugation exponent
+for a cyclic subgroup of prime index. -/
+lemma exists_order_prime_not_mem_of_exponent_data
+    {H : Type*} [Group H] [Fintype H] {p e s : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {A : Subgroup H} [A.Normal] {a c : H}
+    (haA : Subgroup.zpowers a = A)
+    (horder : orderOf a = p ^ e)
+    (he : 2 ≤ e)
+    (hAindex : A.index = p)
+    (hconj : c * a * c⁻¹ = a ^ s)
+    (hcong : s ≡ 1 [MOD p ^ (e - 1)])
+    (hsnotp : ¬ p ∣ s)
+    (hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤)
+    (hcnot : c ∉ A)
+    (hnoncyc : ¬ IsCyclic H) :
+    ∃ b : H, b ∉ A ∧ orderOf b = p := by
+  classical
+  have hsne0 : s ≠ 0 := by
+    intro hs0
+    exact hsnotp (hs0.symm ▸ dvd_zero p)
+  obtain ⟨u, -, hup, hcentral, hca⟩ :=
+    exists_central_factor_of_conj_exponent hp he horder hcong hsne0 hconj hgen
+  by_contra hnoexists
+  have hno : ∀ x : H, x ∉ A → orderOf x ≠ p := by
+    intro x hx hor
+    exact hnoexists ⟨x, hx, hor⟩
+  have hcardA : Nat.card A = p ^ e := by
+    rw [← haA, Nat.card_zpowers, horder]
+  have hcm : Nat.card A * p = Nat.card H := by
+    rw [← hAindex]
+    exact Subgroup.card_mul_index A
+  have hcardHnat : Nat.card H = p ^ (e + 1) := by
+    rw [← hcm, hcardA, pow_succ]
+  have hcardH : Fintype.card H = p ^ (e + 1) := by
+    rw [← Nat.card_eq_fintype_card]
+    exact hcardHnat
+  have hcpA : c ^ p ∈ A := by
+    have h := Subgroup.pow_index_mem A c
+    rwa [hAindex] at h
+  have hcpz : c ^ p ∈ Subgroup.zpowers a := by
+    rw [haA]
+    exact hcpA
+  have hordc : orderOf (c ^ p) ≤ p ^ (e - 1) :=
+    orderOf_pow_le_of_no_order_prime_outside hp hcardH hcnot hno hnoncyc
+  have hcpP : c ^ p ∈ Subgroup.zpowers (a ^ p) :=
+    mem_zpowers_pow_of_order_le_prime_pow hp (by omega) horder hcpz hordc
+  exact hnoexists (exists_order_prime_outside_of_correction hp hpodd haA hcnot
+    hcentral hca hup hcpP)
+
+
+
+/-- In a noncyclic group of order `p^2`, every element outside a subgroup of
+index `p` has order `p`. -/
+lemma exists_order_prime_not_mem_of_prime_index_card_prime_sq
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime)
+    (A : Subgroup H) (hAindex : A.index = p)
+    (hcard : Nat.card H = p ^ 2)
+    (hnoncyc : ¬ IsCyclic H) :
+    ∃ c : H, c ∉ A ∧ orderOf c = p := by
+  classical
+  have hAnetop : A ≠ ⊤ := by
+    intro htop
+    have hidx1 : A.index = 1 := Subgroup.index_eq_one.mpr htop
+    have : p = 1 := by rw [← hAindex, hidx1]
+    exact hp.ne_one this
+  have hnforall : ¬ ∀ x : H, x ∈ A := by
+    intro hforall
+    exact hAnetop ((Subgroup.eq_top_iff' A).mpr hforall)
+  obtain ⟨c, hc⟩ := not_forall.mp hnforall
+  refine ⟨c, hc, ?_⟩
+  have hdvd : orderOf c ∣ p ^ 2 := by
+    have hf : Fintype.card H = p ^ 2 := by
+      rwa [Nat.card_eq_fintype_card] at hcard
+    rw [← hf]
+    exact orderOf_dvd_card
+  obtain ⟨l, hlle, hlo⟩ := (Nat.dvd_prime_pow hp).mp hdvd
+  have hcne : c ≠ 1 := by
+    intro h
+    exact hc (h.symm ▸ A.one_mem)
+  have hlne0 : l ≠ 0 := by
+    intro hl0
+    have hor1 : orderOf c = 1 := by simpa [hl0] using hlo
+    exact hcne (orderOf_eq_one_iff.mp hor1)
+  have hlne2 : l ≠ 2 := by
+    intro hl2
+    have horcardNat : orderOf c = Nat.card H := by rw [hlo, hl2, hcard]
+    exact hnoncyc (isCyclic_of_orderOf_eq_card c horcardNat)
+  have hl1 : l = 1 := by omega
+  simpa [hl1] using hlo
+
+
+
+/-- In the commutative case, conjugation on the cyclic maximal subgroup has
+exponent `1`. -/
+lemma cyclic_prime_index_conj_exponent_commutative
+    {H : Type*} [Group H] [Fintype H] {p e : ℕ} (hp : p.Prime)
+    (A : Subgroup H) [IsCyclic A]
+    (hcardA : Nat.card A = p ^ e) (he : 2 ≤ e)
+    (hcomm : IsMulCommutative H) (c : H) :
+    ∃ a : H, ∃ s : ℕ,
+      Subgroup.zpowers a = A ∧ orderOf a = p ^ e ∧
+      c * a * c⁻¹ = a ^ s ∧
+      s ≡ 1 [MOD p ^ (e - 1)] ∧ ¬ p ∣ s := by
+  classical
+  letI : IsMulCommutative H := hcomm
+  obtain ⟨a0, hag⟩ := IsCyclic.exists_generator (α := A)
+  have hztop : Subgroup.zpowers a0 = ⊤ := (Subgroup.zpowers a0).eq_top_iff'.mpr hag
+  let a : H := a0
+  have haA : Subgroup.zpowers a = A := zpowers_coe_eq_of_zpowers_eq_top (A := A) hztop
+  have horder : orderOf a = p ^ e := by
+    dsimp [a]
+    rw [Subgroup.orderOf_coe]
+    rw [orderOf_eq_card_of_forall_mem_zpowers hag, hcardA]
+  refine ⟨a, 1, haA, horder, ?_, ?_, ?_⟩
+  · calc c * a * c⁻¹ = a * c * c⁻¹ := by rw [(isMulCommutative_iff.mp hcomm) c a]
+      _ = a := by group
+      _ = a ^ 1 := (pow_one a).symm
+  · rfl
+  · intro hpdiv
+    exact hp.ne_one (Nat.dvd_one.mp hpdiv)
+
+
+
+/-- Every noncyclic odd `p`-group with a cyclic normal subgroup of prime index
+has an element of order `p` outside that subgroup.  This is the power-form of
+the elementary cyclic-maximal-subgroup argument used in the proof of HLM
+Theorem 3.1. -/
+lemma exists_order_prime_not_mem_of_prime_index_pgroup
+    {H : Type*} [Group H] [Fintype H] {p : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    (hpH : IsPGroup p H) (A : Subgroup H) [IsCyclic A] [A.Normal]
+    (hAindex : A.index = p) (hnoncyc : ¬ IsCyclic H) :
+    ∃ b : H, b ∉ A ∧ orderOf b = p := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  obtain ⟨e0, hcardA0, hcardH0⟩ :=
+    exists_card_pow_of_prime_index_pgroup hp hpH A hAindex
+  have he0ne0 : e0 ≠ 0 := by
+    intro he0
+    have hcardprime : Nat.card H = p := by
+      rw [hcardH0, he0]
+      simp
+    exact hnoncyc (isCyclic_of_prime_card hcardprime)
+  by_cases he1 : e0 = 1
+  · have hcardsq : Nat.card H = p ^ 2 := by
+      rw [hcardH0, he1]
+    exact exists_order_prime_not_mem_of_prime_index_card_prime_sq hp A hAindex
+      hcardsq hnoncyc
+  · have he0ge2 : 2 ≤ e0 := by omega
+    obtain ⟨c, hc⟩ := exists_not_mem_of_prime_index hp A hAindex
+    by_cases hcomm : IsMulCommutative H
+    · obtain ⟨a, s, haA, horder, hconj, hcong, hsnotp⟩ :=
+        cyclic_prime_index_conj_exponent_commutative hp A hcardA0 he0ge2 hcomm c
+      have hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ := by
+        rw [haA]
+        exact sup_zpowers_eq_top_of_prime_index hp A hAindex hc
+      exact exists_order_prime_not_mem_of_exponent_data hp hpodd haA horder he0ge2
+        hAindex hconj hcong hsnotp hgen hc hnoncyc
+    · obtain ⟨a, e, s, haA, horder, he, hconj, hcong, hsnotp⟩ :=
+        cyclic_prime_index_conj_exponent_ambient hp hpodd hpH A hAindex hcomm c hc
+      have hgen : Subgroup.zpowers a ⊔ Subgroup.zpowers c = ⊤ := by
+        rw [haA]
+        exact sup_zpowers_eq_top_of_prime_index hp A hAindex hc
+      exact exists_order_prime_not_mem_of_exponent_data hp hpodd haA horder he
+        hAindex hconj hcong hsnotp hgen hc hnoncyc
+
+
+
+/-- Iterated conjugation by a power in the presence of a central commutator
+factor. -/
+lemma conj_pow_pow_eq_central_factor_mul
+    {H : Type*} [Group H] {a c u : H}
+    (hcentral : ∀ z : H, Commute u z)
+    (hca : c * a * c⁻¹ = u * a) (i j : ℕ) :
+    c ^ j * a ^ i * (c ^ j)⁻¹ = u ^ (j * i) * a ^ i := by
+  have hcu : c * u * c⁻¹ = u := by
+    have hcomm : u * c = c * u := (hcentral c).eq
+    calc c * u * c⁻¹ = u * c * c⁻¹ := by rw [← hcomm]
+      _ = u := by group
+  have hbase : ∀ j : ℕ, c ^ j * a * (c ^ j)⁻¹ = u ^ j * a := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+        calc c ^ (j + 1) * a * (c ^ (j + 1))⁻¹
+            = c * (c ^ j * a * (c ^ j)⁻¹) * c⁻¹ := by group
+          _ = c * (u ^ j * a) * c⁻¹ := by rw [ih]
+          _ = (c * u * c⁻¹) ^ j * (c * a * c⁻¹) := by
+            rw [conj_pow, ← conj_mul]
+          _ = u ^ j * (u * a) := by rw [hcu, hca]
+          _ = u ^ (j + 1) * a := by group
+  calc c ^ j * a ^ i * (c ^ j)⁻¹ = (c ^ j * a * (c ^ j)⁻¹) ^ i := by
+        rw [conj_pow]
+    _ = (u ^ j * a) ^ i := by rw [hbase j]
+    _ = (u ^ j) ^ i * a ^ i := ((hcentral a).pow_left j).mul_pow i
+    _ = u ^ (j * i) * a ^ i := by rw [← pow_mul]
+
+
+/-- At an odd prime exponent, powers split across the generators in the
+class-two cyclic-maximal setting. -/
+lemma pow_pair_eq_mul_pow_of_central_factor_prime
+    {H : Type*} [Group H] {p : ℕ} (hp : p.Prime) (hpodd : Odd p)
+    {a c u : H}
+    (hcentral : ∀ z : H, Commute u z)
+    (hup : u ^ p = 1)
+    (hca : c * a * c⁻¹ = u * a) (i j : ℕ) :
+    (c ^ j * a ^ i) ^ p = (c ^ j) ^ p * (a ^ i) ^ p := by
+  let v : H := (u ^ (j * i))⁻¹
+  have hdc : (a ^ i) * (c ^ j) = v * (c ^ j) * (a ^ i) := by
+    have hconjpow := conj_pow_pow_eq_central_factor_mul hcentral hca i j
+    have hright : (c ^ j) * (a ^ i) = u ^ (j * i) * (a ^ i) * (c ^ j) := by
+      calc (c ^ j) * (a ^ i) = ((c ^ j) * (a ^ i) * (c ^ j)⁻¹) * (c ^ j) := by group
+        _ = (u ^ (j * i) * a ^ i) * (c ^ j) := by rw [hconjpow]
+        _ = u ^ (j * i) * (a ^ i) * (c ^ j) := by group
+    have hleft : v * (c ^ j) * (a ^ i) = a ^ i * c ^ j := by
+      calc v * (c ^ j) * (a ^ i) = v * ((c ^ j) * (a ^ i)) := by group
+        _ = v * (u ^ (j * i) * (a ^ i) * (c ^ j)) := by rw [hright]
+        _ = a ^ i * c ^ j := by
+          dsimp [v]
+          group
+    exact hleft.symm
+  have hvc : ∀ z : H, Commute v z := by
+    intro z
+    dsimp [v]
+    exact ((hcentral z).pow_left (j * i)).inv_left
+  have huip : (u ^ (j * i)) ^ p = 1 := by
+    calc (u ^ (j * i)) ^ p = u ^ ((j * i) * p) := (pow_mul u (j * i) p).symm
+      _ = u ^ (p * (j * i)) := by rw [mul_comm]
+      _ = (u ^ p) ^ (j * i) := pow_mul u p (j * i)
+      _ = 1 := by rw [hup, one_pow]
+  have hvp : v ^ p = 1 := by
+    dsimp [v]
+    rw [inv_pow, huip, inv_one]
+  exact pow_mul_eq_mul_pow_of_central_factor_prime hp hpodd hvc hvp hdc
+
+
+
+/-- Normal form in a group generated by a normal cyclic subgroup and another
+cyclic subgroup. -/
+lemma exists_pow_mul_pow_eq_of_sup_eq_top
+    {H : Type*} [Group H] [Fintype H] {A : Subgroup H} [A.Normal] {a b : H}
+    (haA : Subgroup.zpowers a = A)
+    (hgen : A ⊔ Subgroup.zpowers b = ⊤) (x : H) :
+    ∃ i j : ℕ, x = b ^ j * a ^ i := by
+  classical
+  have hxmem : x ∈ Subgroup.zpowers b ⊔ A := by
+    rw [sup_comm, hgen]
+    exact Subgroup.mem_top x
+  have hset : x ∈ (((Subgroup.zpowers b : Subgroup H) : Set H) *
+      ((A : Subgroup H) : Set H) : Set H) := by
+    have hcarrier := Subgroup.mul_normal (Subgroup.zpowers b) A
+    rw [← hcarrier]
+    exact hxmem
+  rcases hset with ⟨yb, hyb, xa, hxa, hxeq⟩
+  have hyP : yb ∈ Submonoid.powers b := mem_powers_iff_mem_zpowers.mpr hyb
+  have hxP : xa ∈ Submonoid.powers a := by
+    apply mem_powers_iff_mem_zpowers.mpr
+    rw [haA]
+    exact hxa
+  obtain ⟨j, hj⟩ := hyP
+  obtain ⟨i, hi⟩ := hxP
+  refine ⟨i, j, ?_⟩
+  calc x = yb * xa := hxeq.symm
+    _ = b ^ j * a ^ i := by
+      rw [← hj, ← hi]
 
 end PsiQ2
