@@ -3,14 +3,15 @@
 **Status: draft, reviewer-written, 2026-12-18. Adversarially reviewed the same day by an
 external AI model, then given a referee-style review by a second one (no fatal
 gap found; presentation fixes applied below).
-Not checked by any group theorist. Candidate, pending expert review.** One cited result (Theorem 3.1 of [13]) has
-not been read in the original; see "Open dependency" below.
+Not checked by any group theorist. Candidate, pending expert review.** Theorem 3.1 of [13] has now been read in
+the original; see "Open dependency" below.
 
-**Lean status (Brief 18, 2026-12-18).** The whole argument is formalised in
-`lean/PsiQ2/` as `PsiQ2.main_conditional` (q = 3 case), with no `sorry`, proved
-conditionally on three explicit hypotheses: AAI, HLM Thm 9, and HLM Thm 3.1 as
-quoted below. HLM Lemma 2.4 is proved in Lean, not assumed. Independently
-rebuilt by the reviewer from a fresh clone; axiom audit clean.
+**Lean status (Brief 19, 2026-12-18).** The whole argument is formalised in
+`lean/PsiQ2/` as `PsiQ2.main_conditional_v3` (q = 3 case), with no `sorry`,
+proved conditionally on **one** hypothesis: HLM Thm 3.1, encoded in a form
+weaker than the published statement. AAI is proved in Lean (strict form), HLM
+Lemma 2.4 is proved in Lean, and Thm 9 is no longer used (the case (iii) bound is
+computed directly). Independently rebuilt by the reviewer; axiom audit clean.
 
 ## Statement
 
@@ -85,7 +86,7 @@ Thm 9 applied to the non-cyclic r-group H = ⟨a⟩×⟨b⟩ give
 using ψ(⟨y⟩) = ψ(C_{o(y)}) (⟨y⟩ is cyclic), ψ(C_{|H|})ψ(C_{o(y)}) = ψ(C_n)
 (H is an r-group and (o(y), r) = 1), and r ≥ 5. So ψ′(G) < 121/521, a contradiction. (Case (iii) really
 occurs: SmallGroup(441,5), identified in the outside review as C7 × (C7 ⋊ C9)
-(GAP check pending), has a cyclic subgroup of index 7
+(confirmed by GAP in Brief 18), has a cyclic subgroup of index 7
 and a normal non-cyclic Sylow 7-subgroup; HLM's Lemma 2.4 formula gives
 ψ = 36·7 + 7·43·61 = 18613, so ψ′ = 18613/128161 ≈ 0.145 < f(7) = 337/2101,
 matching Brief 16e T4.) In case (i), P is
@@ -160,7 +161,13 @@ structure on F beyond AAI, plus a minimality argument for trivial action
 85/301 constant by the q²-specific bound z ≤ 7/61. Steps 1–3 are HLM's
 argument unchanged.
 
-## Open dependency (narrowed)
+## Open dependency: closed (2026-12-18)
+
+The reviewer has now read Theorem 3.1 in the original (open-access copy,
+University of Salerno repository, handle 11386/4734155). Its statement matches
+the quote in "Results used" exactly. The paragraph below is kept for the record.
+
+### Earlier note
 
 Theorem 3.1 of [13] is used exactly as HLM invoke it for odd-order groups in
 their Prop. D proof. The second reviewer quoted its statement (above) and says
