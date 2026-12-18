@@ -128,7 +128,8 @@ Run outputs (in git, small): `conjecture/conjectures_{guided,blind}.jsonl`,
 
 ## Brief 16 additions (2026-12-18)
 
-Stress-test infrastructure outputs. All small enough for git, carried there:
+Stress-test infrastructure outputs. All small enough for git, carried there
+(no HF upload needed; the upload run was a no-op for this brief):
 
 - `data/threshold_atlas/outcomes_v2.json` — versioned v2 outcomes (Brief-15
   files untouched): per-statement and per-family v2 labels with witnesses,
@@ -143,3 +144,6 @@ Stress-test infrastructure outputs. All small enough for git, carried there:
   record (sporadics, families, 2-generatedness arguments).
 - GAP verification rows in `conjecture/gap/*.csv` (partA witnesses, product
   lemmas, Palfy-Simonyi sporadic checks).
+
+Note: this section is hand-maintained; scripts/upload_data_hf.py regenerates
+the machine tables above it.
