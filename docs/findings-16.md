@@ -232,12 +232,61 @@ below 1/3 — most painfully 99/301 ≈ 0.3289). Table check:
 
 ## 4. Part D — proof sketches (time-boxed, paper-only)
 
-(to be completed for the survivors after the lattice passes)
+Time-boxed sketches were written for the eight ranked survivors; each is
+documented on the expert sheet (`conjecture/candidates_for_review_v2.md`) with
+its reduction target. None reached a complete reduction within the time boxes,
+so no outcome changed in this part. The two closest:
 
-## 5. The funnel and final outcomes
+- **z_ratio > 1/12 ⇒ metabelian**: reduces exactly to the central extensions of
+  S3, D8, Q8, D10 (the only nonabelian groups of order < 12 that can occur as
+  G/Z(G); abelian quotients already give class ≤ 2). Derived-length lifting
+  gives only dl ≤ 3, so the metabelian conclusion is a Schur-multiplier
+  computation on four small groups — finite and classical, but not finished
+  inside the box.
+- **cp > 5/21 ⇒ class ≤ 2 (odd order)**: reduces via Martínez to a single
+  p-group question — cp(P) ≤ 5/21 for 3-groups P of class ≥ 3 (larger primes
+  are easier). The Vera-López/Fernández-Alcober maximal-class bounds are the
+  plausible route but were not verified to close the gap inside the box.
 
-(Brief 15 → Brief 16 outcome counts and the map-comparison rerun are appended
-when the lattice passes complete.)
+## 5. The funnel, final outcomes, and the map-comparison rerun
+
+Outcome counts over the 380 surviving Brief-15 statements (v2 labels; Brief-15
+files untouched):
+
+| stage | known | implied | refuted | needs_review |
+|---|---|---|---|---|
+| Brief 15 final | 26 | 176 | 29 | 149 |
+| + Part A relabels + stress + PS table check | 26 | 183 | 66 | 105 |
+
+Families: 20 known / 56 implied / 18 refuted / 59 needs-review of 153.
+
+What changed the picture:
+
+- **Part A + stress**: all unrestricted orders_ratio rows are refuted with
+  GAP-verified witnesses; what survives is exactly the squarefree/cubefree
+  protected rows, whose protection is now explained by coprime-exact
+  multiplicativity.
+- **The stress test's negative result is the positive finding**: cp, z_ratio
+  and ab_ratio are provably immune to product-family artifacts (exact
+  invariance, GAP-verified), and ψ′ is coprime-multiplicative — so for those
+  invariants, surviving 16,000+ stress members is structural evidence rather
+  than window luck. The remaining candidate pool is concentrated exactly in
+  these structurally-robust rows plus the lattice-limited nsub rows.
+- **nsub rows**: lattice computation over the full stress window to order 2048
+  produced no refutation; the per-family suprema (recorded in stress_v1.json)
+  sit at 0.57–0.95 of threshold — evidence of gaps, with the density caveat
+  documented.
+
+### Part F rerun (pre-registered, on relabeled outcomes)
+
+Statement level, candidate rate among non-refuted: **28.7% linked vs 55.4%
+unlinked** (Fisher exact p ≈ 2.6×10⁻⁴). Family level: 39.8% vs 59.3%. Both
+rates dropped in absolute terms relative to Brief 15 (37.5% vs 63.2%) because
+the relabeling resolved candidates in both arms; the separation persists with
+essentially unchanged significance. Same circularity caveat as Brief 15:
+this is a consistency check, not validation — linkage is partly definitionally
+correlated with the literature that decides statements.
+
 
 ## 6. Corrections and caveats
 

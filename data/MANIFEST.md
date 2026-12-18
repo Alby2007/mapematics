@@ -125,3 +125,21 @@ tables below are carried on the HF dataset:
 Run outputs (in git, small): `conjecture/conjectures_{guided,blind}.jsonl`,
 `fitted_*.jsonl`, `funnel_*.jsonl`, `survivors_*.jsonl`, `calibration_report.json`,
 `comparison.json`, `candidate_sheet.md`, `candidates_for_review.md`.
+
+## Brief 16 additions (2026-12-18)
+
+Stress-test infrastructure outputs. All small enough for git, carried there:
+
+- `data/threshold_atlas/outcomes_v2.json` — versioned v2 outcomes (Brief-15
+  files untouched): per-statement and per-family v2 labels with witnesses,
+  relabel log, Part A witness table.
+- `data/threshold_atlas/stress_v1.json` — frozen stress-test evaluation:
+  outcomes, witnesses, per-family suprema for every candidate statement.
+- `data/threshold_atlas/stress_raw/out_*.csv` — raw GAP measurements for the
+  16,207 stress members + 199 dicyclic supplementary members: element orders,
+  involutions, psi, class/derived length, generation rank, and subgroup-lattice
+  counts where computed (order <= 2048; -1 = missing, never zero).
+- `data/threshold_atlas/ps_tablecheck.json` — the Palfy-Simonyi table-check
+  record (sporadics, families, 2-generatedness arguments).
+- GAP verification rows in `conjecture/gap/*.csv` (partA witnesses, product
+  lemmas, Palfy-Simonyi sporadic checks).

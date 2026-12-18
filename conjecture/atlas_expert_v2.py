@@ -191,7 +191,16 @@ def main():
         skey = "%s|%s|%s|%s" % (x, prop, f["strongest_hyp"], c)
         se = stress.get(skey)
         note = NOTES.get((x, c, prop), {"why": "", "idea": ""})
-        exts = ", ".join("(%d,%d)" % tuple(g)[:2] for g in f["extremal"][:6])
+        NAMES = {(21, 1): "C7 : C3", (63, 1): "C7 : C9", (105, 1): "C5 x (C7 : C3)",
+                 (231, 1): "C11 x (C7 : C3)", (24, 3): "SL(2,3)",
+                 (120, 15): "C5 x SL(2,3)", (168, 22): "C7 x SL(2,3)", (48, 32): "C2 x SL(2,3)",
+                 (192, 1): "C3 : C64", (12, 3): "A4", (6, 1): "S3", (10, 1): "D10",
+                 (14, 1): "D14", (22, 1): "D22", (26, 1): "D26", (128, 928): "(C4 x C4) : D8",
+                 (72, 3): "Q8 : C9"}
+        def gname(g):
+            t = tuple(g)[:2]
+            return NAMES.get(t, "(%d,%d)" % t)
+        exts = ", ".join(gname(g) for g in f["extremal"][:6])
         A("### %d. `%s > %s ⇒ %s` — hypothesis: %s" % (n, x, c, prop, f["strongest_hyp"]))
         A("")
         A("- **statement**: for every finite group G satisfying *%s*, if %s(G) > %s then G is %s."

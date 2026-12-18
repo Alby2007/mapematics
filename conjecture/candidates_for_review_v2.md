@@ -57,7 +57,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *odd order*, if cp(G) > 5/21 then G is nil class le2.
 - **variants surviving**: `odd_order`, `smallest_prime_3`
-- **extremal groups** (ratio = 5/21 exactly): (21,1), (63,1), (63,3), (105,1), (147,3), (189,1) …
+- **extremal groups** (ratio = 5/21 exactly): C7 : C3, C7 : C9, (63,3), C5 x (C7 : C3), (147,3), (189,1) …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 893 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -79,7 +79,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *none*, if psi_ratio(G) > 99/301 then G is metabelian.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`
-- **extremal groups** (ratio = 99/301 exactly): (24,3), (120,15), (168,22)
+- **extremal groups** (ratio = 99/301 exactly): SL(2,3), C5 x SL(2,3), C7 x SL(2,3)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 4457 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -101,7 +101,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *squarefree*, if orders_ratio(G) > 3/4 then G is cyclic.
 - **variants surviving**: `squarefree`
-- **extremal groups** (ratio = 3/4 exactly): (6,1), (10,1), (14,1), (21,1), (22,1), (26,1) …
+- **extremal groups** (ratio = 3/4 exactly): S3, D10, D14, C7 : C3, D22, D26 …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 571 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -123,7 +123,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *none*, if nsub_ratio(G) > 13/16 then G is nilpotent.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`, `supersolvable`
-- **extremal groups** (ratio = 13/16 exactly): (192,1)
+- **extremal groups** (ratio = 13/16 exactly): C3 : C64
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 1560 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -145,7 +145,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *odd order*, if psi_ratio(G) > 85/301 then G is nilpotent.
 - **variants surviving**: `odd_order`, `smallest_prime_3`
-- **extremal groups** (ratio = 85/301 exactly): (21,1), (105,1), (231,1)
+- **extremal groups** (ratio = 85/301 exactly): C7 : C3, C5 x (C7 : C3), C11 x (C7 : C3)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 893 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -167,7 +167,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *p group*, if cp(G) > 5/32 then G is metabelian.
 - **variants surviving**: `p_group`, `nilpotent`
-- **extremal groups** (ratio = 5/32 exactly): (128,928), (128,929), (128,930), (128,936), (128,937)
+- **extremal groups** (ratio = 5/32 exactly): (C4 x C4) : D8, (128,929), (128,930), (128,936), (128,937)
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 310 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -189,7 +189,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *cubefree*, if inv_ratio(G) > 3/11 then G is supersolvable.
 - **variants surviving**: `cubefree`
-- **extremal groups** (ratio = 3/11 exactly): (12,3)
+- **extremal groups** (ratio = 3/11 exactly): A4
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 507 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
@@ -211,7 +211,7 @@ Ranked; at most ten per the brief. Literature search date: 2026-12-18.
 
 - **statement**: for every finite group G satisfying *none*, if z_ratio(G) > 1/12 then G is metabelian.
 - **variants surviving**: `none`, `even_order`, `smallest_prime_2`, `solvable`
-- **extremal groups** (ratio = 1/12 exactly): (24,3), (48,32), (48,33), (72,3), (72,25), (96,69) …
+- **extremal groups** (ratio = 1/12 exactly): SL(2,3), C2 x SL(2,3), (48,33), Q8 : C9, (72,25), (96,69) …
 - **data**: survives the full extended library (~12,866 groups order ≤ 2048 plus
   targeted extensions) and 4457 stress-test members satisfying the hypothesis and
   failing the conclusion, with no member exceeding the threshold.
