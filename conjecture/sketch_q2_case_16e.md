@@ -7,7 +7,9 @@ repo). Received by Alby and filed here verbatim below the line.
 **Status (independent reviewer, 2026-12-18).**
 - Semidirect formula ψ(G) = ψ(P)ψ(Z) + |P|ψ(F∖Z), the rearrangement
   ψ′ = (1−u)z + uc, and the three bounds c ≤ 1, u ≤ 7/43, z ≤ 7/61: checked by hand, correct.
-- The q ≥ 5 shortcut uses HLM Theorem B (JPAA 2017, arXiv:1610.03669):
+- The q ≥ 5 shortcut uses HLM's f(q) bound (Theorem 9 in 1905.12291, from
+  "The second maximal groups...", arXiv:1901.09662, JPAA 225 (2021); corrected
+  2026-12-18, previously misattributed to arXiv:1610.03669):
   non-cyclic G with smallest prime q has ψ′ ≤ f(q) = [(q²−1)q+1](q+1)/(q⁵+1);
   f(5) = 121/521. Checked.
 - The reduction (minimal counterexample → cyclic normal Sylow r-subgroup,

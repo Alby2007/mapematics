@@ -71,3 +71,7 @@ corrected conclusion is *stronger* evidence for entries 1 and 4, not weaker;
 but the intermediate reasoning error is recorded here. Sheet v4 corrected in
 place (it is the current living document; v3 and earlier are untouched in
 history). Error caught by the user.
+
+## 2026-12-18: citation fix for the f(q) bound (reviewer)
+
+The non-cyclic bound psi'(G) <= f(q) = (q^4+q^3-q^2+1)/(q^5+1) is Theorem 9 of HLM arXiv:1905.12291, proved in "The second maximal groups with respect to the sum of element orders" (arXiv:1901.09662, JPAA 225 (2021)). Brief 16e, the v5 sheet and the sketch header had attributed it to arXiv:1610.03669 (JPAA 222 (2018)), which contains only the 7/11 and 1/(q-1) bounds. The error originated in the reviewer's Brief 16e spec. Fixed in the working tree of candidates_for_review_v5.md and sketch_q2_case_16e.md; commit with the next brief.

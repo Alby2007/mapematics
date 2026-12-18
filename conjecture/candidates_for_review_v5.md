@@ -94,7 +94,8 @@ growth directions are either decreasing or (in one case) not yet understood.
   below-cutoff group failing the cyclic-and-normal Sylow condition was
   SmallGroup(441,5) at ψ′ = 18613/128161.
 - **literature**: HLM Theorem A (arXiv:1905.12291) covers the exactly-once
-  case. HLM Theorem B (JPAA 2017, arXiv:1610.03669) gives the non-cyclic
+  case. HLM's f(q) theorem (Theorem 9 in 1905.12291; "The second maximal groups...",
+  arXiv:1901.09662, JPAA 225 (2021)) gives the non-cyclic
   bound f(q) = [(q²−1)q+1](q+1)/(q⁵+1) used for q ≥ 5. Nothing located for
   the q² case itself (searches 2026-12-18).
 
@@ -150,8 +151,8 @@ growth directions are either decreasing or (in one case) not yet understood.
   `proofs_16b.md` Proof 2.
 - **z_ratio > 1/12 ⇒ metabelian** — elementary proof, `proofs_16b.md` Proof 1.
 - **ψ′ > 85/301 ⇒ nilpotent, smallest-prime-exactly-once** — known: HLM Thm A,
-  arXiv:1905.12291. The companion HLM Theorem B non-cyclic bound (JPAA 2017,
-  arXiv:1610.03669) is background input to the entry-2 sketch, not a
+  arXiv:1905.12291. The companion HLM f(q) non-cyclic bound (arXiv:1901.09662,
+  JPAA 225 (2021)) is background input to the entry-2 sketch, not a
   resolution of the q = 3 residual case.
 - **nsub_ratio > 13/16 ⇒ nilpotent (and 11 sibling rows)** — **refuted**:
   C3 ⋊ C_{2^k} inversion family, witness SmallGroup(384,1) at ratio 5/6,
