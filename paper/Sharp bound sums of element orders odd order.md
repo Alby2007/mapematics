@@ -6,13 +6,13 @@ Albert Jemmett
 
 ## Abstract
 
-> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index. The same argument works for every Sophie Germain prime q (q and 2q + 1 both prime): the sharp bound is attained exactly by (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub>, and this is also formalised. A modification of the argument also gives the sharp bound and the equality case for q = 7 and q = 13, and an upper bound for q = 17, where the extremal group has a different shape. All of these are formalised.
+> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index. The method extends to other smallest primes q. For every odd prime q let c(q) be the largest value of ψ′ on two explicit families of groups. We show that c(q) is the sharp bound, with the extremal groups classified, whenever 2q + 1 or 4q + 1 is prime or some prime ℓ with q < ℓ < 2q has 2ℓ + 1 prime. This condition holds for every q ≤ 10<sup>6</sup>, so the sharp bound and classification hold unconditionally for all odd primes q ≤ 10<sup>6</sup>; for q ≤ 1000 every step, including the condition, is checked in Lean. Whether the condition holds for all q is an open question about Sophie Germain primes.
 
 ## 1. Introduction
 
 Amiri, Jafarian Amiri and Isaacs \[1\] introduced ψ(G) = Σ<sub>x∈G</sub> o(x) and proved that ψ(G) ≤ ψ(C<sub>n</sub>) for every group of order n, with equality only for the cyclic group. Since then the normalised quantity ψ′(G) has been used to detect structure. Herzog, Longobardi and Maj showed that ψ′(G) ≤ 7/11 for non-cyclic G \[2\] and found the sharp non-cyclic bound in terms of the smallest prime divisor \[4\]. Tărnăuceanu \[7\] showed that ψ′(G) \> 13/21 forces G to be nilpotent.
 
-For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cyclic of odd order n = qm, where q is the smallest prime divisor of n and (m, q) = 1, then ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. Their Corollary C also covers n = mq<sup>α</sup> for every α, but those bounds concern all non-cyclic groups and are attained by nilpotent ones (for q = 3 and α = 2 the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61). We could not find a sharp bound for non-nilpotent groups with q<sup>2</sup> ∣ n. This note gives one for q = 3 (Theorem 1), for every Sophie Germain prime q (Theorem 5), and for q = 7 and 13 (Theorem 7).
+For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cyclic of odd order n = qm, where q is the smallest prime divisor of n and (m, q) = 1, then ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. Their Corollary C also covers n = mq<sup>α</sup> for every α, but those bounds concern all non-cyclic groups and are attained by nilpotent ones (for q = 3 and α = 2 the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61). We could not find a sharp bound for non-nilpotent groups with q<sup>2</sup> ∣ n. This note gives one for q = 3 (Theorem 1), for every Sophie Germain prime q (Theorem 5), for q = 7 and 13 (Theorem 7), and for every odd prime q ≤ 10<sup>6</sup> (Corollary 9).
 
 **Theorem 1.** *Let G be a group of odd order n whose smallest prime divisor is 3, and suppose 9 ∣ n. If G is not nilpotent, then ψ′(G) ≤ 679/2623 ≈ 0.2589. The bound is attained by C<sub>7</sub> ⋊ C<sub>9</sub>, where C<sub>9</sub> acts on C<sub>7</sub> with kernel of order 3.*
 
@@ -118,13 +118,25 @@ If [G : ⟨x⟩] < 4r and q ≥ 5, then either [G : ⟨x⟩] = r, or the Sylow r
 
 **Theorem 7.** *Let q = 7 or 13, and let p = 29 or 53 respectively. If G is a non-nilpotent group of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|, then ψ′(G) ≤ B(q), with equality if and only if G ≅ (C<sub>p</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub>, where the action has kernel of order q and (m, pq) = 1. Here B(7) = 31547/569371 and B(13) = 610047/24372799.*
 
-The same method, with c = 25945/1096641, shows that ψ′(G) ≤ 25945/1096641 for q = 17. This value is attained by (C<sub>47</sub> ⋊ C<sub>23</sub>) × C<sub>289</sub>, so it is sharp, but we have not proved the equality characterisation.
+For q = 17 the same method, combined with an equality analysis for the second shape, gives ψ′(G) ≤ 25945/1096641, with equality exactly for (C<sub>47</sub> ⋊ C<sub>23</sub>) × C<sub>m</sub>, where C<sub>23</sub> acts faithfully and (m, 23 · 47) = 1. This is the first case in which the extremal group is not of the form in Theorem 5. It is also a special case of the next theorem.
 
-We also computed, in exact arithmetic for every prime 5 ≤ q ≤ 300, the largest value c(q) of ψ′ among groups of the two shapes above. In every case all the numerical conditions of the method hold with c = c(q), so the method would give a sharp bound for each of these q. The first shape attains c(q) exactly when q is a Sophie Germain prime or q ∈ {7, 13}. Otherwise c(q) is attained by (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub>, with ℓ the smallest Sophie Germain prime above q.
+**General q.** For an odd prime q let c(q) be the largest value of ψ′ over the groups C<sub>p</sub> ⋊ C<sub>q²</sub> (p prime, p ≡ 1 mod q, kernel of order q) and (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> (ℓ, p′ prime, q < ℓ, p′ ≡ 1 mod ℓ, faithful action). The maximum exists, because the values of the second family tend to 0 as ℓ grows, and for fixed q or ℓ the smallest admissible prime gives the largest value. Consider the condition
 
-**Question 8.** *Is c(q) the maximum of ψ′ over non-nilpotent groups of odd order with smallest prime q and q<sup>2</sup> ∣ \|G\|, for every odd prime q?*
+(SG) 2q + 1 is prime, or 4q + 1 is prime, or some prime ℓ with q < ℓ < 2q has 2ℓ + 1 prime.
 
-The method needs a group of one of the two shapes with ψ′ larger than roughly 1/(4q). This holds whenever 2q + 1 or 4q + 1 is prime, or there is a Sophie Germain prime between q and 2q. Whether such a prime always exists is open.
+**Theorem 8.** *Let q ≥ 11 be a prime satisfying (SG), and let G be a non-nilpotent group of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. Then ψ′(G) ≤ c(q), with equality if and only if G ≅ H × C<sub>m</sub>, where H is a group of one of the two families with ψ′(H) = c(q) and (m, \|H\|) = 1.*
+
+*Proof sketch.* Run the proof with c = c(q). In Step 3 and Step (4b) the relevant pair (ℓ, r) itself defines a group of one of the two families, whose value bounds the quantity to be estimated, so those conditions follow from maximality; the equality case forces (ℓ, r) to be a maximiser. The bound of Lemma 6 is less than (q + 3)/(4q(q + 2)) for q ≥ 11. So the only remaining requirement is Step 1′, which needs c(q) > (q + 3)/(4q(q + 2)). Each alternative in (SG) supplies a group in the families exceeding this threshold, for all q at once: the three differences have numerators 4q<sup>7</sup> + 18q<sup>6</sup> + 15q<sup>5</sup> − 18q<sup>4</sup> + 34q<sup>3</sup> + 2q<sup>2</sup> + 4q − 3, 48q<sup>6</sup> + 75q<sup>5</sup> − 78q<sup>4</sup> + 142q<sup>3</sup> − 14q<sup>2</sup> − 2q − 3 and 32q<sup>4</sup> + 212q<sup>3</sup> − 322q<sup>2</sup> + 161q − 27, the last for the worst case ℓ = 2q − 1; each is positive for q ≥ 5, as one sees by substituting q = t + 5. ∎
+
+A computer search shows that (SG) holds for every prime 5 ≤ q ≤ 10<sup>6</sup>. The interval alternative is needed for about 81% of these q, and the largest ratio ℓ/q required is 83/59. One also checks that c(3) = 679/2623, c(5) = B(5) and c(7) = B(7), so Theorems 1, 3, 5 and 7 are the conclusion of Theorem 8 for q = 3, 5 and 7.
+
+**Corollary 9.** *For every odd prime q ≤ 10<sup>6</sup>, the conclusion of Theorem 8 holds.*
+
+For primes 5 ≤ q ≤ 300 we also recorded which family attains c(q): the first exactly when q is a Sophie Germain prime or q ∈ {7, 13}, and otherwise (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with ℓ the smallest Sophie Germain prime above q.
+
+(SG) holds whenever there is a Sophie Germain prime between q and 2q. Whether there always is one is open, and would imply that there are infinitely many Sophie Germain primes.
+
+**Question 10.** *Does the conclusion of Theorem 8 hold for every odd prime q?*
 
 ## 6. Formal verification
 
@@ -170,9 +182,20 @@ theorem PsiQ2.sophieGermain_sharp (q : ℕ) (hq : q.Prime) (hp : (2 * q + 1).Pri
 
 Here sgBound q is B(q), defined from the extremal configuration, and a separate theorem, sophieGermain_attained, constructs C<sub>2q+1</sub> ⋊ C<sub>q²</sub> and proves that it meets every hypothesis with ψ′ = B(q). The q = 3 statement main_sharp is recovered as an instance.
 
-Lemma 6 is formalised as psiRatio_le_of_card_sylow_eq_two_mul_add_one, using mathlib's version of Burnside's theorem, and Theorem 7 as q7_sharp and q13_sharp, each with an attainment theorem. The q = 17 bound is q17_bound. All of these depend only on Lean’s standard axioms.
+Lemma 6 is formalised as psiRatio_le_of_card_sylow_eq_two_mul_add_one, using mathlib's version of Burnside's theorem, and Theorem 7 as q7_sharp and q13_sharp, each with an attainment theorem. The q = 17 result is q17_sharp. Theorem 8 is
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-24, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+```lean
+theorem PsiQ2.generalQ_sharp_of_sgCondition (q : ℕ) (hq : q.Prime) (h11 : 11 ≤ q)
+    (hcond : SGCondition q) (c : ℚ) (hc : IsConfigMax q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ¬ 2 ∣ Fintype.card G → (Fintype.card G).minFac = q →
+    q ^ 2 ∣ Fintype.card G → ¬ Group.IsNilpotent G →
+    psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G)
+```
+
+where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. SGCondition q is proved for every prime 5 ≤ q ≤ 1000 by explicit prime witnesses, giving an unconditional version, generalQ_sharp_le, for 11 ≤ q ≤ 1000; the cases q = 5 and 7 are stated in the same form. The search up to 10<sup>6</sup> is a separate script and is not part of the Lean development. All of these depend only on Lean’s standard axioms.
+
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-25, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
 
 ## 7. How the result was found
 
@@ -180,7 +203,7 @@ The statement came from a computational survey. For invariants such as ψ′ and
 
 ## 8. Use of AI and acknowledgements
 
-This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proofs of Theorems 1, 3, 5 and 7 and of Lemma 6 are machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
+This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proofs of Theorems 1, 3, 5, 7 and 8 and of Lemma 6 are machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
 
 ## References
 
