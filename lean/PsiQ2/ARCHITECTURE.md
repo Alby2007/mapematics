@@ -44,8 +44,9 @@ maximality input. It depends on `Statements` and `SylowSmallIndex`.
 
 `General/SemidirectIdentities.lean` contains the first-principles
 semidirect-product element-order identities, including the HLM Lemma 2.3(6)
-identity, the zpower-pair calculations, and the proof of HLM Lemma 2.4. It
-depends on `Statements` and `CoprimeActions`.
+identity, the zpower-pair calculations, the centralizer-ratio form of
+`psiRatio` for a cyclic prime-power complement, and the proof of HLM Lemma 2.4.
+It depends on `Statements` and `CoprimeActions`.
 
 `General/PrimeIndexArithmetic.lean` proves the exact rational computation for
 the exceptional case (iii) Sylow subgroup. It depends on
@@ -70,6 +71,13 @@ explicit field of `Q2Hypotheses`; no `q = 3` constant is hard-coded in this
 module. It depends on the structural `General` modules and on
 `Parametric/Hypotheses`.
 
+`Parametric/ExtremalConstruction.lean` constructs the general extremal groups
+`C_p ⋊ C_{q²}` for primes `q, p` with `q` odd and `q ∣ p - 1`. It proves that
+the action kernel has order `q`, that the group is odd, non-nilpotent, in the
+`q²` scope, and that its `psiRatio` is exactly
+`(1 - u p 1) * (psiC q / psiC (q^2)) + u p 1`. It depends only on `General`
+machinery and mathlib.
+
 ## Q3
 
 `Q3/Main.lean` discharges the numerical bundle `q3_hypotheses` at
@@ -83,7 +91,8 @@ assembly chain. These endpoints instantiate the general results from
 `brief-21` keep both their names and their exact types.
 
 `Q3/Extremal.lean` constructs the order-63 group `C7 ⋊ C9`, proves its order,
-non-nilpotence, smallest prime factor, and exact `psiRatio`, and records the
+non-nilpotence, smallest prime factor, and exact `psiRatio` as the `p = 7`,
+`q = 3` instance of `Parametric/ExtremalConstruction`, and records the
 uniqueness calculation for the action.
 
 `Q3/Equality.lean` proves the equality characterisation: the frozen theorems

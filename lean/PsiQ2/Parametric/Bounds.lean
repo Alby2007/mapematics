@@ -7,7 +7,6 @@ import PsiQ2.General.PrimeIndex
 import Mathlib.GroupTheory.SchurZassenhaus
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Parametric assembly of the residual bound
@@ -27,78 +26,6 @@ namespace PsiQ2
 universe u
 
 variable {G : Type u} [Group G] [Fintype G]
-
-/-- **A10 (Step 4b ratio form).**  The semidirect sum identity rewritten as
-`(1-u)z + uc`, with `u`, `z` and `c` as in the draft. -/
-theorem psiRatio_eq_centralizer_ratio_form {P F : Subgroup G} [P.Normal] [IsCyclic P]
-    {r a : ℕ} (hrprime : r.Prime) (ha : 0 < a) (hcard : Nat.card P = r ^ a)
-    (hcomp : Subgroup.IsComplement' P F)
-    (hcop : (Nat.card P).Coprime (Nat.card F)) :
-    psiRatio G =
-      (1 - (Fintype.card P : ℚ) / psiC (Fintype.card P)) *
-          ((psi (centralizerIn P F) : ℚ) / psiC (Fintype.card F)) +
-        ((Fintype.card P : ℚ) / psiC (Fintype.card P)) *
-          ((psi F : ℚ) / psiC (Fintype.card F)) := by
-  classical
-  let Z : Subgroup F := centralizerIn P F
-  have hid := psi_eq_of_prime_power_complement
-    (P := P) (F := F) hrprime ha hcard hcomp hcop
-  have hsplit :
-      (∑ f ∈ (Finset.univ : Finset F) with f ∈ Z, orderOf f) +
-          (∑ f ∈ (Finset.univ : Finset F) with f ∉ Z, orderOf f) = psi F := by
-    simpa [psi] using Finset.sum_filter_add_sum_filter_not
-      (Finset.univ : Finset F) (fun f => f ∈ Z) (fun f => orderOf f)
-  have hcent :
-      (∑ f ∈ (Finset.univ : Finset F) with f ∈ Z, orderOf f) = psi Z := by
-    have h := sum_orderOf_filter_centralizerIn_eq_psi P F
-    have hsumeq :
-        (∑ f ∈ (Finset.univ : Finset F) with f ∈ Z, orderOf f) =
-          ∑ f ∈ (Finset.univ : Finset F) with f ∈ Z, orderOf (f : G) := by
-      refine Finset.sum_congr rfl ?_
-      intro f hf
-      exact (Subgroup.orderOf_coe f).symm
-    rw [hsumeq]
-    dsimp [Z]
-    exact h
-  have hsplitZ : (psi Z : ℕ) +
-      (∑ f ∈ (Finset.univ : Finset F) with f ∉ Z, orderOf f) = psi F := by
-    rwa [← hcent]
-  have hnonQ :
-      ((∑ f ∈ (Finset.univ : Finset F) with f ∉ Z, orderOf f : ℕ) : ℚ) =
-        (psi F : ℚ) - psi Z := by
-    have hsplitQ : (psi Z : ℚ) +
-        ((∑ f ∈ (Finset.univ : Finset F) with f ∉ Z, orderOf f : ℕ) : ℚ) = psi F := by
-      exact_mod_cast hsplitZ
-    linarith
-  have hidQ :
-      (psi G : ℚ) = (psi P : ℚ) * psi Z +
-        (Fintype.card P : ℚ) * ((psi F : ℚ) - psi Z) := by
-    have h0 : (psi G : ℚ) = (psi P : ℚ) * psi Z +
-        (Fintype.card P : ℚ) *
-          ((∑ f ∈ (Finset.univ : Finset F) with f ∉ Z, orderOf f : ℕ) : ℚ) := by
-      dsimp [Z] at hid ⊢
-      exact_mod_cast hid
-    rw [hnonQ] at h0
-    exact h0
-  have hcardG : Fintype.card G = Fintype.card P * Fintype.card F := by
-    have hnat := hcomp.card_mul_card
-    repeat rw [Nat.card_eq_fintype_card] at hnat
-    exact hnat.symm
-  have hcopFT : (Fintype.card P).Coprime (Fintype.card F) := by
-    simpa [Nat.card_eq_fintype_card] using hcop
-  have hpsiP : psi P = psiC (Fintype.card P) := psi_of_cyclic P
-  have hdenPnat : 0 < psiC (Fintype.card P) := psiC_pos Fintype.card_ne_zero
-  have hdenFnat : 0 < psiC (Fintype.card F) := psiC_pos Fintype.card_ne_zero
-  have hdenP : (psiC (Fintype.card P) : ℚ) ≠ 0 := by
-    exact_mod_cast hdenPnat.ne'
-  have hdenF : (psiC (Fintype.card F) : ℚ) ≠ 0 := by
-    exact_mod_cast hdenFnat.ne'
-  rw [psiRatio, hidQ, hpsiP, hcardG, psiC_mul_coprime hcopFT]
-  dsimp [Z]
-  exact (by
-    push_cast
-    field_simp [hdenP, hdenF]
-    ring)
 
 /-- **A6.** The nilpotent branch of the prime-index trichotomy is directly
 excluded by the counterexample hypothesis. -/

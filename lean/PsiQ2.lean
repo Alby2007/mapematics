@@ -11,6 +11,7 @@ import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.PrimeIndex
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.Bounds
+import PsiQ2.Parametric.ExtremalConstruction
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal

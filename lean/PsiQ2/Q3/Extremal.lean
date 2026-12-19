@@ -1,5 +1,6 @@
 import PsiQ2.General.CoprimeActions
 import PsiQ2.General.CyclicArithmetic
+import PsiQ2.Parametric.ExtremalConstruction
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.GroupTheory.GroupExtension.Defs
 import Mathlib.GroupTheory.Nilpotent
@@ -96,6 +97,11 @@ lemma orderOf_c7AutTwo : orderOf c7AutTwo = 3 := by
     intro ho
     exact c7AutTwo_ne_one (orderOf_eq_one_iff.mp ho)
   exact (Nat.dvd_prime Nat.prime_three).mp hdvd |>.resolve_left hne
+
+/-- The extremal order-63 group as a cyclic prime-power configuration with
+`p = 7` and `q = 3`. -/
+noncomputable def g63Config : CyclicPrimePowerConfig 7 3 :=
+  { alpha := c7AutTwo, alpha_order := orderOf_c7AutTwo }
 
 lemma c7AutTwo_pow_nine : c7AutTwo ^ 9 = 1 := by
   calc
@@ -345,8 +351,10 @@ theorem psi_G63 : psi G63 = 679 := by
 /-- The normalised sum of element orders of the extremal group attains the
 bound `679/2623`. -/
 theorem psiRatio_G63 : psiRatio G63 = 679 / 2623 := by
-  rw [psiRatio, psi_G63, card_G63, psiC_sixty_three]
-  norm_num
+  change psiRatio g63Config.group = 679 / 2623
+  have hf := g63Config.psiRatio_group_formula Nat.prime_seven Nat.prime_three (by norm_num)
+  rw [hf]
+  norm_num [u, psiC_three, psiC_seven, psiC_nine]
 
 
 /-- The extremal group is not nilpotent: its elements of coprime order `7`
