@@ -72,6 +72,7 @@ import PsiQ2.SophieGermain.Reciprocals
 import PsiQ2.SophieGermain.Mertens
 import PsiQ2.SophieGermain.MertensUpper
 import PsiQ2.SophieGermain.SieveAP
+import PsiQ2.SophieGermain.BrunTitchmarsh
 import PsiQ2.SophieGermain.SurvivorStructure
 import PsiQ2.SophieGermain.SurvivorWidth
 import PsiQ2.SophieGermain.ConditionalDensity
