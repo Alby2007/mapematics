@@ -63,11 +63,14 @@ import sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
 pattern = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]", re.S)
+no_axioms_pattern = re.compile(r"'([^']+)' does not depend on any axioms")
 entries = list(pattern.finditer(text))
-if not entries:
+no_axioms_entries = list(no_axioms_pattern.finditer(text))
+if not entries and not no_axioms_entries:
     print("unexpected axiom audit output", file=sys.stderr)
     sys.exit(1)
 residue = pattern.sub("", text)
+residue = no_axioms_pattern.sub("", residue)
 if residue.strip():
     print("unexpected axiom audit output", file=sys.stderr)
     sys.exit(1)
