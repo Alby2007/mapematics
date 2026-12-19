@@ -16,12 +16,15 @@ import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.Bounds
 import PsiQ2.Parametric.ExtremalConstruction
+import PsiQ2.Parametric.PrimePrimeArithmetic
 import PsiQ2.Parametric.PrimePrimeExtremal
+import PsiQ2.Parametric.PrimePrimeClassification
 import PsiQ2.Parametric.Classification
 import PsiQ2.Parametric.ClassificationV3
 import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q13
 import PsiQ2.Parametric.Q17
+import PsiQ2.Parametric.Q17Equality
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.GeneralQ.Main
 import PsiQ2.GeneralQ.Equality

@@ -369,4 +369,116 @@ theorem primePrimeConfig_nonempty_mulEquiv {ell p : ℕ}
 
 end PrimePrimeConfig
 
+
+lemma orderOf_apply_cyclicZModGen_prime_of_card_ker_one {p ell : ℕ} [NeZero p] [NeZero ell]
+    (hl : ell.Prime) (φ : cyclicZMod ell →* MulAut (cyclicZMod p))
+    (hker : Nat.card φ.ker = 1) :
+    orderOf (φ (cyclicZModGen ell)) = ell := by
+  have hcard := Subgroup.card_ker_mul_card_range φ
+  rw [range_eq_zpowers_apply_cyclicZModGen hl.ne_zero φ,
+    Nat.card_zpowers] at hcard
+  have hdomain : Nat.card (cyclicZMod ell) = ell := natCard_cyclicZMod ell
+  rw [hker, one_mul] at hcard
+  rw [hdomain] at hcard
+  exact hcard
+
+/-- Any two faithful actions of `C_ell` on `C_p` give isomorphic semidirect
+products. -/
+theorem semidirect_primePrime_unique {p ell : ℕ} [NeZero p] [NeZero ell]
+    (hp : p.Prime) (hl : ell.Prime)
+    (φ ψ : cyclicZMod ell →* MulAut (cyclicZMod p))
+    (hkerφ : Nat.card φ.ker = 1) (hkerψ : Nat.card ψ.ker = 1) :
+    Nonempty ((cyclicZMod p ⋊[φ] cyclicZMod ell) ≃*
+      (cyclicZMod p ⋊[ψ] cyclicZMod ell)) := by
+  let alpha : MulAut (cyclicZMod p) := φ (cyclicZModGen ell)
+  let beta : MulAut (cyclicZMod p) := ψ (cyclicZModGen ell)
+  have halpha : orderOf alpha = ell :=
+    orderOf_apply_cyclicZModGen_prime_of_card_ker_one hl φ hkerφ
+  have hbeta : orderOf beta = ell :=
+    orderOf_apply_cyclicZModGen_prime_of_card_ker_one hl ψ hkerψ
+  haveI : IsCyclic (MulAut (cyclicZMod p)) := isCyclic_mulAut_cyclicZMod_prime hp
+  obtain ⟨i, hi_lt, hi_ne, hpow⟩ :=
+    exists_pow_eq_of_orderOf_eq_prime hl halpha hbeta
+  have hnotdvd : ¬ ell ∣ i := Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero hi_ne) hi_lt
+  have hcopli : ell.Coprime i := hl.coprime_iff_not_dvd.mpr hnotdvd
+  have hcardcop : (Nat.card (cyclicZMod ell)).Coprime i := by
+    rw [natCard_cyclicZMod]
+    exact hcopli
+  let σ : MulAut (cyclicZMod ell) := powerAutOfCoprime _ i hcardcop
+  have hcomp : ψ = φ.comp σ := by
+    apply hom_cyclicZMod_ext hl.ne_zero
+    calc
+      ψ (cyclicZModGen ell) = beta := rfl
+      _ = alpha ^ i := hpow.symm
+      _ = φ ((cyclicZModGen ell) ^ i) := by
+          have hmap := map_pow φ (cyclicZModGen ell) i
+          change alpha ^ i = φ ((cyclicZModGen ell) ^ i)
+          rw [← hmap]
+      _ = (φ.comp σ) (cyclicZModGen ell) := rfl
+  have hcompat : ∀ g : cyclicZMod ell,
+      (ψ g).trans (MulEquiv.refl (cyclicZMod p)) =
+        (MulEquiv.refl (cyclicZMod p)).trans (φ (σ g)) := by
+    intro g
+    have hpoint : ψ g = φ (σ g) := by
+      rw [hcomp]
+      rfl
+    rw [hpoint]
+    rfl
+  exact ⟨(SemidirectProduct.congr (MulEquiv.refl (cyclicZMod p)) σ hcompat).symm⟩
+
+/-- Abstract form of prime-prime uniqueness: a semidirect product of cyclic
+groups of orders `p` and `ell` with faithful action is isomorphic to the
+standard configuration. -/
+theorem semidirect_primePrime_unique_of_cyclic {p ell : ℕ}
+    (hp : p.Prime) (hl : ell.Prime) (hdiv : ell ∣ p - 1)
+    {N H : Type*} [Group N] [Group H] [Fintype N] [Fintype H]
+    (φ : H →* MulAut N) [IsCyclic N] (hcardN : Nat.card N = p)
+    [IsCyclic H] (hcardH : Nat.card H = ell) (hker : Nat.card φ.ker = 1) :
+    ∃ E : PrimePrimeConfig ell p,
+      Nonempty ((N ⋊[φ] H) ≃* E.group) := by
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  haveI : NeZero ell := ⟨hl.ne_zero⟩
+  obtain ⟨E⟩ := exists_primePrimeConfig hp hl hdiv
+  have hcN : Nat.card (cyclicZMod p) = p := natCard_cyclicZMod p
+  have hcH : Nat.card (cyclicZMod ell) = ell := natCard_cyclicZMod ell
+  let iN : N ≃* cyclicZMod p := mulEquivOfCyclicCardEq (hcardN.trans hcN.symm)
+  let iH : H ≃* cyclicZMod ell := mulEquivOfCyclicCardEq (hcardH.trans hcH.symm)
+  let φ' : cyclicZMod ell →* MulAut (cyclicZMod p) :=
+    (MulAut.congr iN).toMonoidHom.comp (φ.comp iH.symm.toMonoidHom)
+  let xH : H := iH.symm (cyclicZModGen ell)
+  have hgenH : orderOf xH = ell := by
+    rw [MulEquiv.orderOf_eq]
+    exact orderOf_cyclicZModGen ell
+  have hztop : Subgroup.zpowers xH = ⊤ := by
+    apply Subgroup.eq_top_of_card_eq
+    rw [Nat.card_zpowers, hgenH, hcardH]
+  have hrangeph : φ.range = Subgroup.zpowers (φ xH) := by
+    rw [MonoidHom.range_eq_map, ← hztop, MonoidHom.map_zpowers]
+  have hcardrange : Nat.card φ.range = ell := by
+    have hcard := Subgroup.card_ker_mul_card_range φ
+    rw [hker, one_mul, hcardH] at hcard
+    exact hcard
+  have hordq : orderOf (φ xH) = ell := by
+    rw [hrangeph, Nat.card_zpowers] at hcardrange
+    exact hcardrange
+  have hord' : orderOf (φ' (cyclicZModGen ell)) = ell := by
+    have hcmp : φ' (cyclicZModGen ell) = (MulAut.congr iN) (φ xH) := by
+      simp [φ', xH]
+    rw [hcmp]
+    exact (MulEquiv.orderOf_eq (MulAut.congr iN) _).trans hordq
+  have hker' : Nat.card φ'.ker = 1 := by
+    have hcard := Subgroup.card_ker_mul_card_range φ'
+    rw [range_eq_zpowers_apply_cyclicZModGen hl.ne_zero φ',
+      Nat.card_zpowers, hord', hcH] at hcard
+    have hmul : Nat.card φ'.ker * ell = 1 * ell := by
+      rw [one_mul]
+      exact hcard
+    exact Nat.mul_right_cancel hl.pos hmul
+  have hkerE : Nat.card E.action.ker = 1 := by
+    change Nat.card (cyclicAutAction E.alpha E.alpha_pow_ell).ker = 1
+    rw [card_cyclicAutAction_ker hl.ne_zero hl E.alpha E.alpha_pow_ell E.alpha_order]
+    exact Nat.div_self hl.pos
+  obtain ⟨e⟩ := semidirect_primePrime_unique hp hl φ' E.action hker' hkerE
+  exact ⟨E, ⟨(SemidirectProduct.congr' iN iH).trans e⟩⟩
+
 end PsiQ2
