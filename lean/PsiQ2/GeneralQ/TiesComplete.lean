@@ -4,6 +4,7 @@ valuations, monotonicity and non-equality results.
 -/
 
 import PsiQ2.GeneralQ.TransitionAllK
+import PsiQ2.GeneralQ.Ties
 
 namespace PsiQ2
 
@@ -663,5 +664,234 @@ theorem familyA_ne_familyB_of_phi10_prime {P q p ℓ p' : ℕ}
   have hBnonneg := padicValRat_familyB_nonneg_of_prime_mod_three_two hP hmod hℓ hp'
   have hv := congrArg (padicValRat P) h
   omega
+
+
+/-! ### Uniqueness of the maximising configuration -/
+
+lemma exists_least_sgPrimeAbove {q : ℕ}
+    (h : ∃ ℓ : ℕ, IsSGPrimeAbove q ℓ) :
+    ∃ ℓ : ℕ, IsSGPrimeAbove q ℓ ∧
+      ∀ ℓ' : ℕ, IsSGPrimeAbove q ℓ' → ℓ ≤ ℓ' := by
+  classical
+  exact ⟨Nat.find h, Nat.find_spec h, fun ℓ' hℓ' => Nat.find_min' h hℓ'⟩
+
+lemma familyAPrime_le_of_qConfig {q p : ℕ}
+    (hq : q.Prime) (hqodd : q ≠ 2) (hp : p.Prime) (hdvd : q ∣ p - 1) :
+    familyAPrime q ≤ p := by
+  have hq0 : q ≠ 0 := hq.ne_zero
+  obtain ⟨j, hform⟩ :=
+    exists_eq_two_mul_mul_add_one_of_odd_prime_dvd_pred hq hqodd hp hdvd
+  have hjpos : 0 < j := by
+    by_contra h0
+    have hj0 : j = 0 := by omega
+    rw [hj0] at hform
+    have hp_eq1 : p = 1 := by simpa using hform
+    have hpgt : 1 < p := hp.one_lt
+    omega
+  have hpj : (2 * q * j + 1).Prime := by
+    rw [← hform]
+    exact hp
+  rw [hform]
+  exact familyAPrime_le_of_prime_two_mul hq0 hjpos hpj
+
+lemma familyAPrime_eq_of_qConfigValue_eq {q p : ℕ}
+    (hq : q.Prime) (hqodd : q ≠ 2) (hp : p.Prime) (hdvd : q ∣ p - 1)
+    (heq : qConfigValue q p = qConfigValue q (familyAPrime q)) :
+    p = familyAPrime q := by
+  have hq0 : q ≠ 0 := hq.ne_zero
+  have hpA : (familyAPrime q).Prime := familyAPrime_prime hq0
+  have hpAle : familyAPrime q ≤ p := familyAPrime_le_of_qConfig hq hqodd hp hdvd
+  rcases eq_or_lt_of_le hpAle with heqle | hlt
+  · exact heqle.symm
+  · have hstrict := qConfigValue_strict_antitone_in_prime hq hpA hp hlt
+    linarith
+
+lemma familyB_maximizer_eq_sg_pair_of_strict {q ℓ p : ℕ} {c : ℚ}
+    (hq : q.Prime) (_hqodd : q ≠ 2) (hstrict : SGConditionStrict q)
+    (hc : IsConfigMax q c)
+    (hℓ : ℓ.Prime) (hqℓ : q < ℓ) (hp : p.Prime) (hdvd : ℓ ∣ p - 1)
+    (hmax : sgConfigValue ℓ p = c) :
+    p = 2 * ℓ + 1 := by
+  have hq0 : q ≠ 0 := hq.ne_zero
+  have hpA : (familyAPrime q).Prime := familyAPrime_prime hq0
+  have hdvdA : q ∣ familyAPrime q - 1 := familyAPrime_dvd_pred hq0
+  have hAconf : IsGeneralQConfigurationValue q
+      (qConfigValue q (familyAPrime q)) :=
+    Or.inl ⟨familyAPrime q, hpA, hdvdA, rfl⟩
+  have hAle : qConfigValue q (familyAPrime q) ≤ c := hc.2 _ hAconf
+  by_cases hlarge : familyAPrime q ≤ p
+  · exfalso
+    have hlt : sgConfigValue ℓ p < qConfigValue q (familyAPrime q) :=
+      sgConfigValue_lt_qConfigValue_of_le hq hℓ hqℓ hpA hp hlarge
+    rw [hmax] at hlt
+    exact (not_lt_of_ge hAle) hlt
+  · have hsmall : p < familyAPrime q := Nat.lt_of_not_ge hlarge
+    have hq2 : 2 ≤ q := hq.two_le
+    have hℓne2 : ℓ ≠ 2 := by omega
+    obtain ⟨j, hform⟩ :=
+      exists_eq_two_mul_mul_add_one_of_odd_prime_dvd_pred hℓ hℓne2 hp hdvd
+    subst p
+    have hjpos : 0 < j := by
+      by_contra h0
+      have hj0 : j = 0 := by omega
+      have hval1 : 2 * ℓ * j + 1 = 1 := by simp [hj0]
+      have hgt := hp.one_lt
+      rw [hval1] at hgt
+      omega
+    have hjnot2 : ¬ 2 ≤ j := by
+      intro hj2
+      rcases hstrict with hfirst | hsecond | hinterval
+      · have hk1 : primeIndex q = 1 :=
+          primeIndex_eq_one_of_two_mul_add_one_prime hq0 hfirst
+        have hjk : j < primeIndex q :=
+          index_lt_of_familyBCandidate hq (primeIndex_pos hq0) hqℓ hjpos hsmall
+        rw [hk1] at hjk
+        omega
+      · by_cases hfirst' : (2 * q + 1).Prime
+        · have hk1 : primeIndex q = 1 :=
+            primeIndex_eq_one_of_two_mul_add_one_prime hq0 hfirst'
+          have hjk : j < primeIndex q :=
+            index_lt_of_familyBCandidate hq (primeIndex_pos hq0) hqℓ hjpos hsmall
+          rw [hk1] at hjk
+          omega
+        · have hk2 : primeIndex q = 2 :=
+            primeIndex_eq_two_of_composite_one_of_prime_two hq0 hfirst' hsecond
+          have hjk : j < primeIndex q :=
+            index_lt_of_familyBCandidate hq (primeIndex_pos hq0) hqℓ hjpos hsmall
+          rw [hk2] at hjk
+          omega
+      · obtain ⟨e, he, hpe, hqe, hele⟩ := hinterval
+        have hltpair : sgConfigValue ℓ (2 * ℓ * j + 1) <
+            sgConfigValue e (2 * e + 1) :=
+          sg_pair_beats_j_ge_two hq he hpe hqe hele hℓ hqℓ hj2 hp
+        have hdvdE : e ∣ 2 * e + 1 - 1 := by
+          use 2
+          omega
+        have hconfE : IsGeneralQConfigurationValue q (sgConfigValue e (2 * e + 1)) :=
+          Or.inr ⟨e, 2 * e + 1, he, hqe, hpe, hdvdE, rfl⟩
+        have hleE : sgConfigValue e (2 * e + 1) ≤ c := hc.2 _ hconfE
+        rw [hmax] at hltpair
+        exact (not_lt_of_ge hleE) hltpair
+    have hj1 : j = 1 := by omega
+    subst j
+    ring
+
+/-- Numerical form of uniqueness of the maximising configuration under the
+strict Sophie Germain condition.  In the family-A case the unique cyclic prime
+is `familyAPrime q`; in the family-B case the unique configuration is the
+least Sophie Germain pair above `q`. -/
+theorem unique_maximiser_of_sgConditionStrict {q : ℕ} {c : ℚ}
+    (hq : q.Prime) (h5 : 5 ≤ q) (hstrict : SGConditionStrict q)
+    (hc : IsConfigMax q c) :
+    (c = qConfigValue q (familyAPrime q) ∧
+        (∀ x : ℕ, x.Prime → q ∣ x - 1 →
+          qConfigValue q x = c → x = familyAPrime q) ∧
+        ∀ ℓ p : ℕ, ℓ.Prime → q < ℓ → p.Prime → ℓ ∣ p - 1 →
+          sgConfigValue ℓ p ≠ c) ∨
+      ∃ ℓ : ℕ, IsSGPrimeAbove q ℓ ∧
+        c = sgConfigValue ℓ (2 * ℓ + 1) ∧
+        (∀ L p : ℕ, L.Prime → q < L → p.Prime → L ∣ p - 1 →
+          sgConfigValue L p = c → L = ℓ ∧ p = 2 * ℓ + 1) ∧
+        ∀ x : ℕ, x.Prime → q ∣ x - 1 → qConfigValue q x ≠ c := by
+  have hqodd : q ≠ 2 := by omega
+  have hq0 : q ≠ 0 := hq.ne_zero
+  have hpA : (familyAPrime q).Prime := familyAPrime_prime hq0
+  have hdvdA : q ∣ familyAPrime q - 1 := familyAPrime_dvd_pred hq0
+  have hAconf : IsGeneralQConfigurationValue q
+      (qConfigValue q (familyAPrime q)) :=
+    Or.inl ⟨familyAPrime q, hpA, hdvdA, rfl⟩
+  have hAle : qConfigValue q (familyAPrime q) ≤ c := hc.2 _ hAconf
+  rcases hc.1 with hvA | hvB
+  · obtain ⟨p, hp, hdvd, hceq⟩ := hvA
+    have hmono : qConfigValue q p ≤ qConfigValue q (familyAPrime q) :=
+      qConfigValue_le_familyAPrime hq hqodd hp hdvd
+    have hback : qConfigValue q (familyAPrime q) ≤ qConfigValue q p := by
+      rw [← hceq]
+      exact hAle
+    have hvaleq : qConfigValue q p = qConfigValue q (familyAPrime q) :=
+      le_antisymm hmono hback
+    have hp_eq : p = familyAPrime q :=
+      familyAPrime_eq_of_qConfigValue_eq hq hqodd hp hdvd hvaleq
+    have hcA : c = qConfigValue q (familyAPrime q) := by
+      rw [hceq, hvaleq]
+    refine Or.inl ⟨hcA, ?_, ?_⟩
+    · intro x hx hdvdx hxeq
+      have hxval : qConfigValue q x = qConfigValue q (familyAPrime q) := by
+        rw [hxeq, hcA]
+      exact familyAPrime_eq_of_qConfigValue_eq hq hqodd hx hdvdx hxval
+    · intro ℓ p' hℓ hqℓ hp' hdvdℓ hBeq
+      have hpair : p' = 2 * ℓ + 1 :=
+        familyB_maximizer_eq_sg_pair_of_strict hq hqodd hstrict hc
+          hℓ hqℓ hp' hdvdℓ hBeq
+      have hp'pair : (2 * ℓ + 1).Prime := by
+        rw [← hpair]
+        exact hp'
+      have hℓ5 : 5 ≤ ℓ := by omega
+      have hne := familyA_ne_sg_pair hq h5 hpA hdvdA hℓ hℓ5 hp'pair
+      have hEq : qConfigValue q (familyAPrime q) =
+          sgConfigValue ℓ (2 * ℓ + 1) := by
+        rw [← hcA, ← hBeq, hpair]
+      exact hne hEq
+  · obtain ⟨ℓ, p, hℓ, hqℓ, hp, hdvd, hceq⟩ := hvB
+    have hmax0 : sgConfigValue ℓ p = c := hceq.symm
+    have hpair : p = 2 * ℓ + 1 :=
+      familyB_maximizer_eq_sg_pair_of_strict hq hqodd hstrict hc
+        hℓ hqℓ hp hdvd hmax0
+    have hpℓpair : (2 * ℓ + 1).Prime := by
+      rw [← hpair]
+      exact hp
+    obtain ⟨e, he, hemin⟩ :=
+      exists_least_sgPrimeAbove (q := q) ⟨ℓ, hℓ, hpℓpair, hqℓ⟩
+    obtain ⟨heprime, hpe, hqe⟩ := he
+    have hele : e ≤ ℓ := hemin ℓ ⟨hℓ, hpℓpair, hqℓ⟩
+    have heeq : e = ℓ := by
+      rcases eq_or_lt_of_le hele with heqle | hlt
+      · exact heqle
+      · exfalso
+        have hltval : sgConfigValue ℓ (2 * ℓ + 1) <
+            sgConfigValue e (2 * e + 1) :=
+          sg_pair_strict_antitone heprime hpe hℓ hpℓpair hlt
+        have hdvdE : e ∣ 2 * e + 1 - 1 := by
+          use 2
+          omega
+        have hconfE : IsGeneralQConfigurationValue q (sgConfigValue e (2 * e + 1)) :=
+          Or.inr ⟨e, 2 * e + 1, heprime, hqe, hpe, hdvdE, rfl⟩
+        have hleE : sgConfigValue e (2 * e + 1) ≤ c := hc.2 _ hconfE
+        have hceqpair : c = sgConfigValue ℓ (2 * ℓ + 1) := by
+          rw [hceq, hpair]
+        rw [← hceqpair] at hltval
+        exact (not_lt_of_ge hleE) hltval
+    subst e
+    have hceqpair : c = sgConfigValue ℓ (2 * ℓ + 1) := by
+      rw [hceq, hpair]
+    refine Or.inr ⟨ℓ, ⟨hℓ, hpℓpair, hqℓ⟩, hceqpair, ?_, ?_⟩
+    · intro L pL hL hqL hpL hdvdL heqB
+      have hpLpairform : pL = 2 * L + 1 :=
+        familyB_maximizer_eq_sg_pair_of_strict hq hqodd hstrict hc
+          hL hqL hpL hdvdL heqB
+      have hpLpair : (2 * L + 1).Prime := by
+        rw [← hpLpairform]
+        exact hpL
+      have hℓL : ℓ ≤ L := hemin L ⟨hL, hpLpair, hqL⟩
+      have hLeq : L = ℓ := by
+        rcases eq_or_lt_of_le hℓL with heqle | hlt
+        · exact heqle.symm
+        · exfalso
+          have hltval : sgConfigValue L (2 * L + 1) <
+              sgConfigValue ℓ (2 * ℓ + 1) :=
+            sg_pair_strict_antitone hℓ hpℓpair hL hpLpair hlt
+          have heqBpair : sgConfigValue L (2 * L + 1) = c := by
+            rw [← hpLpairform]
+            exact heqB
+          rw [heqBpair, hceqpair] at hltval
+          exact lt_irrefl _ hltval
+      subst L
+      exact ⟨rfl, hpLpairform⟩
+    · intro x hx hdvdx hAeq
+      have hℓ5 : 5 ≤ ℓ := by omega
+      have hne := familyA_ne_sg_pair hq h5 hx hdvdx hℓ hℓ5 hpℓpair
+      have hEq : qConfigValue q x = sgConfigValue ℓ (2 * ℓ + 1) := by
+        rw [hAeq, hceqpair]
+      exact hne hEq
 
 end PsiQ2
