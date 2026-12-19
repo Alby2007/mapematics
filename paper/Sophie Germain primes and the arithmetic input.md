@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and we bound how many sieve survivors have a prime factor of 2n + 1 in a given range. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
 
 ## 1. Introduction
 
@@ -50,7 +50,7 @@ So there is no congruence obstruction to infinitely many Sophie Germain primes. 
 
 ## 4. An explicit upper-bound sieve
 
-Sieve methods give upper bounds of the predicted order. Brun's method \[2\] gives π<sub>SG</sub>(x) = O(x (log log x)<sup>2</sup>/(log x)<sup>2</sup>), and Selberg's Λ<sup>2</sup> sieve \[8\] gives O(x/(log x)<sup>2</sup>). In both cases the sum of the reciprocals of the Sophie Germain primes converges. Because of the parity problem \[3\], sieves cannot give a lower bound of this kind. The closest unconditional result in the other direction is Chen's theorem \[1, 5\]: there are infinitely many primes p for which 2p + 1 has at most two prime factors.
+Sieve methods give upper bounds of the predicted order. Brun's method \[2\] gives π<sub>SG</sub>(x) = O(x (log log x)<sup>2</sup>/(log x)<sup>2</sup>), and Selberg's Λ<sup>2</sup> sieve \[8\] gives O(x/(log x)<sup>2</sup>). In both cases the sum of the reciprocals of the Sophie Germain primes converges. Because of the parity problem \[3\], sieves cannot give a lower bound of this kind. The closest unconditional result in the other direction comes from Chen's method \[1, 5\]: there are infinitely many primes p for which 2p + 1 has at most two prime factors. This form is stated in the literature as a consequence of the method rather than as a separate theorem; see \[9\].
 
 We sift the integers n ≤ x by the primes p ≤ z, removing those with p ∣ n(2n + 1). A Sophie Germain prime greater than z survives. By Proposition 3 and the Chinese remainder theorem, the number of n ≤ x in the residue classes removed by a squarefree d ∣ P(z) = ∏<sub>p≤z</sub> p differs from x ν(d) by at most 2<sup>ω(d)</sup>. Here ν is multiplicative with ν(2) = 1/2 and ν(p) = 2/p. Let g be multiplicative with g(p) = ν(p)/(1 − ν(p)), so g(2) = 1 and g(p) = 2/(p − 2), and put
 
@@ -84,22 +84,36 @@ No estimate of Mertens type is needed.
 
 The constants are far from the predicted C<sub>SG</sub> ≈ 1.32, and no attempt was made to optimise them.
 
+**Structure of the survivors.** Call n ≤ x a *survivor at level z* if n(2n + 1) has no prime factor up to z. Survivors are automatically pairs of almost primes.
+
+**Proposition 7.** *If z ≥ 3 and z<sup>s</sup> ≥ x, every survivor n ≤ x at level z satisfies Ω(n) < s and Ω(2n + 1) ≤ s.*
+
+Here Ω counts prime factors with multiplicity. By Theorem 6, the survivors at level about x<sup>1/9</sup> number O(x/(log x)<sup>2</sup>). The sieve also controls where the prime factors of 2n + 1 lie. Sifting the progression of n with ℓ ∣ 2n + 1, for a prime ℓ above the sieving range, gives the bound of Proposition 4 with x replaced by x/ℓ + 1. Summing over ℓ needs only an upper estimate of Mertens type, Σ<sub>a<p≤b</sub> 1/p ≤ 8 log(log b/log a) + 8/log a for 2 ≤ a ≤ b, which follows from Chebyshev's bound by partial summation.
+
+**Theorem 8.** *Let 0 < α < β ≤ 1/2. There are an integer M ≥ 19 with 1/M < α and an x<sub>0</sub> such that, with z = 2<sup>⌊log<sub>2</sub> x⌋/M</sup> (roughly x<sup>1/M</sup>), for all x ≥ x<sub>0</sub> the number of prime survivors n ≤ x at level z for which 2n + 1 has a prime factor in (x<sup>α</sup>, x<sup>β</sup>] is at most*
+
+(128 (M + 2)<sup>2</sup> (8 + 8/α) + 1)(log(β/α) + 1) · x/(log x)<sup>2</sup>.
+
+The survivor condition matters. Without it, the number of primes n ≤ x with a prime factor of 2n + 1 in (x<sup>α</sup>, x<sup>β</sup>] has the larger order x/log x. Theorem 8 is an upper bound only. Chen's theorem rests on lower-bound sieves, level of distribution 1/2 and his switching argument, and passing from almost primes to primes runs into the parity problem \[3\].
+
+
 ## 5. Computations
 
-π<sub>SG</sub>(10<sup>10</sup>) = 26,569,515, which is about 0.966 times C<sub>SG</sub> ∫<sub>2</sub><sup>x</sup> dt/(log t)<sup>2</sup> at x = 10<sup>10</sup>. The largest gap between consecutive Sophie Germain primes below 10<sup>10</sup> is 6798, starting at 8110676663. The condition NT(q) holds for every prime 5 ≤ q ≤ 10<sup>6</sup> (and, in an independent check, up to 5 · 10<sup>7</sup>), and its first three alternatives already suffice in this range.
+π<sub>SG</sub>(10<sup>10</sup>) = 26,569,515, which is about 0.966 times C<sub>SG</sub> ∫<sub>2</sub><sup>x</sup> dt/(log t)<sup>2</sup> at x = 10<sup>10</sup>. The largest gap between consecutive Sophie Germain primes below 10<sup>10</sup> is 6798, starting at 8110676663. Among survivors at level x<sup>1/4</sup>, the share with both n and 2n + 1 prime is 22.8%, 22.1% and 21.8% at x = 10<sup>7</sup>, 10<sup>8</sup> and 10<sup>9</sup>. The condition NT(q) holds for every prime 5 ≤ q ≤ 10<sup>6</sup> (and, in an independent check, up to 5 · 10<sup>7</sup>), and its first three alternatives already suffice in this range.
 
 ## 6. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-30. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-31. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
 - exists_admissible_residue_mod_prime and sgSingularProduct_pos (Proposition 3);
 - piSG_le_truncated_optimal_crude_error (Proposition 4);
 - truncatedSelbergDenominator_ge_log_sq (Lemma 5);
-- piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6).
+- piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6);
+- survivor_almostPrime (Proposition 7), piSG_AP_le and primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log (the ingredients of Theorem 8), and sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists (Theorem 8).
 
-The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the source, commit and licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
+The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the original author, the source commits and the licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
 
 ## 7. Use of AI
 
@@ -122,3 +136,5 @@ This work was carried out with AI systems. Devin agents (Cognition) wrote the Le
 7.  The mathlib Community, The Lean mathematical library, Proc. CPP 2020, 367–381.
 
 8.  A. Selberg, On an elementary method in the theory of primes, Norske Vid. Selsk. Forh. 19 (1947), 64–67.
+
+9.  D. A. Goldston, S. W. Graham, J. Pintz and C. Y. Yıldırım, Small gaps between almost primes, the parity problem, and some conjectures of Erdős on consecutive integers, Int. Math. Res. Not. IMRN 2011, no. 7, 1439–1450.
