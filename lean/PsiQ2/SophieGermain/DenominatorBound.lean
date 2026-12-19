@@ -209,6 +209,14 @@ theorem sgRadPowerSum_le_sgSelbergTerms (M x z : ℕ) {d : ℕ}
 
 
 
+/-- Step 2 of the denominator estimate, in the nomenclature of the brief:
+the finite radical expansion is bounded by the Selberg terms. -/
+theorem selbergTerms_ge_sum_rad (M x z : ℕ) {d : ℕ}
+    (hd : d ∣ primorial z) :
+    sgRadPowerSum M d ≤ (sgBoundingSieve x z).selbergTerms d :=
+  sgRadPowerSum_le_sgSelbergTerms M x z hd
+
+
 /-- The squarefree radical of a natural number. -/
 def sgRad (n : ℕ) : ℕ := ∏ p ∈ n.primeFactors, p
 
@@ -534,6 +542,14 @@ theorem sq_sum_inv_oddSide_le_sum_odd_tau_div (R : ℕ) :
       ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
   rw [← sum_oddPairBox_eq_sq R]
   exact sum_oddPairBox_le_sum_odd_tau_div R
+
+
+/-- Step 4 of the denominator estimate: the odd divisor sum dominates the
+square of the odd reciprocal sum over the square side. -/
+theorem sum_tau_div_odd_ge_sq (R : ℕ) :
+    (∑ a ∈ sgOddSquareSide R, (1 : ℝ) / a) ^ 2 ≤
+      ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n :=
+  sq_sum_inv_oddSide_le_sum_odd_tau_div R
 
 theorem half_sum_inv_succ_le_sum_inv_odd (N : ℕ) :
     (1 / 2 : ℝ) * (∑ j ∈ Finset.range ((N + 1) / 2), (1 : ℝ) / (j + 1)) ≤

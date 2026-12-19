@@ -21,6 +21,9 @@ import PsiQ2.SophieGermain.Admissibility
 import PsiQ2.SophieGermain.CRT
 import PsiQ2.SophieGermain.ConditionalDensity
 import PsiQ2.SophieGermain.Conjecture
+import PsiQ2.SophieGermain.DenominatorBound
+import PsiQ2.SophieGermain.UpperBound
+import PsiQ2.SophieGermain.Reciprocals
 import PsiQ2.SophieGermain.Mertens
 import PsiQ2.SophieGermain.NTConnection
 import PsiQ2.SophieGermain.OptimalBound
@@ -392,3 +395,20 @@ import PsiQ2.SophieGermain.Sieve
 #print axioms PsiQ2.eight_pow_primeFactors_card_le_cube
 #print axioms PsiQ2.sum_eight_pow_primeFactors_card_le_cutoff_pow_eight
 #print axioms PsiQ2.piSG_le_truncated_optimal_crude_error
+
+/- Brief 30 Sophie Germain sieve endpoints. -/
+
+#print axioms PsiQ2.truncatedSelbergDenominator_eq_sum_squarefree
+#print axioms PsiQ2.selbergTerms_ge_sum_rad
+#print axioms PsiQ2.sum_h_ge_sum_tau_div_odd
+#print axioms PsiQ2.sum_tau_div_odd_ge_sq
+#print axioms PsiQ2.sum_inv_odd_ge_half_log
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_log_sq
+#print axioms PsiQ2.piSG_le_8000_of_two_pow99_le
+#print axioms PsiQ2.piSG_le
+#print axioms PsiQ2.piSG_isBigO
+#print axioms PsiQ2.piSG_isLittleO_primeCounting
+#print axioms PsiQ2.piSG_le_20000_of_two_le
+#print axioms PsiQ2.sg_log_fiber_sum_le
+#print axioms PsiQ2.sum_inv_succ_sq_le_two
+#print axioms PsiQ2.summable_inv_sophieGermain
