@@ -228,4 +228,125 @@ lemma orderOf_le_pred_pow_of_prime_power_ne_top {r a : ℕ} (hr : r.Prime)
   have hle : i ≤ a - 1 := Nat.le_pred_of_lt hlt
   exact Nat.pow_le_pow_right hr.pos hle
 
+
+/-- The central `r`-subgroup inside a non-normal Sylow subgroup has strictly
+smaller exponent than the Sylow subgroup, formulated with non-normality as the
+non-uniqueness of the Sylow subgroup. -/
+theorem exists_card_center_inf_sylow_pow_lt_of_card_sylow_ne_one {r : ℕ} (hr : r.Prime)
+    (P : Sylow r G) (hcountne : Nat.card (Sylow r G) ≠ 1) :
+    ∃ e : ℕ, e < (Nat.card G).factorization r ∧
+      Nat.card ↥((Subgroup.center G) ⊓ (P : Subgroup G)) = r ^ e := by
+  classical
+  have : Fact r.Prime := ⟨hr⟩
+  let Zr : Subgroup G := (Subgroup.center G) ⊓ (P : Subgroup G)
+  have hZne : Zr ≠ (P : Subgroup G) := by
+    intro hZP
+    have hPcenter : (P : Subgroup G) ≤ Subgroup.center G := by
+      rw [← hZP]
+      exact inf_le_left
+    have hPnormal : (P : Subgroup G).Normal := Subgroup.normal_of_le_center hPcenter
+    letI := Sylow.unique_of_normal P hPnormal
+    have hone : Nat.card (Sylow r G) = 1 := Nat.card_unique
+    exact hcountne hone
+  have hZle : Zr ≤ (P : Subgroup G) := inf_le_right
+  have hZpg : IsPGroup r Zr :=
+    P.isPGroup.of_injective (Subgroup.inclusion hZle) (Subgroup.inclusion_injective hZle)
+  let a : ℕ := (Nat.card G).factorization r
+  obtain ⟨e, he⟩ := hZpg.exists_card_eq
+  use e
+  have hcardP : Nat.card (P : Subgroup G) = r ^ a := by
+    dsimp [a]
+    exact Sylow.card_eq_multiplicity P
+  have hdvd : Nat.card Zr ∣ Nat.card (P : Subgroup G) :=
+    Subgroup.card_dvd_of_injective (Subgroup.inclusion hZle) (Subgroup.inclusion_injective hZle)
+  have hcardle : Nat.card Zr ≤ Nat.card (P : Subgroup G) :=
+    Nat.le_of_dvd (Nat.card_pos) hdvd
+  have hcardne : Nat.card Zr ≠ Nat.card (P : Subgroup G) := by
+    intro hcard
+    exact hZne (Subgroup.eq_of_le_of_card_ge hZle (Nat.le_of_eq hcard.symm))
+  have hcardlt : Nat.card Zr < Nat.card (P : Subgroup G) :=
+    lt_of_le_of_ne hcardle hcardne
+  constructor
+  · rw [he, hcardP] at hcardlt
+    exact (Nat.pow_lt_pow_iff_right hr.one_lt).mp hcardlt
+  · exact he
+
+/-- The filtered form of the lower-order Sylow overcounting bound. -/
+theorem sum_orderOf_primePower_filter_le_cardSylow_mul_psiC {r a b : ℕ} (hr : r.Prime)
+    (P₀ : Sylow r G) (hP₀cyc : IsCyclic P₀)
+    (ha : a = (Nat.card G).factorization r) (hba : b ≤ a) :
+    (∑ y ∈ (Finset.univ : Finset (PrimePowerElement r G)).filter
+          (fun y => orderOf (((y : PrimePowerElement r G) : G)) ≤ r ^ b),
+        orderOf (y : G)) ≤
+      Nat.card (Sylow r G) * psiC (r ^ b) := by
+  classical
+  let FE := {y : PrimePowerElement r G // orderOf (((y : PrimePowerElement r G) : G)) ≤ r ^ b}
+  have hrewrite :
+      (∑ y ∈ (Finset.univ : Finset (PrimePowerElement r G)).filter
+            (fun y => orderOf (((y : PrimePowerElement r G) : G)) ≤ r ^ b),
+          orderOf (y : G)) =
+        ∑ y : FE, orderOf ((y : PrimePowerElement r G) : G) := by
+    exact Finset.sum_subtype _ (fun x => by simp) _
+  let F : FE → LowPrimePowerElement r b G := fun y =>
+    ⟨((y : PrimePowerElement r G) : G), ⟨(y : PrimePowerElement r G).2, y.2⟩⟩
+  have hFinj : Function.Injective F := by
+    intro x y hxy
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun z : LowPrimePowerElement r b G => (z : G)) hxy
+  have hcompare := sum_le_sum_of_injective
+    (fun y : FE => orderOf ((y : PrimePowerElement r G) : G))
+    (fun z : LowPrimePowerElement r b G => orderOf (z : G)) F hFinj (fun y => le_rfl)
+  rw [hrewrite]
+  exact hcompare.trans
+    (sum_orderOf_lowPrimePower_le_cardSylow_mul_psiC (G := G) hr P₀ hP₀cyc ha hba)
+
+/-- Central prime-power elements contribute at most the product of the sums
+over the central `r`-subgroup and the Burnside complement. -/
+theorem sum_central_primePower_weighted_le {r : ℕ} (hr : r.Prime)
+    (P : Sylow r G)
+    (hNC : (Subgroup.normalizer (P : Set G) : Subgroup G) ≤ Subgroup.centralizer (P : Set G)) :
+    (∑ y ∈ (Finset.univ : Finset (PrimePowerElement r G)).filter
+          (fun y => ((y : PrimePowerElement r G) : G) ∈ Subgroup.center G),
+        orderOf (y : G) *
+          psi (centralizerIn (Subgroup.zpowers (y : G))
+            ((MonoidHom.transferSylow P hNC).ker))) ≤
+      psi ↥((Subgroup.center G) ⊓ (P : Subgroup G)) *
+        psi ((MonoidHom.transferSylow P hNC).ker) := by
+  classical
+  have : Fact r.Prime := ⟨hr⟩
+  let M : Subgroup G := (MonoidHom.transferSylow P hNC).ker
+  let Zr : Subgroup G := (Subgroup.center G) ⊓ (P : Subgroup G)
+  let REl := PrimePowerElement r G
+  let central (y : REl) : Prop := (y : G) ∈ Subgroup.center G
+  let C (y : REl) : Subgroup M := centralizerIn (Subgroup.zpowers (y : G)) M
+  have hcentral_eq : (∑ y ∈ (Finset.univ : Finset REl).filter central,
+      orderOf (y : G) * psi (C y)) =
+        (∑ y ∈ (Finset.univ : Finset REl).filter central, orderOf (y : G)) * psi M := by
+    calc
+      (∑ y ∈ (Finset.univ : Finset REl).filter central,
+          orderOf (y : G) * psi (C y))
+          = ∑ y ∈ (Finset.univ : Finset REl).filter central,
+            orderOf (y : G) * psi M := by
+        refine Finset.sum_congr rfl ?_
+        intro y hyf
+        have hyc : central y := (Finset.mem_filter.mp hyf).2
+        have htop : C y = ⊤ := by
+          apply top_le_iff.mp
+          intro m _
+          rw [mem_centralizerIn]
+          intro x
+          have hxcentral : (x : G) ∈ Subgroup.center G :=
+            Subgroup.zpowers_le.mpr hyc x.2
+          exact ((Subgroup.mem_center_iff.mp hxcentral) ((m : M) : G)).symm
+        rw [htop, psi_mulEquiv (Subgroup.topEquiv (G := M))]
+      _ = (∑ y ∈ (Finset.univ : Finset REl).filter central, orderOf (y : G)) * psi M := by
+        rw [Finset.sum_mul]
+  have hcentral_order_bound :
+      (∑ y ∈ (Finset.univ : Finset REl).filter central, orderOf (y : G)) ≤ psi Zr := by
+    simpa [REl, Zr, central] using
+      sum_orderOf_central_primePower_le_psi_center_inf_sylow (G := G) hr P
+  rw [hcentral_eq]
+  exact Nat.mul_le_mul_right (psi M) hcentral_order_bound
+
 end PsiQ2
