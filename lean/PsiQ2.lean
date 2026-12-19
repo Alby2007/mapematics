@@ -35,6 +35,7 @@ import PsiQ2.GeneralQ.Conditional
 import PsiQ2.GeneralQ.Consistency
 import PsiQ2.GeneralQ.SGCertificates
 import PsiQ2.GeneralQ.Unconditional
+import PsiQ2.GeneralQ.SmallCases
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal
