@@ -372,4 +372,138 @@ theorem configMax_pos {q : ℕ} (hq : q.Prime) {c : ℚ} (hc : IsConfigMax q c) 
   · obtain ⟨ℓ, p, hℓ, hqℓ, hp, hdvd, rfl⟩ := hvB
     exact sgConfigValue_pos hℓ hp
 
+
+lemma minFac_mul_prime_prime_sq_eq_of_lt {q ℓ p : ℕ}
+    (hq : q.Prime) (hℓ : ℓ.Prime) (hp : p.Prime)
+    (hqℓ : q < ℓ) (hℓp : ℓ < p) :
+    (p * ℓ * q ^ 2).minFac = q := by
+  have hqdvd : q ∣ p * ℓ * q ^ 2 := by
+    have hq2dvd : q ^ 2 ∣ p * ℓ * q ^ 2 := dvd_mul_left (q ^ 2) (p * ℓ)
+    exact (dvd_pow_self q (by norm_num : 2 ≠ 0)).trans (dvd_mul_left (q ^ 2) (p * ℓ))
+  have hn1 : p * ℓ * q ^ 2 ≠ 1 := by
+    intro hn1
+    rw [hn1] at hqdvd
+    exact hq.not_dvd_one hqdvd
+  have hmfprime : ((p * ℓ * q ^ 2).minFac).Prime := Nat.minFac_prime hn1
+  have hmfdvd : (p * ℓ * q ^ 2).minFac ∣ p * ℓ * q ^ 2 := Nat.minFac_dvd _
+  have hle : (p * ℓ * q ^ 2).minFac ≤ q := Nat.minFac_le_of_dvd hq.two_le hqdvd
+  rcases (hmfprime.dvd_mul).mp hmfdvd with hpe | hq2div
+  · rcases (hmfprime.dvd_mul).mp hpe with hpdiv | hℓdiv
+    · have hmf_eq_p : (p * ℓ * q ^ 2).minFac = p :=
+        (Nat.prime_dvd_prime_iff_eq hmfprime hp).mp hpdiv
+      have hp_le_q : p ≤ q := by
+        rw [hmf_eq_p] at hle
+        exact hle
+      exact False.elim ((not_lt_of_ge hp_le_q) (hqℓ.trans hℓp))
+    · have hmf_eq_ell : (p * ℓ * q ^ 2).minFac = ℓ :=
+        (Nat.prime_dvd_prime_iff_eq hmfprime hℓ).mp hℓdiv
+      have hell_le_q : ℓ ≤ q := by
+        rw [hmf_eq_ell] at hle
+        exact hle
+      exact False.elim ((not_lt_of_ge hell_le_q) hqℓ)
+  · have hqdiv : (p * ℓ * q ^ 2).minFac ∣ q := hmfprime.dvd_of_dvd_pow hq2div
+    exact (Nat.prime_dvd_prime_iff_eq hmfprime hq).mp hqdiv
+
+lemma coprime_primePrime_card_q_sq {q ℓ p : ℕ}
+    (hq : q.Prime) (hℓ : ℓ.Prime) (hp : p.Prime)
+    (hqℓ : q < ℓ) (hℓp : ℓ < p) :
+    (p * ℓ).Coprime (q ^ 2) := by
+  have hpqne : p ≠ q := by omega
+  have hℓqne : ℓ ≠ q := by omega
+  have hpq : p.Coprime q := (Nat.coprime_primes hp hq).mpr hpqne
+  have hℓq : ℓ.Coprime q := (Nat.coprime_primes hℓ hq).mpr hℓqne
+  have hpq2 : p.Coprime (q ^ 2) := hpq.pow_right 2
+  have hℓq2 : ℓ.Coprime (q ^ 2) := hℓq.pow_right 2
+  exact Nat.coprime_mul_iff_left.mpr ⟨hpq2, hℓq2⟩
+
+/-- The scoped `C_p ⋊ C_ℓ` configuration times the required cyclic `C_{q²}`
+factor is in the general-`q` scope. -/
+theorem primePrime_product_in_scope {q ℓ p : ℕ} [NeZero q] [NeZero ℓ] [NeZero p]
+    (hq : q.Prime) (hqodd : q ≠ 2) (hℓ : ℓ.Prime) (hqℓ : q < ℓ)
+    (hp : p.Prime) (hdiv : ℓ ∣ p - 1)
+    (E : PrimePrimeConfig ℓ p) :
+    GeneralQScope q (E.group × cyclicZMod (q ^ 2)) := by
+  classical
+  have hℓp : ℓ < p := by
+    have hpgt1 : 1 < p := hp.one_lt
+    have hle : ℓ ≤ p - 1 := Nat.le_of_dvd (by omega) hdiv
+    omega
+  have hmcard : Fintype.card (cyclicZMod (q ^ 2)) = q ^ 2 := by
+    rw [← Nat.card_eq_fintype_card]
+    exact natCard_cyclicZMod (q ^ 2)
+  have hcard : Fintype.card (E.group × cyclicZMod (q ^ 2)) = p * ℓ * q ^ 2 := by
+    rw [Fintype.card_prod, E.card_group, hmcard]
+  have hmin : (Fintype.card (E.group × cyclicZMod (q ^ 2))).minFac = q := by
+    rw [hcard]
+    exact minFac_mul_prime_prime_sq_eq_of_lt hq hℓ hp hqℓ hℓp
+  have hodd : ¬ 2 ∣ Fintype.card (E.group × cyclicZMod (q ^ 2)) := by
+    intro h2
+    have hle : (Fintype.card (E.group × cyclicZMod (q ^ 2))).minFac ≤ 2 :=
+      Nat.minFac_le_of_dvd (by norm_num) h2
+    rw [hmin] at hle
+    have hq3 : 3 ≤ q := by
+      have h2q : 2 ≤ q := hq.two_le
+      omega
+    omega
+  have hq2dvd : q ^ 2 ∣ Fintype.card (E.group × cyclicZMod (q ^ 2)) := by
+    rw [hcard]
+    exact dvd_mul_left (q ^ 2) (p * ℓ)
+  have hnnbase : ¬ Group.IsNilpotent E.group := E.not_nilpotent_group hp hℓ hdiv
+  have hnn : ¬ Group.IsNilpotent (E.group × cyclicZMod (q ^ 2)) := by
+    intro hnil
+    have hproj : Function.Surjective (MonoidHom.fst E.group (cyclicZMod (q ^ 2))) := by
+      intro x
+      exact ⟨(x, 1), rfl⟩
+    exact hnnbase (Group.nilpotent_of_surjective _ hproj)
+  exact ⟨hodd, hmin, hq2dvd, hnn⟩
+
+/-- The `psiRatio` of the scoped prime-prime configuration product is the
+shape-B configuration value. -/
+theorem psiRatio_primePrime_product {q ℓ p : ℕ} [NeZero q] [NeZero ℓ] [NeZero p]
+    (hq : q.Prime) (hℓ : ℓ.Prime) (hqℓ : q < ℓ)
+    (hp : p.Prime) (hdiv : ℓ ∣ p - 1)
+    (E : PrimePrimeConfig ℓ p) :
+    psiRatio (E.group × cyclicZMod (q ^ 2)) = sgConfigValue ℓ p := by
+  classical
+  have hℓp : ℓ < p := by
+    have hpgt1 : 1 < p := hp.one_lt
+    have hle : ℓ ≤ p - 1 := Nat.le_of_dvd (by omega) hdiv
+    omega
+  have hmcard : Fintype.card (cyclicZMod (q ^ 2)) = q ^ 2 := by
+    rw [← Nat.card_eq_fintype_card]
+    exact natCard_cyclicZMod (q ^ 2)
+  have hcopnat : (p * ℓ).Coprime (q ^ 2) :=
+    coprime_primePrime_card_q_sq hq hℓ hp hqℓ hℓp
+  have hcoptype : (Fintype.card E.group).Coprime (Fintype.card (cyclicZMod (q ^ 2))) := by
+    rw [E.card_group, hmcard]
+    exact hcopnat
+  rw [psiRatio_prod_of_coprime _ _ hcoptype,
+    E.psiRatio_group_formula hp hℓ hdiv, psiRatio_of_cyclic, mul_one]
+  rw [sgConfigValue]
+  ring
+
+
+/-- Some group in the general-`q` scope attains the configuration maximum. -/
+theorem configMax_attained {q : ℕ} (hq : q.Prime) (hqodd : q ≠ 2)
+    {c : ℚ} (hc : IsConfigMax q c) :
+    ∃ (G : Type) (gi : Group G) (fi : Fintype G),
+      @GeneralQScope q G gi fi ∧ @psiRatio G gi fi = c := by
+  rcases hc.1 with hvA | hvB
+  · obtain ⟨p, hp, hdvd, hcval⟩ := hvA
+    obtain ⟨E⟩ := exists_cyclicPrimePowerConfig hp hq hdvd
+    haveI : NeZero p := ⟨hp.ne_zero⟩
+    haveI : NeZero q := ⟨hq.ne_zero⟩
+    obtain ⟨hodd, hmin, hq2, hnn⟩ := E.group_in_scope hp hq hqodd hdvd
+    refine ⟨E.group, inferInstance, inferInstance, ⟨hodd, hmin, hq2, hnn⟩, ?_⟩
+    rw [E.psiRatio_group_formula hp hq hdvd, hcval]
+    rfl
+  · obtain ⟨ℓ, p, hℓ, hqℓ, hp, hdvd, hcval⟩ := hvB
+    obtain ⟨E⟩ := exists_primePrimeConfig hp hℓ hdvd
+    haveI : NeZero p := ⟨hp.ne_zero⟩
+    haveI : NeZero q := ⟨hq.ne_zero⟩
+    haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
+    refine ⟨E.group × cyclicZMod (q ^ 2), inferInstance, inferInstance,
+      primePrime_product_in_scope hq hqodd hℓ hqℓ hp hdvd E, ?_⟩
+    rw [psiRatio_primePrime_product hq hℓ hqℓ hp hdvd E, hcval]
+
 end PsiQ2
