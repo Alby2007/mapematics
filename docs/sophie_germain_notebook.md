@@ -302,7 +302,7 @@ for prime `ℓ > z`, with the same Selberg denominator as in the original sieve.
 bounds
 
 ```lean
-Σ_{p≤y} 1/p ≤ 8 log log y + 20        (y ≥ 2)
+Σ_{p≤y} 1/p ≤ 8 log log y + 20        (y ≥ 3)
 Σ_{a<p≤b} 1/p ≤ 8 log(log b/log a) + 8/log a     (2 ≤ a ≤ b),
 ```
 
