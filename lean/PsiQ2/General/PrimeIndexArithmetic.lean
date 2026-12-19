@@ -110,14 +110,14 @@ theorem card_zpower_pair_case3 {r α : ℕ} (hα : 1 < α)
 element-order sum already implies the endpoint estimate previously obtained
 from the general Theorem 9 input.  No hypothesis about being non-cyclic and no
 `Thm9Statement` argument is used. -/
-theorem psiRatio_case3_sylow_le
+theorem psiRatio_case3_sylow_le_hlmF
     {r α : ℕ} (hrprime : r.Prime) (hrge5 : 5 ≤ r) (hα : 1 < α)
     {a b : G} {P : Subgroup G}
     (hsup : Subgroup.zpowers a ⊔ Subgroup.zpowers b = P)
     (hoa : orderOf a = r ^ (α - 1)) (hob : orderOf b = r)
     (hcommab : Commute a b)
     (hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥) :
-    (psi P : ℚ) / psiC (r^α) ≤ 121 / 521 := by
+    (psi P : ℚ) / psiC (r^α) ≤ hlmF (r : ℚ) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show α ≠ 0 by omega)
   have hm : 1 ≤ m := by omega
   have hoam : orderOf a = r ^ m := by simpa using hoa
@@ -163,6 +163,16 @@ theorem psiRatio_case3_sylow_le
     ((r:ℚ) ^ (2 * m + 2) + ((r:ℚ) ^ 3 - (r:ℚ) ^ 2 + 1)) / ((r:ℚ) * (r:ℚ) ^ (2 * m + 2) + 1)
         ≤ ((r:ℚ)^4 + ((r:ℚ)^3 - (r:ℚ)^2 + 1)) / ((r:ℚ)*(r:ℚ)^4+1) := hmono
     _ = hlmF (r:ℚ) := hhlmF.symm
-    _ ≤ 121 / 521 := hlmF_le_121_521 hrge5
+
+theorem psiRatio_case3_sylow_le
+    {r α : ℕ} (hrprime : r.Prime) (hrge5 : 5 ≤ r) (hα : 1 < α)
+    {a b : G} {P : Subgroup G}
+    (hsup : Subgroup.zpowers a ⊔ Subgroup.zpowers b = P)
+    (hoa : orderOf a = r ^ (α - 1)) (hob : orderOf b = r)
+    (hcommab : Commute a b)
+    (hinter : Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥) :
+    (psi P : ℚ) / psiC (r^α) ≤ 121 / 521 :=
+  (psiRatio_case3_sylow_le_hlmF hrprime hrge5 hα hsup hoa hob hcommab hinter).trans
+    (hlmF_le_121_521 hrge5)
 
 end PsiQ2

@@ -57,6 +57,11 @@ assembly or `q = 3` endpoint.
 
 ## Parametric
 
+`Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundle
+`Q2Hypotheses q c` and the parametric residual-statement encoding, documenting
+which proof step consumes each numerical field. It depends on the arithmetic
+part of `General`.
+
 `Parametric/Bounds.lean` is the assembly layer. At this stage it contains the
 existing proof chain factored out of the original theorem-specific files:
 Sylow-complement setup, centralising and noncentralising cases, the induction

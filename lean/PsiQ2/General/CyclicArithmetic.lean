@@ -581,12 +581,18 @@ theorem hlmF_le_121_521 {r : ℕ} (hr : 5 ≤ r) : hlmF r ≤ 121 / 521 := by
   norm_num at hnonneg ⊢
   linarith
 
-/-- **C7** (draft Step 1). If the normalized element-order sum is large,
-some element has cyclic index below twice the largest prime divisor. -/
-theorem small_index (G : Type*) [Group G] [Fintype G] {r : ℕ}
-    (h3 : (Fintype.card G).minFac = 3)
+/-- The Step 1 numerical inequality at `q = 3` and `c = 679/2623`. -/
+theorem q3_step1_arithmetic {r : ℕ} (hrprime : r.Prime) :
+    ((r : ℚ) + 1) < 2 * 3 * (r : ℚ) * (679 / 2623 : ℚ) := by
+  have hrq : (2 : ℚ) ≤ r := by exact_mod_cast hrprime.two_le
+  nlinarith
+
+theorem small_index_param {q : ℕ} {c : ℚ} (hqprime : q.Prime) (hcpos : 0 < c)
+    (G : Type*) [Group G] [Fintype G] {r : ℕ}
+    (hq : (Fintype.card G).minFac = q)
     (hr : (Fintype.card G).maxPrimeFac = r)
-    (hbig : (679 / 2623 : ℚ) < psiRatio G) :
+    (hcoeffinput : ((r : ℚ) + 1) < 2 * q * (r : ℚ) * c)
+    (hbig : c < psiRatio G) :
     ∃ x : G, (Fintype.card G : ℚ) / orderOf x < 2 * (r : ℚ) := by
   let n : ℕ := Fintype.card G
   have hn0 : n ≠ 0 := by
@@ -594,43 +600,43 @@ theorem small_index (G : Type*) [Group G] [Fintype G] {r : ℕ}
     exact Fintype.card_ne_zero
   have hn1_ne : n ≠ 1 := by
     intro hn1
-    change n.minFac = 3 at h3
-    rw [hn1] at h3
-    norm_num at h3
-  have hnprime3 : Nat.Prime n.minFac := Nat.minFac_prime hn1_ne
-  have h3dvd : 3 ∣ n := by
-    dsimp [n] at h3 ⊢
-    rw [← h3]
+    change n.minFac = q at hq
+    rw [hn1] at hq
+    have hqmin1 : q = 1 := by
+      simpa using hq.symm
+    exact hqprime.ne_one hqmin1
+  have hnprimeq : Nat.Prime n.minFac := Nat.minFac_prime hn1_ne
+  have hqdvd : q ∣ n := by
+    dsimp [n] at hq ⊢
+    rw [← hq]
     exact Nat.minFac_dvd _
   have hn1 : 1 < n := by
-    have h3pos : 0 < 3 := by norm_num
-    exact lt_of_lt_of_le (by norm_num) (Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) h3dvd)
+    exact lt_of_lt_of_le hqprime.one_lt (Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hqdvd)
   have hpsiC_pos : (0 : ℚ) < psiC n := by
     exact_mod_cast psiC_pos hn0
-  have hbig' : (679 / 2623 : ℚ) * psiC n < psi G := by
+  have hbig' : c * psiC n < psi G := by
     have hbig0 := hbig
     dsimp [psiRatio, n] at hbig0
     exact (lt_div_iff₀ hpsiC_pos).mp hbig0
   have hlower0 := psiC_lower (n := n) hn1
   dsimp [n] at hlower0
-  rw [h3, hr] at hlower0
-  have hscaled : (679 / 2623 : ℚ) * ((3 : ℚ) * (n : ℚ) ^ 2 / (r + 1)) < psi G := by
-    have hconstpos : (0 : ℚ) < 679 / 2623 := by norm_num
-    have hle := mul_le_mul_of_nonneg_left hlower0 hconstpos.le
+  rw [hq, hr] at hlower0
+  have hscaled : c * ((q : ℚ) * (n : ℚ) ^ 2 / ((r : ℚ) + 1)) < psi G := by
+    have hle := mul_le_mul_of_nonneg_left hlower0 hcpos.le
     exact hle.trans_lt hbig'
-  have hnavg : (n : ℚ) * ((2037 / 2623 : ℚ) * (n : ℚ) / (r + 1)) < psi G := by
-    have hrewrite : (679 / 2623 : ℚ) * ((3 : ℚ) * (n : ℚ) ^ 2 / (r + 1)) =
-        (n : ℚ) * ((2037 / 2623 : ℚ) * (n : ℚ) / (r + 1)) := by
+  have hnavg : (n : ℚ) * ((q : ℚ) * c * (n : ℚ) / ((r : ℚ) + 1)) < psi G := by
+    have hrewrite : c * ((q : ℚ) * (n : ℚ) ^ 2 / ((r : ℚ) + 1)) =
+        (n : ℚ) * ((q : ℚ) * c * (n : ℚ) / ((r : ℚ) + 1)) := by
       ring
     rwa [hrewrite] at hscaled
   have hsum_cast : (psi G : ℚ) = ∑ x : G, (orderOf x : ℚ) := by
     dsimp [psi]
     exact_mod_cast rfl
-  have hconst_lt : ∑ x : G, ((2037 / 2623 : ℚ) * (n : ℚ) / (r + 1)) <
+  have hconst_lt : ∑ x : G, ((q : ℚ) * c * (n : ℚ) / ((r : ℚ) + 1)) <
       ∑ x : G, (orderOf x : ℚ) := by
     have hcard : Fintype.card G = n := rfl
-    have hsumconst : ∑ x : G, ((2037 / 2623 : ℚ) * (n : ℚ) / (r + 1)) =
-        (n : ℚ) * ((2037 / 2623 : ℚ) * (n : ℚ) / (r + 1)) := by
+    have hsumconst : ∑ x : G, ((q : ℚ) * c * (n : ℚ) / ((r : ℚ) + 1)) =
+        (n : ℚ) * ((q : ℚ) * c * (n : ℚ) / ((r : ℚ) + 1)) := by
       simp [hcard]
     rw [hsumconst, ← hsum_cast]
     exact hnavg
@@ -642,29 +648,30 @@ theorem small_index (G : Type*) [Group G] [Fintype G] {r : ℕ}
     change n.maxPrimeFac = r at hr
     rw [← hr]
     exact hmaxprime
-  have hrge2 : (2 : ℚ) ≤ r := by exact_mod_cast hrprime.two_le
-  have hr1pos : (0 : ℚ) < (r : ℚ) + 1 := by positivity
-  have hcoefflinear : (r : ℚ) + 1 < 2 * (r : ℚ) * (2037 / 2623 : ℚ) := by
-    nlinarith
+  have hrposq : (0 : ℚ) < r := by exact_mod_cast hrprime.pos
+  have hr1pos : (0 : ℚ) < (r : ℚ) + 1 := by linarith
+  have hcoefflinear : (r : ℚ) + 1 < 2 * (r : ℚ) * ((q : ℚ) * c) := by
+    ring_nf at hcoeffinput ⊢
+    exact hcoeffinput
   have hcoeff : (n : ℚ) <
-      (2 * (r : ℚ) * (2037 / 2623 : ℚ) * (n : ℚ)) / ((r : ℚ) + 1) := by
+      (2 * (r : ℚ) * ((q : ℚ) * c) * (n : ℚ)) / ((r : ℚ) + 1) := by
     apply (lt_div_iff₀ hr1pos).mpr
-    have hfactor : ((r : ℚ) + 1) * n < (2 * (r : ℚ) * (2037 / 2623 : ℚ)) * n := by
+    have hfactor : ((r : ℚ) + 1) * n < (2 * (r : ℚ) * ((q : ℚ) * c)) * n := by
       exact (mul_lt_mul_iff_left₀ hnpos).mpr hcoefflinear
     calc
       (n : ℚ) * ((r : ℚ) + 1) = ((r : ℚ) + 1) * n := by ring
-      _ < (2 * (r : ℚ) * (2037 / 2623 : ℚ)) * n := hfactor
-      _ = 2 * (r : ℚ) * (2037 / 2623 : ℚ) * (n : ℚ) := by ring
+      _ < (2 * (r : ℚ) * ((q : ℚ) * c)) * n := hfactor
+      _ = 2 * (r : ℚ) * ((q : ℚ) * c) * (n : ℚ) := by ring
   have hxpos : (0 : ℚ) < orderOf x := by
     exact_mod_cast orderOf_pos x
   have hxscaled : (2 * (r : ℚ)) *
-        ((2037 / 2623 : ℚ) * (n : ℚ) / ((r : ℚ) + 1)) <
+        (((q : ℚ) * c) * (n : ℚ) / ((r : ℚ) + 1)) <
       (2 * (r : ℚ)) * (orderOf x : ℚ) := by
     have h2rpos : (0 : ℚ) < 2 * (r : ℚ) := by positivity
     exact mul_lt_mul_of_pos_left hx h2rpos
   have hlefteq : (2 * (r : ℚ)) *
-        ((2037 / 2623 : ℚ) * (n : ℚ) / ((r : ℚ) + 1)) =
-      (2 * (r : ℚ) * (2037 / 2623 : ℚ) * (n : ℚ)) / ((r : ℚ) + 1) := by
+        (((q : ℚ) * c) * (n : ℚ) / ((r : ℚ) + 1)) =
+      (2 * (r : ℚ) * ((q : ℚ) * c) * (n : ℚ)) / ((r : ℚ) + 1) := by
     ring
   have hnlt : (n : ℚ) < (2 * (r : ℚ)) * (orderOf x : ℚ) := by
     rw [hlefteq] at hxscaled
@@ -672,6 +679,36 @@ theorem small_index (G : Type*) [Group G] [Fintype G] {r : ℕ}
   apply (div_lt_iff₀ hxpos).mpr
   exact hnlt
 
+
+/-- **C7** (draft Step 1). If the normalized element-order sum is large,
+some element has cyclic index below twice the largest prime divisor. -/
+theorem small_index (G : Type*) [Group G] [Fintype G] {r : ℕ}
+    (h3 : (Fintype.card G).minFac = 3)
+    (hr : (Fintype.card G).maxPrimeFac = r)
+    (hbig : (679 / 2623 : ℚ) < psiRatio G) :
+    ∃ x : G, (Fintype.card G : ℚ) / orderOf x < 2 * (r : ℚ) := by
+  let n : ℕ := Fintype.card G
+  have hn1_ne : n ≠ 1 := by
+    intro hn1
+    change n.minFac = 3 at h3
+    rw [hn1] at h3
+    norm_num at h3
+  have h3dvd : 3 ∣ n := by
+    dsimp [n] at h3 ⊢
+    rw [← h3]
+    exact Nat.minFac_dvd _
+  have hn0 : n ≠ 0 := by
+    dsimp [n]
+    exact Fintype.card_ne_zero
+  have hn1 : 1 < n :=
+    lt_of_lt_of_le (by norm_num) (Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) h3dvd)
+  have hrprime : r.Prime := by
+    have hmaxprime := Nat.prime_maxPrimeFac_of_one_lt (n := n) hn1
+    change n.maxPrimeFac = r at hr
+    rw [← hr]
+    exact hmaxprime
+  exact small_index_param Nat.prime_three (by norm_num) G h3 hr
+    (q3_step1_arithmetic hrprime) hbig
 
 /-- The elementary divisibility half of draft Step 3: a positive index below
 `2r` that is divisible by the prime `r` must be exactly `r`. -/
@@ -688,5 +725,98 @@ lemma zpowers_index_eq_of_dvd_of_lt_two_mul {r m : ℕ} (hr : r.Prime)
     exact (Nat.mul_lt_mul_left hr.pos).mp hlt
   have hk1 : k = 1 := by omega
   rw [hk1, mul_one]
+
+
+/-- The cyclic prime-power weight occurring in the semidirect ratio split. -/
+def u (r a : ℕ) : ℚ := ((r ^ a : ℕ) : ℚ) / psiC (r ^ a)
+
+/-- The cardinality of a cyclic group is at most its element-order sum: the
+full divisor `n` already contributes `n * φ(n) ≥ n`. -/
+lemma card_le_psiC {n : ℕ} (hn : n ≠ 0) : n ≤ psiC n := by
+  rw [psiC_apply]
+  have hnpos : 0 < n := Nat.pos_of_ne_zero hn
+  have hmem : n ∈ n.divisors := Nat.mem_divisors.mpr ⟨dvd_rfl, hn⟩
+  have htottie : 1 ≤ Nat.totient n := Nat.succ_le_of_lt (Nat.totient_pos.2 hnpos)
+  have hterm : n ≤ n * Nat.totient n := by
+    calc
+      n = n * 1 := by rw [mul_one]
+      _ ≤ n * Nat.totient n := Nat.mul_le_mul_left n htottie
+  exact le_trans hterm (Finset.single_le_sum (f := fun d => d * d.totient) (fun d _ => Nat.zero_le _) hmem)
+
+lemma u_nonneg (r a : ℕ) : 0 ≤ u r a := by
+  exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+
+lemma u_le_one {r a : ℕ} (hr : r.Prime) (ha : 0 < a) : u r a ≤ 1 := by
+  have hpowpos : 0 < r ^ a := pow_pos hr.pos a
+  have hle_nat : r ^ a ≤ psiC (r ^ a) := card_le_psiC (Nat.ne_of_gt hpowpos)
+  have hle : ((r ^ a : ℕ) : ℚ) ≤ (psiC (r ^ a) : ℚ) := by exact_mod_cast hle_nat
+  have hpos : (0 : ℚ) < psiC (r ^ a) := by
+    exact_mod_cast psiC_pos (Nat.ne_of_gt hpowpos)
+  exact (div_le_one hpos).mpr hle
+
+/-- If an odd prime at least `3` divides `r - 1`, then the odd prime `r` is at
+least `7`.  This is the numerical content of the noncentralising Step 4b
+configuration. -/
+lemma seven_le_of_prime_three_le_dvd_pred {r ℓ : ℕ}
+    (hrprime : r.Prime) (hqr : 3 < r) (hℓprime : ℓ.Prime) (h3ℓ : 3 ≤ ℓ)
+    (hdiv : ℓ ∣ r - 1) : 7 ≤ r := by
+  have hrne2 : r ≠ 2 := by omega
+  have hrodd : Odd r := hrprime.odd_of_ne_two hrne2
+  have hℓne2 : ℓ ≠ 2 := by omega
+  have hℓodd : Odd ℓ := hℓprime.odd_of_ne_two hℓne2
+  obtain ⟨t, ht⟩ := hrodd
+  have hreven : Even (r - 1) := by
+    use t
+    omega
+  obtain ⟨k, hk⟩ := hdiv
+  have hkpos : 0 < k := by
+    by_contra hk0
+    have hkz : k = 0 := by omega
+    rw [hkz, mul_zero] at hk
+    have hrle1 : r ≤ 1 := by omega
+    have hrg1 : 1 < r := hrprime.one_lt
+    omega
+  have hkeven : Even k := by
+    by_contra hknoteven
+    have hkodd : Odd k := Nat.not_even_iff_odd.mp hknoteven
+    have hprododd : Odd (ℓ * k) := Nat.odd_mul.mpr ⟨hℓodd, hkodd⟩
+    have hm1odd : Odd (r - 1) := by
+      rw [hk]
+      exact hprododd
+    exact (Nat.not_even_iff_odd.mpr hm1odd) hreven
+  have hkge2 : 2 ≤ k := by
+    have h2k : 2 ∣ k := even_iff_two_dvd.mp hkeven
+    exact Nat.le_of_dvd hkpos h2k
+  have hm1ge6 : 6 ≤ r - 1 := by
+    calc
+      r - 1 = ℓ * k := hk
+      _ ≥ 3 * 2 := Nat.mul_le_mul h3ℓ hkge2
+      _ = 6 := by norm_num
+  omega
+
+/-- The exceptional case-(iii) numerical inequality at `q = 3`. -/
+theorem q3_case3_arithmetic {r : ℕ} (hrprime : r.Prime) (hqr : 3 < r) :
+    hlmF r ≤ 679 / 2623 := by
+  have hrne2 : r ≠ 2 := by omega
+  have hrodd : Odd r := hrprime.odd_of_ne_two hrne2
+  obtain ⟨k, hk⟩ := hrodd
+  have hrge5 : 5 ≤ r := by omega
+  exact (hlmF_le_121_521 hrge5).trans (by norm_num : (121 / 521 : ℚ) ≤ 679 / 2623)
+
+/-- The Step 4b numerical inequality at `q = 3` and `c = 679/2623`. -/
+theorem q3_step4b_arithmetic (r a s d ℓ : ℕ)
+    (hrprime : r.Prime) (hqr : 3 < r) (ha : 0 < a) (hsodd : Odd s)
+    (hsmin : s.minFac = 3) (h9s : 9 ∣ s) (hds : d ∣ s) (hdne : d ≠ s)
+    (hℓprime : ℓ.Prime) (hqℓ : 3 ≤ ℓ) (hℓquot : ℓ ∣ s / d) (hℓpred : ℓ ∣ r - 1) :
+    (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ 679 / 2623 := by
+  have hrge7 : 7 ≤ r :=
+    seven_le_of_prime_three_le_dvd_pred hrprime hqr hℓprime hqℓ hℓpred
+  have hu : u r a ≤ 7 / 43 := u_bound hrprime hrge7 (Nat.succ_le_of_lt ha)
+  have hz : (psiC d : ℚ) / psiC s ≤ 7 / 61 := z_bound hsodd h9s hds hdne
+  have hu0 : 0 ≤ u r a := u_nonneg r a
+  have hz0 : 0 ≤ (psiC d : ℚ) / psiC s := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  have hfinal := final_arith (u := u r a) (z := (psiC d : ℚ) / psiC s) (c := 1)
+    hu0 hu hz0 hz le_rfl
+  simpa [mul_one] using hfinal
 
 end PsiQ2

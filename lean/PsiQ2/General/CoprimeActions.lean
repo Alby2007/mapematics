@@ -745,4 +745,90 @@ theorem not_nilpotent_of_centralising_complement {P F : Subgroup G} [IsCyclic P]
   letI : Group.IsNilpotent F := hFnil
   exact Group.nilpotent_of_mulEquiv (mulEquivProdOfCentralisingComplement (G := G) hcomp hcentral)
 
+
+lemma ker_conjNormal_comp_subtype_eq_centralizerIn {P F : Subgroup G} [P.Normal] :
+    ((MulAut.conjNormal (G := G) (H := P)).comp F.subtype).ker = centralizerIn P F := by
+  ext f
+  constructor
+  · intro hf
+    rw [mem_centralizerIn]
+    intro x
+    have hx : (MulAut.conjNormal (G := G) (H := P) (f : G)) x = x := by
+      have hf' : (MulAut.conjNormal (G := G) (H := P) (f : G)) = 1 := hf
+      rw [hf']
+      rfl
+    have hxG : (f : G) * (x : G) * (f : G)⁻¹ = (x : G) := by
+      have hv := congrArg Subtype.val hx
+      simpa [MulAut.conjNormal_apply] using hv
+    have hcomm : (f : G) * (x : G) = (x : G) * (f : G) := by
+      calc
+        (f : G) * (x : G) = ((f : G) * (x : G) * (f : G)⁻¹) * (f : G) := by group
+        _ = (x : G) * (f : G) := by rw [hxG]
+    exact hcomm.symm
+  · intro hf
+    change (MulAut.conjNormal (G := G) (H := P) (f : G)) = 1
+    ext x
+    have hcomm : (x : G) * (f : G) = (f : G) * (x : G) := (mem_centralizerIn.mp hf) x
+    have hxG : (f : G) * (x : G) * (f : G)⁻¹ = (x : G) := by
+      calc
+        (f : G) * (x : G) * (f : G)⁻¹ = (x : G) * (f : G) * (f : G)⁻¹ := by rw [← hcomm]
+        _ = (x : G) := by group
+    simpa [MulAut.conjNormal_apply] using hxG
+
+theorem exists_prime_dvd_index_centralizerIn_and_dvd_pred
+    {P F : Subgroup G} [P.Normal] [IsCyclic P]
+    {r a : ℕ} (hrprime : r.Prime) (ha : 0 < a) (hcard : Nat.card P = r ^ a)
+    (hcop : (Nat.card P).Coprime (Nat.card F))
+    (hproper : centralizerIn P F ≠ ⊤) :
+    ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ∣ (centralizerIn P F).index ∧ ℓ ∣ r - 1 := by
+  classical
+  let Z : Subgroup F := centralizerIn P F
+  let Φ : F →* MulAut P := (MulAut.conjNormal (G := G) (H := P)).comp F.subtype
+  have hker : Φ.ker = Z := ker_conjNormal_comp_subtype_eq_centralizerIn
+  have hindexrange : Z.index = Nat.card Φ.range := by
+    rw [← hker]
+    exact Subgroup.index_ker Φ
+  have hrange_dvd_aut : Nat.card Φ.range ∣ Nat.card (MulAut P) :=
+    Subgroup.card_subgroup_dvd_card Φ.range
+  have hcardAut : Nat.card (MulAut P) = r ^ (a - 1) * (r - 1) := by
+    rw [IsCyclic.card_mulAut P, hcard, Nat.totient_prime_pow hrprime ha]
+  have hrange_dvd_prod : Nat.card Φ.range ∣ r ^ (a - 1) * (r - 1) := by
+    rwa [hcardAut] at hrange_dvd_aut
+  have hrange_coprime_r : (Nat.card Φ.range).Coprime r := by
+    rw [Nat.coprime_comm, hrprime.coprime_iff_not_dvd]
+    intro hrdvd
+    haveI : Fact r.Prime := ⟨hrprime⟩
+    obtain ⟨x, hxorder⟩ := exists_prime_orderOf_dvd_card' (G := Φ.range) r hrdvd
+    obtain ⟨f, hf⟩ := x.2
+    have hcopf : (orderOf (Φ f)).Coprime r :=
+      conj_aut_coprime_order (P := P) (F := F) hrprime ha hcard hcop f
+    have hxval : orderOf (x : MulAut P) = r := by
+      rwa [Subgroup.orderOf_coe x]
+    have hcopxval : (orderOf (x : MulAut P)).Coprime r := by
+      rw [← hf]
+      exact hcopf
+    have hcopx : (orderOf x).Coprime r := by
+      rw [← Subgroup.orderOf_coe x]
+      exact hcopxval
+    have hcoprr : r.Coprime r := by
+      rwa [hxorder] at hcopx
+    have hgcd : Nat.gcd r r = 1 := hcoprr
+    have hr1 : r = 1 := by simpa using hgcd
+    exact hrprime.one_lt.ne' hr1
+  have hrange_dvd_pred : Nat.card Φ.range ∣ r - 1 :=
+    (Nat.Coprime.pow_right (a - 1) hrange_coprime_r).dvd_of_dvd_mul_left hrange_dvd_prod
+  have hindexne1 : Z.index ≠ 1 := by
+    intro h1
+    exact hproper ((Subgroup.index_eq_one).mp h1)
+  let ℓ : ℕ := Z.index.minFac
+  have hidxpos : 0 < Z.index := Subgroup.index_pos
+  have hidxne0 : Z.index ≠ 0 := Nat.ne_of_gt hidxpos
+  have hidxnot1 : Z.index ≠ 1 := hindexne1
+  have hℓprime : ℓ.Prime := Nat.minFac_prime hidxnot1
+  have hℓdvdidx : ℓ ∣ Z.index := Nat.minFac_dvd Z.index
+  refine ⟨ℓ, hℓprime, hℓdvdidx, ?_⟩
+  have hidxdvd : Z.index ∣ r - 1 := by
+    rwa [hindexrange]
+  exact hℓdvdidx.trans hidxdvd
+
 end PsiQ2
