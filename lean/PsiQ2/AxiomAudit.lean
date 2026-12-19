@@ -17,6 +17,16 @@ import PsiQ2.GeneralQ.UnconditionalV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.Q3.SophieGermainInstance
+import PsiQ2.SophieGermain.Admissibility
+import PsiQ2.SophieGermain.CRT
+import PsiQ2.SophieGermain.ConditionalDensity
+import PsiQ2.SophieGermain.Conjecture
+import PsiQ2.SophieGermain.Mertens
+import PsiQ2.SophieGermain.NTConnection
+import PsiQ2.SophieGermain.OptimalBound
+import PsiQ2.SophieGermain.Remainder
+import PsiQ2.SophieGermain.SelbergOptimal
+import PsiQ2.SophieGermain.Sieve
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -321,3 +331,64 @@ import PsiQ2.Q3.SophieGermainInstance
 #print axioms PsiQ2.familyA_ne_familyB_of_between_and_wide_bound
 #print axioms PsiQ2.familyA_ne_familyB_of_between_and_index_lt_cube
 
+/- Brief 29 Sophie Germain endpoints. -/
+
+#print axioms PsiQ2.IsSophieGermain
+#print axioms PsiQ2.SGInfinite
+#print axioms PsiQ2.piSG
+#print axioms PsiQ2.piSG_mono
+#print axioms PsiQ2.exists_sophieGermain_gt_le_of_piSG_lt
+#print axioms PsiQ2.sgInfinite_of_forall_NT
+#print axioms PsiQ2.sg_interval_of_NT_of_three_dvd_two_mul_add_one
+#print axioms PsiQ2.sgInfinite_of_NT_infinitely_often_mod_three_mul
+#print axioms PsiQ2.sgInfinite_of_NT_infinitely_often_mod_fifteen
+#print axioms PsiQ2.sgInfinite_of_NT_infinitely_often_in_class
+#print axioms PsiQ2.eventually_sg_interval_of_sgDyadic
+#print axioms PsiQ2.eventually_NT_of_sgDyadic
+#print axioms PsiQ2.exists_admissible_residue_mod_prime
+#print axioms PsiQ2.sgLocalDensity_two
+#print axioms PsiQ2.sgLocalDensity_of_odd_prime
+#print axioms PsiQ2.sgLocalError_nonneg
+#print axioms PsiQ2.sgLocalError_summable
+#print axioms PsiQ2.sgLocalError_lt_one
+#print axioms PsiQ2.sgSingularProduct_multipliable
+#print axioms PsiQ2.sgSingularProduct_pos
+#print axioms PsiQ2.natCard_sgZModRoots_eq_prod_rootCount_of_squarefree
+#print axioms PsiQ2.sgZModRootCount_prime
+#print axioms PsiQ2.prod_sgZModRootCount_primeFactors_le_two_pow_card
+#print axioms PsiQ2.sgNu_apply_prime
+#print axioms PsiQ2.sgNu_pos_of_prime
+#print axioms PsiQ2.sgNu_lt_one_of_prime
+#print axioms PsiQ2.sgNu_prime_eq_sgLocalDensity
+#print axioms PsiQ2.sgNu_prime_eq_rootcount_div
+#print axioms PsiQ2.sgNu_eq_prod_rootcount_div_of_dvd_primorial
+#print axioms PsiQ2.card_sgSieveSupport
+#print axioms PsiQ2.sgSiftedSum_eq_card
+#print axioms PsiQ2.sgSieve_multSum_eq_card
+#print axioms PsiQ2.piSG_le_add_one_add_siftedSum
+#print axioms PsiQ2.piSG_le_lambdaSquared_main_err
+#print axioms PsiQ2.sg_dvd_iff_zmod_root
+#print axioms PsiQ2.card_residue_Icc_sub_le_one
+#print axioms PsiQ2.card_zmodResidue_Icc_sub_le_one
+#print axioms PsiQ2.sgCount_sub_root_mean_abs_le
+#print axioms PsiQ2.sgNu_eq_rootcount_div_of_squarefree
+#print axioms PsiQ2.sgCount_sub_sgNu_mean_abs_le_two_pow_primeFactors_card
+#print axioms PsiQ2.sgBoundingSieve_rem_abs_le_two_pow_primeFactors_card
+#print axioms PsiQ2.sgBoundingSieve_errSum_le_weighted_two_pow_primeFactors_card
+#print axioms PsiQ2.primeReciprocalSum_eq_pi_div_add_integral
+#print axioms PsiQ2.truncatedSelbergDenominator_pos
+#print axioms PsiQ2.truncatedSelbergOptimalLambda_support
+#print axioms PsiQ2.truncatedSelbergOptimalLambda_one
+#print axioms PsiQ2.sum_nu_mul_truncatedSelbergOptimalLambda_eq_optimalX
+#print axioms PsiQ2.mainSum_truncatedSelbergOptimalLambda
+#print axioms PsiQ2.abs_truncatedSelbergOptimalLambda_le_one
+#print axioms PsiQ2.card_divisors_eq_two_pow_primeFactors_card_of_squarefree
+#print axioms PsiQ2.abs_lambdaSquared_le_card_divisors_sq
+#print axioms PsiQ2.abs_lambdaSquared_le_four_pow_primeFactors_card_of_squarefree
+#print axioms PsiQ2.lambdaSquared_eq_zero_of_sq_lt
+#print axioms PsiQ2.piSG_le_truncated_optimal_parametric
+#print axioms PsiQ2.sgBoundingSieve_errSum_truncatedOptimal_le_eight_pow_sum
+#print axioms PsiQ2.two_pow_primeFactors_card_le_self
+#print axioms PsiQ2.eight_pow_primeFactors_card_le_cube
+#print axioms PsiQ2.sum_eight_pow_primeFactors_card_le_cutoff_pow_eight
+#print axioms PsiQ2.piSG_le_truncated_optimal_crude_error

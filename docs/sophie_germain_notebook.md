@@ -181,6 +181,55 @@ piSG x ≤ C x / (log x)^2
 
 eventually, or convergence of the reciprocal sum of Sophie Germain primes.
 
+`SophieGermain/CRT.lean` proves the squarefree Chinese remainder root count
+for `n(2n+1)`: the number of roots modulo a squarefree `d` is the product of
+the numbers of roots modulo the prime factors of `d`
+(`natCard_sgZModRoots_eq_prod_rootCount_of_squarefree`).  It follows that each
+prime modulus has one root at `2` and two at odd primes, and that the product
+over the prime factors of `d` is at most `2^ω(d)`.
+
+`SophieGermain/Remainder.lean` turns those local counts into exact congruence
+remainder bounds.  Its central pointwise estimate is
+
+```lean
+|(sgBoundingSieve x z).rem d| ≤ 2^(d.primeFactors.card)
+```
+
+for `d ∣ primorial z`
+(`sgBoundingSieve_rem_abs_le_two_pow_primeFactors_card`).  No analytic input is
+used: the congruence classes modulo `d` are counted exactly, and each residue
+class in an interval differs from its mean density by at most one point.
+
+`SophieGermain/SelbergOptimal.lean` contains the finite reverse-divisor
+Möbius-inversion algebra for truncated optimal Selberg weights.  (The finite
+algebra is adapted from Apache-2.0-licensed public code, as recorded in the
+file header.)  For cutoff `R`, the resulting weights are normalized, supported
+on divisors at most `R`, bounded absolutely by `1`, and satisfy the exact
+finite main-term identity
+
+```lean
+mainSum(Λ² λ_R) = 1 / truncatedSelbergDenominator S R
+```
+
+(`mainSum_truncatedSelbergOptimalLambda` and
+`abs_truncatedSelbergOptimalLambda_le_one`).
+
+`SophieGermain/OptimalBound.lean` assembles this with the remainder estimate.
+The Λ² coefficients are bounded pointwise by `4^ω(d)`, the error sum by the
+corresponding finite `8^ω(d)` sum, and that finite sum crudely by `R^8`.  The
+assembled unconditional parametric bound is
+
+```lean
+piSG x ≤ z + 1 +
+  x / truncatedSelbergDenominator (sgBoundingSieve x z) R + R^8
+```
+
+(`piSG_le_truncated_optimal_crude_error`).  This is a finite sieve identity
+with explicit objects, not yet an asymptotic upper bound: the missing input is
+a lower bound for the truncated Selberg denominator.  The elementary target is
+that this denominator be comparable to `(log R)^2` for a suitable sieve height
+`z`; that estimate is not currently proved here.
+
 `SophieGermain/Mertens.lean` contains the exact Abel-summation identity
 
 ```lean
@@ -194,9 +243,13 @@ Mertens estimates needed to use it are not yet proved in the repository.
 Accordingly, of the suggested milestones:
 
 - **M1:** partial — exact partial-summation infrastructure only;
-- **M2:** landed — the polynomial sieve is set up in mathlib's framework;
-- **M3:** not landed — no optimal-weight main-term estimate;
-- **M4:** not landed — no divisor/error estimate;
+- **M2:** landed — the polynomial sieve is set up in mathlib's framework, with
+  exact CRT root counts and congruence remainder control;
+- **M3:** partial — the exact finite optimal-weight main-term identity is
+  proved, but the required lower bound for the truncated denominator is not;
+- **M4:** partial — the pointwise remainder and a crude finite error-sum bound
+  are proved, but the error sum has not yet been inserted into an asymptotic
+  cutoff choice;
 - **M5:** not landed — no eventual `piSG` upper-bound theorem;
 - **M6:** not landed — no reciprocal-summability theorem.
 
@@ -363,6 +416,11 @@ density, asymptotic or infinitude statement.
   in `Admissibility.lean`;
 - the congruence transport lemmas in `NTConnection.lean`;
 - the sieve constructions and exact counting identities in `Sieve.lean`;
+- the squarefree CRT root counts in `CRT.lean`;
+- the exact congruence remainder bounds in `Remainder.lean`;
+- the finite truncated optimal Selberg weight identities and coefficient bound
+  in `SelbergOptimal.lean`;
+- the finite parametric Selberg upper bound in `OptimalBound.lean`;
 - the exact Abel-summation identity in `Mertens.lean`.
 
 ### Conditional Lean, with named hypotheses
