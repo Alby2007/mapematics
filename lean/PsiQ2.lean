@@ -16,13 +16,16 @@ import PsiQ2.General.SylowIndexQ
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
+import PsiQ2.Parametric.HypothesesV4
 import PsiQ2.Parametric.Bounds
+import PsiQ2.Parametric.BoundsV4
 import PsiQ2.Parametric.ExtremalConstruction
 import PsiQ2.Parametric.PrimePrimeArithmetic
 import PsiQ2.Parametric.PrimePrimeExtremal
 import PsiQ2.Parametric.PrimePrimeClassification
 import PsiQ2.Parametric.Classification
 import PsiQ2.Parametric.ClassificationV3
+import PsiQ2.Parametric.ClassificationV4
 import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q13
 import PsiQ2.Parametric.Q17
