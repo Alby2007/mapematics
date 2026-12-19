@@ -12,10 +12,12 @@ weights.  The main results are the exact finite main-term identity
 `abs_truncatedSelbergOptimalLambda_le_one`.
 
 The finite algebra in this file is adapted from the Apache-2.0 licensed
-`MathlibNt/SieveTheory/Selberg/TruncatedOptimalWeights.lean` file in the
-public `CGandGameEngineLearner/goldbach-proofs` repository.  The upstream
-commit, licence, and NOTICE check are recorded in `THIRD_PARTY_NOTICES.md`.
-It is used here as generic sieve infrastructure; no analytic Sophie Germain
+`MathlibNt/SieveTheory/Selberg/TruncatedOptimalWeights.lean` file originating
+in `subfish-zhou/goldbach-lean` and mirrored in the public
+`CGandGameEngineLearner/goldbach-proofs` repository.  The source file carries
+no copyright, author, licence, or SPDX header.  The upstream commits, licence
+checks, and NOTICE checks are recorded in `THIRD_PARTY_NOTICES.md`.  It is
+used here as generic sieve infrastructure; no analytic Sophie Germain
 hypothesis is introduced.
 -/
 
