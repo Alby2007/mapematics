@@ -39,6 +39,36 @@ structure Q2Hypotheses (q : ℕ) (c : ℚ) : Prop where
     ℓ.Prime → q ≤ ℓ → ℓ ∣ s / d → ℓ ∣ r - 1 →
     (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ c
 
+
+
+/-- The sharper numerical input actually needed by the parametric assembly.
+Unlike `Q2Hypotheses.case3`, the exceptional-case estimate is required only
+when the arithmetic configuration produced by case (iii) is present: a prime
+`ℓ ≥ q` dividing `r - 1`.  Every field remains purely numerical. -/
+structure Q2HypothesesV2 (q : ℕ) (c : ℚ) : Prop where
+  q_prime : q.Prime
+  q_odd : q ≠ 2
+  c_pos : 0 < c
+  step1 : ∀ r : ℕ, r.Prime → q < r →
+    ((r : ℚ) + 1) < 2 * q * (r : ℚ) * c
+  case3 : ∀ r : ℕ, r.Prime → q < r →
+    (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) →
+    hlmF (r : ℚ) ≤ c
+  step4b : ∀ (r a s d ℓ : ℕ), r.Prime → q < r → 0 < a → Odd s →
+    s.minFac = q → q ^ 2 ∣ s → d ∣ s → d ≠ s →
+    ℓ.Prime → q ≤ ℓ → ℓ ∣ s / d → ℓ ∣ r - 1 →
+    (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ c
+
+/-- The original bundle is stronger than the v2 bundle. -/
+theorem Q2Hypotheses.toV2 {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c) :
+    Q2HypothesesV2 q c where
+  q_prime := H.q_prime
+  q_odd := H.q_odd
+  c_pos := H.c_pos
+  step1 := H.step1
+  case3 := fun r hrprime hqr _hℓ => H.case3 r hrprime hqr
+  step4b := H.step4b
+
 universe u
 
 /-- The residual bound proposition parametrised by the smallest prime `q` and

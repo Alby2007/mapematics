@@ -49,6 +49,45 @@ structure Q2EqualityHypotheses (q p : ℕ) (c : ℚ) : Prop where
     (psiC d : ℚ) / psiC s = (psiC q : ℚ) / psiC (q ^ 2) →
     s.factorization q = 2 ∧ d * q = s
 
+/-- Numerical equality input for the sharper v2 framework.  It differs from
+`Q2EqualityHypotheses` only in the base bound bundle: exceptional case (iii)
+is numerical only when the certified prime divisor of `r - 1` is present. -/
+structure Q2EqualityHypothesesV2 (q p : ℕ) (c : ℚ) : Prop where
+  base : Q2HypothesesV2 q c
+  p_prime : p.Prime
+  q_dvd_p_sub_one : q ∣ p - 1
+  c_eq_config : c =
+    (1 - u p 1) * ((psiC q : ℚ) / psiC (q ^ 2)) + u p 1
+  u_max_pos : 0 < u p 1
+  u_max_lt_one : u p 1 < 1
+  z_max_lt_one : (psiC q : ℚ) / psiC (q ^ 2) < 1
+  u_upper : ∀ (r a : ℕ), r.Prime → q < r →
+    (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) → 0 < a →
+    u r a ≤ u p 1
+  u_upper_eq : ∀ (r a : ℕ), r.Prime → q < r →
+    (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) → 0 < a →
+    u r a = u p 1 → r = p ∧ a = 1
+  z_upper : ∀ (s d : ℕ), Odd s → s.minFac = q → q ^ 2 ∣ s → d ∣ s → d ≠ s →
+    (psiC d : ℚ) / psiC s ≤ (psiC q : ℚ) / psiC (q ^ 2)
+  z_upper_eq : ∀ (s d : ℕ), Odd s → s.minFac = q → q ^ 2 ∣ s → d ∣ s → d ≠ s →
+    (psiC d : ℚ) / psiC s = (psiC q : ℚ) / psiC (q ^ 2) →
+    s.factorization q = 2 ∧ d * q = s
+
+/-- The original equality bundle is stronger than the v2 equality bundle. -/
+theorem Q2EqualityHypotheses.toV2 {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypotheses q p c) : Q2EqualityHypothesesV2 q p c where
+  base := HE.base.toV2
+  p_prime := HE.p_prime
+  q_dvd_p_sub_one := HE.q_dvd_p_sub_one
+  c_eq_config := HE.c_eq_config
+  u_max_pos := HE.u_max_pos
+  u_max_lt_one := HE.u_max_lt_one
+  z_max_lt_one := HE.z_max_lt_one
+  u_upper := HE.u_upper
+  u_upper_eq := HE.u_upper_eq
+  z_upper := HE.z_upper
+  z_upper_eq := HE.z_upper_eq
+
 /-- The parametric extremal shape: a cyclic prime-power configuration times a
 cyclic factor coprime to `p q`. -/
 def IsCyclicPrimePowerExtremal (q : ℕ) (G : Type u) [Group G] : Prop :=
@@ -451,7 +490,7 @@ theorem step4a_eq_param {G : Type*} [Group G] [Fintype G]
 /-- **Parametric Step 4b equality chain.**  In the noncentralising
 configuration, equality to the configuration constant forces the extremal
 structure. -/
-theorem step4b_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
+theorem step4b_eq_param_v2 {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypothesesV2 q p c)
     {G : Type*} [Group G] [Fintype G]
     {P F : Subgroup G} [P.Normal] [IsCyclic P]
     {r a : ℕ} (hrprime : r.Prime) (hqr : q < r) (ha : 0 < a)
@@ -582,10 +621,12 @@ theorem step4b_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
 
 
 
+
+
 /-- The shared parametric Step 4 branch in the equality case: a cyclic normal
 Sylow `r`-subgroup, its complement, and the centralising/noncentralising
 dichotomy, producing the extremal structure. -/
-theorem step4_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
+theorem step4_eq_param_v2 {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypothesesV2 q p c)
     {G : Type u} [Group G] [Fintype G]
     {r : ℕ} (hrprime : r.Prime) (hqr : q < r)
     (hodd : ¬ 2 ∣ Fintype.card G)
@@ -648,14 +689,16 @@ theorem step4_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
         rw [htop]
         trivial
       exact hf hfmem
-    exact step4b_eq_param HE hrprime hqr ha hcard hcomp hcop hoddF hq2F hminF hproper heq
+    exact step4b_eq_param_v2 HE hrprime hqr ha hcard hcomp hcop hoddF hq2F hminF hproper heq
+
+
 
 
 
 /-- The backward direction: groups of the parametric extremal shape attain the
 configuration constant. -/
-theorem psiRatio_eq_of_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
-    (HE : Q2EqualityHypotheses q p c)
+theorem psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v2 {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypothesesV2 q p c)
     (G : Type u) [Group G] [Fintype G]
     (hext : IsCyclicPrimePowerExtremalAt q p G) :
     psiRatio G = c := by
@@ -692,11 +735,13 @@ theorem psiRatio_eq_of_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
     rw [hpsi, hcardG]
   exact hratioG.trans (hprod.trans HE.c_eq_config.symm)
 
+
+
 /-- Forward parametric equality classification: in the stated numerical
 situation, every group in the `q²` scope attaining `c` has the cyclic
 prime-power extremal shape at `p`. -/
-theorem equality_imp_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
-    (HE : Q2EqualityHypotheses q p c)
+theorem equality_imp_isCyclicPrimePowerExtremalAt_v2 {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypothesesV2 q p c)
     (G : Type u) [Group G] [Fintype G]
     (hodd : ¬ 2 ∣ Fintype.card G) (hqmin : (Fintype.card G).minFac = q)
     (hq2 : q ^ 2 ∣ Fintype.card G) (hnn : ¬ Group.IsNilpotent G)
@@ -757,19 +802,96 @@ theorem equality_imp_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
         rcases htri with hPcyclic | hnil | hcase3
         · letI := hPnormal
           letI := hPcyclic
-          exact step4_eq_param HE (G := H) hrprime hqr hoddH hqminH hq2H hnnH hrdvd
+          exact step4_eq_param_v2 HE (G := H) hrprime hqr hoddH hqminH hq2H hnnH hrdvd
             P heqH hrec
         · exact absurd hnil hnnH
-        · exact (false_of_primeIndexCase3_of_ge_param (G := H) HE.base.case3
+        · exact (false_of_primeIndexCase3_of_ge_with_dvd (G := H) HE.base.case3 hqminH
             hrprime hqr hrge5 P F hcase3 hge).elim
       · obtain ⟨P, hPnormal, hPcyclic⟩ :=
           exists_normal_cyclic_sylow_of_small_index (G := H) hrprime hrdvd hoddNat
             x hxlt hdiv
         letI := hPnormal
         letI := hPcyclic
-        exact step4_eq_param HE (G := H) hrprime hqr hoddH hqminH hq2H hnnH hrdvd
+        exact step4_eq_param_v2 HE (G := H) hrprime hqr hoddH hqminH hq2H hnnH hrdvd
           P heqH hrec
   exact key (Fintype.card G) rfl hodd hqmin hq2 hnn heqG
+
+
+
+/-- The parametric equality characterisation at a fixed extremal prime. -/
+theorem cyclicPrimePower_equality_iff_at_v2 {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypothesesV2 q p c)
+    (G : Type u) [Group G] [Fintype G]
+    (hodd : ¬ 2 ∣ Fintype.card G) (hqmin : (Fintype.card G).minFac = q)
+    (hq2 : q ^ 2 ∣ Fintype.card G) (hnn : ¬ Group.IsNilpotent G) :
+    psiRatio G = c ↔ IsCyclicPrimePowerExtremalAt q p G :=
+  ⟨fun heq => equality_imp_isCyclicPrimePowerExtremalAt_v2 HE G hodd hqmin hq2 hnn heq,
+    psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v2 HE G⟩
+
+
+
+/-- **Parametric Step 4b equality chain.**  In the noncentralising
+configuration, equality to the configuration constant forces the extremal
+structure. -/
+theorem step4b_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
+    {G : Type*} [Group G] [Fintype G]
+    {P F : Subgroup G} [P.Normal] [IsCyclic P]
+    {r a : ℕ} (hrprime : r.Prime) (hqr : q < r) (ha : 0 < a)
+    (hcard : Nat.card P = r ^ a)
+    (hcomp : Subgroup.IsComplement' P F)
+    (hcop : (Nat.card P).Coprime (Nat.card F))
+    (hoddF : Odd (Nat.card F)) (hq2F : q ^ 2 ∣ Nat.card F)
+    (hminF : (Nat.card F).minFac = q)
+    (hproper : centralizerIn P F ≠ ⊤)
+    (heq : psiRatio G = c) :
+    IsCyclicPrimePowerExtremalAt q p G :=
+  step4b_eq_param_v2 HE.toV2 hrprime hqr ha hcard hcomp hcop hoddF hq2F
+    hminF hproper heq
+
+
+
+/-- The shared parametric Step 4 branch in the equality case: a cyclic normal
+Sylow `r`-subgroup, its complement, and the centralising/noncentralising
+dichotomy, producing the extremal structure. -/
+theorem step4_eq_param {q p : ℕ} {c : ℚ} (HE : Q2EqualityHypotheses q p c)
+    {G : Type u} [Group G] [Fintype G]
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r)
+    (hodd : ¬ 2 ∣ Fintype.card G)
+    (hqmin : (Fintype.card G).minFac = q)
+    (hq2 : q ^ 2 ∣ Fintype.card G)
+    (hnonnil : ¬ Group.IsNilpotent G)
+    (hrdvd : r ∣ Nat.card G)
+    (P : Sylow r G) [P.Normal] [IsCyclic P]
+    (heq : psiRatio G = c)
+    (hrec : ∀ {K : Type u} [Group K] [Fintype K],
+      Fintype.card K < Fintype.card G →
+      ¬ 2 ∣ Fintype.card K → (Fintype.card K).minFac = q → q ^ 2 ∣ Fintype.card K →
+      ¬ Group.IsNilpotent K → psiRatio K = c → IsCyclicPrimePowerExtremalAt q p K) :
+    IsCyclicPrimePowerExtremalAt q p G :=
+  step4_eq_param_v2 HE.toV2 hrprime hqr hodd hqmin hq2 hnonnil hrdvd P heq hrec
+
+
+
+/-- The backward direction: groups of the parametric extremal shape attain the
+configuration constant. -/
+theorem psiRatio_eq_of_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypotheses q p c)
+    (G : Type u) [Group G] [Fintype G]
+    (hext : IsCyclicPrimePowerExtremalAt q p G) :
+    psiRatio G = c :=
+  psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v2 HE.toV2 G hext
+
+/-- Forward parametric equality classification: in the stated numerical
+situation, every group in the `q²` scope attaining `c` has the cyclic
+prime-power extremal shape at `p`. -/
+theorem equality_imp_isCyclicPrimePowerExtremalAt {q p : ℕ} {c : ℚ}
+    (HE : Q2EqualityHypotheses q p c)
+    (G : Type u) [Group G] [Fintype G]
+    (hodd : ¬ 2 ∣ Fintype.card G) (hqmin : (Fintype.card G).minFac = q)
+    (hq2 : q ^ 2 ∣ Fintype.card G) (hnn : ¬ Group.IsNilpotent G)
+    (heqG : psiRatio G = c) :
+    IsCyclicPrimePowerExtremalAt q p G :=
+  equality_imp_isCyclicPrimePowerExtremalAt_v2 HE.toV2 G hodd hqmin hq2 hnn heqG
 
 /-- The parametric equality characterisation at a fixed extremal prime. -/
 theorem cyclicPrimePower_equality_iff_at {q p : ℕ} {c : ℚ}
@@ -778,8 +900,8 @@ theorem cyclicPrimePower_equality_iff_at {q p : ℕ} {c : ℚ}
     (hodd : ¬ 2 ∣ Fintype.card G) (hqmin : (Fintype.card G).minFac = q)
     (hq2 : q ^ 2 ∣ Fintype.card G) (hnn : ¬ Group.IsNilpotent G) :
     psiRatio G = c ↔ IsCyclicPrimePowerExtremalAt q p G :=
-  ⟨fun heq => equality_imp_isCyclicPrimePowerExtremalAt HE G hodd hqmin hq2 hnn heq,
-    psiRatio_eq_of_isCyclicPrimePowerExtremalAt HE G⟩
+  ⟨fun heq => equality_imp_isCyclicPrimePowerExtremalAt_v2 HE.toV2 G hodd hqmin hq2 hnn heq,
+    psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v2 HE.toV2 G⟩
 
 /-- Repackage the fixed-prime extremal shape in the prime-quantified form. -/
 theorem isCyclicPrimePowerExtremal_of_at {q p : ℕ}

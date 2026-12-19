@@ -56,6 +56,12 @@ the exceptional case (iii) Sylow subgroup. It depends on
 prime-power classification. It depends on `CyclicMaximality` but not on any
 assembly or `q = 3` endpoint.
 
+`General/PrimeIndexCase3Divisor.lean` extracts the arithmetic divisibility
+hidden in case (iii) of the prime-index trichotomy: the nontrivial modular
+conjugation exponent has a prime-order divisor at least the least prime
+divisor of the ambient group order, and that prime divides `r - 1`. It depends
+on `PrimeIndex` and modular arithmetic in mathlib.
+
 `General/EqualityTools.lean` contains equality-oriented reusable tools: the
 corner-equality form of the final linear arithmetic, absorption of coprime
 cyclic direct factors, product-equality transfer, conjugation-action and
@@ -67,18 +73,21 @@ arithmetic and coprime-action layers, but on nothing in `Parametric` or `Q3`.
 
 ## Parametric
 
-`Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundle
-`Q2Hypotheses q c` and the parametric residual-statement encoding, documenting
-which proof step consumes each numerical field. It depends on the arithmetic
-part of `General`.
+`Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
+`Q2Hypotheses q c` and `Q2HypothesesV2 q c`, together with the
+parametric residual-statement encoding, documenting which proof step consumes
+each numerical field. The v2 bundle weakens the exceptional case-(iii) input
+to the prime-divisor configurations actually produced by the group theory. It
+depends on the arithmetic part of `General`.
 
 `Parametric/Bounds.lean` is the parametric assembly layer. It proves the
 general prime-index trichotomy case split, the Sylow-complement setup, the
 centralising and noncentralising Step 4 cases, and the induction on group
-order, ending in `parametric_bound`. Every remaining numerical input is an
-explicit field of `Q2Hypotheses`; no `q = 3` constant is hard-coded in this
-module. It depends on the structural `General` modules and on
-`Parametric/Hypotheses`.
+order. Its primary induction is `parametric_bound_v2`; the frozen v1 endpoint
+`parametric_bound` is the instance through `Q2Hypotheses.toV2`. Every
+remaining numerical input is an explicit field of the corresponding bundle;
+no `q = 3` constant is hard-coded in this module. It depends on the
+structural `General` modules and on `Parametric/Hypotheses`.
 
 `Parametric/ExtremalConstruction.lean` constructs the general extremal groups
 `C_p ⋊ C_{q²}` for primes `q, p` with `q` odd and `q ∣ p - 1`. It proves that
@@ -88,13 +97,17 @@ the action kernel has order `q`, that the group is odd, non-nilpotent, in the
 machinery and mathlib.
 
 `Parametric/Classification.lean` is the parametric equality layer. It defines
-the purely numerical equality bundle `Q2EqualityHypotheses q p c`, the
-cyclic-prime-power extremal shape, and proves the equality-only assembly:
+the purely numerical equality bundles `Q2EqualityHypotheses q p c` and
+`Q2EqualityHypothesesV2 q p c`, the cyclic-prime-power extremal shape, and
+proves the equality-only assembly:
 corner-equality forcing in Step 4b, absorption of a central cyclic Sylow factor
 in Step 4a, exclusion of the exceptional prime-index case, and strong induction
-on the group order. Its endpoint `cyclicPrimePower_equality_iff_at` states that
-attaining `c` is equivalent, in the `q²` scope, to being a product of the
-`(p,q)` configuration and a cyclic factor coprime to `p q`. It depends on
+on the group order. The primary endpoint is
+`cyclicPrimePower_equality_iff_at_v2`; the v1 endpoint
+`cyclicPrimePower_equality_iff_at` is its instance through
+`Q2EqualityHypotheses.toV2`. Both state that attaining `c` is equivalent, in
+the `q²` scope, to being a product of the `(p,q)` configuration and a cyclic
+factor coprime to `p q`. It depends on
 `Parametric/Bounds`, `Parametric/ExtremalConstruction`, and the equality tools
 in `General`.
 

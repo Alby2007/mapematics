@@ -4,6 +4,7 @@ import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.PrimeIndex
+import PsiQ2.General.PrimeIndexCase3Divisor
 import Mathlib.GroupTheory.SchurZassenhaus
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.Ring.Parity
@@ -438,10 +439,11 @@ theorem step4_false_param {q : ℕ} {c : ℚ} (hqprime : q.Prime)
     exact not_lt_of_ge hle hbig
 
 
-/-- Parametric form of the exceptional prime-index case-(iii) ratio bound. -/
-theorem psiRatio_lt_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
-    (Hcase3 : ∀ r : ℕ, r.Prime → q < r → hlmF (r : ℚ) ≤ c)
-    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+/-- Case-(iii) ratio bound with the final numerical estimate supplied directly.
+This is the shared core of the v1 and v2 exceptional-case wrappers. -/
+theorem psiRatio_lt_of_primeIndexCase3_core {q : ℕ} {c : ℚ}
+    {r : ℕ} (hhlm : hlmF (r : ℚ) ≤ c)
+    (hrprime : r.Prime) (hrge5 : 5 ≤ r)
     (P : Sylow r G) (F : Subgroup G)
     (hcase : PrimeIndexCase3 r (P : Subgroup G) F) :
     psiRatio G < c := by
@@ -498,8 +500,34 @@ theorem psiRatio_lt_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
     rw [psiRatio, hcardP]
     exact hdirect
   have hltc : psiRatio G < c :=
-    lt_of_lt_of_le hratio_lt (hPbound.trans (Hcase3 r hrprime hqr))
+    lt_of_lt_of_le hratio_lt (hPbound.trans hhlm)
   exact hltc
+
+
+/-- Parametric form of the exceptional prime-index case-(iii) ratio bound. -/
+theorem psiRatio_lt_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r → hlmF (r : ℚ) ≤ c)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F) :
+    psiRatio G < c :=
+  psiRatio_lt_of_primeIndexCase3_core (G := G) (q := q) (Hcase3 r hrprime hqr)
+    hrprime hrge5 P F hcase
+
+/-- Sharper v2 form of the exceptional case-(iii) ratio bound.  The numerical
+estimate is invoked only after the case-(iii) configuration produces the
+required prime divisor of `r - 1`. -/
+theorem psiRatio_lt_of_primeIndexCase3_v2 {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r →
+      (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) → hlmF (r : ℚ) ≤ c)
+    (hqmin : (Fintype.card G).minFac = q)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F) :
+    psiRatio G < c := by
+  have hℓ := exists_prime_dvd_sub_one_of_primeIndexCase3 (G := G) hrprime hqmin hcase
+  exact psiRatio_lt_of_primeIndexCase3_core (G := G) (q := q)
+    (Hcase3 r hrprime hqr hℓ) hrprime hrge5 P F hcase
 
 
 /-- Parametric form of the exceptional prime-index case-(iii) contradiction. -/
@@ -526,10 +554,39 @@ theorem false_of_primeIndexCase3_of_ge_param {q : ℕ} {c : ℚ}
   exact not_le_of_gt hltc hge
 
 
+/-- Strict v2 exceptional-case contradiction. -/
+theorem false_of_primeIndexCase3_with_dvd {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r →
+      (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) → hlmF (r : ℚ) ≤ c)
+    (hqmin : (Fintype.card G).minFac = q)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F)
+    (hbig : c < psiRatio G) :
+    False := by
+  have hltc := psiRatio_lt_of_primeIndexCase3_v2 (G := G) Hcase3 hqmin
+    hrprime hqr hrge5 P F hcase
+  exact (not_lt_of_ge hltc.le) hbig
+
+/-- Non-strict v2 exceptional-case contradiction. -/
+theorem false_of_primeIndexCase3_of_ge_with_dvd {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r →
+      (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) → hlmF (r : ℚ) ≤ c)
+    (hqmin : (Fintype.card G).minFac = q)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F)
+    (hge : c ≤ psiRatio G) :
+    False := by
+  have hltc := psiRatio_lt_of_primeIndexCase3_v2 (G := G) Hcase3 hqmin
+    hrprime hqr hrge5 P F hcase
+  exact not_le_of_gt hltc hge
+
+
 /-- The parametric residual bound.  All group-theoretic inputs are the proved
 general structural theorems; every numerical constant needed by the assembly is
-supplied by `Q2Hypotheses`. -/
-theorem parametric_bound {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c)
+supplied by `Q2HypothesesV2`. -/
+theorem parametric_bound_v2 {q : ℕ} {c : ℚ} (H : Q2HypothesesV2 q c)
     (G : Type u) [Group G] [Fintype G] :
     ResidualQ2ParamStatement q c G := by
   classical
@@ -586,7 +643,7 @@ theorem parametric_bound {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c)
           exact step4_false_param (G := Htype) H.q_prime H.step4b hrprime hqr
             hodd hqmin hq2 hnonnil hrdvd P hbig hrec
         · exact false_of_nilpotent_case (G := Htype) hnonnil hnil
-        · exact false_of_primeIndexCase3_param (G := Htype) H.case3 hrprime hqr hrge5
+        · exact false_of_primeIndexCase3_with_dvd (G := Htype) H.case3 hqmin hrprime hqr hrge5
             P F hcase3 hbig
       · obtain ⟨P, hPnormal, hPcyclic⟩ :=
           exists_normal_cyclic_sylow_of_small_index (G := Htype) hrprime hrdvd hoddNat
@@ -596,5 +653,13 @@ theorem parametric_bound {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c)
         exact step4_false_param (G := Htype) H.q_prime H.step4b hrprime hqr
           hodd hqmin hq2 hnonnil hrdvd P hbig hrec
   exact key (Fintype.card G) rfl
+
+/-- The parametric residual bound.  All group-theoretic inputs are the proved
+general structural theorems; every numerical constant needed by the assembly is
+supplied by `Q2Hypotheses`. -/
+theorem parametric_bound {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ResidualQ2ParamStatement q c G :=
+  parametric_bound_v2 H.toV2 G
 
 end PsiQ2
