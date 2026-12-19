@@ -112,6 +112,12 @@ the relevant general machinery.
 
 ## GeneralQ
 
-`GeneralQ` is currently reserved for definitions-only placeholders for the
-general-`q` conjectural interface. No `General` module may depend on
-`GeneralQ`.
+`GeneralQ/Main.lean` contains definitions-only placeholders for the
+general-`q` conjectural interface: the two restricted configuration-value
+formulae `sgConfigValue` and `qConfigValue`, the scope predicate, and the
+unproved `GeneralQConjecture` statement. It depends only on the arithmetic
+part of `General`.
+
+`GeneralQ/Equality.lean` is presently an interface placeholder for the future
+equality half of that programme. It introduces no theorems or proofs. No
+`General` module may depend on `GeneralQ`.
