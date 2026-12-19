@@ -2,6 +2,8 @@ import PsiQ2.Equality
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q17
+import PsiQ2.GeneralQ.Unconditional
+import PsiQ2.GeneralQ.SmallCases
 import PsiQ2.Q3.SophieGermainInstance
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
@@ -225,3 +227,12 @@ import PsiQ2.Q3.SophieGermainInstance
 #print axioms PsiQ2.q13_attained
 #print axioms PsiQ2.q17_hypotheses
 #print axioms PsiQ2.q17_bound
+
+#print axioms PsiQ2.exists_configMax
+#print axioms PsiQ2.configMax_hypotheses
+#print axioms PsiQ2.step1_of_sgCondition
+#print axioms PsiQ2.generalQ_equality_iff
+#print axioms PsiQ2.generalQ_sharp_of_sgCondition
+#print axioms PsiQ2.generalQ_sharp_le
+#print axioms PsiQ2.generalQ_sharp_q5
+#print axioms PsiQ2.generalQ_sharp_q7
