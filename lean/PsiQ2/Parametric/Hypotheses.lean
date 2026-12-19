@@ -59,6 +59,28 @@ structure Q2HypothesesV2 (q : ℕ) (c : ℚ) : Prop where
     ℓ.Prime → q ≤ ℓ → ℓ ∣ s / d → ℓ ∣ r - 1 →
     (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ c
 
+
+/-- The numerical input for the index-`4r` parametric assembly.  The weaker
+Step 1′ estimate can produce the additional non-normal Sylow configuration;
+the `nonnormal` field is exactly the uniform arithmetic bound excluding that
+configuration.  The remaining exceptional and Step 4b inputs are the same as
+in the v2 bundle. -/
+structure Q2HypothesesV3 (q : ℕ) (c : ℚ) : Prop where
+  q_prime : q.Prime
+  q_ge_five : 5 ≤ q
+  c_pos : 0 < c
+  step1 : ∀ r : ℕ, r.Prime → q < r →
+    ((r : ℚ) + 1) < 4 * q * (r : ℚ) * c
+  nonnormal : 1 / ((q : ℚ) ^ 2 + 3 * q + 3) +
+    ((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4 < c
+  case3 : ∀ r : ℕ, r.Prime → q < r →
+    (∃ ℓ : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ ℓ ∣ r - 1) →
+    hlmF (r : ℚ) ≤ c
+  step4b : ∀ (r a s d ℓ : ℕ), r.Prime → q < r → 0 < a → Odd s →
+    s.minFac = q → q ^ 2 ∣ s → d ∣ s → d ≠ s →
+    ℓ.Prime → q ≤ ℓ → ℓ ∣ s / d → ℓ ∣ r - 1 →
+    (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ c
+
 /-- The original bundle is stronger than the v2 bundle. -/
 theorem Q2Hypotheses.toV2 {q : ℕ} {c : ℚ} (H : Q2Hypotheses q c) :
     Q2HypothesesV2 q c where

@@ -9,12 +9,16 @@ import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.NonNormalSylow
+import PsiQ2.General.CyclicPrimeDrop
+import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.Bounds
 import PsiQ2.Parametric.ExtremalConstruction
 import PsiQ2.Parametric.Classification
+import PsiQ2.Parametric.ClassificationV3
+import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.GeneralQ.Main
 import PsiQ2.GeneralQ.Equality

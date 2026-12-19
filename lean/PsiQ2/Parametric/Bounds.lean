@@ -5,6 +5,7 @@ import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.PrimeIndexCase3Divisor
+import PsiQ2.General.SylowIndexFour
 import Mathlib.GroupTheory.SchurZassenhaus
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.Ring.Parity
@@ -652,6 +653,96 @@ theorem parametric_bound_v2 {q : ℕ} {c : ℚ} (H : Q2HypothesesV2 q c)
         letI := hPcyclic
         exact step4_false_param (G := Htype) H.q_prime H.step4b hrprime hqr
           hodd hqmin hq2 hnonnil hrdvd P hbig hrec
+  exact key (Fintype.card G) rfl
+
+
+/-- The v3 parametric residual bound.  Step 1′ gives a cyclic subgroup of
+index below `4r`; the additional non-normal Sylow case is excluded by the
+general Burnside-complement estimate and the `nonnormal` numerical field. -/
+theorem parametric_bound_v3 {q : ℕ} {c : ℚ} (H : Q2HypothesesV3 q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ResidualQ2ParamStatement q c G := by
+  classical
+  have key : ∀ n : ℕ, ∀ {Htype : Type u} [Group Htype] [Fintype Htype],
+      Fintype.card Htype = n → ResidualQ2ParamStatement q c Htype := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      intro Htype hgr hfin hcard
+      intro hodd hqmin hq2 hnonnil
+      by_contra hnot
+      have hbig : c < psiRatio Htype := lt_of_not_ge hnot
+      have hrec : ∀ {K : Type u} [Group K] [Fintype K],
+          Fintype.card K < Fintype.card Htype → ResidualQ2ParamStatement q c K := by
+        intro K hgrK hfinK hlt
+        have hltn : Fintype.card K < n := by
+          rw [← hcard]
+          exact hlt
+        exact ih (Fintype.card K) hltn rfl
+      let r : ℕ := (Fintype.card Htype).maxPrimeFac
+      have hrdef : (Fintype.card Htype).maxPrimeFac = r := rfl
+      obtain ⟨hrprime, hqr⟩ := largest_prime_factor_prime_and_gt_minFac
+        (G := Htype) H.q_prime hodd hqmin hq2 hnonnil hrdef
+      have hqge5 : 5 ≤ q := H.q_ge_five
+      have hqne2 : q ≠ 2 := by omega
+      have hrne2 : r ≠ 2 := by omega
+      have hrodd : Odd r := hrprime.odd_of_ne_two hrne2
+      obtain ⟨tr, htr⟩ := hrodd
+      have hqodd : Odd q := H.q_prime.odd_of_ne_two hqne2
+      obtain ⟨tq, htq⟩ := hqodd
+      have hrge5 : 5 ≤ r := by omega
+      have hrdvdF : r ∣ Fintype.card Htype := by
+        rw [← hrdef]
+        exact Nat.maxPrimeFac_dvd
+      have hrdvd : r ∣ Nat.card Htype := by
+        simpa [Nat.card_eq_fintype_card] using hrdvdF
+      have hoddNat : ¬ 2 ∣ Nat.card Htype := by
+        intro h2
+        exact hodd (by simpa [Nat.card_eq_fintype_card] using h2)
+      obtain ⟨x, hxlt⟩ :=
+        exists_zpowers_index_lt_four_of_large_ratio_param (G := Htype)
+          H.q_prime H.c_pos hqmin hrdef (H.step1 r hrprime hqr) hbig
+      have htri1 := step1_prime_trichotomy H.q_prime H.q_ge_five hrprime
+        (G := Htype) hoddNat hqmin hrdvd x hxlt
+      rcases htri1 with hidxeq | hnormal | hexceptional
+      · obtain ⟨P, F, hPnormal, hcomp, hcycF, htri⟩ :=
+          thm31Statement_proved hrdef x hidxeq
+        rcases htri with hPcyclic | hnil | hcase3
+        · letI := hPnormal
+          letI := hPcyclic
+          exact step4_false_param (G := Htype) H.q_prime H.step4b hrprime hqr
+            hodd hqmin hq2 hnonnil hrdvd P hbig hrec
+        · exact false_of_nilpotent_case (G := Htype) hnonnil hnil
+        · exact false_of_primeIndexCase3_with_dvd (G := Htype) H.case3 hqmin hrprime hqr hrge5
+            P F hcase3 hbig
+      · obtain ⟨P, hPnormal, hPcyclic⟩ := hnormal
+        letI := hPnormal
+        letI := hPcyclic
+        exact step4_false_param (G := Htype) H.q_prime H.step4b hrprime hqr
+          hodd hqmin hq2 hnonnil hrdvd P hbig hrec
+      · obtain ⟨P, hPcyclic, hcount, hNC⟩ := hexceptional
+        have hminmax : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ Fintype.card Htype → q ≤ ℓ ∧ ℓ ≤ r := by
+          intro ℓ hℓprime hℓdvd
+          constructor
+          · have hminle : (Fintype.card Htype).minFac ≤ ℓ :=
+              Nat.minFac_le_of_dvd hℓprime.two_le hℓdvd
+            rwa [hqmin] at hminle
+          · have hcardne : Fintype.card Htype ≠ 0 := Fintype.card_ne_zero
+            rw [← hrdef]
+            exact Nat.le_maxPrimeFac hcardne hℓprime hℓdvd
+        have hnonnormbound :=
+          psiRatio_le_of_card_sylow_eq_two_mul_add_one (G := Htype)
+            H.q_prime hrprime hodd hminmax hrdvdF P hNC hcount
+        have hradd2 : q + 2 ≤ r :=
+          add_two_le_of_odd_primes_lt H.q_prime H.q_ge_five hrprime hqr
+        have hfirstle :=
+          inv_sq_sub_add_one_le_of_ge_add_two (q := q) (r := r) hradd2
+        have hboundle : 1 / ((r : ℚ) ^ 2 - r + 1) + ((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4 ≤
+            1 / ((q : ℚ) ^ 2 + 3 * q + 3) + ((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4 :=
+          add_le_add hfirstle le_rfl
+        have hpsilt : psiRatio Htype < c :=
+          lt_of_le_of_lt (hnonnormbound.trans hboundle) H.nonnormal
+        exact (lt_irrefl c) (lt_trans hbig hpsilt)
   exact key (Fintype.card G) rfl
 
 /-- The parametric residual bound.  All group-theoretic inputs are the proved
