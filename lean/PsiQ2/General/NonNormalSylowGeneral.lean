@@ -575,4 +575,107 @@ theorem psi_centralizerIn_zpowers_le_base_sq_scaled_of_noncentral {q r : ℕ}
   rw [hrewrite]
   exact hpsiQ.trans hfactor
 
+/-- Lower-order noncentral prime-power elements contribute the inverse cyclic
+ratio times the small weighted-divisor error term. -/
+theorem sum_low_primePower_weighted_le_rat {q r : ℕ}
+    (hq : q.Prime) (hr : r.Prime)
+    (hodd : ¬ 2 ∣ Fintype.card G)
+    (hmin : ∀ ℓ, ℓ.Prime → ℓ ∣ Fintype.card G → q ≤ ℓ ∧ ℓ ≤ r)
+    (hrdvd : r ∣ Fintype.card G)
+    (P : Sylow r G) (hPcyclic : IsCyclic P)
+    (hNC : (Subgroup.normalizer (P : Set G) : Subgroup G) ≤ Subgroup.centralizer (P : Set G)) :
+    (∑ y ∈ (Finset.univ : Finset (PrimePowerElement r G)).filter
+          (fun y => ¬ (((y : PrimePowerElement r G) : G) ∈ Subgroup.center G) ∧
+            orderOf (((y : PrimePowerElement r G) : G)) ≠
+              r ^ (Nat.card G).factorization r),
+        (orderOf (y : G) : ℚ) *
+          (psi (centralizerIn (Subgroup.zpowers (y : G))
+            ((MonoidHom.transferSylow P hNC).ker)) : ℚ)) ≤
+      (Nat.card (Sylow r G) : ℚ) *
+        (psiC (r ^ ((Nat.card G).factorization r - 1)) : ℚ) *
+        ((((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4) *
+          (psiC (Nat.card ((MonoidHom.transferSylow P hNC).ker)) : ℚ) /
+            (2 * r + 1)) := by
+  classical
+  have : Fact r.Prime := ⟨hr⟩
+  let M : Subgroup G := (MonoidHom.transferSylow P hNC).ker
+  let n : ℕ := Nat.card (Sylow r G)
+  let a : ℕ := (Nat.card G).factorization r
+  let s : ℕ := Nat.card M
+  let REl := PrimePowerElement r G
+  let C (y : REl) : Subgroup M := centralizerIn (Subgroup.zpowers (y : G)) M
+  let E : ℚ := ((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4
+  let B : ℚ := E * (psiC s : ℚ) / (2 * r + 1)
+  let lowfilt : Finset REl := (Finset.univ : Finset REl).filter
+    (fun y => ¬ (((y : PrimePowerElement r G) : G) ∈ Subgroup.center G) ∧
+      orderOf (((y : PrimePowerElement r G) : G)) ≠ r ^ a)
+  have hterm : ∀ y ∈ lowfilt,
+      (orderOf (y : G) : ℚ) * (psi (C y) : ℚ) ≤
+        (orderOf (y : G) : ℚ) * B := by
+    intro y hyf
+    have hyNC : ¬ (((y : PrimePowerElement r G) : G) ∈ Subgroup.center G) :=
+      (Finset.mem_filter.mp hyf).2.1
+    have hfactor := psi_centralizerIn_zpowers_le_base_sq_scaled_of_noncentral
+      (G := G) hq hr hodd hmin hrdvd P hNC y.2 hyNC
+    have hfactorB : (psi (C y) : ℚ) ≤ B := by
+      dsimp [C, B, E, s, M]
+      exact hfactor
+    exact mul_le_mul_of_nonneg_left hfactorB (by positivity)
+  have ha_pos : 0 < a := by
+    dsimp [a]
+    have hrdvdNat : r ∣ Nat.card G := by
+      simpa [Nat.card_eq_fintype_card] using hrdvd
+    have hcardne : Nat.card G ≠ 0 := Nat.card_pos.ne'
+    exact Nat.Prime.factorization_pos_of_dvd hr hcardne hrdvdNat
+  have hloworder : ∀ y ∈ lowfilt,
+      orderOf (y : G) ≤ r ^ (a - 1) := by
+    intro y hyf
+    have hyne : orderOf (y : G) ≠ r ^ a := by
+      dsimp [a] at hyf ⊢
+      exact (Finset.mem_filter.mp hyf).2.2
+    obtain ⟨Q, hQle⟩ := (isPGroup_zpowers_of_primePower (G := G) y.2).exists_le_sylow
+    have hymem : (y : G) ∈ (Q : Subgroup G) := hQle (Subgroup.mem_zpowers _)
+    let yQ : Q := ⟨(y : G), hymem⟩
+    have hdvd0 : orderOf yQ ∣ Nat.card (Q : Subgroup G) := orderOf_dvd_natCard yQ
+    have hcoe : orderOf yQ = orderOf (y : G) := (Subgroup.orderOf_coe yQ).symm
+    have hcardQ : Nat.card (Q : Subgroup G) = r ^ a := by
+      dsimp [a]
+      exact Sylow.card_eq_multiplicity Q
+    have hdvd : orderOf (y : G) ∣ r ^ a := by
+      rwa [hcoe, hcardQ] at hdvd0
+    exact orderOf_le_pred_pow_of_prime_power_ne_top (G := G) hr y.2 hdvd hyne ha_pos
+  let loworderfilt : Finset REl := (Finset.univ : Finset REl).filter
+    (fun y => orderOf (((y : PrimePowerElement r G) : G)) ≤ r ^ (a - 1))
+  have hsubset : lowfilt ⊆ loworderfilt := by
+    intro y hy
+    rw [Finset.mem_filter]
+    exact ⟨Finset.mem_univ y, hloworder y hy⟩
+  have horder_subset :
+      (∑ y ∈ lowfilt, orderOf (y : G)) ≤ ∑ y ∈ loworderfilt, orderOf (y : G) := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsubset fun x _ _ => Nat.zero_le _
+  have hlowtotal : (∑ y ∈ loworderfilt, orderOf (y : G)) ≤
+      n * psiC (r ^ (a - 1)) := by
+    dsimp [loworderfilt, n, a]
+    exact sum_orderOf_primePower_filter_le_cardSylow_mul_psiC (G := G)
+      hr P hPcyclic rfl (Nat.sub_le a 1)
+  have horder_bound_nat : (∑ y ∈ lowfilt, orderOf (y : G)) ≤
+      n * psiC (r ^ (a - 1)) := horder_subset.trans hlowtotal
+  have horder_bound : ((∑ y ∈ lowfilt, orderOf (y : G)) : ℚ) ≤
+      (n : ℚ) * psiC (r ^ (a - 1)) := by
+    exact_mod_cast horder_bound_nat
+  have hBnonneg : 0 ≤ B := by
+    dsimp [B, E]
+    positivity
+  calc
+    (∑ y ∈ lowfilt, (orderOf (y : G) : ℚ) * (psi (C y) : ℚ))
+        ≤ ∑ y ∈ lowfilt, (orderOf (y : G) : ℚ) * B :=
+      Finset.sum_le_sum hterm
+    _ = (∑ y ∈ lowfilt, (orderOf (y : G) : ℚ)) * B := by
+      rw [Finset.sum_mul]
+    _ = ((∑ y ∈ lowfilt, orderOf (y : G)) : ℚ) * B := by
+      norm_num
+    _ ≤ ((n : ℚ) * psiC (r ^ (a - 1))) * B := by
+      exact mul_le_mul_of_nonneg_right horder_bound hBnonneg
+    _ = (n : ℚ) * psiC (r ^ (a - 1)) * B := rfl
+
 end PsiQ2
