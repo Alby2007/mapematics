@@ -31,6 +31,7 @@ import PsiQ2.GeneralQ.ConfigMax
 import PsiQ2.GeneralQ.MaximalHypotheses
 import PsiQ2.GeneralQ.SGCondition
 import PsiQ2.GeneralQ.Equality
+import PsiQ2.GeneralQ.Conditional
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal
