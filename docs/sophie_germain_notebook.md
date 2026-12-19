@@ -286,6 +286,70 @@ Accordingly, of the suggested milestones:
   `piSG_isBigO`;
 - **M6:** landed — `summable_inv_sophieGermain`.
 
+## 4A. Structural information about sieve survivors
+
+Brief 31 adds structure beyond the total survivor count.  The progression
+sieve in `SophieGermain/SieveAP.lean` counts prime inputs `n` in the residue
+class modulo a large prime `ℓ` determined by `ℓ ∣ 2n+1`.  Its principal finite
+inequality is
+
+```lean
+piSGAP x z ℓ ≤ z + 1 + (x/ℓ + 1)/D(z,R) + R^8
+```
+
+for prime `ℓ > z`, with the same Selberg denominator as in the original sieve.
+`SophieGermain/MertensUpper.lean` supplies the explicit upper prime-reciprocal
+bounds
+
+```lean
+Σ_{p≤y} 1/p ≤ 8 log log y + 20        (y ≥ 2)
+Σ_{a<p≤b} 1/p ≤ 8 log(log b/log a) + 8/log a     (2 ≤ a ≤ b),
+```
+
+both obtained by Abel summation from a Chebyshev upper bound.
+
+The survivor-restricted factor-location count is
+`sgSurvivorFactorIntervalCount x z α β`: prime `n ≤ x` surviving the sieve at
+height `z` and such that `2n+1` has a prime divisor in `(x^α,x^β]`.  The
+explicit survivor hypothesis is essential.  Divisibility of `2n+1` by `ℓ`
+forces `n` into one residue class modulo `ℓ`, but an upper sieve then only
+controls those integers whose companion has no additional prime factor at most
+`z`.  Without that restriction one would instead be estimating all primes in a
+positive-density union of arithmetic progressions; sieve heuristics indicate a
+larger order, of shape `x/log x` for a fixed logarithmic width.  No such
+unrestricted `x/(log x)^2` bound is asserted here.
+
+For the survivor-restricted count, `SophieGermain/SurvivorWidth.lean` packages
+the progression sieve and the upper Mertens estimate into an explicit large-`x`
+bound.  If `19 ≤ M` and `1/M < α`, then for
+
+```lean
+q₀(M)=36((M+2)^4+1)+M,     x₀(M)=2^(M q₀(M)),
+```
+
+and `x ≥ x₀(M)`, with `z=R=2^(⌊log₂ x⌋/M)`, the proved bound is
+
+```lean
+sgSurvivorFactorIntervalCount x z α β ≤
+  (128(M+2)^2(8+8/α)+1)(log(β/α)+1)x/(log x)^2.
+```
+
+The numerical constants are intentionally permissive.  The important features
+are the logarithmic width factor and the complete unconditional chain.  The
+Archimedean existence of an admissible `M` for fixed `0<α<β≤1/2` is also
+formalized.
+
+The accompanying raw scan data are
+
+- `data/brief31_survivor_shapes.csv`, the distribution of survivor shapes
+  `(Ω(n),Ω(2n+1))` at `x=10^7,10^8,10^9` for `z=⌊x^(1/4)⌋` and
+  `z=⌊x^(1/9)⌋`;
+- `data/brief31_spf_log_histogram.csv`, the histogram of
+  `u=(log p)/(log x)` for the smallest odd prime factor `p` of `2n+1`, with
+  prime `2n+1` placed in the overflow bin `u>1`.
+
+These finite computations do not prove any asymptotic statement.
+
 ## 5. Why upper-bound sieves stop there
 
 The Selberg Λ² upper sieve begins with the elementary inequality
@@ -459,7 +523,11 @@ density, asymptotic or infinitude statement.
   statement in `UpperBound.lean`;
 - the uniform dyadic counting bound and reciprocal summability theorem in
   `Reciprocals.lean`;
-- the exact Abel-summation identity in `Mertens.lean`.
+- the exact Abel-summation identity in `Mertens.lean`;
+- the almost-prime survivor structure in `AlmostPrime.lean`, the
+  arithmetic-progression sieve in `SieveAP.lean`, the explicit upper Mertens
+  estimates in `MertensUpper.lean`, and the factor-location survivor bounds in
+  `SurvivorStructure.lean` and `SurvivorWidth.lean`.
 
 ### Conditional Lean, with named hypotheses
 
@@ -488,5 +556,7 @@ density, asymptotic or infinitude statement.
 ### Computational only
 
 - the counts, ratios and gaps in `data/brief29_sg_scan.csv`;
+- the survivor-shape and smallest-prime-factor tables in
+  `data/brief31_survivor_shapes.csv` and `data/brief31_spf_log_histogram.csv`;
 - agreement with tabulated values in the checked finite range;
 - all small-prime gap observations.

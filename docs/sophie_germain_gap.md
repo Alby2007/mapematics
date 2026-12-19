@@ -153,8 +153,9 @@ sources.
 The repository now proves unconditionally, in Lean, the classical upper bound
 `π_SG(x) = O(x/(log x)²)`, convergence of the sum of reciprocals of Sophie
 Germain primes, almost-prime factor constraints for survivors of the finite
-upper sieve, an arithmetic-progression version of that sieve, and explicit
-upper prime-reciprocal Mertens bounds.  These are upper-bound and structural
+upper sieve, an arithmetic-progression version of that sieve, explicit
+upper prime-reciprocal Mertens bounds, and width-dependent upper bounds for
+sieve survivors stratified by the location of a companion prime factor.  These are upper-bound and structural
 results.  They do not supply a lower-bound sieve, averaged distribution
 information at the level required by Chen's method, or any parity-breaking
 bilinear estimate.  Nothing in the present work should be read as progress
