@@ -911,4 +911,338 @@ theorem sg_z_bound {q s d : ℕ}
   have hcross := sg_z_bound_cross hqprime hqodd hsodd hmin hq2s hdvd hdne
   simpa [mul_comm] using hcross
 
+/-- Equality case of `sg_z_bound`: the cyclic-divisor drop attains the
+configuration ratio only when the `q`-part of `s` is exactly `q²` and the
+proper divisor is exactly division by one factor of `q`. -/
+theorem sg_z_bound_eq {q s d : ℕ}
+    (hqprime : q.Prime) (hqodd : q ≠ 2)
+    (hsodd : Odd s) (hmin : s.minFac = q) (hq2s : q ^ 2 ∣ s)
+    (hdvd : d ∣ s) (hdne : d ≠ s)
+    (heq : (psiC d : ℚ) / psiC s = (psiC q : ℚ) / psiC (q ^ 2)) :
+    s.factorization q = 2 ∧ d * q = s := by
+  have hs0 : s ≠ 0 := by
+    rcases hsodd with ⟨k, hk⟩
+    omega
+  have hd0 : d ≠ 0 := by
+    intro hdzero
+    subst d
+    exact hs0 (Nat.eq_zero_of_zero_dvd hdvd)
+  -- cross-multiplied equality
+  have hpsi_pos : (0 : ℚ) < psiC s := by exact_mod_cast psiC_pos hs0
+  have hpsiQ2pos : (0 : ℚ) < psiC (q ^ 2) := by
+    exact_mod_cast psiC_pos (pow_pos hqprime.pos 2).ne'
+  have hcross : (psiC (q ^ 2) : ℚ) * psiC d = (psiC q : ℚ) * psiC s := by
+    rw [div_eq_div_iff hpsi_pos.ne' hpsiQ2pos.ne'] at heq
+    linarith
+  -- factorization comparison machinery (as in z_bound_cross)
+  have hfacle : d.factorization ≤ s.factorization :=
+    (Nat.factorization_le_iff_dvd hd0 hs0).mpr hdvd
+  have hsupp : d.primeFactors ⊆ s.primeFactors := by
+    rw [← Nat.support_factorization d, ← Nat.support_factorization s]
+    exact Finsupp.support_mono hfacle
+  have hpsi_d_ext_nat : psiC d = ∏ p ∈ s.primeFactors, psiC (p ^ d.factorization p) := by
+    calc
+      psiC d = ∏ p ∈ d.primeFactors, psiC (p ^ d.factorization p) :=
+        psiC_eq_prod_primeFactors hd0
+      _ = ∏ p ∈ s.primeFactors, psiC (p ^ d.factorization p) := by
+        refine Finset.prod_subset hsupp ?_
+        intro p hp_s hp_not_d
+        have hzero : d.factorization p = 0 := by
+          rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
+          exact hp_not_d
+        rw [hzero, pow_zero]
+        exact psiC_one
+  have hpsi_s_nat : psiC s = ∏ p ∈ s.primeFactors, psiC (p ^ s.factorization p) :=
+    psiC_eq_prod_primeFactors hs0
+  have hstrict_exists : ∃ p ∈ s.primeFactors, d.factorization p < s.factorization p := by
+    by_contra hno
+    have hall : ∀ p, d.factorization p = s.factorization p := by
+      intro p
+      by_cases hp : p ∈ s.primeFactors
+      · have hnotlt : ¬ d.factorization p < s.factorization p := by
+          intro hlt
+          exact hno ⟨p, hp, hlt⟩
+        exact le_antisymm (hfacle p) (Nat.le_of_not_lt hnotlt)
+      · have hszero : s.factorization p = 0 := by
+          rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
+          exact hp
+        have hle : d.factorization p ≤ 0 := hszero ▸ hfacle p
+        have hdzero : d.factorization p = 0 := Nat.eq_zero_of_le_zero hle
+        rw [hdzero, hszero]
+    have hfeq : d.factorization = s.factorization := Finsupp.ext hall
+    have hds : d = s := Nat.factorization_inj (by simp [hd0]) (by simp [hs0]) hfeq
+    exact hdne hds
+  obtain ⟨ℓ, hℓs, hlt⟩ := hstrict_exists
+  let fa : ℚ := psiC (ℓ ^ s.factorization ℓ)
+  let fb : ℚ := psiC (ℓ ^ d.factorization ℓ)
+  let Ra : ℚ := ∏ p ∈ s.primeFactors.erase ℓ, (psiC (p ^ s.factorization p) : ℚ)
+  let Rb : ℚ := ∏ p ∈ s.primeFactors.erase ℓ, (psiC (p ^ d.factorization p) : ℚ)
+  have hℓprime : ℓ.Prime := Nat.prime_of_mem_primeFactors hℓs
+  have hℓne2 : ℓ ≠ 2 := by
+    intro hℓ2
+    subst ℓ
+    have h2dvd : 2 ∣ s := Nat.dvd_of_mem_primeFactors hℓs
+    rcases h2dvd with ⟨m, hm⟩
+    rcases hsodd with ⟨k, hk⟩
+    omega
+  have hℓdvd_s : ℓ ∣ s := Nat.dvd_of_mem_primeFactors hℓs
+  have hqleℓ : q ≤ ℓ := by
+    have hm := Nat.minFac_le_of_dvd hℓprime.two_le hℓdvd_s
+    rwa [hmin] at hm
+  have hqcond : ℓ = q → 2 ≤ s.factorization ℓ := by
+    intro hℓq
+    subst ℓ
+    have hq2le : Nat.factorization (q ^ 2) ≤ s.factorization :=
+      (Nat.factorization_le_iff_dvd (pow_pos hqprime.pos 2).ne' hs0).mpr hq2s
+    have hq2fact : Nat.factorization (q ^ 2) q = 2 := by
+      rw [Nat.Prime.factorization_pow hqprime]
+      simp
+    have := hq2le q
+    omega
+  have hstrict : (psiC (q ^ 2) : ℚ) * fb ≤ (psiC q : ℚ) * fa := by
+    dsimp [fa, fb]
+    exact psiC_sq_mul_prime_pow_le_of_exp_lt hqprime hqodd hℓprime hℓne2 hqleℓ hlt hqcond
+  have hres : Rb ≤ Ra := by
+    dsimp [Ra, Rb]
+    refine Finset.prod_le_prod₀ (fun p hp => by positivity) ?_
+    intro p hp
+    have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+    exact_mod_cast psiC_prime_pow_mono (Nat.prime_of_mem_primeFactors hps) (hfacle p)
+  have hRbn : 0 ≤ Rb := by
+    dsimp [Rb]
+    positivity
+  have hRan : 0 ≤ Ra := by
+    dsimp [Ra]
+    positivity
+  have hfbn : 0 ≤ fb := by
+    dsimp [fb]
+    positivity
+  have hfbpos : 0 < fb := by
+    dsimp [fb]
+    exact_mod_cast psiC_pos (pow_pos hℓprime.pos _).ne' 
+  have hRapos : 0 < Ra := by
+    dsimp [Ra]
+    apply Finset.prod_pos
+    intro p hp
+    have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+    have hpprime : p.Prime := Nat.prime_of_mem_primeFactors hps
+    exact_mod_cast psiC_pos (pow_pos hpprime.pos _).ne' 
+  have hd_factor : (psiC d : ℚ) = fb * Rb := by
+    have hdext : (psiC d : ℚ) =
+        ∏ p ∈ s.primeFactors, (psiC (p ^ d.factorization p) : ℚ) := by
+      exact_mod_cast hpsi_d_ext_nat
+    rw [hdext]
+    dsimp [fb, Rb]
+    exact (Finset.mul_prod_erase s.primeFactors
+      (fun p => (psiC (p ^ d.factorization p) : ℚ)) hℓs).symm
+  have hs_factor : (psiC s : ℚ) = fa * Ra := by
+    have hsext : (psiC s : ℚ) =
+        ∏ p ∈ s.primeFactors, (psiC (p ^ s.factorization p) : ℚ) := by
+      exact_mod_cast hpsi_s_nat
+    rw [hsext]
+    dsimp [fa, Ra]
+    exact (Finset.mul_prod_erase s.primeFactors
+      (fun p => (psiC (p ^ s.factorization p) : ℚ)) hℓs).symm
+  -- equality tracking through the chain
+  have hchain1 : (psiC (q ^ 2) : ℚ) * (fb * Rb) ≤ (psiC (q ^ 2) : ℚ) * (fb * Ra) := by
+    have hresfb : fb * Rb ≤ fb * Ra :=
+      mul_le_mul_of_nonneg_left hres hfbn
+    exact mul_le_mul_of_nonneg_left hresfb (by positivity)
+  have hchain2 : (psiC (q ^ 2) : ℚ) * (fb * Ra) ≤ (psiC q : ℚ) * (fa * Ra) := by
+    calc
+      (psiC (q ^ 2) : ℚ) * (fb * Ra) = ((psiC (q ^ 2) : ℚ) * fb) * Ra := by ring
+      _ ≤ ((psiC q : ℚ) * fa) * Ra := mul_le_mul_of_nonneg_right hstrict hRan
+      _ = (psiC q : ℚ) * (fa * Ra) := by ring
+  have hendpoints : (psiC (q ^ 2) : ℚ) * (fb * Rb) = (psiC q : ℚ) * (fa * Ra) := by
+    rw [← hd_factor, ← hs_factor]
+    exact hcross
+  have heq1 : fb * Rb = fb * Ra := by
+    have hcomb : (psiC (q ^ 2) : ℚ) * (fb * Rb) = (psiC (q ^ 2) : ℚ) * (fb * Ra) := by
+      have h1 : (psiC (q ^ 2) : ℚ) * (fb * Ra) ≤ (psiC (q ^ 2) : ℚ) * (fb * Rb) := by
+        calc
+          (psiC (q ^ 2) : ℚ) * (fb * Ra) ≤ (psiC q : ℚ) * (fa * Ra) := hchain2
+          _ = (psiC (q ^ 2) : ℚ) * (fb * Rb) := hendpoints.symm
+      exact le_antisymm hchain1 h1
+    exact mul_left_cancel₀ hpsiQ2pos.ne' hcomb
+  have heq2 : (psiC (q ^ 2) : ℚ) * fb = (psiC q : ℚ) * fa := by
+    have heqR : (psiC (q ^ 2) : ℚ) * (fb * Ra) = (psiC q : ℚ) * (fa * Ra) := by
+      have h1 : (psiC q : ℚ) * (fa * Ra) ≤ (psiC (q ^ 2) : ℚ) * (fb * Ra) := by
+        calc
+          (psiC q : ℚ) * (fa * Ra) = (psiC (q ^ 2) : ℚ) * (fb * Rb) := hendpoints.symm
+          _ ≤ (psiC (q ^ 2) : ℚ) * (fb * Ra) := hchain1
+      exact le_antisymm hchain2 h1
+    have hfactored : ((psiC (q ^ 2) : ℚ) * fb) * Ra = ((psiC q : ℚ) * fa) * Ra := by
+      calc
+        ((psiC (q ^ 2) : ℚ) * fb) * Ra = (psiC (q ^ 2) : ℚ) * (fb * Ra) := by ring
+        _ = (psiC q : ℚ) * (fa * Ra) := heqR
+        _ = ((psiC q : ℚ) * fa) * Ra := by ring
+    exact mul_right_cancel₀ hRapos.ne' hfactored
+  have hRbRa : Rb = Ra := mul_left_cancel₀ hfbpos.ne' heq1
+  -- the strict prime-power factor is tight: ℓ = 3 with exponents 2 and 1
+  have htight := psiC_sq_mul_prime_pow_eq_tight hqprime hqodd hℓprime hℓne2 hqleℓ hlt hqcond heq2
+  obtain ⟨hℓq, hsa2, hdb1⟩ := htight
+  subst ℓ
+  -- termwise equality of the remaining factors
+  have hterm : ∀ p ∈ s.primeFactors.erase q,
+      (psiC (p ^ d.factorization p) : ℚ) = psiC (p ^ s.factorization p) := by
+    apply termwise_eq_of_prod_eq (s := s.primeFactors.erase q)
+    · intro p hp
+      have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+      have hpprime : p.Prime := Nat.prime_of_mem_primeFactors hps
+      exact_mod_cast psiC_pos (pow_pos hpprime.pos _).ne'
+    · intro p hp
+      have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+      have hpprime : p.Prime := Nat.prime_of_mem_primeFactors hps
+      exact_mod_cast psiC_pos (pow_pos hpprime.pos _).ne'
+    · intro p hp
+      have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+      exact_mod_cast psiC_prime_pow_mono (Nat.prime_of_mem_primeFactors hps) (hfacle p)
+    · exact hRbRa
+  -- exponent equality away from q
+  have hexp_eq : ∀ p, p ≠ q → d.factorization p = s.factorization p := by
+    intro p hpneq
+    by_cases hps : p ∈ s.primeFactors
+    · have hperase : p ∈ s.primeFactors.erase q := Finset.mem_erase.mpr ⟨hpneq, hps⟩
+      have hpp := hterm p hperase
+      have hpprime : p.Prime := Nat.prime_of_mem_primeFactors hps
+      by_contra hne
+      have hlt' : d.factorization p < s.factorization p :=
+        lt_of_le_of_ne (hfacle p) hne
+      have hstrictlt : psiC (p ^ d.factorization p) < psiC (p ^ s.factorization p) :=
+        psiC_prime_pow_strictMono_sg hpprime hlt'
+      have hstrictQ : (psiC (p ^ d.factorization p) : ℚ) <
+          psiC (p ^ s.factorization p) := by exact_mod_cast hstrictlt
+      exact (ne_of_lt hstrictQ) hpp
+    · have hszero : s.factorization p = 0 := by
+        rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
+        exact hps
+      have hle : d.factorization p ≤ 0 := hszero ▸ hfacle p
+      have hdzero : d.factorization p = 0 := Nat.eq_zero_of_le_zero hle
+      rw [hdzero, hszero]
+  -- assemble: d * q = s by factorization comparison
+  have hdsa : d * q = s := by
+    apply Nat.factorization_inj (mul_ne_zero hd0 hqprime.ne_zero) hs0
+    apply Finsupp.ext
+    intro p
+    have hdm : (d * q).factorization p = d.factorization p + q.factorization p := by
+      rw [Nat.factorization_mul hd0 hqprime.ne_zero]
+      rfl
+    rw [hdm]
+    by_cases hpq : p = q
+    · subst p
+      have hqfact : q.factorization q = 1 := Nat.Prime.factorization_self hqprime
+      rw [hqfact, hdb1, hsa2]
+    · have hqfact : q.factorization p = 0 := by
+        rw [← Finsupp.notMem_support_iff, Nat.support_factorization,
+          Nat.Prime.primeFactors hqprime]
+        simp [Finset.mem_singleton, hpq]
+      rw [hqfact, add_zero]
+      exact hexp_eq p hpq
+  exact ⟨hsa2, hdsa⟩
+
+
+
+
+lemma sg_zmax_lt_one {q : ℕ} (hq : q.Prime) :
+    (psiC q : ℚ) / psiC (q ^ 2) < 1 := by
+  have hstrictnat : psiC q < psiC (q ^ 2) := by
+    simpa using psiC_prime_pow_strictMono_sg hq (show 1 < 2 by norm_num)
+  have hstrict : (psiC q : ℚ) < psiC (q ^ 2) := by exact_mod_cast hstrictnat
+  have hpos : (0 : ℚ) < psiC (q ^ 2) := by
+    exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+  exact (div_lt_one hpos).mpr hstrict
+
+lemma sg_u_prime_one_pos {p : ℕ} (hp : p.Prime) :
+    0 < u p 1 := by
+  rw [u_prime_one_eq hp]
+  have hnum : (0 : ℚ) < p := by exact_mod_cast hp.pos
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  have hden : (0 : ℚ) < (p : ℚ) ^ 2 - p + 1 := by nlinarith
+  exact div_pos hnum hden
+
+lemma sg_u_prime_one_lt_one {p : ℕ} (hp : p.Prime) :
+    u p 1 < 1 := by
+  rw [u_prime_one_eq hp]
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  have hden : (0 : ℚ) < (p : ℚ) ^ 2 - p + 1 := by nlinarith
+  rw [div_lt_one hden]
+  nlinarith [sq_nonneg ((p : ℚ) - 1)]
+
+lemma sgBound_pos {q : ℕ} (hq : q.Prime) (hp : (2 * q + 1).Prime) :
+    0 < sgBound q := by
+  rw [sgBound, qConfigValue]
+  have hu0 : 0 < u (2 * q + 1) 1 := sg_u_prime_one_pos hp
+  have hu1 : u (2 * q + 1) 1 < 1 := sg_u_prime_one_lt_one hp
+  have hz0 : 0 ≤ (psiC q : ℚ) / psiC (q ^ 2) := by positivity
+  have hcorner : 0 ≤ (1 - u (2 * q + 1) 1) * ((psiC q : ℚ) / psiC (q ^ 2)) := by
+    have hco : 0 ≤ 1 - u (2 * q + 1) 1 := by linarith
+    exact mul_nonneg hco hz0
+  linarith
+
+lemma linear_combination_le_corner {u z um zm : ℚ}
+    (hu : u ≤ um) (hu1 : u ≤ 1) (hz : z ≤ zm) (hzm1 : zm ≤ 1) :
+    (1 - u) * z + u ≤ (1 - um) * zm + um := by
+  have h1 : 0 ≤ (1 - u) * (zm - z) :=
+    mul_nonneg (sub_nonneg.mpr hu1) (sub_nonneg.mpr hz)
+  have h2 : 0 ≤ (um - u) * (1 - zm) :=
+    mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hzm1)
+  have hdiff : ((1 - um) * zm + um) - ((1 - u) * z + u) =
+      (1 - u) * (zm - z) + (um - u) * (1 - zm) := by ring
+  linarith
+
+/-- Step 4b uniformly in the Sophie Germain prime. -/
+theorem sg_step4b {q : ℕ}
+    (hqprime : q.Prime) (hqodd : q ≠ 2) (hp : (2 * q + 1).Prime)
+    (r a s d ℓ : ℕ)
+    (hrprime : r.Prime) (hqr : q < r) (ha : 0 < a) (hsodd : Odd s)
+    (hsmin : s.minFac = q) (hq2s : q ^ 2 ∣ s) (hds : d ∣ s) (hdne : d ≠ s)
+    (hℓprime : ℓ.Prime) (hqℓ : q ≤ ℓ) (hℓquot : ℓ ∣ s / d) (hℓpred : ℓ ∣ r - 1) :
+    (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ sgBound q := by
+  have hexp : ∃ ℓ₀ : ℕ, ℓ₀.Prime ∧ q ≤ ℓ₀ ∧ ℓ₀ ∣ r - 1 :=
+    ⟨ℓ, hℓprime, hqℓ, hℓpred⟩
+  have hu : u r a ≤ u (2 * q + 1) 1 :=
+    sg_u_bound hqprime hqodd hp hrprime hqr hexp ha
+  have hz : (psiC d : ℚ) / psiC s ≤ (psiC q : ℚ) / psiC (q ^ 2) :=
+    sg_z_bound hqprime hqodd hsodd hsmin hq2s hds hdne
+  have hu1 : u r a ≤ 1 := u_le_one hrprime ha
+  have hzm1 : (psiC q : ℚ) / psiC (q ^ 2) ≤ 1 :=
+    (sg_zmax_lt_one hqprime).le
+  rw [sgBound, qConfigValue]
+  exact linear_combination_le_corner hu hu1 hz hzm1
+
+/-- The Sophie Germain numerical bundle for the v2 parametric bound. -/
+theorem sg_hypotheses {q : ℕ} (hqprime : q.Prime) (hqodd : q ≠ 2)
+    (hp : (2 * q + 1).Prime) : Q2HypothesesV2 q (sgBound q) where
+  q_prime := hqprime
+  q_odd := hqodd
+  c_pos := sgBound_pos hqprime hp
+  step1 := fun r hrprime hqr => sg_step1 hqprime hqodd hp hrprime hqr
+  case3 := fun r hrprime hqr hexp => sg_case3 hqprime hqodd hp hrprime hqr hexp
+  step4b := fun r a s d ℓ hrprime hqr ha hsodd hsmin hq2s hds hdne
+    hℓprime hqℓ hℓquot hℓpred =>
+      sg_step4b hqprime hqodd hp r a s d ℓ hrprime hqr ha hsodd hsmin hq2s
+        hds hdne hℓprime hqℓ hℓquot hℓpred
+
+/-- The Sophie Germain numerical equality bundle at `p = 2q + 1`. -/
+theorem sg_equality_hypotheses {q : ℕ} (hqprime : q.Prime) (hqodd : q ≠ 2)
+    (hp : (2 * q + 1).Prime) :
+    Q2EqualityHypothesesV2 q (2 * q + 1) (sgBound q) where
+  base := sg_hypotheses hqprime hqodd hp
+  p_prime := hp
+  q_dvd_p_sub_one := by
+    use 2
+    omega
+  c_eq_config := rfl
+  u_max_pos := sg_u_prime_one_pos hp
+  u_max_lt_one := sg_u_prime_one_lt_one hp
+  z_max_lt_one := sg_zmax_lt_one hqprime
+  u_upper := fun r a hrprime hqr hexp ha =>
+    sg_u_bound hqprime hqodd hp hrprime hqr hexp ha
+  u_upper_eq := fun r a hrprime hqr hexp ha heq =>
+    sg_u_bound_eq hqprime hqodd hp hrprime hqr hexp ha heq
+  z_upper := fun s d hsodd hsmin hq2s hds hdne =>
+    sg_z_bound hqprime hqodd hsodd hsmin hq2s hds hdne
+  z_upper_eq := fun s d hsodd hsmin hq2s hds hdne heq =>
+    sg_z_bound_eq hqprime hqodd hsodd hsmin hq2s hds hdne heq
+
 end PsiQ2
