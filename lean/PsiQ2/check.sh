@@ -5,7 +5,8 @@ cd "$(dirname "$0")/.."
 
 echo "== scanning non-blueprint files for forbidden proof artifacts =="
 bad=0
-for file in PsiQ2/*.lean; do
+for file in PsiQ2/*.lean PsiQ2/*/*.lean; do
+  [ -e "$file" ] || continue
   base="$(basename "$file")"
   if [ "$base" = "Blueprint.lean" ]; then
     continue

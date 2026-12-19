@@ -1,0 +1,86 @@
+# PsiQ2 module architecture
+
+The reusable development is split into four layers. `General` depends only on
+mathlib and other `General` modules; `Parametric` depends on `General`; `Q3`
+instantiates the parametric layer at `q = 3`; `GeneralQ` is reserved for the
+general-`q` interface. The dependency graph is acyclic. The files that existed
+before this refactor (`Defs.lean`, `Cyclic.lean`, `Semidirect.lean`,
+`Structure.lean`, `Main.lean`, `Assembly.lean`, `Lemma24.lean`, `Thm9.lean`,
+`AAI.lean`, `Thm31.lean`, `Extremal.lean`, and `Equality.lean`) are thin
+compatibility modules whose only role is to re-export the new implementation
+modules under the old import paths.
+
+## General
+
+`General/ElementOrderSums.lean` defines `psi`, `psiC`, and `psiRatio`, and
+proves the basic multiplicative and cyclic-group formulae for sums of element
+orders. It depends only on mathlib.
+
+`General/CyclicArithmetic.lean` contains the purely arithmetic estimates for
+cyclic groups: prime-power and coprime product formulae for `psiC`, lower
+bounds, the `R(ℓ,b)` and `u(r,a)` bounds, and the final rational comparisons.
+It depends on `ElementOrderSums`.
+
+`General/CoprimeActions.lean` develops the group-theoretic machinery for
+coprime actions and fixed-point-free conjugation, including `centralizerIn`,
+commuting zpower pairs, and the direct-product recognition lemmas for a
+centralising complement. It depends on `ElementOrderSums`.
+
+`General/SylowSmallIndex.lean` proves that a small-index cyclic subgroup leads
+to a normal cyclic Sylow subgroup, together with the Schur–Zassenhaus
+normal-complement setup used by the assembly. It depends on `CoprimeActions`
+and `CyclicArithmetic`.
+
+`General/Statements.lean` collects the statement encodings for the published
+inputs used in the proof (`AAIStatement`, `Thm9Statement`, `Thm31Statement`,
+`Lemma24Statement`, `PrimeIndexCase3`, and `ResidualQ2Statement`) and two small
+first-step consequences. Keeping the encodings separate lets the structural
+modules refer to them without importing the assembly. It depends on
+`CyclicArithmetic`.
+
+`General/CyclicMaximality.lean` proves the Amiri–Amiri integral inequality in
+both strict and non-strict forms, the equality consequence, and the cyclic
+maximality input. It depends on `Statements` and `SylowSmallIndex`.
+
+`General/SemidirectIdentities.lean` contains the first-principles
+semidirect-product element-order identities, including the HLM Lemma 2.3(6)
+identity, the zpower-pair calculations, and the proof of HLM Lemma 2.4. It
+depends on `Statements` and `CoprimeActions`.
+
+`General/PrimeIndexArithmetic.lean` proves the exact rational computation for
+the exceptional case (iii) Sylow subgroup. It depends on
+`SemidirectIdentities`.
+
+`General/PrimeIndex.lean` proves HLM Theorem 3.1 and the supporting odd
+prime-power classification. It depends on `CyclicMaximality` but not on any
+assembly or `q = 3` endpoint.
+
+## Parametric
+
+`Parametric/Bounds.lean` is the assembly layer. At this stage it contains the
+existing proof chain factored out of the original theorem-specific files:
+Sylow-complement setup, centralising and noncentralising cases, the induction
+on group order, and the conditional endpoints `main_conditional`,
+`main_conditional_v2`, and `main_conditional_v3`. It depends on the structural
+`General` modules. Brief 22's later parametric-hypothesis interface is added in
+this layer.
+
+## Q3
+
+`Q3/Main.lean` instantiates the assembly at `q = 3` and proves the frozen
+theorem `main` without changing its statement.
+
+`Q3/Extremal.lean` constructs the order-63 group `C7 ⋊ C9`, proves its order,
+non-nilpotence, smallest prime factor, and exact `psiRatio`, and records the
+uniqueness calculation for the action.
+
+`Q3/Equality.lean` proves the equality characterisation: the frozen theorems
+`equality_iff` and `main_sharp`, together with the supporting extremal-group
+and arithmetic equality lemmas. It depends on `Q3.Main`, `Q3.Extremal`, and
+the relevant general machinery.
+
+## GeneralQ
+
+`GeneralQ` is currently reserved for definitions-only placeholders for the
+general-`q` conjectural interface. No `General` module may depend on
+`GeneralQ`.

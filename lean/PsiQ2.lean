@@ -1,14 +1,15 @@
 -- Root module for the PsiQ2 formalisation blueprint.
 -- `Blueprint.lean` is deliberately not imported here.
-import PsiQ2.Defs
-import PsiQ2.Cyclic
-import PsiQ2.Semidirect
-import PsiQ2.Structure
-import PsiQ2.Main
-import PsiQ2.Assembly
-import PsiQ2.Lemma24
-import PsiQ2.Thm9
-import PsiQ2.AAI
-import PsiQ2.Thm31
-import PsiQ2.Extremal
-import PsiQ2.Equality
+import PsiQ2.General.ElementOrderSums
+import PsiQ2.General.CyclicArithmetic
+import PsiQ2.General.CoprimeActions
+import PsiQ2.General.SylowSmallIndex
+import PsiQ2.General.Statements
+import PsiQ2.General.SemidirectIdentities
+import PsiQ2.General.PrimeIndexArithmetic
+import PsiQ2.General.CyclicMaximality
+import PsiQ2.General.PrimeIndex
+import PsiQ2.Parametric.Bounds
+import PsiQ2.Q3.Main
+import PsiQ2.Q3.Extremal
+import PsiQ2.Q3.Equality
