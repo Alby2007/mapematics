@@ -233,4 +233,25 @@ theorem primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log
     _ = 8 * log (log b / log a) + 8 / log a := by ring
 
 
+
+/-- The difference of two prime reciprocal sums is exactly the sum over the
+primes in the corresponding floor-defined interval. -/
+theorem primeReciprocalSum_sub_eq_sum_prime_floor_Ioc {a b : ℝ} (hab : a ≤ b) :
+    primeReciprocalSum b - primeReciprocalSum a =
+      ∑ p ∈ (Finset.Ico (⌊a⌋₊ + 1) (⌊b⌋₊ + 1)).filter Nat.Prime, (1 : ℝ) / p := by
+  have hfloor : ⌊a⌋₊ ≤ ⌊b⌋₊ := Nat.floor_le_floor hab
+  have hsplit : Finset.Ico 0 (⌊a⌋₊ + 1) ∪ Finset.Ico (⌊a⌋₊ + 1) (⌊b⌋₊ + 1) =
+      Finset.Ico 0 (⌊b⌋₊ + 1) := by
+    exact Ico_union_Ico_eq_Ico (Nat.zero_le _) (by omega)
+  have hdisj : Disjoint ((Finset.Ico 0 (⌊a⌋₊ + 1)).filter Nat.Prime)
+      ((Finset.Ico (⌊a⌋₊ + 1) (⌊b⌋₊ + 1)).filter Nat.Prime) := by
+    exact Finset.disjoint_filter_filter
+      (Ico_disjoint_Ico_consecutive 0 (⌊a⌋₊ + 1) (⌊b⌋₊ + 1))
+  unfold primeReciprocalSum
+  rw [← range_succ_eq_Icc_zero, ← range_succ_eq_Icc_zero]
+  rw [range_eq_Ico, range_eq_Ico]
+  rw [← hsplit, Finset.filter_union, Finset.sum_union hdisj]
+  ring
+
+
 end PsiQ2
