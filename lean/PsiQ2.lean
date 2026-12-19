@@ -57,6 +57,9 @@ import PsiQ2.GeneralQ.TiesV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.FrontierV4
 import PsiQ2.GeneralQ.TauArithmetic
+import PsiQ2.SophieGermain.Conjecture
+import PsiQ2.SophieGermain.NTConnection
+import PsiQ2.SophieGermain.ConditionalDensity
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
