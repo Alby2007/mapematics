@@ -19,6 +19,7 @@ import PsiQ2.Parametric.ExtremalConstruction
 import PsiQ2.Parametric.Classification
 import PsiQ2.Parametric.ClassificationV3
 import PsiQ2.Parametric.Q7
+import PsiQ2.Parametric.Q13
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.GeneralQ.Main
 import PsiQ2.GeneralQ.Equality
