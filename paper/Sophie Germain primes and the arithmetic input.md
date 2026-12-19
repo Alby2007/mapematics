@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1), the positivity of the associated singular product, and a fully explicit Selberg sieve inequality for the number of Sophie Germain primes up to x. All of this is formalised in Lean 4 with mathlib. The sieve inequality is one estimate short of the classical bound O(x/(log x)<sup>2</sup>). None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
 
 ## 1. Introduction
 
@@ -62,7 +62,27 @@ D(z, R) = Σ g(d), over squarefree d ∣ P(z) with d ≤ R.
 
 *Proof sketch.* Use Selberg's optimal weights λ<sub>d</sub>, supported on d ≤ R. With these weights the main term of the Λ<sup>2</sup> sieve equals x/D(z, R), and \|λ<sub>d</sub>\| ≤ 1. The Λ<sup>2</sup> coefficients then satisfy \|λ<sup>2</sup><sub>d</sub>\| ≤ 4<sup>ω(d)</sup>. Together with the remainder bound 2<sup>ω(d)</sup>, the error term is at most Σ<sub>d ≤ R<sup>2</sup></sub> 8<sup>ω(d)</sup> ≤ R<sup>8</sup>. ∎
 
-To reach π<sub>SG</sub>(x) = O(x/(log x)<sup>2</sup>) from Proposition 4, one needs D(z, R) ≥ c (log R)<sup>2</sup> for z ≥ R, and then takes R = z = x<sup>1/9</sup>. The lower bound follows from g(d) ≥ 2<sup>ω(d)</sup>/d for odd squarefree d and the elementary estimate Σ 2<sup>ω(d)</sup>/d ≫ (log R)<sup>2</sup> over odd squarefree d ≤ R. This step is classical but not yet formalised.
+**Lemma 5.** *If 256 ≤ R ≤ z, then D(z, R) ≥ (log R)<sup>2</sup>/64.*
+
+*Proof sketch.* Since R ≤ z, D(z, R) is the sum of g(d) over all squarefree d ≤ R. Let h be multiplicative with h(p<sup>k</sup>) = ν(p)<sup>k</sup>. Expanding g(p) = ν(p) + ν(p)<sup>2</sup> + … gives g(d) = Σ<sub>rad n = d</sub> h(n), so D(z, R) ≥ Σ<sub>n ≤ R</sub> h(n). For odd n, h(n) = 2<sup>Ω(n)</sup>/n ≥ τ(n)/n, where τ counts divisors. Then
+
+Σ<sub>odd n ≤ R</sub> τ(n)/n = Σ<sub>a, b odd, ab ≤ R</sub> 1/(ab) ≥ (Σ<sub>odd a ≤ √R</sub> 1/a)<sup>2</sup>,
+
+and the odd harmonic sum is at least ½ log(√R/2). ∎
+
+No estimate of Mertens type is needed.
+
+**Theorem 6.** *For every x ≥ 2,*
+
+π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup>,
+
+*and π<sub>SG</sub>(x) ≤ 8000 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup>. Consequently π<sub>SG</sub>(x) = o(π(x)), and*
+
+Σ<sub>p Sophie Germain</sub> 1/p < ∞.
+
+*Proof sketch.* Take R = z = 2<sup>⌊log<sub>2</sub>x⌋/9</sup>, roughly x<sup>1/9</sup>, in Proposition 4 and apply Lemma 5. Then z + 1 and R<sup>8</sup> are O(x<sup>8/9</sup>), and x/D(z, R) ≤ 64 · 81 x/(log x)<sup>2</sup> up to a bounded factor. A larger constant covers every x ≥ 2. The comparison with π(x) uses Chebyshev's lower bound. For the series, the Sophie Germain primes in [2<sup>k</sup>, 2<sup>k+1</sup>) contribute at most π<sub>SG</sub>(2<sup>k+1</sup>)/2<sup>k</sup> = O((k + 1)<sup>−2</sup>). ∎
+
+The constants are far from the predicted C<sub>SG</sub> ≈ 1.32, and no attempt was made to optimise them.
 
 ## 5. Computations
 
@@ -70,14 +90,16 @@ To reach π<sub>SG</sub>(x) = O(x/(log x)<sup>2</sup>) from Proposition 4, one n
 
 ## 6. Formal verification
 
-Theorems 1 and 2 and Propositions 3 and 4 are formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-29. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-30. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
 - exists_admissible_residue_mod_prime and sgSingularProduct_pos (Proposition 3);
-- piSG_le_truncated_optimal_crude_error (Proposition 4).
+- piSG_le_truncated_optimal_crude_error (Proposition 4);
+- truncatedSelbergDenominator_ge_log_sq (Lemma 5);
+- piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6).
 
-The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository, as recorded in the source. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
+The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the source, commit and licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
 
 ## 7. Use of AI
 
