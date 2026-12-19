@@ -1,6 +1,7 @@
 import PsiQ2.General.CoprimeActions
 import PsiQ2.General.CyclicArithmetic
 import PsiQ2.Parametric.ExtremalConstruction
+import PsiQ2.General.EqualityTools
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.GroupTheory.GroupExtension.Defs
 import Mathlib.GroupTheory.Nilpotent
@@ -383,45 +384,6 @@ theorem not_nilpotent_G63 : ¬ Group.IsNilpotent G63 := by
   exact c7AutTwo_apply_gen_ne hleft.symm
 
 
-/-- The sum of element orders of a direct product of coprime-order groups is
-the product of the sums. -/
-theorem psi_prod_of_coprime (A B : Type*) [Group A] [Fintype A] [Group B] [Fintype B]
-    (hcop : (Fintype.card A).Coprime (Fintype.card B)) :
-    psi (A × B) = psi A * psi B := by
-  classical
-  have hord : ∀ a : A, ∀ b : B, orderOf (a, b) = orderOf a * orderOf b := by
-    intro a b
-    rw [Prod.orderOf_mk]
-    apply Nat.Coprime.lcm_eq_mul
-    exact (hcop.coprime_dvd_left (orderOf_dvd_card (x := a))).coprime_dvd_right
-      (orderOf_dvd_card (x := b))
-  calc
-    psi (A × B) = ∑ p : A × B, orderOf p := rfl
-    _ = ∑ a : A, ∑ b : B, orderOf (a, b) := Fintype.sum_prod_type _
-    _ = ∑ a : A, ∑ b : B, orderOf a * orderOf b := by
-        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => hord a b
-    _ = (∑ a : A, orderOf a) * ∑ b : B, orderOf b :=
-        (Finset.sum_mul_sum _ _ _ _).symm
-    _ = psi A * psi B := rfl
-
-/-- The normalised element-order sum of a direct product of coprime-order
-groups is the product of the normalised sums. -/
-theorem psiRatio_prod_of_coprime (A B : Type*) [Group A] [Fintype A] [Group B] [Fintype B]
-    (hcop : (Fintype.card A).Coprime (Fintype.card B)) :
-    psiRatio (A × B) = psiRatio A * psiRatio B := by
-  simp only [psiRatio]
-  rw [psi_prod_of_coprime A B hcop, Fintype.card_prod A B, psiC_mul_coprime hcop]
-  push_cast
-  rw [div_mul_div_comm]
-
-/-- The normalised element-order sum of a nontrivial cyclic group is `1`. -/
-theorem psiRatio_of_cyclic (H : Type*) [Group H] [Fintype H] [IsCyclic H] :
-    psiRatio H = 1 := by
-  have hd : (psiC (Fintype.card H) : ℚ) ≠ 0 := by
-    exact_mod_cast (psiC_pos Fintype.card_ne_zero).ne'
-  rw [psiRatio, psi_of_cyclic H]
-  exact div_self hd
-
 /-- **E4.** Coprime cyclic factors do not change the normalised sum, so every
 group `G63 × C_m` with `gcd(m, 63) = 1` attains the bound. -/
 theorem psiRatio_G63_prod (m : ℕ) [NeZero m] (hcop : m.Coprime 63) :
@@ -509,79 +471,28 @@ lemma cube_eq_one_mod_seven (t : ℕ) (ht : t < 7) (h : t ^ 3 ≡ 1 [MOD 7]) :
 or its square. -/
 theorem mulAut_c7_orderOf_three (α : MulAut C7) (hord : orderOf α = 3) :
     α = c7AutTwo ∨ α = c7AutTwo ^ 2 := by
-  have h3 : α ^ 3 = 1 := by
-    rw [← hord]
-    exact pow_orderOf_eq_one α
-  have hne : α ≠ 1 := by
-    intro h1
-    rw [h1, orderOf_one] at hord
-    norm_num at hord
-  -- represent the value at the generator
-  set t := (α c7gen).toAdd.val with ht
-  have htlt : t < 7 := ZMod.val_lt _
-  have e1 : α c7gen = c7gen ^ t := c7gen_pow_val (α c7gen)
-  have hgen : (α ^ 3) c7gen = c7gen := by
-    rw [h3]
-    rfl
-  -- compute α^3 at the generator
-  have e2 : (α ^ 2) c7gen = c7gen ^ (t ^ 2) := by
-    have hs : (α ^ 2) c7gen = α (α c7gen) := by
-      rw [pow_two, MulAut.mul_apply]
-    rw [hs, e1, map_pow, e1, ← pow_mul, show t * t = t ^ 2 from (pow_two t).symm]
-  have e3 : (α ^ 3) c7gen = c7gen ^ (t ^ 3) := by
-    have hs : (α ^ 3) c7gen = (α ^ 2) (α c7gen) := by
-      rw [pow_succ, MulAut.mul_apply]
-    rw [hs, e1, map_pow, e2, ← pow_mul, show t ^ 2 * t = t ^ 3 from (pow_succ t 2).symm]
-  -- congruence at exponent level
-  have heq1 : c7gen ^ (t ^ 3) = c7gen ^ 1 :=
-    e3.symm.trans (by rw [hgen, pow_one])
-  have hmod : t ^ 3 ≡ 1 [MOD 7] := by
-    have h := (pow_eq_pow_iff_modEq (x := c7gen) (n := t ^ 3) (m := 1)).mp heq1
-    rwa [orderOf_c7gen] at h
-  have hcases := cube_eq_one_mod_seven t htlt hmod
-  -- exclude t = 1
-  have hne1 : t ≠ 1 := by
-    intro ht1
-    have hαgen : α c7gen = c7gen := by
-      rw [e1, ht1, pow_one]
-    have hα1 : α = 1 := by
-      apply mulAut_c7_ext (β := 1)
-      rw [hαgen]
-      rfl
-    exact hne hα1
-  rcases hcases with h1 | h2 | h4
-  · exact absurd h1 hne1
+  haveI : IsCyclic (MulAut (cyclicZMod 7)) :=
+    isCyclic_mulAut_cyclicZMod_prime Nat.prime_seven
+  obtain ⟨i, hi_lt, hi_ne, hpow⟩ :=
+    exists_pow_eq_of_orderOf_eq_prime Nat.prime_three orderOf_c7AutTwo hord
+  interval_cases i
+  · exact False.elim (hi_ne rfl)
   · left
-    apply mulAut_c7_ext
-    rw [e1, h2]
-    exact (c7AutTwo_apply c7gen).symm
+    exact hpow.symm
   · right
-    apply mulAut_c7_ext
-    rw [e1, h4]
-    have hcomp : (c7AutTwo ^ 2) c7gen = (c7gen ^ 2) ^ 2 := by
-      rw [pow_two, MulAut.mul_apply, c7AutTwo_apply, c7AutTwo_apply]
-    rw [hcomp, ← pow_mul]
-
-
+    exact hpow.symm
 
 /-- The range of a hom out of `C9` is the zpowers of the generator image. -/
 lemma range_eq_zpowers_apply {M : Type*} [Group M] (φ : C9 →* M) :
     φ.range = Subgroup.zpowers (φ c9gen) := by
-  calc
-    φ.range = Subgroup.map φ ⊤ := by rw [MonoidHom.range_eq_map]
-    _ = Subgroup.map φ (Subgroup.zpowers c9gen) := by rw [← zpowers_c9gen]
-    _ = Subgroup.zpowers (φ c9gen) := MonoidHom.map_zpowers φ c9gen
+  exact range_eq_zpowers_apply_cyclicZModGen (by norm_num) φ
 
 /-- If the kernel of an action `C9 →* MulAut C7` has order `3`, the generator
 acts as an automorphism of order `3`. -/
 lemma orderOf_apply_c9gen_of_card_ker (φ : C9 →* MulAut C7)
     (hker : Nat.card φ.ker = 3) :
     orderOf (φ c9gen) = 3 := by
-  have hcard := Subgroup.card_ker_mul_card_range φ
-  rw [range_eq_zpowers_apply, Nat.card_zpowers] at hcard
-  have hdomain : Nat.card C9 = 9 := by simp [C9]
-  rw [hdomain, hker] at hcard
-  omega
+  exact orderOf_apply_cyclicZModGen_of_card_ker Nat.prime_three φ hker
 
 /-- The inversion automorphism of `C9`, coming from negation on `ZMod 9`. -/
 noncomputable def c9inv : C9 ≃* C9 :=
@@ -606,21 +517,7 @@ automorphisms of `C7` give isomorphic semidirect products because they are
 interchanged by inversion of the acting group. -/
 theorem semidirect_63_unique (φ : C9 →* MulAut C7) (hker : Nat.card φ.ker = 3) :
     Nonempty ((C7 ⋊[φ] C9) ≃* G63) := by
-  have hord : orderOf (φ c9gen) = 3 := orderOf_apply_c9gen_of_card_ker φ hker
-  rcases mulAut_c7_orderOf_three (φ c9gen) hord with h1 | h2
-  · have hφ : φ = c9Action := hom_c9_ext (by rw [h1, c9Action_gen])
-    subst hφ
-    exact ⟨MulEquiv.refl _⟩
-  · have hφ : φ = c9Action.comp c9inv := by
-      apply hom_c9_ext
-      rw [h2]
-      change c7AutTwo ^ 2 = c9Action (c9inv c9gen)
-      rw [c9inv_apply_gen, map_inv, c9Action_gen, ← c7AutTwo_inv]
-    subst hφ
-    have hcompat : ∀ g : C9, ((c9Action.comp c9inv) g).trans (MulEquiv.refl C7)
-        = (MulEquiv.refl C7).trans (c9Action (c9inv g)) := by
-      intro g
-      rfl
-    exact ⟨SemidirectProduct.congr (MulEquiv.refl C7) c9inv hcompat⟩
+  exact semidirect_cyclicPrimePower_unique Nat.prime_seven Nat.prime_three
+    φ c9Action hker card_c9Action_ker
 
 end PsiQ2

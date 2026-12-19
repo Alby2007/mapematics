@@ -9,6 +9,7 @@ import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.PrimeIndex
+import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.Bounds
 import PsiQ2.Parametric.ExtremalConstruction

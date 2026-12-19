@@ -56,6 +56,15 @@ the exceptional case (iii) Sylow subgroup. It depends on
 prime-power classification. It depends on `CyclicMaximality` but not on any
 assembly or `q = 3` endpoint.
 
+`General/EqualityTools.lean` contains equality-oriented reusable tools: the
+corner-equality form of the final linear arithmetic, absorption of coprime
+cyclic direct factors, product-equality transfer, conjugation-action and
+semidirect-product decomposition tools, and the parametric uniqueness theorem
+for actions of `C_{q²}` on `C_p` with kernel of order `q`. It also houses the
+standard finite cyclic model `cyclicZMod n` used by both the extremal
+construction and those uniqueness results. It depends on the general
+arithmetic and coprime-action layers, but on nothing in `Parametric` or `Q3`.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundle
@@ -92,8 +101,9 @@ assembly chain. These endpoints instantiate the general results from
 
 `Q3/Extremal.lean` constructs the order-63 group `C7 ⋊ C9`, proves its order,
 non-nilpotence, smallest prime factor, and exact `psiRatio` as the `p = 7`,
-`q = 3` instance of `Parametric/ExtremalConstruction`, and records the
-uniqueness calculation for the action.
+`q = 3` instance of `Parametric/ExtremalConstruction`. Its uniqueness
+endpoints are thin instances of the parametric uniqueness theorem in
+`General/EqualityTools`.
 
 `Q3/Equality.lean` proves the equality characterisation: the frozen theorems
 `equality_iff` and `main_sharp`, together with the supporting extremal-group

@@ -2,6 +2,7 @@ import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal
 import PsiQ2.Parametric.Bounds
+import PsiQ2.General.EqualityTools
 import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndex
 import Mathlib.GroupTheory.SemidirectProduct
@@ -42,45 +43,10 @@ theorem final_arith_eq {u z c : ℚ} (hu0 : 0 ≤ u) (hu : u ≤ 7 / 43)
     (_hz0 : 0 ≤ z) (hz : z ≤ 7 / 61) (hc : c ≤ 1)
     (heq : (1 - u) * z + u * c = 679 / 2623) :
     u = 7 / 43 ∧ z = 7 / 61 ∧ c = 1 := by
-  have hu1 : 0 < 1 - u := by linarith
-  have hstep1 : (1 - u) * z ≤ (1 - u) * (7 / 61) :=
-    mul_le_mul_of_nonneg_left hz hu1.le
-  have hstep2 : u * c ≤ u * 1 := mul_le_mul_of_nonneg_left hc hu0
-  have hstep3 : (1 - u) * (7 / 61) + u * 1 ≤ 679 / 2623 := by
-    have hu9 : u * (1 - 7 / 61) ≤ (7 / 43) * (1 - 7 / 61) :=
-      mul_le_mul_of_nonneg_right hu (by norm_num)
-    linarith
-  have hall : (1 - u) * z + u * c ≤ (1 - u) * (7 / 61) + u * 1 :=
-    add_le_add hstep1 hstep2
-  rw [heq] at hall
-  -- step 3 tight: u = 7/43
-  have hu_eq : u = 7 / 43 := by
-    by_contra hne
-    have hlt : u < 7 / 43 := lt_of_le_of_ne hu hne
-    have hstrict : (1 - u) * (7 / 61) + u * 1 < 679 / 2623 := by
-      have h1 : u * (1 - 7 / 61) < (7 / 43) * (1 - 7 / 61) :=
-        mul_lt_mul_of_pos_right hlt (by norm_num)
-      linarith
-    linarith
-  -- step 2 tight: c = 1
-  have hc_eq : c = 1 := by
-    by_contra hne
-    have hlt : c < 1 := lt_of_le_of_ne hc hne
-    have hu_pos : 0 < u := by rw [hu_eq]; norm_num
-    have hstrict : u * c < u * 1 := mul_lt_mul_of_pos_left hlt hu_pos
-    have : (1 - u) * z + u * c < (1 - u) * (7 / 61) + u * 1 :=
-      add_lt_add_of_le_of_lt hstep1 hstrict
-    linarith
-  -- step 1 tight: z = 7/61
-  have hz_eq : z = 7 / 61 := by
-    by_contra hne
-    have hlt : z < 7 / 61 := lt_of_le_of_ne hz hne
-    have hstrict : (1 - u) * z < (1 - u) * (7 / 61) :=
-      mul_lt_mul_of_pos_left hlt hu1
-    have : (1 - u) * z + u * c < (1 - u) * (7 / 61) + u * 1 :=
-      add_lt_add_of_lt_of_le hstrict hstep2
-    linarith
-  exact ⟨hu_eq, hz_eq, hc_eq⟩
+  apply linear_combination_eq_corner hu0 hu _hz0 hz hc
+      (by norm_num) (by norm_num) (by norm_num)
+  rw [heq]
+  norm_num
 
 /-- Strict form of the cross-multiplied `u` estimate for exponent at least 2. -/
 lemma u_bound_cross_strict_of_two_le {r a : ℕ} (hr : 7 ≤ r) (ha : 2 ≤ a) :
@@ -294,44 +260,6 @@ lemma sixty_one_tight {p a b : ℕ} (hp : p.Prime) (hpodd : p ≠ 2) (hba : b < 
 
 
 
-/-- If two componentwise-ordered finite families of positive rationals have
-equal products, they agree componentwise. -/
-lemma termwise_eq_of_prod_eq {ι : Type*} [DecidableEq ι] {s : Finset ι}
-    {f g : ι → ℚ} (hposf : ∀ i ∈ s, 0 < f i) (hposg : ∀ i ∈ s, 0 < g i)
-    (hle : ∀ i ∈ s, f i ≤ g i)
-    (heq : ∏ i ∈ s, f i = ∏ i ∈ s, g i) :
-    ∀ i ∈ s, f i = g i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s hnot ih =>
-      simp only [Finset.mem_insert] at hposf hposg hle
-      rw [Finset.prod_insert hnot, Finset.prod_insert hnot] at heq
-      have hfa : 0 < f a := hposf a (Or.inl rfl)
-      have hga : 0 < g a := hposg a (Or.inl rfl)
-      have hlea : f a ≤ g a := hle a (Or.inl rfl)
-      have hposf' : ∀ i ∈ s, 0 < f i := fun i hi => hposf i (Or.inr hi)
-      have hposg' : ∀ i ∈ s, 0 < g i := fun i hi => hposg i (Or.inr hi)
-      have hle' : ∀ i ∈ s, f i ≤ g i := fun i hi => hle i (Or.inr hi)
-      have hrestfpos : 0 < ∏ i ∈ s, f i := Finset.prod_pos hposf'
-      have hrestle : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
-        Finset.prod_le_prod₀ (fun i hi => (hposf' i hi).le) hle'
-      have heq1 : f a = g a := by
-        by_contra hne
-        have hlt : f a < g a := lt_of_le_of_ne hlea hne
-        have hs1 : f a * ∏ i ∈ s, f i < g a * ∏ i ∈ s, f i :=
-          mul_lt_mul_of_pos_right hlt hrestfpos
-        have hs2 : g a * ∏ i ∈ s, f i ≤ g a * ∏ i ∈ s, g i :=
-          mul_le_mul_of_nonneg_left hrestle hga.le
-        linarith
-      have heq2 : ∏ i ∈ s, f i = ∏ i ∈ s, g i := by
-        rw [heq1] at heq
-        exact mul_left_cancel₀ hga.ne' heq
-      intro i hi
-      rw [Finset.mem_insert] at hi
-      rcases hi with rfl | his
-      · exact heq1
-      · exact ih hposf' hposg' hle' heq2 i his
 /-- Equality case of `z_bound`: if `psiC d / psiC s = 7/61` with `d` a proper
 divisor of the odd, `9`-divisible `s`, then the `3`-part of `s` is exactly `9`
 and `s = 3d`. -/
@@ -553,78 +481,7 @@ theorem z_bound_eq {s d : ℕ} (hsodd : Odd s) (h9 : 9 ∣ s)
       exact hexp_eq p hp3
   exact ⟨hsa2, hdsa⟩
 
-section ConjAct
 
-variable {G : Type*} [Group G] [Fintype G]
-
-
-/-- The conjugation action of a complement on a normal subgroup, as a
-homomorphism out of the complement. -/
-noncomputable def conjAct (P F : Subgroup G) [P.Normal] : F →* MulAut P :=
-  (MulAut.conjNormal (G := G) (H := P)).comp F.subtype
-
-lemma conjAct_apply_coe (P F : Subgroup G) [P.Normal] (f : F) (x : P) :
-    ((conjAct P F f) x : G) = (f : G) * (x : G) * (f : G)⁻¹ := by
-  rw [conjAct, MonoidHom.comp_apply]
-  have := MulAut.conjNormal_apply (H := P) (f : G) x
-  rw [← this]
-  rfl
-
-/-- The conjugation action is trivial exactly on the centraliser. -/
-lemma conjAct_eq_one_iff_mem_centralizerIn {P F : Subgroup G} [P.Normal] (f : F) :
-    conjAct P F f = 1 ↔ f ∈ centralizerIn P F := by
-  rw [mem_centralizerIn]
-  constructor
-  · intro h x
-    have hx : (conjAct P F f) x = x := by rw [h]; rfl
-    have hxco := congrArg Subtype.val hx
-    rw [conjAct_apply_coe] at hxco
-    calc
-      (x : G) * (f : G) = ((f : G) * (x : G) * (f : G)⁻¹) * (f : G) := by
-        conv_lhs => rw [← hxco]
-      _ = (f : G) * (x : G) := by group
-  · intro h
-    apply DFunLike.ext
-    intro x
-    apply Subtype.ext
-    rw [conjAct_apply_coe]
-    have hcomm : (x : G) * (f : G) = (f : G) * (x : G) := h x
-    calc
-      (f : G) * (x : G) * (f : G)⁻¹ = (x : G) * (f : G) * (f : G)⁻¹ := by rw [← hcomm]
-      _ = (x : G) := by group
-
-/-- The kernel of the conjugation action is the centraliser subgroup. -/
-lemma conjAct_ker_eq_centralizerIn (P F : Subgroup G) [P.Normal] :
-    (conjAct P F).ker = centralizerIn P F := by
-  ext f
-  rw [MonoidHom.mem_ker, conjAct_eq_one_iff_mem_centralizerIn]
-
-
-
-/-- The semidirect-product isomorphism for a complement, using the
-conjugation action `conjAct` directly. -/
-noncomputable def mulEquivSemidirectConjAct {P F : Subgroup G} [P.Normal]
-    (hcomp : Subgroup.IsComplement' P F) :
-    (P ⋊[conjAct P F] F) ≃* G := by
-  let mhom : (P ⋊[conjAct P F] F) →* G :=
-    { toFun := fun x => (x.1 : G) * (x.2 : G)
-      map_one' := by simp
-      map_mul' := by
-        intro x y
-        simp only [SemidirectProduct.mul_def]
-        have hconj : ((conjAct P F x.2) y.1 : G) =
-            (x.2 : G) * (y.1 : G) * (x.2 : G)⁻¹ :=
-          conjAct_apply_coe P F x.2 y.1
-        calc
-          ((x.1 : G) * ((conjAct P F x.2) y.1 : G)) * ((x.2 : G) * (y.2 : G))
-              = (x.1 : G) * ((x.2 : G) * (y.1 : G) * (x.2 : G)⁻¹) *
-                  ((x.2 : G) * (y.2 : G)) := by rw [hconj]
-          _ = ((x.1 : G) * (x.2 : G)) * ((y.1 : G) * (y.2 : G)) := by group }
-  exact MulEquiv.ofBijective mhom
-    ((SemidirectProduct.equivProd.bijective_comp _).mpr hcomp)
-
-
-end ConjAct
 
 
 /-- Non-strict variant of `small_index`: the strictness of the final index
@@ -786,46 +643,6 @@ theorem semidirect_63_unique_of_cyclic {N H : Type*} [Group N] [Group H]
   exact ⟨(SemidirectProduct.congr' iN iH).trans e⟩
 
 
-
-/-- The left inclusion action for the splitting lemma. -/
-noncomputable def inlAction {N H₁ H₂ : Type*} [Group N] [Group H₁] [Group H₂]
-    (φ : H₁ × H₂ →* MulAut N) : H₁ →* MulAut N where
-  toFun := fun h₁ => φ (h₁, 1)
-  map_one' := map_one φ
-  map_mul' := by
-    intro a b
-    rw [← map_mul φ]
-    congr 1
-    exact Prod.ext rfl ((one_mul 1).symm)
-
-/-- **Splitting lemma**: if the second factor of a direct product acts
-trivially, the semidirect product splits as a direct product of the restricted
-semidirect product with the trivially-acting factor. -/
-noncomputable def semidirectProdSplit {N H₁ H₂ : Type*} [Group N] [Group H₁] [Group H₂]
-    (φ : H₁ × H₂ →* MulAut N) (htriv : ∀ h₂ : H₂, φ (1, h₂) = 1) :
-    (N ⋊[φ] (H₁ × H₂)) ≃* (N ⋊[inlAction φ] H₁) × H₂ where
-  toFun := fun x => ⟨⟨x.1, x.2.1⟩, x.2.2⟩
-  invFun := fun x => ⟨x.1.1, (x.1.2, x.2)⟩
-  left_inv := fun x => rfl
-  right_inv := fun x => rfl
-  map_mul' := by
-    intro x y
-    have hact : ∀ h₁ h₂, φ (h₁, h₂) = inlAction φ h₁ := by
-      intro h₁ h₂
-      have hdecomp : (h₁, h₂) = (h₁, 1) * ((1, h₂) : H₁ × H₂) := by
-        exact Prod.ext (mul_one h₁).symm (one_mul h₂).symm
-      rw [hdecomp, map_mul, htriv h₂, mul_one]
-      rfl
-    obtain ⟨xn, xg⟩ := x
-    obtain ⟨xg1, xg2⟩ := xg
-    obtain ⟨yn, yg⟩ := y
-    obtain ⟨yg1, yg2⟩ := yg
-    apply Prod.ext
-    · apply SemidirectProduct.ext
-      · show xn * φ (xg1, xg2) yn = xn * inlAction φ xg1 yn
-        rw [hact xg1 xg2]
-      · rfl
-    · rfl
 
 section Step4Extremal
 

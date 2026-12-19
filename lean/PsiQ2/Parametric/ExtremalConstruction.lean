@@ -1,6 +1,7 @@
 import PsiQ2.General.CoprimeActions
 import PsiQ2.General.CyclicArithmetic
 import PsiQ2.General.SemidirectIdentities
+import PsiQ2.General.EqualityTools
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
@@ -55,15 +56,6 @@ lemma orderOf_zmodUnitMulAut {p : ℕ} (u : (ZMod p)ˣ) :
   exact MulEquiv.orderOf_eq _ u
 
 
-/-- The cyclic group implemented as the multiplicative version of `ZMod n`. -/
-abbrev cyclicZMod (n : ℕ) : Type := Multiplicative (ZMod n)
-
-/-- The standard generator of `cyclicZMod n`. -/
-def cyclicZModGen (n : ℕ) : cyclicZMod n := Multiplicative.ofAdd (1 : ZMod n)
-
-lemma orderOf_cyclicZModGen (n : ℕ) : orderOf (cyclicZModGen n) = n := by
-  rw [cyclicZModGen, orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
-
 lemma pow_cyclicZModGen_sq (alpha : MulAut (cyclicZMod p)) {q : ℕ}
     (horder : orderOf alpha = q) : alpha ^ (q ^ 2) = 1 := by
   calc
@@ -105,14 +97,6 @@ lemma cyclicPrimePowerAction_gen {p q : ℕ}
   change Additive.toMul (Additive.ofMul (alpha ^ 1)) = alpha
   exact pow_one alpha
 
-lemma zpowers_cyclicZModGen (n : ℕ) (hn : n ≠ 0) :
-    Subgroup.zpowers (cyclicZModGen n) = ⊤ := by
-  haveI : NeZero n := ⟨hn⟩
-  have hcardz : Nat.card (Subgroup.zpowers (cyclicZModGen n)) = Nat.card (cyclicZMod n) := by
-    rw [Nat.card_zpowers, orderOf_cyclicZModGen]
-    exact (Nat.card_zmod n).symm
-  exact Subgroup.eq_top_of_card_eq _ hcardz
-
 lemma cyclicPrimePowerAction_range {p q : ℕ} (hq : q.Prime)
     (alpha : MulAut (cyclicZMod p)) (horder : orderOf alpha = q) :
     (cyclicPrimePowerAction alpha horder).range = Subgroup.zpowers alpha := by
@@ -139,10 +123,6 @@ theorem card_cyclicPrimePowerAction_ker {p q : ℕ} (hq : q.Prime)
       _ = q ^ 2 := hdomain
       _ = q * q := by rw [pow_two]
   exact Nat.mul_right_cancel hq.pos hmul
-
-
-lemma natCard_cyclicZMod (n : ℕ) : Nat.card (cyclicZMod n) = n :=
-  Nat.card_zmod n
 
 
 lemma prime_lt_of_prime_dvd_pred {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
@@ -453,6 +433,58 @@ theorem group_in_scope [NeZero p] [NeZero q] (E : CyclicPrimePowerConfig p q)
 
 
 end CyclicPrimePowerConfig
+
+lemma cyclicPrimePowerAction_eq_comp_power_aut {p q : ℕ}
+    (hp : p.Prime) (hq : q.Prime)
+    (alpha beta : MulAut (cyclicZMod p))
+    (halpha : orderOf alpha = q) (hbeta : orderOf beta = q) :
+    ∃ σ : MulAut (cyclicZMod (q ^ 2)),
+      cyclicPrimePowerAction beta hbeta = (cyclicPrimePowerAction alpha halpha).comp σ := by
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  haveI : IsCyclic (MulAut (cyclicZMod p)) := isCyclic_mulAut_cyclicZMod_prime hp
+  obtain ⟨i, hi_lt, hi_ne, hpow⟩ :=
+    exists_pow_eq_of_orderOf_eq_prime hq halpha hbeta
+  have hnotdvd : ¬ q ∣ i := Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero hi_ne) hi_lt
+  have hcopqi : q.Coprime i := hq.coprime_iff_not_dvd.mpr hnotdvd
+  have hcopq2i : (q ^ 2).Coprime i := hcopqi.pow_left 2
+  have hcardcop : (Nat.card (cyclicZMod (q ^ 2))).Coprime i := by
+    rw [natCard_cyclicZMod]
+    exact hcopq2i
+  let σ : MulAut (cyclicZMod (q ^ 2)) := powerAutOfCoprime _ i hcardcop
+  refine ⟨σ, ?_⟩
+  apply hom_cyclicZMod_ext (pow_ne_zero 2 hq.ne_zero)
+  calc
+    cyclicPrimePowerAction beta hbeta (cyclicZModGen (q ^ 2)) = beta :=
+      cyclicPrimePowerAction_gen beta hbeta
+    _ = alpha ^ i := hpow.symm
+    _ = (cyclicPrimePowerAction alpha halpha) ((cyclicZModGen (q ^ 2)) ^ i) := by
+        have hmap := map_pow (cyclicPrimePowerAction alpha halpha) (cyclicZModGen (q ^ 2)) i
+        rw [cyclicPrimePowerAction_gen] at hmap
+        exact hmap.symm
+    _ = ((cyclicPrimePowerAction alpha halpha).comp σ) (cyclicZModGen (q ^ 2)) := by
+        rfl
+
+
+/-- Semidirect extremal configurations with the same `(p,q)` are isomorphic:
+their order-`q` automorphisms differ by pullback through a power automorphism
+of the acting cyclic group. -/
+theorem cyclicPrimePowerConfig_nonempty_mulEquiv {p q : ℕ}
+    (hp : p.Prime) (hq : q.Prime)
+    (E₁ E₂ : CyclicPrimePowerConfig p q) :
+    Nonempty (E₁.group ≃* E₂.group) := by
+  obtain ⟨σ, hσ⟩ := cyclicPrimePowerAction_eq_comp_power_aut hp hq
+    E₂.alpha E₁.alpha E₂.alpha_order E₁.alpha_order
+  have hcompat : ∀ g : cyclicZMod (q ^ 2),
+      (E₁.action g).trans (MulEquiv.refl (cyclicZMod p)) =
+        (MulEquiv.refl (cyclicZMod p)).trans (E₂.action (σ g)) := by
+    intro g
+    have hpoint : E₁.action g = E₂.action (σ g) := by
+      change cyclicPrimePowerAction E₁.alpha E₁.alpha_order g =
+        ((cyclicPrimePowerAction E₂.alpha E₂.alpha_order).comp σ) g
+      rw [hσ]
+    rw [hpoint]
+    rfl
+  exact ⟨SemidirectProduct.congr (MulEquiv.refl (cyclicZMod p)) σ hcompat⟩
 
 /-- For primes `q, p` with `q ∣ p - 1`, an order-`q` automorphism of `C_p`
 exists, and hence so does the corresponding extremal configuration. -/
