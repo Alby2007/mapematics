@@ -1,0 +1,2627 @@
+# PsiQ2 statement fingerprint
+# pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
+# entries: 328
+@@DECL PsiQ2.AAIStatement
+Prop
+@@END
+@@DECL PsiQ2.C7
+Type
+@@END
+@@DECL PsiQ2.C9
+Type
+@@END
+@@DECL PsiQ2.F63
+Subgroup.{0} PsiQ2.G63
+@@END
+@@DECL PsiQ2.G63
+Type
+@@END
+@@DECL PsiQ2.IsExtremal63
+(G : Type u_1) → [Group.{u_1} G] → Prop
+@@END
+@@DECL PsiQ2.Lemma24Statement
+Prop
+@@END
+@@DECL PsiQ2.P63
+Subgroup.{0} PsiQ2.G63
+@@END
+@@DECL PsiQ2.P63_eq_inl_range
+Eq.{1} PsiQ2.P63 (MonoidHom.range.{0, 0} SemidirectProduct.inl.{0, 0})
+@@END
+@@DECL PsiQ2.P63_normal
+Subgroup.Normal.{0} PsiQ2.P63
+@@END
+@@DECL PsiQ2.PrimeIndexCase3
+{G : Type u} → [inst : Group.{u} G] → ℕ → Subgroup.{u} G → Subgroup.{u} G → Prop
+@@END
+@@DECL PsiQ2.ResidualQ2Statement
+(G : Type u) → [Group.{u} G] → [Fintype.{u} G] → Prop
+@@END
+@@DECL PsiQ2.Thm31Statement
+Prop
+@@END
+@@DECL PsiQ2.Thm9Statement
+Prop
+@@END
+@@DECL PsiQ2.aaiStatement_proved
+PsiQ2.AAIStatement.{u}
+@@END
+@@DECL PsiQ2.aai_strict
+∀ {H : Type u} [inst : Group.{u} H] [inst_1 : Fintype.{u} H],
+  ¬IsCyclic.{u} H → LT.lt.{0} (PsiQ2.psi.{u} H) (PsiQ2.psiC (Fintype.card.{u} H))
+@@END
+@@DECL PsiQ2.c7AutTwo
+MulAut.{0} PsiQ2.C7
+@@END
+@@DECL PsiQ2.c7AutTwo_apply
+∀ (x : PsiQ2.C7), Eq.{1} (PsiQ2.c7AutTwo x) (HPow.hPow.{0, 0, 0} x 2)
+@@END
+@@DECL PsiQ2.c7AutTwo_apply_gen_ne
+Ne.{1} (PsiQ2.c7AutTwo PsiQ2.c7gen) PsiQ2.c7gen
+@@END
+@@DECL PsiQ2.c7AutTwo_inv
+Eq.{1} (Inv.inv.{0} PsiQ2.c7AutTwo) (HPow.hPow.{0, 0, 0} PsiQ2.c7AutTwo 2)
+@@END
+@@DECL PsiQ2.c7AutTwo_ne_one
+Ne.{1} PsiQ2.c7AutTwo 1
+@@END
+@@DECL PsiQ2.c7AutTwo_pow_nine
+Eq.{1} (HPow.hPow.{0, 0, 0} PsiQ2.c7AutTwo 9) 1
+@@END
+@@DECL PsiQ2.c7AutTwo_pow_three
+Eq.{1} (HPow.hPow.{0, 0, 0} PsiQ2.c7AutTwo 3) 1
+@@END
+@@DECL PsiQ2.c7EquivP63
+MulEquiv.{0, 0} PsiQ2.C7 ↥PsiQ2.P63
+@@END
+@@DECL PsiQ2.c7gen
+PsiQ2.C7
+@@END
+@@DECL PsiQ2.c7gen_pow_val
+∀ (x : PsiQ2.C7), Eq.{1} x (HPow.hPow.{0, 0, 0} PsiQ2.c7gen (Multiplicative.toAdd.{0} x).val)
+@@END
+@@DECL PsiQ2.c9Action
+MonoidHom.{0, 0} PsiQ2.C9 (MulAut.{0} PsiQ2.C7)
+@@END
+@@DECL PsiQ2.c9ActionAdditive
+AddMonoidHom.{0, 0} (ZMod 9) (Additive.{0} (MulAut.{0} PsiQ2.C7))
+@@END
+@@DECL PsiQ2.c9Action_gen
+Eq.{1} (PsiQ2.c9Action PsiQ2.c9gen) PsiQ2.c7AutTwo
+@@END
+@@DECL PsiQ2.c9Action_range
+Eq.{1} (MonoidHom.range.{0, 0} PsiQ2.c9Action) (Subgroup.zpowers.{0} PsiQ2.c7AutTwo)
+@@END
+@@DECL PsiQ2.c9EquivF63
+MulEquiv.{0, 0} PsiQ2.C9 ↥PsiQ2.F63
+@@END
+@@DECL PsiQ2.c9gen
+PsiQ2.C9
+@@END
+@@DECL PsiQ2.c9gen_pow_val
+∀ (x : PsiQ2.C9), Eq.{1} x (HPow.hPow.{0, 0, 0} PsiQ2.c9gen (Multiplicative.toAdd.{0} x).val)
+@@END
+@@DECL PsiQ2.c9inv
+MulEquiv.{0, 0} PsiQ2.C9 PsiQ2.C9
+@@END
+@@DECL PsiQ2.c9inv_apply_gen
+Eq.{1} (PsiQ2.c9inv PsiQ2.c9gen) (Inv.inv.{0} PsiQ2.c9gen)
+@@END
+@@DECL PsiQ2.card_F63
+Eq.{1} (Nat.card.{0} ↥PsiQ2.F63) 9
+@@END
+@@DECL PsiQ2.card_G63
+Eq.{1} (Fintype.card.{0} PsiQ2.G63) 63
+@@END
+@@DECL PsiQ2.card_P63
+Eq.{1} (Nat.card.{0} ↥PsiQ2.P63) 7
+@@END
+@@DECL PsiQ2.card_c9Action_ker
+Eq.{1} (Nat.card.{0} ↥(MonoidHom.ker.{0, 0} PsiQ2.c9Action)) 3
+@@END
+@@DECL PsiQ2.card_centralizerIn_P63_F63
+Eq.{1} (Nat.card.{0} ↥(PsiQ2.centralizerIn.{0} PsiQ2.P63 PsiQ2.F63)) 3
+@@END
+@@DECL PsiQ2.card_le_psi
+∀ (H : Type u_1) [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H],
+  LE.le.{0} (Fintype.card.{u_1} H) (PsiQ2.psi.{u_1} H)
+@@END
+@@DECL PsiQ2.card_lt_psi_of_nontrivial
+∀ (H : Type u_1) [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H] [Nontrivial.{u_1} H],
+  LT.lt.{0} (Fintype.card.{u_1} H) (PsiQ2.psi.{u_1} H)
+@@END
+@@DECL PsiQ2.card_powMonoidHom_range_prime_pow
+∀ {K : Type u_1} [inst : Group.{u_1} K] [Fintype.{u_1} K] [inst_2 : IsCyclic.{u_1} K] {p a : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} a 1)) →
+      Eq.{1} (Nat.card.{u_1} ↥(MonoidHom.range.{u_1, u_1} (powMonoidHom.{u_1} p)))
+        (HPow.hPow.{0, 0, 0} p a)
+@@END
+@@DECL PsiQ2.card_zpower_pair_case3
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  LT.lt.{0} 1 α →
+    ∀ {a b : G} {P : Subgroup.{u} G},
+      Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+        Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+          Eq.{1} (orderOf.{u} b) r →
+            Commute.{u} a b →
+              Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                Eq.{1} (Fintype.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r α)
+@@END
+@@DECL PsiQ2.central_prime_layer_of_conj_exponent
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    ∀ {a c : H},
+      LE.le.{0} 2 e →
+        Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+            Ne.{1} s 0 →
+              Eq.{u_1 + 1}
+                  (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                  (HPow.hPow.{u_1, 0, u_1} a s) →
+                Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1} →
+                  Eq.{1}
+                      (orderOf.{u_1}
+                        (HPow.hPow.{u_1, 0, u_1} a
+                          (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))))
+                      p ∧
+                    ∀ (z : H),
+                      Commute.{u_1}
+                        (HPow.hPow.{u_1, 0, u_1} a
+                          (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)))
+                        z
+@@END
+@@DECL PsiQ2.central_translation_trivial_of_unipotent
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p v t m : ℕ},
+  Nat.Prime p →
+    ∀ {a0 b : H},
+      Eq.{1} (orderOf.{u_1} a0) p →
+        Eq.{1} (orderOf.{u_1} b) p →
+          ∀ (φ : MulAut.{u_1} H),
+            Eq.{u_1 + 1} (φ a0) a0 →
+              Eq.{u_1 + 1} (φ b)
+                  (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} b v)
+                    (HPow.hPow.{u_1, 0, u_1} a0 t)) →
+                v ≡ 1 [MOD p] →
+                  m.Coprime p →
+                    Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} φ m) 1 →
+                      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} a0 t) 1
+@@END
+@@DECL PsiQ2.centralizerIn
+{G : Type u_1} →
+  [inst : Group.{u_1} G] → Subgroup.{u_1} G → (F : Subgroup.{u_1} G) → Subgroup.{u_1} ↥F
+@@END
+@@DECL PsiQ2.centralizerIn_P63_F63_eq_map_ker
+Eq.{1} (PsiQ2.centralizerIn.{0} PsiQ2.P63 PsiQ2.F63)
+  (Subgroup.map.{0, 0} (MulEquiv.toMonoidHom.{0, 0} PsiQ2.c9EquivF63)
+    (MonoidHom.ker.{0, 0} PsiQ2.c9Action))
+@@END
+@@DECL PsiQ2.centralizerIn_eq_top_iff_central
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {P F : Subgroup.{u} G} [IsCyclic.{u} ↥P],
+  Subgroup.IsComplement'.{u} P F →
+    (Eq.{u + 1} (PsiQ2.centralizerIn.{u} P F) Top.top.{u} ↔ LE.le.{u} P (Subgroup.center.{u} G))
+@@END
+@@DECL PsiQ2.centralizerIn_zpowers_b_ne_top
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {b y : G} {F : Subgroup.{u} G} {r k : ℕ},
+  Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+    Eq.{1} (orderOf.{u} b) r →
+      Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+          (HPow.hPow.{u, 0, u} b k) →
+        ¬k ≡ 1 [MOD r] → Ne.{u + 1} (PsiQ2.centralizerIn.{u} (Subgroup.zpowers.{u} b) F) Top.top.{u}
+@@END
+@@DECL PsiQ2.closure_pair_eq_top_of_zpowers_join
+∀ {H : Type u_1} [inst : Group.{u_1} H] {a c : H},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1} →
+    Eq.{u_1 + 1} (Subgroup.closure.{u_1} (insert.{u_1, u_1} a (singleton.{u_1, u_1} c)))
+      Top.top.{u_1}
+@@END
+@@DECL PsiQ2.coe_c7EquivP63
+∀ (n : PsiQ2.C7), Eq.{1} (↑(PsiQ2.c7EquivP63 n)) (SemidirectProduct.inl.{0, 0} n)
+@@END
+@@DECL PsiQ2.coe_c9EquivF63
+∀ (g : PsiQ2.C9), Eq.{1} (↑(PsiQ2.c9EquivF63 g)) (SemidirectProduct.inr.{0, 0} g)
+@@END
+@@DECL PsiQ2.commute_of_mem_zpowers_of_commute
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {a b x y : G},
+  Commute.{u} a b →
+    Membership.mem.{u, u} (Subgroup.zpowers.{u} a) x →
+      Membership.mem.{u, u} (Subgroup.zpowers.{u} b) y → Commute.{u} x y
+@@END
+@@DECL PsiQ2.commute_of_moved_eigenvector_of_prime_layer
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s k : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {a c : H},
+        LE.le.{0} 2 e →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+              ¬Dvd.dvd.{0} p s →
+                Eq.{u_1 + 1}
+                    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                    (HPow.hPow.{u_1, 0, u_1} a s) →
+                  Eq.{1} (orderOf.{u_1} c) p →
+                    Eq.{1}
+                        (orderOf.{u_1}
+                          (HPow.hPow.{u_1, 0, u_1} a
+                            (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))))
+                        p →
+                      (∀ (z : H),
+                          Commute.{u_1}
+                            (HPow.hPow.{u_1, 0, u_1} a
+                              (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)))
+                            z) →
+                        ∀ (φ : MulAut.{u_1} H),
+                          Eq.{u_1 + 1} (φ a) a →
+                            Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) →
+                              Ne.{u_1 + 1} (φ c) c → Commute.{u_1} a c
+@@END
+@@DECL PsiQ2.commute_of_mulAut_conjNormal_apply_eq_self
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} [inst_1 : Subgroup.Normal.{u_1} P]
+  {y : G} {z : ↥P}, Eq.{u_1 + 1} ((MulAut.conjNormal.{u_1} y) z) z → Commute.{u_1} (↑z) y
+@@END
+@@DECL PsiQ2.commute_zpowerA_zpowerF
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {a y : G} {F : Subgroup.{u} G},
+  Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+    Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y a) (Inv.inv.{u} y)) a →
+      ∀ (x : ↥(Subgroup.zpowers.{u} a)) (f : ↥F), Commute.{u} ↑x ↑f
+@@END
+@@DECL PsiQ2.commute_zpowers_of_conj_fixed
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {a y x f : G},
+  Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y a) (Inv.inv.{u} y)) a →
+    Membership.mem.{u, u} (Subgroup.zpowers.{u} a) x →
+      Membership.mem.{u, u} (Subgroup.zpowers.{u} y) f → Commute.{u} x f
+@@END
+@@DECL PsiQ2.conjAct
+{G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    (P F : Subgroup.{u_1} G) →
+      [Subgroup.Normal.{u_1} P] → MonoidHom.{u_1, u_1} (↥F) (MulAut.{u_1} ↥P)
+@@END
+@@DECL PsiQ2.conjAct_apply_coe
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] (P F : Subgroup.{u_1} G)
+  [inst_2 : Subgroup.Normal.{u_1} P] (f : ↥F) (x : ↥P),
+  Eq.{u_1 + 1} (↑(((PsiQ2.conjAct.{u_1} P F) f) x))
+    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} ↑f ↑x) (Inv.inv.{u_1} ↑f))
+@@END
+@@DECL PsiQ2.conjAct_eq_one_iff_mem_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] (f : ↥F),
+  Eq.{u_1 + 1} ((PsiQ2.conjAct.{u_1} P F) f) 1 ↔
+    Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f
+@@END
+@@DECL PsiQ2.conjAct_ker_eq_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] (P F : Subgroup.{u_1} G)
+  [inst_2 : Subgroup.Normal.{u_1} P],
+  Eq.{u_1 + 1} (MonoidHom.ker.{u_1, u_1} (PsiQ2.conjAct.{u_1} P F)) (PsiQ2.centralizerIn.{u_1} P F)
+@@END
+@@DECL PsiQ2.conjNormalizerHom
+{G : Type u} →
+  [inst : Group.{u} G] →
+    (B : Subgroup.{u} G) → MonoidHom.{u, u} (↥(Subgroup.normalizer.{u} ↑B)) (MulAut.{u} ↥B)
+@@END
+@@DECL PsiQ2.conjNormalizerHom_apply
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] (B : Subgroup.{u} G)
+  (n : ↥(Subgroup.normalizer.{u} ↑B)) (x : ↥B),
+  Eq.{u + 1} (↑(((PsiQ2.conjNormalizerHom.{u} B) n) x))
+    (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑n ↑x) (Inv.inv.{u} ↑n))
+@@END
+@@DECL PsiQ2.conj_action_fixedPointFree_of_not_mem_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+          ∀ {f : ↥F},
+            f ∉ PsiQ2.centralizerIn.{u_1} P F →
+              MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f)
+@@END
+@@DECL PsiQ2.conj_action_trivial_or_fixedPointFree
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+          ∀ (f : ↥F),
+            (∀ (x : ↥P), Eq.{u_1 + 1} ((MulAut.conjNormal.{u_1} ↑f) x) x) ∨
+              MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f)
+@@END
+@@DECL PsiQ2.conj_aut_coprime_order
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+          ∀ (f : ↥F), (orderOf.{u_1} (MulAut.conjNormal.{u_1} ↑f)).Coprime p
+@@END
+@@DECL PsiQ2.conj_eq_of_mul_central_right
+∀ {H : Type u_1} [inst : Group.{u_1} H] {b z a : H},
+  (∀ (x : H), Commute.{u_1} z x) →
+    Eq.{u_1 + 1}
+      (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b z) a)
+        (Inv.inv.{u_1} (HMul.hMul.{u_1, u_1, u_1} b z)))
+      (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+@@END
+@@DECL PsiQ2.conj_pow_pow_eq_central_factor_mul
+∀ {H : Type u_1} [inst : Group.{u_1} H] {a c u : H},
+  (∀ (z : H), Commute.{u_1} u z) →
+    Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+        (HMul.hMul.{u_1, u_1, u_1} u a) →
+      ∀ (i j : ℕ),
+        Eq.{u_1 + 1}
+          (HMul.hMul.{u_1, u_1, u_1}
+            (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} c j) (HPow.hPow.{u_1, 0, u_1} a i))
+            (Inv.inv.{u_1} (HPow.hPow.{u_1, 0, u_1} c j)))
+          (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u (HMul.hMul.{0, 0, 0} j i))
+            (HPow.hPow.{u_1, 0, u_1} a i))
+@@END
+@@DECL PsiQ2.conjugation_exponent_normal_form_of_noncommute
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {a b : H},
+        LE.le.{0} 2 e →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            Eq.{u_1 + 1}
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+                (HPow.hPow.{u_1, 0, u_1} a s) →
+              s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                ¬Dvd.dvd.{0} p s →
+                  ¬Commute.{u_1} a b →
+                    ∃ j,
+                      p.Coprime j ∧
+                        Eq.{u_1 + 1}
+                          (HMul.hMul.{u_1, u_1, u_1}
+                            (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} b j) a)
+                            (Inv.inv.{u_1} (HPow.hPow.{u_1, 0, u_1} b j)))
+                          (HPow.hPow.{u_1, 0, u_1} a
+                            (HAdd.hAdd.{0, 0, 0} 1
+                              (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))))
+@@END
+@@DECL PsiQ2.coprime_orderOf_zpowerA_zpowerF
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {a y : G} {F : Subgroup.{u} G} {r α : ℕ},
+  Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+    Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+      (orderOf.{u} y).Coprime r →
+        ∀ (x : ↥(Subgroup.zpowers.{u} a)) (f : ↥F), (orderOf.{u} ↑x).Coprime (orderOf.{u} ↑f)
+@@END
+@@DECL PsiQ2.coprime_orderOf_zpower_prime_power
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {a y x f : G} {r α : ℕ},
+  Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+    Membership.mem.{u, u} (Subgroup.zpowers.{u} a) x →
+      Membership.mem.{u, u} (Subgroup.zpowers.{u} y) f →
+        (orderOf.{u} y).Coprime r → (orderOf.{u} x).Coprime (orderOf.{u} f)
+@@END
+@@DECL PsiQ2.correction_factor_of_central_factor
+∀ {H : Type u_1} [inst : Group.{u_1} H] {a c u : H} (i : ℕ),
+  (∀ (z : H), Commute.{u_1} u z) →
+    Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+        (HMul.hMul.{u_1, u_1, u_1} u a) →
+      Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} a i) c)
+        (HMul.hMul.{u_1, u_1, u_1}
+          (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} (HPow.hPow.{u_1, 0, u_1} u i)) c)
+          (HPow.hPow.{u_1, 0, u_1} a i))
+@@END
+@@DECL PsiQ2.cube_eq_one_mod_seven
+∀ (t : ℕ),
+  LT.lt.{0} t 7 → HPow.hPow.{0, 0, 0} t 3 ≡ 1 [MOD 7] → Eq.{1} t 1 ∨ Eq.{1} t 2 ∨ Eq.{1} t 4
+@@END
+@@DECL PsiQ2.cyclic_prime_index_conj_exponent
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A] [inst_3 : Subgroup.Normal.{u_1} A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            ¬IsMulCommutative.{u_1} H →
+              ∀ c ∉ A,
+                ∃ a e s,
+                  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) Top.top.{u_1} ∧
+                    Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                      LE.le.{0} 2 e ∧
+                        Eq.{u_1 + 1} ((MulAut.conjNormal.{u_1} c) a) (HPow.hPow.{u_1, 0, u_1} a s) ∧
+                          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] ∧
+                            ¬Dvd.dvd.{0} p s
+@@END
+@@DECL PsiQ2.cyclic_prime_index_conj_exponent_ambient
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A] [Subgroup.Normal.{u_1} A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            ¬IsMulCommutative.{u_1} H →
+              ∀ c ∉ A,
+                ∃ a e s,
+                  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                    Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                      LE.le.{0} 2 e ∧
+                        Eq.{u_1 + 1}
+                            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a)
+                              (Inv.inv.{u_1} c))
+                            (HPow.hPow.{u_1, 0, u_1} a s) ∧
+                          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] ∧
+                            ¬Dvd.dvd.{0} p s
+@@END
+@@DECL PsiQ2.cyclic_prime_index_conj_exponent_commutative
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e : ℕ},
+  Nat.Prime p →
+    ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A],
+      Eq.{1} (Nat.card.{u_1} ↥A) (HPow.hPow.{0, 0, 0} p e) →
+        LE.le.{0} 2 e →
+          IsMulCommutative.{u_1} H →
+            ∀ (c : H),
+              ∃ a s,
+                Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                  Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                    Eq.{u_1 + 1}
+                        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a)
+                          (Inv.inv.{u_1} c))
+                        (HPow.hPow.{u_1, 0, u_1} a s) ∧
+                      s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] ∧ ¬Dvd.dvd.{0} p s
+@@END
+@@DECL PsiQ2.cyclic_prime_power_subgroupOf_sylow
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {p : ℕ},
+  Nat.Prime p →
+    ∀ (P : Sylow.{u_1} p G) (x w : G),
+      Eq.{1} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) p →
+        Membership.mem.{u_1, u_1} (↑P) w →
+          Eq.{1} (orderOf.{u_1} w)
+              (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} ((Nat.card.{u_1} G).factorization p) 1)) →
+            IsCyclic.{u_1} ↥(Subgroup.subgroupOf.{u_1} (Subgroup.zpowers.{u_1} w) ↑P) ∧
+              Subgroup.Normal.{u_1} (Subgroup.subgroupOf.{u_1} (Subgroup.zpowers.{u_1} w) ↑P) ∧
+                Eq.{1}
+                    (Subgroup.index.{u_1} (Subgroup.subgroupOf.{u_1} (Subgroup.zpowers.{u_1} w) ↑P))
+                    p ∧
+                  ∀ (z : ↥(Subgroup.subgroupOf.{u_1} (Subgroup.zpowers.{u_1} w) ↑P)),
+                    Membership.mem.{u_1, u_1} (Subgroup.zpowers.{u_1} w) ↑↑z
+@@END
+@@DECL PsiQ2.dvd_prime_power_pred_of_prime_power_dvd_mul
+∀ {p e i : ℕ},
+  Nat.Prime p →
+    LE.le.{0} 1 e →
+      Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} p e) (HMul.hMul.{0, 0, 0} p i) →
+        Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)) i
+@@END
+@@DECL PsiQ2.equality_iff
+∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+    Eq.{1} (Fintype.card.{u} G).minFac 3 →
+      Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+        ¬Group.IsNilpotent.{u} G →
+          (Eq.{1} (PsiQ2.psiRatio.{u} G) (679 / 2623) ↔ PsiQ2.IsExtremal63.{u} G)
+@@END
+@@DECL PsiQ2.exists_card_pow_of_prime_index_in_noncommutative_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    IsPGroup.{u_1} p H →
+      ∀ (A : Subgroup.{u_1} H),
+        Eq.{1} (Subgroup.index.{u_1} A) p →
+          ¬IsMulCommutative.{u_1} H →
+            ∃ e,
+              LE.le.{0} 2 e ∧
+                Eq.{1} (Nat.card.{u_1} ↥A) (HPow.hPow.{0, 0, 0} p e) ∧
+                  Eq.{1} (Nat.card.{u_1} H) (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))
+@@END
+@@DECL PsiQ2.exists_card_pow_of_prime_index_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    IsPGroup.{u_1} p H →
+      ∀ (A : Subgroup.{u_1} H),
+        Eq.{1} (Subgroup.index.{u_1} A) p →
+          ∃ e,
+            Eq.{1} (Nat.card.{u_1} ↥A) (HPow.hPow.{0, 0, 0} p e) ∧
+              Eq.{1} (Nat.card.{u_1} H) (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))
+@@END
+@@DECL PsiQ2.exists_central_factor_of_conj_exponent
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    LE.le.{0} 2 e →
+      ∀ {a c : H},
+        Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+            Ne.{1} s 0 →
+              Eq.{u_1 + 1}
+                  (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                  (HPow.hPow.{u_1, 0, u_1} a s) →
+                Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1} →
+                  ∃ u,
+                    Eq.{u_1 + 1} u (HPow.hPow.{u_1, 0, u_1} a (HSub.hSub.{0, 0, 0} s 1)) ∧
+                      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} u p) 1 ∧
+                        (∀ (z : H), Commute.{u_1} u z) ∧
+                          Eq.{u_1 + 1}
+                            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a)
+                              (Inv.inv.{u_1} c))
+                            (HMul.hMul.{u_1, u_1, u_1} u a)
+@@END
+@@DECL PsiQ2.exists_commuting_eigenvector_of_prime_index_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s m : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} [Subgroup.Normal.{u_1} A] {a b : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 2 e →
+              Eq.{1} (orderOf.{u_1} b) p →
+                b ∉ A →
+                  Eq.{u_1 + 1}
+                      (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+                      (HPow.hPow.{u_1, 0, u_1} a s) →
+                    s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                      ¬Dvd.dvd.{0} p s →
+                        Eq.{1} (Subgroup.index.{u_1} A) p →
+                          Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+                            ∀ (φ : MulAut.{u_1} H),
+                              Eq.{u_1 + 1} (φ a) a →
+                                m.Coprime p →
+                                  Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} φ m) 1 →
+                                    (∃ x, Ne.{u_1 + 1} (φ x) x) →
+                                      ∃ c k,
+                                        c ∉ A ∧
+                                          Eq.{1} (orderOf.{u_1} c) p ∧
+                                            Eq.{u_1 + 1}
+                                                (Subgroup.zpowers.{u_1} a ⊓
+                                                  Subgroup.zpowers.{u_1} c)
+                                                Bot.bot.{u_1} ∧
+                                              Eq.{u_1 + 1}
+                                                  (Subgroup.zpowers.{u_1} a ⊔
+                                                    Subgroup.zpowers.{u_1} c)
+                                                  Top.top.{u_1} ∧
+                                                Commute.{u_1} a c ∧
+                                                  Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) ∧
+                                                    Eq.{u_1 + 1}
+                                                      (HMul.hMul.{u_1, u_1, u_1}
+                                                        (HMul.hMul.{u_1, u_1, u_1} c a)
+                                                        (Inv.inv.{u_1} c))
+                                                      (HPow.hPow.{u_1, 0, u_1} a s)
+@@END
+@@DECL PsiQ2.exists_conj_exponent_data_of_prime_index_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A] [Subgroup.Normal.{u_1} A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            LE.le.{0} (HPow.hPow.{0, 0, 0} p 2) (Nat.card.{u_1} ↥A) →
+              ∀ c ∉ A,
+                ∃ a e s,
+                  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                    Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                      LE.le.{0} 2 e ∧
+                        Eq.{u_1 + 1}
+                            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a)
+                              (Inv.inv.{u_1} c))
+                            (HPow.hPow.{u_1, 0, u_1} a s) ∧
+                          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] ∧
+                            ¬Dvd.dvd.{0} p s
+@@END
+@@DECL PsiQ2.exists_cyclic_sylow_le_zpowers
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {r : ℕ},
+  Nat.Prime r →
+    ∀ (x : G),
+      ¬Dvd.dvd.{0} r (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) →
+        ∃ P, LE.le.{u_1} (↑P) (Subgroup.zpowers.{u_1} x) ∧ IsCyclic.{u_1} ↥↑P
+@@END
+@@DECL PsiQ2.exists_direct_eigen_decomposition_of_prime_index_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p m : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A] [Subgroup.Normal.{u_1} A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            ¬IsCyclic.{u_1} H →
+              ∀ (φ : MulAut.{u_1} H),
+                (∀ (z : H), Membership.mem.{u_1, u_1} A z → Eq.{u_1 + 1} (φ z) z) →
+                  m.Coprime p →
+                    Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} φ m) 1 →
+                      (∃ x, Ne.{u_1 + 1} (φ x) x) →
+                        ∃ a c e k,
+                          Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                            Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                              LE.le.{0} 1 e ∧
+                                Eq.{1} (orderOf.{u_1} c) p ∧
+                                  c ∉ A ∧
+                                    Eq.{u_1 + 1}
+                                        (Subgroup.zpowers.{u_1} a ⊓ Subgroup.zpowers.{u_1} c)
+                                        Bot.bot.{u_1} ∧
+                                      Eq.{u_1 + 1}
+                                          (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c)
+                                          Top.top.{u_1} ∧
+                                        Commute.{u_1} a c ∧
+                                          Eq.{u_1 + 1} (φ a) a ∧
+                                            Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) ∧
+                                              ¬k ≡ 1 [MOD p]
+@@END
+@@DECL PsiQ2.exists_eigen_order_prime_not_mem_of_fixed_generator
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s m : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} [Subgroup.Normal.{u_1} A] {a b : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 2 e →
+              Eq.{1} (orderOf.{u_1} b) p →
+                b ∉ A →
+                  Eq.{u_1 + 1}
+                      (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+                      (HPow.hPow.{u_1, 0, u_1} a s) →
+                    s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                      ¬Dvd.dvd.{0} p s →
+                        Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+                          ∀ (φ : MulAut.{u_1} H),
+                            Eq.{u_1 + 1} (φ a) a →
+                              m.Coprime p →
+                                Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} φ m) 1 →
+                                  ∃ c k,
+                                    c ∉ A ∧
+                                      Eq.{1} (orderOf.{u_1} c) p ∧
+                                        Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) ∧
+                                          ¬Dvd.dvd.{0} p k ∧
+                                            Eq.{u_1 + 1}
+                                              (HMul.hMul.{u_1, u_1, u_1}
+                                                (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                                              (HPow.hPow.{u_1, 0, u_1} a s)
+@@END
+@@DECL PsiQ2.exists_eigen_order_prime_not_mem_of_fixed_generator_commutative
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e m : ℕ},
+  Nat.Prime p →
+    ∀ {A : Subgroup.{u_1} H} {a b : H},
+      IsMulCommutative.{u_1} H →
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 1 e →
+              Eq.{1} (orderOf.{u_1} b) p →
+                b ∉ A →
+                  Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+                    ∀ (φ : MulAut.{u_1} H),
+                      Eq.{u_1 + 1} (φ a) a →
+                        m.Coprime p →
+                          Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} φ m) 1 →
+                            ∃ c k,
+                              c ∉ A ∧
+                                Eq.{1} (orderOf.{u_1} c) p ∧
+                                  Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) ∧
+                                    ¬Dvd.dvd.{0} p k
+@@END
+@@DECL PsiQ2.exists_eigenvector_of_nonunipotent_form
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p v t k s : ℕ},
+  Nat.Prime p →
+    ∀ {A : Subgroup.{u_1} H} {a0 b a : H},
+      Eq.{1} (orderOf.{u_1} a0) p →
+        Eq.{1} (orderOf.{u_1} b) p →
+          (∀ (z : H), Commute.{u_1} a0 z) →
+            Membership.mem.{u_1, u_1} A a0 →
+              b ∉ A →
+                ∀ (φ : MulAut.{u_1} H),
+                  Eq.{u_1 + 1} (φ a0) a0 →
+                    Eq.{u_1 + 1} (φ b)
+                        (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} b v)
+                          (HPow.hPow.{u_1, 0, u_1} a0 t)) →
+                      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} b v) (HPow.hPow.{u_1, 0, u_1} b k) →
+                        LE.le.{0} 2 k →
+                          LT.lt.{0} k p →
+                            Eq.{u_1 + 1}
+                                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a)
+                                  (Inv.inv.{u_1} b))
+                                (HPow.hPow.{u_1, 0, u_1} a s) →
+                              ∃ c ∉ A,
+                                Eq.{1} (orderOf.{u_1} c) p ∧
+                                  Eq.{u_1 + 1} (φ c) (HPow.hPow.{u_1, 0, u_1} c k) ∧
+                                    Eq.{u_1 + 1}
+                                      (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a)
+                                        (Inv.inv.{u_1} c))
+                                      (HPow.hPow.{u_1, 0, u_1} a s)
+@@END
+@@DECL PsiQ2.exists_fixed_pow_orderOf_eq_prime
+∀ {K : Type u_1} [inst : Group.{u_1} K] [Fintype.{u_1} K] [IsCyclic.{u_1} K] {p a : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p a) →
+      ∀ (φ : MulAut.{u_1} K) {x : K},
+        Ne.{u_1 + 1} x 1 →
+          Eq.{u_1 + 1} (φ x) x → ∃ z, Eq.{u_1 + 1} (φ z) z ∧ Eq.{1} (orderOf.{u_1} z) p
+@@END
+@@DECL PsiQ2.exists_moved_sylow_element_of_nonnilpotent
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {p : ℕ} [Fact (Nat.Prime p)]
+  (P : Sylow.{u_1} p G) [inst_3 : Subgroup.Normal.{u_1} ↑P] {K : Subgroup.{u_1} G}
+  [IsCyclic.{u_1} ↥K] {y : G},
+  Subgroup.IsComplement'.{u_1} (↑P) K →
+    Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} y) K →
+      ¬Group.IsNilpotent.{u_1} G → ∃ z, Ne.{u_1 + 1} ((MulAut.conjNormal.{u_1} y) z) z
+@@END
+@@DECL PsiQ2.exists_mul_add_pow_one_add
+∀ (m d j : ℕ),
+  Dvd.dvd.{0} m (HMul.hMul.{0, 0, 0} d d) →
+    ∃ t,
+      Eq.{1} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 d) j)
+        (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} j d))
+          (HMul.hMul.{0, 0, 0} t m))
+@@END
+@@DECL PsiQ2.exists_mul_modEq_of_coprime_prime
+∀ {p d t : ℕ}, Nat.Prime p → d.Coprime p → ∃ l, t ≡ HMul.hMul.{0, 0, 0} l d [MOD p]
+@@END
+@@DECL PsiQ2.exists_normal_cyclic_sylow_of_prime_index
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    ∀ (x : G),
+      LT.lt.{0} (Subgroup.index.{u} (Subgroup.zpowers.{u} x)) p →
+        ∃ P, Subgroup.Normal.{u} ↑P ∧ IsCyclic.{u} ↥↑P
+@@END
+@@DECL PsiQ2.exists_normal_cyclic_sylow_of_small_index
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {r : ℕ},
+  Nat.Prime r →
+    Dvd.dvd.{0} r (Nat.card.{u_1} G) →
+      ¬Dvd.dvd.{0} 2 (Nat.card.{u_1} G) →
+        ∀ (x : G),
+          LT.lt.{0} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) (HMul.hMul.{0, 0, 0} 2 r) →
+            ¬Dvd.dvd.{0} r (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) →
+              ∃ P, Subgroup.Normal.{u_1} ↑P ∧ IsCyclic.{u_1} ↥↑P
+@@END
+@@DECL PsiQ2.exists_normal_sylow_of_cyclic_smaller_sylow
+∀ (G : Type u) [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u} G).maxPrimeFac p →
+      (∀ (q : ℕ),
+          Nat.Prime q →
+            Dvd.dvd.{0} q (Nat.card.{u} G) →
+              LT.lt.{0} q p → ∀ (Q : Sylow.{u} q G), IsCyclic.{u} ↥↑Q) →
+        ∃ P, Subgroup.Normal.{u} ↑P
+@@END
+@@DECL PsiQ2.exists_not_mem_of_prime_index
+∀ {H : Type u_1} [inst : Group.{u_1} H] {p : ℕ},
+  Nat.Prime p → ∀ (A : Subgroup.{u_1} H), Eq.{1} (Subgroup.index.{u_1} A) p → ∃ g, g ∉ A
+@@END
+@@DECL PsiQ2.exists_orderOf_large_of_psiC_le
+∀ (H : Type u_1) [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H],
+  LT.lt.{0} 1 (Fintype.card.{u_1} H) →
+    LE.le.{0} (PsiQ2.psiC (Fintype.card.{u_1} H)) (PsiQ2.psi.{u_1} H) →
+      ∃ x,
+        LT.lt.{0} (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{u_1} H) ↑(Fintype.card.{u_1} H).maxPrimeFac)
+          ↑(orderOf.{u_1} x)
+@@END
+@@DECL PsiQ2.exists_order_prime_not_mem_of_exponent_data
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} [Subgroup.Normal.{u_1} A] {a c : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 2 e →
+              Eq.{1} (Subgroup.index.{u_1} A) p →
+                Eq.{u_1 + 1}
+                    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                    (HPow.hPow.{u_1, 0, u_1} a s) →
+                  s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                    ¬Dvd.dvd.{0} p s →
+                      Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c)
+                          Top.top.{u_1} →
+                        c ∉ A → ¬IsCyclic.{u_1} H → ∃ b ∉ A, Eq.{1} (orderOf.{u_1} b) p
+@@END
+@@DECL PsiQ2.exists_order_prime_not_mem_of_prime_index_card_prime_sq
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    ∀ (A : Subgroup.{u_1} H),
+      Eq.{1} (Subgroup.index.{u_1} A) p →
+        Eq.{1} (Nat.card.{u_1} H) (HPow.hPow.{0, 0, 0} p 2) →
+          ¬IsCyclic.{u_1} H → ∃ c ∉ A, Eq.{1} (orderOf.{u_1} c) p
+@@END
+@@DECL PsiQ2.exists_order_prime_not_mem_of_prime_index_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A] [Subgroup.Normal.{u_1} A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            ¬IsCyclic.{u_1} H → ∃ b ∉ A, Eq.{1} (orderOf.{u_1} b) p
+@@END
+@@DECL PsiQ2.exists_order_prime_outside_of_correction
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} {a c u : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          c ∉ A →
+            (∀ (z : H), Commute.{u_1} u z) →
+              Eq.{u_1 + 1}
+                  (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                  (HMul.hMul.{u_1, u_1, u_1} u a) →
+                Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} u p) 1 →
+                  Membership.mem.{u_1, u_1} (Subgroup.zpowers.{u_1} (HPow.hPow.{u_1, 0, u_1} a p))
+                      (HPow.hPow.{u_1, 0, u_1} c p) →
+                    ∃ b ∉ A, Eq.{1} (orderOf.{u_1} b) p
+@@END
+@@DECL PsiQ2.exists_pow_mul_pow_eq_of_sup_eq_top
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {A : Subgroup.{u_1} H}
+  [Subgroup.Normal.{u_1} A] {a b : H},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+    Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+      ∀ (x : H),
+        ∃ i j,
+          Eq.{u_1 + 1} x
+            (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} b j) (HPow.hPow.{u_1, 0, u_1} a i))
+@@END
+@@DECL PsiQ2.exists_prime_layer_form_of_pow_eq_one
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} [Subgroup.Normal.{u_1} A] {a b x : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 2 e →
+              Eq.{1} (orderOf.{u_1} b) p →
+                Eq.{u_1 + 1}
+                    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+                    (HPow.hPow.{u_1, 0, u_1} a s) →
+                  s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                    ¬Dvd.dvd.{0} p s →
+                      Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+                        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} x p) 1 →
+                          ∃ v t,
+                            Eq.{u_1 + 1} x
+                              (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} b v)
+                                (HPow.hPow.{u_1, 0, u_1}
+                                  (HPow.hPow.{u_1, 0, u_1} a
+                                    (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)))
+                                  t))
+@@END
+@@DECL PsiQ2.exists_prime_power_mem_normal_sylow_of_prime_index
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {p : ℕ},
+  Nat.Prime p →
+    ∀ (P : Sylow.{u_1} p G) [hPnormal : Subgroup.Normal.{u_1} ↑P] (x : G),
+      Eq.{1} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) p →
+        ∃ w,
+          Membership.mem.{u_1, u_1} (Subgroup.zpowers.{u_1} x) w ∧
+            Membership.mem.{u_1, u_1} (↑P) w ∧
+              Eq.{1} (orderOf.{u_1} w)
+                (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} ((Nat.card.{u_1} G).factorization p) 1))
+@@END
+@@DECL PsiQ2.exists_zpowers_index_lt_maxPrimeFac_of_psiC_le
+∀ (H : Type u_1) [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H],
+  LT.lt.{0} 1 (Fintype.card.{u_1} H) →
+    LE.le.{0} (PsiQ2.psiC (Fintype.card.{u_1} H)) (PsiQ2.psi.{u_1} H) →
+      ∃ x,
+        LT.lt.{0} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x))
+          (Fintype.card.{u_1} H).maxPrimeFac
+@@END
+@@DECL PsiQ2.exists_zpowers_index_lt_two_of_large_ratio
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  Eq.{1} (Fintype.card.{u} G).minFac 3 →
+    Eq.{1} (Fintype.card.{u} G).maxPrimeFac r →
+      LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) →
+        ∃ x, LT.lt.{0} (Subgroup.index.{u} (Subgroup.zpowers.{u} x)) (HMul.hMul.{0, 0, 0} 2 r)
+@@END
+@@DECL PsiQ2.exists_zpowers_index_lt_two_of_large_ratio_of_ge
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {r : ℕ},
+  Eq.{1} (Fintype.card.{u_1} G).minFac 3 →
+    Eq.{1} (Fintype.card.{u_1} G).maxPrimeFac r →
+      LE.le.{0} (679 / 2623) (PsiQ2.psiRatio.{u_1} G) →
+        ∃ x, LT.lt.{0} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) (HMul.hMul.{0, 0, 0} 2 r)
+@@END
+@@DECL PsiQ2.false_of_nilpotent_case
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G],
+  ¬Group.IsNilpotent.{u} G → Group.IsNilpotent.{u} G → False
+@@END
+@@DECL PsiQ2.false_of_primeIndexCase3
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.Thm9Statement.{u} →
+    PsiQ2.Lemma24Statement.{u} →
+      ∀ {r : ℕ},
+        Nat.Prime r →
+          LE.le.{0} 5 r →
+            ∀ (P : Sylow.{u} r G) (F : Subgroup.{u} G),
+              PsiQ2.PrimeIndexCase3.{u} r (↑P) F →
+                LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) → False
+@@END
+@@DECL PsiQ2.false_of_primeIndexCase3_of_ge
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.Lemma24Statement.{u} →
+    ∀ {r : ℕ},
+      Nat.Prime r →
+        LE.le.{0} 5 r →
+          ∀ (P : Sylow.{u} r G) (F : Subgroup.{u} G),
+            PsiQ2.PrimeIndexCase3.{u} r (↑P) F →
+              LE.le.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) → False
+@@END
+@@DECL PsiQ2.false_of_primeIndexCase3_v2
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.Lemma24Statement.{u} →
+    ∀ {r : ℕ},
+      Nat.Prime r →
+        LE.le.{0} 5 r →
+          ∀ (P : Sylow.{u} r G) (F : Subgroup.{u} G),
+            PsiQ2.PrimeIndexCase3.{u} r (↑P) F →
+              LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) → False
+@@END
+@@DECL PsiQ2.final_arith
+∀ {u z c : ℚ},
+  LE.le.{0} 0 u →
+    LE.le.{0} u (7 / 43) →
+      LE.le.{0} 0 z →
+        LE.le.{0} z (7 / 61) →
+          LE.le.{0} c 1 →
+            LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 u) z)
+                (HMul.hMul.{0, 0, 0} u c))
+              (679 / 2623)
+@@END
+@@DECL PsiQ2.final_arith_eq
+∀ {u z c : ℚ},
+  LE.le.{0} 0 u →
+    LE.le.{0} u (7 / 43) →
+      LE.le.{0} 0 z →
+        LE.le.{0} z (7 / 61) →
+          LE.le.{0} c 1 →
+            Eq.{1}
+                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 u) z)
+                  (HMul.hMul.{0, 0, 0} u c))
+                (679 / 2623) →
+              Eq.{1} u (7 / 43) ∧ Eq.{1} z (7 / 61) ∧ Eq.{1} c 1
+@@END
+@@DECL PsiQ2.finset_min_mul_prod_add_one_le_max_succ_mul_prod
+∀ (s : Finset.{0} ℕ) (h : Finset.Nonempty.{0} s),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (Finset.min'.{0} s h) (∏ x ∈ s, HAdd.hAdd.{0, 0, 0} x 1))
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Finset.max'.{0} s h) 1) (∏ x ∈ s, x))
+@@END
+@@DECL PsiQ2.fintypeG63
+Fintype.{0} PsiQ2.G63
+@@END
+@@DECL PsiQ2.fixes_p_torsion_of_fixed_order_prime
+∀ {K : Type u_1} [inst : CommGroup.{u_1} K] [Fintype.{u_1} K] [IsCyclic.{u_1} K] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p a) →
+        ∀ (φ : MulAut.{u_1} K) {z : K},
+          Eq.{1} (orderOf.{u_1} z) p →
+            Eq.{u_1 + 1} (φ z) z →
+              ∀ (w : K), Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} w p) 1 → Eq.{u_1 + 1} (φ w) w
+@@END
+@@DECL PsiQ2.hlmF
+ℚ → ℚ
+@@END
+@@DECL PsiQ2.hlmF_five
+Eq.{1} (PsiQ2.hlmF 5) (121 / 521)
+@@END
+@@DECL PsiQ2.hlmF_le_121_521
+∀ {r : ℕ}, LE.le.{0} 5 r → LE.le.{0} (PsiQ2.hlmF ↑r) (121 / 521)
+@@END
+@@DECL PsiQ2.hom_c9_ext
+∀ {M : Type u_1} [inst : Monoid.{u_1} M] {f g : MonoidHom.{0, u_1} PsiQ2.C9 M},
+  Eq.{u_1 + 1} (f PsiQ2.c9gen) (g PsiQ2.c9gen) → Eq.{u_1 + 1} f g
+@@END
+@@DECL PsiQ2.idTotientAF
+ArithmeticFunction.{0} ℕ
+@@END
+@@DECL PsiQ2.idTotientAF_apply
+∀ (n : ℕ), Eq.{1} (PsiQ2.idTotientAF n) (HMul.hMul.{0, 0, 0} n n.totient)
+@@END
+@@DECL PsiQ2.inlAction
+{N : Type u_1} →
+  {H₁ : Type u_2} →
+    {H₂ : Type u_3} →
+      [inst : Group.{u_1} N] →
+        [inst_1 : Group.{u_2} H₁] →
+          [inst_2 : Group.{u_3} H₂] →
+            MonoidHom.{max u_3 u_2, u_1} (Prod.{u_2, u_3} H₁ H₂) (MulAut.{u_1} N) →
+              MonoidHom.{u_2, u_1} H₁ (MulAut.{u_1} N)
+@@END
+@@DECL PsiQ2.inl_mul_inr_mk
+∀ (n : PsiQ2.C7) (g : PsiQ2.C9),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (SemidirectProduct.inl.{0, 0} n) (SemidirectProduct.inr.{0, 0} g))
+    (SemidirectProduct.mk.{0, 0} n g)
+@@END
+@@DECL PsiQ2.inr_mul_inl
+∀ (g : PsiQ2.C9) (n : PsiQ2.C7),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (SemidirectProduct.inr.{0, 0} g) (SemidirectProduct.inl.{0, 0} n))
+    (HMul.hMul.{0, 0, 0} (SemidirectProduct.inl.{0, 0} ((PsiQ2.c9Action g) n))
+      (SemidirectProduct.inr.{0, 0} g))
+@@END
+@@DECL PsiQ2.isComplement'_P63_F63
+Subgroup.IsComplement'.{0} PsiQ2.P63 PsiQ2.F63
+@@END
+@@DECL PsiQ2.isConj_mul_of_fixedPointFree
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] (f : ↥F),
+  MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f) →
+    ∀ (x : ↥P), IsConj.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f) ↑f
+@@END
+@@DECL PsiQ2.isConj_mul_of_fixedPointFree_of_action
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {B F : Subgroup.{u} G}
+  (action : MonoidHom.{u, u} (↥F) (MulAut.{u} ↥B)),
+  (∀ (f : ↥F) (x : ↥B),
+      Eq.{u + 1} (↑((action f) x))
+        (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑f ↑x) (Inv.inv.{u} ↑f))) →
+    ∀ (f : ↥F),
+      MonoidHom.FixedPointFree.{u} ⇑(action f) →
+        ∀ (x : ↥B), IsConj.{u} (HMul.hMul.{u, u, u} ↑x ↑f) ↑f
+@@END
+@@DECL PsiQ2.isCyclic_F63
+IsCyclic.{0} ↥PsiQ2.F63
+@@END
+@@DECL PsiQ2.isCyclic_P63
+IsCyclic.{0} ↥PsiQ2.P63
+@@END
+@@DECL PsiQ2.isCyclic_of_psiC_le_psi
+∀ {H : Type u} [inst : Group.{u} H] [inst_1 : Fintype.{u} H],
+  LE.le.{0} (PsiQ2.psiC (Fintype.card.{u} H)) (PsiQ2.psi.{u} H) → IsCyclic.{u} H
+@@END
+@@DECL PsiQ2.isCyclic_sylow_of_exists_cyclic
+∀ (G : Type u_1) [inst : Group.{u_1} G] [Finite.{u_1 + 1} G] {q : ℕ},
+  Nat.Prime q →
+    ∀ {Q0 : Sylow.{u_1} q G}, IsCyclic.{u_1} ↥↑Q0 → ∀ (Q : Sylow.{u_1} q G), IsCyclic.{u_1} ↥↑Q
+@@END
+@@DECL PsiQ2.isMultiplicative_idTotientAF
+ArithmeticFunction.IsMultiplicative.{0} PsiQ2.idTotientAF
+@@END
+@@DECL PsiQ2.isMultiplicative_psiAF
+ArithmeticFunction.IsMultiplicative.{0} PsiQ2.psiAF
+@@END
+@@DECL PsiQ2.isMultiplicative_totientAF
+ArithmeticFunction.IsMultiplicative.{0} PsiQ2.totientAF
+@@END
+@@DECL PsiQ2.isPGroup_of_minFac_eq_maxPrimeFac
+∀ (G : Type u_1) [inst : Group.{u_1} G] [Finite.{u_1 + 1} G] {p : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u_1} G).minFac p →
+      Eq.{1} (Nat.card.{u_1} G).maxPrimeFac p → IsPGroup.{u_1} p G
+@@END
+@@DECL PsiQ2.isPrimePow_of_minFac_eq_maxPrimeFac
+∀ {n : ℕ}, Ne.{1} n 1 → Eq.{1} n.minFac n.maxPrimeFac → IsPrimePow.{0} n
+@@END
+@@DECL PsiQ2.iterate_eq_pow_mul_of_fixed
+∀ {K : Type u_1} [inst : CommGroup.{u_1} K] (φ : MulAut.{u_1} K) {x g : K},
+  Eq.{u_1 + 1} (φ x) x →
+    Eq.{u_1 + 1} (φ g) (HMul.hMul.{u_1, u_1, u_1} x g) →
+      ∀ (n : ℕ),
+        Eq.{u_1 + 1} (Nat.iterate.{u_1 + 1} (⇑φ) n g)
+          (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} x n) g)
+@@END
+@@DECL PsiQ2.lcm_orderOf_zpower_pair_eq_left_of_ne_one
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b : G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        Eq.{1} (orderOf.{u} b) r →
+          Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+            ∀ (x : ↥(Subgroup.zpowers.{u} a)) (z : ↥(Subgroup.zpowers.{u} b)),
+              Ne.{u + 1} x 1 → Eq.{1} ((orderOf.{u} ↑x).lcm (orderOf.{u} ↑z)) (orderOf.{u} ↑x)
+@@END
+@@DECL PsiQ2.lcm_pair_sum_arithmetic
+∀ (r X : ℕ),
+  LT.lt.{0} 0 r →
+    LT.lt.{0} 0 X →
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} X
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1)
+            (HAdd.hAdd.{0, 0, 0} r (HSub.hSub.{0, 0, 0} X 1))))
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} r X)
+          (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2))
+@@END
+@@DECL PsiQ2.le_normalizer_of_le_of_isCyclic
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {C P : Subgroup.{u_1} G}
+  [IsCyclic.{u_1} ↥C], LE.le.{u_1} P C → LE.le.{u_1} C (Subgroup.normalizer.{u_1} ↑P)
+@@END
+@@DECL PsiQ2.lemma24Statement_proved
+PsiQ2.Lemma24Statement.{u}
+@@END
+@@DECL PsiQ2.lemma24_case3_proved
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  Nat.Prime r →
+    Ne.{1} r 2 →
+      ∀ {P F : Subgroup.{u} G},
+        PsiQ2.PrimeIndexCase3.{u} r P F →
+          LT.lt.{0} (PsiQ2.psi.{u} G) (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u} ↥P) (PsiQ2.psi.{u} ↥F))
+@@END
+@@DECL PsiQ2.main
+∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G], PsiQ2.ResidualQ2Statement.{u} G
+@@END
+@@DECL PsiQ2.main_conditional
+PsiQ2.AAIStatement.{u} →
+  PsiQ2.Thm9Statement.{u} →
+    PsiQ2.Thm31Statement.{u} →
+      ∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G], PsiQ2.ResidualQ2Statement.{u} G
+@@END
+@@DECL PsiQ2.main_conditional_v2
+PsiQ2.AAIStatement.{u} →
+  PsiQ2.Thm31Statement.{u} →
+    ∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G], PsiQ2.ResidualQ2Statement.{u} G
+@@END
+@@DECL PsiQ2.main_conditional_v3
+PsiQ2.Thm31Statement.{u} →
+  ∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G], PsiQ2.ResidualQ2Statement.{u} G
+@@END
+@@DECL PsiQ2.main_conditional_with_lemma24
+PsiQ2.AAIStatement.{u} →
+  PsiQ2.Thm9Statement.{u} →
+    PsiQ2.Thm31Statement.{u} →
+      PsiQ2.Lemma24Statement.{u} →
+        ∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+          PsiQ2.ResidualQ2Statement.{u} G
+@@END
+@@DECL PsiQ2.main_sharp
+∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+    Eq.{1} (Fintype.card.{u} G).minFac 3 →
+      Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+        ¬Group.IsNilpotent.{u} G →
+          LE.le.{0} (PsiQ2.psiRatio.{u} G) (679 / 2623) ∧
+            (Eq.{1} (PsiQ2.psiRatio.{u} G) (679 / 2623) ↔ PsiQ2.IsExtremal63.{u} G)
+@@END
+@@DECL PsiQ2.map_zpowers_subtype
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} (a : ↥P),
+  Eq.{u_1 + 1} (Subgroup.map.{u_1, u_1} (Subgroup.subtype.{u_1} P) (Subgroup.zpowers.{u_1} a))
+    (Subgroup.zpowers.{u_1} ↑a)
+@@END
+@@DECL PsiQ2.maxPrimeFac_complement_sylow_eq
+∀ (G : Type u_1) [inst : Group.{u_1} G] [Finite.{u_1 + 1} G] {p q : ℕ},
+  Nat.Prime p →
+    Nat.Prime q →
+      Ne.{1} p q →
+        Eq.{1} (Nat.card.{u_1} G).maxPrimeFac p →
+          ∀ {N Q : Subgroup.{u_1} G},
+            Subgroup.IsComplement'.{u_1} N Q →
+              (∃ e, Eq.{1} (Nat.card.{u_1} ↥Q) (HPow.hPow.{0, 0, 0} q e)) →
+                Eq.{1} (Nat.card.{u_1} ↥N).maxPrimeFac p
+@@END
+@@DECL PsiQ2.maxPrimeFac_mul_totient_ge
+∀ (n : ℕ), LT.lt.{0} 1 n → LE.le.{0} n (HMul.hMul.{0, 0, 0} n.maxPrimeFac n.totient)
+@@END
+@@DECL PsiQ2.mem_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G} {f : ↥F},
+  Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f ↔
+    ∀ (x : ↥P), Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f) (HMul.hMul.{u_1, u_1, u_1} ↑f ↑x)
+@@END
+@@DECL PsiQ2.mem_centralizerIn_P63_F63
+∀ (g : PsiQ2.C9),
+  Membership.mem.{0, 0} (PsiQ2.centralizerIn.{0} PsiQ2.P63 PsiQ2.F63) (PsiQ2.c9EquivF63 g) ↔
+    Eq.{1} (PsiQ2.c9Action g) 1
+@@END
+@@DECL PsiQ2.mem_closure_prime_layer_of_pow_eq_one
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {A : Subgroup.{u_1} H} [Subgroup.Normal.{u_1} A] {a b x : H},
+        Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            LE.le.{0} 2 e →
+              Eq.{1} (orderOf.{u_1} b) p →
+                Eq.{u_1 + 1}
+                    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a) (Inv.inv.{u_1} b))
+                    (HPow.hPow.{u_1, 0, u_1} a s) →
+                  s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+                    ¬Dvd.dvd.{0} p s →
+                      Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} b) Top.top.{u_1} →
+                        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} x p) 1 →
+                          Membership.mem.{u_1, u_1}
+                            (Subgroup.closure.{u_1}
+                              (insert.{u_1, u_1}
+                                (HPow.hPow.{u_1, 0, u_1} a
+                                  (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)))
+                                (singleton.{u_1, u_1} b)))
+                            x
+@@END
+@@DECL PsiQ2.mem_normal_sylow_of_orderOf_prime_power
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {p e : ℕ} [Fact (Nat.Prime p)]
+  (P : Sylow.{u_1} p G) [hPnormal : Subgroup.Normal.{u_1} ↑P] {g : G},
+  Eq.{1} (orderOf.{u_1} g) (HPow.hPow.{0, 0, 0} p e) → Membership.mem.{u_1, u_1} (↑P) g
+@@END
+@@DECL PsiQ2.mem_normalizer_zpowers_of_conj_pow
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {x y : G} (k : ℕ),
+  Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y x) (Inv.inv.{u} y))
+      (HPow.hPow.{u, 0, u} x k) →
+    Membership.mem.{u, u} (Subgroup.normalizer.{u} ↑(Subgroup.zpowers.{u} x)) y
+@@END
+@@DECL PsiQ2.mem_zpowers_pow_of_order_le_prime_pow
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e : ℕ},
+  Nat.Prime p →
+    LE.le.{0} 1 e →
+      ∀ {a x : H},
+        Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+          Membership.mem.{u_1, u_1} (Subgroup.zpowers.{u_1} a) x →
+            LE.le.{0} (orderOf.{u_1} x) (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)) →
+              Membership.mem.{u_1, u_1} (Subgroup.zpowers.{u_1} (HPow.hPow.{u_1, 0, u_1} a p)) x
+@@END
+@@DECL PsiQ2.minFac_card_sylow_of_not_cyclic
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  Nat.Prime r → ∀ (P : Sylow.{u} r G), ¬IsCyclic.{u} ↥↑P → Eq.{1} (Fintype.card.{u} ↥↑P).minFac r
+@@END
+@@DECL PsiQ2.minFac_div_maxPrimeFac_succ_le_prod_prime_ratio
+∀ {n : ℕ},
+  LT.lt.{0} 1 n →
+    LE.le.{0} (HDiv.hDiv.{0, 0, 0} (↑n.minFac) (HAdd.hAdd.{0, 0, 0} (↑n.maxPrimeFac) 1))
+      (∏ p ∈ n.primeFactors, HDiv.hDiv.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (↑p) 1))
+@@END
+@@DECL PsiQ2.modEq_one_prime_pow_pred_of_mulAut
+∀ {A : Type u_1} [inst : Group.{u_1} A] {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      LE.le.{0} 2 e →
+        ∀ (φ : MulAut.{u_1} A) (a : A),
+          Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+            Eq.{u_1 + 1} ((HPow.hPow.{u_1, 0, u_1} φ p) a) a →
+              Eq.{u_1 + 1} (φ a) (HPow.hPow.{u_1, 0, u_1} a s) →
+                s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)]
+@@END
+@@DECL PsiQ2.modEq_one_prime_pow_pred_of_pow_prime_modEq_one
+∀ {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      LE.le.{0} 2 e →
+        HPow.hPow.{0, 0, 0} s p ≡ 1 [MOD HPow.hPow.{0, 0, 0} p e] →
+          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)]
+@@END
+@@DECL PsiQ2.mulAut_apply_eq_self_of_fixed_zpower_generators
+∀ {H : Type u_1} [inst : Group.{u_1} H] {a c : H} (φ : MulAut.{u_1} H),
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1} →
+    Eq.{u_1 + 1} (φ a) a → Eq.{u_1 + 1} (φ c) c → ∀ (x : H), Eq.{u_1 + 1} (φ x) x
+@@END
+@@DECL PsiQ2.mulAut_c7_ext
+∀ {α β : MulAut.{0} PsiQ2.C7}, Eq.{1} (α PsiQ2.c7gen) (β PsiQ2.c7gen) → Eq.{1} α β
+@@END
+@@DECL PsiQ2.mulAut_c7_orderOf_three
+∀ (α : MulAut.{0} PsiQ2.C7),
+  Eq.{1} (orderOf.{0} α) 3 →
+    Eq.{1} α PsiQ2.c7AutTwo ∨ Eq.{1} α (HPow.hPow.{0, 0, 0} PsiQ2.c7AutTwo 2)
+@@END
+@@DECL PsiQ2.mulAut_conjNormal_apply_eq_self_of_commute
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} [inst_1 : Subgroup.Normal.{u_1} P]
+  {y z : G},
+  Commute.{u_1} z y →
+    ∀ (hz : Membership.mem.{u_1, u_1} P z),
+      Eq.{u_1 + 1} ((MulAut.conjNormal.{u_1} y) (Subtype.mk.{u_1 + 1} z hz))
+        (Subtype.mk.{u_1 + 1} z hz)
+@@END
+@@DECL PsiQ2.mulAut_conjNormal_apply_eq_self_of_commute_subtype
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} [inst_1 : Subgroup.Normal.{u_1} P]
+  {y : G} {z : ↥P}, Commute.{u_1} (↑z) y → Eq.{u_1 + 1} ((MulAut.conjNormal.{u_1} y) z) z
+@@END
+@@DECL PsiQ2.mulAut_eq_one_of_card_prime_pow_of_fixes_p_torsion
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (a : ℕ) {K : Type u_1} [inst : CommGroup.{u_1} K] [Fintype.{u_1} K] [IsCyclic.{u_1} K],
+      Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p a) →
+        ∀ (φ : MulAut.{u_1} K),
+          (orderOf.{u_1} φ).Coprime p →
+            (∀ (z : K), Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} z p) 1 → Eq.{u_1 + 1} (φ z) z) →
+              Eq.{u_1 + 1} φ 1
+@@END
+@@DECL PsiQ2.mulAut_eq_one_of_fixed_nontrivial
+∀ {K : Type u_1} [inst : CommGroup.{u_1} K] [Fintype.{u_1} K] [IsCyclic.{u_1} K] {p a : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p a) →
+      ∀ (φ : MulAut.{u_1} K),
+        (orderOf.{u_1} φ).Coprime p →
+          ∀ {x : K}, Ne.{u_1 + 1} x 1 → Eq.{u_1 + 1} (φ x) x → Eq.{u_1 + 1} φ 1
+@@END
+@@DECL PsiQ2.mulAut_pow_apply
+∀ {K : Type u_1} [inst : Group.{u_1} K] (φ : MulAut.{u_1} K) (n : ℕ) (x : K),
+  Eq.{u_1 + 1} ((HPow.hPow.{u_1, 0, u_1} φ n) x) (Nat.iterate.{u_1 + 1} (⇑φ) n x)
+@@END
+@@DECL PsiQ2.mulAut_pow_apply_eq_pow
+∀ {A : Type u_1} [inst : Group.{u_1} A] (φ : MulAut.{u_1} A) (a : A) (s n : ℕ),
+  Eq.{u_1 + 1} (φ a) (HPow.hPow.{u_1, 0, u_1} a s) →
+    Eq.{u_1 + 1} ((HPow.hPow.{u_1, 0, u_1} φ n) a)
+      (HPow.hPow.{u_1, 0, u_1} a (HPow.hPow.{0, 0, 0} s n))
+@@END
+@@DECL PsiQ2.mulAut_trivial_or_fixedPointFree
+∀ {K : Type u_1} [inst : CommGroup.{u_1} K] [Fintype.{u_1} K] [IsCyclic.{u_1} K] {p a : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u_1} K) (HPow.hPow.{0, 0, 0} p a) →
+      ∀ (φ : MulAut.{u_1} K),
+        (orderOf.{u_1} φ).Coprime p → Eq.{u_1 + 1} φ 1 ∨ MonoidHom.FixedPointFree.{u_1} ⇑φ
+@@END
+@@DECL PsiQ2.mulEquivProdOfCentralisingComplement
+{G : Type u} →
+  [inst : Group.{u} G] →
+    [Fintype.{u} G] →
+      {P F : Subgroup.{u} G} →
+        Subgroup.IsComplement'.{u} P F →
+          (∀ (f : ↥F), Membership.mem.{u, u} (PsiQ2.centralizerIn.{u} P F) f) →
+            MulEquiv.{u, u} (Prod.{u, u} ↥P ↥F) G
+@@END
+@@DECL PsiQ2.mulEquivSemidirectConjAct
+{G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [Fintype.{u_1} G] →
+      {P F : Subgroup.{u_1} G} →
+        [inst_2 : Subgroup.Normal.{u_1} P] →
+          Subgroup.IsComplement'.{u_1} P F →
+            MulEquiv.{u_1, u_1} (SemidirectProduct.{u_1, u_1} (↥P) (↥F) (PsiQ2.conjAct.{u_1} P F)) G
+@@END
+@@DECL PsiQ2.normal_of_prime_index_in_pgroup
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    IsPGroup.{u_1} p H →
+      ∀ (A : Subgroup.{u_1} H), Eq.{1} (Subgroup.index.{u_1} A) p → Subgroup.Normal.{u_1} A
+@@END
+@@DECL PsiQ2.not_isCyclic_of_primeIndexCase3
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {P F : Subgroup.{u} G} {r : ℕ},
+  Nat.Prime r → PsiQ2.PrimeIndexCase3.{u} r P F → ¬IsCyclic.{u} ↥P
+@@END
+@@DECL PsiQ2.not_mem_of_mulAut_mem_of_fixed_generator
+∀ {H : Type u_1} [inst : Group.{u_1} H] {A : Subgroup.{u_1} H} {a b : H},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A →
+    ∀ (φ : MulAut.{u_1} H), Eq.{u_1 + 1} (φ a) a → b ∉ A → φ b ∉ A
+@@END
+@@DECL PsiQ2.not_nilpotent_G63
+¬Group.IsNilpotent.{0} PsiQ2.G63
+@@END
+@@DECL PsiQ2.not_nilpotent_of_centralising_complement
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {P F : Subgroup.{u} G} [IsCyclic.{u} ↥P],
+  Subgroup.IsComplement'.{u} P F →
+    (∀ (f : ↥F), Membership.mem.{u, u} (PsiQ2.centralizerIn.{u} P F) f) →
+      ¬Group.IsNilpotent.{u} G → ¬Group.IsNilpotent.{u} ↥F
+@@END
+@@DECL PsiQ2.not_prime_pow_dvd_cyclotomic_sum_of_modEq_one
+∀ {p e s : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      LE.le.{0} 2 e →
+        ¬Dvd.dvd.{0} p s →
+          s ≡ 1 [MOD HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1)] →
+            ¬Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} p e) (∑ i ∈ Finset.range p, HPow.hPow.{0, 0, 0} s i)
+@@END
+@@DECL PsiQ2.odd_of_maxPrimeFac_of_nonnilpotent
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {p : ℕ},
+  Nat.Prime p → Eq.{1} (Nat.card.{u_1} G).maxPrimeFac p → ¬Group.IsNilpotent.{u_1} G → Odd.{0} p
+@@END
+@@DECL PsiQ2.one_lt_card_sylow_of_dvd
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Dvd.dvd.{0} p (Nat.card.{u} G) → ∀ (P : Sylow.{u} p G), LT.lt.{0} 1 (Fintype.card.{u} ↥↑P)
+@@END
+@@DECL PsiQ2.orderOf_apply_c9gen_of_card_ker
+∀ (φ : MonoidHom.{0, 0} PsiQ2.C9 (MulAut.{0} PsiQ2.C7)),
+  Eq.{1} (Nat.card.{0} ↥(MonoidHom.ker.{0, 0} φ)) 3 → Eq.{1} (orderOf.{0} (φ PsiQ2.c9gen)) 3
+@@END
+@@DECL PsiQ2.orderOf_c7AutTwo
+Eq.{1} (orderOf.{0} PsiQ2.c7AutTwo) 3
+@@END
+@@DECL PsiQ2.orderOf_c7gen
+Eq.{1} (orderOf.{0} PsiQ2.c7gen) 7
+@@END
+@@DECL PsiQ2.orderOf_c9gen
+Eq.{1} (orderOf.{0} PsiQ2.c9gen) 9
+@@END
+@@DECL PsiQ2.orderOf_conjAct_gen_eq_three'
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P],
+  Eq.{1} (HMul.hMul.{0, 0, 0} (Nat.card.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F)) 3)
+      (Nat.card.{u_1} ↥F) →
+    ∀ {y : ↥F},
+      Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} y) Top.top.{u_1} →
+        Eq.{1} (orderOf.{u_1} ((PsiQ2.conjAct.{u_1} P F) y)) 3
+@@END
+@@DECL PsiQ2.orderOf_mem_zpowers_prime_ne_one
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {b : G} {r : ℕ},
+  Nat.Prime r →
+    Eq.{1} (orderOf.{u} b) r →
+      ∀ {z : ↥(Subgroup.zpowers.{u} b)}, Ne.{u + 1} z 1 → Eq.{1} (orderOf.{u} ↑z) r
+@@END
+@@DECL PsiQ2.orderOf_mul_eq_lcm_of_commute_zpowers_inf_bot
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {x y : G},
+  Commute.{u} x y →
+    Eq.{u + 1} (Subgroup.zpowers.{u} x ⊓ Subgroup.zpowers.{u} y) Bot.bot.{u} →
+      Eq.{1} (orderOf.{u} (HMul.hMul.{u, u, u} x y)) ((orderOf.{u} x).lcm (orderOf.{u} y))
+@@END
+@@DECL PsiQ2.orderOf_mul_eq_orderOf_of_fixedPointFree
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] (f : ↥F),
+  MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f) →
+    ∀ (x : ↥P), Eq.{1} (orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f)) (orderOf.{u_1} ↑f)
+@@END
+@@DECL PsiQ2.orderOf_mul_eq_orderOf_of_fixedPointFree_of_action
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {B F : Subgroup.{u} G}
+  (action : MonoidHom.{u, u} (↥F) (MulAut.{u} ↥B)),
+  (∀ (f : ↥F) (x : ↥B),
+      Eq.{u + 1} (↑((action f) x))
+        (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑f ↑x) (Inv.inv.{u} ↑f))) →
+    ∀ (f : ↥F),
+      MonoidHom.FixedPointFree.{u} ⇑(action f) →
+        ∀ (x : ↥B), Eq.{1} (orderOf.{u} (HMul.hMul.{u, u, u} ↑x ↑f)) (orderOf.{u} ↑f)
+@@END
+@@DECL PsiQ2.orderOf_mul_of_mem_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G},
+  (Fintype.card.{u_1} ↥P).Coprime (Fintype.card.{u_1} ↥F) →
+    ∀ (x : ↥P) {f : ↥F},
+      Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f →
+        Eq.{1} (orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+          (HMul.hMul.{0, 0, 0} (orderOf.{u_1} x) (orderOf.{u_1} f))
+@@END
+@@DECL PsiQ2.orderOf_pow_le_of_no_order_prime_outside
+∀ {H : Type u_1} [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H] {p e : ℕ},
+  Nat.Prime p →
+    ∀ {A : Subgroup.{u_1} H} {c : H},
+      Eq.{1} (Fintype.card.{u_1} H) (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)) →
+        c ∉ A →
+          (∀ x ∉ A, Ne.{1} (orderOf.{u_1} x) p) →
+            ¬IsCyclic.{u_1} H →
+              LE.le.{0} (orderOf.{u_1} (HPow.hPow.{u_1, 0, u_1} c p))
+                (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))
+@@END
+@@DECL PsiQ2.orderOf_pow_prime_pred
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p e : ℕ},
+  Nat.Prime p →
+    LE.le.{0} 1 e →
+      ∀ {a : H},
+        Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) →
+          Eq.{1}
+            (orderOf.{u_1}
+              (HPow.hPow.{u_1, 0, u_1} a (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))))
+            p
+@@END
+@@DECL PsiQ2.orderOf_zpower_pair_eq_left_of_ne_one
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b : G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        Eq.{1} (orderOf.{u} b) r →
+          Commute.{u} a b →
+            Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+              ∀ (x : ↥(Subgroup.zpowers.{u} a)) (z : ↥(Subgroup.zpowers.{u} b)),
+                Ne.{u + 1} x 1 → Eq.{1} (orderOf.{u} (HMul.hMul.{u, u, u} ↑x ↑z)) (orderOf.{u} ↑x)
+@@END
+@@DECL PsiQ2.pgroup_cyclic_index_p
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      IsPGroup.{u_1} p H →
+        ∀ (A : Subgroup.{u_1} H) [IsCyclic.{u_1} ↥A],
+          Eq.{1} (Subgroup.index.{u_1} A) p →
+            IsCyclic.{u_1} H ∨
+              (∃ a b e,
+                  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                    Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                      Eq.{1} (orderOf.{u_1} b) p ∧
+                        b ∉ A ∧
+                          Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊓ Subgroup.zpowers.{u_1} b)
+                              Bot.bot.{u_1} ∧
+                            Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} b)
+                                Top.top.{u_1} ∧
+                              Commute.{u_1} a b) ∨
+                ∃ a b e,
+                  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) A ∧
+                    Eq.{1} (orderOf.{u_1} a) (HPow.hPow.{0, 0, 0} p e) ∧
+                      LE.le.{0} 2 e ∧
+                        Eq.{1} (orderOf.{u_1} b) p ∧
+                          b ∉ A ∧
+                            Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊓ Subgroup.zpowers.{u_1} b)
+                                Bot.bot.{u_1} ∧
+                              Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} b)
+                                  Top.top.{u_1} ∧
+                                ¬Commute.{u_1} a b ∧
+                                  Eq.{u_1 + 1}
+                                    (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} b a)
+                                      (Inv.inv.{u_1} b))
+                                    (HPow.hPow.{u_1, 0, u_1} a
+                                      (HAdd.hAdd.{0, 0, 0} 1
+                                        (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} e 1))))
+@@END
+@@DECL PsiQ2.powMonoidHom_range_characteristic
+∀ {K : Type u_1} [inst : CommGroup.{u_1} K] (d : ℕ),
+  Subgroup.Characteristic.{u_1} (MonoidHom.range.{u_1, u_1} (powMonoidHom.{u_1} d))
+@@END
+@@DECL PsiQ2.pow_eight_eq_self_c7
+∀ (x : PsiQ2.C7), Eq.{1} (HPow.hPow.{0, 0, 0} x 8) x
+@@END
+@@DECL PsiQ2.pow_le_prime_mul_totient_prime_pow
+∀ {p e : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 e →
+      LE.le.{0} (HPow.hPow.{0, 0, 0} p e) (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} p e).totient)
+@@END
+@@DECL PsiQ2.pow_mul_eq_central_factor
+∀ {M : Type u_1} [inst : Group.{u_1} M] {c d v : M},
+  (∀ (z : M), Commute.{u_1} v z) →
+    Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} d c)
+        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} v c) d) →
+      ∀ (n : ℕ),
+        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} c d) n)
+          (HMul.hMul.{u_1, u_1, u_1}
+            (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} v (n.choose 2))
+              (HPow.hPow.{u_1, 0, u_1} c n))
+            (HPow.hPow.{u_1, 0, u_1} d n))
+@@END
+@@DECL PsiQ2.pow_mul_eq_central_factor_aux
+∀ {M : Type u_1} [inst : Group.{u_1} M] {c d v : M},
+  (∀ (z : M), Commute.{u_1} v z) →
+    Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} d c)
+        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} v c) d) →
+      ∀ (n : ℕ),
+        Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} d n) c)
+          (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} v n) c)
+            (HPow.hPow.{u_1, 0, u_1} d n))
+@@END
+@@DECL PsiQ2.pow_mul_eq_mul_pow_of_central_factor_prime
+∀ {M : Type u_1} [inst : Group.{u_1} M] {c d v : M} {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      (∀ (z : M), Commute.{u_1} v z) →
+        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} v p) 1 →
+          Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} d c)
+              (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} v c) d) →
+            Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} (HMul.hMul.{u_1, u_1, u_1} c d) p)
+              (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} c p)
+                (HPow.hPow.{u_1, 0, u_1} d p))
+@@END
+@@DECL PsiQ2.pow_pair_eq_mul_pow_of_central_factor_prime
+∀ {H : Type u_1} [inst : Group.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    Odd.{0} p →
+      ∀ {a c u : H},
+        (∀ (z : H), Commute.{u_1} u z) →
+          Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} u p) 1 →
+            Eq.{u_1 + 1}
+                (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} c a) (Inv.inv.{u_1} c))
+                (HMul.hMul.{u_1, u_1, u_1} u a) →
+              ∀ (i j : ℕ),
+                Eq.{u_1 + 1}
+                  (HPow.hPow.{u_1, 0, u_1}
+                    (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} c j)
+                      (HPow.hPow.{u_1, 0, u_1} a i))
+                    p)
+                  (HMul.hMul.{u_1, u_1, u_1}
+                    (HPow.hPow.{u_1, 0, u_1} (HPow.hPow.{u_1, 0, u_1} c j) p)
+                    (HPow.hPow.{u_1, 0, u_1} (HPow.hPow.{u_1, 0, u_1} a i) p))
+@@END
+@@DECL PsiQ2.pow_pred_dvd_div_of_pow_dvd
+∀ {p α n : ℕ},
+  LT.lt.{0} 0 p →
+    LE.le.{0} 1 α →
+      Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} p α) n →
+        Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} α 1)) (HDiv.hDiv.{0, 0, 0} n p)
+@@END
+@@DECL PsiQ2.pow_seven_eq_one_c7
+∀ (x : PsiQ2.C7), Eq.{1} (HPow.hPow.{0, 0, 0} x 7) 1
+@@END
+@@DECL PsiQ2.primeFactors_max'_eq_maxPrimeFac
+∀ {n : ℕ} (hn : LT.lt.{0} 1 n), Eq.{1} (Finset.max'.{0} n.primeFactors ⋯) n.maxPrimeFac
+@@END
+@@DECL PsiQ2.primeFactors_min'_eq_minFac
+∀ {n : ℕ} (hn : LT.lt.{0} 1 n), Eq.{1} (Finset.min'.{0} n.primeFactors ⋯) n.minFac
+@@END
+@@DECL PsiQ2.prime_dvd_orderOf_of_mem_zpowers_prime_power_ne_one
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a : G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        ∀ {x : G},
+          Membership.mem.{u, u} (Subgroup.zpowers.{u} a) x →
+            Ne.{u + 1} x 1 → Dvd.dvd.{0} r (orderOf.{u} x)
+@@END
+@@DECL PsiQ2.psi
+(G : Type u_1) → [Group.{u_1} G] → [Fintype.{u_1} G] → ℕ
+@@END
+@@DECL PsiQ2.psiAF
+ArithmeticFunction.{0} ℕ
+@@END
+@@DECL PsiQ2.psiC
+ℕ → ℕ
+@@END
+@@DECL PsiQ2.psiC_apply
+∀ (n : ℕ), Eq.{1} (PsiQ2.psiC n) (∑ d ∈ n.divisors, HMul.hMul.{0, 0, 0} d d.totient)
+@@END
+@@DECL PsiQ2.psiC_eq_prod_primeFactors
+∀ {n : ℕ},
+  Ne.{1} n 0 →
+    Eq.{1} (PsiQ2.psiC n)
+      (∏ p ∈ n.primeFactors, PsiQ2.psiC (HPow.hPow.{0, 0, 0} p (n.factorization p)))
+@@END
+@@DECL PsiQ2.psiC_eq_zmod
+∀ (n : ℕ) [inst : NeZero.{0} n], Eq.{1} (PsiQ2.psiC n) (PsiQ2.psi.{0} (Multiplicative.{0} (ZMod n)))
+@@END
+@@DECL PsiQ2.psiC_lower
+∀ {n : ℕ},
+  LT.lt.{0} 1 n →
+    LE.le.{0}
+      (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑n.minFac) (HPow.hPow.{0, 0, 0} (↑n) 2))
+        (HAdd.hAdd.{0, 0, 0} (↑n.maxPrimeFac) 1))
+      ↑(PsiQ2.psiC n)
+@@END
+@@DECL PsiQ2.psiC_mul_coprime
+∀ {m n : ℕ},
+  m.Coprime n →
+    Eq.{1} (PsiQ2.psiC (HMul.hMul.{0, 0, 0} m n))
+      (HMul.hMul.{0, 0, 0} (PsiQ2.psiC m) (PsiQ2.psiC n))
+@@END
+@@DECL PsiQ2.psiC_nine
+Eq.{1} (PsiQ2.psiC 9) 61
+@@END
+@@DECL PsiQ2.psiC_one
+Eq.{1} (PsiQ2.psiC 1) 1
+@@END
+@@DECL PsiQ2.psiC_pos
+∀ {n : ℕ}, Ne.{1} n 0 → LT.lt.{0} 0 (PsiQ2.psiC n)
+@@END
+@@DECL PsiQ2.psiC_prime_eq
+∀ {r : ℕ},
+  Nat.Prime r →
+    Eq.{1} (PsiQ2.psiC r) (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) r) 1)
+@@END
+@@DECL PsiQ2.psiC_prime_pow
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (a : ℕ),
+      Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a)))
+        (HAdd.hAdd.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) 1)) 1)
+@@END
+@@DECL PsiQ2.psiC_prime_pow_lower_ratio
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (a : ℕ),
+      LE.le.{0}
+        (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑p) (HMul.hMul.{0, 0, 0} 2 a))
+          (HDiv.hDiv.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (↑p) 1)))
+        ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a))
+@@END
+@@DECL PsiQ2.psiC_prime_pow_mono
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ {a b : ℕ},
+      LE.le.{0} b a →
+        LE.le.{0} (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p b)) (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a))
+@@END
+@@DECL PsiQ2.psiC_prime_pow_strictMono
+∀ {p a b : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} b a →
+      LT.lt.{0} (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p b)) (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a))
+@@END
+@@DECL PsiQ2.psiC_seven
+Eq.{1} (PsiQ2.psiC 7) 43
+@@END
+@@DECL PsiQ2.psiC_sixty_three
+Eq.{1} (PsiQ2.psiC 63) 2623
+@@END
+@@DECL PsiQ2.psiC_three
+Eq.{1} (PsiQ2.psiC 3) 7
+@@END
+@@DECL PsiQ2.psiC_zero
+Eq.{1} (PsiQ2.psiC 0) 0
+@@END
+@@DECL PsiQ2.psiRatio
+(G : Type u_1) → [Group.{u_1} G] → [Fintype.{u_1} G] → ℚ
+@@END
+@@DECL PsiQ2.psiRatio_G63
+Eq.{1} (PsiQ2.psiRatio.{0} PsiQ2.G63) (679 / 2623)
+@@END
+@@DECL PsiQ2.psiRatio_G63_prod
+∀ (m : ℕ) [inst : NeZero.{0} m],
+  m.Coprime 63 →
+    Eq.{1} (PsiQ2.psiRatio.{0} (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m)))) (679 / 2623)
+@@END
+@@DECL PsiQ2.psiRatio_case3_sylow_le
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 5 r →
+      LT.lt.{0} 1 α →
+        ∀ {a b : G} {P : Subgroup.{u} G},
+          Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+            Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+              Eq.{1} (orderOf.{u} b) r →
+                Commute.{u} a b →
+                  Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                    LE.le.{0}
+                      (HDiv.hDiv.{0, 0, 0} ↑(PsiQ2.psi.{u} ↥P)
+                        ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} r α)))
+                      (121 / 521)
+@@END
+@@DECL PsiQ2.psiRatio_eq_centralizer_ratio_form
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {P F : Subgroup.{u} G}
+  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {r a : ℕ},
+  Nat.Prime r →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+        Subgroup.IsComplement'.{u} P F →
+          (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+            Eq.{1} (PsiQ2.psiRatio.{u} G)
+              (HAdd.hAdd.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HSub.hSub.{0, 0, 0} 1
+                    (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{u} ↥P)
+                      ↑(PsiQ2.psiC (Fintype.card.{u} ↥P))))
+                  (HDiv.hDiv.{0, 0, 0} ↑(PsiQ2.psi.{u} ↥(PsiQ2.centralizerIn.{u} P F))
+                    ↑(PsiQ2.psiC (Fintype.card.{u} ↥F))))
+                (HMul.hMul.{0, 0, 0}
+                  (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{u} ↥P) ↑(PsiQ2.psiC (Fintype.card.{u} ↥P)))
+                  (HDiv.hDiv.{0, 0, 0} ↑(PsiQ2.psi.{u} ↥F) ↑(PsiQ2.psiC (Fintype.card.{u} ↥F)))))
+@@END
+@@DECL PsiQ2.psiRatio_eq_of_centralising_complement
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        Subgroup.IsComplement'.{u_1} P F →
+          (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+            (∀ (f : ↥F), Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f) →
+              Eq.{1} (PsiQ2.psiRatio.{u_1} G) (PsiQ2.psiRatio.{u_1} ↥F)
+@@END
+@@DECL PsiQ2.psiRatio_eq_of_isExtremal63
+∀ (G : Type u) [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.IsExtremal63.{u} G → Eq.{1} (PsiQ2.psiRatio.{u} G) (679 / 2623)
+@@END
+@@DECL PsiQ2.psiRatio_of_cyclic
+∀ (H : Type u_1) [inst : Group.{u_1} H] [inst_1 : Fintype.{u_1} H] [IsCyclic.{u_1} H],
+  Eq.{1} (PsiQ2.psiRatio.{u_1} H) 1
+@@END
+@@DECL PsiQ2.psiRatio_prod_of_coprime
+∀ (A : Type u_1) (B : Type u_2) [inst : Group.{u_1} A] [inst_1 : Fintype.{u_1} A]
+  [inst_2 : Group.{u_2} B] [inst_3 : Fintype.{u_2} B],
+  (Fintype.card.{u_1} A).Coprime (Fintype.card.{u_2} B) →
+    Eq.{1} (PsiQ2.psiRatio.{max u_2 u_1} (Prod.{u_1, u_2} A B))
+      (HMul.hMul.{0, 0, 0} (PsiQ2.psiRatio.{u_1} A) (PsiQ2.psiRatio.{u_2} B))
+@@END
+@@DECL PsiQ2.psi_G63
+Eq.{1} (PsiQ2.psi.{0} PsiQ2.G63) 679
+@@END
+@@DECL PsiQ2.psi_eq_of_isComplement_and_fixedPointFree
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P],
+  Subgroup.IsComplement'.{u_1} P F →
+    (Fintype.card.{u_1} ↥P).Coprime (Fintype.card.{u_1} ↥F) →
+      (∀ f ∉ PsiQ2.centralizerIn.{u_1} P F,
+          MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f)) →
+        Eq.{1} (PsiQ2.psi.{u_1} G)
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u_1} ↥P)
+              (PsiQ2.psi.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F)))
+            (HMul.hMul.{0, 0, 0} (Fintype.card.{u_1} ↥P)
+              (∑ f with f ∉ PsiQ2.centralizerIn.{u_1} P F, orderOf.{u_1} ↑f)))
+@@END
+@@DECL PsiQ2.psi_eq_of_prime_power_complement
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        Subgroup.IsComplement'.{u_1} P F →
+          (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+            Eq.{1} (PsiQ2.psi.{u_1} G)
+              (HAdd.hAdd.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u_1} ↥P)
+                  (PsiQ2.psi.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F)))
+                (HMul.hMul.{0, 0, 0} (Fintype.card.{u_1} ↥P)
+                  (∑ f with f ∉ PsiQ2.centralizerIn.{u_1} P F, orderOf.{u_1} f)))
+@@END
+@@DECL PsiQ2.psi_eq_one_of_subsingleton
+∀ (G : Type u_1) [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] [Subsingleton.{u_1 + 1} G],
+  Eq.{1} (PsiQ2.psi.{u_1} G) 1
+@@END
+@@DECL PsiQ2.psi_eq_sum_order_fibers
+∀ (G : Type u_1) [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G],
+  Eq.{1} (PsiQ2.psi.{u_1} G)
+    (∑ d ∈ (Fintype.card.{u_1} G).divisors,
+      HMul.hMul.{0, 0, 0} d (Finset.card.{u_1} {g | Eq.{1} (orderOf.{u_1} g) d}))
+@@END
+@@DECL PsiQ2.psi_eq_sum_prod_of_isComplement
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G},
+  Subgroup.IsComplement'.{u_1} P F →
+    Eq.{1} (PsiQ2.psi.{u_1} G) (∑ x, ∑ f, orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+@@END
+@@DECL PsiQ2.psi_eq_sum_zpower_triple
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {a b : G} {P F : Subgroup.{u} G},
+  Subgroup.IsComplement'.{u} P F →
+    Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+      Commute.{u} a b →
+        Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+          Eq.{1} (PsiQ2.psi.{u} G)
+            (∑ x, ∑ z, ∑ f, orderOf.{u} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑x ↑z) ↑f))
+@@END
+@@DECL PsiQ2.psi_le_mul_complement_and_eq_iff_centralizer
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {P F : Subgroup.{u} G}
+  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        Subgroup.IsComplement'.{u} P F →
+          (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+            LE.le.{0} (PsiQ2.psi.{u} G)
+                (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u} ↥P) (PsiQ2.psi.{u} ↥F)) ∧
+              (Eq.{1} (PsiQ2.psi.{u} G)
+                  (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u} ↥P) (PsiQ2.psi.{u} ↥F)) ↔
+                Eq.{u + 1} (PsiQ2.centralizerIn.{u} P F) Top.top.{u})
+@@END
+@@DECL PsiQ2.psi_lt_of_subgroup_ne_top
+∀ {K : Type u} [inst : Group.{u} K] [inst_1 : Fintype.{u} K] {Z : Subgroup.{u} K},
+  Ne.{u + 1} Z Top.top.{u} → LT.lt.{0} (PsiQ2.psi.{u} ↥Z) (PsiQ2.psi.{u} K)
+@@END
+@@DECL PsiQ2.psi_mulEquiv
+∀ {G : Type u_1} {H : Type u_2} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G]
+  [inst_2 : Group.{u_2} H] [inst_3 : Fintype.{u_2} H] (e : MulEquiv.{u_1, u_2} G H),
+  Eq.{1} (PsiQ2.psi.{u_1} G) (PsiQ2.psi.{u_2} H)
+@@END
+@@DECL PsiQ2.psi_of_cyclic
+∀ (G : Type u_1) [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] [IsCyclic.{u_1} G],
+  Eq.{1} (PsiQ2.psi.{u_1} G) (PsiQ2.psiC (Fintype.card.{u_1} G))
+@@END
+@@DECL PsiQ2.psi_pair_arithmetic
+∀ (r X : ℕ),
+  LT.lt.{0} 0 r →
+    LT.lt.{0} 0 X →
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) r) 1)
+          (HMul.hMul.{0, 0, 0} r (HSub.hSub.{0, 0, 0} X 1)))
+        (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2)
+          (HMul.hMul.{0, 0, 0} r X))
+@@END
+@@DECL PsiQ2.psi_pos
+∀ (K : Type u_1) [inst : Group.{u_1} K] [inst_1 : Fintype.{u_1} K], LT.lt.{0} 0 (PsiQ2.psi.{u_1} K)
+@@END
+@@DECL PsiQ2.psi_prod_of_coprime
+∀ (A : Type u_1) (B : Type u_2) [inst : Group.{u_1} A] [inst_1 : Fintype.{u_1} A]
+  [inst_2 : Group.{u_2} B] [inst_3 : Fintype.{u_2} B],
+  (Fintype.card.{u_1} A).Coprime (Fintype.card.{u_2} B) →
+    Eq.{1} (PsiQ2.psi.{max u_2 u_1} (Prod.{u_1, u_2} A B))
+      (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u_1} A) (PsiQ2.psi.{u_2} B))
+@@END
+@@DECL PsiQ2.psi_sylow_factor_bound
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Dvd.dvd.{0} p (Nat.card.{u} G) →
+      ∀ (P : Sylow.{u} p G) [inst_2 : Subgroup.Normal.{u} ↑P] [IsCyclic.{u} ↥↑P],
+        LE.le.{0} (PsiQ2.psi.{u} G)
+            (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u} ↥↑P)
+              (PsiQ2.psi.{u} (HasQuotient.Quotient.{u, u} G ↑P))) ∧
+          (Eq.{1} (PsiQ2.psi.{u} G)
+              (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u} ↥↑P)
+                (PsiQ2.psi.{u} (HasQuotient.Quotient.{u, u} G ↑P))) ↔
+            LE.le.{u} (↑P) (Subgroup.center.{u} G))
+@@END
+@@DECL PsiQ2.psi_trivial
+Eq.{1} (PsiQ2.psi.{u_1} PUnit.{u_1 + 1}) 1
+@@END
+@@DECL PsiQ2.psi_zpower_case3_eq_centralizer_formula
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α k : ℕ},
+  Nat.Prime r →
+    ∀ {a b y : G} {P F : Subgroup.{u} G},
+      Subgroup.IsComplement'.{u} P F →
+        Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+          Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+            Eq.{1} (orderOf.{u} b) r →
+              Commute.{u} a b →
+                Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                  Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+                    Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y a) (Inv.inv.{u} y)) a →
+                      Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+                          (HPow.hPow.{u, 0, u} b k) →
+                        (orderOf.{u} y).Coprime r →
+                          r.Coprime (Nat.card.{u} ↥F) →
+                            Eq.{1} (PsiQ2.psi.{u} G)
+                              (HAdd.hAdd.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0}
+                                  (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2)
+                                  (PsiQ2.psi.{u}
+                                    ↥(PsiQ2.centralizerIn.{u} (Subgroup.zpowers.{u} b) F)))
+                                (HMul.hMul.{0, 0, 0}
+                                  (HMul.hMul.{0, 0, 0} r (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a)))
+                                  (PsiQ2.psi.{u} ↥F)))
+@@END
+@@DECL PsiQ2.psi_zpower_pair_eq
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b : G} {P : Subgroup.{u} G},
+      Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+        Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+          Eq.{1} (orderOf.{u} b) r →
+            Commute.{u} a b →
+              Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                Eq.{1} (PsiQ2.psi.{u} ↥P)
+                  (HAdd.hAdd.{0, 0, 0} (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} b))
+                    (HMul.hMul.{0, 0, 0} r
+                      (HSub.hSub.{0, 0, 0} (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a)) 1)))
+@@END
+@@DECL PsiQ2.psi_zpower_pair_eq_hlm
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b : G} {P : Subgroup.{u} G},
+      Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+        Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+          Eq.{1} (orderOf.{u} b) r →
+            Commute.{u} a b →
+              Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                Eq.{1} (PsiQ2.psi.{u} ↥P)
+                  (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2)
+                    (HMul.hMul.{0, 0, 0} r (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a))))
+@@END
+@@DECL PsiQ2.r_ge_five
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+    Eq.{1} (Fintype.card.{u} G).minFac 3 →
+      Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+        ¬Group.IsNilpotent.{u} G →
+          Eq.{1} (Fintype.card.{u} G).maxPrimeFac r → Nat.Prime r ∧ LE.le.{0} 5 r
+@@END
+@@DECL PsiQ2.r_ge_seven_of_not_centralised
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {P F : Subgroup.{u} G} [Subgroup.Normal.{u} P]
+  [IsCyclic.{u} ↥P] {r a : ℕ},
+  Nat.Prime r →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+        (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+          Odd.{0} (Nat.card.{u} ↥F) → ∀ {f : ↥F}, f ∉ PsiQ2.centralizerIn.{u} P F → LE.le.{0} 7 r
+@@END
+@@DECL PsiQ2.range_eq_zpowers_apply
+∀ {M : Type u_1} [inst : Group.{u_1} M] (φ : MonoidHom.{0, u_1} PsiQ2.C9 M),
+  Eq.{u_1 + 1} (MonoidHom.range.{0, u_1} φ) (Subgroup.zpowers.{u_1} (φ PsiQ2.c9gen))
+@@END
+@@DECL PsiQ2.residual_hypotheses_G63_prod
+∀ (m : ℕ) [inst : NeZero.{0} m],
+  m.Coprime 63 →
+    Odd.{0} m →
+      ¬Dvd.dvd.{0} 2 (Fintype.card.{0} (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m)))) ∧
+        Eq.{1} (Fintype.card.{0} (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m)))).minFac 3 ∧
+          Dvd.dvd.{0} 9 (Fintype.card.{0} (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m)))) ∧
+            ¬Group.IsNilpotent.{0} (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m)))
+@@END
+@@DECL PsiQ2.scaled_adjacent_prime_power_bound
+∀ {p c : ℕ},
+  Nat.Prime p →
+    Ne.{1} p 2 →
+      (Eq.{1} p 3 → LE.le.{0} 1 c) →
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} 61
+            (HAdd.hAdd.{0, 0, 0}
+              (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) 1)) 1))
+          (HMul.hMul.{0, 0, 0} 7
+            (HAdd.hAdd.{0, 0, 0}
+              (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) 3)) 1))
+@@END
+@@DECL PsiQ2.semidirectProdSplit
+{N : Type u_1} →
+  {H₁ : Type u_2} →
+    {H₂ : Type u_3} →
+      [inst : Group.{u_1} N] →
+        [inst_1 : Group.{u_2} H₁] →
+          [inst_2 : Group.{u_3} H₂] →
+            (φ : MonoidHom.{max u_3 u_2, u_1} (Prod.{u_2, u_3} H₁ H₂) (MulAut.{u_1} N)) →
+              (∀ (h₂ : H₂), Eq.{u_1 + 1} (φ (Prod.mk.{u_2, u_3} 1 h₂)) 1) →
+                MulEquiv.{max (max u_3 u_2) u_1, max u_3 u_2 u_1}
+                  (SemidirectProduct.{u_1, max u_3 u_2} N (Prod.{u_2, u_3} H₁ H₂) φ)
+                  (Prod.{max u_2 u_1, u_3}
+                    (SemidirectProduct.{u_1, u_2} N H₁ (PsiQ2.inlAction.{u_1, u_2, u_3} φ)) H₂)
+@@END
+@@DECL PsiQ2.semidirect_63_unique
+∀ (φ : MonoidHom.{0, 0} PsiQ2.C9 (MulAut.{0} PsiQ2.C7)),
+  Eq.{1} (Nat.card.{0} ↥(MonoidHom.ker.{0, 0} φ)) 3 →
+    Nonempty.{1} (MulEquiv.{0, 0} (SemidirectProduct.{0, 0} PsiQ2.C7 PsiQ2.C9 φ) PsiQ2.G63)
+@@END
+@@DECL PsiQ2.semidirect_63_unique_of_cyclic
+∀ {N : Type u_1} {H : Type u_2} [inst : Group.{u_1} N] [inst_1 : Group.{u_2} H] [Fintype.{u_1} N]
+  [Fintype.{u_2} H] (φ : MonoidHom.{u_2, u_1} H (MulAut.{u_1} N)) [IsCyclic.{u_1} N],
+  Eq.{1} (Nat.card.{u_1} N) 7 →
+    ∀ [IsCyclic.{u_2} H],
+      Eq.{1} (Nat.card.{u_2} H) 9 →
+        Eq.{1} (Nat.card.{u_2} ↥(MonoidHom.ker.{u_2, u_1} φ)) 3 →
+          Nonempty.{max 1 ((max u_2 u_1) + 1)}
+            (MulEquiv.{max u_2 u_1, 0} (SemidirectProduct.{u_1, u_2} N H φ) PsiQ2.G63)
+@@END
+@@DECL PsiQ2.sixty_one_mul_psiC_prime_pow_le_of_exp_lt
+∀ {p a b : ℕ},
+  Nat.Prime p →
+    Ne.{1} p 2 →
+      LT.lt.{0} b a →
+        (Eq.{1} p 3 → LE.le.{0} 2 a) →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 61 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p b)))
+            (HMul.hMul.{0, 0, 0} 7 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a)))
+@@END
+@@DECL PsiQ2.sixty_one_mul_psiC_prime_pow_pred_le
+∀ {p a : ℕ},
+  Nat.Prime p →
+    Ne.{1} p 2 →
+      LE.le.{0} 1 a →
+        (Eq.{1} p 3 → LE.le.{0} 2 a) →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} 61 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p (HSub.hSub.{0, 0, 0} a 1))))
+            (HMul.hMul.{0, 0, 0} 7 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a)))
+@@END
+@@DECL PsiQ2.sixty_one_tight
+∀ {p a b : ℕ},
+  Nat.Prime p →
+    Ne.{1} p 2 →
+      LT.lt.{0} b a →
+        (Eq.{1} p 3 → LE.le.{0} 2 a) →
+          Eq.{1} (HMul.hMul.{0, 0, 0} 61 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p b)))
+              (HMul.hMul.{0, 0, 0} 7 ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a))) →
+            Eq.{1} p 3 ∧ Eq.{1} a 2 ∧ Eq.{1} b 1
+@@END
+@@DECL PsiQ2.small_index
+∀ (G : Type u_1) [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {r : ℕ},
+  Eq.{1} (Fintype.card.{u_1} G).minFac 3 →
+    Eq.{1} (Fintype.card.{u_1} G).maxPrimeFac r →
+      LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u_1} G) →
+        ∃ x,
+          LT.lt.{0} (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{u_1} G) ↑(orderOf.{u_1} x))
+            (HMul.hMul.{0, 0, 0} 2 ↑r)
+@@END
+@@DECL PsiQ2.small_index_of_ge
+∀ (G : Type u_1) [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {r : ℕ},
+  Eq.{1} (Fintype.card.{u_1} G).minFac 3 →
+    Eq.{1} (Fintype.card.{u_1} G).maxPrimeFac r →
+      LE.le.{0} (679 / 2623) (PsiQ2.psiRatio.{u_1} G) →
+        ∃ x,
+          LT.lt.{0} (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{u_1} G) ↑(orderOf.{u_1} x))
+            (HMul.hMul.{0, 0, 0} 2 ↑r)
+@@END
+@@DECL PsiQ2.sq_div_maxPrimeFac_lt_psiC
+∀ {n : ℕ},
+  LT.lt.{0} 1 n →
+    LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑n) 2) ↑n.maxPrimeFac) ↑(PsiQ2.psiC n)
+@@END
+@@DECL PsiQ2.step4_eq
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 5 r →
+      ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+        Eq.{1} (Fintype.card.{u} G).minFac 3 →
+          Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+            ¬Group.IsNilpotent.{u} G →
+              Dvd.dvd.{0} r (Nat.card.{u} G) →
+                ∀ (P : Sylow.{u} r G) [Subgroup.Normal.{u} ↑P] [IsCyclic.{u} ↥↑P],
+                  Eq.{1} (PsiQ2.psiRatio.{u} G) (679 / 2623) →
+                    (∀ {K : Type u} [inst : Group.{u} K] [inst_4 : Fintype.{u} K],
+                        LT.lt.{0} (Fintype.card.{u} K) (Fintype.card.{u} G) →
+                          ¬Dvd.dvd.{0} 2 (Fintype.card.{u} K) →
+                            Eq.{1} (Fintype.card.{u} K).minFac 3 →
+                              Dvd.dvd.{0} 9 (Fintype.card.{u} K) →
+                                ¬Group.IsNilpotent.{u} K →
+                                  Eq.{1} (PsiQ2.psiRatio.{u} K) (679 / 2623) →
+                                    PsiQ2.IsExtremal63.{u} K) →
+                      PsiQ2.IsExtremal63.{u} G
+@@END
+@@DECL PsiQ2.step4_false
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.AAIStatement.{u} →
+    ∀ {r : ℕ},
+      Nat.Prime r →
+        LE.le.{0} 5 r →
+          ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+            Eq.{1} (Fintype.card.{u} G).minFac 3 →
+              Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+                ¬Group.IsNilpotent.{u} G →
+                  Dvd.dvd.{0} r (Nat.card.{u} G) →
+                    ∀ (P : Sylow.{u} r G) [Subgroup.Normal.{u} ↑P] [IsCyclic.{u} ↥↑P],
+                      LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) →
+                        (∀ {H : Type u} [inst : Group.{u} H] [inst_4 : Fintype.{u} H],
+                            LT.lt.{0} (Fintype.card.{u} H) (Fintype.card.{u} G) →
+                              PsiQ2.ResidualQ2Statement.{u} H) →
+                          False
+@@END
+@@DECL PsiQ2.step4_setup
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 5 r →
+      ¬Dvd.dvd.{0} 2 (Fintype.card.{u} G) →
+        Eq.{1} (Fintype.card.{u} G).minFac 3 →
+          Dvd.dvd.{0} 9 (Fintype.card.{u} G) →
+            Dvd.dvd.{0} r (Nat.card.{u} G) →
+              ∀ (P : Sylow.{u} r G) [Subgroup.Normal.{u} ↑P],
+                ∃ F,
+                  Subgroup.IsComplement'.{u} (↑P) F ∧
+                    (∃ a, LT.lt.{0} 0 a ∧ Eq.{1} (Nat.card.{u} ↥↑P) (HPow.hPow.{0, 0, 0} r a)) ∧
+                      Eq.{1} (Nat.card.{u} G)
+                          (HMul.hMul.{0, 0, 0} (Nat.card.{u} ↥↑P) (Nat.card.{u} ↥F)) ∧
+                        (Nat.card.{u} ↥↑P).Coprime (Nat.card.{u} ↥F) ∧
+                          Odd.{0} (Nat.card.{u} ↥F) ∧
+                            Dvd.dvd.{0} 9 (Nat.card.{u} ↥F) ∧ Eq.{1} (Nat.card.{u} ↥F).minFac 3
+@@END
+@@DECL PsiQ2.step4a_eq
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {r a : ℕ},
+  Nat.Prime r →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+        Subgroup.IsComplement'.{u_1} P F →
+          (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+            (∀ (f : ↥F), Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f) →
+              PsiQ2.IsExtremal63.{u_1} ↥F → PsiQ2.IsExtremal63.{u_1} G
+@@END
+@@DECL PsiQ2.step4a_false_of_centralising_complement
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {P F : Subgroup.{u} G}
+  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {r a : ℕ},
+  Nat.Prime r →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+        Subgroup.IsComplement'.{u} P F →
+          (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+            Eq.{1} (Nat.card.{u} G) (HMul.hMul.{0, 0, 0} (Nat.card.{u} ↥P) (Nat.card.{u} ↥F)) →
+              Odd.{0} (Nat.card.{u} ↥F) →
+                Dvd.dvd.{0} 9 (Nat.card.{u} ↥F) →
+                  Eq.{1} (Nat.card.{u} ↥F).minFac 3 →
+                    (∀ (f : ↥F), Membership.mem.{u, u} (PsiQ2.centralizerIn.{u} P F) f) →
+                      ¬Group.IsNilpotent.{u} G →
+                        LT.lt.{0} (679 / 2623) (PsiQ2.psiRatio.{u} G) →
+                          (∀ {H : Type u} [inst : Group.{u} H] [inst_4 : Fintype.{u} H],
+                              LT.lt.{0} (Fintype.card.{u} H) (Fintype.card.{u} G) →
+                                PsiQ2.ResidualQ2Statement.{u} H) →
+                            False
+@@END
+@@DECL PsiQ2.step4b_eq
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P] {r a : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 7 r →
+      LT.lt.{0} 0 a →
+        Eq.{1} (Nat.card.{u_1} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+          Subgroup.IsComplement'.{u_1} P F →
+            (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+              Odd.{0} (Nat.card.{u_1} ↥F) →
+                Dvd.dvd.{0} 9 (Nat.card.{u_1} ↥F) →
+                  Ne.{u_1 + 1} (PsiQ2.centralizerIn.{u_1} P F) Top.top.{u_1} →
+                    Eq.{1} (PsiQ2.psiRatio.{u_1} G) (679 / 2623) → PsiQ2.IsExtremal63.{u_1} G
+@@END
+@@DECL PsiQ2.step4b_extremal
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [Subgroup.Normal.{u_1} P] [IsCyclic.{u_1} ↥P],
+  Subgroup.IsComplement'.{u_1} P F →
+    (Nat.card.{u_1} ↥P).Coprime (Nat.card.{u_1} ↥F) →
+      Eq.{1} (Nat.card.{u_1} ↥P) 7 →
+        IsCyclic.{u_1} ↥F →
+          Eq.{1} (HMul.hMul.{0, 0, 0} (Nat.card.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F)) 3)
+              (Nat.card.{u_1} ↥F) →
+            Eq.{1} ((Nat.card.{u_1} ↥F).factorization 3) 2 →
+              Dvd.dvd.{0} 9 (Nat.card.{u_1} ↥F) →
+                ∃ m,
+                  LT.lt.{0} 0 m ∧
+                    m.Coprime 63 ∧
+                      Nonempty.{max 1 (u_1 + 1)}
+                        (MulEquiv.{u_1, 0} G (Prod.{0, 0} PsiQ2.G63 (Multiplicative.{0} (ZMod m))))
+@@END
+@@DECL PsiQ2.step4b_ratio_le
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G],
+  PsiQ2.AAIStatement.{u} →
+    ∀ {P F : Subgroup.{u} G} [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {r a : ℕ},
+      Nat.Prime r →
+        LE.le.{0} 7 r →
+          LT.lt.{0} 0 a →
+            Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r a) →
+              Subgroup.IsComplement'.{u} P F →
+                (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+                  Odd.{0} (Nat.card.{u} ↥F) →
+                    Dvd.dvd.{0} 9 (Nat.card.{u} ↥F) →
+                      Ne.{u + 1} (PsiQ2.centralizerIn.{u} P F) Top.top.{u} →
+                        LE.le.{0} (PsiQ2.psiRatio.{u} G) (679 / 2623)
+@@END
+@@DECL PsiQ2.sum_coset_le_orderOf_mul_psi
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {P F : Subgroup.{u} G}
+  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {p a : ℕ},
+  Nat.Prime p →
+    LT.lt.{0} 0 a →
+      Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} p a) →
+        (Nat.card.{u} ↥P).Coprime (Nat.card.{u} ↥F) →
+          ∀ (f : ↥F),
+            LE.le.{0} (∑ x, orderOf.{u} (HMul.hMul.{u, u, u} ↑x ↑f))
+                (HMul.hMul.{0, 0, 0} (orderOf.{u} ↑f) (PsiQ2.psi.{u} ↥P)) ∧
+              (Eq.{1} (∑ x, orderOf.{u} (HMul.hMul.{u, u, u} ↑x ↑f))
+                  (HMul.hMul.{0, 0, 0} (orderOf.{u} ↑f) (PsiQ2.psi.{u} ↥P)) ↔
+                Membership.mem.{u, u} (PsiQ2.centralizerIn.{u} P F) f)
+@@END
+@@DECL PsiQ2.sum_filter_centralizer_cosets
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G},
+  (Fintype.card.{u_1} ↥P).Coprime (Fintype.card.{u_1} ↥F) →
+    Eq.{1}
+      (∑ f with Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f,
+        ∑ x, orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+      (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u_1} ↥P) (PsiQ2.psi.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F)))
+@@END
+@@DECL PsiQ2.sum_filter_noncentralizer_cosets
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P],
+  (∀ f ∉ PsiQ2.centralizerIn.{u_1} P F,
+      MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f)) →
+    Eq.{1}
+      (∑ f with f ∉ PsiQ2.centralizerIn.{u_1} P F,
+        ∑ x, orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+      (HMul.hMul.{0, 0, 0} (Fintype.card.{u_1} ↥P)
+        (∑ f with f ∉ PsiQ2.centralizerIn.{u_1} P F, orderOf.{u_1} ↑f))
+@@END
+@@DECL PsiQ2.sum_lcm_zpower_pair_eq
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b : G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        Eq.{1} (orderOf.{u} b) r →
+          Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+            Eq.{1} (∑ x, ∑ z, (orderOf.{u} ↑x).lcm (orderOf.{u} ↑z))
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a)))
+                (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2))
+@@END
+@@DECL PsiQ2.sum_orderOf_coset_eq_card_mul_of_fixedPointFree
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G}
+  [inst_2 : Subgroup.Normal.{u_1} P] (f : ↥F),
+  MonoidHom.FixedPointFree.{u_1} ⇑(MulAut.conjNormal.{u_1} ↑f) →
+    Eq.{1} (∑ x, orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+      (HMul.hMul.{0, 0, 0} (Fintype.card.{u_1} ↥P) (orderOf.{u_1} ↑f))
+@@END
+@@DECL PsiQ2.sum_orderOf_coset_eq_psi_mul_of_mem_centralizerIn
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] {P F : Subgroup.{u_1} G},
+  (Fintype.card.{u_1} ↥P).Coprime (Fintype.card.{u_1} ↥F) →
+    ∀ {f : ↥F},
+      Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f →
+        Eq.{1} (∑ x, orderOf.{u_1} (HMul.hMul.{u_1, u_1, u_1} ↑x ↑f))
+          (HMul.hMul.{0, 0, 0} (PsiQ2.psi.{u_1} ↥P) (orderOf.{u_1} ↑f))
+@@END
+@@DECL PsiQ2.sum_orderOf_filter_centralizerIn_eq_psi
+∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : Fintype.{u_1} G] (P F : Subgroup.{u_1} G),
+  Eq.{1} (∑ f with Membership.mem.{u_1, u_1} (PsiQ2.centralizerIn.{u_1} P F) f, orderOf.{u_1} ↑f)
+    (PsiQ2.psi.{u_1} ↥(PsiQ2.centralizerIn.{u_1} P F))
+@@END
+@@DECL PsiQ2.sum_zpower_triple_cosets_central
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α : ℕ},
+  Nat.Prime r →
+    ∀ {a b y : G} {F : Subgroup.{u} G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        Eq.{1} (orderOf.{u} b) r →
+          Commute.{u} a b →
+            Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+              Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+                Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y a) (Inv.inv.{u} y)) a →
+                  (orderOf.{u} y).Coprime r →
+                    ∀ {f : ↥F},
+                      Membership.mem.{u, u} (PsiQ2.centralizerIn.{u} (Subgroup.zpowers.{u} b) F) f →
+                        Eq.{1}
+                          (∑ x,
+                            ∑ z, orderOf.{u} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑x ↑z) ↑f))
+                          (HMul.hMul.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HMul.hMul.{0, 0, 0} r (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a)))
+                              (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2))
+                            (orderOf.{u} ↑f))
+@@END
+@@DECL PsiQ2.sum_zpower_triple_cosets_noncentral
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {r α k : ℕ},
+  Nat.Prime r →
+    ∀ {a b y : G} {F : Subgroup.{u} G},
+      Eq.{1} (orderOf.{u} a) (HPow.hPow.{0, 0, 0} r (HSub.hSub.{0, 0, 0} α 1)) →
+        Eq.{1} (orderOf.{u} b) r →
+          Commute.{u} a b →
+            Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+              Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y a) (Inv.inv.{u} y)) a →
+                Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+                    (HPow.hPow.{u, 0, u} b k) →
+                  (orderOf.{u} y).Coprime r →
+                    r.Coprime (Nat.card.{u} ↥F) →
+                      ∀ {f : ↥F},
+                        f ∉ PsiQ2.centralizerIn.{u} (Subgroup.zpowers.{u} b) F →
+                          Eq.{1}
+                            (∑ x,
+                              ∑ z, orderOf.{u} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑x ↑z) ↑f))
+                            (HMul.hMul.{0, 0, 0}
+                              (HMul.hMul.{0, 0, 0} r (PsiQ2.psi.{u} ↥(Subgroup.zpowers.{u} a)))
+                              (orderOf.{u} ↑f))
+@@END
+@@DECL PsiQ2.sup_zpowers_eq_top_of_prime_index
+∀ {H : Type u_1} [inst : Group.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    ∀ (A : Subgroup.{u_1} H),
+      Eq.{1} (Subgroup.index.{u_1} A) p →
+        ∀ {c : H}, c ∉ A → Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1}
+@@END
+@@DECL PsiQ2.sylow_complement_in_zpowers_of_prime_index
+∀ (G : Type u_1) [inst : Group.{u_1} G] [Fintype.{u_1} G] {p : ℕ},
+  Nat.Prime p →
+    ∀ (P : Sylow.{u_1} p G) (x : G),
+      Eq.{1} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) p →
+        ∃ K,
+          LE.le.{u_1} K (Subgroup.zpowers.{u_1} x) ∧
+            IsCyclic.{u_1} ↥K ∧ Subgroup.IsComplement'.{u_1} (↑P) K
+@@END
+@@DECL PsiQ2.sylow_map_subtype_of_complement
+∀ (G : Type u_1) [inst : Group.{u_1} G] [Finite.{u_1 + 1} G] {q r : ℕ},
+  Nat.Prime q →
+    Nat.Prime r →
+      Ne.{1} r q →
+        ∀ {N Q : Subgroup.{u_1} G},
+          Subgroup.IsComplement'.{u_1} N Q →
+            (∃ e, Eq.{1} (Nat.card.{u_1} ↥Q) (HPow.hPow.{0, 0, 0} q e)) →
+              ∀ (R : Sylow.{u_1} r ↥N),
+                ∃ R', Eq.{u_1 + 1} (↑R') (Subgroup.map.{u_1, u_1} (Subgroup.subtype.{u_1} N) ↑R)
+@@END
+@@DECL PsiQ2.sylow_normal_of_cyclic_smaller_sylow
+∀ (G : Type u) [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u} G).maxPrimeFac p →
+      (∀ (q : ℕ),
+          Nat.Prime q →
+            Dvd.dvd.{0} q (Nat.card.{u} G) →
+              LT.lt.{0} q p → ∀ (Q : Sylow.{u} q G), IsCyclic.{u} ↥↑Q) →
+        ∀ (P : Sylow.{u} p G), Subgroup.Normal.{u} ↑P
+@@END
+@@DECL PsiQ2.sylow_normal_of_le_zpowers_prime_index
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    ∀ (x : G),
+      LT.lt.{0} (Subgroup.index.{u} (Subgroup.zpowers.{u} x)) p →
+        ∀ (P : Sylow.{u} p G), LE.le.{u} (↑P) (Subgroup.zpowers.{u} x) → Subgroup.Normal.{u} ↑P
+@@END
+@@DECL PsiQ2.sylow_normal_of_le_zpowers_small_index
+∀ {G : Type u_1} [inst : Group.{u_1} G] [Fintype.{u_1} G] {r : ℕ},
+  Nat.Prime r →
+    Dvd.dvd.{0} r (Nat.card.{u_1} G) →
+      ¬Dvd.dvd.{0} 2 (Nat.card.{u_1} G) →
+        ∀ (x : G),
+          LT.lt.{0} (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) (HMul.hMul.{0, 0, 0} 2 r) →
+            ¬Dvd.dvd.{0} r (Subgroup.index.{u_1} (Subgroup.zpowers.{u_1} x)) →
+              ∀ (P : Sylow.{u_1} r G),
+                LE.le.{u_1} (↑P) (Subgroup.zpowers.{u_1} x) → Subgroup.Normal.{u_1} ↑P
+@@END
+@@DECL PsiQ2.termwise_eq_of_prod_eq
+∀ {ι : Type u_1} [DecidableEq.{u_1 + 1} ι] {s : Finset.{u_1} ι} {f g : ι → ℚ},
+  (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (f i)) →
+    (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (g i)) →
+      (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} (f i) (g i)) →
+        Eq.{1} (∏ i ∈ s, f i) (∏ i ∈ s, g i) →
+          ∀ (i : ι), Membership.mem.{u_1, u_1} s i → Eq.{1} (f i) (g i)
+@@END
+@@DECL PsiQ2.thm31Statement_proved
+PsiQ2.Thm31Statement.{u}
+@@END
+@@DECL PsiQ2.thm31_split
+∀ (G : Type u) [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u} G).maxPrimeFac p →
+      ∀ (x : G),
+        Eq.{1} (Subgroup.index.{u} (Subgroup.zpowers.{u} x)) p →
+          ∃ P K,
+            Subgroup.Normal.{u} ↑P ∧
+              Subgroup.IsComplement'.{u} (↑P) K ∧
+                IsCyclic.{u} ↥K ∧ LE.le.{u} K (Subgroup.zpowers.{u} x)
+@@END
+@@DECL PsiQ2.thm31_trichotomy
+∀ (G : Type u) [inst : Group.{u} G] [Fintype.{u} G] {p : ℕ},
+  Nat.Prime p →
+    Eq.{1} (Nat.card.{u} G).maxPrimeFac p →
+      ∀ (x : G),
+        Eq.{1} (Subgroup.index.{u} (Subgroup.zpowers.{u} x)) p →
+          ∃ P F,
+            Subgroup.Normal.{u} ↑P ∧
+              Subgroup.IsComplement'.{u} (↑P) F ∧
+                IsCyclic.{u} ↥F ∧
+                  (IsCyclic.{u} ↥↑P ∨ Group.IsNilpotent.{u} G ∨ PsiQ2.PrimeIndexCase3.{u} p (↑P) F)
+@@END
+@@DECL PsiQ2.totientAF
+ArithmeticFunction.{0} ℕ
+@@END
+@@DECL PsiQ2.totientAF_apply
+∀ (n : ℕ), Eq.{1} (PsiQ2.totientAF n) n.totient
+@@END
+@@DECL PsiQ2.u_bound
+∀ {r a : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 7 r →
+      LE.le.{0} 1 a →
+        LE.le.{0}
+          (HDiv.hDiv.{0, 0, 0} ↑(HPow.hPow.{0, 0, 0} r a) ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} r a)))
+          (7 / 43)
+@@END
+@@DECL PsiQ2.u_bound_cross
+∀ {r a : ℕ},
+  LE.le.{0} 7 r →
+    LE.le.{0} 1 a →
+      LE.le.{0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 43 (HPow.hPow.{0, 0, 0} (↑r) a))
+          (HAdd.hAdd.{0, 0, 0} (↑r) 1))
+        (HMul.hMul.{0, 0, 0} 7
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) 1)) 1))
+@@END
+@@DECL PsiQ2.u_bound_cross_strict_of_two_le
+∀ {r a : ℕ},
+  LE.le.{0} 7 r →
+    LE.le.{0} 2 a →
+      LT.lt.{0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 43 (HPow.hPow.{0, 0, 0} (↑r) a))
+          (HAdd.hAdd.{0, 0, 0} (↑r) 1))
+        (HMul.hMul.{0, 0, 0} 7
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) 1)) 1))
+@@END
+@@DECL PsiQ2.u_bound_eq
+∀ {r a : ℕ},
+  Nat.Prime r →
+    LE.le.{0} 7 r →
+      LE.le.{0} 1 a →
+        Eq.{1}
+            (HDiv.hDiv.{0, 0, 0} ↑(HPow.hPow.{0, 0, 0} r a) ↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} r a)))
+            (7 / 43) →
+          Eq.{1} r 7 ∧ Eq.{1} a 1
+@@END
+@@DECL PsiQ2.z_bound
+∀ {s d : ℕ},
+  Odd.{0} s →
+    Dvd.dvd.{0} 9 s →
+      Dvd.dvd.{0} d s →
+        Ne.{1} d s → LE.le.{0} (HDiv.hDiv.{0, 0, 0} ↑(PsiQ2.psiC d) ↑(PsiQ2.psiC s)) (7 / 61)
+@@END
+@@DECL PsiQ2.z_bound_cross
+∀ {s d : ℕ},
+  Odd.{0} s →
+    Dvd.dvd.{0} 9 s →
+      Dvd.dvd.{0} d s →
+        Ne.{1} d s →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 61 ↑(PsiQ2.psiC d)) (HMul.hMul.{0, 0, 0} 7 ↑(PsiQ2.psiC s))
+@@END
+@@DECL PsiQ2.z_bound_eq
+∀ {s d : ℕ},
+  Odd.{0} s →
+    Dvd.dvd.{0} 9 s →
+      Dvd.dvd.{0} d s →
+        Ne.{1} d s →
+          Eq.{1} (HDiv.hDiv.{0, 0, 0} ↑(PsiQ2.psiC d) ↑(PsiQ2.psiC s)) (7 / 61) →
+            Eq.{1} (s.factorization 3) 2 ∧ Eq.{1} (HMul.hMul.{0, 0, 0} d 3) s
+@@END
+@@DECL PsiQ2.zpowerConjAction
+{G : Type u} →
+  [inst : Group.{u} G] →
+    [Fintype.{u} G] →
+      {b y : G} →
+        {F : Subgroup.{u} G} →
+          (k : ℕ) →
+            Eq.{u + 1} (Subgroup.zpowers.{u} y) F →
+              Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+                  (HPow.hPow.{u, 0, u} b k) →
+                MonoidHom.{u, u} (↥F) (MulAut.{u} ↥(Subgroup.zpowers.{u} b))
+@@END
+@@DECL PsiQ2.zpowerConjAction_apply
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {b y : G} {F : Subgroup.{u} G} (k : ℕ)
+  (hF : Eq.{u + 1} (Subgroup.zpowers.{u} y) F)
+  (hyb :
+    Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+      (HPow.hPow.{u, 0, u} b k))
+  (f : ↥F) (x : ↥(Subgroup.zpowers.{u} b)),
+  Eq.{u + 1} (↑(((PsiQ2.zpowerConjAction.{u} k hF hyb) f) x))
+    (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} ↑f ↑x) (Inv.inv.{u} ↑f))
+@@END
+@@DECL PsiQ2.zpowerConjAction_coprime_order
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {b y : G} {F : Subgroup.{u} G} {r : ℕ}
+  (k : ℕ) (hF : Eq.{u + 1} (Subgroup.zpowers.{u} y) F)
+  (hyb :
+    Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+      (HPow.hPow.{u, 0, u} b k)),
+  r.Coprime (Nat.card.{u} ↥F) →
+    ∀ (f : ↥F), (orderOf.{u} ((PsiQ2.zpowerConjAction.{u} k hF hyb) f)).Coprime r
+@@END
+@@DECL PsiQ2.zpowerConjAction_fixedPointFree_of_not_centralizing
+∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {b y : G} {F : Subgroup.{u} G} {r : ℕ},
+  Nat.Prime r →
+    ∀ (k : ℕ) (hF : Eq.{u + 1} (Subgroup.zpowers.{u} y) F)
+      (hyb :
+        Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y b) (Inv.inv.{u} y))
+          (HPow.hPow.{u, 0, u} b k)),
+      Eq.{1} (Nat.card.{u} ↥(Subgroup.zpowers.{u} b)) r →
+        r.Coprime (Nat.card.{u} ↥F) →
+          ∀ {f : ↥F},
+            f ∉ PsiQ2.centralizerIn.{u} (Subgroup.zpowers.{u} b) F →
+              MonoidHom.FixedPointFree.{u} ⇑((PsiQ2.zpowerConjAction.{u} k hF hyb) f)
+@@END
+@@DECL PsiQ2.zpowerPairHom
+{G : Type u} →
+  [inst : Group.{u} G] →
+    [Fintype.{u} G] →
+      {a b : G} →
+        Commute.{u} a b →
+          MonoidHom.{u, u} (Prod.{u, u} ↥(Subgroup.zpowers.{u} a) ↥(Subgroup.zpowers.{u} b)) G
+@@END
+@@DECL PsiQ2.zpowerPairMulEquiv
+{G : Type u} →
+  [inst : Group.{u} G] →
+    [Fintype.{u} G] →
+      {a b : G} →
+        {P : Subgroup.{u} G} →
+          Commute.{u} a b →
+            Eq.{u + 1} (Subgroup.zpowers.{u} a ⊔ Subgroup.zpowers.{u} b) P →
+              Eq.{u + 1} (Subgroup.zpowers.{u} a ⊓ Subgroup.zpowers.{u} b) Bot.bot.{u} →
+                MulEquiv.{u, u} (Prod.{u, u} ↥(Subgroup.zpowers.{u} a) ↥(Subgroup.zpowers.{u} b)) ↥P
+@@END
+@@DECL PsiQ2.zpower_case3_ratio_antitone
+∀ {big C t s : ℚ},
+  LE.le.{0} s t →
+    LT.lt.{0} 0 s →
+      LT.lt.{0} 0 big →
+        LE.le.{0} 1 (HMul.hMul.{0, 0, 0} big C) →
+          LE.le.{0}
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} t C)
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} big t) 1))
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} s C)
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} big s) 1))
+@@END
+@@DECL PsiQ2.zpower_case3_ratio_exact
+∀ (r m : ℕ) (A B : ℚ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑r) 1) A)
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 1)) 1) →
+    Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑r) 1) B)
+        (HAdd.hAdd.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 3)) 1) →
+      Eq.{1}
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑r) 1) 2)
+            (HMul.hMul.{0, 0, 0} (↑r) A))
+          B)
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 2))
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑r) 3) (HPow.hPow.{0, 0, 0} (↑r) 2)) 1))
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 3)) 1))
+@@END
+@@DECL PsiQ2.zpower_case3_ratio_le_base
+∀ (r m : ℕ),
+  LE.le.{0} 5 r →
+    LE.le.{0} 1 m →
+      LE.le.{0}
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 2))
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑r) 3) (HPow.hPow.{0, 0, 0} (↑r) 2)) 1))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (↑r)
+              (HPow.hPow.{0, 0, 0} (↑r) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 2)))
+            1))
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑r) 4)
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑r) 3) (HPow.hPow.{0, 0, 0} (↑r) 2)) 1))
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑r) (HPow.hPow.{0, 0, 0} (↑r) 4)) 1))
+@@END
+@@DECL PsiQ2.zpowers_c9gen
+Eq.{1} (Subgroup.zpowers.{0} PsiQ2.c9gen) Top.top.{0}
+@@END
+@@DECL PsiQ2.zpowers_coe_eq_of_zpowers_eq_top
+∀ {H : Type u_1} [inst : Group.{u_1} H] {A : Subgroup.{u_1} H} {a : ↥A},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a) Top.top.{u_1} → Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} ↑a) A
+@@END
+@@DECL PsiQ2.zpowers_index_eq_of_dvd_of_lt_two_mul
+∀ {r m : ℕ},
+  Nat.Prime r → LT.lt.{0} 0 m → Dvd.dvd.{0} r m → LT.lt.{0} m (HMul.hMul.{0, 0, 0} 2 r) → Eq.{1} m r
+@@END
+@@DECL PsiQ2.zpowers_inf_eq_bot_of_order_prime_not_mem
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    ∀ {A : Subgroup.{u_1} H} {b : H},
+      Eq.{1} (orderOf.{u_1} b) p → b ∉ A → Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} b ⊓ A) Bot.bot.{u_1}
+@@END
+@@DECL PsiQ2.zpowers_join_eq_top_of_order_prime_not_mem
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {p : ℕ},
+  Nat.Prime p →
+    ∀ {A : Subgroup.{u_1} H} {c : H},
+      Eq.{1} (Subgroup.index.{u_1} A) p →
+        Eq.{1} (orderOf.{u_1} c) p →
+          c ∉ A → Eq.{u_1 + 1} (A ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1}
+@@END
+@@DECL PsiQ2.zpowers_pair_inf_subtype_eq_bot
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} {a c : ↥P},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊓ Subgroup.zpowers.{u_1} c) Bot.bot.{u_1} →
+    Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} ↑a ⊓ Subgroup.zpowers.{u_1} ↑c) Bot.bot.{u_1}
+@@END
+@@DECL PsiQ2.zpowers_pair_sup_subtype_eq
+∀ {G : Type u_1} [inst : Group.{u_1} G] {P : Subgroup.{u_1} G} {a c : ↥P},
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} a ⊔ Subgroup.zpowers.{u_1} c) Top.top.{u_1} →
+    Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} ↑a ⊔ Subgroup.zpowers.{u_1} ↑c) P
+@@END
+@@DECL PsiQ2.zpowers_pow_eq_self_of_order_eq
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {x : G} (k : ℕ),
+  Eq.{1} (orderOf.{u} (HPow.hPow.{u, 0, u} x k)) (orderOf.{u} x) →
+    Eq.{u + 1} (Subgroup.zpowers.{u} (HPow.hPow.{u, 0, u} x k)) (Subgroup.zpowers.{u} x)
+@@END
+@@DECL PsiQ2.zpowers_pow_eq_zpowers_of_orderOf_coprime
+∀ {H : Type u_1} [inst : Group.{u_1} H] [Fintype.{u_1} H] {b : H} {j : ℕ},
+  (orderOf.{u_1} b).Coprime j →
+    Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} (HPow.hPow.{u_1, 0, u_1} b j)) (Subgroup.zpowers.{u_1} b)
+@@END
+@@DECL PsiQ2.zpowers_subset_normalizer_of_conj_pow
+∀ {G : Type u} [inst : Group.{u} G] [Fintype.{u} G] {x y : G} (k : ℕ),
+  Eq.{u + 1} (HMul.hMul.{u, u, u} (HMul.hMul.{u, u, u} y x) (Inv.inv.{u} y))
+      (HPow.hPow.{u, 0, u} x k) →
+    LE.le.{u} (Subgroup.zpowers.{u} y) (Subgroup.normalizer.{u} ↑(Subgroup.zpowers.{u} x))
+@@END
+@@DECL PsiQ2.zpowers_subtype_eq_top_of_zpowers_eq
+∀ {G : Type u_1} [inst : Group.{u_1} G] {K : Subgroup.{u_1} G} {y : G}
+  (hyK : Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} y) K),
+  have yK := Subtype.mk.{u_1 + 1} y ⋯;
+  Eq.{u_1 + 1} (Subgroup.zpowers.{u_1} yK) Top.top.{u_1}
+@@END

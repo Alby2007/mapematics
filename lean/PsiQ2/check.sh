@@ -39,6 +39,54 @@ else
 fi
 "$LAKE" build
 
+echo "== checking frozen PsiQ2 statement fingerprint =="
+bash PsiQ2/fingerprint.sh > .lake/psiq2-fingerprint-current.txt
+python3 - PsiQ2/FINGERPRINT_brief21.txt .lake/psiq2-fingerprint-current.txt <<'PY'
+import sys
+
+def parse(path):
+    text = open(path, encoding="utf-8").read().replace("\r\n", "\n")
+    records = {}
+    name = None
+    buf = []
+    for lineno, line in enumerate(text.split("\n"), 1):
+        if line.startswith("@@DECL "):
+            if name is not None:
+                raise SystemExit(f"{path}:{lineno}: nested declaration record")
+            name = line[len("@@DECL "):]
+            if not name:
+                raise SystemExit(f"{path}:{lineno}: empty declaration name")
+            buf = []
+        elif line == "@@END":
+            if name is None:
+                raise SystemExit(f"{path}:{lineno}: end marker outside declaration record")
+            if name in records:
+                raise SystemExit(f"{path}:{lineno}: duplicate declaration {name}")
+            records[name] = "\n".join(buf)
+            name = None
+            buf = []
+        elif name is not None:
+            buf.append(line)
+    if name is not None:
+        raise SystemExit(f"{path}: unterminated declaration record {name}")
+    return records
+
+baseline = parse(sys.argv[1])
+current = parse(sys.argv[2])
+failures = []
+for name, expected in baseline.items():
+    if name not in current:
+        failures.append(f"missing declaration: {name}")
+    elif current[name] != expected:
+        failures.append(f"changed type: {name}")
+if failures:
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    print("PsiQ2 statement fingerprint mismatch", file=sys.stderr)
+    sys.exit(1)
+print(f"fingerprint: {len(baseline)} frozen statements unchanged; {len(current)} current entries")
+PY
+
 echo "== running axiom audit =="
 "$LAKE" env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
 cat .lake/psiq2-axiom-audit.out
