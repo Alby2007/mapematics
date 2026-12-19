@@ -6,13 +6,13 @@ Albert Jemmett
 
 ## Abstract
 
-> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index. The same argument works for every Sophie Germain prime q (q and 2q + 1 both prime): the sharp bound is attained exactly by (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub>, and this is also formalised. For other q, computations suggest that the extremal structure depends on the distribution of primes in arithmetic progressions.
+> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index. The same argument works for every Sophie Germain prime q (q and 2q + 1 both prime): the sharp bound is attained exactly by (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub>, and this is also formalised. A modification of the argument also gives the sharp bound and the equality case for q = 7 and q = 13, and an upper bound for q = 17, where the extremal group has a different shape. All of these are formalised.
 
 ## 1. Introduction
 
 Amiri, Jafarian Amiri and Isaacs \[1\] introduced ψ(G) = Σ<sub>x∈G</sub> o(x) and proved that ψ(G) ≤ ψ(C<sub>n</sub>) for every group of order n, with equality only for the cyclic group. Since then the normalised quantity ψ′(G) has been used to detect structure. Herzog, Longobardi and Maj showed that ψ′(G) ≤ 7/11 for non-cyclic G \[2\] and found the sharp non-cyclic bound in terms of the smallest prime divisor \[4\]. Tărnăuceanu \[7\] showed that ψ′(G) \> 13/21 forces G to be nilpotent.
 
-For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cyclic of odd order n = qm, where q is the smallest prime divisor of n and (m, q) = 1, then ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. Their Corollary C also covers n = mq<sup>α</sup> for every α, but those bounds concern all non-cyclic groups and are attained by nilpotent ones (for q = 3 and α = 2 the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61). We could not find a sharp bound for non-nilpotent groups with q<sup>2</sup> ∣ n. This note gives one for q = 3 (Theorem 1) and, more generally, for every Sophie Germain prime q (Theorem 5).
+For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cyclic of odd order n = qm, where q is the smallest prime divisor of n and (m, q) = 1, then ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. Their Corollary C also covers n = mq<sup>α</sup> for every α, but those bounds concern all non-cyclic groups and are attained by nilpotent ones (for q = 3 and α = 2 the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61). We could not find a sharp bound for non-nilpotent groups with q<sup>2</sup> ∣ n. This note gives one for q = 3 (Theorem 1), for every Sophie Germain prime q (Theorem 5), and for q = 7 and 13 (Theorem 7).
 
 **Theorem 1.** *Let G be a group of odd order n whose smallest prime divisor is 3, and suppose 9 ∣ n. If G is not nilpotent, then ψ′(G) ≤ 679/2623 ≈ 0.2589. The bound is attained by C<sub>7</sub> ⋊ C<sub>9</sub>, where C<sub>9</sub> acts on C<sub>7</sub> with kernel of order 3.*
 
@@ -108,9 +108,23 @@ Theorem 1 and Theorem 3 are the case q = 3. The Sophie Germain primes below 100 
 
 For other q, B(q) need not be the maximum. Take a prime ℓ > q, a prime p′ ≡ 1 (mod ℓ), and the group (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with faithful action. It satisfies the hypotheses for q, and its value of ψ′ is (1 − u′)/(ℓ<sup>2</sup> − ℓ + 1) + u′ with u′ = p′/(p′<sup>2</sup> − p′ + 1). For q = 17, the choice ℓ = 23, p′ = 47 gives 25945/1096641 ≈ 0.0237, while B(17) ≈ 0.0132. Among groups of these two shapes, B(q) is the largest value for q = 3, 5, 7, 11, 13, 23, 29, 41 and 53, and is beaten for q = 17, 19, 31, 37, 43, 47 and every prime from 59 to 79. None of the primes where it is beaten is a Sophie Germain prime, in line with Theorem 5. The winning ℓ is typically itself a Sophie Germain prime, because that makes p′ = 2ℓ + 1 as small as possible.
 
-**Question 4.** *For each odd prime q that is not a Sophie Germain prime, is the maximum of ψ′ over non-nilpotent groups of odd order with smallest prime q and q<sup>2</sup> ∣ |G| attained by a group of one of the two shapes above?*
+For q = 7 and 13 the proof of Theorem 5 fails at Step 1: with c = B(q), the averaging argument only gives a cyclic subgroup of index less than 4r, not 2r. The extra case this allows is handled by the following lemma.
 
-For q = 7 and q = 13, B(q) is the largest value among these shapes and the data for q = 7 agree, but Step 1 of the proof fails with c = B(q), so a different argument is needed.
+**Lemma 6.** *Let G have odd order, let r be the largest prime divisor of \|G\|, let q ≥ 5 be the smallest, and let P be a Sylow r-subgroup with N<sub>G</sub>(P) ≤ C<sub>G</sub>(P) and exactly 2r + 1 conjugates. Then ψ′(G) ≤ 1/(r<sup>2</sup> − r + 1) + (q + 1)<sup>2</sup>/q<sup>4</sup>.*
+
+*Proof sketch.* By Burnside's normal complement theorem, G = M ⋊ P with M normal of order s, and every r′-element lies in M. Summing over r-parts, ψ(G) = Σ<sub>y</sub> o(y)ψ(C<sub>M</sub>(y)), the sum running over r-elements y. If y is central, C<sub>M</sub>(y) = M. Otherwise [M : C<sub>M</sub>(y)] is odd, congruent to 1 mod r and at most [M : C<sub>M</sub>(P)] = 2r + 1, so it equals 2r + 1. Using (T3) and counting r-elements over the 2r + 1 Sylow subgroups gives ψ′(G) ≤ ψ(r<sup>e</sup>)/ψ(r<sup>a</sup>) + t ψ(s/t)/ψ(s), where t = 2r + 1, \|P\| = r<sup>a</sup> and r<sup>e</sup> is the r-part of Z(G), with e < a. The first term is at most 1/(r<sup>2</sup> − r + 1). For the second, t is not prime (a prime 2r + 1 > r cannot divide \|G\|), its prime factors are at least q, and a factor-by-factor estimate bounds it by (q + 1)<sup>2</sup>/q<sup>4</sup>. ∎
+
+If [G : ⟨x⟩] < 4r and q ≥ 5, then either [G : ⟨x⟩] = r, or the Sylow r-subgroup is cyclic and normal, or it is cyclic with 2r + 1 conjugates and normaliser ⟨x⟩. In the last case Lemma 6 applies. The rest of the proof is unchanged, with finite checks in place of the general inequalities of Theorem 5.
+
+**Theorem 7.** *Let q = 7 or 13, and let p = 29 or 53 respectively. If G is a non-nilpotent group of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|, then ψ′(G) ≤ B(q), with equality if and only if G ≅ (C<sub>p</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub>, where the action has kernel of order q and (m, pq) = 1. Here B(7) = 31547/569371 and B(13) = 610047/24372799.*
+
+The same method, with c = 25945/1096641, shows that ψ′(G) ≤ 25945/1096641 for q = 17. This value is attained by (C<sub>47</sub> ⋊ C<sub>23</sub>) × C<sub>289</sub>, so it is sharp, but we have not proved the equality characterisation.
+
+We also computed, in exact arithmetic for every prime 5 ≤ q ≤ 300, the largest value c(q) of ψ′ among groups of the two shapes above. In every case all the numerical conditions of the method hold with c = c(q), so the method would give a sharp bound for each of these q. The first shape attains c(q) exactly when q is a Sophie Germain prime or q ∈ {7, 13}. Otherwise c(q) is attained by (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub>, with ℓ the smallest Sophie Germain prime above q.
+
+**Question 8.** *Is c(q) the maximum of ψ′ over non-nilpotent groups of odd order with smallest prime q and q<sup>2</sup> ∣ \|G\|, for every odd prime q?*
+
+The method needs a group of one of the two shapes with ψ′ larger than roughly 1/(4q). This holds whenever 2q + 1 or 4q + 1 is prime, or there is a Sophie Germain prime between q and 2q. Whether such a prime always exists is open.
 
 ## 6. Formal verification
 
@@ -154,9 +168,11 @@ theorem PsiQ2.sophieGermain_sharp (q : ℕ) (hq : q.Prime) (hp : (2 * q + 1).Pri
       (psiRatio G = sgBound q ↔ IsCyclicPrimePowerExtremalAt q (2 * q + 1) G)
 ```
 
-Here sgBound q is B(q), defined from the extremal configuration, and a separate theorem, sophieGermain_attained, constructs C<sub>2q+1</sub> ⋊ C<sub>q²</sub> and proves that it meets every hypothesis with ψ′ = B(q). The q = 3 statement main_sharp is recovered as an instance. All of these depend only on Lean’s standard axioms.
+Here sgBound q is B(q), defined from the extremal configuration, and a separate theorem, sophieGermain_attained, constructs C<sub>2q+1</sub> ⋊ C<sub>q²</sub> and proves that it meets every hypothesis with ψ′ = B(q). The q = 3 statement main_sharp is recovered as an instance.
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-23, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+Lemma 6 is formalised as psiRatio_le_of_card_sylow_eq_two_mul_add_one, using mathlib's version of Burnside's theorem, and Theorem 7 as q7_sharp and q13_sharp, each with an attainment theorem. The q = 17 bound is q17_bound. All of these depend only on Lean’s standard axioms.
+
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-24, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
 
 ## 7. How the result was found
 
@@ -164,7 +180,7 @@ The statement came from a computational survey. For invariants such as ψ′ and
 
 ## 8. Use of AI and acknowledgements
 
-This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proofs of Theorems 1, 3 and 5 are machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
+This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proofs of Theorems 1, 3, 5 and 7 and of Lemma 6 are machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
 
 ## References
 
