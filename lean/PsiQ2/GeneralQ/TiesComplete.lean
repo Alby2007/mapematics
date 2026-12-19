@@ -403,4 +403,265 @@ theorem familyA_ne_sg_pair {q p ℓ : ℕ}
   have hv := congrArg (padicValRat 3) h
   omega
 
+
+/-! ### Exact natural fractions for arbitrary family-B configurations -/
+
+/-- Numerator of the unreduced exact fraction for a family-B value. -/
+def familyBNumerator (ℓ p : ℕ) : ℕ := p * phi6Nat ℓ + (p-1)^2
+
+/-- Denominator of the unreduced exact fraction for a family-B value. -/
+def familyBDenominator (ℓ p : ℕ) : ℕ := phi6Nat ℓ * phi6Nat p
+
+lemma familyBNumerator_cast {ℓ p : ℕ} (hℓ : ℓ.Prime) (hp : p.Prime) :
+    (familyBNumerator ℓ p : ℚ) =
+      (p:ℚ) * ((ℓ:ℚ)^2-(ℓ:ℚ)+1) + ((p:ℚ)-1)^2 := by
+  unfold familyBNumerator
+  rw [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, phi6Nat_cast hℓ.pos]
+  have hpred : ((p - 1 : ℕ) : ℚ) = (p:ℚ) - 1 := Nat.cast_sub hp.pos
+  rw [hpred]
+
+lemma familyBDenominator_cast {ℓ p : ℕ} (hℓ : ℓ.Prime) (hp : p.Prime) :
+    (familyBDenominator ℓ p : ℚ) =
+      ((ℓ:ℚ)^2-(ℓ:ℚ)+1) * ((p:ℚ)^2-(p:ℚ)+1) := by
+  unfold familyBDenominator
+  rw [Nat.cast_mul, phi6Nat_cast hℓ.pos, phi6Nat_cast hp.pos]
+
+lemma sgConfigValue_nat_fraction {ℓ p : ℕ} (hℓ : ℓ.Prime) (hp : p.Prime) :
+    sgConfigValue ℓ p = (familyBNumerator ℓ p : ℚ) / (familyBDenominator ℓ p : ℚ) := by
+  rw [sgConfigValue_fraction hℓ hp, familyBNumerator_cast hℓ hp,
+    familyBDenominator_cast hℓ hp]
+
+lemma familyBNumerator_pos {ℓ p : ℕ} (hp : 0 < p) : 0 < familyBNumerator ℓ p := by
+  unfold familyBNumerator
+  exact Nat.add_pos_left (Nat.mul_pos hp (phi6Nat_pos ℓ)) _
+
+lemma familyBDenominator_pos (ℓ p : ℕ) : 0 < familyBDenominator ℓ p := by
+  unfold familyBDenominator
+  exact Nat.mul_pos (phi6Nat_pos ℓ) (phi6Nat_pos p)
+
+
+/-! ### Prime divisors of cyclotomic values -/
+
+lemma phi6Nat_zmod_cast_general (x n : ℕ) :
+    (phi6Nat x : ZMod n) = (x : ZMod n)^2 - x + 1 := by
+  have h := congrArg (fun m : ℕ => (m : ZMod n)) (phi6Nat_add x)
+  simp only [Nat.cast_add, Nat.cast_pow] at h
+  linear_combination h
+
+lemma prime_eq_three_of_dvd_three {P : ℕ} (hP : P.Prime) (h : P ∣ 3) : P = 3 :=
+  (Nat.prime_dvd_prime_iff_eq hP Nat.prime_three).mp h
+
+lemma not_two_dvd_phi6Nat (x : ℕ) : ¬ 2 ∣ phi6Nat x := by
+  intro h
+  have hz : (phi6Nat x : ZMod 2) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr h
+  rw [phi6Nat_zmod_cast_general x 2] at hz
+  have hall : ∀ x : ZMod 2, x^2 - x + 1 = 1 := by decide
+  rw [hall x] at hz
+  exact one_ne_zero hz
+
+lemma prime_dvd_phi6Nat_eq_three_or_mod_three_eq_one {P x : ℕ}
+    (hP : P.Prime) (hdvd : P ∣ phi6Nat x) :
+    P = 3 ∨ P % 3 = 1 := by
+  by_cases h3 : P = 3
+  · exact Or.inl h3
+  right
+  by_contra hmodne
+  have hmodlt : P % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  have hmodne0 : P % 3 ≠ 0 := by
+    intro h0
+    have hPdvd3 : 3 ∣ P := Nat.dvd_of_mod_eq_zero h0
+    have hP3 : P = 3 := ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hP).mp hPdvd3).symm
+    exact h3 hP3
+  have hmod2 : P % 3 = 2 := by omega
+  have hPne2 : P ≠ 2 := by
+    intro h2
+    subst P
+    exact not_two_dvd_phi6Nat x hdvd
+  have hPfact : Fact P.Prime := ⟨hP⟩
+  let X : ZMod P := (x : ZMod P)
+  have hXphi : X^2 - X + 1 = 0 := by
+    have hz : (phi6Nat x : ZMod P) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
+    rw [phi6Nat_zmod_cast_general x P] at hz
+    exact hz
+  have hXne : X ≠ 0 := by
+    intro h0
+    rw [h0] at hXphi
+    norm_num at hXphi
+  have hX3 : X^3 = -1 := by
+    have hmul : (X^2 - X + 1) * (X + 1) = 0 := by rw [hXphi, zero_mul]
+    have hexpand : (X^2 - X + 1) * (X + 1) = X^3 + 1 := by ring
+    rw [hexpand] at hmul
+    exact eq_neg_of_add_eq_zero_left hmul
+  have hfermat : X^(P-1) = 1 := ZMod.pow_card_sub_one_eq_one hXne
+  have hPminus : P - 1 = 3 * ((P-1)/3) + 1 := by
+    have hpm1 : 1 ≤ P := hP.pos
+    have hmodPminus : (P - 1) % 3 = 1 := by omega
+    have hdecomp := Nat.mod_add_div (P-1) 3
+    omega
+  set a : ℕ := (P-1)/3
+  have hpowrewrite : X^(P-1) = ((-1 : ZMod P)^a) * X := by
+    rw [hPminus]
+    calc
+      X^(3 * ((P-1)/3) + 1) = (X^3)^((P-1)/3) * X := by
+        rw [pow_add, pow_mul, pow_one]
+      _ = ((-1 : ZMod P)^((P-1)/3)) * X := by rw [hX3]
+  have hmain : ((-1 : ZMod P)^a) * X = 1 := by
+    rw [← hpowrewrite]
+    exact hfermat
+  let Z : ZMod P := (-1 : ZMod P)^a
+  have hZsq : Z^2 = 1 := by
+    dsimp [Z]
+    calc
+      ((-1 : ZMod P)^a)^2 = (-1 : ZMod P)^(2*a) := by rw [← pow_mul, mul_comm 2 a]
+      _ = (((-1 : ZMod P)^2)^a) := by rw [pow_mul]
+      _ = 1 := by simp
+  have hXsq : X^2 = 1 := by
+    calc
+      X^2 = (Z*X)^2 := by
+        have hcomm : (Z*X)^2 = Z^2 * X^2 := by ring
+        rw [hcomm, hZsq, one_mul]
+      _ = 1 := by rw [hmain]; norm_num
+  have hXeqneg : X = -1 := by
+    calc
+      X = X^2 * X := by rw [hXsq, one_mul]
+      _ = X^3 := by ring
+      _ = -1 := hX3
+  have hthreezero : (3 : ZMod P) = 0 := by
+    have hsub := hXphi
+    rw [hXeqneg] at hsub
+    ring_nf at hsub
+    exact hsub
+  have hPdvd3 : P ∣ 3 := (ZMod.natCast_eq_zero_iff 3 P).mp hthreezero
+  exact h3 (prime_eq_three_of_dvd_three hP hPdvd3)
+
+lemma phi10Nat_zmod_cast_general (x n : ℕ) :
+    (phi10Nat x : ZMod n) = (x : ZMod n)^4 - x^3 + x^2 - x + 1 := by
+  have h := congrArg (fun m : ℕ => (m : ZMod n)) (phi10Nat_add x)
+  simp only [Nat.cast_add, Nat.cast_pow] at h
+  linear_combination h
+
+lemma coprime_phi10Nat_phi6Nat (x : ℕ) :
+    Nat.Coprime (phi10Nat x) (phi6Nat x) := by
+  by_contra hnot
+  obtain ⟨r, hr, hr10, hr6⟩ := Nat.Prime.not_coprime_iff_dvd.mp hnot
+  have hrfact : Fact r.Prime := ⟨hr⟩
+  let X : ZMod r := (x : ZMod r)
+  have h6z : X^2 - X + 1 = 0 := by
+    have hz : (phi6Nat x : ZMod r) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hr6
+    rw [phi6Nat_zmod_cast_general x r] at hz
+    exact hz
+  have h10z : X^4 - X^3 + X^2 - X + 1 = 0 := by
+    have hz : (phi10Nat x : ZMod r) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hr10
+    rw [phi10Nat_zmod_cast_general x r] at hz
+    exact hz
+  have hfactor : X^4 - X^3 + X^2 - X + 1 - (1 - X) =
+      X^2 * (X^2 - X + 1) := by ring
+  rw [h10z, h6z] at hfactor
+  have h1sub : 1 - X = 0 := by
+    have : -(1 - X) = 0 := by simpa using hfactor
+    exact neg_eq_zero.mp this
+  have hX1 : X = 1 := by
+    have : 1 = X := sub_eq_zero.mp h1sub
+    exact this.symm
+  rw [hX1] at h6z
+  norm_num at h6z
+
+
+/-! ### The `Φ₁₀`-prime separation route -/
+
+lemma not_dvd_phi6Nat_of_prime_mod_three_two {P x : ℕ}
+    (hP : P.Prime) (hmod : P % 3 = 2) : ¬ P ∣ phi6Nat x := by
+  intro hd
+  rcases prime_dvd_phi6Nat_eq_three_or_mod_three_eq_one hP hd with h3 | h1
+  · subst P
+    norm_num at hmod
+  · omega
+
+lemma not_dvd_familyANumerator_of_phi10_prime {P q p : ℕ}
+    (hP : P.Prime) (hP10 : P ∣ phi10Nat q) (hpm1 : ¬ P ∣ p - 1) :
+    ¬ P ∣ familyANumerator q p := by
+  intro hd
+  unfold familyANumerator at hd
+  have hfirst : P ∣ p * phi10Nat q := dvd_mul_of_dvd_right hP10 p
+  have hsecond : P ∣ (p - 1)^2 * phi6Nat q :=
+    (Nat.dvd_add_iff_right hfirst).mpr hd
+  rcases hP.dvd_mul.mp hsecond with hpwsq | hphi6
+  · exact hpm1 (hP.dvd_of_dvd_pow hpwsq)
+  · have hgcdvd : P ∣ Nat.gcd (phi10Nat q) (phi6Nat q) :=
+      Nat.dvd_gcd hP10 hphi6
+    have hcop : Nat.gcd (phi10Nat q) (phi6Nat q) = 1 :=
+      coprime_phi10Nat_phi6Nat q
+    rw [hcop] at hgcdvd
+    exact hP.not_dvd_one hgcdvd
+
+lemma padicValRat_familyB_nonneg_of_prime_mod_three_two {P ℓ p : ℕ}
+    (hP : P.Prime) (hmod : P % 3 = 2)
+    (hℓ : ℓ.Prime) (hp : p.Prime) :
+    0 ≤ padicValRat P (sgConfigValue ℓ p) := by
+  haveI : Fact P.Prime := ⟨hP⟩
+  have hn0nat : familyBNumerator ℓ p ≠ 0 := ne_of_gt (familyBNumerator_pos hp.pos)
+  have hd0nat : familyBDenominator ℓ p ≠ 0 := ne_of_gt (familyBDenominator_pos ℓ p)
+  have hn0 : (familyBNumerator ℓ p : ℚ) ≠ 0 := by exact_mod_cast hn0nat
+  have hd0 : (familyBDenominator ℓ p : ℚ) ≠ 0 := by exact_mod_cast hd0nat
+  have hdenmult : multiplicity P (familyBDenominator ℓ p) = 0 := by
+    unfold familyBDenominator
+    rw [Nat.multiplicity_mul (ne_of_gt (phi6Nat_pos ℓ)) (ne_of_gt (phi6Nat_pos p)),
+      multiplicity_eq_zero_of_not_dvd (not_dvd_phi6Nat_of_prime_mod_three_two hP hmod),
+      multiplicity_eq_zero_of_not_dvd (not_dvd_phi6Nat_of_prime_mod_three_two hP hmod)]
+  have hdenval : padicValRat P (familyBDenominator ℓ p : ℚ) = 0 := by
+    rw [padicValRat.of_nat, hdenmult]
+    norm_num
+  have hnumnonneg : 0 ≤ padicValRat P (familyBNumerator ℓ p : ℚ) := by
+    rw [padicValRat.of_nat]
+    exact Int.natCast_nonneg _
+  rw [sgConfigValue_nat_fraction hℓ hp, padicValRat.div hn0 hd0, hdenval]
+  simpa using hnumnonneg
+
+lemma padicValRat_familyA_neg_of_phi10_prime {P q p : ℕ}
+    (hP : P.Prime) (hmod : P % 3 = 2)
+    (hP10 : P ∣ phi10Nat q) (hpm1 : ¬ P ∣ p - 1)
+    (hq : q.Prime) (hp : p.Prime) :
+    padicValRat P (qConfigValue q p) < 0 := by
+  haveI : Fact P.Prime := ⟨hP⟩
+  have hn0nat : familyANumerator q p ≠ 0 := ne_of_gt (familyANumerator_pos hp.pos)
+  have hd0nat : familyADenominator q p ≠ 0 := ne_of_gt (familyADenominator_pos q p)
+  have hn0 : (familyANumerator q p : ℚ) ≠ 0 := by exact_mod_cast hn0nat
+  have hd0 : (familyADenominator q p : ℚ) ≠ 0 := by exact_mod_cast hd0nat
+  have hnumnot : ¬ P ∣ familyANumerator q p :=
+    not_dvd_familyANumerator_of_phi10_prime hP hP10 hpm1
+  have hnummult : multiplicity P (familyANumerator q p) = 0 :=
+    multiplicity_eq_zero_of_not_dvd hnumnot
+  have hnumval : padicValRat P (familyANumerator q p : ℚ) = 0 := by
+    rw [padicValRat.of_nat, hnummult]
+    norm_num
+  have hphi10multpos : 1 ≤ multiplicity P (phi10Nat q) := by
+    have hd1 : P^1 ∣ phi10Nat q := by simpa using hP10
+    exact (multiplicity_dvd_iff_le (ne_of_gt (phi10Nat_pos q))).mp hd1
+  have hphi6mult : multiplicity P (phi6Nat p) = 0 :=
+    multiplicity_eq_zero_of_not_dvd (not_dvd_phi6Nat_of_prime_mod_three_two hP hmod)
+  have hdenmultpos : 1 ≤ multiplicity P (familyADenominator q p) := by
+    unfold familyADenominator
+    rw [Nat.multiplicity_mul (ne_of_gt (phi10Nat_pos q)) (ne_of_gt (phi6Nat_pos p)),
+      hphi6mult]
+    simpa using hphi10multpos
+  have hdenvalpos : 0 < padicValRat P (familyADenominator q p : ℚ) := by
+    rw [padicValRat.of_nat]
+    exact_mod_cast hdenmultpos
+  rw [qConfigValue_nat_fraction hq hp, padicValRat.div hn0 hd0, hnumval]
+  omega
+
+/-- If a prime `P ≡ 2 mod 3` divides `Φ₁₀(q)` but not `p - 1`, then the
+corresponding family-A value cannot equal any family-B value. -/
+theorem familyA_ne_familyB_of_phi10_prime {P q p ℓ p' : ℕ}
+    (hP : P.Prime) (hmod : P % 3 = 2)
+    (hP10 : P ∣ phi10Nat q) (hpm1 : ¬ P ∣ p - 1)
+    (hq : q.Prime) (hp : p.Prime) (_hdvd : q ∣ p - 1)
+    (hℓ : ℓ.Prime) (hp' : p'.Prime) :
+    qConfigValue q p ≠ sgConfigValue ℓ p' := by
+  intro h
+  have hAneg := padicValRat_familyA_neg_of_phi10_prime hP hmod hP10 hpm1 hq hp
+  have hBnonneg := padicValRat_familyB_nonneg_of_prime_mod_three_two hP hmod hℓ hp'
+  have hv := congrArg (padicValRat P) h
+  omega
+
 end PsiQ2
