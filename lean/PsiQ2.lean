@@ -34,8 +34,10 @@ import PsiQ2.Parametric.SophieGermain
 import PsiQ2.GeneralQ.Main
 import PsiQ2.GeneralQ.ConfigMax
 import PsiQ2.GeneralQ.MaximalHypotheses
+import PsiQ2.GeneralQ.MaximalHypothesesV4
 import PsiQ2.GeneralQ.SGCondition
 import PsiQ2.GeneralQ.Equality
+import PsiQ2.GeneralQ.EqualityV4
 import PsiQ2.GeneralQ.Conditional
 import PsiQ2.GeneralQ.Consistency
 import PsiQ2.GeneralQ.SGCertificates
@@ -51,6 +53,7 @@ import PsiQ2.GeneralQ.JOne
 import PsiQ2.GeneralQ.SGStrictCertificates
 import PsiQ2.GeneralQ.TiesComplete
 import PsiQ2.GeneralQ.Frontier
+import PsiQ2.GeneralQ.FrontierV4
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
