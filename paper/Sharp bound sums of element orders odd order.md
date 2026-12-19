@@ -132,11 +132,15 @@ A computer search shows that (SG) holds for every prime 5 ≤ q ≤ 10<sup>6</su
 
 **Corollary 9.** *For every odd prime q ≤ 10<sup>6</sup>, the conclusion of Theorem 8 holds.*
 
-For primes 5 ≤ q ≤ 300 we also recorded which family attains c(q): the first exactly when q is a Sophie Germain prime or q ∈ {7, 13}, and otherwise (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with ℓ the smallest Sophie Germain prime above q.
+**Which family attains c(q).** Write the smallest prime congruent to 1 mod 2q as 2kq + 1 and call k the index of q; so k = 1 exactly when q is a Sophie Germain prime. A group of the second family with prime p′ can only beat the first family if p′ < 2kq + 1, since otherwise both u and z in its value (1 − u)z + u are smaller than for C<sub>2kq+1</sub> ⋊ C<sub>q²</sub>. Writing p′ = 2jℓ + 1 forces j < k, and for each j only the smallest admissible ℓ matters. This gives:
 
-(SG) holds whenever there is a Sophie Germain prime between q and 2q. Whether there always is one is open, and would imply that there are infinitely many Sophie Germain primes.
+**Proposition 10.** *c(q) is the largest of the value of C<sub>2kq+1</sub> ⋊ C<sub>q²</sub> and, for each 1 ≤ j < k, the value of (C<sub>2jℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with ℓ the smallest prime above q such that 2jℓ + 1 is a prime less than 2kq + 1 (when one exists). In particular the first family attains c(q), strictly, when q is a Sophie Germain prime. If k = 2 and q ≥ 29, the second family attains c(q) if and only if there is a Sophie Germain prime ℓ with q < ℓ ≤ 2q − 7, and the two families never tie.*
 
-**Question 10.** *Does the conclusion of Theorem 8 hold for every odd prime q?*
+The index-2 statement follows from two polynomial inequalities at ℓ = 2q − 7 and ℓ = 2q − 5 and monotonicity in ℓ. More generally, for 2 ≤ k ≤ 6 and q ≥ 12, a Sophie Germain prime ℓ with q < ℓ ≤ kq − 2(k<sup>2</sup> − 1) makes the second family win. We computed the winner for every prime 5 ≤ q ≤ 10<sup>7</sup>. The first family wins exactly when q is a Sophie Germain prime or q ∈ {7, 13}. Whenever the second family wins, the maximiser is (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with ℓ the smallest Sophie Germain prime above q, and there are no ties. Beyond q = 13 the next Sophie Germain prime never comes closer than about two thirds of the threshold kq − 2(k<sup>2</sup> − 1), so a further change of family would need a far larger gap between Sophie Germain primes than any in this range.
+
+(SG) holds whenever there is a Sophie Germain prime between q and 2q. Whether there always is one is open. Conversely, (SG) for every q ≥ 5 would itself imply that there are infinitely many Sophie Germain primes: by Dirichlet's theorem there are infinitely many primes q ≡ 1 (mod 15), and for these 3 ∣ 2q + 1 and 5 ∣ 4q + 1, so (SG) needs a Sophie Germain prime in (q, 2q).
+
+**Question 11.** *Does the conclusion of Theorem 8 hold for every odd prime q?*
 
 ## 6. Formal verification
 
@@ -193,9 +197,9 @@ theorem PsiQ2.generalQ_sharp_of_sgCondition (q : ℕ) (hq : q.Prime) (h11 : 11 �
     psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G)
 ```
 
-where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. SGCondition q is proved for every prime 5 ≤ q ≤ 1000 by explicit prime witnesses, giving an unconditional version, generalQ_sharp_le, for 11 ≤ q ≤ 1000; the cases q = 5 and 7 are stated in the same form. The search up to 10<sup>6</sup> is a separate script and is not part of the Lean development. All of these depend only on Lean’s standard axioms.
+where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. SGCondition q is proved for every prime 5 ≤ q ≤ 1000 by explicit prime witnesses, giving an unconditional version, generalQ_sharp_le, for 11 ≤ q ≤ 1000; the cases q = 5 and 7 are stated in the same form. The search up to 10<sup>6</sup> is a separate script and is not part of the Lean development. Proposition 10 is formalised as configMax_eq_candidates, configMax_eq_familyA_of_sophieGermain, familyB_wins_iff_of_index_two and no_tie_of_index_two; the k ≤ 6 statement is familyB_wins_of_sg_prime_le, and the reduction to the infinitude of Sophie Germain primes is infinite_sophieGermain_of_forall_sgCondition. The computation up to 10<sup>7</sup> is a script. All of these depend only on Lean’s standard axioms.
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-25, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-26, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
 
 ## 7. How the result was found
 
