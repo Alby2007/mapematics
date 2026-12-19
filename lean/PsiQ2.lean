@@ -41,6 +41,7 @@ import PsiQ2.GeneralQ.Transition
 import PsiQ2.GeneralQ.SGDifficulty
 import PsiQ2.GeneralQ.Ties
 import PsiQ2.GeneralQ.GeneralIndex
+import PsiQ2.GeneralQ.TransitionAllK
 import PsiQ2.GeneralQ.JOne
 import PsiQ2.GeneralQ.SGStrictCertificates
 import PsiQ2.Q3.Main
