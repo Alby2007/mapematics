@@ -54,6 +54,7 @@ import PsiQ2.GeneralQ.SGStrictCertificates
 import PsiQ2.GeneralQ.TiesComplete
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.FrontierV4
+import PsiQ2.GeneralQ.TauArithmetic
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
