@@ -55,6 +55,27 @@ def psiq2FingerprintIsGenerated (s : String) : Bool :=
       let fmt ← ppExpr ci.type
       IO.println s!"@@DECL {name}"
       IO.println (fmt.pretty 100)
+      if let some value := ci.value? then
+        let vfmt ← ppExpr value
+        IO.println "@@VALUE"
+        IO.println (vfmt.pretty 100)
+        IO.println "@@ENDVALUE"
+      if isStructure env ci.name then
+        IO.println "@@FIELDS"
+        for field in getStructureFieldsFlattened env ci.name (includeSubobjectFields := false) do
+          match getProjFnForField? env ci.name field with
+          | some projFn =>
+              match env.find? projFn with
+              | some projInfo =>
+                  let ffmt ← ppExpr projInfo.type
+                  IO.println s!"@@FIELD {field}"
+                  IO.println (ffmt.pretty 100)
+                  IO.println "@@ENDFIELD"
+              | none =>
+                  IO.println s!"@@MISSINGPROJECTION {field} {projFn}"
+          | none =>
+              IO.println s!"@@MISSINGPROJECTION {field}"
+        IO.println "@@ENDFIELDS"
       IO.println "@@END"
 LEAN
 } > "$out"
