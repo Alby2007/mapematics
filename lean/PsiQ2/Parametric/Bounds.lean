@@ -135,6 +135,36 @@ theorem exists_zpowers_index_lt_two_of_large_ratio_param {q : ℕ} {c : ℚ}
   exact_mod_cast hqidx
 
 
+/-- Natural-index form of the non-strict parametric Step 1 averaging estimate. -/
+theorem exists_zpowers_index_lt_two_of_large_ratio_of_ge_param {q : ℕ} {c : ℚ}
+    (hqprime : q.Prime) (hcpos : 0 < c)
+    {G : Type u} [Group G] [Fintype G] {r : ℕ}
+    (hq : (Fintype.card G).minFac = q)
+    (hr : (Fintype.card G).maxPrimeFac = r)
+    (hcoeff : ((r : ℚ) + 1) < 2 * q * (r : ℚ) * c)
+    (hge : c ≤ psiRatio G) :
+    ∃ x : G, (Subgroup.zpowers x).index < 2 * r := by
+  obtain ⟨x, hxrat⟩ := small_index_of_ge_param hqprime hcpos G hq hr hcoeff hge
+  refine ⟨x, ?_⟩
+  let C : Subgroup G := Subgroup.zpowers x
+  have hcardmul : orderOf x * C.index = Fintype.card G := by
+    have hnat := Subgroup.card_mul_index C
+    repeat rw [Nat.card_eq_fintype_card] at hnat
+    rw [Fintype.card_zpowers] at hnat
+    exact hnat
+  have horderdvd : orderOf x ∣ Fintype.card G := orderOf_dvd_card (x := x)
+  have hdiv : Fintype.card G / orderOf x = C.index := by
+    apply Nat.div_eq_of_eq_mul_left (orderOf_pos x)
+    rw [mul_comm]
+    exact hcardmul.symm
+  have hcast : (C.index : ℚ) = (Fintype.card G : ℚ) / (orderOf x : ℚ) := by
+    rw [← hdiv]
+    exact Nat.cast_div_charZero horderdvd
+  have hqidx : (C.index : ℚ) < 2 * (r : ℚ) := by
+    rwa [hcast]
+  exact_mod_cast hqidx
+
+
 /-- Parametric Step 4 setup: a normal Sylow `r`-subgroup has a
 Schur–Zassenhaus complement inheriting the `q²` and smallest-prime data. -/
 theorem step4_setup_param {q r : ℕ} (hqprime : q.Prime) (hqr : q < r)
@@ -408,14 +438,13 @@ theorem step4_false_param {q : ℕ} {c : ℚ} (hqprime : q.Prime)
     exact not_lt_of_ge hle hbig
 
 
-/-- Parametric form of the exceptional prime-index case-(iii) contradiction. -/
-theorem false_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
+/-- Parametric form of the exceptional prime-index case-(iii) ratio bound. -/
+theorem psiRatio_lt_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
     (Hcase3 : ∀ r : ℕ, r.Prime → q < r → hlmF (r : ℚ) ≤ c)
     {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
     (P : Sylow r G) (F : Subgroup G)
-    (hcase : PrimeIndexCase3 r (P : Subgroup G) F)
-    (hbig : c < psiRatio G) :
-    False := by
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F) :
+    psiRatio G < c := by
   classical
   have hrne2 : r ≠ 2 := by omega
   have hcase0 := hcase
@@ -470,7 +499,31 @@ theorem false_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
     exact hdirect
   have hltc : psiRatio G < c :=
     lt_of_lt_of_le hratio_lt (hPbound.trans (Hcase3 r hrprime hqr))
+  exact hltc
+
+
+/-- Parametric form of the exceptional prime-index case-(iii) contradiction. -/
+theorem false_of_primeIndexCase3_param {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r → hlmF (r : ℚ) ≤ c)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F)
+    (hbig : c < psiRatio G) :
+    False := by
+  have hltc := psiRatio_lt_of_primeIndexCase3_param (G := G) Hcase3 hrprime hqr hrge5 P F hcase
   exact (not_lt_of_ge hltc.le) hbig
+
+
+/-- Non-strict form of the exceptional prime-index case-(iii) contradiction. -/
+theorem false_of_primeIndexCase3_of_ge_param {q : ℕ} {c : ℚ}
+    (Hcase3 : ∀ r : ℕ, r.Prime → q < r → hlmF (r : ℚ) ≤ c)
+    {r : ℕ} (hrprime : r.Prime) (hqr : q < r) (hrge5 : 5 ≤ r)
+    (P : Sylow r G) (F : Subgroup G)
+    (hcase : PrimeIndexCase3 r (P : Subgroup G) F)
+    (hge : c ≤ psiRatio G) :
+    False := by
+  have hltc := psiRatio_lt_of_primeIndexCase3_param (G := G) Hcase3 hrprime hqr hrge5 P F hcase
+  exact not_le_of_gt hltc hge
 
 
 /-- The parametric residual bound.  All group-theoretic inputs are the proved

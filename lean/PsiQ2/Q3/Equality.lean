@@ -2,6 +2,7 @@ import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal
 import PsiQ2.Parametric.Bounds
+import PsiQ2.Parametric.Classification
 import PsiQ2.General.EqualityTools
 import PsiQ2.General.SemidirectIdentities
 import PsiQ2.General.PrimeIndex
@@ -1055,6 +1056,106 @@ theorem step4b_eq
 
 end Step4Extremal
 
+/-- The value of the `u` factor at the `q = 3` extremal configuration. -/
+lemma q3_u_max_val : u 7 1 = 7 / 43 := by
+  rw [u, pow_one, psiC_seven]
+  norm_num
+
+lemma q3_z_max_val : (psiC 3 : ℚ) / psiC (3 ^ 2) = 7 / 61 := by
+  norm_num [psiC_three, psiC_nine]
+
+/-- The numerical equality input at `q = 3`, `p = 7`, `c = 679/2623`. -/
+theorem q3_equality_hypotheses : Q2EqualityHypotheses 3 7 (679 / 2623 : ℚ) where
+  base := q3_hypotheses
+  p_prime := Nat.prime_seven
+  q_dvd_p_sub_one := by norm_num
+  c_eq_config := by
+    rw [u, pow_one, psiC_seven]
+    norm_num [psiC_three, psiC_nine]
+  u_max_pos := by
+    rw [q3_u_max_val]
+    norm_num
+  u_max_lt_one := by
+    rw [q3_u_max_val]
+    norm_num
+  z_max_lt_one := by
+    rw [q3_z_max_val]
+    norm_num
+  u_upper := by
+    intro r a hrprime hqr hexpred ha
+    obtain ⟨ℓ, hℓprime, hℓge3, hℓdvd⟩ := hexpred
+    have hr7 : 7 ≤ r := seven_le_of_odd_prime_dvd_pred hrprime hqr hℓprime hℓge3 hℓdvd
+    have hb := u_bound hrprime hr7 ha
+    rw [q3_u_max_val]
+    exact hb
+  u_upper_eq := by
+    intro r a hrprime hqr hexpred ha hueq
+    obtain ⟨ℓ, hℓprime, hℓge3, hℓdvd⟩ := hexpred
+    have hr7 : 7 ≤ r := seven_le_of_odd_prime_dvd_pred hrprime hqr hℓprime hℓge3 hℓdvd
+    have hueqraw : ((r ^ a : ℕ) : ℚ) / psiC (r ^ a) = 7 / 43 := by
+      rw [q3_u_max_val] at hueq
+      exact hueq
+    exact u_bound_eq hrprime hr7 (by omega) hueqraw
+  z_upper := by
+    intro s d hsodd _hmin hq2s hdvd hdne
+    have h9s : 9 ∣ s := by
+      norm_num at hq2s ⊢
+      exact hq2s
+    have hb := z_bound hsodd h9s hdvd hdne
+    rw [q3_z_max_val]
+    exact hb
+  z_upper_eq := by
+    intro s d hsodd _hmin hq2s hdvd hdne heq
+    have h9s : 9 ∣ s := by
+      norm_num at hq2s ⊢
+      exact hq2s
+    have heqraw : (psiC d : ℚ) / psiC s = 7 / 61 := by
+      rw [q3_z_max_val] at heq
+      exact heq
+    exact z_bound_eq hsodd h9s hdvd hdne heqraw
+
+
+/-- The fixed `(7,3)` parametric extremal shape is exactly the frozen `G63`
+shape, by uniqueness of the kernel-order-`3` action. -/
+theorem isExtremal63_of_isCyclicPrimePowerExtremalAt {G : Type*} [Group G] [Fintype G]
+    (hext : IsCyclicPrimePowerExtremalAt 3 7 G) : IsExtremal63 G := by
+  classical
+  obtain ⟨m, hmpos, hmcop, E, ⟨e⟩⟩ := hext
+  have hcop21m : (7 * 3).Coprime m := hmcop.symm
+  have hcop7m : Nat.Coprime 7 m :=
+    hcop21m.of_dvd_left (dvd_mul_right 7 3)
+  have hcop3m : Nat.Coprime 3 m :=
+    hcop21m.of_dvd_left (dvd_mul_left 3 7)
+  have hcop9m : Nat.Coprime (3 ^ 2) m := hcop3m.pow_left 2
+  have hcop63m : Nat.Coprime (7 * 3 ^ 2) m :=
+    Nat.coprime_mul_iff_left.mpr ⟨hcop7m, hcop9m⟩
+  have hmcop63 : m.Coprime 63 := by
+    rw [show 63 = 7 * 3 ^ 2 by norm_num]
+    exact hcop63m.symm
+  have hkerE : Nat.card E.action.ker = 3 :=
+    card_cyclicPrimePowerAction_ker Nat.prime_three E.alpha E.alpha_order
+  have hkerStd : Nat.card g63Config.action.ker = 3 :=
+    card_cyclicPrimePowerAction_ker Nat.prime_three g63Config.alpha g63Config.alpha_order
+  obtain ⟨eEg⟩ := semidirect_cyclicPrimePower_unique Nat.prime_seven Nat.prime_three
+    E.action g63Config.action hkerE hkerStd
+  have eEg' : E.group ≃* g63Config.group := eEg
+  have efinal : G ≃* (g63Config.group × cyclicZMod m) :=
+    e.trans (MulEquiv.prodCongr eEg' (MulEquiv.refl (cyclicZMod m)))
+  exact ⟨m, hmpos, hmcop63, ⟨efinal⟩⟩
+
+
+/-- Conversely, the frozen `G63` shape is the fixed `(7,3)` parametric
+extremal shape. -/
+theorem isCyclicPrimePowerExtremalAt_of_isExtremal63 {G : Type*} [Group G] [Fintype G]
+    (hext : IsExtremal63 G) : IsCyclicPrimePowerExtremalAt 3 7 G := by
+  obtain ⟨m, hmpos, hmcop, ⟨e⟩⟩ := hext
+  have hmcop21 : m.Coprime (7 * 3) := by
+    apply hmcop.of_dvd_right
+    exact ⟨3, by norm_num⟩
+  refine ⟨m, hmpos, hmcop21, g63Config, ?_⟩
+  exact ⟨e⟩
+
+
 section EqualityMain
 
 variable {G : Type u} [Group G] [Fintype G]
@@ -1210,61 +1311,12 @@ theorem equality_iff (G : Type u) [Group G] [Fintype G]
     (h9 : 9 ∣ Fintype.card G) (hnn : ¬ Group.IsNilpotent G) :
     psiRatio G = 679 / 2623 ↔ IsExtremal63 G := by
   constructor
-  · intro heqG
-    have key : ∀ n : ℕ, ∀ {H : Type u} [Group H] [Fintype H],
-        Fintype.card H = n →
-        ¬ 2 ∣ Fintype.card H → (Fintype.card H).minFac = 3 → 9 ∣ Fintype.card H →
-        ¬ Group.IsNilpotent H → psiRatio H = 679 / 2623 → IsExtremal63 H := by
-      intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
-        intro H hgr hfin hcard hoddH h3H h9H hnnH heqH
-        have hge : (679 / 2623 : ℚ) ≤ psiRatio H := le_of_eq heqH.symm
-        have hrec : ∀ {K : Type u} [Group K] [Fintype K],
-            Fintype.card K < Fintype.card H →
-            ¬ 2 ∣ Fintype.card K → (Fintype.card K).minFac = 3 → 9 ∣ Fintype.card K →
-            ¬ Group.IsNilpotent K → psiRatio K = 679 / 2623 → IsExtremal63 K := by
-          intro K hgrK hfinK hlt hoddK h3K h9K hnnK heqK
-          have hltn : Fintype.card K < n := by
-            rw [← hcard]
-            exact hlt
-          exact ih (Fintype.card K) hltn rfl hoddK h3K h9K hnnK heqK
-        let r : ℕ := (Fintype.card H).maxPrimeFac
-        have hrdef : (Fintype.card H).maxPrimeFac = r := rfl
-        obtain ⟨hrprime, hrge5⟩ := r_ge_five (G := H) hoddH h3H h9H hnnH hrdef
-        have hrdvd : r ∣ Nat.card H := by
-          have h0 : r ∣ Fintype.card H := by
-            rw [← hrdef]
-            exact Nat.maxPrimeFac_dvd
-          simpa [Nat.card_eq_fintype_card] using h0
-        have hoddNat : ¬ 2 ∣ Nat.card H := by
-          intro h2
-          exact hoddH (by simpa [Nat.card_eq_fintype_card] using h2)
-        obtain ⟨x, hxlt⟩ :=
-          exists_zpowers_index_lt_two_of_large_ratio_of_ge h3H hrdef hge
-        by_cases hdiv : r ∣ (Subgroup.zpowers x).index
-        · have hidxpos : 0 < (Subgroup.zpowers x).index := Subgroup.index_pos
-          have hidxeq : (Subgroup.zpowers x).index = r :=
-            zpowers_index_eq_of_dvd_of_lt_two_mul hrprime hidxpos hdiv hxlt
-          obtain ⟨P, F, hPnormal, hcomp, hcycF, htri⟩ :=
-            thm31Statement_proved hrdef x hidxeq
-          rcases htri with hPcyclic | hnil | hcase3
-          · letI := hPnormal
-            letI := hPcyclic
-            exact step4_eq (G := H) hrprime hrge5 hoddH h3H h9H hnnH hrdvd
-              P heqH hrec
-          · exact absurd hnil hnnH
-          · exact (false_of_primeIndexCase3_of_ge (G := H) lemma24Statement_proved
-              hrprime hrge5 P F hcase3 hge).elim
-        · obtain ⟨P, hPnormal, hPcyclic⟩ :=
-            exists_normal_cyclic_sylow_of_small_index (G := H) hrprime hrdvd hoddNat
-              x hxlt hdiv
-          letI := hPnormal
-          letI := hPcyclic
-          exact step4_eq (G := H) hrprime hrge5 hoddH h3H h9H hnnH hrdvd
-            P heqH hrec
-    exact key (Fintype.card G) rfl hodd h3 h9 hnn heqG
-  · exact psiRatio_eq_of_isExtremal63 G
+  · intro heq
+    exact isExtremal63_of_isCyclicPrimePowerExtremalAt
+      (equality_imp_isCyclicPrimePowerExtremalAt q3_equality_hypotheses G hodd h3 h9 hnn heq)
+  · intro hext
+    exact psiRatio_eq_of_isCyclicPrimePowerExtremalAt q3_equality_hypotheses G
+      (isCyclicPrimePowerExtremalAt_of_isExtremal63 hext)
 
 /-- The packaged sharp theorem: the bound together with the equality
 characterisation. -/

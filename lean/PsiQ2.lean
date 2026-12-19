@@ -13,6 +13,7 @@ import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.Bounds
 import PsiQ2.Parametric.ExtremalConstruction
+import PsiQ2.Parametric.Classification
 import PsiQ2.GeneralQ.Main
 import PsiQ2.GeneralQ.Equality
 import PsiQ2.Q3.Main

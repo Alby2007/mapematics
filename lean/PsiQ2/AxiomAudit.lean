@@ -192,3 +192,9 @@ import PsiQ2.Equality
 #print axioms PsiQ2.psiRatio_eq_of_isExtremal63
 #print axioms PsiQ2.equality_iff
 #print axioms PsiQ2.main_sharp
+
+#print axioms PsiQ2.parametric_bound
+#print axioms PsiQ2.q3_hypotheses
+#print axioms PsiQ2.q3_equality_hypotheses
+#print axioms PsiQ2.equality_imp_isCyclicPrimePowerExtremalAt
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at

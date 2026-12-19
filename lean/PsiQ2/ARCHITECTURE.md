@@ -87,6 +87,17 @@ the action kernel has order `q`, that the group is odd, non-nilpotent, in the
 `(1 - u p 1) * (psiC q / psiC (q^2)) + u p 1`. It depends only on `General`
 machinery and mathlib.
 
+`Parametric/Classification.lean` is the parametric equality layer. It defines
+the purely numerical equality bundle `Q2EqualityHypotheses q p c`, the
+cyclic-prime-power extremal shape, and proves the equality-only assembly:
+corner-equality forcing in Step 4b, absorption of a central cyclic Sylow factor
+in Step 4a, exclusion of the exceptional prime-index case, and strong induction
+on the group order. Its endpoint `cyclicPrimePower_equality_iff_at` states that
+attaining `c` is equivalent, in the `q²` scope, to being a product of the
+`(p,q)` configuration and a cyclic factor coprime to `p q`. It depends on
+`Parametric/Bounds`, `Parametric/ExtremalConstruction`, and the equality tools
+in `General`.
+
 ## Q3
 
 `Q3/Main.lean` discharges the numerical bundle `q3_hypotheses` at
@@ -106,9 +117,11 @@ endpoints are thin instances of the parametric uniqueness theorem in
 `General/EqualityTools`.
 
 `Q3/Equality.lean` proves the equality characterisation: the frozen theorems
-`equality_iff` and `main_sharp`, together with the supporting extremal-group
-and arithmetic equality lemmas. It depends on `Q3.Main`, `Q3.Extremal`, and
-the relevant general machinery.
+`equality_iff` and `main_sharp`. It discharges `q3_equality_hypotheses` from
+the existing `q = 3` arithmetic, uses `Parametric/Classification` as the proof
+of the forward direction, and translates the fixed `(7,3)` configuration back
+to the frozen `G63` presentation through the uniqueness theorem. The older
+frozen supporting declarations remain available with unchanged statements.
 
 ## GeneralQ
 
