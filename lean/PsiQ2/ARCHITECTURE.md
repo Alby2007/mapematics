@@ -62,18 +62,25 @@ assembly or `q = 3` endpoint.
 which proof step consumes each numerical field. It depends on the arithmetic
 part of `General`.
 
-`Parametric/Bounds.lean` is the assembly layer. At this stage it contains the
-existing proof chain factored out of the original theorem-specific files:
-Sylow-complement setup, centralising and noncentralising cases, the induction
-on group order, and the conditional endpoints `main_conditional`,
-`main_conditional_v2`, and `main_conditional_v3`. It depends on the structural
-`General` modules. Brief 22's later parametric-hypothesis interface is added in
-this layer.
+`Parametric/Bounds.lean` is the parametric assembly layer. It proves the
+general prime-index trichotomy case split, the Sylow-complement setup, the
+centralising and noncentralising Step 4 cases, and the induction on group
+order, ending in `parametric_bound`. Every remaining numerical input is an
+explicit field of `Q2Hypotheses`; no `q = 3` constant is hard-coded in this
+module. It depends on the structural `General` modules and on
+`Parametric/Hypotheses`.
 
 ## Q3
 
-`Q3/Main.lean` instantiates the assembly at `q = 3` and proves the frozen
-theorem `main` without changing its statement.
+`Q3/Main.lean` discharges the numerical bundle `q3_hypotheses` at
+`q = 3` and `c = 679/2623` from the arithmetic in `General/CyclicArithmetic`,
+and proves the frozen theorem `main` as the corresponding instance of
+`parametric_bound` without changing its statement.
+
+`Q3/Assembly.lean` contains the frozen `q = 3` compatibility endpoints for the
+assembly chain. These endpoints instantiate the general results from
+`Parametric/Bounds`; they are retained so that the declarations frozen at
+`brief-21` keep both their names and their exact types.
 
 `Q3/Extremal.lean` constructs the order-63 group `C7 ⋊ C9`, proves its order,
 non-nilpotence, smallest prime factor, and exact `psiRatio`, and records the

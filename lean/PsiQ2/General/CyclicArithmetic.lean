@@ -819,4 +819,27 @@ theorem q3_step4b_arithmetic (r a s d ℓ : ℕ)
     hu0 hu hz0 hz le_rfl
   simpa [mul_one] using hfinal
 
+
+/-- A positive odd number divisible by `9` has least prime divisor `3`. -/
+lemma minFac_eq_three_of_odd_of_nine_dvd {s : ℕ} (hsodd : Odd s) (h9 : 9 ∣ s) :
+    s.minFac = 3 := by
+  have hsne1 : s ≠ 1 := by
+    intro hs1
+    rw [hs1] at h9
+    norm_num at h9
+  have hmfprime : (s.minFac).Prime := Nat.minFac_prime hsne1
+  have hmfdvd : s.minFac ∣ s := Nat.minFac_dvd s
+  have hmfne2 : s.minFac ≠ 2 := by
+    intro h2
+    have h2dvd : 2 ∣ s := by
+      rw [← h2]
+      exact hmfdvd
+    exact hsodd.not_two_dvd_nat h2dvd
+  have hlower : 3 ≤ s.minFac := by
+    have h2le : 2 ≤ s.minFac := hmfprime.two_le
+    omega
+  have h3dvds : 3 ∣ s := dvd_trans (by norm_num : 3 ∣ 9) h9
+  have hupper : s.minFac ≤ 3 := Nat.minFac_le_of_dvd (by norm_num) h3dvds
+  exact le_antisymm hupper hlower
+
 end PsiQ2
