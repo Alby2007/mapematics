@@ -12,6 +12,7 @@ import PsiQ2.General.NonNormalSylow
 import PsiQ2.General.NonNormalSylowGeneral
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
+import PsiQ2.General.SylowIndexQ
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
 import PsiQ2.Parametric.Hypotheses
