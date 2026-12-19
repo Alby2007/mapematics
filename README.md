@@ -7,6 +7,9 @@ aligned and scored in stage 2.
 ## Licences and credits
 
 - **This project's code and data**: MIT — see `LICENSE`.
+- **Exception**: `lean/PsiQ2/SophieGermain/SelbergOptimal.lean` is
+  Apache-2.0 rather than MIT; see `THIRD_PARTY_NOTICES.md` and
+  `LICENSES/Apache-2.0.txt`.
 - **Thomas W. Judson's _Abstract Algebra: Theory and Applications_** is vendored
   in `sources/aata/` under the **GNU Free Documentation License (GFDL)** — see
   `sources/aata/COPYING`; source: <https://abstract.ups.edu/>. The GFDL applies

@@ -1,3 +1,6 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Modified for PsiQ2 in 2026: adapted to the PsiQ2 namespace, mathlib's
+-- BoundingSieve interfaces, and a single truncated optimal-weight construction.
 import Mathlib.NumberTheory.SelbergSieve
 import Mathlib.Tactic
 
@@ -10,9 +13,10 @@ weights.  The main results are the exact finite main-term identity
 
 The finite algebra in this file is adapted from the Apache-2.0 licensed
 `MathlibNt/SieveTheory/Selberg/TruncatedOptimalWeights.lean` file in the
-public `Goldbach-Proofs/goldbach-proofs` repository.  It is used here as
-generic sieve infrastructure; no analytic Sophie Germain hypothesis is
-introduced.
+public `CGandGameEngineLearner/goldbach-proofs` repository.  The upstream
+commit, licence, and NOTICE check are recorded in `THIRD_PARTY_NOTICES.md`.
+It is used here as generic sieve infrastructure; no analytic Sophie Germain
+hypothesis is introduced.
 -/
 
 open scoped BigOperators ArithmeticFunction.Moebius ArithmeticFunction.zeta
