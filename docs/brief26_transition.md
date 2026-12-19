@@ -46,6 +46,8 @@ The following statements are formalized:
 * the exact index-two transition `familyB_wins_iff_of_index_two` for `q >= 29`;
 * strict separation, hence no maximum tie, in index two, `no_tie_of_index_two`;
 * the checks that `q = 7` and `q = 13` are index-two family-A cases;
+* the `j = 1` sufficient transition `familyB_wins_of_sg_prime_le` for indices
+  `2 <= k <= 6`, with the uniform sufficient bound `q >= 12`;
 * strict monotonicity in the cyclic prime within each fixed family, so two
   family-A configurations cannot tie and two family-B configurations with the
   same acting prime `ell` cannot tie;
@@ -144,8 +146,11 @@ roots of the endpoint comparison at that exact endpoint are:
 | 5 | 48 | 9.34355453568936 |
 | 6 | 70 | 11.44722500357267 |
 
-These root computations explain the expected uniform scale `q0(k) ≈ 2k`, but
-the general-index sufficiency theorem is not formalized in this brief.
+These root computations explain the uniform scale `q0(k) ≈ 2k`.  Lean
+formalizes the sufficient theorem for `2 <= k <= 6` with the convenient
+uniform bound `q >= 12` (larger than all five individual cutoffs).  The
+all-`k` calculation is documented algebraically but is not formalized as a
+single two-variable certificate in this brief.
 
 ## Distribution of the index k
 

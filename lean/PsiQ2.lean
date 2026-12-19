@@ -40,6 +40,7 @@ import PsiQ2.GeneralQ.Candidates
 import PsiQ2.GeneralQ.Transition
 import PsiQ2.GeneralQ.SGDifficulty
 import PsiQ2.GeneralQ.Ties
+import PsiQ2.GeneralQ.GeneralIndex
 import PsiQ2.Q3.Main
 import PsiQ2.Q3.Assembly
 import PsiQ2.Q3.Extremal
