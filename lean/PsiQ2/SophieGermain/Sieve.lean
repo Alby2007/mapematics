@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.Conjecture
 import PsiQ2.SophieGermain.Admissibility
+import PsiQ2.SophieGermain.CRT
 import Mathlib.NumberTheory.SelbergSieve
 import Mathlib.NumberTheory.Primorial
 
@@ -61,6 +62,38 @@ theorem sgNu_prime_eq_sgLocalDensity {p : ℕ} [Fact p.Prime] :
   · subst p
     rw [sgNu_apply_prime hp, ite_eq_left rfl, sgLocalDensity_two]
   · rw [sgNu_apply_prime hp, ite_eq_right hp2, sgLocalDensity_of_odd_prime hp2]
+
+theorem sgNu_prime_eq_rootcount_div {p : ℕ} (hp : p.Prime) :
+    sgNu p = (sgZModRootCount p : ℝ) / p := by
+  rw [sgNu_apply_prime hp, sgZModRootCount_prime hp]
+  split_ifs with hp2
+  · subst p
+    norm_num
+  · rfl
+
+/-- For divisors of the sieve modulus, the sieve density is exactly the root
+count modulo `d` divided by `d`. -/
+theorem sgNu_eq_prod_rootcount_div_of_dvd_primorial {d z : ℕ}
+    (hd : d ∣ primorial z) :
+    sgNu d = (∏ p ∈ d.primeFactors, (sgZModRootCount p : ℝ)) / d := by
+  have hsq : Squarefree d :=
+    Squarefree.squarefree_of_dvd hd (squarefree_primorial z)
+  have hnu : ∏ p ∈ d.primeFactors, sgNu p = sgNu d := by
+    rw [← sgNu_mult.map_prod_of_subset_primeFactors _ _ subset_rfl,
+      Nat.prod_primeFactors_of_squarefree hsq]
+  calc
+    sgNu d = ∏ p ∈ d.primeFactors, sgNu p := hnu.symm
+    _ = ∏ p ∈ d.primeFactors, (sgZModRootCount p : ℝ) / p := by
+      refine Finset.prod_congr rfl fun p hp => ?_
+      exact sgNu_prime_eq_rootcount_div ((Nat.mem_primeFactors.mp hp).1)
+    _ = (∏ p ∈ d.primeFactors, (sgZModRootCount p : ℝ)) /
+        (∏ p ∈ d.primeFactors, (p : ℝ)) := by
+      rw [Finset.prod_div_distrib]
+    _ = (∏ p ∈ d.primeFactors, (sgZModRootCount p : ℝ)) / d := by
+      have hden : (∏ p ∈ d.primeFactors, (p : ℝ)) = d := by
+        rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hsq]
+      rw [hden]
+
 
 /-- The support of the polynomial sieve: values `n(2n+1)` for `1 ≤ n ≤ x`. -/
 def sgSieveSupport (x : ℕ) : Finset ℕ :=

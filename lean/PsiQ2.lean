@@ -60,6 +60,7 @@ import PsiQ2.GeneralQ.TauArithmetic
 import PsiQ2.SophieGermain.Conjecture
 import PsiQ2.SophieGermain.NTConnection
 import PsiQ2.SophieGermain.Admissibility
+import PsiQ2.SophieGermain.CRT
 import PsiQ2.SophieGermain.Sieve
 import PsiQ2.SophieGermain.Mertens
 import PsiQ2.SophieGermain.ConditionalDensity
