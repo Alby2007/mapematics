@@ -136,23 +136,12 @@ C_{\mathrm{SG}}=2\prod_{r>2}\left(1-\frac1{(r-1)^2}\right)
 The numerical value is documentation only; the Lean theorem is positivity, not
 the decimal approximation.
 
-## 4. What is currently unconditional in the sieve track
+## 4. The completed unconditional sieve track
 
-`SophieGermain/Sieve.lean` places the polynomial congruence sieve in mathlib's
-`BoundingSieve`/`SelbergSieve` framework.  Its unconditional contents include:
+`SophieGermain/Sieve.lean` instantiates mathlib's Selberg sieve for the
+sequence weighted by `1`, sifting the congruences `p ∣ n(2n+1)`.  It records:
 
-- `sgNu`: the multiplicative local-density function, with prime values `1/2`
-  at `2` and `2/p` at odd primes;
-- `sgNu_mult`, `sgNu_pos_of_prime`, `sgNu_lt_one_of_prime`, and
-  `sgNu_prime_eq_sgLocalDensity`;
-- `sgSieveSupport x`, the values `n(2n+1)` for `1 ≤ n ≤ x`;
-- `card_sgSieveSupport`, using strict monotonicity of `n ↦ n(2n+1)`;
-- the structures `sgBoundingSieve` and `sgSelbergSieve`;
-- `sgSiftedSum_eq_card`, identifying the sifted sum with the number of support
-  values coprime to the primorial sieve modulus;
-- `sgSieve_sum_weights_eq_totalMass`;
-- `sgSieve_multSum_eq_card`, identifying each divisibility sum with the exact
-  number of `n ≤ x` for which `d ∣ n(2n+1)`;
+- the support cardinality;
 - `coprime_primorial_sgMap_of_sophieGermain`: a Sophie Germain prime larger
   than the sieve height survives every prime in the sieve modulus;
 - the counting comparison
@@ -170,16 +159,6 @@ the decimal approximation.
   ```
 
   (`piSG_le_lambdaSquared_main_err`).
-
-The last inequality is exact but unevaluated.  It is a scaffold, not yet the
-analytic upper bound.  In particular the repository does **not** currently
-prove either
-
-```lean
-piSG x ≤ C x / (log x)^2
-```
-
-eventually, or convergence of the reciprocal sum of Sophie Germain primes.
 
 `SophieGermain/CRT.lean` proves the squarefree Chinese remainder root count
 for `n(2n+1)`: the number of roots modulo a squarefree `d` is the product of
@@ -201,11 +180,9 @@ used: the congruence classes modulo `d` are counted exactly, and each residue
 class in an interval differs from its mean density by at most one point.
 
 `SophieGermain/SelbergOptimal.lean` contains the finite reverse-divisor
-Möbius-inversion algebra for truncated optimal Selberg weights.  (The finite
-algebra is adapted from Apache-2.0-licensed public code, as recorded in the
-file header.)  For cutoff `R`, the resulting weights are normalized, supported
-on divisors at most `R`, bounded absolutely by `1`, and satisfy the exact
-finite main-term identity
+Möbius-inversion algebra for truncated optimal Selberg weights.  For cutoff
+`R`, the resulting weights are normalized, supported on divisors at most `R`,
+bounded absolutely by `1`, and satisfy the exact finite main-term identity
 
 ```lean
 mainSum(Λ² λ_R) = 1 / truncatedSelbergDenominator S R
@@ -224,34 +201,90 @@ piSG x ≤ z + 1 +
   x / truncatedSelbergDenominator (sgBoundingSieve x z) R + R^8
 ```
 
-(`piSG_le_truncated_optimal_crude_error`).  This is a finite sieve identity
-with explicit objects, not yet an asymptotic upper bound: the missing input is
-a lower bound for the truncated Selberg denominator.  The elementary target is
-that this denominator be comparable to `(log R)^2` for a suitable sieve height
-`z`; that estimate is not currently proved here.
+(`piSG_le_truncated_optimal_crude_error`).
 
-`SophieGermain/Mertens.lean` contains the exact Abel-summation identity
+`SophieGermain/DenominatorBound.lean` supplies the missing lower bound for the
+main-term denominator.  The argument is elementary and uses no Mertens
+estimate.  For squarefree input the Selberg factor is expanded as a finite
+geometric series, radical divisors are discarded, the odd part is bounded by
+the divisor function, and the odd divisor sum is bounded below by the square
+of an odd harmonic sum.  The endpoint is
+
+```lean
+(Real.log R)^2 / 64 ≤
+  truncatedSelbergDenominator (sgBoundingSieve x z) R
+```
+
+whenever `R ≤ z` and `256 ≤ R`
+(`truncatedSelbergDenominator_ge_log_sq`).  The constants are permissive, but
+they are explicit and unconditional.
+
+`SophieGermain/UpperBound.lean` chooses a dyadic ninth-root cutoff
+
+```lean
+sgNinthDyadic x = 2^(Nat.log 2 x / 9)
+```
+
+and takes `R = z = sgNinthDyadic x`.  Then `R^8` and `z` are negligible
+compared with `x/(log x)^2` for large `x`; the elementary power comparison is
+carried out with completely explicit constants.  The resulting endpoint is
+
+```lean
+piSG x ≤ 8000 · x / (log x)^2
+```
+
+for every `x ≥ 2^99`
+(`piSG_le_8000_of_two_pow99_le`).  The internally assembled numerical total is
+slightly smaller and is padded to `8000`.  The requested existential form is
+`piSG_le`; the asymptotic form is `piSG_isBigO`.  Using mathlib's Chebyshev
+lower bound for the ordinary prime-counting function,
+`piSG_isLittleO_primeCounting` proves that Sophie Germain primes have density
+zero among the primes.
+
+`SophieGermain/Reciprocals.lean` first strengthens the explicit estimate to a
+uniform but numerically weaker form,
+
+```lean
+piSG x ≤ 20000 · x / (log x)^2
+```
+
+for `x ≥ 2`.  The extra factor absorbs all small values of `x`; its purpose is
+to make every dyadic block uniform.  In the dyadic block
+`2^k ≤ p < 2^(k+1)`, each reciprocal is at most `2^(-k)`, while the number of
+Sophie Germain primes is controlled by the uniform upper bound at
+`2^(k+1)`.  Thus the block contribution is bounded by a constant times
+`(k+1)^(-2)`.  Finite inverse-square sums are bounded by `2`, so every finite
+sum of Sophie Germain reciprocals is uniformly bounded.  The endpoint is
+
+```lean
+summable_inv_sophieGermain :
+  Summable (fun p : {p // IsSophieGermain p} => (1 : ℝ) / p)
+```
+
+`SophieGermain/Mertens.lean` still contains the exact Abel-summation identity
 
 ```lean
 primeReciprocalSum x =
   π⌊x⌋/x + ∫₂ˣ π⌊t⌋/t² dt
 ```
 
-(`primeReciprocalSum_eq_pi_div_add_integral`).  This is unconditional, but the
-Mertens estimates needed to use it are not yet proved in the repository.
+(`primeReciprocalSum_eq_pi_div_add_integral`).  It is unconditional, but it is
+not needed for the completed upper-bound chain: the denominator lower bound
+uses elementary divisor and harmonic sums instead of Mertens estimates.
 
 Accordingly, of the suggested milestones:
 
-- **M1:** partial — exact partial-summation infrastructure only;
+- **M1:** not needed for the completed chain — the exact partial-summation
+  identity is present, but Mertens estimates are bypassed;
 - **M2:** landed — the polynomial sieve is set up in mathlib's framework, with
   exact CRT root counts and congruence remainder control;
-- **M3:** partial — the exact finite optimal-weight main-term identity is
-  proved, but the required lower bound for the truncated denominator is not;
-- **M4:** partial — the pointwise remainder and a crude finite error-sum bound
-  are proved, but the error sum has not yet been inserted into an asymptotic
-  cutoff choice;
-- **M5:** not landed — no eventual `piSG` upper-bound theorem;
-- **M6:** not landed — no reciprocal-summability theorem.
+- **M3:** landed — the exact finite optimal-weight main-term identity and the
+  truncated-denominator lower bound are proved;
+- **M4:** landed — the pointwise remainder, finite error-sum bound, and
+  explicit cutoff choice are proved;
+- **M5:** landed — `piSG_le`, `piSG_le_8000_of_two_pow99_le`, and
+  `piSG_isBigO`;
+- **M6:** landed — `summable_inv_sophieGermain`.
 
 ## 5. Why upper-bound sieves stop there
 
@@ -421,6 +454,11 @@ density, asymptotic or infinitude statement.
 - the finite truncated optimal Selberg weight identities and coefficient bound
   in `SelbergOptimal.lean`;
 - the finite parametric Selberg upper bound in `OptimalBound.lean`;
+- the truncated-denominator lower bound in `DenominatorBound.lean`;
+- the explicit asymptotic upper bounds, big-O statement and density-zero
+  statement in `UpperBound.lean`;
+- the uniform dyadic counting bound and reciprocal summability theorem in
+  `Reciprocals.lean`;
 - the exact Abel-summation identity in `Mertens.lean`.
 
 ### Conditional Lean, with named hypotheses

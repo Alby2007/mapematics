@@ -1,0 +1,125 @@
+# Sieve infrastructure: possible mathlib preparation notes
+
+This note inventories which parts of the Sophie Germain sieve development are
+already formulated generically, and which are intrinsically specific to this
+repository.  It is only an assessment.  No mathlib pull request has been opened.
+
+## Generic, or nearly generic, material
+
+### Truncated optimal Selberg weights
+
+The following declarations in `SophieGermain/SelbergOptimal.lean` are
+formulated over an arbitrary mathlib `BoundingSieve` and have no Sophie
+Germain-specific mathematical content:
+
+- `sum_moebius_eq_one`;
+- `dvd_iff_div_dvd`;
+- `sum_moebius_quotient_of_dvd`;
+- `truncatedSelbergCarrier`;
+- `truncatedSelbergDenominator_pos`;
+- `truncatedSelbergOptimalLambda_eq_zero_of_not_mem`;
+- `truncatedSelbergOptimalLambda_support`;
+- `truncatedSelbergOptimalX_eq_sum_nu_mul_lambda`;
+- `truncatedSelbergOptimalLambda_one`;
+- `sum_nu_mul_truncatedSelbergOptimalLambda_eq_optimalX`;
+- `mainSum_truncatedSelbergOptimalLambda`;
+- `abs_truncatedSelbergOptimalLambda_le_one`.
+
+These implement reverse-divisor Möbius inversion for the standard truncated
+Selberg weights and prove normalization, support, the exact diagonalized main
+term, and the pointwise coefficient bound.  This is the most plausible reusable
+part of the development.
+
+The file is Apache-2.0 because of its recorded upstream derivation, while the
+rest of this repository is MIT.  Mathlib is also Apache-2.0, but any future
+submission should still preserve the provenance and have the derivation
+reviewed rather than silently treating the file as freshly written mathlib
+code.
+
+### Generic finite coefficient and divisor bounds
+
+Some declarations in `SophieGermain/OptimalBound.lean` are independent of the
+Sophie Germain congruence data even though they are currently placed in that
+file:
+
+- `card_divisors_eq_two_pow_primeFactors_card_of_squarefree`;
+- `abs_lambdaSquared_le_card_divisors_sq`;
+- `abs_lambdaSquared_le_four_pow_primeFactors_card_of_squarefree`;
+- `lambdaSquared_eq_zero_of_sq_lt`;
+- `two_pow_primeFactors_card_le_self`;
+- `eight_pow_primeFactors_card_le_cube`;
+- `sum_eight_pow_primeFactors_card_le_cutoff_pow_eight`.
+
+The Λ² coefficient estimates are reusable upper-sieve bookkeeping.  The final
+crude cutoff estimate is intentionally lossy and may be better suited as a
+project-level proof step than as mathlib API.
+
+### Elementary divisor-sum and harmonic estimates
+
+`SophieGermain/DenominatorBound.lean` contains several finite estimates whose
+statements are not conceptually specific to Sophie Germain primes:
+
+- multiplicativity of finite prime-power geometric sums;
+- finite radical/power-block decomposition of initial intervals;
+- the divisor-sum identity underlying
+  `sum_divisorsAntidiagonal_inv_mul_eq_card_div`;
+- comparison of odd divisor sums with squares of odd harmonic sums;
+- `harmonic_real_eq_sum_range` and the elementary logarithmic lower bound for
+  odd harmonic sums.
+
+At present these declarations use `sg`-prefixed names and in some places are
+specialized to the Sophie Germain local density.  A mathlib version should be
+reorganized into smaller files and phrased in terms of arithmetic-function or
+finite-sum abstractions already present in mathlib.
+
+### Finite inverse-square bounds
+
+`SophieGermain/Reciprocals.lean` proves:
+
+- `sum_inv_succ_sq_le_two_sub_inv`;
+- `sum_inv_succ_sq_le_two`.
+
+These are completely generic.  Before offering them anywhere, one should check
+whether mathlib's existing `pseries` or harmonic-number API already provides a
+sharper or more general finite estimate.  They may be unnecessary as separate
+API if the intended summability result can be obtained from existing series
+tests.
+
+## Material that is project-specific
+
+The following are important mathematically but are not generic sieve
+infrastructure in their current form:
+
+- `sgH`, `sgRadPowerSum`, `sgNu`, `selbergTerms` specializations and the
+  Sophie Germain local root counts;
+- all CRT and remainder estimates for the congruence `d ∣ n(2n+1)`;
+- `sgBoundingSieve` and its instantiated density;
+- the explicit constants `64`, `121`, `8000`, `20000`, and the dyadic
+  ninth-root cutoff in `UpperBound.lean`;
+- `piSG_le`, `piSG_isBigO`, `piSG_isLittleO_primeCounting`, and
+  `summable_inv_sophieGermain`.
+
+The last group are legitimate number-theoretic theorems, but a mathlib-quality
+version would need a substantially cleaner API and proof presentation than the
+explicit project-level constants used here.
+
+## Clean-up required before any mathlib submission
+
+1. Replace the broad `Mathlib.Tactic` import in project files with the exact
+   imports needed by each declaration.
+2. Split the development into small files: optimal-weight inversion,
+   coefficient estimates, radical divisor sums, harmonic estimates, and the
+   Sophie Germain application.
+3. Remove project-specific `sg` prefixes from declarations generalized over an
+   arithmetic function or a `BoundingSieve`.
+4. Check for duplication with mathlib's existing radical, squarefree kernel,
+   divisor-count, harmonic-number, and `pseries` APIs; reuse those APIs rather
+   than introducing parallel definitions.
+5. Replace deliberately crude estimates by sharper standard lemmas where those
+   already exist, or keep them private as proof-specific comparisons.
+6. Add module documentation, precise sectioning, and mathlib-style naming.
+7. Re-run the axiom and proof-artifact audit after refactoring.
+8. Review the Apache-2.0 provenance of the optimal-weight inversion file and
+   preserve all required attribution.
+
+No action beyond recording this assessment has been taken.
