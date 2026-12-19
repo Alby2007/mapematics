@@ -1,0 +1,9 @@
+metric,value,q,k,p_a
+bound,100000000,,,
+prime_count,5761453,,,
+max_k,142,73342163,142,20829174293
+max_index_ratio_exact,6/7,7,2,29
+max_index_ratio_decimal,0.857142857142857,7,2,
+max_p_a_over_q_log_sq,1.159510403222796,19,5,191
+ic_failure_count,0,,,
+seconds,9.479249,,,
