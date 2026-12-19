@@ -75,3 +75,14 @@ history). Error caught by the user.
 ## 2026-12-18: citation fix for the f(q) bound (reviewer)
 
 The non-cyclic bound psi'(G) <= f(q) = (q^4+q^3-q^2+1)/(q^5+1) is Theorem 9 of HLM arXiv:1905.12291, proved in "The second maximal groups with respect to the sum of element orders" (arXiv:1901.09662, JPAA 225 (2021)). Brief 16e, the v5 sheet and the sketch header had attributed it to arXiv:1610.03669 (JPAA 222 (2018)), which contains only the 7/11 and 1/(q-1) bounds. The error originated in the reviewer's Brief 16e spec. Fixed in the working tree of candidates_for_review_v5.md and sketch_q2_case_16e.md; commit with the next brief.
+
+## 2026-12-19 — strict prime index in the general-`q` SG configuration
+
+`IsSGConfigurationValue` in `lean/PsiQ2/GeneralQ/Main.lean` (introduced in Brief 22)
+incorrectly allowed `ℓ = q`.  At `ℓ = q`, the complementary cyclic `q²` factor is
+not coprime to `C_p ⋊ C_q`, so `sgConfigValue q p` is not the `ψ′` value of the
+intended direct-product configuration in the general-`q` scope; at `q = 3` this
+mis-encoded the restricted maximum as `85/301` rather than `679/2623`.  The
+definition has been corrected in place to require `q < ℓ`.  This was a Brief 22
+definitions-only interface with no downstream uses, so no theorem or proof is
+affected.  Error caught by the independent reviewer.

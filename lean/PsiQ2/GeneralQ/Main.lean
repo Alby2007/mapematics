@@ -43,9 +43,10 @@ def IsQConfigurationValue (q : ℕ) (v : ℚ) : Prop :=
   ∃ p : ℕ, p.Prime ∧ q ∣ p - 1 ∧ v = qConfigValue q p
 
 /-- `v` is the value of a faithful prime-prime configuration allowed by
-smallest prime `q`. -/
+smallest prime `q`.  The strict inequality is essential: the complementary
+cyclic `q²` factor is coprime to `C_p ⋊ C_ℓ` only when `ℓ ≠ q`. -/
 def IsSGConfigurationValue (q : ℕ) (v : ℚ) : Prop :=
-  ∃ ℓ p : ℕ, ℓ.Prime ∧ q ≤ ℓ ∧ p.Prime ∧ ℓ ∣ p - 1 ∧ v = sgConfigValue ℓ p
+  ∃ ℓ p : ℕ, ℓ.Prime ∧ q < ℓ ∧ p.Prime ∧ ℓ ∣ p - 1 ∧ v = sgConfigValue ℓ p
 
 /-- A value of either restricted extremal configuration relevant to `q`. -/
 def IsGeneralQConfigurationValue (q : ℕ) (v : ℚ) : Prop :=
