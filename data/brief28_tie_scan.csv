@@ -1,0 +1,8 @@
+key,value
+q_max,2000
+ell_max,5000
+p_max,10000000
+family_a_configurations,1039746
+distinct_family_a_values,1039746
+family_b_configurations,1114641
+exact_ties,0

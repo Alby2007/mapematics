@@ -5,7 +5,7 @@ import PsiQ2.Parametric.HypothesesV4
 # v4 hypotheses from a maximal configuration
 
 The Step 4b and case-(iii) inputs are unchanged from the v3 framework.  The
-only new numerical input is `tau q < c`.
+only additional numerical input is `tau q < c`.
 -/
 
 namespace PsiQ2

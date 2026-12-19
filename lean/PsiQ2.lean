@@ -53,6 +53,7 @@ import PsiQ2.GeneralQ.TransitionAllK
 import PsiQ2.GeneralQ.JOne
 import PsiQ2.GeneralQ.SGStrictCertificates
 import PsiQ2.GeneralQ.TiesComplete
+import PsiQ2.GeneralQ.TiesV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.FrontierV4
 import PsiQ2.GeneralQ.TauArithmetic
