@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index.
+> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Herzog, Longobardi and Maj proved that a non-cyclic group of odd order n = 3m with 3 ∤ m satisfies ψ′(G) ≤ 85/301. We treat the case they leave open for non-nilpotent groups: if G has odd order, smallest prime divisor 3 and 9 ∣ \|G\|, and G is not nilpotent, then ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. Combined with their results, this shows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. The bound and the equality characterisation are formalised in Lean 4 with mathlib and checked with no unproved assumptions. Along the way the formalisation proves the theorem of Amiri, Jafarian Amiri and Isaacs and a structure theorem of Herzog, Longobardi and Maj for groups with a cyclic subgroup of prime index. Finally, we record computations for other smallest primes: the natural analogue of the extremal group is optimal for q = 5 and 7, but for larger q the extremal structure appears to depend on the distribution of primes in arithmetic progressions.
 
 ## 1. Introduction
 
@@ -86,7 +86,21 @@ For the converse we induct on n, running the argument of Section 3 with the weak
 
 Every group of odd order at most 2000 in the scope of Theorem 1 satisfies the bound, and exactly ten attain it, all of this form (orders 63m for m = 1, 5, 11, 13, 17, 19, 23, 25, 29, 31), in agreement with Theorem 3.
 
-## 5. Formal verification
+## 5. Other smallest primes
+
+The construction behind Theorem 1 makes sense for every odd prime q. Let p be the smallest prime with p ≡ 1 (mod q), and let G<sub>q</sub> = C<sub>p</sub> ⋊ C<sub>q²</sub>, where the action has kernel of order q. The calculation of Section 4 gives
+
+ψ′(G<sub>q</sub>) = B(q) := (1 − u)z + u,  u = p/(p<sup>2</sup> − p + 1),  z = ψ(q)/ψ(q<sup>2</sup>).
+
+This gives B(3) = 679/2623, B(5) = 7831/57831 and B(7) = 31547/569371. We checked every non-nilpotent group of odd order at most 2000 with smallest prime q and q<sup>2</sup> ∣ |G|; only q = 3, 5 and 7 occur. In each case the maximum of ψ′ is exactly B(q). For q = 5 it is attained only by C<sub>11</sub> ⋊ C<sub>25</sub> and C<sub>7</sub> × (C<sub>11</sub> ⋊ C<sub>25</sub>), and for q = 7 only by C<sub>29</sub> ⋊ C<sub>49</sub>.
+
+For larger q, B(q) is not the maximum. Take a prime ℓ > q, a prime p′ ≡ 1 (mod ℓ), and the group (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with faithful action. It satisfies the hypotheses for q, and its value of ψ′ is (1 − u′)/(ℓ<sup>2</sup> − ℓ + 1) + u′ with u′ = p′/(p′<sup>2</sup> − p′ + 1). For q = 17, the choice ℓ = 23, p′ = 47 gives 25945/1096641 ≈ 0.0237, while B(17) ≈ 0.0132. Among groups of these two shapes, B(q) is the largest value for q = 3, 5, 7, 11, 13, 23, 29, 41 and 53, and is beaten for q = 17, 19, 31, 37, 43, 47 and every prime from 59 to 79. The winning ℓ is typically a prime for which 2ℓ + 1 is also prime (a Sophie Germain prime), because that makes p′ = 2ℓ + 1 as small as possible.
+
+**Question 4.** *For each odd prime q, is the maximum of ψ′ over non-nilpotent groups of odd order with smallest prime q and q<sup>2</sup> ∣ |G| attained by a group of one of the two shapes above?*
+
+This is supported by the data only for q ≤ 7, and by the restricted calculation above. The proof of Theorem 1 does not extend directly. Its first step needs r + 1 < 2qrc for every prime r > q, where c is the target bound. With c = B(q) this holds for q = 3, 5, 11, 23, 29, 41 and 53, but fails for q = 7 and 13.
+
+## 6. Formal verification
 
 Theorem 1 is formalised in Lean 4 with mathlib \[8\] as
 
@@ -115,15 +129,15 @@ theorem PsiQ2.main_sharp (G : Type u) [Group G] [Fintype G] :
 
 where IsExtremal63 G says that G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> for some m ≥ 1 with (m, 63) = 1. Both depend only on Lean’s standard axioms.
 
-The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorems 1 and 3. Corollary 2 additionally relies on \[4\] and \[5\], which we have not formalised.
+The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorems 1 and 3. The proof is organised as a parametric framework: the group theory is proved once for a general smallest prime q and target constant c, under explicit numerical hypotheses, and Theorems 1 and 3 are obtained by checking those hypotheses for q = 3 and c = 679/2623. Corollary 2 additionally relies on \[4\] and \[5\], which we have not formalised.
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-21, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-22, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
 
-## 6. How the result was found
+## 7. How the result was found
 
 The statement came from a computational survey. For invariants such as ψ′ and the commuting probability, we computed over the GAP small groups library the largest value attained by a group lacking a given property (nilpotent, supersolvable, and so on), under side conditions such as odd order. Each resulting threshold was then tested against infinite families that could approach it from below, since several thresholds that hold on all small groups turn out to fail in larger groups. The bound 679/2623 survived these tests, all odd orders up to 2000 were checked exhaustively, and the proof above was then written and formalised.
 
-## 7. Use of AI and acknowledgements
+## 8. Use of AI and acknowledgements
 
 This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote the Lean formalisation. Claude (Anthropic) set the tasks, reviewed and rebuilt each stage independently, and drafted the proof in Section 3. An initial proof sketch for Step 4 came from a separate AI model given only the question. Every computational claim was rechecked, and the proofs of Theorems 1 and 3 are machine-checked. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
 
