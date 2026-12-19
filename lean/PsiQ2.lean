@@ -65,6 +65,7 @@ import PsiQ2.SophieGermain.Sieve
 import PsiQ2.SophieGermain.Remainder
 import PsiQ2.SophieGermain.SelbergOptimal
 import PsiQ2.SophieGermain.OptimalBound
+import PsiQ2.SophieGermain.DenominatorBound
 import PsiQ2.SophieGermain.Mertens
 import PsiQ2.SophieGermain.ConditionalDensity
 import PsiQ2.GeneralQ.Explicit
