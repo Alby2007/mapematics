@@ -25,7 +25,7 @@ method, referring to Chapter 11 of [HalberstamRichert1974], proves this
 `2p+1` alternative; see the discussion around equation (1.2)–(1.4) of
 [GGPY2011].  Thus the variant is standard literature, but the citation
 available here is a secondary source describing Chen's method rather than a
-separate new theorem isolated in Chen's original Goldbach paper.  This
+separate theorem isolated in Chen's original Goldbach paper.  This
 distinction is worth retaining.  In the quantitative exposition in
 [Halberstam1975], the displayed linear-form theorem has coefficient `a = ±1`;
 the `2p+1` case is a closely related linear-form application of Chen's method,
