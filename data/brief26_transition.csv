@@ -1,0 +1,19 @@
+row_type,key,q,k,winner,j,ell,p,detail
+exception,a_wins_index_ge2,7,2,A,0,0,29,"second=('B', 1, 11, 23)"
+exception,a_wins_index_ge2,13,2,A,0,0,53,"second=('B', 1, 23, 47)"
+summary,bound,,,,,,,10000000
+summary,prime_count,,,,,,,664577
+summary,runtime_seconds,,,,,,,519.743
+summary,winner_distribution,,,,,,,"{'A': 56032, 'B': 608545}"
+summary,k_distribution,,,,,,,"{1: 56030, 2: 53708, 3: 90840, 4: 38241, 5: 48912, 6: 60220, 7: 32212, 8: 23766, 9: 42299, 10: 22058, 11: 19380, 12: 28108, 13: 13245, 14: 14328, 15: 24567, 16: 7552, 17: 7890, 18: 12832, 19: 5884, 20: 6949, 21: 10041, 22: 4090, 23: 3477, 24: 5979, 25: 3281, 26: 2564, 27: 4175, 28: 2090, 29: 1853, 30: 3711, 31: 1088, 32: 1164, 33: 2107, 34: 825, 35: 1202, 36: 1137, 37: 582, 38: 490, 39: 955, 40: 504, 41: 352, 42: 719, 43: 256, 44: 254, 45: 535, 46: 173, 47: 142, 48: 279, 49: 157, 50: 158, 51: 181, 52: 85, 53: 72, 54: 143, 55: 78, 56: 57, 57: 90, 58: 39, 59: 34, 60: 81, 61: 43, 62: 29, 63: 54, 64: 16, 65: 23, 66: 38, 67: 12, 68: 13, 69: 27, 70: 9, 71: 2, 72: 19, 73: 2, 74: 6, 75: 8, 76: 4, 77: 5, 78: 11, 79: 5, 80: 3, 81: 2, 82: 4, 83: 1, 84: 10, 85: 1, 88: 1, 90: 1, 91: 2, 92: 1, 93: 1, 95: 1, 107: 1, 117: 1}"
+summary,k_max,,,,,,,117
+summary,index_ge2_count,,,,,,,608547
+summary,a_wins_index_ge2_count,,,,,,,2
+summary,b_j_ge2_winner_count,,,,,,,0
+summary,exact_tie_count,,,,,,,0
+summary,bruteforce_bound,,,,,,,5000
+summary,bruteforce_checked,,,,,,,667
+summary,bruteforce_mismatch_count,,,,,,,0
+summary,min_relative_margin,7,2,A,0,0,29,"margin=46190792/1775370519 decimal=0.0260175504244 second=('B', 1, 11, 23)"
+summary,max_transition_ratio,7,2,,1,11,,ell1/(kq-2(k^2-1))=11/8 decimal=1.375 denominator=8
+summary,max_transition_ratio_qge29,43,2,,1,53,,ell1/(kq-2(k^2-1))=53/80 decimal=0.6625 denominator=80
