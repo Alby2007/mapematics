@@ -229,6 +229,50 @@ lemma orderOf_le_pred_pow_of_prime_power_ne_top {r a : ℕ} (hr : r.Prime)
   exact Nat.pow_le_pow_right hr.pos hle
 
 
+
+/-- A congruence to one modulo `r` cannot occur at an integer strictly between
+one and `r`. -/
+lemma not_one_lt_and_lt_of_modEq_one {r t : ℕ} (hr : r.Prime)
+    (hmod : t ≡ 1 [MOD r]) (ht1 : 1 < t) (htr : t < r) : False := by
+  have hrdvd : r ∣ t - 1 := hmod.symm.dvd'
+  have hpos : 0 < t - 1 := by omega
+  have hle : r ≤ t - 1 := Nat.le_of_dvd hpos hrdvd
+  omega
+
+/-- The per-centralizer consequence of the weighted divisor estimate: once
+the index is at least `2r+1`, the corresponding cyclic sum is bounded by the
+scaled smallest-prime error factor. -/
+lemma psiC_div_le_base_sq_scaled {q r s t : ℕ}
+    (hq : q.Prime) (hs0 : s ≠ 0) (htdvd : t ∣ s)
+    (ht1 : 1 < t) (htnp : ¬ t.Prime)
+    (hqmin : ∀ ℓ, ℓ.Prime → ℓ ∣ s → q ≤ ℓ)
+    (htge : 2 * r + 1 ≤ t) :
+    (psiC (s / t) : ℚ) ≤
+      (((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4) * (psiC s : ℚ) / (2 * r + 1) := by
+  let E : ℚ := ((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4
+  have hweighted : (t : ℚ) * (psiC (s / t) : ℚ) / psiC s ≤ E := by
+    dsimp [E]
+    exact weighted_psiC_ratio_le_base_sq hq hs0 htdvd ht1 htnp hqmin
+  have hYpos : (0 : ℚ) < psiC s := by
+    exact_mod_cast psiC_pos hs0
+  have htposNat : 0 < t := by omega
+  have htpos : (0 : ℚ) < t := by exact_mod_cast htposNat
+  have hbaseposNat : 0 < 2 * r + 1 := by omega
+  have hbasepos : (0 : ℚ) < 2 * r + 1 := by exact_mod_cast hbaseposNat
+  have hw' : (t : ℚ) * (psiC (s / t) : ℚ) ≤ E * psiC s := by
+    exact (div_le_iff₀ hYpos).mp hweighted
+  have hstep : (psiC (s / t) : ℚ) ≤ E * psiC s / (t : ℚ) := by
+    rw [le_div_iff₀ htpos]
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hw'
+  have hnumnonneg : 0 ≤ E * (psiC s : ℚ) := by
+    dsimp [E]
+    positivity
+  have hdenle : (2 * r + 1 : ℚ) ≤ t := by exact_mod_cast htge
+  have hstep2 : E * (psiC s : ℚ) / (t : ℚ) ≤
+      E * (psiC s : ℚ) / (2 * r + 1) := by
+    exact div_le_div_of_nonneg_left hnumnonneg hbasepos hdenle
+  exact hstep.trans hstep2
+
 /-- The central `r`-subgroup inside a non-normal Sylow subgroup has strictly
 smaller exponent than the Sylow subgroup, formulated with non-normality as the
 non-uniqueness of the Sylow subgroup. -/
@@ -348,5 +392,187 @@ theorem sum_central_primePower_weighted_le {r : ℕ} (hr : r.Prime)
       sum_orderOf_central_primePower_le_psi_center_inf_sylow (G := G) hr P
   rw [hcentral_eq]
   exact Nat.mul_le_mul_right (psi M) hcentral_order_bound
+
+/-- Maximal-order prime-power elements contribute at most the number of Sylow
+subgroups times the top cyclic value and the centralizer-complement value. -/
+theorem sum_generator_primePower_weighted_le {r : ℕ} (hr : r.Prime)
+    (P : Sylow r G)
+    (hNC : (Subgroup.normalizer (P : Set G) : Subgroup G) ≤ Subgroup.centralizer (P : Set G)) :
+    (∑ y ∈ (Finset.univ : Finset (PrimePowerElement r G)).filter
+          (fun y => ¬ (((y : PrimePowerElement r G) : G) ∈ Subgroup.center G) ∧
+            orderOf (((y : PrimePowerElement r G) : G)) =
+              r ^ (Nat.card G).factorization r),
+        orderOf (y : G) *
+          psi (centralizerIn (Subgroup.zpowers (y : G))
+            ((MonoidHom.transferSylow P hNC).ker))) ≤
+      Nat.card (Sylow r G) * psiC (r ^ (Nat.card G).factorization r) *
+        psiC (Nat.card ((MonoidHom.transferSylow P hNC).ker) /
+          Nat.card (Sylow r G)) := by
+  classical
+  have : Fact r.Prime := ⟨hr⟩
+  let M : Subgroup G := (MonoidHom.transferSylow P hNC).ker
+  let n : ℕ := Nat.card (Sylow r G)
+  let a : ℕ := (Nat.card G).factorization r
+  let s : ℕ := Nat.card M
+  let REl := PrimePowerElement r G
+  let C (y : REl) : Subgroup M := centralizerIn (Subgroup.zpowers (y : G)) M
+  let genfilt : Finset REl := (Finset.univ : Finset REl).filter
+    (fun y => ¬ (((y : PrimePowerElement r G) : G) ∈ Subgroup.center G) ∧
+      orderOf (((y : PrimePowerElement r G) : G)) = r ^ a)
+  have hterm : ∀ y ∈ genfilt,
+      orderOf (y : G) * psi (C y) ≤ orderOf (y : G) * psiC (s / n) := by
+    intro y hyf
+    have hyprops := (Finset.mem_filter.mp hyf).2
+    have hyord : orderOf (y : G) = r ^ a := by
+      dsimp [a] at hyprops ⊢
+      exact hyprops.2
+    have hidx : (C y).index = n := by
+      dsimp [C, n, M, a]
+      exact centralizerIn_zpowers_index_eq_cardSylow_of_order_eq_factorization
+        (G := G) hr P hNC y.2 hyord
+    have hcardrel : Nat.card (C y) * n = s := by
+      dsimp [s]
+      rw [← hidx]
+      exact (C y).card_mul_index
+    have hnne : n ≠ 0 := by
+      have hnpos : 0 < n := by
+        dsimp [n]
+        exact Nat.card_pos
+      omega
+    have hcardC : Nat.card (C y) = s / n :=
+      Nat.eq_div_of_mul_eq_left hnne hcardrel
+    have hpsiAAI : psi (C y) ≤ psiC (Nat.card (C y)) := by
+      have h := aaiStatement_proved (H := C y)
+      rwa [← Nat.card_eq_fintype_card] at h
+    rw [hcardC] at hpsiAAI
+    exact Nat.mul_le_mul_left (orderOf (y : G)) hpsiAAI
+  have horder_subset :
+      (∑ y ∈ genfilt, orderOf (y : G)) ≤ ∑ y : REl, orderOf (y : G) := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      fun x _ _ => Nat.zero_le _
+  have htotal := sum_orderOf_primePower_le_cardSylow_mul_psiC (G := G) hr
+  have horder_bound : (∑ y ∈ genfilt, orderOf (y : G)) ≤ n * psiC (r ^ a) := by
+    dsimp [n, a]
+    exact horder_subset.trans htotal
+  calc
+    (∑ y ∈ genfilt, orderOf (y : G) * psi (C y))
+        ≤ ∑ y ∈ genfilt, orderOf (y : G) * psiC (s / n) :=
+      Finset.sum_le_sum hterm
+    _ = (∑ y ∈ genfilt, orderOf (y : G)) * psiC (s / n) := by
+      rw [Finset.sum_mul]
+    _ ≤ (n * psiC (r ^ a)) * psiC (s / n) :=
+      Nat.mul_le_mul_right (psiC (s / n)) horder_bound
+    _ = n * psiC (r ^ a) * psiC (s / n) := rfl
+
+/-- The weighted-divisor estimate applied to the centralizer of a noncentral
+prime-power element. -/
+theorem psi_centralizerIn_zpowers_le_base_sq_scaled_of_noncentral {q r : ℕ}
+    (hq : q.Prime) (hr : r.Prime)
+    (hodd : ¬ 2 ∣ Fintype.card G)
+    (hmin : ∀ ℓ, ℓ.Prime → ℓ ∣ Fintype.card G → q ≤ ℓ ∧ ℓ ≤ r)
+    (hrdvd : r ∣ Fintype.card G)
+    (P : Sylow r G)
+    (hNC : (Subgroup.normalizer (P : Set G) : Subgroup G) ≤ Subgroup.centralizer (P : Set G))
+    {y : G} (hy : ∃ i : ℕ, orderOf y = r ^ i)
+    (hyNC : y ∉ Subgroup.center G) :
+    (psi (centralizerIn (Subgroup.zpowers y)
+        ((MonoidHom.transferSylow P hNC).ker)) : ℚ) ≤
+      (((q : ℚ) + 1) ^ 2 / (q : ℚ) ^ 4) *
+        (psiC (Nat.card ((MonoidHom.transferSylow P hNC).ker)) : ℚ) /
+          (2 * r + 1) := by
+  classical
+  have : Fact r.Prime := ⟨hr⟩
+  let M : Subgroup G := (MonoidHom.transferSylow P hNC).ker
+  let n : ℕ := Nat.card (Sylow r G)
+  let s : ℕ := Nat.card M
+  let C : Subgroup M := centralizerIn (Subgroup.zpowers y) M
+  let t : ℕ := C.index
+  have hmod : t ≡ 1 [MOD r] := by
+    dsimp [t, C, M]
+    exact centralizerIn_zpowers_index_modEq_one (G := G) hr P hNC hy
+  have hproper : C ≠ ⊤ := by
+    dsimp [C, M]
+    exact centralizerIn_zpowers_ne_top_of_not_mem_center (G := G) hr P hNC hy hyNC
+  have htpos : 0 < t := by
+    dsimp [t]
+    exact Subgroup.index_pos
+  have htne1 : t ≠ 1 := by
+    intro h1
+    exact hproper (Subgroup.index_eq_one.mp h1)
+  have ht1 : 1 < t := by omega
+  obtain ⟨Q, hQle⟩ := (isPGroup_zpowers_of_primePower (G := G) hy).exists_le_sylow
+  let CQ : Subgroup M := centralizerIn (Q : Subgroup G) M
+  have hCQle : CQ ≤ C := by
+    intro m hm
+    rw [mem_centralizerIn] at hm ⊢
+    intro x
+    exact hm ⟨(x : G), hQle x.2⟩
+  have hdivCQ : t ∣ CQ.index := by
+    dsimp [t]
+    exact Subgroup.index_dvd_of_le hCQle
+  have hCQindex : CQ.index = n := by
+    dsimp [CQ, n, M]
+    exact centralizerIn_index_eq_card_sylow_of_sylow (G := G) hr P Q hNC
+  have htdvdn : t ∣ n := by
+    rw [← hCQindex]
+    exact hdivCQ
+  have htdvd : t ∣ s := by
+    dsimp [s, t]
+    use Nat.card C
+    exact C.index_mul_card.symm
+  have hMdvdG : s ∣ Fintype.card G := by
+    have hnatdvd : Nat.card M ∣ Fintype.card G := by
+      simpa [Nat.card_eq_fintype_card] using Subgroup.card_subgroup_dvd_card M
+    simpa [s] using hnatdvd
+  have htodd : ¬ 2 ∣ t := by
+    intro h2
+    exact hodd ((h2.trans htdvd).trans hMdvdG)
+  have hr2 : r ≠ 2 := by
+    intro hreq
+    subst hreq
+    exact hodd hrdvd
+  have htge : 2 * r + 1 ≤ t :=
+    two_mul_add_one_le_of_modEq_one_odd hr hr2 hmod ht1 htodd
+  have hs0 : s ≠ 0 := by
+    have hspos : 0 < s := by
+      dsimp [s]
+      exact Finite.card_pos
+    omega
+  have hMnot : ¬ r ∣ s := by
+    simpa [s, M] using MonoidHom.not_dvd_card_ker_transferSylow P hNC
+  have htnp : ¬ t.Prime := by
+    intro htprime
+    have htdvdG : t ∣ Fintype.card G := htdvd.trans hMdvdG
+    have htbound : t ≤ r := (hmin t htprime htdvdG).2
+    have htner : t ≠ r := by
+      intro htr
+      apply hMnot
+      rw [← htr]
+      exact htdvd
+    have htlt : t < r := lt_of_le_of_ne htbound htner
+    exact not_one_lt_and_lt_of_modEq_one hr hmod ht1 htlt
+  have hqmin : ∀ ℓ, ℓ.Prime → ℓ ∣ s → q ≤ ℓ := by
+    intro ℓ hℓ hdvd
+    exact (hmin ℓ hℓ (hdvd.trans hMdvdG)).1
+  have hcardrel : Nat.card C * t = s := by
+    dsimp [s, t]
+    exact C.card_mul_index
+  have htne0 : t ≠ 0 := by omega
+  have hcardC : Nat.card C = s / t :=
+    Nat.eq_div_of_mul_eq_left htne0 hcardrel
+  have hpsiAAI : psi C ≤ psiC (s / t) := by
+    have h0 : psi C ≤ psiC (Nat.card C) := by
+      have h := aaiStatement_proved (H := C)
+      rwa [← Nat.card_eq_fintype_card] at h
+    rwa [hcardC] at h0
+  have hpsiQ : (psi C : ℚ) ≤ psiC (s / t) := by
+    exact_mod_cast hpsiAAI
+  have hfactor := psiC_div_le_base_sq_scaled (q := q) (r := r) (s := s) (t := t)
+    hq hs0 htdvd ht1 htnp hqmin htge
+  have hrewrite :
+      (psi (centralizerIn (Subgroup.zpowers y)
+          ((MonoidHom.transferSylow P hNC).ker)) : ℚ) = (psi C : ℚ) := rfl
+  rw [hrewrite]
+  exact hpsiQ.trans hfactor
 
 end PsiQ2
