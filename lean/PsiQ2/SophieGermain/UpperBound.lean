@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.DenominatorBound
 import Mathlib.Tactic
+import Mathlib.NumberTheory.Chebyshev
 
 namespace PsiQ2
 
@@ -289,5 +290,82 @@ theorem piSG_le : ∃ C x₀, ∀ x ≥ x₀,
   norm_num at hsum
   rw [mul_div_assoc]
   nlinarith [show 0 ≤ (x : ℝ) / (Real.log x) ^ 2 by positivity]
+
+
+open scoped Nat.Prime
+open Filter Asymptotics
+
+theorem piSG_isBigO :
+    (fun x : ℕ => (piSG x : ℝ)) =O[atTop]
+      (fun x : ℕ => (x : ℝ) / (Real.log x) ^ 2) := by
+  obtain ⟨C, x₀, hbound⟩ := piSG_le
+  refine Asymptotics.IsBigO.of_bound C ?_
+  filter_upwards [Filter.eventually_ge_atTop x₀] with x hx
+  have hp := hbound x hx
+  rw [mul_div_assoc] at hp
+  rw [Real.norm_of_nonneg (show 0 ≤ (piSG x : ℝ) by positivity),
+    Real.norm_of_nonneg (show 0 ≤ (x : ℝ) / (Real.log x) ^ 2 by positivity)]
+  exact hp
+
+
+theorem piSG_isLittleO_primeCounting :
+    (fun x : ℕ => (piSG x : ℝ)) =o[atTop]
+      (fun x : ℕ => (Nat.primeCounting x : ℝ)) := by
+  obtain ⟨C, x₀, hbound⟩ := piSG_le
+  let K : ℝ := max C 1
+  have hKpos : 0 < K := by
+    unfold K
+    positivity
+  rw [Asymptotics.isLittleO_iff]
+  intro ε hε
+  let M : ℝ := K / (ε * Real.log 2)
+  let N : ℕ := ⌈Real.exp M⌉₊
+  filter_upwards [Filter.eventually_ge_atTop x₀, Filter.eventually_ge_atTop 4,
+    Filter.eventually_ge_atTop N] with x hx0 hx4 hxN
+  have hp0 := hbound x hx0
+  rw [mul_div_assoc] at hp0
+  have hQnonneg : 0 ≤ (x : ℝ) / (Real.log x) ^ 2 := by positivity
+  have hCK : C ≤ K := le_max_left C 1
+  have hscaleC : C * ((x : ℝ) / (Real.log x) ^ 2) ≤
+      K * ((x : ℝ) / (Real.log x) ^ 2) :=
+    mul_le_mul_of_nonneg_right hCK hQnonneg
+  have hpK : (piSG x : ℝ) ≤ K * ((x : ℝ) / (Real.log x) ^ 2) :=
+    hp0.trans hscaleC
+  have hxrealN : (N : ℝ) ≤ (x : ℝ) := by exact_mod_cast hxN
+  have hBlex : Real.exp M ≤ (x : ℝ) :=
+    (Nat.le_ceil (Real.exp M)).trans hxrealN
+  have hMle : M ≤ Real.log x := by
+    have hlogle := Real.log_le_log (Real.exp_pos M) hBlex
+    rwa [Real.log_exp M] at hlogle
+  have hlog2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hKfactor : K ≤ ε * Real.log 2 * Real.log x := by
+    have hd : 0 < ε * Real.log 2 := mul_pos hε hlog2pos
+    have hMle' : K / (ε * Real.log 2) ≤ Real.log x := by
+      change M ≤ Real.log x at hMle
+      exact hMle
+    have h1 := (div_le_iff₀ hd).mp hMle'
+    nlinarith
+  have hscaled : K * ((x : ℝ) / (Real.log x) ^ 2) ≤
+      ε * Real.log 2 * Real.log x * ((x : ℝ) / (Real.log x) ^ 2) :=
+    mul_le_mul_of_nonneg_right hKfactor hQnonneg
+  have hxgt1 : (1 : ℝ) < (x : ℝ) := by
+    have h4real : (4 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx4
+    linarith
+  have hlogxpos : 0 < Real.log x := Real.log_pos hxgt1
+  have halg : ε * Real.log 2 * Real.log x * ((x : ℝ) / (Real.log x) ^ 2) =
+      ε * ((x : ℝ) * Real.log 2 / Real.log x) := by
+    field_simp [ne_of_gt hlogxpos]
+  have htoChebyshev : K * ((x : ℝ) / (Real.log x) ^ 2) ≤
+      ε * ((x : ℝ) * Real.log 2 / Real.log x) := by
+    exact hscaled.trans_eq halg
+  have hcheb := Chebyshev.pi_ge_of_four_le hx4
+  have hchebscaled : ε * ((x : ℝ) * Real.log 2 / Real.log x) ≤
+      ε * (Nat.primeCounting x : ℝ) :=
+    mul_le_mul_of_nonneg_left hcheb hε.le
+  have hfinal : (piSG x : ℝ) ≤ ε * (Nat.primeCounting x : ℝ) :=
+    hpK.trans (htoChebyshev.trans hchebscaled)
+  rw [Real.norm_of_nonneg (show 0 ≤ (piSG x : ℝ) by positivity),
+    Real.norm_of_nonneg (show 0 ≤ (Nat.primeCounting x : ℝ) by positivity)]
+  exact hfinal
 
 end PsiQ2
