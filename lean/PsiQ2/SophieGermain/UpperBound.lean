@@ -190,10 +190,8 @@ private theorem div_le_121_ratio_of_sq {x R L : ℝ} (hx : 0 ≤ x) (hL : 0 < L)
 /-- The explicit unconditional Brun--Selberg upper bound for Sophie Germain primes.
 The numerical constants are deliberately permissive; the important point is the
 correct logarithmic power and a completely explicit range. -/
-theorem piSG_le : ∃ C x₀, ∀ x ≥ x₀,
-    (piSG x : ℝ) ≤ C * x / (Real.log x) ^ 2 := by
-  refine ⟨8000, 2 ^ 99, ?_⟩
-  intro x hx
+theorem piSG_le_8000_of_two_pow99_le {x : ℕ} (hx : 2 ^ 99 ≤ x) :
+    (piSG x : ℝ) ≤ 8000 * x / (Real.log x) ^ 2 := by
   let R : ℕ := sgNinthDyadic x
   have hx0 : x ≠ 0 := by
     have hpos : 0 < 2 ^ 99 := by positivity
@@ -290,6 +288,11 @@ theorem piSG_le : ∃ C x₀, ∀ x ≥ x₀,
   norm_num at hsum
   rw [mul_div_assoc]
   nlinarith [show 0 ≤ (x : ℝ) / (Real.log x) ^ 2 by positivity]
+
+/-- The unconditional Brun--Selberg upper bound, packaged existentially. -/
+theorem piSG_le : ∃ C x₀, ∀ x ≥ x₀,
+    (piSG x : ℝ) ≤ C * x / (Real.log x) ^ 2 := by
+  exact ⟨8000, 2 ^ 99, fun x hx => piSG_le_8000_of_two_pow99_le hx⟩
 
 
 open scoped Nat.Prime
