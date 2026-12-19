@@ -4,6 +4,9 @@ import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q17
 import PsiQ2.GeneralQ.Unconditional
 import PsiQ2.GeneralQ.SmallCases
+import PsiQ2.GeneralQ.Ties
+import PsiQ2.GeneralQ.SGDifficulty
+import PsiQ2.GeneralQ.GeneralIndex
 import PsiQ2.Q3.SophieGermainInstance
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
@@ -236,3 +239,26 @@ import PsiQ2.Q3.SophieGermainInstance
 #print axioms PsiQ2.generalQ_sharp_le
 #print axioms PsiQ2.generalQ_sharp_q5
 #print axioms PsiQ2.generalQ_sharp_q7
+
+/- Brief 26 endpoints. -/
+
+
+
+#print axioms PsiQ2.primeIndex_spec
+#print axioms PsiQ2.sgConfigValue_lt_qConfigValue_of_le
+#print axioms PsiQ2.configMax_eq_candidates
+#print axioms PsiQ2.configMax_eq_familyA_of_sophieGermain
+#print axioms PsiQ2.familyB_wins_iff_of_index_two
+#print axioms PsiQ2.no_tie_of_index_two
+#print axioms PsiQ2.q7_index_two_familyA
+#print axioms PsiQ2.q13_index_two_familyA
+#print axioms PsiQ2.sgPairCurve_index2_endpoint_gt_qConfig
+#print axioms PsiQ2.sgPairCurve_index3_endpoint_gt_qConfig
+#print axioms PsiQ2.sgPairCurve_index4_endpoint_gt_qConfig
+#print axioms PsiQ2.sgPairCurve_index5_endpoint_gt_qConfig
+#print axioms PsiQ2.sgPairCurve_index6_endpoint_gt_qConfig
+#print axioms PsiQ2.familyB_wins_of_sg_prime_le
+#print axioms PsiQ2.qConfigValue_ne_of_prime_ne
+#print axioms PsiQ2.sgConfigValue_ne_of_prime_ne_same_ell
+#print axioms PsiQ2.infinite_sophieGermain_of_forall_sgCondition
+
