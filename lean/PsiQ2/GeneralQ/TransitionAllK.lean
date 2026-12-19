@@ -13,7 +13,7 @@ certificate but avoids the elaboration cost of hundreds of power monomials.
 namespace PsiQ2
 
 /-- Positivity of the natural sufficiency endpoint. -/
-lemma suffEndpoint_cast (k q : ℕ) (hk2 : 2 ≤ k) (hq3k : 3 * k ≤ q) :
+lemma suffEndpoint_cast (k q : ℕ) (_hk2 : 2 ≤ k) (hq3k : 3 * k ≤ q) :
     (((k * q + 2 - 2 * k ^ 2 : ℕ) : ℚ)) =
       (k : ℚ) * (q : ℚ) - 2 * (k : ℚ) ^ 2 + 2 := by
   have h23 : 2 * k ^ 2 ≤ 3 * k ^ 2 :=
@@ -258,5 +258,227 @@ theorem sgPairCurve_nec_endpoint_lt_qConfig {q k : ℕ}
 
 
 
+
+
+/-- The shifted sufficiency cutoff, written without the truncated subtraction
+in its endpoint form. -/
+lemma transition_suff_endpoint_eq (k q : ℕ) (hk : 2 ≤ k) :
+    k*q - 2*(k^2-1) = k*q+2 - 2*k^2 := by
+  have hA : 2*(k^2-1) = 2*k^2 - 2 := by
+    rw [Nat.mul_sub]
+  rw [hA]
+  have h2 : 2 ≤ 2*k^2 := by
+    have hsq4 : 4 ≤ k ^ 2 := by
+      have hm := Nat.mul_le_mul hk hk
+      nlinarith
+    omega
+  exact (show k*q - (2*k^2 - 2) = k*q + 2 - 2*k^2 from by omega)
+
+/-- The linear consequence of the cubic largeness hypothesis. -/
+lemma two_mul_sq_le_mul_of_index_large {k q : ℕ}
+    (hk2 : 2 ≤ k) (hq4 : 4*k^3 ≤ q) :
+    2 * k ^ 2 ≤ k * q := by
+  have hbase : 2 ≤ 4 * k ^ 2 := by
+    have hsq4 : 4 ≤ k ^ 2 := by
+      have hm := Nat.mul_le_mul hk2 hk2
+      nlinarith
+    omega
+  have hmul := Nat.mul_le_mul_right k hbase
+  have hrew : 4 * k ^ 2 * k = 4 * k ^ 3 := by ring
+  have h2k_le : 2 * k ≤ q := by
+    have h2k4 : 2 * k ≤ 4 * k ^ 3 := by
+      calc
+        2 * k ≤ 4 * k ^ 2 * k := hmul
+        _ = 4 * k ^ 3 := hrew
+    exact h2k4.trans hq4
+  have hmulq := Nat.mul_le_mul_left k h2k_le
+  calc
+    2 * k ^ 2 = k * (2 * k) := by ring
+    _ ≤ k * q := hmulq
+
+/-- The necessity endpoint is positive in the large-`q` range. -/
+lemma necEndpoint_pos {k q : ℕ} (hk2 : 2 ≤ k) (hq4 : 4*k^3 ≤ q) :
+    0 < k*q+3 - 2*k^2 := by
+  have h2le := two_mul_sq_le_mul_of_index_large hk2 hq4
+  omega
+
+/-- The necessity endpoint is the successor of the sufficiency cutoff in the
+large-`q` range. -/
+lemma transition_nec_endpoint_succ_eq (k q : ℕ)
+    (hk2 : 2 ≤ k) (hq4 : 4*k^3 ≤ q) :
+    k*q+3 - 2*k^2 = (k*q - 2*(k^2-1)) + 1 := by
+  have h2le := two_mul_sq_le_mul_of_index_large hk2 hq4
+  rw [transition_suff_endpoint_eq k q hk2]
+  omega
+
+/-- The input form of the necessity cutoff agrees with its positive endpoint
+form in the large-`q` range. -/
+lemma transition_nec_endpoint_input_eq (k q : ℕ)
+    (hk2 : 2 ≤ k) (hq4 : 4*k^3 ≤ q) :
+    k*q - 2*k^2 + 3 = k*q+3 - 2*k^2 := by
+  have h2le := two_mul_sq_le_mul_of_index_large hk2 hq4
+  omega
+
+/-- Sophie Germain pairs at or below the uniform sufficiency cutoff beat the
+index-`k` family-A progression value. -/
+theorem sg_pair_gt_familyA_of_le {q k ℓ : ℕ}
+    (hq : q.Prime) (hk2 : 2 ≤ k) (hq3k : 3 * k ≤ q)
+    (hp : (2 * k * q + 1).Prime)
+    (hℓ : ℓ.Prime) (hpℓ : (2 * ℓ + 1).Prime)
+    (hle : ℓ ≤ k*q - 2*(k^2-1)) :
+    qConfigValue q (2 * k * q + 1) < sgConfigValue ℓ (2 * ℓ + 1) := by
+  have hleI : ℓ ≤ k*q+2 - 2*k^2 := by
+    simpa [transition_suff_endpoint_eq k q hk2] using hle
+  have hmono : sgPairCurve ((k*q+2 - 2*k^2 : ℕ) : ℚ) ≤ sgPairCurve ℓ :=
+    sgPairCurve_antitone hℓ.pos hleI
+  have hend := sgPairCurve_suff_endpoint_gt_qConfig hq hk2 hq3k hp
+  have hclosed : sgConfigValue ℓ (2 * ℓ + 1) = sgPairCurve ℓ :=
+    sgConfigValue_two_mul_add_one_closed_form hℓ hpℓ
+  rw [hclosed]
+  exact lt_of_lt_of_le hend hmono
+
+/-- Sophie Germain pairs at or above the uniform necessity cutoff lose to the
+index-`k` family-A progression value. -/
+theorem sg_pair_lt_familyA_of_ge {q k ℓ : ℕ}
+    (hq : q.Prime) (hk2 : 2 ≤ k) (hq4 : 4 * k ^ 3 ≤ q)
+    (hp : (2 * k * q + 1).Prime)
+    (hℓ : ℓ.Prime) (hpℓ : (2 * ℓ + 1).Prime)
+    (hge : k*q - 2*k^2 + 3 ≤ ℓ) :
+    sgConfigValue ℓ (2 * ℓ + 1) < qConfigValue q (2 * k * q + 1) := by
+  have hgeI : k*q+3 - 2*k^2 ≤ ℓ := by
+    simpa [transition_nec_endpoint_input_eq k q hk2 hq4] using hge
+  have hmono : sgPairCurve ℓ ≤ sgPairCurve ((k*q+3 - 2*k^2 : ℕ) : ℚ) :=
+    sgPairCurve_antitone (necEndpoint_pos hk2 hq4) hgeI
+  have hend := sgPairCurve_nec_endpoint_lt_qConfig hq hk2 hq4 hp
+  have hclosed : sgConfigValue ℓ (2 * ℓ + 1) = sgPairCurve ℓ :=
+    sgConfigValue_two_mul_add_one_closed_form hℓ hpℓ
+  rw [hclosed]
+  exact lt_of_le_of_lt hmono hend
+
+
+lemma three_mul_le_of_index_large {k q : ℕ}
+    (hk2 : 2 ≤ k) (hq4 : 4*k^3 ≤ q) : 3*k ≤ q := by
+  have hk1 : 1 ≤ k := by omega
+  have hsq : 1 ≤ k^2 := by
+    have hm := Nat.mul_le_mul hk1 hk1
+    nlinarith
+  have h4le : 4*k ≤ 4*k^3 := by
+    calc
+      4 * k = (4 * k) * 1 := by ring
+      _ ≤ (4 * k) * k^2 := Nat.mul_le_mul_left (4*k) hsq
+      _ = 4 * k^3 := by ring
+  have h34 : 3*k ≤ 4*k := Nat.mul_le_mul_right k (by norm_num : 3 ≤ 4)
+  exact (h34.trans h4le).trans hq4
+
+/-- In the large-`q` range, the Sophie Germain pair comparison with the best
+index-`k` family-A value is exactly the sufficiency cutoff. -/
+theorem sg_pair_gt_familyA_iff_le_of_large_index {q k ℓ : ℕ}
+    (hq : q.Prime) (hk2 : 2 ≤ k) (hq4 : 4 * k ^ 3 ≤ q)
+    (hp : (2 * k * q + 1).Prime)
+    (hℓ : ℓ.Prime) (hpℓ : (2 * ℓ + 1).Prime) :
+    qConfigValue q (2 * k * q + 1) < sgConfigValue ℓ (2 * ℓ + 1) ↔
+      ℓ ≤ k*q - 2*(k^2-1) := by
+  constructor
+  · intro hlt
+    by_contra hnot
+    have hcutlt : k*q - 2*(k^2-1) < ℓ := Nat.lt_of_not_ge hnot
+    have hsucc : (k*q - 2*(k^2-1)) + 1 ≤ ℓ := Nat.succ_le_of_lt hcutlt
+    have hinputeq : k*q - 2*k^2 + 3 = (k*q - 2*(k^2-1)) + 1 := by
+      rw [transition_nec_endpoint_input_eq k q hk2 hq4,
+        transition_nec_endpoint_succ_eq k q hk2 hq4]
+    have hge : k*q - 2*k^2 + 3 ≤ ℓ := by
+      simpa [hinputeq] using hsucc
+    have hloss := sg_pair_lt_familyA_of_ge hq hk2 hq4 hp hℓ hpℓ hge
+    exact (not_lt_of_gt hloss) hlt
+  · intro hle
+    exact sg_pair_gt_familyA_of_le hq hk2
+      (three_mul_le_of_index_large hk2 hq4) hp hℓ hpℓ hle
+
+/-- The all-index transition rule under the strict Sophie Germain condition:
+some family-B Sophie Germain pair attains the maximum exactly when there is a
+Sophie Germain prime above `q` at or below the uniform cutoff. -/
+theorem familyB_wins_iff_all_index {q k : ℕ} {c : ℚ}
+    (hq : q.Prime) (hk2 : 2 ≤ k) (hq4 : 4 * k ^ 3 ≤ q)
+    (hindex : primeIndex q = k) (hstrict : SGConditionStrict q)
+    (hc : IsConfigMax q c) :
+    (∃ ℓ : ℕ, IsSGPrimeAbove q ℓ ∧ c = sgConfigValue ℓ (2 * ℓ + 1)) ↔
+      ∃ ℓ : ℕ, IsSGPrimeAbove q ℓ ∧ ℓ ≤ k*q - 2*(k^2-1) := by
+  have hq0 : q ≠ 0 := hq.ne_zero
+  have hq3k : 3*k ≤ q := three_mul_le_of_index_large hk2 hq4
+  have hqodd : q ≠ 2 := by omega
+  have hp0 := primeIndex_prime hq0
+  rw [hindex] at hp0
+  have hcomm : 2*q*k + 1 = 2*k*q + 1 := by ring
+  rw [hcomm] at hp0
+  have hfam : familyAPrime q = 2*k*q + 1 := by
+    unfold familyAPrime
+    rw [hindex]
+    ring
+  constructor
+  · intro hwin
+    obtain ⟨ℓ, hsg, hceq⟩ := hwin
+    obtain ⟨hℓ, hpℓ, hqℓ⟩ := hsg
+    have hAconf : IsGeneralQConfigurationValue q
+        (qConfigValue q (familyAPrime q)) :=
+      Or.inl ⟨familyAPrime q, familyAPrime_prime hq0,
+        familyAPrime_dvd_pred hq0, rfl⟩
+    have hAle : qConfigValue q (2*k*q+1) ≤ sgConfigValue ℓ (2*ℓ+1) := by
+      have h := hc.2 _ hAconf
+      rw [hfam, hceq] at h
+      exact h
+    have hle : ℓ ≤ k*q - 2*(k^2-1) := by
+      by_contra hnot
+      have hcutlt : k*q - 2*(k^2-1) < ℓ := Nat.lt_of_not_ge hnot
+      have hsucc : (k*q - 2*(k^2-1)) + 1 ≤ ℓ := Nat.succ_le_of_lt hcutlt
+      have hinputeq : k*q - 2*k^2 + 3 = (k*q - 2*(k^2-1)) + 1 := by
+        rw [transition_nec_endpoint_input_eq k q hk2 hq4,
+          transition_nec_endpoint_succ_eq k q hk2 hq4]
+      have hge : k*q - 2*k^2 + 3 ≤ ℓ := by
+        simpa [hinputeq] using hsucc
+      have hloss := sg_pair_lt_familyA_of_ge hq hk2 hq4 hp0 hℓ hpℓ hge
+      exact (not_lt_of_ge hAle) hloss
+    exact ⟨ℓ, ⟨hℓ, hpℓ, hqℓ⟩, hle⟩
+  · intro hex
+    obtain ⟨ℓ, hsg, hlecut⟩ := hex
+    obtain ⟨hℓ, hpℓ, hqℓ⟩ := hsg
+    have hwin := sg_pair_gt_familyA_of_le hq hk2 hq3k hp0 hℓ hpℓ hlecut
+    have hwinA : qConfigValue q (familyAPrime q) < sgConfigValue ℓ (2*ℓ+1) := by
+      rw [hfam]
+      exact hwin
+    have hdvd : ℓ ∣ 2 * ℓ + 1 - 1 := by
+      use 2
+      omega
+    have hSconf : IsGeneralQConfigurationValue q (sgConfigValue ℓ (2*ℓ+1)) :=
+      Or.inr ⟨ℓ, 2*ℓ+1, hℓ, hqℓ, hpℓ, hdvd, rfl⟩
+    have hSlemax : sgConfigValue ℓ (2*ℓ+1) ≤ c := hc.2 _ hSconf
+    have htwo := configMax_eq_two_candidates hq hqodd hstrict hc
+    rcases htwo with hcA | hcB
+    · rw [hcA] at hSlemax
+      exact False.elim ((not_lt_of_ge hSlemax) hwinA)
+    · obtain ⟨ℓ0, hsg0, hmin0, hcmax⟩ := hcB
+      obtain ⟨hℓ0, hpℓ0, hqℓ0⟩ := hsg0
+      have hℓ0le : ℓ0 ≤ ℓ := hmin0 ℓ ⟨hℓ, hpℓ, hqℓ⟩
+      have hℓ0cut : ℓ0 ≤ k*q - 2*(k^2-1) := hℓ0le.trans hlecut
+      have hwin0 := sg_pair_gt_familyA_of_le hq hk2 hq3k hp0 hℓ0 hpℓ0 hℓ0cut
+      have hwin0A : qConfigValue q (familyAPrime q) <
+          sgConfigValue ℓ0 (2*ℓ0+1) := by
+        rw [hfam]
+        exact hwin0
+      have hmaxeq : max (qConfigValue q (familyAPrime q))
+          (sgConfigValue ℓ0 (2 * ℓ0 + 1)) =
+          sgConfigValue ℓ0 (2 * ℓ0 + 1) := max_eq_right hwin0A.le
+      have hcS : c = sgConfigValue ℓ0 (2 * ℓ0 + 1) := by
+        rw [hmaxeq] at hcmax
+        exact hcmax
+      exact ⟨ℓ0, ⟨hℓ0, hpℓ0, hqℓ0⟩, hcS⟩
+
+
+/-- At index two the uniform cutoff is `2q - 6`; for odd `ℓ` this is the same
+integral inequality as the sharper odd-prime form `ℓ ≤ 2q - 7` used in the
+index-two theorem. -/
+lemma index_two_cutoff_odd_iff {q ℓ : ℕ} (hq : 4 ≤ q) (hodd : Odd ℓ) :
+    ℓ ≤ 2*q - 2*(2^2-1) ↔ ℓ ≤ 2*q - 7 := by
+  obtain ⟨r, hr⟩ := hodd
+  omega
 
 end PsiQ2
