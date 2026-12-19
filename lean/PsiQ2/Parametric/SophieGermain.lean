@@ -475,4 +475,440 @@ theorem sg_case3 {q r : ℕ}
   have hub : u (2 * q + 1) 1 < sgBound q := sg_u_lt_sgBound hqprime hp
   exact ((huhlm.trans_le hubprime).trans hub).le
 
+/-- Dropping a positive prime-power exponent costs at least the inverse prime
+cyclotomic factor. -/
+lemma psiC_prime_pow_div_le_inv_quad {p a b : ℕ} (hp : p.Prime) (hba : b < a) :
+    (psiC (p ^ b) : ℚ) / psiC (p ^ a) ≤
+      1 / ((p : ℚ) ^ 2 - p + 1) := by
+  rw [psiC_prime_pow_div_eq hp]
+  have hp1q : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  have hLpos : (0 : ℚ) < (p : ℚ) ^ 2 - p + 1 := by nlinarith
+  have hdenpos : (0 : ℚ) < (p : ℚ) ^ (2 * a + 1) + 1 := by positivity
+  rw [div_le_div_iff₀ hdenpos hLpos]
+  have hexp : (p : ℚ) ^ (2 * b + 3) = (p : ℚ) ^ 2 * (p : ℚ) ^ (2 * b + 1) := by
+    rw [show 2 * b + 3 = 2 + (2 * b + 1) by omega, pow_add]
+  have hxge : (p : ℚ) ≤ (p : ℚ) ^ (2 * b + 1) := by
+    have hmono : (p : ℚ) ^ 1 ≤ (p : ℚ) ^ (2 * b + 1) :=
+      pow_le_pow_right₀ hp1q.le (by omega)
+    simpa using hmono
+  have key : ((p : ℚ) ^ (2 * b + 1) + 1) * ((p : ℚ) ^ 2 - p + 1) ≤
+      (p : ℚ) ^ (2 * b + 3) + 1 := by
+    have hdiff : (p : ℚ) ^ (2 * b + 3) + 1 -
+        (((p : ℚ) ^ (2 * b + 1) + 1) * ((p : ℚ) ^ 2 - p + 1)) =
+        ((p : ℚ) - 1) * ((p : ℚ) ^ (2 * b + 1) - p) := by
+      rw [hexp]
+      ring
+    have hnonneg : 0 ≤ ((p : ℚ) - 1) * ((p : ℚ) ^ (2 * b + 1) - p) := by
+      have h1 : 0 ≤ (p : ℚ) - 1 := by linarith
+      have h2 : 0 ≤ (p : ℚ) ^ (2 * b + 1) - p := by linarith
+      exact mul_nonneg h1 h2
+    linarith
+  have hmono : (p : ℚ) ^ (2 * b + 3) ≤ (p : ℚ) ^ (2 * a + 1) := by
+    exact pow_le_pow_right₀ hp1q.le (by omega)
+  calc
+    ((p : ℚ) ^ (2 * b + 1) + 1) * ((p : ℚ) ^ 2 - p + 1)
+        ≤ (p : ℚ) ^ (2 * b + 3) + 1 := key
+    _ ≤ (p : ℚ) ^ (2 * a + 1) + 1 := by linarith
+    _ = 1 * ((p : ℚ) ^ (2 * a + 1) + 1) := by ring
+
+/-- At the smallest prime itself, an adjacent exponent drop is at most the
+configuration ratio `psiC q / psiC q²`. -/
+lemma psiC_prime_pow_adjacent_div_le_z {q a : ℕ} (hq : q.Prime) (ha : 2 ≤ a) :
+    (psiC (q ^ (a - 1)) : ℚ) / psiC (q ^ a) ≤
+      (psiC q : ℚ) / psiC (q ^ 2) := by
+  rw [psiC_prime_pow_div_eq hq, psiC_prime_rat hq, psiC_prime_sq_rat hq]
+  have hq1 : (1 : ℚ) < q := by exact_mod_cast hq.one_lt
+  have hDpos : (0 : ℚ) < (q : ℚ) ^ 4 - q ^ 3 + q ^ 2 - q + 1 := by
+    nlinarith [sq_nonneg ((q:ℚ)^2-q), sq_nonneg ((q:ℚ)-1)]
+  have hdenpos : (0 : ℚ) < (q : ℚ) ^ (2 * a + 1) + 1 := by positivity
+  rw [div_le_div_iff₀ hdenpos hDpos]
+  have hexplow : 2 * (a - 1) + 1 = 2 * a - 1 := by omega
+  rw [hexplow]
+  have hxge : (q : ℚ) ^ 3 ≤ (q : ℚ) ^ (2 * a - 1) := by
+    exact pow_le_pow_right₀ hq1.le (by omega)
+  have hhigh : (q : ℚ) ^ (2 * a + 1) = (q : ℚ) ^ 2 * (q : ℚ) ^ (2 * a - 1) := by
+    rw [show 2 * a + 1 = 2 + (2 * a - 1) by omega, pow_add]
+  have hdiff : ((q : ℚ) ^ 2 - q + 1) * ((q : ℚ) ^ (2 * a + 1) + 1) -
+      ((q : ℚ) ^ (2 * a - 1) + 1) *
+        ((q : ℚ) ^ 4 - q ^ 3 + q ^ 2 - q + 1) =
+      ((q : ℚ) - 1) * ((q : ℚ) ^ (2 * a - 1) - q ^ 3) := by
+    rw [hhigh]
+    ring
+  have hnonneg : 0 ≤ ((q : ℚ) - 1) * ((q : ℚ) ^ (2 * a - 1) - q ^ 3) := by
+    have h1 : 0 ≤ (q : ℚ) - 1 := by linarith
+    have h2 : 0 ≤ (q : ℚ) ^ (2 * a - 1) - q ^ 3 := by linarith
+    exact mul_nonneg h1 h2
+  linarith
+
+/-- If the larger exponent is at least `3`, the adjacent drop at `q` is
+strictly below the configuration ratio. -/
+lemma psiC_prime_pow_adjacent_div_lt_z_of_two_lt {q a : ℕ} (hq : q.Prime)
+    (ha : 2 < a) :
+    (psiC (q ^ (a - 1)) : ℚ) / psiC (q ^ a) <
+      (psiC q : ℚ) / psiC (q ^ 2) := by
+  rw [psiC_prime_pow_div_eq hq, psiC_prime_rat hq, psiC_prime_sq_rat hq]
+  have hq1 : (1 : ℚ) < q := by exact_mod_cast hq.one_lt
+  have hDpos : (0 : ℚ) < (q : ℚ) ^ 4 - q ^ 3 + q ^ 2 - q + 1 := by
+    nlinarith [sq_nonneg ((q:ℚ)^2-q), sq_nonneg ((q:ℚ)-1)]
+  have hdenpos : (0 : ℚ) < (q : ℚ) ^ (2 * a + 1) + 1 := by positivity
+  rw [div_lt_div_iff₀ hdenpos hDpos]
+  have hexplow : 2 * (a - 1) + 1 = 2 * a - 1 := by omega
+  rw [hexplow]
+  have hxgt : (q : ℚ) ^ 3 < (q : ℚ) ^ (2 * a - 1) := by
+    exact pow_lt_pow_right₀ hq1 (by omega)
+  have hhigh : (q : ℚ) ^ (2 * a + 1) = (q : ℚ) ^ 2 * (q : ℚ) ^ (2 * a - 1) := by
+    rw [show 2 * a + 1 = 2 + (2 * a - 1) by omega, pow_add]
+  have hdiff : ((q : ℚ) ^ 2 - q + 1) * ((q : ℚ) ^ (2 * a + 1) + 1) -
+      ((q : ℚ) ^ (2 * a - 1) + 1) *
+        ((q : ℚ) ^ 4 - q ^ 3 + q ^ 2 - q + 1) =
+      ((q : ℚ) - 1) * ((q : ℚ) ^ (2 * a - 1) - q ^ 3) := by
+    rw [hhigh]
+    ring
+  have hpos : 0 < ((q : ℚ) - 1) * ((q : ℚ) ^ (2 * a - 1) - q ^ 3) := by
+    have h1 : 0 < (q : ℚ) - 1 := by linarith
+    have h2 : 0 < (q : ℚ) ^ (2 * a - 1) - q ^ 3 := by linarith
+    exact mul_pos h1 h2
+  linarith
+
+/-- Comparison of the `q`-configuration denominator with a prime cyclotomic
+factor at a larger odd prime. -/
+lemma psiC_sq_lt_prime_mul_quad {q ℓ : ℕ} (hq : q.Prime) (hqodd : q ≠ 2)
+    (hℓge : q + 2 ≤ ℓ) :
+    (psiC (q ^ 2) : ℚ) < (psiC q : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1) := by
+  rw [psiC_prime_sq_rat hq, psiC_prime_rat hq]
+  have hq3nat : 3 ≤ q := by
+    have hq2le : 2 ≤ q := hq.two_le
+    omega
+  have hq3 : (3 : ℚ) ≤ q := by exact_mod_cast hq3nat
+  have hℓgeQ : ((q + 2 : ℕ) : ℚ) ≤ ℓ := by exact_mod_cast hℓge
+  have hℓgeQ' : (q : ℚ) + 2 ≤ ℓ := by norm_num at hℓgeQ ⊢; exact hℓgeQ
+  set x : ℚ := (q : ℚ) with hxdef
+  set y : ℚ := (ℓ : ℚ) with hydef
+  set t : ℚ := y - x - 2 with htdef
+  have ht : 0 ≤ t := by
+    rw [htdef, hydef, hxdef]
+    linarith
+  have hyeq : y = x + 2 + t := by
+    rw [htdef]
+    ring
+  have hdiff :
+      ((x : ℚ) ^ 2 - x + 1) * ((y : ℚ) ^ 2 - y + 1) -
+          (x ^ 4 - x ^ 3 + x ^ 2 - x + 1) =
+        t ^ 2 * x ^ 2 - t ^ 2 * x + t ^ 2 + 2 * t * x ^ 3 +
+          t * x ^ 2 - t * x + 3 * t + 3 * x ^ 3 + x + 2 := by
+    rw [hyeq]
+    ring
+  have hpos : 0 < t ^ 2 * x ^ 2 - t ^ 2 * x + t ^ 2 + 2 * t * x ^ 3 +
+      t * x ^ 2 - t * x + 3 * t + 3 * x ^ 3 + x + 2 := by
+    have hx3 : (3 : ℚ) ≤ x := by rw [hxdef]; exact hq3
+    have hxpos : (0 : ℚ) < x := by linarith
+    have hxm1 : 0 ≤ x - 1 := by linarith
+    have hgroup :
+        t ^ 2 * x ^ 2 - t ^ 2 * x + t ^ 2 + 2 * t * x ^ 3 +
+          t * x ^ 2 - t * x + 3 * t + 3 * x ^ 3 + x + 2 =
+        x * (x - 1) * t ^ 2 + t ^ 2 + 2 * t * x ^ 3 +
+          x * (x - 1) * t + 3 * t + 3 * x ^ 3 + x + 2 := by ring
+    rw [hgroup]
+    positivity
+  rw [hxdef, hydef] at hdiff
+  linarith
+
+/-- At `q`, the whole exponent drop is bounded by the adjacent `2 → 1`
+configuration drop. -/
+lemma psiC_sq_mul_self_pow_le_of_exp_lt {q a b : ℕ} (hq : q.Prime)
+    (hba : b < a) (ha2 : 2 ≤ a) :
+    (psiC (q ^ 2) : ℚ) * psiC (q ^ b) ≤
+      (psiC q : ℚ) * psiC (q ^ a) := by
+  have hb_le : b ≤ a - 1 := Nat.le_pred_of_lt hba
+  have hmonoQ : (psiC (q ^ b) : ℚ) ≤ psiC (q ^ (a - 1)) := by
+    exact_mod_cast psiC_prime_pow_mono hq hb_le
+  have hQ2nonneg : (0 : ℚ) ≤ psiC (q ^ 2) := by positivity
+  have hfirst : (psiC (q ^ 2) : ℚ) * psiC (q ^ b) ≤
+      (psiC (q ^ 2) : ℚ) * psiC (q ^ (a - 1)) :=
+    mul_le_mul_of_nonneg_left hmonoQ hQ2nonneg
+  have hadj := psiC_prime_pow_adjacent_div_le_z hq ha2
+  have hdena : (0 : ℚ) < psiC (q ^ a) := by
+    exact_mod_cast psiC_pos (pow_pos hq.pos a).ne'
+  have hden2 : (0 : ℚ) < psiC (q ^ 2) := by
+    exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+  have hcross : (psiC (q ^ (a - 1)) : ℚ) * psiC (q ^ 2) ≤
+      (psiC q : ℚ) * psiC (q ^ a) := by
+    have h := (div_le_div_iff₀ hdena hden2).mp hadj
+    simpa [mul_comm] using h
+  exact hfirst.trans (by simpa [mul_comm] using hcross)
+
+/-- At a larger odd prime, the local drop is strictly smaller than the
+`q`-configuration ratio. -/
+lemma psiC_sq_mul_prime_pow_lt_of_exp_lt_of_gap {q ℓ a b : ℕ}
+    (hq : q.Prime) (hqodd : q ≠ 2) (hℓ : ℓ.Prime)
+    (hℓge : q + 2 ≤ ℓ) (hba : b < a) :
+    (psiC (q ^ 2) : ℚ) * psiC (ℓ ^ b) <
+      (psiC q : ℚ) * psiC (ℓ ^ a) := by
+  have hdrop := psiC_prime_pow_div_le_inv_quad hℓ hba
+  have hdena : (0 : ℚ) < psiC (ℓ ^ a) := by
+    exact_mod_cast psiC_pos (pow_pos hℓ.pos a).ne'
+  have hLpos : (0 : ℚ) < (ℓ : ℚ) ^ 2 - ℓ + 1 := by
+    have hℓ1 : (1 : ℚ) < ℓ := by exact_mod_cast hℓ.one_lt
+    nlinarith
+  have hdropcross : (psiC (ℓ ^ b) : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1) ≤
+      psiC (ℓ ^ a) := by
+    have h := (div_le_div_iff₀ hdena hLpos).mp hdrop
+    simpa using h
+  have hcompare := psiC_sq_lt_prime_mul_quad hq hqodd hℓge
+  have hfbpos : (0 : ℚ) < psiC (ℓ ^ b) := by
+    exact_mod_cast psiC_pos (pow_pos hℓ.pos b).ne'
+  have hstrict1 : (psiC (q ^ 2) : ℚ) * psiC (ℓ ^ b) <
+      ((psiC q : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1)) * psiC (ℓ ^ b) :=
+    mul_lt_mul_of_pos_right hcompare hfbpos
+  have hQ1nonneg : (0 : ℚ) ≤ psiC q := by positivity
+  have hsecond : ((psiC q : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1)) * psiC (ℓ ^ b) ≤
+      (psiC q : ℚ) * psiC (ℓ ^ a) := by
+    calc
+      ((psiC q : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1)) * psiC (ℓ ^ b)
+          = (psiC q : ℚ) * ((psiC (ℓ ^ b) : ℚ) * ((ℓ : ℚ) ^ 2 - ℓ + 1)) := by ring
+      _ ≤ (psiC q : ℚ) * psiC (ℓ ^ a) :=
+        mul_le_mul_of_nonneg_left hdropcross hQ1nonneg
+  exact hstrict1.trans_le hsecond
+
+/-- Odd primes in the smallest-prime situation are either equal or at least
+two apart. -/
+lemma odd_prime_gap_two {q ℓ : ℕ} (hq : q.Prime) (hqodd : q ≠ 2)
+    (hℓ : ℓ.Prime) (hℓodd : ℓ ≠ 2) (hqle : q ≤ ℓ) (hne : ℓ ≠ q) :
+    q + 2 ≤ ℓ := by
+  have hlt : q < ℓ := lt_of_le_of_ne hqle hne.symm
+  have hqo : Odd q := hq.odd_of_ne_two hqodd
+  have hlo : Odd ℓ := hℓ.odd_of_ne_two hℓodd
+  obtain ⟨a, ha⟩ := hqo
+  obtain ⟨b, hb⟩ := hlo
+  omega
+
+/-- The uniform local factor estimate behind the general `z`-bound. -/
+lemma psiC_sq_mul_prime_pow_le_of_exp_lt {q ℓ a b : ℕ}
+    (hq : q.Prime) (hqodd : q ≠ 2) (hℓ : ℓ.Prime) (hℓodd : ℓ ≠ 2)
+    (hqle : q ≤ ℓ) (hba : b < a) (hqcond : ℓ = q → 2 ≤ a) :
+    (psiC (q ^ 2) : ℚ) * psiC (ℓ ^ b) ≤
+      (psiC q : ℚ) * psiC (ℓ ^ a) := by
+  by_cases hℓq : ℓ = q
+  · subst ℓ
+    exact psiC_sq_mul_self_pow_le_of_exp_lt hq hba (hqcond rfl)
+  · have hgap : q + 2 ≤ ℓ := odd_prime_gap_two hq hqodd hℓ hℓodd hqle hℓq
+    exact (psiC_sq_mul_prime_pow_lt_of_exp_lt_of_gap hq hqodd hℓ hgap hba).le
+
+/-- `psiC` on prime powers is strictly increasing in the exponent. -/
+lemma psiC_prime_pow_strictMono_sg {p a b : ℕ} (hp : p.Prime) (hab : b < a) :
+    psiC (p ^ b) < psiC (p ^ a) := by
+  have key : (p + 1) * psiC (p ^ b) < (p + 1) * psiC (p ^ a) := by
+    rw [psiC_prime_pow hp, psiC_prime_pow hp]
+    exact Nat.add_lt_add_right
+      (Nat.pow_lt_pow_right hp.one_lt (show 2 * b + 1 < 2 * a + 1 by omega)) 1
+  exact (Nat.mul_lt_mul_left (Nat.succ_pos p)).mp key
+
+/-- Adjacent form of the local estimate at `q`. -/
+lemma psiC_sq_mul_self_pow_pred_le {q a : ℕ} (hq : q.Prime) (ha2 : 2 ≤ a) :
+    (psiC (q ^ 2) : ℚ) * psiC (q ^ (a - 1)) ≤
+      (psiC q : ℚ) * psiC (q ^ a) := by
+  have hadj := psiC_prime_pow_adjacent_div_le_z hq ha2
+  have hdena : (0 : ℚ) < psiC (q ^ a) := by
+    exact_mod_cast psiC_pos (pow_pos hq.pos a).ne'
+  have hden2 : (0 : ℚ) < psiC (q ^ 2) := by
+    exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+  have hcross : (psiC (q ^ (a - 1)) : ℚ) * psiC (q ^ 2) ≤
+      (psiC q : ℚ) * psiC (q ^ a) :=
+    (div_le_div_iff₀ hdena hden2).mp hadj
+  simpa [mul_comm] using hcross
+
+/-- Tightness of the uniform local factor estimate: equality occurs only for
+the adjacent `2 → 1` drop at the smallest prime itself. -/
+lemma psiC_sq_mul_prime_pow_eq_tight {q ℓ a b : ℕ}
+    (hq : q.Prime) (hqodd : q ≠ 2) (hℓ : ℓ.Prime) (hℓodd : ℓ ≠ 2)
+    (hqle : q ≤ ℓ) (hba : b < a) (hqcond : ℓ = q → 2 ≤ a)
+    (heq : (psiC (q ^ 2) : ℚ) * psiC (ℓ ^ b) =
+      (psiC q : ℚ) * psiC (ℓ ^ a)) :
+    ℓ = q ∧ a = 2 ∧ b = 1 := by
+  by_cases hℓq : ℓ = q
+  · subst ℓ
+    have ha2 : 2 ≤ a := hqcond rfl
+    have hb_le : b ≤ a - 1 := Nat.le_pred_of_lt hba
+    have hb_eq : b = a - 1 := by
+      by_contra hne
+      have hblt : b < a - 1 := lt_of_le_of_ne hb_le hne
+      have hstrictnat : psiC (q ^ b) < psiC (q ^ (a - 1)) :=
+        psiC_prime_pow_strictMono_sg hq hblt
+      have hstrictQ : (psiC (q ^ b) : ℚ) < psiC (q ^ (a - 1)) := by
+        exact_mod_cast hstrictnat
+      have hQ2pos : (0 : ℚ) < psiC (q ^ 2) := by
+        exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+      have hfirst : (psiC (q ^ 2) : ℚ) * psiC (q ^ b) <
+          (psiC (q ^ 2) : ℚ) * psiC (q ^ (a - 1)) :=
+        mul_lt_mul_of_pos_left hstrictQ hQ2pos
+      have hsecond := psiC_sq_mul_self_pow_pred_le hq ha2
+      linarith
+    have ha_eq : a = 2 := by
+      by_contra hne
+      have ha2lt : 2 < a := by omega
+      have hadjstrict := psiC_prime_pow_adjacent_div_lt_z_of_two_lt hq ha2lt
+      have hdena : (0 : ℚ) < psiC (q ^ a) := by
+        exact_mod_cast psiC_pos (pow_pos hq.pos a).ne'
+      have hden2 : (0 : ℚ) < psiC (q ^ 2) := by
+        exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+      have hcrossstrict : (psiC (q ^ (a - 1)) : ℚ) * psiC (q ^ 2) <
+          (psiC q : ℚ) * psiC (q ^ a) :=
+        (div_lt_div_iff₀ hdena hden2).mp hadjstrict
+      have hmonoQ : (psiC (q ^ b) : ℚ) ≤ psiC (q ^ (a - 1)) := by
+        rw [hb_eq]
+      have hQ2nonneg : (0 : ℚ) ≤ psiC (q ^ 2) := by positivity
+      have hfirst : (psiC (q ^ 2) : ℚ) * psiC (q ^ b) ≤
+          (psiC (q ^ 2) : ℚ) * psiC (q ^ (a - 1)) :=
+        mul_le_mul_of_nonneg_left hmonoQ hQ2nonneg
+      have hsecond : (psiC (q ^ 2) : ℚ) * psiC (q ^ (a - 1)) <
+          (psiC q : ℚ) * psiC (q ^ a) := by
+        simpa [mul_comm] using hcrossstrict
+      linarith
+    exact ⟨rfl, ha_eq, by omega⟩
+  · have hgap : q + 2 ≤ ℓ := odd_prime_gap_two hq hqodd hℓ hℓodd hqle hℓq
+    have hstrict := psiC_sq_mul_prime_pow_lt_of_exp_lt_of_gap hq hqodd hℓ hgap hba
+    linarith
+
+/-- Cross-multiplied form of the general cyclic-divisor drop bound. -/
+theorem sg_z_bound_cross {q s d : ℕ}
+    (hqprime : q.Prime) (hqodd : q ≠ 2)
+    (hsodd : Odd s) (hmin : s.minFac = q) (hq2s : q ^ 2 ∣ s)
+    (hdvd : d ∣ s) (hdne : d ≠ s) :
+    (psiC (q ^ 2) : ℚ) * psiC d ≤ (psiC q : ℚ) * psiC s := by
+  have hs0 : s ≠ 0 := by
+    rcases hsodd with ⟨k, hk⟩
+    omega
+  have hd0 : d ≠ 0 := by
+    intro hdzero
+    subst d
+    exact hs0 (Nat.eq_zero_of_zero_dvd hdvd)
+  have hfacle : d.factorization ≤ s.factorization :=
+    (Nat.factorization_le_iff_dvd hd0 hs0).mpr hdvd
+  have hsupp : d.primeFactors ⊆ s.primeFactors := by
+    rw [← Nat.support_factorization d, ← Nat.support_factorization s]
+    exact Finsupp.support_mono hfacle
+  have hpsi_d_ext_nat : psiC d = ∏ p ∈ s.primeFactors, psiC (p ^ d.factorization p) := by
+    calc
+      psiC d = ∏ p ∈ d.primeFactors, psiC (p ^ d.factorization p) :=
+        psiC_eq_prod_primeFactors hd0
+      _ = ∏ p ∈ s.primeFactors, psiC (p ^ d.factorization p) := by
+        refine Finset.prod_subset hsupp ?_
+        intro p hp_s hp_not_d
+        have hzero : d.factorization p = 0 := by
+          rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
+          exact hp_not_d
+        rw [hzero, pow_zero]
+        exact psiC_one
+  have hpsi_s_nat : psiC s = ∏ p ∈ s.primeFactors, psiC (p ^ s.factorization p) :=
+    psiC_eq_prod_primeFactors hs0
+  have hstrict_exists : ∃ p ∈ s.primeFactors, d.factorization p < s.factorization p := by
+    by_contra hno
+    have hall : ∀ p, d.factorization p = s.factorization p := by
+      intro p
+      by_cases hp : p ∈ s.primeFactors
+      · have hnotlt : ¬ d.factorization p < s.factorization p := by
+          intro hlt
+          exact hno ⟨p, hp, hlt⟩
+        exact le_antisymm (hfacle p) (Nat.le_of_not_lt hnotlt)
+      · have hszero : s.factorization p = 0 := by
+          rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
+          exact hp
+        have hle : d.factorization p ≤ 0 := hszero ▸ hfacle p
+        have hdzero : d.factorization p = 0 := Nat.eq_zero_of_le_zero hle
+        rw [hdzero, hszero]
+    have hfeq : d.factorization = s.factorization := Finsupp.ext hall
+    have hds : d = s := Nat.factorization_inj (by simp [hd0]) (by simp [hs0]) hfeq
+    exact hdne hds
+  obtain ⟨ℓ, hℓs, hlt⟩ := hstrict_exists
+  let fa : ℚ := psiC (ℓ ^ s.factorization ℓ)
+  let fb : ℚ := psiC (ℓ ^ d.factorization ℓ)
+  let Ra : ℚ := ∏ p ∈ s.primeFactors.erase ℓ, (psiC (p ^ s.factorization p) : ℚ)
+  let Rb : ℚ := ∏ p ∈ s.primeFactors.erase ℓ, (psiC (p ^ d.factorization p) : ℚ)
+  have hℓprime : ℓ.Prime := Nat.prime_of_mem_primeFactors hℓs
+  have hℓne2 : ℓ ≠ 2 := by
+    intro hℓ2
+    subst ℓ
+    have h2dvd : 2 ∣ s := Nat.dvd_of_mem_primeFactors hℓs
+    rcases h2dvd with ⟨m, hm⟩
+    rcases hsodd with ⟨k, hk⟩
+    omega
+  have hℓdvd_s : ℓ ∣ s := Nat.dvd_of_mem_primeFactors hℓs
+  have hqleℓ : q ≤ ℓ := by
+    have hm := Nat.minFac_le_of_dvd hℓprime.two_le hℓdvd_s
+    rwa [hmin] at hm
+  have hqcond : ℓ = q → 2 ≤ s.factorization ℓ := by
+    intro hℓq
+    subst ℓ
+    have hq2le : Nat.factorization (q ^ 2) ≤ s.factorization :=
+      (Nat.factorization_le_iff_dvd (pow_pos hqprime.pos 2).ne' hs0).mpr hq2s
+    have hq2fact : Nat.factorization (q ^ 2) q = 2 := by
+      rw [Nat.Prime.factorization_pow hqprime]
+      simp
+    have := hq2le q
+    omega
+  have hstrict : (psiC (q ^ 2) : ℚ) * fb ≤ (psiC q : ℚ) * fa := by
+    dsimp [fa, fb]
+    exact psiC_sq_mul_prime_pow_le_of_exp_lt hqprime hqodd hℓprime hℓne2 hqleℓ hlt hqcond
+  have hres : Rb ≤ Ra := by
+    dsimp [Ra, Rb]
+    refine Finset.prod_le_prod₀ (fun p hp => by positivity) ?_
+    intro p hp
+    have hps : p ∈ s.primeFactors := Finset.mem_of_mem_erase hp
+    exact_mod_cast psiC_prime_pow_mono (Nat.prime_of_mem_primeFactors hps) (hfacle p)
+  have hRbn : 0 ≤ Rb := by
+    dsimp [Rb]
+    positivity
+  have hRan : 0 ≤ Ra := by
+    dsimp [Ra]
+    positivity
+  have hfbn : 0 ≤ fb := by
+    dsimp [fb]
+    positivity
+  have hprod_compare : (psiC (q ^ 2) : ℚ) * (fb * Rb) ≤
+      (psiC q : ℚ) * (fa * Ra) := by
+    calc
+      (psiC (q ^ 2) : ℚ) * (fb * Rb) ≤ (psiC (q ^ 2) : ℚ) * (fb * Ra) := by
+        have hresfb : fb * Rb ≤ fb * Ra :=
+          mul_le_mul_of_nonneg_left hres hfbn
+        exact mul_le_mul_of_nonneg_left hresfb (by positivity)
+      _ = ((psiC (q ^ 2) : ℚ) * fb) * Ra := by ring
+      _ ≤ ((psiC q : ℚ) * fa) * Ra :=
+        mul_le_mul_of_nonneg_right hstrict hRan
+      _ = (psiC q : ℚ) * (fa * Ra) := by ring
+  have hd_factor : (psiC d : ℚ) = fb * Rb := by
+    have hdext : (psiC d : ℚ) =
+        ∏ p ∈ s.primeFactors, (psiC (p ^ d.factorization p) : ℚ) := by
+      exact_mod_cast hpsi_d_ext_nat
+    rw [hdext]
+    dsimp [fb, Rb]
+    exact (Finset.mul_prod_erase s.primeFactors
+      (fun p => (psiC (p ^ d.factorization p) : ℚ)) hℓs).symm
+  have hs_factor : (psiC s : ℚ) = fa * Ra := by
+    have hsext : (psiC s : ℚ) =
+        ∏ p ∈ s.primeFactors, (psiC (p ^ s.factorization p) : ℚ) := by
+      exact_mod_cast hpsi_s_nat
+    rw [hsext]
+    dsimp [fa, Ra]
+    exact (Finset.mul_prod_erase s.primeFactors
+      (fun p => (psiC (p ^ s.factorization p) : ℚ)) hℓs).symm
+  rw [hd_factor, hs_factor]
+  exact hprod_compare
+
+/-- General `z`-bound for every odd prime `q`. -/
+theorem sg_z_bound {q s d : ℕ}
+    (hqprime : q.Prime) (hqodd : q ≠ 2)
+    (hsodd : Odd s) (hmin : s.minFac = q) (hq2s : q ^ 2 ∣ s)
+    (hdvd : d ∣ s) (hdne : d ≠ s) :
+    (psiC d : ℚ) / psiC s ≤ (psiC q : ℚ) / psiC (q ^ 2) := by
+  have hs0 : s ≠ 0 := by
+    rcases hsodd with ⟨k, hk⟩
+    omega
+  have hpsiSpos : (0 : ℚ) < psiC s := by
+    exact_mod_cast psiC_pos hs0
+  have hpsiQ2pos : (0 : ℚ) < psiC (q ^ 2) := by
+    exact_mod_cast psiC_pos (pow_pos hqprime.pos 2).ne'
+  rw [div_le_div_iff₀ hpsiSpos hpsiQ2pos]
+  have hcross := sg_z_bound_cross hqprime hqodd hsodd hmin hq2s hdvd hdne
+  simpa [mul_comm] using hcross
+
 end PsiQ2
