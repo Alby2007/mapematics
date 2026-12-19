@@ -111,6 +111,16 @@ factor coprime to `p q`. It depends on
 `Parametric/Bounds`, `Parametric/ExtremalConstruction`, and the equality tools
 in `General`.
 
+`Parametric/SophieGermain.lean` discharges the numerical v2 bundles uniformly
+for every Sophie Germain prime. It proves the exact cyclic prime-power rational
+formulae, the lower bound `r ≥ 2q + 1` in the exceptional case, the universal
+Step 1 polynomial inequality, the exceptional case-(iii) estimate, strict
+monotonicity of the `u` factor, the general cyclic-divisor drop bound and its
+equality case, and assembles `sg_hypotheses` and `sg_equality_hypotheses`. Its
+endpoints are `sophieGermain_sharp`, `sophieGermain_attained`, and
+`sgBound_three`. It depends on `Parametric/Classification` and the definitions
+in `GeneralQ/Main`.
+
 ## Q3
 
 `Q3/Main.lean` discharges the numerical bundle `q3_hypotheses` at
@@ -135,6 +145,11 @@ the existing `q = 3` arithmetic, uses `Parametric/Classification` as the proof
 of the forward direction, and translates the fixed `(7,3)` configuration back
 to the frozen `G63` presentation through the uniqueness theorem. The older
 frozen supporting declarations remain available with unchanged statements.
+
+`Q3/SophieGermainInstance.lean` rewrites the frozen `main_sharp` endpoint as
+`sgBound 3`, making explicit that the original sharp theorem is the first
+Sophie Germain case. It depends on `Q3/Equality` and
+`Parametric/SophieGermain`.
 
 ## GeneralQ
 

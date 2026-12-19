@@ -1173,7 +1173,11 @@ lemma sgBound_pos {q : ℕ} (hq : q.Prime) (hp : (2 * q + 1).Prime) :
   rw [sgBound, qConfigValue]
   have hu0 : 0 < u (2 * q + 1) 1 := sg_u_prime_one_pos hp
   have hu1 : u (2 * q + 1) 1 < 1 := sg_u_prime_one_lt_one hp
-  have hz0 : 0 ≤ (psiC q : ℚ) / psiC (q ^ 2) := by positivity
+  have hz0 : 0 ≤ (psiC q : ℚ) / psiC (q ^ 2) := by
+    have hnum : (0 : ℚ) ≤ psiC q := by positivity
+    have hden : (0 : ℚ) < psiC (q ^ 2) := by
+      exact_mod_cast psiC_pos (pow_pos hq.pos 2).ne'
+    exact div_nonneg hnum hden.le
   have hcorner : 0 ≤ (1 - u (2 * q + 1) 1) * ((psiC q : ℚ) / psiC (q ^ 2)) := by
     have hco : 0 ≤ 1 - u (2 * q + 1) 1 := by linarith
     exact mul_nonneg hco hz0
@@ -1196,7 +1200,7 @@ theorem sg_step4b {q : ℕ}
     (r a s d ℓ : ℕ)
     (hrprime : r.Prime) (hqr : q < r) (ha : 0 < a) (hsodd : Odd s)
     (hsmin : s.minFac = q) (hq2s : q ^ 2 ∣ s) (hds : d ∣ s) (hdne : d ≠ s)
-    (hℓprime : ℓ.Prime) (hqℓ : q ≤ ℓ) (hℓquot : ℓ ∣ s / d) (hℓpred : ℓ ∣ r - 1) :
+    (hℓprime : ℓ.Prime) (hqℓ : q ≤ ℓ) (_hℓquot : ℓ ∣ s / d) (hℓpred : ℓ ∣ r - 1) :
     (1 - u r a) * ((psiC d : ℚ) / psiC s) + u r a ≤ sgBound q := by
   have hexp : ∃ ℓ₀ : ℕ, ℓ₀.Prime ∧ q ≤ ℓ₀ ∧ ℓ₀ ∣ r - 1 :=
     ⟨ℓ, hℓprime, hqℓ, hℓpred⟩
@@ -1216,8 +1220,8 @@ theorem sg_hypotheses {q : ℕ} (hqprime : q.Prime) (hqodd : q ≠ 2)
   q_prime := hqprime
   q_odd := hqodd
   c_pos := sgBound_pos hqprime hp
-  step1 := fun r hrprime hqr => sg_step1 hqprime hqodd hp hrprime hqr
-  case3 := fun r hrprime hqr hexp => sg_case3 hqprime hqodd hp hrprime hqr hexp
+  step1 := fun r hrprime hqr => sg_step1 (r := r) hqprime hqodd hp hrprime hqr
+  case3 := fun r hrprime hqr hexp => sg_case3 (r := r) hqprime hqodd hp hrprime hqr hexp
   step4b := fun r a s d ℓ hrprime hqr ha hsodd hsmin hq2s hds hdne
     hℓprime hqℓ hℓquot hℓpred =>
       sg_step4b hqprime hqodd hp r a s d ℓ hrprime hqr ha hsodd hsmin hq2s
@@ -1244,5 +1248,58 @@ theorem sg_equality_hypotheses {q : ℕ} (hqprime : q.Prime) (hqodd : q ≠ 2)
     sg_z_bound hqprime hqodd hsodd hsmin hq2s hds hdne
   z_upper_eq := fun s d hsodd hsmin hq2s hds hdne heq =>
     sg_z_bound_eq hqprime hqodd hsodd hsmin hq2s hds hdne heq
+
+
+universe u
+
+/-! ## The sharp Sophie Germain theorem -/
+
+/-- The complete sharp bound and equality classification for every Sophie
+Germain prime.  The `q = 2` case is vacuous in the odd-order scope: smallest
+prime divisor `2` would make the group order even. -/
+theorem sophieGermain_sharp (q : ℕ) (hq : q.Prime) (hp : (2 * q + 1).Prime)
+    (G : Type u) [Group G] [Fintype G] :
+    ¬ 2 ∣ Fintype.card G → (Fintype.card G).minFac = q →
+    q ^ 2 ∣ Fintype.card G → ¬ Group.IsNilpotent G →
+    psiRatio G ≤ sgBound q ∧
+      (psiRatio G = sgBound q ↔ IsCyclicPrimePowerExtremalAt q (2 * q + 1) G) := by
+  intro hodd hqmin hq2 hnn
+  by_cases hqeq2 : q = 2
+  · have hqmin2 : (Fintype.card G).minFac = 2 := by
+      simpa [hqeq2] using hqmin
+    have h2dvd : 2 ∣ Fintype.card G := by
+      rw [← hqmin2]
+      exact Nat.minFac_dvd _
+    exact False.elim (hodd h2dvd)
+  · have HE : Q2EqualityHypothesesV2 q (2 * q + 1) (sgBound q) :=
+      sg_equality_hypotheses hq hqeq2 hp
+    exact ⟨parametric_bound_v2 HE.base G hodd hqmin hq2 hnn,
+      cyclicPrimePower_equality_iff_at_v2 HE G hodd hqmin hq2 hnn⟩
+
+/-- The Sophie Germain bound is attained by the standard kernel-order-`q`
+configuration.  As with the sharp theorem, the odd-prime hypothesis excludes
+only the vacuous even-scope case `q = 2`. -/
+theorem sophieGermain_attained (q : ℕ) (hq : q.Prime) (hp : (2 * q + 1).Prime)
+    (hqodd : q ≠ 2) [NeZero q] [NeZero (2 * q + 1)] :
+    ∃ E : CyclicPrimePowerConfig (2 * q + 1) q,
+      Nat.card E.action.ker = q ∧
+        ¬ 2 ∣ Fintype.card E.group ∧
+        (Fintype.card E.group).minFac = q ∧
+        q ^ 2 ∣ Fintype.card E.group ∧
+        ¬ Group.IsNilpotent E.group ∧
+        psiRatio E.group = sgBound q := by
+  have hqdiv : q ∣ (2 * q + 1) - 1 := by
+    use 2
+    omega
+  obtain ⟨E⟩ := exists_cyclicPrimePowerConfig hp hq hqdiv
+  obtain ⟨hoddE, hminE, hq2E, hnnE⟩ := E.group_in_scope hp hq hqodd hqdiv
+  refine ⟨E, card_cyclicPrimePowerAction_ker hq E.alpha E.alpha_order,
+    hoddE, hminE, hq2E, hnnE, ?_⟩
+  exact E.psiRatio_group_formula hp hq hqdiv
+
+/-- The first Sophie Germain value is the residual `q = 3` constant. -/
+theorem sgBound_three : sgBound 3 = 679 / 2623 := by
+  rw [sgBound_closed_form Nat.prime_three Nat.prime_seven]
+  norm_num
 
 end PsiQ2
