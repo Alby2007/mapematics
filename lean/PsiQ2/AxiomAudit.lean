@@ -1,4 +1,6 @@
 import PsiQ2.Equality
+import PsiQ2.Parametric.SophieGermain
+import PsiQ2.Q3.SophieGermainInstance
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -198,3 +200,11 @@ import PsiQ2.Equality
 #print axioms PsiQ2.q3_equality_hypotheses
 #print axioms PsiQ2.equality_imp_isCyclicPrimePowerExtremalAt
 #print axioms PsiQ2.cyclicPrimePower_equality_iff_at
+
+#print axioms PsiQ2.parametric_bound_v2
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at_v2
+#print axioms PsiQ2.sg_hypotheses
+#print axioms PsiQ2.sg_equality_hypotheses
+#print axioms PsiQ2.sophieGermain_sharp
+#print axioms PsiQ2.sophieGermain_attained
+#print axioms PsiQ2.main_sharp_is_sg_q3_instance
