@@ -38,6 +38,9 @@ The proof is exhaustive over the two configuration families:
   threshold, while index `3` is already below it and larger indices are smaller;
 - a Sophie Germain pair `(ℓ, 2ℓ + 1)` is above the threshold up to the odd
   endpoint `ℓ = 2q - 1`, while the curve at `ℓ = 2q + 1` is below it;
+  the strict-interval cutoff itself is sharp: for `q >= 20`, a Sophie
+  Germain prime exactly at `2q - 1` can lose to the index-two pair
+  `(q + 2, 4q + 9)`;
 - an index-two pair `(ℓ, 4ℓ + 1)` is above the threshold at the first possible
   odd modulus `ℓ = q + 2`, but below it from `ℓ = q + 4` onward;
 - index three is below the threshold already at `(q + 2, 6q + 13)`, and larger
