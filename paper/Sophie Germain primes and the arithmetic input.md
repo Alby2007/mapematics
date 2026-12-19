@@ -1,0 +1,102 @@
+# Sophie Germain primes and the arithmetic input of a group-theoretic bound
+
+Albert Jemmett
+
+*Draft, December 2026. Not yet reviewed by specialists.*
+
+## Abstract
+
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1), the positivity of the associated singular product, and a fully explicit Selberg sieve inequality for the number of Sophie Germain primes up to x. All of this is formalised in Lean 4 with mathlib. The sieve inequality is one estimate short of the classical bound O(x/(log x)<sup>2</sup>). None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+
+## 1. Introduction
+
+A prime p is a Sophie Germain prime if 2p + 1 is also prime. It is conjectured, but not known, that there are infinitely many. The Hardy–Littlewood heuristic \[4\] predicts
+
+π<sub>SG</sub>(x) ∼ C<sub>SG</sub> ∫<sub>2</sub><sup>x</sup> dt/(log t)<sup>2</sup>,  C<sub>SG</sub> = 2 ∏<sub>p>2</sub> (1 − 1/(p − 1)<sup>2</sup>) ≈ 1.3203,
+
+where π<sub>SG</sub>(x) counts Sophie Germain primes up to x.
+
+The question arose for us in group theory. In \[6\] we studied ψ′(G) = ψ(G)/ψ(C<sub>n</sub>), where ψ(G) is the sum of the element orders of a group G of order n. For an odd prime q, let c(q) be the largest value of ψ′ on two explicit families of groups. We proved that c(q) is the sharp bound for non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|, whenever c(q) exceeds a threshold. With one version of the key step, the threshold is (q + 3)/(4q(q + 2)), and for q ≥ 11 that is equivalent to the following condition.
+
+(NT) *2q + 1 is prime, or 4q + 1 is prime, or some prime ℓ with q < ℓ < 2q has 2ℓ + 1 prime, or q + 2 and 4q + 9 are both prime.*
+
+A refinement of the argument in \[6\] lowers the threshold to about 2/q<sup>2</sup>. It is then enough that the least prime congruent to 1 modulo q is at most (q − 1)<sup>2</sup>, so the group-theoretic results no longer depend on Sophie Germain primes. The relation between NT and Sophie Germain primes is still natural, and this note records it precisely, together with what an upper-bound sieve gives.
+
+## 2. The condition NT and Sophie Germain primes
+
+**Theorem 1.** *Suppose there are infinitely many primes q such that NT(q) holds, 3 ∣ 2q + 1 and 4q + 1 is composite. Then there are infinitely many Sophie Germain primes. In particular this holds if NT(q) is true for infinitely many primes q ≡ 1 (mod 15).*
+
+*Proof.* Let q > 3 be such a prime. Then 2q + 1 is a multiple of 3 greater than 3, so it is composite, and 4q + 1 is composite by assumption. Since 3 ∣ 2q + 1 we have q ≡ 1 (mod 3), so 3 ∣ q + 2 and q + 2 is composite. So the only alternative of NT(q) that can hold gives a Sophie Germain prime ℓ with q < ℓ < 2q. As q can be taken arbitrarily large, there are infinitely many such ℓ. If q ≡ 1 (mod 15), then 3 ∣ 2q + 1 and 5 ∣ 4q + 1, and Dirichlet's theorem gives infinitely many such primes q. ∎
+
+The same argument works for any residue class a modulo 3r, with r a prime, such that 3 ∣ 2a + 1 and r ∣ 4a + 1. It does not work with NT(q) for infinitely many unrestricted q. The alternatives 2q + 1 prime and 4q + 1 prime might then account for all of them, and these say nothing about Sophie Germain primes in (q, 2q).
+
+For the converse, consider the following density hypothesis.
+
+(D) *There is c > 0 such that π<sub>SG</sub>(2x) − π<sub>SG</sub>(x) ≥ c x/(log x)<sup>2</sup> for all large x.*
+
+**Theorem 2.** *If (D) holds, then NT(q) holds for every sufficiently large prime q.*
+
+*Proof.* For large q, (D) gives a Sophie Germain prime in (q, 2q], and 2q is not prime. ∎
+
+The Hardy–Littlewood asymptotic implies (D). So NT sits between two statements about Sophie Germain primes: it follows from a density statement of the predicted order, and its truth along one congruence class implies infinitude. Since infinitude is open, so is NT for all q.
+
+## 3. Local admissibility
+
+For a prime r, call a residue n modulo r *bad* if r ∣ n(2n + 1).
+
+**Proposition 3.** *Modulo 2 exactly one residue is bad, and modulo an odd prime r exactly two are bad. So the local density of n(2n + 1) ≡ 0 is 1/2 at r = 2 and 2/r at odd r, and some residue is good for every prime r. The product ∏<sub>r>2</sub> (1 − 1/(r − 1)<sup>2</sup>) over odd primes converges to a positive limit.*
+
+So there is no congruence obstruction to infinitely many Sophie Germain primes. The product in Proposition 3 is half the constant C<sub>SG</sub>.
+
+## 4. An explicit upper-bound sieve
+
+Sieve methods give upper bounds of the predicted order. Brun's method \[2\] gives π<sub>SG</sub>(x) = O(x (log log x)<sup>2</sup>/(log x)<sup>2</sup>), and Selberg's Λ<sup>2</sup> sieve \[8\] gives O(x/(log x)<sup>2</sup>). In both cases the sum of the reciprocals of the Sophie Germain primes converges. Because of the parity problem \[3\], sieves cannot give a lower bound of this kind. The closest unconditional result in the other direction is Chen's theorem \[1, 5\]: there are infinitely many primes p for which 2p + 1 has at most two prime factors.
+
+We sift the integers n ≤ x by the primes p ≤ z, removing those with p ∣ n(2n + 1). A Sophie Germain prime greater than z survives. By Proposition 3 and the Chinese remainder theorem, the number of n ≤ x in the residue classes removed by a squarefree d ∣ P(z) = ∏<sub>p≤z</sub> p differs from x ν(d) by at most 2<sup>ω(d)</sup>. Here ν is multiplicative with ν(2) = 1/2 and ν(p) = 2/p. Let g be multiplicative with g(p) = ν(p)/(1 − ν(p)), so g(2) = 1 and g(p) = 2/(p − 2), and put
+
+D(z, R) = Σ g(d), over squarefree d ∣ P(z) with d ≤ R.
+
+**Proposition 4.** *For all x, z and all R ≥ 1,*
+
+π<sub>SG</sub>(x) ≤ z + 1 + x/D(z, R) + R<sup>8</sup>.
+
+*Proof sketch.* Use Selberg's optimal weights λ<sub>d</sub>, supported on d ≤ R. With these weights the main term of the Λ<sup>2</sup> sieve equals x/D(z, R), and \|λ<sub>d</sub>\| ≤ 1. The Λ<sup>2</sup> coefficients then satisfy \|λ<sup>2</sup><sub>d</sub>\| ≤ 4<sup>ω(d)</sup>. Together with the remainder bound 2<sup>ω(d)</sup>, the error term is at most Σ<sub>d ≤ R<sup>2</sup></sub> 8<sup>ω(d)</sup> ≤ R<sup>8</sup>. ∎
+
+To reach π<sub>SG</sub>(x) = O(x/(log x)<sup>2</sup>) from Proposition 4, one needs D(z, R) ≥ c (log R)<sup>2</sup> for z ≥ R, and then takes R = z = x<sup>1/9</sup>. The lower bound follows from g(d) ≥ 2<sup>ω(d)</sup>/d for odd squarefree d and the elementary estimate Σ 2<sup>ω(d)</sup>/d ≫ (log R)<sup>2</sup> over odd squarefree d ≤ R. This step is classical but not yet formalised.
+
+## 5. Computations
+
+π<sub>SG</sub>(10<sup>10</sup>) = 26,569,515, which is about 0.966 times C<sub>SG</sub> ∫<sub>2</sub><sup>x</sup> dt/(log t)<sup>2</sup> at x = 10<sup>10</sup>. The largest gap between consecutive Sophie Germain primes below 10<sup>10</sup> is 6798, starting at 8110676663. The condition NT(q) holds for every prime 5 ≤ q ≤ 10<sup>6</sup> (and, in an independent check, up to 5 · 10<sup>7</sup>), and its first three alternatives already suffice in this range.
+
+## 6. Formal verification
+
+Theorems 1 and 2 and Propositions 3 and 4 are formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-29. The main declarations are:
+
+- sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
+- eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
+- exists_admissible_residue_mod_prime and sgSingularProduct_pos (Proposition 3);
+- piSG_le_truncated_optimal_crude_error (Proposition 4).
+
+The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository, as recorded in the source. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
+
+## 7. Use of AI
+
+This work was carried out with AI systems. Devin agents (Cognition) wrote the Lean formalisation and ran the computations. Claude (Anthropic) set the tasks, reviewed each stage and rebuilt it independently, and drafted this note. The mathematics has not been reviewed by specialists, and any errors are the author's.
+
+## References
+
+1.  J. R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, Sci. Sinica 16 (1973), 157–176.
+
+2.  V. Brun, La série 1/5 + 1/7 + 1/11 + 1/13 + … où les dénominateurs sont nombres premiers jumeaux est convergente ou finie, Bull. Sci. Math. 43 (1919), 100–104, 124–128.
+
+3.  J. Friedlander and H. Iwaniec, Opera de Cribro, Amer. Math. Soc. Colloq. Publ. 57, 2010.
+
+4.  G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1–70.
+
+5.  H. Halberstam and H.-E. Richert, Sieve Methods, Academic Press, 1974.
+
+6.  A. Jemmett, A sharp bound for sums of element orders in non-nilpotent groups of odd order, draft, December 2026.
+
+7.  The mathlib Community, The Lean mathematical library, Proc. CPP 2020, 367–381.
+
+8.  A. Selberg, On an elementary method in the theory of primes, Norske Vid. Selsk. Forh. 19 (1947), 64–67.
