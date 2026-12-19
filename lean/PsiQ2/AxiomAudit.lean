@@ -11,6 +11,9 @@ import PsiQ2.GeneralQ.TransitionAllK
 import PsiQ2.GeneralQ.JOne
 import PsiQ2.GeneralQ.SGStrictCertificates
 import PsiQ2.GeneralQ.TiesComplete
+import PsiQ2.GeneralQ.TiesV4
+import PsiQ2.Parametric.ClassificationV4
+import PsiQ2.GeneralQ.UnconditionalV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.Q3.SophieGermainInstance
@@ -289,3 +292,32 @@ import PsiQ2.Q3.SophieGermainInstance
 #print axioms PsiQ2.generalQ_sharp_of_threshold
 #print axioms PsiQ2.generalQ_sharp_of_NT
 #print axioms PsiQ2.infinite_sophieGermain_of_forall_NT
+
+/- Brief 28 endpoints. -/
+#print axioms PsiQ2.psiRatio_le_of_nonnormal_cyclic_sylow
+#print axioms PsiQ2.psiRatio_le_tau
+#print axioms PsiQ2.step1_index_lt_q_mul_r
+#print axioms PsiQ2.step1Weak_of_tau
+#print axioms PsiQ2.parametric_bound_v4
+#print axioms PsiQ2.equality_imp_isCyclicPrimePowerExtremalAt_v4
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at_v4
+#print axioms PsiQ2.configMax_hypotheses_v4
+#print axioms PsiQ2.generalQ_sharp_of_tau
+#print axioms PsiQ2.tau_lt_familyA_of_index
+#print axioms PsiQ2.tau_lt_threshold
+#print axioms PsiQ2.tau_lt_configMax_of_IC
+#print axioms PsiQ2.generalQ_sharp_of_IC
+#print axioms PsiQ2.generalQ_sharp_of_NT_or_IC
+#print axioms PsiQ2.ic_of_le
+#print axioms PsiQ2.generalQ_sharp_of_le_N
+#print axioms PsiQ2.generalQ_sharp_of_le_10000
+#print axioms PsiQ2.padicValRat_three_familyB_eq_neg_two_or_nonneg
+#print axioms PsiQ2.padicValRat_three_familyA_eq_neg_one_of_mod_two
+#print axioms PsiQ2.familyA_ne_familyB_of_mod_two_three_adic
+#print axioms PsiQ2.one_sub_qConfigValue_eq
+#print axioms PsiQ2.one_sub_sgConfigValue_eq
+#print axioms PsiQ2.familyA_eq_familyB_imp_cross_mul
+#print axioms PsiQ2.familyA_eq_familyB_imp_q_cube_dvd_pred
+#print axioms PsiQ2.familyA_ne_familyB_of_between_and_wide_bound
+#print axioms PsiQ2.familyA_ne_familyB_of_between_and_index_lt_cube
+
