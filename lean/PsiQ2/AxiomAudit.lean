@@ -30,6 +30,11 @@ import PsiQ2.SophieGermain.OptimalBound
 import PsiQ2.SophieGermain.Remainder
 import PsiQ2.SophieGermain.SelbergOptimal
 import PsiQ2.SophieGermain.Sieve
+import PsiQ2.SophieGermain.AlmostPrime
+import PsiQ2.SophieGermain.MertensUpper
+import PsiQ2.SophieGermain.SieveAP
+import PsiQ2.SophieGermain.SurvivorStructure
+import PsiQ2.SophieGermain.SurvivorWidth
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -412,3 +417,102 @@ import PsiQ2.SophieGermain.Sieve
 #print axioms PsiQ2.sg_log_fiber_sum_le
 #print axioms PsiQ2.sum_inv_succ_sq_le_two
 #print axioms PsiQ2.summable_inv_sophieGermain
+
+
+/- Brief 31 almost-prime, progression-sieve, Mertens, and survivor-structure endpoints. -/
+
+#print axioms PsiQ2.IsAlmostPrime
+#print axioms PsiQ2.sgSurvivor
+#print axioms PsiQ2.sgSurvivorCount
+#print axioms PsiQ2.pow_le_list_prod_of_forall_le
+#print axioms PsiQ2.z_succ_le_of_primeFactorsList_mem_of_survivor
+#print axioms PsiQ2.z_succ_le_of_primeFactorsList_mem_of_survivor_two_mul_add_one
+#print axioms PsiQ2.survivor_almostPrime
+#print axioms PsiQ2.sgSurvivor_iff_coprime_primorial
+#print axioms PsiQ2.sgSurvivorCount_eq_card_coprime_support
+#print axioms PsiQ2.sgSurvivorCount_cast_eq_siftedSum
+#print axioms PsiQ2.sgSiftedSum_le_truncated_optimal_crude_error
+#print axioms PsiQ2.card_survivors_le
+#print axioms PsiQ2.sgAPSieveSupport
+#print axioms PsiQ2.sgAPBoundingSieve
+#print axioms PsiQ2.sgAPSieve_multSum_eq_card
+#print axioms PsiQ2.sgAP_zmod_filter_eq_crt_residue
+#print axioms PsiQ2.sgAPFiber_eq_ite
+#print axioms PsiQ2.sgAPCount_eq_sum_root_residue_cards
+#print axioms PsiQ2.sgAPCount_eq_sum_crt_residue_cards
+#print axioms PsiQ2.sgAPCount_sub_root_mean_abs_le
+#print axioms PsiQ2.sgAPCount_sub_sgNu_mean_abs_le_two_pow_primeFactors_card
+#print axioms PsiQ2.coprime_of_dvd_primorial_of_prime_lt
+#print axioms PsiQ2.sgAPBoundingSieve_rem_abs_le_two_pow_primeFactors_card
+#print axioms PsiQ2.sgAPBoundingSieve_errSum_le_weighted_two_pow_primeFactors_card
+#print axioms PsiQ2.sgAPBoundingSieve_errSum_truncatedOptimal_le_eight_pow_sum
+#print axioms PsiQ2.sgAPSiftedSum_le_truncated_optimal_crude_error
+#print axioms PsiQ2.truncatedSelbergDenominator_sgAPBoundingSieve_eq
+#print axioms PsiQ2.sgCompanionResidue
+#print axioms PsiQ2.modEq_sgCompanionResidue_iff_dvd_two_mul_add_one
+#print axioms PsiQ2.sgAPSurvivorCount
+#print axioms PsiQ2.sgAPSurvivorCount_eq_card_coprime_support
+#print axioms PsiQ2.sgAPSiftedSum_eq_card
+#print axioms PsiQ2.sgAPSurvivorCount_cast_eq_siftedSum
+#print axioms PsiQ2.piSGAP
+#print axioms PsiQ2.piSGAP_le_add_one_add_APsurvivorCount
+#print axioms PsiQ2.piSG_AP_le
+#print axioms PsiQ2.primeCounting_le_eight_mul_div_log
+#print axioms PsiQ2.primeCounting_floor_cast_eq_sum_ite
+#print axioms PsiQ2.integrableOn_primeCounting_div_sq
+#print axioms PsiQ2.primeCounting_div_sq_le_eight_inv_div_log
+#print axioms PsiQ2.intervalIntegrable_primeCounting_div_sq
+#print axioms PsiQ2.integrableOn_eight_inv_div_log
+#print axioms PsiQ2.integral_primeCounting_div_sq_le_eight_loglog_sub
+#print axioms PsiQ2.primeReciprocalSum_le_eight_log_log_add_twenty
+#print axioms PsiQ2.primeReciprocalSum_sub_eq_pi_sub_add_integral
+#print axioms PsiQ2.primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log
+#print axioms PsiQ2.primeReciprocalSum_sub_eq_sum_prime_floor_Ioc
+#print axioms PsiQ2.sgPrimePowerInterval
+#print axioms PsiQ2.sgPrimePowerIntervalLarge
+#print axioms PsiQ2.prime_of_mem_sgPrimePowerInterval
+#print axioms PsiQ2.z_lt_of_mem_sgPrimePowerIntervalLarge
+#print axioms PsiQ2.prime_of_mem_sgPrimePowerIntervalLarge
+#print axioms PsiQ2.ne_two_of_mem_sgPrimePowerIntervalLarge
+#print axioms PsiQ2.mem_sgPrimePowerInterval_le_self_of_beta_le_half
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_sum_piSGAP
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_sum_piSGAP_large
+#print axioms PsiQ2.sum_piSGAP_le_sum_truncated_error
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_sgSurvivorCount
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_width_bound
+#print axioms PsiQ2.sum_piSGAP_le_const_mul_height_error_add_main_inverse_sum
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_finite_AP_bound
+#print axioms PsiQ2.sum_inv_sgPrimePowerInterval_eq_primeReciprocalSum_sub
+#print axioms PsiQ2.log_log_rpow_ratio_eq_log_ratio
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_finite_width_bound
+#print axioms PsiQ2.sum_inv_sgPrimePowerInterval_le_width_mertens
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_finite_width_bound_large
+#print axioms PsiQ2.sgWidthQ0
+#print axioms PsiQ2.sgWidthX0
+#print axioms PsiQ2.sgMDyadic
+#print axioms PsiQ2.sgWidthQ0_ge_self
+#print axioms PsiQ2.sgWidthQ0_ge_thirtysix_pow
+#print axioms PsiQ2.sgWidthQ0_ge_thirtysix
+#print axioms PsiQ2.sgMDyadic_pos
+#print axioms PsiQ2.sgMDyadic_ne_zero
+#print axioms PsiQ2.sgMDyadic_powM_le
+#print axioms PsiQ2.log_sgMDyadic
+#print axioms PsiQ2.nat_succ_le_add_two_mul_div
+#print axioms PsiQ2.sgWidthX0_pos
+#print axioms PsiQ2.sgWidthQ0_le_log_div_of_width_threshold
+#print axioms PsiQ2.width_cutoff_large
+#print axioms PsiQ2.log_x_lt_width_factor_log_sgMDyadic
+#print axioms PsiQ2.sq_log_x_le_width_factor_sq_mul_sgMDyadic
+#print axioms PsiQ2.sgPrimePowerIntervalLarge_card_le_two_sqrt
+#print axioms PsiQ2.width_constant_sq_le_sgMDyadic
+#print axioms PsiQ2.width_error_factor_sq_le_x
+#print axioms PsiQ2.width_error_factor_le_sqrt
+#print axioms PsiQ2.width_power_error_mul_log_sq_le_x
+#print axioms PsiQ2.width_power_error_le_x_div_log_sq
+#print axioms PsiQ2.two_le_rpow_width_alpha
+#print axioms PsiQ2.one_le_log_x_of_width_threshold
+#print axioms PsiQ2.width_two_mul_x_div_denominator_le
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_width_sieve_bound
+#print axioms PsiQ2.exists_width_sieve_parameters
+#print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists
