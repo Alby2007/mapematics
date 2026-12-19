@@ -1,5 +1,7 @@
 import PsiQ2.Equality
 import PsiQ2.Parametric.SophieGermain
+import PsiQ2.Parametric.Q7
+import PsiQ2.Parametric.Q17
 import PsiQ2.Q3.SophieGermainInstance
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
@@ -208,3 +210,18 @@ import PsiQ2.Q3.SophieGermainInstance
 #print axioms PsiQ2.sophieGermain_sharp
 #print axioms PsiQ2.sophieGermain_attained
 #print axioms PsiQ2.main_sharp_is_sg_q3_instance
+
+#print axioms PsiQ2.psiRatio_le_of_card_sylow_eq_two_mul_add_one
+#print axioms PsiQ2.step1_prime_trichotomy
+#print axioms PsiQ2.parametric_bound_v3
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at_v3
+#print axioms PsiQ2.q7_hypotheses
+#print axioms PsiQ2.q7_equality_hypotheses
+#print axioms PsiQ2.q7_sharp
+#print axioms PsiQ2.q7_attained
+#print axioms PsiQ2.q13_hypotheses
+#print axioms PsiQ2.q13_equality_hypotheses
+#print axioms PsiQ2.q13_sharp
+#print axioms PsiQ2.q13_attained
+#print axioms PsiQ2.q17_hypotheses
+#print axioms PsiQ2.q17_bound
