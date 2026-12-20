@@ -273,6 +273,231 @@ theorem posLogDiv_two_mul_add_one_antitone (R : ℝ) (hRpos : 0 < R) (m : ℕ) :
       rw [hymax, hxmax]
 
 
+/-- Positive-part logarithmic square used in the discrete two-step telescope. -/
+noncomputable def sgLogTelescopeF (R a : ℕ) : ℝ :=
+  (max (Real.log ((R : ℝ) / (a : ℝ))) 0) ^ 2 / 4
+
+theorem log_div_ge_telescope_step {R a : ℕ} (ha : 1 ≤ a) (haR : a ≤ R) :
+    sgLogTelescopeF R a - sgLogTelescopeF R (a + 2) ≤
+      Real.log ((R : ℝ) / (a : ℝ)) / (a : ℝ) := by
+  set x : ℝ := Real.log ((R : ℝ) / (a : ℝ))
+  set δ : ℝ := Real.log (((a : ℝ) + 2) / (a : ℝ))
+  have haposNat : 0 < a := by omega
+  have hapos : 0 < (a : ℝ) := by positivity
+  have haone : (1 : ℝ) ≤ a := by exact_mod_cast ha
+  have hRposNat : 0 < R := by omega
+  have hRpos : 0 < (R : ℝ) := by positivity
+  have hRge : (a : ℝ) ≤ R := by exact_mod_cast haR
+  have hratio1 : (1 : ℝ) ≤ (R : ℝ) / a := by
+    rw [le_div_iff₀ hapos]
+    simpa using hRge
+  have hxnonneg : 0 ≤ x := by
+    dsimp [x]
+    exact Real.log_nonneg hratio1
+  have hratiodelta1 : (1 : ℝ) < ((a : ℝ) + 2) / a := by
+    rw [one_lt_div hapos]
+    linarith
+  have hδpos : 0 < δ := by
+    dsimp [δ]
+    exact Real.log_pos hratiodelta1
+  have hδle : δ ≤ 2 / (a : ℝ) := by
+    have hlogle := Real.log_le_sub_one_of_pos
+      (show 0 < ((a : ℝ) + 2) / (a : ℝ) by positivity)
+    have hsub : ((a : ℝ) + 2) / (a : ℝ) - 1 = 2 / (a : ℝ) := by
+      field_simp [ne_of_gt hapos]
+      ring
+    dsimp [δ]
+    rwa [hsub] at hlogle
+  have hcasta2 : (((a + 2 : ℕ) : ℝ)) = (a : ℝ) + 2 := by norm_num
+  have hnext : Real.log ((R : ℝ) / (((a + 2 : ℕ) : ℝ))) = x - δ := by
+    have ha2pos : 0 < ((a + 2 : ℕ) : ℝ) := by positivity
+    rw [hcasta2]
+    have hxexp : x = Real.log (R : ℝ) - Real.log (a : ℝ) := by
+      dsimp [x]
+      exact Real.log_div (ne_of_gt hRpos) (ne_of_gt hapos)
+    have hδexp : δ = Real.log ((a : ℝ) + 2) - Real.log (a : ℝ) := by
+      dsimp [δ]
+      exact Real.log_div (by positivity : (a : ℝ) + 2 ≠ 0) (ne_of_gt hapos)
+    rw [Real.log_div (ne_of_gt hRpos) (by positivity : (a : ℝ) + 2 ≠ 0)]
+    rw [hxexp, hδexp]
+    ring
+  have hmaxa : max (Real.log ((R : ℝ) / (a : ℝ))) 0 = x :=
+    max_eq_left hxnonneg
+  unfold sgLogTelescopeF
+  rw [hmaxa]
+  by_cases hxδ : δ ≤ x
+  · have hmaxnext : max (Real.log ((R : ℝ) / (((a + 2 : ℕ) : ℝ)))) 0 = x - δ := by
+      rw [hnext]
+      exact max_eq_left (by linarith)
+    rw [hmaxnext]
+    have halg : x ^ 2 / 4 - (x - δ) ^ 2 / 4 = δ * x / 2 - δ ^ 2 / 4 := by ring
+    rw [halg]
+    have hfirst : δ * x / 2 - δ ^ 2 / 4 ≤ δ * x / 2 := by
+      nlinarith [sq_nonneg δ]
+    have hsecond : δ * x / 2 ≤ x / (a : ℝ) := by
+      have hxhalf : 0 ≤ x / 2 := by positivity
+      have hmul := mul_le_mul_of_nonneg_right hδle hxhalf
+      have hrewrite : (2 / (a : ℝ)) * (x / 2) = x / (a : ℝ) := by
+        field_simp [ne_of_gt hapos]
+      have hcomm : δ * x / 2 = δ * (x / 2) := by ring
+      rw [hcomm]
+      exact hrewrite ▸ hmul
+    exact hfirst.trans hsecond
+  · have hxlt : x < δ := lt_of_not_ge hxδ
+    have hmaxnext : max (Real.log ((R : ℝ) / (((a + 2 : ℕ) : ℝ)))) 0 = 0 := by
+      rw [hnext]
+      exact max_eq_right (by linarith)
+    rw [hmaxnext]
+    simp
+    have hxsqle : x ^ 2 ≤ x * δ := by
+      have hmul := mul_le_mul_of_nonneg_left (le_of_lt hxlt) hxnonneg
+      have hxx : x * x = x ^ 2 := by ring
+      rwa [hxx] at hmul
+    have hxδquarter : x * δ / 4 ≤ x / (2 * (a : ℝ)) := by
+      have hxquarter : 0 ≤ x / 4 := by positivity
+      have hmul := mul_le_mul_of_nonneg_right hδle hxquarter
+      have hrewrite : (2 / (a : ℝ)) * (x / 4) = x / (2 * (a : ℝ)) := by
+        field_simp [ne_of_gt hapos]
+        ring
+      have hcomm : x * δ / 4 = δ * (x / 4) := by ring
+      rw [hcomm]
+      exact hrewrite ▸ hmul
+    have hhalfle : x / (2 * (a : ℝ)) ≤ x / (a : ℝ) := by
+      have hposhalf : 0 < 2 * (a : ℝ) := by positivity
+      have hlehalf : (a : ℝ) ≤ 2 * (a : ℝ) := by linarith
+      exact div_le_div_of_nonneg_left hxnonneg hapos hlehalf
+    calc
+      x ^ 2 / 4 ≤ x * δ / 4 := by nlinarith
+      _ ≤ x / (2 * (a : ℝ)) := hxδquarter
+      _ ≤ x / (a : ℝ) := hhalfle
+
+theorem sum_range_head_add_shift (f : ℕ → ℝ) (m : ℕ) :
+    (∑ j ∈ Finset.range (m + 1), f j) =
+      f 0 + ∑ i ∈ Finset.range m, f (i + 1) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+      rw [Finset.sum_range_succ, ih, Finset.sum_range_succ]
+      ring
+
+theorem sum_range_odd_telescope (F : ℕ → ℝ) (m : ℕ) :
+    (∑ i ∈ Finset.range m,
+        (F (2 * (i + 1) + 1) - F (2 * (i + 1) + 3))) =
+      F 3 - F (2 * m + 3) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+      rw [Finset.sum_range_succ, ih]
+      have hstart : 2 * (m + 1) + 1 = 2 * m + 3 := by ring
+      have hend1 : 2 * (m + 1) + 3 = 2 * (m + 1) + 3 := rfl
+      have hnewend : 2 * (m + 1) + 3 = 2 * m + 5 := by ring
+      have hfinal : 2 * (m + 1) + 3 = 2 * m + 5 := by ring
+      rw [hstart, hfinal]
+      have htargetend : 2 * (m + 1) + 3 = 2 * m + 5 := by ring
+      change F 3 - F (2 * m + 3) + (F (2 * m + 3) - F (2 * m + 5)) =
+        F 3 - F (2 * m + 5)
+      ring
+
+/-- The logarithmically weighted sum over positive odd integers up to `R`. -/
+noncomputable def sgOddLogRatioSum (R : ℕ) : ℝ :=
+  ∑ a ∈ sgOddUpto R, Real.log ((R : ℝ) / (a : ℝ)) / (a : ℝ)
+
+theorem sgOddLogRatioSum_eq_range (R : ℕ) :
+    sgOddLogRatioSum R =
+      ∑ j ∈ Finset.range ((R + 1) / 2),
+        Real.log ((R : ℝ) / ((2 * j + 1 : ℕ) : ℝ)) /
+          ((2 * j + 1 : ℕ) : ℝ) := by
+  unfold sgOddLogRatioSum
+  rw [sgOddUpto_eq_image]
+  rw [Finset.sum_image]
+  intro a ha b hb hab
+  change 2 * a + 1 = 2 * b + 1 at hab
+  omega
+
+/-- Step 2: the weighted odd logarithmic sum, proved by the discrete two-step
+telescope rather than by a sum-integral comparison. -/
+theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
+    (Real.log R) ^ 2 / 4 +
+        (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
+        (Real.log 3) ^ 2 / 4 ≤
+      sgOddLogRatioSum R := by
+  let m : ℕ := (R - 1) / 2
+  have hm1 : 1 ≤ m := by
+    dsimp [m]
+    omega
+  have hcount : (R + 1) / 2 = m + 1 := by
+    dsimp [m]
+    omega
+  have hmainle : 2 * m + 1 ≤ R := by
+    dsimp [m]
+    omega
+  have htailgt : R < 2 * m + 3 := by
+    dsimp [m]
+    omega
+  rw [sgOddLogRatioSum_eq_range R, hcount]
+  rw [sum_range_head_add_shift
+    (fun j => Real.log ((R : ℝ) / ((2 * j + 1 : ℕ) : ℝ)) /
+      ((2 * j + 1 : ℕ) : ℝ)) m]
+  have hhead : Real.log ((R : ℝ) / ((2 * 0 + 1 : ℕ) : ℝ)) /
+      ((2 * 0 + 1 : ℕ) : ℝ) = Real.log R := by
+    norm_num
+  rw [hhead]
+  have hpointsum :
+      (∑ i ∈ Finset.range m,
+          (sgLogTelescopeF R (2 * (i + 1) + 1) -
+            sgLogTelescopeF R (2 * (i + 1) + 3))) ≤
+        ∑ i ∈ Finset.range m,
+          Real.log ((R : ℝ) /
+              ((2 * (i + 1) + 1 : ℕ) : ℝ)) /
+            ((2 * (i + 1) + 1 : ℕ) : ℝ) := by
+    refine Finset.sum_le_sum fun i hi => ?_
+    have hi_lt : i < m := Finset.mem_range.mp hi
+    have ha1 : 1 ≤ 2 * (i + 1) + 1 := by omega
+    have haR : 2 * (i + 1) + 1 ≤ R := by omega
+    exact log_div_ge_telescope_step (R := R) (a := 2 * (i + 1) + 1) ha1 haR
+  have htele := sum_range_odd_telescope (fun a => sgLogTelescopeF R a) m
+  rw [htele] at hpointsum
+  have hFend : sgLogTelescopeF R (2 * m + 3) = 0 := by
+    unfold sgLogTelescopeF
+    have hdennatpos : 0 < 2 * m + 3 := by omega
+    have hdenpos : 0 < ((2 * m + 3 : ℕ) : ℝ) := by positivity
+    have hRltreal : (R : ℝ) < ((2 * m + 3 : ℕ) : ℝ) := by
+      exact_mod_cast htailgt
+    have hratiole : (R : ℝ) / ((2 * m + 3 : ℕ) : ℝ) ≤ 1 := by
+      rw [div_le_one hdenpos]
+      exact le_of_lt hRltreal
+    have hlogle : Real.log ((R : ℝ) / ((2 * m + 3 : ℕ) : ℝ)) ≤ 0 :=
+      Real.log_nonpos (by positivity) hratiole
+    rw [max_eq_right hlogle]
+    norm_num
+  rw [hFend, sub_zero] at hpointsum
+  have hF3 : sgLogTelescopeF R 3 = (Real.log R - Real.log 3) ^ 2 / 4 := by
+    unfold sgLogTelescopeF
+    have hR3 : (3 : ℝ) ≤ R := by exact_mod_cast hR
+    have hcast3 : ((3 : ℕ) : ℝ) = (3 : ℝ) := by norm_num
+    rw [hcast3]
+    have hratio1 : (1 : ℝ) ≤ (R : ℝ) / 3 := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 3)]
+      simpa using hR3
+    have hlognonneg : 0 ≤ Real.log ((R : ℝ) / 3) := Real.log_nonneg hratio1
+    rw [max_eq_left hlognonneg]
+    have hRpos : 0 < (R : ℝ) := by positivity
+    rw [Real.log_div (ne_of_gt hRpos) (by norm_num : (3 : ℝ) ≠ 0)]
+  rw [hF3] at hpointsum
+  have hcombined :
+      Real.log R + (Real.log R - Real.log 3) ^ 2 / 4 ≤
+        Real.log R +
+          ∑ i ∈ Finset.range m,
+            Real.log ((R : ℝ) /
+                ((2 * (i + 1) + 1 : ℕ) : ℝ)) /
+              ((2 * (i + 1) + 1 : ℕ) : ℝ) := by
+    linarith
+  have halg : (Real.log R) ^ 2 / 4 +
+        (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
+        (Real.log 3) ^ 2 / 4 =
+      Real.log R + (Real.log R - Real.log 3) ^ 2 / 4 := by ring
+  rwa [halg]
+
 /-- Uniform lower bound for the odd reciprocal sum, with the correct leading
 coefficient.  The constant `9/16` is slightly weaker than the asymptotic
 constant but is strong enough for the divisor-sum argument below. -/
