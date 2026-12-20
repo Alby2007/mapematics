@@ -336,4 +336,297 @@ theorem third_log_succ_add_c_le_sum_inv_cop6 {N : ℕ} (hN : 1 ≤ N) :
     rw [hsum]
     linarith
 
+
+/-- Positive-part logarithmic square for the step-6 telescope, divisor 12. -/
+noncomputable def sgLogTelescopeF6 (R a : ℕ) : ℝ :=
+  (max (Real.log ((R : ℝ) / (a : ℝ))) 0) ^ 2 / 12
+
+/-- Step-6 telescoping step: the drop of F6 from `a` to `a+6` is at most
+`log(R/a)/a`. Mirrors `log_div_ge_telescope_step` with divisor 12. -/
+theorem log_div_ge_telescope_step6 {R a : ℕ} (ha : 1 ≤ a) (haR : a ≤ R) :
+    sgLogTelescopeF6 R a - sgLogTelescopeF6 R (a + 6) ≤
+      Real.log ((R : ℝ) / (a : ℝ)) / (a : ℝ) := by
+  set x : ℝ := Real.log ((R : ℝ) / (a : ℝ))
+  set δ : ℝ := Real.log (((a : ℝ) + 6) / (a : ℝ))
+  have hapos : 0 < (a : ℝ) := by positivity
+  have hRposNat : 0 < R := by omega
+  have hRpos : 0 < (R : ℝ) := by exact_mod_cast hRposNat
+  have hRge : (a : ℝ) ≤ R := by exact_mod_cast haR
+  have hratio1 : (1 : ℝ) ≤ (R : ℝ) / a := by
+    rw [le_div_iff₀ hapos]
+    simpa using hRge
+  have hxnonneg : 0 ≤ x := Real.log_nonneg hratio1
+  have hratiodelta1 : (1 : ℝ) < ((a : ℝ) + 6) / a := by
+    rw [one_lt_div hapos]
+    linarith
+  have hδpos : 0 < δ := Real.log_pos hratiodelta1
+  have hδle : δ ≤ 6 / (a : ℝ) := by
+    have hlogle := Real.log_le_sub_one_of_pos
+      (show 0 < ((a : ℝ) + 6) / (a : ℝ) by positivity)
+    have hsub : ((a : ℝ) + 6) / (a : ℝ) - 1 = 6 / (a : ℝ) := by
+      field_simp [ne_of_gt hapos]
+      ring
+    dsimp [δ]
+    rwa [hsub] at hlogle
+  have hcasta6 : (((a + 6 : ℕ) : ℝ)) = (a : ℝ) + 6 := by norm_num
+  have hnext : Real.log ((R : ℝ) / (((a + 6 : ℕ) : ℝ))) = x - δ := by
+    have ha6pos : 0 < ((a + 6 : ℕ) : ℝ) := by positivity
+    rw [hcasta6]
+    have hxexp : x = Real.log (R : ℝ) - Real.log (a : ℝ) := by
+      dsimp [x]
+      exact Real.log_div (ne_of_gt hRpos) (ne_of_gt hapos)
+    have hδexp : δ = Real.log ((a : ℝ) + 6) - Real.log (a : ℝ) := by
+      dsimp [δ]
+      exact Real.log_div (by positivity : (a : ℝ) + 6 ≠ 0) (ne_of_gt hapos)
+    rw [Real.log_div (ne_of_gt hRpos) (by positivity : (a : ℝ) + 6 ≠ 0)]
+    rw [hxexp, hδexp]
+    ring
+  have hmaxa : max (Real.log ((R : ℝ) / (a : ℝ))) 0 = x :=
+    max_eq_left hxnonneg
+  unfold sgLogTelescopeF6
+  rw [hmaxa]
+  by_cases hxδ : δ ≤ x
+  · have hmaxnext : max (Real.log ((R : ℝ) / (((a + 6 : ℕ) : ℝ)))) 0 = x - δ := by
+      rw [hnext]
+      exact max_eq_left (by linarith)
+    rw [hmaxnext]
+    have halg : x ^ 2 / 12 - (x - δ) ^ 2 / 12 = δ * x / 6 - δ ^ 2 / 12 := by ring
+    rw [halg]
+    have hfirst : δ * x / 6 - δ ^ 2 / 12 ≤ δ * x / 6 := by
+      nlinarith [sq_nonneg δ]
+    have hsecond : δ * x / 6 ≤ x / (a : ℝ) := by
+      have hxsix : 0 ≤ x / 6 := by positivity
+      have hmul := mul_le_mul_of_nonneg_right hδle hxsix
+      have hrewrite : (6 / (a : ℝ)) * (x / 6) = x / (a : ℝ) := by
+        field_simp [ne_of_gt hapos]
+      have hcomm : δ * x / 6 = δ * (x / 6) := by ring
+      rw [hcomm]
+      exact hrewrite ▸ hmul
+    exact hfirst.trans hsecond
+  · have hxlt : x < δ := lt_of_not_ge hxδ
+    have hmaxnext : max (Real.log ((R : ℝ) / (((a + 6 : ℕ) : ℝ)))) 0 = 0 := by
+      rw [hnext]
+      exact max_eq_right (by linarith)
+    rw [hmaxnext]
+    simp
+    have hxsqle : x ^ 2 ≤ x * δ := by
+      have hmul := mul_le_mul_of_nonneg_left (le_of_lt hxlt) hxnonneg
+      have hxx : x * x = x ^ 2 := by ring
+      rwa [hxx] at hmul
+    have hxδtw : x * δ / 12 ≤ x / (2 * (a : ℝ)) := by
+      have hxtw : 0 ≤ x / 12 := by positivity
+      have hmul := mul_le_mul_of_nonneg_right hδle hxtw
+      have hrewrite : (6 / (a : ℝ)) * (x / 12) = x / (2 * (a : ℝ)) := by
+        field_simp [ne_of_gt hapos]
+        ring
+      have hcomm : x * δ / 12 = δ * (x / 12) := by ring
+      rw [hcomm]
+      exact hrewrite ▸ hmul
+    have hhalfle : x / (2 * (a : ℝ)) ≤ x / (a : ℝ) := by
+      have hposhalf : 0 < 2 * (a : ℝ) := by positivity
+      have hlehalf : (a : ℝ) ≤ 2 * (a : ℝ) := by linarith
+      exact div_le_div_of_nonneg_left hxnonneg hapos hlehalf
+    calc
+      x ^ 2 / 12 ≤ x * δ / 12 := by nlinarith
+      _ ≤ x / (2 * (a : ℝ)) := hxδtw
+      _ ≤ x / (a : ℝ) := hhalfle
+
+
+
+
+/-- The logarithmically weighted coprime-to-6 sum. -/
+noncomputable def sgCop6LogRatioSum (R : ℕ) : ℝ :=
+  ∑ a ∈ sgCop6Upto R, Real.log ((R : ℝ) / (a : ℝ)) / (a : ℝ)
+
+/-- The weighted coprime-to-6 sum splits exactly into the two residue
+chains. -/
+theorem cop6_weighted_sum_eq_chain_sums (R : ℕ) :
+    sgCop6LogRatioSum R =
+      (∑ j ∈ Finset.range ((R + 5) / 6),
+        Real.log ((R : ℝ) / ((6 * j + 1 : ℕ) : ℝ)) / ((6 * j + 1 : ℕ) : ℝ)) +
+        (∑ j ∈ Finset.range ((R + 1) / 6),
+          Real.log ((R : ℝ) / ((6 * j + 5 : ℕ) : ℝ)) / ((6 * j + 5 : ℕ) : ℝ)) := by
+  unfold sgCop6LogRatioSum
+  rw [sgCop6Upto_eq_images R, Finset.sum_union (cop6_chain_images_disjoint _ _)]
+  congr 1
+  · rw [Finset.sum_image]
+    intro a _ b _ hab
+    change 6 * a + 1 = 6 * b + 1 at hab
+    omega
+  · rw [Finset.sum_image]
+    intro a _ b _ hab
+    change 6 * a + 5 = 6 * b + 5 at hab
+    omega
+
+/-- Telescoping identity over `range t`, the negative of mathlib's
+`Finset.sum_range_sub`. -/
+theorem sum_range_telescope_reverse (G : ℕ → ℝ) (t : ℕ) :
+    (∑ i ∈ Finset.range t, (G i - G (i + 1))) = G 0 - G t := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+      rw [Finset.sum_range_succ, ih]
+      ring
+
+/-- Telescoped weighted lower bound for a step-6 chain segment: when the chain
+elements `c + 6i` for `i < t` are at most `R` and `c + 6t` exceeds `R`, the
+weighted segment sum is at least `sgLogTelescopeF6 R c`. -/
+theorem cop6_chain_weighted_segment_ge {c t R : ℕ} (hc : 1 ≤ c)
+    (hin : ∀ i < t, c + 6 * i ≤ R) (hend : R < c + 6 * t) :
+    sgLogTelescopeF6 R c ≤
+      ∑ i ∈ Finset.range t,
+        Real.log ((R : ℝ) / ((c + 6 * i : ℕ) : ℝ)) / ((c + 6 * i : ℕ) : ℝ) := by
+  by_cases ht0 : t = 0
+  · subst ht0
+    simp only [Finset.sum_range_zero]
+    unfold sgLogTelescopeF6
+    have hend0 : R < c := by simpa using hend
+    have hdenpos : 0 < (c : ℝ) := by exact_mod_cast (by omega : 0 < c)
+    have hRltreal : (R : ℝ) < (c : ℝ) := by exact_mod_cast hend0
+    have hratiole : (R : ℝ) / (c : ℝ) ≤ 1 := by
+      rw [div_le_one hdenpos]
+      exact le_of_lt hRltreal
+    have hlogle : Real.log ((R : ℝ) / (c : ℝ)) ≤ 0 :=
+      Real.log_nonpos (by positivity) hratiole
+    rw [max_eq_right hlogle]
+    norm_num
+  · have ht : 1 ≤ t := by omega
+    have hpoint :
+        (∑ i ∈ Finset.range t,
+          (sgLogTelescopeF6 R (c + 6 * i) - sgLogTelescopeF6 R (c + 6 * (i + 1)))) ≤
+          ∑ i ∈ Finset.range t,
+            Real.log ((R : ℝ) / ((c + 6 * i : ℕ) : ℝ)) / ((c + 6 * i : ℕ) : ℝ) := by
+      refine Finset.sum_le_sum fun i hi => ?_
+      have hilt : i < t := Finset.mem_range.mp hi
+      have hiR : c + 6 * i ≤ R := hin i hilt
+      have hia : 1 ≤ c + 6 * i := by omega
+      have hstep := log_div_ge_telescope_step6 (R := R) (a := c + 6 * i) hia hiR
+      have hsix : c + 6 * i + 6 = c + 6 * (i + 1) := by ring
+      rwa [hsix] at hstep
+    have htele := sum_range_telescope_reverse (fun i => sgLogTelescopeF6 R (c + 6 * i)) t
+    rw [htele] at hpoint
+    have hzero : c + 6 * 0 = c := by ring
+    rw [hzero] at hpoint
+    have hFend : sgLogTelescopeF6 R (c + 6 * t) = 0 := by
+      unfold sgLogTelescopeF6
+      have hdenpos : 0 < ((c + 6 * t : ℕ) : ℝ) := by positivity
+      have hRltreal : (R : ℝ) < ((c + 6 * t : ℕ) : ℝ) := by exact_mod_cast hend
+      have hratiole : (R : ℝ) / ((c + 6 * t : ℕ) : ℝ) ≤ 1 := by
+        rw [div_le_one hdenpos]
+        exact le_of_lt hRltreal
+      have hlogle : Real.log ((R : ℝ) / ((c + 6 * t : ℕ) : ℝ)) ≤ 0 :=
+        Real.log_nonpos (by positivity) hratiole
+      rw [max_eq_right hlogle]
+      norm_num
+    rw [hFend, sub_zero] at hpoint
+    exact hpoint
+
+
+/-- Per-chain weighted lower bound with exact head: for a chain `6j + r` with
+exactly `m` terms up to `R` (so `6m + r` is the first term beyond `R`), the
+weighted chain sum is at least `log(R/r)/r + maxpart²/12` at the tail start. -/
+theorem cop6_chain_weighted_lower (r : ℕ) (hr : 1 ≤ r) (m R : ℕ) (hm : 1 ≤ m)
+    (hin : ∀ j < m, 6 * j + r ≤ R) (hend : R < 6 * m + r) :
+    Real.log ((R : ℝ) / (r : ℝ)) / (r : ℝ) +
+        sgLogTelescopeF6 R (6 + r) ≤
+      ∑ j ∈ Finset.range m,
+        Real.log ((R : ℝ) / ((6 * j + r : ℕ) : ℝ)) / ((6 * j + r : ℕ) : ℝ) := by
+  have hm' : m = (m - 1) + 1 := by omega
+  rw [hm']
+  rw [sum_range_head_add_shift]
+  have hhead : Real.log ((R : ℝ) / ((6 * 0 + r : ℕ) : ℝ)) /
+      ((6 * 0 + r : ℕ) : ℝ) = Real.log ((R : ℝ) / (r : ℝ)) / (r : ℝ) := by
+    norm_num
+  rw [hhead]
+  have hseg := cop6_chain_weighted_segment_ge (c := 6 + r) (t := m - 1) (R := R)
+    (by omega)
+    (fun i hi => by
+      have : 6 + r + 6 * i = 6 * (i + 1) + r := by ring
+      rw [this]
+      exact hin (i + 1) (by omega))
+    (by
+      have : 6 + r + 6 * (m - 1) = 6 * m + r := by omega
+      rw [this]
+      exact hend)
+  have hterm : (∑ i ∈ Finset.range (m - 1),
+      Real.log ((R : ℝ) / ((6 * (i + 1) + r : ℕ) : ℝ)) /
+        ((6 * (i + 1) + r : ℕ) : ℝ)) =
+      ∑ i ∈ Finset.range (m - 1),
+        Real.log ((R : ℝ) / ((6 + r + 6 * i : ℕ) : ℝ)) / ((6 + r + 6 * i : ℕ) : ℝ) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have : (6 * (i + 1) + r : ℕ) = 6 + r + 6 * i := by ring
+    rw [this]
+  rw [hterm]
+  linarith
+
+/-- The weighted coprime-to-6 sum lower bound in closed form, valid for
+`R ≥ 11`. -/
+theorem cop6_weighted_lower {R : ℕ} (hR : 11 ≤ R) :
+    (Real.log R) ^ 2 / 6 +
+        (6 / 5 - (Real.log 7 + Real.log 11) / 6) * Real.log R +
+        ((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 12 - Real.log 5 / 5 ≤
+      sgCop6LogRatioSum R := by
+  have hm1 : 1 ≤ (R + 5) / 6 := by omega
+  have hm5 : 1 ≤ (R + 1) / 6 := by omega
+  have hsplit := cop6_weighted_sum_eq_chain_sums R
+  have hend1 : R < 6 * ((R + 5) / 6) + 1 := by omega
+  have hend5 : R < 6 * ((R + 1) / 6) + 5 := by omega
+  have hin1 : ∀ j < (R + 5) / 6, 6 * j + 1 ≤ R := fun j hj => by omega
+  have hin5 : ∀ j < (R + 1) / 6, 6 * j + 5 ≤ R := fun j hj => by omega
+  have hchain1 := cop6_chain_weighted_lower 1 (by norm_num) ((R + 5) / 6) R hm1 hin1 hend1
+  have hchain5 := cop6_chain_weighted_lower 5 (by norm_num) ((R + 1) / 6) R hm5 hin5 hend5
+  rw [hsplit]
+  -- remove the max positive parts using R ≥ 11
+  have h7le : (7 : ℝ) ≤ R := by exact_mod_cast (by omega : 7 ≤ R)
+  have h11le : (11 : ℝ) ≤ R := by exact_mod_cast (by omega : 11 ≤ R)
+  have hRpos : 0 < (R : ℝ) := by positivity
+  have hmax7 : max (Real.log ((R : ℝ) / ((6 + 1 : ℕ) : ℝ))) 0 =
+      Real.log ((R : ℝ) / 7) := by
+    have hcast : ((6 + 1 : ℕ) : ℝ) = (7 : ℝ) := by norm_num
+    rw [hcast]
+    have hratio1 : (1 : ℝ) ≤ (R : ℝ) / 7 := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 7)]
+      simpa using h7le
+    exact max_eq_left (Real.log_nonneg hratio1)
+  have hmax11 : max (Real.log ((R : ℝ) / ((6 + 5 : ℕ) : ℝ))) 0 =
+      Real.log ((R : ℝ) / 11) := by
+    have hcast : ((6 + 5 : ℕ) : ℝ) = (11 : ℝ) := by norm_num
+    rw [hcast]
+    have hratio1 : (1 : ℝ) ≤ (R : ℝ) / 11 := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 11)]
+      simpa using h11le
+    exact max_eq_left (Real.log_nonneg hratio1)
+  unfold sgLogTelescopeF6 at hchain1 hchain5
+  rw [hmax7] at hchain1
+  rw [hmax11] at hchain5
+  -- expand the logarithms of ratios
+  have hlogR7 : Real.log ((R : ℝ) / 7) = Real.log R - Real.log 7 :=
+    Real.log_div (ne_of_gt hRpos) (by norm_num)
+  have hlogR11 : Real.log ((R : ℝ) / 11) = Real.log R - Real.log 11 :=
+    Real.log_div (ne_of_gt hRpos) (by norm_num)
+  have hlogR5 : Real.log ((R : ℝ) / 5) = Real.log R - Real.log 5 :=
+    Real.log_div (ne_of_gt hRpos) (by norm_num)
+  have hlogR1 : Real.log ((R : ℝ) / (1 : ℝ)) = Real.log R := by
+    simp
+  have h1eq : Real.log ((R : ℝ) / ((1 : ℕ) : ℝ)) / ((1 : ℕ) : ℝ) = Real.log R := by
+    norm_num
+  have h5eq : Real.log ((R : ℝ) / ((5 : ℕ) : ℝ)) / ((5 : ℕ) : ℝ) =
+      (Real.log R - Real.log 5) / 5 := by
+    have hcast5 : ((5 : ℕ) : ℝ) = (5 : ℝ) := by norm_num
+    rw [hcast5, hlogR5]
+  rw [hlogR7] at hchain1
+  rw [hlogR11] at hchain5
+  rw [h1eq] at hchain1
+  rw [h5eq] at hchain5
+  -- pure algebra now
+  have halg : ∀ L : ℝ, L ^ 2 / 6 +
+        (6 / 5 - (Real.log 7 + Real.log 11) / 6) * L +
+        ((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 12 - Real.log 5 / 5 =
+      L + (L - Real.log 5) / 5 +
+        (L - Real.log 7) ^ 2 / 12 + (L - Real.log 11) ^ 2 / 12 := by
+    intro L
+    ring
+  rw [halg (Real.log R)]
+  linarith
+
 end PsiQ2
