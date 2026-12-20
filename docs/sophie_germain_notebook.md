@@ -863,6 +863,11 @@ older `piSG_le_8000_of_two_pow99_le` remains the best proved theorem at those
 thresholds.  This is an honest partial threshold table, not the full requested
 stretch.
 
+The all-range stretch `πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` is
+also not yet formalized.  It requires a separate explicit small- and mid-range
+argument; the older all-range constant `20000` remains the proved uniform
+theorem, alongside the sharper thresholds above.
+
 The comparison data in `scripts/brief34_denominator.rs` and
 `data/brief34_denominator_k27.csv` tabulate dyadic levels through `R=2^27`.
 At `R=2^27` the exact squarefree denominator is `175.749968760`, the complete
