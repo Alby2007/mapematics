@@ -45,6 +45,7 @@ import PsiQ2.SophieGermain.SharperUpperBound
 import PsiQ2.SophieGermain.DenominatorBounds
 import PsiQ2.SophieGermain.ThresholdBounds
 import PsiQ2.SophieGermain.SmallRange
+import PsiQ2.SophieGermain.AllX
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -846,3 +847,11 @@ import PsiQ2.SophieGermain.SmallRange
 #print axioms PsiQ2.piSG_le_half_add
 #print axioms PsiQ2.piSG_le_sixth_add
 #print axioms PsiQ2.piSG_le_tenth_add
+#print axioms PsiQ2.log_sq_le_self
+#print axioms PsiQ2.piSG_le_of_small_range
+#print axioms PsiQ2.piSG_le_of_small_range_half
+#print axioms PsiQ2.piSG_le_of_small_range_sixth
+#print axioms PsiQ2.piSG_le_of_small_range_tenth
+#print axioms PsiQ2.piSG_le_of_interval_numeric
+#print axioms PsiQ2.piSG_le_const_mono
+#print axioms PsiQ2.piSG_le_200_of_two_le
