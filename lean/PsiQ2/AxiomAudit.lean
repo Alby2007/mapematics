@@ -38,6 +38,9 @@ import PsiQ2.SophieGermain.SurvivorWidth
 import PsiQ2.SophieGermain.BrunTitchmarsh
 import PsiQ2.SophieGermain.BrunTitchmarshExplicit
 import PsiQ2.SophieGermain.FullIntervalBound
+import PsiQ2.SophieGermain.SharpenedError
+import PsiQ2.SophieGermain.RoughCompanion
+import PsiQ2.SophieGermain.Hyperbola
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -618,3 +621,85 @@ import PsiQ2.SophieGermain.FullIntervalBound
 #print axioms PsiQ2.exists_width_witness
 #print axioms PsiQ2.sgFactorIntervalCount_le_eventually
 #print axioms PsiQ2.sgFactorIntervalCount_isBigO
+/- Brief 33 divisor-error, rough-companion, and hyperbola declarations. -/
+
+#print axioms PsiQ2.tauSix
+#print axioms PsiQ2.tauSix_eq_six_pow_primeFactors_card_of_squarefree
+#print axioms PsiQ2.abs_lambdaSquared_le_three_pow_primeFactors_card_of_squarefree
+#print axioms PsiQ2.sgBoundingSieve_errSum_truncatedOptimal_le_six_pow_sum
+#print axioms PsiQ2.positiveMulTupleLE
+#print axioms PsiQ2.mem_positiveMulTupleLE
+#print axioms PsiQ2.prod_pos_of_mem_positiveMulTupleLE
+#print axioms PsiQ2.prod_mem_Icc_of_mem_positiveMulTupleLE
+#print axioms PsiQ2.coord_le_prod_of_mem_positiveMulTupleLE
+#print axioms PsiQ2.orderedFactorizationCount
+#print axioms PsiQ2.tauSix_eq_orderedFactorizationCount_six
+#print axioms PsiQ2.filter_positiveMulTupleLE_prod_eq_finMulAntidiag
+#print axioms PsiQ2.sum_orderedFactorizationCount_eq_card_positiveMulTupleLE
+#print axioms PsiQ2.card_positiveMulTupleLE_one_le
+#print axioms PsiQ2.card_positiveMulTupleLE_head_fiber_le
+#print axioms PsiQ2.card_positiveMulTupleLE_succ_le_sum
+#print axioms PsiQ2.harmonic_mono
+#print axioms PsiQ2.harmonic_nonneg
+#print axioms PsiQ2.harmonic_cast_real_eq_sum_inv_Icc
+#print axioms PsiQ2.card_positiveMulTupleLE_le_mul_harmonic_pow
+#print axioms PsiQ2.card_positiveMulTupleLE_le_mul_one_add_log_pow
+#print axioms PsiQ2.sum_tauSix_le_mul_one_add_log_pow_five
+#print axioms PsiQ2.sum_squarefree_six_pow_primeFactors_card_le
+#print axioms PsiQ2.minFacAbove
+#print axioms PsiQ2.roughCompanionCount
+#print axioms PsiQ2.P2CompanionCount
+#print axioms PsiQ2.sgMDyadic_eighth_pow_mul_log_sq_le_x
+#print axioms PsiQ2.sgMDyadic_eighth_pow_le_x_div_log_sq
+#print axioms PsiQ2.sgSurvivorCount_le_width_sieve_bound
+#print axioms PsiQ2.sgMDyadic_lt_rpow_of_inv_lt
+#print axioms PsiQ2.roughCompanionCount_le_survivor_add_height
+#print axioms PsiQ2.roughCompanionCount_le_width_sieve_bound
+#print axioms PsiQ2.P2CompanionCount_le_roughCompanionCount
+#print axioms PsiQ2.sgRoughWidthWitness
+#print axioms PsiQ2.sgRoughWidthWitness_ge_nineteen
+#print axioms PsiQ2.one_div_sgRoughWidthWitness_lt
+#print axioms PsiQ2.roughCompanionConstant
+#print axioms PsiQ2.roughCompanionCutoff
+#print axioms PsiQ2.roughCompanionCount_le
+#print axioms PsiQ2.roughCompanionCount_le_eventually
+#print axioms PsiQ2.P2CompanionConstant
+#print axioms PsiQ2.P2CompanionCutoff
+#print axioms PsiQ2.P2CompanionCount_le
+#print axioms PsiQ2.oddHyperbolaPairs
+#print axioms PsiQ2.mem_oddHyperbolaPairs
+#print axioms PsiQ2.oddHyperbolaPairs_eq_biUnion_divisorsAntidiagonal
+#print axioms PsiQ2.oddHyperbolaLeft
+#print axioms PsiQ2.oddHyperbolaRight
+#print axioms PsiQ2.oddHyperbolaPairs_eq_left_union_right
+#print axioms PsiQ2.oddHyperbolaLeft_inter_right_eq_pairBox
+#print axioms PsiQ2.filter_oddUpto_mul_le_eq_oddUpto_div
+#print axioms PsiQ2.oddHyperbolaRectangleSum
+#print axioms PsiQ2.oddHyperbolaLeft_eq_product_filter
+#print axioms PsiQ2.sum_oddHyperbolaLeft_eq_rectangleSum
+#print axioms PsiQ2.oddHyperbolaRight_eq_product_filter
+#print axioms PsiQ2.sum_oddHyperbolaRight_eq_rectangleSum
+#print axioms PsiQ2.sum_oddHyperbolaPairs_eq_two_mul_rectangle_sub_sq
+#print axioms PsiQ2.sum_oddHyperbolaPairs_eq_sum_odd_tau_div
+#print axioms PsiQ2.sgOddSquareSide_eq_oddUpto_sqrt
+#print axioms PsiQ2.integral_log_div_self
+#print axioms PsiQ2.sum_Ico_three_log_div_succ_le
+#print axioms PsiQ2.log_div_nat_succ_le_one
+#print axioms PsiQ2.sum_range_log_div_succ_le_half_log_sq_add_six
+#print axioms PsiQ2.sum_range_inv_sq_succ_le_two
+#print axioms PsiQ2.inv_odd_le_half_inv_succ_add_half_inv_sq
+#print axioms PsiQ2.sum_inv_odd_le_three_halves_add_half_log
+#print axioms PsiQ2.oddLogDivSum
+#print axioms PsiQ2.log_div_odd_term_le_half_log_div_succ_add_two_div_succ
+#print axioms PsiQ2.oddLogDivSum_le_quarter_log_sq_add_two_log_add_five
+#print axioms PsiQ2.real_div_two_mul_le_nat_div
+#print axioms PsiQ2.log_real_div_sub_log_two_le_log_nat_div
+#print axioms PsiQ2.half_log_sub_two_mul_recip_sub_logdiv_le_rectangle
+#print axioms PsiQ2.half_real_sqrt_le_nat_sqrt_cast
+#print axioms PsiQ2.half_log_sub_two_le_log_nat_sqrt_div_two
+#print axioms PsiQ2.log_nat_sqrt_le_half_log
+#print axioms PsiQ2.eighth_log_sq_sub_four_log_sub_seven_le_sum_oddHyperbolaPairs
+#print axioms PsiQ2.eighth_log_sq_sub_four_log_sub_seven_le_sum_odd_tau_div
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_hyperbola_log_sq
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_sixteenth_log_sq_of_seventy_le_log
+

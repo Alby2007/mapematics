@@ -289,6 +289,30 @@ theorem roughCompanionCount_le_width_sieve_bound
     _ = (128 * ((M + 2 : ℝ) ^ 2) + 2) * (x : ℝ) / (Real.log x) ^ 2 := by
       ring
 
+
+/-- Every ordered two-prime companion satisfying the smaller-factor threshold is
+in particular a rough companion. -/
+theorem P2CompanionCount_le_roughCompanionCount (x : ℕ) (θ : ℝ) :
+    P2CompanionCount x θ ≤ roughCompanionCount x θ := by
+  classical
+  unfold P2CompanionCount roughCompanionCount
+  refine Finset.card_le_card fun n hn => ?_
+  have hnT := Finset.mem_filter.mp hn
+  rcases hnT with ⟨hnIcc, hnprime, p₁, p₂, hp₁, hp₂, hprod, hp₁gt, hp₁le⟩
+  refine Finset.mem_filter.mpr ⟨hnIcc, hnprime, ?_⟩
+  intro p hp hpdvd
+  rw [hprod] at hpdvd
+  rcases hp.dvd_mul.mp hpdvd with hp1 | hp2
+  · have heq : p = p₁ := (prime_dvd_prime_iff_eq hp hp₁).mp hp1
+    rw [heq]
+    exact hp₁gt
+  · have heq : p = p₂ := (prime_dvd_prime_iff_eq hp hp₂).mp hp2
+    rw [heq]
+    have hp₁real : (p₁ : ℝ) ≤ p₂ := by exact_mod_cast hp₁le
+    calc
+      (x : ℝ) ^ θ < p₁ := hp₁gt
+      _ ≤ p₂ := hp₁real
+
 /-- A completely explicit integer width witness for a positive roughness
 exponent.  The additive margin avoids rounding boundary issues. -/
 noncomputable def sgRoughWidthWitness (θ : ℝ) : ℕ := ⌈(1 : ℝ) / θ⌉₊ + 20
@@ -340,5 +364,60 @@ theorem roughCompanionCount_le_eventually {θ : ℝ} (hθ : 0 < θ) :
       (roughCompanionCount x θ : ℝ) ≤ C * x / (Real.log x) ^ 2 := by
   exact ⟨roughCompanionConstant θ, roughCompanionCutoff θ, fun x hx =>
     roughCompanionCount_le x hθ hx⟩
+
+/-- The explicit constant currently used for the two-prime companion upper
+bound.  Since `log(1/(2θ))+1 ≥ 1`, the rough-population constant already
+suffices; the inequality is deliberately not a sharp factor-location analysis. -/
+noncomputable def P2CompanionConstant (θ : ℝ) : ℝ := roughCompanionConstant θ
+
+/-- The explicit cutoff for the two-prime companion upper bound. -/
+noncomputable def P2CompanionCutoff (θ : ℝ) : ℕ := roughCompanionCutoff θ
+
+/-- Two-prime companions are bounded on the survivor scale with the interval
+logarithmic factor.  The proof uses the inclusion in the total rough population;
+no lower-bound or parity-sensitive input is involved. -/
+theorem P2CompanionCount_le
+    (x : ℕ) {θ : ℝ} (hθ : 0 < θ) (hθhalf : θ < 1 / 2)
+    (hx : P2CompanionCutoff θ ≤ x) :
+    (P2CompanionCount x θ : ℝ) ≤
+      P2CompanionConstant θ * (Real.log (1 / (2 * θ)) + 1) *
+        (x : ℝ) / (Real.log x) ^ 2 := by
+  have hsubnat := P2CompanionCount_le_roughCompanionCount x θ
+  have hsub : (P2CompanionCount x θ : ℝ) ≤ roughCompanionCount x θ := by
+    exact_mod_cast hsubnat
+  have hrough := roughCompanionCount_le x hθ hx
+  have htwθpos : 0 < 2 * θ := by positivity
+  have hdivgt : (1 : ℝ) < 1 / (2 * θ) := by
+    rw [one_lt_div htwθpos]
+    linarith
+  have hlogpos : 0 < Real.log (1 / (2 * θ)) := Real.log_pos hdivgt
+  have hfactor : (1 : ℝ) ≤ Real.log (1 / (2 * θ)) + 1 := by linarith
+  have hCnonneg : 0 ≤ roughCompanionConstant θ := by
+    unfold roughCompanionConstant
+    positivity
+  have hxscalenonneg : 0 ≤ (x : ℝ) / (Real.log x) ^ 2 := by positivity
+  have hbasicnonneg : 0 ≤ roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2 := by
+    positivity
+  have hscale :
+      roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2 ≤
+        (Real.log (1 / (2 * θ)) + 1) *
+          (roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2) := by
+    have hmul := mul_le_mul_of_nonneg_left hfactor hbasicnonneg
+    calc
+      roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2 ≤
+          (roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2) *
+            (Real.log (1 / (2 * θ)) + 1) := by
+        simpa using hmul
+      _ = (Real.log (1 / (2 * θ)) + 1) *
+          (roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2) := by ring
+  have hcountbase := hsub.trans hrough
+  have htargeteq : P2CompanionConstant θ *
+        (Real.log (1 / (2 * θ)) + 1) * (x : ℝ) / (Real.log x) ^ 2 =
+      (Real.log (1 / (2 * θ)) + 1) *
+        (roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2) := by
+    unfold P2CompanionConstant
+    ring
+  rw [htargeteq]
+  exact hcountbase.trans hscale
 
 end PsiQ2

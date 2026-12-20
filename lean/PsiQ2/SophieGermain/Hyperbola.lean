@@ -983,4 +983,18 @@ theorem truncatedSelbergDenominator_ge_hyperbola_log_sq
     _ ≤ truncatedSelbergDenominator (sgBoundingSieve x z) R :=
       sum_sgH_Icc_le_truncatedSelbergDenominator x z R hz hR1
 
+/-- A clean positive denominator lower bound once `log R` is moderately large.
+The explicit quadratic lower-order terms have been absorbed at the cost of
+halving the leading `1/8` coefficient. -/
+theorem truncatedSelbergDenominator_ge_sixteenth_log_sq_of_seventy_le_log
+    (x z R : ℕ) (hz : R ≤ z) (hR : 256 ≤ R)
+    (hlog : 70 ≤ Real.log R) :
+    (Real.log R) ^ 2 / 16 ≤
+      truncatedSelbergDenominator (sgBoundingSieve x z) R := by
+  have hbase := truncatedSelbergDenominator_ge_hyperbola_log_sq x z R hz hR
+  have hquad : (Real.log R) ^ 2 / 16 ≤
+      (Real.log R) ^ 2 / 8 - 4 * Real.log R - 7 := by
+    nlinarith
+  exact hquad.trans hbase
+
 end PsiQ2

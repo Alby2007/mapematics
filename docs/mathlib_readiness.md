@@ -96,6 +96,24 @@ specialized to the Sophie Germain local density.  A mathlib version should be
 reorganized into smaller files and phrased in terms of arithmetic-function or
 finite-sum abstractions already present in mathlib.
 
+### Sharpened divisor and hyperbola estimates
+
+`SophieGermain/SharpenedError.lean` now contains generic finite divisor-sum
+material, especially the elementary bound
+
+```text
+Σ_{d≤y} τ₆(d) ≤ y(1+log y)^5
+```
+
+and its consequence for squarefree `6^{ω(d)}` sums.  The finite ordered
+factorization bookkeeping is project-shaped at present, but the divisor-sum
+estimate itself is generic.
+
+`SophieGermain/Hyperbola.lean` also contains generic finite hyperbola and
+harmonic-sum arguments, including the weighted odd divisor identity and the
+`(log R)^2/8+O(log R)` lower estimate for odd `τ(n)/n`.  These need
+reorganization and de-`sg` naming before they could be considered mathlib API.
+
 ### Finite inverse-square bounds
 
 `SophieGermain/Reciprocals.lean` proves:

@@ -625,7 +625,121 @@ Sophie Germain prime `8110676663`.
 These are finite observations.  They do not prove or disprove any interval,
 density, asymptotic or infinitude statement.
 
-## 8. Classification summary
+
+## 8. Rough companions and sharpened sieve inputs
+
+Brief 33 separates three questions which have very different logical status.
+The first is empirical: for prime `n`, how is `Ω(2n+1)` distributed under the
+roughness condition `P⁻(2n+1) > (2x+1)^θ`?  The second is structural: what
+upper-sieve bounds follow for rough companions and for companions with exactly
+two prime factors?  The third is quantitative: how much of the constant in the
+upper bound for `piSG` is lost in the finite Selberg denominator and remainder?
+
+### Rough-companion data
+
+The scan `scripts/brief33_rough.rs` uses `X = 2x+1`, exactly as specified, and
+produced `data/brief33_rough_distribution.csv` and
+`data/brief33_rough_comparison.csv` for `x = 10^7, 10^8, 10^9`.  The `10^10`
+scan was not run.
+
+The heuristic comparisons are the following finite-x corrections of the
+Buchstab-type integrals.  For `Ω=2`, the asymptotic ratio to the `Ω=1` count is
+
+\[
+\int_\theta^{1/2}\frac{du}{u(1-u)}=\log\frac{1-\theta}{\theta},
+\]
+
+which is the exact asymptotic shape when `θ>1/3` and `Ω≤2` is forced.  For
+`Ω=3`, the corresponding asymptotic integral is
+
+\[
+\iint_{\theta\le u\le v\le(1-u)/2}\frac{du\,dv}{uv(1-u-v)},
+\]
+
+and it vanishes for `θ≥1/3`.  The finite-x predictions replace those integrals
+by the corresponding prime sums; for example the `Ω=2` prediction is
+proportional to `Σ_{X^θ<p≤√X} (1/p)log X/log(X/p)`.  These are heuristic
+comparisons only.
+
+At `x=10^9`, the principal ratios are:
+
+| `θ` | rough total | `Ω=1` | `Ω=2` | `Ω=3` | observed `Ω2/Ω1` | asymptotic | finite-x | observed `Ω3/Ω1` | asymptotic | finite-x |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.20 | 8,603,419 | 3,308,853 | 4,238,555 | 1,030,854 | 1.280974 | 1.386294 | 1.350530 | 0.311544 | 0.406092 | 0.376458 |
+| 0.25 | 6,946,176 | 3,308,849 | 3,315,531 | 321,796 | 1.002019 | 1.098612 | 1.078559 | 0.097253 | 0.147221 | 0.138074 |
+| 0.30 | 5,836,852 | 3,308,839 | 2,497,128 | 30,885 | 0.754684 | 0.847298 | 0.837368 | 0.009334 | 0.022666 | 0.021607 |
+| 1/3 | 5,296,431 | 3,308,832 | 1,987,599 | 0 | 0.600695 | 0.693147 | 0.687395 | 0 | 0 | 0 |
+| 0.35 | 5,047,248 | 3,308,824 | 1,738,424 | 0 | 0.525390 | 0.619039 | 0.614134 | 0 | 0 | 0 |
+| 0.40 | 4,335,884 | 3,308,785 | 1,027,099 | 0 | 0.310416 | 0.405465 | 0.404037 | 0 | 0 | 0 |
+| 0.45 | 3,683,226 | 3,308,697 | 374,529 | 0 | 0.113195 | 0.200671 | 0.199969 | 0 | 0 | 0 |
+
+The finite-x prediction is generally closer than the asymptotic integral, but
+the remaining difference is still visible, especially at smaller `θ`.  No claim
+of asymptotic agreement is made from these finite data.
+
+### Formal rough-population upper scale
+
+`SophieGermain/RoughCompanion.lean` defines `minFacAbove`,
+`roughCompanionCount`, and `P2CompanionCount`.  The completed density endpoint
+is
+
+```lean
+P2CompanionCount_le_roughCompanionCount
+roughCompanionCount_le
+P2CompanionCount_le
+```
+
+with the explicit constants
+
+```text
+M(θ) = ⌈1/θ⌉₊ + 20,
+C(θ) = 128(M(θ)+2)^2 + 2,
+x₀(θ) = sgWidthX0 M(θ),
+```
+
+and bound
+
+```text
+roughCompanionCount x θ ≤ C(θ) x/(log x)^2       for x ≥ x₀(θ).
+```
+
+This is an upper-sieve statement only.  The formal `P₂` upper bound currently
+uses inclusion in the total rough population rather than the sharper intended
+factor-location argument; since `log(1/(2θ))+1 ≥ 1`, it still has the requested
+interval-shaped scale.  The pointwise `Ω` bound remains structural work in
+progress.  No lower bound is claimed for either population.
+
+### Hyperbola denominator and divisor remainder inputs
+
+Two ingredients of the sharper upper-constant package are now formal:
+
+- `SophieGermain/SharpenedError.lean` proves the squarefree divisor remainder
+  bound
+
+  ```text
+  Σ_{d≤y, d squarefree} 6^{ω(d)} ≤ y(1+log y)^5;
+  ```
+
+- `SophieGermain/Hyperbola.lean` proves the exact weighted odd-hyperbola
+  identity and, for `R≥256`,
+
+  ```text
+  (log R)^2/8 - 4 log R - 7
+    ≤ Σ_{odd n≤R} τ(n)/n
+    ≤ truncated Selberg denominator.
+  ```
+
+These replace the box-shaped denominator loss and the crude eighth-power
+remainder loss.  They are inputs to the final upper-bound packaging; the final
+sharper numerical constant for `piSG` is not yet asserted here.
+
+Both the `Ω=1` Sophie Germain population and the Chen-type `Ω≤2` population
+are bounded above on the same `x/(log x)^2` scale.  This equality of upper
+scales is exactly where the parity problem appears: upper-sieve distribution
+input does not by itself separate prime companions from two-prime companions.
+No lower bound for either population is proved.
+
+## 9. Classification summary
 
 ### Unconditional Lean
 
