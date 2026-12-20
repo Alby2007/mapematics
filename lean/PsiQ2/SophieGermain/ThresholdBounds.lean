@@ -1214,6 +1214,92 @@ theorem piSG_le_40_of_two_pow160_le {x : ℕ} (hx : 2 ^ 160 ≤ x) :
   have ht : (piSG x : ℝ) ≤ 40 * S := by nlinarith
   dsimp [S] at ht
   convert ht using 1 <;> ring
+
+/-- The clean quadratic-only consequence of the Brief 36 denominator bound at
+the `2^160` dyadic setup.  Unlike `sg160_denominator_ge_224_1000_log_sq`, this
+rests only on `truncatedSelbergDenominator_ge_log_sq_div_four`, which holds for
+every `k ≥ 0` by an elementary discrete proof. -/
+theorem sg160_clean_denominator_ge_quarter_log_sq (x : ℕ) (hx : 2 ^ 160 ≤ x) :
+    (1 / 4 : ℝ) *
+        Real.log ((2 ^ ((57 * Nat.log 2 x) / 160) : ℕ) : ℝ) ^ 2 ≤
+      truncatedSelbergDenominator
+        (sgBoundingSieve x (2 ^ ((57 * Nat.log 2 x) / 160)))
+        (2 ^ ((57 * Nat.log 2 x) / 160)) := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk1 : 1 ≤ k := by omega
+  have hbase := truncatedSelbergDenominator_ge_log_sq_div_four x (2 ^ k) k le_rfl
+  rw [log_two_pow_nat] at hbase
+  have htpos : 0 < Real.log 2 := by
+    have hgt := Real.log_two_gt_d9
+    norm_num at hgt ⊢
+    linarith
+  have hkpos : 0 < (k : ℝ) := by exact_mod_cast hk1
+  have hlinpos : 0 ≤ (k : ℝ) * Real.log 2 / 2 + 2 / 5 := by positivity
+  change (1 / 4 : ℝ) * Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤
+    truncatedSelbergDenominator (sgBoundingSieve x (2 ^ k)) (2 ^ k)
+  rw [log_two_pow_nat]
+  nlinarith
+
+/-- The `2^160` instance re-derived from the clean denominator bound.  The log
+ratio and the error term are unchanged; only the main-term coefficient changes,
+from `(29/10)^2/(224/1000) ≤ 38` to `(29/10)^2/(1/4) ≤ 34`. -/
+theorem piSG_le_40_of_two_pow160_le_clean {x : ℕ} (hx : 2 ^ 160 ≤ x) :
+    (piSG x : ℝ) ≤ 40 * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk1 : 1 ≤ k := by omega
+  have hx1 : 1 < x := by omega
+  have hD := sg160_clean_denominator_ge_quarter_log_sq x hx
+  have hpack := piSG_le_of_denominator_bound x (2 ^ k) k hk1 le_rfl
+    (by norm_num : (0 : ℝ) < 1 / 4) hD
+  have hratio := sg160_log_ratio_le_29_10 hx
+  have hmain0 := one_div_mul_main_le_of_log_ratio x k hk1 hx1
+    (by norm_num : (0 : ℝ) < 1 / 4)
+    (by norm_num : (0 : ℝ) ≤ 29 / 10) hratio
+  have hmaincoef : ((29 / 10 : ℝ) ^ 2 / (1 / 4 : ℝ)) ≤ 34 := by
+    norm_num
+  have hxnonneg : 0 ≤ (x : ℝ) := by positivity
+  have hlogxnonneg : 0 ≤ (Real.log x) ^ 2 := by positivity
+  have hmaincoefx := mul_le_mul_of_nonneg_right hmaincoef hxnonneg
+  have hmainupper := div_le_div_of_nonneg_right hmaincoefx hlogxnonneg
+  have hmain := hmain0.trans hmainupper
+  have herr := sg160_error_le_one x hx
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 at herr
+  have hheight0 := dyadic_height_le_error_term k hk1
+  have hheight : ((2 ^ k : ℕ) : ℝ) + 1 ≤
+      (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := hheight0.trans herr
+  let S : ℝ := (x : ℝ) / (Real.log x) ^ 2
+  have hmain' : 1 / (1 / 4 : ℝ) * (x : ℝ) /
+        Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤ (34 : ℝ) * S := by
+    dsimp [S]
+    convert hmain using 1 <;> ring
+  have herr' : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert herr using 1 <;> ring
+  have hheight' : ((2 ^ k : ℕ) : ℝ) + 1 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert hheight using 1 <;> ring
+  have hxposreal : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hSpos : 0 < S := by
+    dsimp [S]
+    exact div_pos hxposreal (pow_pos hlogxpos 2)
+  have ht : (piSG x : ℝ) ≤ 40 * S := by nlinarith [hSpos]
+  dsimp [S] at ht
+  convert ht using 1 <;> ring
+
 noncomputable def fixedDyadicIntervalConstant (k a b : ℕ) : ℝ :=
   ((b : ℝ) * Real.log 2) ^ 2 /
       (((k : ℝ) * Real.log 2) ^ 2 / 4 - (k : ℝ) * Real.log 2) +
