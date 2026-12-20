@@ -665,19 +665,31 @@ comparisons only.
 
 At `x=10^9`, the principal ratios are:
 
-| `θ` | rough total | `Ω=1` | `Ω=2` | `Ω=3` | observed `Ω2/Ω1` | asymptotic | finite-x | observed `Ω3/Ω1` | asymptotic | finite-x |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0.20 | 8,603,419 | 3,308,853 | 4,238,555 | 1,030,854 | 1.280974 | 1.386294 | 1.350530 | 0.311544 | 0.406092 | 0.376458 |
-| 0.25 | 6,946,176 | 3,308,849 | 3,315,531 | 321,796 | 1.002019 | 1.098612 | 1.078559 | 0.097253 | 0.147221 | 0.138074 |
-| 0.30 | 5,836,852 | 3,308,839 | 2,497,128 | 30,885 | 0.754684 | 0.847298 | 0.837368 | 0.009334 | 0.022666 | 0.021607 |
-| 1/3 | 5,296,431 | 3,308,832 | 1,987,599 | 0 | 0.600695 | 0.693147 | 0.687395 | 0 | 0 | 0 |
-| 0.35 | 5,047,248 | 3,308,824 | 1,738,424 | 0 | 0.525390 | 0.619039 | 0.614134 | 0 | 0 | 0 |
-| 0.40 | 4,335,884 | 3,308,785 | 1,027,099 | 0 | 0.310416 | 0.405465 | 0.404037 | 0 | 0 | 0 |
-| 0.45 | 3,683,226 | 3,308,697 | 374,529 | 0 | 0.113195 | 0.200671 | 0.199969 | 0 | 0 | 0 |
+| `θ` | rough total | `Ω=1` | `Ω=2` | `Ω=3` | observed `Ω2/Ω1` | asymptotic | finite-x | size-averaged | observed `Ω3/Ω1` | asymptotic | finite-x |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.20 | 8,603,419 | 3,308,853 | 4,238,555 | 1,030,854 | 1.280974 | 1.386294 | 1.350530 | — | 0.311544 | 0.406092 | 0.376458 |
+| 0.25 | 6,946,176 | 3,308,849 | 3,315,531 | 321,796 | 1.002019 | 1.098612 | 1.078559 | — | 0.097253 | 0.147221 | 0.138074 |
+| 0.30 | 5,836,852 | 3,308,839 | 2,497,128 | 30,885 | 0.754684 | 0.847298 | 0.837368 | — | 0.009334 | 0.022666 | 0.021607 |
+| 1/3 | 5,296,431 | 3,308,832 | 1,987,599 | 0 | 0.600695 | 0.693147 | 0.687395 | 0.612726 | 0 | 0 | 0 |
+| 0.35 | 5,047,248 | 3,308,824 | 1,738,424 | 0 | 0.525390 | 0.619039 | 0.614134 | 0.536525 | 0 | 0 | 0 |
+| 0.40 | 4,335,884 | 3,308,785 | 1,027,099 | 0 | 0.310416 | 0.405465 | 0.404037 | 0.317426 | 0 | 0 | 0 |
+| 0.45 | 3,683,226 | 3,308,697 | 374,529 | 0 | 0.113195 | 0.200671 | 0.199969 | 0.117464 | 0 | 0 | 0 |
 
-The finite-x prediction is generally closer than the asymptotic integral, but
-the remaining difference is still visible, especially at smaller `θ`.  No claim
-of asymptotic agreement is made from these finite data.
+The fixed-size finite-x prediction is generally closer than the asymptotic
+integral, but it still treats every companion `2n+1` as though it had size
+`X=2x+1`.  The size-averaged column corrects that approximation.  For each
+prime `n≤x`, put `N=2n+1` and use the effective exponent
+`t=θ log X/log N` in the same Buchstab shape `log((1-t)/t)` (taking it to be
+zero when `t≥1/2`), then average over the prime values `n≤x`.  The computation
+is in `scripts/brief33_size_averaged.rs` and `data/brief33_size_averaged.csv`.
+At `x=10^9` this gives `0.612726`, `0.536525`, `0.317426` and `0.117464` at
+`θ=1/3, 0.35, 0.40, 0.45`, against observed ratios `0.600695`, `0.525390`,
+`0.310416` and `0.113195`.  The remaining relative gap is about 2% at the first
+three values and about 4% at `θ=0.45`; contrary to the fixed-size comparison,
+the largest relative gap occurs at the largest `θ`, not at smaller `θ`.  As a
+supplementary sensitivity check, averaging the same shape with an additional
+`1/log N` weight gives `0.607516`, `0.531240`, `0.312305` and `0.114117`.
+No claim of asymptotic agreement is made from these finite data.
 
 ### Formal rough-population upper scale
 
@@ -797,17 +809,52 @@ are `C=40` and `x₀=2^8192`; the internal unpadded coefficient before padding
 is `14043/361`.
 
 For comparison, the Hardy--Littlewood prediction is
-`C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  In the standard prime-pair sieve
-literature, Selberg's upper sieve gives coefficient `8+o(1)` relative to the
-same singular-series normalisation, hence asymptotic leading value
-`8C_SG≈10.5626`.  This is an asymptotic sieve constant, not a completely
-explicit finite-range inequality.  The comparison is recorded, for example, in
-the introduction of Y. Cai and M. Lu, “On the upper bound for `π₂(x)`,”
-*Acta Arithmetica* 110 (2003), 275–298, doi:10.4064/aa110-3-6, which recalls
-Selberg's `8+o(1)` and the Hardy--Littlewood normalisation; the underlying
-sieve method is treated in Halberstam and Richert, *Sieve Methods*, Academic
-Press, 1974.  The explicit uniform constant `40` proved here is therefore much
-larger than the classical asymptotic Selberg constant and much larger than the
+`C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  For the pure two-dimensional
+Selberg `Λ²` sieve at level `R=x^{1/2}`, the corresponding asymptotic upper
+constant is `8C_SG≈10.5626`.  The denominator calculation is the following.
+If `g(p)=ν(p)/(1-ν(p))` is the Selberg local density, then
+
+```text
+D ~ (1/2) ∏_p (1+g(p))(1-1/p)^2 · (log R)^2.
+```
+
+Here `g(2)=1`, while `g(p)=2/(p-2)` for odd `p`.  The factor at `2` is `1/2`,
+and the odd factor is
+
+```text
+(1+2/(p-2))(1-1/p)^2 = (p-1)^2/(p(p-2))
+  = 1/(1-1/(p-1)^2).
+```
+
+Thus the product is `(1/4)Π₂^{-1}=1/(2C_SG)`, so
+
+```text
+D ~ (log R)^2/(2C_SG).
+```
+
+At `R=x^{1/2}`, this gives `x/D∼8C_SG·x/(log x)^2`.  This is the asymptotic
+limit of the pure sieve, not a completely explicit finite-range inequality.
+Bombieri--Vinogradov-type distribution input halves the factor in the classical
+twin-prime setting, giving the Bombieri--Davenport coefficient `4` relative to
+the same Hardy--Littlewood normalisation.
+
+A page-level twin-prime comparison is on page 275 of Y. Cai and M. Lu,
+“On the upper bound for `π₂(x)`,” *Acta Arithmetica* 110 (2003), 275–298,
+doi:10.4064/aa110-3-6.  That page displays the normalisation
+
+```text
+π₂(x) ≤ b C x/log² x,
+```
+
+with `C=2∏_{p>2}(1-1/(p-1)^2)`, and states: “In 1949 Selberg [15] proved that
+we may take `b=8+o(1)`”; after noting that `b=4+o(1)` holds under GRH, it
+states that “in 1966 Bombieri and Davenport [1] obtained this result
+unconditionally.”  The page does not itself use the phrase
+“Bombieri--Vinogradov”; the identification of the distribution input is part
+of the methodological explanation here, not a quotation.  The underlying sieve
+method is treated in Halberstam and Richert, *Sieve Methods*, Academic Press,
+1974.  The explicit uniform constant `40` proved here is therefore much larger
+than the classical asymptotic pure-sieve constant and much larger than the
 unproved Hardy--Littlewood coefficient; no sharpness claim is made.
 
 Both the `Ω=1` Sophie Germain population and the Chen-type `Ω≤2` population
