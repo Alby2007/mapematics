@@ -674,4 +674,149 @@ theorem piSG_le_20_of_two_pow1024_le {x : ℕ} (hx : 2 ^ 1024 ≤ x) :
   dsimp [S] at ht
   convert ht using 1 <;> ring
 
+/-- A scale-invariant seventh-power exponential bound.  Unlike the shifted
+version used at high thresholds, this form remains useful when the binary
+exponent margin is only a few dozen bits. -/
+theorem pow7_le_mul_two_pow_of_base {n₀ n : ℕ} {q : ℝ}
+    (hn₀11 : 11 ≤ n₀) (hq : 0 ≤ q)
+    (hbase : (n₀ : ℝ) ^ 7 ≤ q * (2 ^ n₀ : ℝ)) (hn : n₀ ≤ n) :
+    (n : ℝ) ^ 7 ≤ q * (2 ^ n : ℝ) := by
+  have hsteppow : ∀ k : ℕ, 11 ≤ k →
+      ((k + 1 : ℝ)) ^ 7 ≤ 2 * (k : ℝ) ^ 7 := by
+    intro k hk
+    have hk11 : (11 : ℝ) ≤ k := by exact_mod_cast hk
+    have hkpos : (0 : ℝ) ≤ k := by positivity
+    have hlin : (k : ℝ) + 1 ≤ (12 / 11 : ℝ) * k := by nlinarith
+    have hpow := pow_le_pow_left₀ (show (0 : ℝ) ≤ (k : ℝ) + 1 by positivity) hlin 7
+    have hfact : ((12 / 11 : ℝ) * k) ^ 7 ≤ 2 * (k : ℝ) ^ 7 := by
+      rw [mul_pow]
+      have hc : ((12 / 11 : ℝ)) ^ 7 ≤ 2 := by norm_num
+      exact mul_le_mul_of_nonneg_right hc (pow_nonneg hkpos 7)
+    exact hpow.trans hfact
+  induction n, hn using Nat.le_induction with
+  | base => exact hbase
+  | succ k hk ih =>
+      have hpowstep := hsteppow k (by omega)
+      calc
+        ((k + 1 : ℕ) : ℝ) ^ 7 = ((k : ℝ) + 1) ^ 7 := by norm_num
+        _ ≤ 2 * (k : ℝ) ^ 7 := hpowstep
+        _ ≤ 2 * (q * (2 ^ k : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left ih (by norm_num : (0:ℝ) ≤ 2)
+        _ = q * (2 ^ (k + 1) : ℝ) := by
+          rw [pow_succ]
+          ring
+
+/-- The unshifted dyadic error kernel.  The real factor `q` records the small
+pre-exponential loss in `n^7 ≤ q·2^n`; it becomes tiny at larger thresholds.
+The real factor `M` is a tight upper ratio for `L/n`. -/
+theorem dyadic_error_kernel_mul_aux (L k n : ℕ) {M q c d : ℝ}
+    (hnL : n + 2 * k ≤ L) (hnpos : 0 < n)
+    (hLn : (L : ℝ) ≤ M * n) (hM : 0 < M) (hq : 0 ≤ q)
+    (hpow : (n : ℝ) ^ 7 ≤ q * (2 ^ n : ℝ))
+    (hc : 0 < c) (hd : 0 < d)
+    (hA : 2 * (k : ℝ) * Real.log 2 + 1 ≤ c * (L : ℝ))
+    (hB : (((L + 1 : ℕ) : ℝ)) * Real.log 2 ≤ d * (L : ℝ)) :
+    ((2 ^ (2 * k) : ℕ) : ℝ) *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+        ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+      (q * c ^ 5 * d ^ 2 * M ^ 7) * ((2 ^ L : ℕ) : ℝ) := by
+  have hLpos : 0 < L := by omega
+  have hApos : 0 ≤ 2 * (k : ℝ) * Real.log 2 + 1 := by positivity
+  have hBpos : 0 ≤ (((L + 1 : ℕ) : ℝ)) * Real.log 2 := by positivity
+  have hA5 := pow_le_pow_left₀ hApos hA 5
+  have hB2 := pow_le_pow_left₀ hBpos hB 2
+  have hpoly : (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+        ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+      c ^ 5 * d ^ 2 * (L : ℝ) ^ 7 := by
+    have hmul := mul_le_mul hA5 hB2 (pow_nonneg hBpos 2)
+      (pow_nonneg (by positivity : (0 : ℝ) ≤ c * (L : ℝ)) 5)
+    nlinarith
+  have hLnonneg : 0 ≤ (L : ℝ) := by positivity
+  have hL7real : (L : ℝ) ^ 7 ≤ (M * n : ℝ) ^ 7 :=
+    pow_le_pow_left₀ hLnonneg hLn 7
+  have hpoly2 : (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+        ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+      c ^ 5 * d ^ 2 * M ^ 7 * (q * (2 ^ n : ℝ)) := by
+    calc
+      (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+          ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+          c ^ 5 * d ^ 2 * (L : ℝ) ^ 7 := hpoly
+      _ ≤ c ^ 5 * d ^ 2 * (M * n : ℝ) ^ 7 :=
+          mul_le_mul_of_nonneg_left hL7real (by positivity)
+      _ = c ^ 5 * d ^ 2 * M ^ 7 * (n : ℝ) ^ 7 := by
+          rw [mul_pow]
+          ring
+      _ ≤ c ^ 5 * d ^ 2 * M ^ 7 * (q * (2 ^ n : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left hpow (by positivity)
+  have hpow2k_nonneg : 0 ≤ ((2 ^ (2 * k) : ℕ) : ℝ) := by positivity
+  have hmul := mul_le_mul_of_nonneg_left hpoly2 hpow2k_nonneg
+  have hpowNat : 2 ^ (2 * k) * 2 ^ n ≤ 2 ^ L := by
+    calc
+      2 ^ (2 * k) * 2 ^ n = 2 ^ (2 * k + n) := by rw [← pow_add]
+      _ = 2 ^ (n + 2 * k) := by congr 1; omega
+      _ ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num : 0 < 2) hnL
+  have hpowreal0 : ((2 ^ (2 * k) : ℕ) : ℝ) * ((2 ^ n : ℕ) : ℝ) ≤
+      ((2 ^ L : ℕ) : ℝ) := by exact_mod_cast hpowNat
+  have hcastn : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by norm_num
+  have hpowreal : ((2 ^ (2 * k) : ℕ) : ℝ) * (2 : ℝ) ^ n ≤
+      ((2 ^ L : ℕ) : ℝ) := by
+    rwa [hcastn] at hpowreal0
+  have hmul2 : ((2 ^ (2 * k) : ℕ) : ℝ) *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+        ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+      q * (c ^ 5 * d ^ 2 * M ^ 7) *
+        (((2 ^ (2 * k) : ℕ) : ℝ) * (2 : ℝ) ^ n) := by
+    calc
+      ((2 ^ (2 * k) : ℕ) : ℝ) *
+          (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+          ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2
+          = ((2 ^ (2 * k) : ℕ) : ℝ) *
+            ((2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+              ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2) := by ring
+      _ ≤ ((2 ^ (2 * k) : ℕ) : ℝ) *
+            ((c ^ 5 * d ^ 2 * M ^ 7) * (q * (2 ^ n : ℝ))) := hmul
+      _ = q * (c ^ 5 * d ^ 2 * M ^ 7) *
+          (((2 ^ (2 * k) : ℕ) : ℝ) * (2 : ℝ) ^ n) := by
+          ring
+  have hqCnonneg : 0 ≤ q * (c ^ 5 * d ^ 2 * M ^ 7) := by positivity
+  simpa [mul_assoc] using
+    hmul2.trans (mul_le_mul_of_nonneg_left hpowreal hqCnonneg)
+
+/-- Normalize the unshifted kernel by `x/(log x)^2`. -/
+theorem dyadic_error_component_le_of_mul_kernel
+    (x L k : ℕ) {C e : ℝ} (hx1 : 1 < x)
+    (hxpow : 2 ^ L ≤ x)
+    (hlogupper : Real.log x < (((L + 1 : ℕ) : ℝ)) * Real.log 2)
+    (hCnonneg : 0 ≤ C)
+    (hker : (((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
+        ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
+      C * ((2 ^ L : ℕ) : ℝ))
+    (hCe : C ≤ e) :
+    ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 ≤
+      e * (x : ℝ) / (Real.log x) ^ 2 := by
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hXsqle : (Real.log x) ^ 2 ≤
+      ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 :=
+    pow_le_pow_left₀ (le_of_lt hlogxpos) hlogupper.le 2
+  have hfactnonneg : 0 ≤ (((2 ^ k) ^ 2 : ℕ) : ℝ) *
+      (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 := by positivity
+  have hscaled := mul_le_mul_of_nonneg_left hXsqle hfactnonneg
+  have hxpowreal : ((2 ^ L : ℕ) : ℝ) ≤ x := by exact_mod_cast hxpow
+  have henonneg : 0 ≤ e := hCnonneg.trans hCe
+  have hCex : C * ((2 ^ L : ℕ) : ℝ) ≤ e * (x : ℝ) := by
+    calc
+      C * ((2 ^ L : ℕ) : ℝ) ≤ e * ((2 ^ L : ℕ) : ℝ) :=
+        mul_le_mul_of_nonneg_right hCe (by positivity)
+      _ ≤ e * (x : ℝ) :=
+        mul_le_mul_of_nonneg_left hxpowreal henonneg
+  have hcross : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 * (Real.log x) ^ 2 ≤
+      e * (x : ℝ) := by
+    nlinarith
+  rw [le_div_iff₀ (pow_pos hlogxpos 2)]
+  exact hcross
+
+
 end PsiQ2
