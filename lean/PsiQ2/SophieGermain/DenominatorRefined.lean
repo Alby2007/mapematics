@@ -872,4 +872,137 @@ theorem cop6TauSum_ge_log_sq_div_eighteen_add_linear {R : ℕ} (hR : 11 ≤ R) :
   rw [← halg (Real.log R)]
   exact hcomb
 
+
+/-- `sgH` at the prime 3. -/
+theorem sgH_three : sgH 3 = (2 / 3 : ℝ) := by
+  have hp : Nat.Prime 3 := by norm_num
+  have h := sgH_prime_pow (p := 3) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+/-- The coprime-to-6 `sgH` sum. -/
+noncomputable def sgHCop6Sum (N : ℕ) : ℝ := ∑ n ∈ sgCop6Upto N, sgH n
+
+/-- Elements of `sgCop6Upto` are odd. -/
+theorem sgCop6Upto_odd {N n : ℕ} (hn : n ∈ sgCop6Upto N) : Odd n := by
+  have hcop := sgCop6Upto_coprime hn
+  have hmod := (coprime_six_iff_mod n).mp hcop
+  rcases hmod with h1 | h5
+  · exact ⟨3 * (n / 6), by omega⟩
+  · exact ⟨3 * (n / 6) + 2, by omega⟩
+
+/-- For odd `n`, coprimality with 6 is exactly indivisibility by 3. -/
+theorem coprime_six_iff_not_three_dvd_of_odd {n : ℕ} (hodd : Odd n) :
+    n.Coprime 6 ↔ ¬ 3 ∣ n := by
+  have hc := coprime_six_iff_mod n
+  constructor
+  · intro hcop h3
+    have h6 : 3 ∣ 6 := by norm_num
+    have hgcd : 3 ∣ n.gcd 6 := Nat.dvd_gcd h3 h6
+    rw [Nat.coprime_iff_gcd_eq_one.mp hcop] at hgcd
+    norm_num at hgcd
+  · intro h3
+    rw [hc]
+    rcases hodd with ⟨k, hk⟩
+    have hmod6 : n % 6 < 6 := Nat.mod_lt _ (by norm_num)
+    interval_cases h : n % 6
+    · exfalso; apply h3; omega
+    · exact Or.inl rfl
+    · exfalso; omega
+    · exfalso; apply h3; omega
+    · exfalso; omega
+    · exact Or.inr rfl
+
+/-- The pointwise comparison `τ(n)/n ≤ sgH n` on coprime-to-6 integers. -/
+theorem card_divisors_div_le_sgH_of_cop6 {n : ℕ} (hn : n.Coprime 6) (hnpos : n ≠ 0) :
+    (n.divisors.card : ℝ) / n ≤ sgH n := by
+  have hodd : Odd n := by
+    have hmod := (coprime_six_iff_mod n).mp hn
+    rcases hmod with h1 | h5
+    · exact ⟨3 * (n / 6), by omega⟩
+    · exact ⟨3 * (n / 6) + 2, by omega⟩
+  exact card_divisors_div_le_sgH_of_odd hnpos hodd
+
+/-- The coprime-to-6 `sgH` sum dominates the coprime-to-6 divisor sum. -/
+theorem sum_cop6_tau_div_le_sgHCop6Sum (N : ℕ) :
+    (∑ n ∈ sgCop6Upto N, (n.divisors.card : ℝ) / n) ≤ sgHCop6Sum N := by
+  unfold sgHCop6Sum
+  refine Finset.sum_le_sum fun n hn => ?_
+  have hpos : 0 < n := sgCop6Upto_pos hn
+  exact card_divisors_div_le_sgH_of_cop6 (sgCop6Upto_coprime hn) (ne_of_gt hpos)
+
+/-- The coprime-to-6 part of the odd integers up to `N`. -/
+theorem filter_oddUpto_not_three_dvd_eq_cop6Upto (N : ℕ) :
+    (sgOddUpto N).filter (fun n => ¬ 3 ∣ n) = sgCop6Upto N := by
+  classical
+  ext n
+  simp only [sgOddUpto, sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+  constructor
+  · intro h
+    rcases h with ⟨⟨⟨h1, hN⟩, hodd⟩, h3⟩
+    exact ⟨⟨h1, hN⟩, (coprime_six_iff_not_three_dvd_of_odd hodd).mpr h3⟩
+  · intro h
+    rcases h with ⟨⟨h1, hN⟩, hcop⟩
+    have hodd : Odd n := by
+      have hmod := (coprime_six_iff_mod n).mp hcop
+      rcases hmod with hh1 | hh5
+      · exact ⟨3 * (n / 6), by omega⟩
+      · exact ⟨3 * (n / 6) + 2, by omega⟩
+    exact ⟨⟨⟨h1, hN⟩, hodd⟩, (coprime_six_iff_not_three_dvd_of_odd hodd).mp hcop⟩
+
+/-- Odd multiples of 3 up to `N` are the image of the odd integers up to
+`N / 3` under multiplication by 3. -/
+theorem filter_oddUpto_three_dvd_eq_image (N : ℕ) :
+    (sgOddUpto N).filter (fun n => 3 ∣ n) =
+      (sgOddUpto (N / 3)).image (fun m => 3 * m) := by
+  classical
+  ext n
+  simp only [sgOddUpto, Finset.mem_filter, Finset.mem_Icc, Finset.mem_image]
+  constructor
+  · intro h
+    rcases h with ⟨⟨⟨h1, hN⟩, hodd⟩, h3⟩
+    rcases h3 with ⟨m, hm⟩
+    have hmodd : Odd m := by
+      have hprod : Odd (3 * m) := by rw [← hm]; exact hodd
+      exact (Nat.odd_mul.mp hprod).2
+    refine ⟨m, ⟨⟨⟨?_, ?_⟩, hmodd⟩, ?_⟩⟩
+    · omega
+    · have hle : 3 * m ≤ N := by omega
+      have hle' : m * 3 ≤ N := by rw [mul_comm]; exact hle
+      exact (Nat.le_div_iff_mul_le (by norm_num : 0 < 3)).mpr hle' 
+    · omega
+  · intro h
+    rcases h with ⟨m, ⟨⟨⟨hm1, hmN⟩, hmodd⟩, rfl⟩⟩
+    have hle : 3 * m ≤ N := by
+      have := (Nat.le_div_iff_mul_le (by norm_num : 0 < 3)).mp hmN
+      omega
+    have hodd3m : Odd (3 * m) := (show Odd 3 from ⟨1, rfl⟩).mul hmodd
+    refine ⟨⟨⟨by omega, hle⟩, hodd3m⟩, ⟨m, rfl⟩⟩
+
+/-- The exact strip-3 recursion: the odd `sgH` sum splits into the
+coprime-to-6 part and `2/3` of the odd sum at `N / 3`. -/
+theorem sgHOddSum_eq_cop6_add_two_thirds (N : ℕ) :
+    sgHOddSum N = sgHCop6Sum N + (2 / 3 : ℝ) * sgHOddSum (N / 3) := by
+  classical
+  unfold sgHOddSum sgHCop6Sum
+  have hsplit := Finset.sum_filter_add_sum_filter_not (sgOddUpto N)
+    (fun n => 3 ∣ n) (fun n => sgH n)
+  rw [filter_oddUpto_three_dvd_eq_image N] at hsplit
+  rw [filter_oddUpto_not_three_dvd_eq_cop6Upto N] at hsplit
+  have hinj : Set.InjOn (fun m => 3 * m) ↑(sgOddUpto (N / 3)) := by
+    intro a ha b hb hab
+    change 3 * a = 3 * b at hab
+    omega
+  rw [Finset.sum_image (f := fun n : ℕ => (sgH n : ℝ)) hinj] at hsplit
+  have hscale : (∑ x ∈ sgOddUpto (N / 3), sgH (3 * x)) =
+      (2 / 3 : ℝ) * ∑ x ∈ sgOddUpto (N / 3), sgH x := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun m hm => ?_
+    have hmpos : 0 < m := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1
+    have hm0 : m ≠ 0 := by omega
+    rw [sgH_mul_of_ne_zero (m := 3) (n := m) (by norm_num : 3 ≠ 0) hm0, sgH_three]
+  rw [hscale] at hsplit
+  linarith
+
 end PsiQ2
