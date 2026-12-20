@@ -1005,4 +1005,915 @@ theorem sgHOddSum_eq_cop6_add_two_thirds (N : ℕ) :
   rw [hscale] at hsplit
   linarith
 
+
+/-! ### Numeric logarithm bounds for the strip-3 induction -/
+
+/-- Inverse-linear lower bound for the logarithm. -/
+theorem one_sub_inv_le_log {x : ℝ} (hx : 0 < x) : 1 - 1 / x ≤ Real.log x := by
+  have h := Real.log_le_sub_one_of_pos (inv_pos.mpr hx)
+  rw [Real.log_inv] at h
+  rw [one_div]
+  linarith
+
+/-- Upper bound for the near-one ratio `81/80`. -/
+theorem log_eightyone_eighty_le : Real.log (81 / 80 : ℝ) ≤ 1 / 80 := by
+  have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 81 / 80 by norm_num)
+  have heq : (81 : ℝ) / 80 - 1 = 1 / 80 := by norm_num
+  rwa [heq] at h
+
+/-- Lower bound for the near-one ratio `81/80`. -/
+theorem one_eightyone_le_log_eightyone_eighty :
+    (1 / 81 : ℝ) ≤ Real.log (81 / 80 : ℝ) := by
+  have h := Real.self_sub_one_le_mul_log (x := (81 : ℝ) / 80) (by norm_num)
+  have heq : (81 : ℝ) / 80 - 1 = 1 / 80 := by norm_num
+  rw [heq] at h
+  have hpos : (0 : ℝ) < 81 / 80 := by norm_num
+  have h2 : (1 : ℝ) / 80 / (81 / 80) ≤ Real.log (81 / 80) := by
+    rw [div_le_iff₀ hpos, mul_comm]
+    exact h
+  have heq2 : (1 : ℝ) / 80 / (81 / 80) = 1 / 81 := by norm_num
+  rwa [heq2] at h2
+
+/-- Upper bound for the near-one ratio `49/48`. -/
+theorem log_fortynine_fortyeight_le : Real.log (49 / 48 : ℝ) ≤ 1 / 48 := by
+  have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 49 / 48 by norm_num)
+  have heq : (49 : ℝ) / 48 - 1 = 1 / 48 := by norm_num
+  rwa [heq] at h
+
+/-- Lower bound for the near-one ratio `49/48`. -/
+theorem one_fortynine_le_log_fortynine_fortyeight :
+    (1 / 49 : ℝ) ≤ Real.log (49 / 48 : ℝ) := by
+  have h := Real.self_sub_one_le_mul_log (x := (49 : ℝ) / 48) (by norm_num)
+  have heq : (49 : ℝ) / 48 - 1 = 1 / 48 := by norm_num
+  rw [heq] at h
+  have hpos : (0 : ℝ) < 49 / 48 := by norm_num
+  have h2 : (1 : ℝ) / 48 / (49 / 48) ≤ Real.log (49 / 48) := by
+    rw [div_le_iff₀ hpos, mul_comm]
+    exact h
+  have heq2 : (1 : ℝ) / 48 / (49 / 48) = 1 / 49 := by norm_num
+  rwa [heq2] at h2
+
+/-- Upper bound for the near-one ratio `1331/1296`. -/
+theorem log_1331_1296_le : Real.log (1331 / 1296 : ℝ) ≤ 35 / 1296 := by
+  have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1331 / 1296 by norm_num)
+  have heq : (1331 : ℝ) / 1296 - 1 = 35 / 1296 := by norm_num
+  rwa [heq] at h
+
+/-- Lower bound for the near-one ratio `1331/1296`. -/
+theorem thirtyfive_1331_le_log_1331_1296 :
+    (35 / 1331 : ℝ) ≤ Real.log (1331 / 1296 : ℝ) := by
+  have h := Real.self_sub_one_le_mul_log (x := (1331 : ℝ) / 1296) (by norm_num)
+  have heq : (1331 : ℝ) / 1296 - 1 = 35 / 1296 := by norm_num
+  rw [heq] at h
+  have hpos : (0 : ℝ) < 1331 / 1296 := by norm_num
+  have h2 : (35 : ℝ) / 1296 / (1331 / 1296) ≤ Real.log (1331 / 1296) := by
+    rw [div_le_iff₀ hpos, mul_comm]
+    exact h
+  have heq2 : (35 : ℝ) / 1296 / (1331 / 1296) = 35 / 1331 := by norm_num
+  rwa [heq2] at h2
+
+/-- Exact identity reducing `log 5` to `log 2`, `log 3` and a near-one ratio. -/
+theorem log_five_eq_aux :
+    Real.log 5 = 4 * Real.log 3 - 4 * Real.log 2 - Real.log (81 / 80 : ℝ) := by
+  have h1 : Real.log 5 = Real.log 80 - Real.log 16 := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    norm_num
+  have h2 : Real.log 80 = Real.log 81 + Real.log (80 / 81 : ℝ) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  have h3 : Real.log 81 = 4 * Real.log 3 := by
+    have hpow : (81 : ℝ) = 3 ^ 4 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have h4 : Real.log 16 = 4 * Real.log 2 := by
+    have hpow : (16 : ℝ) = 2 ^ 4 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have h5 : Real.log (80 / 81 : ℝ) = -Real.log (81 / 80 : ℝ) := by
+    have hinv : (80 : ℝ) / 81 = (81 / 80)⁻¹ := by norm_num
+    rw [hinv, Real.log_inv]
+  linarith
+
+/-- Exact identity reducing `log 7`. -/
+theorem log_seven_eq_aux :
+    Real.log 7 = (4 * Real.log 2 + Real.log 3 + Real.log (49 / 48 : ℝ)) / 2 := by
+  have h1 : 2 * Real.log 7 = Real.log 49 := by
+    have hpow : (49 : ℝ) = 7 ^ 2 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have h2 : Real.log 49 = Real.log 48 + Real.log (49 / 48 : ℝ) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  have h3 : Real.log 48 = 4 * Real.log 2 + Real.log 3 := by
+    have hpow : (48 : ℝ) = 2 ^ 4 * 3 := by norm_num
+    rw [hpow, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  linarith
+
+/-- Exact identity reducing `log 11`. -/
+theorem log_eleven_eq_aux :
+    Real.log 11 = (4 * Real.log 2 + 4 * Real.log 3 + Real.log (1331 / 1296 : ℝ)) / 3 := by
+  have h1 : 3 * Real.log 11 = Real.log 1331 := by
+    have hpow : (1331 : ℝ) = 11 ^ 3 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have h2 : Real.log 1331 = Real.log 1296 + Real.log (1331 / 1296 : ℝ) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  have h3 : Real.log 1296 = 4 * Real.log 2 + 4 * Real.log 3 := by
+    have hpow : (1296 : ℝ) = 6 ^ 4 := by norm_num
+    rw [hpow, Real.log_pow]
+    have h6 : Real.log 6 = Real.log 2 + Real.log 3 := by
+      have hmul : (6 : ℝ) = 2 * 3 := by norm_num
+      rw [hmul, Real.log_mul (by norm_num) (by norm_num)]
+    rw [h6]
+    ring
+  linarith
+
+/-- `log 5` to four correct decimals. -/
+theorem log_five_lt_d4 : Real.log 5 < (1.6096 : ℝ) := by
+  rw [log_five_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := one_eightyone_le_log_eightyone_eighty
+  linarith
+
+theorem log_five_gt_d4 : (1.6093 : ℝ) < Real.log 5 := by
+  rw [log_five_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := log_eightyone_eighty_le
+  linarith
+
+/-- `log 7` to four correct decimals. -/
+theorem log_seven_lt_d4 : Real.log 7 < (1.9461 : ℝ) := by
+  rw [log_seven_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := log_fortynine_fortyeight_le
+  linarith
+
+theorem log_seven_gt_d4 : (1.9458 : ℝ) < Real.log 7 := by
+  rw [log_seven_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := one_fortynine_le_log_fortynine_fortyeight
+  linarith
+
+/-- `log 11` to four correct decimals. -/
+theorem log_eleven_lt_d4 : Real.log 11 < (2.3981 : ℝ) := by
+  rw [log_eleven_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := log_1331_1296_le
+  linarith
+
+theorem log_eleven_gt_d4 : (2.3977 : ℝ) < Real.log 11 := by
+  rw [log_eleven_eq_aux]
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have hr := thirtyfive_1331_le_log_1331_1296
+  linarith
+
+/-- `log (10/3)` to four correct decimals, using `log 10 = log 2 + log 5`. -/
+theorem log_ten_thirds_eq : Real.log (10 / 3 : ℝ) =
+    Real.log 2 + Real.log 5 - Real.log 3 := by
+  have h10 : Real.log 10 = Real.log 2 + Real.log 5 := by
+    have hmul : (10 : ℝ) = 2 * 5 := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num)]
+  have hdiv : Real.log (10 / 3 : ℝ) = Real.log 10 - Real.log 3 := by
+    rw [Real.log_div (by norm_num) (by norm_num)]
+  linarith
+
+theorem log_ten_thirds_lt_d4 : Real.log (10 / 3 : ℝ) < (1.2042 : ℝ) := by
+  rw [log_ten_thirds_eq]
+  have h2l := Real.log_two_lt_d9
+  have h3g := Real.log_three_gt_d9
+  have h5l := log_five_lt_d4
+  linarith
+
+theorem log_ten_thirds_gt_d4 : (1.2038 : ℝ) < Real.log (10 / 3 : ℝ) := by
+  rw [log_ten_thirds_eq]
+  have h2g := Real.log_two_gt_d9
+  have h3l := Real.log_three_lt_d9
+  have h5g := log_five_gt_d4
+  linarith
+
+
+/-! ### Small values of `sgH` and checkpoint sums for the base cases -/
+
+theorem sgH_five : sgH 5 = (2 / 5 : ℝ) := by
+  have hp : Nat.Prime 5 := by norm_num
+  have h := sgH_prime_pow (p := 5) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_seven : sgH 7 = (2 / 7 : ℝ) := by
+  have hp : Nat.Prime 7 := by norm_num
+  have h := sgH_prime_pow (p := 7) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_eleven : sgH 11 = (2 / 11 : ℝ) := by
+  have hp : Nat.Prime 11 := by norm_num
+  have h := sgH_prime_pow (p := 11) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_thirteen : sgH 13 = (2 / 13 : ℝ) := by
+  have hp : Nat.Prime 13 := by norm_num
+  have h := sgH_prime_pow (p := 13) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_seventeen : sgH 17 = (2 / 17 : ℝ) := by
+  have hp : Nat.Prime 17 := by norm_num
+  have h := sgH_prime_pow (p := 17) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_nineteen : sgH 19 = (2 / 19 : ℝ) := by
+  have hp : Nat.Prime 19 := by norm_num
+  have h := sgH_prime_pow (p := 19) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem sgH_nine : sgH 9 = (4 / 9 : ℝ) := by
+  have h := sgH_mul_of_ne_zero (m := 3) (n := 3) (by norm_num) (by norm_num)
+  rw [sgH_three] at h
+  have h9 : (9 : ℕ) = 3 * 3 := by norm_num
+  rw [h9, h]
+  norm_num
+
+theorem sgH_fifteen : sgH 15 = (4 / 15 : ℝ) := by
+  have h := sgH_mul_of_ne_zero (m := 3) (n := 5) (by norm_num) (by norm_num)
+  rw [sgH_three, sgH_five] at h
+  have h15 : (15 : ℕ) = 3 * 5 := by norm_num
+  rw [h15, h]
+  norm_num
+
+/-- The odd `sgH` sum up to 8. -/
+theorem sgHOddSum_eight : sgHOddSum 8 = 1 + 2 / 3 + 2 / 5 + (2 / 7 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 8 = {1, 3, 5, 7} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven]
+  norm_num
+
+theorem sgOddUpto_seven_eq_eight : sgOddUpto 7 = sgOddUpto 8 := by decide
+
+/-- The odd `sgH` sum up to 10. -/
+theorem sgHOddSum_ten :
+    sgHOddSum 10 = 1 + 2 / 3 + 2 / 5 + 2 / 7 + (4 / 9 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 10 = {1, 3, 5, 7, 9} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine]
+  norm_num
+
+theorem sgOddUpto_nine_eq_ten : sgOddUpto 9 = sgOddUpto 10 := by decide
+
+/-- The odd `sgH` sum up to 12. -/
+theorem sgHOddSum_twelve :
+    sgHOddSum 12 = 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + (2 / 11 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 12 = {1, 3, 5, 7, 9, 11} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine, sgH_eleven]
+  norm_num
+
+theorem sgOddUpto_eleven_eq_twelve : sgOddUpto 11 = sgOddUpto 12 := by decide
+
+/-- The odd `sgH` sum up to 14. -/
+theorem sgHOddSum_fourteen :
+    sgHOddSum 14 = 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + (2 / 13 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 14 = {1, 3, 5, 7, 9, 11, 13} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine, sgH_eleven, sgH_thirteen]
+  norm_num
+
+theorem sgOddUpto_thirteen_eq_fourteen : sgOddUpto 13 = sgOddUpto 14 := by decide
+
+/-- The odd `sgH` sum up to 16. -/
+theorem sgHOddSum_sixteen :
+    sgHOddSum 16 = 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + (4 / 15 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 16 = {1, 3, 5, 7, 9, 11, 13, 15} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine, sgH_eleven, sgH_thirteen,
+    sgH_fifteen]
+  norm_num
+
+theorem sgOddUpto_fifteen_eq_sixteen : sgOddUpto 15 = sgOddUpto 16 := by decide
+
+/-- The odd `sgH` sum up to 18. -/
+theorem sgHOddSum_eighteen :
+    sgHOddSum 18 =
+      1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + (2 / 17 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 18 = {1, 3, 5, 7, 9, 11, 13, 15, 17} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine, sgH_eleven, sgH_thirteen,
+    sgH_fifteen, sgH_seventeen]
+  norm_num
+
+theorem sgOddUpto_seventeen_eq_eighteen : sgOddUpto 17 = sgOddUpto 18 := by decide
+
+/-- The odd `sgH` sum up to 20. -/
+theorem sgHOddSum_twenty :
+    sgHOddSum 20 =
+      1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + 2 / 17 +
+        (2 / 19 : ℝ) := by
+  unfold sgHOddSum
+  rw [show sgOddUpto 20 = {1, 3, 5, 7, 9, 11, 13, 15, 17, 19} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  rw [sgH_one, sgH_three, sgH_five, sgH_seven, sgH_nine, sgH_eleven, sgH_thirteen,
+    sgH_fifteen, sgH_seventeen, sgH_nineteen]
+  norm_num
+
+theorem sgOddUpto_nineteen_eq_twenty : sgOddUpto 19 = sgOddUpto 20 := by decide
+
+
+/-! ### The strip-3 induction: refined lower bound for the odd `sgH` sum -/
+
+/-- The strip-3 linear coefficient, exact-equality balanced against the
+coprime-to-6 divisor sum closed form with shift `log(10/3)`. -/
+noncomputable def strip3g1 : ℝ :=
+  3 * (2 / 5 - (Real.log 7 + Real.log 11) / 18 + 3 / 20) - (2 / 3) * Real.log (10 / 3)
+
+/-- The strip-3 constant coefficient. -/
+noncomputable def strip3g0 : ℝ :=
+  3 * (((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 36 - Real.log 5 / 15 + 81 / 400) +
+    (Real.log (10 / 3)) ^ 2 / 3 - 2 * strip3g1 * Real.log (10 / 3)
+
+/-- The exact strip-3 algebra identity: with the exact-equality coefficients,
+`T(x) + (2/3)G(x - s) = G(x)` for the shift `s = log(10/3)`. -/
+theorem strip3_step_algebra (x : ℝ) :
+    x ^ 2 / 18 + (2 / 5 - (Real.log 7 + Real.log 11) / 18 + 3 / 20) * x +
+        (((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 36 - Real.log 5 / 15 + 81 / 400) +
+      (2 / 3) * ((x - Real.log (10 / 3)) ^ 2 / 6 + strip3g1 * (x - Real.log (10 / 3)) + strip3g0) =
+    x ^ 2 / 6 + strip3g1 * x + strip3g0 := by
+  simp only [strip3g0, strip3g1]
+  ring
+
+/-- The conversion factorization: the difference of `G` at two arguments
+factors through the difference of the arguments. -/
+theorem strip3_conv_factor (y x : ℝ) :
+    (y ^ 2 / 6 + strip3g1 * y + strip3g0) -
+        ((x - Real.log (10 / 3)) ^ 2 / 6 + strip3g1 * (x - Real.log (10 / 3)) + strip3g0) =
+      (y - (x - Real.log (10 / 3))) * ((y + (x - Real.log (10 / 3))) / 6 + strip3g1) := by
+  ring
+
+/-- Positivity of the strip-3 linear coefficient. -/
+theorem strip3g1_pos : (0 : ℝ) < strip3g1 := by
+  unfold strip3g1
+  have h7 := log_seven_lt_d4
+  have h11 := log_eleven_lt_d4
+  have hs := log_ten_thirds_lt_d4
+  linarith
+
+/-- The strip-3 linear coefficient to four decimals, lower. -/
+theorem strip3g1_gt : (0.1231 : ℝ) < strip3g1 := by
+  unfold strip3g1
+  have h7 := log_seven_lt_d4
+  have h11 := log_eleven_lt_d4
+  have hs := log_ten_thirds_lt_d4
+  linarith
+
+/-- The strip-3 linear coefficient to four decimals, upper. -/
+theorem strip3g1_lt : strip3g1 < (0.1236 : ℝ) := by
+  unfold strip3g1
+  have h7 := log_seven_gt_d4
+  have h11 := log_eleven_gt_d4
+  have hs := log_ten_thirds_gt_d4
+  linarith
+
+/-- Upper decimal bound on the strip-3 constant. -/
+theorem strip3g0_lt : strip3g0 < (1.2675 : ℝ) := by
+  have hg1l := strip3g1_gt
+  have hg1u := strip3g1_lt
+  have hg1pos := strip3g1_pos
+  have hs_l := log_ten_thirds_gt_d4
+  have hs_u := log_ten_thirds_lt_d4
+  have hs_pos : 0 < Real.log (10 / 3 : ℝ) := by linarith
+  have h7u := log_seven_lt_d4
+  have h7l := log_seven_gt_d4
+  have h11u := log_eleven_lt_d4
+  have h11l := log_eleven_gt_d4
+  have h5l := log_five_gt_d4
+  unfold strip3g0
+  have hs2 : (Real.log (10 / 3 : ℝ)) ^ 2 ≤ (1.2042 : ℝ) ^ 2 := by
+    have h := pow_le_pow_left₀ (le_of_lt hs_pos) (le_of_lt hs_u) 2
+    simpa using h
+  have h72 : (Real.log 7) ^ 2 ≤ (1.9461 : ℝ) ^ 2 := by
+    have hpos : 0 ≤ Real.log 7 := le_of_lt (by linarith : (0:ℝ) < Real.log 7)
+    have h := pow_le_pow_left₀ hpos (le_of_lt h7u) 2
+    simpa using h
+  have h112 : (Real.log 11) ^ 2 ≤ (2.3981 : ℝ) ^ 2 := by
+    have hpos : 0 ≤ Real.log 11 := le_of_lt (by linarith : (0:ℝ) < Real.log 11)
+    have h := pow_le_pow_left₀ hpos (le_of_lt h11u) 2
+    simpa using h
+  have hgs : 2 * strip3g1 * Real.log (10 / 3 : ℝ) ≥ 2 * 0.1231 * 1.2038 := by
+    have h1 : 0 ≤ Real.log (10 / 3 : ℝ) := le_of_lt hs_pos
+    have h2 := mul_le_mul_of_nonneg_right (le_of_lt hg1l) h1
+    have h3 : (0:ℝ) ≤ 2 := by norm_num
+    nlinarith [h2]
+  nlinarith [hs2, h72, h112, hgs]
+
+/-- Monotonicity of the closed form `G` on positive integers. -/
+theorem strip3G_mono {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) :
+    (Real.log a) ^ 2 / 6 + strip3g1 * (Real.log a) + strip3g0 ≤
+      (Real.log b) ^ 2 / 6 + strip3g1 * (Real.log b) + strip3g0 := by
+  have hla : 0 ≤ Real.log a := Real.log_nonneg (by exact_mod_cast ha)
+  have hlb : 0 ≤ Real.log b := Real.log_nonneg (by
+    exact_mod_cast le_trans ha hab)
+  have hmono : Real.log a ≤ Real.log b := by
+    have h1 : 0 < a := by omega
+    have hapos' : (0 : ℝ) < a := by exact_mod_cast h1
+    exact Real.log_le_log hapos' (by exact_mod_cast hab)
+  have hf1 : 0 ≤ Real.log b - Real.log a := by linarith
+  have hg1pos := strip3g1_pos
+  have hf2 : 0 ≤ (Real.log b + Real.log a) / 6 + strip3g1 := by linarith
+  have hdiff :
+      ((Real.log b) ^ 2 / 6 + strip3g1 * (Real.log b) + strip3g0) -
+          ((Real.log a) ^ 2 / 6 + strip3g1 * (Real.log a) + strip3g0) =
+        (Real.log b - Real.log a) * ((Real.log b + Real.log a) / 6 + strip3g1) := by
+    ring
+  have hprod := mul_nonneg hf1 hf2
+  linarith
+
+/-- Checkpoint numeric fact at `N = 8` for the strip-3 base cases. -/
+theorem strip3_base_eight :
+    (Real.log 8) ^ 2 / 6 + strip3g1 * (Real.log 8) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + (2 / 7 : ℝ) := by
+  have hdec : Real.log 8 = 3 * Real.log 2 := by
+    have hpow : (8 : ℝ) = 2 ^ 3 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have hu : Real.log 8 ≤ 2.0795 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    linarith
+  have hxnn : 0 ≤ Real.log 8 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 8) ^ 2 ≤ (2.0795 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 8 ≤ (0.1236 : ℝ) * 2.0795 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.0795 : ℝ) ^ 2 / 6 + 0.1236 * 2.0795 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + (2 / 7 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 10` for the strip-3 base cases. -/
+theorem strip3_base_ten :
+    (Real.log 10) ^ 2 / 6 + strip3g1 * (Real.log 10) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + (4 / 9 : ℝ) := by
+  have hdec : Real.log 10 = Real.log 2 + Real.log 5 := by
+    have hmul : (10 : ℝ) = 2 * 5 := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num)]
+  have hu : Real.log 10 ≤ 2.3028 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    have h5 := log_five_lt_d4
+    linarith
+  have hxnn : 0 ≤ Real.log 10 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 10) ^ 2 ≤ (2.3028 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 10 ≤ (0.1236 : ℝ) * 2.3028 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.3028 : ℝ) ^ 2 / 6 + 0.1236 * 2.3028 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + (4 / 9 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 12` for the strip-3 base cases. -/
+theorem strip3_base_twelve :
+    (Real.log 12) ^ 2 / 6 + strip3g1 * (Real.log 12) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + (2 / 11 : ℝ) := by
+  have hdec : Real.log 12 = 2 * Real.log 2 + Real.log 3 := by
+    have hpow : (12 : ℝ) = 2 ^ 2 * 3 := by norm_num
+    rw [hpow, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have hu : Real.log 12 ≤ 2.4850 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    have h3 := Real.log_three_lt_d9
+    linarith
+  have hxnn : 0 ≤ Real.log 12 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 12) ^ 2 ≤ (2.4850 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 12 ≤ (0.1236 : ℝ) * 2.4850 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.4850 : ℝ) ^ 2 / 6 + 0.1236 * 2.4850 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + (2 / 11 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 14` for the strip-3 base cases. -/
+theorem strip3_base_fourteen :
+    (Real.log 14) ^ 2 / 6 + strip3g1 * (Real.log 14) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + (2 / 13 : ℝ) := by
+  have hdec : Real.log 14 = Real.log 2 + Real.log 7 := by
+    have hmul : (14 : ℝ) = 2 * 7 := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num)]
+  have hu : Real.log 14 ≤ 2.6393 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    have h7 := log_seven_lt_d4
+    linarith
+  have hxnn : 0 ≤ Real.log 14 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 14) ^ 2 ≤ (2.6393 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 14 ≤ (0.1236 : ℝ) * 2.6393 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.6393 : ℝ) ^ 2 / 6 + 0.1236 * 2.6393 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + (2 / 13 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 16` for the strip-3 base cases. -/
+theorem strip3_base_sixteen :
+    (Real.log 16) ^ 2 / 6 + strip3g1 * (Real.log 16) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + (4 / 15 : ℝ) := by
+  have hdec : Real.log 16 = 4 * Real.log 2 := by
+    have hpow : (16 : ℝ) = 2 ^ 4 := by norm_num
+    rw [hpow, Real.log_pow]
+    norm_num
+  have hu : Real.log 16 ≤ 2.7726 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    linarith
+  have hxnn : 0 ≤ Real.log 16 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 16) ^ 2 ≤ (2.7726 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 16 ≤ (0.1236 : ℝ) * 2.7726 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.7726 : ℝ) ^ 2 / 6 + 0.1236 * 2.7726 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + (4 / 15 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 18` for the strip-3 base cases. -/
+theorem strip3_base_eighteen :
+    (Real.log 18) ^ 2 / 6 + strip3g1 * (Real.log 18) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + (2 / 17 : ℝ) := by
+  have hdec : Real.log 18 = Real.log 2 + 2 * Real.log 3 := by
+    have hpow : (18 : ℝ) = 2 * 3 ^ 2 := by norm_num
+    rw [hpow, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have hu : Real.log 18 ≤ 2.8904 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    have h3 := Real.log_three_lt_d9
+    linarith
+  have hxnn : 0 ≤ Real.log 18 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 18) ^ 2 ≤ (2.8904 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 18 ≤ (0.1236 : ℝ) * 2.8904 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.8904 : ℝ) ^ 2 / 6 + 0.1236 * 2.8904 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + (2 / 17 : ℝ) := by norm_num
+  linarith
+
+/-- Checkpoint numeric fact at `N = 20` for the strip-3 base cases. -/
+theorem strip3_base_twenty :
+    (Real.log 20) ^ 2 / 6 + strip3g1 * (Real.log 20) + strip3g0 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + 2 / 17 + (2 / 19 : ℝ) := by
+  have hdec : Real.log 20 = 2 * Real.log 2 + Real.log 5 := by
+    have hpow : (20 : ℝ) = 2 ^ 2 * 5 := by norm_num
+    rw [hpow, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have hu : Real.log 20 ≤ 2.9959 := by
+    rw [hdec]
+    have h2 := Real.log_two_lt_d9
+    have h5 := log_five_lt_d4
+    linarith
+  have hxnn : 0 ≤ Real.log 20 := Real.log_nonneg (by norm_num)
+  have hg1u := strip3g1_lt
+  have hg0u := strip3g0_lt
+  have hx2 : (Real.log 20) ^ 2 ≤ (2.9959 : ℝ) ^ 2 := pow_le_pow_left₀ hxnn hu 2
+  have hgx : strip3g1 * Real.log 20 ≤ (0.1236 : ℝ) * 2.9959 := by
+    have h1 : (0:ℝ) ≤ 0.1236 := by norm_num
+    exact mul_le_mul (le_of_lt hg1u) hu hxnn h1
+  have hfin : (2.9959 : ℝ) ^ 2 / 6 + 0.1236 * 2.9959 + 1.2675 ≤ 1 + 2 / 3 + 2 / 5 + 2 / 7 + 4 / 9 + 2 / 11 + 2 / 13 + 4 / 15 + 2 / 17 + (2 / 19 : ℝ) := by norm_num
+  linarith
+
+/-- The refined lower bound for the odd `sgH` sum: leading coefficient `1/6`
+in `(log N)^2`, valid for all `N ≥ 7`. The proof is a strong induction using
+the exact strip-3 recursion; the algebra is an exact identity with shift
+`log(10/3)`, and the cases `7 ≤ N ≤ 20` are the checkpoint base cases. -/
+theorem sgHOddSum_ge_log_sq_div_six_add_linear : ∀ N : ℕ, 7 ≤ N →
+    (Real.log N) ^ 2 / 6 + strip3g1 * (Real.log N) + strip3g0 ≤ sgHOddSum N := by
+  intro N
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro hN
+    by_cases hsmall : N < 21
+    · interval_cases N
+      · have h1 := strip3G_mono (a := 7) (b := 8) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 7 = sgHOddSum 8 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_seven_eq_eight]
+        rw [h3, sgHOddSum_eight]
+        exact h1.trans strip3_base_eight
+      · rw [sgHOddSum_eight]
+        exact strip3_base_eight
+      · have h1 := strip3G_mono (a := 9) (b := 10) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 9 = sgHOddSum 10 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_nine_eq_ten]
+        rw [h3, sgHOddSum_ten]
+        exact h1.trans strip3_base_ten
+      · rw [sgHOddSum_ten]
+        exact strip3_base_ten
+      · have h1 := strip3G_mono (a := 11) (b := 12) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 11 = sgHOddSum 12 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_eleven_eq_twelve]
+        rw [h3, sgHOddSum_twelve]
+        exact h1.trans strip3_base_twelve
+      · rw [sgHOddSum_twelve]
+        exact strip3_base_twelve
+      · have h1 := strip3G_mono (a := 13) (b := 14) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 13 = sgHOddSum 14 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_thirteen_eq_fourteen]
+        rw [h3, sgHOddSum_fourteen]
+        exact h1.trans strip3_base_fourteen
+      · rw [sgHOddSum_fourteen]
+        exact strip3_base_fourteen
+      · have h1 := strip3G_mono (a := 15) (b := 16) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 15 = sgHOddSum 16 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_fifteen_eq_sixteen]
+        rw [h3, sgHOddSum_sixteen]
+        exact h1.trans strip3_base_sixteen
+      · rw [sgHOddSum_sixteen]
+        exact strip3_base_sixteen
+      · have h1 := strip3G_mono (a := 17) (b := 18) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 17 = sgHOddSum 18 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_seventeen_eq_eighteen]
+        rw [h3, sgHOddSum_eighteen]
+        exact h1.trans strip3_base_eighteen
+      · rw [sgHOddSum_eighteen]
+        exact strip3_base_eighteen
+      · have h1 := strip3G_mono (a := 19) (b := 20) (by norm_num) (by norm_num)
+        have h3 : sgHOddSum 19 = sgHOddSum 20 := by
+          unfold sgHOddSum
+          rw [sgOddUpto_nineteen_eq_twenty]
+        rw [h3, sgHOddSum_twenty]
+        exact h1.trans strip3_base_twenty
+      · rw [sgHOddSum_twenty]
+        exact strip3_base_twenty
+    · have hbig : 21 ≤ N := by omega
+      have hMlt : N / 3 < N := by omega
+      have hM7 : 7 ≤ N / 3 := by omega
+      have ihM := ih (N / 3) hMlt hM7
+      have hrec := sgHOddSum_eq_cop6_add_two_thirds N
+      have hN11 : 11 ≤ N := by omega
+      have hT := cop6TauSum_ge_log_sq_div_eighteen_add_linear hN11
+      have hTchain := sum_cop6_tau_div_le_sgHCop6Sum N
+      have hdiv : 3 * N ≤ 10 * (N / 3) := by omega
+      have hcast : (3 : ℝ) / 10 * N ≤ ((N / 3 : ℕ) : ℝ) := by
+        have h1 : (3 : ℝ) * N ≤ 10 * ((N / 3 : ℕ) : ℝ) := by exact_mod_cast hdiv
+        linarith
+      have hposM : (0 : ℝ) < ((N / 3 : ℕ) : ℝ) := by
+        have h1 : 0 < N / 3 := by omega
+        exact_mod_cast h1
+      have hconv1 : Real.log ((3 / 10 : ℝ) * N) ≤ Real.log ((N / 3 : ℕ) : ℝ) := by
+        have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have hpos_arg : (0 : ℝ) < (3 / 10 : ℝ) * N := by positivity
+        exact Real.log_le_log hpos_arg hcast
+      have hconv2 : Real.log ((3 / 10 : ℝ) * N) = Real.log N - Real.log (10 / 3 : ℝ) := by
+        have hposN : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have h1 : Real.log ((3 / 10 : ℝ) * N) = Real.log (3 / 10 : ℝ) + Real.log N := by
+          rw [Real.log_mul (by norm_num) (ne_of_gt hposN)]
+        have h2 : Real.log (3 / 10 : ℝ) = -Real.log (10 / 3 : ℝ) := by
+          have hi : (3 : ℝ) / 10 = ((10 / 3 : ℝ))⁻¹ := by norm_num
+          rw [hi, Real.log_inv]
+        linarith
+      have hyge : Real.log N - Real.log (10 / 3 : ℝ) ≤ Real.log ((N / 3 : ℕ) : ℝ) := by
+        linarith [hconv1, hconv2]
+      have hxge : Real.log 21 ≤ Real.log N := by
+        have hle : (21 : ℝ) ≤ N := by exact_mod_cast hbig
+        exact Real.log_le_log (by norm_num) hle
+      have hlog21 : Real.log 21 = Real.log 3 + Real.log 7 := by
+        have hmul : (21 : ℝ) = 3 * 7 := by norm_num
+        rw [hmul, Real.log_mul (by norm_num) (by norm_num)]
+      have hsu := log_ten_thirds_lt_d4
+      have hg1 := strip3g1_gt
+      have hl3 := Real.log_three_gt_d9
+      have hl7 := log_seven_gt_d4
+      have hf2 : (0 : ℝ) ≤ (Real.log ((N / 3 : ℕ) : ℝ) + (Real.log N - Real.log (10 / 3 : ℝ))) / 6 + strip3g1 := by
+        nlinarith [hyge, hxge, hlog21, hl3, hl7, hsu, hg1]
+      have hf1 : (0 : ℝ) ≤ Real.log ((N / 3 : ℕ) : ℝ) - (Real.log N - Real.log (10 / 3 : ℝ)) := by
+        linarith
+      have hconv := strip3_conv_factor (Real.log ((N / 3 : ℕ) : ℝ)) (Real.log N)
+      have hprod := mul_nonneg hf1 hf2
+      have halg := strip3_step_algebra (Real.log N)
+      rw [hrec]
+      linarith
+
+/-! ### The refined dyadic induction -/
+
+/-- The strip-2 linear coefficient. -/
+noncomputable def strip2f1 : ℝ := 2 * (strip3g1 - (1 / 3) * Real.log 2)
+
+/-- The strip-2 constant coefficient. -/
+noncomputable def strip2f0 : ℝ :=
+  2 * strip3g0 + (1 / 3) * (Real.log 2) ^ 2 - strip2f1 * Real.log 2
+
+/-- The exact strip-2 algebra identity: `G(x) + (1/2)F(x - log 2) = F(x)`. -/
+theorem strip2_step_algebra (x : ℝ) :
+    x ^ 2 / 6 + strip3g1 * x + strip3g0 +
+        (1 / 2) * ((x - Real.log 2) ^ 2 / 3 + strip2f1 * (x - Real.log 2) + strip2f0) =
+      x ^ 2 / 3 + strip2f1 * x + strip2f0 := by
+  simp only [strip2f0, strip2f1]
+  ring
+
+/-- Lower decimal bound for the strip-2 linear coefficient. -/
+theorem strip2f1_gt : (-0.2160 : ℝ) < strip2f1 := by
+  have hg1 := strip3g1_gt
+  have h2 := Real.log_two_lt_d9
+  unfold strip2f1
+  linarith
+
+/-- Upper decimal bound for the strip-2 linear coefficient. -/
+theorem strip2f1_lt : strip2f1 < (-0.2148 : ℝ) := by
+  have hg1 := strip3g1_lt
+  have h2 := Real.log_two_gt_d9
+  unfold strip2f1
+  linarith
+
+/-- Lower decimal bound on the strip-3 constant. -/
+theorem strip3g0_gt : (1.2655 : ℝ) < strip3g0 := by
+  have hg1l := strip3g1_gt
+  have hg1u := strip3g1_lt
+  have hg1pos := strip3g1_pos
+  have hs_l := log_ten_thirds_gt_d4
+  have hs_u := log_ten_thirds_lt_d4
+  have hs_pos : 0 < Real.log (10 / 3 : ℝ) := by linarith
+  have h7u := log_seven_lt_d4
+  have h7l := log_seven_gt_d4
+  have h11u := log_eleven_lt_d4
+  have h11l := log_eleven_gt_d4
+  have h5u := log_five_lt_d4
+  unfold strip3g0
+  have hs2l : (1.2038 : ℝ) ^ 2 ≤ (Real.log (10 / 3 : ℝ)) ^ 2 := by
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1.2038) (le_of_lt hs_l) 2
+    simpa using h
+  have h72l : (1.9458 : ℝ) ^ 2 ≤ (Real.log 7) ^ 2 := by
+    have hpos : 0 ≤ Real.log 7 := le_of_lt (by linarith : (0:ℝ) < Real.log 7)
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1.9458) (le_of_lt h7l) 2
+    simpa using h
+  have h112l : (2.3977 : ℝ) ^ 2 ≤ (Real.log 11) ^ 2 := by
+    have hpos : 0 ≤ Real.log 11 := le_of_lt (by linarith : (0:ℝ) < Real.log 11)
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2.3977) (le_of_lt h11l) 2
+    simpa using h
+  have hgs : 2 * strip3g1 * Real.log (10 / 3 : ℝ) ≤ 2 * 0.1236 * 1.2042 := by
+    have h1 : 0 ≤ Real.log (10 / 3 : ℝ) := le_of_lt hs_pos
+    nlinarith [mul_le_mul_of_nonneg_right (le_of_lt hg1u) h1]
+  nlinarith [hs2l, h72l, h112l, hgs]
+
+/-- Upper decimal bound on the strip-2 constant. -/
+theorem strip2f0_lt : strip2f0 < (2.8449 : ℝ) := by
+  have hg0u := strip3g0_lt
+  have hf1l := strip2f1_gt
+  have h2l := Real.log_two_lt_d9
+  have h2g := Real.log_two_gt_d9
+  have h2pos : 0 < Real.log 2 := by linarith
+  unfold strip2f0
+  have hsq : (Real.log 2) ^ 2 ≤ (0.6931471808 : ℝ) ^ 2 := by
+    have h := pow_le_pow_left₀ (le_of_lt h2pos) (le_of_lt h2l) 2
+    simpa using h
+  have hprod : -strip2f1 * Real.log 2 ≤ 0.2160 * 0.6931471808 := by
+    have hf1neg : 0 ≤ -strip2f1 := by
+      have hf1u := strip2f1_lt
+      linarith
+    have h1 : -strip2f1 ≤ 0.2160 := by linarith
+    have h2nn : 0 ≤ Real.log 2 := le_of_lt h2pos
+    exact mul_le_mul h1 (le_of_lt h2l) h2nn (by norm_num)
+  nlinarith [hsq, hprod]
+
+/-- The `sgH` sum up to 4. -/
+theorem sgHIccSum_four : sgHIccSum 4 = (29 / 12 : ℝ) := by
+  unfold sgHIccSum
+  rw [show Finset.Icc 1 4 = {1, 2, 3, 4} from by decide]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  have h4 : sgH 4 = (1 / 4 : ℝ) := by
+    have h := sgH_mul_of_ne_zero (m := 2) (n := 2) (by norm_num) (by norm_num)
+    rw [sgH_two] at h
+    have h4e : (4 : ℕ) = 2 * 2 := by norm_num
+    rw [h4e, h]
+    norm_num
+  rw [sgH_one, sgH_two, sgH_three, h4]
+  norm_num
+
+/-- The refined dyadic lower bound for the full `sgH` sum at powers of two,
+with leading coefficient `1/3` and the geometrically decaying correction. -/
+theorem sgHIccSum_two_pow_ge_refined : ∀ k : ℕ, 2 ≤ k →
+    (((k : ℝ) * Real.log 2) ^ 2 / 3 + strip2f1 * ((k : ℝ) * Real.log 2) + strip2f0) -
+        4 * (1 / 2 : ℝ) ^ k ≤
+      sgHIccSum (2 ^ k) := by
+  intro k
+  induction k with
+  | zero => intro hk; omega
+  | succ k ih =>
+    intro hk
+    by_cases hk2 : k + 1 = 2
+    · -- base case k + 1 = 2
+      have hk1val : k = 1 := by omega
+      subst hk1val
+      have hs : (2 : ℕ) ^ (1 + 1) = 4 := by norm_num
+      rw [hs, sgHIccSum_four]
+      have hf1l := strip2f1_gt
+      have hf1u := strip2f1_lt
+      have hf0u := strip2f0_lt
+      have h2l := Real.log_two_lt_d9
+      have h2g := Real.log_two_gt_d9
+      norm_num
+      nlinarith
+    · have hk2' : 2 ≤ k := by omega
+      have ihk := ih hk2'
+      have hrec0 := sgHIccSum_two_pow_eq_odd_add_half_pred (k := k + 1) (by omega)
+      have hrec : sgHIccSum (2 ^ (k + 1)) =
+          sgHOddSum (2 ^ (k + 1)) + (1 / 2 : ℝ) * sgHIccSum (2 ^ k) := by
+        simpa using hrec0
+      have h7pow : 7 ≤ 2 ^ (k + 1) := by
+        have h8 : 8 ≤ 2 ^ (k + 1) := by
+          have h3 : 3 ≤ k + 1 := by omega
+          have h := Nat.pow_le_pow_right (by norm_num : 0 < 2) h3
+          have h8e : 2 ^ 3 = 8 := by norm_num
+          rw [h8e] at h
+          exact h
+        omega
+      have hodd0 := sgHOddSum_ge_log_sq_div_six_add_linear (2 ^ (k + 1)) h7pow
+      rw [log_two_pow_nat (k + 1)] at hodd0
+      have halg := strip2_step_algebra (((k + 1 : ℕ) : ℝ) * Real.log 2)
+      have hxprev : (((k + 1 : ℕ) : ℝ) * Real.log 2) - Real.log 2 = (k : ℝ) * Real.log 2 := by
+        have hcast : (((k + 1 : ℕ) : ℝ)) = (k : ℝ) + 1 := by norm_num
+        rw [hcast]
+        ring
+      rw [hxprev] at halg
+      rw [hrec]
+      have hpow2 : (1 / 2 : ℝ) ^ (k + 1) = (1 / 2) * (1 / 2 : ℝ) ^ k := by
+        rw [pow_succ]
+        ring
+      rw [hpow2]
+      linarith
+
+/-- The refined lower bound for the truncated Selberg denominator at dyadic
+cutoffs: leading coefficient `1/3`. -/
+theorem truncatedSelbergDenominator_ge_refined
+    (x z k : ℕ) (hz : 2 ^ k ≤ z) (hk : 2 ≤ k) :
+    (Real.log (2 ^ k : ℕ)) ^ 2 / 3 + strip2f1 * Real.log (2 ^ k : ℕ) + strip2f0 -
+        4 * (1 / 2 : ℝ) ^ k ≤
+      truncatedSelbergDenominator (sgBoundingSieve x z) (2 ^ k) := by
+  rw [log_two_pow_nat k]
+  have hS := sgHIccSum_two_pow_ge_refined k hk
+  have hR1 : 1 ≤ 2 ^ k := by
+    have hpos : 0 < 2 ^ k := by positivity
+    omega
+  have hden := sum_sgH_Icc_le_truncatedSelbergDenominator x z (2 ^ k) hz hR1
+  exact hS.trans hden
+
+
 end PsiQ2
+
