@@ -609,6 +609,11 @@ import PsiQ2.SophieGermain.FullIntervalBound
 #print axioms PsiQ2.sgFactorIntervalX0
 #print axioms PsiQ2.brunTitchmarsh_input_of_mem_sgPrimePowerInterval
 #print axioms PsiQ2.sgFactorIntervalCount_le_width_factor_mul_sum_inv
+#print axioms PsiQ2.sgFactorIntervalCount_le_width_witness
+#print axioms PsiQ2.sgAlphaWidthWitness
+#print axioms PsiQ2.sgAlphaWidthWitness_ge_nineteen
+#print axioms PsiQ2.one_div_sgAlphaWidthWitness_lt
+#print axioms PsiQ2.sgFactorIntervalCutoff
 #print axioms PsiQ2.sgFactorIntervalCount_le
 #print axioms PsiQ2.exists_width_witness
 #print axioms PsiQ2.sgFactorIntervalCount_le_eventually

@@ -316,7 +316,7 @@ is the larger of the Brun--Titchmarsh threshold and the width-adapted
 Mertens threshold.  This bound is on the true `x/log x` scale for the full
 population; the sharper `x/(log x)^2` scale applies only after imposing the
 small-prime survivor condition. -/
-theorem sgFactorIntervalCount_le
+theorem sgFactorIntervalCount_le_width_witness
     (x M : ℕ) {α β : ℝ} (hα : 0 < α)
     (hM : 19 ≤ M) (hMα : (1 : ℝ) / M < α) (hαβ : α < β) (hβ : β ≤ 1 / 2)
     (hx : max sgFactorIntervalX0 (sgWidthX0 M) ≤ x) :
@@ -356,6 +356,52 @@ theorem sgFactorIntervalCount_le
         ring
 
 
+
+/-- A completely explicit integer width witness for a positive logarithmic
+endpoint `α`.  The additive margin avoids any rounding boundary issues. -/
+noncomputable def sgAlphaWidthWitness (α : ℝ) : ℕ := ⌈(1 : ℝ) / α⌉₊ + 20
+
+theorem sgAlphaWidthWitness_ge_nineteen (α : ℝ) :
+    19 ≤ sgAlphaWidthWitness α := by
+  unfold sgAlphaWidthWitness
+  omega
+
+/-- The explicit ceiling witness satisfies the required width inequality. -/
+theorem one_div_sgAlphaWidthWitness_lt {α : ℝ} (hα : 0 < α) :
+    (1 : ℝ) / (sgAlphaWidthWitness α : ℝ) < α := by
+  unfold sgAlphaWidthWitness
+  have hinvpos : 0 < (1 : ℝ) / α := div_pos zero_lt_one hα
+  have hceil : (1 : ℝ) / α ≤ (⌈(1 : ℝ) / α⌉₊ : ℝ) :=
+    Nat.le_ceil ((1 : ℝ) / α)
+  have hltbase : (1 : ℝ) / α < (((⌈(1 : ℝ) / α⌉₊ + 20 : ℕ) : ℝ)) := by
+    have hcast : (((⌈(1 : ℝ) / α⌉₊ + 20 : ℕ) : ℝ)) =
+        (⌈(1 : ℝ) / α⌉₊ : ℝ) + 20 := by
+      norm_num
+    rw [hcast]
+    linarith
+  have hrec := one_div_lt_one_div_of_lt hinvpos hltbase
+  have hinvinv : (1 : ℝ) / ((1 : ℝ) / α) = α := one_div_one_div α
+  rwa [hinvinv] at hrec
+
+/-- An explicit cutoff for fixed `α`, before the finite-width theorem is
+repackaged existentially.  This is intentionally very large: it uses the
+uniform width-adapted cutoff already needed for the explicit Mertens input. -/
+noncomputable def sgFactorIntervalCutoff (α : ℝ) : ℕ :=
+  max sgFactorIntervalX0 (sgWidthX0 (sgAlphaWidthWitness α))
+
+/-- The full-population interval bound at a completely explicit cutoff.  For
+fixed `α`, this cutoff is `max (2^512) (sgWidthX0 (⌈1/α⌉₊+20))`. -/
+theorem sgFactorIntervalCount_le
+    (x : ℕ) {α β : ℝ} (hα : 0 < α) (hαβ : α < β) (hβ : β ≤ 1 / 2)
+    (hx : sgFactorIntervalCutoff α ≤ x) :
+    (sgFactorIntervalCount x α β : ℝ) ≤
+      ((416 / (1 - β)) * ((x : ℝ) / Real.log (x : ℝ))) *
+        (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
+  dsimp [sgFactorIntervalCutoff] at hx
+  exact sgFactorIntervalCount_le_width_witness x (sgAlphaWidthWitness α) hα
+    (sgAlphaWidthWitness_ge_nineteen α) (one_div_sgAlphaWidthWitness_lt hα)
+    hαβ hβ hx
+
 /-- A large integer witness placing `1/M` below a positive logarithmic
 endpoint `α`. -/
 theorem exists_width_witness {α : ℝ} (hα : 0 < α) :
@@ -383,7 +429,7 @@ theorem sgFactorIntervalCount_le_eventually
           (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
   obtain ⟨M, hM, hMα⟩ := exists_width_witness hα
   refine ⟨max sgFactorIntervalX0 (sgWidthX0 M), fun x hx => ?_⟩
-  exact sgFactorIntervalCount_le x M hα hM hMα hαβ hβ hx
+  exact sgFactorIntervalCount_le_width_witness x M hα hM hMα hαβ hβ hx
 
 /-- The full population is on the `x/log x` scale for fixed interval widths.
 This is the correct order-compatible upper scale; the smaller
@@ -406,7 +452,7 @@ theorem sgFactorIntervalCount_isBigO
   refine Asymptotics.IsBigO.of_bound C ?_
   filter_upwards [Filter.eventually_ge_atTop x₀] with x hx
   have hxW : sgWidthX0 M ≤ x := (le_max_right _ _).trans hx
-  have hbound := sgFactorIntervalCount_le x M hα hM hMα hαβ hβ hx
+  have hbound := sgFactorIntervalCount_le_width_witness x M hα hM hMα hαβ hβ hx
   have hy0two : 2 ≤ brunTitchmarshY0 := by
     unfold brunTitchmarshY0
     norm_num

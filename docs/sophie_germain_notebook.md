@@ -360,19 +360,23 @@ sgFactorIntervalCount x α β
 ```
 
 count prime `n ≤ x` for which some prime `ℓ ∈ (x^α,x^β]` divides `2n+1`.
-There is deliberately no survivor condition.  A purported general bound of
-order `x/(log x)^2` is false.  The Brun--Titchmarsh summation naturally gives
-`x/log x` times
+There is deliberately no survivor condition.  The `x/(log x)^2` scale is the
+wrong scale for this full population.  The immediate upper-bound point is that
+the Brun--Titchmarsh summation naturally gives `x/log x` times
 
 ```text
 Σ_{x^α<ℓ≤x^β, ℓ prime} 1/ℓ,
 ```
 
 and this reciprocal sum does not tend to zero: by Mertens' theorem it is
-`log(β/α)+o(1)`.  Thus no extra factor of `1/log x` is available for the full
-population.  Requiring `2n+1` to survive the small-prime sieve is what costs
-approximately one further logarithmic factor and produces the survivor scale
-of Brief 31.
+`log(β/α)+o(1)`.  Thus the proposed route has no extra factor of `1/log x`
+available for the full population.  Requiring `2n+1` to survive the
+small-prime sieve is what costs approximately one further logarithmic factor
+and produces the survivor scale of Brief 31.  This repository does not prove a
+lower bound disproving every conceivable `x/(log x)^2` upper estimate; that
+would require the level-of-distribution input discussed below.  The correction
+recorded here is that the full-population upper-bound scale established and
+expected is `x/log x`, while the smaller scale is special to survivors.
 
 The reusable prime-modulus Brun--Titchmarsh input is formalized in
 `SophieGermain/BrunTitchmarsh.lean` and
@@ -412,8 +416,18 @@ sgFactorIntervalCount x α β ≤
 
 The coefficient is the explicit form of `K(β)=16C/(1-β)` for the proved value
 `C=26`.  The width-adapted cutoff `sgWidthX0 M` is the one recorded in the
-survivor section.  The theorem `sgFactorIntervalCount_le_eventually` packages
-the same estimate with an existential cutoff for fixed `α,β`, and
+survivor section.  The canonical choice `M=⌈1/α⌉₊+20` is formalized as
+`sgAlphaWidthWitness α`; with it,
+
+```lean
+sgFactorIntervalCutoff α =
+  max sgFactorIntervalX0 (sgWidthX0 (sgAlphaWidthWitness α)),
+```
+
+and `sgFactorIntervalCount_le` is the completely explicit cutoff version.
+The witness-parameterized form is `sgFactorIntervalCount_le_width_witness`.
+The theorem `sgFactorIntervalCount_le_eventually` packages the same estimate
+with an existential cutoff for fixed `α,β`, and
 `sgFactorIntervalCount_isBigO` records the corresponding
 `O_{α,β}(x/log x)` statement.  A matching lower bound of order `x/log x` would
 require level-of-distribution input of Bombieri--Vinogradov type and is outside
