@@ -16,6 +16,18 @@ noncomputable section
 open Finset
 open Filter Asymptotics
 
+/-! # The full companion-factor interval population
+
+This file counts prime inputs `n` for which `2*n+1` has a prime factor in a
+multiplicative interval `(x^α, x^β]`, with no small-prime survivor condition.
+The resulting upper scale is `x/log x`, not `x/(log x)^2`: the reciprocal sum
+over the interval primes is width-dependent but constant-order in `x`.  The
+smaller scale in this development belongs only to the survivor-restricted
+counts of Brief 31.  A matching lower bound of order `x/log x` would require
+level-of-distribution input of Bombieri--Vinogradov type and is outside the
+scope of this file.
+-/
+
 namespace PsiQ2
 
 /-- Prime inputs `n ≤ x` for which some prime `ℓ ∈ (x^α, x^β]` divides the
@@ -301,7 +313,9 @@ theorem sgFactorIntervalCount_le_width_factor_mul_sum_inv
 /-- The full-population companion-factor interval bound.  Here `M` is an
 explicit integer witnessing the logarithmic lower endpoint scale; the cutoff
 is the larger of the Brun--Titchmarsh threshold and the width-adapted
-Mertens threshold. -/
+Mertens threshold.  This bound is on the true `x/log x` scale for the full
+population; the sharper `x/(log x)^2` scale applies only after imposing the
+small-prime survivor condition. -/
 theorem sgFactorIntervalCount_le
     (x M : ℕ) {α β : ℝ} (hα : 0 < α)
     (hM : 19 ≤ M) (hMα : (1 : ℝ) / M < α) (hαβ : α < β) (hβ : β ≤ 1 / 2)
