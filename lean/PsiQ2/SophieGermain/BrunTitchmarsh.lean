@@ -631,7 +631,75 @@ theorem truncatedSelbergDenominator_primesAP_eq_sum_squarefree_except
       (primesAPBoundingSieve x z ℓ a).selbergTerms d) = _
   rw [hset]
 
+
+theorem Icc_notdvd_subset_biUnion_powerBlock_except (R ℓ : ℕ) :
+    ((Finset.Icc 1 R).filter fun n => ¬ ℓ ∣ n) ⊆ (apSquarefreeUpto R ℓ).biUnion
+      (fun d => (d ^ R).divisors.filter (fun n => d ∣ n)) := by
+  intro n hn
+  have hnnot : ¬ ℓ ∣ n := (Finset.mem_filter.mp hn).2
+  have hnI := Finset.mem_filter.mp hn |>.1
+  have hnpos : 0 < n := (Finset.mem_Icc.mp hnI).1
+  have hnR : n ≤ R := (Finset.mem_Icc.mp hnI).2
+  let d : ℕ := sgRad n
+  have hdpos : 0 < d := sgRad_pos n
+  have hdle : d ≤ R := (sgRad_le_of_pos hnpos).trans hnR
+  have hdnot : ¬ ℓ ∣ d := by
+    intro hld
+    exact hnnot (hld.trans (sgRad_dvd n))
+  have hdmem : d ∈ apSquarefreeUpto R ℓ := by
+    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr ⟨hdpos, hdle⟩, sgRad_squarefree n⟩, hdnot⟩
+  exact Finset.mem_biUnion.mpr ⟨d, hdmem, mem_powerBlock_sgRad hnpos hnR⟩
+
+theorem sum_apH_Icc_notdvd_le_sum_squarefree_radPowerSum_except
+    (R ℓ : ℕ) (hR : 1 ≤ R) :
+    (∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), apH n) ≤
+      ∑ d ∈ apSquarefreeUpto R ℓ, apRadPowerSum R d := by
+  let block : ℕ → Finset ℕ := fun d => (d ^ R).divisors.filter (fun n => d ∣ n)
+  have hpair : (↑(apSquarefreeUpto R ℓ) : Set ℕ).PairwiseDisjoint block := by
+    intro d hd e he hne
+    have hddata := Finset.mem_filter.mp (Finset.mem_filter.mp hd).1
+    have hedata := Finset.mem_filter.mp (Finset.mem_filter.mp he).1
+    exact disjoint_powerBlock_of_ne (by omega)
+      (ne_of_gt (Finset.mem_Icc.mp hddata.1).1)
+      (ne_of_gt (Finset.mem_Icc.mp hedata.1).1)
+      hddata.2 hedata.2 hne
+  have hsumsubset :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Icc_notdvd_subset_biUnion_powerBlock_except R ℓ)
+      (fun i hi hit => apH_nonneg i)
+  calc
+    (∑ n ∈ (Finset.Icc 1 R).filter fun n => ¬ ℓ ∣ n, apH n) ≤
+        ∑ n ∈ (apSquarefreeUpto R ℓ).biUnion block, apH n := hsumsubset
+    _ = ∑ d ∈ apSquarefreeUpto R ℓ, ∑ n ∈ block d, apH n :=
+        Finset.sum_biUnion hpair
+    _ = ∑ d ∈ apSquarefreeUpto R ℓ, apRadPowerSum R d := by
+        refine Finset.sum_congr rfl fun d hd => ?_
+        rfl
+
+theorem sum_squarefree_radPowerSum_le_truncatedSelbergDenominator_primesAP
+    (x z ℓ a R : ℕ) (hℓ : ℓ.Prime) (hz : R ≤ z) :
+    (∑ d ∈ apSquarefreeUpto R ℓ, apRadPowerSum R d) ≤
+      truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R := by
+  rw [truncatedSelbergDenominator_primesAP_eq_sum_squarefree_except x z ℓ a R hℓ hz]
+  refine Finset.sum_le_sum fun d hd => ?_
+  have houter := Finset.mem_filter.mp hd
+  have hdata := Finset.mem_filter.mp houter.1
+  have hsq : Squarefree d := hdata.2
+  have hdle : d ≤ R := (Finset.mem_Icc.mp hdata.1).2
+  exact apRadPowerSum_le_primesAPSelbergTerms R x z ℓ a
+    (dvd_primorialExcept_of_squarefree_le_notdvd hsq (hdle.trans hz) houter.2)
+
+/-- The radical-expansion lower bound for the progression-sieve denominator,
+before the final harmonic estimate. -/
+theorem sum_apH_Icc_notdvd_le_truncatedSelbergDenominator_primesAP
+    (x z ℓ a R : ℕ) (hℓ : ℓ.Prime) (hz : R ≤ z) (hR : 1 ≤ R) :
+    (∑ n ∈ (Finset.Icc 1 R).filter fun n => ¬ ℓ ∣ n, apH n) ≤
+      truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R := by
+  exact (sum_apH_Icc_notdvd_le_sum_squarefree_radPowerSum_except R ℓ hR).trans
+    (sum_squarefree_radPowerSum_le_truncatedSelbergDenominator_primesAP x z ℓ a R hℓ hz)
+
 end PsiQ2
+
 
 
 
