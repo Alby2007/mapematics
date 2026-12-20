@@ -204,13 +204,17 @@ theorem cop6_inv_sum_eq_chain_sums (N : ℕ) :
 
 /-- Chain-length facts: the telescoped endpoints dominate `log(N + 1)`. -/
 theorem six_mul_count_one_ge (N : ℕ) :
-    (N : ℝ) + 1 ≤ 6 * (((N + 5) / 6 : ℕ) : ℝ) + 1 := by
+    ((N + 1 : ℕ) : ℝ) ≤ 6 * (((N + 5) / 6 : ℕ) : ℝ) + 1 := by
   have h : N + 1 ≤ 6 * ((N + 5) / 6) + 1 := by omega
+  have h2 : ((N + 1 : ℕ) : ℝ) = (N : ℝ) + 1 := by norm_num
+  rw [h2]
   exact_mod_cast h
 
 theorem six_mul_count_five_ge (N : ℕ) :
-    (N : ℝ) + 1 ≤ 6 * (((N + 1) / 6 : ℕ) : ℝ) + 5 := by
+    ((N + 1 : ℕ) : ℝ) ≤ 6 * (((N + 1) / 6 : ℕ) : ℝ) + 5 := by
   have h : N + 1 ≤ 6 * ((N + 1) / 6) + 5 := by omega
+  have h2 : ((N + 1 : ℕ) : ℝ) = (N : ℝ) + 1 := by norm_num
+  rw [h2]
   exact_mod_cast h
 
 
@@ -238,5 +242,98 @@ theorem cop6_chain_inv_ge (r : ℕ) (hr : 1 ≤ r) (m : ℕ) (hm : 1 ≤ m) :
       have harg : 6 * ((m : ℝ) + 1) + r = (6 * (m : ℝ) + r) + 6 := by ring
       rw [harg]
       linarith
+
+
+/-- Numerical fact used in the small-`N` cases: `log 5 ≤ 33/20`.
+Proved from `log 2 < 0.6931471808` and the linear logarithm bound. -/
+theorem log_five_le_thirtythree_twenty :
+    Real.log 5 ≤ (33 / 20 : ℝ) := by
+  have ht := Real.log_two_lt_d9
+  have h54 : Real.log (5 / 4 : ℝ) ≤ 1 / 4 := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 5 / 4 by norm_num)
+    have heq : (5 : ℝ) / 4 - 1 = 1 / 4 := by norm_num
+    rwa [heq] at h
+  have hlog5 : Real.log 5 = 2 * Real.log 2 + Real.log (5 / 4 : ℝ) := by
+    have h4 : (4 : ℝ) = 2 ^ 2 := by norm_num
+    have hmul : (5 : ℝ) = 4 * (5 / 4) := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num), h4,
+      Real.log_pow]
+    norm_num
+  linarith
+
+/-- Numerical fact: `log 7 + log 11 ≤ 9/2`, via `log 77 = log 64 + log(77/64)`
+and the linear logarithm bound. -/
+theorem log_seven_add_log_eleven_le :
+    Real.log 7 + Real.log 11 ≤ (9 / 2 : ℝ) := by
+  have ht := Real.log_two_lt_d9
+  have h77 : Real.log 7 + Real.log 11 = Real.log 77 := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  have hlin : Real.log ((77 : ℝ) / 64) ≤ 13 / 64 := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 77 / 64 by norm_num)
+    have heq : (77 : ℝ) / 64 - 1 = 13 / 64 := by norm_num
+    rwa [heq] at h
+  have hexp : Real.log 77 = 6 * Real.log 2 + Real.log ((77 : ℝ) / 64) := by
+    have h64 : (64 : ℝ) = 2 ^ 6 := by norm_num
+    have hmul : (77 : ℝ) = 64 * (77 / 64) := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num), h64,
+      Real.log_pow]
+    norm_num
+  linarith
+
+/-- For `N < 5` the only coprime-to-6 integer up to `N` is `1`. -/
+theorem sgCop6Upto_eq_singleton_of_lt_five {N : ℕ} (h1 : 1 ≤ N) (hN : N < 5) :
+    sgCop6Upto N = {1} := by
+  ext n
+  simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton]
+  constructor
+  · intro h
+    rcases h with ⟨⟨hn1, hnN⟩, hcop⟩
+    have hn4 : n ≤ 4 := by omega
+    interval_cases n <;> first
+      | rfl
+      | (exfalso; revert hcop; decide)
+  · intro h
+    subst h
+    constructor
+    · exact ⟨le_refl 1, by omega⟩
+    · decide
+
+/-- The coprime-to-6 reciprocal sum lower bound, uniform in `N ≥ 1`, with
+the first chain terms kept exact:
+`(1/3)log(N+1) + 9/20 ≤ Σ 1/a`. -/
+theorem third_log_succ_add_c_le_sum_inv_cop6 {N : ℕ} (hN : 1 ≤ N) :
+    (1 / 3 : ℝ) * Real.log ((N + 1 : ℕ) : ℝ) + (9 / 20 : ℝ) ≤
+      ∑ a ∈ sgCop6Upto N, (1 : ℝ) / a := by
+  by_cases hN5 : 5 ≤ N
+  · have hm1 : 1 ≤ (N + 5) / 6 := by omega
+    have hm5 : 1 ≤ (N + 1) / 6 := by omega
+    have hsplit := cop6_inv_sum_eq_chain_sums N
+    have hchain1 := cop6_chain_inv_ge 1 (by norm_num) ((N + 5) / 6) hm1
+    have hchain5 := cop6_chain_inv_ge 5 (by norm_num) ((N + 1) / 6) hm5
+    have hcast1 : ((N + 1 : ℕ) : ℝ) ≤ 6 * (((N + 5) / 6 : ℕ) : ℝ) + 1 :=
+      six_mul_count_one_ge N
+    have hcast5 : ((N + 1 : ℕ) : ℝ) ≤ 6 * (((N + 1) / 6 : ℕ) : ℝ) + 5 :=
+      six_mul_count_five_ge N
+    have hpos1 : 0 < ((N + 1 : ℕ) : ℝ) := by positivity
+    have hlog1 : Real.log ((N + 1 : ℕ) : ℝ) ≤
+        Real.log (6 * (((N + 5) / 6 : ℕ) : ℝ) + 1) :=
+      Real.log_le_log hpos1 hcast1
+    have hlog5 : Real.log ((N + 1 : ℕ) : ℝ) ≤
+        Real.log (6 * (((N + 1) / 6 : ℕ) : ℝ) + 5) :=
+      Real.log_le_log hpos1 hcast5
+    have hnum := log_seven_add_log_eleven_le
+    rw [hsplit]
+    linarith
+  · have hN5' : N < 5 := by omega
+    rw [sgCop6Upto_eq_singleton_of_lt_five hN hN5']
+    have hlogle : Real.log ((N + 1 : ℕ) : ℝ) ≤ Real.log 5 := by
+      apply Real.log_le_log
+      · positivity
+      · exact_mod_cast (by omega : N + 1 ≤ 5)
+    have hnum := log_five_le_thirtythree_twenty
+    have hsum : (∑ a ∈ ({1} : Finset ℕ), (1 : ℝ) / a) = 1 := by simp
+    rw [hsum]
+    linarith
 
 end PsiQ2
