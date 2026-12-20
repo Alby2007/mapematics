@@ -83,6 +83,7 @@ def endpoints : List Name :=
    ``PsiQ2.piSG_le_40_of_two_pow99_le,
    ``PsiQ2.piSG_le_64_of_two_le,
    ``PsiQ2.piSG_le_59_of_two_le,
+   ``PsiQ2.piSG_le_60_of_two_le,
    ``PsiQ2.piSG_le_70_of_two_le,
    ``PsiQ2.piSG_le_80_of_two_le,
    ``PsiQ2.piSG_le_30_of_two_pow99_le,

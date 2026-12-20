@@ -1074,3 +1074,15 @@ import PsiQ2.SophieGermain.SmallRange210
 #print axioms PsiQ2.sg_mem_residues_two_ten
 #print axioms PsiQ2.piSG_nat_le_fourteenth
 #print axioms PsiQ2.piSG_le_fourteenth_add
+#print axioms PsiQ2.fixedIntervalConst41_9_39_40_le_59
+#print axioms PsiQ2.fixedIntervalConst41_9_40_41_le_59
+#print axioms PsiQ2.fixedIntervalConst41_10_41_42_le_59
+#print axioms PsiQ2.fixedIntervalConst41_10_42_44_le_59
+#print axioms PsiQ2.fixedIntervalConst41_11_44_47_le_59
+#print axioms PsiQ2.fixedIntervalConst41_12_47_51_le_59
+#print axioms PsiQ2.fixedIntervalConst41_13_51_56_le_59
+#print axioms PsiQ2.fixedIntervalConst41_15_56_65_le_59
+#print axioms PsiQ2.fixedIntervalConst41_19_65_79_le_59
+#print axioms PsiQ2.fixedIntervalConst41_23_79_99_le_59
+#print axioms PsiQ2.piSG_le_59_of_two_le
+#print axioms PsiQ2.piSG_le_60_of_two_le

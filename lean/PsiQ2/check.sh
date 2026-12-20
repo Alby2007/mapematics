@@ -99,7 +99,7 @@ if grep -q "CLOSURE_RESULT .* FAIL" .lake/psiq2-closure-check.out; then
   echo "forbidden Brief 34 fallback names are reachable from an all-range endpoint" >&2
   exit 1
 fi
-for ep in 100 110 150 200 84 64 70 80; do
+for ep in 100 110 150 200 84 64 59 60 70 80; do
   if ! grep -q "CLOSURE_RESULT PsiQ2.piSG_le_${ep}_of_two_le OK" .lake/psiq2-closure-check.out; then
     echo "closure check missing or failing for piSG_le_${ep}_of_two_le" >&2
     exit 1
