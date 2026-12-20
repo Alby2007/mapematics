@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 100 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and π<sub>SG</sub>(x) ≤ 40 x/(log x)<sup>2</sup> for x ≥ 2<sup>128</sup> and ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup>. We bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve, and we bound the primes n for which 2n + 1 is free of small prime factors or is a product of two large primes. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup>. We bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve, and we bound the primes n for which 2n + 1 is free of small prime factors or is a product of two large primes. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
 
 ## 1. Introduction
 
@@ -22,7 +22,7 @@ The question arose for us in group theory. In \[6\] we studied ψ′(G) = ψ(G)/
 
 A refinement of the argument in \[6\] lowers the threshold to about 2/q<sup>2</sup>. It is then enough that the least prime congruent to 1 modulo q is at most (q − 1)<sup>2</sup>, so the group-theoretic results no longer depend on Sophie Germain primes. The relation between NT and Sophie Germain primes is still natural, and this note records it precisely, together with what an upper-bound sieve gives.
 
-The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 100 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 40 x/(log x)<sup>2</sup> for x ≥ 2<sup>128</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes. Every numbered result is formalised in Lean 4 (Section 9). The computations in Section 8 are supporting evidence and are not used in any proof.
+The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes. Every numbered result is formalised in Lean 4 (Section 9). The computations in Section 8 are supporting evidence and are not used in any proof.
 
 ## 2. The condition NT and Sophie Germain primes
 
@@ -116,14 +116,13 @@ Theorem 6 already gives an explicit constant on the whole range, but a large one
 
 | Range | Constant C in π<sub>SG</sub>(x) ≤ C x/(log x)<sup>2</sup> | Result |
 |---|---|---|
-| x ≥ 2 | 100 | Corollary 12 |
-| x ≥ 2<sup>99</sup> | 48 | Theorem 11 |
-| x ≥ 2<sup>128</sup> | 40 | Theorem 11 |
-| x ≥ 2<sup>256</sup> | 30 | Theorem 11 |
+| x ≥ 2 | 46 | Corollary 12 |
+| x ≥ 2<sup>99</sup> | 28 | Theorem 11 |
+| x ≥ 2<sup>160</sup> | 28 | Theorem 11 |
 | x ≥ 2<sup>512</sup> | 24 | Theorem 11 |
 | x ≥ 2<sup>1024</sup> | 20 | Theorem 11 |
 
-They supersede the constants 20000 and 8000 of Theorem 6, which remain as the simplest complete argument.
+They supersede the constants 20000 and 8000 of Theorem 6, which remain as the simplest complete argument. The two rows at 2<sup>99</sup> and 2<sup>160</sup> have the same constant: the second is the large-tail input of the first, re-proved with the denominator's quadratic coefficient exactly 1/3. Since a bound valid from one threshold holds at every later one, the rows first proved at the intermediate thresholds — 48, then 40, then 30 at 2<sup>99</sup>, 40 at 2<sup>128</sup> and 2<sup>160</sup>, 30 at 2<sup>256</sup> — are superseded but remain valid, as do the all-range constants 200, 150, 110, 100, 84, 80, 70, 64, 60, 59, 55 and 50.
 
 **A sharper denominator.** Lemma 5 loses in three places. It bounds the sum of 1/(ab) over odd a, b with ab ≤ R by the square √R × √R. It drops the even n from the expansion of D. And its error term R<sup>8</sup> forces R to be about x<sup>1/9</sup>. Each loss can be removed by elementary means.
 
@@ -133,41 +132,66 @@ For the first, let H<sub>odd</sub>(N) be the sum of 1/b over odd b ≤ N. Compar
 
 For the second, h(2<sup>j</sup>m) = 2<sup>−j</sup>h(m), so the full sum at 2<sup>k</sup> is the odd part plus half the full sum at 2<sup>k−1</sup>. For the third, Σ 6<sup>ω(d)</sup> ≤ y(log y + 1)<sup>5</sup> over squarefree d ≤ y follows from τ<sub>6</sub>(d) ≥ 6<sup>ω(d)</sup>, which allows R close to x<sup>1/2</sup>.
 
+Three further refinements enter the proofs of the sharper rows. First, the local factors at the primes 2 and 3 can be kept exact instead of being passed through the comparison h(n) ≥ τ(n)/n: in that comparison the 3-adic convolution contributes Σ (b + 1)/3<sup>b</sup> = 9/4, while the exact weight at 3 contributes Σ (2/3)<sup>b</sup> = 3 — the factor at 3 is 3 against 9/4 — and keeping it exact raises the leading coefficient of the denominator bound from 1/4 to 1/3. The refined bound, proved for every k ≥ 2 when 2<sup>k</sup> ≤ z, is
+
+D(z, 2<sup>k</sup>) ≥ (log 2<sup>k</sup>)<sup>2</sup>/3 + f<sub>1</sub> log 2<sup>k</sup> + f<sub>0</sub> − 4/2<sup>k</sup>,
+
+with explicit constants f<sub>1</sub> ≈ −0.215 and f<sub>0</sub> ≈ 2.842. Second, the divisor-remainder estimate sharpens to
+
+Σ<sub>d ≤ y, squarefree</sub> 6<sup>ω(d)</sup> ≤ y·Q<sub>6</sub>(log y),  Q<sub>6</sub>(x) = x<sup>5</sup>/120 + 5x<sup>4</sup>/24 + 5x<sup>3</sup>/3 + 5x<sup>2</sup> + 5x + 1,
+
+for every y ≥ 1. The factor 1/5! that the crude convolution count drops is restored by inducting on the exact number of ordered factorisations into six factors, closing coefficient by coefficient at each level; no integrals enter. Third, part of the denominator mass beyond the coprime-to-6 initial segments can be accounted exactly through the prime-power factorisation at 2 and 3. Write n = 2<sup>a</sup>3<sup>b</sup>m with m prime to 6. Then rad(2<sup>a</sup>3<sup>b</sup>m) ≤ 2<sup>[a≥1]</sup>3<sup>[b≥1]</sup>m, so the powers of 2 and 3 cost nothing in the radical: for every a, b however large, 2<sup>a</sup>3<sup>b</sup>m contributes to the denominator sum whenever rad(m) ≤ R. The family {m, 2<sup>a</sup>m, 3<sup>b</sup>m, 2<sup>a</sup>3<sup>b</sup>m} with weights 1, 1, 2, 2 — the values of the geometric series in a and in b — therefore lower-bounds the denominator, its contribution factors exactly, and the resulting closed form, proved for every k ≥ 7 when 2<sup>k</sup> ≤ z, is
+
+D(z, 2<sup>k</sup>) ≥ (log 2<sup>k</sup>)<sup>2</sup>/3 + c<sub>1</sub> log 2<sup>k</sup> + c<sub>0</sub> − 28·2<sup>−k</sup>((k log 2)/9 + 0.3087),
+
+with explicit constants c<sub>1</sub> ≈ 1.133 and c<sub>0</sub> ≈ 0.680. The leading coefficient is again 1/3, but the linear coefficient is now positive, and the last term — the cost of the integer parts in the arguments 2<sup>k</sup>/3 and 2<sup>k</sup>/6 — decays exponentially in k. No interval estimates enter any of the three refinements.
+
 **Theorem 11.** *For every k ≥ 0 and z ≥ R = 2<sup>k</sup>,*
 
-D(z, R) ≥ (log R)<sup>2</sup>/4 + (log R)/2 + 2/5.
+D(z, R) ≥ (log R)<sup>2</sup>/4 + (log R)/2 + 2/5,
 
-*Consequently π<sub>SG</sub>(x) ≤ C x/(log x)<sup>2</sup> for x ≥ x<sub>0</sub>, with (C, x<sub>0</sub>) = (48, 2<sup>99</sup>), (40, 2<sup>128</sup>), (30, 2<sup>256</sup>), (24, 2<sup>512</sup>) and (20, 2<sup>1024</sup>).*
+*with the sharper forms of the preceding paragraph available for k ≥ 2 and k ≥ 7. Consequently π<sub>SG</sub>(x) ≤ C x/(log x)<sup>2</sup> for x ≥ x<sub>0</sub>, with (C, x<sub>0</sub>) = (28, 2<sup>99</sup>), (28, 2<sup>160</sup>), (24, 2<sup>512</sup>) and (20, 2<sup>1024</sup>). The earlier proved pairs (48, 2<sup>99</sup>), (40, 2<sup>128</sup>), (40, 2<sup>160</sup>) and (30, 2<sup>256</sup>) remain valid and follow from the 2<sup>99</sup> row.*
 
-*Proof sketch.* The bound for D follows by induction on k from the recurrence and the bound for the odd divisor sum. No base computation is needed, since the margins in the inductive step are positive for every k. Write D<sub>k</sub> for the right-hand side with R = 2<sup>k</sup>, and ℓ = log 2. Proposition 4 with the sharper error, taking z = R = 2<sup>k</sup>, gives π<sub>SG</sub>(x) ≤ x/D<sub>k</sub> + E<sub>k</sub>, where E<sub>k</sub> = 2<sup>2k</sup>(2kℓ + 1)<sup>5</sup> + 2<sup>k</sup> + 1 does not depend on x. Multiply by (log x)<sup>2</sup>/x. If 2<sup>a</sup> ≤ x < 2<sup>b</sup>, then log x < bℓ, and the result is the fixed-level inequality
+*Proof sketch.* The bound for D follows by induction on k from the recurrence and the bound for the odd divisor sum. No base computation is needed, since the margins in the inductive step are positive for every k. Write D<sub>k</sub> for the right-hand side with R = 2<sup>k</sup>, and ℓ = log 2. Proposition 4 with the sharper error, taking z = R = 2<sup>k</sup>, gives π<sub>SG</sub>(x) ≤ x/D<sub>k</sub> + E<sub>k</sub>, where E<sub>k</sub> = 4<sup>k</sup>Q<sub>6</sub>(2kℓ) + 2<sup>k</sup> + 1 does not depend on x. Multiply by (log x)<sup>2</sup>/x. If 2<sup>a</sup> ≤ x < 2<sup>b</sup>, then log x < bℓ, and the result is the fixed-level inequality
 
 (F)  π<sub>SG</sub>(x) ≤ C<sub>k</sub>(a, b) x/(log x)<sup>2</sup>,  C<sub>k</sub>(a, b) = (bℓ)<sup>2</sup>/D<sub>k</sub> + E<sub>k</sub>(bℓ)<sup>2</sup>/2<sup>a</sup>.
 
-A single k serves a whole range [2<sup>a</sup>, 2<sup>b</sup>). The first term grows with b, and the second is small once 2<sup>a</sup> is much larger than E<sub>k</sub>. So a range of x is covered by a few values of k, each on a short range. Above the largest range, k grows with log<sub>2</sub> x. Each constant C<sub>k</sub>(a, b) is a finite expression in log 2, and each is checked in Lean using rational bounds for log 2. For example, the threshold 2<sup>128</sup> uses k = 42, 45, 49 and 51 on [2<sup>128</sup>, 2<sup>134</sup>), [2<sup>134</sup>, 2<sup>143</sup>), [2<sup>143</sup>, 2<sup>155</sup>) and [2<sup>155</sup>, 2<sup>160</sup>), with constants at most 38.5. ∎
+A single k serves a whole range [2<sup>a</sup>, 2<sup>b</sup>). The first term grows with b, and the second is small once 2<sup>a</sup> is much larger than E<sub>k</sub>. So a range of x is covered by a few values of k, each on a short range. Above the largest range, k grows with log<sub>2</sub> x. Each constant C<sub>k</sub>(a, b) is a finite expression in log 2, and each is checked in Lean using rational bounds for log 2. For example, the threshold 2<sup>99</sup> uses k = 32, 33, 34, 35, 37, 39, 42, 46 and 52 on the nine dyadic ranges from [2<sup>99</sup>, 2<sup>100</sup>) to [2<sup>142</sup>, 2<sup>160</sup>), with constants at most 26.93. ∎
 
-The method cannot go below 8C<sub>SG</sub> ≈ 10.6, since D(z, R) is asymptotic to (log R)<sup>2</sup>/(2C<sub>SG</sub>) and R is at most about x<sup>1/2</sup>. This is the constant Selberg obtained for twin primes in the same normalisation; Bombieri and Davenport halved it using the distribution of primes in progressions; see \[10\]. The constant 20 is about twice that limit and fifteen times the Hardy–Littlewood prediction C<sub>SG</sub> ≈ 1.32. The constant 48 from 2<sup>99</sup> improves the constant 8000 of Theorem 6 at the same threshold. At R = 2<sup>27</sup>, D(z, R) is 175.7 against the proved lower bound 97.3.
+The method cannot go below 8C<sub>SG</sub> ≈ 10.6, since D(z, R) is asymptotic to (log R)<sup>2</sup>/(2C<sub>SG</sub>) and R is at most about x<sup>1/2</sup>. This is the constant Selberg obtained for twin primes in the same normalisation; Bombieri and Davenport halved it using the distribution of primes in progressions; see \[10\]. The constant 20 is about twice that limit and fifteen times the Hardy–Littlewood prediction C<sub>SG</sub> ≈ 1.32. The constant 28 from 2<sup>99</sup> improves the constant 8000 of Theorem 6 at the same threshold. At R = 2<sup>27</sup>, D(z, R) is 175.7 against the proved lower bound 138.6 of the family closed form (97.3 with the first clean form alone, 115.6 with the refined one).
 
 **Corollary 12.** *For every x ≥ 2,*
 
-π<sub>SG</sub>(x) ≤ 100 x/(log x)<sup>2</sup>.
+π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup>.
+
+*The earlier proved constants 200, 150, 110, 100, 84, 64 and 59, and the round intermediates 80, 70, 60, 55 and 50, are formalised as well and follow from this one.*
 
 *Proof sketch.* The range x ≥ 2 splits into three parts.
 
-*Small x: residue classes.* Let n > 5 be a Sophie Germain prime. Then n is odd and prime to 3 and 5. If n ≡ 1 (mod 3), then 3 divides 2n + 1, which is larger than 3. If n ≡ 2 (mod 5), then 5 divides 2n + 1, which is larger than 5. Both are impossible. Of the eight residues modulo 30 that are prime to 30, only 11, 23 and 29 remain. Each block of 30 consecutive integers therefore holds at most three such n, and with the Sophie Germain primes 2, 3 and 5 this gives π<sub>SG</sub>(x) ≤ x/10 + 6 for every x. Since (log x)<sup>2</sup> ≤ x for x ≥ 1, it follows that π<sub>SG</sub>(x)(log x)<sup>2</sup>/x ≤ (log x)<sup>2</sup>/10 + 6. For 2 ≤ x < 2<sup>44</sup> this is less than (44 log 2)<sup>2</sup>/10 + 6 ≈ 99.0.
+*Small x: residue classes.* Let n > 5 be a Sophie Germain prime. Then n is odd and prime to 3 and 5. If n ≡ 1 (mod 3), then 3 divides 2n + 1, which is larger than 3. If n ≡ 2 (mod 5), then 5 divides 2n + 1, which is larger than 5. Both are impossible. Of the eight residues modulo 30 that are prime to 30, only 11, 23 and 29 remain. Each block of 30 consecutive integers therefore holds at most three such n, and with the Sophie Germain primes 2, 3 and 5 this gives π<sub>SG</sub>(x) ≤ x/10 + 6 for every x. The prime 7 excludes further classes in the same way: if n ≡ 3 (mod 7) then 7 divides 2n + 1, which is larger than 7. Only 15 residue classes modulo 210 remain admissible, of density 1/14, and counting them exactly over complete periods of 210, with the Sophie Germain primes 2, 3, 5 and 7, gives π<sub>SG</sub>(x) ≤ x/14 + 79/14 for every x. Since (log x)<sup>2</sup> ≤ x for x ≥ 1, it follows that π<sub>SG</sub>(x)(log x)<sup>2</sup>/x ≤ (log x)<sup>2</sup>/14 + 79/14. For 2 ≤ x < 2<sup>33</sup> this is less than (33 log 2)<sup>2</sup>/14 + 79/14 ≈ 43.02.
 
-*Middle x: the fixed-level inequality.* For 2<sup>44</sup> ≤ x < 2<sup>99</sup>, apply (F) on five ranges:
+*Middle x: the fixed-level inequality.* For 2<sup>33</sup> ≤ x < 2<sup>99</sup>, apply (F) with D<sub>k</sub> the family closed form on fourteen ranges:
 
 | k | range of x | C<sub>k</sub>(a, b) at most |
 |---|---|---|
-| 9 | [2<sup>44</sup>, 2<sup>49</sup>) | 94.7 |
-| 11 | [2<sup>49</sup>, 2<sup>57</sup>) | 96.5 |
-| 13 | [2<sup>57</sup>, 2<sup>70</sup>) | 96.1 |
-| 18 | [2<sup>70</sup>, 2<sup>94</sup>) | 96.1 |
-| 19 | [2<sup>94</sup>, 2<sup>99</sup>) | 93.5 |
+| 7 | [2<sup>33</sup>, 2<sup>34</sup>) | 45.04 |
+| 7 | [2<sup>34</sup>, 2<sup>35</sup>) | 45.14 |
+| 8 | [2<sup>35</sup>, 2<sup>36</sup>) | 45.31 |
+| 8 | [2<sup>36</sup>, 2<sup>37</sup>) | 43.16 |
+| 8 | [2<sup>37</sup>, 2<sup>38</sup>) | 43.04 |
+| 8 | [2<sup>38</sup>, 2<sup>39</sup>) | 44.03 |
+| 9 | [2<sup>39</sup>, 2<sup>41</sup>) | 43.59 |
+| 9 | [2<sup>41</sup>, 2<sup>43</sup>) | 44.24 |
+| 10 | [2<sup>43</sup>, 2<sup>46</sup>) | 43.59 |
+| 11 | [2<sup>46</sup>, 2<sup>50</sup>) | 43.71 |
+| 13 | [2<sup>50</sup>, 2<sup>56</sup>) | 44.14 |
+| 15 | [2<sup>56</sup>, 2<sup>65</sup>) | 44.55 |
+| 18 | [2<sup>65</sup>, 2<sup>78</sup>) | 44.87 |
+| 24 | [2<sup>78</sup>, 2<sup>99</sup>) | 45.04 |
 
-*Large x.* For x ≥ 2<sup>99</sup>, Theorem 11 gives the constant 48. ∎
+*Large x.* For x ≥ 2<sup>99</sup>, Theorem 11 gives the constant 28. ∎
 
-The weaker counting bounds x/2 + 2 and x/6 + 3 give the constants 200, 150 and 110 in the same way, with fewer cases. With the method as it stands, the constant cannot be brought much below 90. The sieve's own constant peaks between 2<sup>40</sup> and 2<sup>60</sup>, where R must stay small, and the counting bound cannot reach that far.
+The weaker counting bounds x/2 + 2 and x/6 + 3 give the constants 200, 150 and 110 in the same way, with fewer cases. The numerical floor of the cover above is 45.245 at the cutover 2<sup>33</sup>, so 46 is the best integer constant it permits. What further improvement needs is denominator mass, not a stronger counting bound: the counting bound now reaches into the sieve window, and the worst piece of the cover is a sieve piece, not the small range.
 
 ## 7. Rough companions
 
@@ -201,7 +225,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 9. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-37. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-42. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -211,14 +235,15 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6);
 - survivor_almostPrime (Proposition 7), piSG_AP_le and primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log (the ingredients of Theorem 8), and sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists (Theorem 8);
 - primeCountingAP_le (Theorem 9), and sgFactorIntervalCount_le and sgFactorIntervalCount_isBigO (Corollary 10);
-- half_log_succ_add_c_le_sum_inv_odd, sum_odd_log_div_ge, oddTauSum_ge_log_sq_div_eight_add_linear, sgHIccSum_two_pow_ge_quarter_log_sq_add, truncatedSelbergDenominator_ge_log_sq_div_four, sum_squarefree_six_pow_primeFactors_card_le and piSG_le_of_denominator_bound (Theorem 11, the bound for D and its ingredients);
-- piSG_le_of_fixed_dyadic_interval_clean, piSG_le_48_of_two_pow99_le, piSG_le_40_of_two_pow128_le, piSG_le_30_of_two_pow256_le, piSG_le_24_of_two_pow512_le and piSG_le_20_of_two_pow1024_le (Theorem 11, the five bounds);
-- piSG_le_tenth_add and piSG_le_100_of_two_le, with piSG_le_half_add, piSG_le_sixth_add, piSG_le_200_of_two_le, piSG_le_150_of_two_le and piSG_le_110_of_two_le (Corollary 12);
+- half_log_succ_add_c_le_sum_inv_odd, sum_odd_log_div_ge, oddTauSum_ge_log_sq_div_eight_add_linear, sgHIccSum_two_pow_ge_quarter_log_sq_add, truncatedSelbergDenominator_ge_log_sq_div_four, sum_squarefree_six_pow_primeFactors_card_le and piSG_le_of_denominator_bound (Theorem 11, the first bound for D and its ingredients);
+- truncatedSelbergDenominator_ge_refined (the refined denominator with exact local factors at 2 and 3), truncatedSelbergDenominator_ge_family and truncatedSelbergDenominator_ge_family_closed (the family bound and its closed form), sum_squarefree_six_pow_primeFactors_card_le_refined and piSG_le_truncated_optimal_refined_error (the sharper divisor remainder and its sieve packaging);
+- piSG_le_of_fixed_dyadic_interval_clean, piSG_le_48_of_two_pow99_le, piSG_le_40_of_two_pow128_le, piSG_le_30_of_two_pow256_le, piSG_le_24_of_two_pow512_le and piSG_le_20_of_two_pow1024_le (Theorem 11, the earlier threshold bounds), piSG_le_28_of_two_pow99_le, piSG_le_28_of_two_pow160_le_family and piSG_le_28_of_two_pow160_le (Theorem 11, the sharpened bounds), with piSG_le_30_of_two_pow99_le, piSG_le_40_of_two_pow99_le and piSG_le_80_of_two_pow99_le alongside;
+- piSG_le_tenth_add, piSG_le_fourteenth_add and piSG_le_46_of_two_le, with piSG_le_50_of_two_le, piSG_le_55_of_two_le and piSG_le_100_of_two_le, and piSG_le_half_add, piSG_le_sixth_add, piSG_le_200_of_two_le, piSG_le_150_of_two_le and piSG_le_110_of_two_le (Corollary 12);
 - omega_companion_le_of_rough, roughCompanionCount_le and P2CompanionCount_le (Theorem 13).
 
 The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the original author, the source commits and the licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
 
-The proof of Corollary 12 was traced through its full dependency closure. It uses 421 declarations of the project, all in the folder SophieGermain, and mathlib's Selberg sieve framework. It uses no conditional hypothesis and no unfinished file. Its only numerical inputs are finitely many rational inequalities, checked in Lean from the bounds 0.6931471803 < log 2 < 0.6931471808. No computation from Section 8 enters any proof.
+The proof of Corollary 12 was traced through its full dependency closure. It uses 898 declarations of the project, all in the folder SophieGermain (32177 constants in all, including mathlib), and mathlib's Selberg sieve framework. It uses no conditional hypothesis and no unfinished file. Its only numerical inputs are finitely many rational inequalities, checked in Lean from the bounds 0.6931471803 < log 2 < 0.6931471808. No computation from Section 8 enters any proof.
 
 ## 10. Use of AI
 
