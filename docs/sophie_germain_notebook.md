@@ -808,6 +808,71 @@ The existential form is `piSG_le_forty`.  Thus the constants actually proved
 are `C=40` and `x₀=2^8192`; the internal unpadded coefficient before padding
 is `14043/361`.
 
+### Brief 34 denominator bounds and threshold refinement
+
+`SophieGermain/DenominatorBounds.lean` strengthens the finite denominator input
+in two steps.  First, the sharp odd divisor hyperbola estimate is
+
+```lean
+oddTauSum_ge_log_sq_div_eight :
+  (log R)^2/8 ≤ Σ_{odd n≤R} τ(n)/n
+```
+
+for `R ≥ 2^24`; there is no negative lower-order term.  Second, the complete
+rad-expansion weight is split into odd and even parts.  Exact complete
+multiplicativity at `2` gives
+
+```text
+Σ_{n≤R} h(n) = Σ_{odd m≤R} h(m) + (1/2)Σ_{n≤R/2} h(n),
+```
+
+and iterating the dyadic recurrence from level `32` yields
+
+```lean
+truncatedSelbergDenominator_ge_log_sq_div_four_sub_log :
+  (log(2^k))^2/4 - log(2^k) ≤ D(z,2^k)
+```
+
+for `32 ≤ k` and `2^k ≤ z`.  This is the explicit linear-loss form of the
+`(log R)^2/4` even-part bound.  The clean `(log R)^2/3` refinement obtained by
+treating `p=3` exactly is not yet formalized.
+
+`SophieGermain/ThresholdBounds.lean` packages the denominator bound with a
+free dyadic exponent.  The central numerical observation is that the sharpened
+remainder is governed by a seventh-power/exponential comparison, not by the
+very lossy high power of `log x` used in the first `2^8192` proof.  The proved
+instances are:
+
+| threshold | dyadic exponent | denominator coefficient used | proved endpoint |
+|---:|---:|---:|---|
+| `x ≥ 2^512` | `21/50` | `243/1000` | `piSG_le_24_of_two_pow512_le` |
+| `x ≥ 2^1024` | `23/50` | `245/1000` | `piSG_le_20_of_two_pow1024_le` |
+
+Explicitly,
+
+```text
+πSG(x) ≤ 24 x/(log x)^2   for x ≥ 2^512,
+πSG(x) ≤ 20 x/(log x)^2   for x ≥ 2^1024.
+```
+
+In both proofs the normalized divisor error and the normalized additive height
+are each bounded by `1/1000`.  The lower thresholds `2^99` and `2^128` remain
+unproved at the requested constants: at those levels the binary exponent margin
+is too small for the presently formalized seventh-power error estimate.  The
+older `piSG_le_8000_of_two_pow99_le` remains the best proved theorem at those
+thresholds.  This is an honest partial threshold table, not the full requested
+stretch.
+
+The comparison data in `scripts/brief34_denominator.rs` and
+`data/brief34_denominator_k27.csv` tabulate dyadic levels through `R=2^27`.
+At `R=2^27` the exact squarefree denominator is `175.749968760`, the complete
+`h`-sum is `137.319585901`, and the odd `τ(n)/n` sum is `56.188482047`.  The
+comparison values are `(log R)^2/8=43.781280893`,
+`(log R)^2/4=87.562561787`, `(log R)^2/4-log R=68.847587911`,
+`(log R)^2/3=116.750082382`, and `(log R)^2/(2C_SG)=132.638028563`.  Thus the
+data exhibit substantial remaining slack, but that slack is not asserted as a
+formal theorem beyond the proved bounds above.
+
 For comparison, the Hardy--Littlewood prediction is
 `C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  For the pure two-dimensional
 Selberg `Λ²` sieve at level `R=x^{1/2}`, the corresponding asymptotic upper

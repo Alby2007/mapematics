@@ -42,6 +42,8 @@ import PsiQ2.SophieGermain.SharpenedError
 import PsiQ2.SophieGermain.RoughCompanion
 import PsiQ2.SophieGermain.Hyperbola
 import PsiQ2.SophieGermain.SharperUpperBound
+import PsiQ2.SophieGermain.DenominatorBounds
+import PsiQ2.SophieGermain.ThresholdBounds
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -741,3 +743,55 @@ import PsiQ2.SophieGermain.SharperUpperBound
 #print axioms PsiQ2.sgFortyEightDyadic_main_term_le
 #print axioms PsiQ2.piSG_le_forty_of_sgSharperX0_le
 #print axioms PsiQ2.piSG_le_forty
+
+/- Brief 34 denominator lower-bound declarations. -/
+
+#print axioms PsiQ2.sum_range_inv_two_mul_add_one_eq_harmonic_sub_rat
+#print axioms PsiQ2.sum_range_inv_two_mul_add_one_eq_harmonic_sub
+#print axioms PsiQ2.sum_inv_odd_eq_harmonic_sub
+#print axioms PsiQ2.harmonic_lt_eulerMascheroni_add_log_succ
+#print axioms PsiQ2.eulerMascheroni_add_log_le_harmonic
+#print axioms PsiQ2.half_log_add_nine_sixteenth_le_sum_inv_odd
+#print axioms PsiQ2.sum_inv_odd_le_half_log_add_three_quarters
+#print axioms PsiQ2.logDivSuccSum_succ
+#print axioms PsiQ2.log_div_two_mul_succ_cancel
+#print axioms PsiQ2.sum_range_log_div_two_mul_add_one_eq_weighted_sub
+#print axioms PsiQ2.logDivSuccSum_eq_sum_Icc
+#print axioms PsiQ2.integral_four_log_div_le_tail
+#print axioms PsiQ2.tail_log_div_le_logDivSuccSum
+#print axioms PsiQ2.log_four_sq_div_two_le_one
+#print axioms PsiQ2.half_log_sq_sub_one_le_logDivSuccSum
+#print axioms PsiQ2.logDivSuccSum_le_half_log_sq_add_two
+#print axioms PsiQ2.oddLogDivSum_eq_range_weighted
+#print axioms PsiQ2.oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
+#print axioms PsiQ2.half_log_add_margin_mul_recip_sub_logdiv_le_rectangle
+#print axioms PsiQ2.half_log_sub_inv_nat_sqrt_le_log_nat_sqrt
+#print axioms PsiQ2.oddTauSum_ge_log_sq_div_eight
+#print axioms PsiQ2.sgH_two
+#print axioms PsiQ2.even_upto_eq_image_two
+#print axioms PsiQ2.sum_sgH_even_upto
+#print axioms PsiQ2.sgHIccSum_eq_odd_add_half_div_two
+#print axioms PsiQ2.sgHIccSum_two_pow_eq_odd_add_half_pred
+#print axioms PsiQ2.log_two_pow_nat
+#print axioms PsiQ2.sgHOddSum_le_sgHIccSum
+#print axioms PsiQ2.oddTau_lower_le_sgHOddSum_two_pow
+#print axioms PsiQ2.sgHIccSum_two_pow32_base
+#print axioms PsiQ2.sgHIccSum_two_pow_ge_quarter_log_sq_sub_log
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_log_sq_div_four_sub_log
+
+/- Brief 34 free-exponent threshold declarations. -/
+
+#print axioms PsiQ2.piSG_le_of_denominator_bound
+#print axioms PsiQ2.pow7_le_two_pow_sub35_of_80_le
+#print axioms PsiQ2.dyadic_error_kernel_aux
+#print axioms PsiQ2.one_div_mul_main_le_of_log_ratio
+#print axioms PsiQ2.dyadic_error_component_le_of_two_pow35_kernel
+#print axioms PsiQ2.dyadic_height_le_error_term
+#print axioms PsiQ2.sg512_log_ratio_le_1539_640
+#print axioms PsiQ2.sg512_denominator_ge_243_1000_log_sq
+#print axioms PsiQ2.sg512_error_le_one_div_1000
+#print axioms PsiQ2.piSG_le_24_of_two_pow512_le
+#print axioms PsiQ2.sg1024_log_ratio_le_3075_1408
+#print axioms PsiQ2.sg1024_denominator_ge_245_1000_log_sq
+#print axioms PsiQ2.sg1024_error_le_one_div_1000
+#print axioms PsiQ2.piSG_le_20_of_two_pow1024_le

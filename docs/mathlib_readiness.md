@@ -114,6 +114,21 @@ harmonic-sum arguments, including the weighted odd divisor identity and the
 `(log R)^2/8+O(log R)` lower estimate for odd `τ(n)/n`.  These need
 reorganization and de-`sg` naming before they could be considered mathlib API.
 
+### Dyadic denominator recurrence
+
+`SophieGermain/DenominatorBounds.lean` adds generic finite harmonic and
+hyperbola bookkeeping behind the sharp odd divisor lower bound
+
+```text
+Σ_{odd n≤R} τ(n)/n ≥ (log R)^2/8      for R ≥ 2^24,
+```
+
+and a completely multiplicative dyadic recurrence for the even part of the
+rad-expansion weight.  The recurrence method is generic, though the present
+statements still use project-level `sg` names and explicit dyadic constants.
+The free-exponent error kernel in `SophieGermain/ThresholdBounds.lean` is
+project-specific numerical packaging rather than mathlib-ready API.
+
 ### Finite inverse-square bounds
 
 `SophieGermain/Reciprocals.lean` proves:
