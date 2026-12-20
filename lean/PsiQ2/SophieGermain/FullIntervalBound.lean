@@ -1,6 +1,7 @@
 import PsiQ2.SophieGermain.BrunTitchmarshExplicit
 import PsiQ2.SophieGermain.SurvivorStructure
 import PsiQ2.SophieGermain.SurvivorWidth
+import Mathlib.Tactic
 
 /-!
 # The full population with a companion factor in a dyadic interval
@@ -13,6 +14,7 @@ no small-prime survivor condition.  Its natural upper scale is therefore
 noncomputable section
 
 open Finset
+open Filter Asymptotics
 
 namespace PsiQ2
 
@@ -339,7 +341,101 @@ theorem sgFactorIntervalCount_le
           (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
         ring
 
+
+/-- A large integer witness placing `1/M` below a positive logarithmic
+endpoint `α`. -/
+theorem exists_width_witness {α : ℝ} (hα : 0 < α) :
+    ∃ M : ℕ, 19 ≤ M ∧ (1 : ℝ) / M < α := by
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hα
+  refine ⟨n + 20, by omega, ?_⟩
+  have hn1pos : (0 : ℝ) < (((n + 1 : ℕ) : ℝ)) := by
+    exact_mod_cast Nat.succ_pos n
+  have hle : (((n + 1 : ℕ) : ℝ)) ≤ (((n + 20 : ℕ) : ℝ)) := by
+    exact_mod_cast (by omega : n + 1 ≤ n + 20)
+  have hrec := one_div_le_one_div_of_le hn1pos hle
+  have hn' : (1 : ℝ) / (((n + 1 : ℕ) : ℝ)) < α := by
+    simpa using hn
+  exact hrec.trans_lt hn'
+
+/-- Eventual form of the full-population interval bound for fixed width
+parameters.  The existential cutoff is explicit once the integer witness `M`
+satisfying `1/M < α` is chosen: it is the maximum of `sgFactorIntervalX0` and
+`sgWidthX0 M`. -/
+theorem sgFactorIntervalCount_le_eventually
+    {α β : ℝ} (hα : 0 < α) (hαβ : α < β) (hβ : β ≤ 1 / 2) :
+    ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (sgFactorIntervalCount x α β : ℝ) ≤
+        ((416 / (1 - β)) * ((x : ℝ) / Real.log (x : ℝ))) *
+          (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
+  obtain ⟨M, hM, hMα⟩ := exists_width_witness hα
+  refine ⟨max sgFactorIntervalX0 (sgWidthX0 M), fun x hx => ?_⟩
+  exact sgFactorIntervalCount_le x M hα hM hMα hαβ hβ hx
+
+/-- The full population is on the `x/log x` scale for fixed interval widths.
+This is the correct order-compatible upper scale; the smaller
+`x/(log x)^2` scale is special to inputs also surviving the small-prime sieve. -/
+theorem sgFactorIntervalCount_isBigO
+    {α β : ℝ} (hα : 0 < α) (hαβ : α < β) (hβ : β ≤ 1 / 2) :
+    (fun x : ℕ => (sgFactorIntervalCount x α β : ℝ)) =O[atTop]
+      fun x : ℕ => (x : ℝ) / Real.log x := by
+  obtain ⟨M, hM, hMα⟩ := exists_width_witness hα
+  let x₀ : ℕ := max sgFactorIntervalX0 (sgWidthX0 M)
+  let C : ℝ := (416 / (1 - β)) * (Real.log (β / α) + 1 / α)
+  have hcomppos : 0 < 1 - β := by linarith
+  have hratio_gt_one : 1 < β / α := by
+    rw [one_lt_div hα]
+    exact hαβ
+  have hlogratio_pos : 0 < Real.log (β / α) := Real.log_pos hratio_gt_one
+  have hCpos : 0 < C := by
+    dsimp [C]
+    positivity
+  refine Asymptotics.IsBigO.of_bound C ?_
+  filter_upwards [Filter.eventually_ge_atTop x₀] with x hx
+  have hxW : sgWidthX0 M ≤ x := (le_max_right _ _).trans hx
+  have hbound := sgFactorIntervalCount_le x M hα hM hMα hαβ hβ hx
+  have hy0two : 2 ≤ brunTitchmarshY0 := by
+    unfold brunTitchmarshY0
+    norm_num
+  have hfourx0 : 4 ≤ sgFactorIntervalX0 := by
+    have hpow : 2 ^ 2 ≤ brunTitchmarshY0 ^ 2 := Nat.pow_le_pow_left hy0two 2
+    dsimp [sgFactorIntervalX0]
+    omega
+  have hxnat1 : 1 < x := by omega
+  have hxpos : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hxlogpos : 0 < Real.log (x : ℝ) :=
+    Real.log_pos (by exact_mod_cast hxnat1)
+  have hlogge1 : 1 ≤ Real.log (x : ℝ) := one_le_log_x_of_width_threshold hM hxW
+  have hαL : α ≤ α * Real.log (x : ℝ) := by
+    nth_rewrite 1 [← mul_one α]
+    exact mul_le_mul_of_nonneg_left hlogge1 hα.le
+  have hsmall : 1 / (α * Real.log (x : ℝ)) ≤ 1 / α :=
+    div_le_div_of_nonneg_left zero_le_one hα hαL
+  have hwidthle : Real.log (β / α) + 1 / (α * Real.log (x : ℝ)) ≤
+      Real.log (β / α) + 1 / α := by linarith
+  let A : ℝ := (x : ℝ) / Real.log (x : ℝ)
+  have hApos : 0 < A := by
+    dsimp [A]
+    exact div_pos hxpos hxlogpos
+  have hcoeffnonneg : 0 ≤ (416 / (1 - β)) * A := by positivity
+  have hmul := mul_le_mul_of_nonneg_left hwidthle hcoeffnonneg
+  have hmain : (sgFactorIntervalCount x α β : ℝ) ≤ C * A := by
+    calc
+      (sgFactorIntervalCount x α β : ℝ) ≤
+          ((416 / (1 - β)) * A) *
+            (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
+        dsimp [A]
+        exact hbound
+      _ ≤ ((416 / (1 - β)) * A) * (Real.log (β / α) + 1 / α) := hmul
+      _ = C * A := by
+        dsimp [C]
+        ring
+  rw [Real.norm_of_nonneg (show 0 ≤ (sgFactorIntervalCount x α β : ℝ) by positivity),
+    Real.norm_of_nonneg (show 0 ≤ (x : ℝ) / Real.log (x : ℝ) by positivity)]
+  dsimp [A] at hmain
+  exact hmain
+
 end PsiQ2
+
 
 
 
