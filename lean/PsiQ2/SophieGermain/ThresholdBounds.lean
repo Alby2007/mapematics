@@ -1214,5 +1214,451 @@ theorem piSG_le_40_of_two_pow160_le {x : ℕ} (hx : 2 ^ 160 ≤ x) :
   have ht : (piSG x : ℝ) ≤ 40 * S := by nlinarith
   dsimp [S] at ht
   convert ht using 1 <;> ring
+noncomputable def fixedDyadicIntervalConstant (k a b : ℕ) : ℝ :=
+  ((b : ℝ) * Real.log 2) ^ 2 /
+      (((k : ℝ) * Real.log 2) ^ 2 / 4 - (k : ℝ) * Real.log 2) +
+    (((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+          (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) *
+      ((b : ℝ) * Real.log 2) ^ 2) /
+      ((2 ^ a : ℕ) : ℝ)
+
+theorem le_mul_scale_of_sq_le {raw X x B A : ℝ}
+    (hraw : 0 ≤ raw) (hXpos : 0 < X) (hApos : 0 < A)
+    (hxA : A ≤ x) (hXB : X ^ 2 ≤ B ^ 2) :
+    raw ≤ (raw * B ^ 2 / A) * (x / X ^ 2) := by
+  have hratio : (1 : ℝ) ≤ x / A := by
+    rw [le_div_iff₀ hApos]
+    simpa using hxA
+  have hbase : raw * X ^ 2 ≤ raw * B ^ 2 :=
+    mul_le_mul_of_nonneg_left hXB hraw
+  have hbase2 : raw * B ^ 2 ≤ (raw * B ^ 2) * (x / A) := by
+    nth_rewrite 1 [← mul_one (raw * B ^ 2)]
+    exact mul_le_mul_of_nonneg_left hratio (mul_nonneg hraw (sq_nonneg B))
+  have hcross : raw * X ^ 2 ≤ (raw * B ^ 2 / A) * x := by
+    calc
+      raw * X ^ 2 ≤ raw * B ^ 2 := hbase
+      _ ≤ (raw * B ^ 2) * (x / A) := hbase2
+      _ = (raw * B ^ 2 / A) * x := by ring
+  have hX2pos : 0 < X ^ 2 := pow_pos hXpos 2
+  have hrewrite : (raw * B ^ 2 / A) * (x / X ^ 2) =
+      ((raw * B ^ 2 / A) * x) / X ^ 2 := by ring
+  rw [hrewrite, le_div_iff₀ hX2pos]
+  exact hcross
+
+theorem div_const_le_ratio_scale {x X B D : ℝ}
+    (hxnonneg : 0 ≤ x) (hXpos : 0 < X) (hDpos : 0 < D)
+    (hXB : X ^ 2 ≤ B ^ 2) :
+    x / D ≤ (B ^ 2 / D) * (x / X ^ 2) := by
+  have hcross0 : x * X ^ 2 ≤ x * B ^ 2 :=
+    mul_le_mul_of_nonneg_left hXB hxnonneg
+  have hcross : (x / D) * X ^ 2 ≤ (B ^ 2 / D) * x := by
+    calc
+      (x / D) * X ^ 2 = (x * X ^ 2) / D := by ring
+      _ ≤ (x * B ^ 2) / D := by
+        exact div_le_div_of_nonneg_right hcross0 hDpos.le
+      _ = (B ^ 2 / D) * x := by ring
+  have hX2pos : 0 < X ^ 2 := pow_pos hXpos 2
+  have hrewrite : (B ^ 2 / D) * (x / X ^ 2) =
+      ((B ^ 2 / D) * x) / X ^ 2 := by ring
+  rw [hrewrite, le_div_iff₀ hX2pos]
+  exact hcross
+
+theorem piSG_le_of_fixed_dyadic_interval
+    (x k a b : ℕ) {C : ℝ}
+    (hk : 32 ≤ k) (ha : 99 ≤ a) (hab : a < b)
+    (hxa : 2 ^ a ≤ x) (hxb : x < 2 ^ b)
+    (hC : fixedDyadicIntervalConstant k a b ≤ C) :
+    (piSG x : ℝ) ≤ C * (x : ℝ) / (Real.log x) ^ 2 := by
+  let R : ℕ := 2 ^ k
+  let l : ℝ := Real.log 2
+  have hllo : (0.6931471803 : ℝ) < l := Real.log_two_gt_d9
+  have hlhi : l < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+  have hlpos : 0 < l := by linarith
+  have hkreal : (32 : ℝ) ≤ k := by exact_mod_cast hk
+  have hkposreal : 0 < (k : ℝ) := by positivity
+  have hlogR : Real.log ((R : ℕ) : ℝ) = (k : ℝ) * l := by
+    dsimp [R]
+    exact log_two_pow_nat k
+  have hklgt4 : (4 : ℝ) < (k : ℝ) * l := by nlinarith
+  have hklpos : 0 < (k : ℝ) * l := by positivity
+  have hDpos : 0 < ((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l := by
+    have hfactor : ((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l =
+        ((k : ℝ) * l) * (((k : ℝ) * l) - 4) / 4 := by ring
+    rw [hfactor]
+    positivity
+  have hrecip : 1 / ((k : ℝ) * l) < 1 / 4 := by
+    apply one_div_lt_one_div_of_lt (by norm_num : (0 : ℝ) < 4) hklgt4
+  have ha0pos : 0 < (1 / 4 : ℝ) - 1 / ((k : ℝ) * l) := by linarith
+  have hk1 : 1 ≤ k := by omega
+  have hD0 : (((1 / 4 : ℝ) - 1 / ((k : ℝ) * l)) *
+        Real.log ((R : ℕ) : ℝ) ^ 2) ≤
+      truncatedSelbergDenominator (sgBoundingSieve x R) R := by
+    have hbase := truncatedSelbergDenominator_ge_log_sq_div_four_sub_log
+      x R k le_rfl hk
+    rw [hlogR] at hbase ⊢
+    have heq : ((1 / 4 : ℝ) - 1 / ((k : ℝ) * l)) * ((k : ℝ) * l) ^ 2 =
+        ((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l := by
+      field_simp [show (k : ℝ) * l ≠ 0 by positivity]
+    rw [heq]
+    exact hbase
+  have hpack := piSG_le_of_denominator_bound x R k hk1 le_rfl ha0pos hD0
+  have hx1 : 1 < x := by
+    have hpowge0 : 2 ^ 1 ≤ 2 ^ 99 :=
+      Nat.pow_le_pow_right (by norm_num : 0 < 2) (by omega : 1 ≤ 99)
+    have hpowge : 2 ≤ 2 ^ 99 := by simpa using hpowge0
+    have hmin : 2 ^ 99 ≤ x := (Nat.pow_le_pow_right (by norm_num : 0 < 2) ha).trans hxa
+    exact lt_of_lt_of_le (by norm_num : 1 < 2) (hpowge.trans hmin)
+  have hx0 : x ≠ 0 := by omega
+  have hxpos : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hxbreal : (x : ℝ) < ((2 ^ b : ℕ) : ℝ) := by exact_mod_cast hxb
+  have hlogxlt : Real.log x < (b : ℝ) * l := by
+    have hlt := Real.log_lt_log hxpos hxbreal
+    have hpowcast : ((2 ^ b : ℕ) : ℝ) = (2 : ℝ) ^ b := by norm_num
+    rw [hpowcast, Real.log_pow] at hlt
+    exact hlt
+  have hXnonneg : 0 ≤ Real.log x := le_of_lt hlogxpos
+  have hbnonneg : 0 ≤ (b : ℝ) * l := by positivity
+  have hXsq : (Real.log x) ^ 2 ≤ ((b : ℝ) * l) ^ 2 :=
+    pow_le_pow_left₀ hXnonneg hlogxlt.le 2
+  have h2apos : 0 < ((2 ^ a : ℕ) : ℝ) := by positivity
+  have hxareal : ((2 ^ a : ℕ) : ℝ) ≤ x := by exact_mod_cast hxa
+  let S : ℝ := (x : ℝ) / (Real.log x) ^ 2
+  have hSpos : 0 < S := by
+    dsimp [S]
+    exact div_pos hxpos (pow_pos hlogxpos 2)
+  -- height and error
+  have hrawpos : 0 ≤ ((((R ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 + ((R : ℕ) : ℝ) + 1) := by positivity
+  have hsmall : ((((R ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 + ((R : ℕ) : ℝ) + 1) ≤
+      (((((R ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 + ((R : ℕ) : ℝ) + 1) *
+        ((b : ℝ) * l) ^ 2 / ((2 ^ a : ℕ) : ℝ)) * S := by
+    dsimp [S]
+    exact le_mul_scale_of_sq_le hrawpos hlogxpos h2apos hxareal hXsq
+  -- main term
+  have hmain : (1 / (((1 / 4 : ℝ) - 1 / ((k : ℝ) * l)))) * (x : ℝ) /
+        Real.log ((R : ℕ) : ℝ) ^ 2 ≤
+      (((b : ℝ) * l) ^ 2 /
+        (((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l)) * S := by
+    rw [hlogR]
+    have heqmain : (1 / (((1 / 4 : ℝ) - 1 / ((k : ℝ) * l)))) *
+          (x : ℝ) / ((k : ℝ) * l) ^ 2 =
+        (x : ℝ) / (((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l) := by
+      field_simp [show (k : ℝ) * l ≠ 0 by positivity, hDpos.ne']
+    rw [heqmain]
+    dsimp [S]
+    exact div_const_le_ratio_scale hxpos.le hlogxpos hDpos hXsq
+  have hcomponents : (piSG x : ℝ) ≤
+      ((((b : ℝ) * l) ^ 2 /
+        (((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l)) +
+        (((((R ^ 2 : ℕ) : ℝ)) *
+          (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 + ((R : ℕ) : ℝ) + 1) *
+          ((b : ℝ) * l) ^ 2 / ((2 ^ a : ℕ) : ℝ))) * S := by
+    have hsplit : ((R : ℕ) : ℝ) + 1 +
+        ((((R ^ 2 : ℕ) : ℝ)) * (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5) ≤
+      (((((R ^ 2 : ℕ) : ℝ)) * (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 +
+        ((R : ℕ) : ℝ) + 1) * ((b : ℝ) * l) ^ 2 / ((2 ^ a : ℕ) : ℝ)) * S := by
+      nlinarith
+    nlinarith
+  have hCshape : fixedDyadicIntervalConstant k a b =
+      (((b : ℝ) * l) ^ 2 /
+        (((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l)) +
+        (((((R ^ 2 : ℕ) : ℝ)) *
+          (2 * Real.log ((R : ℕ) : ℝ) + 1) ^ 5 + ((R : ℕ) : ℝ) + 1) *
+          ((b : ℝ) * l) ^ 2 / ((2 ^ a : ℕ) : ℝ)) := by
+    dsimp [fixedDyadicIntervalConstant, R]
+  have hfinal : (piSG x : ℝ) ≤ C * S := by
+    rw [hCshape] at hC
+    have hsc := mul_le_mul_of_nonneg_right hC hSpos.le
+    nlinarith
+  dsimp [S] at hfinal
+  convert hfinal using 1 <;> ring
+
+noncomputable def fixedDyadicIntervalConstantUpper
+    (k a b : ℕ) (lo hi : ℝ) : ℝ :=
+  ((b : ℝ) * hi) ^ 2 /
+      (((k : ℝ) * lo) ^ 2 / 4 - (k : ℝ) * hi) +
+    (((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+          (2 * ((k : ℝ) * hi) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) *
+      ((b : ℝ) * hi) ^ 2) /
+      ((2 ^ a : ℕ) : ℝ)
+
+theorem fixedConstant_le_upper (k a b : ℕ) {lo hi : ℝ}
+    (hlo0 : 0 < lo) (hlo : lo ≤ Real.log 2) (hhi : Real.log 2 ≤ hi)
+    (hdenpos : 0 < ((k : ℝ) * lo) ^ 2 / 4 - (k : ℝ) * hi) :
+    fixedDyadicIntervalConstant k a b ≤
+      fixedDyadicIntervalConstantUpper k a b lo hi := by
+  let l : ℝ := Real.log 2
+  have hlpos : 0 < l := by linarith
+  have hknonneg : 0 ≤ (k : ℝ) := by positivity
+  have hbb_nonneg : 0 ≤ (b : ℝ) := by positivity
+  have hkl_nonneg : 0 ≤ (k : ℝ) * l := by positivity
+  have hnumlo : (Real.log ((2 ^ k : ℕ) : ℝ)) = (k : ℝ) * l := log_two_pow_nat k
+  -- numerator of the main term
+  have hbstep : (b : ℝ) * l ≤ (b : ℝ) * hi :=
+    mul_le_mul_of_nonneg_left hhi hbb_nonneg
+  have hblpos : 0 ≤ (b : ℝ) * l := by positivity
+  have hb2 : ((b : ℝ) * l) ^ 2 ≤ ((b : ℝ) * hi) ^ 2 :=
+    pow_le_pow_left₀ hblpos hbstep 2
+  -- lower bound for the effective denominator
+  have hDlower : ((k : ℝ) * lo) ^ 2 / 4 - (k : ℝ) * hi ≤
+      ((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l := by
+    have hsq : ((k : ℝ) * lo) ^ 2 ≤ ((k : ℝ) * l) ^ 2 := by
+      have hstep : (k : ℝ) * lo ≤ (k : ℝ) * l :=
+        mul_le_mul_of_nonneg_left hlo hknonneg
+      exact pow_le_pow_left₀ (by positivity) hstep 2
+    have hlin : (k : ℝ) * l ≤ (k : ℝ) * hi :=
+      mul_le_mul_of_nonneg_left hhi hknonneg
+    nlinarith
+  have hDpos : 0 < ((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l :=
+    lt_of_lt_of_le hdenpos hDlower
+  have hmain : ((b : ℝ) * l) ^ 2 /
+        (((k : ℝ) * l) ^ 2 / 4 - (k : ℝ) * l) ≤
+      ((b : ℝ) * hi) ^ 2 /
+        (((k : ℝ) * lo) ^ 2 / 4 - (k : ℝ) * hi) := by
+    have h1 := div_le_div_of_nonneg_right hb2 hDpos.le
+    have h2 := div_le_div_of_nonneg_left (sq_nonneg ((b : ℝ) * hi)) hdenpos hDlower
+    exact h1.trans h2
+  -- error numerator at the upper logarithm
+  have hfacestep : 2 * ((k : ℝ) * l) + 1 ≤ 2 * ((k : ℝ) * hi) + 1 := by
+    nlinarith [mul_le_mul_of_nonneg_left hhi hknonneg]
+  have hfacenonneg : 0 ≤ 2 * ((k : ℝ) * l) + 1 := by positivity
+  have hface5 : (2 * ((k : ℝ) * l) + 1) ^ 5 ≤
+      (2 * ((k : ℝ) * hi) + 1) ^ 5 :=
+    pow_le_pow_left₀ hfacenonneg hfacestep 5
+  have hR2nonneg : 0 ≤ ((((2 ^ k) ^ 2 : ℕ) : ℝ)) := by positivity
+  have hEraw : ((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) ≤
+      ((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * ((k : ℝ) * hi) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) := by
+    rw [hnumlo]
+    have hmul := mul_le_mul_of_nonneg_left hface5 hR2nonneg
+    nlinarith
+  have hprod : ((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) * ((b : ℝ) * l) ^ 2 ≤
+      ((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * ((k : ℝ) * hi) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) * ((b : ℝ) * hi) ^ 2 := by
+    have hEuppernonneg : 0 ≤ ((((2 ^ k) ^ 2 : ℕ) : ℝ) *
+        (2 * ((k : ℝ) * hi) + 1) ^ 5 +
+        ((2 ^ k : ℕ) : ℝ) + 1) := by
+      have hhipos : 0 < hi := hlpos.trans_le hhi
+      positivity
+    exact mul_le_mul hEraw hb2 (sq_nonneg _) hEuppernonneg
+  have hpowpos : 0 < ((2 ^ a : ℕ) : ℝ) := by positivity
+  have herror := div_le_div_of_nonneg_right hprod hpowpos.le
+  have hsum := add_le_add hmain herror
+  dsimp [fixedDyadicIntervalConstant,
+    fixedDyadicIntervalConstantUpper] at hsum ⊢
+  convert hsum using 1 <;> ring
+
+
+theorem fixedIntervalConst_32_99_100_le_80 :
+    fixedDyadicIntervalConstant 32 99 100 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((32 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (32 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 32 99 100
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 32 99 100
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_32_100_102_le_80 :
+    fixedDyadicIntervalConstant 32 100 102 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((32 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (32 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 32 100 102
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 32 100 102
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_32_102_104_le_80 :
+    fixedDyadicIntervalConstant 32 102 104 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((32 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (32 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 32 102 104
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 32 102 104
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_33_104_106_le_80 :
+    fixedDyadicIntervalConstant 33 104 106 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((33 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (33 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 33 104 106
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 33 104 106
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_33_106_110_le_80 :
+    fixedDyadicIntervalConstant 33 106 110 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((33 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (33 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 33 106 110
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 33 106 110
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_33_110_128_le_80 :
+    fixedDyadicIntervalConstant 33 110 128 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((33 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (33 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 33 110 128
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 33 110 128
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+theorem fixedIntervalConst_40_128_160_le_80 :
+    fixedDyadicIntervalConstant 40 128 160 ≤ (80 : ℝ) := by
+  have hlo : (69 / 100 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hhi : Real.log 2 ≤ (7 / 10 : ℝ) := by
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  have hdenpos : 0 < ((40 : ℝ) * (69 / 100 : ℝ)) ^ 2 / 4 -
+      (40 : ℝ) * (7 / 10 : ℝ) := by norm_num
+  have hub := fixedConstant_le_upper 40 128 160
+    (lo := (69 / 100 : ℝ)) (hi := (7 / 10 : ℝ))
+    (by norm_num) hlo hhi hdenpos
+  have hnum : fixedDyadicIntervalConstantUpper 40 128 160
+      (69 / 100 : ℝ) (7 / 10 : ℝ) ≤ 80 := by
+    norm_num [fixedDyadicIntervalConstantUpper]
+  exact hub.trans hnum
+
+
+
+/-- Brief 35's low-threshold cheap instance.  The cover uses fixed dyadic
+levels on intervals, avoiding all floor arithmetic in the dyadic exponent. -/
+theorem piSG_le_80_of_two_pow99_le {x : ℕ} (hx : 2 ^ 99 ≤ x) :
+    (piSG x : ℝ) ≤ 80 * (x : ℝ) / (Real.log x) ^ 2 := by
+  by_cases h100 : x < 2 ^ 100
+  · exact piSG_le_of_fixed_dyadic_interval x 32 99 100
+      (by norm_num) (by norm_num) (by norm_num) hx h100
+      fixedIntervalConst_32_99_100_le_80
+  · have hx100 : 2 ^ 100 ≤ x := le_of_not_gt h100
+    by_cases h102 : x < 2 ^ 102
+    · exact piSG_le_of_fixed_dyadic_interval x 32 100 102
+        (by norm_num) (by norm_num) (by norm_num) hx100 h102
+        fixedIntervalConst_32_100_102_le_80
+    · have hx102 : 2 ^ 102 ≤ x := le_of_not_gt h102
+      by_cases h104 : x < 2 ^ 104
+      · exact piSG_le_of_fixed_dyadic_interval x 32 102 104
+          (by norm_num) (by norm_num) (by norm_num) hx102 h104
+          fixedIntervalConst_32_102_104_le_80
+      · have hx104 : 2 ^ 104 ≤ x := le_of_not_gt h104
+        by_cases h106 : x < 2 ^ 106
+        · exact piSG_le_of_fixed_dyadic_interval x 33 104 106
+            (by norm_num) (by norm_num) (by norm_num) hx104 h106
+            fixedIntervalConst_33_104_106_le_80
+        · have hx106 : 2 ^ 106 ≤ x := le_of_not_gt h106
+          by_cases h110 : x < 2 ^ 110
+          · exact piSG_le_of_fixed_dyadic_interval x 33 106 110
+              (by norm_num) (by norm_num) (by norm_num) hx106 h110
+              fixedIntervalConst_33_106_110_le_80
+          · have hx110 : 2 ^ 110 ≤ x := le_of_not_gt h110
+            by_cases h128 : x < 2 ^ 128
+            · exact piSG_le_of_fixed_dyadic_interval x 33 110 128
+                (by norm_num) (by norm_num) (by norm_num) hx110 h128
+                fixedIntervalConst_33_110_128_le_80
+            · have hx128 : 2 ^ 128 ≤ x := le_of_not_gt h128
+              by_cases h160 : x < 2 ^ 160
+              · exact piSG_le_of_fixed_dyadic_interval x 40 128 160
+                  (by norm_num) (by norm_num) (by norm_num) hx128 h160
+                  fixedIntervalConst_40_128_160_le_80
+              · have hx160 : 2 ^ 160 ≤ x := le_of_not_gt h160
+                have hold := piSG_le_40_of_two_pow160_le hx160
+                have hxpos : 0 < (x : ℝ) := by positivity
+                have hlognonneg : 0 ≤ (Real.log x) ^ 2 := by positivity
+                have hSnonneg : 0 ≤ (x : ℝ) / (Real.log x) ^ 2 := by positivity
+                have h40le80 : 40 * (x : ℝ) / (Real.log x) ^ 2 ≤
+                    80 * (x : ℝ) / (Real.log x) ^ 2 := by
+                  calc
+                    40 * (x : ℝ) / (Real.log x) ^ 2 =
+                        40 * ((x : ℝ) / (Real.log x) ^ 2) := by ring
+                    _ ≤ 80 * ((x : ℝ) / (Real.log x) ^ 2) :=
+                        mul_le_mul_of_nonneg_right (by norm_num) hSnonneg
+                    _ = 80 * (x : ℝ) / (Real.log x) ^ 2 := by ring
+                exact hold.trans h40le80
 
 end PsiQ2
