@@ -1,7 +1,9 @@
 import PsiQ2.SophieGermain.AllX
 import PsiQ2.SophieGermain.AllX40
 import PsiQ2.SophieGermain.AllX41
+import PsiQ2.SophieGermain.AllX42
 import PsiQ2.SophieGermain.RefinedTail
+import PsiQ2.SophieGermain.RefinedTail42
 
 /-!
 Proof-term dependency closure for the all-range Sophie Germain endpoints.
@@ -87,7 +89,12 @@ def endpoints : List Name :=
    ``PsiQ2.piSG_le_70_of_two_le,
    ``PsiQ2.piSG_le_80_of_two_le,
    ``PsiQ2.piSG_le_30_of_two_pow99_le,
-   ``PsiQ2.piSG_le_28_of_two_pow160_le]
+   ``PsiQ2.piSG_le_28_of_two_pow160_le,
+   ``PsiQ2.piSG_le_46_of_two_le,
+   ``PsiQ2.piSG_le_50_of_two_le,
+   ``PsiQ2.piSG_le_55_of_two_le,
+   ``PsiQ2.piSG_le_28_of_two_pow99_le,
+   ``PsiQ2.piSG_le_28_of_two_pow160_le_family]
 
 #eval show MetaM Unit from do
   let env ← getEnv

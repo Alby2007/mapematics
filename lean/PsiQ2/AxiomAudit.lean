@@ -56,6 +56,11 @@ import PsiQ2.SophieGermain.RefinedTail
 import PsiQ2.SophieGermain.SmallRange210
 import PsiQ2.SophieGermain.RefinedInterval41
 import PsiQ2.SophieGermain.AllX41
+import PsiQ2.SophieGermain.FamilyBound
+import PsiQ2.SophieGermain.FamilyClosedForm
+import PsiQ2.SophieGermain.RefinedInterval42
+import PsiQ2.SophieGermain.AllX42
+import PsiQ2.SophieGermain.RefinedTail42
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1088,3 +1093,120 @@ import PsiQ2.SophieGermain.AllX41
 #print axioms PsiQ2.fixedIntervalConst41_23_79_99_le_59
 #print axioms PsiQ2.piSG_le_59_of_two_le
 #print axioms PsiQ2.piSG_le_60_of_two_le
+
+/-! Brief 42: the family bound, the closed form, the 46 cover and the 28 tails. -/
+
+#print axioms PsiQ2.mem_powerBlock_sgRad_of_le
+#print axioms PsiQ2.finset_subset_biUnion_powerBlock
+#print axioms PsiQ2.sum_squarefree_radPowerSum_le_truncatedSelbergDenominator_of_M
+#print axioms PsiQ2.sum_sgH_finset_le_truncatedSelbergDenominator
+#print axioms PsiQ2.sgH_two_pow
+#print axioms PsiQ2.sgH_three_pow
+#print axioms PsiQ2.fam_factorization_two
+#print axioms PsiQ2.fam_factorization_three
+#print axioms PsiQ2.fam_inj_of_coprime
+#print axioms PsiQ2.not_dvd_two_of_coprime6
+#print axioms PsiQ2.not_dvd_three_of_coprime6
+#print axioms PsiQ2.not_dvd_three_two_pow
+#print axioms PsiQ2.not_dvd_two_three_pow
+#print axioms PsiQ2.sgFamOne
+#print axioms PsiQ2.sgFamTwo
+#print axioms PsiQ2.sgFamThree
+#print axioms PsiQ2.sgFamFour
+#print axioms PsiQ2.sgFamily
+#print axioms PsiQ2.dvd_two_of_mem_famTwo
+#print axioms PsiQ2.not_dvd_three_of_mem_famTwo
+#print axioms PsiQ2.not_dvd_two_of_mem_famThree
+#print axioms PsiQ2.dvd_three_of_mem_famThree
+#print axioms PsiQ2.dvd_two_of_mem_famFour
+#print axioms PsiQ2.dvd_three_of_mem_famFour
+#print axioms PsiQ2.disjoint_famOne_famTwo
+#print axioms PsiQ2.disjoint_famOne_famThree
+#print axioms PsiQ2.disjoint_famOne_famFour
+#print axioms PsiQ2.disjoint_famTwo_famThree
+#print axioms PsiQ2.disjoint_famTwo_famFour
+#print axioms PsiQ2.disjoint_famThree_famFour
+#print axioms PsiQ2.geom_half_sum
+#print axioms PsiQ2.geom_twothirds_sum
+#print axioms PsiQ2.sum_sgH_famOne
+#print axioms PsiQ2.sum_sgH_famTwo
+#print axioms PsiQ2.sum_sgH_famThree
+#print axioms PsiQ2.sum_sgH_famFour
+#print axioms PsiQ2.sgRad_two_pow_mul
+#print axioms PsiQ2.sgRad_three_pow_mul
+#print axioms PsiQ2.sgRad_two_pow_three_pow_mul
+#print axioms PsiQ2.sgRad_le_of_mem_famOne
+#print axioms PsiQ2.sgRad_le_of_mem_famTwo
+#print axioms PsiQ2.sgRad_le_of_mem_famThree
+#print axioms PsiQ2.sgRad_le_of_mem_famFour
+#print axioms PsiQ2.pos_of_mem_famTwo
+#print axioms PsiQ2.pos_of_mem_famThree
+#print axioms PsiQ2.pos_of_mem_famFour
+#print axioms PsiQ2.famOne_le_of_mem
+#print axioms PsiQ2.famTwo_le_of_mem
+#print axioms PsiQ2.famThree_le_of_mem
+#print axioms PsiQ2.famFour_le_of_mem
+#print axioms PsiQ2.disjoint_fam12_famThree
+#print axioms PsiQ2.disjoint_fam123_famFour
+#print axioms PsiQ2.sum_sgH_family
+#print axioms PsiQ2.sum_sgH_family_le_truncatedSelbergDenominator
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_family
+#print axioms PsiQ2.cop6lin
+#print axioms PsiQ2.cop6con
+#print axioms PsiQ2.famC1
+#print axioms PsiQ2.famC0
+#print axioms PsiQ2.famCorr
+#print axioms PsiQ2.sgHCop6Sum_ge_log_sq_linear
+#print axioms PsiQ2.log_one_sub_ge
+#print axioms PsiQ2.cast_two_pow_div_three_floor
+#print axioms PsiQ2.cast_two_pow_div_six_floor
+#print axioms PsiQ2.log_two_pow_div_three_ge
+#print axioms PsiQ2.log_two_pow_div_six_ge
+#print axioms PsiQ2.log_two_pow_div_two_eq
+#print axioms PsiQ2.log_two_pow_div_three_le
+#print axioms PsiQ2.log_two_pow_div_six_le
+#print axioms PsiQ2.cop6lin_pos
+#print axioms PsiQ2.cop6lin_gt
+#print axioms PsiQ2.cop6lin_lt
+#print axioms PsiQ2.cop6con_gt
+#print axioms PsiQ2.cop6con_lt
+#print axioms PsiQ2.famC1_gt
+#print axioms PsiQ2.famC0_gt
+#print axioms PsiQ2.logDerivFactor_nonneg
+#print axioms PsiQ2.cop6T_lower_of_log_mem
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_family_closed
+#print axioms PsiQ2.famD_pos
+#print axioms PsiQ2.fixedDyadicIntervalConstant42
+#print axioms PsiQ2.piSG_le_of_fixed_dyadic_interval_42
+#print axioms PsiQ2.fixedDyadicIntervalConstant42Upper
+#print axioms PsiQ2.fixedConstant42_le_upper
+#print axioms PsiQ2.piSG_le_of_interval_numeric_42
+#print axioms PsiQ2.fixedIntervalConst42_7_33_34_le_46
+#print axioms PsiQ2.fixedIntervalConst42_7_34_35_le_46
+#print axioms PsiQ2.fixedIntervalConst42_8_35_36_le_46
+#print axioms PsiQ2.fixedIntervalConst42_8_36_37_le_46
+#print axioms PsiQ2.fixedIntervalConst42_8_37_38_le_46
+#print axioms PsiQ2.fixedIntervalConst42_8_38_39_le_46
+#print axioms PsiQ2.fixedIntervalConst42_9_39_41_le_46
+#print axioms PsiQ2.fixedIntervalConst42_9_41_43_le_46
+#print axioms PsiQ2.fixedIntervalConst42_10_43_46_le_46
+#print axioms PsiQ2.fixedIntervalConst42_11_46_50_le_46
+#print axioms PsiQ2.fixedIntervalConst42_13_50_56_le_46
+#print axioms PsiQ2.fixedIntervalConst42_15_56_65_le_46
+#print axioms PsiQ2.fixedIntervalConst42_18_65_78_le_46
+#print axioms PsiQ2.fixedIntervalConst42_24_78_99_le_46
+#print axioms PsiQ2.piSG_le_46_of_two_le
+#print axioms PsiQ2.piSG_le_50_of_two_le
+#print axioms PsiQ2.piSG_le_55_of_two_le
+#print axioms PsiQ2.sg160_family_denominator_ge_third_log_sq
+#print axioms PsiQ2.piSG_le_28_of_two_pow160_le_family
+#print axioms PsiQ2.fixedIntervalConst42_32_99_100_le_28
+#print axioms PsiQ2.fixedIntervalConst42_33_100_102_le_28
+#print axioms PsiQ2.fixedIntervalConst42_34_102_105_le_28
+#print axioms PsiQ2.fixedIntervalConst42_35_105_108_le_28
+#print axioms PsiQ2.fixedIntervalConst42_37_108_113_le_28
+#print axioms PsiQ2.fixedIntervalConst42_39_113_120_le_28
+#print axioms PsiQ2.fixedIntervalConst42_42_120_129_le_28
+#print axioms PsiQ2.fixedIntervalConst42_46_129_142_le_28
+#print axioms PsiQ2.fixedIntervalConst42_52_142_160_le_28
+#print axioms PsiQ2.piSG_le_28_of_two_pow99_le

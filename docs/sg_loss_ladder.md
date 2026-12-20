@@ -36,7 +36,7 @@ remainder `y·Q₆(log y)`, proved refined denominator `L²/3 + f1·L + f0 − 4
 | (22; 95, 99) | 61.11 |
 | tail `x ≥ 2^99` | 30 (enlarged to 64 for the all-x assembly) |
 
-The small-range contribution at the cutover `2^32` was 49.2 — non-binding.
+The small-range contribution at the cutover `2^32` was `(32ℓ)²/10 + 6 ≈ 55.2` — non-binding.
 The worst piece's attribution: main term `(bℓ)²/D_k ≈ 61.26` (96%), remainder
 share `≈ 2.59` (4%). What binds the cover is `D`, not the remainder.
 

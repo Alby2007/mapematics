@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-41`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-42`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -46,15 +46,29 @@ small range moves up to `2^39`, where the sieve pieces are cheaper, and the
 all-range constant drops from `64` to `59` (with the round intermediate `60`)
 with no new mathematics. Its loss-ladder analysis of the denominator —
 exact tables, the missing-mass decomposition, and the capture arithmetic of
-the uniform closed form — is in `docs/sg_loss_ladder.md`. These are upper
-bounds only.
+the uniform closed form — is in `docs/sg_loss_ladder.md`. Brief 42 captures
+the nonsquarefree denominator mass directly: the family of integers
+`2^a 3^b m` with `m` coprime to 6 and `rad(m) ≤ R` has radical at most `R`,
+so its exact, fully factored `sgH`-sum lower-bounds the truncated Selberg
+denominator with no interval machinery. The resulting closed form
+
+```text
+D(z,2^k) ≥ (log 2^k)^2/3 + c1·(log 2^k) + c0 − 28·2^(−k)·((k log 2)/9 + t1)
+```
+
+valid for `k ≥ 7` when `2^k ≤ z`, has a **positive** linear coefficient
+`c1 ≈ 1.1327` (against the negative one of Brief 39). The all-range constant
+drops from `59` to `46` (round intermediates `50`, `55`) at cutover `2^33`,
+the large-range constant at `2^99` drops from `30` to `28`, and the `2^160`
+tail is re-proved at `28` with the quadratic-only coefficient exactly `1/3`.
+These are upper bounds only.
 
 ### Formal verification status
 
 - Lean toolchain: `leanprover/lean4:v4.36.0`
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
-  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–41, and
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, and
   runs the axiom audit and the proof-term closure check.
 - The principal endpoints report only Lean's standard axioms:
   `propext`, `Classical.choice`, and `Quot.sound`.
@@ -104,6 +118,9 @@ Current proved explicit upper bounds include:
 
 | range | proved bound | principal endpoint |
 |---|---:|---|
+| all `x ≥ 2` | `piSG x ≤ 46 x/(log x)^2` | `piSG_le_46_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 50 x/(log x)^2` | `piSG_le_50_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 55 x/(log x)^2` | `piSG_le_55_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 59 x/(log x)^2` | `piSG_le_59_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 60 x/(log x)^2` | `piSG_le_60_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 64 x/(log x)^2` | `piSG_le_64_of_two_le` |
@@ -113,12 +130,14 @@ Current proved explicit upper bounds include:
 | all `x ≥ 2` | `piSG x ≤ 150 x/(log x)^2` | `piSG_le_150_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 200 x/(log x)^2` | `piSG_le_200_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
+| `x ≥ 2^99` | `piSG x ≤ 28 x/(log x)^2` | `piSG_le_28_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 48 x/(log x)^2` | `piSG_le_48_of_two_pow99_le` |
 | `x ≥ 2^128` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow128_le` |
 | `x ≥ 2^99` | `piSG x ≤ 80 x/(log x)^2` | `piSG_le_80_of_two_pow99_le` |
 | `x ≥ 2^160` | `piSG x ≤ 28 x/(log x)^2` | `piSG_le_28_of_two_pow160_le` |
+| `x ≥ 2^160` | `piSG x ≤ 28 x/(log x)^2` | `piSG_le_28_of_two_pow160_le_family` |
 | `x ≥ 2^160` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow160_le` |
 | `x ≥ 2^256` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow256_le` |
 | `x ≥ 2^512` | `piSG x ≤ 24 x/(log x)^2` | `piSG_le_24_of_two_pow512_le` |
@@ -214,7 +233,7 @@ These briefs built the reusable Lean layers now under `lean/PsiQ2`:
 The consolidated paper draft is `paper/Sharp bound sums of element orders odd
 order.md`.
 
-### Briefs 29–38: explicit Sophie Germain sieve
+### Briefs 29–42: explicit Sophie Germain sieve
 
 These briefs built and sharpened the analytic-number-theory track:
 
@@ -244,9 +263,17 @@ These briefs built and sharpened the analytic-number-theory track:
   `84` and the large-range constant `40` at `2^99`;
 - the Brief 40 sharper divisor remainder `S6(y) ≤ y·Q₆(log y)` valid for
   every `y ≥ 1`, the all-range constant `64` (intermediates `70`, `80`), the
-  refined `2^160` tail at `28`, and the large-range constant `30` at `2^99`.
+  refined `2^160` tail at `28`, and the large-range constant `30` at `2^99`;
+- the Brief 41 small-range cutover re-optimisation around the mod-210 bound
+  `piSG x ≤ x/14 + 79/14` (all-range constant `59`, intermediate `60`) and
+  the denominator loss-ladder analysis;
+- the Brief 42 power-of-two-and-three family — the exact factored capture of
+  nonsquarefree denominator mass with no interval machinery — the positive
+  linear coefficient `c1 ≈ 1.1327`, the all-range constant `46`
+  (intermediates `50`, `55`), the large-range constant `28` already at
+  `2^99`, and the `2^160` tail re-proved at `28` with coefficient `1/3`.
 
-See `specs/math-atlas-brief-41.md` for the current brief and
+See `specs/math-atlas-brief-42.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits

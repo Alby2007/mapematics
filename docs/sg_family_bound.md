@@ -230,3 +230,53 @@ information for a possible Brief 43; nothing here is formalised.
    `cop6TauSum_ge_log_sq_div_eighteen_add_linear` and
    `sum_cop6_tau_div_le_sgHCop6Sum`, with exact floor handling.
 8. Fixed-interval packaging, surrogate instances, endpoints (Step 3).
+
+## Formalisation outcome (Steps 2–4)
+
+All eight obligations are closed; the brief completed as planned.
+
+**Step 2** (`SophieGermain/FamilyBound.lean`).  The finite-set power-block
+transfer `sum_sgH_finset_le_truncatedSelbergDenominator` uses a uniform
+exponent `max M 1` (sidestepping the zero-exponent empty-block edge case).
+Injectivity is by the 2- and 3-adic factorization exponents with `m` coprime
+to 6; since `sgH` is completely multiplicative, no coprimality side condition
+is needed for multiplication by nonzero powers.  The geometric sums evaluate
+exactly: `Σ_{a=1}^A (1/2)^a = 1 − (1/2)^A` and
+`Σ_{b=1}^A (2/3)^b = 2(1 − (2/3)^A)`.  The passage `A → ∞` closed by
+**route (a)**, the limit argument (`tendsto_pow_atTop_nhds_zero_of_lt_one`
+plus `le_of_tendsto`), giving
+`truncatedSelbergDenominator_ge_family` with the full coefficients
+`1, 1, 2, 2`.
+
+**Step 3** (`SophieGermain/FamilyClosedForm.lean`, `RefinedInterval42.lean`,
+`AllX42.lean`).  The closed form
+
+```
+D(2^k) ≥ (log 2^k)²/3 + famC1·(log 2^k) + famC0 − famCorr k      (k ≥ 7)
+```
+
+with `famC1 ≈ 1.132744` positive, `famC0 ≈ 0.679801`, and
+`famCorr k = 28·2^{−k}·((k log 2)/9 + t1)` — the correction is cruder than
+the `20/2^k` numerics envelope because the formal proof bounds the slope
+factor `(t + u)/18 + t1` uniformly by `(k log 2)/9 + t1`; the decaying
+`2^{−k}` makes the difference negligible already at `k = 7` (0.19 against
+a denominator of size ≥ 35).  The floors enter through
+`log(1 − x) ≥ −x/(1−x)` with `x = 2/2^k` and `x = 5/2^k`; the division by
+two is exact.  Decimal bounds: `cop6lin ∈ (0.3086, 0.3088)`,
+`famC1 > 1.1322`, `famC0 > 0.678` — the last is weaker than the true
+`0.6798` because the independent interval relaxation of the logs caps at
+`0.6784`; the difference is negligible for the cover.  Fourteen surrogate
+instances at numeral 46, worst piece `(8; 35, 36)` at exactly `45.3042`
+(margin `0.696`); small range `(33ℓ)²/14 + 79/14 ≈ 43.02`.  Endpoints:
+`piSG_le_46_of_two_le`, `piSG_le_50_of_two_le`, `piSG_le_55_of_two_le`.
+
+**Step 4** (`SophieGermain/RefinedTail42.lean`).  With the positive linear
+term the quadratic-only tail coefficient is `1/3` *exactly* — the absorption
+step of Brief 40 (`a = 13/40`) is unnecessary because
+`famC1·u − u/9 + (famC0 − cop6lin) ≥ 0` already dominates since
+`28·2^{−k} ≤ 1` for `k ≥ 5`.  Main `(29/10)²/(1/3) = 25.23 ≤ 26`, total
+`26 + 1 + 1 = 28` as before.  The nine pieces on `[2^99, 2^160)` with the
+family denominator cost `25.7–26.9` (worst `(46; 129, 142)` at `26.68`), so
+`piSG_le_28_of_two_pow99_le` — the large-range constant falls from `30` to
+`28`, tail-capped; the pieces themselves would permit `27` if the tail's
+error-and-height analysis ever improves below `27`.

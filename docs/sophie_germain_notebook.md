@@ -1242,6 +1242,77 @@ the sharper-denominator formalisation was not started; the ladder stands as
 the finished numerical result, with the exact remaining formalisation
 obligations recorded in `docs/sg_loss_ladder.md`.
 
+### Brief 42: the power-of-two-and-three family and the 46 endpoint
+
+Upper-bound work only.  The loss-ladder analysis of Brief 41 showed the
+denominator's missing mass is dominated by nonsquarefree `n`, powers of 3
+above all.  Brief 42 captures a large part of that mass exactly, with no
+interval machinery: the family
+
+```
+S(R) = { m, 2^a m, 3^b m, 2^a 3^b m : 1 ≤ a,b ≤ A, m coprime to 6, rad(m) ≤ R }
+```
+
+consists of integers whose radical is at most `R` (the powers of 2 and 3 cost
+nothing in the radical), so its `sgH`-sum is a lower bound for the truncated
+Selberg denominator `D(R)`.  Because `sgH` is completely multiplicative and
+`sgH(2^a) = (1/2)^a`, `sgH(3^b) = (2/3)^b` exactly, the family sum factors:
+
+```
+Σ S_A(R) = C(R) + (1 − 2^{−A})·C(⌊R/2⌋) + 2(1 − (2/3)^A)·C(⌊R/3⌋)
+           + 2(1 − 2^{−A})(1 − (2/3)^A)·C(⌊R/6⌋)
+```
+
+where `C(N)` is the coprime-to-6 `sgH` sum.  The four classes are disjoint by
+the 2- and 3-adic factorization exponents, and the passage `A → ∞` is a
+one-line limit (`tendsto_pow_atTop_nhds_zero_of_lt_one`), giving the full
+coefficients `1, 1, 2, 2` — no interval lower bounds anywhere, exactly the
+machinery the loss ladder said was missing.
+
+The Step 1 exact tables (`data/brief42_family.csv`): the family at full
+coefficients captures about 80–87% of the exact denominator —
+
+| k | exact D | exact family | family with proved cop6 form |
+| ---: | ---: | ---: | ---: |
+| 7 | 20.34 | 17.25 | 13.98 |
+| 10 | 34.44 | 29.69 | 24.54 |
+| 14 | 58.21 | 51.24 | 43.06 |
+| 19 | 96.14 | 86.35 | 73.41 |
+| 22 | 123.27 | 111.79 | 95.47 |
+
+Chaining with the proved coprime-to-6 estimate, the closed form for `k ≥ 7`:
+
+```
+D(2^k) ≥ (log 2^k)²/3 + c1·log(2^k) + c0 − 28·2^{−k}·((k log 2)/9 + t1)
+```
+
+with `c1 = 6t1 − (log 2 + 2 log 3 + 2 log 6)/9 ≈ 1.1327` — positive, which is
+what the family preserves and the strip-2 form of Brief 39 lost — and
+`c0 ≈ 0.680`.  The floor correction comes from `log(1 − x) ≥ −x/(1 − x)`
+applied to `⌊R/3⌋ ≥ (R − 2)/3` and `⌊R/6⌋ ≥ (R − 5)/6`; the division by two
+is exact.
+
+The cover at cutover `2^33` (worst piece `(8; 35, 36)` at ≈ 45.30, small
+range `x/14 + 79/14` at ≈ 43.02) gives the new endpoints
+(`SophieGermain/AllX42.lean`, `RefinedInterval42.lean`):
+
+| endpoint | constant | range | cover |
+| --- | ---: | --- | --- |
+| `piSG_le_46_of_two_le` | 46 | `x ≥ 2` | counting `x/14+79/14` below `2^33` + fourteen family-denominator intervals below `2^99` + `28` above |
+| `piSG_le_50_of_two_le` | 50 | `x ≥ 2` | round intermediate, immediate from the 46 cover |
+| `piSG_le_55_of_two_le` | 55 | `x ≥ 2` | round intermediate, immediate from the 46 cover |
+
+The large range improves too (`SophieGermain/RefinedTail42.lean`).  With the
+positive linear term the quadratic-only tail coefficient is exactly `1/3`
+(Brief 40 needed `13/40` to absorb its negative linear term); the tail total
+stays `26 + 1 + 1 = 28`, and the pieces on `[2^99, 2^160)` drop to ≈ 25.7–26.9,
+so the `2^99` endpoint falls from 30 to 28:
+
+| endpoint | constant | range | cover |
+| --- | ---: | --- | --- |
+| `piSG_le_28_of_two_pow99_le` | 28 | `x ≥ 2^99` | nine family-denominator pieces to `2^160` + the family `2^160` tail |
+| `piSG_le_28_of_two_pow160_le_family` | 28 | `x ≥ 2^160` | dyadic exponent `57/160`, family denominator with `a = 1/3` exactly |
+
 ### Constants table: every public `piSG_le_*` declaration
 
 Compiled by grepping the `SophieGermain/` sources.  All entries are upper
@@ -1251,6 +1322,9 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_46_of_two_le` | 46 | `x ≥ 2` | counting `x/14+79/14` below `2^33` + fourteen family-denominator intervals + `28` above `2^99` (Brief 42) |
+| `piSG_le_50_of_two_le` | 50 | `x ≥ 2` | round intermediate from the 46 cover (Brief 42) |
+| `piSG_le_55_of_two_le` | 55 | `x ≥ 2` | round intermediate from the 46 cover (Brief 42) |
 | `piSG_le_59_of_two_le` | 59 | `x ≥ 2` | counting `x/14+79/14` below `2^39` + ten fixed refined-remainder intervals + `30` above `2^99` (Brief 41) |
 | `piSG_le_60_of_two_le` | 60 | `x ≥ 2` | round intermediate from the 59 cover (Brief 41) |
 | `piSG_le_64_of_two_le` | 64 | `x ≥ 2` | counting `x/10+6` below `2^32` + thirteen fixed refined-remainder intervals + `40` above `2^99` (Brief 40) |
@@ -1267,6 +1341,8 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_28_of_two_pow99_le` | 28 | `x ≥ 2^99` | nine family-denominator pieces to `2^160` + the family `2^160` row (Brief 42) |
+| `piSG_le_28_of_two_pow160_le_family` | 28 | `x ≥ 2^160` | dyadic exponent `57/160`, family denominator `a = 1/3` exactly (Brief 42) |
 | `piSG_le_30_of_two_pow99_le` | 30 | `x ≥ 2^99` | nine refined-remainder pieces to `2^160` + the refined `2^160` row (Brief 40) |
 | `piSG_le_28_of_two_pow160_le` | 28 | `x ≥ 2^160` | dyadic exponent `57/160`, refined denominator `a = 13/40` (Brief 40) |
 | `piSG_le_40_of_two_pow99_le` | 40 | `x ≥ 2^99` | fixed refined intervals to `2^160` + the `2^160` row (Brief 39) |
