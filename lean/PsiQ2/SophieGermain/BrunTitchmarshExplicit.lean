@@ -287,7 +287,155 @@ theorem primesAP_main_le_sixteen_target
     _ ≤ 2 * (x : ℝ) / ((fac * L) / 8) := hmainlog
     _ = 16 * (x : ℝ) / (fac * L) := hscaleq
 
+
+/-- The scale `u/log u` is below the Brun--Titchmarsh target scale, since
+`ℓ - 1 ≤ ℓ`. -/
+theorem div_log_le_brun_titchmarsh_scale (x ℓ : ℕ) (hℓge3 : 3 ≤ ℓ)
+    (hLpos : 0 < Real.log ((x : ℝ) / ℓ)) :
+    ((x : ℝ) / ℓ) / Real.log ((x : ℝ) / ℓ) ≤
+      (x : ℝ) / (((ℓ : ℝ) - 1) * Real.log ((x : ℝ) / ℓ)) := by
+  let u : ℝ := (x : ℝ) / ℓ
+  let L : ℝ := Real.log u
+  let fac : ℝ := (ℓ : ℝ) - 1
+  have hAeq : u / L = (x : ℝ) / ((ℓ : ℝ) * L) := by
+    dsimp [u, L]
+    exact div_div (x : ℝ) (ℓ : ℝ) (Real.log ((x : ℝ) / ℓ))
+  have hfac_le : fac ≤ ℓ := by
+    dsimp [fac]
+    have h0 : (0 : ℝ) ≤ ℓ := by positivity
+    linarith
+  have hfacpos : 0 < fac := by
+    dsimp [fac]
+    have h2 : (2 : ℝ) ≤ ℓ := by exact_mod_cast (by omega : 2 ≤ ℓ)
+    linarith
+  have hLpos' : 0 < L := by
+    dsimp [L, u]
+    exact hLpos
+  have hdenle : fac * L ≤ (ℓ : ℝ) * L :=
+    mul_le_mul_of_nonneg_right hfac_le hLpos'.le
+  have hcpos : 0 < fac * L := by positivity
+  have hxnonneg : 0 ≤ (x : ℝ) := by positivity
+  have hdiv := div_le_div_of_nonneg_left hxnonneg hcpos hdenle
+  calc
+    u / L = (x : ℝ) / ((ℓ : ℝ) * L) := hAeq
+    _ ≤ (x : ℝ) / (fac * L) := hdiv
+
+/-- The explicit input threshold used in the dyadic Brun--Titchmarsh package. -/
+def brunTitchmarshY0 : ℕ := 2 ^ 256
+
+/-- A crude but explicit Brun--Titchmarsh inequality for prime moduli,
+obtained directly from the one-dimensional Selberg sieve.  The sharp leading
+constant `2` is neither needed nor claimed. -/
+theorem primeCountingAP_le_twentySix
+    (x ℓ a : ℕ) (hℓ : ℓ.Prime) (hodd : ℓ ≠ 2) (_ha : ¬ ℓ ∣ a)
+    (hy0 : (brunTitchmarshY0 : ℝ) ≤ (x : ℝ) / ℓ) :
+    (primeCountingAP x ℓ a : ℝ) ≤
+      26 * (x : ℝ) / ((((ℓ - 1 : ℕ) : ℝ)) * Real.log ((x : ℝ) / ℓ)) := by
+  let q : ℕ := x / ℓ
+  let R : ℕ := apSeventhDyadic q
+  let u : ℝ := (x : ℝ) / ℓ
+  let L : ℝ := Real.log u
+  let fac : ℝ := (ℓ : ℝ) - 1
+  let B : ℝ := (x : ℝ) / (fac * L)
+  have hubig : (((2 ^ 256 : ℕ) : ℝ)) ≤ u := by
+    dsimp [u]
+    simpa [brunTitchmarshY0] using hy0
+  have hpowpos : (0 : ℝ) < ((2 ^ 256 : ℕ) : ℝ) := by positivity
+  have hu0 : 0 < u := hpowpos.trans_le hubig
+  have hu1 : 1 < u := by
+    have hone : (1 : ℝ) < ((2 ^ 256 : ℕ) : ℝ) := by
+      exact_mod_cast (by norm_num : 1 < 2 ^ 256)
+    exact hone.trans_le hubig
+  have hu2 : 2 ≤ u := by
+    have htwo : (2 : ℝ) ≤ ((2 ^ 256 : ℕ) : ℝ) := by
+      exact_mod_cast (by norm_num : 2 ≤ 2 ^ 256)
+    exact htwo.trans hubig
+  have hqhalf : u / 2 ≤ (q : ℝ) := by
+    dsimp [q, u]
+    exact natCast_div_ge_half_div x ℓ hℓ.pos hu2
+  have hqposR : (0 : ℝ) < q := by
+    have hhalfpos : 0 < u / 2 := by positivity
+    exact hhalfpos.trans_le hqhalf
+  have hq : 0 < q := Nat.cast_pos.mp hqposR
+  have hqu : (q : ℝ) ≤ u := by
+    dsimp [q, u]
+    exact Nat.cast_div_le
+  have hRpos : 0 < R := by
+    dsimp [R]
+    exact apSeventhDyadic_pos q
+  have hR : 1 ≤ R := hRpos
+  have hℓge3 : 3 ≤ ℓ := by
+    have h2 := hℓ.two_le
+    omega
+  have hrootlower := log_apSeventhDyadic_ge_eighth_log_of_half
+    (q := q) (u := u) hq hqhalf hubig
+  have hrootlowerR : (1 / 8 : ℝ) * Real.log ((x : ℝ) / ℓ) ≤ Real.log (R : ℝ) := by
+    dsimp [R, u] at hrootlower ⊢
+    exact hrootlower
+  have hlogpow : Real.log (((2 ^ 256 : ℕ) : ℝ)) = (256 : ℝ) * Real.log 2 := by
+    rw [Nat.cast_pow, Nat.cast_two, Real.log_pow]
+    norm_num
+  have hlogmono := Real.log_le_log hpowpos hubig
+  have hLlower : (256 : ℝ) * Real.log 2 ≤ L := by
+    dsimp [L]
+    rw [← hlogpow]
+    exact hlogmono
+  have hlogR4 : 4 ≤ Real.log (R : ℝ) := by
+    have hlog2gt := Real.log_two_gt_d9
+    linarith
+  have hLpos : 0 < Real.log ((x : ℝ) / ℓ) := by
+    dsimp [u] at hu1 ⊢
+    exact Real.log_pos hu1
+  have hmain := primesAP_main_le_sixteen_target x ℓ a R hℓ hodd hR
+    hrootlowerR hlogR4 hLpos
+  have hmainB : ((x : ℝ) / ℓ) / truncatedSelbergDenominator
+      (primesAPBoundingSieve x R ℓ a) R ≤ 16 * B := by
+    dsimp [B, fac, L, u]
+    calc
+      ((x : ℝ) / ℓ) / truncatedSelbergDenominator
+          (primesAPBoundingSieve x R ℓ a) R ≤
+        16 * (x : ℝ) / (((ℓ : ℝ) - 1) * Real.log ((x : ℝ) / ℓ)) := hmain
+      _ = 16 * ((x : ℝ) / (((ℓ : ℝ) - 1) * Real.log ((x : ℝ) / ℓ))) := by ring
+  have hA_le_B := div_log_le_brun_titchmarsh_scale x ℓ hℓge3 hLpos
+  have hA_le_B' : u / L ≤ B := by
+    dsimp [u, L, B, fac]
+    exact hA_le_B
+  have herrA := apSeventhDyadic_pow_six_le_seven_mul_div_log
+    (q := q) (u := u) hq hu1 hqu
+  have herrB : (R : ℝ) ^ 6 ≤ 7 * B := by
+    have hscale := mul_le_mul_of_nonneg_left hA_le_B' (by norm_num : (0 : ℝ) ≤ 7)
+    dsimp [R]
+    calc
+      (apSeventhDyadic q : ℝ) ^ 6 ≤ 7 * u / L := herrA
+      _ = 7 * (u / L) := by ring
+      _ ≤ 7 * B := hscale
+  have hzA := apSeventhDyadic_add_one_le_seven_thirds_mul_div_log
+    (q := q) (u := u) hq hu1 hqu
+  have hzB : (R : ℝ) + 1 ≤ (7 / 3 : ℝ) * B := by
+    have hscale := mul_le_mul_of_nonneg_left hA_le_B'
+      (by norm_num : (0 : ℝ) ≤ 7 / 3)
+    dsimp [R]
+    calc
+      (apSeventhDyadic q : ℝ) + 1 ≤ (7 / 3 : ℝ) * u / L := hzA
+      _ = (7 / 3 : ℝ) * (u / L) := by ring
+      _ ≤ (7 / 3 : ℝ) * B := hscale
+  have hfinite := primeCountingAP_le_truncated_optimal_crude x ℓ a R hR hℓ
+  have hBfac : (((ℓ - 1 : ℕ) : ℝ)) = fac := by
+    dsimp [fac]
+    rw [Nat.cast_sub (by omega : 1 ≤ ℓ)]
+    norm_num
+  have htotal : (primeCountingAP x ℓ a : ℝ) ≤ 26 * B := by
+    linarith
+  dsimp [B] at htotal
+  rw [← hBfac] at htotal
+  have hnormalize : 26 * ((x : ℝ) / ((((ℓ - 1 : ℕ) : ℝ)) * L)) =
+      26 * (x : ℝ) / ((((ℓ - 1 : ℕ) : ℝ)) * Real.log ((x : ℝ) / ℓ)) := by
+    dsimp [L, u]
+    ring
+  rwa [hnormalize] at htotal
+
 end PsiQ2
+
 
 
 
