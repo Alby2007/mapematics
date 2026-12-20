@@ -1,0 +1,4 @@
+candidate,c2,c1,c0,status,min_margin,margin_k,margin_k22,margin_k23,margin_k24,asymptotic_c2_estimate
+A,0.3333333333333333,0.4,0.4,numerical,0.6000,0,2.6624,2.7327,2.8023,0.3251
+B,0.345,0.4,0.4,numerical,0.6000,0,3.1480,3.3378,3.5369,0.3450
+C,0.35,0.4,0.4,numerical,0.6000,0,3.3028,3.5453,3.8021,0.3538
