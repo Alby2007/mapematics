@@ -193,5 +193,44 @@ theorem primeCountingAP_sgCompanion_le_width_pointwise
       dsimp [Lx]
       exact hstage2eq
 
+
+/-- The global input threshold for the full interval bound.  Since interval
+primes are at most `x^(1/2)`, squaring the Brun--Titchmarsh threshold suffices
+uniformly for every prime in the interval. -/
+def sgFactorIntervalX0 : ℕ := brunTitchmarshY0 ^ 2
+
+/-- Uniform verification of the Brun--Titchmarsh input threshold for a prime
+in `(x^α, x^β]` when `β ≤ 1/2` and `x` is at least the squared threshold. -/
+theorem brunTitchmarsh_input_of_mem_sgPrimePowerInterval
+    {x ℓ : ℕ} {α β : ℝ} (hℓP : ℓ ∈ sgPrimePowerInterval x α β)
+    (hx : sgFactorIntervalX0 ≤ x) (hβ : β ≤ 1 / 2) :
+    (brunTitchmarshY0 : ℝ) ≤ (x : ℝ) / ℓ := by
+  have hℓprime : ℓ.Prime := prime_of_mem_sgPrimePowerInterval hℓP
+  have hℓpos : (0 : ℝ) < ℓ := by exact_mod_cast hℓprime.pos
+  have hy0pos_nat : 0 < brunTitchmarshY0 := by
+    unfold brunTitchmarshY0
+    positivity
+  have hxposnat : 0 < x := (sq_pos_of_pos hy0pos_nat).trans_le hx
+  have hxpos : (0 : ℝ) < x := by exact_mod_cast hxposnat
+  have hx1 : (1 : ℝ) ≤ x := by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (by omega))
+  have hleβ := mem_sgPrimePowerInterval_cast_le_rpow hℓP
+  have hpowdiv := rpow_one_sub_le_div_of_le_rpow hxpos hℓpos hleβ
+  have hx0real : ((brunTitchmarshY0 : ℝ) ^ 2) ≤ (x : ℝ) := by
+    have hx' : brunTitchmarshY0 ^ 2 ≤ x := by
+      dsimp [sgFactorIntervalX0] at hx
+      exact hx
+    exact_mod_cast hx'
+  have hsqrty0 := Real.sqrt_le_sqrt hx0real
+  rw [Real.sqrt_sq (Nat.cast_nonneg brunTitchmarshY0)] at hsqrty0
+  have hexphalf : (1 / 2 : ℝ) ≤ 1 - β := by linarith
+  have hpowhalf : (x : ℝ) ^ (1 / 2 : ℝ) ≤ (x : ℝ) ^ (1 - β) :=
+    Real.rpow_le_rpow_of_exponent_le hx1 hexphalf
+  calc
+    (brunTitchmarshY0 : ℝ) ≤ Real.sqrt (x : ℝ) := hsqrty0
+    _ = (x : ℝ) ^ (1 / 2 : ℝ) := Real.sqrt_eq_rpow (x : ℝ)
+    _ ≤ (x : ℝ) ^ (1 - β) := hpowhalf
+    _ ≤ (x : ℝ) / ℓ := hpowdiv
+
 end PsiQ2
+
 
