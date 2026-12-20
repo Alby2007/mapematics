@@ -321,6 +321,14 @@ CLOSURE_SIZE PsiQ2.piSG_le_100_of_two_le total=44737 project=340
 CLOSURE_RESULT PsiQ2.piSG_le_100_of_two_le OK
 ```
 
+The folder attribution was verified separately by a scratch walk
+(`lean/.lake/scratch/foldercheck43.lean`, same BFS algorithm with
+`env.getModuleFor?` module attribution): of the 898 project constants in the
+closure of `piSG_le_46_of_two_le`, **zero** are attributed to a module
+outside `PsiQ2.SophieGermain` — the output line is
+`project=898 outsideSophieGermain=0`.  The paper's "all in the folder
+SophieGermain" therefore remains accurate with the count updated to 898.
+
 All 18 endpoints in the script's list report `CLOSURE_RESULT … OK` (18 OK
 lines, zero `FAIL` or `FORBIDDEN_REACHABLE` lines): the five forbidden
 Brief-34 fallback names (`integral_four_log_div_le_tail`,
