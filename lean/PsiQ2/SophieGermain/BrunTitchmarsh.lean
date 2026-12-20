@@ -745,7 +745,97 @@ theorem sum_inv_Icc_notdvd_eq_sub (R ℓ : ℕ) (hℓ : 0 < ℓ) :
   have hmult := sum_inv_Icc_dvd_eq_sum_inv_mul R ℓ hℓ
   linarith
 
+
+theorem harmonic_real_eq_sum_Icc (R : ℕ) :
+    (harmonic R : ℝ) = ∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n := by
+  simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, one_div]
+
+theorem sum_inv_mul_eq_inv_mul_sum (q ℓ : ℕ) :
+    (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / (ℓ * m)) =
+      (1 / (ℓ : ℝ)) * ∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / m := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun m hm => ?_
+  exact (one_div_mul_one_div (ℓ : ℝ) (m : ℝ)).symm
+
+theorem log_natDiv_le_log (R ℓ : ℕ) (hR : 1 ≤ R) :
+    Real.log ((R / ℓ : ℕ) : ℝ) ≤ Real.log R := by
+  by_cases hq : R / ℓ = 0
+  · rw [hq]
+    have hlognonneg : 0 ≤ Real.log (R : ℝ) :=
+      Real.log_nonneg (by exact_mod_cast hR)
+    simpa using hlognonneg
+  · have hqpos : (0 : ℝ) < ((R / ℓ : ℕ) : ℝ) := by
+      exact_mod_cast Nat.pos_of_ne_zero hq
+    have hqle : ((R / ℓ : ℕ) : ℝ) ≤ R := by
+      exact_mod_cast Nat.div_le_self R ℓ
+    exact Real.log_le_log hqpos hqle
+
+/-- The explicit harmonic lower bound for integers prime to the progression
+modulus.  This is the final elementary input in the denominator estimate. -/
+theorem sum_inv_notdvd_ge_one_sub_inv_mul_log_sub_one (R ℓ : ℕ)
+    (hR : 1 ≤ R) (hℓ : 0 < ℓ) :
+    (1 - (1 : ℝ) / ℓ) * Real.log R - 1 ≤
+      ∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), (1 : ℝ) / n := by
+  let q : ℕ := R / ℓ
+  have hdecomp := sum_inv_Icc_notdvd_eq_sub R ℓ hℓ
+  have htotal_harm : (∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n) = (harmonic R : ℝ) := by
+    rw [← harmonic_real_eq_sum_Icc R]
+  have hRpos : (0 : ℝ) < R := by exact_mod_cast lt_of_lt_of_le zero_lt_one hR
+  have hlogmono : Real.log (R : ℝ) ≤ Real.log ((R + 1 : ℕ) : ℝ) := by
+    refine Real.log_le_log hRpos ?_
+    exact_mod_cast Nat.le_succ R
+  have hlogharm := log_add_one_le_harmonic R
+  have htotal_lower : Real.log (R : ℝ) ≤
+      ∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n := by
+    rw [htotal_harm]
+    exact hlogmono.trans hlogharm
+  have hqsum_harm : (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / m) = (harmonic q : ℝ) := by
+    rw [← harmonic_real_eq_sum_Icc q]
+  have hqbase0 : (harmonic q : ℝ) ≤ 1 + Real.log (q : ℝ) :=
+    harmonic_le_one_add_log q
+  have hqbase : (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / m) ≤
+      1 + Real.log (q : ℝ) := by
+    rw [hqsum_harm]
+    exact hqbase0
+  have hqlog : Real.log (q : ℝ) ≤ Real.log (R : ℝ) := by
+    dsimp [q]
+    exact log_natDiv_le_log R ℓ hR
+  have hqsumR : (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / m) ≤
+      1 + Real.log (R : ℝ) := hqbase.trans (by linarith)
+  have hfactor : (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / (ℓ * m)) =
+      (1 / (ℓ : ℝ)) * ∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / m :=
+    sum_inv_mul_eq_inv_mul_sum q ℓ
+  have hinvnonneg : 0 ≤ (1 : ℝ) / ℓ := by positivity
+  have hmult_upper : (∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / (ℓ * m)) ≤
+      (1 / (ℓ : ℝ)) * (1 + Real.log (R : ℝ)) := by
+    rw [hfactor]
+    exact mul_le_mul_of_nonneg_left hqsumR hinvnonneg
+  have hrough0 : Real.log (R : ℝ) -
+        (1 / (ℓ : ℝ)) * (1 + Real.log (R : ℝ)) ≤
+      (∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n) -
+        ∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / (ℓ * m) := by
+    linarith
+  have hrough : (1 - (1 : ℝ) / ℓ) * Real.log R - (1 : ℝ) / ℓ ≤
+      (∑ n ∈ (Finset.Icc 1 R).filter fun n => ¬ ℓ ∣ n, (1 : ℝ) / n) := by
+    rw [hdecomp]
+    have hrough0' : (1 - (1 : ℝ) / ℓ) * Real.log R - (1 : ℝ) / ℓ ≤
+        (∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n) -
+          ∑ m ∈ Finset.Icc 1 q, (1 : ℝ) / (ℓ * m) := by
+      convert hrough0 using 1
+      ring
+    exact hrough0'
+  have hinvle : (1 : ℝ) / ℓ ≤ 1 := by
+    have hlpos : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
+    have hlone : (1 : ℝ) ≤ ℓ := by exact_mod_cast hℓ
+    rw [div_le_iff₀ hlpos]
+    simpa using hlone
+  have htarget : (1 - (1 : ℝ) / ℓ) * Real.log R - 1 ≤
+      (1 - (1 : ℝ) / ℓ) * Real.log R - (1 : ℝ) / ℓ := by
+    linarith
+  exact htarget.trans hrough
+
 end PsiQ2
+
 
 
 
