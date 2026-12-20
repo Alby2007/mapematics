@@ -289,4 +289,56 @@ theorem roughCompanionCount_le_width_sieve_bound
     _ = (128 * ((M + 2 : ℝ) ^ 2) + 2) * (x : ℝ) / (Real.log x) ^ 2 := by
       ring
 
+/-- A completely explicit integer width witness for a positive roughness
+exponent.  The additive margin avoids rounding boundary issues. -/
+noncomputable def sgRoughWidthWitness (θ : ℝ) : ℕ := ⌈(1 : ℝ) / θ⌉₊ + 20
+
+theorem sgRoughWidthWitness_ge_nineteen (θ : ℝ) :
+    19 ≤ sgRoughWidthWitness θ := by
+  unfold sgRoughWidthWitness
+  omega
+
+theorem one_div_sgRoughWidthWitness_lt {θ : ℝ} (hθ : 0 < θ) :
+    (1 : ℝ) / (sgRoughWidthWitness θ : ℝ) < θ := by
+  unfold sgRoughWidthWitness
+  have hinvpos : 0 < (1 : ℝ) / θ := div_pos zero_lt_one hθ
+  have hceil : (1 : ℝ) / θ ≤ (⌈(1 : ℝ) / θ⌉₊ : ℝ) :=
+    Nat.le_ceil ((1 : ℝ) / θ)
+  have hltbase : (1 : ℝ) / θ < (((⌈(1 : ℝ) / θ⌉₊ + 20 : ℕ) : ℝ)) := by
+    have hcast : (((⌈(1 : ℝ) / θ⌉₊ + 20 : ℕ) : ℝ)) =
+        (⌈(1 : ℝ) / θ⌉₊ : ℝ) + 20 := by
+      norm_num
+    rw [hcast]
+    linarith
+  have hrec := one_div_lt_one_div_of_lt hinvpos hltbase
+  have hinvinv : (1 : ℝ) / ((1 : ℝ) / θ) = θ := one_div_one_div θ
+  rwa [hinvinv] at hrec
+
+/-- The explicit constant in the rough-companion upper bound. -/
+noncomputable def roughCompanionConstant (θ : ℝ) : ℝ :=
+  128 * (((sgRoughWidthWitness θ : ℝ) + 2) ^ 2) + 2
+
+/-- The explicit cutoff in the rough-companion upper bound. -/
+noncomputable def roughCompanionCutoff (θ : ℝ) : ℕ :=
+  sgWidthX0 (sgRoughWidthWitness θ)
+
+/-- Rough companions are on the survivor scale `x/(log x)^2`, with an explicit
+constant and cutoff for every fixed positive roughness exponent. -/
+theorem roughCompanionCount_le
+    (x : ℕ) {θ : ℝ} (hθ : 0 < θ)
+    (hx : roughCompanionCutoff θ ≤ x) :
+    (roughCompanionCount x θ : ℝ) ≤
+      roughCompanionConstant θ * (x : ℝ) / (Real.log x) ^ 2 := by
+  dsimp [roughCompanionCutoff] at hx
+  exact roughCompanionCount_le_width_sieve_bound (x := x)
+    (M := sgRoughWidthWitness θ) (θ := θ)
+    (sgRoughWidthWitness_ge_nineteen θ) (one_div_sgRoughWidthWitness_lt hθ) hx
+
+/-- Existential scale form of the rough-companion upper bound. -/
+theorem roughCompanionCount_le_eventually {θ : ℝ} (hθ : 0 < θ) :
+    ∃ C : ℝ, ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (roughCompanionCount x θ : ℝ) ≤ C * x / (Real.log x) ^ 2 := by
+  exact ⟨roughCompanionConstant θ, roughCompanionCutoff θ, fun x hx =>
+    roughCompanionCount_le x hθ hx⟩
+
 end PsiQ2
