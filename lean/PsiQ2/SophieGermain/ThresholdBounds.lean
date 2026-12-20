@@ -1015,5 +1015,204 @@ theorem piSG_le_30_of_two_pow256_le {x : ℕ} (hx : 2 ^ 256 ≤ x) :
   have ht : (piSG x : ℝ) ≤ 30 * S := by nlinarith
   dsimp [S] at ht
   convert ht using 1 <;> ring
+theorem sg160_log_ratio_le_29_10 {x : ℕ} (hx : 2 ^ 160 ≤ x) :
+    Real.log x /
+      Real.log ((2 ^ ((57 * Nat.log 2 x) / 160) : ℕ) : ℝ) ≤
+      (29 / 10 : ℝ) := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hlin : 10 * (L + 1) ≤ 29 * k := by
+    omega
+  have htpos : 0 < Real.log 2 := by
+    have hgt := Real.log_two_gt_d9
+    norm_num at hgt ⊢
+    linarith
+  have hXlt : Real.log x < ((L + 1 : ℕ) : ℝ) * Real.log 2 := by
+    dsimp [L]
+    exact log_x_lt_natLog_succ_mul_log_two x hx0
+  have hkpos : 0 < k := by omega
+  have hktpos : 0 < (k : ℝ) * Real.log 2 := by positivity
+  have hlinreal : 10 * ((L + 1 : ℕ) : ℝ) ≤ 29 * (k : ℝ) := by
+    exact_mod_cast hlin
+  have hlint := mul_le_mul_of_nonneg_right hlinreal htpos.le
+  have hXlin : 10 * Real.log x ≤ 29 * (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have htarget : Real.log x ≤ (29 / 10 : ℝ) * ((k : ℝ) * Real.log 2) := by
+    nlinarith
+  change Real.log x /
+      Real.log ((2 ^ k : ℕ) : ℝ) ≤ (29 / 10 : ℝ)
+  rw [log_two_pow_nat]
+  rw [div_le_iff₀ hktpos]
+  exact htarget
+
+
+theorem sg160_denominator_ge_224_1000_log_sq (x : ℕ) (hx : 2 ^ 160 ≤ x) :
+    (224 / 1000 : ℝ) *
+        Real.log ((2 ^ ((57 * Nat.log 2 x) / 160) : ℕ) : ℝ) ^ 2 ≤
+      truncatedSelbergDenominator
+        (sgBoundingSieve x (2 ^ ((57 * Nat.log 2 x) / 160)))
+        (2 ^ ((57 * Nat.log 2 x) / 160)) := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk32 : 32 ≤ k := by omega
+  have hk57 : 57 ≤ k := by omega
+  have hbase := truncatedSelbergDenominator_ge_log_sq_div_four_sub_log
+    x (2 ^ k) k le_rfl hk32
+  rw [log_two_pow_nat] at hbase
+  have htlo := Real.log_two_gt_d9
+  have hkreal : (57 : ℝ) ≤ k := by exact_mod_cast hk57
+  have hktlarge : (500 / 13 : ℝ) ≤ (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have hmargin : (224 / 1000 : ℝ) * ((k : ℝ) * Real.log 2) ^ 2 ≤
+      ((k : ℝ) * Real.log 2) ^ 2 / 4 - (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have htarget := hmargin.trans hbase
+  change (224 / 1000 : ℝ) *
+      Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤
+    truncatedSelbergDenominator (sgBoundingSieve x (2 ^ k)) (2 ^ k)
+  rw [log_two_pow_nat]
+  exact htarget
+
+
+theorem sg160_error_le_one (x : ℕ) (hx : 2 ^ 160 ≤ x) :
+    ((((2 ^ ((57 * Nat.log 2 x) / 160)) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ ((57 * Nat.log 2 x) / 160) : ℕ) : ℝ) + 1) ^ 5 ≤
+      (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  let n : ℕ := (23 * L) / 80
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hnL : n + 2 * k ≤ L := by omega
+  have hnpos : 0 < n := by omega
+  have hn46 : 46 ≤ n := by omega
+  have hLnNat : 5 * L ≤ 18 * n := by omega
+  have hLn : (L : ℝ) ≤ (18 / 5 : ℝ) * n := by
+    have hcast : (5 : ℝ) * L ≤ 18 * (n : ℝ) := by exact_mod_cast hLnNat
+    nlinarith
+  have htlt1 : Real.log 2 < 1 := log_two_lt_one
+  have htpos : 0 < Real.log 2 := by
+    have hgt := Real.log_two_gt_d9
+    norm_num at hgt ⊢
+    linarith
+  have hLreal : (160 : ℝ) ≤ L := by exact_mod_cast hL
+  have hkupperNat : 160 * k ≤ 57 * L := by omega
+  have hkupper : (k : ℝ) ≤ (57 / 160 : ℝ) * L := by
+    have hcast : (160 : ℝ) * k ≤ 57 * (L : ℝ) := by exact_mod_cast hkupperNat
+    nlinarith
+  have htupper := Real.log_two_lt_d9
+  have hktupper : (k : ℝ) * Real.log 2 ≤
+      (57 / 160 : ℝ) * (L : ℝ) * (0.6931471808 : ℝ) := by
+    have hfactnonneg : 0 ≤ (57 / 160 : ℝ) * (L : ℝ) := by positivity
+    have h1 := mul_le_mul_of_nonneg_right hkupper htpos.le
+    have h2 := mul_le_mul_of_nonneg_left htupper.le hfactnonneg
+    calc
+      (k : ℝ) * Real.log 2 ≤ ((57 / 160 : ℝ) * L) * Real.log 2 := h1
+      _ ≤ ((57 / 160 : ℝ) * L) * (0.6931471808 : ℝ) := h2
+      _ = (57 / 160 : ℝ) * (L : ℝ) * (0.6931471808 : ℝ) := by ring
+  have hA : 2 * (k : ℝ) * Real.log 2 + 1 ≤ (501 / 1000 : ℝ) * L := by
+    nlinarith
+  have hB : (((L + 1 : ℕ) : ℝ)) * Real.log 2 ≤ (698 / 1000 : ℝ) * L := by
+    have hleftnonneg : 0 ≤ (((L + 1 : ℕ) : ℝ)) := by positivity
+    have hmul := mul_le_mul_of_nonneg_left htupper.le hleftnonneg
+    norm_num at hmul ⊢
+    nlinarith
+  have hbase : (46 : ℝ) ^ 7 ≤ (1 / 150 : ℝ) * (2 ^ 46 : ℝ) := by norm_num
+  have hpow := pow7_le_mul_two_pow_of_base (n₀ := 46) (n := n)
+    (q := (1 / 150 : ℝ)) (by norm_num) (by norm_num) hbase hn46
+  have hker0 := dyadic_error_kernel_mul_aux L k n
+    (M := (18 / 5 : ℝ)) (q := (1 / 150 : ℝ))
+    (c := (501 / 1000 : ℝ)) (d := (698 / 1000 : ℝ))
+    hnL hnpos hLn (by norm_num) (by norm_num) hpow
+    (by norm_num) (by norm_num) hA hB
+  have hRsqNat : (2 ^ k) ^ 2 = 2 ^ (2 * k) := by
+    calc
+      (2 ^ k) ^ 2 = 2 ^ (k * 2) := (pow_mul 2 k 2).symm
+      _ = 2 ^ (2 * k) := by congr 1; omega
+  rw [← hRsqNat] at hker0
+  have hCnonneg : 0 ≤ (1 / 150 : ℝ) * (501 / 1000 : ℝ) ^ 5 *
+      (698 / 1000 : ℝ) ^ 2 * (18 / 5 : ℝ) ^ 7 := by positivity
+  have hCe : (1 / 150 : ℝ) * (501 / 1000 : ℝ) ^ 5 *
+      (698 / 1000 : ℝ) ^ 2 * (18 / 5 : ℝ) ^ 7 ≤ 1 := by norm_num
+  have hx1 : 1 < x := by omega
+  have hxpow : 2 ^ L ≤ x := by
+    dsimp [L]
+    exact Nat.pow_log_le_self 2 hx0
+  have hlogupper : Real.log x < (((L + 1 : ℕ) : ℝ)) * Real.log 2 := by
+    dsimp [L]
+    exact log_x_lt_natLog_succ_mul_log_two x hx0
+  rw [show ((57 * Nat.log 2 x) / 160) = k by rfl]
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2
+  rw [log_two_pow_nat]
+  have hcomp := dyadic_error_component_le_of_mul_kernel x L k hx1 hxpow
+    hlogupper hCnonneg hker0 hCe
+  simpa [mul_assoc] using hcomp
+
+
+
+/-- The `2^160` instance of the existing linear-loss denominator bound. -/
+theorem piSG_le_40_of_two_pow160_le {x : ℕ} (hx : 2 ^ 160 ≤ x) :
+    (piSG x : ℝ) ≤ 40 * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk1 : 1 ≤ k := by omega
+  have hx1 : 1 < x := by omega
+  have hD := sg160_denominator_ge_224_1000_log_sq x hx
+  have hpack := piSG_le_of_denominator_bound x (2 ^ k) k hk1 le_rfl
+    (by norm_num : (0 : ℝ) < 224 / 1000) hD
+  have hratio := sg160_log_ratio_le_29_10 hx
+  have hmain0 := one_div_mul_main_le_of_log_ratio x k hk1 hx1
+    (by norm_num : (0 : ℝ) < 224 / 1000)
+    (by norm_num : (0 : ℝ) ≤ 29 / 10) hratio
+  have hmaincoef : ((29 / 10 : ℝ) ^ 2 / (224 / 1000 : ℝ)) ≤ 38 := by
+    norm_num
+  have hxnonneg : 0 ≤ (x : ℝ) := by positivity
+  have hlogxnonneg : 0 ≤ (Real.log x) ^ 2 := by positivity
+  have hmaincoefx := mul_le_mul_of_nonneg_right hmaincoef hxnonneg
+  have hmainupper := div_le_div_of_nonneg_right hmaincoefx hlogxnonneg
+  have hmain := hmain0.trans hmainupper
+  have herr := sg160_error_le_one x hx
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 at herr
+  have hheight0 := dyadic_height_le_error_term k hk1
+  have hheight : ((2 ^ k : ℕ) : ℝ) + 1 ≤
+      (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := hheight0.trans herr
+  let S : ℝ := (x : ℝ) / (Real.log x) ^ 2
+  have hmain' : 1 / (224 / 1000 : ℝ) * (x : ℝ) /
+        Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤ (38 : ℝ) * S := by
+    dsimp [S]
+    convert hmain using 1 <;> ring
+  have herr' : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert herr using 1 <;> ring
+  have hheight' : ((2 ^ k : ℕ) : ℝ) + 1 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert hheight using 1 <;> ring
+  have hxposreal : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hSpos : 0 < S := by
+    dsimp [S]
+    exact div_pos hxposreal (pow_pos hlogxpos 2)
+  have ht : (piSG x : ℝ) ≤ 40 * S := by nlinarith
+  dsimp [S] at ht
+  convert ht using 1 <;> ring
 
 end PsiQ2
