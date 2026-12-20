@@ -823,3 +823,20 @@ import PsiQ2.SophieGermain.ThresholdBounds
 #print axioms PsiQ2.fixedIntervalConst_33_110_128_le_80
 #print axioms PsiQ2.fixedIntervalConst_40_128_160_le_80
 #print axioms PsiQ2.piSG_le_80_of_two_pow99_le
+
+/- Brief 36 clean denominator and explicit-threshold declarations. -/
+
+#print axioms PsiQ2.half_log_succ_add_c_le_sum_inv_odd
+#print axioms PsiQ2.log_div_ge_telescope_step
+#print axioms PsiQ2.sum_odd_three_le_log_div_ge
+#print axioms PsiQ2.sum_odd_log_div_ge
+#print axioms PsiQ2.sum_odd_tau_div_eq_sum_odd_rows
+#print axioms PsiQ2.oddTauSum_ge_log_sq_div_eight_add_linear
+#print axioms PsiQ2.sgHIccSum_two_pow_ge_quarter_log_sq_add
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_log_sq_div_four
+#print axioms PsiQ2.fixedDyadicIntervalConstantClean
+#print axioms PsiQ2.piSG_le_of_fixed_dyadic_interval_clean
+#print axioms PsiQ2.fixedDyadicIntervalConstantCleanUpper
+#print axioms PsiQ2.fixedConstantClean_le_upper
+#print axioms PsiQ2.piSG_le_40_of_two_pow128_le
+#print axioms PsiQ2.piSG_le_48_of_two_pow99_le

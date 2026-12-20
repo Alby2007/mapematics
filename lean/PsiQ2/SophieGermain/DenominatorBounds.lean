@@ -414,18 +414,17 @@ theorem sgOddLogRatioSum_eq_range (R : ℕ) :
   change 2 * a + 1 = 2 * b + 1 at hab
   omega
 
-/-- Step 2: the weighted odd logarithmic sum, proved by the discrete two-step
-telescope rather than by a sum-integral comparison. -/
-theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
-    (Real.log R) ^ 2 / 4 +
-        (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
-        (Real.log 3) ^ 2 / 4 ≤
-      sgOddLogRatioSum R := by
+/-- Lemma 2b: the discrete telescope over the odd terms `a = 3, 5, ...`.
+The endpoint contribution is zero because the largest odd `a ≤ R` is less than
+two below the upper endpoint of the telescoping chain. -/
+theorem sum_odd_three_le_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
+    (Real.log R - Real.log 3) ^ 2 / 4 ≤
+      ∑ i ∈ Finset.range ((R - 1) / 2),
+        Real.log ((R : ℝ) /
+            ((2 * (i + 1) + 1 : ℕ) : ℝ)) /
+          ((2 * (i + 1) + 1 : ℕ) : ℝ) := by
   let m : ℕ := (R - 1) / 2
   have hm1 : 1 ≤ m := by
-    dsimp [m]
-    omega
-  have hcount : (R + 1) / 2 = m + 1 := by
     dsimp [m]
     omega
   have hmainle : 2 * m + 1 ≤ R := by
@@ -434,14 +433,6 @@ theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
   have htailgt : R < 2 * m + 3 := by
     dsimp [m]
     omega
-  rw [sgOddLogRatioSum_eq_range R, hcount]
-  rw [sum_range_head_add_shift
-    (fun j => Real.log ((R : ℝ) / ((2 * j + 1 : ℕ) : ℝ)) /
-      ((2 * j + 1 : ℕ) : ℝ)) m]
-  have hhead : Real.log ((R : ℝ) / ((2 * 0 + 1 : ℕ) : ℝ)) /
-      ((2 * 0 + 1 : ℕ) : ℝ) = Real.log R := by
-    norm_num
-  rw [hhead]
   have hpointsum :
       (∑ i ∈ Finset.range m,
           (sgLogTelescopeF R (2 * (i + 1) + 1) -
@@ -484,6 +475,37 @@ theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
     have hRpos : 0 < (R : ℝ) := by positivity
     rw [Real.log_div (ne_of_gt hRpos) (by norm_num : (3 : ℝ) ≠ 0)]
   rw [hF3] at hpointsum
+  exact hpointsum
+
+/-- Step 2: the weighted odd logarithmic sum, proved by the discrete two-step
+telescope rather than by a sum-integral comparison. -/
+theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
+    (Real.log R) ^ 2 / 4 +
+        (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
+        (Real.log 3) ^ 2 / 4 ≤
+      sgOddLogRatioSum R := by
+  let m : ℕ := (R - 1) / 2
+  have hm1 : 1 ≤ m := by
+    dsimp [m]
+    omega
+  have hcount : (R + 1) / 2 = m + 1 := by
+    dsimp [m]
+    omega
+  have hmainle : 2 * m + 1 ≤ R := by
+    dsimp [m]
+    omega
+  have htailgt : R < 2 * m + 3 := by
+    dsimp [m]
+    omega
+  rw [sgOddLogRatioSum_eq_range R, hcount]
+  rw [sum_range_head_add_shift
+    (fun j => Real.log ((R : ℝ) / ((2 * j + 1 : ℕ) : ℝ)) /
+      ((2 * j + 1 : ℕ) : ℝ)) m]
+  have hhead : Real.log ((R : ℝ) / ((2 * 0 + 1 : ℕ) : ℝ)) /
+      ((2 * 0 + 1 : ℕ) : ℝ) = Real.log R := by
+    norm_num
+  rw [hhead]
+  have hpointsum := sum_odd_three_le_log_div_ge hR
   have hcombined :
       Real.log R + (Real.log R - Real.log 3) ^ 2 / 4 ≤
         Real.log R +
