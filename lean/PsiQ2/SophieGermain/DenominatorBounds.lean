@@ -1411,6 +1411,84 @@ theorem sgHOddSum_le_sgHIccSum (N : ℕ) :
   unfold sgHOddSum sgHIccSum
   exact sum_sgH_odd_le_sum_sgH_Icc N
 
+lemma quarter_log_sq_add_step_algebra (x : ℝ) (hx : 0 ≤ x) :
+    x ^ 2 / 4 + x / 2 + 2 / 5 ≤
+      x ^ 2 / 8 + (9 / 20 : ℝ) * x + 7 / 20 +
+        (1 / 2 : ℝ) * (((x - Real.log 2) ^ 2 / 4) +
+          (x - Real.log 2) / 2 + 2 / 5) := by
+  have htlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hthi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+  have hcpos : 0 < (1 / 5 : ℝ) - Real.log 2 / 4 := by linarith
+  have hdpos : 0 < (3 / 20 : ℝ) + (Real.log 2) ^ 2 / 8 - Real.log 2 / 4 := by
+    nlinarith
+  have hprodnonneg : 0 ≤ ((1 / 5 : ℝ) - Real.log 2 / 4) * x :=
+    mul_nonneg hcpos.le hx
+  nlinarith
+
+/-- The even-part denominator bound at every dyadic level, with no large
+base-case computation. -/
+theorem sgHIccSum_two_pow_ge_quarter_log_sq_add (k : ℕ) :
+    (((k : ℝ) * Real.log 2) ^ 2 / 4 + ((k : ℝ) * Real.log 2) / 2 + 2 / 5) ≤
+      sgHIccSum (2 ^ k) := by
+  induction k with
+  | zero =>
+      have hbase : sgHIccSum 1 = 1 := by
+        simp [sgHIccSum, sgH_one]
+      simpa [hbase] using (show (2 / 5 : ℝ) ≤ 1 by norm_num)
+  | succ k ih =>
+      have hrec0 := sgHIccSum_two_pow_eq_odd_add_half_pred (k := k + 1) (by omega)
+      have hrec : sgHIccSum (2 ^ (k + 1)) =
+          sgHOddSum (2 ^ (k + 1)) + (1 / 2 : ℝ) * sgHIccSum (2 ^ k) := by
+        simpa using hrec0
+      have hpowsucc : 1 ≤ 2 ^ (k + 1) := by
+        have hpos : 0 < 2 ^ (k + 1) := by positivity
+        omega
+      have hS0 := oddTauSum_ge_log_sq_div_eight_add_linear (R := 2 ^ (k + 1)) hpowsucc
+      rw [log_two_pow_nat (k + 1)] at hS0
+      have htau := sum_tau_div_odd_le_sum_sgH_odd (2 ^ (k + 1))
+      have hodd :
+          ((((k + 1 : ℕ) : ℝ) * Real.log 2) ^ 2 / 8 +
+            (9 / 20 : ℝ) * (((k + 1 : ℕ) : ℝ) * Real.log 2) + 7 / 20) ≤
+            sgHOddSum (2 ^ (k + 1)) := by
+        unfold sgHOddSum
+        exact hS0.trans htau
+      have hcomb :
+          ((((k + 1 : ℕ) : ℝ) * Real.log 2) ^ 2 / 8 +
+              (9 / 20 : ℝ) * (((k + 1 : ℕ) : ℝ) * Real.log 2) + 7 / 20) +
+            (1 / 2 : ℝ) *
+              ((((k : ℝ) * Real.log 2) ^ 2 / 4) +
+                ((k : ℝ) * Real.log 2) / 2 + 2 / 5) ≤
+            sgHIccSum (2 ^ (k + 1)) := by
+        rw [hrec]
+        linarith
+      let x : ℝ := ((k + 1 : ℕ) : ℝ) * Real.log 2
+      have hxnonneg : 0 ≤ x := by
+        dsimp [x]
+        positivity
+      have halg0 := quarter_log_sq_add_step_algebra x hxnonneg
+      have hxprev : x - Real.log 2 = (k : ℝ) * Real.log 2 := by
+        dsimp [x]
+        have hsucccast : (((k + 1 : ℕ) : ℝ)) = (k : ℝ) + 1 := by norm_num
+        rw [hsucccast]
+        ring
+      rw [hxprev] at halg0
+      dsimp [x] at halg0
+      linarith
+
+/-- The clean positive-coefficient lower bound for the truncated Selberg
+denominator at every dyadic cutoff. -/
+theorem truncatedSelbergDenominator_ge_log_sq_div_four
+    (x z k : ℕ) (hz : 2 ^ k ≤ z) :
+    (Real.log (2 ^ k : ℕ)) ^ 2 / 4 + Real.log (2 ^ k : ℕ) / 2 + 2 / 5 ≤
+      truncatedSelbergDenominator (sgBoundingSieve x z) (2 ^ k) := by
+  rw [log_two_pow_nat k]
+  have hS := sgHIccSum_two_pow_ge_quarter_log_sq_add k
+  have hR1 : 1 ≤ 2 ^ k := by
+    have hpos : 0 < 2 ^ k := by positivity
+    omega
+  have hden := sum_sgH_Icc_le_truncatedSelbergDenominator x z (2 ^ k) hz hR1
+  exact hS.trans hden
+
 theorem oddTau_lower_le_sgHOddSum_two_pow {m : ℕ} (hm : 24 ≤ m) :
     (((m : ℝ) * Real.log 2) ^ 2 / 8) ≤ sgHOddSum (2 ^ m) := by
   have hpow : 2 ^ 24 ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm
