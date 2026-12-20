@@ -110,11 +110,11 @@ This is the true order. The sum of 1/ℓ over primes in (x<sup>α</sup>, x<sup>�
 
 **Theorem 11.** *If R = 2<sup>k</sup> ≤ z with k ≥ 32, then D(z, R) ≥ (log R)<sup>2</sup>/4 − log R. Consequently*
 
-π<sub>SG</sub>(x) ≤ 24 x/(log x)<sup>2</sup> for x ≥ 2<sup>512</sup>,  π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup>.
+π<sub>SG</sub>(x) ≤ C x/(log x)<sup>2</sup> for x ≥ x<sub>0</sub>, with (C, x<sub>0</sub>) = (80, 2<sup>99</sup>), (40, 2<sup>160</sup>), (30, 2<sup>256</sup>), (24, 2<sup>512</sup>) and (20, 2<sup>1024</sup>).
 
-*Proof sketch.* Proposition 4 with the sharper error gives π<sub>SG</sub>(x) ≤ z + 1 + x/D(z, R) + R<sup>2</sup>(2 log R + 1)<sup>5</sup>. Take z = R = 2<sup>k</sup> with k/log<sub>2</sub> x about 21/50 and 23/50 respectively. Then the last two terms are each at most x/(1000 (log x)<sup>2</sup>), and the main term gives the constants. ∎
+*Proof sketch.* Proposition 4 with the sharper error gives π<sub>SG</sub>(x) ≤ z + 1 + x/D(z, R) + R<sup>2</sup>(2 log R + 1)<sup>5</sup>. Take z = R = 2<sup>k</sup>. For the larger thresholds, k is a fixed fraction of log<sub>2</sub> x, between about 0.36 and 0.46, and the last two terms are small. Near 2<sup>99</sup> they are not. There k is held fixed on short ranges of x (k = 32, 33 and 40 on [2<sup>99</sup>, 2<sup>104</sup>), [2<sup>104</sup>, 2<sup>128</sup>) and [2<sup>128</sup>, 2<sup>160</sup>)). On each range the main term is largest at the top and the other terms at the bottom. Above 2<sup>160</sup> the bound with constant 40 applies. ∎
 
-The method cannot go below 8C<sub>SG</sub> ≈ 10.6, since D(z, R) is asymptotic to (log R)<sup>2</sup>/(2C<sub>SG</sub>) and R is at most about x<sup>1/2</sup>. This is the constant Selberg obtained for twin primes in the same normalisation; Bombieri and Davenport halved it using the distribution of primes in progressions; see \[10\]. The constant 20 is about twice the limit, and fifteen times the Hardy–Littlewood prediction C<sub>SG</sub> ≈ 1.32. At R = 2<sup>27</sup>, D(z, R) is 175.7 against the proved lower bound 68.8, so the lower-order terms leave room.
+The method cannot go below 8C<sub>SG</sub> ≈ 10.6, since D(z, R) is asymptotic to (log R)<sup>2</sup>/(2C<sub>SG</sub>) and R is at most about x<sup>1/2</sup>. This is the constant Selberg obtained for twin primes in the same normalisation; Bombieri and Davenport halved it using the distribution of primes in progressions; see \[10\]. The constant 20 is about twice that limit and fifteen times the Hardy–Littlewood prediction C<sub>SG</sub> ≈ 1.32. The constant 80 from 2<sup>99</sup> improves the constant 8000 of Theorem 6 at the same threshold. At R = 2<sup>27</sup>, D(z, R) is 175.7 against the proved lower bound 68.8, so the lower-order terms leave room.
 
 **Rough companions.** Call 2n + 1 *y-rough* if all of its prime factors exceed y. If 2n + 1 is x<sup>θ</sup>-rough and 2n + 1 < (⌊x<sup>θ</sup>⌋ + 1)<sup>k</sup>, then Ω(2n + 1) < k. For θ > 1/3 this forces 2n + 1 to be a prime or a product of two primes.
 
@@ -144,7 +144,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 6. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-34. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-35. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -154,7 +154,7 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6);
 - survivor_almostPrime (Proposition 7), piSG_AP_le and primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log (the ingredients of Theorem 8), and sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists (Theorem 8);
 - primeCountingAP_le (Theorem 9), and sgFactorIntervalCount_le and sgFactorIntervalCount_isBigO (Corollary 10);
-- sum_squarefree_six_pow_primeFactors_card_le, oddTauSum_ge_log_sq_div_eight, truncatedSelbergDenominator_ge_log_sq_div_four_sub_log, piSG_le_of_denominator_bound, piSG_le_24_of_two_pow512_le and piSG_le_20_of_two_pow1024_le (Theorem 11);
+- sum_squarefree_six_pow_primeFactors_card_le, oddTauSum_ge_log_sq_div_eight, truncatedSelbergDenominator_ge_log_sq_div_four_sub_log, piSG_le_of_denominator_bound, piSG_le_of_fixed_dyadic_interval, piSG_le_80_of_two_pow99_le, piSG_le_40_of_two_pow160_le, piSG_le_30_of_two_pow256_le, piSG_le_24_of_two_pow512_le and piSG_le_20_of_two_pow1024_le (Theorem 11);
 - omega_companion_le_of_rough, roughCompanionCount_le and P2CompanionCount_le (Theorem 12).
 
 The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the original author, the source commits and the licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
