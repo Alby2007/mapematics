@@ -16,16 +16,20 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-36`**. Brief 36 proves the clean
-positive-coefficient dyadic denominator bound
+Current frozen research tag: **`brief-38`**. Brief 37 proved the all-range
+upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
+`C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
+Brief 38 re-proved the large-range tail so that these all-range endpoints rest
+on a single elementary route: the clean positive-coefficient dyadic
+denominator bound
 
 ```text
 D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5
 ```
 
-for every `k ≥ 0` when `2^k ≤ z`, and uses it to sharpen the explicit Sophie
-Germain thresholds to coefficient `48` at `2^99` and coefficient `40` at
-`2^128`. The all-range `200`/`150` stretch goals remain unproved.
+valid for every `k ≥ 0` when `2^k ≤ z`. The large-range thresholds are
+coefficient `48` at `2^99` and coefficient `40` at `2^128` and `2^160`. These
+are upper bounds only.
 
 ### Formal verification status
 
@@ -94,6 +98,9 @@ Current proved explicit upper bounds include:
 | `x ≥ 2^256` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow256_le` |
 | `x ≥ 2^512` | `piSG x ≤ 24 x/(log x)^2` | `piSG_le_24_of_two_pow512_le` |
 | `x ≥ 2^1024` | `piSG x ≤ 20 x/(log x)^2` | `piSG_le_20_of_two_pow1024_le` |
+
+The full constants table, covering every public `piSG_le_*` declaration
+with its range and proof route, is in `docs/sophie_germain_notebook.md`.
 
 Other unconditional consequences include the big-O/existential forms,
 `piSG_isLittleO_primeCounting`, and convergence of the sum of reciprocals of
@@ -182,7 +189,7 @@ These briefs built the reusable Lean layers now under `lean/PsiQ2`:
 The consolidated paper draft is `paper/Sharp bound sums of element orders odd
 order.md`.
 
-### Briefs 29–36: explicit Sophie Germain sieve
+### Briefs 29–38: explicit Sophie Germain sieve
 
 These briefs built and sharpened the analytic-number-theory track:
 
@@ -197,11 +204,18 @@ These briefs built and sharpened the analytic-number-theory track:
   constants table above;
 - the Brief 36 discrete telescoping denominator chain, the clean even-part
   induction valid for every dyadic level, and the resulting `48`/`40`
-  fixed-interval covers.
+  fixed-interval covers;
+- the Brief 37 small-range counting bounds and the all-range constants
+  `200`, `150`, `110` and `100` valid for every `x ≥ 2`, assembled from the
+  counting bounds below a dyadic cutover, fixed clean dyadic intervals in the
+  middle range, and the `48` threshold above `2^99`;
+- the Brief 38 rewiring of the `2^160` tail through the clean denominator
+  bound, after which the proof-term closure of each all-range endpoint uses
+  only the elementary discrete route (verified by
+  `scripts/sg_closure_check.lean`, wired into `check.sh`); the older Brief 34
+  proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`.
 
-The remaining Sophie Germain stretch goals are the all-range constants `200`
-and `150` for every `x ≥ 2`; the older all-range constant `20000` is still the
-proved uniform theorem. See `specs/math-atlas-brief-36.md` for the brief and
+See `specs/math-atlas-brief-38.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
@@ -346,7 +360,7 @@ conjecture/    finite-group conjecture generation, GAP runners, stress-test mach
 viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
-specs/         brief specifications, including the current Brief 36 plan
+specs/         brief specifications, including the current Brief 38 plan
 paper/         current paper drafts and export tooling
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts

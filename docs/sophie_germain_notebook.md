@@ -1021,6 +1021,100 @@ scales is exactly where the parity problem appears: upper-sieve distribution
 input does not by itself separate prime companions from two-prime companions.
 No lower bound for either population is proved.
 
+### Brief 38: one elementary route through the all-range closure
+
+Upper-bound work only.  The dependency audit of `piSG_le_100_of_two_le` at
+`brief-37` found that its large-range tail still passed through Brief 34's
+weaker denominator bound `D ≥ (log R)^2/4 - log R` (valid only for `k ≥ 32`),
+via `piSG_le_40_of_two_pow160_le`.  Brief 38 re-proves that instance from the
+clean bound
+
+```text
+D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5      (2^k ≤ z, every k ≥ 0)
+```
+
+using the same dyadic setup (`L = Nat.log 2 x`, `k = ⌊57L/160⌋`, `R = z = 2^k`),
+the unchanged log ratio `log x / log 2^k ≤ 29/10`, and the unchanged error and
+height terms.  Only the main-term coefficient changes: with `a = 1/4` in place
+of `224/1000` it improves from `(29/10)^2/(224/1000) ≤ 38` to
+`(29/10)^2/(1/4) ≤ 34`, and the total `34 + 1 + 1 ≤ 40` keeps the target.
+The statements of `piSG_le_40_of_two_pow160_le`, `piSG_le_40_of_two_pow128_le`,
+`piSG_le_48_of_two_pow99_le` and the four all-range endpoints are unchanged;
+the Brief 34 proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`, and
+nothing in the closure of any all-range endpoint references it.
+
+The one-route statement: the proof-term dependency closure of each all-range
+endpoint `piSG_le_{200,150,110,100}_of_two_le` now uses only the elementary
+discrete route — small-range counting, the sieve layers, and the clean
+telescoping denominator induction.  This is verified by the metaprogram in
+`scripts/sg_closure_check.lean` (wired into `check.sh`), which walks types and
+proof terms breadth-first and prints the shortest dependency path to any
+forbidden name.  The names that left the closure of `piSG_le_100_of_two_le`
+are the whole Brief 34 fallback chain: `integral_four_log_div_le_tail`,
+`integral_log_div_self`, `sgHIccSum_two_pow32_base`,
+`truncatedSelbergDenominator_ge_log_sq_div_four_sub_log`,
+`sg160_denominator_ge_224_1000_log_sq`, and the supporting odd-sum chain
+`sgHIccSum_two_pow_ge_quarter_log_sq_sub_log`, `oddTau_lower_le_sgHOddSum_two_pow`,
+`oddTauSum_ge_log_sq_div_eight`,
+`oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven`,
+`half_log_sq_sub_one_le_logDivSuccSum`.  Names that remain include
+`truncatedSelbergDenominator_ge_log_sq_div_four`,
+`sgHIccSum_two_pow_ge_quarter_log_sq_add`, the fixed-interval packaging, the
+small-range counting bounds, and the sieve layers.  Details and closure sizes
+are in `docs/sg_dependency_closure.md`.
+
+### Constants table: every public `piSG_le_*` declaration
+
+Compiled by grepping the `SophieGermain/` sources.  All entries are upper
+bounds; nothing here is a lower bound or an infinitude statement.
+
+*All-range endpoints* — valid for every `x ≥ 2`:
+
+| declaration | constant | range | proof route |
+|---|---:|---|---|
+| `piSG_le_100_of_two_le` | 100 | `x ≥ 2` | counting `x/10+6` below `2^44` + five fixed clean intervals + `48` above `2^99` |
+| `piSG_le_110_of_two_le` | 110 | `x ≥ 2` | counting `x/6+3` below `2^35` + six fixed clean intervals + `48` above `2^99` |
+| `piSG_le_150_of_two_le` | 150 | `x ≥ 2` | counting `x/2+2` below `2^24` + six fixed clean intervals + `48` above `2^99` |
+| `piSG_le_200_of_two_le` | 200 | `x ≥ 2` | counting `x/2+2` below `2^24` + four fixed clean intervals + `48` above `2^99` |
+| `piSG_le_20000_of_two_le` | 20000 | `x ≥ 2` | crude small-`x` counting + `8000` above `2^99` (Brief 30 chain) |
+
+*Threshold endpoints* — valid for `x` above a dyadic or named threshold:
+
+| declaration | constant | range | proof route |
+|---|---:|---|---|
+| `piSG_le_48_of_two_pow99_le` | 48 | `x ≥ 2^99` | fixed clean intervals to `2^128` + the `2^128` row |
+| `piSG_le_40_of_two_pow128_le` | 40 | `x ≥ 2^128` | fixed clean intervals to `2^160` + the `2^160` row |
+| `piSG_le_40_of_two_pow160_le` | 40 | `x ≥ 2^160` | dyadic exponent `57/160`, clean denominator (Brief 38) |
+| `piSG_le_40_of_two_pow160_le_fallback` | 40 | `x ≥ 2^160` | same setup through the Brief 34 fallback denominator (provenance only) |
+| `piSG_le_80_of_two_pow99_le` | 80 | `x ≥ 2^99` | Brief 35 fixed linear-loss intervals + the `2^160` row |
+| `piSG_le_30_of_two_pow256_le` | 30 | `x ≥ 2^256` | dyadic exponent `51/128`, linear-loss denominator |
+| `piSG_le_24_of_two_pow512_le` | 24 | `x ≥ 2^512` | dyadic exponent `21/50`, linear-loss denominator |
+| `piSG_le_20_of_two_pow1024_le` | 20 | `x ≥ 2^1024` | dyadic exponent `23/50`, linear-loss denominator |
+| `piSG_le_8000_of_two_pow99_le` | 8000 | `x ≥ 2^99` | Brief 30 original chain |
+| `piSG_le_forty_of_sgSharperX0_le` | 40 | `x ≥ sgSharperX0` | Brief 30 original threshold |
+| `piSG_le_forty` | 40 | `∃ x₀, ∀ x ≥ x₀` | existential form |
+
+*Elementary and supporting statements* — parametric lemmas and small-range
+counting bounds used by the routes above:
+
+| declaration | constant | range | proof route |
+|---|---:|---|---|
+| `piSG_le_half_add` | `1/2` (+2) | all `x` | primes are `2` or odd |
+| `piSG_le_sixth_add` | `1/6` (+3) | all `x` | residues mod 6 |
+| `piSG_le_tenth_add` | `1/10` (+6) | all `x` | residues mod 30 |
+| `piSG_le_add_one` | — | all `x` | trivial counting `piSG x ≤ x + 1` |
+| `piSG_le_card_add` | — | all `x` | residue-class card bound packaging |
+| `piSG_le_of_small_range`(`_half`/`_sixth`/`_tenth`) | — | `2 ≤ x < 2^a` | counting + `(log x)^2 ≤ x` + `log x < a log 2` |
+| `piSG_le_of_interval_numeric` | — | `2^a ≤ x < 2^b` | fixed interval with nine-digit `log 2` bounds |
+| `piSG_le_of_fixed_dyadic_interval`(`_clean`) | — | `2^a ≤ x < 2^b` | fixed-`k` interval packaging |
+| `piSG_le_of_denominator_bound` | — | parametric | unrestricted packaging |
+| `piSG_le_const_mono` | — | — | enlarging the constant |
+| `piSG_le_lambdaSquared_main_err` | — | parametric | parametric Λ² main/error split |
+| `piSG_le_truncated_optimal_parametric` | — | parametric | truncated optimal weights, parametric error |
+| `piSG_le_truncated_optimal_crude_error` | — | parametric | crude error form |
+| `piSG_le_truncated_optimal_sharpened_error` | — | parametric | sharpened error `R²(2 log R + 1)⁵` |
+| `piSG_le_add_one_add_siftedSum` | — | parametric | support split below the sieve height |
+
 ## 9. Classification summary
 
 ### Unconditional Lean
