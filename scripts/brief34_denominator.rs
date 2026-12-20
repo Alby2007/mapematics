@@ -79,7 +79,7 @@ fn main() {
     let mut out = BufWriter::new(File::create(&out_path).expect("create output csv"));
     writeln!(
         out,
-        "k,R,D_exact,h_sum,odd_tau_sum,log_sq_div_8,log_sq_div_4,log_sq_div_4_minus_log,log_sq_div_3,log_sq_div_2CSG,odd_tau_linear_coeff"
+        "k,R,D_exact,h_sum,odd_tau_sum,log_sq_div_8,log_sq_div_4,log_sq_div_4_minus_log,log_sq_div_3,log_sq_div_2CSG,odd_tau_linear_coeff,h_sum_minus_log_sq_div_4_plus_half_log_plus_2_5"
     )
     .unwrap();
     let csg = 1.320323631693739f64;
@@ -99,9 +99,10 @@ fn main() {
             let l = (n as f64).ln();
             let l2 = l * l;
             let odd_linear = if l > 0.0 { (oddtau - l2 / 8.0) / l } else { 0.0 };
+            let clean_margin = hsum - (l2 / 4.0 + l / 2.0 + 2.0 / 5.0);
             writeln!(
                 out,
-                "{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
+                "{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
                 next_k,
                 n,
                 dsum,
@@ -112,7 +113,8 @@ fn main() {
                 l2 / 4.0 - l,
                 l2 / 3.0,
                 l2 / (2.0 * csg),
-                odd_linear
+                odd_linear,
+                clean_margin
             )
             .unwrap();
             next_k += 1;

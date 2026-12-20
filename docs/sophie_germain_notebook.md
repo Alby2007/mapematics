@@ -837,39 +837,80 @@ for `32 ≤ k` and `2^k ≤ z`.  This is the explicit linear-loss form of the
 `(log R)^2/4` even-part bound.  The clean `(log R)^2/3` refinement obtained by
 treating `p=3` exactly is not yet formalized.
 
+Brief 36 removes the linear loss completely.  The new chain is fully discrete
+until the final dyadic induction.  First, for every `N ≥ 1`,
+
+```lean
+half_log_succ_add_c_le_sum_inv_odd :
+  (1/2)log(N+1) + (1-(1/2)log 3) ≤ Σ_{odd a≤N} 1/a.
+```
+
+Second, writing `L=log R`, the two-step telescoping proof with
+`F(a)=¼(max(log(R/a),0))²` gives, for every `R ≥ 3`,
+
+```lean
+sum_odd_log_div_ge :
+  L²/4 + (1-(1/2)log 3)L + (log 3)²/4
+    ≤ Σ_{odd a≤R} log(R/a)/a.
+```
+
+The hyperbola row rearrangement then upgrades the odd divisor sum for every
+`R ≥ 1` to
+
+```lean
+oddTauSum_ge_log_sq_div_eight_add_linear :
+  (log R)²/8 + (9/20)log R + 7/20
+    ≤ Σ_{odd n≤R} τ(n)/n.
+```
+
+Finally, induction on the exact even-part recurrence, with no large computed
+base case, proves for every `k ≥ 0`
+
+```lean
+sgHIccSum_two_pow_ge_quarter_log_sq_add :
+  (k log 2)²/4 + (k log 2)/2 + 2/5 ≤ sgHIccSum(2^k)
+```
+
+and its truncated-denominator corollary
+`truncatedSelbergDenominator_ge_log_sq_div_four`.  Thus the explicit linear-loss
+form above has been superseded by a positive-coefficient clean quadratic bound.
+
 `SophieGermain/ThresholdBounds.lean` packages the denominator bound with a
 free dyadic exponent.  The central numerical observation is that the sharpened
 remainder is governed by a seventh-power/exponential comparison, not by the
 very lossy high power of `log x` used in the first `2^8192` proof.  Brief 35
-also adds an unshifted kernel and a fixed-level interval package.  The proved
-instances are:
+also added an unshifted kernel and a fixed-level interval package; Brief 36
+replaces its denominator by the clean positive bound in
+`piSG_le_of_fixed_dyadic_interval_clean`.  The proved instances are:
 
 | threshold | method | proved endpoint |
 |---:|---|---|
-| `x ≥ 2^99` | fixed-level intervals | `piSG_le_80_of_two_pow99_le` |
+| `x ≥ 2^99` | clean fixed-level intervals | `piSG_le_48_of_two_pow99_le` |
+| `x ≥ 2^128` | clean fixed-level intervals | `piSG_le_40_of_two_pow128_le` |
+| `x ≥ 2^99` | older linear-loss intervals | `piSG_le_80_of_two_pow99_le` |
 | `x ≥ 2^160` | dyadic exponent `57/160` | `piSG_le_40_of_two_pow160_le` |
 | `x ≥ 2^256` | dyadic exponent `51/128` | `piSG_le_30_of_two_pow256_le` |
 | `x ≥ 2^512` | dyadic exponent `21/50` | `piSG_le_24_of_two_pow512_le` |
 | `x ≥ 2^1024` | dyadic exponent `23/50` | `piSG_le_20_of_two_pow1024_le` (supersedes the Brief 33 `2^8192` entry) |
 
-The reviewer's unpadded estimates for the same three cheap instances were
-`73.0` at `2^99`, `35.6` at `2^160`, and `27.1` at `2^256`; the proved integer
-constants above are padded values.  The `2^99` cover uses fixed levels `k=32` on `[2^99,2^104)`, split as
-`[99,100),[100,102),[102,104)` in binary exponent; `k=33` on `[2^104,2^128)`,
-split as `[104,106),[106,110),[110,128)`; and `k=40` on `[2^128,2^160)`.  Above
-`2^160` the `40` instance is weaker than the target `80`.  The interval lemma
-uses only endpoint bounds: the main term is bounded by the upper binary exponent
-and the error and height by the lower power of `x`.  No floor formula for `k`
-is needed.  The numerical upper bounds were padded to `80`; the old theorem
-`piSG_le_8000_of_two_pow99_le` is unchanged and remains alongside it.
+The reviewer's unpadded estimates for the older cheap instances were `73.0` at
+`2^99`, `35.6` at `2^160`, and `27.1` at `2^256`; the proved integer constants
+in the table are padded values.  The Brief 35 `80` cover uses fixed levels
+`k=32` on `[2^99,2^104)`, `k=33` on `[2^104,2^128)`, and `k=40` on
+`[2^128,2^160)`.  The sharper Brief 36 cover uses the same endpoint-monotonicity
+argument but the clean denominator: `k=30` on `[99,107)`, `k=33` on
+`[107,118)`, and `k=36` on `[118,128)` for the coefficient `48`, followed by
+`k=42` on `[128,134)`, `k=45` on `[134,143)`, `k=49` on `[143,155)`, and
+`k=51` on `[155,160)` for the coefficient `40`.  Above `2^160`, the older
+dyadic `40` theorem completes the latter cover.  The exact unpadded worst
+pieces are approximately `47.67` for the `48` cover and `38.48` for the `40`
+cover; the formal integer constants retain padding.  The old theorem
+`piSG_le_8000_of_two_pow99_le` is unchanged and remains alongside them.
 
-Part B is **not** proved in this revision.  In particular, the clean theorem
-`D(z,2^k) ≥ (log 2^k)^2/4`, the proposed linear lower bound for the odd
-`τ(n)/n` sum, `piSG_le_40_of_two_pow128_le`, and `piSG_le_50_of_two_pow99_le`
-are not yet formalized.  The reviewer's elementary integral route is recorded
-here as a route, not as a proved theorem.  The all-range stretch
-`πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` likewise remains unformalized;
-the older all-range constant `20000` remains the proved uniform theorem.
+The core Part B denominator program is now proved.  The all-range stretch
+`πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` remains unformalized, as does the
+possible sharper all-range constant `150`; the older all-range constant `20000`
+remains the proved uniform theorem.
 
 The comparison data in `scripts/brief34_denominator.rs` and
 `data/brief34_denominator_k27.csv` tabulate dyadic levels through `R=2^27`.
@@ -879,8 +920,11 @@ comparison values are `(log R)^2/8=43.781280893`,
 `(log R)^2/4=87.562561787`, `(log R)^2/4-log R=68.847587911`,
 `(log R)^2/3=116.750082382`, and `(log R)^2/(2C_SG)=132.638028563`.  The added
 normalized linear coefficient `(S_odd-(log R)^2/8)/log R` is `0.662955836`
-there.  Thus the data exhibit substantial remaining slack, but that slack is
-not asserted as a formal theorem beyond the proved bounds above.
+there.  The generator now also emits the margin of the complete `h`-sum over
+the Brief 36 clean bound `(log R)^2/4+(log R)/2+2/5`; at `R=2^27` that margin
+is approximately `39.999537177`.  Thus the data exhibit substantial remaining
+slack, but that slack is not asserted as a formal theorem beyond the proved
+bounds above.
 
 For comparison, the Hardy--Littlewood prediction is
 `C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  For the pure two-dimensional

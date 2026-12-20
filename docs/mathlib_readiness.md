@@ -124,10 +124,23 @@ hyperbola bookkeeping behind the sharp odd divisor lower bound
 ```
 
 and a completely multiplicative dyadic recurrence for the even part of the
-rad-expansion weight.  The recurrence method is generic, though the present
-statements still use project-level `sg` names and explicit dyadic constants.
-The free-exponent error kernel in `SophieGermain/ThresholdBounds.lean` is
-project-specific numerical packaging rather than mathlib-ready API.
+rad-expansion weight.  Brief 36 strengthens this material in three potentially
+reusable ways:
+
+- a uniform odd harmonic lower bound with constant `1-(log 3)/2`, valid for
+  every positive cutoff;
+- a discrete two-step telescoping estimate for the weighted sum
+  `Σ_{odd a≤R} log(R/a)/a`, using `F(a)=¼(max(log(R/a),0))²` rather than a
+  sum-integral comparison;
+- the exact odd-hyperbola row rearrangement and the resulting bound
+  `Σ_{odd n≤R} τ(n)/n ≥ (log R)^2/8+(9/20)log R+7/20`, also valid for every
+  positive cutoff.
+
+The recurrence method and these finite-sum comparison arguments are generic,
+though the present statements still use project-level `sg` names and explicit
+dyadic constants.  The free-exponent error kernel and the clean fixed-interval
+packaging in `SophieGermain/ThresholdBounds.lean` are project-specific
+numerical packaging rather than mathlib-ready API.
 
 ### Finite inverse-square bounds
 

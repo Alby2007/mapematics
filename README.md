@@ -16,21 +16,23 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-35`** (`c609e1d`). Brief 36 is in
-progress: its housekeeping inputs are committed, and the first uniform odd
-harmonic step has been formalised. The clean denominator bound itself is not
-yet proved.
+Current frozen research tag: **`brief-36`**. Brief 36 proves the clean
+positive-coefficient dyadic denominator bound
 
-Brief 35's cheap threshold instances are proved and frozen. Its Part B — the
-clean denominator bound `D(z,2^k) ≥ (log 2^k)^2/4` — is **not** yet proved and
-is explicitly carried over into Brief 36.
+```text
+D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5
+```
+
+for every `k ≥ 0` when `2^k ≤ z`, and uses it to sharpen the explicit Sophie
+Germain thresholds to coefficient `48` at `2^99` and coefficient `40` at
+`2^128`. The all-range `200`/`150` stretch goals remain unproved.
 
 ### Formal verification status
 
 - Lean toolchain: `leanprover/lean4:v4.36.0`
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
-  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–35, and
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–36, and
   runs the axiom audit.
 - The principal endpoints report only Lean's standard axioms:
   `propext`, `Classical.choice`, and `Quot.sound`.
@@ -81,6 +83,8 @@ Current proved explicit upper bounds include:
 | range | proved bound | principal endpoint |
 |---|---:|---|
 | all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
+| `x ≥ 2^99` | `piSG x ≤ 48 x/(log x)^2` | `piSG_le_48_of_two_pow99_le` |
+| `x ≥ 2^128` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow128_le` |
 | `x ≥ 2^99` | `piSG x ≤ 80 x/(log x)^2` | `piSG_le_80_of_two_pow99_le` |
 | `x ≥ 2^160` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow160_le` |
 | `x ≥ 2^256` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow256_le` |
@@ -174,7 +178,7 @@ These briefs built the reusable Lean layers now under `lean/PsiQ2`:
 The consolidated paper draft is `paper/Sharp bound sums of element orders odd
 order.md`.
 
-### Briefs 29–35: explicit Sophie Germain sieve
+### Briefs 29–36: explicit Sophie Germain sieve
 
 These briefs built and sharpened the analytic-number-theory track:
 
@@ -186,13 +190,15 @@ These briefs built and sharpened the analytic-number-theory track:
 - full-population companion-factor interval bounds;
 - rough-companion and hyperbola denominator estimates;
 - dyadic threshold refinement, fixed-level interval covers, and the current
-  constants table above.
+  constants table above;
+- the Brief 36 discrete telescoping denominator chain, the clean even-part
+  induction valid for every dyadic level, and the resulting `48`/`40`
+  fixed-interval covers.
 
-Brief 36 is attacking the clean denominator lower bound step by step. The
-uniform odd harmonic input is formalised, while the weighted odd sum,
-linear-term divisor sum, even-part recurrence, and new instances remain open.
-See `specs/math-atlas-brief-36.md` for the exact planned lemmas and
-constraints.
+The remaining Sophie Germain stretch goals are the all-range constants `200`
+and `150` for every `x ≥ 2`; the older all-range constant `20000` is still the
+proved uniform theorem. See `specs/math-atlas-brief-36.md` for the brief and
+`docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
 
