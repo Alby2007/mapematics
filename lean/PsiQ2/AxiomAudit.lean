@@ -44,6 +44,7 @@ import PsiQ2.SophieGermain.Hyperbola
 import PsiQ2.SophieGermain.SharperUpperBound
 import PsiQ2.SophieGermain.DenominatorBounds
 import PsiQ2.SophieGermain.ThresholdBounds
+import PsiQ2.SophieGermain.SmallRange
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -840,3 +841,8 @@ import PsiQ2.SophieGermain.ThresholdBounds
 #print axioms PsiQ2.fixedConstantClean_le_upper
 #print axioms PsiQ2.piSG_le_40_of_two_pow128_le
 #print axioms PsiQ2.piSG_le_48_of_two_pow99_le
+#print axioms PsiQ2.card_filter_mod_mem_le
+#print axioms PsiQ2.piSG_le_card_add
+#print axioms PsiQ2.piSG_le_half_add
+#print axioms PsiQ2.piSG_le_sixth_add
+#print axioms PsiQ2.piSG_le_tenth_add
