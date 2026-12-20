@@ -756,8 +756,11 @@ remainder loss.
 dyadic power
 
 ```text
-R = z = 2^⌊(48/100) log₂ x⌋.
+R = z = 2^((48 * Nat.log 2 x) / 100),
 ```
+
+with multiplication and division in the natural numbers; equivalently the
+dyadic exponent is `⌊48⌊log₂ x⌋/100⌋`.
 
 The composed finite sieve estimate is
 
