@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and we bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 20000 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and π<sub>SG</sub>(x) ≤ 40 x/(log x)<sup>2</sup> for x ≥ 2<sup>8192</sup>. We bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve, and we bound the primes n for which 2n + 1 is free of small prime factors or is a product of two large primes. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
 
 ## 1. Introduction
 
@@ -82,7 +82,7 @@ No estimate of Mertens type is needed.
 
 *Proof sketch.* Take R = z = 2<sup>⌊log<sub>2</sub>x⌋/9</sup>, roughly x<sup>1/9</sup>, in Proposition 4 and apply Lemma 5. Then z + 1 and R<sup>8</sup> are O(x<sup>8/9</sup>), and x/D(z, R) ≤ 64 · 81 x/(log x)<sup>2</sup> up to a bounded factor. A larger constant covers every x ≥ 2. The comparison with π(x) uses Chebyshev's lower bound. For the series, the Sophie Germain primes in [2<sup>k</sup>, 2<sup>k+1</sup>) contribute at most π<sub>SG</sub>(2<sup>k+1</sup>)/2<sup>k</sup> = O((k + 1)<sup>−2</sup>). ∎
 
-The constants are far from the predicted C<sub>SG</sub> ≈ 1.32, and no attempt was made to optimise them.
+The constants in Theorem 6 were not optimised. Theorem 11 below gives a sharper one.
 
 **Structure of the survivors.** Call n ≤ x a *survivor at level z* if n(2n + 1) has no prime factor up to z. Survivors are automatically pairs of almost primes.
 
@@ -106,14 +106,45 @@ The sharp constant 2 is not claimed. Summing Theorem 9 over ℓ ∈ (x<sup>α</s
 
 This is the true order. The sum of 1/ℓ over primes in (x<sup>α</sup>, x<sup>β</sup>] is about log(β/α), a constant, so no extra factor of log x appears. For (α, β) = (1/4, 1/2), the count divided by x/log x is 0.501, 0.498 and 0.494 at x = 10<sup>7</sup>, 10<sup>8</sup> and 10<sup>9</sup>, so about half of all primes n have such a factor. Restricting to survivors costs exactly one factor of log x: the survivors among them at level x<sup>1/10</sup>, divided by x/(log x)<sup>2</sup>, give 3.09, 3.51 and 3.29. No lower bound of order x/log x is proved; that would need Bombieri–Vinogradov-type input. Theorems 8 and 9 are upper bounds only. Chen's theorem rests on lower-bound sieves, level of distribution 1/2 and his switching argument, and passing from almost primes to primes runs into the parity problem \[3\].
 
+**A sharper constant.** Lemma 5 bounds the sum of 1/(ab) over odd a, b with ab ≤ R by the square √R × √R, which gives (log R)<sup>2</sup>/16. Counting the whole hyperbola gives about (log R)<sup>2</sup>/8. Taking R close to x<sup>1/2</sup> then needs a better error term than R<sup>8</sup>. The bound Σ 6<sup>ω(d)</sup> ≤ y(log y + 1)<sup>5</sup> over squarefree d ≤ y follows from τ<sub>6</sub>(d) ≥ 6<sup>ω(d)</sup>.
+
+**Theorem 11.** *If 256 ≤ R ≤ z, then D(z, R) ≥ (log R)<sup>2</sup>/8 − 4 log R − 7. For x ≥ 2<sup>8192</sup>,*
+
+π<sub>SG</sub>(x) ≤ 40 x/(log x)<sup>2</sup>.
+
+*Proof sketch.* Take R = 2<sup>k</sup> with k = ⌊48⌊log<sub>2</sub> x⌋/100⌋, so R is about x<sup>0.48</sup>, and use the τ<sub>6</sub> estimate for the error. The main term is then about 34.7 x/(log x)<sup>2</sup>, and the lower-order terms raise it to at most 38.9 for x in this range. ∎
+
+The threshold is very large. The method cannot go below 8C<sub>SG</sub> ≈ 10.6, since D(z, R) is asymptotic to (log R)<sup>2</sup>/(2C<sub>SG</sub>) and R is at most about x<sup>1/2</sup>. The constant 40 is about 3.8 times that limit, and 30 times the Hardy–Littlewood prediction C<sub>SG</sub> ≈ 1.32.
+
+**Rough companions.** Call 2n + 1 *y-rough* if all of its prime factors exceed y. If 2n + 1 is x<sup>θ</sup>-rough and 2n + 1 < (⌊x<sup>θ</sup>⌋ + 1)<sup>k</sup>, then Ω(2n + 1) < k. For θ > 1/3 this forces 2n + 1 to be a prime or a product of two primes.
+
+**Theorem 12.** *Let 0 < θ, M = ⌈1/θ⌉ + 20 and C(θ) = 128(M + 2)<sup>2</sup> + 2. For x above an explicit bound depending on θ:*
+
+*(1) the number of primes n ≤ x with 2n + 1 x<sup>θ</sup>-rough is at most C(θ) x/(log x)<sup>2</sup>;*
+
+*(2) if θ < 1/2, the number of primes n ≤ x with 2n + 1 = p<sub>1</sub>p<sub>2</sub>, where p<sub>1</sub> ≤ p<sub>2</sub> are primes and p<sub>1</sub> > x<sup>θ</sup>, is at most C(θ)(log(1/(2θ)) + 1) x/(log x)<sup>2</sup>.*
+
+These are upper bounds of the expected order. Chen's method gives a lower bound for a closely related count, and Theorem 12 does not. The constants are crude.
+
 
 ## 5. Computations
 
 π<sub>SG</sub>(10<sup>10</sup>) = 26,569,515, which is about 0.966 times C<sub>SG</sub> ∫<sub>2</sub><sup>x</sup> dt/(log t)<sup>2</sup> at x = 10<sup>10</sup>. The largest gap between consecutive Sophie Germain primes below 10<sup>10</sup> is 6798, starting at 8110676663. Among survivors at level x<sup>1/4</sup>, the share with both n and 2n + 1 prime is 22.8%, 22.1% and 21.8% at x = 10<sup>7</sup>, 10<sup>8</sup> and 10<sup>9</sup>. The condition NT(q) holds for every prime 5 ≤ q ≤ 10<sup>6</sup> (and, in an independent check, up to 5 · 10<sup>7</sup>), and its first three alternatives already suffice in this range.
 
+For prime n ≤ 10<sup>9</sup> with 2n + 1 being X<sup>θ</sup>-rough, where X = 2 · 10<sup>9</sup> + 1, the table compares the number with Ω(2n + 1) = 2 to the number with 2n + 1 prime. It also gives the limiting shape log((1 − θ)/θ), and that shape averaged over the sizes of 2n + 1 in the sample.
+
+| θ | observed | log((1 − θ)/θ) | size-averaged |
+|---|---|---|---|
+| 1/3 | 0.601 | 0.693 | 0.613 |
+| 0.35 | 0.525 | 0.619 | 0.537 |
+| 0.40 | 0.310 | 0.405 | 0.318 |
+| 0.45 | 0.113 | 0.201 | 0.118 |
+
+Most of the difference from the limiting shape comes from companions 2n + 1 much smaller than X. For those, the fixed cut X<sup>θ</sup> is a larger power of 2n + 1.
+
 ## 6. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-32. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-33. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -122,7 +153,9 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - truncatedSelbergDenominator_ge_log_sq (Lemma 5);
 - piSG_le_20000_of_two_le, piSG_le_8000_of_two_pow99_le, piSG_isLittleO_primeCounting and summable_inv_sophieGermain (Theorem 6);
 - survivor_almostPrime (Proposition 7), piSG_AP_le and primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log (the ingredients of Theorem 8), and sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists (Theorem 8);
-- primeCountingAP_le (Theorem 9), and sgFactorIntervalCount_le and sgFactorIntervalCount_isBigO (Corollary 10).
+- primeCountingAP_le (Theorem 9), and sgFactorIntervalCount_le and sgFactorIntervalCount_isBigO (Corollary 10);
+- truncatedSelbergDenominator_ge_hyperbola_log_sq, sum_squarefree_six_pow_primeFactors_card_le and piSG_le_forty_of_sgSharperX0_le (Theorem 11);
+- omega_companion_le_of_rough, roughCompanionCount_le and P2CompanionCount_le (Theorem 12).
 
 The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the original author, the source commits and the licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
 
