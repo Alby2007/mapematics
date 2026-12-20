@@ -162,3 +162,63 @@ part of `General`.
 `GeneralQ/Equality.lean` is presently an interface placeholder for the future
 equality half of that programme. It introduces no theorems or proofs. No
 `General` module may depend on `GeneralQ`.
+
+## SophieGermain (the sieve track)
+
+The `SophieGermain/` directory is independent of the group-theory layers
+above: it is the explicit upper-bound sieve development for Sophie Germain
+prime counting, depending only on mathlib.  Its modules fall into the
+following roles.
+
+**Sieve setup and local data.**  `Sieve.lean` puts the congruence sieve for
+`n(2n+1)` into mathlib's `BoundingSieve`/`SelbergSieve` framework and proves
+the exact counting link to Sophie Germain primes.  `Admissibility.lean`
+records the local admissibility facts and excluded residue classes.
+`CRT.lean` proves the multiplicativity of the root count of `n(2n+1)` modulo
+squarefree moduli.  `Remainder.lean` bounds each congruence remainder by the
+root count, unconditionally.  `SieveAP.lean` restricts the sieve to one
+arithmetic progression.
+
+**Optimal weights.**  `SelbergOptimal.lean` (Apache-2.0, provenance recorded
+in `THIRD_PARTY_NOTICES.md`) is the finite reverse-divisor Möbius inversion
+for the truncated optimal Lambda-squared weights.
+`OptimalBound.lean` instantiates it for the Sophie Germain polynomial sieve,
+giving the parametric bound in terms of the finite denominator and error sum.
+
+**Denominator lower bounds.**  `DenominatorBound.lean` and
+`DenominatorBounds.lean` prove the elementary harmonic and divisor-sum lower
+bounds, the dyadic recurrence, and the clean quadratic bound
+`truncatedSelbergDenominator_ge_log_sq_div_four`.  `Hyperbola.lean` is the
+weighted odd hyperbola identity behind them.  `DenominatorRefined.lean`
+(Brief 39) keeps the exact local factors at 2 and 3, raising the leading
+coefficient to `1/3`.  `FamilyBound.lean` and `FamilyClosedForm.lean`
+(Brief 42) capture nonsquarefree mass exactly through the stripped family
+`2^a 3^b m`, giving the closed form with positive linear coefficient.
+
+**Error-term estimates.**  `SharpenedError.lean` sharpens the divisor-error
+input to `y(1 + log y)^5` shape; `SharpenedErrorRefined.lean` (Brief 40)
+proves the refined `y·Q₆(log y)` bound valid for every `y ≥ 1`.
+`Reciprocals.lean` is finite inverse-square bookkeeping.
+
+**Prime-reciprocal infrastructure.**  `Mertens.lean` is exact Abel summation
+for prime reciprocals; `MertensUpper.lean` gives explicit upper bounds.
+
+**Numerical packaging and endpoints.**  `UpperBound.lean` and
+`SharperUpperBound.lean` are the first explicit threshold bounds.
+`SharperUpperBoundRefined.lean` re-packages the truncated-optimal bound with
+the refined remainder.  `ThresholdBounds.lean` is the clean fixed-dyadic-interval
+packaging.  `RefinedInterval.lean`, `RefinedInterval40.lean`,
+`RefinedInterval41.lean`, `RefinedInterval42.lean` are the fixed-interval
+covers of successive briefs; `RefinedTail.lean` and `RefinedTail42.lean` the
+large-range tails; `AllX.lean`, `AllX40.lean`, `AllX41.lean`, `AllX42.lean`
+the all-range endpoints valid for every `x ≥ 2`.  `SmallRange.lean` and
+`SmallRange210.lean` are the elementary mod-30 and mod-210 counting bounds
+used below the cover cutover.
+
+**Structural and conditional material.**  `AlmostPrime.lean`,
+`RoughCompanion.lean`, `SurvivorStructure.lean`, `SurvivorWidth.lean`, and
+`FullIntervalBound.lean` record what surviving the sieve means structurally.
+`ConditionalDensity.lean` and `NTConnection.lean` isolate explicitly-named
+unproved hypotheses; `Conjecture.lean` states the basic open statements.
+`BrunTitchmarsh.lean` and `BrunTitchmarshExplicit.lean` are the separate
+one-dimensional arithmetic-progression sieve track.

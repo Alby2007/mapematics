@@ -6,10 +6,15 @@ Brief 38 tooling. Upper-bound context only.
 
 `scripts/sg_closure_check.lean` is a small Lean metaprogram. It walks,
 transitively, the types and proof terms (`thmInfo`/`defnInfo`/`opaqueInfo`
-values) of every constant reachable from each all-range endpoint
-(`piSG_le_{200,150,110,100}_of_two_le`), breadth-first, recording for each
-constant the constant it was first reached from. Because the search is
-breadth-first, parent chains are shortest dependency paths.
+values) of every constant reachable from each all-range endpoint,
+breadth-first, recording for each constant the constant it was first reached
+from. Because the search is breadth-first, parent chains are shortest
+dependency paths. The endpoint list started as
+`piSG_le_{200,150,110,100}_of_two_le` at Brief 38 and now covers eighteen
+endpoints: the all-range constants `200, 150, 110, 100, 84, 80, 70, 64, 60,
+59, 55, 50, 46` together with the large-range endpoints `40` and `30` at
+`2^99`, `28` at `2^99` and `2^160`, and the family tail
+`piSG_le_28_of_two_pow160_le_family`.
 
 Run from `lean/`:
 
@@ -85,9 +90,10 @@ The old proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`; it still
 uses the Brief 34 chain, but nothing in the closure of any all-range endpoint
 references it.
 
-## Import closure (supplementary measure)
+## Import closure (supplementary measure, as of Brief 38)
 
-The import closure of `PsiQ2.SophieGermain.AllX` — everything brought into
+The import closure of `PsiQ2.SophieGermain.AllX` at Brief 38 — everything
+brought into
 scope by its imports, a superset of the proof-term closure — still contains 15
 project files, all under `SophieGermain/`: Admissibility, AllX, CRT,
 Conjecture, DenominatorBound, DenominatorBounds, Hyperbola, OptimalBound,

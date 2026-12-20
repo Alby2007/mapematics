@@ -142,6 +142,50 @@ dyadic constants.  The free-exponent error kernel and the clean fixed-interval
 packaging in `SophieGermain/ThresholdBounds.lean` are project-specific
 numerical packaging rather than mathlib-ready API.
 
+### Refined denominator, remainder, and family material (Briefs 39–42)
+
+`SophieGermain/DenominatorRefined.lean` keeps the exact local factors of the
+Selberg weight at the primes 2 and 3 instead of the lossy `τ(n)/n` comparison.
+The reusable parts are the finite strip bookkeeping: convolution of a
+completely multiplicative weight against an arithmetic-progression sum,
+decimal-certified monotonicity of the resulting logarithmic forms, and the
+coprime-to-6 divisor lower bound
+`cop6TauSum_ge_log_sq_div_eighteen_add_linear` with a positive linear
+coefficient.  The constants are project-specific, but the strip decomposition
+itself is generic finite arithmetic-function manipulation.
+
+`SophieGermain/SharpenedErrorRefined.lean` contains the discrete
+weighted-harmonic telescoping induction behind
+
+```text
+Σ_{d ≤ y, squarefree} 6^{ω(d)} ≤ y·Q₆(log y)      for every y ≥ 1,
+```
+
+with `Q₆(x) = x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1`.  The induction on the
+number of convolution factors, the transport lemmas
+(`transport_two`, `transport_three`, `transport_four`), and the telescoping
+estimates `sum_Icc_two_diff_telescope` and `weightedHarmonic_le` are generic
+finite-sum arguments with no sieve content; the final squarefree application
+is project-shaped only through the local factor `6^{ω(d)}`.  Unlike the crude
+`y(1 + log y)⁵` form, the refined bound restores the `1/5!` of the
+convolution counting, so even the shape of the statement may be of interest.
+
+`SophieGermain/FamilyBound.lean` records the radical-cost-free stripping
+argument: for `n = 2^a 3^b m` with `gcd(m, 6) = 1`,
+`rad(n) ≤ 2^[a≥1] 3^[b≥1] m`, so the powers of a fixed finite set of primes
+cost nothing in a radical-restricted sum.  The injectivity of the packing
+`(a, b, m) ↦ 2^a 3^b m`, the exact factored family sum, and the
+monotone-convergence passage from a finite power cutoff to the full geometric
+coefficients are generic multiplicative-number-theory bookkeeping.  Nothing
+in the argument is specific to the Sophie Germain density; only the weight
+`sgH` and the final constants are.
+
+`SophieGermain/FamilyClosedForm.lean`, the `RefinedInterval*`/`RefinedTail*`
+packaging, and the `AllX*` endpoint files are project-specific numerical
+packaging in the same sense as `ThresholdBounds.lean`: fixed dyadic covers,
+decimal-certified constants, and integer endpoint numerals rather than
+reusable API.
+
 ### Finite inverse-square bounds
 
 `SophieGermain/Reciprocals.lean` proves:

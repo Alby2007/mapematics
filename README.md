@@ -273,7 +273,7 @@ These briefs built and sharpened the analytic-number-theory track:
   (intermediates `50`, `55`), the large-range constant `28` already at
   `2^99`, and the `2^160` tail re-proved at `28` with coefficient `1/3`.
 
-See `specs/math-atlas-brief-42.md` for the current brief and
+See `specs/math-atlas-brief-43.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
@@ -418,7 +418,7 @@ conjecture/    finite-group conjecture generation, GAP runners, stress-test mach
 viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
-specs/         brief specifications, including the current Brief 41 plan
+specs/         brief specifications, including the current Brief 43 plan
 paper/         current paper drafts and export tooling
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts
