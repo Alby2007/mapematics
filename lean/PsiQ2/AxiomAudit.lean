@@ -48,6 +48,12 @@ import PsiQ2.SophieGermain.SmallRange
 import PsiQ2.SophieGermain.AllX
 import PsiQ2.SophieGermain.DenominatorRefined
 import PsiQ2.SophieGermain.RefinedInterval
+import PsiQ2.SophieGermain.SharpenedErrorRefined
+import PsiQ2.SophieGermain.SharperUpperBoundRefined
+import PsiQ2.SophieGermain.RefinedInterval40
+import PsiQ2.SophieGermain.AllX40
+import PsiQ2.SophieGermain.RefinedTail
+import PsiQ2.SophieGermain.SmallRange210
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1002,3 +1008,69 @@ import PsiQ2.SophieGermain.RefinedInterval
 #print axioms PsiQ2.fixedIntervalRefinedConst_33_106_117_le_40
 #print axioms PsiQ2.fixedIntervalRefinedConst_38_117_134_le_40
 #print axioms PsiQ2.fixedIntervalRefinedConst_45_134_160_le_40
+#print axioms PsiQ2.one_div_le_log_div_pred
+#print axioms PsiQ2.pow_diff_factor
+#print axioms PsiQ2.sum_Icc_two_diff_telescope
+#print axioms PsiQ2.weighted_log_telescope
+#print axioms PsiQ2.weightedHarmonic_le
+#print axioms PsiQ2.mul_pow_log_mono
+#print axioms PsiQ2.scaled_mul_pow_log_mono
+#print axioms PsiQ2.transport_two
+#print axioms PsiQ2.transport_three
+#print axioms PsiQ2.transport_four
+#print axioms PsiQ2.transport_five
+#print axioms PsiQ2.card_two_refined
+#print axioms PsiQ2.card_three_refined
+#print axioms PsiQ2.card_four_refined
+#print axioms PsiQ2.card_five_refined
+#print axioms PsiQ2.card_six_refined
+#print axioms PsiQ2.sum_tauSix_le_refined
+#print axioms PsiQ2.sum_squarefree_six_pow_primeFactors_card_le_refined
+#print axioms PsiQ2.sgRemPoly6
+#print axioms PsiQ2.sgRemPoly6_apply
+#print axioms PsiQ2.sgRemPoly6_nonneg
+#print axioms PsiQ2.sgRemPoly6_mono
+#print axioms PsiQ2.primorial_truncated_six_pow_sum_le_refined
+#print axioms PsiQ2.piSG_le_truncated_optimal_refined_error
+#print axioms PsiQ2.piSG_le_of_denominator_bound_refined
+#print axioms PsiQ2.fixedDyadicIntervalConstant40
+#print axioms PsiQ2.piSG_le_of_fixed_dyadic_interval_40
+#print axioms PsiQ2.fixedDyadicIntervalConstant40Upper
+#print axioms PsiQ2.fixedConstant40_le_upper
+#print axioms PsiQ2.piSG_le_of_interval_numeric_40
+#print axioms PsiQ2.fixedIntervalConst40_7_32_33_le_64
+#print axioms PsiQ2.fixedIntervalConst40_7_33_34_le_64
+#print axioms PsiQ2.fixedIntervalConst40_7_34_35_le_64
+#print axioms PsiQ2.fixedIntervalConst40_8_35_36_le_64
+#print axioms PsiQ2.fixedIntervalConst40_8_36_38_le_64
+#print axioms PsiQ2.fixedIntervalConst40_9_38_40_le_64
+#print axioms PsiQ2.fixedIntervalConst40_9_40_42_le_64
+#print axioms PsiQ2.fixedIntervalConst40_10_42_46_le_64
+#print axioms PsiQ2.fixedIntervalConst40_11_46_51_le_64
+#print axioms PsiQ2.fixedIntervalConst40_13_51_59_le_64
+#print axioms PsiQ2.fixedIntervalConst40_16_59_72_le_64
+#print axioms PsiQ2.fixedIntervalConst40_21_72_95_le_64
+#print axioms PsiQ2.fixedIntervalConst40_22_95_99_le_64
+#print axioms PsiQ2.fixedIntervalConst40_32_99_100_le_30
+#print axioms PsiQ2.fixedIntervalConst40_33_100_102_le_30
+#print axioms PsiQ2.fixedIntervalConst40_34_102_105_le_30
+#print axioms PsiQ2.fixedIntervalConst40_35_105_108_le_30
+#print axioms PsiQ2.fixedIntervalConst40_37_108_113_le_30
+#print axioms PsiQ2.fixedIntervalConst40_39_113_120_le_30
+#print axioms PsiQ2.fixedIntervalConst40_42_120_129_le_30
+#print axioms PsiQ2.fixedIntervalConst40_46_129_142_le_30
+#print axioms PsiQ2.fixedIntervalConst40_52_142_160_le_30
+#print axioms PsiQ2.piSG_le_64_of_two_le
+#print axioms PsiQ2.piSG_le_70_of_two_le
+#print axioms PsiQ2.piSG_le_80_of_two_le
+#print axioms PsiQ2.sgRemPoly6_le_one_add_pow5
+#print axioms PsiQ2.sg160_refined_denominator_ge_13_40_log_sq
+#print axioms PsiQ2.piSG_le_28_of_two_pow160_le
+#print axioms PsiQ2.piSG_le_30_of_two_pow99_le
+#print axioms PsiQ2.sgResidues210
+#print axioms PsiQ2.card_filter_mod_two_ten_le
+#print axioms PsiQ2.filter_two_ten_card_le
+#print axioms PsiQ2.piSG_le_card_add_two_ten
+#print axioms PsiQ2.sg_mem_residues_two_ten
+#print axioms PsiQ2.piSG_nat_le_fourteenth
+#print axioms PsiQ2.piSG_le_fourteenth_add
