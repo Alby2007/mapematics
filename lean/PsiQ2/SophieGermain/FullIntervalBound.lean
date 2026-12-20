@@ -295,7 +295,52 @@ theorem sgFactorIntervalCount_le_width_factor_mul_sum_inv
           ∑ ℓ ∈ sgPrimePowerInterval x α β, (1 : ℝ) / ℓ := by
         dsimp [C, Lx, P]
 
+
+/-- The full-population companion-factor interval bound.  Here `M` is an
+explicit integer witnessing the logarithmic lower endpoint scale; the cutoff
+is the larger of the Brun--Titchmarsh threshold and the width-adapted
+Mertens threshold. -/
+theorem sgFactorIntervalCount_le
+    (x M : ℕ) {α β : ℝ} (hα : 0 < α)
+    (hM : 19 ≤ M) (hMα : (1 : ℝ) / M < α) (hαβ : α < β) (hβ : β ≤ 1 / 2)
+    (hx : max sgFactorIntervalX0 (sgWidthX0 M) ≤ x) :
+    (sgFactorIntervalCount x α β : ℝ) ≤
+      ((416 / (1 - β)) * ((x : ℝ) / Real.log (x : ℝ))) *
+        (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
+  have hxBT : sgFactorIntervalX0 ≤ x := (le_max_left _ _).trans hx
+  have hxW : sgWidthX0 M ≤ x := (le_max_right _ _).trans hx
+  have hfinite := sgFactorIntervalCount_le_width_factor_mul_sum_inv
+    x M hM hMα hαβ hβ hxBT hxW
+  have hy0two : 2 ≤ brunTitchmarshY0 := by
+    unfold brunTitchmarshY0
+    norm_num
+  have hfourx0 : 4 ≤ sgFactorIntervalX0 := by
+    have hpow : 2 ^ 2 ≤ brunTitchmarshY0 ^ 2 := Nat.pow_le_pow_left hy0two 2
+    dsimp [sgFactorIntervalX0]
+    omega
+  have hxnat1 : 1 < x := by omega
+  have hx1real : (1 : ℝ) < x := by exact_mod_cast hxnat1
+  have hxlogpos : 0 < Real.log (x : ℝ) := Real.log_pos hx1real
+  have hxpos : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlower : 2 ≤ (x : ℝ) ^ α := two_le_rpow_width_alpha hM hMα hxW
+  have hmertens := sum_inv_sgPrimePowerInterval_le_width_mertens x hx1real hαβ hlower
+  have hcomppos : 0 < 1 - β := by linarith
+  have hconstpos : 0 < 52 / (1 - β) := div_pos (by norm_num) hcomppos
+  have hfactorpos : 0 < ((52 / (1 - β)) * (x : ℝ)) / Real.log (x : ℝ) :=
+    div_pos (mul_pos hconstpos hxpos) hxlogpos
+  have hmul := mul_le_mul_of_nonneg_left hmertens hfactorpos.le
+  calc
+    (sgFactorIntervalCount x α β : ℝ) ≤
+        (((52 / (1 - β)) * (x : ℝ)) / Real.log (x : ℝ)) *
+          ∑ ℓ ∈ sgPrimePowerInterval x α β, (1 : ℝ) / ℓ := hfinite
+    _ ≤ (((52 / (1 - β)) * (x : ℝ)) / Real.log (x : ℝ)) *
+          (8 * Real.log (β / α) + 8 / (α * Real.log (x : ℝ))) := hmul
+    _ = ((416 / (1 - β)) * ((x : ℝ) / Real.log (x : ℝ))) *
+          (Real.log (β / α) + 1 / (α * Real.log (x : ℝ))) := by
+        ring
+
 end PsiQ2
+
 
 
 
