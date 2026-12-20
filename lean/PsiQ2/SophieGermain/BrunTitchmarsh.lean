@@ -698,7 +698,55 @@ theorem sum_apH_Icc_notdvd_le_truncatedSelbergDenominator_primesAP
   exact (sum_apH_Icc_notdvd_le_sum_squarefree_radPowerSum_except R ℓ hR).trans
     (sum_squarefree_radPowerSum_le_truncatedSelbergDenominator_primesAP x z ℓ a R hℓ hz)
 
+
+/-- The multiples of `ℓ` up to `R`, reindexed by their quotients. -/
+theorem Icc_filter_dvd_eq_image_mul (R ℓ : ℕ) (hℓ : 0 < ℓ) :
+    ((Finset.Icc 1 R).filter fun n => ℓ ∣ n) =
+      (Finset.Icc 1 (R / ℓ)).image (fun m => ℓ * m) := by
+  ext n
+  constructor
+  · intro hn
+    have hndata := Finset.mem_filter.mp hn
+    have hnI := Finset.mem_Icc.mp hndata.1
+    rcases hndata.2 with ⟨m, rfl⟩
+    have hnpos : 0 < ℓ * m := hnI.1
+    have hmpos : 0 < m := pos_of_mul_pos_right hnpos (Nat.zero_le ℓ)
+    have hmleprod : m * ℓ ≤ R := by
+      rw [mul_comm]
+      exact hnI.2
+    have hmle : m ≤ R / ℓ := (Nat.le_div_iff_mul_le hℓ).mpr hmleprod
+    exact Finset.mem_image.mpr ⟨m, Finset.mem_Icc.mpr ⟨hmpos, hmle⟩, rfl⟩
+  · intro hn
+    rcases Finset.mem_image.mp hn with ⟨m, hm, rfl⟩
+    have hmI := Finset.mem_Icc.mp hm
+    have hmleprod : m * ℓ ≤ R := (Nat.le_div_iff_mul_le hℓ).mp hmI.2
+    have hle : ℓ * m ≤ R := by
+      rw [mul_comm]
+      exact hmleprod
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr ⟨Nat.mul_pos hℓ hmI.1, hle⟩, dvd_mul_right ℓ m⟩
+
+theorem sum_inv_Icc_dvd_eq_sum_inv_mul (R ℓ : ℕ) (hℓ : 0 < ℓ) :
+    (∑ n ∈ (Finset.Icc 1 R).filter (fun n => ℓ ∣ n), (1 : ℝ) / n) =
+      ∑ m ∈ Finset.Icc 1 (R / ℓ), (1 : ℝ) / (ℓ * m) := by
+  rw [Icc_filter_dvd_eq_image_mul R ℓ hℓ]
+  simpa [Nat.cast_mul] using Finset.sum_image (f := fun n : ℕ => (1 : ℝ) / n)
+    (s := Finset.Icc 1 (R / ℓ)) (g := fun m : ℕ => ℓ * m)
+    (fun u hu v hv huv => Nat.mul_left_cancel hℓ huv)
+
+/-- Decompose the reciprocal sum over integers not divisible by `ℓ` from the
+full harmonic sum and the reciprocal sum over multiples of `ℓ`. -/
+theorem sum_inv_Icc_notdvd_eq_sub (R ℓ : ℕ) (hℓ : 0 < ℓ) :
+    (∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), (1 : ℝ) / n) =
+      (∑ n ∈ Finset.Icc 1 R, (1 : ℝ) / n) -
+        ∑ m ∈ Finset.Icc 1 (R / ℓ), (1 : ℝ) / (ℓ * m) := by
+  have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.Icc 1 R)
+    (fun n => ℓ ∣ n) (fun n => (1 : ℝ) / n)
+  have hmult := sum_inv_Icc_dvd_eq_sum_inv_mul R ℓ hℓ
+  linarith
+
 end PsiQ2
+
 
 
 
