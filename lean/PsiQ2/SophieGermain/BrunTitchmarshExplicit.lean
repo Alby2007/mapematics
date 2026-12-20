@@ -103,23 +103,23 @@ root of the integer quotient is at least one eighth of the logarithm of the
 real quotient. -/
 theorem log_apSeventhDyadic_ge_eighth_log_of_half {q : ℕ} {u : ℝ}
     (hq : 0 < q) (hqhalf : u / 2 ≤ (q : ℝ))
-    (hubig : (((2 ^ 257 : ℕ) : ℝ)) ≤ u) :
+    (hubig : (((2 ^ 256 : ℕ) : ℝ)) ≤ u) :
     (1 / 8 : ℝ) * Real.log u ≤ Real.log (apSeventhDyadic q) := by
-  have hpowpos : (0 : ℝ) < ((2 ^ 257 : ℕ) : ℝ) := by positivity
+  have hpowpos : (0 : ℝ) < ((2 ^ 256 : ℕ) : ℝ) := by positivity
   have hu : 0 < u := hpowpos.trans_le hubig
-  have hlogpow : Real.log (((2 ^ 257 : ℕ) : ℝ)) = (257 : ℝ) * Real.log 2 := by
+  have hlogpow : Real.log (((2 ^ 256 : ℕ) : ℝ)) = (256 : ℝ) * Real.log 2 := by
     rw [Nat.cast_pow, Nat.cast_two, Real.log_pow]
     norm_num
   have hlogmono := Real.log_le_log hpowpos hubig
-  have hLlower : (257 : ℝ) * Real.log 2 ≤ Real.log u := by
+  have hLlower : (256 : ℝ) * Real.log 2 ≤ Real.log u := by
     rw [← hlogpow]
     exact hlogmono
   have hu2 : 2 ≤ u := by
-    have hnat : 2 ≤ 2 ^ 257 := by
+    have hnat : 2 ≤ 2 ^ 256 := by
       calc
         2 = 2 ^ 1 := rfl
-        _ ≤ 2 ^ 257 := Nat.pow_le_pow_right (by norm_num) (by norm_num)
-    have hreal : (2 : ℝ) ≤ ((2 ^ 257 : ℕ) : ℝ) := by exact_mod_cast hnat
+        _ ≤ 2 ^ 256 := Nat.pow_le_pow_right (by norm_num) (by norm_num)
+    have hreal : (2 : ℝ) ≤ ((2 ^ 256 : ℕ) : ℝ) := by exact_mod_cast hnat
     exact hreal.trans hubig
   have hqposR : (0 : ℝ) < q := by exact_mod_cast hq
   have hhalfpos : 0 < u / 2 := by positivity
