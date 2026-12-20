@@ -1,8 +1,198 @@
 # Math Atlas
 
-Stage-1 concept dependency graphs for group theory: a Lean/mathlib ground-truth
-graph and a Judson textbook extraction graph, sharing one schema so they can be
-aligned and scored in stage 2.
+Math Atlas began as a concept-dependency-graph project: a Lean/mathlib
+ground-truth graph and textbook extraction graphs sharing one schema, aligned
+and scored against each other. It has since developed into a broader
+computational mathematics repository whose current centre of gravity is the
+machine-checked `lean/PsiQ2` development:
+
+1. sharp bounds for sums of element orders in non-nilpotent groups of odd
+   order; and
+2. a completely explicit, formalised Selberg-sieve upper-bound package for
+   Sophie Germain primes.
+
+The original atlas pipeline, data products, viewer, and negative/positive
+experimental results remain in the repository and are summarised below.
+
+## Current status
+
+Current frozen research tag: **`brief-35`** (`c609e1d`). Brief 36 is in
+progress: its housekeeping inputs are committed, and the first uniform odd
+harmonic step has been formalised. The clean denominator bound itself is not
+yet proved.
+
+Brief 35's cheap threshold instances are proved and frozen. Its Part B — the
+clean denominator bound `D(z,2^k) ≥ (log 2^k)^2/4` — is **not** yet proved and
+is explicitly carried over into Brief 36.
+
+### Formal verification status
+
+- Lean toolchain: `leanprover/lean4:v4.36.0`
+- mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
+- `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–35, and
+  runs the axiom audit.
+- The principal endpoints report only Lean's standard axioms:
+  `propext`, `Classical.choice`, and `Quot.sound`.
+- `PsiQ2.Blueprint` is not imported by the rest of the library and currently
+  contains no theorem or incomplete proof.
+
+## Machine-checked results: sums of element orders
+
+For a finite group `G` of order `n`, `ψ(G)` is the sum of the orders of its
+elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
+
+- **Sharp `q = 3` theorem.** If `G` has odd order, smallest prime divisor `3`,
+  `9 ∣ |G|`, and `G` is not nilpotent, then `ψ′(G) ≤ 679/2623`. Equality holds
+  exactly for `(C₇ ⋊ C₉) × C_m` with `(m,63)=1`, where `C₉` acts on `C₇`
+  with kernel of order `3`. Lean endpoints include `PsiQ2.main_sharp`.
+- **Sophie Germain case.** For every prime `q` with `2q+1` prime, the
+  corresponding sharp bound and equality classification are formalised
+  uniformly as `sophieGermain_sharp` and `sophieGermain_attained`. These are
+  conditional on the primality of the particular `q` and `2q+1`; they do not
+  assert that infinitely many such primes exist.
+- **Small exceptional cases.** Sharp classifications are formalised for
+  `q = 7`, `q = 13`, and `q = 17`.
+- **General-`q` framework.** The sharp bound and equality classification are
+  proved from the explicit numerical inequality `τ(q) < c(q)`, where `c(q)` is
+  the maximum over two explicit semidirect-product families. The group theory
+  is therefore complete once that arithmetic input is available.
+- **Arithmetic input.** The sufficient index condition `(IC)` asks that the
+  least prime `p ≡ 1 (mod q)` satisfy `p ≤ (q−1)^2`. It is certified in Lean
+  through `q ≤ 10^4`; external computation extends the check through
+  `q ≤ 10^8`. Whether it holds for every prime `q ≥ 5` is open.
+- The same development formalises the needed Amiri–Jafarian Amiri–Isaacs input,
+  HLM Lemma 2.4, and the relevant structure theorem for groups with a cyclic
+  subgroup of prime index, rather than treating them as black-box assumptions.
+
+Paper draft: `paper/Sharp bound sums of element orders odd order.md`.
+The module map is in `lean/PsiQ2/ARCHITECTURE.md`.
+
+## Machine-checked results: Sophie Germain upper-bound sieve
+
+`piSG x` counts primes `p ≤ x` for which `2p+1` is also prime. The repository
+formalises local admissibility, the positive singular product, truncated
+optimal Selberg weights, exact congruence remainder estimates, denominator
+bounds, survivor-structure bounds, an explicit prime-modulus Brun–Titchmarsh
+input, and reciprocal summability.
+
+Current proved explicit upper bounds include:
+
+| range | proved bound | principal endpoint |
+|---|---:|---|
+| all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
+| `x ≥ 2^99` | `piSG x ≤ 80 x/(log x)^2` | `piSG_le_80_of_two_pow99_le` |
+| `x ≥ 2^160` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow160_le` |
+| `x ≥ 2^256` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow256_le` |
+| `x ≥ 2^512` | `piSG x ≤ 24 x/(log x)^2` | `piSG_le_24_of_two_pow512_le` |
+| `x ≥ 2^1024` | `piSG x ≤ 20 x/(log x)^2` | `piSG_le_20_of_two_pow1024_le` |
+
+Other unconditional consequences include the big-O/existential forms,
+`piSG_isLittleO_primeCounting`, and convergence of the sum of reciprocals of
+Sophie Germain primes (`summable_inv_sophieGermain`). The older
+`piSG_le_8000_of_two_pow99_le` and `piSG_le_forty_of_sgSharperX0_le` endpoints
+remain frozen for provenance, although sharper rows above supersede them.
+
+**Scope caveat:** this is upper-bound work only. The repository does not prove
+`SGInfinite`, any lower bound for `piSG`, or the Hardy–Littlewood/Bateman–Horn
+asymptotic. The parity problem and the gap to Chen-type lower-bound machinery
+are documented rather than glossed over.
+
+Reading guide: `docs/sophie_germain_notebook.md`. Paper draft:
+`paper/Sophie Germain primes and the arithmetic input.md`. Reusable-sieve
+notes are in `docs/mathlib_readiness.md`.
+
+## How the repository got here
+
+### Briefs 1–7: concept dependency graphs, alignment, and prediction
+
+The original stage-1/2 pipeline extracted and aligned mathematical concept
+graphs:
+
+- **mathlib group-theory graph:** 28,676 nodes / 713,763 edges in the default
+  noise-filtered export; 45,384 nodes / 1,227,722 edges in the full export.
+- **Judson textbook graph:** 373 nodes / 731 edges across the initial group
+  theory extraction.
+- **Concepts and alignment:** 346 initial concepts, exact/reformulated/
+  generalized alignment categories, and null-corrected confirmation scores.
+- **Ring, field, Galois, vector-space, and Ernst replication:** four-discipline
+  merged concept layer, cross-book tests, analogy/correspondence detectors,
+  and Lean faithfulness checks.
+- **Discovery predictions:** pre-registered frozen prediction lists, Lean
+  outcomes, disproofs, and ill-formedness decomposition.
+
+The detailed contemporary writeups are `docs/findings.md` through
+`docs/findings-7.md`; the schema is `docs/schema.md` and the decision log is
+`docs/decisions.md`.
+
+Edges point from dependent to dependency: **`src` depends on `dst`**, with
+`statement_uses` distinct from `proof_uses`.
+
+### Briefs 8–13: controlled generalisation and counterexample testing
+
+This phase replaced informal discovery claims with pre-registered tests:
+
+- frozen generalisation operators, candidate lists, search spaces, and
+  equal-effort comparison protocols;
+- harness-logged proof/refutation positions, machine-verified counterexamples,
+  absence-claim procedures, and regression checks;
+- automatic counterexample censuses and enforced-effort agent tiers;
+- independent scoring and corrections documents for each stage.
+
+The main records are `docs/findings-8.md` through `docs/findings-13.md`,
+`docs/findings-*-corrections.md`, `data/generalise*/`, and
+`review/independent_scoring/`.
+
+### Briefs 14–16: finite-group invariant atlas and stress tests
+
+The focus moved to finite-group invariants:
+
+- invariant tables for all 7,012 groups of order at most 255 and a frozen
+  stratified sample of 8,747 groups of orders 256–2000;
+- guided and blind conjecture-generation arms with frozen budgets and seeds;
+- infinite-family stress tests designed to falsify thresholds extrapolated
+  from small groups;
+- explicit GAP witnesses showing that several plausible threshold statements
+  fail outside the sampled range.
+
+This programme isolated the residual non-nilpotent odd-order `q²` problem that
+became the `PsiQ2` formalisation. See `docs/findings-14.md` through
+`docs/findings-16.md`, `conjecture/`, and `data/threshold_atlas/`.
+
+### Briefs 17–28: the `ψ′` proof and general-`q` classification
+
+These briefs built the reusable Lean layers now under `lean/PsiQ2`:
+
+- general element-order arithmetic and coprime-action machinery;
+- the HLM prime-index structure input and Lemma 2.4 from first principles;
+- the sharp `q = 3` theorem and equality characterisation;
+- parametric bounds and equality classifications;
+- Sophie Germain, `q = 7/13/17`, and general-`q` framework instances;
+- the weakened index condition `(IC)`, tie-separation analysis, extremal-family
+  transition rules, and explicit certificates.
+
+The consolidated paper draft is `paper/Sharp bound sums of element orders odd
+order.md`.
+
+### Briefs 29–35: explicit Sophie Germain sieve
+
+These briefs built and sharpened the analytic-number-theory track:
+
+- local admissibility and congruence-root counting;
+- truncated optimal Selberg weights and finite sieve error estimates;
+- the first explicit `x/(log x)^2` upper bounds and reciprocal convergence;
+- survivor almost-prime structure, arithmetic-progression sieves, explicit
+  Mertens bounds, and prime-modulus Brun–Titchmarsh estimates;
+- full-population companion-factor interval bounds;
+- rough-companion and hyperbola denominator estimates;
+- dyadic threshold refinement, fixed-level interval covers, and the current
+  constants table above.
+
+Brief 36 is attacking the clean denominator lower bound step by step. The
+uniform odd harmonic input is formalised, while the weighted odd sum,
+linear-term divisor sum, even-part recurrence, and new instances remain open.
+See `specs/math-atlas-brief-36.md` for the exact planned lemmas and
+constraints.
 
 ## Licences and credits
 
@@ -10,12 +200,12 @@ aligned and scored in stage 2.
 - **Exception**: `lean/PsiQ2/SophieGermain/SelbergOptimal.lean` is
   Apache-2.0 rather than MIT; see `THIRD_PARTY_NOTICES.md` and
   `LICENSES/Apache-2.0.txt`.
-- **Thomas W. Judson's _Abstract Algebra: Theory and Applications_** is vendored
-  in `sources/aata/` under the **GNU Free Documentation License (GFDL)** — see
-  `sources/aata/COPYING`; source: <https://abstract.ups.edu/>. The GFDL applies
-  to those files.
-- **Dana C. Ernst's _An Inquiry-Based Approach to Abstract Algebra_** is vendored
-  as chapter excerpts in `data/ernst/` under **CC BY-SA 4.0**
+- **Thomas W. Judson's _Abstract Algebra: Theory and Applications_** is
+  vendored in `sources/aata/` under the **GNU Free Documentation License
+  (GFDL)** — see `sources/aata/COPYING`; source:
+  <https://abstract.ups.edu/>. The GFDL applies to those files.
+- **Dana C. Ernst's _An Inquiry-Based Approach to Abstract Algebra_** is
+  vendored as chapter excerpts in `data/ernst/` under **CC BY-SA 4.0**
   (<https://creativecommons.org/licenses/by-sa/4.0/>); source:
   <https://github.com/dcernst/IBL-AbstractAlgebra>. That licence applies to
   those files.
@@ -25,145 +215,47 @@ aligned and scored in stage 2.
 
 ## Data
 
-Large regenerable pipeline outputs (mathlib/ring/field extraction graphs, ~3 GB)
-are not in git; they live in the private HF dataset
-`cybercatcatcher/mapematics-data` — see `data/MANIFEST.md` for paths, sizes,
-sha256 checksums and the dataset revision. Everything else regenerates from
-the extraction scripts.
-
-Edges point from dependent to dependency: **`src` depends on `dst`**, with
-`statement_uses` (the statement/type mentions the target) kept distinct from
-`proof_uses` (only the proof/definition body uses it). See `docs/schema.md`.
-
-## Graph counts
-
-### mathlib (default, noise-filtered export)
-
-- **28,676 nodes / 713,763 edges** (`data/mathlib/nodes.jsonl`, `edges.jsonl`)
-- Full export including autogenerated noise: **45,384 nodes / 1,227,722 edges**
-  (`nodes.full.jsonl`, `edges.full.jsonl`; 490,113 `statement_uses` / 737,609 `proof_uses`)
-- 37,643 in-scope declarations (37,656 raw rows, 13 duplicate rows removed),
-  7,741 boundary nodes, 16,091 autogenerated/auxiliary declarations flagged
-- Tiers: 91 anchor, 5,477 documented, 39,816 other (full graph)
-- yaml anchors: 1,078 entries, 905 resolved, 173 external/non-declaration, **0 unresolved**
-- `@[to_additive]`: 12,487 translations from scoped declarations, 12,486 additive targets in scope
-
-Sanity-check declarations (present in the output, full-graph edge degrees):
-
-| declaration | kind | in-edges | out-edges |
-|---|---|---|---|
-| `Subgroup` | structure | 9,064 | 1 |
-| `QuotientGroup.Quotient.group` (quotient group construction) | instance | 545 | 58 |
-| `Subgroup.card_subgroup_dvd_card` (Lagrange's theorem) | theorem | 9 | 38 |
-| `QuotientGroup.quotientKerEquivRange` (first isomorphism theorem) | definition | 5 | 46 |
-| `Sylow` | structure | 360 | 2 |
-| `MulAction` | class | 2,741 | 1 |
-| `MulAction.orbitEquivQuotientStabilizer` (orbit–stabiliser) | definition | 12 | 36 |
-| `MulAction.card_orbit_mul_card_stabilizer_eq_card_group` | theorem | 2 | 54 |
-
-### Judson (layer 1 xref + layer 2 LLM extraction)
-
-- **373 nodes / 731 edges** (`data/judson/nodes.jsonl`, `edges.jsonl`)
-- Node kinds: 57 theorems, 25 propositions, 14 lemmas, 11 corollaries
-  (107 theorem-like extraction targets), 107 examples, 159 terms
-- Edges: 38 `xref` (layer 1, structural) + 693 `llm` (layer 2, agent extraction);
-  333 `statement_uses` / 398 `proof_uses`
-- Self-check numbers and the edge-quality audit are in `docs/findings.md`
-
-### Concepts, alignment, scores (Brief 2)
-
-- **346 concepts** (`data/concepts/concepts.jsonl`): 340 covering all 373 Judson
-  nodes exactly once (33 synonym merges in `judson_merges.jsonl`), 6 standalone
-  mathlib-only, 106 `to_additive` twin realizations
-- `data/judson/edges.v2.jsonl`: v1 plus 8 re-pointed order-sense edges
-  (change log in `edges.v2.changes.jsonl`)
-- **Alignments** (`data/alignment/alignment.jsonl`): exact 66, more_general 18,
-  more_specific 3, reformulated 51, none 202; 138 concepts realized on both sides
-- **Scores** (`data/scores/scores.json`): 37.8% of aligned Judson concept edges
-  confirmed by a direct mathlib concept path (null baseline 6.2%); 20.8% of
-  mathlib direct edges recovered (null 3.0%). Statement edges confirm at 48.5%,
-  proof edges at 22.9%. Full analysis in `docs/findings-2.md`
-
-### Alignment v3, Lean verification, rescore (Brief 3)
-
-- **v3 alignment** (`data/alignment/v3/alignment.jsonl`): exact 93 (15 with
-  `typeclass_general`), reformulated 43, more_general 7, more_specific 1,
-  partial 1, none 195 — every non-example none backed by a search record in
-  `none_evidence.jsonl`
-- **Lean verification** (`data/alignment/v3/lean_checks.jsonl`): 92 statement
-  parts across 78 formalized result concepts; **34 concepts verified** by
-  exact?/apply? or the witness mechanism, 28 recorded not_formalised
-- **Rescore** (`data/scores/v3/`): hop-1 confirmation **45.7%** (null 8.9%)
-  on all aligned, **57.3%** at confidence >= 0.85. Full analysis in
-  `docs/findings-3.md`
-
-### Ring theory, cross-book replication, analogies (Briefs 4-5)
-
-- Ring chapters (rings/poly/domains) extracted and aligned: rings v1.2
-  alignment, 14+ ring Lean checks verified. Analysis in `docs/findings-4.md`.
-- Ernst's inquiry-based textbook as a second author: ernst v2 alignment,
-  book-to-book canonical layer, E1-E4 replication tests. The statement
-  analogy detector survives the change of author for core concepts.
-  Analysis in `docs/findings-5.md`.
-
-### Fields, Galois theory, vector spaces, correspondences (Brief 6)
-
-- Judson chapters vect/fields/finite/galois added at the pinned commit;
-  1,197-edge textbook graph across all 18 chapters (`data/judson_fields/`)
-- mathlib field scope: all of Mathlib.FieldTheory plus a bounded
-  LinearAlgebra slice — 46,962 nodes / 1,413,399 edges, a strict superset
-  of the group/ring scope (`data/mathlib_fields1/`, regenerable outputs
-  gitignored per convention)
-- **751 merged concepts** covering four disciplines (group 340, ring 170,
-  field 127, linear algebra 30 on the Judson side)
-- fields v1 alignment: exact 51 / reformulated 21 / more_general 4 /
-  partial 4 / none 77; 15/15 Lean checks verified on exact mathlib lemmas
-- Scores (single source): hop-1 confirmation 43.6% vs null 5.4% (all),
-  50.7% vs null 4.9% (conf85); every rate carries its null in the file
-- Correspondence bridges: textbook + mathlib signals, combined ranking in
-  `data/bridges/` (top-1000 excerpts committed)
-- Four-discipline dependency/analogy analysis with the pre-registered A5
-  detector inclusion rule; atlas view in `viewer/atlas.html`
-- Full analysis in `docs/findings-6.md`
-
-### Discovery predictions (Brief 7)
-
-- Alignment v2: fields 157 rows (exact 53 / reformulated 24 / more_general 5 /
-  partial 5 / none 70), incorporating the independent review's corrections;
-  union v2 across four disciplines (667 rows), 745 merged concepts
-- Correspondence detector v2: three shapes (invariant equality, order
-  correspondence, property transfer), family grouping, junk filter —
-  the FTGT order-iso rose from rank 363 to rank 9
-  (`data/bridges/correspondences_v2_mathlib.jsonl`)
-- Lean faithfulness: tower law, splitting-field uniqueness and
-  galois-group-order restated faithfully and re-verified; hypothesis audit
-  extended to substitutions (`extract/alignment/substitution_audit.py`)
-- Small-sample rule: rates on n < 20 carry exact binomial p-values and get
-  no interpretation (`extract/scoring/small_sample.py`)
-- **Predictions**: dictionary (864 pairs, evidence-based), three generators
-  (transfer gaps, structural holes, unification gaps), top-40×3 + random
-  baseline frozen with sha256 in `decisions.md` before any Lean testing
-  (`data/predictions/frozen_v1.jsonl`)
-- Outcomes: 5 known_in_mathlib, 1 disproved (verified counterexample),
-  81 ill-formed on the frozen top list — the ill-formedness decomposition is
-  the measurement of how far mechanical translation reaches
-- Full analysis in `docs/findings-7.md`; predictions render in the atlas as
-  the fourth link type (dotted, coloured by outcome)
+Large regenerable pipeline outputs — mathlib/ring/field extraction graphs,
+order-theory outputs, invariant tables, and related artifacts — are not all in
+git. They are mirrored in the private HF dataset
+`cybercatcatcher/mapematics-data`; see `data/MANIFEST.md` for paths, sizes,
+sha256 checksums, dataset revision, and brief-specific additions. Everything
+else regenerates from the extraction and analysis scripts.
 
 ## Setup
 
 - Python 3.14+; install pinned deps: `pip install -r requirements.txt`
-  (or use the repo venv in `.venv/`)
-- Lean: install elan, then `elan default leanprover/lean4:v4.36.0`
-  (a portable elan already lives in `.tools/elan-home` on the machine that
-  built this repo)
-- mathlib cache: `cd lean && lake exe cache get` (downloads prebuilt mathlib
-  oleans for the pinned commit; do **not** build mathlib from source)
-- The `api` backend (optional, not needed for this brief's outputs): put
+  (or use the repo venv in `.venv/`).
+- Lean: install elan, then `elan default leanprover/lean4:v4.36.0`.
+  A portable elan may live in `.tools/elan-home` on machines used for this
+  repository.
+- mathlib cache:
+
+  ```
+  cd lean
+  lake exe cache get
+  ```
+
+  This downloads prebuilt mathlib oleans for the pinned commit; do **not**
+  build mathlib from source.
+- Optional LLM backend for the legacy extraction pipeline: put
   `ANTHROPIC_API_KEY=...` in `.env` (gitignored) and set the model with
   `--model` or `MATHATLAS_ANTHROPIC_MODEL`. Never commit `.env`.
 
-## Running the pipelines
+## Building and checking the formalisation
+
+```
+cd lean
+lake build
+bash PsiQ2/check.sh
+```
+
+`check.sh` is the authoritative integrity gate: forbidden-artifact scan,
+complete library build, statement-fingerprint comparison, and axiom audit.
+Use `python3` on the current PATH; on Windows run the shell script from Git
+Bash or an equivalent POSIX shell.
+
+## Running the legacy atlas pipelines
 
 mathlib ground-truth graph:
 
@@ -184,18 +276,18 @@ python -m extract.judson.run_layer2 --backend agent --input-variant without_xref
 python -m extract.judson.selfcheck              # xref-recall metrics -> data/judson/selfcheck.json
 ```
 
-Concept layer, alignment, scoring (Brief 2):
+Concept layer, alignment, and scoring:
 
 ```
 python -m extract.concepts.build_judson_concepts   # judson concepts + merges
 python -m extract.concepts.build_edges_v2          # edges.v2.jsonl + change log
 python -m extract.alignment.assemble               # alignment.jsonl from cache
 python -m extract.concepts.build_concepts          # assembled concepts.jsonl
-python -m extract.scoring.score                    # data/scores/, ~2 seconds
+python -m extract.scoring.score                    # data/scores/
 python -m extract.scoring.export_concepts          # viewer/data/concepts.json
 ```
 
-Brief 3 (v3 alignment, Lean checks, rescore — never overwrites Brief-2 outputs):
+Brief 3 v3 alignment pipeline (does not overwrite Brief-2 outputs):
 
 ```
 python -m extract.alignment.docstrings             # scrape mathlib docstrings
@@ -210,7 +302,7 @@ python -m extract.scoring.score --concepts data/concepts/v3/concepts.jsonl --ali
 python scripts/build_review_sample_v3.py           # LAST, after alignment frozen
 ```
 
-Viewer export + serving:
+Viewer export and serving:
 
 ```
 python -m extract.viewer_export     # writes viewer/data/{mathlib,judson}.json
@@ -221,18 +313,31 @@ Use `viewer/serve.py` rather than `python -m http.server`: the stdlib server
 speaks HTTP/1.0, which Chromium's fetch intermittently aborts mid-stream on
 Windows.
 
-Tests: `python -m pytest tests/ -q`
+Tests:
+
+```
+python -m pytest tests/ -q
+```
+
+Some numerical scripts for the later Sophie Germain work are Rust single-file
+programs under `scripts/`; their usage is documented in file headers and the
+relevant brief/specification.
 
 ## Layout
 
 ```
-lean/          Lake project + environment extractor metaprograms
+lean/          Lake project, original MathAtlas extractor, and PsiQ2 formalisation
 sources/       pinned Judson PreTeXt source and mathlib yaml copies
-extract/       mathlib postprocessing, judson parser + LLM layer, prompts, viewer export
+extract/       mathlib postprocessing, textbook parsers, alignment/scoring, viewer export
 schema/        pydantic models + graph validation
-data/          generated graphs (large mathlib outputs are gitignored; see docs/decisions.md)
+data/          generated graphs, certificates, scans, and analysis outputs
 cache/         deterministic LLM response cache (agent backend, committed)
-viewer/        static Cytoscape viewer
-tests/         schema, parser, LLM-infrastructure and output validation tests
-docs/          schema.md, decisions.md, findings.md
+conjecture/    finite-group conjecture generation, GAP runners, stress-test machinery
+viewer/        static Cytoscape viewer and atlas export
+tests/         schema, parser, infrastructure, regression, and output-validation tests
+docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
+specs/         brief specifications, including the current Brief 36 plan
+paper/         current paper drafts and export tooling
+review/        independent scoring and review artifacts
+scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts
 ```
