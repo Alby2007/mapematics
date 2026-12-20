@@ -97,4 +97,69 @@ theorem apSeventhDyadic_pow_six_le_rpow {q : ℕ} {u : ℝ}
     (apSeventhDyadic q : ℝ) ^ 6 ≤ (u ^ (1 / 7 : ℝ)) ^ 6 := hpow
     _ = u ^ (6 / 7 : ℝ) := hEq
 
+
+/-- Under the large-input hypothesis, the logarithm of the dyadic seventh
+root of the integer quotient is at least one eighth of the logarithm of the
+real quotient. -/
+theorem log_apSeventhDyadic_ge_eighth_log_of_half {q : ℕ} {u : ℝ}
+    (hq : 0 < q) (hqhalf : u / 2 ≤ (q : ℝ))
+    (hubig : (((2 ^ 257 : ℕ) : ℝ)) ≤ u) :
+    (1 / 8 : ℝ) * Real.log u ≤ Real.log (apSeventhDyadic q) := by
+  have hpowpos : (0 : ℝ) < ((2 ^ 257 : ℕ) : ℝ) := by positivity
+  have hu : 0 < u := hpowpos.trans_le hubig
+  have hlogpow : Real.log (((2 ^ 257 : ℕ) : ℝ)) = (257 : ℝ) * Real.log 2 := by
+    rw [Nat.cast_pow, Nat.cast_two, Real.log_pow]
+    norm_num
+  have hlogmono := Real.log_le_log hpowpos hubig
+  have hLlower : (257 : ℝ) * Real.log 2 ≤ Real.log u := by
+    rw [← hlogpow]
+    exact hlogmono
+  have hu2 : 2 ≤ u := by
+    have hnat : 2 ≤ 2 ^ 257 := by
+      calc
+        2 = 2 ^ 1 := rfl
+        _ ≤ 2 ^ 257 := Nat.pow_le_pow_right (by norm_num) (by norm_num)
+    have hreal : (2 : ℝ) ≤ ((2 ^ 257 : ℕ) : ℝ) := by exact_mod_cast hnat
+    exact hreal.trans hubig
+  have hqposR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hhalfpos : 0 < u / 2 := by positivity
+  have hqlog0 := Real.log_le_log hhalfpos hqhalf
+  have hlogdiv : Real.log (u / 2) = Real.log u - Real.log 2 :=
+    Real.log_div (ne_of_gt hu) (by norm_num)
+  have hqlog : Real.log u - Real.log 2 ≤ Real.log (q : ℝ) := by
+    rwa [hlogdiv] at hqlog0
+  have hroot0 := log_apSeventhDyadic_ge q hq
+  have hlog2gt := Real.log_two_gt_d9
+  have hlog2lt1 : Real.log 2 < 1 :=
+    lt_of_lt_of_le Real.log_two_lt_d9 (by norm_num)
+  linarith
+
+/-- Once the logarithm of the weight cutoff is at least four, the additive
+loss in the denominator estimate can be absorbed into one half of the main
+logarithmic factor. -/
+theorem truncatedSelbergDenominator_primesAP_half_lower
+    (x ℓ a R : ℕ) (hℓ : ℓ.Prime) (hodd : ℓ ≠ 2)
+    (hR : 1 ≤ R) (hlogR : 4 ≤ Real.log (R : ℝ)) :
+    ((1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ) * Real.log R) ≤
+      truncatedSelbergDenominator (primesAPBoundingSieve x R ℓ a) R := by
+  have hdenfull := truncatedSelbergDenominator_primesAP_ge_log x R ℓ a R hℓ le_rfl hR
+  have hℓge3 : 3 ≤ ℓ := by
+    have h2 := hℓ.two_le
+    omega
+  have h3le : (3 : ℝ) ≤ ℓ := by exact_mod_cast hℓge3
+  have hinvle : (1 : ℝ) / ℓ ≤ 1 / 3 :=
+    div_le_div_of_nonneg_left zero_le_one (by norm_num) h3le
+  have hbase : (2 / 3 : ℝ) ≤ 1 - (1 : ℝ) / ℓ := by linarith
+  have hhalfbase : (1 / 3 : ℝ) ≤ (1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ) := by
+    linarith
+  have hhalfbase_nonneg : 0 ≤ (1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ) := by linarith
+  have hprod := mul_le_mul hhalfbase hlogR (by norm_num : (0 : ℝ) ≤ 4) hhalfbase_nonneg
+  have hge1 : 1 ≤ ((1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ)) * Real.log (R : ℝ) := by
+    nlinarith
+  have hdouble : (1 - (1 : ℝ) / ℓ) * Real.log (R : ℝ) =
+      2 * (((1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ)) * Real.log (R : ℝ)) := by
+    ring
+  linarith
+
 end PsiQ2
+
