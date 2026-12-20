@@ -49,7 +49,8 @@ infrastructure include:
 - `primeCountingAP_le_truncated_optimal_parametric`;
 - `primesAP_errSum_truncatedOptimal_le_sixth_pow`;
 - `truncatedSelbergDenominator_primesAP_ge_log`;
-- `primeCountingAP_le_twentySix`.
+- `primeCountingAP_le` (implemented through the numerically explicit
+  `primeCountingAP_le_twentySix`).
 
 The final theorem is an explicit but deliberately crude Brun--Titchmarsh
 inequality for prime moduli, with constant `26` once `x/ℓ ≥ 2^256`.  The sharp

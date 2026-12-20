@@ -434,7 +434,19 @@ theorem primeCountingAP_le_twentySix
     ring
   rwa [hnormalize] at htotal
 
+
+/-- The requested explicit Brun--Titchmarsh endpoint.  This is the same proved
+bound as `primeCountingAP_le_twentySix`, with the numerical constant made
+visible in that more specific name. -/
+theorem primeCountingAP_le
+    (x ℓ a : ℕ) (hℓ : ℓ.Prime) (hodd : ℓ ≠ 2) (ha : ¬ ℓ ∣ a)
+    (hy0 : (brunTitchmarshY0 : ℝ) ≤ (x : ℝ) / ℓ) :
+    (primeCountingAP x ℓ a : ℝ) ≤
+      26 * (x : ℝ) / ((((ℓ - 1 : ℕ) : ℝ)) * Real.log ((x : ℝ) / ℓ)) :=
+  primeCountingAP_le_twentySix x ℓ a hℓ hodd ha hy0
+
 end PsiQ2
+
 
 
 

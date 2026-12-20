@@ -379,10 +379,11 @@ The reusable prime-modulus Brun--Titchmarsh input is formalized in
 `SophieGermain/BrunTitchmarshExplicit.lean`.  Its explicit endpoint is
 
 ```lean
-primeCountingAP_le_twentySix
+primeCountingAP_le
 ```
 
-namely, for an odd prime `ℓ`, a residue `a` not divisible by `ℓ`, and
+(also recorded under the numerically explicit name
+`primeCountingAP_le_twentySix`), namely, for an odd prime `ℓ`, a residue `a` not divisible by `ℓ`, and
 `x/ℓ ≥ 2^256`,
 
 ```lean
