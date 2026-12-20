@@ -16,20 +16,25 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-38`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-39`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
 on a single elementary route: the clean positive-coefficient dyadic
-denominator bound
+denominator bound `D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5`.
+Brief 39 sharpens the denominator input by keeping the exact local factors at
+`p = 2` and `p = 3` instead of the lossy `τ(n)/n` comparison. The refined
+dyadic bound, proved for every `k ≥ 2` when `2^k ≤ z`, is
 
 ```text
-D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5
+D(z,2^k) ≥ (log 2^k)^2/3 + f1·(log 2^k) + f0 − 4/2^k
 ```
 
-valid for every `k ≥ 0` when `2^k ≤ z`. The large-range thresholds are
-coefficient `48` at `2^99` and coefficient `40` at `2^128` and `2^160`. These
-are upper bounds only.
+with explicit constants `f1 ≈ −0.215`, `f0 ≈ 2.84`: the leading coefficient
+rises from `1/4` to `1/3`, the exact factor at 3. The small coefficient-loss
+analysis is in `docs/sg_denominator_study.md`. The new endpoints are the
+all-range constant `84` and the large-range constant `40` already at `2^99`.
+These are upper bounds only.
 
 ### Formal verification status
 
@@ -86,11 +91,13 @@ Current proved explicit upper bounds include:
 
 | range | proved bound | principal endpoint |
 |---|---:|---|
+| all `x ≥ 2` | `piSG x ≤ 84 x/(log x)^2` | `piSG_le_84_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 100 x/(log x)^2` | `piSG_le_100_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 110 x/(log x)^2` | `piSG_le_110_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 150 x/(log x)^2` | `piSG_le_150_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 200 x/(log x)^2` | `piSG_le_200_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
+| `x ≥ 2^99` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 48 x/(log x)^2` | `piSG_le_48_of_two_pow99_le` |
 | `x ≥ 2^128` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow128_le` |
 | `x ≥ 2^99` | `piSG x ≤ 80 x/(log x)^2` | `piSG_le_80_of_two_pow99_le` |

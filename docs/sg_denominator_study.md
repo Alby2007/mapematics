@@ -132,3 +132,53 @@ status *numerical* at this point, with minimum margin 0.60 over the scan and
 increasing margins at the top of it. The target all-x constant for Step 3 is
 the cover constant 78.7, to be proved as a numeral endpoint (79 or as the
 cover allows), with the cover above.
+
+## Step 2/3 outcome and deviations (added at Step 4)
+
+The refined denominator bound was formalised in `lean/PsiQ2/SophieGermain/DenominatorRefined.lean`
+and applied in `RefinedInterval.lean`/`AllX.lean`. Deviations from the Step 1 plan, all forced
+by the exact-recursion machinery:
+
+1. **Coefficients are explicit real expressions, not rationals.** The strip-3 exact recursion
+   `sgHOddSum N = sgHCop6Sum N + (2/3)·sgHOddSum (N/3)` is solved by exact-equality matching of
+   the quadratic, linear and constant coefficients. Because the floor conversion needs a padded
+   shift `s = log(10/3) > log 3`, the linear and constant coefficients inherit `log`-terms:
+   `g1 = 3t1 − (2/3)s`, `g0 = 3t0 + s²/3 − 2·g1·s`, and the strip-2 fixed point gives
+   `f1 = 2g1 − (2/3)log 2 ≈ −0.2153`, `f0 ≈ 2.8422`. The leading coefficient `1/3` is exactly
+   rational. The theorem is stated with these explicit real coefficients.
+2. **Shape and range.** The proved theorem keeps the geometrically decaying correction term:
+   `D(z,2^k) ≥ (kℓ)²/3 + f1(kℓ) + f0 − 4/2^k` for `k ≥ 2` (not all `k ≥ 0`). The correction is
+   preserved exactly by the strip-2 recursion and is negligible in the cover window
+   (`4/2^7 = 0.031` at the smallest `k` used). All covers use only `k ≥ 7`.
+3. **Achieved all-x constant 84 against the Step 1 numerical 78.7.** The Step 1 covers used the
+   *exact* `D` values (or exact-candidate closed forms). The formalised construction is a uniform
+   closed-form minorant, and its within-window values sit below the exact recursion: for example
+   at `k = 7` the proved form gives `≈ 9.61` against the exact `≈ 9.99`. The loss is structural —
+   the exact-equality solution absorbs none of the slack that the true sums develop — plus the
+   padded floor conversion. The worst cover piece is `(7; 39, 40)` at `≈ 83.2` with the tight
+   rational `log 2` bounds; the margins to 84 are documented per piece below. The engineering
+   criterion (all-x constant at most 85) is met. Closing the remaining gap to 78.7 would need a
+   construction that captures in-window slack, not just asymptotic-exact coefficients — a
+   possible Brief 40 direction, alongside the error-exponent sensitivity of Step 1.
+4. **The `x ≥ 2^99` endpoint improves to 40 as planned**, using refined pieces
+   `(30; 99, 106)`, `(33; 106, 117)`, `(38; 117, 134)`, `(45; 134, 160)` inside the dyadic tail
+   and the existing `piSG_le_40_of_two_pow160_le` from `2^160`. The `2^160` tail itself was not
+   re-proved, as permitted.
+
+Cover used for `piSG_le_84_of_two_le` (surrogate-accurate values, tight `log 2` bounds):
+
+| piece `(k; a, b)` | constant | margin to 84 |
+|---|---:|---:|
+| small `x < 2^38` (`x/10 + 6`) | 75.38 | 8.62 |
+| (7; 38, 39) | 82.18 | 1.82 |
+| (7; 39, 40) | 83.23 | 0.77 |
+| (8; 40, 41) | 80.44 | 3.56 |
+| (8; 41, 43) | 81.64 | 2.36 |
+| (9; 43, 45) | 80.19 | 3.81 |
+| (9; 45, 48) | 80.24 | 3.76 |
+| (10; 48, 53) | 81.42 | 2.58 |
+| (12; 53, 62) | 82.49 | 1.51 |
+| (15; 62, 78) | 83.15 | 0.85 |
+| (19; 78, 99) | 81.52 | 2.48 |
+| `x ≥ 2^99` (existing 48) | 48 | 36 |
+

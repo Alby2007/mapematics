@@ -1063,6 +1063,57 @@ are the whole Brief 34 fallback chain: `integral_four_log_div_le_tail`,
 small-range counting bounds, and the sieve layers.  Details and closure sizes
 are in `docs/sg_dependency_closure.md`.
 
+### Brief 39: the exact local factors at 2 and 3
+
+Upper-bound work only.  Every constant in Briefs 30–38 is limited by the
+denominator lower bound `D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5`.  The
+loss inside that proof is the comparison `τ(n)/n ≤ sgH(n)`: exact at primes,
+lossy at prime powers.  The local factor at `p = 3` is `Σ (2/3)^j = 3` for the
+exact weight against `Σ (j+1)/3^j = 9/4` for the divisor comparison — a ratio
+of exactly `4/3`, the leading-coefficient improvement this brief captures.
+
+The construction (`SophieGermain/DenominatorRefined.lean`) writes
+`n = 2^a·3^b·m` with `gcd(m,6) = 1`, so that `sgH(n) = 2^{-a}(2/3)^b sgH(m)`
+exactly.  The coprime-to-6 layer treats the two residue classes `1, 5 (mod 6)`
+separately, each a step-6 telescoping chain in the log of the remaining room
+(the constrained convolution keeps the changing limit `R/(2^a 3^b)`; nothing
+is replaced by a product of unrestricted sums).  The exact strip-3 recursion
+
+```text
+sgHOddSum N = sgHCop6Sum N + (2/3)·sgHOddSum ⌊N/3⌋
+```
+
+is solved by exact-equality matching of the quadratic, linear and constant
+coefficients, with floor conversion at the padded shift `s = log(10/3)` and
+finite checkpoints `N = 7, …, 20`.  Composing with Brief 36's strip-2
+recursion gives the refined dyadic denominator bound: for `2^k ≤ z` and
+`k ≥ 2`,
+
+```text
+D(z,2^k) ≥ (log 2^k)^2/3 + f1·(log 2^k) + f0 − 4/2^k
+```
+
+with explicit constants `f1 ≈ −0.21533`, `f0 ≈ 2.84221` — the leading
+coefficient rises from `1/4` to `1/3`, the exact factor at 3.  The proof is
+entirely discrete: no integrals anywhere in the new chain.  The coefficient
+analysis, exact-`D` tables, and the deviations from the Step 1 numerical
+study are documented in `docs/sg_denominator_study.md`.
+
+Applied to the covers of Brief 37 (`SophieGermain/RefinedInterval.lean` and
+`AllX.lean`):
+
+| endpoint | constant | range | cover |
+|---|---:|---|---|
+| `piSG_le_84_of_two_le` | 84 | `x ≥ 2` | counting `x/10+6` below `2^38` + ten refined fixed intervals below `2^99` + `48` above |
+| `piSG_le_40_of_two_pow99_le` | 40 | `x ≥ 2^99` | refined pieces `(30;99,106)`, `(33;106,117)`, `(38;117,134)`, `(45;134,160)` + the `2^160` tail |
+
+The worst piece of the all-range cover is `(7; 39, 40)` at `≈ 83.2` with the
+tight rational `log 2` bounds.  The Step 1 numerical study (using exact `D`
+values) suggested `≈ 78.7`; the gap is the structural loss of the uniform
+closed form inside the cover window, documented in the study.  The
+engineering criterion of the brief — an all-`x` constant at most 85 — is met
+by the proved 84.  All older endpoints are unchanged.
+
 ### Constants table: every public `piSG_le_*` declaration
 
 Compiled by grepping the `SophieGermain/` sources.  All entries are upper
@@ -1072,6 +1123,7 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_84_of_two_le` | 84 | `x ≥ 2` | counting `x/10+6` below `2^38` + ten fixed refined intervals + `48` above `2^99` (Brief 39) |
 | `piSG_le_100_of_two_le` | 100 | `x ≥ 2` | counting `x/10+6` below `2^44` + five fixed clean intervals + `48` above `2^99` |
 | `piSG_le_110_of_two_le` | 110 | `x ≥ 2` | counting `x/6+3` below `2^35` + six fixed clean intervals + `48` above `2^99` |
 | `piSG_le_150_of_two_le` | 150 | `x ≥ 2` | counting `x/2+2` below `2^24` + six fixed clean intervals + `48` above `2^99` |
@@ -1082,6 +1134,7 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_40_of_two_pow99_le` | 40 | `x ≥ 2^99` | fixed refined intervals to `2^160` + the `2^160` row (Brief 39) |
 | `piSG_le_48_of_two_pow99_le` | 48 | `x ≥ 2^99` | fixed clean intervals to `2^128` + the `2^128` row |
 | `piSG_le_40_of_two_pow128_le` | 40 | `x ≥ 2^128` | fixed clean intervals to `2^160` + the `2^160` row |
 | `piSG_le_40_of_two_pow160_le` | 40 | `x ≥ 2^160` | dyadic exponent `57/160`, clean denominator (Brief 38) |
