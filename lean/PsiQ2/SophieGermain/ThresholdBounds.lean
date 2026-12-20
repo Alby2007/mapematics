@@ -1162,6 +1162,62 @@ theorem sg160_error_le_one (x : ℕ) (hx : 2 ^ 160 ≤ x) :
 
 
 
+/-! The Brief 34 proof of the `2^160` instance, preserved for provenance.  It is
+no longer used by any public endpoint; `piSG_le_40_of_two_pow160_le` is now
+proved through the clean denominator bound. -/
+
+theorem piSG_le_40_of_two_pow160_le_fallback {x : ℕ} (hx : 2 ^ 160 ≤ x) :
+    (piSG x : ℝ) ≤ 40 * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (57 * L) / 160
+  have hx0 : x ≠ 0 := by omega
+  have hL : 160 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk1 : 1 ≤ k := by omega
+  have hx1 : 1 < x := by omega
+  have hD := sg160_denominator_ge_224_1000_log_sq x hx
+  have hpack := piSG_le_of_denominator_bound x (2 ^ k) k hk1 le_rfl
+    (by norm_num : (0 : ℝ) < 224 / 1000) hD
+  have hratio := sg160_log_ratio_le_29_10 hx
+  have hmain0 := one_div_mul_main_le_of_log_ratio x k hk1 hx1
+    (by norm_num : (0 : ℝ) < 224 / 1000)
+    (by norm_num : (0 : ℝ) ≤ 29 / 10) hratio
+  have hmaincoef : ((29 / 10 : ℝ) ^ 2 / (224 / 1000 : ℝ)) ≤ 38 := by
+    norm_num
+  have hxnonneg : 0 ≤ (x : ℝ) := by positivity
+  have hlogxnonneg : 0 ≤ (Real.log x) ^ 2 := by positivity
+  have hmaincoefx := mul_le_mul_of_nonneg_right hmaincoef hxnonneg
+  have hmainupper := div_le_div_of_nonneg_right hmaincoefx hlogxnonneg
+  have hmain := hmain0.trans hmainupper
+  have herr := sg160_error_le_one x hx
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 at herr
+  have hheight0 := dyadic_height_le_error_term k hk1
+  have hheight : ((2 ^ k : ℕ) : ℝ) + 1 ≤
+      (1 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := hheight0.trans herr
+  let S : ℝ := (x : ℝ) / (Real.log x) ^ 2
+  have hmain' : 1 / (224 / 1000 : ℝ) * (x : ℝ) /
+        Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤ (38 : ℝ) * S := by
+    dsimp [S]
+    convert hmain using 1 <;> ring
+  have herr' : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert herr using 1 <;> ring
+  have hheight' : ((2 ^ k : ℕ) : ℝ) + 1 ≤ (1 : ℝ) * S := by
+    dsimp [S]
+    convert hheight using 1 <;> ring
+  have hxposreal : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hSpos : 0 < S := by
+    dsimp [S]
+    exact div_pos hxposreal (pow_pos hlogxpos 2)
+  have ht : (piSG x : ℝ) ≤ 40 * S := by nlinarith
+  dsimp [S] at ht
+  convert ht using 1 <;> ring
+
 /-- The `2^160` instance of the existing linear-loss denominator bound. -/
 theorem piSG_le_40_of_two_pow160_le {x : ℕ} (hx : 2 ^ 160 ≤ x) :
     (piSG x : ℝ) ≤ 40 * (x : ℝ) / (Real.log x) ^ 2 := by

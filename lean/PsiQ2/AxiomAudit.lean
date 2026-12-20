@@ -858,3 +858,4 @@ import PsiQ2.SophieGermain.AllX
 #print axioms PsiQ2.piSG_le_150_of_two_le
 #print axioms PsiQ2.piSG_le_110_of_two_le
 #print axioms PsiQ2.piSG_le_100_of_two_le
+#print axioms PsiQ2.piSG_le_40_of_two_pow160_le_fallback
