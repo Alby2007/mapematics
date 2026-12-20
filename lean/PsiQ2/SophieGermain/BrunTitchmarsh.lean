@@ -393,6 +393,155 @@ theorem primesAP_errSum_truncatedOptimal_le_sixth_pow
     _ = (F.card : ℝ) * (R : ℝ) ^ 4 := hsumconst
     _ ≤ (R : ℝ) ^ 2 * (R : ℝ) ^ 4 := hcardmul
     _ = (R : ℝ) ^ 6 := by ring
+
+/-- The completely multiplicative reciprocal weight `1/n`, packaged as an
+arithmetic function. -/
+noncomputable def apH : ArithmeticFunction ℝ where
+  toFun n := if n = 0 then 0 else (1 : ℝ) / n
+  map_zero' := by simp
+
+theorem apH_apply_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
+    apH n = (1 : ℝ) / n := by
+  simp [apH, hn]
+
+theorem apH_one : apH 1 = 1 := by
+  rw [apH_apply_of_ne_zero one_ne_zero]
+  norm_num
+
+theorem apH_mul_of_ne_zero {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
+    apH (m * n) = apH m * apH n := by
+  rw [apH_apply_of_ne_zero (mul_ne_zero hm hn), apH_apply_of_ne_zero hm,
+    apH_apply_of_ne_zero hn]
+  rw [Nat.cast_mul]
+  exact (one_div_mul_one_div (m : ℝ) (n : ℝ)).symm
+
+theorem apH_isMultiplicative : apH.IsMultiplicative := by
+  rw [ArithmeticFunction.IsMultiplicative.iff_ne_zero]
+  exact ⟨apH_one, fun hm hn _hmn => apH_mul_of_ne_zero hm hn⟩
+
+theorem apH_prime_pow {p k : ℕ} (hp : p.Prime) :
+    apH (p ^ k) = (apNu p) ^ k := by
+  rw [apH_apply_of_ne_zero (pow_ne_zero k hp.ne_zero), apNu_apply_prime hp]
+  rw [div_pow]
+  simp
+
+theorem apH_nonneg (n : ℕ) : 0 ≤ apH n := by
+  by_cases hn : n = 0
+  · simp [apH, hn]
+  · rw [apH_apply_of_ne_zero hn]
+    positivity
+
+/-- Divisors of `d^M` whose radical is exactly the squarefree kernel `d`,
+weighted by the reciprocal completely multiplicative function. -/
+noncomputable def apRadPowerSum (M : ℕ) : ArithmeticFunction ℝ where
+  toFun d := ∑ m ∈ (d ^ M).divisors.filter (fun m => d ∣ m), apH m
+  map_zero' := by
+    apply Finset.sum_eq_zero
+    intro m hm
+    exfalso
+    have hmzero : m = 0 := Nat.eq_zero_of_zero_dvd (Finset.mem_filter.mp hm).2
+    have hmpos : 0 < m := Nat.pos_of_mem_divisors (Finset.mem_filter.mp hm).1
+    omega
+
+theorem apRadPowerSum_apply (M d : ℕ) :
+    apRadPowerSum M d = ∑ m ∈ (d ^ M).divisors.filter (fun m => d ∣ m), apH m := rfl
+
+theorem apRadPowerSum_one (M : ℕ) : apRadPowerSum M 1 = 1 := by
+  rw [apRadPowerSum_apply]
+  simp [apH_one]
+
+theorem ap_dvd_mul_of_coprime_pow_iff {a b u v M : ℕ}
+    (hab : a.Coprime b) (hu : u ∣ a ^ M) (hv : v ∣ b ^ M) :
+    a * b ∣ u * v ↔ a ∣ u ∧ b ∣ v := by
+  constructor
+  · intro htotal
+    have hcopav : a.Coprime v := by
+      have hcopabM : a.Coprime (b ^ M) := hab.pow_right M
+      have hcopv_a : v.Coprime a := Nat.Coprime.coprime_dvd_left hv hcopabM.symm
+      exact hcopv_a.symm
+    have hcopbu : b.Coprime u := by
+      have hcopbaM : b.Coprime (a ^ M) := hab.symm.pow_right M
+      have hcopu_b : u.Coprime b := Nat.Coprime.coprime_dvd_left hu hcopbaM.symm
+      exact hcopu_b.symm
+    constructor
+    · have ha_uv : a ∣ u * v := (dvd_mul_right a b).trans htotal
+      exact hcopav.dvd_of_dvd_mul_right ha_uv
+    · have hb_uv : b ∣ u * v := (dvd_mul_left b a).trans htotal
+      exact hcopbu.dvd_of_dvd_mul_left hb_uv
+  · rintro ⟨hau, hbv⟩
+    exact mul_dvd_mul hau hbv
+
+theorem apRadPowerSum_mul_of_coprime (M : ℕ) {a b : ℕ}
+    (ha : a ≠ 0) (hb : b ≠ 0) (hab : a.Coprime b) :
+    apRadPowerSum M (a * b) = apRadPowerSum M a * apRadPowerSum M b := by
+  let A : Finset ℕ := (a ^ M).divisors
+  let B : Finset ℕ := (b ^ M).divisors
+  have hcop : (a ^ M).Coprime (b ^ M) := hab.pow M M
+  rw [apRadPowerSum_apply, apRadPowerSum_apply, apRadPowerSum_apply]
+  rw [Finset.sum_filter, Finset.sum_filter, Finset.sum_filter]
+  rw [mul_pow, hcop.divisors_mul, Finset.sum_map]
+  change (∑ x ∈ (A ×ˢ B).attach, if a * b ∣ x.1.1 * x.1.2 then apH (x.1.1 * x.1.2) else 0) =
+    (∑ u ∈ A, if a ∣ u then apH u else 0) * (∑ v ∈ B, if b ∣ v then apH v else 0)
+  rw [Finset.sum_attach (A ×ˢ B)
+    (fun x : ℕ × ℕ => if a * b ∣ x.1 * x.2 then apH (x.1 * x.2) else 0)]
+  trans ∑ x ∈ A ×ˢ B,
+    (if a ∣ x.1 then apH x.1 else 0) * (if b ∣ x.2 then apH x.2 else 0)
+  · refine Finset.sum_congr rfl fun x hx => ?_
+    have huA : x.1 ∈ A := (Finset.mem_product.mp hx).1
+    have hvB : x.2 ∈ B := (Finset.mem_product.mp hx).2
+    have hu0 : x.1 ≠ 0 := ne_of_gt (Nat.pos_of_mem_divisors huA)
+    have hv0 : x.2 ≠ 0 := ne_of_gt (Nat.pos_of_mem_divisors hvB)
+    have hudvd : x.1 ∣ a ^ M := (Nat.mem_divisors.mp huA).1
+    have hvdvd : x.2 ∣ b ^ M := (Nat.mem_divisors.mp hvB).1
+    have hdvdiff := ap_dvd_mul_of_coprime_pow_iff hab hudvd hvdvd
+    have hh : apH (x.1 * x.2) = apH x.1 * apH x.2 :=
+      apH_mul_of_ne_zero hu0 hv0
+    by_cases hau : a ∣ x.1 <;> by_cases hbv : b ∣ x.2 <;>
+      simp [hdvdiff, hau, hbv, hh]
+  · rw [Finset.sum_product]
+    exact (Finset.sum_mul_sum A B
+      (fun u => if a ∣ u then apH u else 0)
+      (fun v => if b ∣ v then apH v else 0)).symm
+
+theorem apRadPowerSum_isMultiplicative (M : ℕ) :
+    (apRadPowerSum M).IsMultiplicative := by
+  rw [ArithmeticFunction.IsMultiplicative.iff_ne_zero]
+  exact ⟨apRadPowerSum_one M,
+    fun hm hn hmn => apRadPowerSum_mul_of_coprime M hm hn hmn⟩
+
+theorem apRadPowerSum_eq_prod_primeFactors (M : ℕ) {d : ℕ} (hsq : Squarefree d) :
+    apRadPowerSum M d = ∏ p ∈ d.primeFactors, apRadPowerSum M p := by
+  exact ((apRadPowerSum_isMultiplicative M).prod_primeFactors hsq).symm
+
+theorem apRadPowerSum_prime (M : ℕ) {p : ℕ} (hp : p.Prime) :
+    apRadPowerSum M p = ∑ k ∈ Finset.range M, (apNu p) ^ (k + 1) := by
+  rw [apRadPowerSum_apply, Finset.sum_filter]
+  rw [Nat.divisors_prime_pow hp, Finset.sum_map]
+  simp only [Function.Embedding.coeFn_mk]
+  rw [Finset.sum_range_succ']
+  have h0 : (if p ∣ p ^ 0 then apH (p ^ 0) else 0) = 0 := by
+    rw [pow_zero]
+    exact ite_eq_right hp.not_dvd_one
+  rw [h0, add_zero]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hdvd : p ∣ p ^ (k + 1) := dvd_pow_self p (Nat.succ_ne_zero k)
+  rw [ite_eq_left hdvd, apH_prime_pow hp]
+
+theorem apRadPowerSum_nonneg (M d : ℕ) : 0 ≤ apRadPowerSum M d := by
+  rw [apRadPowerSum_apply]
+  exact Finset.sum_nonneg fun m hm => apH_nonneg m
+
+theorem sum_apNu_pow_succ_le_div_one_sub (M : ℕ) {p : ℕ} (hp : p.Prime) :
+    (∑ k ∈ Finset.range M, (apNu p) ^ (k + 1)) ≤ apNu p / (1 - apNu p) := by
+  have hnonneg : 0 ≤ apNu p := le_of_lt (apNu_pos_of_prime hp)
+  have hlt : apNu p < 1 := apNu_lt_one_of_prime hp
+  have hgeo : (∑ k ∈ Finset.Ico 1 (M + 1), (apNu p) ^ k) ≤
+      (apNu p) ^ 1 / (1 - apNu p) :=
+    geom_sum_Ico_le_of_lt_one hnonneg hlt
+  rw [Finset.sum_Ico_eq_sum_range] at hgeo
+  simpa [pow_one, add_comm] using hgeo
+
 end PsiQ2
+
 
 
