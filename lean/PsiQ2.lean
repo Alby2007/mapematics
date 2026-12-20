@@ -81,6 +81,7 @@ import PsiQ2.SophieGermain.SharpenedError
 import PsiQ2.SophieGermain.Hyperbola
 import PsiQ2.SophieGermain.DenominatorBounds
 import PsiQ2.SophieGermain.SharperUpperBound
+import PsiQ2.SophieGermain.ThresholdBounds
 import PsiQ2.SophieGermain.FullIntervalBound
 import PsiQ2.SophieGermain.ConditionalDensity
 import PsiQ2.GeneralQ.Explicit
