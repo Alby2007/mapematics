@@ -840,33 +840,36 @@ treating `p=3` exactly is not yet formalized.
 `SophieGermain/ThresholdBounds.lean` packages the denominator bound with a
 free dyadic exponent.  The central numerical observation is that the sharpened
 remainder is governed by a seventh-power/exponential comparison, not by the
-very lossy high power of `log x` used in the first `2^8192` proof.  The proved
+very lossy high power of `log x` used in the first `2^8192` proof.  Brief 35
+also adds an unshifted kernel and a fixed-level interval package.  The proved
 instances are:
 
-| threshold | dyadic exponent | denominator coefficient used | proved endpoint |
-|---:|---:|---:|---|
-| `x ≥ 2^512` | `21/50` | `243/1000` | `piSG_le_24_of_two_pow512_le` |
-| `x ≥ 2^1024` | `23/50` | `245/1000` | `piSG_le_20_of_two_pow1024_le` (supersedes the Brief 33 `2^8192` entry) |
+| threshold | method | proved endpoint |
+|---:|---|---|
+| `x ≥ 2^99` | fixed-level intervals | `piSG_le_80_of_two_pow99_le` |
+| `x ≥ 2^160` | dyadic exponent `57/160` | `piSG_le_40_of_two_pow160_le` |
+| `x ≥ 2^256` | dyadic exponent `51/128` | `piSG_le_30_of_two_pow256_le` |
+| `x ≥ 2^512` | dyadic exponent `21/50` | `piSG_le_24_of_two_pow512_le` |
+| `x ≥ 2^1024` | dyadic exponent `23/50` | `piSG_le_20_of_two_pow1024_le` (supersedes the Brief 33 `2^8192` entry) |
 
-Explicitly,
+The reviewer's unpadded estimates for the same three cheap instances were
+`73.0` at `2^99`, `35.6` at `2^160`, and `27.1` at `2^256`; the proved integer
+constants above are padded values.  The `2^99` cover uses fixed levels `k=32` on `[2^99,2^104)`, split as
+`[99,100),[100,102),[102,104)` in binary exponent; `k=33` on `[2^104,2^128)`,
+split as `[104,106),[106,110),[110,128)`; and `k=40` on `[2^128,2^160)`.  Above
+`2^160` the `40` instance is weaker than the target `80`.  The interval lemma
+uses only endpoint bounds: the main term is bounded by the upper binary exponent
+and the error and height by the lower power of `x`.  No floor formula for `k`
+is needed.  The numerical upper bounds were padded to `80`; the old theorem
+`piSG_le_8000_of_two_pow99_le` is unchanged and remains alongside it.
 
-```text
-πSG(x) ≤ 24 x/(log x)^2   for x ≥ 2^512,
-πSG(x) ≤ 20 x/(log x)^2   for x ≥ 2^1024.
-```
-
-In both proofs the normalized divisor error and the normalized additive height
-are each bounded by `1/1000`.  The lower thresholds `2^99` and `2^128` remain
-unproved at the requested constants: at those levels the binary exponent margin
-is too small for the presently formalized seventh-power error estimate.  The
-older `piSG_le_8000_of_two_pow99_le` remains the best proved theorem at those
-thresholds.  This is an honest partial threshold table, not the full requested
-stretch.
-
-The all-range stretch `πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` is
-also not yet formalized.  It requires a separate explicit small- and mid-range
-argument; the older all-range constant `20000` remains the proved uniform
-theorem, alongside the sharper thresholds above.
+Part B is **not** proved in this revision.  In particular, the clean theorem
+`D(z,2^k) ≥ (log 2^k)^2/4`, the proposed linear lower bound for the odd
+`τ(n)/n` sum, `piSG_le_40_of_two_pow128_le`, and `piSG_le_50_of_two_pow99_le`
+are not yet formalized.  The reviewer's elementary integral route is recorded
+here as a route, not as a proved theorem.  The all-range stretch
+`πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` likewise remains unformalized;
+the older all-range constant `20000` remains the proved uniform theorem.
 
 The comparison data in `scripts/brief34_denominator.rs` and
 `data/brief34_denominator_k27.csv` tabulate dyadic levels through `R=2^27`.
@@ -874,9 +877,10 @@ At `R=2^27` the exact squarefree denominator is `175.749968760`, the complete
 `h`-sum is `137.319585901`, and the odd `τ(n)/n` sum is `56.188482047`.  The
 comparison values are `(log R)^2/8=43.781280893`,
 `(log R)^2/4=87.562561787`, `(log R)^2/4-log R=68.847587911`,
-`(log R)^2/3=116.750082382`, and `(log R)^2/(2C_SG)=132.638028563`.  Thus the
-data exhibit substantial remaining slack, but that slack is not asserted as a
-formal theorem beyond the proved bounds above.
+`(log R)^2/3=116.750082382`, and `(log R)^2/(2C_SG)=132.638028563`.  The added
+normalized linear coefficient `(S_odd-(log R)^2/8)/log R` is `0.662955836`
+there.  Thus the data exhibit substantial remaining slack, but that slack is
+not asserted as a formal theorem beyond the proved bounds above.
 
 For comparison, the Hardy--Littlewood prediction is
 `C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  For the pure two-dimensional

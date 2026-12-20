@@ -795,3 +795,31 @@ import PsiQ2.SophieGermain.ThresholdBounds
 #print axioms PsiQ2.sg1024_denominator_ge_245_1000_log_sq
 #print axioms PsiQ2.sg1024_error_le_one_div_1000
 #print axioms PsiQ2.piSG_le_20_of_two_pow1024_le
+
+/- Brief 35 low-threshold kernel and fixed-interval declarations. -/
+
+#print axioms PsiQ2.pow7_le_mul_two_pow_of_base
+#print axioms PsiQ2.dyadic_error_kernel_mul_aux
+#print axioms PsiQ2.dyadic_error_component_le_of_mul_kernel
+#print axioms PsiQ2.sg256_log_ratio_le_51_20
+#print axioms PsiQ2.sg256_denominator_ge_235_1000_log_sq
+#print axioms PsiQ2.sg256_error_le_one
+#print axioms PsiQ2.piSG_le_30_of_two_pow256_le
+#print axioms PsiQ2.sg160_log_ratio_le_29_10
+#print axioms PsiQ2.sg160_denominator_ge_224_1000_log_sq
+#print axioms PsiQ2.sg160_error_le_one
+#print axioms PsiQ2.piSG_le_40_of_two_pow160_le
+#print axioms PsiQ2.fixedDyadicIntervalConstant
+#print axioms PsiQ2.le_mul_scale_of_sq_le
+#print axioms PsiQ2.div_const_le_ratio_scale
+#print axioms PsiQ2.piSG_le_of_fixed_dyadic_interval
+#print axioms PsiQ2.fixedDyadicIntervalConstantUpper
+#print axioms PsiQ2.fixedConstant_le_upper
+#print axioms PsiQ2.fixedIntervalConst_32_99_100_le_80
+#print axioms PsiQ2.fixedIntervalConst_32_100_102_le_80
+#print axioms PsiQ2.fixedIntervalConst_32_102_104_le_80
+#print axioms PsiQ2.fixedIntervalConst_33_104_106_le_80
+#print axioms PsiQ2.fixedIntervalConst_33_106_110_le_80
+#print axioms PsiQ2.fixedIntervalConst_33_110_128_le_80
+#print axioms PsiQ2.fixedIntervalConst_40_128_160_le_80
+#print axioms PsiQ2.piSG_le_80_of_two_pow99_le
