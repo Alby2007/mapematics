@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.BrunTitchmarshExplicit
 import PsiQ2.SophieGermain.SurvivorStructure
+import PsiQ2.SophieGermain.SurvivorWidth
 
 /-!
 # The full population with a companion factor in a dyadic interval
@@ -231,6 +232,70 @@ theorem brunTitchmarsh_input_of_mem_sgPrimePowerInterval
     _ ≤ (x : ℝ) ^ (1 - β) := hpowhalf
     _ ≤ (x : ℝ) / ℓ := hpowdiv
 
+
+/-- Sum the pointwise companion-progression bounds over the prime interval.
+The reciprocal sum is left unevaluated for the explicit upper Mertens input. -/
+theorem sgFactorIntervalCount_le_width_factor_mul_sum_inv
+    (x M : ℕ) {α β : ℝ}
+    (hM : 19 ≤ M) (hMα : (1 : ℝ) / M < α) (_hαβ : α < β) (hβ : β ≤ 1 / 2)
+    (hxBT : sgFactorIntervalX0 ≤ x) (hxW : sgWidthX0 M ≤ x) :
+    (sgFactorIntervalCount x α β : ℝ) ≤
+      (((52 / (1 - β)) * (x : ℝ)) / Real.log (x : ℝ)) *
+        ∑ ℓ ∈ sgPrimePowerInterval x α β, (1 : ℝ) / ℓ := by
+  classical
+  let P : Finset ℕ := sgPrimePowerInterval x α β
+  let Lx : ℝ := Real.log (x : ℝ)
+  let C : ℝ := 52 / (1 - β)
+  have hy0two : 2 ≤ brunTitchmarshY0 := by
+    unfold brunTitchmarshY0
+    norm_num
+  have hfourx0 : 4 ≤ sgFactorIntervalX0 := by
+    have hpow : 2 ^ 2 ≤ brunTitchmarshY0 ^ 2 := Nat.pow_le_pow_left hy0two 2
+    dsimp [sgFactorIntervalX0]
+    omega
+  have hxnat1 : 1 < x := by omega
+  have hxpos : (0 : ℝ) < x := by exact_mod_cast (by omega : 0 < x)
+  have hx1real : (1 : ℝ) < x := by exact_mod_cast hxnat1
+  have hxlogpos : 0 < Real.log (x : ℝ) := Real.log_pos hx1real
+  have hlower : 2 ≤ (x : ℝ) ^ α := two_le_rpow_width_alpha hM hMα hxW
+  have hnat := sgFactorIntervalCount_le_sum_primeCountingAP x α β
+  have hnatreal : (sgFactorIntervalCount x α β : ℝ) ≤
+      ∑ ℓ ∈ P, (primeCountingAP x ℓ (sgCompanionResidue ℓ) : ℝ) := by
+    exact_mod_cast hnat
+  have hpointsum :
+      (∑ ℓ ∈ P, (primeCountingAP x ℓ (sgCompanionResidue ℓ) : ℝ)) ≤
+        ∑ ℓ ∈ P, ((C * (x : ℝ)) / ((ℓ : ℝ) * Lx)) := by
+    refine Finset.sum_le_sum fun ℓ hℓP => ?_
+    have hℓprime : ℓ.Prime := prime_of_mem_sgPrimePowerInterval hℓP
+    have hmem := (Finset.mem_filter.mp hℓP).1
+    have hlowmem : ⌊((x : ℝ) ^ α)⌋₊ + 1 ≤ ℓ := (Finset.mem_Ico.mp hmem).1
+    have hfloor2 : 2 ≤ ⌊((x : ℝ) ^ α)⌋₊ := Nat.le_floor hlower
+    have hℓge3 : 3 ≤ ℓ := by omega
+    have hℓne2 : ℓ ≠ 2 := by omega
+    have hyBT := brunTitchmarsh_input_of_mem_sgPrimePowerInterval hℓP hxBT hβ
+    have hℓpos : (0 : ℝ) < ℓ := by exact_mod_cast hℓprime.pos
+    have hleβ := mem_sgPrimePowerInterval_cast_le_rpow hℓP
+    have hloglower := log_div_ge_one_sub_mul_log_of_le_rpow hxpos hℓpos hleβ
+    have hpw := primeCountingAP_sgCompanion_le_width_pointwise x ℓ hℓprime hℓne2
+      hyBT hloglower hβ hxlogpos
+    dsimp [C, Lx]
+    exact hpw
+  have hsumfactor :
+      (∑ ℓ ∈ P, ((C * (x : ℝ)) / ((ℓ : ℝ) * Lx))) =
+        ((C * (x : ℝ)) / Lx) * ∑ ℓ ∈ P, (1 : ℝ) / ℓ := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun ℓ hℓ => ?_
+    ring
+  calc
+    (sgFactorIntervalCount x α β : ℝ) ≤
+        ∑ ℓ ∈ P, (primeCountingAP x ℓ (sgCompanionResidue ℓ) : ℝ) := hnatreal
+    _ ≤ ∑ ℓ ∈ P, ((C * (x : ℝ)) / ((ℓ : ℝ) * Lx)) := hpointsum
+    _ = ((C * (x : ℝ)) / Lx) * ∑ ℓ ∈ P, (1 : ℝ) / ℓ := hsumfactor
+    _ = (((52 / (1 - β)) * (x : ℝ)) / Real.log (x : ℝ)) *
+          ∑ ℓ ∈ sgPrimePowerInterval x α β, (1 : ℝ) / ℓ := by
+        dsimp [C, Lx, P]
+
 end PsiQ2
+
 
 
