@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Analysis.PSeries
 import Mathlib.Tactic
 
-/-! 
+/-!
 # The weighted odd hyperbola identity
 
 This file gives the exact finite rectangle decomposition underlying the
