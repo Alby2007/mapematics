@@ -168,6 +168,111 @@ theorem half_log_succ_add_c_le_sum_inv_odd {N : ℕ} (hN : 1 ≤ N) :
   nlinarith
 
 
+theorem log_div_antitoneOn_one_Icc {R : ℝ} :
+    AntitoneOn (fun t : ℝ => Real.log (R / t) / t) (Set.Icc 1 R) := by
+  intro x hx y hy hxy
+  have hx1 : (1 : ℝ) ≤ x := hx.1
+  have hy1 : (1 : ℝ) ≤ y := hy.1
+  have hxR : x ≤ R := hx.2
+  have hyR : y ≤ R := hy.2
+  have hxpos : 0 < x := by positivity
+  have hypos : 0 < y := by positivity
+  have hRpos : 0 < R := by linarith
+  have hRx1 : (1 : ℝ) ≤ R / x := by
+    rw [le_div_iff₀ hxpos]
+    simpa using hxR
+  have hLnonneg : 0 ≤ Real.log (R / x) := Real.log_nonneg hRx1
+  have hqge1 : (1 : ℝ) ≤ y / x := by
+    rw [le_div_iff₀ hxpos]
+    simpa using hxy
+  have hqpos : 0 < y / x := by positivity
+  have hqlognonneg : 0 ≤ Real.log (y / x) := Real.log_nonneg hqge1
+  have hprodid : R / y = (R / x) / (y / x) := by
+    field_simp [hRpos.ne', hxpos.ne', hypos.ne']
+  have hlogy : Real.log (R / y) = Real.log (R / x) - Real.log (y / x) := by
+    rw [hprodid,
+      Real.log_div (by positivity : R / x ≠ 0) (by positivity : y / x ≠ 0)]
+  have hqL : Real.log (R / x) ≤ (y / x) * Real.log (R / x) := by
+    nth_rewrite 1 [← one_mul (Real.log (R / x))]
+    exact mul_le_mul_of_nonneg_right hqge1 hLnonneg
+  have hmulxy : x * Real.log (R / y) ≤ y * Real.log (R / x) := by
+    calc
+      x * Real.log (R / y) = x * (Real.log (R / x) - Real.log (y / x)) := by
+        rw [hlogy]
+      _ ≤ x * Real.log (R / x) := by
+        exact mul_le_mul_of_nonneg_left (sub_le_self _ hqlognonneg) hxpos.le
+      _ ≤ x * ((y / x) * Real.log (R / x)) :=
+        mul_le_mul_of_nonneg_left hqL hxpos.le
+      _ = y * Real.log (R / x) := by
+        field_simp [hxpos.ne']
+  have hxypos : 0 < x * y := mul_pos hxpos hypos
+  calc
+    Real.log (R / y) / y = (x * Real.log (R / y)) / (x * y) := by
+      field_simp [hxpos.ne', hypos.ne']
+    _ ≤ (y * Real.log (R / x)) / (x * y) :=
+      div_le_div_of_nonneg_right hmulxy hxypos.le
+    _ = Real.log (R / x) / x := by
+      field_simp [hxpos.ne', hypos.ne']
+
+theorem posLogDiv_two_mul_add_one_antitone (R : ℝ) (hRpos : 0 < R) (m : ℕ) :
+    AntitoneOn
+      (fun u : ℝ => max (Real.log (R / (2 * u + 1)) / (2 * u + 1)) 0)
+      (Set.Icc (1 : ℝ) ((m + 1 : ℕ) : ℝ)) := by
+  intro u hu v hv huv
+  let x : ℝ := 2 * u + 1
+  let y : ℝ := 2 * v + 1
+  have hxpos : 0 < x := by
+    dsimp [x]
+    have hu1 : (1 : ℝ) ≤ u := hu.1
+    nlinarith
+  have hypos : 0 < y := by
+    dsimp [y]
+    have hv1 : (1 : ℝ) ≤ v := hv.1
+    nlinarith
+  have hxy : x ≤ y := by
+    dsimp [x, y]
+    nlinarith
+  have hgoalpos : 0 ≤ max (Real.log (R / x) / x) 0 := le_max_right _ _
+  by_cases hyR : y ≤ R
+  · have hxR : x ≤ R := hxy.trans hyR
+    have hxmem : x ∈ Set.Icc (1 : ℝ) R := by
+      constructor
+      · dsimp [x]
+        have hu1 : (1 : ℝ) ≤ u := hu.1
+        nlinarith
+      · exact hxR
+    have hymem : y ∈ Set.Icc (1 : ℝ) R := by
+      constructor
+      · dsimp [y]
+        have hv1 : (1 : ℝ) ≤ v := hv.1
+        nlinarith
+      · exact hyR
+    have hanti := log_div_antitoneOn_one_Icc (R := R) hxmem hymem hxy
+    exact max_le_max hanti le_rfl
+  · have hyneg : Real.log (R / y) / y ≤ 0 := by
+      have hRy : R / y ≤ 1 := by
+        rw [div_le_one hypos]
+        exact le_of_not_ge hyR
+      have hlogneg : Real.log (R / y) ≤ 0 := by
+        exact Real.log_nonpos (by positivity) hRy
+      exact div_nonpos_of_nonpos_of_nonneg hlogneg hypos.le
+    have hymax : max (Real.log (R / y) / y) 0 = 0 := max_eq_right hyneg
+    by_cases hxR : x ≤ R
+    · dsimp [x, y]
+      rw [hymax]
+      exact le_max_right _ _
+    · have hxneg : Real.log (R / x) / x ≤ 0 := by
+        have hRx : R / x ≤ 1 := by
+          rw [div_le_one hxpos]
+          exact le_of_not_ge hxR
+        have hlogneg : Real.log (R / x) ≤ 0 := by
+          exact Real.log_nonpos (by positivity) hRx
+        exact div_nonpos_of_nonpos_of_nonneg hlogneg hxpos.le
+      have hxmax : max (Real.log (R / x) / x) 0 = 0 := max_eq_right hxneg
+      dsimp [x, y]
+      rw [hymax, hxmax]
+
+
 /-- Uniform lower bound for the odd reciprocal sum, with the correct leading
 coefficient.  The constant `9/16` is slightly weaker than the asymptotic
 constant but is strong enough for the divisor-sum argument below. -/
