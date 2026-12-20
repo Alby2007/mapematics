@@ -54,6 +54,8 @@ import PsiQ2.SophieGermain.RefinedInterval40
 import PsiQ2.SophieGermain.AllX40
 import PsiQ2.SophieGermain.RefinedTail
 import PsiQ2.SophieGermain.SmallRange210
+import PsiQ2.SophieGermain.RefinedInterval41
+import PsiQ2.SophieGermain.AllX41
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
