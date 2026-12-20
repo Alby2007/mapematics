@@ -36,6 +36,29 @@ submission should still preserve the provenance and have the derivation
 reviewed rather than silently treating the file as freshly written mathlib
 code.
 
+### Prime-modulus Brun--Titchmarsh from the one-dimensional Selberg sieve
+
+`SophieGermain/BrunTitchmarsh.lean` and
+`SophieGermain/BrunTitchmarshExplicit.lean` are generic in mathematical
+content: they concern one-dimensional sieving of a residue class modulo an odd
+prime `ℓ`, not the Sophie Germain companion equation.  Reusable endpoints and
+infrastructure include:
+
+- `primesAPBoundingSieve` and its multiplicative density `apNu`;
+- `primesAPBoundingSieve_rem_abs_le_one`;
+- `primeCountingAP_le_truncated_optimal_parametric`;
+- `primesAP_errSum_truncatedOptimal_le_sixth_pow`;
+- `truncatedSelbergDenominator_primesAP_ge_log`;
+- `primeCountingAP_le_twentySix`.
+
+The final theorem is an explicit but deliberately crude Brun--Titchmarsh
+inequality for prime moduli, with constant `26` once `x/ℓ ≥ 2^256`.  The sharp
+constant `2` is not claimed.  A mathlib-quality version should separate the
+general sieve API from the numerical packaging, sharpen or clearly label the
+crude error exponent, and use mathlib-style modulus/residue-class abstractions.
+Within this repository, however, the file has no Sophie Germain-specific input
+and is one of the strongest candidates in the generic list.
+
 ### Generic finite coefficient and divisor bounds
 
 Some declarations in `SophieGermain/OptimalBound.lean` are independent of the

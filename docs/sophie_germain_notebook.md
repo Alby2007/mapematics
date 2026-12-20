@@ -350,6 +350,113 @@ The accompanying raw scan data are
 
 These finite computations do not prove any asymptotic statement.
 
+## 4B. The full population, and why it is not on the `x/(log x)^2` scale
+
+Brief 32 corrects the unrestricted version of the factor-location question.
+For `0<α<β≤1/2`, let
+
+```lean
+sgFactorIntervalCount x α β
+```
+
+count prime `n ≤ x` for which some prime `ℓ ∈ (x^α,x^β]` divides `2n+1`.
+There is deliberately no survivor condition.  A purported general bound of
+order `x/(log x)^2` is false.  The Brun--Titchmarsh summation naturally gives
+`x/log x` times
+
+```text
+Σ_{x^α<ℓ≤x^β, ℓ prime} 1/ℓ,
+```
+
+and this reciprocal sum does not tend to zero: by Mertens' theorem it is
+`log(β/α)+o(1)`.  Thus no extra factor of `1/log x` is available for the full
+population.  Requiring `2n+1` to survive the small-prime sieve is what costs
+approximately one further logarithmic factor and produces the survivor scale
+of Brief 31.
+
+The reusable prime-modulus Brun--Titchmarsh input is formalized in
+`SophieGermain/BrunTitchmarsh.lean` and
+`SophieGermain/BrunTitchmarshExplicit.lean`.  Its explicit endpoint is
+
+```lean
+primeCountingAP_le_twentySix
+```
+
+namely, for an odd prime `ℓ`, a residue `a` not divisible by `ℓ`, and
+`x/ℓ ≥ 2^256`,
+
+```lean
+primeCountingAP x ℓ a ≤ 26*x/((ℓ-1)*log(x/ℓ)).
+```
+
+The sharp constant `2` is neither needed nor claimed.  The proof uses the
+one-dimensional Selberg sieve modulo primes other than `ℓ`, the coprime CRT
+remainder bound, and the explicit denominator lower bound.  Here the constants
+are `C=26` and `y₀=2^256`.
+
+In `SophieGermain/FullIntervalBound.lean`, the companion congruence is
+`n ≡ (ℓ-1)/2 (mod ℓ)`.  For an integer witness `M` with `19 ≤ M` and
+`1/M < α`, and for
+
+```lean
+x ≥ max sgFactorIntervalX0 (sgWidthX0 M),
+```
+
+where `sgFactorIntervalX0 = (2^256)^2 = 2^512`, the proved bound is
+
+```lean
+sgFactorIntervalCount x α β ≤
+  (416/(1-β))*(x/log x)*(log(β/α) + 1/(α*log x)).
+```
+
+The coefficient is the explicit form of `K(β)=16C/(1-β)` for the proved value
+`C=26`.  The width-adapted cutoff `sgWidthX0 M` is the one recorded in the
+survivor section.  The theorem `sgFactorIntervalCount_le_eventually` packages
+the same estimate with an existential cutoff for fixed `α,β`, and
+`sgFactorIntervalCount_isBigO` records the corresponding
+`O_{α,β}(x/log x)` statement.  A matching lower bound of order `x/log x` would
+require level-of-distribution input of Bombieri--Vinogradov type and is outside
+the scope of this development.
+
+The scan `scripts/brief32_full_interval.rs` compares the full and survivor
+populations at `x=10^7,10^8,10^9`.  Its outputs are
+`data/brief32_full_interval_summary.csv` and
+`data/brief32_full_interval_omega.csv`.  The full-population ratios are flat on
+the `x/log x` scale:
+
+| `x` | `(α,β)` | `N` | `N/(x/log x)` |
+|---:|:---:|---:|---:|
+| `10^7` | `(1/4,1/2)` | 310,595 | 0.500620 |
+| `10^7` | `(1/10,1/2)` | 500,018 | 0.805934 |
+| `10^7` | `(1/3,1/2)` | 212,775 | 0.342953 |
+| `10^8` | `(1/4,1/2)` | 2,705,078 | 0.498294 |
+| `10^8` | `(1/10,1/2)` | 4,530,011 | 0.834459 |
+| `10^8` | `(1/3,1/2)` | 1,842,718 | 0.339441 |
+| `10^9` | `(1/4,1/2)` | 23,834,987 | 0.493939 |
+| `10^9` | `(1/10,1/2)` | 39,164,186 | 0.811610 |
+| `10^9` | `(1/3,1/2)` | 16,394,598 | 0.339750 |
+
+For survivors at `z=⌊x^(1/10)⌋` among the same full-population inputs, the
+share times `log x` is approximately constant:
+
+| `x` | `(α,β)` | survivor share at `z=x^(1/10)` | share times `log x` |
+|---:|:---:|---:|---:|
+| `10^7` | `(1/4,1/2)` | 0.383029 | 6.173704 |
+| `10^8` | `(1/4,1/2)` | 0.382706 | 7.049701 |
+| `10^9` | `(1/4,1/2)` | 0.320961 | 6.651353 |
+| `10^7` | `(1/10,1/2)` | 0.384220 | 6.192897 |
+| `10^8` | `(1/10,1/2)` | 0.381887 | 7.034621 |
+| `10^9` | `(1/10,1/2)` | 0.319848 | 6.628305 |
+| `10^7` | `(1/3,1/2)` | 0.374579 | 6.037497 |
+| `10^8` | `(1/3,1/2)` | 0.374469 | 6.897966 |
+| `10^9` | `(1/3,1/2)` | 0.312937 | 6.485071 |
+
+The corresponding survivor shares and multiples at `z=⌊x^(1/4)⌋`, together
+with the complete breakdown by `Ω(2n+1)`, are in the two CSV files.  At
+`x=10^9` and `(α,β)=(1/4,1/2)`, for example, the leading full-population
+companion shapes are `Ω=3` at 28.11%, `Ω=4` at 26.52%, `Ω=5` at 17.45%, and
+`Ω=2` at 14.39%.  These are finite observations, not asymptotic theorems.
+
 ## 5. Why upper-bound sieves stop there
 
 The Selberg Λ² upper sieve begins with the elementary inequality
@@ -527,7 +634,10 @@ density, asymptotic or infinitude statement.
 - the almost-prime survivor structure in `AlmostPrime.lean`, the
   arithmetic-progression sieve in `SieveAP.lean`, the explicit upper Mertens
   estimates in `MertensUpper.lean`, and the factor-location survivor bounds in
-  `SurvivorStructure.lean` and `SurvivorWidth.lean`.
+  `SurvivorStructure.lean` and `SurvivorWidth.lean`;
+- the prime-modulus Brun--Titchmarsh inequality in `BrunTitchmarsh.lean` and
+  `BrunTitchmarshExplicit.lean`, and the full-population companion-factor
+  interval bounds in `FullIntervalBound.lean`.
 
 ### Conditional Lean, with named hypotheses
 
@@ -558,5 +668,8 @@ density, asymptotic or infinitude statement.
 - the counts, ratios and gaps in `data/brief29_sg_scan.csv`;
 - the survivor-shape and smallest-prime-factor tables in
   `data/brief31_survivor_shapes.csv` and `data/brief31_spf_log_histogram.csv`;
+- the full-population and survivor-comparison tables in
+  `data/brief32_full_interval_summary.csv` and
+  `data/brief32_full_interval_omega.csv`;
 - agreement with tabulated values in the checked finite range;
 - all small-prime gap observations.
