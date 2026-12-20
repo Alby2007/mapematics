@@ -59,4 +59,39 @@ therefore counts more external constants than the reviewer's audit):
 
 ## Result after Brief 38
 
-(to be filled in at Step 3)
+After re-proving `piSG_le_40_of_two_pow160_le` through the clean denominator
+bound, every forbidden name is absent from the proof-term closure of each
+all-range endpoint:
+
+| endpoint | total constants | project constants | result |
+|---|---:|---:|---|
+| `piSG_le_100_of_two_le` | 44737 | 340 | OK |
+| `piSG_le_110_of_two_le` | 44710 | 314 | OK |
+| `piSG_le_150_of_two_le` | 44701 | 308 | OK |
+| `piSG_le_200_of_two_le` | 44701 | 308 | OK |
+
+Names that left the closure of `piSG_le_100_of_two_le` include the five
+forbidden names above together with the rest of the Brief 34 fallback chain
+(`sgHIccSum_two_pow_ge_quarter_log_sq_sub_log`, `oddTau_lower_le_sgHOddSum_two_pow`,
+`oddTauSum_ge_log_sq_div_eight`, `oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven`,
+`half_log_sq_sub_one_le_logDivSuccSum` and their integral-comparison inputs).
+Names that remain include the clean denominator chain
+(`truncatedSelbergDenominator_ge_log_sq_div_four`,
+`sgHIccSum_two_pow_ge_quarter_log_sq_add` and its elementary inputs), the fixed
+dyadic interval packaging, the small-range counting bounds, and the sieve
+layers below them.
+
+The old proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`; it still
+uses the Brief 34 chain, but nothing in the closure of any all-range endpoint
+references it.
+
+## Import closure (supplementary measure)
+
+The import closure of `PsiQ2.SophieGermain.AllX` — everything brought into
+scope by its imports, a superset of the proof-term closure — still contains 15
+project files, all under `SophieGermain/`: Admissibility, AllX, CRT,
+Conjecture, DenominatorBound, DenominatorBounds, Hyperbola, OptimalBound,
+Remainder, SelbergOptimal, SharpenedError, SharperUpperBound, Sieve,
+SmallRange, ThresholdBounds. It still contains the Brief 34 fallback lemmas,
+because they remain in the library for provenance. This measure is not the
+pass/fail test.

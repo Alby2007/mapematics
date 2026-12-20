@@ -89,4 +89,18 @@ for match in entries:
         sys.exit(1)
 PY
 
+echo "== checking the proof-term closure of the all-range endpoints =="
+"$LAKE" env lean ../scripts/sg_closure_check.lean > .lake/psiq2-closure-check.out
+cat .lake/psiq2-closure-check.out
+if grep -q "CLOSURE_RESULT .* FAIL" .lake/psiq2-closure-check.out; then
+  echo "forbidden Brief 34 fallback names are reachable from an all-range endpoint" >&2
+  exit 1
+fi
+for ep in 100 110 150 200; do
+  if ! grep -q "CLOSURE_RESULT PsiQ2.piSG_le_${ep}_of_two_le OK" .lake/psiq2-closure-check.out; then
+    echo "closure check missing or failing for piSG_le_${ep}_of_two_le" >&2
+    exit 1
+  fi
+done
+
 echo "PsiQ2 integrity checks passed"
