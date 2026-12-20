@@ -442,7 +442,7 @@ populations at `x=10^7,10^8,10^9`.  Its outputs are
 the `x/log x` scale:
 
 | `x` | `(α,β)` | `N` | `N/(x/log x)` |
-|---:|:---:|---:|---:|
+| ---: | :---: | ---: | ---: |
 | `10^7` | `(1/4,1/2)` | 310,595 | 0.500620 |
 | `10^7` | `(1/10,1/2)` | 500,018 | 0.805934 |
 | `10^7` | `(1/3,1/2)` | 212,775 | 0.342953 |
@@ -457,7 +457,7 @@ For survivors at `z=⌊x^(1/10)⌋` among the same full-population inputs, the
 share times `log x` is approximately constant:
 
 | `x` | `(α,β)` | survivor share at `z=x^(1/10)` | share times `log x` |
-|---:|:---:|---:|---:|
+| ---: | :---: | ---: | ---: |
 | `10^7` | `(1/4,1/2)` | 0.383029 | 6.173704 |
 | `10^8` | `(1/4,1/2)` | 0.382706 | 7.049701 |
 | `10^9` | `(1/4,1/2)` | 0.320961 | 6.651353 |
@@ -1114,6 +1114,66 @@ closed form inside the cover window, documented in the study.  The
 engineering criterion of the brief — an all-`x` constant at most 85 — is met
 by the proved 84.  All older endpoints are unchanged.
 
+### Brief 40: the sharper divisor remainder and the refined tail
+
+Upper-bound work only.  The sieve error term is bounded through the
+squarefree divisor sum `S6(y) = Σ_{d ≤ y, squarefree} 6^{ω(d)}`.  The previous
+bound `S6(y) ≤ y(log y + 1)⁵` loses the factor `1/5!` of the convolution
+induction together with the small-prime Euler factors: exact sieving (Step 1,
+`scripts/brief40_s6_exact.rs`, recomputed to `2^25` and matching the
+reviewer's 510/1285/2755 loss factors) shows the crude bound overshoots by a
+factor growing past 2700 inside the cover window.
+
+The proved replacement (`SophieGermain/SharpenedErrorRefined.lean`), valid
+for **every** `y ≥ 1` — no cutoff, so every dyadic level may be used in a
+cover:
+
+```text
+S6(y) ≤ y·Q₆(log y),   Q₆(x) = x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1
+```
+
+The proof restores the `1/5!` exactly: a weighted-harmonic telescoping layer
+`Σ_{d ≤ y} (1/d)(log(y/d))^j ≤ (log y)^{j+1}/(j+1) + (log y)^j`, then the
+convolution induction `τ₆ = 1 * τ₅` run level by level with the coefficients
+that make each step close exactly.  Entirely discrete; no integrals.  The
+ratio `F_B(k)` of crude to refined error at `y = 2^{2k}` grows from
+`30.5` at `k = 7` to `78.3` at `k = 30` (`min_{7 ≤ k ≤ 30} F_B(k) = 30.495`);
+the optimiser uses `Ecand_k` per piece, never a uniform `F`.  Step 1 tables:
+`docs/sg_remainder_study.md`, `data/brief40_fb.csv`,
+`data/brief40_covers.csv`, `data/brief40_attribution.csv`.
+
+Applied to the covers (`SophieGermain/SharperUpperBoundRefined.lean`,
+`RefinedInterval40.lean`, `AllX40.lean`, `RefinedTail.lean`):
+
+| endpoint | constant | range | cover |
+|---|---:|---|---|
+| `piSG_le_64_of_two_le` | 64 | `x ≥ 2` | counting `x/10+6` below `2^32` + thirteen refined fixed intervals below `2^99` + `40` above |
+| `piSG_le_70_of_two_le` | 70 | `x ≥ 2` | round intermediate, immediate from the 64 cover |
+| `piSG_le_80_of_two_le` | 80 | `x ≥ 2` | round intermediate, immediate from the 64 cover |
+| `piSG_le_30_of_two_pow99_le` | 30 | `x ≥ 2^99` | nine refined pieces on `[2^99, 2^160)` + the refined `2^160` tail |
+| `piSG_le_28_of_two_pow160_le` | 28 | `x ≥ 2^160` | dyadic exponent `57/160`, refined denominator with `a = 13/40` |
+
+The worst piece of the all-range cover is `(7; 34, 35)` at `≈ 63.84` (main
+term `61.26`, divisor remainder `2.59`): the divisor remainder is no longer
+the binding constraint — the denominator main term is.  The refined `2^160`
+tail uses the quadratic-only consequence of the refined denominator with
+`a = 13/40` slightly below `1/3` (the negative linear term is absorbed since
+`k log 2 ≥ 57 log 2`); the main coefficient is `(29/10)²/(13/40) ≤ 26` and
+the total `26 + 1 + 1 = 28`.  Since `Q₆(u) ≤ (u+1)⁵` termwise for `u ≥ 0`,
+the existing crude-error analysis applies to the refined error verbatim.  The
+worst `[2^99, 2^160)` piece is `(32; 99, 100)` at `≈ 29.98`, so the `2^99`
+endpoint is `30`.  All older endpoints are unchanged.
+
+Brief 40 also proves the optional mod-210 small-range count
+`piSG_le_fourteenth_add`: `piSG x ≤ x/14 + 79/14` for every `x`
+(`SophieGermain/SmallRange210.lean`).  The additive constant is derived by
+exact count: the maximum excess of the admissible-residue count over `x/14`
+is `23/14` (tight at `x ≡ 89 (mod 210)`), plus the four exceptional primes
+`2, 3, 5, 7`.  It is not used in any cover: at the `2^32` cutover the
+small-range part would be `(32 log 2)²/14 + 79/14 ≈ 40.8` against `55.2`
+with `x/10 + 6`, but the all-`x` constant is bound by the fixed pieces at
+`≈ 63.8`, not by the small range.
+
 ### Constants table: every public `piSG_le_*` declaration
 
 Compiled by grepping the `SophieGermain/` sources.  All entries are upper
@@ -1123,6 +1183,9 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_64_of_two_le` | 64 | `x ≥ 2` | counting `x/10+6` below `2^32` + thirteen fixed refined-remainder intervals + `40` above `2^99` (Brief 40) |
+| `piSG_le_70_of_two_le` | 70 | `x ≥ 2` | round intermediate from the 64 cover (Brief 40) |
+| `piSG_le_80_of_two_le` | 80 | `x ≥ 2` | round intermediate from the 64 cover (Brief 40) |
 | `piSG_le_84_of_two_le` | 84 | `x ≥ 2` | counting `x/10+6` below `2^38` + ten fixed refined intervals + `48` above `2^99` (Brief 39) |
 | `piSG_le_100_of_two_le` | 100 | `x ≥ 2` | counting `x/10+6` below `2^44` + five fixed clean intervals + `48` above `2^99` |
 | `piSG_le_110_of_two_le` | 110 | `x ≥ 2` | counting `x/6+3` below `2^35` + six fixed clean intervals + `48` above `2^99` |
@@ -1134,6 +1197,8 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_30_of_two_pow99_le` | 30 | `x ≥ 2^99` | nine refined-remainder pieces to `2^160` + the refined `2^160` row (Brief 40) |
+| `piSG_le_28_of_two_pow160_le` | 28 | `x ≥ 2^160` | dyadic exponent `57/160`, refined denominator `a = 13/40` (Brief 40) |
 | `piSG_le_40_of_two_pow99_le` | 40 | `x ≥ 2^99` | fixed refined intervals to `2^160` + the `2^160` row (Brief 39) |
 | `piSG_le_48_of_two_pow99_le` | 48 | `x ≥ 2^99` | fixed clean intervals to `2^128` + the `2^128` row |
 | `piSG_le_40_of_two_pow128_le` | 40 | `x ≥ 2^128` | fixed clean intervals to `2^160` + the `2^160` row |
@@ -1155,6 +1220,7 @@ counting bounds used by the routes above:
 | `piSG_le_half_add` | `1/2` (+2) | all `x` | primes are `2` or odd |
 | `piSG_le_sixth_add` | `1/6` (+3) | all `x` | residues mod 6 |
 | `piSG_le_tenth_add` | `1/10` (+6) | all `x` | residues mod 30 |
+| `piSG_le_fourteenth_add` | `1/14` (+79/14) | all `x` | residues mod 210, exact-count constant (Brief 40, not used in any cover) |
 | `piSG_le_add_one` | — | all `x` | trivial counting `piSG x ≤ x + 1` |
 | `piSG_le_card_add` | — | all `x` | residue-class card bound packaging |
 | `piSG_le_of_small_range`(`_half`/`_sixth`/`_tenth`) | — | `2 ≤ x < 2^a` | counting + `(log x)^2 ≤ x` + `log x < a log 2` |
@@ -1166,6 +1232,10 @@ counting bounds used by the routes above:
 | `piSG_le_truncated_optimal_parametric` | — | parametric | truncated optimal weights, parametric error |
 | `piSG_le_truncated_optimal_crude_error` | — | parametric | crude error form |
 | `piSG_le_truncated_optimal_sharpened_error` | — | parametric | sharpened error `R²(2 log R + 1)⁵` |
+| `piSG_le_truncated_optimal_refined_error` | — | parametric | refined error `R²·Q₆(log R²)` (Brief 40) |
+| `piSG_le_of_denominator_bound_refined` | — | parametric | dyadic-cutoff packaging with refined error |
+| `piSG_le_of_fixed_dyadic_interval_40` | — | `2^a ≤ x < 2^b` | fixed-`k` packaging with `Ecand_k` |
+| `piSG_le_of_interval_numeric_40` | — | `2^a ≤ x < 2^b` | fixed interval, nine-digit `log 2` bounds |
 | `piSG_le_add_one_add_siftedSum` | — | parametric | support split below the sieve height |
 
 ## 9. Classification summary

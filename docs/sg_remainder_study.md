@@ -236,3 +236,32 @@ all printed digits (in particular to 3 significant figures).
 **Decision: proceed to Step 2 with candidate B.** It is the simplest
 candidate (no special primes at all, a single induction) and meets every
 criterion. Candidate C is not needed.
+
+## Formalisation outcome (Steps 2–4)
+
+The candidate-B bound was formalised exactly as proposed, with one deviation
+in form but not in content: the packaged polynomial `Q₆` is the unshifted
+`x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1` (the Step 1 cover was recomputed
+with exactly this polynomial before the checkpoint, so no numbers changed).
+The range is every `y ≥ 1`; no cutoff was needed, because the induction base
+`card_positiveMulTupleLE_one_le` is exact at level 1.
+
+- `SophieGermain/SharpenedErrorRefined.lean`:
+  `sum_squarefree_six_pow_primeFactors_card_le_refined` — proved.
+- `SophieGermain/SharperUpperBoundRefined.lean`: the sieve interface, with
+  `sgRemPoly6` naming the polynomial so the error stays a single atom in
+  linear arithmetic.
+- `SophieGermain/RefinedInterval40.lean`, `AllX40.lean`: the fixed-interval
+  packaging and the all-x endpoints **64** (intermediates 70, 80). The worst
+  piece is `(7; 34, 35)` at 63.84 with the tight rational `log 2` bounds,
+  matching the Step 1 optimiser value 63.842 — the surrogate instances are
+  exact rational arithmetic, so the numerical cover and the proved cover
+  agree to all digits.
+- `SophieGermain/RefinedTail.lean`: the refined `2^160` tail at **28**
+  (quadratic-only coefficient `a = 13/40`, main `(29/10)²/(13/40) ≤ 26`,
+  total `26 + 1 + 1`) and the `x ≥ 2^99` endpoint at **30** (nine refined
+  pieces, worst `(32; 99, 100)` at 29.98).
+- `SophieGermain/SmallRange210.lean`: the optional mod-210 count
+  `piSG x ≤ x/14 + 79/14`, exact-count constant derived per residue
+  (tight at `x ≡ 89 (mod 210)`); not used in any cover, since the small
+  range is not the binding constraint (40.8 vs pieces at 63.8).

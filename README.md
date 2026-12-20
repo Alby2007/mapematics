@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-39`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-40`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -32,17 +32,23 @@ D(z,2^k) ≥ (log 2^k)^2/3 + f1·(log 2^k) + f0 − 4/2^k
 
 with explicit constants `f1 ≈ −0.215`, `f0 ≈ 2.84`: the leading coefficient
 rises from `1/4` to `1/3`, the exact factor at 3. The small coefficient-loss
-analysis is in `docs/sg_denominator_study.md`. The new endpoints are the
-all-range constant `84` and the large-range constant `40` already at `2^99`.
-These are upper bounds only.
+analysis is in `docs/sg_denominator_study.md`. Brief 40 sharpens the
+divisor-remainder input: the squarefree sum `S6(y) = Σ 6^{ω(d)}` over
+`d ≤ y` is bounded by `y·Q₆(log y)` for every `y ≥ 1`, where
+`Q₆(x) = x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1`, replacing the lossy
+`y(log y + 1)⁵`; the proof is a discrete weighted-harmonic telescoping
+induction on the number of convolution factors, with no integrals. The new
+endpoints are the all-range constant `64` (with round intermediates `70` and
+`80`), the large-range constant `30` already at `2^99`, and the refined
+`2^160` tail at `28`. These are upper bounds only.
 
 ### Formal verification status
 
 - Lean toolchain: `leanprover/lean4:v4.36.0`
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
-  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–36, and
-  runs the axiom audit.
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–40, and
+  runs the axiom audit and the proof-term closure check.
 - The principal endpoints report only Lean's standard axioms:
   `propext`, `Classical.choice`, and `Quot.sound`.
 - `PsiQ2.Blueprint` is not imported by the rest of the library and currently
@@ -220,9 +226,15 @@ These briefs built and sharpened the analytic-number-theory track:
   bound, after which the proof-term closure of each all-range endpoint uses
   only the elementary discrete route (verified by
   `scripts/sg_closure_check.lean`, wired into `check.sh`); the older Brief 34
-  proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`.
+  proof is preserved as `piSG_le_40_of_two_pow160_le_fallback`;
+- the Brief 39 exact-`p` denominator refinement at `p = 2, 3` (leading
+  coefficient `1/4 → 1/3`, entirely discrete), giving the all-range constant
+  `84` and the large-range constant `40` at `2^99`;
+- the Brief 40 sharper divisor remainder `S6(y) ≤ y·Q₆(log y)` valid for
+  every `y ≥ 1`, the all-range constant `64` (intermediates `70`, `80`), the
+  refined `2^160` tail at `28`, and the large-range constant `30` at `2^99`.
 
-See `specs/math-atlas-brief-38.md` for the current brief and
+See `specs/math-atlas-brief-40.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
@@ -367,7 +379,7 @@ conjecture/    finite-group conjecture generation, GAP runners, stress-test mach
 viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
-specs/         brief specifications, including the current Brief 38 plan
+specs/         brief specifications, including the current Brief 40 plan
 paper/         current paper drafts and export tooling
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts
