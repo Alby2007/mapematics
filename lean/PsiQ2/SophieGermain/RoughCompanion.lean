@@ -35,6 +35,69 @@ noncomputable def P2CompanionCount (x : ℕ) (θ : ℝ) : ℕ := by
     n.Prime ∧ ∃ p₁ p₂ : ℕ, p₁.Prime ∧ p₂.Prime ∧ 2 * n + 1 = p₁ * p₂ ∧
       ((x : ℝ) ^ θ) < p₁ ∧ p₁ ≤ p₂).card
 
+/-- Natural-number form of a least-prime-factor threshold. -/
+def minFacAboveNat (m y : ℕ) : Prop :=
+  ∀ p : ℕ, p.Prime → p ∣ m → y ≤ p
+
+/-- If all prime factors of `m` are at least `y` and `y^k` exceeds `m`, then
+`m` has fewer than `k` prime factors counted with multiplicity.  This integer
+form avoids all real-power asymptotics. -/
+theorem omega_lt_of_minFacAboveNat_of_pow_gt {m y k : ℕ}
+    (hy : 2 ≤ y) (hk : 0 < k) (hmin : minFacAboveNat m y)
+    (hpow : m < y ^ k) :
+    m.primeFactorsList.length < k := by
+  by_contra hnot
+  have hkle : k ≤ m.primeFactorsList.length := Nat.le_of_not_lt hnot
+  by_cases hm0 : m = 0
+  · subst m
+    simp at hkle
+    omega
+  · have hall : ∀ q ∈ m.primeFactorsList, y ≤ q := by
+      intro q hq
+      exact hmin q (Nat.prime_of_mem_primeFactorsList hq)
+        (Nat.dvd_of_mem_primeFactorsList hq)
+    have hprodlow := pow_le_list_prod_of_forall_le y m.primeFactorsList hall
+    rw [Nat.prod_primeFactorsList hm0] at hprodlow
+    have hpowmono : y ^ k ≤ y ^ m.primeFactorsList.length :=
+      Nat.pow_le_pow_right (by omega : 0 < y) hkle
+    have hmle : y ^ k ≤ m := hpowmono.trans hprodlow
+    exact not_lt_of_ge hmle hpow
+
+/-- The natural number just above the real floor of a nonnegative quantity is
+a lower bound for every natural number strictly above that quantity. -/
+theorem floor_add_one_le_of_real_lt {a : ℝ} {p : ℕ}
+    (ha : 0 ≤ a) (h : a < p) : ⌊a⌋₊ + 1 ≤ p := by
+  by_contra hnot
+  have hpfl : p ≤ ⌊a⌋₊ := by omega
+  have hpreal : (p : ℝ) ≤ (⌊a⌋₊ : ℝ) := by exact_mod_cast hpfl
+  have hfloor : (⌊a⌋₊ : ℝ) ≤ a := Nat.floor_le ha
+  linarith
+
+/-- Integer consequence of roughness for the Sophie Germain companion.  The
+explicit power hypothesis is part of the input, so no asymptotic cutoff or real
+power comparison is needed. -/
+theorem omega_companion_le_of_rough
+    {x n k : ℕ} {θ : ℝ}
+    (hx : 1 ≤ x) (hθ : 0 ≤ θ) (hk : 0 < k)
+    (hrough : minFacAbove (2 * n + 1) ((x : ℝ) ^ θ))
+    (hpow : 2 * n + 1 < (⌊(x : ℝ) ^ θ⌋₊ + 1) ^ k) :
+    (2 * n + 1).primeFactorsList.length < k := by
+  let y : ℕ := ⌊(x : ℝ) ^ θ⌋₊ + 1
+  have hxreal : (1 : ℝ) ≤ x := by exact_mod_cast hx
+  have hpowone : (1 : ℝ) ≤ (x : ℝ) ^ θ := Real.one_le_rpow hxreal hθ
+  have hy : 2 ≤ y := by
+    have hfloorone : 1 ≤ ⌊(x : ℝ) ^ θ⌋₊ := by
+      rw [Nat.le_floor_iff (by positivity : (0 : ℝ) ≤ (x : ℝ) ^ θ)]
+      exact hpowone
+    dsimp [y]
+    omega
+  have hnonneg : (0 : ℝ) ≤ (x : ℝ) ^ θ := by positivity
+  have hminnat : minFacAboveNat (2 * n + 1) y := by
+    intro p hp hpdvd
+    dsimp [y]
+    exact floor_add_one_le_of_real_lt hnonneg (hrough p hp hpdvd)
+  exact omega_lt_of_minFacAboveNat_of_pow_gt hy hk hminnat hpow
+
 /-- At the width-adapted level, the unstratified eighth-power sieve error is
 negligible after multiplication by `(log x)^2`. -/
 theorem sgMDyadic_eighth_pow_mul_log_sq_le_x {x M : ℕ}
