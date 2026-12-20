@@ -834,7 +834,31 @@ theorem sum_inv_notdvd_ge_one_sub_inv_mul_log_sub_one (R ℓ : ℕ)
     linarith
   exact htarget.trans hrough
 
+
+theorem sum_apH_Icc_notdvd_eq_sum_inv (R ℓ : ℕ) :
+    (∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), apH n) =
+      ∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), (1 : ℝ) / n := by
+  refine Finset.sum_congr rfl fun n hn => ?_
+  have hnpos : 0 < n := (Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1).1
+  exact apH_apply_of_ne_zero (Nat.ne_of_gt hnpos)
+
+/-- The Selberg denominator for the progression sieve has the explicit
+logarithmic lower bound needed for Brun--Titchmarsh. -/
+theorem truncatedSelbergDenominator_primesAP_ge_log
+    (x z ℓ a R : ℕ) (hℓ : ℓ.Prime) (hz : R ≤ z) (hR : 1 ≤ R) :
+    (1 - (1 : ℝ) / ℓ) * Real.log R - 1 ≤
+      truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R := by
+  have hh := sum_inv_notdvd_ge_one_sub_inv_mul_log_sub_one R ℓ hR hℓ.pos
+  have heq := sum_apH_Icc_notdvd_eq_sum_inv R ℓ
+  calc
+    (1 - (1 : ℝ) / ℓ) * Real.log R - 1 ≤
+        ∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), (1 : ℝ) / n := hh
+    _ = ∑ n ∈ (Finset.Icc 1 R).filter (fun n => ¬ ℓ ∣ n), apH n := heq.symm
+    _ ≤ truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R :=
+        sum_apH_Icc_notdvd_le_truncatedSelbergDenominator_primesAP x z ℓ a R hℓ hz hR
+
 end PsiQ2
+
 
 
 
