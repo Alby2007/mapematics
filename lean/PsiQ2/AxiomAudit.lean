@@ -855,3 +855,4 @@ import PsiQ2.SophieGermain.AllX
 #print axioms PsiQ2.piSG_le_of_interval_numeric
 #print axioms PsiQ2.piSG_le_const_mono
 #print axioms PsiQ2.piSG_le_200_of_two_le
+#print axioms PsiQ2.piSG_le_150_of_two_le
