@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.ThresholdBounds
 import PsiQ2.SophieGermain.SmallRange
+import PsiQ2.SophieGermain.RefinedInterval
 import Mathlib.Tactic
 
 /-!
@@ -209,5 +210,77 @@ theorem piSG_le_100_of_two_le {x : ℕ} (hx : 2 ≤ x) :
   · exact piSG_le_of_interval_numeric x 19 94 99 (by norm_num) (by norm_num) (by norm_num) h4 h5
       (by norm_num [fixedDyadicIntervalConstantCleanUpper])
   exact piSG_le_const_mono (by norm_num) (piSG_le_48_of_two_pow99_le h5)
+
+
+/-- The all-`x` upper bound with constant 84, using the refined denominator
+bound of Brief 39.  The cover: small-range counting below `2^38`, refined
+fixed-`k` pieces up to `2^99`, and the existing tail. -/
+theorem piSG_le_84_of_two_le {x : ℕ} (hx : 2 ≤ x) :
+    (piSG x : ℝ) ≤ 84 * (x : ℝ) / (Real.log x) ^ 2 := by
+  rcases lt_or_ge x (2 ^ 38) with h0 | h0
+  · exact piSG_le_of_small_range_tenth x 38 hx h0 (by norm_num)
+  rcases lt_or_ge x (2 ^ 39) with h1 | h1
+  · exact piSG_le_of_interval_numeric_refined x 7 38 39
+      (by norm_num) (by norm_num) (by norm_num) h0 h1
+      fixedIntervalRefinedConst_7_38_39_le_84
+  rcases lt_or_ge x (2 ^ 40) with h2 | h2
+  · exact piSG_le_of_interval_numeric_refined x 7 39 40
+      (by norm_num) (by norm_num) (by norm_num) h1 h2
+      fixedIntervalRefinedConst_7_39_40_le_84
+  rcases lt_or_ge x (2 ^ 41) with h3 | h3
+  · exact piSG_le_of_interval_numeric_refined x 8 40 41
+      (by norm_num) (by norm_num) (by norm_num) h2 h3
+      fixedIntervalRefinedConst_8_40_41_le_84
+  rcases lt_or_ge x (2 ^ 43) with h4 | h4
+  · exact piSG_le_of_interval_numeric_refined x 8 41 43
+      (by norm_num) (by norm_num) (by norm_num) h3 h4
+      fixedIntervalRefinedConst_8_41_43_le_84
+  rcases lt_or_ge x (2 ^ 45) with h5 | h5
+  · exact piSG_le_of_interval_numeric_refined x 9 43 45
+      (by norm_num) (by norm_num) (by norm_num) h4 h5
+      fixedIntervalRefinedConst_9_43_45_le_84
+  rcases lt_or_ge x (2 ^ 48) with h6 | h6
+  · exact piSG_le_of_interval_numeric_refined x 9 45 48
+      (by norm_num) (by norm_num) (by norm_num) h5 h6
+      fixedIntervalRefinedConst_9_45_48_le_84
+  rcases lt_or_ge x (2 ^ 53) with h7 | h7
+  · exact piSG_le_of_interval_numeric_refined x 10 48 53
+      (by norm_num) (by norm_num) (by norm_num) h6 h7
+      fixedIntervalRefinedConst_10_48_53_le_84
+  rcases lt_or_ge x (2 ^ 62) with h8 | h8
+  · exact piSG_le_of_interval_numeric_refined x 12 53 62
+      (by norm_num) (by norm_num) (by norm_num) h7 h8
+      fixedIntervalRefinedConst_12_53_62_le_84
+  rcases lt_or_ge x (2 ^ 78) with h9 | h9
+  · exact piSG_le_of_interval_numeric_refined x 15 62 78
+      (by norm_num) (by norm_num) (by norm_num) h8 h9
+      fixedIntervalRefinedConst_15_62_78_le_84
+  rcases lt_or_ge x (2 ^ 99) with h10 | h10
+  · exact piSG_le_of_interval_numeric_refined x 19 78 99
+      (by norm_num) (by norm_num) (by norm_num) h9 h10
+      fixedIntervalRefinedConst_19_78_99_le_84
+  exact piSG_le_const_mono (by norm_num) (piSG_le_48_of_two_pow99_le h10)
+
+/-- The large-range endpoint with constant 40 from `2^99`, using refined
+pieces inside `[2^99, 2^160)` and the existing `2^160` tail. -/
+theorem piSG_le_40_of_two_pow99_le {x : ℕ} (hx : 2 ^ 99 ≤ x) :
+    (piSG x : ℝ) ≤ 40 * (x : ℝ) / (Real.log x) ^ 2 := by
+  rcases lt_or_ge x (2 ^ 106) with h1 | h1
+  · exact piSG_le_of_interval_numeric_refined x 30 99 106
+      (by norm_num) (by norm_num) (by norm_num) hx h1
+      fixedIntervalRefinedConst_30_99_106_le_40
+  rcases lt_or_ge x (2 ^ 117) with h2 | h2
+  · exact piSG_le_of_interval_numeric_refined x 33 106 117
+      (by norm_num) (by norm_num) (by norm_num) h1 h2
+      fixedIntervalRefinedConst_33_106_117_le_40
+  rcases lt_or_ge x (2 ^ 134) with h3 | h3
+  · exact piSG_le_of_interval_numeric_refined x 38 117 134
+      (by norm_num) (by norm_num) (by norm_num) h2 h3
+      fixedIntervalRefinedConst_38_117_134_le_40
+  rcases lt_or_ge x (2 ^ 160) with h4 | h4
+  · exact piSG_le_of_interval_numeric_refined x 45 134 160
+      (by norm_num) (by norm_num) (by norm_num) h3 h4
+      fixedIntervalRefinedConst_45_134_160_le_40
+  exact piSG_le_40_of_two_pow160_le h4
 
 end PsiQ2
