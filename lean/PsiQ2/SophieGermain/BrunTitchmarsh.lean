@@ -296,6 +296,103 @@ theorem primeCountingAP_le_truncated_optimal_parametric
   rw [hmass] at hbase
   exact hbase
 
+
+/-- The progression-sieve error is polynomial in the weight cutoff.  Since the
+congruence remainder is at most one, no divisor-function input is needed. -/
+theorem primesAP_errSum_truncatedOptimal_le_sixth_pow
+    (x z ℓ a R : ℕ) (hR : 1 ≤ R) (hℓ : ℓ.Prime) :
+    (primesAPBoundingSieve x z ℓ a).errSum
+        (BoundingSieve.lambdaSquared
+          (truncatedSelbergOptimalLambda (primesAPBoundingSieve x z ℓ a) R)) ≤
+      (R : ℝ) ^ 6 := by
+  classical
+  let S : BoundingSieve := primesAPBoundingSieve x z ℓ a
+  let P : ℕ := primorialExcept z ℓ
+  let w : ℕ → ℝ := truncatedSelbergOptimalLambda S R
+  let F : Finset ℕ := P.divisors.filter fun d => d ≤ R ^ 2
+  have hwabs : ∀ d, |w d| ≤ 1 := fun d =>
+    abs_truncatedSelbergOptimalLambda_le_one S hR (d := d)
+  have hstart : S.errSum (BoundingSieve.lambdaSquared w) ≤
+      ∑ d ∈ P.divisors, |(BoundingSieve.lambdaSquared w) d| := by
+    rw [BoundingSieve.errSum]
+    refine Finset.sum_le_sum fun d hd => ?_
+    have hddvd : d ∣ P := (Nat.mem_divisors.mp hd).1
+    have hrem : |S.rem d| ≤ 1 := by
+      change |(primesAPBoundingSieve x z ℓ a).rem d| ≤ 1
+      exact primesAPBoundingSieve_rem_abs_le_one x z ℓ a d hℓ hddvd
+    calc
+      |(BoundingSieve.lambdaSquared w) d| * |S.rem d| ≤
+          |(BoundingSieve.lambdaSquared w) d| * 1 :=
+        mul_le_mul_of_nonneg_left hrem (abs_nonneg _)
+      _ = |(BoundingSieve.lambdaSquared w) d| := mul_one _
+  have hsupp : ∀ e, R < e → w e = 0 := fun e he =>
+    truncatedSelbergOptimalLambda_eq_zero_of_lt (S := S) he
+  have hfiltereq :
+      (∑ d ∈ P.divisors, |(BoundingSieve.lambdaSquared w) d|) =
+        ∑ d ∈ F, |(BoundingSieve.lambdaSquared w) d| := by
+    symm
+    apply Finset.sum_subset
+    · intro d hd
+      exact (Finset.mem_filter.mp hd).1
+    · intro d hdP hdnot
+      have hdle : ¬ d ≤ R ^ 2 := by
+        intro hle
+        exact hdnot (Finset.mem_filter.mpr ⟨hdP, hle⟩)
+      have hdgt : R ^ 2 < d := not_le.mp hdle
+      have hzero : (BoundingSieve.lambdaSquared w) d = 0 :=
+        lambdaSquared_eq_zero_of_sq_lt w R d hsupp hdgt
+      simp [hzero]
+  have hcoeff_sq (d : ℕ) :
+      |(BoundingSieve.lambdaSquared w) d| ≤ (d : ℝ) ^ 2 := by
+    have hcard0 := abs_lambdaSquared_le_card_divisors_sq w hwabs d
+    have hcardnat : d.divisors.card ≤ d := Nat.card_divisors_le_self d
+    have hcardreal : (d.divisors.card : ℝ) ≤ d := by exact_mod_cast hcardnat
+    have hsq := pow_le_pow_left₀ (by positivity : 0 ≤ (d.divisors.card : ℝ))
+      hcardreal 2
+    exact hcard0.trans hsq
+  have hpoint : (∑ d ∈ F, |(BoundingSieve.lambdaSquared w) d|) ≤
+      ∑ d ∈ F, (d : ℝ) ^ 2 := by
+    refine Finset.sum_le_sum fun d hd => ?_
+    exact hcoeff_sq d
+  have hRpow : (((R ^ 2 : ℕ) : ℝ)) ^ 2 = (R : ℝ) ^ 4 := by
+    rw [Nat.cast_pow]
+    ring
+  have hterm : (∑ d ∈ F, (d : ℝ) ^ 2) ≤ ∑ d ∈ F, (R : ℝ) ^ 4 := by
+    refine Finset.sum_le_sum fun d hd => ?_
+    have hdleNat : d ≤ R ^ 2 := (Finset.mem_filter.mp hd).2
+    have hdle : (d : ℝ) ≤ ((R ^ 2 : ℕ) : ℝ) := by exact_mod_cast hdleNat
+    have hsq := pow_le_pow_left₀ (by positivity : 0 ≤ (d : ℝ)) hdle 2
+    calc
+      (d : ℝ) ^ 2 ≤ (((R ^ 2 : ℕ) : ℝ)) ^ 2 := hsq
+      _ = (R : ℝ) ^ 4 := hRpow
+  have hsumconst : (∑ d ∈ F, (R : ℝ) ^ 4) = (F.card : ℝ) * (R : ℝ) ^ 4 := by
+    simp [Finset.sum_const, nsmul_eq_mul]
+  have hFsubset : F ⊆ Finset.Icc 1 (R ^ 2) := by
+    intro d hd
+    have hdP : d ∈ P.divisors := (Finset.mem_filter.mp hd).1
+    have hdpos : 0 < d := Nat.pos_of_mem_divisors hdP
+    exact Finset.mem_Icc.mpr ⟨hdpos, (Finset.mem_filter.mp hd).2⟩
+  have hFcardnat : F.card ≤ R ^ 2 := by
+    have hcard := Finset.card_le_card hFsubset
+    rw [Nat.card_Icc] at hcard
+    omega
+  have hFcardreal : (F.card : ℝ) ≤ (R : ℝ) ^ 2 := by
+    have hcast : (F.card : ℝ) ≤ ((R ^ 2 : ℕ) : ℝ) := by exact_mod_cast hFcardnat
+    rw [Nat.cast_pow] at hcast
+    exact hcast
+  have hR4nonneg : 0 ≤ (R : ℝ) ^ 4 := by positivity
+  have hcardmul : (F.card : ℝ) * (R : ℝ) ^ 4 ≤
+      (R : ℝ) ^ 2 * (R : ℝ) ^ 4 :=
+    mul_le_mul_of_nonneg_right hFcardreal hR4nonneg
+  calc
+    S.errSum (BoundingSieve.lambdaSquared w) ≤
+        ∑ d ∈ P.divisors, |(BoundingSieve.lambdaSquared w) d| := hstart
+    _ = ∑ d ∈ F, |(BoundingSieve.lambdaSquared w) d| := hfiltereq
+    _ ≤ ∑ d ∈ F, (d : ℝ) ^ 2 := hpoint
+    _ ≤ ∑ d ∈ F, (R : ℝ) ^ 4 := hterm
+    _ = (F.card : ℝ) * (R : ℝ) ^ 4 := hsumconst
+    _ ≤ (R : ℝ) ^ 2 * (R : ℝ) ^ 4 := hcardmul
+    _ = (R : ℝ) ^ 6 := by ring
 end PsiQ2
 
 
