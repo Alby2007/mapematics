@@ -846,7 +846,7 @@ instances are:
 | threshold | dyadic exponent | denominator coefficient used | proved endpoint |
 |---:|---:|---:|---|
 | `x ≥ 2^512` | `21/50` | `243/1000` | `piSG_le_24_of_two_pow512_le` |
-| `x ≥ 2^1024` | `23/50` | `245/1000` | `piSG_le_20_of_two_pow1024_le` |
+| `x ≥ 2^1024` | `23/50` | `245/1000` | `piSG_le_20_of_two_pow1024_le` (supersedes the Brief 33 `2^8192` entry) |
 
 Explicitly,
 
@@ -923,9 +923,11 @@ unconditionally.”  The page does not itself use the phrase
 “Bombieri--Vinogradov”; the identification of the distribution input is part
 of the methodological explanation here, not a quotation.  The underlying sieve
 method is treated in Halberstam and Richert, *Sieve Methods*, Academic Press,
-1974.  The explicit uniform constant `40` proved here is therefore much larger
-than the classical asymptotic pure-sieve constant and much larger than the
-unproved Hardy--Littlewood coefficient; no sharpness claim is made.
+1974.  The explicit finite-range constants are those in the `(C,x₀)` table
+above; the sharpest entries there supersede the original `40` at `2^8192`.
+They remain much larger than the classical asymptotic pure-sieve constant and
+much larger than the unproved Hardy--Littlewood coefficient; no sharpness
+claim is made.
 
 Both the `Ω=1` Sophie Germain population and the Chen-type `Ω≤2` population
 are bounded above on the same `x/(log x)^2` scale.  This equality of upper

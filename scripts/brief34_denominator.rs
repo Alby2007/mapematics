@@ -79,7 +79,7 @@ fn main() {
     let mut out = BufWriter::new(File::create(&out_path).expect("create output csv"));
     writeln!(
         out,
-        "k,R,D_exact,h_sum,odd_tau_sum,log_sq_div_8,log_sq_div_4,log_sq_div_4_minus_log,log_sq_div_3,log_sq_div_2CSG"
+        "k,R,D_exact,h_sum,odd_tau_sum,log_sq_div_8,log_sq_div_4,log_sq_div_4_minus_log,log_sq_div_3,log_sq_div_2CSG,odd_tau_linear_coeff"
     )
     .unwrap();
     let csg = 1.320323631693739f64;
@@ -98,9 +98,10 @@ fn main() {
         if next_k <= max_k && n == (1usize << next_k) {
             let l = (n as f64).ln();
             let l2 = l * l;
+            let odd_linear = if l > 0.0 { (oddtau - l2 / 8.0) / l } else { 0.0 };
             writeln!(
                 out,
-                "{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
+                "{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
                 next_k,
                 n,
                 dsum,
@@ -110,7 +111,8 @@ fn main() {
                 l2 / 4.0,
                 l2 / 4.0 - l,
                 l2 / 3.0,
-                l2 / (2.0 * csg)
+                l2 / (2.0 * csg),
+                odd_linear
             )
             .unwrap();
             next_k += 1;
