@@ -35,6 +35,9 @@ import PsiQ2.SophieGermain.MertensUpper
 import PsiQ2.SophieGermain.SieveAP
 import PsiQ2.SophieGermain.SurvivorStructure
 import PsiQ2.SophieGermain.SurvivorWidth
+import PsiQ2.SophieGermain.BrunTitchmarsh
+import PsiQ2.SophieGermain.BrunTitchmarshExplicit
+import PsiQ2.SophieGermain.FullIntervalBound
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -516,3 +519,97 @@ import PsiQ2.SophieGermain.SurvivorWidth
 #print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_width_sieve_bound
 #print axioms PsiQ2.exists_width_sieve_parameters
 #print axioms PsiQ2.sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists
+
+/- Brief 32 Brun--Titchmarsh and full-population endpoints. -/
+
+#print axioms PsiQ2.primorialExcept
+#print axioms PsiQ2.primorialExcept_squarefree
+#print axioms PsiQ2.primorialExcept_ne_zero
+#print axioms PsiQ2.prime_dvd_primorialExcept_iff
+#print axioms PsiQ2.apNu
+#print axioms PsiQ2.apNu_mult
+#print axioms PsiQ2.apNu_apply_prime
+#print axioms PsiQ2.apNu_pos_of_prime
+#print axioms PsiQ2.apNu_lt_one_of_prime
+#print axioms PsiQ2.primesAPSieveSupport
+#print axioms PsiQ2.primesAPBoundingSieve
+#print axioms PsiQ2.primesAPSieve_multSum_eq_card
+#print axioms PsiQ2.apNu_eq_inv_of_dvd_primorialExcept
+#print axioms PsiQ2.primesAP_dvd_filter_eq_crt
+#print axioms PsiQ2.primesAPBoundingSieve_rem_abs_le_one
+#print axioms PsiQ2.primeCountingAP
+#print axioms PsiQ2.coprime_primorialExcept_of_prime_gt
+#print axioms PsiQ2.primesAPSiftedSum_eq_card
+#print axioms PsiQ2.primeCountingAP_le_add_one_add_siftedSum
+#print axioms PsiQ2.primeCountingAP_le_lambdaSquared_main_err
+#print axioms PsiQ2.primeCountingAP_le_truncated_optimal_parametric
+#print axioms PsiQ2.primesAP_errSum_truncatedOptimal_le_sixth_pow
+#print axioms PsiQ2.apH
+#print axioms PsiQ2.apH_apply_of_ne_zero
+#print axioms PsiQ2.apH_one
+#print axioms PsiQ2.apH_mul_of_ne_zero
+#print axioms PsiQ2.apH_isMultiplicative
+#print axioms PsiQ2.apH_prime_pow
+#print axioms PsiQ2.apH_nonneg
+#print axioms PsiQ2.apRadPowerSum
+#print axioms PsiQ2.apRadPowerSum_apply
+#print axioms PsiQ2.apRadPowerSum_one
+#print axioms PsiQ2.ap_dvd_mul_of_coprime_pow_iff
+#print axioms PsiQ2.apRadPowerSum_mul_of_coprime
+#print axioms PsiQ2.apRadPowerSum_isMultiplicative
+#print axioms PsiQ2.apRadPowerSum_eq_prod_primeFactors
+#print axioms PsiQ2.apRadPowerSum_prime
+#print axioms PsiQ2.apRadPowerSum_nonneg
+#print axioms PsiQ2.sum_apNu_pow_succ_le_div_one_sub
+#print axioms PsiQ2.primesAPBoundingSieve_selbergTerms_eq_prod
+#print axioms PsiQ2.apRadPowerSum_le_primesAPSelbergTerms
+#print axioms PsiQ2.apSquarefreeUpto
+#print axioms PsiQ2.dvd_primorialExcept_of_squarefree_le_notdvd
+#print axioms PsiQ2.truncatedSelbergDenominator_primesAP_eq_sum_squarefree_except
+#print axioms PsiQ2.Icc_notdvd_subset_biUnion_powerBlock_except
+#print axioms PsiQ2.sum_apH_Icc_notdvd_le_sum_squarefree_radPowerSum_except
+#print axioms PsiQ2.sum_squarefree_radPowerSum_le_truncatedSelbergDenominator_primesAP
+#print axioms PsiQ2.sum_apH_Icc_notdvd_le_truncatedSelbergDenominator_primesAP
+#print axioms PsiQ2.Icc_filter_dvd_eq_image_mul
+#print axioms PsiQ2.sum_inv_Icc_dvd_eq_sum_inv_mul
+#print axioms PsiQ2.sum_inv_Icc_notdvd_eq_sub
+#print axioms PsiQ2.harmonic_real_eq_sum_Icc
+#print axioms PsiQ2.sum_inv_mul_eq_inv_mul_sum
+#print axioms PsiQ2.log_natDiv_le_log
+#print axioms PsiQ2.sum_inv_notdvd_ge_one_sub_inv_mul_log_sub_one
+#print axioms PsiQ2.sum_apH_Icc_notdvd_eq_sum_inv
+#print axioms PsiQ2.truncatedSelbergDenominator_primesAP_ge_log
+#print axioms PsiQ2.apSeventhDyadic
+#print axioms PsiQ2.apSeventhDyadic_pos
+#print axioms PsiQ2.apSeventhDyadic_pow_seven_le
+#print axioms PsiQ2.log_apSeventhDyadic_ge
+#print axioms PsiQ2.log_le_rpow_div
+#print axioms PsiQ2.primeCountingAP_le_truncated_optimal_crude
+#print axioms PsiQ2.natCast_div_ge_half_div
+#print axioms PsiQ2.rpow_le_mul_div_log_of_log_le_complement
+#print axioms PsiQ2.apSeventhDyadic_cast_le_rpow_seventh
+#print axioms PsiQ2.apSeventhDyadic_pow_six_le_rpow
+#print axioms PsiQ2.log_apSeventhDyadic_ge_eighth_log_of_half
+#print axioms PsiQ2.truncatedSelbergDenominator_primesAP_half_lower
+#print axioms PsiQ2.apSeventhDyadic_pow_six_le_seven_mul_div_log
+#print axioms PsiQ2.apSeventhDyadic_add_one_le_seven_thirds_mul_div_log
+#print axioms PsiQ2.div_half_one_sub_inv_log_eq
+#print axioms PsiQ2.primesAP_main_le_sixteen_target
+#print axioms PsiQ2.div_log_le_brun_titchmarsh_scale
+#print axioms PsiQ2.brunTitchmarshY0
+#print axioms PsiQ2.primeCountingAP_le_twentySix
+#print axioms PsiQ2.primeCountingAP_le
+#print axioms PsiQ2.sgFactorIntervalCount
+#print axioms PsiQ2.sgFactorIntervalCount_le_sum_primeCountingAP
+#print axioms PsiQ2.not_dvd_sgCompanionResidue
+#print axioms PsiQ2.mem_sgPrimePowerInterval_cast_le_rpow
+#print axioms PsiQ2.log_div_ge_one_sub_mul_log_of_le_rpow
+#print axioms PsiQ2.rpow_one_sub_le_div_of_le_rpow
+#print axioms PsiQ2.primeCountingAP_sgCompanion_le_width_pointwise
+#print axioms PsiQ2.sgFactorIntervalX0
+#print axioms PsiQ2.brunTitchmarsh_input_of_mem_sgPrimePowerInterval
+#print axioms PsiQ2.sgFactorIntervalCount_le_width_factor_mul_sum_inv
+#print axioms PsiQ2.sgFactorIntervalCount_le
+#print axioms PsiQ2.exists_width_witness
+#print axioms PsiQ2.sgFactorIntervalCount_le_eventually
+#print axioms PsiQ2.sgFactorIntervalCount_isBigO
