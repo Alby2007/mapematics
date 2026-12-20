@@ -90,6 +90,84 @@ theorem eulerMascheroni_add_log_le_harmonic {n : ℕ} (hn : 1 ≤ n) :
   simp [Real.eulerMascheroniSeq', hn0] at h
   linarith
 
+theorem half_log_odd_step {b : ℝ} (hb : 0 < b) :
+    (1 / 2 : ℝ) * (Real.log (b + 2) - Real.log b) ≤ 1 / b := by
+  have hb2pos : 0 < b + 2 := by positivity
+  have hlogdiff : Real.log (b + 2) - Real.log b = Real.log ((b + 2) / b) := by
+    rw [Real.log_div hb2pos.ne' hb.ne']
+  have hratio : (b + 2) / b = 1 + 2 / b := by
+    field_simp [hb.ne']
+  have hlogle : Real.log ((b + 2) / b) ≤ 2 / b := by
+    rw [hratio]
+    have h := Real.log_le_sub_one_of_pos (show 0 < 1 + 2 / b by positivity)
+    linarith
+  rw [hlogdiff]
+  have hdiv : (2 : ℝ) / b = 2 * (1 / b) := by ring
+  rw [hdiv] at hlogle
+  nlinarith
+
+theorem sum_range_inv_odd_eq_sum_inv_odd (N : ℕ) :
+    (∑ j ∈ Finset.range ((N + 1) / 2),
+      (1 : ℝ) / ((2 * j + 1 : ℕ) : ℝ)) =
+      ∑ a ∈ sgOddUpto N, (1 : ℝ) / a := by
+  rw [sgOddUpto_eq_image]
+  rw [Finset.sum_image]
+  · intro a ha b hb hab
+    change 2 * a + 1 = 2 * b + 1 at hab
+    omega
+
+theorem half_log_two_mul_add_one_add_c_le_sum_range {m : ℕ} (hm : 1 ≤ m) :
+    (1 / 2 : ℝ) * Real.log (2 * (m : ℝ) + 1) +
+        (1 - (1 / 2 : ℝ) * Real.log 3) ≤
+      ∑ j ∈ Finset.range m,
+        (1 : ℝ) / ((2 * j + 1 : ℕ) : ℝ) := by
+  induction m, hm using Nat.le_induction with
+  | base =>
+      norm_num [Finset.sum_range_succ]
+  | succ m hm ih =>
+      rw [Finset.sum_range_succ]
+      have hmreal : (((m + 1 : ℕ) : ℝ)) = (m : ℝ) + 1 := by norm_num
+      rw [hmreal]
+      have hbpos : 0 < (2 * (m : ℝ) + 1) := by positivity
+      have hstep0 := half_log_odd_step (b := 2 * (m : ℝ) + 1) hbpos
+      have hcastterm : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by norm_num
+      rw [hcastterm]
+      have hstep : (1 / 2 : ℝ) *
+          (Real.log (2 * ((m : ℝ) + 1) + 1) -
+            Real.log (2 * (m : ℝ) + 1)) ≤
+          (1 : ℝ) / (2 * (m : ℝ) + 1) := by
+        have harg : (2 * (m : ℝ) + 1) + 2 = 2 * ((m : ℝ) + 1) + 1 := by ring
+        rw [← harg]
+        exact hstep0
+      have htarget : (1 / 2 : ℝ) * Real.log (2 * ((m : ℝ) + 1) + 1) +
+            (1 - (1 / 2 : ℝ) * Real.log 3) ≤
+          (1 / 2 : ℝ) * Real.log (2 * (m : ℝ) + 1) +
+            (1 - (1 / 2 : ℝ) * Real.log 3) +
+            (1 : ℝ) / (2 * (m : ℝ) + 1) := by
+        linarith
+      exact htarget.trans (add_le_add ih le_rfl)
+
+theorem half_log_succ_add_c_le_sum_inv_odd {N : ℕ} (hN : 1 ≤ N) :
+    (1 / 2 : ℝ) * Real.log ((N + 1 : ℕ) : ℝ) +
+        (1 - (1 / 2 : ℝ) * Real.log 3) ≤
+      ∑ a ∈ sgOddUpto N, (1 : ℝ) / a := by
+  let m : ℕ := (N + 1) / 2
+  have hm1 : 1 ≤ m := by omega
+  have hmain := half_log_two_mul_add_one_add_c_le_sum_range hm1
+  rw [sum_range_inv_odd_eq_sum_inv_odd N] at hmain
+  change (1 / 2 : ℝ) * Real.log (2 * (m : ℝ) + 1) +
+      (1 - (1 / 2 : ℝ) * Real.log 3) ≤
+    ∑ a ∈ sgOddUpto N, (1 : ℝ) / a at hmain
+  have hNle : (N + 1 : ℕ) ≤ 2 * m + 1 := by
+    dsimp [m]
+    omega
+  have hN1pos : 0 < ((N + 1 : ℕ) : ℝ) := by positivity
+  have hNleR : ((N + 1 : ℕ) : ℝ) ≤ 2 * (m : ℝ) + 1 := by exact_mod_cast hNle
+  have hlogle : Real.log ((N + 1 : ℕ) : ℝ) ≤
+      Real.log (2 * (m : ℝ) + 1) := Real.log_le_log hN1pos hNleR
+  nlinarith
+
+
 /-- Uniform lower bound for the odd reciprocal sum, with the correct leading
 coefficient.  The constant `9/16` is slightly weaker than the asymptotic
 constant but is strong enough for the divisor-sum argument below. -/
