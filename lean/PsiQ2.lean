@@ -76,6 +76,7 @@ import PsiQ2.SophieGermain.BrunTitchmarsh
 import PsiQ2.SophieGermain.BrunTitchmarshExplicit
 import PsiQ2.SophieGermain.SurvivorStructure
 import PsiQ2.SophieGermain.SurvivorWidth
+import PsiQ2.SophieGermain.RoughCompanion
 import PsiQ2.SophieGermain.FullIntervalBound
 import PsiQ2.SophieGermain.ConditionalDensity
 import PsiQ2.GeneralQ.Explicit
