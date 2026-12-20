@@ -1174,6 +1174,74 @@ small-range part would be `(32 log 2)²/14 + 79/14 ≈ 40.8` against `55.2`
 with `x/10 + 6`, but the all-`x` constant is bound by the fixed pieces at
 `≈ 63.8`, not by the small range.
 
+### Brief 41: the small-range cutover and the loss ladder for the denominator
+
+Upper-bound work only.  Two independent investigations.
+
+**Workstream 1 — the free win.**  Brief 40 proved the mod-210 counting bound
+`piSG x ≤ x/14 + 79/14` but judged it useless by comparing at the old `2^32`
+cutover.  Re-optimising the cutover instead: the stronger small-range bound
+lets the cutover move *up* to `2^39`, where the sieve pieces are cheaper
+(the remainder share shrinks as the interval start grows).  With no new
+mathematics beyond what Brief 40 already proved, the all-`x` constant drops
+from 64 to 59.  The numerical cover (`scripts/brief41_ws1_cover.py`) reproduces
+the reviewer's 58.1 exactly: pieces 58.108 at cutover `2^39`, small range
+57.841 — both constraints nearly binding.  The optional mod-2310 analysis
+(adding `n ≢ 0, 5 (mod 11)`: density `9/154`, additive constant `1173/154`,
+both derived by exact count) would give 55.9 numerically, but the per-residue
+kernel computation behind such a proof is measured infeasible — `decide`
+times out even on a single worst-case residue — so it is not formalised.
+
+The new endpoints (`SophieGermain/AllX41.lean`, `RefinedInterval41.lean`):
+
+| endpoint | constant | range | cover |
+| --- | ---: | --- | --- |
+| `piSG_le_59_of_two_le` | 59 | `x ≥ 2` | counting `x/14+79/14` below `2^39` + ten refined fixed intervals below `2^99` + `30` above |
+| `piSG_le_60_of_two_le` | 60 | `x ≥ 2` | round intermediate, immediate from the 59 cover |
+
+The worst piece is `(9; 40, 41)` at `≈ 58.11` (main term 96.1%, divisor
+remainder 3.9%): the denominator main term is still the whole game.
+
+**Workstream 2 — the loss ladder (numerics, finished result).**  The exact
+truncated Selberg denominator `D(R) = Σ_{n : rad(n) ≤ R} sgH(n)` and every
+rung of the ladder down to the proved uniform closed form are tabulated for
+`k = 2…24` (`data/brief41_ladder.csv`, `docs/sg_loss_ladder.md`):
+
+| k | D_exact | T(2,R) | sgHsum | HA | proved form |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 20.34 | 13.33 | 11.81 | 11.64 | 9.61 |
+| 10 | 34.44 | 23.75 | 21.51 | 20.95 | 17.36 |
+| 14 | 58.21 | 42.64 | 39.39 | 37.76 | 32.14 |
+| 19 | 96.14 | 74.35 | 69.80 | 65.93 | 57.82 |
+| 22 | 123.27 | 97.72 | 92.40 | 86.68 | 77.07 |
+
+The losses are now localised precisely.  The multiplicative minorants cost
+almost nothing (`sgHsum/HA ≤ 1.07`); the two structural losses are the
+uniformisation step (`HA/proved ≈ 1.12–1.21` — the proved closed form captures
+only about 81% of the minorant it comes from) and the nonsquarefree mass
+beyond `n ≤ R` (`D/sgHsum ≈ 1.3–1.6`, spread over scales: even the truncation
+at `n ≤ 64R` misses 7–10% of `D`).  The missing mass is dominated by powers
+of 3 and by highly powerful `n` (80–85% of the gap has `n/rad(n) ≥ 8`).
+
+The checkpoint arithmetic is sharp.  Even *perfect* capture of `sgHsum` caps
+the all-`x` cover at 50.1 — the extension into nonsquarefree `n ∈ (R, 2R]` is
+mathematically necessary, not optional.  Perfect capture of the `T(2,R)` mass
+would reach 44.8, but the threshold is unforgiving: passing a cover of 50
+requires capturing at least 88% of that mass in a uniform closed form, while
+the only proved construction in existence captures 81% of the *base* sum and
+the extension machinery (interval lower bounds — absent anywhere in the
+project) would compound the same slack.  The quadratic-plus-linear shape is
+not the bottleneck: the best uniform form of that shape valid over `k = 7…24`
+would capture 99% of the exact mass.  The gap is entirely inside what the
+discrete recursion-exact proof technology delivers — the true sum carries a
+positive linear term (`c1 ≈ +0.19`) that the proved form (`c1 ≈ −0.215`) does
+not, and no discrete proof strategy for it is known.  Kernel-checked finite
+certificates are measured infeasible at any `k` (factorization-driven sums do
+not reduce in the kernel even at 64 terms).  Per the brief's checkpoint rule,
+the sharper-denominator formalisation was not started; the ladder stands as
+the finished numerical result, with the exact remaining formalisation
+obligations recorded in `docs/sg_loss_ladder.md`.
+
 ### Constants table: every public `piSG_le_*` declaration
 
 Compiled by grepping the `SophieGermain/` sources.  All entries are upper
@@ -1183,6 +1251,8 @@ bounds; nothing here is a lower bound or an infinitude statement.
 
 | declaration | constant | range | proof route |
 |---|---:|---|---|
+| `piSG_le_59_of_two_le` | 59 | `x ≥ 2` | counting `x/14+79/14` below `2^39` + ten fixed refined-remainder intervals + `30` above `2^99` (Brief 41) |
+| `piSG_le_60_of_two_le` | 60 | `x ≥ 2` | round intermediate from the 59 cover (Brief 41) |
 | `piSG_le_64_of_two_le` | 64 | `x ≥ 2` | counting `x/10+6` below `2^32` + thirteen fixed refined-remainder intervals + `40` above `2^99` (Brief 40) |
 | `piSG_le_70_of_two_le` | 70 | `x ≥ 2` | round intermediate from the 64 cover (Brief 40) |
 | `piSG_le_80_of_two_le` | 80 | `x ≥ 2` | round intermediate from the 64 cover (Brief 40) |

@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-40`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-41`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -40,14 +40,21 @@ divisor-remainder input: the squarefree sum `S6(y) = Σ 6^{ω(d)}` over
 induction on the number of convolution factors, with no integrals. The new
 endpoints are the all-range constant `64` (with round intermediates `70` and
 `80`), the large-range constant `30` already at `2^99`, and the refined
-`2^160` tail at `28`. These are upper bounds only.
+`2^160` tail at `28`. Brief 41 re-optimises the cover cutover around the
+previously unused mod-210 small-range bound `piSG x ≤ x/14 + 79/14`: the
+small range moves up to `2^39`, where the sieve pieces are cheaper, and the
+all-range constant drops from `64` to `59` (with the round intermediate `60`)
+with no new mathematics. Its loss-ladder analysis of the denominator —
+exact tables, the missing-mass decomposition, and the capture arithmetic of
+the uniform closed form — is in `docs/sg_loss_ladder.md`. These are upper
+bounds only.
 
 ### Formal verification status
 
 - Lean toolchain: `leanprover/lean4:v4.36.0`
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
-  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–40, and
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–41, and
   runs the axiom audit and the proof-term closure check.
 - The principal endpoints report only Lean's standard axioms:
   `propext`, `Classical.choice`, and `Quot.sound`.
@@ -97,16 +104,21 @@ Current proved explicit upper bounds include:
 
 | range | proved bound | principal endpoint |
 |---|---:|---|
+| all `x ≥ 2` | `piSG x ≤ 59 x/(log x)^2` | `piSG_le_59_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 60 x/(log x)^2` | `piSG_le_60_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 64 x/(log x)^2` | `piSG_le_64_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 84 x/(log x)^2` | `piSG_le_84_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 100 x/(log x)^2` | `piSG_le_100_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 110 x/(log x)^2` | `piSG_le_110_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 150 x/(log x)^2` | `piSG_le_150_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 200 x/(log x)^2` | `piSG_le_200_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
+| `x ≥ 2^99` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow99_le` |
 | `x ≥ 2^99` | `piSG x ≤ 48 x/(log x)^2` | `piSG_le_48_of_two_pow99_le` |
 | `x ≥ 2^128` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow128_le` |
 | `x ≥ 2^99` | `piSG x ≤ 80 x/(log x)^2` | `piSG_le_80_of_two_pow99_le` |
+| `x ≥ 2^160` | `piSG x ≤ 28 x/(log x)^2` | `piSG_le_28_of_two_pow160_le` |
 | `x ≥ 2^160` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow160_le` |
 | `x ≥ 2^256` | `piSG x ≤ 30 x/(log x)^2` | `piSG_le_30_of_two_pow256_le` |
 | `x ≥ 2^512` | `piSG x ≤ 24 x/(log x)^2` | `piSG_le_24_of_two_pow512_le` |
@@ -234,7 +246,7 @@ These briefs built and sharpened the analytic-number-theory track:
   every `y ≥ 1`, the all-range constant `64` (intermediates `70`, `80`), the
   refined `2^160` tail at `28`, and the large-range constant `30` at `2^99`.
 
-See `specs/math-atlas-brief-40.md` for the current brief and
+See `specs/math-atlas-brief-41.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
@@ -379,7 +391,7 @@ conjecture/    finite-group conjecture generation, GAP runners, stress-test mach
 viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
-specs/         brief specifications, including the current Brief 40 plan
+specs/         brief specifications, including the current Brief 41 plan
 paper/         current paper drafts and export tooling
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts
