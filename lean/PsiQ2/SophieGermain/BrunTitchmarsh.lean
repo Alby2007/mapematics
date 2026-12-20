@@ -541,7 +541,98 @@ theorem sum_apNu_pow_succ_le_div_one_sub (M : ℕ) {p : ℕ} (hp : p.Prime) :
   rw [Finset.sum_Ico_eq_sum_range] at hgeo
   simpa [pow_one, add_comm] using hgeo
 
+
+theorem primesAPBoundingSieve_selbergTerms_eq_prod {x z ℓ a d : ℕ}
+    (hd : d ∣ primorialExcept z ℓ) :
+    (primesAPBoundingSieve x z ℓ a).selbergTerms d =
+      ∏ p ∈ d.primeFactors, apNu p / (1 - apNu p) := by
+  have hnu : ∏ p ∈ d.primeFactors, apNu p = apNu d :=
+    (primesAPBoundingSieve x z ℓ a).prod_primeFactors_nu hd
+  rw [BoundingSieve.selbergTerms_apply (s := primesAPBoundingSieve x z ℓ a) d]
+  change apNu d * ∏ p ∈ d.primeFactors, (1 - apNu p)⁻¹ =
+    ∏ p ∈ d.primeFactors, apNu p / (1 - apNu p)
+  rw [← hnu, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun p hp => ?_
+  rw [div_eq_mul_inv]
+
+/-- The finite radical expansion is bounded by the Selberg terms of the
+progression sieve. -/
+theorem apRadPowerSum_le_primesAPSelbergTerms (M x z ℓ a : ℕ) {d : ℕ}
+    (hd : d ∣ primorialExcept z ℓ) :
+    apRadPowerSum M d ≤ (primesAPBoundingSieve x z ℓ a).selbergTerms d := by
+  have hsq : Squarefree d :=
+    Squarefree.squarefree_of_dvd hd (primorialExcept_squarefree z ℓ)
+  rw [apRadPowerSum_eq_prod_primeFactors M hsq,
+    primesAPBoundingSieve_selbergTerms_eq_prod hd]
+  refine Finset.prod_le_prod₀ (fun p hp => apRadPowerSum_nonneg M p) fun p hp => ?_
+  have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+  rw [apRadPowerSum_prime M hpp]
+  exact sum_apNu_pow_succ_le_div_one_sub M hpp
+
+/-- Positive squarefree integers up to `R` not divisible by `ℓ`. -/
+def apSquarefreeUpto (R ℓ : ℕ) : Finset ℕ :=
+  (sgSquarefreeUpto R).filter fun d => ¬ ℓ ∣ d
+
+theorem dvd_primorialExcept_of_squarefree_le_notdvd {d z ℓ : ℕ}
+    (hsq : Squarefree d) (hdz : d ≤ z) (hnot : ¬ ℓ ∣ d) :
+    d ∣ primorialExcept z ℓ := by
+  rw [← Nat.prod_primeFactors_of_squarefree hsq]
+  refine Finset.prod_dvd_prod_of_subset d.primeFactors
+    ((Finset.range (z + 1)).filter fun p => p.Prime ∧ p ≠ ℓ) id ?_
+  intro p hp
+  have hpdata := Nat.mem_primeFactors.mp hp
+  have hpprime : p.Prime := hpdata.1
+  have hpdvd : p ∣ d := hpdata.2.1
+  have hdpos : 0 < d := Nat.pos_of_ne_zero hsq.ne_zero
+  have hple : p ≤ z := (Nat.le_of_dvd hdpos hpdvd).trans hdz
+  have hpne : p ≠ ℓ := by
+    intro hp_eq
+    subst p
+    exact hnot hpdvd
+  exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ⟨hpprime, hpne⟩⟩
+
+/-- For sufficiently high sifted height, the truncated progression-sieve
+denominator is the sum over squarefree integers not divisible by `ℓ`. -/
+theorem truncatedSelbergDenominator_primesAP_eq_sum_squarefree_except
+    (x z ℓ a R : ℕ) (hℓ : ℓ.Prime) (hz : R ≤ z) :
+    truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R =
+      ∑ d ∈ apSquarefreeUpto R ℓ,
+        (primesAPBoundingSieve x z ℓ a).selbergTerms d := by
+  have hset : (primorialExcept z ℓ).divisors.filter (fun d => d ≤ R) =
+      apSquarefreeUpto R ℓ := by
+    ext d
+    constructor
+    · intro hd
+      have hddvd : d ∣ primorialExcept z ℓ :=
+        (Nat.mem_divisors.mp (Finset.mem_filter.mp hd).1).1
+      have hdle : d ≤ R := (Finset.mem_filter.mp hd).2
+      have hsq : Squarefree d :=
+        Squarefree.squarefree_of_dvd hddvd (primorialExcept_squarefree z ℓ)
+      have hdpos : 0 < d := Nat.pos_of_mem_divisors (Finset.mem_filter.mp hd).1
+      have hnot : ¬ ℓ ∣ d := by
+        intro hld
+        have hlP : ℓ ∣ primorialExcept z ℓ := hld.trans hddvd
+        have hbad := (prime_dvd_primorialExcept_iff hℓ).mp hlP
+        exact hbad.2 rfl
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hdpos, hdle⟩, hsq⟩, hnot⟩
+    · intro hd
+      have houter := Finset.mem_filter.mp hd
+      have hdata := Finset.mem_filter.mp houter.1
+      have hdpos : 0 < d := (Finset.mem_Icc.mp hdata.1).1
+      have hdle : d ≤ R := (Finset.mem_Icc.mp hdata.1).2
+      have hsq : Squarefree d := hdata.2
+      have hddvd : d ∣ primorialExcept z ℓ :=
+        dvd_primorialExcept_of_squarefree_le_notdvd hsq (hdle.trans hz) houter.2
+      exact Finset.mem_filter.mpr
+        ⟨Nat.mem_divisors.mpr ⟨hddvd, primorialExcept_ne_zero z ℓ⟩, hdle⟩
+  unfold truncatedSelbergDenominator truncatedSelbergCarrier
+  change (∑ d ∈ (primorialExcept z ℓ).divisors.filter (fun d => d ≤ R),
+      (primesAPBoundingSieve x z ℓ a).selbergTerms d) = _
+  rw [hset]
+
 end PsiQ2
+
 
 
 
