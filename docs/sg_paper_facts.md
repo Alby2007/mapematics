@@ -246,6 +246,14 @@ a certified upper bound on the true piece constant.
 | (18; 65, 78) | `[2^65, 2^78)` | 44.8663 |
 | (24; 78, 99) | `[2^78, 2^99)` | 45.0380 |
 
+For the paper tables these certified upper bounds are quoted rounded **up**
+to two decimals (each rounded value therefore remains a certified upper
+bound): 45.04, 45.14, 45.31, 43.16, 43.04, 44.03, 43.59, 44.24, 43.59,
+43.71, 44.14, 44.55, 44.87, 45.04 in the table's order; the worst-piece
+rounded value is 45.31.  The small-range cost at the cutover is quoted as
+`≈ 43.02` (the exact verified value 43.0152).  The 28-cover rounded values
+are 25.66, 25.68, 25.90, 25.57, 26.30, 26.36, 26.26, 26.69, 26.93.
+
 Worst piece `(8; 35, 36)` at 45.3042 — margin 0.696 below the integer 46.
 The numerical (unpadded) cover optimum from `docs/sg_family_bound.md` is
 45.245 at cutover `2^33`, so 46 is the best round numeral the cover permits
