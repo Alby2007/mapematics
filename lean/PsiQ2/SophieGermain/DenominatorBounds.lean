@@ -357,6 +357,27 @@ theorem half_log_sq_sub_one_le_logDivSuccSum {N : ℕ} (hN : 4 ≤ N) :
 
 
 
+
+/-- A tighter upper bound for the unweighted logarithmic reciprocal sum. -/
+theorem logDivSuccSum_le_half_log_sq_add_two {N : ℕ} (hN : 4 ≤ N) :
+    logDivSuccSum N ≤ (Real.log N) ^ 2 / 2 + 2 := by
+  unfold logDivSuccSum
+  have hunion : Finset.range N = Finset.Ico 0 3 ∪ Finset.Ico 3 N := by
+    rw [Finset.range_eq_Ico]
+    exact (Finset.Ico_union_Ico_eq_Ico (by omega : 0 ≤ 3) (by omega : 3 ≤ N)).symm
+  rw [hunion, Finset.sum_union (Finset.Ico_disjoint_Ico_consecutive 0 3 N)]
+  have hfirst :
+      (∑ j ∈ Finset.Ico 0 3,
+        Real.log ((j + 1 : ℕ) : ℝ) / ((j + 1 : ℕ) : ℝ)) ≤ 2 := by
+    rw [Nat.Ico_zero_eq_range]
+    norm_num [Finset.sum_range_succ]
+    have h2 := log_div_nat_succ_le_one 1
+    have h3 := log_div_nat_succ_le_one 2
+    norm_num at h2 h3 ⊢
+    linarith
+  have htail := sum_Ico_three_log_div_succ_le hN
+  linarith
+
 /-- The odd weighted reciprocal sum reindexed by the first odd integers. -/
 theorem oddLogDivSum_eq_range_weighted (N : ℕ) :
     oddLogDivSum N =
@@ -375,7 +396,7 @@ is exact. -/
 theorem oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
     {N : ℕ} (hN : 32 ≤ N) :
     oddLogDivSum N ≤
-      (Real.log N) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log N + 7 := by
+      (Real.log N) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log N + 3 := by
   rw [oddLogDivSum_eq_range_weighted]
   set m : ℕ := (N + 1) / 2 with hm
   have hm16 : 16 ≤ m := by
@@ -386,9 +407,9 @@ theorem oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
   rw [sum_range_log_div_two_mul_add_one_eq_weighted_sub]
   change logDivSuccSum (2 * m) - (1 / 2 : ℝ) * logDivSuccSum m -
       (1 / 2 : ℝ) * Real.log 2 * (harmonic m : ℝ) ≤
-    (Real.log N) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log N + 7
-  have hA2 := sum_range_log_div_succ_le_half_log_sq_add_six (2 * m)
-  change logDivSuccSum (2 * m) ≤ (Real.log (2 * m : ℕ)) ^ 2 / 2 + 6 at hA2
+    (Real.log N) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log N + 3
+  have hA2 := logDivSuccSum_le_half_log_sq_add_two (N := 2 * m) (by omega)
+  change logDivSuccSum (2 * m) ≤ (Real.log (2 * m : ℕ)) ^ 2 / 2 + 2 at hA2
   have hA1 := half_log_sq_sub_one_le_logDivSuccSum (N := m) hm4
   have hH : Real.eulerMascheroniConstant + Real.log m < (harmonic m : ℝ) := by
     apply eulerMascheroni_add_log_le_harmonic
@@ -405,7 +426,7 @@ theorem oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
     rwa [Real.log_exp] at hlt
   have hexpanded : logDivSuccSum (2 * m) - (1 / 2 : ℝ) * logDivSuccSum m -
         (1 / 2 : ℝ) * Real.log 2 * (harmonic m : ℝ) ≤
-      (Real.log m) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log 2 * Real.log m + 7 := by
+      (Real.log m) ^ 2 / 4 + (1 / 2 : ℝ) * Real.log 2 * Real.log m + 3 := by
     rw [hlog2m] at hA2
     nlinarith
   have hmle : m ≤ N := by
@@ -424,6 +445,271 @@ theorem oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
     nlinarith
   exact hexpanded.trans (by nlinarith)
 
+
+
+/-- Lower expansion of the one-sided odd hyperbola rectangle using the sharp
+finite odd harmonic bound.  The positive `17/16` shift is the part of the
+constant harmonic term retained after integer-division rounding. -/
+theorem half_log_add_margin_mul_recip_sub_logdiv_le_rectangle
+    {R : ℕ} (hR : 1024 ≤ R) :
+    (1 / 2 : ℝ) *
+        ((Real.log R + (17 / 16 : ℝ)) *
+          (∑ a ∈ sgOddUpto (Nat.sqrt R), (1 : ℝ) / a) -
+          oddLogDivSum (Nat.sqrt R)) ≤
+      oddHyperbolaRectangleSum R := by
+  classical
+  let q : ℕ := Nat.sqrt R
+  let H : ℝ := ∑ a ∈ sgOddUpto q, (1 : ℝ) / a
+  let T : ℝ := oddLogDivSum q
+  have hq32 : 32 ≤ q := by
+    dsimp [q]
+    exact Nat.le_sqrt.mpr (by omega : 32 * 32 ≤ R)
+  have hqpos : 0 < q := by omega
+  have hqposR : (0 : ℝ) < q := by positivity
+  unfold oddHyperbolaRectangleSum
+  rw [sgOddSquareSide_eq_oddUpto_sqrt]
+  change (1 / 2 : ℝ) * ((Real.log R + (17 / 16 : ℝ)) * H - T) ≤
+    ∑ a ∈ sgOddUpto q,
+      (1 : ℝ) / a * (∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b)
+  have hpoint : ∀ a ∈ sgOddUpto q,
+      (1 : ℝ) / a * ((1 / 2 : ℝ) *
+          (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ))) ≤
+        (1 : ℝ) / a * (∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b) := by
+    intro a ha
+    have hdata := Finset.mem_filter.mp ha
+    have haI := Finset.mem_Icc.mp hdata.1
+    have hapos : 0 < a := haI.1
+    have haq : a ≤ q := haI.2
+    have haposreal : (0 : ℝ) < a := by positivity
+    have hRpos : 0 < R := by omega
+    have hqa : q * a ≤ R := by
+      calc
+        q * a ≤ q * q := Nat.mul_le_mul_left q haq
+        _ ≤ R := Nat.sqrt_le R
+    have hqdiv : q ≤ R / a := (Nat.le_div_iff_mul_le hapos).mpr hqa
+    have hn32 : 32 ≤ R / a := hq32.trans hqdiv
+    have hnpos : 0 < R / a := by omega
+    set M : ℕ := R / a with hM
+    have hMpos : 0 < (M : ℝ) := by positivity
+    have hqM : (q : ℝ) ≤ M := by exact_mod_cast hqdiv
+    -- Integer division loses less than a multiplicative factor `1 + 1/q`.
+    have hlt_nat : R < (M + 1) * a := by
+      dsimp [M]
+      have hlt := Nat.div_lt_iff_lt_mul hapos |>.mp (Nat.lt_succ_self (R / a))
+      simpa [Nat.succ_eq_add_one, mul_comm, mul_left_comm] using hlt
+    have hlt_real : (R : ℝ) / a < (M : ℝ) + 1 := by
+      have hltcast : (R : ℝ) < ((M + 1) * a : ℕ) := by exact_mod_cast hlt_nat
+      have hcast : (((M + 1) * a : ℕ) : ℝ) = ((M : ℝ) + 1) * a := by norm_num
+      rw [hcast] at hltcast
+      exact (div_lt_iff₀ haposreal).mpr (by simpa [mul_comm] using hltcast)
+    have hM1le : (M : ℝ) + 1 ≤ (M : ℝ) * (1 + 1 / (q : ℝ)) := by
+      have hfrac : (1 : ℝ) ≤ (M : ℝ) / q := by
+        rw [le_div_iff₀ hqposR]
+        simpa using hqM
+      calc
+        (M : ℝ) + 1 ≤ (M : ℝ) + (M : ℝ) / q := by linarith
+        _ = (M : ℝ) * (1 + 1 / (q : ℝ)) := by ring
+    have hfloorlog : Real.log ((R : ℝ) / a) ≤
+        Real.log M + 1 / (q : ℝ) := by
+      have hupper : (R : ℝ) / a < (M : ℝ) * (1 + 1 / (q : ℝ)) :=
+        hlt_real.trans_le hM1le
+      have hleftpos : 0 < (R : ℝ) / a := by positivity
+      have hloglt := Real.log_le_log hleftpos hupper.le
+      have hfacpos : 0 < (M : ℝ) * (1 + 1 / (q : ℝ)) := by positivity
+      have hlogfac : Real.log ((M : ℝ) * (1 + 1 / (q : ℝ))) =
+          Real.log M + Real.log (1 + 1 / (q : ℝ)) := by
+        rw [Real.log_mul hMpos.ne' (by positivity)]
+      have hlog1p : Real.log (1 + 1 / (q : ℝ)) ≤ 1 / (q : ℝ) := by
+        have h := Real.log_le_sub_one_of_pos (show 0 < 1 + 1 / (q : ℝ) by positivity)
+        linarith
+      linarith
+    have hoddlower := half_log_add_nine_sixteenth_le_sum_inv_odd (N := M) hn32
+    have hinner : (1 / 2 : ℝ) *
+          (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ)) ≤
+        ∑ b ∈ sgOddUpto M, (1 : ℝ) / b := by
+      have hq32real : (32 : ℝ) ≤ q := by exact_mod_cast hq32
+      have hinvq : 1 / (2 * (q : ℝ)) ≤ 1 / 64 := by
+        have hq64 : (64 : ℝ) ≤ 2 * q := by linarith
+        apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 64) hq64
+      have hfloorhalf : (1 / 2 : ℝ) * Real.log ((R : ℝ) / a) ≤
+          (1 / 2 : ℝ) * Real.log M + 1 / (2 * (q : ℝ)) := by
+        have hhalfq : 1 / (2 * (q : ℝ)) = (1 / 2 : ℝ) * (1 / (q : ℝ)) := by ring
+        rw [hhalfq]
+        linarith
+      have hmargin : 1 / (2 * (q : ℝ)) ≤ 1 / 32 := by
+        linarith
+      have htarget_le : (1 / 2 : ℝ) *
+            (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ)) ≤
+          (1 / 2 : ℝ) * Real.log M + (9 / 16 : ℝ) := by
+        linarith
+      exact htarget_le.trans hoddlower
+    exact mul_le_mul_of_nonneg_left hinner (by positivity : 0 ≤ (1 : ℝ) / a)
+  have hsum := Finset.sum_le_sum hpoint
+  have halgebra :
+      (∑ a ∈ sgOddUpto q,
+        (1 : ℝ) / a * ((1 / 2 : ℝ) *
+          (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ)))) =
+        (1 / 2 : ℝ) * ((Real.log R + (17 / 16 : ℝ)) * H - T) := by
+    have hrewrite :
+        (∑ a ∈ sgOddUpto q,
+          (1 : ℝ) / a * ((1 / 2 : ℝ) *
+            (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ)))) =
+          ∑ a ∈ sgOddUpto q,
+            (1 / 2 : ℝ) *
+              ((Real.log R + (17 / 16 : ℝ)) / a - Real.log a / a) := by
+      refine Finset.sum_congr rfl fun a ha => ?_
+      have hdata := Finset.mem_filter.mp ha
+      have haI := Finset.mem_Icc.mp hdata.1
+      have haposnat : 0 < a := haI.1
+      have haposreal : (0 : ℝ) < a := by exact_mod_cast haposnat
+      have hRposreal : (0 : ℝ) < R := by exact_mod_cast (by omega : 0 < R)
+      have hlogdiv : Real.log ((R : ℝ) / a) = Real.log R - Real.log a := by
+        rw [Real.log_div (ne_of_gt hRposreal) (ne_of_gt haposreal)]
+      rw [hlogdiv]
+      ring
+    rw [hrewrite]
+    calc
+      (∑ a ∈ sgOddUpto q,
+          (1 / 2 : ℝ) *
+            ((Real.log R + (17 / 16 : ℝ)) / a - Real.log a / a)) =
+          (1 / 2 : ℝ) *
+            (∑ a ∈ sgOddUpto q,
+              ((Real.log R + (17 / 16 : ℝ)) / a - Real.log a / a)) := by
+        rw [Finset.mul_sum]
+      _ = (1 / 2 : ℝ) *
+            ((∑ a ∈ sgOddUpto q, (Real.log R + (17 / 16 : ℝ)) / a) -
+              ∑ a ∈ sgOddUpto q, Real.log a / a) := by
+        rw [Finset.sum_sub_distrib]
+      _ = (1 / 2 : ℝ) * ((Real.log R + (17 / 16 : ℝ)) * H - T) := by
+        congr 1
+        congr 1
+        · calc
+            (∑ a ∈ sgOddUpto q, (Real.log R + (17 / 16 : ℝ)) / a) =
+                ∑ a ∈ sgOddUpto q,
+                  (Real.log R + (17 / 16 : ℝ)) * ((1 : ℝ) / a) := by
+              refine Finset.sum_congr rfl fun a ha => ?_
+              ring
+            _ = (Real.log R + (17 / 16 : ℝ)) * H := by
+              dsimp [H]
+              rw [← Finset.mul_sum]
+  calc
+    (1 / 2 : ℝ) * ((Real.log R + (17 / 16 : ℝ)) * H - T) =
+        ∑ a ∈ sgOddUpto q,
+          (1 : ℝ) / a * ((1 / 2 : ℝ) *
+            (Real.log ((R : ℝ) / a) + (17 / 16 : ℝ))) :=
+      halgebra.symm
+    _ ≤ ∑ a ∈ sgOddUpto q,
+        (1 : ℝ) / a * (∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b) := hsum
+
+
+/-- The integer square root loses only a reciprocal logarithmic amount. -/
+theorem half_log_sub_inv_nat_sqrt_le_log_nat_sqrt {R : ℕ} (hR : 1 ≤ R) :
+    Real.log R / 2 - 1 / (Nat.sqrt R : ℝ) ≤ Real.log (Nat.sqrt R : ℝ) := by
+  have hqposnat : 0 < Nat.sqrt R := by rwa [Nat.sqrt_pos]
+  have hqpos : 0 < (Nat.sqrt R : ℝ) := by positivity
+  have hRpos : 0 < (R : ℝ) := by positivity
+  have hlt : √(R : ℝ) < (Nat.sqrt R : ℝ) + 1 :=
+    Real.real_sqrt_lt_nat_sqrt_succ
+  have hfactor : (Nat.sqrt R : ℝ) + 1 =
+      (Nat.sqrt R : ℝ) * (1 + 1 / (Nat.sqrt R : ℝ)) := by
+    field_simp [hqpos.ne']
+  have hupper : √(R : ℝ) <
+      (Nat.sqrt R : ℝ) * (1 + 1 / (Nat.sqrt R : ℝ)) := by
+    rwa [hfactor] at hlt
+  have hsqrtpos : 0 < √(R : ℝ) := Real.sqrt_pos.mpr hRpos
+  have hlogle := Real.log_le_log hsqrtpos hupper.le
+  have hlogsqrt : Real.log (√(R : ℝ)) = Real.log R / 2 := Real.log_sqrt hRpos.le
+  have hlogmul : Real.log ((Nat.sqrt R : ℝ) * (1 + 1 / (Nat.sqrt R : ℝ))) =
+      Real.log (Nat.sqrt R : ℝ) + Real.log (1 + 1 / (Nat.sqrt R : ℝ)) := by
+    rw [Real.log_mul hqpos.ne' (by positivity)]
+  have hlog1p : Real.log (1 + 1 / (Nat.sqrt R : ℝ)) ≤ 1 / (Nat.sqrt R : ℝ) := by
+    have h := Real.log_le_sub_one_of_pos
+      (show 0 < 1 + 1 / (Nat.sqrt R : ℝ) by positivity)
+    linarith
+  linarith
+
+/-- The sharp finite lower bound for the weighted odd divisor sum.  No linear
+negative term is needed from `2^24` onward. -/
+theorem oddTauSum_ge_log_sq_div_eight {R : ℕ} (hR : 2 ^ 24 ≤ R) :
+    (Real.log R) ^ 2 / 8 ≤
+      ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
+  classical
+  let q : ℕ := Nat.sqrt R
+  let H : ℝ := ∑ a ∈ sgOddUpto q, (1 : ℝ) / a
+  let T : ℝ := oddLogDivSum q
+  let L : ℝ := Real.log R
+  let l : ℝ := Real.log q
+  have hq4096 : 4096 ≤ q := by
+    dsimp [q]
+    exact Nat.le_sqrt.mpr (by omega : 4096 * 4096 ≤ R)
+  have hq32 : 32 ≤ q := by omega
+  have hq1 : 1 ≤ q := by omega
+  have hrect := half_log_add_margin_mul_recip_sub_logdiv_le_rectangle
+    (R := R) (by omega : 1024 ≤ R)
+  have hgeom := sum_oddHyperbolaPairs_eq_two_mul_rectangle_sub_sq R
+  rw [sgOddSquareSide_eq_oddUpto_sqrt R] at hgeom
+  change (1 / 2 : ℝ) * ((L + (17 / 16 : ℝ)) * H - T) ≤
+    oddHyperbolaRectangleSum R at hrect
+  have hE : (L + (17 / 16 : ℝ)) * H - T - H ^ 2 ≤
+      ∑ p ∈ oddHyperbolaPairs R, (1 : ℝ) / (p.1 * p.2) := by
+    nlinarith
+  have hHlow0 := half_log_add_nine_sixteenth_le_sum_inv_odd (N := q) hq32
+  change (1 / 2 : ℝ) * l + (9 / 16 : ℝ) ≤ H at hHlow0
+  have hHupper0 := sum_inv_odd_le_half_log_add_three_quarters (N := q) hq32
+  change H ≤ (1 / 2 : ℝ) * l + (3 / 4 : ℝ) at hHupper0
+  have hTupper0 := oddLogDivSum_le_quarter_log_sq_add_half_log_add_seven
+    (N := q) hq32
+  change T ≤ l ^ 2 / 4 + (1 / 2 : ℝ) * l + 3 at hTupper0
+  have hlogqle : l ≤ L / 2 := by
+    dsimp [l, L, q]
+    exact log_nat_sqrt_le_half_log (R := R) (by omega : 1 ≤ R)
+  have hsqrtlow := half_log_sub_inv_nat_sqrt_le_log_nat_sqrt (R := R)
+    (by omega : 1 ≤ R)
+  change L / 2 - 1 / (q : ℝ) ≤ l at hsqrtlow
+  have hq4096real : (4096 : ℝ) ≤ q := by exact_mod_cast hq4096
+  have hinvq : 1 / (q : ℝ) ≤ 1 / 4096 := by
+    apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 4096) hq4096real
+  have hqnonnegreal : (1 : ℝ) ≤ q := by exact_mod_cast hq1
+  have hlnonneg : 0 ≤ l := by
+    dsimp [l]
+    exact Real.log_nonneg hqnonnegreal
+  have hHnonneg : 0 ≤ H := by
+    dsimp [H]
+    refine Finset.sum_nonneg fun a ha => ?_
+    positivity
+  have h2l_le_L : 2 * l ≤ L := by linarith
+  have hE2 : (2 * l + (17 / 16 : ℝ)) * H - T - H ^ 2 ≤
+      ∑ p ∈ oddHyperbolaPairs R, (1 : ℝ) / (p.1 * p.2) := by
+    nlinarith
+  have hfactornonneg : 0 ≤ 2 * l + (17 / 16 : ℝ) := by linarith
+  have hHmul : (2 * l + (17 / 16 : ℝ)) *
+        ((1 / 2 : ℝ) * l + (9 / 16 : ℝ)) ≤
+      (2 * l + (17 / 16 : ℝ)) * H :=
+    mul_le_mul_of_nonneg_left hHlow0 hfactornonneg
+  have hHsq : H ^ 2 ≤ ((1 / 2 : ℝ) * l + (3 / 4 : ℝ)) ^ 2 := by
+    exact pow_le_pow_left₀ hHnonneg hHupper0 2
+  have hpoly : l ^ 2 / 2 + (13 / 32 : ℝ) * l - (759 / 256 : ℝ) ≤
+      ∑ p ∈ oddHyperbolaPairs R, (1 : ℝ) / (p.1 * p.2) := by
+    nlinarith
+  have hRreal : ((2 ^ 24 : ℕ) : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hlogRmin : (16.6 : ℝ) ≤ L := by
+    have hlogmono : Real.log ((2 ^ 24 : ℕ) : ℝ) ≤ L := by
+      dsimp [L]
+      exact Real.log_le_log (by positivity) hRreal
+    have hpowlog : Real.log ((2 ^ 24 : ℕ) : ℝ) = 24 * Real.log 2 := by
+      have hcast : ((2 ^ 24 : ℕ) : ℝ) = (2 : ℝ) ^ 24 := by norm_num
+      rw [hcast, Real.log_pow]
+      norm_num
+    have hlog2lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+    rw [hpowlog] at hlogmono
+    norm_num at hlogmono ⊢
+    linarith
+  have hdelta1 : L / 2 - l ≤ 1 / 4096 := by linarith
+  have hfinalpoly : L ^ 2 / 8 ≤
+      l ^ 2 / 2 + (13 / 32 : ℝ) * l - (759 / 256 : ℝ) := by
+    nlinarith
+  have hhyp := hfinalpoly.trans hpoly
+  rwa [sum_oddHyperbolaPairs_eq_sum_odd_tau_div R] at hhyp
 
 
 end PsiQ2
