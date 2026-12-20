@@ -712,4 +712,183 @@ theorem oddTauSum_ge_log_sq_div_eight {R : ℕ} (hR : 2 ^ 24 ≤ R) :
   rwa [sum_oddHyperbolaPairs_eq_sum_odd_tau_div R] at hhyp
 
 
+/-! ## Two-adic dyadic denominator estimates -/
+
+theorem sgH_two : sgH 2 = (1 / 2 : ℝ) := by
+  have hp : Nat.Prime 2 := Nat.prime_two
+  have h := sgH_prime_pow (p := 2) (k := 1) hp
+  rw [pow_one] at h
+  rw [h, sgNu_apply_prime hp]
+  simp
+
+theorem even_upto_eq_image_two (R : ℕ) :
+    (Finset.Icc 1 R).filter Even =
+      (Finset.Icc 1 (R / 2)).image (fun m => 2 * m) := by
+  ext n
+  constructor
+  · intro hn
+    have hdata := Finset.mem_filter.mp hn
+    have hnI := Finset.mem_Icc.mp hdata.1
+    have hndvd : 2 ∣ n := even_iff_two_dvd.mp hdata.2
+    rcases hndvd with ⟨m, rfl⟩
+    have hmpos : 0 < m := by omega
+    have hmle : m ≤ R / 2 := by
+      rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 2)]
+      omega
+    exact Finset.mem_image.mpr ⟨m, Finset.mem_Icc.mpr ⟨hmpos, hmle⟩, rfl⟩
+  · intro hn
+    rcases Finset.mem_image.mp hn with ⟨m, hm, rfl⟩
+    have hmI := Finset.mem_Icc.mp hm
+    refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, ?_⟩, ?_⟩
+    · have h2m : 2 * m ≤ R := by
+        have := (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).mp hmI.2
+        omega
+      exact h2m
+    · exact even_iff_two_dvd.mpr ⟨m, rfl⟩
+
+theorem sum_sgH_even_upto (R : ℕ) :
+    (∑ n ∈ (Finset.Icc 1 R).filter Even, sgH n) =
+      (1 / 2 : ℝ) * ∑ m ∈ Finset.Icc 1 (R / 2), sgH m := by
+  rw [even_upto_eq_image_two]
+  have hinj : Set.InjOn (fun m => 2 * m) ↑(Finset.Icc 1 (R / 2)) := by
+    intro a ha b hb hab
+    change 2 * a = 2 * b at hab
+    omega
+  rw [Finset.sum_image (f := fun n : ℕ => (sgH n : ℝ)) hinj]
+  calc
+    (∑ x ∈ Finset.Icc 1 (R / 2), sgH (2 * x)) =
+        ∑ x ∈ Finset.Icc 1 (R / 2), (1 / 2 : ℝ) * sgH x := by
+      refine Finset.sum_congr rfl fun m hm => ?_
+      have hmpos : 0 < m := (Finset.mem_Icc.mp hm).1
+      have h2m0 : 2 * m ≠ 0 := by omega
+      have hm0 : m ≠ 0 := by omega
+      rw [sgH_mul_of_ne_zero (m := 2) (n := m) (by norm_num : 2 ≠ 0) hm0, sgH_two]
+    _ = (1 / 2 : ℝ) * ∑ m ∈ Finset.Icc 1 (R / 2), sgH m := by
+      rw [Finset.mul_sum]
+
+
+noncomputable def sgHIccSum (N : ℕ) : ℝ := ∑ n ∈ Finset.Icc 1 N, sgH n
+noncomputable def sgHOddSum (N : ℕ) : ℝ := ∑ n ∈ sgOddUpto N, sgH n
+
+theorem sgHIccSum_eq_odd_add_half_div_two (R : ℕ) :
+    sgHIccSum R = sgHOddSum R + (1 / 2 : ℝ) * sgHIccSum (R / 2) := by
+  unfold sgHIccSum sgHOddSum sgOddUpto
+  have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.Icc 1 R)
+    (fun n => Odd n) (fun n => sgH n)
+  have hnotset : (Finset.Icc 1 R).filter (fun n => ¬ Odd n) =
+      (Finset.Icc 1 R).filter Even := by
+    ext n
+    simp [not_odd_iff_even]
+  rw [hnotset] at hsplit
+  have heven := sum_sgH_even_upto R
+  linarith
+
+theorem sgHIccSum_two_pow_eq_odd_add_half_pred {k : ℕ} (hk : 1 ≤ k) :
+    sgHIccSum (2 ^ k) =
+      sgHOddSum (2 ^ k) + (1 / 2 : ℝ) * sgHIccSum (2 ^ (k - 1)) := by
+  have hrec := sgHIccSum_eq_odd_add_half_div_two (2 ^ k)
+  have hdiv : (2 ^ k) / 2 = 2 ^ (k - 1) := by
+    have hpow : 2 ^ k = 2 * 2 ^ (k - 1) := by
+      conv_lhs => rw [← Nat.succ_pred_eq_of_pos hk]
+      rw [pow_succ, mul_comm]
+      congr 1
+    nth_rewrite 1 [hpow]
+    exact Nat.mul_div_cancel_left (2 ^ (k - 1)) (by norm_num : 0 < 2)
+  rwa [hdiv] at hrec
+
+
+theorem log_two_pow_nat (k : ℕ) :
+    Real.log ((2 ^ k : ℕ) : ℝ) = (k : ℝ) * Real.log 2 := by
+  have hcast : ((2 ^ k : ℕ) : ℝ) = (2 : ℝ) ^ k := by norm_num
+  rw [hcast, Real.log_pow]
+
+theorem sgHOddSum_le_sgHIccSum (N : ℕ) :
+    sgHOddSum N ≤ sgHIccSum N := by
+  unfold sgHOddSum sgHIccSum
+  exact sum_sgH_odd_le_sum_sgH_Icc N
+
+theorem oddTau_lower_le_sgHOddSum_two_pow {m : ℕ} (hm : 24 ≤ m) :
+    (((m : ℝ) * Real.log 2) ^ 2 / 8) ≤ sgHOddSum (2 ^ m) := by
+  have hpow : 2 ^ 24 ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm
+  have htau := oddTauSum_ge_log_sq_div_eight (R := 2 ^ m) hpow
+  rw [log_two_pow_nat m] at htau
+  unfold sgHOddSum
+  exact htau.trans (sum_tau_div_odd_le_sum_sgH_odd (2 ^ m))
+
+theorem sgHIccSum_two_pow32_base :
+    (((32 : ℝ) * Real.log 2) ^ 2 / 4 - (32 : ℝ) * Real.log 2) ≤
+      sgHIccSum (2 ^ 32) := by
+  have hrec32 := sgHIccSum_two_pow_eq_odd_add_half_pred (k := 32) (by norm_num)
+  have hrec31 := sgHIccSum_two_pow_eq_odd_add_half_pred (k := 31) (by norm_num)
+  norm_num at hrec32 hrec31
+  have hO30le := sgHOddSum_le_sgHIccSum (2 ^ 30)
+  norm_num at hO30le
+  have hchain : sgHOddSum (2 ^ 32) + (1 / 2 : ℝ) * sgHOddSum (2 ^ 31) +
+        (1 / 4 : ℝ) * sgHOddSum (2 ^ 30) ≤ sgHIccSum (2 ^ 32) := by
+    norm_num at hrec32 hrec31 ⊢
+    nlinarith
+  have hO32 := oddTau_lower_le_sgHOddSum_two_pow (m := 32) (by norm_num)
+  have hO31 := oddTau_lower_le_sgHOddSum_two_pow (m := 31) (by norm_num)
+  have hO30 := oddTau_lower_le_sgHOddSum_two_pow (m := 30) (by norm_num)
+  have htlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hthi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+  nlinarith
+
+
+theorem sgHIccSum_two_pow_ge_quarter_log_sq_sub_log {k : ℕ} (hk : 32 ≤ k) :
+    (((k : ℝ) * Real.log 2) ^ 2 / 4 - (k : ℝ) * Real.log 2) ≤
+      sgHIccSum (2 ^ k) := by
+  induction k, hk using Nat.le_induction with
+  | base =>
+      exact sgHIccSum_two_pow32_base
+  | succ k hk ih =>
+      have hrec := sgHIccSum_two_pow_eq_odd_add_half_pred (k := k + 1) (by omega)
+      norm_num at hrec
+      have hO := oddTau_lower_le_sgHOddSum_two_pow (m := k + 1) (by omega)
+      have hkreal : (32 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+      have htlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+      have hthi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+      have hsucccast : (((k + 1 : ℕ) : ℝ)) = (k : ℝ) + 1 := by norm_num
+      rw [hsucccast] at hO ⊢
+      have hstepalg : 0 ≤
+          (((k : ℝ) + 1) * Real.log 2) ^ 2 / 8 +
+            (1 / 2 : ℝ) * (((k : ℝ) * Real.log 2) ^ 2 / 4 -
+              (k : ℝ) * Real.log 2) -
+            ((((k : ℝ) + 1) * Real.log 2) ^ 2 / 4 -
+              ((k : ℝ) + 1) * Real.log 2) := by
+        have hfactor :
+            (((k : ℝ) + 1) * Real.log 2) ^ 2 / 8 +
+              (1 / 2 : ℝ) * (((k : ℝ) * Real.log 2) ^ 2 / 4 -
+                (k : ℝ) * Real.log 2) -
+              ((((k : ℝ) + 1) * Real.log 2) ^ 2 / 4 -
+                ((k : ℝ) + 1) * Real.log 2) =
+            Real.log 2 * (2 * (k : ℝ) * (2 - Real.log 2) +
+              (8 - Real.log 2)) / 8 := by
+          ring
+        rw [hfactor]
+        have htpos : 0 < Real.log 2 := by linarith
+        have h2mt : 0 < 2 - Real.log 2 := by linarith
+        have h8mt : 0 < 8 - Real.log 2 := by linarith
+        have hkpos : 0 < (k : ℝ) := by linarith
+        have hprod1 : 0 < 2 * (k : ℝ) * (2 - Real.log 2) :=
+          mul_pos (mul_pos (by norm_num) hkpos) h2mt
+        positivity
+      nlinarith
+
+/-- The two-adic denominator lower bound at dyadic truncation levels.  This is
+the permitted fallback form `(log R)^2/4 - c log R`, with the explicit constant
+`c = 1`. -/
+theorem truncatedSelbergDenominator_ge_log_sq_div_four_sub_log
+    (x z k : ℕ) (hz : 2 ^ k ≤ z) (hk : 32 ≤ k) :
+    (Real.log (2 ^ k : ℕ)) ^ 2 / 4 - Real.log (2 ^ k : ℕ) ≤
+      truncatedSelbergDenominator (sgBoundingSieve x z) (2 ^ k) := by
+  rw [log_two_pow_nat k]
+  have hS := sgHIccSum_two_pow_ge_quarter_log_sq_sub_log hk
+  have hR1 : 1 ≤ 2 ^ k := by
+    have hpos : 0 < 2 ^ k := by positivity
+    omega
+  have hden := sum_sgH_Icc_le_truncatedSelbergDenominator x z (2 ^ k) hz hR1
+  exact hS.trans hden
+
+
 end PsiQ2
