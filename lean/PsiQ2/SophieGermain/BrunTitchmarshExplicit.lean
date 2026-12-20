@@ -161,5 +161,62 @@ theorem truncatedSelbergDenominator_primesAP_half_lower
     ring
   linarith
 
+
+/-- The polynomial error term is bounded by seven times the scale
+`u/log u`, uniformly for `u > 1`. -/
+theorem apSeventhDyadic_pow_six_le_seven_mul_div_log {q : ℕ} {u : ℝ}
+    (hq : 0 < q) (hu : 1 < u) (hqu : (q : ℝ) ≤ u) :
+    (apSeventhDyadic q : ℝ) ^ 6 ≤ 7 * u / Real.log u := by
+  have hu0 : 0 < u := zero_lt_one.trans hu
+  have hlogpos : 0 < Real.log u := Real.log_pos hu
+  have hsmall0 := log_le_rpow_div hu0 (show 0 < (1 / 7 : ℝ) by norm_num)
+  have hcoef : ((1 / 7 : ℝ)⁻¹) = 7 := by norm_num
+  have hsmall : Real.log u ≤ 7 * u ^ (1 / 7 : ℝ) := by
+    rwa [hcoef] at hsmall0
+  have hexp : (1 : ℝ) - 6 / 7 = 1 / 7 := by norm_num
+  rw [← hexp] at hsmall
+  have hcomp := rpow_le_mul_div_log_of_log_le_complement
+    (u := u) (r := (6 / 7 : ℝ)) (C := 7) hu0 hlogpos hsmall
+  exact (apSeventhDyadic_pow_six_le_rpow hq hu0 hqu).trans hcomp
+
+/-- The height-loss term `R + 1` is bounded by `7/3` times the scale
+`u/log u`, uniformly for `u > 1`. -/
+theorem apSeventhDyadic_add_one_le_seven_thirds_mul_div_log {q : ℕ} {u : ℝ}
+    (hq : 0 < q) (hu : 1 < u) (hqu : (q : ℝ) ≤ u) :
+    (apSeventhDyadic q : ℝ) + 1 ≤ (7 / 3 : ℝ) * u / Real.log u := by
+  have hu0 : 0 < u := zero_lt_one.trans hu
+  have hlogpos : 0 < Real.log u := Real.log_pos hu
+  have hsmall0 := log_le_rpow_div hu0 (show 0 < (6 / 7 : ℝ) by norm_num)
+  have hcoef : ((6 / 7 : ℝ)⁻¹) = 7 / 6 := by norm_num
+  have hsmall : Real.log u ≤ (7 / 6 : ℝ) * u ^ (6 / 7 : ℝ) := by
+    rwa [hcoef] at hsmall0
+  have hexp : (1 : ℝ) - 1 / 7 = 6 / 7 := by norm_num
+  rw [← hexp] at hsmall
+  have hcomp := rpow_le_mul_div_log_of_log_le_complement
+    (u := u) (r := (1 / 7 : ℝ)) (C := (7 / 6 : ℝ)) hu0 hlogpos hsmall
+  have hRle := (apSeventhDyadic_cast_le_rpow_seventh hq hu0.le hqu).trans hcomp
+  have hR1 : (1 : ℝ) ≤ apSeventhDyadic q := by
+    exact_mod_cast apSeventhDyadic_pos q
+  calc
+    (apSeventhDyadic q : ℝ) + 1 ≤ 2 * (apSeventhDyadic q : ℝ) := by linarith
+    _ ≤ 2 * ((7 / 6 : ℝ) * u / Real.log u) := by
+      exact mul_le_mul_of_nonneg_left hRle (by norm_num)
+    _ = (7 / 3 : ℝ) * u / Real.log u := by ring
+
+/-- Field-algebraic form of the inverse denominator main term. -/
+theorem div_half_one_sub_inv_log_eq (x ℓ R : ℕ) (hℓ : 3 ≤ ℓ)
+    (hlogR : 0 < Real.log (R : ℝ)) :
+    ((x : ℝ) / ℓ) / ((1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ) * Real.log R) =
+      2 * (x : ℝ) / (((ℓ : ℝ) - 1) * Real.log R) := by
+  have hℓne : (ℓ : ℝ) ≠ 0 := by
+    have hp : (0 : ℝ) < ℓ := by exact_mod_cast (by omega : 0 < ℓ)
+    exact ne_of_gt hp
+  have hm1ne : ((ℓ : ℝ) - 1) ≠ 0 := by
+    have h2 : (2 : ℝ) ≤ ℓ := by exact_mod_cast (by omega : 2 ≤ ℓ)
+    linarith
+  have hlogne : Real.log (R : ℝ) ≠ 0 := ne_of_gt hlogR
+  field_simp [hℓne, hm1ne, hlogne]
+
 end PsiQ2
+
 
