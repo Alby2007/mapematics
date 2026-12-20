@@ -41,6 +41,7 @@ import PsiQ2.SophieGermain.FullIntervalBound
 import PsiQ2.SophieGermain.SharpenedError
 import PsiQ2.SophieGermain.RoughCompanion
 import PsiQ2.SophieGermain.Hyperbola
+import PsiQ2.SophieGermain.SharperUpperBound
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -647,6 +648,10 @@ import PsiQ2.SophieGermain.Hyperbola
 #print axioms PsiQ2.sum_tauSix_le_mul_one_add_log_pow_five
 #print axioms PsiQ2.sum_squarefree_six_pow_primeFactors_card_le
 #print axioms PsiQ2.minFacAbove
+#print axioms PsiQ2.minFacAboveNat
+#print axioms PsiQ2.omega_lt_of_minFacAboveNat_of_pow_gt
+#print axioms PsiQ2.floor_add_one_le_of_real_lt
+#print axioms PsiQ2.omega_companion_le_of_rough
 #print axioms PsiQ2.roughCompanionCount
 #print axioms PsiQ2.P2CompanionCount
 #print axioms PsiQ2.sgMDyadic_eighth_pow_mul_log_sq_le_x
@@ -703,3 +708,36 @@ import PsiQ2.SophieGermain.Hyperbola
 #print axioms PsiQ2.truncatedSelbergDenominator_ge_hyperbola_log_sq
 #print axioms PsiQ2.truncatedSelbergDenominator_ge_sixteenth_log_sq_of_seventy_le_log
 
+
+/- Brief 33 fixed-dyadic sharpened upper-bound declarations. -/
+
+#print axioms PsiQ2.primorial_truncated_six_pow_sum_le
+#print axioms PsiQ2.piSG_le_truncated_optimal_sharpened_error
+#print axioms PsiQ2.sgFortyEightDyadic
+#print axioms PsiQ2.sgSharperX0
+#print axioms PsiQ2.sgFortyEightDyadic_pos
+#print axioms PsiQ2.sgFortyEightDyadic_ne_zero
+#print axioms PsiQ2.sgSharperX0_pos
+#print axioms PsiQ2.natLog_ge_8192_of_sgSharperX0_le
+#print axioms PsiQ2.sgFortyEightDyadic_pow25_le_x_pow12
+#print axioms PsiQ2.sgFortyEightDyadic_sq_le_x
+#print axioms PsiQ2.pow175_le_two_pow_sub126_of_8192_le
+#print axioms PsiQ2.pow6_le_two_pow_pred_of_64_le
+#print axioms PsiQ2.log_two_lt_one
+#print axioms PsiQ2.log_x_lt_natLog_succ
+#print axioms PsiQ2.two_pow125_mul_log_pow175_le_x
+#print axioms PsiQ2.sq_log_x_le_sgFortyEightDyadic
+#print axioms PsiQ2.sgFortyEightDyadic_add_one_le_two_mul_x_div_log_sq
+#print axioms PsiQ2.two_le_x_of_sgSharperX0_le
+#print axioms PsiQ2.one_lt_real_x_of_sgSharperX0_le
+#print axioms PsiQ2.one_le_log_x_of_sgSharperX0_le
+#print axioms PsiQ2.sgFortyEightDyadic_error_le_x_div_log_sq
+#print axioms PsiQ2.log_sgFortyEightDyadic
+#print axioms PsiQ2.log_x_lt_natLog_succ_mul_log_two
+#print axioms PsiQ2.nineteen_forty_log_x_le_log_sgFortyEightDyadic
+#print axioms PsiQ2.log_sgFortyEightDyadic_ge_2594
+#print axioms PsiQ2.truncatedSelbergDenominator_ge_ten_div_eightyone_log_sq
+#print axioms PsiQ2.sgFortyEightDyadic_256_le
+#print axioms PsiQ2.sgFortyEightDyadic_main_term_le
+#print axioms PsiQ2.piSG_le_forty_of_sgSharperX0_le
+#print axioms PsiQ2.piSG_le_forty

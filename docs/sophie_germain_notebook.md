@@ -239,7 +239,9 @@ slightly smaller and is padded to `8000`.  The requested existential form is
 `piSG_le`; the asymptotic form is `piSG_isBigO`.  Using mathlib's Chebyshev
 lower bound for the ordinary prime-counting function,
 `piSG_isLittleO_primeCounting` proves that Sophie Germain primes have density
-zero among the primes.
+zero among the primes.  This ninth-root argument is retained as the first
+completed unconditional package; Brief 33's fixed dyadic exponent `48/100`
+sharpening is described in Section 8.
 
 `SophieGermain/Reciprocals.lean` first strengthens the explicit estimate to a
 uniform but numerically weaker form,
@@ -684,6 +686,8 @@ of asymptotic agreement is made from these finite data.
 is
 
 ```lean
+omega_lt_of_minFacAboveNat_of_pow_gt
+omega_companion_le_of_rough
 P2CompanionCount_le_roughCompanionCount
 roughCompanionCount_le
 P2CompanionCount_le
@@ -703,11 +707,25 @@ and bound
 roughCompanionCount x θ ≤ C(θ) x/(log x)^2       for x ≥ x₀(θ).
 ```
 
-This is an upper-sieve statement only.  The formal `P₂` upper bound currently
-uses inclusion in the total rough population rather than the sharper intended
-factor-location argument; since `log(1/(2θ))+1 ≥ 1`, it still has the requested
-interval-shaped scale.  The pointwise `Ω` bound remains structural work in
-progress.  No lower bound is claimed for either population.
+The structural `Ω` statement is completely integer-valued.  First,
+`omega_lt_of_minFacAboveNat_of_pow_gt` says that if every prime factor of `m`
+is at least `y≥2` and `m<y^k`, then `Ω(m)<k`, where `Ω` is represented by
+`m.primeFactorsList.length`.  Its companion corollary
+`omega_companion_le_of_rough` uses `y=⌊x^θ⌋₊+1` and takes the explicit power
+hypothesis
+
+```text
+2n+1 < (⌊x^θ⌋₊+1)^k.
+```
+
+Thus no asymptotic cutoff or real-power comparison is hidden in the structural
+statement.
+
+The density bounds are upper-sieve statements only.  The formal `P₂` upper
+bound currently uses inclusion in the total rough population rather than the
+sharper intended factor-location argument; since `log(1/(2θ))+1 ≥ 1`, it still
+has the requested interval-shaped scale.  No lower bound is claimed for either
+population.
 
 ### Hyperbola denominator and divisor remainder inputs
 
@@ -730,8 +748,64 @@ Two ingredients of the sharper upper-constant package are now formal:
   ```
 
 These replace the box-shaped denominator loss and the crude eighth-power
-remainder loss.  They are inputs to the final upper-bound packaging; the final
-sharper numerical constant for `piSG` is not yet asserted here.
+remainder loss.
+
+### The sharper explicit upper constant
+
+`SophieGermain/SharperUpperBound.lean` now completes the packaging at the fixed
+dyadic power
+
+```text
+R = z = 2^⌊(48/100) log₂ x⌋.
+```
+
+The composed finite sieve estimate is
+
+```text
+piSG x ≤ (R+1) + x/D + R²(log(R²)+1)^5,
+```
+
+where `D` is the truncated Selberg denominator.  At the explicit threshold
+`x ≥ 2^8192`:
+
+- `2594 ≤ log R`, so the hyperbola lower-order terms are absorbed as
+  `(10/81)(log R)^2 ≤ D`;
+- `(19/40)log x ≤ log R`, giving the main-term coefficient
+  `12960/361 ≈ 35.9003`;
+- the divisor remainder is at most `x/(log x)^2`;
+- the additive height `R+1` is at most `2x/(log x)^2`.
+
+The assembled coefficient is therefore `12960/361 + 3 = 14043/361 ≈ 38.9003`,
+and the documented endpoint pads it to
+
+```lean
+piSG_le_forty_of_sgSharperX0_le :
+  piSG x ≤ 40 * x / (log x)^2
+```
+
+for
+
+```text
+x ≥ sgSharperX0 = 2^8192.
+```
+
+The existential form is `piSG_le_forty`.  Thus the constants actually proved
+are `C=40` and `x₀=2^8192`; the internal unpadded coefficient before padding
+is `14043/361`.
+
+For comparison, the Hardy--Littlewood prediction is
+`C_SG x/(log x)^2` with `C_SG≈1.3203236317`.  In the standard prime-pair sieve
+literature, Selberg's upper sieve gives coefficient `8+o(1)` relative to the
+same singular-series normalisation, hence asymptotic leading value
+`8C_SG≈10.5626`.  This is an asymptotic sieve constant, not a completely
+explicit finite-range inequality.  The comparison is recorded, for example, in
+the introduction of Y. Cai and M. Lu, “On the upper bound for `π₂(x)`,”
+*Acta Arithmetica* 110 (2003), 275–298, doi:10.4064/aa110-3-6, which recalls
+Selberg's `8+o(1)` and the Hardy--Littlewood normalisation; the underlying
+sieve method is treated in Halberstam and Richert, *Sieve Methods*, Academic
+Press, 1974.  The explicit uniform constant `40` proved here is therefore much
+larger than the classical asymptotic Selberg constant and much larger than the
+unproved Hardy--Littlewood coefficient; no sharpness claim is made.
 
 Both the `Ω=1` Sophie Germain population and the Chen-type `Ω≤2` population
 are bounded above on the same `x/(log x)^2` scale.  This equality of upper
@@ -766,7 +840,12 @@ No lower bound for either population is proved.
   `SurvivorStructure.lean` and `SurvivorWidth.lean`;
 - the prime-modulus Brun--Titchmarsh inequality in `BrunTitchmarsh.lean` and
   `BrunTitchmarshExplicit.lean`, and the full-population companion-factor
-  interval bounds in `FullIntervalBound.lean`.
+  interval bounds in `FullIntervalBound.lean`;
+- the squarefree divisor-error estimate in `SharpenedError.lean`, the odd
+  hyperbola denominator estimate in `Hyperbola.lean`, the integer
+  rough-companion `Ω` bound and rough/`P₂` upper-scale bounds in
+  `RoughCompanion.lean`, and the fixed-dyadic explicit constant
+  `piSG_le_forty_of_sgSharperX0_le` in `SharperUpperBound.lean`.
 
 ### Conditional Lean, with named hypotheses
 
@@ -800,5 +879,8 @@ No lower bound for either population is proved.
 - the full-population and survivor-comparison tables in
   `data/brief32_full_interval_summary.csv` and
   `data/brief32_full_interval_omega.csv`;
+- the rough-companion distribution and heuristic-comparison tables in
+  `data/brief33_rough_distribution.csv` and
+  `data/brief33_rough_comparison.csv`;
 - agreement with tabulated values in the checked finite range;
 - all small-prime gap observations.

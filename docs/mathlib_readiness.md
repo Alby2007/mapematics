@@ -138,6 +138,8 @@ infrastructure in their current form:
 - `sgBoundingSieve` and its instantiated density;
 - the explicit constants `64`, `121`, `8000`, `20000`, and the dyadic
   ninth-root cutoff in `UpperBound.lean`;
+- the explicit constant `40`, the threshold `2^8192`, and the fixed dyadic
+  exponent `48/100` in `SharperUpperBound.lean`;
 - `piSG_le`, `piSG_isBigO`, `piSG_isLittleO_primeCounting`, and
   `summable_inv_sophieGermain`.
 
