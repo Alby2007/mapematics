@@ -79,4 +79,11 @@ theorem piSG_le_59_of_two_le {x : ℕ} (hx : 2 ≤ x) :
 
   exact piSG_le_const_mono (by norm_num) (piSG_le_30_of_two_pow99_le h10)
 
+/-- Round intermediate numeral 60, an immediate consequence of the
+59-endpoint (the cover permits 59, so every larger numeral is trivial;
+60 is the round ten above it). -/
+theorem piSG_le_60_of_two_le {x : ℕ} (hx : 2 ≤ x) :
+    (piSG x : ℝ) ≤ 60 * (x : ℝ) / (Real.log x) ^ 2 :=
+  piSG_le_const_mono (by norm_num) (piSG_le_59_of_two_le hx)
+
 end PsiQ2
