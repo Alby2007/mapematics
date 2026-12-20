@@ -194,5 +194,108 @@ theorem primesAPBoundingSieve_rem_abs_le_one (x z ℓ a d : ℕ)
   rw [hrem, hfiltereq]
   exact card_residue_Icc_sub_le_one x (d * ℓ) (c : ℕ) hmpos
 
+
+/-- The number of primes at most `x` in the progression `a (mod ℓ)`. -/
+def primeCountingAP (x ℓ a : ℕ) : ℕ :=
+  ((Finset.Icc 0 x).filter fun n => n.Prime ∧ n ≡ a [MOD ℓ]).card
+
+theorem coprime_primorialExcept_of_prime_gt {p z ℓ : ℕ}
+    (hp : p.Prime) (hzp : z < p) :
+    Nat.Coprime (primorialExcept z ℓ) p := by
+  apply Nat.coprime_of_dvd
+  intro k hk hkdvd hkp
+  have hkle : k ≤ z := ((prime_dvd_primorialExcept_iff hk).mp hkdvd).1
+  have heq : k = p := (Nat.prime_dvd_prime_iff_eq hk hp).mp hkp
+  omega
+
+theorem primesAPSiftedSum_eq_card (x z ℓ a : ℕ) :
+    (primesAPBoundingSieve x z ℓ a).siftedSum =
+      (((primesAPSieveSupport x ℓ a).filter fun n =>
+        Nat.Coprime (primorialExcept z ℓ) n).card : ℝ) := by
+  simp [BoundingSieve.siftedSum, primesAPBoundingSieve]
+  exact Finset.sum_boole (fun n => Nat.Coprime (primorialExcept z ℓ) n)
+    (primesAPSieveSupport x ℓ a)
+
+/-- Apart from the initial primes up to `z`, every prime in the progression
+survives the one-dimensional sieve. -/
+theorem primeCountingAP_le_add_one_add_siftedSum (x z ℓ a : ℕ) :
+    (primeCountingAP x ℓ a : ℝ) ≤ (z + 1 : ℝ) +
+      (primesAPBoundingSieve x z ℓ a).siftedSum := by
+  classical
+  let S : Finset ℕ := (Finset.Icc 0 x).filter fun n => n.Prime ∧ n ≡ a [MOD ℓ]
+  let A : Finset ℕ := S.filter fun n => z < n
+  let B : Finset ℕ := (primesAPSieveSupport x ℓ a).filter fun n =>
+    Nat.Coprime (primorialExcept z ℓ) n
+  have hA_subset_B : A ⊆ B := by
+    intro n hn
+    have hnA := Finset.mem_filter.mp hn
+    have hnS := Finset.mem_filter.mp hnA.1
+    have hnI := Finset.mem_Icc.mp hnS.1
+    have hnp : n.Prime := hnS.2.1
+    have hna : n ≡ a [MOD ℓ] := hnS.2.2
+    have hzn : z < n := hnA.2
+    apply Finset.mem_filter.mpr
+    constructor
+    · exact Finset.mem_filter.mpr
+        ⟨Finset.mem_Icc.mpr ⟨hnp.one_le, hnI.2⟩, hna⟩
+    · exact coprime_primorialExcept_of_prime_gt hnp hzn
+  have hS_subset : S ⊆ (Finset.Icc 0 z) ∪ A := by
+    intro n hn
+    by_cases hzn : z < n
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hn, hzn⟩)
+    · exact Finset.mem_union_left _ (Finset.mem_Icc.mpr ⟨Nat.zero_le n, by omega⟩)
+  have hcount_le : primeCountingAP x ℓ a ≤ (z + 1) + B.card := by
+    calc
+      primeCountingAP x ℓ a = S.card := rfl
+      _ ≤ ((Finset.Icc 0 z) ∪ A).card := Finset.card_le_card hS_subset
+      _ ≤ (Finset.Icc 0 z).card + A.card := Finset.card_union_le _ _
+      _ = (z + 1) + A.card := by
+        rw [Nat.card_Icc]
+        omega
+      _ ≤ (z + 1) + B.card := Nat.add_le_add_left (Finset.card_le_card hA_subset_B) _
+  have hreal : (primeCountingAP x ℓ a : ℝ) ≤ (z + 1 : ℝ) + (B.card : ℝ) := by
+    exact_mod_cast hcount_le
+  rwa [← primesAPSiftedSum_eq_card x z ℓ a] at hreal
+
+/-- The generic Λ² upper-sieve inequality instantiated for primes in a
+progression. -/
+theorem primeCountingAP_le_lambdaSquared_main_err (x z ℓ a : ℕ)
+    (w : ℕ → ℝ) (hw : w 1 = 1) :
+    (primeCountingAP x ℓ a : ℝ) ≤ (z + 1 : ℝ) +
+      (primesAPBoundingSieve x z ℓ a).totalMass *
+        (primesAPBoundingSieve x z ℓ a).mainSum (BoundingSieve.lambdaSquared w) +
+      (primesAPBoundingSieve x z ℓ a).errSum (BoundingSieve.lambdaSquared w) := by
+  have hsieve := (primesAPBoundingSieve x z ℓ a).siftedSum_le_mainSum_errSum_of_upperMoebius
+    (BoundingSieve.lambdaSquared w) (BoundingSieve.upperMoebius_lambdaSquared w hw)
+  have hcount := primeCountingAP_le_add_one_add_siftedSum x z ℓ a
+  linarith
+
+/-- The exact finite truncated-optimal Selberg upper bound for primes in a
+progression. -/
+theorem primeCountingAP_le_truncated_optimal_parametric
+    (x z ℓ a R : ℕ) (hR : 1 ≤ R) :
+    (primeCountingAP x ℓ a : ℝ) ≤ (z + 1 : ℝ) +
+      ((x : ℝ) / ℓ) / truncatedSelbergDenominator
+        (primesAPBoundingSieve x z ℓ a) R +
+      (primesAPBoundingSieve x z ℓ a).errSum
+        (BoundingSieve.lambdaSquared
+          (truncatedSelbergOptimalLambda (primesAPBoundingSieve x z ℓ a) R)) := by
+  let S : BoundingSieve := primesAPBoundingSieve x z ℓ a
+  let w : ℕ → ℝ := truncatedSelbergOptimalLambda S R
+  have hw : w 1 = 1 := truncatedSelbergOptimalLambda_one S hR
+  have hbase := primeCountingAP_le_lambdaSquared_main_err x z ℓ a w hw
+  have hmain := mainSum_truncatedSelbergOptimalLambda S hR
+  rw [hmain] at hbase
+  change (primeCountingAP x ℓ a : ℝ) ≤ (z + 1 : ℝ) +
+    S.totalMass * (1 / truncatedSelbergDenominator S R) +
+    S.errSum (BoundingSieve.lambdaSquared w) at hbase
+  have hmass : S.totalMass * (1 / truncatedSelbergDenominator S R) =
+      ((x : ℝ) / ℓ) / truncatedSelbergDenominator S R := by
+    change ((x : ℝ) / ℓ) * (1 / truncatedSelbergDenominator S R) = _
+    ring
+  rw [hmass] at hbase
+  exact hbase
+
 end PsiQ2
+
 
