@@ -498,6 +498,202 @@ theorem sum_odd_log_div_ge {R : ℕ} (hR : 3 ≤ R) :
       Real.log R + (Real.log R - Real.log 3) ^ 2 / 4 := by ring
   rwa [halg]
 
+/-- Exact row rearrangement of the odd divisor hyperbola sum. -/
+theorem sum_odd_tau_div_eq_sum_odd_rows (R : ℕ) :
+    (∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n) =
+      ∑ a ∈ sgOddUpto R, (1 : ℝ) / a *
+        (∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b) := by
+  classical
+  rw [← sum_oddHyperbolaPairs_eq_sum_odd_tau_div R]
+  unfold oddHyperbolaPairs
+  rw [Finset.sum_filter, Finset.sum_product]
+  refine Finset.sum_congr rfl fun a ha => ?_
+  have hapos : 0 < a := (Finset.mem_Icc.mp (Finset.mem_filter.mp ha).1).1
+  rw [← filter_oddUpto_mul_le_eq_oddUpto_div (a := a) (R := R) hapos]
+  rw [Finset.sum_filter]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b hb => ?_
+  by_cases hab : a * b ≤ R
+  · simp [hab]
+    rw [mul_comm]
+  · simp [hab]
+
+/-- Integer division plus one is an upper surrogate for real division. -/
+lemma log_real_div_le_log_nat_div_add_one {R a : ℕ} (hR : 0 < R) (ha : 0 < a) :
+    Real.log ((R : ℝ) / a) ≤
+      Real.log ((((R / a) + 1 : ℕ) : ℝ)) := by
+  have hlt0 : R < (R / a).succ * a :=
+    (Nat.div_lt_iff_lt_mul ha).mp (Nat.lt_succ_self (R / a))
+  have hlt : R < ((R / a) + 1) * a := by
+    simpa [Nat.succ_eq_add_one] using hlt0
+  have hltR : (R : ℝ) < ((((R / a) + 1) * a : ℕ) : ℝ) := by
+    exact_mod_cast hlt
+  have hapos : 0 < (a : ℝ) := by positivity
+  have hcast : ((((R / a) + 1) * a : ℕ) : ℝ) =
+      (((R / a) + 1 : ℕ) : ℝ) * (a : ℝ) := by norm_num
+  rw [hcast] at hltR
+  have hdivlt : (R : ℝ) / a < (((R / a) + 1 : ℕ) : ℝ) := by
+    exact (div_lt_iff₀ hapos).mpr hltR
+  have hleftpos : 0 < (R : ℝ) / a := by positivity
+  exact Real.log_le_log hleftpos hdivlt.le
+
+/-- The row rearrangement combined with the uniform odd harmonic lower bound.
+This is the middle inequality in Step 3, before the weighted and unweighted
+odd sums are estimated separately. -/
+theorem half_log_ratio_add_c_mul_sum_inv_odd_le_sum_odd_tau_div (R : ℕ) :
+    (1 / 2 : ℝ) * sgOddLogRatioSum R +
+        (1 - (1 / 2 : ℝ) * Real.log 3) *
+          (∑ a ∈ sgOddUpto R, (1 : ℝ) / a) ≤
+      ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
+  classical
+  let c : ℝ := 1 - (1 / 2 : ℝ) * Real.log 3
+  rw [sum_odd_tau_div_eq_sum_odd_rows R]
+  have hle :
+      (∑ a ∈ sgOddUpto R,
+          (1 : ℝ) / a *
+            ((1 / 2 : ℝ) * Real.log ((R : ℝ) / a) + c)) ≤
+        ∑ a ∈ sgOddUpto R, (1 : ℝ) / a *
+          (∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b) := by
+    refine Finset.sum_le_sum fun a ha => ?_
+    have hdata := Finset.mem_filter.mp ha
+    have haI := Finset.mem_Icc.mp hdata.1
+    have hapos : 0 < a := haI.1
+    have haR : a ≤ R := haI.2
+    have hqpos : 0 < R / a := Nat.div_pos haR hapos
+    have hq1 : 1 ≤ R / a := hqpos
+    have hstep1 := half_log_succ_add_c_le_sum_inv_odd (N := R / a) hq1
+    have hlogle := log_real_div_le_log_nat_div_add_one (R := R) (a := a) (by omega : 0 < R) hapos
+    have hinner :
+        (1 / 2 : ℝ) * Real.log ((R : ℝ) / a) + c ≤
+          ∑ b ∈ sgOddUpto (R / a), (1 : ℝ) / b := by
+      have hfirst :
+          (1 / 2 : ℝ) * Real.log ((R : ℝ) / a) + c ≤
+            (1 / 2 : ℝ) * Real.log (((R / a) + 1 : ℕ) : ℝ) + c := by
+        nlinarith
+      exact hfirst.trans hstep1
+    have hcoefnonneg : 0 ≤ (1 : ℝ) / a := by positivity
+    exact mul_le_mul_of_nonneg_left hinner hcoefnonneg
+  have hexpand :
+      (∑ a ∈ sgOddUpto R,
+          (1 : ℝ) / a *
+            ((1 / 2 : ℝ) * Real.log ((R : ℝ) / a) + c)) =
+        (1 / 2 : ℝ) * sgOddLogRatioSum R +
+          c * (∑ a ∈ sgOddUpto R, (1 : ℝ) / a) := by
+    unfold sgOddLogRatioSum
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    ring
+  rw [hexpand] at hle
+  simpa [c] using hle
+
+theorem sgOddUpto_one : sgOddUpto 1 = {1} := by
+  ext n
+  constructor
+  · intro hn
+    have hf := Finset.mem_filter.mp hn
+    have hi := Finset.mem_Icc.mp hf.1
+    rcases hf.2 with ⟨k, hk⟩
+    have hn1 : n = 1 := by omega
+    exact Finset.mem_singleton.mpr hn1
+  · intro hn
+    have hn1 : n = 1 := by simpa using hn
+    subst n
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩, ⟨0, rfl⟩⟩
+
+theorem sgOddUpto_two : sgOddUpto 2 = {1} := by
+  ext n
+  constructor
+  · intro hn
+    have hf := Finset.mem_filter.mp hn
+    have hi := Finset.mem_Icc.mp hf.1
+    rcases hf.2 with ⟨k, hk⟩
+    have hn1 : n = 1 := by omega
+    exact Finset.mem_singleton.mpr hn1
+  · intro hn
+    have hn1 : n = 1 := by simpa using hn
+    subst n
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by norm_num, by norm_num⟩, ⟨0, rfl⟩⟩
+
+theorem sum_odd_tau_div_one :
+    (∑ n ∈ sgOddUpto 1, (n.divisors.card : ℝ) / n) = 1 := by
+  rw [sgOddUpto_one, Finset.sum_singleton, Nat.divisors_one]
+  norm_num
+
+theorem sum_odd_tau_div_two :
+    (∑ n ∈ sgOddUpto 2, (n.divisors.card : ℝ) / n) = 1 := by
+  rw [sgOddUpto_two, Finset.sum_singleton, Nat.divisors_one]
+  norm_num
+
+/-- Step 3: the odd divisor sum with both the `(log R)^2/8` leading term and
+an explicit positive linear term, valid for every positive natural `R`. -/
+theorem oddTauSum_ge_log_sq_div_eight_add_linear {R : ℕ} (hR : 1 ≤ R) :
+    (Real.log R) ^ 2 / 8 + (9 / 20 : ℝ) * Real.log R + 7 / 20 ≤
+      ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
+  by_cases hR3 : 3 ≤ R
+  · let c : ℝ := 1 - (1 / 2 : ℝ) * Real.log 3
+    have hW := sum_odd_log_div_ge (R := R) hR3
+    have hmid0 := half_log_ratio_add_c_mul_sum_inv_odd_le_sum_odd_tau_div R
+    have hmid :
+        (1 / 2 : ℝ) * sgOddLogRatioSum R +
+          c * (∑ a ∈ sgOddUpto R, (1 : ℝ) / a) ≤
+          ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
+      simpa [c] using hmid0
+    have hH0 := half_log_succ_add_c_le_sum_inv_odd (N := R) hR
+    have hRpos : 0 < (R : ℝ) := by positivity
+    have hRleSucc : (R : ℝ) ≤ ((R + 1 : ℕ) : ℝ) := by
+      exact_mod_cast (Nat.le_succ R)
+    have hlogRSucc : Real.log R ≤ Real.log ((R + 1 : ℕ) : ℝ) :=
+      Real.log_le_log hRpos hRleSucc
+    have hHweak :
+        (1 / 2 : ℝ) * Real.log R + c ≤
+          ∑ a ∈ sgOddUpto R, (1 : ℝ) / a := by
+      dsimp [c]
+      linarith
+    have ht3hi : Real.log 3 < (1.0986122888 : ℝ) := Real.log_three_lt_d9
+    have ht3lo : (1.0986122885 : ℝ) < Real.log 3 := Real.log_three_gt_d9
+    have hcpos : 0 < c := by
+      dsimp [c]
+      linarith
+    have hcge : (9 / 20 : ℝ) ≤ c := by
+      dsimp [c]
+      linarith
+    have hWhalf := mul_le_mul_of_nonneg_left hW (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    have hHweighted := mul_le_mul_of_nonneg_left hHweak hcpos.le
+    have hcore :
+        (1 / 2 : ℝ) *
+            ((Real.log R) ^ 2 / 4 +
+              (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
+              (Real.log 3) ^ 2 / 4) +
+          c * ((1 / 2 : ℝ) * Real.log R + c) ≤
+        ∑ n ∈ sgOddUpto R, (n.divisors.card : ℝ) / n := by
+      linarith
+    have halg :
+        (1 / 2 : ℝ) *
+            ((Real.log R) ^ 2 / 4 +
+              (1 - (1 / 2 : ℝ) * Real.log 3) * Real.log R +
+              (Real.log 3) ^ 2 / 4) +
+          c * ((1 / 2 : ℝ) * Real.log R + c) =
+        (Real.log R) ^ 2 / 8 + c * Real.log R +
+          (Real.log 3) ^ 2 / 8 + c ^ 2 := by
+      ring
+    rw [halg] at hcore
+    have hR1 : (1 : ℝ) ≤ R := by exact_mod_cast hR
+    have hLnonneg : 0 ≤ Real.log R := Real.log_nonneg hR1
+    have hlinear : (9 / 20 : ℝ) * Real.log R ≤ c * Real.log R :=
+      mul_le_mul_of_nonneg_right hcge hLnonneg
+    have hconst : (7 / 20 : ℝ) ≤ (Real.log 3) ^ 2 / 8 + c ^ 2 := by
+      dsimp [c]
+      nlinarith
+    nlinarith
+  · have hRcases : R = 1 ∨ R = 2 := by omega
+    rcases hRcases with rfl | rfl
+    · rw [sum_odd_tau_div_one]
+      norm_num [Real.log_one]
+    · rw [sum_odd_tau_div_two]
+      have htlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+      have hthi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+      nlinarith
+
 /-- Uniform lower bound for the odd reciprocal sum, with the correct leading
 coefficient.  The constant `9/16` is slightly weaker than the asymptotic
 constant but is strong enough for the divisor-sum argument below. -/
