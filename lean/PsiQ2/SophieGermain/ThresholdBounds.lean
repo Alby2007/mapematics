@@ -230,12 +230,12 @@ theorem dyadic_error_component_le_of_two_pow35_kernel
       (((L + 1 : ℕ) : ℝ)) * Real.log 2)
     (hCnonneg : 0 ≤ C)
     (hker : (2 : ℝ) ^ 35 * (((2 ^ k) ^ 2 : ℕ) : ℝ) *
-        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 *
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 *
         ((((L + 1 : ℕ) : ℝ)) * Real.log 2) ^ 2 ≤
       C * ((2 ^ L : ℕ) : ℝ))
     (hCe : C / (2 : ℝ) ^ 35 ≤ e) :
     ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
-        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 ≤
       e * (x : ℝ) / (Real.log x) ^ 2 := by
   have hxpos : 0 < (x : ℝ) := by positivity
   have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
@@ -245,7 +245,7 @@ theorem dyadic_error_component_le_of_two_pow35_kernel
     pow_le_pow_left₀ (le_of_lt hlogxpos) hlogupper.le 2
   have hfactnonneg : 0 ≤ (2 : ℝ) ^ 35 *
       ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
-        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 := by positivity
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 := by positivity
   have hscaled := mul_le_mul_of_nonneg_left hXsqle hfactnonneg
   have hxpowreal : ((2 ^ L : ℕ) : ℝ) ≤ x := by exact_mod_cast hxpow
   have hCex : C ≤ e * (2 : ℝ) ^ 35 := by
@@ -253,12 +253,12 @@ theorem dyadic_error_component_le_of_two_pow35_kernel
     exact (div_le_iff₀ h35pos).mp hCe
   have hcross35 : (2 : ℝ) ^ 35 *
         (((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
-          (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 * (Real.log x) ^ 2) ≤
+          (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 * (Real.log x) ^ 2) ≤
       (2 : ℝ) ^ 35 * (e * (x : ℝ)) := by
     nlinarith
   have h35pos : 0 < (2 : ℝ) ^ 35 := by positivity
   have hcross : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
-        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 * (Real.log x) ^ 2 ≤
+        (2 * (k : ℝ) * Real.log 2 + 1) ^ 5 * (Real.log x) ^ 2 ≤
       e * (x : ℝ) := by
     exact (mul_le_mul_iff_right₀ h35pos).mp hcross35
   rw [le_div_iff₀ (pow_pos hlogxpos 2)]
@@ -289,5 +289,198 @@ theorem dyadic_height_le_error_term (k : ℕ) (hk : 1 ≤ k) :
         (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 := by
         exact mul_le_mul_of_nonneg_left hfactor (by positivity)
 
+theorem sg512_log_ratio_le_1539_640 {x : ℕ} (hx : 2 ^ 512 ≤ x) :
+    Real.log x /
+      Real.log ((2 ^ ((21 * Nat.log 2 x) / 50) : ℕ) : ℝ) ≤
+      (1539 / 640 : ℝ) := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (21 * L) / 50
+  have hx0 : x ≠ 0 := by omega
+  have hL : 512 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hlin : 640 * (L + 1) ≤ 1539 * k := by
+    omega
+  have htpos : 0 < Real.log 2 := by
+    have hgt := Real.log_two_gt_d9
+    norm_num at hgt ⊢
+    linarith
+  have hXlt : Real.log x < ((L + 1 : ℕ) : ℝ) * Real.log 2 := by
+    dsimp [L]
+    exact log_x_lt_natLog_succ_mul_log_two x hx0
+  have hkpos : 0 < k := by omega
+  have hktpos : 0 < (k : ℝ) * Real.log 2 := by positivity
+  have hlinreal : 640 * ((L + 1 : ℕ) : ℝ) ≤ 1539 * (k : ℝ) := by
+    exact_mod_cast hlin
+  have hlint := mul_le_mul_of_nonneg_right hlinreal htpos.le
+  have hXlin : 640 * Real.log x ≤ 1539 * (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have htarget : Real.log x ≤ (1539 / 640 : ℝ) * ((k : ℝ) * Real.log 2) := by
+    nlinarith
+  change Real.log x /
+      Real.log ((2 ^ k : ℕ) : ℝ) ≤ (1539 / 640 : ℝ)
+  rw [log_two_pow_nat]
+  rw [div_le_iff₀ hktpos]
+  exact htarget
+
+
+theorem sg512_denominator_ge_243_1000_log_sq (x : ℕ) (hx : 2 ^ 512 ≤ x) :
+    (243 / 1000 : ℝ) *
+        Real.log ((2 ^ ((21 * Nat.log 2 x) / 50) : ℕ) : ℝ) ^ 2 ≤
+      truncatedSelbergDenominator
+        (sgBoundingSieve x (2 ^ ((21 * Nat.log 2 x) / 50)))
+        (2 ^ ((21 * Nat.log 2 x) / 50)) := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (21 * L) / 50
+  have hx0 : x ≠ 0 := by omega
+  have hL : 512 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk32 : 32 ≤ k := by omega
+  have hk215 : 215 ≤ k := by omega
+  have hbase := truncatedSelbergDenominator_ge_log_sq_div_four_sub_log
+    x (2 ^ k) k le_rfl hk32
+  rw [log_two_pow_nat] at hbase
+  have htlo := Real.log_two_gt_d9
+  have hkreal : (215 : ℝ) ≤ k := by exact_mod_cast hk215
+  have hktlarge : (1000 / 7 : ℝ) ≤ (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have hmargin : (243 / 1000 : ℝ) * ((k : ℝ) * Real.log 2) ^ 2 ≤
+      ((k : ℝ) * Real.log 2) ^ 2 / 4 - (k : ℝ) * Real.log 2 := by
+    nlinarith
+  have htarget := hmargin.trans hbase
+  change (243 / 1000 : ℝ) *
+      Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤
+    truncatedSelbergDenominator (sgBoundingSieve x (2 ^ k)) (2 ^ k)
+  rw [log_two_pow_nat]
+  exact htarget
+
+
+theorem sg512_error_le_one_div_1000 (x : ℕ) (hx : 2 ^ 512 ≤ x) :
+    ((((2 ^ ((21 * Nat.log 2 x) / 50)) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ ((21 * Nat.log 2 x) / 50) : ℕ) : ℝ) + 1) ^ 5 ≤
+      (1 / 1000 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (21 * L) / 50
+  let n : ℕ := (4 * L) / 25
+  have hx0 : x ≠ 0 := by omega
+  have hL : 512 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hnL : n + 2 * k ≤ L := by omega
+  have hn80 : 80 ≤ n := by omega
+  have hLn : L ≤ 7 * n := by omega
+  have htlt1 : Real.log 2 < 1 := log_two_lt_one
+  have htpos : 0 < Real.log 2 := by
+    have hgt := Real.log_two_gt_d9
+    norm_num at hgt ⊢
+    linarith
+  have hLreal : (512 : ℝ) ≤ L := by exact_mod_cast hL
+  have hkupperNat : 50 * k ≤ 21 * L := by omega
+  have hkupper : (k : ℝ) ≤ (21 / 50 : ℝ) * L := by
+    have hcast : (50 : ℝ) * k ≤ 21 * (L : ℝ) := by exact_mod_cast hkupperNat
+    nlinarith
+  have htupper := Real.log_two_lt_d9
+  have hktupper : (k : ℝ) * Real.log 2 ≤
+      (21 / 50 : ℝ) * (L : ℝ) * (0.6931471808 : ℝ) := by
+    have hknonneg : 0 ≤ (k : ℝ) := by positivity
+    have hfactnonneg : 0 ≤ (21 / 50 : ℝ) * (L : ℝ) := by positivity
+    have h1 := mul_le_mul_of_nonneg_right hkupper htpos.le
+    have h2 := mul_le_mul_of_nonneg_left htupper.le hfactnonneg
+    calc
+      (k : ℝ) * Real.log 2 ≤ ((21 / 50 : ℝ) * L) * Real.log 2 := h1
+      _ ≤ ((21 / 50 : ℝ) * L) * (0.6931471808 : ℝ) := h2
+      _ = (21 / 50 : ℝ) * (L : ℝ) * (0.6931471808 : ℝ) := by ring
+  have hA : 2 * (k : ℝ) * Real.log 2 + 1 ≤ (3 / 5 : ℝ) * L := by
+    nlinarith
+  have hB : (((L + 1 : ℕ) : ℝ)) * Real.log 2 ≤ (3 / 4 : ℝ) * L := by
+    have hleftnonneg : 0 ≤ (((L + 1 : ℕ) : ℝ)) := by positivity
+    have hmul := mul_le_mul_of_nonneg_left htupper.le hleftnonneg
+    norm_num at hmul ⊢
+    nlinarith
+  have hker0 := dyadic_error_kernel_aux L k n 7
+    (c := (3 / 5 : ℝ)) (d := (3 / 4 : ℝ))
+    hnL hn80 hLn (by norm_num) (by norm_num) hA hB
+  have hRsqNat : (2 ^ k) ^ 2 = 2 ^ (2 * k) := by
+    calc
+      (2 ^ k) ^ 2 = 2 ^ (k * 2) := (pow_mul 2 k 2).symm
+      _ = 2 ^ (2 * k) := by congr 1; omega
+  rw [← hRsqNat] at hker0
+  have hCnonneg : 0 ≤ (3 / 5 : ℝ) ^ 5 * (3 / 4 : ℝ) ^ 2 * (7 : ℝ) ^ 7 := by positivity
+  have hCe : ((3 / 5 : ℝ) ^ 5 * (3 / 4 : ℝ) ^ 2 * (7 : ℝ) ^ 7) /
+      (2 : ℝ) ^ 35 ≤ 1 / 1000 := by norm_num
+  have hx1 : 1 < x := by omega
+  have hxpow : 2 ^ L ≤ x := by
+    dsimp [L]
+    exact Nat.pow_log_le_self 2 hx0
+  have hlogupper : Real.log x < (((L + 1 : ℕ) : ℝ)) * Real.log 2 := by
+    dsimp [L]
+    exact log_x_lt_natLog_succ_mul_log_two x hx0
+  rw [show ((21 * Nat.log 2 x) / 50) = k by rfl]
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 / 1000 : ℝ) * (x : ℝ) / (Real.log x) ^ 2
+  rw [log_two_pow_nat]
+  have hcomp := dyadic_error_component_le_of_two_pow35_kernel x L k hx1 hxpow
+    hlogupper hCnonneg hker0 hCe
+  simpa [mul_assoc] using hcomp
+
+
+
+/-- The `2^512` instance of the free-exponent packaging.  The dyadic exponent
+is `21/50`; the denominator loss `1/log R` is absorbed at coefficient
+`243/1000`, while both the error and the height are bounded by `1/1000` in the
+standard normalization. -/
+theorem piSG_le_24_of_two_pow512_le {x : ℕ} (hx : 2 ^ 512 ≤ x) :
+    (piSG x : ℝ) ≤ 24 * (x : ℝ) / (Real.log x) ^ 2 := by
+  let L : ℕ := Nat.log 2 x
+  let k : ℕ := (21 * L) / 50
+  have hx0 : x ≠ 0 := by omega
+  have hL : 512 ≤ L := by
+    dsimp [L]
+    exact (Nat.le_log_iff_pow_le Nat.one_lt_two hx0).mpr hx
+  have hk1 : 1 ≤ k := by omega
+  have hx1 : 1 < x := by omega
+  have hD := sg512_denominator_ge_243_1000_log_sq x hx
+  have hpack := piSG_le_of_denominator_bound x (2 ^ k) k hk1 le_rfl
+    (by norm_num : (0 : ℝ) < 243 / 1000) hD
+  have hratio := sg512_log_ratio_le_1539_640 hx
+  have hmain0 := one_div_mul_main_le_of_log_ratio x k hk1 hx1
+    (by norm_num : (0 : ℝ) < 243 / 1000)
+    (by norm_num : (0 : ℝ) ≤ 1539 / 640) hratio
+  have hmaincoef : ((1539 / 640 : ℝ) ^ 2 / (243 / 1000 : ℝ)) ≤ 119 / 5 := by
+    norm_num
+  have hxnonneg : 0 ≤ (x : ℝ) := by positivity
+  have hlogxnonneg : 0 ≤ (Real.log x) ^ 2 := by positivity
+  have hmaincoefx := mul_le_mul_of_nonneg_right hmaincoef hxnonneg
+  have hmainupper := div_le_div_of_nonneg_right hmaincoefx hlogxnonneg
+  have hmain := hmain0.trans hmainupper
+  have herr := sg512_error_le_one_div_1000 x hx
+  change ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+      (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤
+    (1 / 1000 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 at herr
+  have hheight0 := dyadic_height_le_error_term k hk1
+  have hheight : ((2 ^ k : ℕ) : ℝ) + 1 ≤
+      (1 / 1000 : ℝ) * (x : ℝ) / (Real.log x) ^ 2 := hheight0.trans herr
+  let S : ℝ := (x : ℝ) / (Real.log x) ^ 2
+  have hmain' : 1 / (243 / 1000 : ℝ) * (x : ℝ) /
+        Real.log ((2 ^ k : ℕ) : ℝ) ^ 2 ≤ (119 / 5 : ℝ) * S := by
+    dsimp [S]
+    convert hmain using 1 <;> ring
+  have herr' : ((((2 ^ k) ^ 2 : ℕ) : ℝ)) *
+        (2 * Real.log ((2 ^ k : ℕ) : ℝ) + 1) ^ 5 ≤ (1 / 1000 : ℝ) * S := by
+    dsimp [S]
+    convert herr using 1 <;> ring
+  have hheight' : ((2 ^ k : ℕ) : ℝ) + 1 ≤ (1 / 1000 : ℝ) * S := by
+    dsimp [S]
+    convert hheight using 1 <;> ring
+  have hxposreal : 0 < (x : ℝ) := by exact_mod_cast (by omega : 0 < x)
+  have hlogxpos : 0 < Real.log x := Real.log_pos (by exact_mod_cast hx1)
+  have hSpos : 0 < S := by
+    dsimp [S]
+    exact div_pos hxposreal (pow_pos hlogxpos 2)
+  have ht : (piSG x : ℝ) ≤ 24 * S := by nlinarith
+  dsimp [S] at ht
+  convert ht using 1 <;> ring
 
 end PsiQ2
