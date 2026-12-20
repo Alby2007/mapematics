@@ -629,4 +629,247 @@ theorem cop6_weighted_lower {R : ℕ} (hR : 11 ≤ R) :
   rw [halg (Real.log R)]
   linarith
 
+
+/-- Coprime-to-6 hyperbola pairs: pairs of coprime-to-6 positive integers
+whose product is at most `R`. -/
+def cop6HyperbolaPairs (R : ℕ) : Finset (ℕ × ℕ) :=
+  ((sgCop6Upto R) ×ˢ (sgCop6Upto R)).filter fun p => p.1 * p.2 ≤ R
+
+theorem mem_cop6HyperbolaPairs {R : ℕ} {p : ℕ × ℕ} :
+    p ∈ cop6HyperbolaPairs R ↔
+      p.1 ∈ sgCop6Upto R ∧ p.2 ∈ sgCop6Upto R ∧ p.1 * p.2 ≤ R := by
+  unfold cop6HyperbolaPairs
+  rw [Finset.mem_filter, Finset.mem_product]
+  tauto
+
+/-- Divisors of a coprime-to-6 integer are coprime to 6. -/
+theorem coprime_six_of_dvd {d n : ℕ} (hd : d ∣ n) (hn : n.Coprime 6) : d.Coprime 6 :=
+  hn.coprime_dvd_left hd
+
+/-- The coprime-to-6 hyperbola pairs are exactly the divisor antidiagonals of
+coprime-to-6 integers up to `R`. -/
+theorem cop6HyperbolaPairs_eq_biUnion_divisorsAntidiagonal (R : ℕ) :
+    cop6HyperbolaPairs R =
+      (sgCop6Upto R).biUnion (fun n => n.divisorsAntidiagonal) := by
+  classical
+  ext p
+  constructor
+  · intro hp
+    have hp' := mem_cop6HyperbolaPairs.mp hp
+    rcases hp' with ⟨ha, hb, hprod⟩
+    have hapos : 0 < p.1 := sgCop6Upto_pos ha
+    have hbpos : 0 < p.2 := sgCop6Upto_pos hb
+    have hacop : p.1.Coprime 6 := sgCop6Upto_coprime ha
+    have hbcop : p.2.Coprime 6 := sgCop6Upto_coprime hb
+    have hprodpos : 0 < p.1 * p.2 := Nat.mul_pos hapos hbpos
+    have hprodcop : (p.1 * p.2).Coprime 6 := by
+      have h1 : (6 : ℕ).Coprime p.1 := Nat.coprime_comm.mp hacop
+      have h2 : (6 : ℕ).Coprime p.2 := Nat.coprime_comm.mp hbcop
+      exact Nat.coprime_comm.mp (Nat.Coprime.mul_right h1 h2)
+    have hnmem : p.1 * p.2 ∈ sgCop6Upto R := by
+      simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+      exact ⟨⟨hprodpos, hprod⟩, hprodcop⟩
+    refine Finset.mem_biUnion.mpr ⟨p.1 * p.2, hnmem, ?_⟩
+    exact Nat.mem_divisorsAntidiagonal.mpr ⟨rfl, ne_of_gt hprodpos⟩
+  · intro hp
+    rcases Finset.mem_biUnion.mp hp with ⟨n, hn, hpanti⟩
+    have hpdata := Nat.mem_divisorsAntidiagonal.mp hpanti
+    have hprod : p.1 * p.2 = n := hpdata.1
+    have hncop : n.Coprime 6 := sgCop6Upto_coprime hn
+    have hnpos : 0 < n := sgCop6Upto_pos hn
+    have hnle : n ≤ R := sgCop6Upto_le hn
+    have hp1pos : 0 < p.1 := by
+      rcases hpdata with ⟨hprod', hpne⟩
+      by_contra hc
+      have : p.1 = 0 := by omega
+      rw [this] at hprod'
+      simp at hprod'
+      omega
+    have hp2pos : 0 < p.2 := by
+      rcases hpdata with ⟨hprod', hpne⟩
+      by_contra hc
+      have : p.2 = 0 := by omega
+      rw [this] at hprod'
+      simp at hprod'
+      omega
+    have hdvd1 : p.1 ∣ n := ⟨p.2, hprod.symm⟩
+    have hdvd2 : p.2 ∣ n := ⟨p.1, by rw [mul_comm]; exact hprod.symm⟩
+    have hcop1 : p.1.Coprime 6 := coprime_six_of_dvd hdvd1 hncop
+    have hcop2 : p.2.Coprime 6 := coprime_six_of_dvd hdvd2 hncop
+    have hp1le : p.1 ≤ n := Nat.le_of_dvd hnpos hdvd1
+    have hp2le : p.2 ≤ n := Nat.le_of_dvd hnpos hdvd2
+    refine mem_cop6HyperbolaPairs.mpr ⟨?_, ?_, ?_⟩
+    · simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+      exact ⟨⟨hp1pos, hp1le.trans hnle⟩, hcop1⟩
+    · simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+      exact ⟨⟨hp2pos, hp2le.trans hnle⟩, hcop2⟩
+    · rw [hprod]
+      exact hnle
+
+
+/-- The coprime-to-6 hyperbola pair sum equals the coprime-to-6 divisor
+sum, exactly. -/
+theorem sum_cop6HyperbolaPairs_eq_sum_cop6_tau_div (R : ℕ) :
+    (∑ p ∈ cop6HyperbolaPairs R, (1 : ℝ) / (p.1 * p.2)) =
+      ∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n := by
+  classical
+  have hpair : (↑(sgCop6Upto R) : Set ℕ).PairwiseDisjoint fun n => n.divisorsAntidiagonal := by
+    intro m hm n hn hne
+    exact disjoint_divisorsAntidiagonal_of_ne hne
+  rw [cop6HyperbolaPairs_eq_biUnion_divisorsAntidiagonal]
+  calc
+    (∑ x ∈ (sgCop6Upto R).biUnion (fun n => n.divisorsAntidiagonal),
+        (1 : ℝ) / (x.1 * x.2)) =
+        ∑ n ∈ sgCop6Upto R,
+          ∑ x ∈ n.divisorsAntidiagonal, (1 : ℝ) / (x.1 * x.2) :=
+        Finset.sum_biUnion hpair
+    _ = ∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n := by
+        refine Finset.sum_congr rfl fun n hn => ?_
+        have hnpos : 0 < n := sgCop6Upto_pos hn
+        exact sum_divisorsAntidiagonal_inv_mul_eq_card_div (ne_of_gt hnpos)
+
+/-- Row conversion: coprime-to-6 `b` with `a * b ≤ R` are exactly the
+coprime-to-6 integers up to `R / a`. -/
+theorem filter_cop6Upto_mul_le_eq_cop6Upto_div {a R : ℕ} (ha : 0 < a) :
+    (sgCop6Upto R).filter (fun b => a * b ≤ R) = sgCop6Upto (R / a) := by
+  classical
+  ext b
+  constructor
+  · intro hb
+    have hb' := Finset.mem_filter.mp hb
+    have hbmem := Finset.mem_filter.mp hb'.1
+    have hbI := Finset.mem_Icc.mp hbmem.1
+    have hbcop : b.Coprime 6 := hbmem.2
+    have hdiv : b ≤ R / a := by
+      have hba : b * a ≤ R := by
+        rw [mul_comm]
+        exact hb'.2
+      exact (Nat.le_div_iff_mul_le ha).mpr hba
+    simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨⟨hbI.1, hdiv⟩, hbcop⟩
+  · intro hb
+    have hbmem := Finset.mem_filter.mp hb
+    have hbI := Finset.mem_Icc.mp hbmem.1
+    have hbcop : b.Coprime 6 := hbmem.2
+    have hleRdiv : b ≤ R / a := hbI.2
+    have hmulba : b * a ≤ R := (Nat.le_div_iff_mul_le ha).mp hleRdiv
+    have hmulab : a * b ≤ R := by rwa [mul_comm] at hmulba
+    have hleR : b ≤ R := hleRdiv.trans (Nat.div_le_self R a)
+    refine Finset.mem_filter.mpr ⟨?_, hmulab⟩
+    simp only [sgCop6Upto, Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨⟨hbI.1, hleR⟩, hbcop⟩
+
+/-- Exact row rearrangement of the coprime-to-6 divisor sum. -/
+theorem sum_cop6_tau_div_eq_sum_cop6_rows (R : ℕ) :
+    (∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n) =
+      ∑ a ∈ sgCop6Upto R, (1 : ℝ) / a *
+        (∑ b ∈ sgCop6Upto (R / a), (1 : ℝ) / b) := by
+  classical
+  rw [← sum_cop6HyperbolaPairs_eq_sum_cop6_tau_div R]
+  unfold cop6HyperbolaPairs
+  rw [Finset.sum_filter, Finset.sum_product]
+  refine Finset.sum_congr rfl fun a ha => ?_
+  have hapos : 0 < a := sgCop6Upto_pos ha
+  rw [← filter_cop6Upto_mul_le_eq_cop6Upto_div (a := a) (R := R) hapos]
+  rw [Finset.sum_filter]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b hb => ?_
+  by_cases hab : a * b ≤ R
+  · simp [hab]
+    rw [mul_comm]
+  · simp [hab]
+
+
+/-- The row rearrangement combined with the uniform coprime-to-6 harmonic
+lower bound: the middle inequality of the divisor-sum estimate. -/
+theorem third_log_ratio_add_c_mul_sum_inv_cop6_le_sum_cop6_tau_div (R : ℕ) :
+    (1 / 3 : ℝ) * sgCop6LogRatioSum R +
+        (9 / 20 : ℝ) * (∑ a ∈ sgCop6Upto R, (1 : ℝ) / a) ≤
+      ∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n := by
+  classical
+  rw [sum_cop6_tau_div_eq_sum_cop6_rows R]
+  have hle :
+      (∑ a ∈ sgCop6Upto R,
+          (1 : ℝ) / a *
+            ((1 / 3 : ℝ) * Real.log ((R : ℝ) / a) + (9 / 20 : ℝ))) ≤
+        ∑ a ∈ sgCop6Upto R, (1 : ℝ) / a *
+          (∑ b ∈ sgCop6Upto (R / a), (1 : ℝ) / b) := by
+    refine Finset.sum_le_sum fun a ha => ?_
+    have hapos : 0 < a := sgCop6Upto_pos ha
+    have haR : a ≤ R := sgCop6Upto_le ha
+    have hqpos : 0 < R / a := Nat.div_pos haR hapos
+    have hq1 : 1 ≤ R / a := hqpos
+    have hstep1 := third_log_succ_add_c_le_sum_inv_cop6 (N := R / a) hq1
+    have hlogle := log_real_div_le_log_nat_div_add_one (R := R) (a := a) (by omega : 0 < R) hapos
+    have hinner :
+        (1 / 3 : ℝ) * Real.log ((R : ℝ) / a) + (9 / 20 : ℝ) ≤
+          ∑ b ∈ sgCop6Upto (R / a), (1 : ℝ) / b := by
+      have hfirst :
+          (1 / 3 : ℝ) * Real.log ((R : ℝ) / a) + (9 / 20 : ℝ) ≤
+            (1 / 3 : ℝ) * Real.log (((R / a) + 1 : ℕ) : ℝ) + (9 / 20 : ℝ) := by
+        nlinarith
+      exact hfirst.trans hstep1
+    have hcoefnonneg : 0 ≤ (1 : ℝ) / a := by positivity
+    exact mul_le_mul_of_nonneg_left hinner hcoefnonneg
+  have hexpand :
+      (∑ a ∈ sgCop6Upto R,
+          (1 : ℝ) / a *
+            ((1 / 3 : ℝ) * Real.log ((R : ℝ) / a) + (9 / 20 : ℝ))) =
+        (1 / 3 : ℝ) * sgCop6LogRatioSum R +
+          (9 / 20 : ℝ) * (∑ a ∈ sgCop6Upto R, (1 : ℝ) / a) := by
+    unfold sgCop6LogRatioSum
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    ring
+  rw [hexpand] at hle
+  exact hle
+
+/-- The coprime-to-6 divisor sum lower bound with leading coefficient `1/18`,
+valid for `R ≥ 11`. The linear coefficient and constant term keep the
+logarithms of 5, 7 and 11 explicit. -/
+theorem cop6TauSum_ge_log_sq_div_eighteen_add_linear {R : ℕ} (hR : 11 ≤ R) :
+    (Real.log R) ^ 2 / 18 +
+        ((2 / 5 - (Real.log 7 + Real.log 11) / 18 + 3 / 20 : ℝ)) * Real.log R +
+        (((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 36 - Real.log 5 / 15 + 81 / 400) ≤
+      ∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n := by
+  have hmid := third_log_ratio_add_c_mul_sum_inv_cop6_le_sum_cop6_tau_div R
+  have hW := cop6_weighted_lower hR
+  have hH := third_log_succ_add_c_le_sum_inv_cop6 (N := R) (by omega)
+  have hRpos : 0 < (R : ℝ) := by positivity
+  have hRleSucc : (R : ℝ) ≤ ((R + 1 : ℕ) : ℝ) := by
+    exact_mod_cast (Nat.le_succ R)
+  have hlogRSucc : Real.log R ≤ Real.log ((R + 1 : ℕ) : ℝ) :=
+    Real.log_le_log hRpos hRleSucc
+  have halg : ∀ L : ℝ,
+      (1 / 3 : ℝ) * (L ^ 2 / 6 + (6 / 5 - (Real.log 7 + Real.log 11) / 6) * L +
+          ((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 12 - Real.log 5 / 5) +
+        (9 / 20 : ℝ) * ((1 / 3 : ℝ) * L + (9 / 20 : ℝ)) =
+      L ^ 2 / 18 +
+        ((2 / 5 - (Real.log 7 + Real.log 11) / 18 + 3 / 20 : ℝ)) * L +
+        (((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 36 - Real.log 5 / 15 + 81 / 400) := by
+    intro L
+    ring
+  have hcomb :
+      (1 / 3 : ℝ) * ((Real.log R) ^ 2 / 6 +
+          (6 / 5 - (Real.log 7 + Real.log 11) / 6) * Real.log R +
+          ((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 12 - Real.log 5 / 5) +
+        (9 / 20 : ℝ) * ((1 / 3 : ℝ) * Real.log R + (9 / 20 : ℝ)) ≤
+        ∑ n ∈ sgCop6Upto R, (n.divisors.card : ℝ) / n := by
+    have hWc : (1 / 3 : ℝ) * ((Real.log R) ^ 2 / 6 +
+          (6 / 5 - (Real.log 7 + Real.log 11) / 6) * Real.log R +
+          ((Real.log 7) ^ 2 + (Real.log 11) ^ 2) / 12 - Real.log 5 / 5) ≤
+        (1 / 3 : ℝ) * sgCop6LogRatioSum R := by
+      nlinarith
+    have hHc : (9 / 20 : ℝ) * ((1 / 3 : ℝ) * Real.log R + (9 / 20 : ℝ)) ≤
+        (9 / 20 : ℝ) * (∑ a ∈ sgCop6Upto R, (1 : ℝ) / a) := by
+      have h1 : (1 / 3 : ℝ) * Real.log R + (9 / 20 : ℝ) ≤
+          ∑ a ∈ sgCop6Upto R, (1 : ℝ) / a := by
+        have hsucc : (1 / 3 : ℝ) * Real.log ((R + 1 : ℕ) : ℝ) + (9 / 20 : ℝ) ≤
+            ∑ a ∈ sgCop6Upto R, (1 : ℝ) / a := hH
+        nlinarith
+      nlinarith
+    linarith
+  rw [← halg (Real.log R)]
+  exact hcomb
+
 end PsiQ2
