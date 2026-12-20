@@ -82,6 +82,10 @@ Current proved explicit upper bounds include:
 
 | range | proved bound | principal endpoint |
 |---|---:|---|
+| all `x ≥ 2` | `piSG x ≤ 100 x/(log x)^2` | `piSG_le_100_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 110 x/(log x)^2` | `piSG_le_110_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 150 x/(log x)^2` | `piSG_le_150_of_two_le` |
+| all `x ≥ 2` | `piSG x ≤ 200 x/(log x)^2` | `piSG_le_200_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 20000 x/(log x)^2` | `piSG_le_20000_of_two_le` |
 | `x ≥ 2^99` | `piSG x ≤ 48 x/(log x)^2` | `piSG_le_48_of_two_pow99_le` |
 | `x ≥ 2^128` | `piSG x ≤ 40 x/(log x)^2` | `piSG_le_40_of_two_pow128_le` |

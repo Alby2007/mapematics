@@ -907,10 +907,48 @@ pieces are approximately `47.67` for the `48` cover and `38.48` for the `40`
 cover; the formal integer constants retain padding.  The old theorem
 `piSG_le_8000_of_two_pow99_le` is unchanged and remains alongside them.
 
-The core Part B denominator program is now proved.  The all-range stretch
-`πSG(x) ≤ 200 x/(log x)^2` for every `x ≥ 2` remains unformalized, as does the
-possible sharper all-range constant `150`; the older all-range constant `20000`
-remains the proved uniform theorem.
+The core Part B denominator program is now proved.  The all-range bounds with
+constants `200`, `150`, `110` and `100` were formalised in Brief 37 (next
+subsection); the older all-range constant `20000` is unchanged alongside them.
+
+### Brief 37: small constants valid for every `x ≥ 2`
+
+Upper-bound work only.  The range `x ≥ 2` is split in three:
+
+1. **Small `x`**, `2 ≤ x < 2^{a₀}`: an elementary counting bound
+   `πSG(x) ≤ x/q + c₀`, packaged with `(log x)^2 ≤ x` (proved as
+   `log_sq_le_self`) and `log x < a₀ log 2` to give the constant
+   `(a₀ log 2)^2/q + c₀`.  The counting bounds (`SophieGermain/SmallRange.lean`)
+   are
+   * `piSG_le_half_add`: `πSG(x) ≤ x/2 + 2` (a prime is `2` or odd);
+   * `piSG_le_sixth_add`: `πSG(x) ≤ x/6 + 3` (a Sophie Germain prime `n > 3`
+     has `n ≡ 5 (mod 6)`, since `n ≡ 1 (mod 3)` gives `3 ∣ 2n+1`);
+   * `piSG_le_tenth_add`: `πSG(x) ≤ x/10 + 6` (a Sophie Germain prime `n > 5`
+     is `11, 23` or `29 (mod 30)`, since `n ≡ 2 (mod 5)` gives `5 ∣ 2n+1`).
+   Each rests on the card bound
+   `#{n ≤ x : n mod m ∈ S} ≤ (⌊x/m⌋+1)·#S`, proved by the injection
+   `n ↦ (⌊n/m⌋, n mod m)`.
+2. **Middle range** `[2^{a₀}, 2^99)`: fixed-`k` dyadic intervals through
+   `piSG_le_of_fixed_dyadic_interval_clean`, with the constant checked by
+   `norm_num` against the nine-digit bounds `0.6931471803 < log 2 <
+   0.6931471808` (`piSG_le_of_interval_numeric`).
+3. **Large `x ≥ 2^99`**: `piSG_le_48_of_two_pow99_le`.
+
+| endpoint | small `x` | middle ranges (`k` on `[a, b)`, exponents of 2) | reviewer's worst piece |
+|---|---|---|---:|
+| `piSG_le_200_of_two_le` | `x/2+2` below `2^24` (≈ 140.4) | 3 on [24,30), 5 on [30,41), 8 on [41,62), 14 on [62,99) | 184.3 |
+| `piSG_le_150_of_two_le` | `x/2+2` below `2^24` (≈ 140.4) | 3 on [24,27), 4 on [27,32), 5 on [32,38), 7 on [38,49), 11 on [49,69), 15 on [69,99) | 144.4 |
+| `piSG_le_110_of_two_le` | `x/6+3` below `2^35` (≈ 101.1) | 6 on [35,38), 7 on [38,42), 8 on [42,48), 10 on [48,58), 14 on [58,76), 18 on [76,99) | 107.8 |
+| `piSG_le_100_of_two_le` | `x/10+6` below `2^44` (≈ 99.0) | 9 on [44,49), 11 on [49,57), 13 on [57,70), 18 on [70,94), 19 on [94,99) | 96.5 |
+
+The smallest constant proved for every `x ≥ 2` is therefore `100`.  The
+unpadded values above were recomputed independently and agree with the
+reviewer's covers.
+
+*Why the floor is about 90.*  The sieve piece peaks between `2^40` and `2^60`,
+where the remainder `R` must stay small, while below that range the counting
+bounds take over.  Going much below `90` would need a better error term or the
+`p = 3` refinement of the denominator, both out of scope here.
 
 The comparison data in `scripts/brief34_denominator.rs` and
 `data/brief34_denominator_k27.csv` tabulate dyadic levels through `R=2^27`.
