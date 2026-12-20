@@ -186,4 +186,28 @@ theorem piSG_le_110_of_two_le {x : ℕ} (hx : 2 ≤ x) :
       (by norm_num [fixedDyadicIntervalConstantCleanUpper])
   exact piSG_le_const_mono (by norm_num) (piSG_le_48_of_two_pow99_le h6)
 
+/-- A uniform bound valid for every `x ≥ 2`: `π_SG(x) ≤ 100 x / (log x)^2`.
+Below `2^44` the elementary `tenth` counting bound is used, then fixed dyadic
+intervals up to `2^99`, then `piSG_le_48_of_two_pow99_le`. -/
+theorem piSG_le_100_of_two_le {x : ℕ} (hx : 2 ≤ x) :
+    (piSG x : ℝ) ≤ 100 * (x : ℝ) / (Real.log x) ^ 2 := by
+  rcases lt_or_ge x (2 ^ 44) with h0 | h0
+  · exact piSG_le_of_small_range_tenth x 44 hx h0 (by norm_num)
+  rcases lt_or_ge x (2 ^ 49) with h1 | h1
+  · exact piSG_le_of_interval_numeric x 9 44 49 (by norm_num) (by norm_num) (by norm_num) h0 h1
+      (by norm_num [fixedDyadicIntervalConstantCleanUpper])
+  rcases lt_or_ge x (2 ^ 57) with h2 | h2
+  · exact piSG_le_of_interval_numeric x 11 49 57 (by norm_num) (by norm_num) (by norm_num) h1 h2
+      (by norm_num [fixedDyadicIntervalConstantCleanUpper])
+  rcases lt_or_ge x (2 ^ 70) with h3 | h3
+  · exact piSG_le_of_interval_numeric x 13 57 70 (by norm_num) (by norm_num) (by norm_num) h2 h3
+      (by norm_num [fixedDyadicIntervalConstantCleanUpper])
+  rcases lt_or_ge x (2 ^ 94) with h4 | h4
+  · exact piSG_le_of_interval_numeric x 18 70 94 (by norm_num) (by norm_num) (by norm_num) h3 h4
+      (by norm_num [fixedDyadicIntervalConstantCleanUpper])
+  rcases lt_or_ge x (2 ^ 99) with h5 | h5
+  · exact piSG_le_of_interval_numeric x 19 94 99 (by norm_num) (by norm_num) (by norm_num) h4 h5
+      (by norm_num [fixedDyadicIntervalConstantCleanUpper])
+  exact piSG_le_const_mono (by norm_num) (piSG_le_48_of_two_pow99_le h5)
+
 end PsiQ2
