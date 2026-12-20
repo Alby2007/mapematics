@@ -285,6 +285,15 @@ family that passes 50 at high capture. Two structural obstacles, both new:
    convolution sums whose uniform closed forms would carry the same
    leading-coefficient and linear-term losses as the base form.
 
+The arithmetic side is exact and friendly: `sgH(4m) = sgH(m)/4` for every `m`
+(since `ν(2)² = 1/4` exactly) and `sgH(9m) = sgH(m)·(4/9)` when `3 ∤ m` — the
+strip-2/strip-3 recursions already handle precisely this shape. Hence
+`Σ_{n ∈ (R, 2R], 4|n} sgH(n) = (1/4)·Σ_{m ∈ (R/4, R/2]} sgH(m)`: the
+extension mass *is* an initial-segment-type sgH sum at quarter scale — but
+over an **interval**, and the existing machinery is one-sided. This is the
+exact sense in which the obstruction is the interval/initial-segment
+asymmetry and not the multiplicative bookkeeping.
+
 ### R3 — exact certificates at fixed `k` — status: **not realistic even at small k**
 
 Idea: for the binding pieces (`k = 7…12`), certify the exact `sgHsum(2^k)` (or
