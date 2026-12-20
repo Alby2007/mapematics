@@ -75,7 +75,9 @@ def endpoints : List Name :=
   [``PsiQ2.piSG_le_100_of_two_le,
    ``PsiQ2.piSG_le_110_of_two_le,
    ``PsiQ2.piSG_le_150_of_two_le,
-   ``PsiQ2.piSG_le_200_of_two_le]
+   ``PsiQ2.piSG_le_200_of_two_le,
+   ``PsiQ2.piSG_le_84_of_two_le,
+   ``PsiQ2.piSG_le_40_of_two_pow99_le]
 
 #eval show MetaM Unit from do
   let env ← getEnv
