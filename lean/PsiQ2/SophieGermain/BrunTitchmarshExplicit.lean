@@ -217,6 +217,77 @@ theorem div_half_one_sub_inv_log_eq (x ℓ R : ℕ) (hℓ : 3 ≤ ℓ)
   have hlogne : Real.log (R : ℝ) ≠ 0 := ne_of_gt hlogR
   field_simp [hℓne, hm1ne, hlogne]
 
+
+/-- The inverse-denominator main term has coefficient at most sixteen on the
+Brun--Titchmarsh target scale. -/
+theorem primesAP_main_le_sixteen_target
+    (x ℓ a R : ℕ) (hℓ : ℓ.Prime) (hodd : ℓ ≠ 2) (hR : 1 ≤ R)
+    (hrootlower : (1 / 8 : ℝ) * Real.log ((x : ℝ) / ℓ) ≤ Real.log (R : ℝ))
+    (hlogR4 : 4 ≤ Real.log (R : ℝ))
+    (hLpos : 0 < Real.log ((x : ℝ) / ℓ)) :
+    ((x : ℝ) / ℓ) / truncatedSelbergDenominator
+        (primesAPBoundingSieve x R ℓ a) R ≤
+      16 * (x : ℝ) / (((ℓ : ℝ) - 1) * Real.log ((x : ℝ) / ℓ)) := by
+  let u : ℝ := (x : ℝ) / ℓ
+  let L : ℝ := Real.log u
+  let fac : ℝ := (ℓ : ℝ) - 1
+  let d0 : ℝ := (1 / 2 : ℝ) * (1 - (1 : ℝ) / ℓ) * Real.log (R : ℝ)
+  have hℓge3 : 3 ≤ ℓ := by
+    have h2 := hℓ.two_le
+    omega
+  have h3le : (3 : ℝ) ≤ ℓ := by exact_mod_cast hℓge3
+  have hinvle : (1 : ℝ) / ℓ ≤ 1 / 3 :=
+    div_le_div_of_nonneg_left zero_le_one (by norm_num) h3le
+  have hbasepos : 0 < 1 - (1 : ℝ) / ℓ := by linarith
+  have hlogRpos : 0 < Real.log (R : ℝ) := by linarith
+  have hd0pos : 0 < d0 := by
+    dsimp [d0]
+    positivity
+  have hdenhalf := truncatedSelbergDenominator_primesAP_half_lower
+    x ℓ a R hℓ hodd hR hlogR4
+  change d0 ≤ truncatedSelbergDenominator (primesAPBoundingSieve x R ℓ a) R at hdenhalf
+  have hu_nonneg : 0 ≤ u := by
+    dsimp [u]
+    positivity
+  have hmain0 := div_le_div_of_nonneg_left hu_nonneg hd0pos hdenhalf
+  have halg : u / d0 = 2 * (x : ℝ) / (fac * Real.log (R : ℝ)) := by
+    dsimp [u, d0, fac]
+    exact div_half_one_sub_inv_log_eq x ℓ R hℓge3 hlogRpos
+  have hfacnonneg : 0 ≤ fac := by
+    dsimp [fac]
+    have h1 : (1 : ℝ) ≤ ℓ := by exact_mod_cast (by omega : 1 ≤ ℓ)
+    linarith
+  have hrootlower' : (1 / 8 : ℝ) * L ≤ Real.log (R : ℝ) := by
+    dsimp [L, u]
+    exact hrootlower
+  have hscale0 := mul_le_mul_of_nonneg_left hrootlower' hfacnonneg
+  have hscale : (fac * L) / 8 ≤ fac * Real.log (R : ℝ) := by
+    convert hscale0 using 1
+    ring
+  have hfacpos : 0 < fac := by
+    dsimp [fac]
+    have h2 : (2 : ℝ) ≤ ℓ := by exact_mod_cast (by omega : 2 ≤ ℓ)
+    linarith
+  have hLpos' : 0 < L := by
+    dsimp [L, u]
+    exact hLpos
+  have hcpos : 0 < (fac * L) / 8 := by positivity
+  have hnumnonneg : 0 ≤ 2 * (x : ℝ) := by positivity
+  have hmainlog := div_le_div_of_nonneg_left hnumnonneg hcpos hscale
+  have hfacne : fac ≠ 0 := ne_of_gt hfacpos
+  have hLne : L ≠ 0 := ne_of_gt hLpos'
+  have hscaleq : 2 * (x : ℝ) / ((fac * L) / 8) =
+      16 * (x : ℝ) / (fac * L) := by
+    field_simp [hfacne, hLne]
+    ring
+  calc
+    u / truncatedSelbergDenominator (primesAPBoundingSieve x R ℓ a) R ≤ u / d0 :=
+      hmain0
+    _ = 2 * (x : ℝ) / (fac * Real.log (R : ℝ)) := halg
+    _ ≤ 2 * (x : ℝ) / ((fac * L) / 8) := hmainlog
+    _ = 16 * (x : ℝ) / (fac * L) := hscaleq
+
 end PsiQ2
+
 
 
