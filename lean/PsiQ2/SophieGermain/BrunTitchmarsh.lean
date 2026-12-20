@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.DenominatorBound
 import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # A one-dimensional Selberg sieve for primes in an arithmetic progression
@@ -857,7 +858,91 @@ theorem truncatedSelbergDenominator_primesAP_ge_log
     _ ≤ truncatedSelbergDenominator (primesAPBoundingSieve x z ℓ a) R :=
         sum_apH_Icc_notdvd_le_truncatedSelbergDenominator_primesAP x z ℓ a R hℓ hz hR
 
+
+/-- A dyadic seventh root used as the Selberg truncation parameter. -/
+def apSeventhDyadic (q : ℕ) : ℕ :=
+  2 ^ (Nat.log 2 q / 7)
+
+theorem apSeventhDyadic_pos (q : ℕ) : 0 < apSeventhDyadic q := by
+  unfold apSeventhDyadic
+  positivity
+
+theorem apSeventhDyadic_pow_seven_le (q : ℕ) (hq : 0 < q) :
+    apSeventhDyadic q ^ 7 ≤ q := by
+  let n : ℕ := Nat.log 2 q
+  let e : ℕ := n / 7
+  have h7e : 7 * e ≤ n := by
+    dsimp [e]
+    rw [mul_comm]
+    exact Nat.div_mul_le_self n 7
+  calc
+    apSeventhDyadic q ^ 7 = (2 ^ e) ^ 7 := rfl
+    _ = 2 ^ (7 * e) := by
+      rw [mul_comm 7 e, ← pow_mul]
+    _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) h7e
+    _ ≤ q := Nat.pow_log_le_self 2 (Nat.ne_of_gt hq)
+
+/-- The logarithm of the dyadic seventh root is asymptotic to one seventh of
+`log q`, with an explicit unit loss. -/
+theorem log_apSeventhDyadic_ge (q : ℕ) (hq : 0 < q) :
+    (1 / 7 : ℝ) * Real.log q - 1 ≤ Real.log (apSeventhDyadic q) := by
+  let n : ℕ := Nat.log 2 q
+  let e : ℕ := n / 7
+  have hqpowNat : q < 2 ^ (n + 1) := Nat.lt_pow_succ_log_self (by norm_num) q
+  have hqposR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hqpow : (q : ℝ) < ((2 ^ (n + 1) : ℕ) : ℝ) := by exact_mod_cast hqpowNat
+  have hloglt : Real.log (q : ℝ) < ((n + 1 : ℕ) : ℝ) * Real.log 2 := by
+    have h := Real.log_lt_log hqposR hqpow
+    rw [Nat.cast_pow, Nat.cast_two, Real.log_pow] at h
+    simpa using h
+  have hdm : 7 * (n / 7) + n % 7 = n := Nat.div_add_mod n 7
+  have hmod : n % 7 < 7 := Nat.mod_lt n (by norm_num)
+  have hnlt : n + 1 ≤ 7 * (e + 1) := by
+    dsimp [e]
+    omega
+  have hnltR : (((n + 1 : ℕ) : ℝ)) ≤ 7 * ((e + 1 : ℕ) : ℝ) := by
+    exact_mod_cast hnlt
+  have hlog2pos : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hmul := mul_le_mul_of_nonneg_right hnltR hlog2pos.le
+  have hmain : Real.log (q : ℝ) < 7 * ((e + 1 : ℕ) : ℝ) * Real.log 2 :=
+    lt_of_lt_of_le hloglt hmul
+  have hlog2lt1 : Real.log 2 < 1 :=
+    lt_of_lt_of_le Real.log_two_lt_d9 (by norm_num)
+  have hscale := mul_lt_mul_of_pos_left hmain (by norm_num : 0 < (1 / 7 : ℝ))
+  have hrhs : (1 / 7 : ℝ) * (7 * (((e + 1 : ℕ) : ℝ)) * Real.log 2) =
+      (((e + 1 : ℕ) : ℝ)) * Real.log 2 := by
+    ring
+  have hdiv0 : (1 / 7 : ℝ) * Real.log (q : ℝ) <
+      (((e + 1 : ℕ) : ℝ)) * Real.log 2 := by
+    rwa [hrhs] at hscale
+  have hdiv : (1 / 7 : ℝ) * Real.log (q : ℝ) <
+      (e : ℝ) * Real.log 2 + Real.log 2 := by
+    have hcast : (((e + 1 : ℕ) : ℝ)) = (e : ℝ) + 1 := by norm_num
+    rw [hcast, add_mul, one_mul] at hdiv0
+    exact hdiv0
+  have hrootlog : Real.log (apSeventhDyadic q : ℝ) = (e : ℝ) * Real.log 2 := by
+    unfold apSeventhDyadic
+    dsimp [e]
+    rw [Nat.cast_pow, Nat.cast_two, Real.log_pow]
+  linarith
+
+/-- A general consequence of `log t ≤ t - 1`, useful for comparing fractional
+powers with logarithms. -/
+theorem log_le_rpow_div {u δ : ℝ} (hu : 0 < u) (hδ : 0 < δ) :
+    Real.log u ≤ δ⁻¹ * u ^ δ := by
+  have hlogpow : Real.log (u ^ δ) = δ * Real.log u := Real.log_rpow hu δ
+  have hbase0 := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hu δ)
+  have hbase : δ * Real.log u ≤ u ^ δ := by
+    linarith
+  have hscale := mul_le_mul_of_nonneg_left hbase (inv_nonneg.mpr hδ.le)
+  have hid : δ⁻¹ * (δ * Real.log u) = Real.log u := by
+    field_simp [hδ.ne']
+  calc
+    Real.log u = δ⁻¹ * (δ * Real.log u) := hid.symm
+    _ ≤ δ⁻¹ * u ^ δ := hscale
+
 end PsiQ2
+
 
 
 
