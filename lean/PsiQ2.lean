@@ -79,6 +79,7 @@ import PsiQ2.SophieGermain.SurvivorWidth
 import PsiQ2.SophieGermain.RoughCompanion
 import PsiQ2.SophieGermain.SharpenedError
 import PsiQ2.SophieGermain.Hyperbola
+import PsiQ2.SophieGermain.DenominatorBounds
 import PsiQ2.SophieGermain.SharperUpperBound
 import PsiQ2.SophieGermain.FullIntervalBound
 import PsiQ2.SophieGermain.ConditionalDensity
