@@ -163,6 +163,13 @@ cop6lin = 0.308677   cop6con = 0.360106
 famC1  = 1.132744    famC0  = 0.679801
 ```
 
+The paper displays these constants rounded to three decimals with `≈`;
+the rounded displays are correct roundings of the verified values:
+`f₁ ≈ -0.215`, `f₀ ≈ 2.842` (Brief 39, of `strip2f1 = -0.215330`,
+`strip2f0 = 2.842206`), `c₁ ≈ 1.133`, `c₀ ≈ 0.680` (of `famC1 = 1.132744`,
+`famC0 = 0.679801`), and `0.3087` for `cop6lin = 0.308677` inside the floor
+correction.
+
 The floor correction is `famCorr k := 28 * (1/2)^k * (k * Real.log 2 / 9 +
 cop6lin)` (line 56) — exponentially small in `k` (at `k = 27` it is
 `5·10⁻⁷`; at `k = 7` about `0.066`).
