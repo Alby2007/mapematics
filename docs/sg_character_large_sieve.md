@@ -708,3 +708,157 @@ the wall is exactly as long as it appears, no longer.
 | wall — SW | largest single item | class (iii), at the small-modulus input exactly | **ineffective even when complete** |
 | C — sharp sieve | medium (1–2 workstreams) | none | fully explicit; optional upgrade |
 | D — redirect | the endpoint itself | — | preserves the explicit-only track record |
+
+
+## 7. The construction plan (Brief 52, Workstream 1 — fixed before proof work)
+
+*Added in Brief 52. This section fixes the four decisions the brief requires
+before any proof Lean is written. Every measurement below was made at the pin
+by compilation probe (`tmp/probe52a.lean`, `tmp/probe52b.lean`), not memory.*
+
+### 7.1 The frozen statements are well-formed and true as written
+
+**The `Fintype` diagnosis.** `Finset.univ : Finset (DirichletCharacter ℂ q)`
+in the frozen obligations elaborates with `DirichletCharacter.fintype`, which
+is **noncomputable** (the probe's executable `example` fails compilation for
+exactly this reason: "depends on 'DirichletCharacter.fintype', which is
+'noncomputable'"). This is immaterial for the obligations, which are `Prop`s
+with no computational content; and `Finset.univ` is unambiguous regardless,
+because `Fintype α` is a subsingleton — any two instances yield the same
+`univ` by `Subsingleton.elim`. No amendment needed.
+
+**Edge cases.** At `q = 1`: `ZMod 1` has a single element, which is a unit;
+`Nat.totient 1 = 1`, so the weight `q/φ(q)` is `1`; the trivial character mod
+`1` is primitive and is the unique character, so `Σ*` is a single term
+`‖T(χ₀)‖² = ‖Σ aₙ‖²`. On the additive side at `q = 1`: `range 1 = {0}` and
+`Nat.Coprime 0 1` holds, so the `h`-sum is the single term `h = 0`, at which
+`e(0·n/1) = 1` — the same quantity `‖Σ aₙ‖²`. The per-modulus inequality of
+WS3 is therefore an **equality** at `q = 1`; nothing degenerate. Small `N`:
+the chain never uses `1 ≤ N` beyond what the additive theorem itself uses,
+and the additive theorem is proved with exactly those hypotheses — no new
+edge case arises. `Nat.totient` weights: `φ(q) ≥ 1` for `q ≥ 1`, so the
+division by `φ(q)` in the per-modulus step is always legitimate; the
+enlargement step is termwise-nonnegative reals. **Verdict: both frozen
+statements are true as written** — they are Jameson's LS3.16/LS3.17 with the
+window `Ico M (M+N)` of length `N` (Jameson's `M+1 … M+N` reindexed) and the
+project's constants. The transfer direction is consistent with the weight:
+LS3.16 rearranged by `q/φ(q)` is exactly the per-modulus inequality of WS3.
+
+### 7.2 The Gauss-norm route: mathlib's theorem, measured
+
+**Decision: use `DirichletCharacter.norm_gaussSum_stdAddChar`** (the default
+the brief instructs unless measurement rejects it).
+
+*Measurement.* Probe files differing only in the import
+`Mathlib.NumberTheory.LSeries.Nonvanishing` compile in 14.3s (without) and
+12.1s (with) — the difference is noise: at this pin mathlib is precompiled,
+so the import cost is fixed olean-loading dominated by the transitive closure
+both files already share (`Analysis.SpecialFunctions` reaches most of the
+same analytic core). There is **no measurable build-time cost**. The
+statement applies verbatim: signature confirmed as
+`∀ {N : ℕ} {χ : DirichletCharacter ℂ N} [NeZero N], χ.IsPrimitive →
+‖gaussSum χ stdAddChar‖ = √↑N` — `ZMod.stdAddChar`, `ZMod N`, `ℂ`,
+`NeZero N` exactly as the chain needs, composite moduli included. Primitivity
+of the inverse character is `DirichletCharacter.IsPrimitive.inv` (present,
+line 413 of `Basic.lean`).
+
+*The architectural cost is real but accepted*: the proof of this theorem
+passes through the functional equation of the completed L-function
+(`completedLFunction_one_sub`, `rootNumber`). Both routes end at standard
+axioms, so the choice is architectural, not logical — and the elementary
+finite-Fourier alternative remains costed (150–300 lines, audit §3.1) as a
+future replacement if the dependency is ever unwanted. The theorems that
+consume the norm will state explicitly, in their docstrings, that the Gauss
+norm enters through this import.
+
+### 7.3 The additive-character bridge, stated exactly
+
+**The exponential bridge.** For `h n q : ℕ` with `[NeZero q]`:
+
+```
+stdAddChar ((h * n : ℕ) : ZMod q)
+    = Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I)
+```
+
+*Proof route*: `(h*n : ℕ)` cast to `ZMod q` agrees with the integer cast
+`((h*n : ℤ) : ZMod q)`; `ZMod.stdAddChar_coe` then gives
+`exp (2 * π * I * (h*n) / q)` in complex arithmetic; the project's form is
+the exponential of a real-division cast times `I`; the two exponents are the
+same complex number by `push_cast` and `ring`, so `exp` of both sides agrees
+by congruence. Confirmed against the sources: `stdAddChar_coe` at line 86 of
+`CircleAddChar.lean` at the pin.
+
+**The Farey/unit reindexing.** At fixed modulus `q` (`[NeZero q]`), the
+passage between the additive theorem's sum over `h ∈ (range q).filter
+(Nat.Coprime · q)` and sums over `{x : ZMod q // IsUnit x}` (or the filtered
+`Finset.univ` on `ZMod q`) is the bijection `h ↦ (h : ZMod q)` with inverse
+`x ↦ x.val`: for `h < q`, `ZMod.val_natCast` gives `val (h : ZMod q) =
+h % q = h`; the coprimality match is `ZMod.isUnit_iff_coprime h q` (line 812
+of `ZMod/Basic.lean`: `IsUnit (h : ZMod q) ↔ h.Coprime q` — no side
+conditions); the reverse direction uses `ZMod.val_lt` (needs `NeZero q`) and
+coprimality invariance under `val`. The final-mile glue is `Finset.sum_bij`
+with these inverse witnesses.
+
+### 7.4 The full chain, written once with every hypothesis
+
+For `q ≥ 1` (so `NeZero q` is available), `χ` a primitive character mod `q`,
+`a : ℕ → ℂ` supported in `Ico M (M+N)`, and `T(χ)`, `S(h/q)` as defined in
+the obligations:
+
+1. **Primitive expansion** — for every `n : ℕ` (no coprimality restriction —
+   non-units vanish on both sides, which is exactly how
+   `gaussSum_mulShift_of_isPrimitive` is stated at the pin):
+
+   `χ (n : ZMod q) * gaussSum χ⁻¹ stdAddChar
+       = ∑ h : ZMod q, χ⁻¹ h * stdAddChar ((h * n : ℕ) : ZMod q)`
+
+   from `gaussSum_mulShift_of_isPrimitive` applied to `χ⁻¹` (primitive by
+   `IsPrimitive.inv`), expanding the left Gauss sum definitionally and using
+   `mulShift_apply : mulShift ψ r x = ψ (r * x)`. The inverse inverse is
+   `inv_inv` on the character group.
+2. Multiply both sides by `a n`, sum over `n ∈ Ico M (M+N)`, interchange the
+   finite sums:
+
+   `gaussSum χ⁻¹ stdAddChar * T(χ)
+       = ∑ h : ZMod q, χ⁻¹ h * S_h`
+
+   where `S_h := ∑ n ∈ Ico M (M+N), a n * stdAddChar ((h*n : ℕ) : ZMod q)` —
+   which by the bridge of §7.3 is exactly the additive theorem's exponential
+   sum at `h/q` for `h < q`.
+3. Take squared complex norms. The Gauss norm (§7.2) applied to `χ⁻¹`
+   (primitive) gives `‖gaussSum χ⁻¹ stdAddChar‖² = q`; hence
+
+   `q * ‖T(χ)‖² = ‖∑ h : ZMod q, χ⁻¹ h * S_h‖²`.
+4. **Orthogonality** — sum the right-hand side over *all* characters
+   `χ mod q` (writing `V(χ)` for it): `‖V(χ)‖²` cast into `ℂ` is
+   `V(χ) * conj(V(χ))` (`Complex.conj_mul'`); expand both sums as double
+   sums over `h h' : ZMod q`, factor, and use `MulChar.star_apply'` —
+   `star (χ x) = χ⁻¹ x` pointwise for `χ : MulChar (ZMod q) ℂ` (line 75 of
+   `MulChar/Lemmas.lean`, requires only `Finite (ZMod q)ˣ`) — applied to
+   `χ⁻¹` with `inv_inv` to rewrite `conj(χ⁻¹ h')` as `χ h'` **for all `h'`
+   including non-units**. Then `MulChar.inv_apply'` rewrites `χ⁻¹ h` as
+   `χ h⁻¹` (ring inverse), the inner character sum is exactly
+   `DirichletCharacter.sum_char_inv_mul_char_eq ℂ _ _` — `φ(q)` if `h = h'`
+   (unit `h`), else `0` — and non-unit `h` or `h'` terms vanish throughout
+   by `MulChar.map_nonunit`. The double sum collapses to:
+
+   `∑ χ : DirichletCharacter ℂ q, ‖V(χ)‖²
+       = φ(q) * ∑ h ∈ univ.filter IsUnit, ‖S_h‖²`  (as reals).
+5. **Enlargement** — `∑*_{χ primitive} q‖T(χ)‖² ≤ ∑_{all χ} q‖T(χ)‖²`
+   termwise-nonnegative; applying steps 3–4:
+
+   `q * ∑* ‖T(χ)‖² ≤ φ(q) * ∑_{h unit} ‖S_h‖²`
+
+   hence the per-modulus inequality
+
+   `(q/φ(q)) * ∑* ‖T(χ)‖² ≤ ∑_{h coprime, h < q} ‖S(h/q)‖²`
+
+   after division by `φ(q) > 0` and the reindexing of §7.3.
+6. Sum over `q ∈ Icc 1 Q` and apply `large_sieve_inequality` /
+   `large_sieve_inequality_uniform` verbatim: the right side is exactly the
+   additive theorem's Farey sum. Constants transfer losslessly:
+   `(Q² + 2π⌊N/2⌋)` primary, `(πN + Q²)` uniform.
+
+**No duality and no Cauchy–Schwarz appear anywhere in this chain** — the
+only inequalities are the termwise-nonnegative enlargement (step 5) and the
+additive large sieve itself (step 6), consistent with the audit.
