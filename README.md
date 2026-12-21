@@ -154,7 +154,7 @@ input, and reciprocal summability.
 Current proved explicit upper bounds include:
 
 | range | proved bound | principal endpoint |
-|---|---:|---|
+| --- | ---: | --- |
 | all `x ≥ 2` | `piSG x ≤ 46 x/(log x)^2` | `piSG_le_46_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 50 x/(log x)^2` | `piSG_le_50_of_two_le` |
 | all `x ≥ 2` | `piSG x ≤ 55 x/(log x)^2` | `piSG_le_55_of_two_le` |
@@ -381,7 +381,7 @@ else regenerates from the extraction and analysis scripts.
   repository.
 - mathlib cache:
 
-  ```
+```bash
   cd lean
   lake exe cache get
   ```
@@ -394,7 +394,7 @@ else regenerates from the extraction and analysis scripts.
 
 ## Building and checking the formalisation
 
-```
+```bash
 cd lean
 lake build
 bash PsiQ2/check.sh
@@ -409,7 +409,7 @@ Bash or an equivalent POSIX shell.
 
 mathlib ground-truth graph:
 
-```
+```bash
 cd lean && lake env lean MathAtlas/ListEnvironment.lean   # environment name index
 cd lean && lake env lean MathAtlas/Extract.lean           # raw declaration dump
 python -m extract.mathlib.postprocess                     # nodes/edges jsonl + stats
@@ -417,7 +417,7 @@ python -m extract.mathlib.postprocess                     # nodes/edges jsonl + 
 
 Judson textbook graph:
 
-```
+```bash
 python -m sources.fetch_judson                  # fetch pinned PreTeXt source (already vendored in sources/aata)
 python -m extract.judson.parse_pretext          # layer 1: structural parse, xref edges
 python -m extract.judson.write_agent_cache      # compile authored answers into the response cache
@@ -428,7 +428,7 @@ python -m extract.judson.selfcheck              # xref-recall metrics -> data/ju
 
 Concept layer, alignment, and scoring:
 
-```
+```bash
 python -m extract.concepts.build_judson_concepts   # judson concepts + merges
 python -m extract.concepts.build_edges_v2          # edges.v2.jsonl + change log
 python -m extract.alignment.assemble               # alignment.jsonl from cache
@@ -439,7 +439,7 @@ python -m extract.scoring.export_concepts          # viewer/data/concepts.json
 
 Brief 3 v3 alignment pipeline (does not overwrite Brief-2 outputs):
 
-```
+```bash
 python -m extract.alignment.docstrings             # scrape mathlib docstrings
 python -m extract.alignment.retrieve_v3            # lexical_v2 + embedding retrieval
 python -m extract.alignment.gen_checks             # lean/alignment_checks/*.lean
@@ -454,7 +454,7 @@ python scripts/build_review_sample_v3.py           # LAST, after alignment froze
 
 Viewer export and serving:
 
-```
+```bash
 python -m extract.viewer_export     # writes viewer/data/{mathlib,judson}.json
 cd viewer && python serve.py 8766   # then open http://127.0.0.1:8766/index.html
 ```
@@ -465,7 +465,7 @@ Windows.
 
 Tests:
 
-```
+```bash
 python -m pytest tests/ -q
 ```
 
