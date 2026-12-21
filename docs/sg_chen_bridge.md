@@ -674,3 +674,102 @@ predicted shape, and the one genuine design error (the triangle inequality)
 was caught on paper before any Lean was written. The map architecture —
 gap-as-typed-junction — cost little once the stratification was fixed in WS1,
 confirming that the brief's real work was the WS1 reading.
+
+## 8. The degenerate-decomposition resolution (Brief 48a WS1, 2026-12-21)
+
+The review finding: `WellFactorable` as formalized quantifies over *all* real
+`M, N ≥ 1` with `M·N = D` — including the degenerate split `M = D, N = 1`. At
+that split the witnesses are pinned: `β` supported below `N = 1` (inclusive,
+non-strict support) forces `β(n) = 0` for all `n ≥ 2`, so the convolution
+collapses to `λ(d) = α(d)·β(1)` for every `d ≥ 1` — whence `|λ(d)| ≤ 1`
+pointwise and `λ(d) = 0` for `d > D` **follow from the primitive definition as
+formalized**. This section resolves what the literature actually intends, by
+re-reading the primary sources. Exact quotations; nothing from memory.
+
+### 8.1 MS2017 — full text, definitive
+
+The inline definition (page 15 of the paper, immediately before Hypothesis
+6.3), verbatim:
+
+> "We will need the notion of a well-factorable function of level `R` by which
+> we mean a function `λ : ℕ ∩ [1, R] → [−1, 1]` such that, for any
+> **`S, T ≥ 1`** with `ST = R`, we can write `λ = γ ∗ δ` with 1-bounded
+> functions `γ` and `δ` supported respectively on `[1, S]` and `[1, T]`."
+
+As written: non-strict quantification (`S, T ≥ 1` — the split `T = 1` is
+admitted), non-strict support (closed intervals). At `T = 1` the pinning is
+exact and the pointwise bound `|λ| ≤ 1` — which MS builds into the function's
+type — is **automatic**: `λ(d) = γ(d)·δ(1)` with both factors 1-bounded. Its
+explicit inclusion is therefore redundant emphasis, not an independent
+requirement.
+
+*Use-site audit* (spec item 3): the concept is used in Hypothesis 6.3(1)–(2)
+and throughout Appendix A. One use-site (page 32, the `S₂` estimation) writes
+"any well-factorable **bounded** function `λ`" — the extra qualifier is
+consistent with emphasis, and nothing anywhere in the paper's use is
+*inconsistent* with automaticity: no argument ever invokes a well-factorable
+function violating the pointwise bound, and no proof step would fail if the
+bound were struck from the definition as redundant. The hypothesis the
+project's obligations quote is unaffected either way — it quantifies over
+well-factorable `λ` universally, so a definitional weakening or strengthening
+of the predicate passes through the same quantifier.
+
+### 8.2 Iwaniec 1980 — full text, scanned and re-read
+
+Theorem 1 (journal page 309), verbatim:
+
+> "**Theorem 1.** Let `0 < ε < 1/3`, **`M > 1, N > 1`**, `D = MN`. If (1) and
+> (2) hold then for all `2 ≤ z ≤ D^{1/2}` we have …"
+
+with the remainder (equation (9)) summed over **`m < M`, `n < N`** — strict
+support — coefficients 1-bounded. The paper never defines the term
+"well-factorable" as a named concept (the terminology was fixed later, as
+recorded in §5); the strictnesses here belong to the **sieve machine's
+internal remainder form**, not to a definition of the coefficient property.
+
+This resolves the strict-support tension the spec flags. The tension —
+strict support plus an admitted degenerate split would force `β` supported
+below `1`, hence vacuity — **never arises in any source**: Iwaniec pairs
+strict support with strict factors (`M, N > 1`, degenerate excluded, coherent);
+the definitional sources (MS2017, FI2010) pair non-strict support with
+non-strict factors (`S, T ≥ 1` / `M, N ≥ 1`, degenerate admitted, pinning
+coherent). No source pairs strict support with admitted degenerate splits.
+The strict/non-strict difference at non-degenerate splits is an off-by-one in
+the level, immaterial to the machine.
+
+### 8.3 FI2010 Definition 12.1 — snippet-standard access
+
+Direct access to the chapter is blocked (the AMS site serves a JavaScript
+wall; the Google Books API was rate-limited at audit time). The evidence
+stands at the standard Brief 48 established: snippet-verified quotation —
+well-factorable of level `D ≥ 1` if for any **`M, N ≥ 1`** with `MN = D` there
+are functions `α(m), β(n)` with `|α(m)| ≤ 1`, `|β(n)| ≤ 1` supported on
+**`m ≤ M`, `n ≤ N`** with `λ(d) = Σ_{mn=d} α(m)β(n)` (equation (12.90)) — no
+pointwise bound on `λ` imposed. Non-strict quantification, non-strict support:
+as written, degenerate splits admitted — and unnecessary to exclude, since
+the pinning makes them harmless. The absence of the pointwise bound is
+*consistent* with automaticity; whether deliberate, the snippet standard
+cannot say, and this caveat is recorded honestly.
+
+### 8.4 The verdict: (A)
+
+**Degenerate splits are admitted in the literature as written.** The verdict
+rests on MS2017 — full-text, unambiguous, and decisive because it is the
+source the chain actually consumes (the obligations quote Hypothesis 6.3
+verbatim) — with FI2010 consistent at snippet standard and nothing anywhere
+contradicting. Iwaniec's strictness is not counter-evidence: it concerns a
+different object (the sieve theorem's remainder parameters), in a paper that
+never defines the coefficient property. Consequently **the pointwise bound is
+redundant everywhere including in MS**, and this report says so plainly. Had
+the FI access standard been the only evidence the verdict would default to
+(C); it is not — MS2017 alone settles the question for every use the project
+makes, and the design consequence is identical under either reading: the
+definitions stay as they are, and the redundancy is machine-checked and
+documented.
+
+Design consequence for WS2: **no definitional amendment**. `WellFactorable`
+stands as formalized (it is faithful to the sources as written); the pinning
+theorem is machine-checked; the MS strengthening is proved equivalent to the
+primitive and kept as a marked predicate — the obligations quote MS verbatim,
+so fidelity to the source text requires retaining it — with the redundancy
+explicitly documented in both the Lean comments and this document.
