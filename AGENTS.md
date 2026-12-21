@@ -85,6 +85,16 @@ bash PsiQ2/check.sh
 - The paper drafts in `paper/` track the project; the `.docx` files are
   generated (`node paper/export_docx_sg.js` from the repo root, after
   `npm install` in `paper/`) — regenerate, don't hand-edit.
+- **Paper updates are part of brief review.** When a brief passes review,
+  the reviewer updates the relevant paper's `.md` source with the brief's
+  results in the paper's own style — numbered results in sequence, the
+  honesty framing unchanged, the formal-verification section's declaration
+  list and tag reference current — regenerates the docx, and versions the
+  circulation copy. The versioning format is `<title> N.docx` in
+  `~/Downloads`, where `N` is the next integer after the highest number
+  already present there (the Sophie Germain paper reached 10 before the
+  Brief-49 update, which is therefore 11). The repository itself keeps only
+  the canonical unnumbered docx in `paper/`; never commit numbered copies.
 
 ## Cost-conscious verification
 

@@ -487,7 +487,8 @@ viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
 specs/         brief specifications, one per brief
-paper/         current paper drafts and export tooling
+paper/         current paper drafts and export tooling (updated at each brief
+             review — see AGENTS.md for the versioning convention)
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts
 ```
