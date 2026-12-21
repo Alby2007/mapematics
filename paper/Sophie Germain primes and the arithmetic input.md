@@ -275,6 +275,8 @@ The algebraic heart of the method is machine-checked as exact finite algebra: tw
 
 This is an unconditional inequality about finite exponential sums, with no arithmetic content beyond the coprimality of the Farey fractions. It is not a distribution estimate, it proves nothing about primes in arithmetic progressions by itself, and it advances no Chen-type claim. It is recorded here because it is the first machine-checked piece of the machinery that would enter the proofs of the analytic inputs named above: the additive large sieve feeds the character form, which feeds the bilinear estimates inside the proofs of distribution in arithmetic progressions. The constant is the relaxed one the Gallagher method delivers; the project's audit of how the large sieve is consumed in Bombieri–Vinogradov-type arguments records that the constant in the N coefficient passes verbatim through the character-form amplification but is absorbed in every actual consumption, all of which is unspecified-constant analysis — a documented expectation from the literature, not a machine-checked consequence, since no such argument yet exists in the project.
 
+What lies between Theorem 20 and the distribution inputs has been audited, not proved. The passage from the additive form to the character large sieve is direct for primitive characters: expansion of the character sum through Gauss sums, enlargement to all characters, orthogonality — exact finite algebra with no duality step, so the constant transfers unchanged. Tracing the literature proofs of the distribution inputs named above, their level (x<sup>1/2−ε</sup>) and shape lie within classical Bombieri–Vinogradov territory: the character large sieve, elementary bilinear identities and the Siegel–Walfisz theorem, with no spectral or Kloosterman input. The Siegel–Walfisz theorem is the one ingredient of a different kind. It rests on zero-free regions and Siegel's theorem and is ineffective, so any complete derivation of the analytic inputs along these lines would carry a non-effective threshold at the small moduli, ending the explicit-constants discipline of the sieve sections at exactly that point. The exact statements involved are recorded in the repository as unproved obligations; none of them is a result of this paper.
+
 ## 9. Computations
 
 Nothing in this section is used in any proof. The numbers are checks on the statements above, and the comparisons with limiting shapes are heuristic.
@@ -294,7 +296,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-50. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-51. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
