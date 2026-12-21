@@ -398,16 +398,25 @@ Established by reading; the line-by-line translation WS2 will implement.
 visible; the translation must preserve them honestly):
 
 - **(a)** MS explicitly requires `|λ| ≤ 1` pointwise on the whole of `[1,R]`;
-  FI Definition 12.1 as snippet-verified does not visibly impose it — and it
-  does not follow from the convolution form (a squarefree `d` has `2^{ω(d)}`
-  factorizations). Since the convolution factors may be chosen zero on
-  non-squarefree or out-of-support arguments in applications, the operative
-  difference is small but real: the MS form is a strictly stronger requirement
-  on the function. **The Lean definition must decide which it is faithful to,
-  and the docstrings must say.** WS2's design decision: implement the FI form
-  as the primitive (it is what the sieve produces) and the MS strengthening as
-  a marked predicate, with the implication one way machine-checked or
-  counterexampled.
+  FI Definition 12.1 as snippet-verified does not visibly impose it.
+  **Corrected in Brief 48a (see §8): the original analysis here — that the
+  bound "does not follow from the convolution form" — was mathematically
+  incorrect as reasoning.** The quantification over *all* decompositions
+  includes the degenerate split `M = D`, `N = 1`; there `β` is supported on
+  `[1, 1]`, the convolution collapses to `λ(d) = α(d)·β(1)`, and the pointwise
+  bound follows in both formulations as written. The large-convolution
+  scenario this item originally invoked (squarefree `d` with `2^{ω(d)}`
+  factorizations) is real for a *given* convolution but is never realized by a
+  well-factorable system, precisely because the same `λ` must also factor at
+  the degenerate split. The operative difference is therefore **zero**: the
+  MS form is redundant emphasis, machine-checked as
+  `msWellFactorable_iff_wellFactorable`. The design decision stands
+  unchanged — FI form primitive, MS strengthening a marked predicate — but
+  for the corrected reason: fidelity to MS's verbatim text, not strict
+  strength. The strict-support tension (strict support plus admitted
+  degenerate splits would be vacuous) never arises in any source: Iwaniec
+  pairs strict support with strict factors `M, N > 1`; MS/FI pair non-strict
+  support with non-strict factors — the resolution is documented in §8.2.
 - **(b)** Support conventions: MS `λ` lives on `[1,R]` inclusive; Iwaniec's
   remainder uses strict `m < M`, `n < N`; FI snippets show `m ≤ M`, `n ≤ N`.
   Off-by-one in the level — must be exact in Lean.
@@ -773,3 +782,28 @@ theorem is machine-checked; the MS strengthening is proved equivalent to the
 primitive and kept as a marked predicate — the obligations quote MS verbatim,
 so fidelity to the source text requires retaining it — with the redundancy
 explicitly documented in both the Lean comments and this document.
+
+### 8.5 Correction record (dated addendum, 2026-12-21)
+
+The review catch: Brief 48's `WellFactorable.lean` file comment asserted that
+the converse direction "is false in general" — that the pointwise bound does
+not follow from the primitive definition — and item (a) of this document's
+formulation-differences analysis reasoned the same way via the `2^{ω(d)}`
+factorization count. **Both were mathematically incorrect as reasoning.** No
+theorem was ever unsound — the mistake lived entirely in comments and
+documentation, the deliverables of this track — but the relationship between
+the primitive and strengthened predicates was misdescribed, and the design
+decision's stated rationale (a strictly stronger MS form) was wrong.
+
+The resolution is this section: the literature re-read (MS2017 full text,
+Iwaniec 1980 scan, FI2010 at snippet standard), the verdict **(A)** —
+degenerate splits admitted in the literature as written, the pointwise bound
+redundant everywhere including MS — and the machine-checked mathematics:
+`wellFactorable_degenerate_collapse`, `wellFactorable_pointwise_le_one`,
+`wellFactorable_support`, `msWellFactorable_iff_wellFactorable`. Item (a)
+above is corrected in place, with the correction visible rather than silent —
+the track's standard practice. The error is instructive and is recorded as
+such: the universal quantification over decompositions is strong enough to
+constrain the pointwise behavior of the system itself, and the degenerate
+case of a universal quantifier must always be checked before reasoning about
+what the quantifier does not imply.
