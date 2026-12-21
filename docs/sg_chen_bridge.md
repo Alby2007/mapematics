@@ -500,3 +500,177 @@ appears anywhere in the brief. The file compiles with zero errors and zero
 warnings at the pin — the catalogue is machine-checked as a set of
 well-formed statements, which is the entire deliverable.
 
+
+## 7. Final state — what was built (Workstream 4 completion record, 2026-05-17)
+
+This section records the machine-checked end state of the brief against the
+design of §§1–5, the stalls and deviations, and the cost retrospective.
+
+### 7.1 The modules and their layers
+
+Seven new modules under `lean/PsiQ2/SophieGermain/LowerBound/`, all compiling
+at zero errors and zero warnings at the project pin. Nothing else in the
+library was modified; the old `ChenWeightedSieveInput` architecture is
+bit-identical.
+
+| module | layer | lines | content |
+|---|---|---|---|
+| `WellFactorable.lean` | L1 | ~385 | the interface definitions (FI2010 Def 12.1 shape; MS2017 strengthening; the machine-checked trivial direction MS⟹FI) and the rearrangement algebra |
+| `AnalyticObligations.lean` | L4 | ~394 | the seven analytic obligations as Lean propositions — no proofs, per the hard constraint |
+| `ChenDecomposition.lean` | L1 | ~322 | the exact identity `2S = 2·S1 − S2 − T1 − 2T2` with all corrections in switched form |
+| `ChenExceptionBound.lean` | L1 | 212 | **the one unconditional theorem** |
+| `ChenSieveOutputChain.lean` | L2→chain | 193 | the transparent hypotheses and the machine-checked refinement |
+| `ChenConsistency.lean` | audit | 180 | the consistency audit, machine-checked where elementary |
+| `ChenMap.lean` | the map | 176 | the defining deliverable |
+
+### 7.2 WS2 outcomes against the design
+
+The interface was built as designed in §5, with two corrections made
+mid-stream that the design-forward method caught before they became content:
+
+1. **The triangle inequality goes the wrong way for bilinear control.** The
+   initial sketch expanded the factorized weighted remainder by triangle
+   inequality into a bilinear *bound* — but the correct mechanism, and the
+   actual content of the bilinear method, is that the factorized weighted
+   remainder **is itself exactly a bilinear sum** (no approximation), so
+   control applies directly with cancellation in the remainder intact. The
+   machine-checked `weightedRemainder_le_of_bilinear_control` is strictly
+   stronger than the triangle version would have been.
+2. **A vacuous interface shape was caught and removed.** An intermediate
+   `WellFactorableDistributionControl` of the form `∃ bound, 0 < bound ∧ …`
+   was trivially satisfiable — exactly the fake-content shape the brief
+   forbids. It was replaced by the parametric `BilinearRemainderControlled`
+   with the bound explicit, matching MS2017 Hypothesis 6.3(1)'s quantifier
+   structure.
+
+### 7.3 WS3 outcomes
+
+The obligation catalogue stands as designed: seven propositions, verbatim
+quantifier structure from the re-extracted Hypothesis 6.3 text (error
+tolerance `(Σω)/(log x)^10`; well-factorable level `x^{1/2−ε}`;
+`P ∈ [x^{1/10}, x^{1/3−ε}]`, `2P ≥ P' ≥ P`; the instance density
+`φ_{L₂}(r) = φ(2r)`; coprimality `(r, u₂(u₂v₁−u₁v₂)) = 1` with `μ(r)²`
+weights). The `msInB1`/`msInB2` decidable-filter synthesis needed
+`Classical.propDecidable` as a local instance — recorded here as the one
+technical footnote.
+
+### 7.4 WS4.1–4.2 outcomes — the decomposition algebra and the exception bound
+
+The decomposition algebra is machine-checked exactly as §1.1 derived it on
+paper. One design correction: the triple corrections are *defined* directly
+as biUnions over the sifted support (mathematically identical to the
+cube-filter forms), eliminating a painful cube-membership proof obligations
+— the membership characterizations are then theorems rather than definitions.
+
+The exception bound is the brief's one unconditional theorem, and it came out
+**strictly sharper than the paper shape**: the exact floor-division count
+`Nat.Ioc_filter_dvd_card_eq_div` replaces the literature's `x/q² + 1` slack,
+so no prime-count term survives at all —
+
+```
+chenExceptions_card_le : 2 ≤ z →
+  (chenExceptions x z y).card ≤ (2x+1)/(z−1)   [in ℝ]
+```
+
+At `z = x^{1/10}` this is `≈ 2x^{0.9}` — the literature's `O(x^{0.9})` — with
+every inequality machine-checked: injective parametrization `m = 2p+1 ↔ p`,
+union bound over primes in `[z, y)`, enlargement to all integers (the correct
+direction), finite telescoping via mathlib's `sum_Ioc_inv_sq_le_sub`. The
+theorem preserves the precise domain and exceptional set of the Chen argument
+— `chenExceptions x z y` itself, not a generic divisibility count — which the
+spec made the substantive requirement. The stall-or-revert fallback the spec
+provided was never needed.
+
+### 7.5 WS4.3 outcomes — the re-anchored chain
+
+The transparent sieve-output input stands as the design intended: four L2
+estimates on the sifted counts themselves at the scale `x/(log x)²`, each
+named for its literature piece, plus the margin comparison and the
+exception-dominance numerology. The machine-checked relationship to the old
+architecture came out in the clean direction:
+
+```
+chenWeightedSieveInput_of_sieveOutput :
+  ChenSieveOutputInput → ChenWeightedSieveInput
+```
+
+— the transparent hypotheses are a **strict refinement**: same parameters,
+same numerology, but the positivity comparison is now *derived* through the
+decomposition algebra and the proved exception bound rather than asserted.
+The converse does not hold — the old input cannot be decomposed — and this is
+a documented non-equivalence, exactly as the spec permits. The infinitude
+conclusion chains through `exists_prime_almostPrime_two_mul_add_one_of_chenInput`
+unchanged: the old combinatorics was reused verbatim, as the spec required.
+
+### 7.6 WS4.4 outcomes — the consistency audit
+
+The audit ran as an acceptance test, not a nicety. Machine-checked:
+
+- the exponent polytope `∃ α β : ℚ, 0 < α ∧ α < 1 ∧ α ≤ β ∧ 1 < α + 3β` is
+  nonempty — **with the literature's own parameters as witness** (`α = 1/10`,
+  `β = 1/3 − 1/60`), the spec's first test case passed;
+- the literature numerology strictness at `ε < 1/30`;
+- the margin constant constraint is satisfiable;
+- the necessity direction: at nonpositive margin the dominance constraint is
+  vacuous for *every* parameter choice — so the margin hypothesis is
+  load-bearing for exception dominance, not decorative.
+
+The canonical failure shape (`Q ≤ x^{1/2−ε}` vs `Q ≥ x^{1/2+δ}`) does not
+occur in the pure parameter cluster. The one open item is named and standing:
+`chen_exception_dominance_open_item` — the concrete-parameter asymptotic
+verification of exception dominance requires chaining `log²x = o(x^{1/10})`-scale
+real asymptotics into the eventually-inequality, deferred as orthogonal work.
+It is an explicit blocker in the map per spec clause (e) — **not** a vacuity
+risk, since the exponent arithmetic shows no arithmetic obstruction and the
+asymptotic direction is the classical correct one. The machine-checked
+reduction `dominance_of_open_item` shows exactly what remains to be exhibited.
+
+### 7.7 WS4.5 outcomes — the map against its acceptance table
+
+`ChenMap.lean` meets every row of the acceptance table with machine-checked
+evidence; the table in its module header is the authoritative record. The
+structural test passes: reading the type of
+`exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap`, the distribution
+estimates (L4) reach the conclusion only through `hgap hdist` — the gap
+applied to its designated input — and the weighted Chen inequality is
+downstream of the sieve-output layer alone
+(`exists_prime_almostPrime_two_mul_add_one_of_L2` references nothing upstream
+of L2). The missing bridge is visible in the actual dependencies, as the spec
+demanded.
+
+One honest design note: `chenL3MissingSpan` is a *named gap*, not a machine
+decomposition — the spec's acceptance standard explicitly allows "proved
+implication **or explicitly named gap**" for the remainder-to-sieve-output
+junction, and no implication is provable in this project because the linear
+sieve machine itself is absent. What the map adds beyond prose is that the
+gap is *typed*: its domain is exactly the L4 bundle and its codomain exactly
+the L2 input, so any future filler of the span has a machine-checkable
+target signature.
+
+### 7.8 Stalls and deviations, complete list
+
+1. The triangle-inequality design error (§7.2.1) — caught pre-formalization.
+2. The vacuous interface shape (§7.2.2) — caught pre-commit.
+3. Heredoc breakage recurred on large Unicode-heavy blocks — mitigated by
+   writing all large content with the write tool; no corrupted content ever
+   reached the library.
+4. The nat-cast shape trap (`(z − 1 : ℝ)` parsing as real subtraction) cost
+   two compile iterations in WS4.2 — resolved by explicit cast conversion.
+5. `filter_upwards` cannot prove `False` directly — the consistency audit's
+   impossibility theorem needed the `.exists` restructure.
+6. The exception-dominance asymptotic verification deferred per spec clause
+   (e) — the only spec-sanctioned incompleteness, named and standing.
+
+### 7.9 Cost retrospective
+
+The brief cost seven Lean modules totalling roughly 1,860 lines — smaller
+than Brief 45's machine, because the brief's mathematics is mostly finite
+algebra and the one analytic-shaped theorem (the exception bound) is
+elementary. The dominant cost was, predictably, cast-shape hygiene in the
+real-valued layers — the same mechanical pain point as Briefs 45–47. The
+design-forward method again produced no dead-end API explorations: the WS1
+paper verification of the exception bound transferred to Lean with the exact
+predicted shape, and the one genuine design error (the triangle inequality)
+was caught on paper before any Lean was written. The map architecture —
+gap-as-typed-junction — cost little once the stratification was fixed in WS1,
+confirming that the brief's real work was the WS1 reading.

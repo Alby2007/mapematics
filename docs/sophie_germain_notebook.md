@@ -1604,3 +1604,56 @@ from the exponent-2 endpoint alone (`sg_brun_omega_corollary_exp_two`,
 geometry, never Mertens-exponent dependent. Brief 45's exponent-16 theorems remain in
 place bit-identical — the project now carries both endpoints, documenting exactly
 which input drives which rate.
+
+## Brief 48 — the Chen bridge: the monolith decomposed into a machine-checked map
+
+Brief 48 is a bridge brief: it proves no analytic estimate, ports nothing, and claims
+no Chen-type theorem. What it does is turn the opaque `ChenWeightedSieveInput` — the
+single proposition that bundled the linear sieve, the distribution estimates, the
+switching argument, and the exception count into one positivity comparison — into a
+transparent machine-checked map of obligations: every obligation named, every provable
+connection proved, every gap explicitly visible in the dependency structure.
+
+The honesty frame, stated as strictly as the brief demands:
+
+- **The chain is conditional.** The infinitude conclusion requires exactly two named
+  hypotheses, visible in the type signature of
+  `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap`: the distribution inputs
+  (`ChenDistributionInputs` — the verbatim obligations of Matomäki–Shao Hypothesis 6.3
+  plus the type-II input, unproved) and `chenL3MissingSpan` — the linear sieve machine
+  with well-factorable remainder, which does not exist in this project and is a named
+  gap, never bypassed.
+- **The obligations are unproved.** The seven analytic obligations (large sieve,
+  Siegel–Walfisz, type-I, type-II, well-factorable Bombieri–Vinogradov, almost-prime
+  distribution, non-concentration) exist as Lean propositions — that is all. No
+  analytic estimate was proved in this brief.
+- **No Chen-type theorem is claimed.** Nothing here is a result about Sophie Germain
+  primes or almost-primes in the unconditional sense.
+- **The one unconditional theorem** is the exception bound: the squarefull exceptions
+  of the Chen argument, in their precise domain and with their precise exceptional
+  set, are at most `(2x+1)/(z−1)` — the literature's `O(x^{0.9})` at `z = x^{1/10}`,
+  machine-checked elementarily, strictly sharper than the paper's crude shape because
+  exact floor-division counting replaces the `x/q² + 1` slack. This is elementary
+  counting — **not a lower-bound sieve result**, and it does not make the chain any
+  less conditional.
+
+What the map machine-checks, beyond the catalogue: the exact decomposition
+`2·(weighted sum) = 2·S1 − S2 − T1 − 2·T2` with the correction sums in their switched
+forms (the count-level shadow of Chen's switching argument — finite algebra, no
+analytic content); the well-factorable rearrangement interface, including the fact
+that the factorized weighted remainder *is* exactly a bilinear sum (cancellation
+preserved — stronger than any triangle expansion); the refinement direction
+`ChenSieveOutputInput → ChenWeightedSieveInput` — the transparent hypotheses imply
+the old black box, never the reverse; and the consistency audit: the exponent
+polytope of the parameter cluster is nonempty *with the literature's own parameters
+as witness*, the margin hypothesis is load-bearing rather than decorative, and the
+one open compatibility item (`chen_exception_dominance_open_item`) is a named blocker
+rather than a silent gap. The stratification test the spec set passes: reading the
+dependency structure, distribution estimates cannot be confused with the weighted
+Chen inequality — the missing bridge sits between them, typed and named.
+
+The design document with the full literature comparison (verdict: **different** —
+neither formulation implies the other; the input is a faithful abstraction of the
+proof's internal comparison, not of Theorem 6.4's statement) is
+`docs/sg_chen_bridge.md`; the map module is
+`lean/PsiQ2/SophieGermain/LowerBound/ChenMap.lean`.
