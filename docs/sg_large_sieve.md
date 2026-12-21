@@ -390,5 +390,21 @@ worked: prove the integer statement with `omega`, `generalize` the subtraction
 term to an opaque integer, then cross to `ℝ` with `Int.cast_abs`,
 `Int.cast_le` and `Int.cast_natCast`.
 
-*(appended at WS3–WS5 completion — the downstream-consumption note of spec
+### 5.2 WS3 (part) — the midpoint Sobolev inequality (complete)
+
+`lean/PsiQ2/Analytic/MidpointSobolev.lean`, unconditional, standard axioms:
+
+- `tent_parts` — integration by parts against the tent weight `t ↦ t − c` on
+  one subinterval, for `ℂ`-valued `f` with a continuous derivative.
+- `tent_norm_le` — `‖∫ (t − c) f'‖ ≤ h ∫ ‖f'‖` when `|t − c| ≤ h`.
+- `midpoint_sobolev` — `‖f x₀‖ ≤ (1/δ) ∫ ‖f‖ + (1/2) ∫ ‖f'‖` over
+  `[x₀ − δ/2, x₀ + δ/2]`, constants exactly as the audit fixed them. The proof
+  is the identity `δ · f x₀ = ∫ f + ∫ (t − a) f' + ∫ (t − b) f'` from the two
+  half-interval integrations by parts, then norms.
+
+Still open in WS3: the specialization — `|(|U|²)'| ≤ 2‖U‖‖U'‖` for the trig
+sums, and the quadratic-form Cauchy–Schwarz separating the cross term into the
+two Parseval pieces.
+
+*(appended at WS3 completion — the downstream-consumption note of spec
 item WS4.4 lands here as §6)*
