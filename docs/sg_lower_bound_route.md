@@ -592,6 +592,18 @@ about the tier-2 route — the refinement is input-internal to the tier-1 sieve 
 distribution estimates remain the rock — but the tier-1 endpoint now stands at its
 classical strength. Pointer note only.
 
+### 4.5c Bridge note (2026-12-21, Brief 48)
+
+The monolithic `ChenWeightedSieveInput` of the conditional tier-2 chain is now
+decomposed into a machine-checked map (`docs/sg_chen_bridge.md`;
+`lean/PsiQ2/SophieGermain/LowerBound/ChenMap.lean`): the weighted sum connected to
+named sieve quantities by exact finite algebra, the exception count bounded
+unconditionally, the distribution obligations catalogued verbatim, the missing
+linear-sieve span named as a typed gap through which alone the distribution layer can
+reach the conclusion. Nothing about the tier-2 costing changes — the map makes visible
+exactly where the cost lives, which is what the assessments above already said. The
+chain remains conditional; no Chen-type theorem is claimed. Pointer note only.
+
 ### 4.6 Tier costing
 
 The reviewer-supplied hypothesis, checked: **confirmed.** Tier 1 over the integers needs

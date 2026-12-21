@@ -398,16 +398,25 @@ Established by reading; the line-by-line translation WS2 will implement.
 visible; the translation must preserve them honestly):
 
 - **(a)** MS explicitly requires `|λ| ≤ 1` pointwise on the whole of `[1,R]`;
-  FI Definition 12.1 as snippet-verified does not visibly impose it — and it
-  does not follow from the convolution form (a squarefree `d` has `2^{ω(d)}`
-  factorizations). Since the convolution factors may be chosen zero on
-  non-squarefree or out-of-support arguments in applications, the operative
-  difference is small but real: the MS form is a strictly stronger requirement
-  on the function. **The Lean definition must decide which it is faithful to,
-  and the docstrings must say.** WS2's design decision: implement the FI form
-  as the primitive (it is what the sieve produces) and the MS strengthening as
-  a marked predicate, with the implication one way machine-checked or
-  counterexampled.
+  FI Definition 12.1 as snippet-verified does not visibly impose it.
+  **Corrected in Brief 48a (see §8): the original analysis here — that the
+  bound "does not follow from the convolution form" — was mathematically
+  incorrect as reasoning.** The quantification over *all* decompositions
+  includes the degenerate split `M = D`, `N = 1`; there `β` is supported on
+  `[1, 1]`, the convolution collapses to `λ(d) = α(d)·β(1)`, and the pointwise
+  bound follows in both formulations as written. The large-convolution
+  scenario this item originally invoked (squarefree `d` with `2^{ω(d)}`
+  factorizations) is real for a *given* convolution but is never realized by a
+  well-factorable system, precisely because the same `λ` must also factor at
+  the degenerate split. The operative difference is therefore **zero**: the
+  MS form is redundant emphasis, machine-checked as
+  `msWellFactorable_iff_wellFactorable`. The design decision stands
+  unchanged — FI form primitive, MS strengthening a marked predicate — but
+  for the corrected reason: fidelity to MS's verbatim text, not strict
+  strength. The strict-support tension (strict support plus admitted
+  degenerate splits would be vacuous) never arises in any source: Iwaniec
+  pairs strict support with strict factors `M, N > 1`; MS/FI pair non-strict
+  support with non-strict factors — the resolution is documented in §8.2.
 - **(b)** Support conventions: MS `λ` lives on `[1,R]` inclusive; Iwaniec's
   remainder uses strict `m < M`, `n < N`; FI snippets show `m ≤ M`, `n ≤ N`.
   Off-by-one in the level — must be exact in Lean.
@@ -438,3 +447,363 @@ visible; the translation must preserve them honestly):
       enumerated for WS2's line-by-line translation.
 
 The design is fixed. Lean work may begin.
+
+## 7. WS3 — the analytic obligations, separated (machine-checked `Prop` catalogue)
+
+`lean/PsiQ2/SophieGermain/LowerBound/AnalyticObligations.lean` — **`Prop`
+definitions only; no proof of any of them exists or was attempted.** Each is
+stated at the granularity of its literature consumption, with the Sophie
+Germain instance fixed exactly (shifted pair `L₁(n) = n+1`, `L₂(n) = 2n+3`,
+`ω ≡ 1`, determinant `−1` hence odd moduli, `u₁ = 1`).
+
+### 7.1 The catalogue
+
+| Obligation | Lean name | Granularity checkpoints |
+|---|---|---|
+| Large sieve (additive form) | `largeSieve_obligation` | ∀ coefficient sequences in length-`N` windows; constant `(N+Q²)`; uniform in everything |
+| Siegel–Walfisz | `siegelWalfisz_obligation` | **pointwise** in `q`, but only `q ≤ (log x)^A`; `li(x)/φ(q)` main term; `exp(−c√log x)` saving; ineffective constants |
+| Type-I | `typeI_obligation` | trivial second coefficient; level `x^{1/2−ε}`; uniform in `α` inside `∀ x`; `(log x)⁻¹⁰` scale |
+| Type-II | `typeII_obligation` | both coefficients nontrivial; edge localization `x^δ ≤ M, N`; same level/scale/uniformity |
+| **Well-factorable BV (critical)** | `wellFactorableBV_obligation` | Hypothesis 6.3(1) verbatim: both coefficient shapes (pure WF of level `x^{1/2−ε}` **and** convolutions `1_{p∈[P,P')} ∗ λ'` at the exact ranges `2P ≥ P' ≥ P ∈ [x^{1/10}, x^{1/3−ε}]`); `λ` quantified **inside** `∀x`; absolute value of the **whole** weighted sum (cancellation across moduli is the content); moduli odd squarefree, no sieve-product restriction |
+| Almost-prime distribution | `almostPrimeDistribution_obligation` | Hypothesis 6.3(2) verbatim: switched counts `r ∣ L₁(n)`, `L₂(n) ∈ Bⱼ` with the exact `B₁, B₂` definitions; density `φ_{L₂}(r) = φ(2r)` at the instance |
+| Non-concentration | `nonConcentration_obligation` | Hypothesis 6.3(3) verbatim: `(1+c)` shape with explicit `∀ c > 0`; instance simplification `φ(2) = 1`, `Σω = x` recorded with its algebra |
+
+### 7.2 Quantifier-structure audits (the spec's acceptance condition)
+
+The two non-interchangeability requirements are machine-visible in the
+statements:
+
+1. **Averaged vs pointwise.** `siegelWalfisz_obligation` is pointwise in `q`
+   but capped at `(log x)^A`; `wellFactorableBV_obligation` is averaged with
+   well-factorable weights to level `x^{1/2−ε}`. Neither implies the other;
+   the statements differ in both the modulus range and the weight structure,
+   exactly as the literature requires.
+2. **Weighted-remainder vs generic average.** `wellFactorableBV_obligation`'s
+   absolute value encloses the entire weighted sum — cancellation across
+   moduli is essential. A sum-of-absolute-values remainder would be a
+   strictly stronger statement and is *not* what is declared; the type-I
+   obligation (`typeI_obligation`) shows what the one-sided collapse looks
+   like, making the distinction inspectable in the dependency structure.
+
+### 7.3 Independence documentation
+
+- **Provable independently**: `largeSieve_obligation` (pure harmonic analysis,
+  no arithmetic input); `siegelWalfisz_obligation` (L-function zero-free
+  regions; shares no proof dependency with the large sieve).
+- **Dependent assemblies**: `typeI_obligation` in the literature reduces to
+  classical averaged distribution (BV-strength); `typeII_obligation` consumes
+  the large sieve plus cancellation input; `wellFactorableBV_obligation` and
+  `almostPrimeDistribution_obligation` are assembled *from* type-I/type-II
+  pieces plus the two engines — they depend on all four.
+- `nonConcentration_obligation` is independent of the distribution
+  obligations — a PNT-scale asymptotic for the `Bⱼ` ranges.
+
+None of these is consumed at L2 directly: every one passes through the missing
+L3 span, which the WS4 map names explicitly.
+
+### 7.4 What was NOT done
+
+No implementation of any of the five spec components was started; no proof of
+any distribution estimate, large-sieve, Siegel–Walfisz, or type-II bound
+appears anywhere in the brief. The file compiles with zero errors and zero
+warnings at the pin — the catalogue is machine-checked as a set of
+well-formed statements, which is the entire deliverable.
+
+
+## 7. Final state — what was built (Workstream 4 completion record, 2026-05-17)
+
+This section records the machine-checked end state of the brief against the
+design of §§1–5, the stalls and deviations, and the cost retrospective.
+
+### 7.1 The modules and their layers
+
+Seven new modules under `lean/PsiQ2/SophieGermain/LowerBound/`, all compiling
+at zero errors and zero warnings at the project pin. Nothing else in the
+library was modified; the old `ChenWeightedSieveInput` architecture is
+bit-identical.
+
+| module | layer | lines | content |
+|---|---|---|---|
+| `WellFactorable.lean` | L1 | ~385 | the interface definitions (FI2010 Def 12.1 shape; MS2017 strengthening; the machine-checked trivial direction MS⟹FI) and the rearrangement algebra |
+| `AnalyticObligations.lean` | L4 | ~394 | the seven analytic obligations as Lean propositions — no proofs, per the hard constraint |
+| `ChenDecomposition.lean` | L1 | ~322 | the exact identity `2S = 2·S1 − S2 − T1 − 2T2` with all corrections in switched form |
+| `ChenExceptionBound.lean` | L1 | 212 | **the one unconditional theorem** |
+| `ChenSieveOutputChain.lean` | L2→chain | 193 | the transparent hypotheses and the machine-checked refinement |
+| `ChenConsistency.lean` | audit | 180 | the consistency audit, machine-checked where elementary |
+| `ChenMap.lean` | the map | 176 | the defining deliverable |
+
+### 7.2 WS2 outcomes against the design
+
+The interface was built as designed in §5, with two corrections made
+mid-stream that the design-forward method caught before they became content:
+
+1. **The triangle inequality goes the wrong way for bilinear control.** The
+   initial sketch expanded the factorized weighted remainder by triangle
+   inequality into a bilinear *bound* — but the correct mechanism, and the
+   actual content of the bilinear method, is that the factorized weighted
+   remainder **is itself exactly a bilinear sum** (no approximation), so
+   control applies directly with cancellation in the remainder intact. The
+   machine-checked `weightedRemainder_le_of_bilinear_control` is strictly
+   stronger than the triangle version would have been.
+2. **A vacuous interface shape was caught and removed.** An intermediate
+   `WellFactorableDistributionControl` of the form `∃ bound, 0 < bound ∧ …`
+   was trivially satisfiable — exactly the fake-content shape the brief
+   forbids. It was replaced by the parametric `BilinearRemainderControlled`
+   with the bound explicit, matching MS2017 Hypothesis 6.3(1)'s quantifier
+   structure.
+
+### 7.3 WS3 outcomes
+
+The obligation catalogue stands as designed: seven propositions, verbatim
+quantifier structure from the re-extracted Hypothesis 6.3 text (error
+tolerance `(Σω)/(log x)^10`; well-factorable level `x^{1/2−ε}`;
+`P ∈ [x^{1/10}, x^{1/3−ε}]`, `2P ≥ P' ≥ P`; the instance density
+`φ_{L₂}(r) = φ(2r)`; coprimality `(r, u₂(u₂v₁−u₁v₂)) = 1` with `μ(r)²`
+weights). The `msInB1`/`msInB2` decidable-filter synthesis needed
+`Classical.propDecidable` as a local instance — recorded here as the one
+technical footnote.
+
+### 7.4 WS4.1–4.2 outcomes — the decomposition algebra and the exception bound
+
+The decomposition algebra is machine-checked exactly as §1.1 derived it on
+paper. One design correction: the triple corrections are *defined* directly
+as biUnions over the sifted support (mathematically identical to the
+cube-filter forms), eliminating a painful cube-membership proof obligations
+— the membership characterizations are then theorems rather than definitions.
+
+The exception bound is the brief's one unconditional theorem, and it came out
+**strictly sharper than the paper shape**: the exact floor-division count
+`Nat.Ioc_filter_dvd_card_eq_div` replaces the literature's `x/q² + 1` slack,
+so no prime-count term survives at all —
+
+```
+chenExceptions_card_le : 2 ≤ z →
+  (chenExceptions x z y).card ≤ (2x+1)/(z−1)   [in ℝ]
+```
+
+At `z = x^{1/10}` this is `≈ 2x^{0.9}` — the literature's `O(x^{0.9})` — with
+every inequality machine-checked: injective parametrization `m = 2p+1 ↔ p`,
+union bound over primes in `[z, y)`, enlargement to all integers (the correct
+direction), finite telescoping via mathlib's `sum_Ioc_inv_sq_le_sub`. The
+theorem preserves the precise domain and exceptional set of the Chen argument
+— `chenExceptions x z y` itself, not a generic divisibility count — which the
+spec made the substantive requirement. The stall-or-revert fallback the spec
+provided was never needed.
+
+### 7.5 WS4.3 outcomes — the re-anchored chain
+
+The transparent sieve-output input stands as the design intended: four L2
+estimates on the sifted counts themselves at the scale `x/(log x)²`, each
+named for its literature piece, plus the margin comparison and the
+exception-dominance numerology. The machine-checked relationship to the old
+architecture came out in the clean direction:
+
+```
+chenWeightedSieveInput_of_sieveOutput :
+  ChenSieveOutputInput → ChenWeightedSieveInput
+```
+
+— the transparent hypotheses are a **strict refinement**: same parameters,
+same numerology, but the positivity comparison is now *derived* through the
+decomposition algebra and the proved exception bound rather than asserted.
+The converse does not hold — the old input cannot be decomposed — and this is
+a documented non-equivalence, exactly as the spec permits. The infinitude
+conclusion chains through `exists_prime_almostPrime_two_mul_add_one_of_chenInput`
+unchanged: the old combinatorics was reused verbatim, as the spec required.
+
+### 7.6 WS4.4 outcomes — the consistency audit
+
+The audit ran as an acceptance test, not a nicety. Machine-checked:
+
+- the exponent polytope `∃ α β : ℚ, 0 < α ∧ α < 1 ∧ α ≤ β ∧ 1 < α + 3β` is
+  nonempty — **with the literature's own parameters as witness** (`α = 1/10`,
+  `β = 1/3 − 1/60`), the spec's first test case passed;
+- the literature numerology strictness at `ε < 1/30`;
+- the margin constant constraint is satisfiable;
+- the necessity direction: at nonpositive margin the dominance constraint is
+  vacuous for *every* parameter choice — so the margin hypothesis is
+  load-bearing for exception dominance, not decorative.
+
+The canonical failure shape (`Q ≤ x^{1/2−ε}` vs `Q ≥ x^{1/2+δ}`) does not
+occur in the pure parameter cluster. The one open item is named and standing:
+`chen_exception_dominance_open_item` — the concrete-parameter asymptotic
+verification of exception dominance requires chaining `log²x = o(x^{1/10})`-scale
+real asymptotics into the eventually-inequality, deferred as orthogonal work.
+It is an explicit blocker in the map per spec clause (e) — **not** a vacuity
+risk, since the exponent arithmetic shows no arithmetic obstruction and the
+asymptotic direction is the classical correct one. The machine-checked
+reduction `dominance_of_open_item` shows exactly what remains to be exhibited.
+
+### 7.7 WS4.5 outcomes — the map against its acceptance table
+
+`ChenMap.lean` meets every row of the acceptance table with machine-checked
+evidence; the table in its module header is the authoritative record. The
+structural test passes: reading the type of
+`exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap`, the distribution
+estimates (L4) reach the conclusion only through `hgap hdist` — the gap
+applied to its designated input — and the weighted Chen inequality is
+downstream of the sieve-output layer alone
+(`exists_prime_almostPrime_two_mul_add_one_of_L2` references nothing upstream
+of L2). The missing bridge is visible in the actual dependencies, as the spec
+demanded.
+
+One honest design note: `chenL3MissingSpan` is a *named gap*, not a machine
+decomposition — the spec's acceptance standard explicitly allows "proved
+implication **or explicitly named gap**" for the remainder-to-sieve-output
+junction, and no implication is provable in this project because the linear
+sieve machine itself is absent. What the map adds beyond prose is that the
+gap is *typed*: its domain is exactly the L4 bundle and its codomain exactly
+the L2 input, so any future filler of the span has a machine-checkable
+target signature.
+
+### 7.8 Stalls and deviations, complete list
+
+1. The triangle-inequality design error (§7.2.1) — caught pre-formalization.
+2. The vacuous interface shape (§7.2.2) — caught pre-commit.
+3. Heredoc breakage recurred on large Unicode-heavy blocks — mitigated by
+   writing all large content with the write tool; no corrupted content ever
+   reached the library.
+4. The nat-cast shape trap (`(z − 1 : ℝ)` parsing as real subtraction) cost
+   two compile iterations in WS4.2 — resolved by explicit cast conversion.
+5. `filter_upwards` cannot prove `False` directly — the consistency audit's
+   impossibility theorem needed the `.exists` restructure.
+6. The exception-dominance asymptotic verification deferred per spec clause
+   (e) — the only spec-sanctioned incompleteness, named and standing.
+
+### 7.9 Cost retrospective
+
+The brief cost seven Lean modules totalling roughly 1,860 lines — smaller
+than Brief 45's machine, because the brief's mathematics is mostly finite
+algebra and the one analytic-shaped theorem (the exception bound) is
+elementary. The dominant cost was, predictably, cast-shape hygiene in the
+real-valued layers — the same mechanical pain point as Briefs 45–47. The
+design-forward method again produced no dead-end API explorations: the WS1
+paper verification of the exception bound transferred to Lean with the exact
+predicted shape, and the one genuine design error (the triangle inequality)
+was caught on paper before any Lean was written. The map architecture —
+gap-as-typed-junction — cost little once the stratification was fixed in WS1,
+confirming that the brief's real work was the WS1 reading.
+
+## 8. The degenerate-decomposition resolution (Brief 48a WS1, 2026-12-21)
+
+The review finding: `WellFactorable` as formalized quantifies over *all* real
+`M, N ≥ 1` with `M·N = D` — including the degenerate split `M = D, N = 1`. At
+that split the witnesses are pinned: `β` supported below `N = 1` (inclusive,
+non-strict support) forces `β(n) = 0` for all `n ≥ 2`, so the convolution
+collapses to `λ(d) = α(d)·β(1)` for every `d ≥ 1` — whence `|λ(d)| ≤ 1`
+pointwise and `λ(d) = 0` for `d > D` **follow from the primitive definition as
+formalized**. This section resolves what the literature actually intends, by
+re-reading the primary sources. Exact quotations; nothing from memory.
+
+### 8.1 MS2017 — full text, definitive
+
+The inline definition (page 15 of the paper, immediately before Hypothesis
+6.3), verbatim:
+
+> "We will need the notion of a well-factorable function of level `R` by which
+> we mean a function `λ : ℕ ∩ [1, R] → [−1, 1]` such that, for any
+> **`S, T ≥ 1`** with `ST = R`, we can write `λ = γ ∗ δ` with 1-bounded
+> functions `γ` and `δ` supported respectively on `[1, S]` and `[1, T]`."
+
+As written: non-strict quantification (`S, T ≥ 1` — the split `T = 1` is
+admitted), non-strict support (closed intervals). At `T = 1` the pinning is
+exact and the pointwise bound `|λ| ≤ 1` — which MS builds into the function's
+type — is **automatic**: `λ(d) = γ(d)·δ(1)` with both factors 1-bounded. Its
+explicit inclusion is therefore redundant emphasis, not an independent
+requirement.
+
+*Use-site audit* (spec item 3): the concept is used in Hypothesis 6.3(1)–(2)
+and throughout Appendix A. One use-site (page 32, the `S₂` estimation) writes
+"any well-factorable **bounded** function `λ`" — the extra qualifier is
+consistent with emphasis, and nothing anywhere in the paper's use is
+*inconsistent* with automaticity: no argument ever invokes a well-factorable
+function violating the pointwise bound, and no proof step would fail if the
+bound were struck from the definition as redundant. The hypothesis the
+project's obligations quote is unaffected either way — it quantifies over
+well-factorable `λ` universally, so a definitional weakening or strengthening
+of the predicate passes through the same quantifier.
+
+### 8.2 Iwaniec 1980 — full text, scanned and re-read
+
+Theorem 1 (journal page 309), verbatim:
+
+> "**Theorem 1.** Let `0 < ε < 1/3`, **`M > 1, N > 1`**, `D = MN`. If (1) and
+> (2) hold then for all `2 ≤ z ≤ D^{1/2}` we have …"
+
+with the remainder (equation (9)) summed over **`m < M`, `n < N`** — strict
+support — coefficients 1-bounded. The paper never defines the term
+"well-factorable" as a named concept (the terminology was fixed later, as
+recorded in §5); the strictnesses here belong to the **sieve machine's
+internal remainder form**, not to a definition of the coefficient property.
+
+This resolves the strict-support tension the spec flags. The tension —
+strict support plus an admitted degenerate split would force `β` supported
+below `1`, hence vacuity — **never arises in any source**: Iwaniec pairs
+strict support with strict factors (`M, N > 1`, degenerate excluded, coherent);
+the definitional sources (MS2017, FI2010) pair non-strict support with
+non-strict factors (`S, T ≥ 1` / `M, N ≥ 1`, degenerate admitted, pinning
+coherent). No source pairs strict support with admitted degenerate splits.
+The strict/non-strict difference at non-degenerate splits is an off-by-one in
+the level, immaterial to the machine.
+
+### 8.3 FI2010 Definition 12.1 — snippet-standard access
+
+Direct access to the chapter is blocked (the AMS site serves a JavaScript
+wall; the Google Books API was rate-limited at audit time). The evidence
+stands at the standard Brief 48 established: snippet-verified quotation —
+well-factorable of level `D ≥ 1` if for any **`M, N ≥ 1`** with `MN = D` there
+are functions `α(m), β(n)` with `|α(m)| ≤ 1`, `|β(n)| ≤ 1` supported on
+**`m ≤ M`, `n ≤ N`** with `λ(d) = Σ_{mn=d} α(m)β(n)` (equation (12.90)) — no
+pointwise bound on `λ` imposed. Non-strict quantification, non-strict support:
+as written, degenerate splits admitted — and unnecessary to exclude, since
+the pinning makes them harmless. The absence of the pointwise bound is
+*consistent* with automaticity; whether deliberate, the snippet standard
+cannot say, and this caveat is recorded honestly.
+
+### 8.4 The verdict: (A)
+
+**Degenerate splits are admitted in the literature as written.** The verdict
+rests on MS2017 — full-text, unambiguous, and decisive because it is the
+source the chain actually consumes (the obligations quote Hypothesis 6.3
+verbatim) — with FI2010 consistent at snippet standard and nothing anywhere
+contradicting. Iwaniec's strictness is not counter-evidence: it concerns a
+different object (the sieve theorem's remainder parameters), in a paper that
+never defines the coefficient property. Consequently **the pointwise bound is
+redundant everywhere including in MS**, and this report says so plainly. Had
+the FI access standard been the only evidence the verdict would default to
+(C); it is not — MS2017 alone settles the question for every use the project
+makes, and the design consequence is identical under either reading: the
+definitions stay as they are, and the redundancy is machine-checked and
+documented.
+
+Design consequence for WS2: **no definitional amendment**. `WellFactorable`
+stands as formalized (it is faithful to the sources as written); the pinning
+theorem is machine-checked; the MS strengthening is proved equivalent to the
+primitive and kept as a marked predicate — the obligations quote MS verbatim,
+so fidelity to the source text requires retaining it — with the redundancy
+explicitly documented in both the Lean comments and this document.
+
+### 8.5 Correction record (dated addendum, 2026-12-21)
+
+The review catch: Brief 48's `WellFactorable.lean` file comment asserted that
+the converse direction "is false in general" — that the pointwise bound does
+not follow from the primitive definition — and item (a) of this document's
+formulation-differences analysis reasoned the same way via the `2^{ω(d)}`
+factorization count. **Both were mathematically incorrect as reasoning.** No
+theorem was ever unsound — the mistake lived entirely in comments and
+documentation, the deliverables of this track — but the relationship between
+the primitive and strengthened predicates was misdescribed, and the design
+decision's stated rationale (a strictly stronger MS form) was wrong.
+
+The resolution is this section: the literature re-read (MS2017 full text,
+Iwaniec 1980 scan, FI2010 at snippet standard), the verdict **(A)** —
+degenerate splits admitted in the literature as written, the pointwise bound
+redundant everywhere including MS — and the machine-checked mathematics:
+`wellFactorable_degenerate_collapse`, `wellFactorable_pointwise_le_one`,
+`wellFactorable_support`, `msWellFactorable_iff_wellFactorable`. Item (a)
+above is corrected in place, with the correction visible rather than silent —
+the track's standard practice. The error is instructive and is recorded as
+such: the universal quantification over decompositions is strong enough to
+constrain the pointwise behavior of the system itself, and the degenerate
+case of a universal quantifier must always be checked before reasoning about
+what the quantifier does not imply.

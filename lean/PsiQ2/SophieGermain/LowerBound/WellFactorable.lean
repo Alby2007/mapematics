@@ -39,15 +39,43 @@ snippet-verified at page 255, equation (12.90)):
   absolutely bounded by `1`); support exactly `m ≤ M`, `n ≤ N` as in FI
   (Iwaniec's original remainder uses strict `m < M`, `n < N` — the difference
   is the off-by-one documented in §5(b) of the bridge document; the inclusive
-  FI form is primitive here); no boundedness of `λ` itself is imposed — see
-  `MSWellFactorable` for the strengthening.
+  FI form is primitive here); no boundedness of `λ` itself is imposed — none is
+  needed, because the degenerate split makes it automatic
+  (`wellFactorable_pointwise_le_one`); see `MSWellFactorable` for the
+  redundant strengthening MS2017 writes explicitly.
 
-The **[MS2017] strengthening** — `|λ(d)| ≤ 1` pointwise on `[1, R]` — is a
-strictly separate predicate (`MSWellFactorable`), because it does **not** follow
-from the convolution form: a squarefree `d` has `2^{ω(d)}` factorisations, so
-the convolution of 1-bounded factors can be as large as `2^{ω(d)}` pointwise.
-The trivial direction (MS ⟹ FI) is machine-checked below; the converse is false
-in general and is documented, never used.
+The **[MS2017] strengthening** — `|λ(d)| ≤ 1` pointwise on `[1, R]` — is kept
+as a separate marked predicate (`MSWellFactorable`), because the obligations
+quote MS2017 verbatim and fidelity to the source text requires retaining it.
+It is, however, **redundant**: the quantification over *all* decompositions
+includes the degenerate split `M = D`, `N = 1`, at which the witnesses are
+pinned — `β` vanishes at every `n ≥ 2`, the convolution collapses to
+`λ(d) = α(d)·β(1)`, and the pointwise bound follows. (The large-convolution
+scenario — `2^{ω(d)}` factorisations at squarefree `d` — is real for a *given*
+convolution but is never realized by a well-factorable system, precisely
+because the same `λ` must also factor at the degenerate split. The contrary
+claim this comment formerly made was mathematically incorrect as reasoning
+about these definitions; see `docs/sg_chen_bridge.md` §8 for the literature
+resolution.) The trivial direction (MS ⟹ FI) is machine-checked below, and the
+equivalence `MSWellFactorable ↔ WellFactorable` is machine-checked as
+`msWellFactorable_iff_wellFactorable`.
+
+## Usage audit (Brief 48a)
+
+`MSWellFactorable` is never instantiated anywhere in the library — it is an
+unproved hypothesis shape, not a proved construction. Its only direct
+occurrences are the obligation quantifications of `AnalyticObligations.lean`
+(lines quoting Hypothesis 6.3 verbatim); it reaches the L4 bundle and the
+chain only through those obligations. Since `msWellFactorable_iff_wellFactorable`
+machine-checks the equivalence of the two predicates at every level `R ≥ 1` —
+and every level the chain uses is `x^{1/2−ε}`-scale, hence `≥ 1` eventually —
+**the strength of the hypotheses the chain assumes is exactly unchanged** by
+the definitional decision: the predicates are coextensive, so quantifying over
+one is quantifying over the other. What changes is only the documentation of
+*why*: the MS pointwise conjunct is not an additional constraint the paper
+imposes beyond the convolution form but a consequence of it, and the
+hypothesis quoting MS verbatim therefore assumes neither more nor less than
+the primitive form would.
 
 ## What is proved here unconditionally
 
@@ -82,9 +110,12 @@ is `λ`.
 Two consequences of the quantifier structure worth stating plainly:
 - the witness factors may depend on the decomposition (no cross-decomposition
   uniformity anywhere in the literature, so none here);
-- taking `M = D, N = 1` (resp. `1, D`) shows nothing by itself — the force of
-  the definition is the *simultaneous* factorizability at every split point,
-  which is what the type-I/type-II machinery consumes. -/
+- taking `M = D, N = 1` pins the pointwise structure completely
+  (`wellFactorable_degenerate_collapse`): the collapse `λ(d) = α(d)·β(1)` at
+  the degenerate split is what makes the pointwise bound automatic. The
+  analytic force of the definition is the *simultaneous* factorizability at
+  every non-degenerate split point, which is what the type-I/type-II
+  machinery consumes. -/
 def WellFactorable (lam : ℕ → ℝ) (D : ℝ) : Prop :=
   ∀ M N : ℝ, 1 ≤ M → 1 ≤ N → M * N = D →
     ∃ α β : ℕ → ℝ,
@@ -95,16 +126,19 @@ def WellFactorable (lam : ℕ → ℝ) (D : ℝ) : Prop :=
       ∀ d : ℕ, lam d = dirichletConv α β d
 
 /-- **The [MS2017] strengthening**: well-factorable *and* pointwise 1-bounded on
-`[1, R]`. Kept as a separate predicate because the pointwise bound does not
-follow from the convolution form (see the file header). The MS inline
-definition is exactly this conjunction. -/
+`[1, R]`. The MS inline definition is exactly this conjunction — but the
+conjunction is redundant: the pointwise bound follows from the primitive
+definition by the degenerate-split pinning (`wellFactorable_pointwise_le_one`),
+and the two predicates are machine-checked equivalent at every level `R ≥ 1`
+(`msWellFactorable_iff_wellFactorable`). Kept as a marked predicate because the
+obligations quote MS2017 verbatim; the redundancy is documented, never hidden. -/
 def MSWellFactorable (lam : ℕ → ℝ) (R : ℝ) : Prop :=
   WellFactorable lam R ∧ ∀ d : ℕ, (d : ℝ) ≤ R → |lam d| ≤ 1
 
 /-- The trivial direction: the MS strengthening implies the FI primitive.
-The converse is false in general (the convolution of 1-bounded factors can
-exceed `1` pointwise at highly composite `d`) and is never used in the
-interface. -/
+The converse also holds — the pointwise bound is automatic by the
+degenerate-split pinning — and the full equivalence is machine-checked as
+`msWellFactorable_iff_wellFactorable`. -/
 theorem MSWellFactorable.wellFactorable {lam : ℕ → ℝ} {R : ℝ}
     (h : MSWellFactorable lam R) : WellFactorable lam R :=
   h.1
@@ -154,6 +188,100 @@ theorem wellFactorable_one (D : ℝ) (_hD : 1 ≤ D) :
         · simp [h1]
       rw [this]
       simp [hd1]
+
+/-- **The degenerate-split collapse** — the machine-checked heart of the
+Brief-48a resolution. Instantiating the well-factorability quantifier at the
+degenerate decomposition `M = D`, `N = 1` (admissible because the definition
+quantifies over *all* `M, N ≥ 1`, exactly as the literature does — see
+`docs/sg_chen_bridge.md` §8) pins the coefficient system: `β` vanishes at
+every `n ≥ 2`, so the convolution collapses to the single divisor term
+`m = d`, giving `lam d = α d * β 1` for every `d ≥ 1`. Finite algebra — the
+content is that the degenerate split, far from showing nothing, shows
+everything about the pointwise size of `lam`. -/
+theorem wellFactorable_degenerate_collapse {lam : ℕ → ℝ} {D : ℝ}
+    (h : WellFactorable lam D) (hD : 1 ≤ D) :
+    ∃ α : ℕ → ℝ, ∃ c : ℝ,
+      (∀ m : ℕ, |α m| ≤ 1) ∧ (∀ m : ℕ, D < (m : ℝ) → α m = 0) ∧ |c| ≤ 1 ∧
+        ∀ d : ℕ, 1 ≤ d → lam d = α d * c := by
+  obtain ⟨α, β, hα1, hβ1, hαsupp, hβsupp, hconv⟩ := h D 1 hD le_rfl (mul_one D)
+  refine ⟨α, β 1, hα1, hαsupp, hβ1 1, ?_⟩
+  intro d hd1
+  have hdpos : 0 < d := hd1
+  rw [hconv d]
+  unfold dirichletConv
+  have hdmem : d ∈ d.divisors := Nat.mem_divisors.mpr ⟨Nat.dvd_refl d, hdpos.ne'⟩
+  have hvanish : ∀ m ∈ d.divisors, m ≠ d → α m * β (d / m) = 0 := by
+    intro m hm hmd
+    rw [Nat.mem_divisors] at hm
+    obtain ⟨hmdiv, _hdne⟩ := hm
+    have hdvdm1 : d / m ≠ 1 := by
+      intro hcontra
+      have hc := Nat.div_mul_cancel hmdiv
+      rw [hcontra, one_mul] at hc
+      exact hmd hc
+    have hge1 : 1 ≤ d / m := by
+      by_contra hlt
+      have hz : d / m = 0 := Nat.lt_one_iff.mp (Nat.lt_of_not_ge hlt)
+      have hc := Nat.div_mul_cancel hmdiv
+      rw [hz, zero_mul] at hc
+      exact absurd hc.symm hdpos.ne'
+    have hge2 : 2 ≤ d / m := by omega
+    have hlt1 : (1 : ℝ) < ((d / m : ℕ) : ℝ) := by
+      exact_mod_cast (show 1 < d / m by omega)
+    have hβ0 := hβsupp (d / m) hlt1
+    rw [hβ0, mul_zero]
+  rw [Finset.sum_eq_single d hvanish (fun hnmem => absurd hdmem hnmem),
+    Nat.div_self hdpos]
+
+/-- **The pointwise bound is automatic** — the resolution theorem of Brief
+48a: any well-factorable coefficient system of level `D ≥ 1` is pointwise
+1-bounded everywhere, with no separate hypothesis. At `d = 0` the empty
+divisor sum forces `lam 0 = 0`; at `d ≥ 1` the degenerate-split collapse
+writes `lam d` as a product of two 1-bounded quantities. This machine-checks
+the review finding: under the primitive definition as formalized — faithful
+to the literature as written (`docs/sg_chen_bridge.md` §8) — the MS-pointwise
+condition is redundant. -/
+theorem wellFactorable_pointwise_le_one {lam : ℕ → ℝ} {D : ℝ}
+    (h : WellFactorable lam D) (hD : 1 ≤ D) (d : ℕ) : |lam d| ≤ 1 := by
+  rcases Nat.eq_zero_or_pos d with hd0 | hdpos
+  · subst hd0
+    obtain ⟨α, β, _hα1, _hβ1, _hαsupp, _hβsupp, hconv⟩ := h D 1 hD le_rfl (mul_one D)
+    rw [hconv 0, dirichletConv, Nat.divisors_zero, Finset.sum_empty]
+    simp
+  · obtain ⟨α, c, hα1, _hαsupp, hc1, hcollapse⟩ := wellFactorable_degenerate_collapse h hD
+    rw [hcollapse d hdpos]
+    calc |α d * c| = |α d| * |c| := abs_mul _ _
+      _ ≤ 1 * 1 := mul_le_mul (hα1 d) hc1 (abs_nonneg _) zero_le_one
+      _ = 1 := one_mul 1
+
+/-- **The support bound is automatic**, likewise: a well-factorable `lam` of
+level `D ≥ 1` vanishes at every `d > D`. The degenerate collapse writes
+`lam d = α d * c` and the factor support `α` is already cut off at `M = D`. -/
+theorem wellFactorable_support {lam : ℕ → ℝ} {D : ℝ}
+    (h : WellFactorable lam D) (hD : 1 ≤ D) {d : ℕ} (hd1 : 1 ≤ d) (hdD : D < (d : ℝ)) :
+    lam d = 0 := by
+  obtain ⟨α, c, _hα1, hαsupp, _hc1, hcollapse⟩ := wellFactorable_degenerate_collapse h hD
+  rw [hcollapse d hd1, hαsupp d hdD, zero_mul]
+
+/-- **The machine-checked equivalence** — the exact relationship between the
+primitive and strengthened predicates under the definitions as formalized:
+they coincide at every level `R ≥ 1`. The reverse direction is
+`wellFactorable_pointwise_le_one` restricted to `[1, R]`; the forward
+direction is the trivial projection. `MSWellFactorable` is kept as a marked
+predicate — the obligations quote MS2017 verbatim, so fidelity to the source
+text requires retaining it — but the strengthening is redundant, and this
+equivalence is the machine-checked proof of that redundancy. The erroneous
+claim formerly in this file's comments (that the converse is false because
+convolutions of 1-bounded factors can exceed 1 at highly composite `d`) was
+mathematically incorrect as reasoning about these definitions: the degenerate
+split pins the factors, so the large-convolution scenario is never realized
+by a well-factorable system — which is exactly the point of the concept. -/
+theorem msWellFactorable_iff_wellFactorable {lam : ℕ → ℝ} {R : ℝ} (hR : 1 ≤ R) :
+    MSWellFactorable lam R ↔ WellFactorable lam R := by
+  constructor
+  · exact fun h => h.1
+  · intro h
+    exact ⟨h, fun d _hd => wellFactorable_pointwise_le_one h hR d⟩
 
 end
 

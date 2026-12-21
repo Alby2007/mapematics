@@ -67,6 +67,13 @@ import PsiQ2.SophieGermain.LowerBound.LocalDensity
 import PsiQ2.SophieGermain.LowerBound.ConditionalChen
 import PsiQ2.SophieGermain.LowerBound.BrunEndpoint
 import PsiQ2.SophieGermain.LowerBound.BrunEndpointExpTwo
+import PsiQ2.SophieGermain.LowerBound.WellFactorable
+import PsiQ2.SophieGermain.LowerBound.AnalyticObligations
+import PsiQ2.SophieGermain.LowerBound.ChenDecomposition
+import PsiQ2.SophieGermain.LowerBound.ChenExceptionBound
+import PsiQ2.SophieGermain.LowerBound.ChenSieveOutputChain
+import PsiQ2.SophieGermain.LowerBound.ChenConsistency
+import PsiQ2.SophieGermain.LowerBound.ChenMap
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1389,3 +1396,85 @@ import PsiQ2.SophieGermain.LowerBound.BrunEndpointExpTwo
 #print axioms PsiQ2.omega_large_survivor_core
 #print axioms PsiQ2.sg_brun_omega_corollary_exp_two
 #print axioms PsiQ2.sg_brun_omega_unbounded_exp_two
+#print axioms PsiQ2.BilinearRemainderControlled
+#print axioms PsiQ2.ChenDistributionInputs
+#print axioms PsiQ2.ChenSieveOutputInput
+#print axioms PsiQ2.MSWellFactorable
+#print axioms PsiQ2.MSWellFactorable.wellFactorable
+#print axioms PsiQ2.WellFactorable
+#print axioms PsiQ2.abs_weighted_remainder_le_bilinear
+#print axioms PsiQ2.almostPrimeDistribution_obligation
+#print axioms PsiQ2.bilinearRemainderSum
+#print axioms PsiQ2.chenExceptionSlice_card_le_values
+#print axioms PsiQ2.chenExceptions_card_le
+#print axioms PsiQ2.chenExceptions_card_le_sum_div
+#print axioms PsiQ2.chenExceptions_subset_biUnion
+#print axioms PsiQ2.chenInterval_count
+#print axioms PsiQ2.chenL3MissingSpan
+#print axioms PsiQ2.chenMainSiftedCount
+#print axioms PsiQ2.chenSiftedSupport
+#print axioms PsiQ2.chenSiftedSupport_le
+#print axioms PsiQ2.chenSiftedSupport_pos
+#print axioms PsiQ2.chenSmallPrimeCorrection
+#print axioms PsiQ2.chenTriplesLargeCorrection
+#print axioms PsiQ2.chenTriplesLarge_pairwiseDisjoint
+#print axioms PsiQ2.chenTriplesSmallCorrection
+#print axioms PsiQ2.chenTriplesSmall_pairwiseDisjoint
+#print axioms PsiQ2.chenValues_filter_card_le_interval
+#print axioms PsiQ2.chenWeight2_cast
+#print axioms PsiQ2.chenWeightedSieveInput_of_sieveOutput
+#print axioms PsiQ2.chen_exception_dominance_open_item
+#print axioms PsiQ2.chen_exponent_polytope_nonempty
+#print axioms PsiQ2.chen_literature_numerology_strict
+#print axioms PsiQ2.chen_margin_witness_nonempty
+#print axioms PsiQ2.dirichletConv
+#print axioms PsiQ2.dirichletConv_eq_antidiagonal
+#print axioms PsiQ2.dominance_of_open_item
+#print axioms PsiQ2.exception_dominance_impossible_at_zero_margin
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L2
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_sieveOutput
+#print axioms PsiQ2.ico_eq_Ioc_pred
+#print axioms PsiQ2.largeSieve_obligation
+#print axioms PsiQ2.logIntegral
+#print axioms PsiQ2.map_exception_bound_unconditional
+#print axioms PsiQ2.map_factorisation_supports_interface
+#print axioms PsiQ2.map_obligations_exist
+#print axioms PsiQ2.mem_chenTriplesLargeCorrection
+#print axioms PsiQ2.mem_chenTriplesSmallCorrection
+#print axioms PsiQ2.msBTotal
+#print axioms PsiQ2.msBValueCount
+#print axioms PsiQ2.msBilinearRemSum
+#print axioms PsiQ2.msInB1
+#print axioms PsiQ2.msInB2
+#print axioms PsiQ2.msLogWeightSum
+#print axioms PsiQ2.msPhiL2
+#print axioms PsiQ2.msPrimeAPCount
+#print axioms PsiQ2.msRemainder
+#print axioms PsiQ2.msSwitchedCount
+#print axioms PsiQ2.msSwitchedRemainder
+#print axioms PsiQ2.msSwitchedWeightedRemSum
+#print axioms PsiQ2.msWeightedRemSum
+#print axioms PsiQ2.nonConcentration_obligation
+#print axioms PsiQ2.primeCountAP
+#print axioms PsiQ2.primeRangeIndicator
+#print axioms PsiQ2.siegelWalfisz_obligation
+#print axioms PsiQ2.sum_chenWeight2_eq
+#print axioms PsiQ2.sum_prime_inv_sq_le
+#print axioms PsiQ2.sum_smallCount_eq_smallPrimeCorrection
+#print axioms PsiQ2.sum_triplesLarge_eq_correction
+#print axioms PsiQ2.sum_triplesSmall_eq_correction
+#print axioms PsiQ2.two_mul_chenWeightedSum_eq
+#print axioms PsiQ2.typeII_obligation
+#print axioms PsiQ2.typeI_obligation
+#print axioms PsiQ2.weightedRemainder
+#print axioms PsiQ2.weightedRemainder_factorised
+#print axioms PsiQ2.weightedRemainder_le_of_bilinear_control
+#print axioms PsiQ2.weightedSum_gt_exceptions_of_sieveOutput
+#print axioms PsiQ2.weighted_remainder_factorisation
+#print axioms PsiQ2.wellFactorableBV_obligation
+#print axioms PsiQ2.wellFactorable_one
+#print axioms PsiQ2.wellFactorable_degenerate_collapse
+#print axioms PsiQ2.wellFactorable_pointwise_le_one
+#print axioms PsiQ2.wellFactorable_support
+#print axioms PsiQ2.msWellFactorable_iff_wellFactorable
