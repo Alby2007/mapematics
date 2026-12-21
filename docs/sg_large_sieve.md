@@ -390,9 +390,11 @@ worked: prove the integer statement with `omega`, `generalize` the subtraction
 term to an opaque integer, then cross to `ℝ` with `Int.cast_abs`,
 `Int.cast_le` and `Int.cast_natCast`.
 
-### 5.2 WS3 (part) — the midpoint Sobolev inequality (complete)
+### 5.2 WS3 — the analytic core (complete)
 
-`lean/PsiQ2/Analytic/MidpointSobolev.lean`, unconditional, standard axioms:
+Unconditional, standard axioms, in `lean/PsiQ2/Analytic/`.
+
+`MidpointSobolev.lean`:
 
 - `tent_parts` — integration by parts against the tent weight `t ↦ t − c` on
   one subinterval, for `ℂ`-valued `f` with a continuous derivative.
@@ -402,9 +404,22 @@ term to an opaque integer, then cross to `ℝ` with `Int.cast_abs`,
   is the identity `δ · f x₀ = ∫ f + ∫ (t − a) f' + ∫ (t − b) f'` from the two
   half-interval integrations by parts, then norms.
 
-Still open in WS3: the specialization — `|(|U|²)'| ≤ 2‖U‖‖U'‖` for the trig
-sums, and the quadratic-form Cauchy–Schwarz separating the cross term into the
-two Parseval pieces.
+`GallagherChain.lean` — the specialization, the exact chain the assembly consumes:
 
-*(appended at WS3 completion — the downstream-consumption note of spec
+- `sobolev_normsq` — `‖U x₀‖² ≤ (1/δ) ∫ ‖U‖² + ∫ ‖U‖‖U'‖` for any `C¹`
+  `U : ℝ → ℂ`, from `midpoint_sobolev` applied to `‖U‖²` with
+  `|(‖U‖²)'| ≤ 2‖U‖‖U'‖` (`HasDerivAt.norm_sq` and `abs_real_inner_le_norm`);
+  the midpoint form's `1/2` is what makes the cross-term coefficient `1`.
+- `integral_mul_sq_le` — Cauchy–Schwarz for integrals by the discriminant of
+  the nonnegative quadratic `t ↦ ∫ (f + t g)²` (`discrim_le_zero`), the
+  quadratic-form route costed in §1.2.
+- `cross_term_bound` — for the translated sum `U`,
+  `∫₀¹ ‖U‖‖U'‖ ≤ 2π⌊N/2⌋ · Σ‖aₙ‖²`, from the two Parseval identities and
+  `freq_energy_le`.
+
+What WS4 consumes: sum `sobolev_normsq` over the disjoint arcs, bound the arc
+integrals by the circle integrals, then apply `cross_term_bound` and
+`parseval_translated` to reach `Q² + 2π⌊N/2⌋`.
+
+*(appended at WS4–WS5 completion — the downstream-consumption note of spec
 item WS4.4 lands here as §6)*
