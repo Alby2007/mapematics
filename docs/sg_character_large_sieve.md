@@ -1251,3 +1251,194 @@ fallback state the ladder described. The next brief should take C3 alone as
 its center of gravity: it is a self-contained body of divisor-sum
 formalization with no interaction with the sieve machinery, and C4's
 assembly is mechanical once it exists.
+
+
+## 10. The consumption audit (Brief 54, Workstream 1 — fixed before any proof Lean)
+
+*Written before any proof work of Brief 54. Sources re-read this session:
+Harper's notes-2 Theorem 7.2 (re-extracted with layout), the chapter
+treatment's Lemma 4.2 with proofs, the BDH proof Steps 2–4 in the same
+chapter (the dyadic bookkeeping, read line by line this time), Evertse's
+Leiden appendix (the Gallagher transfer and the Vaughan-route BV proof —
+confirmed: it bypasses the variance form entirely), Montgomery's math775
+ch. 19 (prime-modulus variance only). Montgomery's* Topics *(1971) remains
+access-blocked; Harper's proof remains omitted. The arrangement analysis of
+§10.2–10.4 is therefore a reconstruction, and it is labelled so.*
+
+### 10.1 The exact C4 target statement, fixed first
+
+The coprime large sieve part 1 this brief aims at, in exact Lean shape:
+
+```
+theorem coprime_large_sieve_part1 (N Q M : ℕ) (hN : 1 ≤ N) (hQ : 1 ≤ Q)
+    (a : ℕ → ℂ) (hsupp : ∀ n, n ∉ Finset.Ico M (M + N) → a n = 0) :
+    ∑ q ∈ Finset.Icc 1 Q, (q.totient : ℝ) *
+      ∑ acls ∈ (Finset.range q).filter (fun x => x.Coprime q),
+        ‖classSumNat q M N a acls -
+          (q.totient : ℂ)⁻¹ * characterSum q M N a 1‖ ^ 2
+      ≤ C₁ * Q * (Q + N) * ∑ n ∈ Finset.Ico M (M + N), ‖a n‖ ^ 2
+```
+
+with `C₁` an explicit positive real constant fixed by the arrangement of
+§10.2 (the analysis below produces `C₁` built from `e`, `π`, and the dyadic
+absorption constant of §10.3 — provisional, tightened or loosened only as
+the assembly workstream fixes the arrangement; the *shape* `Q(Q+N)` is
+non-negotiable). Notes on the shape decisions:
+
+- **The `φ(q)` weight on the left is deliberate and is exactly what the
+  machine-checked `variance_identity_coprime_classes` produces**: summed
+  over `q`, the identity's left side *is* the target's left side, with no
+  reweighting step. Since `φ(q) ≥ 1` always, this form is strictly stronger
+  than Harper's unweighted form term-by-term — Harper's follows by dropping
+  the weight. The project proves the stronger statement because it is the
+  natural output, not because it is needed.
+- **The mean subtracted is `(totient)⁻¹ · characterSum q M N a 1`** — the
+  principal-character sum, exactly the literature's
+  `φ(q)⁻¹ Σ_{(n,q)=1} aₙ`, since the principal character is the coprimality
+  indicator on the window.
+- **Edge cases**: at `Q = 1` the only modulus is `q = 1`; the class sum is
+  the total sum, the coprime filter is trivial, the deviation is exactly
+  zero (one class equals its mean), both sides consistent. `N ≥ 1` is
+  required; empty windows make everything zero. These match the machine-
+  checked variance identity's behaviour exactly.
+- **`C₁` is a uniform constant, not depending on `M, N, Q` or the
+  sequence.** No logarithmic factors appear in the target; whether the
+  arrangement really closes without them is the subject of §10.2–10.4.
+
+### 10.2 The backward derivation, honestly: where the arrangement is delicate
+
+The assembly chain fixed in §9.2, with the exact loss structure written out
+this time. Steps A–C are machine-checked or exact:
+
+- **Step A** (machine-checked, `variance_identity_coprime_classes`):
+  the target's left side equals `Σ_{q≤Q} Σ_{χ≠1} ‖S(χ)‖²` exactly.
+- **Step B** (machine-checked, `conductorReorganization_holds`, plus a
+  small non-principal restriction bookkeeping piece): conductors range over
+  `2 ≤ d ≤ Q` (non-principal ⟺ conductor ≥ 2 — needs one small lemma), and
+  `Σ_q Σ_{χ≠1} F(χ) = Σ_{2≤d≤Q} Σ*_{χ₀ mod d} Σ_{r≤Q/d} F(changeLevel χ₀)`.
+- **Step C** (machine-checked, `norm_sq_characterSum_changeLevel_le`):
+  per induced character at modulus `q = dr`,
+  `‖S‖² ≤ τ(dr) Σ_{e|dr} ‖Tₑ(χ₀)‖²`.
+
+After A–C:
+
+```
+LHS ≤ Σ_{2≤d≤Q} Σ*_{χ₀ mod d} Σ_{r≤Q/d} (τ(dr)/φ(dr)) Σ_{e|dr} ‖Tₑ(χ₀)‖²
+```
+
+**The naive rearrangement leaks logarithms, quantitatively.** Isolating per
+`(d, χ₀)` and swapping the `e`-sum outward gives weights
+
+```
+w(d, e) = Σ_{r ≤ Q/d, e | dr} τ(r)/φ(r)   ≤   (τ(d)/φ(d))·(τ(e')/φ(e'))·Σ_{m} τ(m)/φ(m)
+```
+
+after the submultiplicativity splits `τ(dr) ≤ τ(d)τ(r)`, `φ(dr) ≥ φ(d)φ(r)`.
+Numerically verified this session (exact sieve computation to `2·10⁵`):
+`Σ_{m≤X} τ(m)/φ(m)` grows like `c·(log X)²` (value 215 at `X = 2·10⁵`,
+ratio to `log²X` stable at ≈ 1.4), `Σ_{r≤R} r/φ(r) ≈ 1.94·R` (vs the `eR`
+bound), `Σ 1/φ(r) ≈ e(1+log R)` shape confirmed, `Σ τ²` far inside
+`X(1+logX)⁴`. The chain sums `Σ_{r≤X, L|r} τ(r)/φ(r)` *decrease in `L` but
+much slower than `1/L`*. Every arrangement that sums these divisor weights
+unconditionally therefore carries a genuine `(log Q)²`-type factor. **This
+is a reconstruction finding, not a proof of necessity — but the same
+logarithmic weights appear in the additive variance bookkeeping of the
+literature, where they are classical.**
+
+**The absorption mechanism, identified**: the logarithms die in the dyadic
+decomposition. This is read off the BDH proof's Step 4 verbatim: on the
+conductor block `d ∈ (R, 2R]`, the weight factors `(1 + log(Q/d))` and
+`1/φ(d)` become `(j+2)/R·(d/φ(d))` with `R = 2^{-j-1}Q`, the character large
+sieve applies to the block with `(πNₑ + 4R²)`, and the bookkeeping weights
+sum as `Σ_j (j+2)ᵏ/2^j` — *convergent series* (`Σ (j+2)/2^j` finite,
+`Σ (j+2)²/2^j` finite) — so the logarithmic bookkeeping factors are absorbed
+into explicit constants. In the BDH proof the surviving `log x` comes from
+the prime energy `Σ Λ²`, not the bookkeeping; for general sequences there
+is no such energy term and the bracket is log-free. The cost: the dyadic
+rearrangement couples the conductor blocks to the `e`-dependent windows
+`N/e`, and the exact constant propagation is genuinely intricate — this is
+the largest single risk of C4, exactly as the Brief-53 audit priced it.
+
+### 10.3 The consumption table (rows = consumption sites; nothing outside it is proved)
+
+Deriving backwards from the arrangement of §10.2:
+
+| row | consumption site | exact estimate needed | uniformity |
+|---|---|---|---|
+| L3 | splitting `φ(dr)` and `φ(de)`-type products at every weight manipulation | `φ(q₁r) ≥ φ(q₁)φ(r)` for all `q₁, r ≥ 1` | pointwise, exact |
+| L1 | bounding `Σ_{r≤R} r/φ(r)` where it appears after the divisor expansion of `r/φ(r)` | `Σ_{r≤R} r/φ(r) ≤ e·R` | all `R ≥ 1`, constant exactly `e` |
+| L2 | the per-conductor-block weight `Σ_{r≤Q/d} 1/φ(r)` in the rearranged sum (exactly as in BDH Step 2) | `Σ_{r≤R} 1/φ(r) ≤ e·(1 + log R)` | all `R ≥ 1` |
+| L4 | the `τ`-weights after Cauchy–Schwarz separation in the chain sums | `Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴` | all `N ≥ 1` |
+| L5 | the dyadic absorption constants | `Σ_{j≤J} (j+2)²/2^j ≤ K` with explicit `K` (finite computation — a crude `K ≤ 26` suffices, exact values computed in the proof) | elementary real series |
+| L6 | the chain-sum input `Σ_{m≤X} τ(m)/φ(m)` | derived from L4+L2 by Cauchy–Schwarz or directly multiplicatively: `≤ C₆(1+log X)³` suffices (the cube is absorbable since the dyadic weights `(j+2)³/2^j` still converge) | all `X ≥ 1` |
+| L7 | the τ-submultiplicativity and elementary bounds | `τ(mn) ≤ τ(m)τ(n)`, `τ(n) ≤ 2√n`-type | pointwise |
+
+The binding observations: **(i)** L1–L4 are exactly the chapter's Lemma 4.2,
+verbatim strengths; L5–L7 are elementary additions the arrangement actually
+consumes, not present in the audit's original list — recorded here because
+the consumption discipline requires it. **(ii)** No row requires the sharp
+large sieve; the character sieve enters afterward as a black box.
+**(iii)** The `e`-constant in L1/L2 is Euler's number: the proof bounds
+`Π_p(1+1/(p(p-1))) ≤ exp(Σ_{n≥2} 1/(n(n-1))) = e` — telescoping over all
+`n ≥ 2`, no analytic input and no use of primality beyond the definition.
+
+### 10.4 The reuse inventory, itemized
+
+**(i) mathlib at the pin.** `Nat.totient` API: the product formula and
+coprime multiplicativity — present; `ArithmeticFunction.moebius` and the
+convolution infrastructure (`σ`, divisor sums as zeta powers) — present,
+inventory-verified in Brief 53 for the Möbius side; `Nat.divisors` sum
+machinery — present. **Gap list**: no `r/φ(r) = Σ_{d|r} μ²(d)/φ(d)` (must
+be built from the prime-factorization product expansion — moderate), no
+`φ(q₁r) ≥ φ(q₁)φ(r)` (small, from the product formula), no
+`Σ_{m≤X} 1/m ≤ 1 + log X` in exactly the needed elementary form (mathlib
+has harmonic asymptotics; the elementary comparison is a small induction
+or integral comparison), no divisor-function square sums anywhere. Nothing
+analytic needed.
+
+**(ii) The project's own machinery.** The Briefs 39–42 Selberg-denominator
+work: `Σ 6^{ω(d)}` telescoping induction, cop6 chain decompositions —
+*structurally different sums* (weights `6^{ω}` over squarefree kernels,
+coprimality-to-6 chains); the *techniques* transfer (multiplicative
+telescoping over prime factorizations, divisor-chain rearrangement, exact
+finite manipulation) but the *results do not* — confirmed per the spec's
+safeguard, per-estimate: no Brun/Mertens piece bounds any row of the table
+directly. The Brief-45/47 prime-reciprocal inputs are irrelevant here (no
+primes in these sums at all — the Euler product in L1's proof is bounded by
+telescoping over all `n ≥ 2`, never using primality). **Transfer verdict:
+technique yes, results no — each row is proved standalone.**
+
+**(iii) Multiplicative identities machine-checked in the project**: the
+Möbius coprimality detector and divisor-swap machinery of Brief 53
+(`CoprimeReduction.lean`) transfer directly — the divisor-expansion proof
+of L1 is the same pattern. `r/φ(r) = Σ_{d|r} μ²(d)/φ(d)` is the cheap
+direct shape — its proof is multiplicative finite algebra exactly parallel
+to the Brief-53 detector chain.
+
+### 10.5 The re-estimate, honest
+
+- **L3**: 30–80 lines (product-formula comparison). **L1/L2**: 250–450
+  lines together (the divisor expansion `r/φ(r) = Σ_{k|r} μ²/φ(k)` is the
+  bulk — multiplicative finite algebra over `Nat.factorization`; then the
+  divisor swap, the Euler-product majorization by telescoping, and the
+  harmonic comparison). **L4**: 150–300 lines (`τ² ≤ τ₄` pointwise via the
+  divisor-pair injection, the four-fold harmonic product bound).
+  **L5**: 50–100 lines (finite real series, explicit constant).
+  **L6**: 80–150 lines (Cauchy–Schwarz composition of L2/L4, or direct).
+  **L7**: 50–100 lines. **Total C3: 600–1200 lines** — consistent with the
+  Brief-53 audit's 600–1000 plus the newly-exposed rows.
+- **C4 (assembly)**: the dyadic absorption arrangement is reconstructible
+  but the exact constant propagation through conductor blocks coupled to
+  `e`-dependent windows is the most intricate finite bookkeeping the project
+  has attempted — realistically 500–900 lines, and it needs the
+  non-principal-conductor restriction lemma and several rearrangement glue
+  pieces beyond the table.
+- **Verdict**: C3 alone is a full brief-scale workstream; C3+C4 is at the
+  outer edge of one brief. **The decision recorded here: proceed with C3
+  in WS2 in dependency order; the WS3 entry gate is applied literally —
+  assembly begins only if every row is proved at strength, and if the
+  arrangement does not close, the deliverable is the audit, the proved
+  rows, and the exact remaining gap, per the spec's fracture rule.** This
+  is the honest reading, not a workaround: the rows are consumed by any
+  correct assembly, including a future one, regardless of how the dyadic
+  constants land.
