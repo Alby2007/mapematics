@@ -1,0 +1,94 @@
+# AGENTS.md — working in this repository
+
+This is a computational mathematics repository: a machine-checked Lean 4 /
+mathlib development (`lean/PsiQ2`) of sharp bounds for sums of element orders
+in odd-order groups and of an explicit Sophie Germain sieve, plus the legacy
+concept-graph pipeline it grew out of. Work is organised in numbered **briefs**
+(protocols in `specs/math-atlas-brief-*.md`), each frozen at a git tag when
+done. Read `README.md` first; `docs/INDEX.md` classifies the documentation.
+
+## Non-negotiable disciplines
+
+These are enforced by review and by `check.sh`; violating them is the worst
+thing an agent can do here.
+
+1. **No proof artifacts, ever.** No `sorry`, `admit`, `axiom`,
+   `native_decide`, `implemented_by`, `unsafe`, no `debug.skipKernelTC`
+   anywhere outside `PsiQ2/Blueprint.lean` (which must stay unimported).
+   `check.sh` scans for exactly these.
+2. **Frozen means frozen.** Statements frozen at a brief tag are protected by
+   fingerprint checks — never edit a frozen theorem's statement. Frozen
+   *documents* (see `docs/INDEX.md`) are never edited either; post-publication
+   errata go in `docs/corrections.md`, never in the frozen file. When adding
+   to a frozen line of work, add new declarations alongside, exactly as Brief
+   47 added `*_exp_two` endpoints next to Brief 45's.
+3. **The conditional/unconditional distinction is load-bearing.** Unproved
+   analytic inputs are explicitly named `Prop` hypotheses (the `SGDyadic` /
+   `ChenWeightedSieveInput` pattern), never silent assumptions, never
+   papered over by adjacency in a diagram. Every theorem's docstring states
+   plainly which it is.
+4. **Honesty framing is part of the mathematics.** Every `piSG` endpoint in
+   this project is an upper bound. Brun survivor counts are not `piSG` bounds
+   and not bounded almost-primes. Nothing here is evidence toward the Sophie
+   Germain conjecture. Do not weaken these statements in docs, comments, or
+   commit messages; do not call anything new, novel, or a discovery.
+5. **Literature claims require opened sources.** Never cite from memory or
+   secondary summary alone; the brief specs require sources to be opened and
+   read at the relevant theorem.
+
+## Build and verify
+
+```
+cd lean
+lake build
+bash PsiQ2/check.sh
+```
+
+- `check.sh` is the authoritative integrity gate: forbidden-artifact scan,
+  full library build, frozen-statement fingerprint comparison for the frozen
+  briefs, axiom audit, proof-term closure check. Run it before considering
+  any Lean change done. A full build is slow; budget for it.
+- Use `python3` on PATH; on Windows run shell scripts from Git Bash or an
+  equivalent POSIX shell.
+- Python pipeline tests: `pytest` (markers in `pytest.ini`; `slow` tests
+  reproduce pipelines and compile Lean).
+
+## Environment
+
+- Lean toolchain `leanprover/lean4:v4.36.0` via elan; a portable elan may live
+  in `.tools/elan-home` (gitignored, machine-local). `check.sh` finds it.
+- mathlib is pinned (`lean/lake-manifest.json`); obtain it with
+  `cd lean && lake exe cache get`. **Never build mathlib from source.**
+- Python 3.14+; exact pins in `requirements.txt`.
+- `ANTHROPIC_API_KEY` goes in `.env` (gitignored). Never commit `.env` or any
+  secret. Do not read or print `.env` contents.
+
+## Git discipline
+
+- Never move, rename, delete, or force-push a pushed ref; never rewrite
+  history. Freeze tags are immutable.
+- Commit brief specs into the repo at freeze time (a Brief-15 lesson; see
+  `docs/corrections.md`).
+- Large regenerable artifacts are not all in git — they are mirrored in the
+  private HF dataset `cybercatcatcher/mapematics-data`; see
+  `data/MANIFEST.md` before regenerating or committing big outputs. Do not
+  commit multi-megabyte run outputs.
+
+## Documentation conventions
+
+- `docs/INDEX.md` classifies every document as living, topic, frozen,
+  superseded, or brief working document — check it before editing or citing
+  a doc. Update it when adding a document.
+- `docs/sophie_germain_notebook.md` is the living reading guide and endpoint
+  inventory for the sieve track; `lean/PsiQ2/ARCHITECTURE.md` is the module
+  map. Both must be updated in the same brief that changes what they describe.
+- The paper drafts in `paper/` track the project; the `.docx` files are
+  generated (`node paper/export_docx_sg.js` from the repo root, after
+  `npm install` in `paper/`) — regenerate, don't hand-edit.
+
+## Cost-conscious verification
+
+- Lean fingerprints and the axiom audit are cheap; the full `lake build` is
+  the expensive step. For comment/docs-only changes, a build is still the
+  only way to be sure nothing else moved — but docs-only PRs that touch no
+  `.lean` file need no Lean verification at all.

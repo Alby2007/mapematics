@@ -1,5 +1,14 @@
 # The gap from sieve upper bounds to Chen-type almost-prime results
 
+> **Status: early literature map, superseded in role.** This note was written
+> before the lower-bound programme existed. Its successor documents are
+> `docs/sg_lower_bound_route.md` (Brief 44 — the route analysis, tier table,
+> and cost accounting), which machine-checks the combinatorial core described
+> here only qualitatively, and `docs/sg_chen_bridge.md` (Brief 48 — the
+> obligation-level audit of the analytic inputs). Read those first; this note
+> remains useful mainly for its reference list. The content below is retained
+> unchanged for provenance.
+
 This note is a literature map, not a claim of progress towards the Sophie
 Germain conjecture.  Statements about the literature are accompanied by
 references at the end.  Interpretations of what those methods would mean for

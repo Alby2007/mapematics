@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-47`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-48`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -89,7 +89,12 @@ rate: unconditionally, the survivor count is at least
 sieve level (`sg_brun_lower_bound_exp_two`), with the omega corollary
 re-derived from the exponent-2 endpoint alone. Brief 45's exponent-16
 theorems remain in place unchanged; the project carries both endpoints
-(`docs/sg_mertens_refinement.md`).
+(`docs/sg_mertens_refinement.md`). Brief 48 turned the monolithic
+`ChenWeightedSieveInput` into a machine-checked map of the Chen bridge —
+every obligation named, the weighted-sum decomposition and the exception
+count machine-checked (the latter unconditionally), the missing linear-sieve
+span a typed named gap — conditional throughout, no Chen-type theorem claimed
+(`docs/sg_chen_bridge.md`).
 
 ### Formal verification status
 
@@ -301,8 +306,39 @@ These briefs built and sharpened the analytic-number-theory track:
   (intermediates `50`, `55`), the large-range constant `28` already at
   `2^99`, and the `2^160` tail re-proved at `28` with coefficient `1/3`.
 
-See `specs/math-atlas-brief-44.md` for the current brief and
-`docs/sophie_germain_notebook.md` for the proved proof chain.
+### Briefs 43–48: consolidation and the lower-bound track
+
+- Brief 43 was a consolidation brief — documentation cleanup, the verified
+  fact sheet (`docs/sg_paper_facts.md`), and the paper update — with no new
+  mathematics.
+- Brief 44 mapped the shortest credible route to a Chen-type almost-prime
+  theorem (`docs/sg_lower_bound_route.md`) and machine-checked the finite
+  combinatorial heart of Chen's weighting argument plus the conditional
+  architecture isolating exactly where the deep analytic inputs would enter.
+- Brief 45 machine-checked Brun's pure lower-bound sieve in dimension 2 with
+  no analytic input: the unconditional survivor-count lower bound at exponent
+  `16` and its omega corollaries (`docs/sg_brun_sieve.md`).
+- Brief 46 was a research and audit brief assessing the external LeanPool
+  linear-sieve formalisation (`docs/sg_extern_linear_sieve.md`).
+- Brief 47 replaced the prime-reciprocal input with a self-contained explicit
+  bound at leading constant exactly `1`, recovering the classical Brun rate —
+  exponent exactly `2` — unconditionally
+  (`docs/sg_mertens_refinement.md`).
+- Brief 48 decomposed the monolithic `ChenWeightedSieveInput` hypothesis into
+  a machine-checked map of the Chen bridge: every analytic obligation named at
+  the granularity the literature uses it, the weighted-sum decomposition
+  machine-checked as finite algebra, and the squarefull-exception count proved
+  unconditionally by elementary counting — the brief's one unconditional
+  theorem. The missing linear-sieve span is a typed named gap, not a hidden
+  hypothesis; conditional throughout, no Chen-type theorem claimed
+  (`docs/sg_chen_bridge.md`). The corrective addendum Brief 48a resolved the
+  degenerate-decomposition question in the well-factorable definition —
+  verdict (A): the pointwise bound is automatic, machine-checked as the
+  pinning theorem.
+
+See `docs/sophie_germain_notebook.md` for the proved proof chain.
+`docs/INDEX.md` classifies the documentation tree into living documents,
+frozen records, and brief artifacts.
 
 ## Licences and credits
 
@@ -446,7 +482,7 @@ conjecture/    finite-group conjecture generation, GAP runners, stress-test mach
 viewer/        static Cytoscape viewer and atlas export
 tests/         schema, parser, infrastructure, regression, and output-validation tests
 docs/          schema, decisions, findings, corrections, notebooks, and readiness notes
-specs/         brief specifications, including the current Brief 43 plan
+specs/         brief specifications, one per brief
 paper/         current paper drafts and export tooling
 review/        independent scoring and review artifacts
 scripts/       survey, certificate, numerical-scan, review-sample, and upload scripts

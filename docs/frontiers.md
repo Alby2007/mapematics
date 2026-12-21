@@ -1,5 +1,12 @@
 # The exact frontier of the Step-1 method
 
+> **Status: superseded as the current frontier.** This note records the
+> original `NT(q)` frontier of the Step-1 method (Briefs 25–27 era). The
+> current frontier is the weaker index condition `IC(q)` documented in
+> `docs/frontiers_v4.md`; `NT(q)` still suffices as a hypothesis
+> (`generalQ_sharp_of_NT_or_IC`) but is no longer the boundary of the method.
+> The content below is retained unchanged for provenance.
+
 For an odd prime `q`, write
 
 ```
