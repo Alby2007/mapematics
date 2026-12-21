@@ -508,9 +508,15 @@ The standard route, with what exists in the project and what does not:
    (`Mathlib/NumberTheory/GaussSum.lean`, `.../DirichletCharacter/GaussSum.lean`);
    the primitive-character norm `|τ(χ)|² = q` in exactly the needed form must
    be checked at use.
-2. Cauchy–Schwarz over `h` bounds `Σ_{χ mod q primitive} |Σ aₙ χ(n)|²` by
-   `(φ(q)/q) Σ_h^* |S(h/q)|²`, using orthogonality of characters
-   (`Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean`).
+2. Enlargement and orthogonality bound `Σ_{χ mod q primitive} |Σ aₙ χ(n)|²`
+   by `(φ(q)/q) Σ_h^* |S(h/q)|²`: enlarge the primitive sum to all characters
+   (non-negative terms), then character orthogonality over all characters —
+   an exact equality — collapses the double sum. **No Cauchy–Schwarz enters
+   the transfer**; this step was misdescribed as "Cauchy–Schwarz over `h`"
+   until the Brief-51 transfer audit corrected it
+   (`docs/sg_character_large_sieve.md` §2.2–2.3, where the full mechanism is
+   written out). Orthogonality lives at
+   `Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean`.
 3. Summing over `q ≤ Q` with the weight `q/φ(q)` gives
    `Σ_q (q/φ(q)) Σ*_{χ mod q} |Σ aₙ χ(n)|² ≤ (constant) · Σ|aₙ|²` — the
    character-form large sieve.
