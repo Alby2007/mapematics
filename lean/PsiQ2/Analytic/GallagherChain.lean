@@ -106,6 +106,31 @@ theorem integral_mul_sq_le (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b)
   unfold discrim at hd
   nlinarith [hd]
 
+/-- The translated sum is continuous. -/
+theorem continuous_translatedTrigSum (a : ℕ → ℂ) (M N : ℕ) :
+    Continuous (translatedTrigSum a M N) := by
+  have : translatedTrigSum a M N = shiftedTrigSum a M N (↑(centerFreq M N)) := rfl
+  rw [this]; exact continuous_shiftedTrigSum a M N _
+
+/-- Its derivative is continuous — a shifted trigonometric sum. -/
+theorem continuous_deriv_translatedTrigSum (a : ℕ → ℂ) (M N : ℕ) :
+    Continuous (deriv (translatedTrigSum a M N)) := by
+  have hfun : deriv (translatedTrigSum a M N) = fun x => shiftedTrigSum
+      (fun n => a n * ((↑(2 * Real.pi * (((n - centerFreq M N : ℤ)) : ℝ)) : ℂ) * Complex.I))
+      M N (↑(centerFreq M N)) x := funext (deriv_translated_eq_shifted a M N)
+  rw [hfun]
+  exact continuous_shiftedTrigSum _ M N _
+
+/-- Its derivative is `1`-periodic. -/
+theorem periodic_deriv_translatedTrigSum (a : ℕ → ℂ) (M N : ℕ) :
+    Function.Periodic (deriv (translatedTrigSum a M N)) 1 := by
+  intro x
+  have hp : (fun y => translatedTrigSum a M N (y + 1)) = translatedTrigSum a M N :=
+    funext (translatedTrigSum_periodic a M N)
+  have h := deriv_comp_add_const (f := translatedTrigSum a M N) (a := (1 : ℝ)) (x := x)
+  rw [hp] at h
+  exact h.symm
+
 /-- **The cross-term bound for the translated trigonometric sum**:
 `∫₀¹ ‖U‖‖U'‖ ≤ 2π⌊N/2⌋ · Σ‖aₙ‖²`. -/
 theorem cross_term_bound (a : ℕ → ℂ) (M N : ℕ) :
@@ -113,15 +138,8 @@ theorem cross_term_bound (a : ℕ → ℂ) (M N : ℕ) :
       2 * Real.pi * ((N / 2 : ℕ) : ℝ) * ∑ n ∈ Finset.Ico M (M + N), ‖a n‖ ^ 2 := by
   set A := ∑ n ∈ Finset.Ico M (M + N), ‖a n‖ ^ 2 with hA
   have hAnn : 0 ≤ A := Finset.sum_nonneg (fun n _ => sq_nonneg _)
-  have hUcont : Continuous (translatedTrigSum a M N) := by
-    have : translatedTrigSum a M N = shiftedTrigSum a M N (↑(centerFreq M N)) := rfl
-    rw [this]; exact continuous_shiftedTrigSum a M N _
-  have hDcont : Continuous (deriv (translatedTrigSum a M N)) := by
-    have hfun : deriv (translatedTrigSum a M N) = fun x => shiftedTrigSum
-        (fun n => a n * ((↑(2 * Real.pi * (((n - centerFreq M N : ℤ)) : ℝ)) : ℂ) * Complex.I))
-        M N (↑(centerFreq M N)) x := funext (deriv_translated_eq_shifted a M N)
-    rw [hfun]
-    exact continuous_shiftedTrigSum _ M N _
+  have hUcont := continuous_translatedTrigSum a M N
+  have hDcont := continuous_deriv_translatedTrigSum a M N
   have hcs := integral_mul_sq_le (fun x => ‖translatedTrigSum a M N x‖)
     (fun x => ‖deriv (translatedTrigSum a M N) x‖) 0 1 zero_le_one hUcont.norm hDcont.norm
   rw [parseval_translated, parseval_deriv_translated] at hcs
