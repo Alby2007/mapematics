@@ -225,3 +225,35 @@ already a valid tier-1 theorem — a positive, growing, unconditional survivor l
 bound — and the spec fixes in advance that the rate is whatever the machine delivers.
 Option (B) is documented here as the upgrade path if the brief's schedule allows it as
 a strictly stronger second theorem; it must never gate the endpoint.
+
+## 5. The reuse audit (Workstream 2)
+
+Component-by-component, verified against the sources and by compilation at the pinned
+mathlib (`fc4f59e5`, toolchain v4.36.0). Statuses: **verbatim** = usable as-is;
+**adapt** = thin wrapper or specialization needed; **missing** = must be proved in this
+brief.
+
+| # | Component | Status | Exact declarations / notes |
+|---|-----------|--------|----------------------------|
+| 1 | Dimension-2 local density | **verbatim** | `sgNu` (Sieve.lean): multiplicative, `sgNu p = ρ(p)/p` at primes (`sgNu_prime_eq_rootcount_div`), and `sgNu_eq_prod_rootcount_div_of_dvd_primorial` — exactly the literature's `w(d)/d` for `d ∣ P(z)`. Matches the Brun hypotheses with no conversion. |
+| 2 | CRT root counts | **verbatim** | `natCard_sgZModRoots_eq_prod_rootCount_of_squarefree`, `sgZModRootCount_prime`, `sgZModRootCount_le_two_pow_primeFactors_card_of_squarefree` (CRT.lean/Remainder.lean) — `ρ` multiplicative, `ρ(p) = 1`/`2`, `ρ(d) ≤ 2^ω(d)`. |
+| 3 | AP distribution law | **adapt** | `sgAPCount_sub_sgNu_mean_abs_le_two_pow_primeFactors_card` (SieveAP.lean) at `ℓ = 1` is exactly `\|A_d − x·sgNu(d)\| ≤ 2^ω(d)` — the progression condition `n ≡ a [MOD 1]` degenerates. The wrapper is thin (coprimality trivial, filter congruence); built on `card_residue_Icc_sub_le_one` (Remainder.lean), the exact equidistribution-of-integers input. |
+| 4 | Explicit prime-reciprocal bounds | **verbatim** | `primeReciprocalSum` (Mertens.lean, the finite sum `Σ_{p≤⌊x⌋} 1/p`), `primeReciprocalSum_le_eight_log_log_add_twenty` (global), `primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log` (range form) — all machine-checked, all elementary. |
+| 5 | Survivor predicate and count | **verbatim** | `sgSurvivor`, `sgSurvivorCount`, `sgSurvivor_iff_coprime_primorial` (AlmostPrime.lean). **Design decision: the Brun machine is built directly on `sgSurvivorCount` as a `Finset` expansion, not inside mathlib's `BoundingSieve` framework.** Justification: the framework is a quadratic-form (Selberg) upper-bound machine; the Brun truncation is orthogonal combinatorics over divisor sums, and the framework contributes nothing to it beyond the cardinality bridge, which already exists as the proved theorem `sgSurvivorCount_cast_eq_siftedSum` should it ever be wanted. |
+| 6 | Primorial conventions | **verbatim, reconciled** | mathlib `primorial z` = product of primes `p ≤ z` — **inclusive**, matching both the literature's `P(y)` and `sgSurvivor`'s `p ≤ z`. The LowerBound `sieveProduct z` (primes `< z`) is the Chen machinery's convention and is not used here. Key API compilation-verified: `Prime.dvd_primorial_iff` (`p ∣ primorial n ↔ p ≤ n`), `squarefree_primorial`. |
+| 7 | Möbius infrastructure | **verbatim (mathlib)** | compilation-verified: `ArithmeticFunction.moebius`, `moebius_apply_of_squarefree` (`μ n = (−1)^ω(n)`), `moebius_eq_zero_of_not_squarefree`. |
+| 8 | Alternating binomial partial sums | **verbatim (mathlib)** | `Int.alternating_sum_range_choose_eq_choose` — compilation-verified at the pin: `Σ_{k≤m} (−1)^k C(n+1,k) = (−1)^m C(n,m)`. With `n = j−1` this *is* the truncation identity `(−1)^t C(j−1,t)`. Also present: `Finset.sum_powerset_neg_one_pow_card` — the full alternating powerset sum (Legendre-type identity for free). |
+| 9 | `primeFactorsList` infrastructure | **verbatim** | `pow_le_list_prod_of_forall_le` (AlmostPrime.lean) and the mathlib API — the survivor-structure machinery for the endpoint corollary. |
+| 10 | What the Selberg track does **not** give | — | Everything in `Sieve.lean`/`SelbergOptimal.lean`/`Denominator*.lean` is the quadratic-form upper-bound machine; no piece of it is a truncation inequality, and the denominator lower bounds have no use here (reconfirming the Brief 44 audit). The only cross-over is the density/root-count/distribution input layer (rows 1–3), which is direction-neutral. |
+| 11 | Scan depth engineering | **verified** | `check.sh` covers `PsiQ2/*/*/*.lean`; new files sit exactly at `SophieGermain/LowerBound/` depth. No extension needed. |
+
+**Missing, to be proved in this brief** (nothing else): the truncated Möbius divisor-sum
+evaluation over divisors of the primorial (the sieve-theoretic packaging of row 8's
+identity); the pointwise survivor-indicator comparison; the Legendre expansion of
+`sgSurvivorCount`; the rearrangement/factorial tail bound; the Euler product lower
+bound from row 4's input; the parameter assembly and endpoint.
+
+The pre-audit picture is confirmed and slightly better than expected: rows 1–9 are all
+present, row 8 in particular removes most of Workstream 3's algebraic cost. The brief's
+real work is the sieve packaging (Workstream 4) and the asymptotic analysis
+(Workstream 5).
