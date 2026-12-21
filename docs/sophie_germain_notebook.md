@@ -1780,3 +1780,50 @@ distribution.
   throughout), the Siegel–Walfisz wall (dominant cost, kind-changing
   ineffectivity), the sharp sieve (optional), redirecting — and advocates
   none.
+
+## Brief 52 — the character large sieve, proved: exact finite algebra, no arithmetic content
+
+**The frame, verbatim because it is the content**: the character large sieve is
+an **unconditional inequality about finite character sums**. Its proof is
+exact finite algebra — character orthogonality and Gauss-sum norms — plus one
+application of the additive large sieve of Brief 50. It is **not** a
+distribution estimate, it proves **nothing** about primes in arithmetic
+progressions, and Siegel–Walfisz remains untouched. The constant is the
+relaxed one.
+
+- **What is proved.** `characterLargeSieve_holds` in
+  `PsiQ2/SophieGermain/LowerBound/CharacterTransfer.lean`: for `1 ≤ N`,
+  `1 ≤ Q` and `a : ℕ → ℂ` supported on `[M, M+N)`,
+
+      Σ_{q ≤ Q} (q/φ(q)) · Σ*_{χ mod q} ‖Σ_n aₙ χ(n)‖²  ≤  (πN + Q²) · Σₙ ‖aₙ‖²
+
+  where `Σ*` ranges over primitive characters. The primary-constant form at
+  `Q² + 2π⌊N/2⌋` is proved alongside (`characterLargeSieve_primary`) — the
+  transfer is lossless, exactly as the Brief-51 audit predicted.
+- **How.** Per modulus: the primitive expansion `χ(n)·τ(χ⁻¹) = Σ_h χ⁻¹(h)e(hn/q)`
+  (exact, every `n`, coprime or not — non-coprime `n` need no case split because
+  the expansion is an identity of finite sums), the Gauss norm `‖τ(χ⁻¹)‖ = √q`
+  for primitive `χ` (mathlib's theorem, used as-is — the WS1 measurement found
+  the import cost in the noise), character orthogonality over units, and
+  enlargement from primitive to all characters (termwise nonnegative). Summed
+  over `q ≤ Q` and closed by Brief 50's additive theorem. The edge case
+  `q = 1` is silent throughout: the primitive characters mod 1 are exactly the
+  trivial character, the machinery needs no special case.
+- **The transfer as implication.** `additiveToCharacterTransfer_holds` proves
+  the frozen implication-shaped obligation with the additive hypothesis left
+  abstract — the transfer does not depend on Brief 50's specific proof, only
+  on the additive inequality as an interface.
+- **The conductor bookkeeping.** `conductorReorganization_holds`
+  (`ConductorReorganization.lean`): the sum over all characters of all moduli
+  `q ≤ Q` regroups exactly by conductor — each character is the induction of a
+  unique primitive character of a divisor `d ∣ q`. Proved by induction on `Q`
+  with mathlib's conductor machinery; consumed by the *next* brief, not by the
+  transfer itself. The spec's fracture clause was **not** invoked.
+- **What remains open, un-obscured.** The bilinear distribution estimate
+  (type-II machinery), the canonical sharp sieve `N + Q²` (Montgomery–Vaughan
+  route), Siegel–Walfisz and everything downstream of it. The Brief-51
+  obligations that are now theorems: the character large sieve, the transfer,
+  the conductor reorganization. Still obligations: the bilinear estimate and
+  the Gauss-norm-as-elementary derivation (the interface is discharged by
+  mathlib's L-function-route theorem instead — an architectural choice the
+  audit documented, logically at standard axioms either way).

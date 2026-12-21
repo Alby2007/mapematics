@@ -105,7 +105,7 @@ result (`docs/sg_large_sieve.md`). Brief 51 was an audit brief — no theorem
 proved — fixing the character-form transfer route, classifying the distribution
 chain's reach (within classical large-sieve territory, with Siegel–Walfisz's
 ineffectivity identified as the explicit-constants wall), and registering the
-exact interface as unproved obligations (`docs/sg_character_large_sieve.md`).
+exact interface as unproved obligations (`docs/sg_character_large_sieve.md`). Brief 52 turned three of those obligations into theorems: the character large sieve at the same relaxed constant, the additive-to-character transfer as an explicit implication, and the conductor-reorganization bookkeeping — all exact finite algebra about character sums, nothing distributional.
 
 ### Formal verification status
 

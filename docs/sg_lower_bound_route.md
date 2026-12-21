@@ -759,3 +759,17 @@ unconditionally, and discharged the *amended* large-sieve obligation
 unchanged and unproved. No other obligation of §4.5 moves; nothing in the
 chain consumed the large sieve as a hypothesis, so the chain remains exactly
 as conditional as before and no Chen-type theorem is claimed. Pointer note only.
+
+### 4.5g Bridge note (2026-12-21, Brief 52)
+
+Brief 52 machine-checked the character large sieve
+(`docs/sg_character_large_sieve.md`; `PsiQ2/SophieGermain/LowerBound/CharacterTransfer.lean`):
+`characterLargeSieve_holds` discharges the frozen Brief-51 obligation verbatim
+at the relaxed constant `πN + Q²` (primary form `Q² + 2π⌊N/2⌋` alongside),
+`additiveToCharacterTransfer_holds` proves the transfer as an explicit
+implication, and `conductorReorganization_holds` discharges the
+conductor-split bookkeeping. All three are unconditional inequalities about
+finite character sums; none is a distribution estimate, nothing about primes
+in arithmetic progressions is proved, and Siegel–Walfisz is untouched. The
+bilinear distribution obligation and the canonical `largeSieve_obligation`
+remain open exactly as registered. Pointer note only.

@@ -862,3 +862,63 @@ the obligations:
 **No duality and no Cauchy–Schwarz appear anywhere in this chain** — the
 only inequalities are the termwise-nonnegative enlargement (step 5) and the
 additive large sieve itself (step 6), consistent with the audit.
+
+## 8. The construction record (Brief 52, Workstreams 2–4 — what was machine-checked)
+
+*Added in Brief 52's freeze. This is the post-facto record of the proof work,
+in the style of the Brief-50 audit's §5.*
+
+### 8.1 The obligation register, updated
+
+| Obligation (Brief-51, frozen) | Status after Brief 52 |
+|---|---|
+| `characterLargeSieve_obligation` | **Theorem** — `characterLargeSieve_holds` (`CharacterTransfer.lean`), verbatim, unconditional |
+| `additiveToCharacterTransfer_obligation` | **Theorem** — `additiveToCharacterTransfer_holds`, proved with the additive hypothesis abstract (independent of Brief 50's proof) |
+| `conductorReorganization_obligation` | **Theorem** — `conductorReorganization_holds` (`ConductorReorganization.lean`); the spec's fracture clause was not invoked |
+| `gaussSumNormPrimitive_obligation` | **Interface discharged by mathlib, not by an elementary proof** — the WS1 decision stood: `DirichletCharacter.norm_gaussSum_stdAddChar` (L-function route) is what the transfer consumes. The obligation statement itself remains an unproved `Prop` as registered; nothing in the chain needs the elementary derivation. Open as registered. |
+| `bilinearDistribution_obligation` | **Open** — untouched, as required (later briefs) |
+| canonical `largeSieve_obligation` (`N + Q²`, Brief 48) | **Open** — the sharp constant is not needed downstream; Montgomery–Vaughan route registered |
+
+### 8.2 The constants, exact
+
+The character theorem in both forms, as machine-checked:
+
+- **Uniform form** (the frozen obligation):
+  `Σ_{q≤Q} (q/φ(q)) Σ*_{χ mod q} ‖T(χ)‖² ≤ (πN + Q²) · Σ ‖aₙ‖²`
+- **Primary form** (`characterLargeSieve_primary`):
+  the same with `Q² + 2π⌊N/2⌋` — the transfer loses nothing.
+
+### 8.3 Construction notes and deviations
+
+1. **Non-coprime `n`.** No case split was needed anywhere: the primitive
+   expansion is an exact identity of finite sums for *every* `n : ℕ` (via
+   `gaussSum_mulShift_of_isPrimitive` applied to the inverse character), so the
+   coprimality of `n` never enters. The only place units matter is the
+   orthogonality step, where non-unit `h` are annihilated by `χ̄(h) = 0` —
+   exactly as the audit predicted.
+2. **`q = 1`.** Silent throughout — the per-modulus inequality is an equality
+   at `q = 1` (see §7.1) and no proof branch mentions it.
+3. **The orthogonality expansion** consumed `star_apply'` pointwise and the
+   mul-character orthogonality `DirichletCharacter.sum_char_inv_mul_char_eq`
+   at ℂ verbatim; the instance picture (`HasEnoughRootsOfUnity ℂ`) resolved
+   exactly as the Brief-51 inventory measured.
+4. **A layout lesson worth recording**: multi-line nested big-operator terms
+   whose continuation lines are followed by an infix operator at shallower
+   indentation (the equality of two large sums) mis-parse in the
+   `if h : c then … else …` position — the elaborator then reads the
+   then-branch as a `Prop`. The fix is parenthesizing the innermost sum
+   groups. This cost several compile iterations in WS4; the probe sequence is
+   in `tmp/probe52h–52p.lean`.
+5. **`push_neg` is gone at the pin** (removed, not just deprecated); small
+   arithmetic side-goals are closed by direct `omega` arguments instead.
+6. **The keystone for WS4 was already in mathlib**:
+   `conductor_changeLevel` — the conductor is invariant under `changeLevel` —
+   which is what makes the uniqueness half of the per-modulus bijection short.
+   The global identity is induction on `Q` with the per-modulus bijection as
+   the increment; the divisor rows are the filtered interval
+   (`divisors_eq_filter_Icc`) and the new row collapses by `changeLevel_self`.
+7. **`dif_pos`/`dif_neg` are deprecated** in favour of `dite_eq_left`/
+   `dite_eq_right` at the pin; the new warnings were fixed in place per
+   project policy.
+8. No frozen statement was edited. All new declarations are theorems at
+   `[propext, Classical.choice, Quot.sound]` — nothing else.

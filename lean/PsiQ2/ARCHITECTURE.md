@@ -362,3 +362,14 @@ implication, the composite-modulus Gauss-sum norm interface, the
 conductor-reorganization identity, and the bilinear distribution estimate in
 Harper's Proposition-7.4 shape.  Statements only; nothing in the file is
 proved, and none of it is a distribution estimate.
+
+`CharacterTransfer.lean` (Brief 52) turns the first two of those obligations
+into theorems: the primitive expansion and Gauss-norm algebra, character
+orthogonality over units, enlargement to all characters, the per-modulus
+inequality, and the assembly into `characterLargeSieve_holds` (uniform form
+`πN + Q²`, primary form `Q² + 2π⌊N/2⌋` alongside) plus
+`additiveToCharacterTransfer_holds` with the additive hypothesis abstract.
+`ConductorReorganization.lean` (Brief 52) proves the conductor-split
+double-sum identity by induction on the modulus bound, using mathlib's
+conductor machinery; consumed by later briefs, not by the transfer.  All of it
+is exact finite algebra about finite character sums; nothing distributional.

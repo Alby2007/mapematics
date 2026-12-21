@@ -85,6 +85,8 @@ import PsiQ2.Analytic.ArcSum
 import PsiQ2.Analytic.LargeSieve
 import PsiQ2.SophieGermain.LowerBound.LargeSieveBridge
 import PsiQ2.SophieGermain.LowerBound.CharacterObligations
+import PsiQ2.SophieGermain.LowerBound.CharacterTransfer
+import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1593,3 +1595,22 @@ import PsiQ2.SophieGermain.LowerBound.CharacterObligations
 #print axioms PsiQ2.conductorReorganization_obligation
 #print axioms PsiQ2.bilinearDeviation
 #print axioms PsiQ2.bilinearDistribution_obligation
+
+-- Brief 52: the additive-to-character transfer, proved
+#print axioms PsiQ2.stdAddChar_mul_eq_project_exp
+#print axioms PsiQ2.primitive_expansion
+#print axioms PsiQ2.gaussSum_mul_characterSum
+#print axioms PsiQ2.norm_sq_characterSum
+#print axioms PsiQ2.inv_char_apply_of_isUnit
+#print axioms PsiQ2.inner_char_sum
+#print axioms PsiQ2.orthogonality_V_complex
+#print axioms PsiQ2.orthogonality_V
+#print axioms PsiQ2.per_modulus_inequality
+#print axioms PsiQ2.characterLargeSieve_of_additive_uniform
+#print axioms PsiQ2.additiveToCharacterTransfer_holds
+#print axioms PsiQ2.characterLargeSieve_holds
+#print axioms PsiQ2.characterLargeSieve_primary
+#print axioms PsiQ2.sum_characters_eq_primitive_sources
+#print axioms PsiQ2.divisors_eq_filter_Icc
+#print axioms PsiQ2.conductorReorganization_allQ
+#print axioms PsiQ2.conductorReorganization_holds
