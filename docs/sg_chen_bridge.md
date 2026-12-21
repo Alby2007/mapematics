@@ -438,3 +438,65 @@ visible; the translation must preserve them honestly):
       enumerated for WS2's line-by-line translation.
 
 The design is fixed. Lean work may begin.
+
+## 7. WS3 — the analytic obligations, separated (machine-checked `Prop` catalogue)
+
+`lean/PsiQ2/SophieGermain/LowerBound/AnalyticObligations.lean` — **`Prop`
+definitions only; no proof of any of them exists or was attempted.** Each is
+stated at the granularity of its literature consumption, with the Sophie
+Germain instance fixed exactly (shifted pair `L₁(n) = n+1`, `L₂(n) = 2n+3`,
+`ω ≡ 1`, determinant `−1` hence odd moduli, `u₁ = 1`).
+
+### 7.1 The catalogue
+
+| Obligation | Lean name | Granularity checkpoints |
+|---|---|---|
+| Large sieve (additive form) | `largeSieve_obligation` | ∀ coefficient sequences in length-`N` windows; constant `(N+Q²)`; uniform in everything |
+| Siegel–Walfisz | `siegelWalfisz_obligation` | **pointwise** in `q`, but only `q ≤ (log x)^A`; `li(x)/φ(q)` main term; `exp(−c√log x)` saving; ineffective constants |
+| Type-I | `typeI_obligation` | trivial second coefficient; level `x^{1/2−ε}`; uniform in `α` inside `∀ x`; `(log x)⁻¹⁰` scale |
+| Type-II | `typeII_obligation` | both coefficients nontrivial; edge localization `x^δ ≤ M, N`; same level/scale/uniformity |
+| **Well-factorable BV (critical)** | `wellFactorableBV_obligation` | Hypothesis 6.3(1) verbatim: both coefficient shapes (pure WF of level `x^{1/2−ε}` **and** convolutions `1_{p∈[P,P')} ∗ λ'` at the exact ranges `2P ≥ P' ≥ P ∈ [x^{1/10}, x^{1/3−ε}]`); `λ` quantified **inside** `∀x`; absolute value of the **whole** weighted sum (cancellation across moduli is the content); moduli odd squarefree, no sieve-product restriction |
+| Almost-prime distribution | `almostPrimeDistribution_obligation` | Hypothesis 6.3(2) verbatim: switched counts `r ∣ L₁(n)`, `L₂(n) ∈ Bⱼ` with the exact `B₁, B₂` definitions; density `φ_{L₂}(r) = φ(2r)` at the instance |
+| Non-concentration | `nonConcentration_obligation` | Hypothesis 6.3(3) verbatim: `(1+c)` shape with explicit `∀ c > 0`; instance simplification `φ(2) = 1`, `Σω = x` recorded with its algebra |
+
+### 7.2 Quantifier-structure audits (the spec's acceptance condition)
+
+The two non-interchangeability requirements are machine-visible in the
+statements:
+
+1. **Averaged vs pointwise.** `siegelWalfisz_obligation` is pointwise in `q`
+   but capped at `(log x)^A`; `wellFactorableBV_obligation` is averaged with
+   well-factorable weights to level `x^{1/2−ε}`. Neither implies the other;
+   the statements differ in both the modulus range and the weight structure,
+   exactly as the literature requires.
+2. **Weighted-remainder vs generic average.** `wellFactorableBV_obligation`'s
+   absolute value encloses the entire weighted sum — cancellation across
+   moduli is essential. A sum-of-absolute-values remainder would be a
+   strictly stronger statement and is *not* what is declared; the type-I
+   obligation (`typeI_obligation`) shows what the one-sided collapse looks
+   like, making the distinction inspectable in the dependency structure.
+
+### 7.3 Independence documentation
+
+- **Provable independently**: `largeSieve_obligation` (pure harmonic analysis,
+  no arithmetic input); `siegelWalfisz_obligation` (L-function zero-free
+  regions; shares no proof dependency with the large sieve).
+- **Dependent assemblies**: `typeI_obligation` in the literature reduces to
+  classical averaged distribution (BV-strength); `typeII_obligation` consumes
+  the large sieve plus cancellation input; `wellFactorableBV_obligation` and
+  `almostPrimeDistribution_obligation` are assembled *from* type-I/type-II
+  pieces plus the two engines — they depend on all four.
+- `nonConcentration_obligation` is independent of the distribution
+  obligations — a PNT-scale asymptotic for the `Bⱼ` ranges.
+
+None of these is consumed at L2 directly: every one passes through the missing
+L3 span, which the WS4 map names explicitly.
+
+### 7.4 What was NOT done
+
+No implementation of any of the five spec components was started; no proof of
+any distribution estimate, large-sieve, Siegel–Walfisz, or type-II bound
+appears anywhere in the brief. The file compiles with zero errors and zero
+warnings at the pin — the catalogue is machine-checked as a set of
+well-formed statements, which is the entire deliverable.
+
