@@ -1554,3 +1554,18 @@ for this tier and its "multi-month expert effort" for the linear sieve — are i
   `data/brief33_rough_comparison.csv`;
 - agreement with tabulated values in the checked finite range;
 - all small-prime gap observations.
+
+## Brief 46 — the external linear-sieve assessment (research brief, no theorems)
+
+Brief 46 audited the external LeanPool linear-sieve formalization
+(`docs/sg_extern_linear_sieve.md`): what it contains, whether it can be trusted as
+existing mathematics, and what it changes for the tier-2 route. No Lean code was written;
+the project library is untouched.
+
+Verdict in two sentences: the formalization is the linear sieve at full strength for
+Iwaniec's 1971 machine — faithful against the primary source, kernel-audited in this
+project's own environment (3,795 declarations, standard axioms only) — but its remainder
+is the classical per-divisor form, not the well-factorable form the Chen application
+needs, and nothing in it touches the distribution estimates, which remain the rock of
+the tier-2 route. The options document costs five responses (ignore, reference-guided,
+port, depend, defer) without ranking them; the decision is the user's.

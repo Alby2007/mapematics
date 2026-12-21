@@ -574,6 +574,14 @@ everything this project has done to date combined**. The conditional architectur
 (Workstream 4) exists precisely so that the parts of the route this project can walk now
 are walked, with the analytic debt explicit in the theorem signatures.
 
+### 4.5a Assessment note (2026-12-21, Brief 46)
+
+The linear-sieve layer (missing input 1 of the list above) now exists externally at full
+1971 strength and was audited in `docs/sg_extern_linear_sieve.md` — kernel-verified,
+faithful to the primary source, but classical-remainder-only. Every other entry of the
+list is unchanged; the analytic inputs remain the rock. This note is a pointer only —
+the assessments above stand until a future brief revises them deliberately.
+
 ### 4.6 Tier costing
 
 The reviewer-supplied hypothesis, checked: **confirmed.** Tier 1 over the integers needs

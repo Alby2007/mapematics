@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-45`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-46`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -77,7 +77,10 @@ Sophie Germain sieve survivors up to `x` at the explicit level
 `Ω(n(2n+1)) ≤ 3840·log log n`. These are survivor counts, not `piSG` bounds and
 not bounded almost-primes; the exponent `16` is forced by the project's crude
 explicit prime-reciprocal input (`docs/sg_brun_sieve.md`). Every `piSG` endpoint
-in this project remains an upper bound.
+in this project remains an upper bound. Brief 46 was a research and audit brief
+with no new mathematics: an assessment of the external LeanPool linear-sieve
+formalization — what it contains, what it depends on, whether it can be trusted,
+and what it changes for the tier-2 route (`docs/sg_extern_linear_sieve.md`).
 
 ### Formal verification status
 
