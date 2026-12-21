@@ -301,8 +301,29 @@ These briefs built and sharpened the analytic-number-theory track:
   (intermediates `50`, `55`), the large-range constant `28` already at
   `2^99`, and the `2^160` tail re-proved at `28` with coefficient `1/3`.
 
-See `specs/math-atlas-brief-44.md` for the current brief and
+### Briefs 43–47: consolidation and the lower-bound track
+
+- Brief 43 was a consolidation brief — documentation cleanup, the verified
+  fact sheet (`docs/sg_paper_facts.md`), and the paper update — with no new
+  mathematics.
+- Brief 44 mapped the shortest credible route to a Chen-type almost-prime
+  theorem (`docs/sg_lower_bound_route.md`) and machine-checked the finite
+  combinatorial heart of Chen's weighting argument plus the conditional
+  architecture isolating exactly where the deep analytic inputs would enter.
+- Brief 45 machine-checked Brun's pure lower-bound sieve in dimension 2 with
+  no analytic input: the unconditional survivor-count lower bound at exponent
+  `16` and its omega corollaries (`docs/sg_brun_sieve.md`).
+- Brief 46 was a research and audit brief assessing the external LeanPool
+  linear-sieve formalisation (`docs/sg_extern_linear_sieve.md`).
+- Brief 47 replaced the prime-reciprocal input with a self-contained explicit
+  bound at leading constant exactly `1`, recovering the classical Brun rate —
+  exponent exactly `2` — unconditionally
+  (`docs/sg_mertens_refinement.md`).
+
+See `specs/math-atlas-brief-48.md` for the current brief spec and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
+`docs/INDEX.md` classifies the documentation tree into living documents,
+frozen records, and brief artifacts.
 
 ## Licences and credits
 

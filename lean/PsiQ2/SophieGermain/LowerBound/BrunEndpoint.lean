@@ -15,7 +15,7 @@ positive lower-bound result.
 ## Main declarations
 
 * `card_brunTruncSet_le_pow`, `sgBrunRemSum_le`: the explicit remainder bound.
-* `sgBrunSieveLevel`: the classical sieve level `z(x) = ⌊x^{1/(128·log log x)}⌋`.
+* `sgBrunSieveLevel`: the classical sieve level `z(x) = ⌊exp(log x/(320·log log x))⌋`.
 * `sgBrunTruncLevel`: the truncation level `t(z)`, odd by construction.
 * `sg_brun_lower_bound`: the endpoint theorem.
 

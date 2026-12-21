@@ -222,3 +222,65 @@ used below the cover cutover.
 unproved hypotheses; `Conjecture.lean` states the basic open statements.
 `BrunTitchmarsh.lean` and `BrunTitchmarshExplicit.lean` are the separate
 one-dimensional arithmetic-progression sieve track.
+
+## SophieGermain/LowerBound (the lower-bound track)
+
+The `SophieGermain/LowerBound/` directory is the lower-bound research
+direction built in Briefs 44–48, following the route document
+`docs/sg_lower_bound_route.md`.  Its organising discipline: what is proved
+here is finite combinatorics and elementary local arithmetic only; the deep
+analytic inputs are black-boxed as explicitly named `Prop` hypotheses, never
+assumed.  The modules fall into the following roles.
+
+**Brun's pure sieve, exact and unconditional (Brief 45).**
+`BrunTruncation.lean` is the finite combinatorial core: Brun's truncation
+identities in subset language, with no analytic and no Sophie Germain
+content.  `BrunPrimes.lean` is the finite algebra of prime-finset products —
+the bridge between subset cardinality and the classical truncation parameter.
+`Basic.lean` sets up the sifted-sequence notation of the whole direction.
+`BrunSieve.lean` assembles the exact finite sieve algebra for the sequence
+`n(2n+1)`, including Brun's truncated lower inequality.  `BrunDistribution.lean`
+is the arithmetic-progression distribution law — exact equidistribution of
+integers in residue classes, no deep input — and the decomposition of the
+truncated divisor sum into a main term and an explicitly bounded remainder.
+`BrunMainTerm.lean` compares the truncated main term with the Euler product,
+with the Rankin-type tail bound and the explicit lower bound for the product
+itself.  `BrunEndpoint.lean` is the parameter assembly and the unconditional
+endpoint `sg_brun_lower_bound`: at the explicit sieve level
+`z(x) = ⌊exp(log x/(320·log log x))⌋` the survivor count is at least
+`c·x·(log log x)^16/(log x)^16`, with the omega corollaries
+`sg_brun_omega_corollary` and `sg_brun_omega_unbounded`.  The exponent `16`
+is forced by the crude explicit prime-reciprocal input of `MertensUpper.lean`;
+see `docs/sg_brun_sieve.md`.
+
+**The exponent-2 refinement (Brief 47).**  `BrunMertensRefined.lean` replaces
+the prime-reciprocal input with a self-contained explicit bound
+`Σ_{p≤n} 1/p ≤ log log n + C` at leading constant exactly `1`, proved by
+elementary algebra alone — no integrals, no little-o machinery; see
+`docs/sg_mertens_refinement.md`.  `BrunExpTwo.lean` propagates it through the
+unchanged per-prime comparison to the Euler product lower bound
+`V(z) ≥ c/(log z)²` — exponent exactly `2`.  `BrunEndpointExpTwo.lean`
+substitutes this into the unchanged Brief-45 assembly, giving the classical
+Brun rate unconditionally as `sg_brun_lower_bound_exp_two`, with the omega
+corollary re-derived as `sg_brun_omega_corollary_exp_two` and
+`sg_brun_omega_unbounded_exp_two`.  Brief 45's exponent-16 theorems remain in
+place bit-identical; the project carries both endpoints.
+
+**The Chen-type conditional architecture (Briefs 44 and 48).**
+`ChenWeight.lean` is Chen's weighting device as pure finite combinatorics:
+`chenWeight2_pos_length_le_two` is the combinatorial heart — positive weight
+plus the small-factor exclusions force at most two prime factors.  Nothing
+analytic enters here.  `LocalDensity.lean` proves the elementary local density
+facts: the sieve dimension `κ = 1` for the sequence `2p + 1` over odd primes,
+and the admissibility of the literature's shifted pair `{n + 1, 2n + 3}`.
+`ConditionalChen.lean` states the black-boxed analytic inputs as the named
+hypothesis bundle `ChenWeightedSieveInput` and proves the conditional chain
+`exists_prime_almostPrime_two_mul_add_one_of_chenInput` — from the input,
+infinitely many primes `p` with `2p + 1` a `P₂` — using only the finite
+combinatorics, isolating exactly where the analytic inputs would enter.
+`WellFactorable.lean` (Brief 48) is the well-factorable interface in the
+shape of the Chen application: faithful definitions and finite rearrangement
+algebra only.  The bilinear/type-II estimates, the large sieve,
+Siegel–Walfisz, and every distribution estimate are explicitly out of scope —
+named as unresolved obligations in `docs/sg_chen_bridge.md`, not hypothesized
+away.

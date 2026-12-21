@@ -1,0 +1,69 @@
+# Documentation index
+
+This file classifies every document in `docs/` so a reader can tell what is
+current, what is frozen, and what is superseded. The project convention:
+documents frozen at a brief's end are never edited; post-publication errata
+live in `corrections.md`. Brief protocols and acceptance criteria are not
+here — they are in `specs/math-atlas-brief-*.md`. The narrative overview is
+the repository `README.md`; paper drafts are in `paper/`.
+
+## Living documents — read these first
+
+Updated as the project moves; they track the current state.
+
+| file | role |
+|---|---|
+| `sophie_germain_notebook.md` | The reading guide and endpoint inventory for the Sophie Germain track: every public `piSG` endpoint, the Brun lower-bound endpoints, conditional statements, and honesty framing. Currently through Brief 47. |
+| `corrections.md` | The append-only corrections register for frozen documents. |
+| `sg_chen_bridge.md` | The Brief 48 workstream document — the obligation-level audit of the analytic inputs of a Chen-type theorem. **In progress** while Brief 48 runs. |
+
+## Topic documents — the current reference for their subject
+
+Each is the permanent writeup of the brief that produced it; the content is
+fixed to that brief's era but remains the correct reference for its topic.
+
+| file | topic |
+|---|---|
+| `sg_lower_bound_route.md` | Brief 44 — the route analysis from sieve upper bounds to a Chen-type almost-prime theorem: the tier table, the literature verification, the cost accounting. |
+| `sg_brun_sieve.md` | Brief 45 — Brun's pure lower-bound sieve in dimension 2, machine-checked; why the exponent is 16. |
+| `sg_mertens_refinement.md` | Brief 47 — the explicit prime-reciprocal bound at leading constant exactly 1 and the recovery of the classical exponent-2 Brun rate. |
+| `sg_extern_linear_sieve.md` | Brief 46 — assessment of the external LeanPool linear-sieve formalisation: contents, trustworthiness, consequences for the tier-2 route. |
+| `sg_denominator_study.md` | Brief 39 — the exact-`p` denominator refinement at `p = 2, 3` and the small coefficient-loss analysis. |
+| `sg_loss_ladder.md` | Brief 41 — the denominator loss ladder: exact tables, missing-mass decomposition, capture arithmetic. |
+| `sg_family_bound.md` | Brief 42 — the `2^a 3^b m` family capture of nonsquarefree denominator mass. |
+| `sg_remainder_study.md` | Brief 40 — the divisor-remainder study behind the `S6(y) ≤ y·Q₆(log y)` input. |
+| `sg_dependency_closure.md` | Brief 38 — the proof-term dependency closure tooling for the all-range endpoints. |
+| `mathlib_readiness.md` | Assessment of which sieve infrastructure is generic enough for mathlib preparation. |
+| `frontiers_v4.md` | Status of the arithmetic frontier of the general-`q` theorem: the index condition `IC(q)`, certified to `q ≤ 10^8` externally, open in general. |
+| `aai_proof_map.md` | Maps the AAI paper proof (via the Marques dissertation reproduction) to the Lean development. |
+| `thm31_proof_map.md` / `thm31_source.md` | Maps the HLM Theorem 3.1 proof to `lean/PsiQ2/Thm31.lean`, with source provenance. |
+| `schema.md` | The human-readable contract of the atlas pipeline graph schema (machine-readable rules: `schema/models.py`). |
+
+## Frozen records — never edited, errata in `corrections.md`
+
+| file | what it froze |
+|---|---|
+| `findings.md`, `findings-2.md` … `findings-16.md` | The contemporary writeups of Briefs 1–16 (concept graphs, alignment, generalisation testing, the invariant atlas). `findings-*-corrections.md` and `findings-9-retest.md` are their frozen companion pieces. |
+| `sg_paper_facts.md` | The Brief 43 verified fact sheet: every claim pinned to a verification command at tag `brief-42`. |
+| `brief40_baseline.md` | The Brief 40 T0 baseline record frozen at tag `brief-39`. |
+| `decisions.md` | The decision log of the atlas era, Briefs 1–16e. Not updated for later briefs. |
+| `history-rewrite.md` | The record of the 2026-12-16 pre-publication history rewrite. |
+
+## Superseded — retained for provenance, banners in place
+
+| file | successor |
+|---|---|
+| `frontiers.md` | `frontiers_v4.md` (the `NT(q)` frontier is subsumed by the weaker index condition `IC(q)`). |
+| `sophie_germain_gap.md` | `sg_lower_bound_route.md` and `sg_chen_bridge.md` (the early literature map, written before the lower-bound programme existed; still useful for its reference list). |
+
+## Brief working documents — point-in-time data
+
+Survey and scan outputs of individual briefs. Accurate as of their brief;
+not updated when later briefs sharpen the picture.
+
+| file | contents |
+|---|---|
+| `brief24_survey.md` | Brief 24 exact-rational survey data. |
+| `brief25_sg_survey.md` | Brief 25 `SGCondition` survey over primes to `10^6`. |
+| `brief26_transition.md` | Brief 26 extremal-family transition data. |
+| `brief27_ties.md` / `brief28_ties.md` | Briefs 27–28 tie-separation analysis: what is formalised, what remains open. |

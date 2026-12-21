@@ -1,5 +1,15 @@
 # Decisions and pins
 
+> **Scope: the atlas era, Briefs 1–16e.** This log covers the original
+> concept-graph/alignment pipeline and the finite-group invariant atlas; its
+> last entries are the Brief 16/16b outcomes of 2026-12-18. It is not updated
+> for later briefs. From Brief 17 onward (the `PsiQ2` formalisation and the
+> Sophie Germain sieve track) the decision record lives in the brief specs
+> (`specs/math-atlas-brief-*.md`), the freeze tags and their commit messages,
+> the topic documents each brief produced, and `docs/corrections.md` for
+> post-freeze errata. Everything below is retained unchanged as the historical
+> record of the early pipeline.
+
 ## Pinned sources
 
 - mathlib4: commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (tag `v4.36.0`).

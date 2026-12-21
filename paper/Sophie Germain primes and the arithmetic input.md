@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup>. We bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve, and we bound the primes n for which 2n + 1 is free of small prime factors or is a product of two large primes. These upper bounds are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
+> In a companion paper we proved sharp upper bounds for the normalised sum of element orders ψ′(G) of non-nilpotent groups of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. One version of the argument needs an arithmetic condition NT(q). It holds when 2q + 1 or 4q + 1 is prime, when some Sophie Germain prime lies in (q, 2q), or when q + 2 and 4q + 9 are both prime. Here we record exactly how NT relates to Sophie Germain primes. If NT(q) holds for infinitely many primes q ≡ 1 (mod 15), or more generally for infinitely many q with 3 ∣ 2q + 1 and 4q + 1 composite, then there are infinitely many Sophie Germain primes. Conversely, a lower bound of the predicted order for Sophie Germain primes in dyadic intervals implies NT(q) for every large q. We also prove the local admissibility of the pair (n, 2n + 1) and the positivity of the associated singular product. With an explicit Selberg sieve we show π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for all x ≥ 2, so the sum of the reciprocals of the Sophie Germain primes converges, and π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup>. We bound how many sieve survivors, and how many primes n in general, have a prime factor of 2n + 1 in a given range, using an explicit Brun–Titchmarsh inequality derived from the same sieve, and we bound the primes n for which 2n + 1 is free of small prime factors or is a product of two large primes. In the other direction, Brun's pure lower-bound sieve is formalised with no analytic input anywhere: unconditionally, the sieve survivors up to x at the explicit level z(x) = exp(log x/(320 log log x)) number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> for an explicit positive c and all large x — the classical Brun rate, recovered through a self-contained explicit prime-reciprocal bound with leading constant exactly 1 — and unboundedly many n satisfy Ω(n(2n + 1)) ≤ 3840 log log n. The finite combinatorial heart of Chen's weighting argument is machine-checked, and the analytic inputs of a Chen-type almost-prime theorem are isolated as explicitly named hypotheses in a conditional chain. These are survivor counts, not lower bounds for π<sub>SG</sub>(x), and the factor-count bound grows with n. The upper bounds and Brun's lower-bound sieve are classical; the contribution here is a complete formalisation in Lean 4 with mathlib, with explicit constants. None of it bears on the existence of infinitely many Sophie Germain primes, which remains open.
 
 ## 1. Introduction
 
@@ -22,7 +22,11 @@ The question arose for us in group theory. In \[6\] we studied ψ′(G) = ψ(G)/
 
 A refinement of the argument in \[6\] lowers the threshold to about 2/q<sup>2</sup>. It is then enough that the least prime congruent to 1 modulo q is at most (q − 1)<sup>2</sup>, so the group-theoretic results no longer depend on Sophie Germain primes. The relation between NT and Sophie Germain primes is still natural, and this note records it precisely, together with what an upper-bound sieve gives.
 
-The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes. Every numbered result is formalised in Lean 4 (Section 9). The computations in Section 8 are supporting evidence and are not used in any proof.
+The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes.
+
+Section 8 is in the other direction. Brun's pure sieve lower-bounds the survivors of the sieving process itself, and its formalisation needs no analytic input at all: the survivors up to x at an explicit slowly growing level number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> (Theorem 15). The survivors are not Sophie Germain primes — the sieve cannot detect primality — but the lower bound is unconditional, and it is the classical Brun rate rather than a weakening of it. The same section machine-checks the finite combinatorial core of Chen's weighting device and isolates, as named hypotheses, exactly the analytic inputs a Chen-type theorem for 2p + 1 would require.
+
+Every numbered result is formalised in Lean 4 (Section 10). The computations in Section 9 are supporting evidence and are not used in any proof.
 
 ## 2. The condition NT and Sophie Germain primes
 
@@ -52,7 +56,7 @@ So there is no congruence obstruction to infinitely many Sophie Germain primes. 
 
 ## 4. An explicit upper-bound sieve
 
-Sieve methods give upper bounds of the predicted order. Brun's method \[2\] gives π<sub>SG</sub>(x) = O(x (log log x)<sup>2</sup>/(log x)<sup>2</sup>), and Selberg's Λ<sup>2</sup> sieve \[8\] gives O(x/(log x)<sup>2</sup>). In both cases the sum of the reciprocals of the Sophie Germain primes converges. Because of the parity problem \[3\], sieves cannot give a lower bound of this kind. The closest unconditional result in the other direction comes from Chen's method \[1, 5\]: there are infinitely many primes p for which 2p + 1 has at most two prime factors. This form is stated in the literature as a consequence of the method rather than as a separate theorem; see \[9\].
+Sieve methods give upper bounds of the predicted order. Brun's method \[2\] gives π<sub>SG</sub>(x) = O(x (log log x)<sup>2</sup>/(log x)<sup>2</sup>), and Selberg's Λ<sup>2</sup> sieve \[8\] gives O(x/(log x)<sup>2</sup>). In both cases the sum of the reciprocals of the Sophie Germain primes converges. Because of the parity problem \[3\], sieves cannot give a lower bound of this kind for the primes themselves; what Brun's pure sieve does lower-bound unconditionally is the count of survivors, and that direction is taken up in Section 8. The closest unconditional result in the prime-valued direction comes from Chen's method \[1, 5\]: there are infinitely many primes p for which 2p + 1 has at most two prime factors. This form is stated in the literature as a consequence of the method rather than as a separate theorem; see \[9\].
 
 We sift the integers n ≤ x by the primes p ≤ z, removing those with p ∣ n(2n + 1). A Sophie Germain prime greater than z survives. By Proposition 3 and the Chinese remainder theorem, the number of n ≤ x in the residue classes removed by a squarefree d ∣ P(z) = ∏<sub>p≤z</sub> p differs from x ν(d) by at most 2<sup>ω(d)</sup>. Here ν is multiplicative with ν(2) = 1/2 and ν(p) = 2/p. Let g be multiplicative with g(p) = ν(p)/(1 − ν(p)), so g(2) = 1 and g(p) = 2/(p − 2), and put
 
@@ -205,8 +209,51 @@ Call 2n + 1 *y-rough* if all of its prime factors exceed y. If 2n + 1 is x<sup>�
 
 These are upper bounds of the expected order. Chen's method gives a lower bound for a closely related count, and Theorem 13 does not. The constants are crude.
 
+## 8. Brun's lower-bound sieve for survivors
 
-## 8. Computations
+Everything so far is an upper bound. Brun's pure sieve \[2, 13\] also gives lower bounds — not for Sophie Germain primes, which no sieve can isolate, but for the survivors of the sieving process itself. This section formalises that lower bound with no analytic input anywhere, and then machine-checks exactly where the deep inputs of a Chen-type theorem would enter.
+
+Sift the integers n ≤ x by the primes p ≤ z as in Section 4, and write S(x, z) for the number of survivors. Brun's truncation is a pointwise fact: for odd truncation level t,
+
+S(x, z) ≥ Σ (−1)<sup>#s</sup> A(∏ s),
+
+the sum over subsets s of the primes up to z with at most t members, where A(d) counts n ≤ x with d ∣ n(2n + 1). Each A(d) is exactly equidistribution of integers in residue classes — no prime number theory enters — and the truncated sum splits into a main term and an explicitly bounded remainder. The main term compares against the Euler product V(z) = ∏<sub>p≤z</sub> (1 − ν(p)) by exact finite algebra with a Rankin-type tail bound. What remains is a lower bound for V(z), and the exponent on the answer is exactly the leading constant of the prime-reciprocal input.
+
+**Lemma 14.** *For every n ≥ 4,*
+
+Σ<sub>p≤n</sub> 1/p ≤ log log n + C,
+
+*with leading constant exactly 1 and an explicit additive constant C ≈ 3.74.*
+
+*Proof sketch.* Fully discrete elementary algebra: the exact swap Σ<sub>k≤n</sub> log k = Σ<sub>d≤n</sub> Λ(d)⌊n/d⌋, the prime form Σ<sub>p≤n</sub> (log p)/p ≤ log n + log 4 with Chebyshev's explicit θ(x) ≤ (log 4) x inside the error only, an exact discrete Abel decomposition with positive coefficients, and the exact telescope 1/(k log k) ≤ log log k − log log(k − 1). No integrals and no little-o machinery enter. ∎
+
+An earlier formalised version used the cruder input Σ<sub>p≤z</sub> 1/p ≤ 8 log log z + 20; the leading constant 8 propagates through the dimension-2 Euler product and gives the exponent 16 in place of 2 below. Both endpoints remain formalised; the improvement is in the input, not the machine.
+
+**Theorem 15.** *There are an explicit c > 0 and an x<sub>0</sub> such that for all x ≥ x<sub>0</sub>, with z(x) = ⌊exp(log x/(320 log log x))⌋,*
+
+S(x, z(x)) ≥ c x (log log x)<sup>2</sup>/(log x)<sup>2</sup>.
+
+*Proof sketch.* Take the truncation level t(z) odd of size about 80 log log z. At the level z(x) the remainder constraint is met with half of log x to spare. The truncated main term is a positive proportion of the Euler product, and the Euler product satisfies V(z) ≥ c′/(log z)<sup>2</sup> by Lemma 14 through the per-prime comparison. Since log z(x) is log x/(320 log log x) up to lower-order terms, the factor 1/(log z)<sup>2</sup> is already (320 log log x)<sup>2</sup>/(log x)<sup>2</sup>: the logarithmic factors of the rate come from the subpower sieve level itself. ∎
+
+The exponent 2 is the classical Brun rate. Two honest caveats define what Theorem 15 is not. First, z(x) grows more slowly than any positive power of x, so survival at this level does not bound the number of prime factors uniformly: the theorem is not a bounded almost-prime result. Second, survivors are integers whose companion pair has no small prime factor; the sieve cannot detect whether n itself is prime. What the theorem does give unconditionally is a positive-density-of-survivors statement with explicit level, and a factor-count corollary.
+
+**Corollary 16.** *For unboundedly many n,*
+
+Ω(n(2n + 1)) ≤ 3840 log log n.
+
+*Proof sketch.* A survivor n counted by Theorem 15 can be taken in the upper dyadic range (√x, x]. Every prime factor of n(2n + 1) exceeds z(x), so Ω(n(2n + 1)) ≤ log(n(2n + 1))/log z(x), which is O(log log x) since log z(x) is log x up to a factor of order log log x. The constant 3840 is crude; no tightening was attempted. ∎
+
+The factor count grows with n. This is the correct framing of the gap to Chen's theorem: Chen's method, with its level of distribution 1/2, weighted sieve and switching argument, produces primes p with 2p + 1 having at most two prime factors — a bounded factor count at prime arguments. The finite heart of that argument is the weighting device, and it is pure combinatorics.
+
+**Theorem 17.** *Let z ≤ y and N < z y<sup>3</sup>. If m ≤ N has no prime factor below z and no squared prime factor in [z, y), and Chen's weight*
+
+*w(m) = 1 − ½ #{p<sub>1</sub> ∈ [z, y) : p<sub>1</sub> ∣ m} − ½ #{m = p<sub>1</sub>p<sub>2</sub>p<sub>3</sub> : z ≤ p<sub>1</sub> < y ≤ p<sub>2</sub>, p<sub>1</sub>p<sub>2</sub><sup>2</sup> ≤ N} − #{m = p<sub>1</sub>p<sub>2</sub>p<sub>3</sub> : y ≤ p<sub>1</sub> ≤ p<sub>2</sub>, p<sub>1</sub>p<sub>2</sub><sup>2</sup> ≤ N}*
+
+*is positive, then Ω(m) ≤ 2.*
+
+This is the combinatorial core of Chen's theorem exactly as in the literature \[5, 11, 12\], machine-checked as finite arithmetic with no analytic content. The numerology N < z y<sup>3</sup> abstracts the classical exponents x<sup>1/10</sup> and x<sup>1/3−ε</sup>. Everything else in Chen's method is analytic: the linear-sieve lower bound for the weighted sum, the Bombieri–Vinogradov-type distribution input, the switching argument, and the bound on squarefull collisions. In the formalisation these are bundled into a single explicitly named hypothesis, and the chaining is machine-checked: from that hypothesis, there are infinitely many primes p with 2p + 1 a product of at most two primes. The hypothesis itself is unproved — nothing is assumed silently — so the machine-checked implication isolates precisely where the deep inputs would enter. The corresponding sieve dimension for the sequence 2p + 1 over odd primes is 1, and the shifted pair {n + 1, 2n + 3} of the literature application is admissible; both facts are proved.
+
+## 9. Computations
 
 Nothing in this section is used in any proof. The numbers are checks on the statements above, and the comparisons with limiting shapes are heuristic.
 
@@ -223,9 +270,9 @@ For prime n ≤ 10<sup>9</sup> with 2n + 1 being X<sup>θ</sup>-rough, where X =
 
 Most of the difference from the limiting shape comes from companions 2n + 1 much smaller than X. For those, the fixed cut X<sup>θ</sup> is a larger power of 2n + 1.
 
-## 9. Formal verification
+## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-42. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-47. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -239,13 +286,19 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - truncatedSelbergDenominator_ge_refined (the refined denominator with exact local factors at 2 and 3), truncatedSelbergDenominator_ge_family and truncatedSelbergDenominator_ge_family_closed (the family bound and its closed form), sum_squarefree_six_pow_primeFactors_card_le_refined and piSG_le_truncated_optimal_refined_error (the sharper divisor remainder and its sieve packaging);
 - piSG_le_of_fixed_dyadic_interval_clean, piSG_le_48_of_two_pow99_le, piSG_le_40_of_two_pow128_le, piSG_le_30_of_two_pow256_le, piSG_le_24_of_two_pow512_le and piSG_le_20_of_two_pow1024_le (Theorem 11, the earlier threshold bounds), piSG_le_28_of_two_pow99_le, piSG_le_28_of_two_pow160_le_family and piSG_le_28_of_two_pow160_le (Theorem 11, the sharpened bounds), with piSG_le_30_of_two_pow99_le, piSG_le_40_of_two_pow99_le and piSG_le_80_of_two_pow99_le alongside;
 - piSG_le_tenth_add, piSG_le_fourteenth_add and piSG_le_46_of_two_le, with piSG_le_50_of_two_le, piSG_le_55_of_two_le and piSG_le_100_of_two_le, and piSG_le_half_add, piSG_le_sixth_add, piSG_le_200_of_two_le, piSG_le_150_of_two_le and piSG_le_110_of_two_le (Corollary 12);
-- omega_companion_le_of_rough, roughCompanionCount_le and P2CompanionCount_le (Theorem 13).
+- omega_companion_le_of_rough, roughCompanionCount_le and P2CompanionCount_le (Theorem 13);
+- sum_primesLE_reciprocal_le_log_log_add (Lemma 14);
+- sg_brun_lower_bound_exp_two (Theorem 15), with sgBrunSieveLevel the explicit sieve level in the statement, and sg_brun_lower_bound the earlier exponent-16 endpoint, retained unchanged;
+- sg_brun_omega_corollary_exp_two and sg_brun_omega_unbounded_exp_two (Corollary 16), with sg_brun_omega_corollary and sg_brun_omega_unbounded the exponent-16 versions;
+- chenWeight2_pos_length_le_two (Theorem 17), card_chenBadClasses_odd_prime and exists_admissible_residue_shifted_pair (the dimension and admissibility facts), and exists_prime_almostPrime_two_mul_add_one_of_chenInput (the conditional chain), the last using the explicitly named hypothesis ChenWeightedSieveInput in a file marked as conditional.
+
+The lower-bound development lives in the subfolder lean/PsiQ2/SophieGermain/LowerBound. It reuses the sieve setup and elementary local data of the upper-bound track — the congruence sieve, its arithmetic-progression restriction, admissibility, almost-prime structure — but none of the Selberg weight machinery: Brun's pure sieve needs no weights at all, only the truncation combinatorics, exact finite algebra, and the explicit prime-reciprocal input.
 
 The sieve proof builds on mathlib's Selberg sieve framework. Part of the finite algebra for the optimal weights is adapted from a public Apache-2.0 licensed repository; the original author, the source commits and the licence are recorded in the repository's third-party notices. Every listed declaration depends only on Lean's standard axioms. There is no sorry and no additional axiom.
 
-The proof of Corollary 12 was traced through its full dependency closure. It uses 898 declarations of the project, all in the folder SophieGermain (32177 constants in all, including mathlib), and mathlib's Selberg sieve framework. It uses no conditional hypothesis and no unfinished file. Its only numerical inputs are finitely many rational inequalities, checked in Lean from the bounds 0.6931471803 < log 2 < 0.6931471808. No computation from Section 8 enters any proof.
+The proof of Corollary 12 was traced through its full dependency closure. It uses 898 declarations of the project, all in the folder SophieGermain (32177 constants in all, including mathlib), and mathlib's Selberg sieve framework. It uses no conditional hypothesis and no unfinished file. Its only numerical inputs are finitely many rational inequalities, checked in Lean from the bounds 0.6931471803 < log 2 < 0.6931471808. No computation from Section 9 enters any proof.
 
-## 10. Use of AI
+## 11. Use of AI
 
 This work was carried out with AI systems. Devin agents (Cognition) wrote the Lean formalisation and ran the computations. Claude (Anthropic) set the tasks, reviewed each stage and rebuilt it independently, and drafted this note. The mathematics has not been reviewed by specialists, and any errors are the author's.
 
@@ -270,3 +323,9 @@ This work was carried out with AI systems. Devin agents (Cognition) wrote the Le
 9.  D. A. Goldston, S. W. Graham, J. Pintz and C. Y. Yıldırım, Small gaps between almost primes, the parity problem, and some conjectures of Erdős on consecutive integers, Int. Math. Res. Not. IMRN 2011, no. 7, 1439–1450.
 
 10.  Y. Cai and M. Lu, On the upper bound for π<sub>2</sub>(x), Acta Arith. 110 (2003), 275–298.
+
+11.  H. Halberstam, A proof of Chen's theorem, Astérisque 24–25 (1975), 281–293.
+
+12.  K. Matomäki and X. Shao, Vinogradov's three primes theorem with almost twin primes, Compos. Math. 153 (2017), 1220–1256.
+
+13.  D. Koukoulopoulos, The distribution of prime numbers, Grad. Stud. Math. 203, Amer. Math. Soc., 2019.
