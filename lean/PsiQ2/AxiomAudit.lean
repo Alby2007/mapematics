@@ -65,6 +65,7 @@ import PsiQ2.SophieGermain.LowerBound.Basic
 import PsiQ2.SophieGermain.LowerBound.ChenWeight
 import PsiQ2.SophieGermain.LowerBound.LocalDensity
 import PsiQ2.SophieGermain.LowerBound.ConditionalChen
+import PsiQ2.SophieGermain.LowerBound.BrunEndpoint
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1245,3 +1246,118 @@ import PsiQ2.SophieGermain.LowerBound.ConditionalChen
 #print axioms PsiQ2.mem_chenExceptions
 #print axioms PsiQ2.exists_pos_weight_nonexception_of_input
 #print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput
+
+
+-- Brief 45: Brun lower sieve
+#print axioms PsiQ2.AllPrime
+#print axioms PsiQ2.truncAltSum
+#print axioms PsiQ2.survivorInd
+#print axioms PsiQ2.sgPrimeSet
+#print axioms PsiQ2.sgDivCount
+#print axioms PsiQ2.brunTruncSet
+#print axioms PsiQ2.sgBrunMainTerm
+#print axioms PsiQ2.sgBrunRemSum
+#print axioms PsiQ2.sgEulerProduct
+#print axioms PsiQ2.sgBrunTail
+#print axioms PsiQ2.sgBrunTruncLevel
+#print axioms PsiQ2.sgBrunSieveLevel
+#print axioms PsiQ2.sgBrunExponent
+#print axioms PsiQ2.truncAltSum_zero
+#print axioms PsiQ2.truncAltSum_empty
+#print axioms PsiQ2.powerset_filter_card_le_succ
+#print axioms PsiQ2.disjoint_powerset_filter_powersetCard
+#print axioms PsiQ2.sum_powersetCard_sign
+#print axioms PsiQ2.truncAltSum_succ
+#print axioms PsiQ2.sign_choose_succ_rec
+#print axioms PsiQ2.truncAltSum_eq_sign_choose
+#print axioms PsiQ2.truncAltSum_le_survivorInd_of_odd
+#print axioms PsiQ2.survivorInd_le_truncAltSum_of_even
+#print axioms PsiQ2.prod_primes_ne_zero
+#print axioms PsiQ2.dvd_prod_primes_of_mem
+#print axioms PsiQ2.dvd_prod_primes_of_all_dvd
+#print axioms PsiQ2.prod_primes_dvd_iff
+#print axioms PsiQ2.prod_primes_le_pow
+#print axioms PsiQ2.primeFactors_prod_primes
+#print axioms PsiQ2.card_primeFactors_prod_primes
+#print axioms PsiQ2.squarefree_prod_primes
+#print axioms PsiQ2.mem_sgPrimeSet
+#print axioms PsiQ2.allPrime_sgPrimeSet
+#print axioms PsiQ2.sgPrimeSet_subset_primesLE
+#print axioms PsiQ2.sgSurvivor_iff_primeSet_empty
+#print axioms PsiQ2.survivorInd_primeSet_eq_one_iff
+#print axioms PsiQ2.sgSurvivorCount_eq_count_empty_primeSet
+#print axioms PsiQ2.sgSurvivorCount_eq_sum_survivorInd
+#print axioms PsiQ2.powerset_sgPrimeSet_filter_eq
+#print axioms PsiQ2.truncAltSum_primeSet_eq_sum_indicator
+#print axioms PsiQ2.subset_sgPrimeSet_iff_prod_dvd
+#print axioms PsiQ2.sum_truncAltSum_eq_sum_divCount
+#print axioms PsiQ2.sgSurvivorCount_ge_truncated_divsum
+#print axioms PsiQ2.sgDivCount_eq_ap_special
+#print axioms PsiQ2.sgDivCount_sub_mean_abs_le
+#print axioms PsiQ2.allPrime_of_mem_brunTruncSet
+#print axioms PsiQ2.le_of_mem_of_mem_brunTruncSet
+#print axioms PsiQ2.card_le_of_mem_brunTruncSet
+#print axioms PsiQ2.brun_truncated_divsum_eq_main_add_err
+#print axioms PsiQ2.brun_inequality_real
+#print axioms PsiQ2.sgSurvivorCount_ge_main_sub_rem
+#print axioms PsiQ2.sum_primesLE_reciprocal_eq_primeReciprocalSum
+#print axioms PsiQ2.sum_primesLE_reciprocal_le
+#print axioms PsiQ2.sgNu_prod_primes
+#print axioms PsiQ2.sgNu_le_two_div
+#print axioms PsiQ2.powerset_signed_sum_eq_eulerProduct
+#print axioms PsiQ2.allPrime_of_mem_powerset_primesLE
+#print axioms PsiQ2.sgBrunMainTerm_eq_eulerProduct_sub_tail
+#print axioms PsiQ2.sgNu_prod_primes_pos
+#print axioms PsiQ2.abs_sgBrunTail_le_weighted
+#print axioms PsiQ2.weighted_tail_mul_le_rankin
+#print axioms PsiQ2.prod_one_add_six_div_le_exp
+#print axioms PsiQ2.sum_six_div_primesLE_le
+#print axioms PsiQ2.abs_sgBrunTail_le_exp_div_pow
+#print axioms PsiQ2.neg_log_one_sub_le_add_two_sq
+#print axioms PsiQ2.sum_range_inv_sq_succ_le
+#print axioms PsiQ2.sum_primesLE_inv_sq_le_two
+#print axioms PsiQ2.one_sub_sgNu_pos_of_prime
+#print axioms PsiQ2.sgEulerProduct_pos
+#print axioms PsiQ2.neg_log_one_sub_sgNu_le
+#print axioms PsiQ2.neg_log_sgEulerProduct_le
+#print axioms PsiQ2.sgEulerProduct_ge_exp_neg
+#print axioms PsiQ2.card_brunTruncSet_le_pow
+#print axioms PsiQ2.sgBrunRemSum_le
+#print axioms PsiQ2.sgBrunTruncLevel_odd
+#print axioms PsiQ2.sgBrunTruncLevel_add_one_le
+#print axioms PsiQ2.sgBrunTruncLevel_add_one_ge
+#print axioms PsiQ2.three_pow_eq_exp
+#print axioms PsiQ2.sgSurvivorCount_ge_quarter_eulerProduct
+#print axioms PsiQ2.sq_half_add_one_le_exp
+#print axioms PsiQ2.log_two_lt_one
+#print axioms PsiQ2.seven_le_exp_two
+#print axioms PsiQ2.log_three_lt_two
+#print axioms PsiQ2.brun_log_pos_of_large
+#print axioms PsiQ2.brun_log_ge_quarter_sq
+#print axioms PsiQ2.sgBrunExponent_ge_two
+#print axioms PsiQ2.sieveLevel_le_exp
+#print axioms PsiQ2.half_exp_le_sieveLevel
+#print axioms PsiQ2.three_le_sieveLevel
+#print axioms PsiQ2.log_sieveLevel_le
+#print axioms PsiQ2.one_le_log_sieveLevel
+#print axioms PsiQ2.loglog_sieveLevel_le_log_exp
+#print axioms PsiQ2.loglog_sieveLevel_le_loglog
+#print axioms PsiQ2.tail_constraint_of_three_le
+#print axioms PsiQ2.brun_exp602_le_sixth
+#print axioms PsiQ2.brun_16llx_le_sixth
+#print axioms PsiQ2.brun_consts_le_sixth
+#print axioms PsiQ2.remainder_constraint_at_large
+#print axioms PsiQ2.count_ge_quarter_eulerProduct_at_large
+#print axioms PsiQ2.exp_sixteen_log
+#print axioms PsiQ2.eulerProduct_quarter_ge_rate
+#print axioms PsiQ2.brun_const_pos
+#print axioms PsiQ2.sg_brun_lower_bound
+#print axioms PsiQ2.half_exp_le_log_sieveLevel
+#print axioms PsiQ2.pow_succ_le_survivor_product
+#print axioms PsiQ2.omega_log_mul_le
+#print axioms PsiQ2.exp_half_ge_pow18
+#print axioms PsiQ2.brun_rate_comparison
+#print axioms PsiQ2.count_gt_sqrt_of_large
+#print axioms PsiQ2.brun_exponent_mul_loglog
+#print axioms PsiQ2.sg_brun_omega_corollary
+#print axioms PsiQ2.sg_brun_omega_unbounded

@@ -257,3 +257,117 @@ The pre-audit picture is confirmed and slightly better than expected: rows 1–9
 present, row 8 in particular removes most of Workstream 3's algebraic cost. The brief's
 real work is the sieve packaging (Workstream 4) and the asymptotic analysis
 (Workstream 5).
+
+## 6. Design decisions and their justifications (Workstreams 3–5, as built)
+
+This section records what was actually built, in the shape it was built, with the
+reasons for each non-obvious choice. File map:
+
+| File | Lines | Content |
+|------|-------|---------|
+| `BrunTruncation.lean` | ~200 | The combinatorial core in **subset language**: the alternating binomial identity repackaged as finite-set truncated sums over powersets, the per-element evaluation, and the pointwise comparison in both directions. |
+| `BrunPrimes.lean` | ~120 | Prime-finset algebra: `AllPrime`, products of distinct primes, unique factorization (`primeFactors_prod_primes`), squarefreeness, size bounds. |
+| `BrunSieve.lean` | ~200 | The exact sieve algebra: `sgPrimeSet n z` (the prime factors of `n(2n+1)` up to `z`), the survivor indicator as a truncated-sum comparison, the Legendre expansion rearranged into subset language, Brun's truncated lower inequality. |
+| `BrunDistribution.lean` | ~150 | The AP distribution exactness: `\|A_d\| = x·sgNu(d) + err` with `\|err\| ≤ 2^{ω(d)}` per subset, the main/remainder decomposition, the assembled exact machine `sgSurvivorCount_ge_main_sub_rem`. |
+| `BrunMainTerm.lean` | ~460 | The Euler product analysis: exact decomposition `main = V(z) − tail`, the Rankin tail bound, the product lower bound `exp(−(16·log log z + 56 + log 3)) ≤ V(z)`. |
+| `BrunEndpoint.lean` | ~1060 | Remainder counting, the conditional assembly, the parameter sandwich, the endpoint theorem, the corollary. |
+
+**D1. Subset language throughout, never divisor language.** The literature writes the
+sieve over divisors `d ∣ P(z)`. The formalization instead indexes everything by
+*subsets of the prime finsets* (`s ⊆ primesLE z`), because the bijection between
+squarefree divisors and subsets — while mathematically trivial — costs a measurable
+proof every time it is crossed in either direction, and it is crossed constantly.
+Subset indexing makes the truncated Möbius sum a direct `Finset.sum` over
+`powerset.filter` layers, the sign is `(−1)^s.card`, the CRT multiplicity is a product
+over `s`, and unique factorization appears exactly once (in the remainder counting,
+`primeFactors_prod_primes`). This decision, made in Workstream 3, shaped every
+subsequent file and is the single largest simplification of the build.
+
+**D2. Exactness everywhere in the machine; asymptotics quarantined to the endpoint.**
+Per the spec, every theorem through `BrunMainTerm.lean` is an exact finite equality or
+an explicit-constant inequality valid for all `x`, `z`, `t` — no big-O anywhere. The
+only place asymptotic reasoning enters is `BrunEndpoint.lean`, and even there it is
+carried in the form "at `log log x ≥ 2560`, these explicit inequalities hold" — the
+filter-based `atTop` machinery is used exactly once, at the very end, to extract the
+existential threshold `x₀`. The machine is therefore reusable in principle for explicit
+computation of the threshold, though nobody should want to: the constant is
+astronomical (see D5).
+
+**D3. The Rankin-type tail, multiplicatively.** The tail `Σ_{s, card > t} 2^{-s.card}·(2/p-terms)` is bounded by the Rankin device `3^{-(t+1)}·∏(1 + 6/p)` — the classical trick of marking the tail cutoff with an exponential weight. The proof is carried **multiplicatively** throughout (cross-multiplying rather than dividing), because division manipulation in ordered fields was the single most failure-prone tactic pattern in the build. The same multiplicative restructing appears in the assembly (`V/2`, `xV/4` comparisons) and the rate conversion.
+
+**D4. Elementary exp-comparisons instead of little-o machinery.** mathlib has
+`isLittleO_log_id_atTop` and the filter apparatus to derive every "eventually" needed
+here. The build instead uses exactly one elementary fact — `exp y ≥ (y/2+1)²` for
+`y ≥ 0`, two lines from `add_one_le_exp` — from which every domination is extracted by
+explicit monotone algebra: `log x ≥ (log log x)²/4`, the exponent sandwich
+`W ≥ log log x/1280`, and even the `x^{1/2}`-vs-rate comparison (via
+`exp(u/2) ≥ (u/36)^18`, the eighteenth power being what the rate's exponent 16
+needs). This choice was made after `isLittleO` composition proofs were costed as
+comparable in length but higher in API risk; it has the side benefit that every
+constraint in the final assembly is visibly explicit — the eventual threshold is a
+specific (never evaluated) closed-form expression, not an opaque filter output.
+
+**D5. The constants, honestly.** The sieve level is `z(x) = ⌊exp(log x/(320·log log x))⌋`, the truncation level `t(z) = 2·(40·⌊log log z⌋ + 150) + 1`. The `320` is what the remainder constraint needs against the truncation level's leading `80` (leading coefficient exactly `1/2`, leaving half of `log x` as margin); the `150` additive constant is what makes the tail constraint need *nothing* beyond `log log z ≥ 0` — it absorbs every explicit error constant in the machine. The final assembly threshold `log log x ≥ 2560` is astronomically conservative at every step; a careful tightening would lower it by orders of magnitude, but the spec makes explicit constants optional and the marginal value is nil — the endpoint's content is the machine, not the numerology.
+
+**D6. The exponent is 16, and why.** The headline rate is
+`x·(log log x)^16/(log x)^16`, not the literature's exponent-2 form. The exponent is
+*forced, not chosen*: the product lower bound is limited by `2·Σ_{p≤z} 1/p ≤
+16·log log z + O(1)`, using the project's machine-checked explicit input
+`primeReciprocalSum_le_eight_log_log_add_twenty`, whose constant `8` is crude against
+Mertens' second theorem (correct constant `1`). No argument within the brief's scope
+can do better: the correct-order exponent requires Mertens at the correct constant,
+which is genuinely absent from the pinned mathlib and out of scope here. The spec
+anticipates exactly this ("the rate whatever the machine actually delivers"); the
+classical shape is otherwise preserved — sieve level `x^{1/(K log log x)}`, numerator
+`(log log x)^κ`, denominator `(log x)^κ`.
+
+## 7. The endpoint statement, exactly as machine-checked
+
+```
+theorem sg_brun_lower_bound :
+    ∃ c : ℝ, 0 < c ∧ ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) ≥
+        c * (x : ℝ) * (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16
+```
+
+with `sgBrunSieveLevel x = ⌊exp(log x/(320·log log x))⌋` explicit in the statement, and
+the witness `c = 320^16·exp(−(56 + log 3))/4` given explicitly in the proof (so the
+theorem is in fact stronger than the bare asymptotic shape: the constant is a specific
+positive real, and the threshold `x₀` is in principle extractable). **Unconditional** —
+no black-boxed hypothesis anywhere in the chain; the axiom audit prints only
+`[propext, Classical.choice, Quot.sound]` for it and every dependency. The corollary:
+
+```
+theorem sg_brun_omega_unbounded :
+    ∀ B : ℕ, ∃ n : ℕ, B ≤ n ∧
+      ((n * (2 * n + 1)).primeFactorsList.length : ℝ) ≤ 3840 * Real.log (Real.log n)
+```
+
+— unboundedly many `n` with `Ω(n(2n+1)) ≤ 3840·log log n`. **This is not a bounded
+almost-prime result**: the factor count grows, slowly, with `n`. The constant `3840`
+is crude in the same way everything else here is crude; no tightening was attempted.
+
+## 8. Cost retrospective against the route document's prediction
+
+The route document priced tier 1 (this brief) as "weeks-scale, no analytic input, a
+plausible single brief". The actual cost, for calibration of the tier-2 estimate:
+
+| Workstream | Prediction | Actual | Notes |
+|------------|-----------|--------|-------|
+| WS1 literature | small | small | Koukoulopoulos §14 converted and verified line-by-line; cross-system audit clean. |
+| WS2 reuse audit | small | small | Every needed input row already present — **better than predicted**, because the explicit Mertens input `primeReciprocalSum_le_eight_log_log_add_twenty` already existed machine-checked, which neither the route doc nor the reviewer had clocked. |
+| WS3 combinatorial core | medium | small-medium | mathlib already has the alternating binomial identity (`Int.alternating_sum_range_choose_eq_choose`) — cost halved against prediction. The subset-language refactor (D1) was unplanned but cheap. |
+| WS4 sieve machine | the core cost | medium | The exact distribution law assembled cleanly from the audited rows; the Legendre rearrangement in subset language was the main fight. |
+| WS5 asymptotic endpoint | the other core cost | **large** — the dominant cost of the brief | ~1060 lines of `BrunEndpoint`. The analysis is elementary in content but extremely long in formalization: every comparison a mathematician disposes of with "for large x" costs 10–40 lines of explicit monotone algebra. The floor-normalization recursion fight (the truncation level had to become a pure parameter of the assembly theorem), division-manipulation failures, and cast bookkeeping were the three recurring taxes. |
+| WS6 documentation/freeze | small | small | — |
+
+**Total: a single brief, as predicted — but toward the upper end of one.** The honest
+calibration for tier 2: the mathematical content of Brun's pure sieve is perhaps 3% of
+the linear sieve's, and the asymptotic bookkeeping that dominated WS5 here is *worse*
+there — the linear sieve's continuity arguments in the sieve parameters are strictly
+more analytic than anything in this brief. The route document's "multi-month expert
+effort" for the linear sieve is confirmed by this calibration rather than merely
+asserted.
+
+The dimension-2 target was proved as planned; the dimension-1 fallback was never
+needed.

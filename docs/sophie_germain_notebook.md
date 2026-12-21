@@ -1427,10 +1427,61 @@ The brief did machine-check the finite core of the argument, in
   analytic machinery.  The machine-checked chain is complete except exactly at
   the black box.
 
+### Brief 45: the first positive lower bound — Brun's pure sieve, unconditional
+
+Brief 45 delivers the project's first positive lower-bound result of any kind,
+and — per the cross-system audit of Workstream 1, reported factually with no
+priority claim — the first lower-bound sieve machine in any proof assistant:
+Brun's pure (truncation) sieve in dimension 2, machine-checked end to end in
+`SophieGermain/LowerBound/`, with no analytic input anywhere and no black-boxed
+hypothesis.  The endpoint, exactly as machine-checked:
+
+```
+sg_brun_lower_bound :
+    ∃ c : ℝ, 0 < c ∧ ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) ≥
+        c * x * (log (log x))^16 / (log x)^16
+```
+
+with the sieve level `sgBrunSieveLevel x = ⌊exp(log x/(320·log log x))⌋` explicit
+in the statement and an explicit positive constant `c` in the proof.  What it
+states: among `1 ≤ n ≤ x`, the survivors of the Sophie Germain congruence sieve
+at level `z(x)` — the `n` with **no prime factor of `n(2n+1)` below `z(x)`** —
+number at least a positive constant times `x·(log log x)^16/(log x)^16`, a
+quantity tending to infinity.  What it does **not** state: anything about
+`piSG`, about actual Sophie Germain pairs, or about bounded almost-primes.
+Survivors are sieve candidates, not primes; the two error directions of the
+sieve are exactly what the parity barrier protects.  The exponent `16` —
+against the literature's classical `2` — is forced by the constant `8` in the
+project's explicit prime-reciprocal input, as documented in
+`docs/sg_brun_sieve.md` §6 D6; the classical rate would additionally carry the
+`(log log)`-loss of the pure sieve that the linear sieve exists to remove.
+
+The corollary the machinery honestly supports
+(`sg_brun_omega_unbounded`): unboundedly many `n` have
+`Ω(n(2n+1)) ≤ 3840·log log n` — the factor count of the product grows slowly
+with `n`.  This is **not** a bounded almost-prime theorem, and nothing in the
+project may be cited as one on its basis.
+
+The chain, all unconditional: the alternating binomial identity (already in
+mathlib) repackaged into subset language; the per-element truncated Möbius
+evaluation; Brun's truncation inequality for the survivor count; the exact
+arithmetic-progression distribution law from the existing CRT root-count
+machinery; the main-term decomposition against the Euler product with a
+Rankin-type tail bound; the product lower bound from the explicit
+prime-reciprocal input; and the parameter assembly in which every "for large
+`x`" of the literature becomes explicit monotone algebra driven by one
+elementary exponential comparison.  The design decisions and the honest cost
+retrospective — which confirm the route document's "weeks-scale" prediction
+for this tier and its "multi-month expert effort" for the linear sieve — are in
+`docs/sg_brun_sieve.md` §§6–8.
+
 ## 9. Classification summary
 
 ### Unconditional Lean
 
+- `sg_brun_lower_bound` — the Brief 45 endpoint above (survivor counts, not
+  `piSG`), and `sg_brun_omega_unbounded`;
 - definitions `IsSophieGermain`, `piSG`;
 - `piSG_mono`, `exists_sophieGermain_gt_le_of_piSG_lt`;
 - all local admissibility, local-density and positive singular-product theorems

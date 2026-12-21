@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-44`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-45`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -68,7 +68,15 @@ brief: it mapped the shortest mathematically credible route from the existing
 infrastructure to a Chen-type almost-prime theorem (`docs/sg_lower_bound_route.md`),
 and machine-checked the finite combinatorial heart of Chen's weighting argument
 together with the conditional architecture that isolates exactly where the deep
-analytic inputs would enter. No lower-bound theorem was proved; every endpoint
+analytic inputs would enter. Brief 45 machine-checked Brun's pure lower-bound
+sieve in dimension 2 with no analytic input anywhere: unconditionally, the
+Sophie Germain sieve survivors up to `x` at the explicit level
+`z(x) = exp(log x/(320·log log x))` number at least
+`c·x·(log log x)^16/(log x)^16` for an explicit positive `c` and all large `x`
+(`sg_brun_lower_bound`), with the corollary that unboundedly many `n` have
+`Ω(n(2n+1)) ≤ 3840·log log n`. These are survivor counts, not `piSG` bounds and
+not bounded almost-primes; the exponent `16` is forced by the project's crude
+explicit prime-reciprocal input (`docs/sg_brun_sieve.md`). Every `piSG` endpoint
 in this project remains an upper bound.
 
 ### Formal verification status

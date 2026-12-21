@@ -596,7 +596,12 @@ reaches it.
 
 **Proposed brief sequence** (each with scope and stop rules; ordering by dependency):
 
-- **Brief A — Brun's lower sieve and the tier-1 endpoint.** Scope: Brun's pure sieve for
+- **Brief A — Brun's lower sieve and the tier-1 endpoint.** **Done, as Brief 45** —
+  see `docs/sg_brun_sieve.md`: the dimension-2 machine was built instead of the
+  dimension-1 sketch here (the local-density reuse argument of §4.3), the tier-1
+  positive survivor count is machine-checked unconditionally
+  (`sg_brun_lower_bound`), and the cost retrospective in §8 of that document
+  confirms the calibration below. Original scope text: Brun's pure sieve for
   dimension 1 over integers; the tier-1 positive survivor count as a machine-checked
   theorem. Stop rule: if Brun's sieve itself is not complete within the brief, the
   combinatorial lemmas land anyway as infrastructure; no analytic input is ever permitted
