@@ -13,9 +13,8 @@ Updated as the project moves; they track the current state.
 
 | file | role |
 |---|---|
-| `sophie_germain_notebook.md` | The reading guide and endpoint inventory for the Sophie Germain track: every public `piSG` endpoint, the Brun lower-bound endpoints, conditional statements, and honesty framing. Currently through Brief 47. |
+| `sophie_germain_notebook.md` | The reading guide and endpoint inventory for the Sophie Germain track: every public `piSG` endpoint, the Brun lower-bound endpoints, conditional statements, and honesty framing. Currently through Brief 48. |
 | `corrections.md` | The append-only corrections register for frozen documents. |
-| `sg_chen_bridge.md` | The Brief 48 workstream document — the obligation-level audit of the analytic inputs of a Chen-type theorem. **In progress** while Brief 48 runs. |
 
 ## Topic documents — the current reference for their subject
 
@@ -24,6 +23,7 @@ fixed to that brief's era but remains the correct reference for its topic.
 
 | file | topic |
 |---|---|
+| `sg_chen_bridge.md` | Briefs 48/48a — the obligation-level audit of the analytic inputs of a Chen-type theorem: every obligation named, the decomposition algebra, the unconditional exception bound, the typed gap where the linear sieve is missing, and the degenerate-decomposition resolution. |
 | `sg_lower_bound_route.md` | Brief 44 — the route analysis from sieve upper bounds to a Chen-type almost-prime theorem: the tier table, the literature verification, the cost accounting. |
 | `sg_brun_sieve.md` | Brief 45 — Brun's pure lower-bound sieve in dimension 2, machine-checked; why the exponent is 16. |
 | `sg_mertens_refinement.md` | Brief 47 — the explicit prime-reciprocal bound at leading constant exactly 1 and the recovery of the classical exponent-2 Brun rate. |

@@ -283,4 +283,40 @@ shape of the Chen application: faithful definitions and finite rearrangement
 algebra only.  The bilinear/type-II estimates, the large sieve,
 Siegel–Walfisz, and every distribution estimate are explicitly out of scope —
 named as unresolved obligations in `docs/sg_chen_bridge.md`, not hypothesized
-away.
+away.  The corrective addendum Brief 48a machine-checked the
+degenerate-decomposition resolution: at the degenerate split `M = D, N = 1`
+the convolution witnesses are pinned, so the pointwise bound `|λ| ≤ 1` and
+the support property follow from the primitive definition — the pinning is a
+proved theorem and `MSWellFactorable` is a machine-checked equivalence with
+`WellFactorable`, its redundancy documented.
+
+**The machine-checked map of the Chen bridge (Brief 48, WS3–WS4).**
+`AnalyticObligations.lean` is the catalogue of the analytic inputs the
+literature consumes — `Prop` definitions only, no proof attempts — each
+stated at the exact granularity the literature uses it, with every
+quantifier, parameter restriction, and uniformity explicit.
+`ChenDecomposition.lean` is the decomposition algebra: the weighted sum
+connected to the explicitly named sieve-type quantities of the literature's
+`S = S1 − ½S2 − ½T1 − T2` decomposition by machine-checked identities —
+unconditional finite combinatorics, with no correction quantity estimated
+there.  `ChenExceptionBound.lean` is the brief's one unconditional theorem:
+the squarefull exceptions of the Chen argument — sifted values `2p+1`
+divisible by `q²` for a prime `q ∈ [z, y)` — are few by elementary counting
+alone, with no prime-distribution input and the precise exceptional set of
+the Chen argument preserved.  `ChenSieveOutputChain.lean` is the re-anchored
+conditional chain: the transparent sieve-output-level hypotheses
+(`ChenSieveOutputInput`, estimates of the sifted counts themselves),
+weighted-sum positivity derived from them through the decomposition algebra
+rather than hypothesized, and the chaining through the existing combinatorics
+to the infinitude conclusion; the machine-checked implication
+`chenWeightedSieveInput_of_sieveOutput` shows the transparent hypotheses
+refine the old black box, with the converse failure a documented
+non-equivalence.  `ChenConsistency.lean` is the parameter compatibility audit
+of the hypothesis set — an acceptance test that the jointly assumed
+hypotheses are not vacuous, with what cannot be checked elementarily marked
+as an explicit open item.  `ChenMap.lean` is the brief's defining deliverable:
+a single module collecting every obligation with the dependency structure
+itself machine-checked, so that the missing linear-sieve span is visible in
+the actual dependencies as the typed named gap `chenL3MissingSpan` — the only
+junction through which the distribution-estimate side (L4) can reach the
+sieve-output side (L2).
