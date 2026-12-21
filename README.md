@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-46`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-47`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -81,6 +81,15 @@ in this project remains an upper bound. Brief 46 was a research and audit brief
 with no new mathematics: an assessment of the external LeanPool linear-sieve
 formalization — what it contains, what it depends on, whether it can be trusted,
 and what it changes for the tier-2 route (`docs/sg_extern_linear_sieve.md`).
+Brief 47 replaced the crude prime-reciprocal input with a self-contained
+explicit bound at leading constant exactly 1 (`Σ_{p≤n} 1/p ≤ log log n + C`,
+machine-checked by elementary algebra alone), recovering the classical Brun
+rate: unconditionally, the survivor count is at least
+`c·x·(log log x)^2/(log x)^2` — exponent exactly 2 — at the same explicit
+sieve level (`sg_brun_lower_bound_exp_two`), with the omega corollary
+re-derived from the exponent-2 endpoint alone. Brief 45's exponent-16
+theorems remain in place unchanged; the project carries both endpoints
+(`docs/sg_mertens_refinement.md`).
 
 ### Formal verification status
 

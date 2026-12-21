@@ -1569,3 +1569,38 @@ is the classical per-divisor form, not the well-factorable form the Chen applica
 needs, and nothing in it touches the distribution estimates, which remain the rock of
 the tier-2 route. The options document costs five responses (ignore, reference-guided,
 port, depend, defer) without ranking them; the decision is the user's.
+
+## Brief 47 — the exponent-2 Brun endpoint: the classical rate, machine-checked
+
+Brief 45's endpoint carried exponent 16 on both logarithmic factors — not because the
+sieve machine demands it, but because the project's explicit prime-reciprocal input
+`Σ_{p≤z} 1/p ≤ 8·log log z + 20` has leading constant 8, and that constant propagates
+to the exponent through the dimension-2 Euler product. Brief 47 replaced the input,
+not the machine: a new self-contained proof
+
+```
+Σ_{p≤n} 1/p ≤ log log n + C        (leading constant exactly 1, C ≈ 3.74 explicit)
+```
+
+built from elementary algebra alone — the `Σ log k = Σ Λ(d)·⌊n/d⌋` swap, the prime
+form `Σ_{p≤n} (log p)/p ≤ log n + log 4`, and a discrete Abel decomposition with a
+loglog telescoping gap — no integrals, no little-o machinery, explicit constants
+throughout (`BrunMertensRefined.lean`). Propagated through the unchanged Euler-product
+skeleton this gives `V(z) ≥ c/(log z)²` — exponent exactly 2 — and the unchanged
+Brief-45 assembly then delivers the classical Brun endpoint unconditionally:
+
+```
+sg_brun_lower_bound_exp_two :
+    ∃ c : ℝ, 0 < c ∧ ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      sgSurvivorCount x (sgBrunSieveLevel x) ≥ c·x·(log log x)²/(log x)²
+```
+
+with the sieve level `z(x) = ⌊exp(log x/(320·log log x))⌋` explicit in the statement,
+as before. The honesty framing carries over unchanged: this is **not** `piSG`, and the
+omega corollary (`Ω(n(2n+1)) ≤ 3840·log log n` for unboundedly many `n`) is **not**
+bounded almost-primes — the factor count grows with `n`. The corollary is re-derived
+from the exponent-2 endpoint alone (`sg_brun_omega_corollary_exp_two`,
+`sg_brun_omega_unbounded_exp_two`); its constant is unchanged because it is sieve-level
+geometry, never Mertens-exponent dependent. Brief 45's exponent-16 theorems remain in
+place bit-identical — the project now carries both endpoints, documenting exactly
+which input drives which rate.

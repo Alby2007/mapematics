@@ -66,6 +66,7 @@ import PsiQ2.SophieGermain.LowerBound.ChenWeight
 import PsiQ2.SophieGermain.LowerBound.LocalDensity
 import PsiQ2.SophieGermain.LowerBound.ConditionalChen
 import PsiQ2.SophieGermain.LowerBound.BrunEndpoint
+import PsiQ2.SophieGermain.LowerBound.BrunEndpointExpTwo
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1361,3 +1362,30 @@ import PsiQ2.SophieGermain.LowerBound.BrunEndpoint
 #print axioms PsiQ2.brun_exponent_mul_loglog
 #print axioms PsiQ2.sg_brun_omega_corollary
 #print axioms PsiQ2.sg_brun_omega_unbounded
+#print axioms PsiQ2.sum_log_eq_sum_vonMangoldt_mul_div
+#print axioms PsiQ2.real_div_le_nat_div_add_one
+#print axioms PsiQ2.sum_primesLE_log_div_le_log_add_log4
+#print axioms PsiQ2.sum_range_sgW_eq
+#print axioms PsiQ2.sum_primesLE_reciprocal_eq_Ioc_weight
+#print axioms PsiQ2.sum_Icc_forward_diff
+#print axioms PsiQ2.sum_Icc_backward_diff
+#print axioms PsiQ2.reciprocal_eq_boundary_add_weighted
+#print axioms PsiQ2.inv_mul_log_le_loglog_diff
+#print axioms PsiQ2.inv_log_sub_inv_log_succ_nonneg
+#print axioms PsiQ2.log_mul_diff_le_inv_mul_log
+#print axioms PsiQ2.sum_primesLE_reciprocal_le_log_log_add
+#print axioms PsiQ2.sgExpTwoConst
+#print axioms PsiQ2.neg_log_sgEulerProduct_le_exp_two
+#print axioms PsiQ2.sgEulerProduct_ge_exp_neg_two
+#print axioms PsiQ2.exp_neg_sgExpTwoConst_pos
+#print axioms PsiQ2.sgEulerProduct_ge_const_mul_inv_log_sq
+#print axioms PsiQ2.four_le_sieveLevel
+#print axioms PsiQ2.eulerProduct_quarter_ge_rate_two
+#print axioms PsiQ2.brun_const_two_pos
+#print axioms PsiQ2.sg_brun_lower_bound_exp_two
+#print axioms PsiQ2.exp_half_ge_pow4
+#print axioms PsiQ2.brun_rate_comparison_two
+#print axioms PsiQ2.count_gt_sqrt_of_large_exp_two
+#print axioms PsiQ2.omega_large_survivor_core
+#print axioms PsiQ2.sg_brun_omega_corollary_exp_two
+#print axioms PsiQ2.sg_brun_omega_unbounded_exp_two

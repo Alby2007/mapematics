@@ -224,3 +224,127 @@ step; every ingredient is compilation-verified present at the pin.**
   structure kept **unchanged** (the new input is strictly stronger — constraints gain
   slack; every constant re-derived, none assumed). New theorem
   `sg_brun_lower_bound_exp_two`; Brief-45 statements untouched.
+
+## 7. Final state — the technical record (written in WS5)
+
+This section records what was actually built, against the design of §§1–6.
+
+### 7.1 WS2 — the input, as machine-checked
+
+`lean/PsiQ2/SophieGermain/LowerBound/BrunMertensRefined.lean` (502 lines, zero errors,
+zero warnings). The final theorem, exactly as machine-checked:
+
+```
+sum_primesLE_reciprocal_le_log_log_add (n : ℕ) (hn : 4 ≤ n) :
+    ∑ p ∈ n.primesLE, (1 : ℝ) / p ≤
+      Real.log (Real.log n) +
+        (1 + Real.log 4 * (Real.log 2)⁻¹ +
+          Real.log 2 * ((Real.log 2)⁻¹ - (Real.log 3)⁻¹) - Real.log (Real.log 2))
+```
+
+Leading constant exactly `1` on `log log n`; additive constant ≈ 3.74, fully explicit,
+no little-o machinery anywhere in the chain. The chain as designed in §§2–4 closed at
+every step; notable shape decisions as executed:
+
+- **Step A** (`sum_log_eq_sum_vonMangoldt_mul_div`): the swap ran through
+  `vonMangoldt_sum` plus the rectangular rearrangement, counting multiples with
+  `Ioc_filter_dvd_card_eq_div`, exactly as planned.
+- **Step B**: dropping composite `d` in one step (all terms nonnegative) — the
+  simplification §4.2 anticipated; no prime-power tail analysis was needed. The prime
+  form landed at `sum_primesLE_log_div_le_log_add_log4`:
+  `Σ_{p≤n} (log p)/p ≤ log n + log 4`, sharper than the external `log 4 + 4` because
+  the weight function `sgW` (log p)/p on primes, zero elsewhere) lets the von Mangoldt
+  floor error absorb into the `log 4` Chebyshev input rather than adding a separate
+  tail term.
+- **Steps C–E**: discrete Abel decomposition via mathlib's `sum_Ioc_by_parts`; the
+  loglog-gap lemma `inv_mul_log_le_loglog_diff` from the master inequality
+  `1 − u⁻¹ ≤ log u`; the boundary term `i = 2` peeled separately with telescopes over
+  `Icc 2 (n−1)` / `Icc 3 (n−1)`. All finite algebra, no integrals, no asymptotics.
+
+### 7.2 WS3 — the product bound, as machine-checked
+
+`lean/PsiQ2/SophieGermain/LowerBound/BrunExpTwo.lean`. The Euler-product skeleton of
+Brief 45 (`neg_log_sgEulerProduct_le`) is reused verbatim in shape; the only changed
+input is the reciprocal-sum bound. Results:
+
+```
+neg_log_sgEulerProduct_le_exp_two :
+    −Real.log (sgEulerProduct z) ≤ 2 * Real.log (Real.log z) + sgExpTwoConst   (4 ≤ z)
+sgEulerProduct_ge_const_mul_inv_log_sq :
+    Real.exp (-sgExpTwoConst) * (Real.log z)⁻¹ ^ 2 ≤ sgEulerProduct z          (4 ≤ z)
+```
+
+with `sgExpTwoConst = 2·C + 16 + Real.log 3` (≈ 24.6) — the exponent exactly `2`, the
+classical Brun dimension-2 rate `V(z) ≥ c/(log z)²`. The `16 = 8·2` still comes from
+`sum_primesLE_inv_sq_le_two` and `log 3` from the prime-3 correction — both unchanged
+inputs, as designed.
+
+### 7.3 WS4 — the endpoint, as machine-checked
+
+`lean/PsiQ2/SophieGermain/LowerBound/BrunEndpointExpTwo.lean` (485 lines, zero errors,
+zero warnings). The sieve level `z(x) = ⌊exp(log x/(320·log log x))⌋`, the truncation
+structure, the `2560 ≤ log log x` largeness threshold, and the parameterized assembly
+`sgSurvivorCount_ge_quarter_eulerProduct` are reused **unchanged** — the spec's "kept
+unchanged if the constraints still close at them" clause: they close, because the
+tail/remainder constraints are pure hypotheses of the assembly, machine-checked
+independently of any product bound, and the stronger input only loosens what the
+product bound must deliver. Per the spec's re-derivation requirement, no constant was
+assumed to carry over informally — every constant enters the new endpoint through a
+machine-checked hypothesis of a reused theorem or a re-proved comparison. The
+deliverable:
+
+```
+sg_brun_lower_bound_exp_two :
+    ∃ c : ℝ, 0 < c ∧ ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) ≥
+        c * (x : ℝ) * (Real.log (Real.log x)) ^ 2 / (Real.log x) ^ 2
+```
+
+Exponent exactly `2` on both factors — the acceptance target, unconditional, with the
+sieve level explicit in the statement. The witness `c = 320²·exp(−sgExpTwoConst)/4` is
+explicit (the spec required only positivity).
+
+**The omega corollary.** What survives naturally: the identical statement, re-derived
+from the exponent-2 endpoint alone. The key structural fact — verified in the
+machine-checked chain itself — is that the corollary never depended on the Mertens
+exponent: the constant `3840` is pure sieve-level geometry (the `320` in the sieve
+level and the `log(3x²)` slack), and the only input-dependent step is the counting
+comparison `√x < count`. Accordingly the new file proves
+`count_gt_sqrt_of_large_exp_two` (the exponent-2 counting comparison, via
+`exp_half_ge_pow4` and `brun_rate_comparison_two` — strictly easier than the
+exponent-16 analog), extracts the exponent-independent chain once as
+`omega_large_survivor_core`, and instantiates it to
+`sg_brun_omega_corollary_exp_two` and `sg_brun_omega_unbounded_exp_two`. No constant
+improves, and none was expected to — the improvement lives in the counting rate, not
+the factor-count geometry. No heroics were needed or taken.
+
+### 7.4 What was not done
+
+- No re-optimization of the sieve level or truncation level (spec: "no re-optimization
+  is wanted").
+- The additive constant `C ≈ 3.74` is unoptimized — several slack steps (the `log 4`
+  Chebyshev input, the `i = 2` boundary peel) could shave it at real proof cost for no
+  change in the exponent. Not pursued.
+- The exponent-16 endpoint and its corollary remain in place, bit-identical, as
+  parallel theorems — the project now carries both the crude-input and refined-input
+  endpoints as independent machine-checked statements.
+
+### 7.5 Cost retrospective
+
+The brief executed in five workstream-sized steps with no fallback taken and no
+irrecoverable stall — matching the WS1 assessment that every ingredient was
+compilation-verified present at the pin. Dominant costs, honestly:
+
+1. **Nat-cast shape hygiene** — the recurring `↑(i+1)` vs `↑i + 1` elaboration
+   mismatch in the Abel decomposition and telescopes was the single largest time sink
+   of WS2, exactly the mechanical pain point the design doc flagged. The working
+   recipe: normalization `have`s inserted early, everything stated in elaborated form.
+2. **The swap identity** — cheaper than predicted, because `Ioc_filter_dvd_card_eq_div`
+   counts multiples directly; the rectangular rearrangement was a few lines.
+3. **WS3/WS4** — almost pure adaptation once the input existed; the assembly reuse
+   meant the endpoint file is one-third the size of Brief 45's. The omega-corollary
+   re-derivation cost less than the original because the extraction of
+   `omega_large_survivor_core` makes the input-dependence exact.
+
+The design-forward method (WS1's compilation-verified inventory before any proof
+attempt) again paid for itself: zero dead-end explorations of missing mathlib API.

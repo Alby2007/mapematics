@@ -582,6 +582,16 @@ faithful to the primary source, but classical-remainder-only. Every other entry 
 list is unchanged; the analytic inputs remain the rock. This note is a pointer only —
 the assessments above stand until a future brief revises them deliberately.
 
+### 4.5b Refinement note (2026-12-21, Brief 47)
+
+The exponent-16 caveat of the Brief-45 endpoint is retired: Brief 47 machine-checked
+the explicit prime-reciprocal input at leading constant exactly 1 and recovered the
+classical Brun rate `c·x·(log log x)²/(log x)²` unconditionally
+(`sg_brun_lower_bound_exp_two`; `docs/sg_mertens_refinement.md`). This changes nothing
+about the tier-2 route — the refinement is input-internal to the tier-1 sieve and the
+distribution estimates remain the rock — but the tier-1 endpoint now stands at its
+classical strength. Pointer note only.
+
 ### 4.6 Tier costing
 
 The reviewer-supplied hypothesis, checked: **confirmed.** Tier 1 over the integers needs

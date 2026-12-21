@@ -321,6 +321,15 @@ anticipates exactly this ("the rate whatever the machine actually delivers"); th
 classical shape is otherwise preserved — sieve level `x^{1/(K log log x)}`, numerator
 `(log log x)^κ`, denominator `(log x)^κ`.
 
+**Addendum (2026-12-21, Brief 47).** The "out of scope" assessment above was too
+pessimistic: the correct-constant input did not require Mertens' theorem proper —
+elementary algebra sufficed. Brief 47 machine-checked
+`Σ_{p≤n} 1/p ≤ log log n + C` at leading constant exactly 1
+(`BrunMertensRefined.lean`) and recovered the classical exponent-2 endpoint
+`sg_brun_lower_bound_exp_two` (`docs/sg_mertens_refinement.md`). The exponent-16
+theorems of this brief remain in place unchanged; both endpoints now coexist, and this
+document stands as the record of the crude-input machine.
+
 ## 7. The endpoint statement, exactly as machine-checked
 
 ```
