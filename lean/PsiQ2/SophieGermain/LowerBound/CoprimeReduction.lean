@@ -620,4 +620,98 @@ theorem norm_sq_characterSum_changeLevel_le (q d M N : ℕ) [NeZero q] (hdvd : d
 
 end ImprimitiveExpansion
 
+section CoprimeClassForm
+
+/-- **The class sum in natural-congruence form**: coefficients summed over
+`n ≡ a [MOD q]` in the window. This is the classical indexing of the
+variance large sieve. -/
+def classSumNat (q M N : ℕ) (cf : ℕ → ℂ) (a : ℕ) : ℂ :=
+  ∑ n ∈ Finset.Ico M (M + N), if n ≡ a [MOD q] then cf n else 0
+
+/-- The `ZMod`-indexed class sum at a natural cast is the natural-congruence
+class sum — the conditions are the same congruence by
+`ZMod.natCast_eq_natCast_iff`. -/
+theorem classSumZ_natCast (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) (a : ℕ) :
+    classSumZ q M N cf (a : ZMod q) = classSumNat q M N cf a := by
+  classical
+  unfold classSumZ classSumNat
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  by_cases h : (n : ZMod q) = (a : ZMod q)
+  · rw [if_pos h, if_pos ((ZMod.natCast_eq_natCast_iff n a q).mp h)]
+  · rw [if_neg h, if_neg (fun hh => h ((ZMod.natCast_eq_natCast_iff n a q).mpr hh))]
+
+/-- **The units of `ZMod q` are the casts of coprime naturals below `q`** —
+the finset-level reindexing behind every coprime-residue-class sum. -/
+theorem units_filter_eq_image_coprime (q : ℕ) [NeZero q] :
+    (Finset.univ : Finset (ZMod q)).filter IsUnit =
+      ((Finset.range q).filter (fun a => a.Coprime q)).image (fun a : ℕ => (a : ZMod q)) := by
+  classical
+  ext x
+  rw [Finset.mem_filter, Finset.mem_image]
+  constructor
+  · intro ⟨_, hxu⟩
+    refine ⟨x.val, ?_, ?_⟩
+    · rw [Finset.mem_filter, Finset.mem_range]
+      have hlt : x.val < q := ZMod.val_lt x
+      refine ⟨hlt, ?_⟩
+      have hcast : (x.val : ZMod q) = x := ZMod.natCast_zmod_val x
+      rw [← hcast] at hxu
+      exact (isUnit_iff_coprime x.val q).mp hxu
+    · exact ZMod.natCast_zmod_val x
+  · intro ⟨a, ha, hxa⟩
+    rw [Finset.mem_filter, Finset.mem_range] at ha
+    subst hxa
+    exact ⟨Finset.mem_univ _, (isUnit_iff_coprime a q).mpr ha.2⟩
+
+/-- **Reindexing a sum over units as a sum over coprime naturals in range.** -/
+theorem sum_units_eq_sum_coprime_range (q : ℕ) [NeZero q] (f : ZMod q → ℝ) :
+    ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, f x =
+      ∑ a ∈ (Finset.range q).filter (fun a => a.Coprime q), f (a : ZMod q) := by
+  classical
+  rw [units_filter_eq_image_coprime q]
+  have hinj : Set.InjOn (fun a : ℕ => (a : ZMod q))
+      ((Finset.range q).filter (fun a => a.Coprime q) : Finset ℕ) := by
+    intro a ha b hb hab
+    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_range] at ha hb
+    have hab2 : ((a : ZMod q)) = (b : ZMod q) := hab
+    have hval : ((a : ZMod q)).val = ((b : ZMod q)).val := congrArg ZMod.val hab2
+    rw [ZMod.val_cast_of_lt ha.1, ZMod.val_cast_of_lt hb.1] at hval
+    exact hval
+  rw [Finset.sum_image hinj]
+
+/-- The coprime sum of coefficients: `S(1)` in natural form. -/
+theorem characterSum_one_eq_coprime_nat (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
+    characterSum q M N cf (1 : DirichletCharacter ℂ q) =
+      ∑ n ∈ Finset.Ico M (M + N), if n.Coprime q then cf n else 0 := by
+  classical
+  rw [characterSum_one_eq q M N cf]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  by_cases h : IsUnit (n : ZMod q)
+  · rw [if_pos h, if_pos ((isUnit_iff_coprime n q).mp h)]
+  · rw [if_neg h, if_neg (fun hh => h ((isUnit_iff_coprime n q).mpr hh))]
+
+/-- **The variance identity in classical coprime-class form** — the exact
+theorem at the heart of the coprime large sieve, indexed as the literature
+indexes it: the `φ(q)`-weighted sum over coprime residue classes `a` of the
+squared deviation of the class sum from the coprime mean equals the sum over
+non-principal characters of `‖S(χ)‖²`. -/
+theorem variance_identity_coprime_classes (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
+    (q.totient : ℝ) *
+        ∑ a ∈ (Finset.range q).filter (fun a => a.Coprime q),
+          ‖classSumNat q M N cf a - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 =
+      ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+        ‖characterSum q M N cf χ‖ ^ 2 := by
+  classical
+  rw [← variance_identity_real q M N cf]
+  congr 1
+  rw [sum_units_eq_sum_coprime_range q
+    (fun x => ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+      characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2)]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [classSumZ_natCast q M N cf a]
+
+end CoprimeClassForm
+
+
 end PsiQ2
