@@ -339,6 +339,85 @@ theorem variance_parseval_complex (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
   exact Complex.conj_mul' (S χ)
 
 
+/-- **The variance identity, real-valued and division-free**:
+`φ(q)·Σ_{x unit} ‖Z'(x) − M‖² = Σ_{χ≠1} ‖S(χ)‖²` in `ℝ`, where the mean
+`M` is `φ(q)⁻¹·S(1)`. This is the classical exact identity at the heart of
+the coprime large sieve. Derived from `variance_parseval_complex` by
+unscaling the deviation and pushing the real casts through. -/
+theorem variance_identity_real (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
+    (q.totient : ℝ) *
+        ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+          ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 =
+      ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+        ‖characterSum q M N cf χ‖ ^ 2 := by
+  classical
+  have hp : 0 < q.totient := Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hpC : (q.totient : ℂ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hp
+  have hpR : (q.totient : ℝ) ≠ 0 := by positivity
+  -- the scaled deviation is φ times the true deviation, pointwise
+  have hscale : ∀ x : ZMod q,
+      (q.totient : ℂ) * classSumZ q M N cf x -
+          characterSum q M N cf (1 : DirichletCharacter ℂ q) =
+        (q.totient : ℂ) * (classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+          characterSum q M N cf (1 : DirichletCharacter ℂ q)) := by
+    intro x
+    rw [mul_sub, ← mul_assoc, mul_inv_cancel₀ hpC, one_mul]
+  -- hence the squared norms scale by φ²
+  have hnorm : ∀ x : ZMod q,
+      ‖(q.totient : ℂ) * classSumZ q M N cf x -
+          characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 =
+        (q.totient : ℝ) ^ 2 *
+          ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 := by
+    intro x
+    rw [hscale x, norm_mul]
+    have hnn : ‖(q.totient : ℂ)‖ = (q.totient : ℝ) := by
+      rw [Complex.norm_natCast]
+    rw [hnn, mul_pow]
+  -- convert the complex Parseval identity to ℝ
+  have hP := variance_parseval_complex q M N cf
+  -- push the RHS into a single real cast
+  have hcastR : (q.totient : ℂ) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          ((‖characterSum q M N cf χ‖ ^ 2 : ℝ) : ℂ) =
+      (((q.totient : ℝ) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          ‖characterSum q M N cf χ‖ ^ 2 : ℝ) : ℂ) := by
+    rw [Complex.ofReal_mul, Complex.ofReal_sum, Complex.ofReal_natCast]
+  rw [hcastR] at hP
+  -- the cast is injective
+  have hreal : (∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+        ‖(q.totient : ℂ) * classSumZ q M N cf x -
+          characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 : ℝ) =
+      (q.totient : ℝ) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          ‖characterSum q M N cf χ‖ ^ 2 :=
+    Complex.ofReal_injective hP
+  -- substitute the scaling and cancel one φ
+  rw [Finset.sum_congr rfl (fun x _ => hnorm x)] at hreal
+  rw [← Finset.mul_sum] at hreal
+  -- hreal : φ² · Σ‖dev‖² = φ · Σ‖S‖²; cancel φ
+  have h2 : (q.totient : ℝ) ^ 2 *
+        ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+          ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 =
+      (q.totient : ℝ) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          ‖characterSum q M N cf χ‖ ^ 2 := hreal
+  have h3 : (q.totient : ℝ) ^ 2 *
+        ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+          ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 =
+      (q.totient : ℝ) * ((q.totient : ℝ) *
+        ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+          ‖classSumZ q M N cf x - (q.totient : ℂ)⁻¹ *
+            characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2) := by
+    ring
+  rw [h3] at h2
+  exact mul_left_cancel₀ hpR h2
+
+
 end VarianceIdentity
 
 end PsiQ2
