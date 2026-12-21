@@ -288,3 +288,329 @@ one class per prime, and its survivor structure is a different object. The
 survivor-almost-prime lemma (`survivor_almostPrime`) is structurally related to
 but much cruder than Chen's weighting device; the weighting inequality of the
 Chen argument (Workstream 4) is a new formalization, not an adaptation of it.
+
+## 4. Workstream 3: the dependency skeleton, the parity barrier, and the exact missing input
+
+The core of the brief. The skeleton below follows the **real dependency chain of one
+specific proof**: the classical Chen argument as written by Halberstam [Halberstam1975]
+(read in full for this audit), cross-checked against Nathanson's self-contained account
+[Nathanson1996] ch. 9–10 for the Goldbach instance and against the modern repackaging in
+[MS2017] Appendix A, whose hypotheses bundle the same inputs. Where the three accounts
+differ in arrangement, the difference is noted; where they agree, the node is solid.
+
+### 4.1 The dependency graph
+
+Nodes are numbered in dependency order; each is annotated with what it is, what it depends
+on, and its formalization status. Status abbreviations: **ML** = in mathlib at the pinned
+revision (tested by actual import in a scratch file — see §4.4); **PNT+** = in the
+PrimeNumberTheoremAnd project or its satellite repositories; **PROJ** = in this project;
+**INPROG** = formalization underway in the Lean ecosystem; **NONE** = in no proof assistant
+anywhere, as far as this audit could determine; **ELEM** = not present but elementary,
+within the project's demonstrated capability.
+
+**Layer A — finite combinatorics and elementary local facts (no analytic input)**
+
+- **A1. Chen's weighting device.** The weighted count: sum over m coprime to P(x^{1/10})
+  of a_m·(1 − ½·[indicator sums over factorizations]). The key lemma is pure finite
+  combinatorics: the weight is positive only when m has at most two prime factors (the
+  O(x^{0.9}) exceptional squarefull cases being negligible). Depends on: nothing.
+  Status: **ELEM** — exactly the kind of statement this project proves completely now;
+  it is the Workstream 4 deliverable.
+- **A2. The sieve decomposition.** Rewriting the weighted count as
+  S = S₁ − ½S₂ − ½T₁ − T₂ with the sifted sums S(A, z), S(A_p, z) and the triple-product
+  sums. Depends on: A1, notation. Status: **ELEM** — finite rearrangement.
+- **A3. Buchstab's identity and sieve bookkeeping.** S(A, z) recursion, the convolution
+  structure of the remainder. Depends on: nothing beyond finite sums. Status: **ELEM**.
+- **A4. Local densities and the singular series.** The multiplicative density function
+  g(d), the product V(z) = ∏(1 − g(p)/p), the singular series of the pair of forms, the
+  admissibility condition. Depends on: elementary arithmetic. Status: partially **PROJ**
+  (root-counting CRT machinery, ZMod local computations — but for the dimension-2 density,
+  see §3.1); the dimension-1 versions are **ELEM**.
+
+**Layer B — the sieve machine (combinatorial-analytic, self-contained)**
+
+- **B1. The linear sieve of dimension κ = 1.** Jurkat–Richert or Rosser–Iwaniec: for a
+  sequence with the dimension-1 density hypothesis and a remainder-level hypothesis,
+  X·V(z)·(f(s) − o(1)) − remainder ≤ S(A, z) ≤ X·V(z)·(F(s) + o(1)) + remainder, with
+  s = log D/log z. Internally: the sieve functions F(s), f(s) as the continuous solutions
+  of the differential–delay system (sF(s) = 2e^γ for 1 ≤ s ≤ 3, sf(s) = 0 for s ≤ 2,
+  (sF)' = f(s − 1), (sf)' = F(s − 1) beyond); the combinatorial sieve construction
+  (iterated Buchstab); the approximate identity for the leading terms; the analysis of
+  convergence. Depends on: Layer A bookkeeping, real analysis of moderate depth.
+  Status: **NONE** — in no proof assistant anywhere; mathlib has no sieve theory of any
+  kind beyond the project's own upper-bound Selberg framework (verified by grep and by
+  the absence of any candidate module; the only "sieve" in mathlib is the unrelated
+  Grothendieck-topology notion). **PROJ** note: the project's Selberg upper sieve is the
+  Λ²-method — a different machine, inherently upper-bound, not a stepping stone to the
+  linear sieve except in the most general sieve-theoretic vocabulary.
+- **B2. The well-factorable remainder refinement** (Iwaniec [Iwaniec1980]). The remainder
+  in B1 as a sum over well-factorable coefficient functions of level D — the form in which
+  the distribution inputs can be applied at level 1/2 with the exponents the Chen
+  numerology needs. Depends on: B1. Status: **NONE**; the modern statements are
+  [FI2010] Theorems 12.19/12.20.
+
+**Layer C — the analytic inputs (the deep rock)**
+
+- **C1. Bombieri–Vinogradov, in the well-factorable form.** For each A: summed over
+  q ≤ x^{1/2}/(log x)^{A+3}, the maximal deviation of primes in progressions is
+  O_A(x/(log x)^A). The real proof chain: Vaughan's identity Λ = Λ♯ + Λ♭ + Λ≤U;
+  type I sums by Abel summation (elementary); type II sums reduced to character sums and
+  bounded through the large sieve mean-value estimate; Siegel–Walfisz for small moduli.
+  The well-factorable refinement is a structural feature of the same proof. Depends on:
+  C3, C4, plus complex-analytic infrastructure. Status: **INPROG** — the Lean ecosystem
+  effort (Mellendijk's lean-bombieri-vinogradov, the BV chapter of the PNT+ blueprint)
+  has Vaughan's identity formalized (`Lambda_decomp`), the small-primes and type I
+  pieces essentially done, type II reduction to character sums in progress — **and even
+  in its target state it takes Siegel–Walfisz and the large sieve inequality as axioms**
+  (its Assumptions 2 and 3, read directly). In mathlib proper: nothing of BV (verified).
+- **C2. Type-II distribution of the switched almost-prime sequences.** The input the
+  triple-product sums need after the role-reversal: distribution in arithmetic
+  progressions of integers n with 2n + 3 a product of two or three primes in specified
+  dyadic ranges, with well-factorable weights. In the classical proof this is not a
+  citation but a re-entry into the same large-sieve machinery as C1 — Halberstam's
+  sections 3–5, read in full: the switched sum Y₀ is treated by the Selberg upper sieve,
+  the error becomes a bilinear character sum, factored as F(s,χ)G(s,χ), and bounded by
+  contour integration and the large sieve; Nathanson's §10.7 bilinear form inequality is
+  the same ingredient in his arrangement. Depends on: C3, C4. Status: **NONE** as a
+  standalone input; partially inside the **INPROG** type-II work of the BV effort.
+- **C3. The large sieve inequality.** The mean-value estimate for character sums,
+  in the multiplicative form summed over primitive characters to moduli q ≤ Q.
+  Depends on: analytic machinery (duality/exponential sums or the Montgomery–Vaughan
+  approach). Status: **NONE** — no proof assistant has it; mathlib has nothing of the
+  kind (verified); even the in-progress BV formalization takes it as an axiom.
+- **C4. Siegel–Walfisz.** ψ(x; q, a) = x/φ(q) + O_A(x/(log x)^A) uniformly for
+  q ≤ (log x)^C — the quantitative uniform prime number theorem in progressions for small
+  moduli, with the ineffective constant. Its proof needs the zero-free region for
+  Dirichlet L-functions and the Siegel zero analysis. Depends on: Dirichlet L-function
+  theory at quantitative depth. Status: **NONE** — mathlib has the *qualitative* PNT in
+  arithmetic progressions (`Nat.isEquivalent_card_prime_modEq`, verified by compilation)
+  and the nonvanishing/continuation theory of Dirichlet L-functions, but no zero-free
+  regions, no zero-density machinery, no quantitative error terms in any uniformity.
+  Even the in-progress BV formalization takes Siegel–Walfisz as an axiom.
+- **C5. Supporting complex analysis.** Contour integration and Perron-type formulas
+  (present in mathlib and sharpened in PNT+), primitive character theory and Gauss sums
+  (partially in mathlib: `DirichletCharacter`, orthogonality, some Gauss sum machinery),
+  Dirichlet L-functions with continuation and nonvanishing (**ML**, qualitative).
+  Status: partially **ML**/**PNT+** — the deepest quantitative layer absent.
+
+**Layer D — the assembly**
+
+- **D1. The numerology.** f(5) − ½∫_{1/10}^{1/3} F(5 − 10t) dt/t − (3/10)F(3)·(double
+  integrals) > 0 — the strict positivity that makes the weighted count positive at level
+  1/2, with the exponent choices x^{1/10}, x^{1/3−ε}, x^{1/6}. Depends on: B1's functions
+  and rigorous real numerics. Status: **ELEM** in principle — the kind of rigorous
+  numeric verification this project's engineering handles — but meaningless until B1 exists.
+- **D2. The final assembly.** Positive weighted count ⇒ infinitely many primes p with
+  2p + 1 = P₂. Depends on: everything. Status: the conditional version is the natural
+  first target for the project's black-box style (Workstream 4, §5).
+
+### 4.2 The parity barrier, written properly
+
+Why no upper-or-lower sieve of the present kind can ever prove tier 3, and where exactly
+Chen's argument sits relative to the barrier.
+
+**The barrier.** A sieve of the present kind inputs only Type I information: the
+distribution of the sequence in arithmetic progressions, on average over moduli. The
+parity barrier is the theorem — or precisely calibrated heuristic, with extremal examples
+due to Selberg — that Type I information alone cannot distinguish integers with an even
+number of prime factors from integers with an odd number. Formally: there exist sequences
+satisfying the same dimension-1 density hypothesis and the same level-of-distribution
+bounds as the primes, supported entirely on integers with Ω(n) even (resp. odd). Any
+estimate proved from the Type I inputs alone holds for those sequences as well; therefore
+no such estimate can force the presence of primes — numbers with exactly one prime
+factor — because a sequence entirely without primes meets the same hypotheses. The
+sieve functions F(s), f(s) of the linear sieve are *optimal* under Type I information:
+the extremal sequences attain them. This is why the linear sieve lower bound f(s) is
+positive only for s > 2 yet never isolates primes.
+
+**What Chen escapes, and at what cost.** Chen's argument does not violate the barrier —
+it buys its way around it. The weighting device counts values 2p + 1 with weights that
+are positive for P₂ but also positive for primes: the weighted sum includes both and
+cannot tell them apart. What escapes the barrier is not the sieve but the *conclusion*:
+by accepting P₂ instead of prime, the argument only needs the weighted count to be
+positive, and the positivity is a numerical accident of level 1/2 — the inequality
+f(5) − ½∫F − (correction terms) > 0 of D1. At any lower level of distribution the same
+computation fails; this is why the level-1/2 input (Bombieri–Vinogradov) is not
+incidental but essential, and why improving P₂ to P₁ — primes — would require input
+orthogonal to Type I theory entirely (bilinear forms over the primes themselves,
+exponential sums, or structure no sieve supplies). Tier 3 is not a matter of more effort
+along this route: it is a different kind of mathematics. The one-way nature of the escape
+should be stated plainly: **the method proves almost-prime infinitude and simultaneously
+proves that it cannot prove prime infinitude.**
+
+### 4.3 The transfer analysis: the sequence {2p + 1 : p prime ≤ x}
+
+The published literature does not carry out the Sophie Germain instance in classical
+language (§2.3): [MS2017] Theorem 6.4 covers it through the modern general machine. The
+transfer of the classical proof to these forms must therefore be verified step by step.
+What follows is the verification, with every step that needed checking flagged.
+
+1. **The sifted sequence.** For the twin instance the classical sequence is
+   {p + 2 : p prime}; for Sophie Germain it is {2p + 1 : p prime}, equivalently the values
+   of L₂(n) = 2n + 3 at n + 1 prime in the shifted parameterization of §2.2. The sifting
+   primes are the odd primes. Checked: no step of the classical proof uses the additive
+   (shift) structure of p + 2 as opposed to the linear form 2p + 1 — the proof needs only
+   the distribution properties and the density function, both of which are form-independent
+   inputs. **Flagged:** this is the kind of sentence that must be re-verified line by line
+   in any formalization, not trusted as prose.
+2. **The density function.** For odd prime q: q | 2p + 1 for exactly one residue class of
+   p mod q (the class −2⁻¹, since 2 is invertible mod q). Hence g(q)/(q) behaves as
+   1/(q − 1) on average — sieve dimension κ = 1, exactly as in the twin case.
+   Checked: dimension confirmed; the prime 2 never divides any value 2p + 1, so the sieve
+   product runs over odd primes — same as the twin case, where the prime 2 is likewise
+   absent for odd p.
+3. **Differences from the twin instance, enumerated.** (i) The leading coefficient 2 means
+   the sifted values lie in [1, 2x + 1] — a constant-factor rescaling, asymptotically
+   invisible. (ii) The singular series constant differs in form but not in kind: for the
+   twin instance the singular series involves ∏_{p>2}(1 − (p−1)⁻²); the Sophie Germain
+   pair {n, 2n+1} produces the same twin prime constant — this is the well-known coincidence
+   behind the Hardy–Littlewood heuristics for the two problems agreeing. **Flagged:**
+   the equality of the two singular series is a local-factor computation that must be
+   carried out, not asserted — the local factors differ at the level of individual primes
+   and agree only in the product. (iii) The class structure modulo 2 differs in detail:
+   for twins one restricts to odd p trivially; for SG the value 2p + 1 is odd for every p.
+   No step of the proof distinguishes these details.
+4. **The distribution inputs.** Primes in arithmetic progressions enter identically (the
+   prime variable is prime in both instances); the almost-prime distribution input C2
+   involves the values 2p + 1's factorizations — the same convolution structure as the
+   twin case with constants shifted. **Flagged:** the switching step uses the size ranges
+   of the prime factors; the rescaling by the factor 2 perturbs end-point inequalities and
+   must be re-checked, though it is asymptotically immaterial.
+5. **Conclusion of the transfer.** No step of the classical proof fails to transfer; the
+   instance is covered in the published literature by [MS2017] Theorem 6.4 through the
+   shifted pair (verified in §2.2), so the transfer need not be reconstructed from scratch
+   for correctness — but it must be reconstructed for formalization, because [MS2017]'s
+   proof is written in the modern weighted generality and a formalization will follow the
+   concrete classical chain instead.
+
+### 4.4 Formalization status across systems — verification log
+
+Per the spec: tested by actual import where mathlib is concerned, never by memory.
+
+**This project (PROJ).** No lower-bound sieve content of any kind — verified: the entire
+SophieGermain track is upper-bound Selberg machinery plus elementary structure; the
+`AlmostPrime.lean` file explicitly disclaims any lower-bound assertion in its header.
+
+**mathlib at the pinned revision (ML).** Import tests run in scratch files against the
+project's pinned mathlib (rev fc4f59e5, Lean v4.36.0), compiled successfully:
+- `Nat.isEquivalent_primeCounting` — the prime number theorem π(x) ~ x/log x. **Present.**
+- `Nat.isEquivalent_card_prime_modEq` — the PNT in arithmetic progressions,
+  qualitative, no uniformity, no error terms. **Present.**
+- `ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop` — the von Mangoldt
+  form of the same. **Present.**
+- `Nat.IsAlmostPrime` / `Nat.IsAtMostAlmostPrime` — almost-prime predicates on
+  `ArithmeticFunction.cardFactors` Ω. **Present** (note: mathlib's `IsAlmostPrime k n` is
+  *exactly* k factors; the at-most variant matches the literature's P_k and this project's
+  own `IsAlmostPrime`).
+- Dirichlet characters, orthogonality, L-series with continuation and nonvanishing:
+  present qualitatively (`Mathlib.NumberTheory.LSeries.*`, `DirichletCharacter.*`).
+- **Absent, verified by grep and module scan**: anything named or shaped like a sieve
+  (Selberg/Brun/linear/combinatorial) in the number-theoretic sense — the only "sieve"
+  modules in mathlib are Grothendieck-topology sieves; the large sieve; zero-free regions
+  or zero-density estimates; Siegel–Walfisz or any uniform quantitative PNT-in-APs;
+  Bombieri–Vinogradov; Vaughan's identity as a named tool.
+
+**PrimeNumberTheoremAnd (PNT+).** Inspected via its blueprint and repository: PNT with
+the classical error term by three approaches (~200k lines); PNT in APs; explicit estimates
+(FKS/BKLNW/Dusart); an Iwaniec–Kowalski chapter in progress; the Bombieri–Vinogradov
+chapter pointing to the satellite effort. **The BV satellite** (Mellendijk,
+`lean-bombieri-vinogradov`): Vaughan's identity formalized (`Lambda_decomp`); type I sums
+essentially complete; type II sums reduced to character sums with large-sieve estimates in
+progress; the main theorem not yet assembled; **Siegel–Walfisz and the large sieve
+inequality are axioms even in the project's target state** (its Assumptions 2 and 3, read
+directly from the blueprint).
+
+**Other proof assistants.** Isabelle/HOL: the prime number theorem in two independent
+formalizations (Avigad–Donnelly–Gray–Raff 2004/2007, elementary Selberg proof;
+Eberl–Paulson 2018 AFP, analytic proof) plus Mertens' theorems with explicit constants and
+a substantial Dirichlet-series library — and no sieve theory of any kind. HOL Light:
+Harrison's analytic PNT (2009) and Dirichlet's theorem (2010). Metamath: Carneiro's
+elementary PNT. Coq: nothing beyond older elementary results. **No proof assistant, in
+any system, has the linear sieve, any Brun-type sieve, the large sieve, Siegel–Walfisz,
+or a completed Bombieri–Vinogradov.**
+
+### 4.5 The exact missing input list
+
+Ordered by the dependency graph, leafward first. Effort estimates are calibrated against
+the landmarks of §4.4: the elementary PNT cost a landmark multi-person-year effort in 2004;
+the analytic PNT in mathlib now rides on library infrastructure; the classical-error-term
+PNT program is ~200k lines of expert Lean; the BV effort is multiple expert-years in and
+unfinished. No softening: these are the honest numbers.
+
+1. **The linear sieve, dimension 1, with well-factorable remainder** (B1 + B2). In no
+   system. Roughly forty dense pages in Nathanson's self-contained account plus Iwaniec's
+   refinement; the content is combinatorial-analytic — long but not deep in the way C3/C4
+   are. Estimate: a focused multi-month expert effort, plausibly 15–30k lines of Lean;
+   the largest single piece of work that is missing *everywhere* yet requires nothing
+   analytically new. This is the natural center of gravity of the route.
+2. **The large sieve inequality** (C3). In no system; axiomatic even in the BV project.
+   Requires exponential-sum or duality machinery absent from mathlib. Estimate: an
+   expert-scale effort in its own right, comparable to a chapter of the PNT+ program.
+3. **Siegel–Walfisz** (C4). In no system; axiomatic even in the BV project. Requires
+   quantitative zero-free regions for Dirichlet L-functions and the Siegel-zero analysis —
+   a serious extension of the existing mathlib L-function theory into quantitative
+   territory. Estimate: expert-scale, plausibly larger than the large sieve.
+4. **Bombieri–Vinogradov in well-factorable form** (C1). Externally in progress modulo
+   C3/C4; the well-factorable refinement is additional work beyond the main theorem even
+   when that lands. Estimate: the ecosystem may deliver base BV within a small number of
+   years; counting on it is a planning decision, not a fact. The well-factorable form is
+   not part of the satellite project's stated target.
+5. **Type-II distribution of the switched sequences** (C2). Partially inside the BV type-II
+   formalization; the specific almost-prime instances are additional transfer work.
+   Estimate: months-scale once C1/C3 exist, trivial before.
+6. **The weighting-device combinatorics, the decomposition, the densities, the numerology**
+   (A1–A4, D1). Nowhere but elementary; this brief's Workstream 4 begins them.
+   Estimate: weeks-scale with the project's existing capability — the only items on this
+   list in that class.
+
+**The honest total.** The shortest mathematically credible route from here to a
+machine-checked Chen-type theorem passes through: one large self-contained combinatorial
+formalization (the linear sieve, missing everywhere), plus two deep analytic inputs that
+even the current expert ecosystem treats as axioms (the large sieve, Siegel–Walfisz),
+plus the completion of in-progress expert work outside this project (Bombieri–Vinogradov).
+Measured against the landmarks, this is a **multi-year, landmark-scale program — of the
+same order as the prime number theorem's own formalization history, and larger than
+everything this project has done to date combined**. The conditional architecture
+(Workstream 4) exists precisely so that the parts of the route this project can walk now
+are walked, with the analytic debt explicit in the theorem signatures.
+
+### 4.6 Tier costing
+
+The reviewer-supplied hypothesis, checked: **confirmed.** Tier 1 over the integers needs
+only a Brun-type lower-bound sieve with trivial arithmetic-progression distribution —
+integers are exactly equidistributed in progressions, so no Bombieri–Vinogradov or any
+other deep distribution input enters at any point. Brun's pure sieve is elementary
+combinatorics (inclusion–exclusion over truncated divisor sums with error control) of the
+same genus as — and simpler than — the Selberg upper-bound machinery this project has
+already formalized. The sieve dimension for the cheapest tier-1 statement (survivors of
+conditions on 2n + 1 alone) is 1; the density hypotheses are elementary local facts of
+the kind the project proves in a day. **Cost class: one combinatorial sieve
+formalization — a plausible single brief (a candidate Brief 45), maybe two.** The honest
+caveat: what tier 1 delivers is only a positive survivor count — no almost-prime content
+beyond the trivial survivor structure — and its value is as the foundation stone on which
+the linear sieve briefs build.
+
+Tier 2 costs the full missing-input list of §4.5: the multi-year landmark program. Tier 3
+is not costable because it is open — §4.2 is the precise statement of why no sieve route
+reaches it.
+
+**Proposed brief sequence** (each with scope and stop rules; ordering by dependency):
+
+- **Brief A — Brun's lower sieve and the tier-1 endpoint.** Scope: Brun's pure sieve for
+  dimension 1 over integers; the tier-1 positive survivor count as a machine-checked
+  theorem. Stop rule: if Brun's sieve itself is not complete within the brief, the
+  combinatorial lemmas land anyway as infrastructure; no analytic input is ever permitted
+  to enter as a hypothesis for this tier.
+- **Brief B — the linear sieve core.** Scope: the sieve functions F, f and the
+  Jurkat–Richert theorem for dimension 1, as a self-contained combinatorial-analytic
+  formalization. Stop rule: the remainder-level hypothesis is stated abstractly; no
+  instance of it needs to be discharged.
+- **Brief C — the weighting device assembly, conditionally.** Scope: A1–A4 and D1 against
+  the black-boxed distribution inputs, yielding the Chen theorem in conditional form:
+  *if* well-factorable level-1/2 distribution holds for the two sequences, *then* the
+  Sophie Germain almost-prime infinitude. This brief is within reach once B lands — it
+  is the payoff architecture of the Workstream 4 foundation.
+- **Briefs D+ — the analytic debt.** Siegel–Walfisz, the large sieve, Bombieri–Vinogradov,
+  the type-II instances: a multi-year program to be scheduled only when the ecosystem's
+  state justifies it, possibly never in this project's frame — the conditional theorem of
+  Brief C remains a permanent, honest deliverable regardless.
