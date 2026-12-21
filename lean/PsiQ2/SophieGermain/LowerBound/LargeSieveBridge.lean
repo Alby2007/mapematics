@@ -19,7 +19,8 @@ sharp-adjacent shape. The theorem proved in Brief 50 has the relaxed constant
   audited relaxed shape — and `largeSieveUniform_holds` **proves it**: the
   obligation converts from a `Prop` to an inhabited theorem.
 * `largeSieve_obligation_implies_uniform` shows the canonical obligation is
-  strictly stronger: it implies the amended one, never conversely. The
+  strictly stronger: the machine-checked direction is canonical ⇒ amended.
+  The converse does **not** follow by comparing constants, since `π N > N`. The
   canonical `N + Q²` form remains an **unproved** `Prop`, untouched.
 
 **Why the amendment is by addition, not in place.** The audit planned to

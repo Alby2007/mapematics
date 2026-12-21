@@ -230,7 +230,7 @@ substance — the relaxed form is the faithful downstream specification, and the
 theorem discharges it exactly — is unchanged. The canonical `N + Q²` form
 remains an unproved `Prop`, and its relation to the proved one is
 machine-checked (`largeSieve_obligation_implies_uniform`: canonical ⇒
-amended, never conversely). The numerical comparison is recorded
+amended; the converse does not follow by comparing constants, since `πN > N`). The numerical comparison is recorded
 here for all time: `N + Q²` (canonical, sharp-adjacent, out of scope) vs
 `πN + Q²` (proved, sufficient downstream) vs the primary theorem's exact
 `Q² + 2π⌊N/2⌋` (sharper than the interface form at every odd `N`, and equal

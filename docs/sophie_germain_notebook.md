@@ -1721,8 +1721,8 @@ honesty frame, as strict as the brief demands:
   `N + Q²`) remains an **unproved** `Prop`, bit-identical. The amended
   obligation `largeSieveUniform_obligation` (constant `πN + Q²`) is a new
   declaration, **proved** as `largeSieveUniform_holds`; the canonical form is
-  machine-checked to imply it (`largeSieve_obligation_implies_uniform`) and not
-  conversely. The audit planned an in-place amendment; that would have changed
+  machine-checked to imply it (`largeSieve_obligation_implies_uniform`); the
+  converse does not follow by comparing constants, since `πN > N`. The audit planned an in-place amendment; that would have changed
   a declaration pinned by the frozen Brief-48/49 fingerprints, so the
   amendment is by addition — recorded in the audit, mechanism only.
 - **The chain's conditional status has not changed.** Nothing in the Chen chain
