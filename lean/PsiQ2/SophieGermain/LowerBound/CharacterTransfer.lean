@@ -397,4 +397,61 @@ theorem per_modulus_inequality (q M N : ℕ) [NeZero q] (a : ℕ → ℂ) :
   rw [Finset.sum_congr rfl hBridge] at hDiv
   exact hDiv
 
+/-- **The summation core, with the additive hypothesis abstract** — the only
+step of the whole transfer at which any additive large sieve input enters.
+Everything before it is exact finite algebra; this is what makes the transfer
+visibly independent of Brief 50's specific proof. -/
+theorem characterLargeSieve_of_additive_uniform :
+    largeSieveUniform_obligation → characterLargeSieve_obligation := by
+  intro hadd N Q M hN hQ a hsupp
+  have hsum : ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖characterSum q M N a χ‖ ^ 2
+      ≤ ∑ q ∈ Finset.Icc 1 Q, ∑ h ∈ (Finset.range q).filter (fun h => Nat.Coprime h q),
+        ‖∑ n ∈ Finset.Ico M (M + N),
+          a n * Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I)‖ ^ 2 := by
+    refine Finset.sum_le_sum (fun q hq => ?_)
+    have hq1 : 1 ≤ q := (Finset.mem_Icc.mp hq).1
+    have : NeZero q := ⟨by omega⟩
+    exact per_modulus_inequality q M N a
+  exact le_trans hsum (hadd N Q M hN hQ a hsupp)
+
+/-- **WS3 item 3: the additive-to-character transfer is a theorem.** Proved
+through `characterLargeSieve_of_additive_uniform`, so the implication is
+visibly independent of *how* the additive input is proved. -/
+theorem additiveToCharacterTransfer_holds : additiveToCharacterTransfer_obligation :=
+  characterLargeSieve_of_additive_uniform
+
+/-- **WS3 item 2: the character large sieve is a theorem** — unconditional, at
+the uniform constant `πN + Q²`. **This is an inequality about finite character
+sums**: not a distribution estimate, nothing about primes in arithmetic
+progressions, Siegel–Walfisz untouched. -/
+theorem characterLargeSieve_holds : characterLargeSieve_obligation :=
+  additiveToCharacterTransfer_holds largeSieveUniform_holds
+
+/-- **WS3 item 4: the primary-constant form** — the character large sieve at
+the sharper additive constant `Q² + 2π⌊N/2⌋`. The transfer is lossless: the
+constant passes verbatim. Same honesty frame as `characterLargeSieve_holds`. -/
+theorem characterLargeSieve_primary (N Q M : ℕ) (hN : 1 ≤ N) (hQ : 1 ≤ Q) (a : ℕ → ℂ)
+    (hsupp : ∀ n : ℕ, n ∉ Finset.Ico M (M + N) → a n = 0) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖characterSum q M N a χ‖ ^ 2
+      ≤ ((Q : ℝ) ^ 2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Ico M (M + N), ‖a n‖ ^ 2 := by
+  have hsum : ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖characterSum q M N a χ‖ ^ 2
+      ≤ ∑ q ∈ Finset.Icc 1 Q, ∑ h ∈ (Finset.range q).filter (fun h => Nat.Coprime h q),
+        ‖∑ n ∈ Finset.Ico M (M + N),
+          a n * Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I)‖ ^ 2 := by
+    refine Finset.sum_le_sum (fun q hq => ?_)
+    have hq1 : 1 ≤ q := (Finset.mem_Icc.mp hq).1
+    have : NeZero q := ⟨by omega⟩
+    exact per_modulus_inequality q M N a
+  exact le_trans hsum (large_sieve_inequality N Q M hN hQ a hsupp)
+
 end PsiQ2
