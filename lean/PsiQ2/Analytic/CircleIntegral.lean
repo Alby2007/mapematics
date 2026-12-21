@@ -344,4 +344,31 @@ theorem parseval_trigSum (a : ℕ → ℂ) (M N : ℕ) :
   rw [integral_congr heq]
   exact parseval_translated a M N
 
+/-- Every frequency deviation of the window is at most `⌊N/2⌋`, in `ℝ`. -/
+theorem freq_deviation_real {M N n : ℕ} (hn : n ∈ Finset.Ico M (M + N)) :
+    |((((n - centerFreq M N : ℤ)) : ℝ))| ≤ ((N / 2 : ℕ) : ℝ) := by
+  have hz : |((n - centerFreq M N : ℤ))| ≤ ((N / 2 : ℕ) : ℤ) := by
+    have hlo : M ≤ n := (Finset.mem_Ico.mp hn).1
+    have hhi : n < M + N := (Finset.mem_Ico.mp hn).2
+    unfold centerFreq
+    rw [abs_le]
+    constructor <;> omega
+  generalize (n - centerFreq M N : ℤ) = d at hz ⊢
+  rw [← Int.cast_abs]
+  have h2 := (Int.cast_le (R := ℝ)).mpr hz
+  rwa [Int.cast_natCast] at h2
+
+/-- **The frequency-energy bound**: the frequency-squared-weighted energy is at
+most `⌊N/2⌋²` times the plain coefficient energy. -/
+theorem freq_energy_le (a : ℕ → ℂ) (M N : ℕ) :
+    ∑ n ∈ Finset.Ico M (M + N), ((((n - centerFreq M N : ℤ)) : ℝ))^2 * ‖a n‖ ^ 2 ≤
+      ((N / 2 : ℕ) : ℝ)^2 * ∑ n ∈ Finset.Ico M (M + N), ‖a n‖ ^ 2 := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun n hn => ?_
+  have hf := freq_deviation_real (M := M) (N := N) hn
+  have hsq : ((((n - centerFreq M N : ℤ)) : ℝ))^2 ≤ ((N / 2 : ℕ) : ℝ)^2 := by
+    have := pow_le_pow_left₀ (abs_nonneg _) hf 2
+    rwa [sq_abs] at this
+  exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
+
 end PsiQ2

@@ -362,5 +362,33 @@ sub-deliverable (quadratic-form Cauchy–Schwarz). Lean work begins in WS2.
 
 ## 5. Construction record (appended as workstreams complete)
 
-*(appended at WS2–WS5 completion — the downstream-consumption note of spec
+### 5.1 WS2 — the finite-algebraic superstructure (complete)
+
+Machine-checked, unconditional, in `lean/PsiQ2/Analytic/`:
+
+- `CircleExp.lean` — the circle exponential `e(x) = exp(2πix)`: algebra,
+  periodicity, continuity (registered for `fun_prop`).
+- `FareySpacing.lean` — circular spacing of distinct Farey fractions of
+  denominator at most `Q` is at least `1/Q²`, including the wraparound case.
+- `TrigSum.lean` — `trigSum` / `translatedTrigSum`; the centering `m₀ = M + N/2`
+  (natural division) with its factorization and norm invariance; periodicity;
+  termwise differentiation; continuity; the frequency-deviation bound
+  `|n − m₀| ≤ ⌊N/2⌋` (`centerFreq_deviation`).
+- `CircleIntegral.lean` — orthogonality by the fundamental theorem of calculus
+  against an explicit antiderivative; shift-general Parseval
+  (`parseval_shifted`) and its plain/translated instances; the derivative of a
+  translated sum is a shifted sum with slope-weighted coefficients;
+  `parseval_deriv_translated` (derivative energy
+  `= 4π² · Σ freq² ‖aₙ‖²`); and the capstone `freq_deviation_real` and
+  `freq_energy_le` — the weighted energy is at most `⌊N/2⌋²` times the plain
+  energy.
+
+Construction note: the bridge between the integer deviation bound and its real
+cast failed repeatedly under `exact_mod_cast` because integer subtraction of
+coerced naturals elaborates through `Int.subNatNat`. The resolution that
+worked: prove the integer statement with `omega`, `generalize` the subtraction
+term to an opaque integer, then cross to `ℝ` with `Int.cast_abs`,
+`Int.cast_le` and `Int.cast_natCast`.
+
+*(appended at WS3–WS5 completion — the downstream-consumption note of spec
 item WS4.4 lands here as §6)*
