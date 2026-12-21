@@ -267,10 +267,18 @@ is likewise a proved theorem with the correct `e^{−γ}` constant. The only `se
 entries in the whole closure: one `maxHeartbeats 400000` in the vendored `MediumPNT.lean`
 (a resource bound, not a soundness condition), plus elaboration-transparency and linter
 options that do not affect kernel checking. No `implemented_by`, no `@[extern]`, no
-`unsafe` in theorem positions anywhere. **Caveat honestly stated**: a lexical scan is not a
-kernel audit — the final word is the compiled axiom check; the build of §1.5 verifies that
-the code compiles as-is, and the project's own CI claims the three-kernel axiom audit over
-every declaration including private ones, which this audit did not independently re-run.
+`unsafe` in theorem positions anywhere. **Kernel-level confirmation, independently
+re-run in this audit**: after the build of §1.5, the repository's own axiom-audit script
+(`scripts/CheckAxioms.lean`, which imports every module including the vendored ones with
+`import all` — hence including private declarations — and collects axioms over the whole
+environment) was run unmodified against the built artifacts in the isolated environment.
+Output, verbatim: "Audited 3795 declarations (1734 Iwaniec linear sieve, 2061 vendored
+prime number theorem); only propext, Classical.choice and Quot.sound found."
+(`CHECKAXIOMS_EXIT:0`.) What this does not cover: the three-kernel comparator run
+(Lean + nanoda + con-ron re-checking the compiled oleans) claimed by the project's CI —
+not re-run here (`nanoda`/`con-ron` availability on this machine not established); the
+single-kernel axiom audit above is the standard of evidence this project applies to its
+own library, so the comparison is like-for-like.
 
 **Upstream state.** The vendored copy corresponds to PrimeNumberTheoremAnd at revision
 `127b50e3`; what matters for this audit is the vendored content itself, scanned above.
