@@ -218,7 +218,19 @@ alternative (keeping `(N+Q²)` and documenting divergence) was considered and
 rejected: the obligation exists to be a faithful specification of downstream
 need, and §2.2 shows the relaxed form is exactly that specification; keeping
 a constant the literature itself reaches only through out-of-scope methods
-would enshrine an artifact, not a need. The numerical comparison is recorded
+would enshrine an artifact, not a need. **Deviation recorded at WS4 (mechanism only).** The amendment was
+implemented *by addition*, not in place: `largeSieve_obligation` is left
+bit-identical, and the amended obligation is the new declaration
+`largeSieveUniform_obligation` (`LargeSieveBridge.lean`). Reason, found while
+assembling: `largeSieve_obligation`'s type *and value* are pinned by the frozen
+`FINGERPRINT_brief48.txt` / `FINGERPRINT_brief49.txt`, which `check.sh`
+re-verifies in `--extended` mode, and the spec's WS5 freezes all earlier-track
+files bit-identical; an in-place edit would have broken both. The decision's
+substance — the relaxed form is the faithful downstream specification, and the
+theorem discharges it exactly — is unchanged. The canonical `N + Q²` form
+remains an unproved `Prop`, and its relation to the proved one is
+machine-checked (`largeSieve_obligation_implies_uniform`: canonical ⇒
+amended, never conversely). The numerical comparison is recorded
 here for all time: `N + Q²` (canonical, sharp-adjacent, out of scope) vs
 `πN + Q²` (proved, sufficient downstream) vs the primary theorem's exact
 `Q² + 2π⌊N/2⌋` (sharper than the interface form at every odd `N`, and equal
@@ -421,5 +433,122 @@ What WS4 consumes: sum `sobolev_normsq` over the disjoint arcs, bound the arc
 integrals by the circle integrals, then apply `cross_term_bound` and
 `parseval_translated` to reach `Q² + 2π⌊N/2⌋`.
 
-*(appended at WS4–WS5 completion — the downstream-consumption note of spec
-item WS4.4 lands here as §6)*
+### 5.3 WS4 — the assembly (complete)
+
+Unconditional, standard axioms.
+
+`ArcSum.lean` — **the circle comparison, with wraparound explicit**:
+
+- `arc_integral_reduce` — each centred arc `[p − δ/2, p + δ/2]` is replaced, by
+  a shift of one period when its start is negative (`arc_integral_shift`), by
+  an arc `[f, f + δ]` with `f ∈ [0, 1)` (`reducedStart`). The wraparound step
+  is this explicit shift, named.
+- `reduced_separation` — circular separation `δ ≤ circDist01 p p'` yields both
+  the real-line gap `δ ≤ |f − f'|` and the wraparound gap `|f − f'| ≤ 1 − δ`
+  for the reduced starts.
+- `gap_sum_le` — arcs starting at `δ`-separated points of `[m, b − δ]` sum to
+  at most `∫_m^b G` (induction on the maximal start, telescoping adjacent
+  intervals).
+- `arc_sum_le_circle` — assembly: `Σ_i ∫_{arc_i} G ≤ ∫₀¹ G` for nonnegative
+  continuous 1-periodic `G`, taking `m` the least reduced start and the window
+  `[m, m + 1]`, then `Function.Periodic.intervalIntegral_add_eq` to `[0, 1]`.
+  Wraparound mass is counted once, through the window.
+
+`LargeSieve.lean`:
+
+- `farey_pair_eq` — equal reduced fractions have equal numerator and
+  denominator (so distinct index pairs are distinct points).
+- `farey_term_eq` — the obligation's additive sum at `h/q` is the translated
+  trigonometric sum at `h/q`, in norm.
+- **`large_sieve_inequality`** — for `N, Q ≥ 1` and any `a : ℕ → ℂ` supported in
+  `[M, M + N)`: the Farey sum is at most `(Q² + 2π⌊N/2⌋) · Σ‖aₙ‖²`.
+- **`large_sieve_inequality_uniform`** — the same at `(πN + Q²)`, since
+  `2⌊N/2⌋ ≤ N`.
+
+`LargeSieveBridge.lean` — the single connection to the obligation catalogue:
+
+- `largeSieveUniform_obligation` — the amended obligation, shape of
+  `largeSieve_obligation` with constant `π N + Q²`.
+- `largeSieveUniform_holds` — **proved**: the amended obligation converts from a
+  `Prop` to an inhabited theorem.
+- `largeSieve_obligation_implies_uniform` — the canonical `N + Q²` obligation is
+  strictly stronger and implies the amended one. It remains unproved.
+
+The statement carries the hypothesis `1 ≤ N` (audited shape) although the
+primary theorem does not use it; and the support hypothesis `a n = 0` off the
+window, although both sides only read `a` on the window. Both are kept so the
+interface matches the obligation exactly.
+
+## 6. The downstream-consumption note
+
+What it takes to consume `large_sieve_inequality_uniform` as actually proved in
+the eventual character-form large sieve and the distribution arguments.
+
+### 6.1 The interface as proved
+
+- **Window form.** `a : ℕ → ℂ` supported in `Finset.Ico M (M + N)`; `N, Q ≥ 1`;
+  the window start `M` is arbitrary (the integer centering absorbs it).
+- **Moduli.** The left side runs over *all* `q ∈ [1, Q]` and all reduced
+  residues `h mod q` — `h ∈ range q`, `Nat.Coprime h q` — not over primitive
+  characters or restricted moduli. `q = 1` contributes the single point `h = 0`.
+- **Uniformity.** The constant depends only on `N` and `Q`; no dependence on
+  `M`, on `a`, or on arithmetic properties. Constants as proved: primary
+  `Q² + 2π⌊N/2⌋`, uniform `πN + Q²`, both explicit.
+- **Real/complex.** Complex coefficients; no positivity or realness is assumed.
+
+### 6.2 The amplification path to the character form
+
+The standard route, with what exists in the project and what does not:
+
+1. For a *primitive* Dirichlet character `χ` modulo `q`, the Gauss-sum identity
+   `χ(n) τ(χ̄) = Σ_{h mod q}^* χ̄(h) e(hn/q)` expresses the multiplicative sum
+   `Σ aₙ χ(n)` through the additive sums `S(h/q)` the theorem bounds, with
+   `|τ(χ)|² = q`. Mathlib has `gaussSum`, `gaussSum_mulShift`,
+   `gaussSum_mul_gaussSum_eq_card` and `DirichletCharacter` Gauss-sum material
+   (`Mathlib/NumberTheory/GaussSum.lean`, `.../DirichletCharacter/GaussSum.lean`);
+   the primitive-character norm `|τ(χ)|² = q` in exactly the needed form must
+   be checked at use.
+2. Cauchy–Schwarz over `h` bounds `Σ_{χ mod q primitive} |Σ aₙ χ(n)|²` by
+   `(φ(q)/q) Σ_h^* |S(h/q)|²`, using orthogonality of characters
+   (`Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean`).
+3. Summing over `q ≤ Q` with the weight `q/φ(q)` gives
+   `Σ_q (q/φ(q)) Σ*_{χ mod q} |Σ aₙ χ(n)|² ≤ (constant) · Σ|aₙ|²` — the
+   character-form large sieve.
+
+### 6.3 Gaps between what is proved and what the amplification consumes
+
+1. **Primitive versus all characters.** The theorem is stated for all moduli
+   and reduced residues, which is what the Gauss-sum route consumes for
+   primitive characters; the reduction from imprimitive characters to their
+   conductor is a separate bookkeeping step, not in this brief.
+2. **The weights `q/φ(q)`** and the passage from the sum over `h` to the sum
+   over characters are not in the library; they are the substance of the
+   amplification brief.
+3. **Coefficient range.** Distribution arguments use coefficients on `n ≤ N`;
+   this is the window `M = 0` (or `M = 1`, length `N`), directly an instance.
+4. **No gap in the additive statement itself:** the theorem is exactly the
+   inequality the amplification starts from.
+
+### 6.4 Does the relaxed constant propagate harmlessly?
+
+The amplification is *linear* in the constant: the additive constant carries
+through steps 1–3 verbatim, so the character form inherits `πN + Q²` (or the
+primary `Q² + 2π⌊N/2⌋`) in place of `N + Q²`. That loses a factor of at most
+`π` in the `N` term and nothing in the `Q²` term. Whether that is harmless in
+the Bombieri–Vinogradov-type arguments depends on how they consume it:
+the evidence recorded in §2.2 — read from the literature the project's
+obligations are anchored on — is that those arguments use the large sieve in
+the shape `≪ (N + Q²)` with an absolute implied constant, and balance the two
+terms by choosing `Q` as a power of `N` up to logarithms; a constant factor
+of `π` is then absorbed into the implied constant and moves no exponent. This
+is evidence from the opened literature, not a machine-checked consequence: no
+BV-type argument exists in the project to run the proof through, and the
+claim "harmless" is therefore a documented expectation, not a theorem.
+
+### 6.5 What this brief does and does not change in the Chen chain
+
+It adds an unconditional inequality about finite exponential sums, with no
+arithmetic content beyond the coprimality of Farey fractions. It is **not** a
+distribution estimate, proves nothing about primes in arithmetic progressions
+by itself, and no hypothesis of the Chen chain consumed the large sieve to
+begin with (§3). The chain's conditional status is exactly what it was.
