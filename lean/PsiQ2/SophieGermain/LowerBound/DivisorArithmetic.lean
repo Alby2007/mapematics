@@ -372,7 +372,7 @@ theorem prod_one_add_le_exp_sum {ι : Type*} [DecidableEq ι] (s : Finset ι)
 /-- **The squarefree-term identity**: for squarefree `k`,
 `1/(k·φ(k)) = ∏_{p|k} 1/(p(p−1))` in ℝ. Consumption site: the termwise
 identification inside the Euler-product domination of rows L1/L2. -/
-theorem squarefree_inv_mul_totient (k : ℕ) (hk : Squarefree k) (hk0 : k ≠ 0) :
+theorem squarefree_inv_mul_totient (k : ℕ) (hk : Squarefree k) (_hk0 : k ≠ 0) :
     (1 : ℝ) / (k * (Nat.totient k : ℝ)) =
       ∏ p ∈ k.primeFactors, (1 : ℝ) / (p * (p - 1 : ℝ)) := by
   have hprod : ∏ p ∈ k.primeFactors, p = k := Nat.prod_primeFactors_of_squarefree hk
@@ -668,7 +668,7 @@ theorem sum_inv_totient_le_exp_mul_one_add_log (R : ℕ) :
         Finset.sum_le_sum hharm
     _ = (1 + Real.log R) * ∑ k ∈ Finset.Icc 1 R,
           ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) / (k : ℝ) := by
-        rw [← Finset.sum_mul, mul_comm]
+        rw [← Finset.sum_mul]; ring
     _ ≤ (1 + Real.log R) * Real.exp 1 := by
         apply mul_le_mul_of_nonneg_left _ hlognn
         have hdom := sum_sq_moebius_div_le_euler_prod R
@@ -697,3 +697,355 @@ theorem sum_inv_totient_le_exp_mul_one_add_log (R : ℕ) :
                 simp
               · exact sum_prime_inv_mul_sub_one_le_one R hge
     _ = Real.exp 1 * (1 + Real.log R) := by ring
+
+/-- **Divisors are at most their base** — pointwise bound, so the count is
+at most the base. Consumption site: the crude `τ(k) ≤ k` absorption in
+row L6's outer sum. -/
+theorem divisors_card_le_self (k : ℕ) (hk : k ≠ 0) : k.divisors.card ≤ k := by
+  have hsub : k.divisors ⊆ Finset.Icc 1 k := by
+    intro d hd
+    rw [Nat.mem_divisors] at hd
+    rw [Finset.mem_Icc]
+    exact ⟨Nat.pos_of_dvd_of_pos hd.1 (Nat.pos_of_ne_zero hk),
+      Nat.le_of_dvd (Nat.pos_of_ne_zero hk) hd.1⟩
+  calc k.divisors.card ≤ (Finset.Icc 1 k).card := Finset.card_le_card hsub
+    _ = k := by rw [Nat.card_Icc]; omega
+
+/-- **The τ-harmonic bound**: `Σ_{t≤Y} τ(t)/t ≤ (1+log Y)²` — the divisor
+expansion of `τ`, the two-variable swap, and the harmonic comparison twice.
+Consumption site: rows L4 and L6. -/
+theorem sum_tau_div_le_one_add_log_sq (Y : ℕ) :
+    ∑ t ∈ Finset.Icc 1 Y, ((Nat.divisors t).card : ℝ) / (t : ℝ) ≤ (1 + Real.log Y) ^ 2 := by
+  rcases Nat.eq_zero_or_pos Y with (rfl | hY)
+  · simp
+  have hexpand : ∀ t ∈ Finset.Icc 1 Y, ((Nat.divisors t).card : ℝ) / (t : ℝ) =
+      ∑ a ∈ t.divisors, (1 : ℝ) / t := by
+    intro t ht
+    rw [Finset.sum_const, nsmul_eq_mul]
+    rw [Finset.mem_Icc] at ht
+    have ht0 : (t : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    field_simp
+  rw [Finset.sum_congr rfl hexpand]
+  rw [sum_icc_sum_divisors_swap₂ Y (fun t a => (1 : ℝ) / t)]
+  -- factor and bound
+  have hfact : ∀ a ∈ Finset.Icc 1 Y,
+      ∑ b ∈ Finset.Icc 1 (Y / a), (1 : ℝ) / (a * b : ℕ) =
+        (1 / (a : ℝ)) * ∑ b ∈ Finset.Icc 1 (Y / a), 1 / (b : ℝ) := by
+    intro a ha
+    rw [Finset.mem_Icc] at ha
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro b hb
+    rw [Finset.mem_Icc] at hb
+    have ha0 : (a : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hb0 : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    push_cast
+    field_simp
+  rw [Finset.sum_congr rfl hfact]
+  have hlognn : 0 ≤ 1 + Real.log (Y : ℝ) := by
+    have hY1 : (1 : ℝ) ≤ (Y : ℝ) := by exact_mod_cast hY
+    have := Real.log_nonneg hY1
+    linarith
+  have hbound : ∀ a ∈ Finset.Icc 1 Y,
+      (1 / (a : ℝ)) * ∑ b ∈ Finset.Icc 1 (Y / a), 1 / (b : ℝ) ≤
+        (1 / (a : ℝ)) * (1 + Real.log Y) := by
+    intro a ha
+    rw [Finset.mem_Icc] at ha
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    have hYa1 : 1 ≤ Y / a := Nat.div_pos ha.2 ha.1
+    calc ∑ b ∈ Finset.Icc 1 (Y / a), 1 / (b : ℝ) ≤ 1 + Real.log ((Y / a : ℕ) : ℝ) := sum_inv_le_one_add_log (Y / a)
+      _ ≤ 1 + Real.log Y := by
+          have hle : ((Y / a : ℕ) : ℝ) ≤ (Y : ℝ) := by exact_mod_cast Nat.div_le_self Y a
+          have hpos : (0 : ℝ) < ((Y / a : ℕ) : ℝ) := by exact_mod_cast hYa1
+          have hlog := Real.log_le_log hpos hle
+          linarith
+  calc ∑ a ∈ Finset.Icc 1 Y, (1 / (a : ℝ)) * ∑ b ∈ Finset.Icc 1 (Y / a), 1 / (b : ℝ)
+      ≤ ∑ a ∈ Finset.Icc 1 Y, (1 / (a : ℝ)) * (1 + Real.log Y) := Finset.sum_le_sum hbound
+    _ = (1 + Real.log Y) * ∑ a ∈ Finset.Icc 1 Y, 1 / (a : ℝ) := by
+        rw [← Finset.sum_mul]; ring
+    _ ≤ (1 + Real.log Y) * (1 + Real.log Y) := by
+        apply mul_le_mul_of_nonneg_left _ hlognn
+        exact sum_inv_le_one_add_log Y
+    _ = (1 + Real.log Y) ^ 2 := by ring
+
+/-- **Row L4 of the consumption table**: `Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴`.
+The proof expands one copy of `τ` as a divisor sum, swaps, applies
+τ-submultiplicativity (row L7), and applies the τ-harmonic bound twice.
+No fourfold-divisor-function machinery is needed on this route.
+Consumption site: the τ-weights after Cauchy–Schwarz separation in the
+chain sums of the assembly. -/
+theorem sum_tau_sq_le (N : ℕ) :
+    ∑ m ∈ Finset.Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 ≤
+      (N : ℝ) * (1 + Real.log N) ^ 4 := by
+  rcases Nat.eq_zero_or_pos N with (rfl | hN)
+  · simp
+  have hlognn : 0 ≤ 1 + Real.log (N : ℝ) := by
+    have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+    have := Real.log_nonneg hN1
+    linarith
+  -- step 1: pull out the factor N crudely
+  have hstep1 : ∑ m ∈ Finset.Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 ≤
+      ∑ m ∈ Finset.Icc 1 N, (N : ℝ) * (((Nat.divisors m).card : ℝ) ^ 2 / m) := by
+    apply Finset.sum_le_sum
+    intro m hm
+    rw [Finset.mem_Icc] at hm
+    have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hle : (m : ℝ) ≤ N := by exact_mod_cast hm.2
+    have hnn : 0 ≤ ((Nat.divisors m).card : ℝ) ^ 2 / m := by positivity
+    calc ((Nat.divisors m).card : ℝ) ^ 2
+        = (((Nat.divisors m).card : ℝ) ^ 2 / m) * m := by field_simp
+      _ ≤ (((Nat.divisors m).card : ℝ) ^ 2 / m) * N := by
+          exact mul_le_mul_of_nonneg_left hle hnn
+      _ = (N : ℝ) * (((Nat.divisors m).card : ℝ) ^ 2 / m) := by ring
+  calc ∑ m ∈ Finset.Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2
+      ≤ ∑ m ∈ Finset.Icc 1 N, (N : ℝ) * (((Nat.divisors m).card : ℝ) ^ 2 / m) := hstep1
+    _ = (N : ℝ) * ∑ m ∈ Finset.Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 / m := by
+        rw [Finset.mul_sum]
+    _ ≤ (N : ℝ) * (1 + Real.log N) ^ 4 := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        -- expand one copy of tau and swap
+        have hexpand : ∀ m ∈ Finset.Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 / m =
+            ∑ a ∈ m.divisors, ((Nat.divisors m).card : ℝ) / m := by
+          intro m hm
+          rw [Finset.mem_Icc] at hm
+          have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+          rw [Finset.sum_const, nsmul_eq_mul]
+          field_simp
+        rw [Finset.sum_congr rfl hexpand]
+        rw [sum_icc_sum_divisors_swap₂ N (fun m a => ((Nat.divisors m).card : ℝ) / m)]
+        -- submultiplicativity pointwise
+        have hpoint : ∀ a ∈ Finset.Icc 1 N, ∀ b ∈ Finset.Icc 1 (N / a),
+            ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ) ≤
+              ((Nat.divisors a).card : ℝ) / a * (((Nat.divisors b).card : ℝ) / b) := by
+          intro a ha b hb
+          rw [Finset.mem_Icc] at ha hb
+          have ha0 : (a : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+          have hb0 : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+          have hsub : (Nat.divisors (a * b)).card ≤ (Nat.divisors a).card * (Nat.divisors b).card :=
+            tau_mul_le a b
+          have hsubR : ((Nat.divisors (a * b)).card : ℝ) ≤
+              ((Nat.divisors a).card : ℝ) * (Nat.divisors b).card := by exact_mod_cast hsub
+          push_cast at hsubR ⊢
+          rw [_root_.div_mul_div_comm]
+          gcongr
+        -- factor per-a and apply the tau-harmonic bound twice
+        have hfact : ∀ a ∈ Finset.Icc 1 N,
+            ∑ b ∈ Finset.Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ) ≤
+              ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 := by
+          intro a ha
+          rw [Finset.mem_Icc] at ha
+          calc ∑ b ∈ Finset.Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ)
+              ≤ ∑ b ∈ Finset.Icc 1 (N / a),
+                  ((Nat.divisors a).card : ℝ) / a * (((Nat.divisors b).card : ℝ) / b) :=
+                Finset.sum_le_sum (fun b hb => hpoint a (Finset.mem_Icc.mpr ha) b hb)
+            _ = ((Nat.divisors a).card : ℝ) / a *
+                  ∑ b ∈ Finset.Icc 1 (N / a), ((Nat.divisors b).card : ℝ) / b := by
+                rw [Finset.mul_sum]
+            _ ≤ ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 := by
+                apply mul_le_mul_of_nonneg_left _ (by positivity)
+                have hNa1 : 1 ≤ N / a := Nat.div_pos ha.2 ha.1
+                have hb := sum_tau_div_le_one_add_log_sq (N / a)
+                have hle : ((N / a : ℕ) : ℝ) ≤ (N : ℝ) := by exact_mod_cast Nat.div_le_self N a
+                have hpos : (0 : ℝ) < ((N / a : ℕ) : ℝ) := by exact_mod_cast hNa1
+                have hlog := Real.log_le_log hpos hle
+                have hsq : (1 + Real.log ((N / a : ℕ) : ℝ)) ^ 2 ≤ (1 + Real.log N) ^ 2 := by
+                  have hs0 : 0 ≤ 1 + Real.log ((N / a : ℕ) : ℝ) := by
+                    have hN1 : (1 : ℝ) ≤ ((N / a : ℕ) : ℝ) := by exact_mod_cast hNa1
+                    have := Real.log_nonneg hN1
+                    linarith
+                  have hs1 : 1 + Real.log ((N / a : ℕ) : ℝ) ≤ 1 + Real.log N := by linarith [hlog]
+                  nlinarith [mul_le_mul hs1 hs1 hs0 hlognn]
+                calc ∑ b ∈ Finset.Icc 1 (N / a), ((Nat.divisors b).card : ℝ) / b
+                    ≤ (1 + Real.log ((N / a : ℕ) : ℝ)) ^ 2 := hb
+                  _ ≤ (1 + Real.log N) ^ 2 := hsq
+        calc ∑ a ∈ Finset.Icc 1 N,
+              ∑ b ∈ Finset.Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ)
+            ≤ ∑ a ∈ Finset.Icc 1 N, ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 :=
+              Finset.sum_le_sum hfact
+          _ = (1 + Real.log N) ^ 2 *
+                ∑ a ∈ Finset.Icc 1 N, ((Nat.divisors a).card : ℝ) / a := by
+              rw [← Finset.sum_mul]; ring
+          _ ≤ (1 + Real.log N) ^ 2 * (1 + Real.log N) ^ 2 := by
+              apply mul_le_mul_of_nonneg_left _ (by positivity)
+              exact sum_tau_div_le_one_add_log_sq N
+          _ = (1 + Real.log N) ^ 4 := by ring
+
+/-- **Row L5 of the consumption table — the exact dyadic partial sum**:
+`Σ_{j≤J} (j+2)²/2^j = 22 − (J²+8J+18)/2^J`, by induction and algebra. -/
+theorem dyadic_series_exact (J : ℕ) :
+    ∑ j ∈ Finset.range (J + 1), ((j + 2 : ℕ) ^ 2 : ℝ) / (2 ^ j : ℝ) =
+      22 - ((J : ℝ) ^ 2 + 8 * J + 18) / (2 ^ J : ℝ) := by
+  induction J with
+  | zero =>
+    simp
+    norm_num
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ih]
+    push_cast
+    field_simp
+    ring
+
+/-- **Row L5 of the consumption table**: the dyadic absorption constants
+are bounded by `26` — indeed by `22`, since the exact residual is positive. -/
+theorem dyadic_series_le_26 (J : ℕ) :
+    ∑ j ∈ Finset.range (J + 1), ((j + 2 : ℕ) ^ 2 : ℝ) / (2 ^ j : ℝ) ≤ 26 := by
+  rw [dyadic_series_exact J]
+  have hpos : 0 ≤ ((J : ℝ) ^ 2 + 8 * J + 18) / (2 ^ J : ℝ) := by positivity
+  linarith
+
+/-- **Row L6 of the consumption table**: `Σ_{m≤X} τ(m)/φ(m) ≤ e·(1+log X)³`
+— by the direct multiplicative route the audit sanctions: the divisor
+expansion of `m/φ(m)`, the two-variable swap, τ-submultiplicativity, the
+τ-harmonic bound, the crude `τ(k) ≤ k` absorption, and row L2. -/
+theorem sum_tau_div_totient_le (X : ℕ) :
+    ∑ m ∈ Finset.Icc 1 X, ((Nat.divisors m).card : ℝ) / (Nat.totient m : ℝ) ≤
+      Real.exp 1 * (1 + Real.log X) ^ 3 := by
+  rcases Nat.eq_zero_or_pos X with (rfl | hX)
+  · simp
+    positivity
+  have hlognn : 0 ≤ 1 + Real.log (X : ℝ) := by
+    have hX1 : (1 : ℝ) ≤ (X : ℝ) := by exact_mod_cast hX
+    have := Real.log_nonneg hX1
+    linarith
+  -- step 1: tau/phi = (tau/m)(m/phi), expand m/phi, swap
+  have hstep : ∀ m ∈ Finset.Icc 1 X,
+      ((Nat.divisors m).card : ℝ) / (Nat.totient m : ℝ) =
+        (((Nat.divisors m).card : ℝ) / m) * ((m : ℝ) / (Nat.totient m : ℝ)) := by
+    intro m hm
+    rw [Finset.mem_Icc] at hm
+    have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hφ : (Nat.totient m : ℝ) ≠ 0 := by
+      have := Nat.totient_pos.mpr (show 0 < m by omega)
+      positivity
+    field_simp
+  rw [Finset.sum_congr rfl hstep]
+  have hexpand : ∀ m ∈ Finset.Icc 1 X,
+      (((Nat.divisors m).card : ℝ) / m) * ((m : ℝ) / (Nat.totient m : ℝ)) =
+        ∑ k ∈ m.divisors, (((Nat.divisors m).card : ℝ) / m) *
+          ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) := by
+    intro m hm
+    rw [Finset.mem_Icc] at hm
+    rw [real_div_totient_eq_sum_sq_moebius m (by omega), Finset.mul_sum]
+  rw [Finset.sum_congr rfl hexpand,
+    sum_icc_sum_divisors_swap₂ X (fun m k => (((Nat.divisors m).card : ℝ) / m) *
+      ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)))]
+  -- step 2: pointwise submultiplicativity and factoring
+  have hpoint : ∀ k ∈ Finset.Icc 1 X, ∀ t ∈ Finset.Icc 1 (X / k),
+      (((Nat.divisors (k * t)).card : ℝ) / ((k * t : ℕ) : ℝ)) *
+          ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) ≤
+        (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+            ((k : ℝ) * (Nat.totient k : ℝ)))) *
+          (((Nat.divisors t).card : ℝ) / t) := by
+    intro k hk t ht
+    rw [Finset.mem_Icc] at hk ht
+    have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have ht0 : (t : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hsub : (Nat.divisors (k * t)).card ≤ (Nat.divisors k).card * (Nat.divisors t).card :=
+      tau_mul_le k t
+    have hsubR : ((Nat.divisors (k * t)).card : ℝ) ≤
+        ((Nat.divisors k).card : ℝ) * (Nat.divisors t).card := by exact_mod_cast hsub
+    push_cast at hsubR ⊢
+    have hw : 0 ≤ (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ) := by positivity
+    have hdiv : ((Nat.divisors (k * t)).card : ℝ) / ((k : ℝ) * t) ≤
+        (((Nat.divisors k).card : ℝ) * (Nat.divisors t).card) / ((k : ℝ) * t) := by
+      apply div_le_div_of_nonneg_right hsubR (by positivity)
+    calc (((Nat.divisors (k * t)).card : ℝ) / ((k : ℝ) * t)) *
+            ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ))
+        ≤ ((((Nat.divisors k).card : ℝ) * (Nat.divisors t).card) / ((k : ℝ) * t)) *
+            ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) := by
+          apply mul_le_mul_of_nonneg_right hdiv hw
+      _ = (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+              ((k : ℝ) * (Nat.totient k : ℝ)))) *
+            (((Nat.divisors t).card : ℝ) / t) := by
+          field_simp
+  -- step 3: factor the t-sum and bound
+  have hfact : ∀ k ∈ Finset.Icc 1 X,
+      ∑ t ∈ Finset.Icc 1 (X / k), (((Nat.divisors (k * t)).card : ℝ) / ((k * t : ℕ) : ℝ)) *
+          ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) ≤
+        (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+            ((k : ℝ) * (Nat.totient k : ℝ)))) * (1 + Real.log X) ^ 2 := by
+    intro k hk
+    rw [Finset.mem_Icc] at hk
+    calc ∑ t ∈ Finset.Icc 1 (X / k), (((Nat.divisors (k * t)).card : ℝ) / ((k * t : ℕ) : ℝ)) *
+            ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ))
+        ≤ ∑ t ∈ Finset.Icc 1 (X / k),
+            (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+                ((k : ℝ) * (Nat.totient k : ℝ)))) *
+              (((Nat.divisors t).card : ℝ) / t) :=
+          Finset.sum_le_sum (fun t ht => hpoint k (Finset.mem_Icc.mpr hk) t ht)
+      _ = (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+              ((k : ℝ) * (Nat.totient k : ℝ)))) *
+            ∑ t ∈ Finset.Icc 1 (X / k), ((Nat.divisors t).card : ℝ) / t := by
+          rw [Finset.mul_sum]
+      _ ≤ (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+              ((k : ℝ) * (Nat.totient k : ℝ)))) * (1 + Real.log X) ^ 2 := by
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          have hXk1 : 1 ≤ X / k := Nat.div_pos hk.2 hk.1
+          have hb := sum_tau_div_le_one_add_log_sq (X / k)
+          have hle : ((X / k : ℕ) : ℝ) ≤ (X : ℝ) := by exact_mod_cast Nat.div_le_self X k
+          have hpos : (0 : ℝ) < ((X / k : ℕ) : ℝ) := by exact_mod_cast hXk1
+          have hlog := Real.log_le_log hpos hle
+          have hsq : (1 + Real.log ((X / k : ℕ) : ℝ)) ^ 2 ≤ (1 + Real.log X) ^ 2 := by
+            have hs0 : 0 ≤ 1 + Real.log ((X / k : ℕ) : ℝ) := by
+              have hX1 : (1 : ℝ) ≤ ((X / k : ℕ) : ℝ) := by exact_mod_cast hXk1
+              have := Real.log_nonneg hX1
+              linarith
+            have hs1 : 1 + Real.log ((X / k : ℕ) : ℝ) ≤ 1 + Real.log X := by linarith [hlog]
+            nlinarith [mul_le_mul hs1 hs1 hs0 hlognn]
+          calc ∑ t ∈ Finset.Icc 1 (X / k), ((Nat.divisors t).card : ℝ) / t
+              ≤ (1 + Real.log ((X / k : ℕ) : ℝ)) ^ 2 := hb
+            _ ≤ (1 + Real.log X) ^ 2 := hsq
+  -- step 4: outer sum, crude absorption, row L2
+  calc ∑ k ∈ Finset.Icc 1 X, ∑ t ∈ Finset.Icc 1 (X / k),
+        (((Nat.divisors (k * t)).card : ℝ) / ((k * t : ℕ) : ℝ)) *
+          ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ))
+      ≤ ∑ k ∈ Finset.Icc 1 X,
+          (((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+              ((k : ℝ) * (Nat.totient k : ℝ)))) * (1 + Real.log X) ^ 2 :=
+        Finset.sum_le_sum hfact
+    _ = (1 + Real.log X) ^ 2 * ∑ k ∈ Finset.Icc 1 X,
+          ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+              ((k : ℝ) * (Nat.totient k : ℝ))) := by
+        rw [← Finset.sum_mul]; ring
+    _ ≤ (1 + Real.log X) ^ 2 * (Real.exp 1 * (1 + Real.log X)) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        have hcrude : ∀ k ∈ Finset.Icc 1 X,
+            (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+                ((k : ℝ) * (Nat.totient k : ℝ)) ≤
+              (1 : ℝ) / (Nat.totient k : ℝ) := by
+          intro k hk
+          rw [Finset.mem_Icc] at hk
+          have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+          have hφ : (0 : ℝ) < (Nat.totient k : ℝ) := by
+            have h1 : 0 < Nat.totient k := Nat.totient_pos.mpr (show 0 < k by omega)
+            exact_mod_cast h1
+          have hμ : (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 ≤ 1 := by
+            have hmsq : (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 =
+                if Squarefree k then (1 : ℝ) else 0 := by
+              have h2 : (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 =
+                  (((ArithmeticFunction.moebius k) ^ 2 : ℤ) : ℝ) := by
+                push_cast
+                ring
+              rw [h2, ArithmeticFunction.moebius_sq]
+              split_ifs <;> simp
+            rw [hmsq]
+            split_ifs <;> norm_num
+          have hτ : ((Nat.divisors k).card : ℝ) ≤ k := by
+            exact_mod_cast divisors_card_le_self k (by omega)
+          calc (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+                ((k : ℝ) * (Nat.totient k : ℝ))
+              ≤ (1 : ℝ) * k / ((k : ℝ) * (Nat.totient k : ℝ)) := by
+                apply div_le_div_of_nonneg_right _ (by positivity)
+                calc (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ)
+                    ≤ 1 * k := by
+                      apply mul_le_mul hμ hτ (by positivity) (by norm_num)
+                  _ = (1 : ℝ) * k := by ring
+            _ = (1 : ℝ) / (Nat.totient k : ℝ) := by
+                field_simp
+        calc ∑ k ∈ Finset.Icc 1 X,
+              ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 * ((Nat.divisors k).card : ℝ) /
+                  ((k : ℝ) * (Nat.totient k : ℝ)))
+            ≤ ∑ k ∈ Finset.Icc 1 X, (1 : ℝ) / (Nat.totient k : ℝ) :=
+              Finset.sum_le_sum hcrude
+          _ ≤ Real.exp 1 * (1 + Real.log X) := sum_inv_totient_le_exp_mul_one_add_log X
+    _ = Real.exp 1 * (1 + Real.log X) ^ 3 := by ring
