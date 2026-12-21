@@ -637,4 +637,428 @@ theorem sg_brun_lower_bound :
     exact h
   exact hmul.trans hcount' 
 
+/-! ## The corollary: `Ω(n(2n+1)) = O(log log n)` along an unbounded sequence
+
+The honest content of a positive survivor count (`docs/sg_brun_sieve.md` §2.4
+item 5): since survivors have all prime factors of `n(2n+1)` above `z`, and
+`n(2n+1) ≤ 3x²`, the prime-factor count is at most `log(3x²)/log z`, which the
+parameter assembly controls by a constant multiple of `log log n` — *not* a
+bounded almost-prime. Small survivors escape the comparison (their `log log n`
+is too small), so the statement is for survivors in the upper dyadic range
+`(√x, x]`, which the count forces to be nonempty. -/
+
+/-- `log z ≥ W/2` — the lower half of the log-sandwich, needed for the
+factor-count conversion. -/
+theorem half_exp_le_log_sieveLevel (x : ℕ) (hx : 2560 ≤ Real.log (Real.log x)) :
+    sgBrunExponent x / 2 ≤ Real.log (sgBrunSieveLevel x) := by
+  have h1 := half_exp_le_sieveLevel x hx
+  have hW := sgBrunExponent_ge_two x hx
+  have hpos : (0:ℝ) < Real.exp (sgBrunExponent x) / 2 := by positivity
+  have hlog : Real.log (Real.exp (sgBrunExponent x) / 2) ≤
+      Real.log (sgBrunSieveLevel x) := Real.log_le_log hpos h1
+  have hexp : Real.log (Real.exp (sgBrunExponent x) / 2) =
+      sgBrunExponent x - Real.log 2 := by
+    rw [Real.log_div (by positivity) (by norm_num), Real.log_exp]
+  rw [hexp] at hlog
+  have h2l := log_two_lt_one
+  linarith
+
+/-- The factor count of a survivor's product: every prime factor of
+`n(2n+1)` exceeds `z`, so `(z+1)^Ω ≤ n(2n+1) ≤ 3x²`. -/
+theorem pow_succ_le_survivor_product {x z n : ℕ} (hsv : sgSurvivor x z n) (hn0 : n ≠ 0) :
+    (z + 1) ^ (n * (2 * n + 1)).primeFactorsList.length ≤ 3 * x ^ 2 := by
+  have hall : ∀ q ∈ (n * (2 * n + 1)).primeFactorsList, z + 1 ≤ q := by
+    intro q hq
+    have hpq : q.Prime := Nat.prime_of_mem_primeFactorsList hq
+    have hqdvd : q ∣ n * (2 * n + 1) := Nat.dvd_of_mem_primeFactorsList hq
+    by_contra hnot
+    have hqz : q ≤ z := by omega
+    exact hsv.2 q hpq hqz hqdvd
+  have hprodlow := pow_le_list_prod_of_forall_le (z + 1) _ hall
+  have hm0 : n * (2 * n + 1) ≠ 0 := mul_ne_zero hn0 (by omega)
+  rw [Nat.prod_primeFactorsList hm0] at hprodlow
+  have hub : n * (2 * n + 1) ≤ 3 * x ^ 2 := by
+    have hnx : n ≤ x := hsv.1
+    have h21 : 2 * n + 1 ≤ 2 * x + 1 := by omega
+    have hxn : x ≤ x ^ 2 := by
+      have h1x : 1 ≤ x := by
+        have h1n : 1 ≤ n := by omega
+        omega
+      calc x = x * 1 := by ring
+        _ ≤ x * x := Nat.mul_le_mul_left x h1x
+        _ = x ^ 2 := by ring
+    calc n * (2 * n + 1) ≤ x * (2 * x + 1) := Nat.mul_le_mul hnx h21
+      _ = 2 * x ^ 2 + x := by ring
+      _ ≤ 3 * x ^ 2 := by omega
+  exact hprodlow.trans hub
+
+/-- The real conversion: `Ω·log(z+1) ≤ log(3x²)`. -/
+theorem omega_log_mul_le {x z n : ℕ} (hsv : sgSurvivor x z n) (hn0 : n ≠ 0) :
+    ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * Real.log ((z : ℝ) + 1) ≤
+      Real.log (3 * (x : ℝ) ^ 2) := by
+  have h := pow_succ_le_survivor_product hsv hn0
+  have hpos1 : (0:ℝ) < ((z : ℝ) + 1) ^ (n * (2 * n + 1)).primeFactorsList.length := by
+    positivity
+  have hc1 : ((z + 1 : ℝ) ^ (n * (2 * n + 1)).primeFactorsList.length) ≤
+      (3 * x ^ 2 : ℝ) := by
+    have hcast : ((z + 1 : ℝ) ^ (n * (2 * n + 1)).primeFactorsList.length) =
+        (((z + 1) ^ (n * (2 * n + 1)).primeFactorsList.length : ℕ) : ℝ) := by
+      push_cast
+      ring
+    rw [hcast]
+    exact_mod_cast h
+  have hlog := Real.log_le_log hpos1 hc1
+  rw [Real.log_pow] at hlog
+  exact hlog
+
+/-- The exponential-eighteenth comparison: `exp(u/2) ≥ (u/36)^18` for `u ≥ 0`. -/
+theorem exp_half_ge_pow18 (u : ℝ) (hu : 0 ≤ u) : (u / 36) ^ 18 ≤ Real.exp (u / 2) := by
+  have key : u / 36 + 1 ≤ Real.exp (u / 36) := add_one_le_exp (u / 36)
+  have hnn36 : (0:ℝ) ≤ u / 36 + 1 := by linarith
+  have hpow : (u / 36 + 1) ^ 18 ≤ (Real.exp (u / 36)) ^ 18 :=
+    pow_le_pow_left₀ hnn36 key 18
+  have hexpand : (Real.exp (u / 36)) ^ 18 = Real.exp (u / 2) := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  rw [hexpand] at hpow
+  have hsmall : (u / 36) ^ 18 ≤ (u / 36 + 1) ^ 18 :=
+    pow_le_pow_left₀ (by linarith) (by linarith) 18
+  exact hsmall.trans hpow
+
+/-- The structural comparison: at positive `lx` with `llx^16 ≥ 1` and
+`lx² ≥ 2·36^18/c`, the rate dominates twice the square root,
+cross-multiplied. -/
+theorem brun_rate_comparison (lx llx c : ℝ) (hlx : 0 < lx) (hc : 0 < c)
+    (hll1 : 1 ≤ llx ^ 16) (hbig : 2 * 36 ^ 18 / c ≤ lx ^ 2) :
+    2 * Real.exp (lx / 2) * lx ^ 16 ≤ c * Real.exp lx * llx ^ 16 := by
+  have he18 := exp_half_ge_pow18 lx hlx.le
+  have hexp_split : Real.exp lx = Real.exp (lx / 2) * Real.exp (lx / 2) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hexp_pos : (0:ℝ) < Real.exp (lx / 2) := Real.exp_pos _
+  have hcore : 2 * lx ^ 16 ≤ c * llx ^ 16 * (lx / 36) ^ 18 := by
+    have hpow18 : (lx / 36) ^ 18 = lx ^ 18 / 36 ^ 18 := by rw [div_pow]
+    rw [hpow18]
+    have hkey : 2 * 36 ^ 18 ≤ c * llx ^ 16 * lx ^ 2 := by
+      have h1 : 2 * 36 ^ 18 ≤ c * lx ^ 2 := by
+        rw [div_le_iff₀ hc] at hbig
+        linarith
+      have h2 : c * lx ^ 2 ≤ c * llx ^ 16 * lx ^ 2 := by
+        have hstep : c * lx ^ 2 * 1 ≤ c * lx ^ 2 * llx ^ 16 :=
+          mul_le_mul_of_nonneg_left hll1 (by positivity)
+        have e1 : c * lx ^ 2 * 1 = c * lx ^ 2 := by ring
+        have e2 : c * lx ^ 2 * llx ^ 16 = c * llx ^ 16 * lx ^ 2 := by ring
+        rw [e1, e2] at hstep
+        exact hstep
+      exact h1.trans h2
+    have htarget : 2 * lx ^ 16 * 36 ^ 18 ≤ c * llx ^ 16 * lx ^ 18 := by
+      have h4 : c * llx ^ 16 * lx ^ 18 = lx ^ 16 * (c * llx ^ 16 * lx ^ 2) := by
+        have e : lx ^ 18 = lx ^ 16 * lx ^ 2 := by ring
+        rw [e]
+        ring
+      have h3 : 2 * lx ^ 16 * 36 ^ 18 = lx ^ 16 * (2 * 36 ^ 18) := by ring
+      rw [h3, h4]
+      exact mul_le_mul_of_nonneg_left hkey (by positivity)
+    have hA : (2:ℝ) ≤ c * llx ^ 16 * lx ^ 2 / 36 ^ 18 := by
+      rw [le_div_iff₀ (by positivity : (0:ℝ) < 36 ^ 18)]
+      exact hkey
+    have hB : 2 * lx ^ 16 ≤ (c * llx ^ 16 * lx ^ 2 / 36 ^ 18) * lx ^ 16 :=
+      mul_le_mul_of_nonneg_right hA (by positivity)
+    have hC : (c * llx ^ 16 * lx ^ 2 / 36 ^ 18) * lx ^ 16 =
+        c * llx ^ 16 * (lx ^ 18 / 36 ^ 18) := by ring
+    rw [hC] at hB
+    exact hB
+  calc 2 * Real.exp (lx / 2) * lx ^ 16
+      = (2 * lx ^ 16) * Real.exp (lx / 2) := by ring
+    _ ≤ (c * llx ^ 16 * (lx / 36) ^ 18) * Real.exp (lx / 2) :=
+        mul_le_mul_of_nonneg_right hcore hexp_pos.le
+    _ ≤ (c * llx ^ 16 * Real.exp (lx / 2)) * Real.exp (lx / 2) := by
+        apply mul_le_mul_of_nonneg_right ?_ hexp_pos.le
+        exact mul_le_mul_of_nonneg_left he18 (by positivity)
+    _ = c * Real.exp lx * llx ^ 16 := by
+        rw [hexp_split]
+        ring
+
+/-- The count dominates `√x` whenever `log log x ≥ 2560`, `log log x ≥ 1`, and
+`log x` exceeds the explicit constant `√(2·36^18/c)`. -/
+theorem count_gt_sqrt_of_large (x : ℕ) (hx : 2560 ≤ Real.log (Real.log x))
+    (hx1 : 1 ≤ Real.log (Real.log x))
+    (hxbig : Real.sqrt (2 * 36 ^ 18 /
+        (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4)) ≤ Real.log x) :
+    (Real.sqrt x : ℝ) < sgSurvivorCount x (sgBrunSieveLevel x) := by
+  have ⟨hpos, hnn⟩ := brun_log_pos_of_large x hx
+  have hcount := count_ge_quarter_eulerProduct_at_large x hx
+  have hrate := eulerProduct_quarter_ge_rate x hx
+  have hxnn : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  have hmul : (x : ℝ) * ((320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) *
+      (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16) ≤
+      (x : ℝ) * (sgEulerProduct (sgBrunSieveLevel x) / 4) :=
+    mul_le_mul_of_nonneg_left hrate hxnn
+  have hcount' : (x : ℝ) * (sgEulerProduct (sgBrunSieveLevel x) / 4) ≤
+      (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) := by
+    have h := hcount
+    rw [mul_div_assoc] at h
+    exact h
+  have hmain : (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) * (x : ℝ) *
+      (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16 ≤
+      (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) := by
+    have hrw : (x : ℝ) * ((320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) *
+        (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16) =
+        (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) * (x : ℝ) *
+          (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16 := by ring
+    rw [hrw] at hmul
+    exact hmul.trans hcount'
+  have hxpos : (0:ℝ) < x := by
+    have hx2 : 2 ≤ x := by
+      by_contra hcon
+      push Not at hcon
+      have hxle : x ≤ 1 := by omega
+      interval_cases x <;> norm_num at hx
+    have h1x : (1:ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+    linarith
+  have hsqrt_eq : Real.sqrt x = Real.exp (Real.log x / 2) := by
+    have e : Real.exp (Real.log x / 2) = Real.exp (Real.log (Real.sqrt x)) := by
+      congr 1
+      rw [Real.log_sqrt hxnn]
+    rw [e, Real.exp_log (Real.sqrt_pos.mpr hxpos)]
+  have hxeq : (x : ℝ) = Real.exp (Real.log x) := (Real.exp_log hxpos).symm
+  have hsqbig : 2 * 36 ^ 18 / (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) ≤
+      (Real.log x) ^ 2 := by
+    have h1 : (Real.sqrt (2 * 36 ^ 18 /
+        (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4))) ^ 2 ≤ (Real.log x) ^ 2 :=
+      pow_le_pow_left₀ (Real.sqrt_nonneg _) hxbig 2
+    rw [Real.sq_sqrt (by positivity)] at h1
+    exact h1
+  have hll1 : (1:ℝ) ≤ (Real.log (Real.log x)) ^ 16 := by
+    have h1p : (1:ℝ) ^ 16 ≤ (Real.log (Real.log x)) ^ 16 :=
+      pow_le_pow_left₀ (by norm_num) hx1 16
+    simpa using h1p
+  have hkey := brun_rate_comparison (Real.log x) (Real.log (Real.log x))
+    (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) hpos brun_const_pos hll1 hsqbig
+  rw [← hxeq, ← hsqrt_eq] at hkey
+  have hcmp : 2 * Real.sqrt x ≤ (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) *
+      (x : ℝ) * (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16 := by
+    rw [le_div_iff₀ (by positivity : (0:ℝ) < (Real.log x) ^ 16)]
+    exact hkey
+  have hsqrtpos : (0:ℝ) < Real.sqrt x := Real.sqrt_pos.mpr hxpos
+  calc (Real.sqrt x : ℝ) < 2 * Real.sqrt x := by linarith
+    _ ≤ (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4) * (x : ℝ) *
+        (Real.log (Real.log x)) ^ 16 / (Real.log x) ^ 16 := hcmp
+    _ ≤ sgSurvivorCount x (sgBrunSieveLevel x) := hmain
+
+/-- The exact cancellation as a standalone: `W·llx = lx/320`. -/
+theorem brun_exponent_mul_loglog (x : ℕ) (hx : 2560 ≤ Real.log (Real.log x)) :
+    Real.log (Real.log x) * sgBrunExponent x = Real.log x / 320 := by
+  have hnn : (0:ℝ) < Real.log (Real.log x) := (brun_log_pos_of_large x hx).2
+  have hWdef : sgBrunExponent x = Real.log x / (320 * Real.log (Real.log x)) := rfl
+  rw [hWdef]
+  field_simp
+
+/-- **The almost-prime corollary** (`docs/sg_brun_sieve.md` §2.4 item 5):
+eventually in `x`, there is a survivor `n` in the upper dyadic range
+`(√x, x]` whose prime-factor count is at most `3840·log log n`. This is the
+honest content of the positive survivor count — an `O(log log n)` factor
+count, *not* bounded almost-primes. -/
+theorem sg_brun_omega_corollary :
+    ∃ x₀ : ℕ, ∀ x ≥ x₀, ∃ n : ℕ,
+      Real.sqrt x < (n : ℝ) ∧ sgSurvivor x (sgBrunSieveLevel x) n ∧
+        ((n * (2 * n + 1)).primeFactorsList.length : ℝ) ≤
+          3840 * Real.log (Real.log n) := by
+  have htend : Tendsto (fun x : ℕ => Real.log (Real.log (x : ℝ))) atTop atTop :=
+    Real.tendsto_log_atTop.comp (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
+  have htend2 : Tendsto (fun x : ℕ => Real.log (x : ℝ)) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have ev1 : ∀ᶠ x : ℕ in atTop, 2560 ≤ Real.log (Real.log x) :=
+    htend.eventually_ge_atTop 2560
+  have ev3 : ∀ᶠ x : ℕ in atTop,
+      Real.sqrt (2 * 36 ^ 18 / (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4)) ≤
+        Real.log x :=
+    htend2.eventually_ge_atTop _
+  obtain ⟨x₀, hx₀⟩ := eventually_atTop.mp (ev1.and ev3)
+  refine ⟨x₀, fun x hxl => ?_⟩
+  have hx2560 : 2560 ≤ Real.log (Real.log x) := (hx₀ x hxl).1
+  have hxbig : Real.sqrt (2 * 36 ^ 18 /
+      (320 ^ 16 * Real.exp (-(56 + Real.log 3)) / 4)) ≤ Real.log x := (hx₀ x hxl).2
+  have hx1 : 1 ≤ Real.log (Real.log x) := by linarith
+  have hcnt := count_gt_sqrt_of_large x hx2560 hx1 hxbig
+  have ⟨hpos, hnn⟩ := brun_log_pos_of_large x hx2560
+  -- existence of a large survivor by counting
+  have hex : ∃ n : ℕ, Real.sqrt x < (n : ℝ) ∧ sgSurvivor x (sgBrunSieveLevel x) n := by
+    by_contra hcon
+    push Not at hcon
+    classical
+    have hsub : (Finset.Icc 1 x).filter (fun n => sgSurvivor x (sgBrunSieveLevel x) n) ⊆
+        Finset.Icc 1 ⌊Real.sqrt x⌋₊ := by
+      intro n hn
+      rw [Finset.mem_filter] at hn
+      obtain ⟨hnIcc, hnsv⟩ := hn
+      have hsmall : (n : ℝ) ≤ Real.sqrt x := by
+        by_contra hlg
+        push Not at hlg
+        exact hcon n hlg hnsv
+      have hfloor : n ≤ ⌊Real.sqrt x⌋₊ := Nat.le_floor hsmall
+      exact Finset.mem_Icc.mpr ⟨Finset.mem_Icc.mp hnIcc |>.1, hfloor⟩
+    have hcardle : sgSurvivorCount x (sgBrunSieveLevel x) ≤ ⌊Real.sqrt x⌋₊ := by
+      have h1 : sgSurvivorCount x (sgBrunSieveLevel x) =
+          ((Finset.Icc 1 x).filter (fun n => sgSurvivor x (sgBrunSieveLevel x) n)).card := rfl
+      rw [h1]
+      calc ((Finset.Icc 1 x).filter (fun n => sgSurvivor x (sgBrunSieveLevel x) n)).card
+          ≤ (Finset.Icc 1 ⌊Real.sqrt x⌋₊).card := Finset.card_le_card hsub
+        _ = ⌊Real.sqrt x⌋₊ := by rw [Nat.card_Icc]; omega
+    have hfloorle : (⌊Real.sqrt x⌋₊ : ℝ) ≤ Real.sqrt x :=
+      Nat.floor_le (Real.sqrt_nonneg _)
+    have hcast : (sgSurvivorCount x (sgBrunSieveLevel x) : ℝ) ≤ (⌊Real.sqrt x⌋₊ : ℝ) := by
+      exact_mod_cast hcardle
+    linarith
+  obtain ⟨n, hnlarge, hnsv⟩ := hex
+  refine ⟨n, hnlarge, hnsv, ?_⟩
+  -- the Ω chain
+  have hn0 : n ≠ 0 := by
+    have hsp : (0:ℝ) ≤ Real.sqrt x := Real.sqrt_nonneg _
+    have : (0:ℝ) < n := by linarith
+    exact_mod_cast this.ne'
+  have hz3 := three_le_sieveLevel x hx2560
+  have h1 := omega_log_mul_le hnsv hn0
+  have h2 := half_exp_le_log_sieveLevel x hx2560
+  have hW2 := sgBrunExponent_ge_two x hx2560
+  have hWpos : (0:ℝ) < sgBrunExponent x := by linarith
+  have hlogz1 : Real.log (sgBrunSieveLevel x) ≤ Real.log ((sgBrunSieveLevel x : ℝ) + 1) := by
+    apply Real.log_le_log
+    · have : (0:ℝ) < (sgBrunSieveLevel x : ℝ) := by
+        have hz3r : (3:ℝ) ≤ sgBrunSieveLevel x := by exact_mod_cast hz3
+        linarith
+      exact this
+    · linarith
+  -- Ω·(W/2) ≤ log(3x²)
+  have h3 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) *
+      (sgBrunExponent x / 2) ≤ Real.log (3 * (x : ℝ) ^ 2) := by
+    have hnn0 : (0:ℝ) ≤ ((n * (2 * n + 1)).primeFactorsList.length : ℝ) := by positivity
+    have hmul : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * (sgBrunExponent x / 2) ≤
+        ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * Real.log ((sgBrunSieveLevel x : ℝ) + 1) := by
+      apply mul_le_mul_of_nonneg_left ?_ hnn0
+      linarith
+    exact hmul.trans h1
+  -- log(3x²) ≤ 3lx
+  have h4 : Real.log (3 * (x : ℝ) ^ 2) ≤ 3 * Real.log x := by
+    have hxp : (0:ℝ) < x := by
+      have hx2 : 2 ≤ x := by
+        by_contra hcon2
+        push Not at hcon2
+        have hxle : x ≤ 1 := by omega
+        interval_cases x <;> norm_num at hx2560
+      have h1x : (1:ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+      linarith
+    have hsplit : Real.log (3 * (x : ℝ) ^ 2) = Real.log 3 + 2 * Real.log x := by
+      rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+      ring
+    have h32 : Real.log 3 ≤ Real.log x := by
+      have hsq := brun_log_ge_quarter_sq x hx2560
+      have h3l := log_three_lt_two
+      nlinarith
+    linarith
+  -- Ω·W ≤ 6·lx
+  have h5 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * sgBrunExponent x ≤
+      6 * Real.log x := by
+    have e : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * sgBrunExponent x =
+        2 * (((n * (2 * n + 1)).primeFactorsList.length : ℝ) * (sgBrunExponent x / 2)) := by ring
+    rw [e]
+    linarith [h3, h4]
+  -- Ω·lx/320 ≤ 6·llx·lx via the exact cancellation
+  have hcan := brun_exponent_mul_loglog x hx2560
+  have h6 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * (Real.log x / 320) ≤
+      6 * Real.log x * Real.log (Real.log x) := by
+    have hmul := mul_le_mul_of_nonneg_left h5 (le_of_lt hnn)
+    have e1 : Real.log (Real.log x) *
+        (((n * (2 * n + 1)).primeFactorsList.length : ℝ) * sgBrunExponent x) =
+        ((n * (2 * n + 1)).primeFactorsList.length : ℝ) *
+          (Real.log (Real.log x) * sgBrunExponent x) := by ring
+    have e2 : Real.log (Real.log x) * (6 * Real.log x) = 6 * Real.log x * Real.log (Real.log x) := by ring
+    rw [e1, e2, hcan] at hmul
+    exact hmul
+  -- cancel lx: Ω ≤ 1920·llx
+  have h7 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) ≤
+      1920 * Real.log (Real.log x) := by
+    have e1 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) * (Real.log x / 320) =
+        (((n * (2 * n + 1)).primeFactorsList.length : ℝ) / 320) * Real.log x := by ring
+    have e2 : 6 * Real.log x * Real.log (Real.log x) =
+        (6 * Real.log (Real.log x)) * Real.log x := by ring
+    rw [e1, e2] at h6
+    have h7' : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) / 320 ≤
+        6 * Real.log (Real.log x) :=
+      le_of_mul_le_mul_right h6 hpos
+    have h8 := mul_le_mul_of_nonneg_right h7' (by norm_num : (0:ℝ) ≤ 320)
+    have e3 : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) / 320 * 320 =
+        ((n * (2 * n + 1)).primeFactorsList.length : ℝ) := by field_simp
+    have e4 : 6 * Real.log (Real.log x) * 320 = 1920 * Real.log (Real.log x) := by ring
+    rw [e3, e4] at h8
+    exact h8
+  -- llx ≤ 2·lln for the large survivor
+  have hnpos : (0:ℝ) < n := by
+    have hsp : (0:ℝ) ≤ Real.sqrt x := Real.sqrt_nonneg _
+    linarith
+  have hln : Real.log x / 2 < Real.log n := by
+    have hsqrtlog : Real.log (Real.sqrt x) = Real.log x / 2 := Real.log_sqrt (Nat.cast_nonneg x)
+    have hlt : Real.log (Real.sqrt x) < Real.log n :=
+      Real.log_lt_log (Real.sqrt_pos.mpr (by
+        have hx2 : 2 ≤ x := by
+          by_contra hcon2
+          push Not at hcon2
+          have hxle : x ≤ 1 := by omega
+          interval_cases x <;> norm_num at hx2560
+        have h1x : (1:ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+        linarith)) hnlarge
+    rw [hsqrtlog] at hlt
+    exact hlt
+  have hlln : Real.log (Real.log x) - Real.log 2 < Real.log (Real.log n) := by
+    have hposhalf : (0:ℝ) < Real.log x / 2 := by linarith
+    have hlt2 : Real.log (Real.log x / 2) < Real.log (Real.log n) :=
+      Real.log_lt_log hposhalf hln
+    have heq : Real.log (Real.log x / 2) = Real.log (Real.log x) - Real.log 2 := by
+      rw [Real.log_div (by linarith) (by norm_num)]
+    rw [heq] at hlt2
+    exact hlt2
+  have hlln1 : (1:ℝ) ≤ Real.log (Real.log n) := by
+    have h2l := log_two_lt_one
+    linarith
+  have hll_double : Real.log (Real.log x) ≤ 2 * Real.log (Real.log n) := by
+    have h2l := log_two_lt_one
+    linarith
+  have hfinal : ((n * (2 * n + 1)).primeFactorsList.length : ℝ) ≤
+      3840 * Real.log (Real.log n) := by
+    have hmul := mul_le_mul_of_nonneg_left hll_double (by positivity :
+      (0:ℝ) ≤ ((n * (2 * n + 1)).primeFactorsList.length : ℝ))
+    have e : (0:ℝ) ≤ (0:ℝ) := le_rfl
+    linarith [h7]
+  exact hfinal
+
+/-- **The infinitude packaging**: unboundedly many `n` have `Ω(n(2n+1))` at
+most a constant multiple of `log log n` — the honest answer to what the
+positive survivor count is worth. Not bounded almost-primes: the factor count
+grows, slowly, with `n`. -/
+theorem sg_brun_omega_unbounded :
+    ∀ B : ℕ, ∃ n : ℕ, B ≤ n ∧
+      ((n * (2 * n + 1)).primeFactorsList.length : ℝ) ≤
+        3840 * Real.log (Real.log n) := by
+  obtain ⟨x₀, hx₀⟩ := sg_brun_omega_corollary
+  intro B
+  obtain ⟨n, hnlarge, hnsv, homega⟩ := hx₀ (x₀ + B ^ 2 + 1) (by omega)
+  refine ⟨n, ?_, homega⟩
+  have hB : (B : ℝ) < Real.sqrt (x₀ + B ^ 2 + 1 : ℕ) := by
+    have hsq : (B : ℝ) ^ 2 < ((x₀ + B ^ 2 + 1 : ℕ) : ℝ) := by
+      have h1 : ((x₀ + B ^ 2 + 1 : ℕ) : ℝ) = x₀ + B ^ 2 + 1 := by push_cast; ring
+      rw [h1]
+      have hBnn : (0:ℝ) ≤ x₀ := Nat.cast_nonneg _
+      nlinarith
+    have hlt := (lt_sqrt (x := (B : ℝ)) (y := ((x₀ + B ^ 2 + 1 : ℕ) : ℝ))
+      (Nat.cast_nonneg B)).mpr ?_
+    · exact hlt
+    · push_cast at hsq ⊢
+      convert hsq using 2
+  have : (B : ℝ) < n := hB.trans hnlarge
+  have hnat : B < n := by exact_mod_cast this
+  omega
+
 end PsiQ2
