@@ -1474,3 +1474,7 @@ import PsiQ2.SophieGermain.LowerBound.ChenMap
 #print axioms PsiQ2.weighted_remainder_factorisation
 #print axioms PsiQ2.wellFactorableBV_obligation
 #print axioms PsiQ2.wellFactorable_one
+#print axioms PsiQ2.wellFactorable_degenerate_collapse
+#print axioms PsiQ2.wellFactorable_pointwise_le_one
+#print axioms PsiQ2.wellFactorable_support
+#print axioms PsiQ2.msWellFactorable_iff_wellFactorable

@@ -1,6 +1,6 @@
 # PsiQ2 statement fingerprint
 # pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
-# entries: 2679
+# entries: 2683
 @@DECL PsiQ2.AAIStatement
 Prop
 @@VALUE
@@ -62648,6 +62648,9 @@ fun x lam D =>
     HMul.hMul.{0, 0, 0} (lam r) (PsiQ2.msRemainder x r)
 @@ENDVALUE
 @@END
+@@DECL PsiQ2.msWellFactorable_iff_wellFactorable
+∀ {lam : ℕ → ℝ} {R : ℝ}, LE.le.{0} 1 R → (PsiQ2.MSWellFactorable lam R ↔ PsiQ2.WellFactorable lam R)
+@@END
 @@DECL PsiQ2.mulAutCyclicZModEquivUnits
 (p : ℕ) → MulEquiv.{0, 0} (MulAut.{0} (PsiQ2.cyclicZMod p)) (Units.{0} (ZMod p))
 @@VALUE
@@ -84628,8 +84631,27 @@ Prop
                               (HDiv.hDiv.{0, 0, 0} (↑x) (HPow.hPow.{0, 0, 0} (Real.log ↑x) 10))
 @@ENDVALUE
 @@END
+@@DECL PsiQ2.wellFactorable_degenerate_collapse
+∀ {lam : ℕ → ℝ} {D : ℝ},
+  PsiQ2.WellFactorable lam D →
+    LE.le.{0} 1 D →
+      ∃ α c,
+        (∀ (m : ℕ), LE.le.{0} (abs.{0} (α m)) 1) ∧
+          (∀ (m : ℕ), LT.lt.{0} D ↑m → Eq.{1} (α m) 0) ∧
+            LE.le.{0} (abs.{0} c) 1 ∧
+              ∀ (d : ℕ), LE.le.{0} 1 d → Eq.{1} (lam d) (HMul.hMul.{0, 0, 0} (α d) c)
+@@END
 @@DECL PsiQ2.wellFactorable_one
 ∀ (D : ℝ), LE.le.{0} 1 D → PsiQ2.WellFactorable (fun d => ite.{1} (Eq.{1} d 1) 1 0) D
+@@END
+@@DECL PsiQ2.wellFactorable_pointwise_le_one
+∀ {lam : ℕ → ℝ} {D : ℝ},
+  PsiQ2.WellFactorable lam D → LE.le.{0} 1 D → ∀ (d : ℕ), LE.le.{0} (abs.{0} (lam d)) 1
+@@END
+@@DECL PsiQ2.wellFactorable_support
+∀ {lam : ℕ → ℝ} {D : ℝ},
+  PsiQ2.WellFactorable lam D →
+    LE.le.{0} 1 D → ∀ {d : ℕ}, LE.le.{0} 1 d → LT.lt.{0} D ↑d → Eq.{1} (lam d) 0
 @@END
 @@DECL PsiQ2.width_constant_sq_le_sgMDyadic
 ∀ {x M : ℕ},
