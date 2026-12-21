@@ -1,0 +1,440 @@
+# The Chen bridge: obligations, interfaces, and the machine-checked map
+
+Brief 48 workstream document. This file is the audit and design artifact for the
+bridge between the project's unconditional machinery (Briefs 44/45/47) and the
+analytic inputs of a Chen-type theorem. **No analytic estimate is proved here; no
+Chen-type theorem is claimed; the conditional/unconditional distinction is
+load-bearing throughout.**
+
+**Sources read for this document** (all opened and read during Brief 48, none from
+memory or secondary summary alone):
+
+- **[MS2017]** K. Matomäki and X. Shao, *Vinogradov's three primes theorem with
+  almost twin primes*, Compositio 153 (2017), 1220–1256; arXiv:1512.03213 —
+  re-read fresh: Hypothesis 6.3, Theorem 6.4, and the whole of Appendix A
+  (pages 15–16 and 29–33 of the arXiv PDF).
+- **[Iwaniec1980]** H. Iwaniec, *A new form of the error term in the linear
+  sieve*, Acta Arith. 37 (1980), 307–320 — read from the publisher scan
+  (bibliotekanauki.pl, CC-BY), all eight scanned spreads.
+- **[FI2010]** J. Friedlander and H. Iwaniec, *Opera de cribro*, AMS Colloquium
+  57, 2010, chapter 12 — the AMS edition is paywalled; read through Google
+  Books snippet view (the search-index extracts of pages 252–257, including
+  Definition 12.1 and equation (12.90)) cross-checked against the verbatim
+  restatement of Theorems 12.19/12.20 in [MS2017] Lemma A.1. **This is a
+  documented partial access: the snippets establish the definitions and the
+  factorization lemma but not every line of the theorems' hypotheses; where a
+  fidelity point rests on snippet evidence it is flagged as such.**
+
+## 1. The obligation decomposition
+
+### 1.1 What `ChenWeightedSieveInput` actually bundles
+
+The existing input (`ConditionalChen.lean`, Brief 44) is:
+
+```
+∃ z y : ℕ → ℕ,  (∀ x, z x ≤ y x) ∧ (∀ᶠ x, 2x+1 < z x · (y x)³) ∧ (z → ∞) ∧
+  ∀ᶠ x, (chenExceptions x (z x) (y x)).card < chenWeightedSum x (z x) (y x)
+```
+
+One opaque positivity comparison. In the literature — re-read, not remembered —
+this single comparison is the concatenation of every analytic and combinatorial
+step of [MS2017] Appendix A. Decomposed, a proof of it must discharge the
+following distinct obligations. For each: the moduli, the ranges, the level of
+distribution, and exactly where well-factorability enters.
+
+**O1 — The linear sieve lower bound for the main sifted sum (the sieve core).**
+The quantity `S(A, z)` with `A` the sequence of values `L₂(n)` weighted by
+`ωₙ·1_{L₁(n) prime}` — for the Sophie Germain instance, the values `2p+1` with
+`p` prime — at sifting level `z = x^{1/10}` must be lower-bounded by
+`X·V(z)·(f(s) − o(1))` minus a remainder. The sieve parameter is
+`s = log D / log z` with distribution level `D = x^{1/2−ε}`, hence
+`s = 5 − 10ε` ([MS2017] §A.3). **Where well-factorability enters**: the
+remainder of the linear sieve in the needed form is not the classical
+`Σ_{d<D, d|P(z)} |r(A,d)|` but the Iwaniec form
+`Σ_{l<L(ε)} Σ_{d|P(z)} λ±_l(d) r(A,d)` with `λ±_l` well-factorable of level `D`
+and `L(ε) = e^{1/ε³}` ([MS2017] Lemma A.1, citing [FI2010] Thms 12.19/12.20;
+primary source [Iwaniec1980] Theorem 1). This is the **largest single missing
+piece everywhere** — the machine does not exist in this project, and (Brief 46)
+the external formalization covers only the classical-remainder form.
+
+**O2 — The distribution input for the sifted sequence (the analytic rock).**
+Applying O1 requires control of the remainder terms `r(A, d) = |A_d| − g₁(d)/d·X`.
+The exact nature of the condition, verified: `m = 2p+1 ≡ 0 (mod d)` is the
+condition `p ≡ −2⁻¹ (mod d)` on the **prime** `p` — for odd squarefree `d`
+coprime to the shift determinant, exactly one residue class modulo `d`.
+Therefore `|A_d|` counts **primes in an arithmetic progression**,
+`π(x; d, a)`-type, and the main term is `π(x)/φ(d)`-shaped — the dimension-1
+density `g₁(d)/d` with `g₁` multiplicative, `g₁(p) = p/(p−1)`-shaped at primes
+not dividing the determinant ([MS2017] §A.3 exact formula:
+`g₁(d) = d·φ(u₁)/φ(u₁d)` for `(d, u₂(u₂v₁−u₁v₂)) = 1`, else `0`).
+**Why the tier-1 shortcut cannot apply**: in the Brun machine of Briefs 45/47
+the sifted sequence is the integers `n ≤ x`, which are *exactly*
+equidistributed in arithmetic progressions — `#{n ≤ x : d|n} = ⌊x/d⌋` with
+error `< 1`, no analytic input at all. Here the underlying sequence is indexed
+by primes, and its equidistribution across residue classes modulo `d`, *on
+average over* `d < x^{1/2−ε}`, weighted by well-factorable coefficients, is
+precisely the Bombieri–Vinogradov-type input — deep analytic number theory.
+**Moduli**: squarefree `d | P(z)`, so all prime factors below `x^{1/10}`;
+**level**: `D = x^{1/2−ε}` (the convolution-weighted level, not the pointwise
+level); **uniformity**: the estimate must hold with the well-factorable weight
+`λ` of Hypothesis 6.3(1) — both for `λ` itself well-factorable of level
+`x^{1/2−ε}` *and* for the convolution forms `1_{p∈[P,P')} ∗ λ'` with `λ'`
+well-factorable of level `x^{1/2−ε}/P`, `P ∈ [x^{1/10}, x^{1/3−ε}]` — the
+second shape is what the correction sum S2 consumes.
+
+**O3 — The switched correction sums T1, T2 (the type-II content).**
+The triple-product correction terms of Chen's weight are not estimated directly
+— they are **switched**: for `j ∈ {1,2}`, `Tj` counts values `L₁(n)` (primes,
+for our instance) such that `L₂(n) ∈ B_j`, where `B₁`, `B₂` are the
+three-prime-factor ranges of Hypothesis 6.3(2) (`B₁`: `p₁ ∈ [x^{1/10},
+x^{1/3−ε})`, `p₂ ∈ [x^{1/3−ε}, (L₂(2x)/p₁)^{1/2}]`, `p₃ ≥ x^{1/10}`; `B₂`: both
+`p₁, p₂ ≥ x^{1/3−ε}`). The switched sequence is then sieved with sifting level
+`x^{1/6}` — note, a *different* level than the main sieve — giving sieve
+parameter `s = 3 − 6ε`, and upper-bounded by the linear sieve **upper** bound
+`F(3−6ε)` ([MS2017] §A.4). **Where well-factorability enters**: the same
+well-factorable remainder form, now applied to the switched sequence. **The
+distribution input it consumes**: Hypothesis 6.3(2) — the distribution of the
+*almost-prime values* `L₂(n) ∈ B_j` in arithmetic progressions modulo `d | P(x^{1/6})`
+— a type-II/bilinear estimate, strictly harder than O2 in kind: it is not a
+primes-in-APs statement at all but a bilinear-form distribution statement, plus
+Hypothesis 6.3(3) (the non-concentration of `ω` in `B_j`, which for `ω = 1` is
+the count (6.3), itself a prime-number-theorem-scale asymptotic).
+
+**O4 — The exception count (the elementary obligation).**
+The weighted parenthesis is positive only if `m = P₂` or `p² | m` for some
+`x^{1/10} ≤ p < x^{1/3−ε}` ([MS2017] §A.2, verbatim). The exceptions of the
+latter type are asserted `O(x^{0.9})` in one sentence with no proof in the
+paper. **Moduli**: squares of primes in `[z, y)`; **ranges**: `m` in the sifted
+support; **no distribution input whatsoever** — see §4, where this obligation
+is verified on paper as elementary and is this brief's one unconditional
+theorem target.
+
+**O5 — The finite combinatorics (already machine-checked).**
+The weighting device itself (positive weight + no small factors + squarefree
+in `[z,y)` ⟹ `P₂`), the assembly comparison (weighted sum exceeding exception
+count forces a positive-weight non-exception), the numerology `N < z·y³`.
+These are Brief 44's `ChenWeight.lean`/`ConditionalChen.lean`, proved. The
+final numerology `f(5) − ½∫F − (3/5)F(3)·(½δ(B₁) + δ(B₂)) > 0` ([MS2017] §A.5,
+citing [HR1974] ch. 11) is a computation about the sieve functions — a further
+elementary-but-heavy obligation the literature discharges by citation.
+
+### 1.2 The shape of the decomposition
+
+O1 is a *sieve machine* obligation; O2/O3 are *distribution* obligations; O4 is
+*finite counting*; O5 is *done*. The decisive structural fact for the
+stratification (§3): **O2/O3 do not connect to the weighted sum directly —
+they connect only through O1**. The linear sieve machine is the connective
+tissue: it is what turns distribution-level information into sieve-output-level
+bounds. Its absence is therefore not one missing piece among others — it is the
+missing span through which every analytic input must pass.
+
+## 2. The literature comparison — implication analysis
+
+The question, answered by analysis rather than adjectives: what is the exact
+relationship between the published [MS2017] Theorem 6.4 and the project's
+`ChenWeightedSieveInput`?
+
+### 2.1 The two statements, side by side
+
+**Theorem 6.4** (re-read, verbatim shape): there exist `δ₀, ε, x₀ > 0` such
+that for any non-negative `(ωₙ)`, any admissible pair `L = {L₁, L₂}` with
+coefficients `1 ≤ uᵢ, vᵢ ≤ x^{o(1)}` satisfying Hypothesis 6.3, and `x ≥ x₀`:
+
+```
+∑_{x ≤ n < 2x, L₁(n)∈P, L₂(n)=P₂, q|L₂(n) ⟹ q ≥ x^{1/10}} ωₙ
+    ≥ δ₀·𝔖(ℒ)/(log x)² · ∑_{x ≤ n < 2x} ωₙ − O(x^{0.9} max ωₙ)
+```
+
+**The input** (verbatim shape, §1.1): existence of parameter functions `z, y`
+with the numerology `2x+1 < z·y³` eventually and the eventual strict comparison
+`exceptions < weightedSum`, for the *direct* sequence values `2p+1`, `p ≤ x`.
+
+### 2.2 Material differences, enumerated
+
+1. **The quantity compared.** Theorem 6.4 is a statement about the *output*:
+   the weighted count of `n` with `L₂(n)` already a rough `P₂`. The input is a
+   statement about the *internal mechanism*: Chen's weighted sum compared to
+   the squarefull-exception count, before the combinatorial conclusion is
+   drawn. The theorem statement nowhere exposes the weighted sum. What the
+   theorem's **proof** (Appendix A) establishes is precisely the mechanism
+   comparison: `S ≫ 𝔖(ℒ)/(log x)²·Σωₙ` (positive scale `x/(log x)²` for
+   `ω = 1`) while the exceptions are `O(x^{0.9})` — the comparison the input
+   abstracts. **The input is therefore a faithful abstraction of the proof's
+   internal comparison, not of the theorem's statement.**
+2. **The domain.** Theorem 6.4 is dyadic (`x ≤ n < 2x`) and — for the Sophie
+   Germain instance — is applied through the shifted pair `{n+1, 2n+3}` (the
+   shift forced by the stated constraint `1 ≤ vᵢ`; the route document §2.2
+   verified `v₁` enters only through the determinant `u₂v₁ − u₁v₂ ≠ 0`). The
+   input is stated directly over primes `p ≤ x` in `[1, x]`. The shift is
+   mathematically inessential (writing `p = n+1`, the shifted dyadic sum *is*
+   over primes in a dyadic range), but it is a real transformation: passing
+   between the input's `[1,x]` prime indexing and the theorem's dyadic shifted
+   indexing requires the dyadic decomposition and reindexing bookkeeping, not
+   zero work.
+3. **The quantifier structure.** The input asserts existence of parameter
+   *functions* `z(x), y(x)` with eventual properties — weaker than naming the
+   literature's explicit `z = x^{1/10}`, `y = x^{1/3−ε}` but existential in
+   compensation. The numerology check at the literature's values:
+   `z·y³ = x^{1/10}·x^{1−3ε} = x^{1.1−3ε}`, which exceeds `2x+1` eventually
+   (exponent `1.1 − 3ε > 1` for `ε < 1/30`, and the published `ε` is small) —
+   **the input's numerology constraint is satisfied at the literature's
+   parameters**, verified. Also `z ≤ y` (`x^{1/10} ≤ x^{1/3−ε}` eventually) and
+   `z → ∞` both hold.
+4. **Effectiveness.** Theorem 6.4's constants are ineffective (Siegel-zero
+   obstruction — the route document §2.3 records that no explicit twin/SG
+   Chen theorem exists in the literature). The input demands only the eventual
+   strict inequality — consistent with ineffectivity, since the existential
+   `x₀` absorbs it. No quantitative conflict.
+5. **Hypothesis 6.3 is not a theorem — it is the input bundle.** Theorem 6.4
+   is *conditional* on Hypothesis 6.3. For the integer sequence `ω = 1`, the
+   hypothesis parts are themselves the published-but-deep inputs: part (1) is
+   Bombieri–Vinogradov in well-factorable form; parts (2)–(3) are the type-II
+   distribution statements the classical Chen arguments prove inline. So even
+   the conditional comparison "Theorem 6.4 implies the input" inherits the full
+   analytic debt — the comparison is about the *architecture*, not about
+   reducing the debt.
+
+### 2.3 The verdict
+
+**Different — neither formulation implies the other without additional
+hypotheses or transformations, and the precise relationship is this:**
+
+- Theorem 6.4 *as stated* does not formally imply the input: its conclusion
+  conceals the weighted-sum-versus-exceptions comparison inside the proof, and
+  no statement-level argument recovers it (the output count could in principle
+  be positive through a mechanism other than the weight comparison). What does
+  imply the input is the **proof mechanism** of Appendix A — the lower bound
+  `S ≫ x/(log x)²`-scale of §A.3–A.5 together with the exception count
+  `O(x^{0.9})` of §A.2 — plus the shift/dyadic bookkeeping of §2.2 item 2. So
+  the correct citation for the input is not "Theorem 6.4" but "the argument of
+  [MS2017] Appendix A, instanced".
+- The input does not imply Theorem 6.4: it is non-quantitative (no rate, no
+  density factor `𝔖(ℒ)`), single-instance, and existential in its parameters —
+  strictly less information in every axis except the one that matters for the
+  project, namely that it is exactly the comparison the finite combinatorics
+  consumes.
+- In the axis the project cares about — *what remains to be formalized* — the
+  input is **weaker** than the full published argument: it discards the rate,
+  the singular series, the generality, and the explicit parameters. This is
+  deliberate: the input is the minimal positivity comparison the assembly
+  needs, no more.
+
+**Consequence for the stratification**: because the input lives at the
+proof-mechanism level, its decomposition must follow the proof's
+architecture — the layers of §3 are exactly the layers of Appendix A.
+
+## 3. The stratification design
+
+### 3.1 The decisive architectural fact
+
+Distribution-level hypotheses **cannot** reach the weighted sum in this project
+today, because the connective tissue — the linear sieve machine — does not
+exist in the project. A Bombieri–Vinogradov theorem, if it were formalized
+tomorrow, would plug into nothing: there is no machine-checked artifact that
+turns distribution in arithmetic progressions into lower bounds for sifted
+sums. Any architecture that places "distribution estimates" adjacent to "the
+Chen conclusion" in a diagram without materializing this span is papering over
+the central gap. The stratification therefore makes the span a first-class,
+named, visible object.
+
+### 3.2 The layers
+
+| Layer | Responsibility | Status in the project |
+|---|---|---|
+| L0 | Arithmetic sequence, local conditions, basic objects: `sgChenValues`, `sieveProduct`, the residue-class computations, admissibility | **Present** (Brief 44) |
+| L1 | Elementary combinatorics and factorisation algebra: the weighting device, the exception counting, convolution rearrangements | **Partially present** (Brief 44 device; this brief adds the exception count and the interface algebra) |
+| L2 | Sieve-output-level estimates and weighted Chen obligations: statements about `S(A,z)`, the weighted sum, the exception count comparison | **The re-anchored hypotheses live here** (this brief) |
+| L3 | **The bridge between analytic distribution information and sieve outputs — the missing span**: the linear sieve machine with well-factorable remainder | **Absent — named as the gap** |
+| L4 | Distribution-level propositions: large sieve, Siegel–Walfisz, well-factorable Bombieri–Vinogradov, type-I/II | **Absent — `Prop` catalogues only, no proofs, ever, in this brief** |
+
+### 3.3 The exact statement shapes
+
+Fixed before any proof is written; every cross-layer implication is either a
+proved Lean theorem or a named `Prop` gap — never adjacency.
+
+- **L4 → L3 interface (the consumption shape)**: distribution propositions are
+  stated as `Prop`s parameterized by sequence, modulus range, weight system,
+  and level — e.g. a well-factorable-BV proposition consumes a coefficient
+  boundedness/uniformity shape matching Hypothesis 6.3(1) exactly
+  (`(log x)⁻¹⁰`-scale averaged error under well-factorable weights of level
+  `x^{1/2−ε}`, including the convolution forms). **No L4 proposition is ever
+  hypothesized to imply an L2 conclusion directly.**
+- **L3 (the span)**: a single named `Prop` family — the linear sieve with
+  well-factorable remainder, in the shape of [MS2017] Lemma A.1 — declared as a
+  gap, referenced on both sides: the L2 hypotheses are exactly what the span's
+  conclusion would deliver, and the L4 propositions are exactly what its proof
+  would consume. The gap is visible because both sides mention it.
+- **L2 (the re-anchored hypotheses)**: sieve-output-level statements, each
+  named for the literature piece that would discharge it: the main sifted sum
+  lower bound (would follow from L3 + O2), the switched sums upper bounds
+  (L3 + O3), the exception count (discharged unconditionally at L1 in this
+  brief), the non-concentration counts.
+- **L1**: the proved algebra — unconditional theorems.
+- **The chain**: L2 hypotheses → weighted-sum positivity → Brief 44's existing
+  assembly → infinitude conclusion. Every step a theorem; the hypotheses
+  inspectable in the final theorem's type.
+
+### 3.4 The acceptance discipline
+
+A file of `Prop` definitions with a prose diagram is a catalogue, not a map.
+The test applied to everything this brief builds: reading the dependency
+structure of the final conditional theorem, it must be impossible to confuse
+the distribution estimates (L4) with the weighted Chen inequality (L2) — the
+missing L3 span must appear as an explicit hypothesis or gap declaration in the
+dependency chain, not be elided.
+
+## 4. The exception-side observation, verified on paper
+
+### 4.1 The claim and its precise scope
+
+The exceptions of the Chen argument, exactly as machine-checked in the
+project's definitions: values `m = 2p+1` (`p` prime, `p ≤ x`) coprime to
+`P(z)`, divisible by `q²` for some prime `q ∈ [z, y)`. The literature's
+one-sentence assertion: their number is `O(x^{0.9})` at `z = x^{1/10}`,
+`y = x^{1/3−ε}` — stated in [MS2017] §A.2 with **no proof**. The verification
+below supplies the proof, on paper, with every inequality written out, and —
+the substantive part — checks it against the actual exceptional set with its
+precise domain.
+
+### 4.2 The count for a fixed modulus
+
+Fix a prime `q ≥ z`. The exceptions divisible by `q²` correspond, through the
+injective parametrization `m = 2p+1 ↔ p` (`sgChenValues_card`, machine-checked),
+injectively to primes `p ≤ x` with `q² | 2p+1`. Dropping primality enlarges the
+count:
+
+```
+#{p ≤ x prime : q² | 2p+1} ≤ #{n ≤ x : 2n+1 ≡ 0 (mod q²)}
+```
+
+For `q` odd, `2` is invertible modulo `q²`, so the congruence `2n+1 ≡ 0` has
+**exactly one** solution class `n ≡ −2⁻¹ (mod q²)`. The number of integers in
+`[1, x]` in a single residue class modulo `q²` is at most `⌊x/q²⌋ + 1 ≤ x/q² + 1`.
+(The even prime `q = 2` contributes zero exceptions since `2p+1` is odd — the
+bound `x/4 + 1` would still apply harmlessly; in the application `z → ∞` so
+`q ≥ z ≥ 3` eventually anyway.) **No prime distribution input enters — the
+count is over all integers `n`, primality having been dropped.**
+
+### 4.3 The union bound
+
+Summing over primes `q ∈ [z, y)`, and enlarging the prime sum to all integers:
+
+```
+#exceptions ≤ Σ_{q prime ∈ [z,y)} (x/q² + 1)
+            ≤ x · Σ_{n ≥ z} 1/n²  +  #{q prime ∈ [z,y)}
+```
+
+The tail comparison `Σ_{n ≥ z} 1/n² ≤ 1/z² + ∫_z^∞ dt/t² = 1/z² + 1/z ≤ 2/z`
+(for `z ≥ 1`), and the prime count `< y` trivially:
+
+```
+#exceptions ≤ 2x/z + y
+```
+
+### 4.4 At the literature's parameters
+
+`z = x^{1/10}`, `y = x^{1/3−ε}`: the bound is `2x^{9/10} + x^{1/3−ε} =
+O(x^{0.9})` — **matching the paper's assertion exactly**, including the
+exponent. The literature's one-sentence claim is verified.
+
+### 4.5 The substantive check — the precise exceptional set
+
+The verification is not merely the generic divisibility count; the following
+properties of the *actual* exceptional set of the Chen argument are what make
+it apply:
+
+1. **The domain is the sifted support** — values coprime to `P(z)`. The count
+   above does not use the coprimality restriction at all: it bounds a superset
+   (all values `2p+1`, sifted or not). Correct direction — the actual
+   exceptions are a subset.
+2. **The multiplicity is one.** Each `m` in the support corresponds to exactly
+   one prime `p` (injectivity machine-checked). The literature's weighted
+   count with `ω = 1` is likewise multiplicity-free. No uniformity-in-weights
+   issue arises.
+3. **The range of `q` is the literature's exact range** `[z, y) = [x^{1/10},
+   x^{1/3−ε})` — no truncation or extension needed. The union bound is finite
+   and the parameter conditions used (`z ≥ 1`, primality of `q`) are exactly
+   the definition's.
+4. **The dyadic-versus-`[1,x]` discrepancy of §2.2 item 2 is immaterial here**:
+   the count over `[1,x]` bounds the count over any dyadic subrange.
+
+**Verdict: the obligation O4 is provable unconditionally in this brief**, in
+the machine-checkable form `card (chenExceptions x z y) ≤ 2x/z + y` (integer
+shapes to be fixed in WS4 — the real-valued form above is the content), with
+the asymptotic `O(x^{0.9})` comparison at the literature parameters as the
+separate eventual-hypothesis fact the re-anchored chain consumes.
+
+## 5. Literature formulations of well-factorability — the WS2 fidelity basis
+
+Established by reading; the line-by-line translation WS2 will implement.
+
+1. **[Iwaniec1980]** — the primary source, read in full. Theorem 1: the
+   remainder in the bilinear form `R^ν(A,M,N) = Σ_{l<exp(8ε^{-3})} Σ_{m<M}
+   Σ_{n<N} a^ν_{m,l} b^ν_{n,l} r(A, mn)`, coefficients 1-bounded, depending at
+   most on `M, N, ε`, level `D = MN`, and the constraint `mn | P(z)` may be
+   imposed. The factorization property (Remark 2, eq. (14)): for `z < D^{1/2}`,
+   `d | P(z)` in the support of the Rosser–Iwaniec weights, for **any** `M,N > 1`
+   with `MN = D`, one can write `d = d₁d₂` with `d₁ < M`, `d₂ < N` — the
+   universal quantification over decompositions of the level is the substance
+   of well-factorability. Error quality `E ≪ ε + ε^{-8}e^{K+L}(log D)^{-1/3}`.
+   The paper never uses the word "well-factorable" as a defined term — the
+   terminology was fixed later; the content is entirely present.
+2. **[FI2010] Definition 12.1** (snippet-verified, page 255): an arithmetic
+   function `λ(d)` is **well-factorable of level `D ≥ 1`** if for any
+   `M, N ≥ 1` with `MN = D` there are functions `α(m), β(n)` with `|α(m)| ≤ 1`,
+   `|β(n)| ≤ 1` supported on `m ≤ M`, `n ≤ N` such that
+   `λ(d) = Σ_{mn = d} α(m)β(n)` (equation (12.90), snippet-verified). The
+   factorization lemma of page 255 ("the same argument as in Lemma 12.16 …
+   every set `(D₁,…,D_r)` can be partitioned into two subsets") matches
+   Iwaniec's Remark 2. Theorems 12.19/12.20 (pages 255–257) are the upper/lower
+   linear sieve with the well-factorable remainder; their content as quoted in
+   [MS2017] Lemma A.1 is the operative form: `L(ε) = e^{1/ε³}` coefficient
+   systems, each well-factorable of level `D`.
+3. **[MS2017]** — the inline definition: `λ : ℕ ∩ [1, R] → [−1, 1]`, and for
+   any `S,T ≥ 1` with `ST = R`, `λ = γ ∗ δ` with 1-bounded `γ`, `δ` supported
+   on `[1,S]`, `[1,T]` respectively.
+
+**Formulation differences to be documented line-by-line in WS2** (already
+visible; the translation must preserve them honestly):
+
+- **(a)** MS explicitly requires `|λ| ≤ 1` pointwise on the whole of `[1,R]`;
+  FI Definition 12.1 as snippet-verified does not visibly impose it — and it
+  does not follow from the convolution form (a squarefree `d` has `2^{ω(d)}`
+  factorizations). Since the convolution factors may be chosen zero on
+  non-squarefree or out-of-support arguments in applications, the operative
+  difference is small but real: the MS form is a strictly stronger requirement
+  on the function. **The Lean definition must decide which it is faithful to,
+  and the docstrings must say.** WS2's design decision: implement the FI form
+  as the primitive (it is what the sieve produces) and the MS strengthening as
+  a marked predicate, with the implication one way machine-checked or
+  counterexampled.
+- **(b)** Support conventions: MS `λ` lives on `[1,R]` inclusive; Iwaniec's
+  remainder uses strict `m < M`, `n < N`; FI snippets show `m ≤ M`, `n ≤ N`.
+  Off-by-one in the level — must be exact in Lean.
+- **(c)** The number of coefficient systems: Iwaniec `exp(8ε^{-3})` vs MS/FI
+  `e^{1/ε³}` — same shape, different constant in the exponent; neither is
+  load-bearing for the interface but both are recorded.
+- **(d)** Level versus order: in all three sources the level `D` (size of the
+  factorized moduli) is the only parameter of well-factorability in the
+  2-factor form; the remainder carries additionally the finite count `L(ε)` of
+  coefficient systems and, in Iwaniec's original, the split `D = MN` itself.
+  No source in the read set uses an "order" parameter for the binary form;
+  should any `k`-fold generalization ever enter, the order is a separate
+  parameter and must never be conflated with the level — the Lean naming
+  enforces this by construction.
+
+## 6. WS1 checkpoint
+
+- [x] Obligation decomposition written: O1–O5, each with moduli, ranges,
+      levels, and the exact entry point of well-factorability.
+- [x] Literature comparison as implication analysis: verdict **different**,
+      with the precise mechanism-level relationship documented — not adjectives.
+- [x] The input's numerology verified consistent at the literature's parameters.
+- [x] Stratification fixed: L0–L4 with exact statement shapes and the
+      acceptance discipline.
+- [x] Exception observation verified on paper at the precise exceptional set:
+      **provable unconditionally**; target shape fixed.
+- [x] Well-factorable formulations read in all three sources; the differences
+      enumerated for WS2's line-by-line translation.
+
+The design is fixed. Lean work may begin.
