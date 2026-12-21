@@ -1170,3 +1170,84 @@ but no sieve.
    proof (the imprimitive bookkeeping pattern, Steps 1–4, read in full).
 5. Montgomery–Vaughan, *The large sieve* (Mathematika 1973, first pages):
    the sharp-constant context for G7 — not consumed here.
+
+### 9.8 The construction record (Brief 53, Workstream 2 — what was machine-checked, and where the fracture landed)
+
+*Added at the WS2 close. This section is the exact state of the project at
+the fracture; the next brief starts here.*
+
+**Machine-checked this brief, all at standard axioms, all exact constants**
+(`PsiQ2/SophieGermain/LowerBound/CoprimeReduction.lean`):
+
+*The variance identity — C1 complete, in classical consumable form.*
+
+- `moebius_divisor_sum_int` / `moebius_divisor_sum_complex`: the divisor-sum
+  Möbius detector `Σ_{d|m} μ(d) = 1[m = 1]`.
+- `moebius_coprime_detector`: `Σ_{e|(n,q)} μ(e) = 1[(n,q) = 1]` in operational
+  filter form (requires `1 ≤ q`).
+- `classSumZ` / `characterSum_eq_sum_classes`: regrouping `S(χ) = Σ_x χ(x)Z'(x)`.
+- `character_expansion_at_unit`: `φZ'(x) = Σ_χ χ⁻¹(x)S(χ)` exact at units,
+  via Brief-52's `inner_char_sum`.
+- `characterSum_one_eq` / `characterSum_one_eq_coprime_nat`: the principal
+  character extracts the coprime sum.
+- `deviation_expansion` / `scaled_deviation_expansion`: the non-principal
+  expansion of the scaled deviation.
+- `sum_character_points`: first orthogonality over points, from mathlib's
+  finite-ring character sums (`sum_eq_zero_of_ne_one`,
+  `sum_one_eq_card_units`, `ZMod.card_units_eq_totient`).
+- `variance_parseval_complex`: the dual Parseval,
+  `Σ_{x unit} ‖φZ'(x) − S(1)‖² = φ·Σ_{χ≠1} ‖S(χ)‖²` in ℂ.
+- `variance_identity_real`: unscaled and real-valued,
+  `φ(q)·Σ_{x unit} ‖Z'(x) − M‖² = Σ_{χ≠1} ‖S(χ)‖²`.
+- `units_filter_eq_image_coprime` / `sum_units_eq_sum_coprime_range`: the
+  reindexing of unit sums as coprime-natural sums.
+- `classSumNat` / `classSumZ_natCast`: the congruence bridge.
+- **`variance_identity_coprime_classes`: the classical form —
+  `φ(q)·Σ_{a coprime, a < q} ‖Z(q,a) − M_q‖² = Σ_{χ≠χ₀} ‖S(χ)‖²` — exactly
+  the literature's variance identity.**
+
+*The imprimitive reduction — C2 complete.*
+
+- `changeLevel_apply_coprime_nat`: induced characters agree with their
+  primitive inducer at coprime naturals.
+- `changeLevel_apply_eq_primitive_mul_detector`: the exact pointwise
+  decomposition `χ(n) = χ₀(n)·1[(n,q)=1]` in Möbius form.
+- `window_filter_dvd_eq_image` / `dilatedCharacterSum`: the dilation
+  machinery.
+- `characterSum_changeLevel_expansion`:
+  `S(χ) = Σ_{e|q} μ(e)χ₀(e)Tₑ(χ₀)` — exact.
+- `norm_sq_characterSum_changeLevel_le`:
+  `‖S(χ)‖² ≤ card(q.divisors)·Σ_{e|q} ‖Tₑ(χ₀)‖²` — the triangle inequality
+  plus counting Cauchy–Schwarz, weights absorbed pointwise.
+
+**What is NOT machine-checked — the fracture inventory, in dependency order.**
+
+1. **C3 — the arithmetic inputs (the dominant risk, unchanged from the
+   audit).** `Σ_{r≤R} r/φ(r) ≤ eR`, `Σ_{r≤R} 1/φ(r) ≤ e(1+log R)`,
+   `Σ τ² ≤ N(1+log N)⁴`, `φ(q₁r) ≥ φ(q₁)φ(r)`. None of these exists at the
+   pin in usable form; each is a divisor-sum manipulation of hundreds of
+   lines. This is the exact point the fracture ladder predicted.
+2. **C4 — the per-modulus and global assembly of part 1.** The pieces now
+   exist: the conductor reorganization (Brief 52), the variance identity
+   (C1), the per-character inequality (C2). The missing connective tissue:
+   summing the per-character inequality over non-principal characters via
+   the conductor grouping, distributing the divisor weights, applying the
+   character large sieve to each dilated sequence `Tₑ(χ₀)` — note each `Tₑ`
+   is a primitive-character sum of the diluted sequence `m ↦ a_{em}` over a
+   window of length `≤ N/e + 1`, so `characterLargeSieve_primary` applies to
+   it directly — and the absorption step consuming C3.
+3. **C5 — part 2 under the equidistribution hypothesis.** Untouched.
+4. **C6 — Proposition 7.4.** Untouched.
+
+**The honest assessment, stated at the fracture.** The audit's pricing
+(1900–3100 lines across 3–5 brief-scale workstreams) is confirmed by
+contact: C1+C2 cost roughly 500 lines of difficult Lean in this session,
+consistent with the 350–600 estimated. C3 remains the dominant risk and is
+genuinely new mathematics — there is no shortcut through cruder divisor
+bounds, because the absorption is exactly what keeps logarithms out of
+part 1's bracket. Rung (a) was not reached; the fracture leaves the project
+with the coprime reduction machine-checked and no sieve, precisely the
+fallback state the ladder described. The next brief should take C3 alone as
+its center of gravity: it is a self-contained body of divisor-sum
+formalization with no interaction with the sieve machinery, and C4's
+assembly is mechanical once it exists.

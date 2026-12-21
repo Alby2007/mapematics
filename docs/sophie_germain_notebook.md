@@ -1827,3 +1827,62 @@ relaxed one.
   the Gauss-norm-as-elementary derivation (the interface is discharged by
   mathlib's L-function-route theorem instead — an architectural choice the
   audit documented, logically at standard axioms either way).
+
+## Brief 53 — the coprime reduction (the first slice of the bilinear machinery)
+
+Brief 53 opened the bilinear/Bombieri–Vinogradov machinery (Option B of the
+Brief-51 decision document) with the coprime-form large sieve as its target.
+The brief's own audit — written before any proof work, against the literature
+read at the actual proof — found that the target is three to five brief-scale
+workstreams, not one: the coprime variance sieve's proof exists nowhere in the
+open literature in the needed form, and its arithmetic inputs (the divisor
+sums `Σ r/φ(r)`, `Σ 1/φ(r)`, `Σ τ²`) are genuinely new formalization. The
+fracture ladder fixed in advance was invoked: **the coprime reduction is
+machine-checked in full; the sieve itself is not.** Nothing here is a
+distribution estimate, nothing about primes in arithmetic progressions is
+proved, and the type-II estimate is untouched.
+
+- **What is proved** (`PsiQ2/SophieGermain/LowerBound/CoprimeReduction.lean`,
+  all at standard axioms, all exact constants).
+
+  *The variance identity, in classical form.*
+  `variance_identity_coprime_classes`: for `1 ≤ q`,
+
+      φ(q) · Σ_{(a,q)=1, a<q} ‖Z(q,a) − M_q‖²  =  Σ_{χ mod q, χ≠χ₀} ‖S(χ)‖²
+
+  where `Z(q,a)` is the coefficient sum over `n ≡ a (q)` in the window and
+  `M_q = φ(q)⁻¹·Σ_{(n,q)=1} aₙ` is the coprime mean. **Exact — an equality,
+  not an inequality** — and in exactly the shape the literature consumes.
+  The proof is the dual of Brief-52's Parseval: the primitive expansion at
+  units, first orthogonality over points (mathlib's finite-ring character
+  sums), then unscaling and the coprime-class reindexing.
+
+  *The imprimitive reduction.* `characterSum_changeLevel_expansion`: for `χ`
+  mod `q` induced by `χ₀` mod `d ∣ q`,
+
+      S(χ) = Σ_{e|q} μ(e) χ₀(e) Tₑ(χ₀)
+
+  exact, by the Möbius coprimality expansion `1[(n,q)=1] = Σ_{e|(n,q)} μ(e)`
+  and dilation multiplicativity — the precise point where divisor-function
+  losses enter the general-sequence theory. And
+  `norm_sq_characterSum_changeLevel_le`: `‖S(χ)‖² ≤ τ₀(q)·Σ_{e|q} ‖Tₑ(χ₀)‖²`,
+  the triangle inequality plus counting Cauchy–Schwarz.
+
+- **Why this is not the coprime large sieve.** Between the coprime reduction
+  and the sieve stands the divisor bookkeeping: the arithmetic inputs
+  `Σ_{r≤R} r/φ(r) ≤ eR`, `Σ_{r≤R} 1/φ(r) ≤ e(1+log R)`,
+  `Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴` — none at the pin, each hundreds of lines of
+  divisor-sum formalization — and the absorption step that consumes them.
+  That absorption is exactly what keeps logarithms out of the part-1 bracket,
+  so there is no cheaper path through cruder bounds. The audit's pricing
+  (1900–3100 lines total) was confirmed by contact: C1+C2 alone cost ~500.
+- **The sharp-constant separation, confirmed.** No step of the reduction
+  consumes the sharp `N + Q²`; the character sieve enters the (unbuilt)
+  assembly only as a black box whose constant passes through verbatim. The
+  canonical `largeSieve_obligation` stays an open, separate item.
+- **What remains open, un-obscured.** Everything downstream of the arithmetic
+  inputs: the coprime sieve parts 1 and 2, the type-II estimate, and the
+  frozen `bilinearDistribution_obligation`. The equidistribution hypothesis
+  in that obligation is an assumed hypothesis, not a theorem about primes;
+  Siegel–Walfisz — its discharge for the primes' own coefficient sequence —
+  remains the wall, untouched.

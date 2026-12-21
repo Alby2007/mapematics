@@ -773,3 +773,17 @@ finite character sums; none is a distribution estimate, nothing about primes
 in arithmetic progressions is proved, and Siegel–Walfisz is untouched. The
 bilinear distribution obligation and the canonical `largeSieve_obligation`
 remain open exactly as registered. Pointer note only.
+
+### 4.5h Bridge note (2026-12-21, Brief 53)
+
+Brief 53 opened the bilinear machinery and machine-checked the coprime
+reduction end to end (`PsiQ2/SophieGermain/LowerBound/CoprimeReduction.lean`):
+the variance identity in exact classical form
+(`variance_identity_coprime_classes`), the imprimitive expansion
+(`characterSum_changeLevel_expansion`) and the per-character divisor-weight
+inequality. The coprime large sieve itself is **not** proved — the fracture
+ladder of `docs/sg_character_large_sieve.md` §9.6 was invoked at the
+arithmetic inputs (C3), which remain the dominant cost and the next brief's
+center of gravity. All exact finite algebra about character sums; nothing
+distributional, nothing about primes in progressions; Siegel–Walfisz
+untouched. Pointer note only.
