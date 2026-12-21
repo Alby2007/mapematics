@@ -113,6 +113,152 @@ theorem sum_characters_eq_primitive_sources (n : ℕ) [NeZero n]
     exact χ.changeLevel_primitiveCharacter
   · -- function agreement: the if-form collapses at the true branch
     intro p hp
-    rw [dif_pos (dvd_of_mem p hp)]
+    rw [dite_eq_left (dvd_of_mem p hp)]
+
+/-- The divisor finset as a filtered interval — the bridge used to reindex the
+induction increment. -/
+theorem divisors_eq_filter_Icc (m : ℕ) (hm : 1 ≤ m) :
+    m.divisors = (Finset.Icc 1 m).filter (fun d => d ∣ m) := by
+  ext d
+  rw [Nat.mem_divisors, Finset.mem_filter, Finset.mem_Icc]
+  constructor
+  · intro ⟨hd, _⟩
+    have hpos : 1 ≤ d := Nat.succ_le_of_lt (Nat.pos_of_dvd_of_pos hd (by omega))
+    exact ⟨⟨hpos, Nat.le_of_dvd (by omega) hd⟩, hd⟩
+  · intro ⟨⟨_, _⟩, hd⟩
+    exact ⟨hd, by omega⟩
+
+/-- **The frozen obligation, for all `Q`** — proved by induction on `Q`; the
+increment at `Q+1` is exactly the per-modulus primitive-source bijection.
+This is the auxiliary quantified form; the frozen statement follows at `1 ≤ Q`. -/
+theorem conductorReorganization_allQ (F : ∀ {q : ℕ}, DirichletCharacter ℂ q → ℂ) :
+    ∀ Q : ℕ,
+    ∑ q ∈ Finset.Icc 1 Q, ∑ χ : DirichletCharacter ℂ q, F χ
+      = ∑ d ∈ Finset.Icc 1 Q,
+        ∑ χ₀ ∈ (Finset.univ : Finset (DirichletCharacter ℂ d)).filter
+          (fun χ₀ => χ₀.IsPrimitive),
+          (∑ q ∈ Finset.Icc 1 Q,
+            if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0) := by
+  intro Q
+  induction Q with
+  | zero =>
+    rw [Finset.Icc_eq_empty (by omega : ¬1 ≤ 0)]
+    simp
+  | succ Q ih =>
+    classical
+    -- abbreviations for the primitive-character finsets
+    set prim : ∀ d : ℕ, Finset (DirichletCharacter ℂ d) := fun d =>
+      (Finset.univ : Finset (DirichletCharacter ℂ d)).filter
+        (fun χ₀ => χ₀.IsPrimitive) with hprimdef
+    -- step 1: split the outer d-sum of the RHS at Q+1
+    have hOuter : ∑ d ∈ Finset.Icc 1 (Q + 1),
+          ∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 (Q + 1),
+            if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)
+        = (∑ d ∈ Finset.Icc 1 Q,
+            ∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 (Q + 1),
+              if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+          ∑ χ₀ ∈ prim (Q + 1), (∑ q ∈ Finset.Icc 1 (Q + 1),
+            if h : (Q + 1) ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0) :=
+      Finset.sum_Icc_succ_top (by omega : 1 ≤ Q + 1) _
+    -- step 2: in the rows d ≤ Q, split each inner q-sum at Q+1
+    have hInner : ∀ d ∈ Finset.Icc 1 Q,
+        (∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 (Q + 1),
+          if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0))
+        = (∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 Q,
+            if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+          ∑ χ₀ ∈ prim d,
+            if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0 := by
+      intro d _
+      calc (∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 (Q + 1),
+            if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0))
+          = ∑ χ₀ ∈ prim d, ((∑ q ∈ Finset.Icc 1 Q,
+              if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0) +
+            (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)) :=
+          Finset.sum_congr rfl (fun χ₀ _ =>
+            Finset.sum_Icc_succ_top (by omega : 1 ≤ Q + 1) _)
+        _ = (∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 Q,
+              if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+            ∑ χ₀ ∈ prim d,
+              if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0 :=
+          Finset.sum_add_distrib
+    -- step 3: the new row d = Q+1 collapses to the primitive characters themselves
+    have hNewRow : ∑ χ₀ ∈ prim (Q + 1), (∑ q ∈ Finset.Icc 1 (Q + 1),
+          if h : (Q + 1) ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)
+        = ∑ χ₀ ∈ prim (Q + 1), F χ₀ := by
+      refine Finset.sum_congr rfl (fun χ₀ _ => ?_)
+      rw [Finset.sum_eq_single (Q + 1) _ _]
+      · rw [dite_eq_left (dvd_refl (Q + 1)), DirichletCharacter.changeLevel_self]
+      · intro q hq hqne
+        rw [Finset.mem_Icc] at hq
+        have hndvd : ¬ (Q + 1) ∣ q := by
+          intro hdvd
+          have hle : Q + 1 ≤ q := Nat.le_of_dvd (by omega) hdvd
+          omega
+        rw [dite_eq_right hndvd]
+      · simp
+    -- step 4: the increment, unified over the divisor finset of Q+1
+    have hq1 : 1 ≤ Q + 1 := by omega
+    -- the per-modulus bijection at Q+1, de-sigmatized
+    have hperq : ∑ χ : DirichletCharacter ℂ (Q + 1), F χ =
+        ∑ d ∈ (Q + 1).divisors, ∑ χ₀ ∈ prim d,
+          (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0) := by
+      rw [sum_characters_eq_primitive_sources (Q + 1) F]
+      exact (Finset.sum_sigma' (Q + 1).divisors prim
+        (fun d χ₀ => if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)).symm
+    -- the divisor sum splits at Q+1 into the increment pieces
+    have hdivsplit : ∑ d ∈ (Q + 1).divisors, ∑ χ₀ ∈ prim d,
+          (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)
+        = (∑ d ∈ Finset.Icc 1 Q, ∑ χ₀ ∈ prim d,
+            (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+          ∑ χ₀ ∈ prim (Q + 1), F χ₀ := by
+      -- non-divisor rows vanish, so the divisors-filter may be dropped
+      have hvanish : ∀ d ∈ Finset.Icc 1 (Q + 1),
+          d ∉ (Finset.Icc 1 (Q + 1)).filter (fun d => d ∣ (Q + 1)) →
+          (∑ χ₀ ∈ prim d,
+            (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)) = 0 := by
+        intro d hd hdnot
+        rw [Finset.mem_filter, not_and] at hdnot
+        have hnd : ¬ d ∣ (Q + 1) := hdnot hd
+        refine Finset.sum_eq_zero (fun χ₀ _ => ?_)
+        rw [dite_eq_right hnd]
+      rw [divisors_eq_filter_Icc (Q + 1) hq1,
+        Finset.sum_subset (Finset.filter_subset _ _) hvanish]
+      -- split the full interval at the top
+      have hsplit : ∑ d ∈ Finset.Icc 1 (Q + 1), ∑ χ₀ ∈ prim d,
+            (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)
+          = (∑ d ∈ Finset.Icc 1 Q, ∑ χ₀ ∈ prim d,
+              (if h : d ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+            ∑ χ₀ ∈ prim (Q + 1),
+              (if h : (Q + 1) ∣ (Q + 1) then F (DirichletCharacter.changeLevel h χ₀) else 0) :=
+        Finset.sum_Icc_succ_top hq1 _
+      rw [hsplit]
+      refine congrArg _ ?_
+      refine Finset.sum_congr rfl (fun χ₀ _ => ?_)
+      rw [dite_eq_left (dvd_refl (Q + 1)), DirichletCharacter.changeLevel_self]
+    -- assemble: RHS(Q+1) = RHS(Q) + increment = RHS(Q) + layer
+    have hRHS : ∑ d ∈ Finset.Icc 1 (Q + 1),
+          ∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 (Q + 1),
+            if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)
+        = (∑ d ∈ Finset.Icc 1 Q,
+            ∑ χ₀ ∈ prim d, (∑ q ∈ Finset.Icc 1 Q,
+              if h : d ∣ q then F (DirichletCharacter.changeLevel h χ₀) else 0)) +
+          ∑ χ : DirichletCharacter ℂ (Q + 1), F χ := by
+      rw [hOuter, Finset.sum_congr rfl hInner, Finset.sum_add_distrib, hNewRow,
+        add_assoc]
+      rw [(hdivsplit.symm).trans hperq.symm]
+    -- final chain
+    rw [Finset.sum_Icc_succ_top hq1]
+    rw [ih]
+    exact hRHS.symm
+
+/-- **WS4 capstone — the frozen obligation holds.** The conductor-split
+double-sum identity, proved unconditionally: the global induction of
+`conductorReorganization_allQ` specialized to the frozen quantifier shape.
+This discharges the brief's fracture point without invoking the fracture
+clause. -/
+theorem conductorReorganization_holds : conductorReorganization_obligation := by
+  intro Q _ F
+  exact conductorReorganization_allQ F Q
 
 end PsiQ2
+
