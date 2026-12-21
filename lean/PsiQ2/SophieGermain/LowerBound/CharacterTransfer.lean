@@ -139,4 +139,133 @@ theorem norm_sq_characterSum (q M N : ℕ) [NeZero q] (a : ℕ → ℂ)
   rw [norm_mul, mul_pow, hnorm, Real.sq_sqrt (Nat.cast_nonneg q)] at h1
   exact h1
 
+/-- The inverse character at a **unit** agrees with the character of the ring
+inverse — the bridge mathlib's `inv_apply'` cannot give here, since it requires
+the *domain* to be a group with zero. Proved from multiplicativity and
+`ZMod.mul_inv_of_unit`. -/
+theorem inv_char_apply_of_isUnit (q : ℕ) (χ : DirichletCharacter ℂ q) {h : ZMod q}
+    (hh : IsUnit h) : χ⁻¹ h = χ h⁻¹ := by
+  rw [MulChar.inv_apply_eq_inv']
+  symm
+  apply eq_inv_of_mul_eq_one_left
+  rw [← map_mul, ZMod.inv_mul_of_unit h hh]
+  exact map_one χ
+
+/-- **The inner character sum, unified** (chain step 4, inner collapse): for
+any `h h' : ZMod q`, the sum over all characters of `χ⁻¹(h) χ(h')` is `φ(q)`
+when `h = h'` is a unit and `0` otherwise — non-unit rows vanish termwise,
+and the unit case is mathlib's `sum_char_inv_mul_char_eq` verbatim. -/
+theorem inner_char_sum (q : ℕ) [NeZero q] (h h' : ZMod q) :
+    ∑ χ : DirichletCharacter ℂ q, χ⁻¹ h * χ h' =
+      if h = h' ∧ IsUnit h then (q.totient : ℂ) else 0 := by
+  by_cases hu : IsUnit h
+  · have key := DirichletCharacter.sum_char_inv_mul_char_eq ℂ hu h'
+    have hsame : ∑ χ : DirichletCharacter ℂ q, χ⁻¹ h * χ h' =
+        ∑ χ : DirichletCharacter ℂ q, χ h⁻¹ * χ h' :=
+      Finset.sum_congr rfl (fun χ _ => by rw [inv_char_apply_of_isUnit q χ hu])
+    rw [hsame, key]
+    by_cases he : h = h'
+    · rw [ite_eq_left he, ite_eq_left ⟨he, hu⟩]
+    · rw [ite_eq_right he, ite_eq_right (fun ⟨e, _⟩ => he e)]
+  · rw [ite_eq_right (fun ⟨_, u⟩ => hu u)]
+    refine Finset.sum_eq_zero (fun χ _ => ?_)
+    rw [MulChar.map_nonunit _ hu, zero_mul]
+
+/-- **The master orthogonality identity, complexified** (chain step 4): the
+sum over all characters mod `q` of `‖V(χ)‖²`, where
+`V(χ) = Σ_h χ⁻¹(h) S_h`, is `φ(q)` times the sum of `‖S_h‖²` over units —
+here in `ℂ`, with `star` playing the conjugate role throughout. No step is
+gestured at: product expansion (`Finset.sum_mul_sum`), the conjugation
+rewrite (`MulChar.star_apply'` at `χ⁻¹`, for *all* `h'` including non-units),
+the commutation, the inner collapse (`inner_char_sum`), and the filter. -/
+theorem orthogonality_V_complex (q : ℕ) [NeZero q] (S : ZMod q → ℂ) :
+    ((∑ χ : DirichletCharacter ℂ q,
+        ‖∑ h : ZMod q, χ⁻¹ h * S h‖ ^ 2 : ℝ) : ℂ) =
+      (q.totient : ℂ) *
+        ∑ h ∈ Finset.univ.filter (fun h => IsUnit h), star (S h) * S h := by
+  classical
+  -- abbreviations
+  set V : DirichletCharacter ℂ q → ℂ := fun χ => ∑ h : ZMod q, χ⁻¹ h * S h with hV
+  -- step A: the cast real sum is the sum of star·self products
+  have hA : ((∑ χ : DirichletCharacter ℂ q, ‖V χ‖ ^ 2 : ℝ) : ℂ) =
+      ∑ χ : DirichletCharacter ℂ q, star (V χ) * V χ := by
+    rw [Complex.ofReal_sum]
+    refine Finset.sum_congr rfl (fun χ _ => ?_)
+    rw [Complex.ofReal_pow, RCLike.star_def]
+    exact (Complex.conj_mul' (V χ)).symm
+  -- step B: expand the star of the sum pointwise
+  have hB : ∀ χ : DirichletCharacter ℂ q, star (V χ) =
+      ∑ h' : ZMod q, χ h' * star (S h') := by
+    intro χ
+    simp only [hV]
+    rw [star_sum]
+    refine Finset.sum_congr rfl (fun h' _ => ?_)
+    have hstar : star ((χ⁻¹) h') = χ h' := by
+      have := MulChar.star_apply' (χ⁻¹ : DirichletCharacter ℂ q) h'
+      rwa [inv_inv] at this
+    rw [star_mul, hstar]
+    ring
+  -- the main computation in ℂ
+  have hC : ∑ χ : DirichletCharacter ℂ q, star (V χ) * V χ =
+      (q.totient : ℂ) *
+        ∑ h ∈ Finset.univ.filter (fun h => IsUnit h), star (S h) * S h := by
+    calc ∑ χ : DirichletCharacter ℂ q, star (V χ) * V χ
+        = ∑ χ : DirichletCharacter ℂ q,
+            (∑ h' : ZMod q, χ h' * star (S h')) * (∑ h : ZMod q, χ⁻¹ h * S h) := by
+          refine Finset.sum_congr rfl (fun χ _ => ?_)
+          rw [hB χ]
+      _ = ∑ χ : DirichletCharacter ℂ q, ∑ h' : ZMod q, ∑ h : ZMod q,
+            (χ h' * star (S h')) * ((χ⁻¹) h * S h) := by
+          refine Finset.sum_congr rfl (fun χ _ => ?_)
+          rw [Finset.sum_mul_sum]
+      _ = ∑ χ : DirichletCharacter ℂ q, ∑ h' : ZMod q, ∑ h : ZMod q,
+            star (S h') * S h * ((χ⁻¹) h * χ h') := by
+          refine Finset.sum_congr rfl (fun χ _ =>
+            Finset.sum_congr rfl (fun h' _ =>
+              Finset.sum_congr rfl (fun h _ => by ring)))
+      _ = ∑ h' : ZMod q, ∑ h : ZMod q, ∑ χ : DirichletCharacter ℂ q,
+            star (S h') * S h * ((χ⁻¹) h * χ h') := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun h' _ => ?_)
+          rw [Finset.sum_comm]
+      _ = ∑ h' : ZMod q, ∑ h : ZMod q,
+            star (S h') * S h * ∑ χ : DirichletCharacter ℂ q, (χ⁻¹) h * χ h' := by
+          refine Finset.sum_congr rfl (fun h' _ =>
+            Finset.sum_congr rfl (fun h _ => ?_))
+          rw [← Finset.mul_sum]
+      _ = ∑ h' : ZMod q, ∑ h : ZMod q,
+            star (S h') * S h *
+              (if h = h' ∧ IsUnit h then (q.totient : ℂ) else 0) := by
+          refine Finset.sum_congr rfl (fun h' _ =>
+            Finset.sum_congr rfl (fun h _ => ?_))
+          rw [inner_char_sum q h h']
+      _ = ∑ h' : ZMod q, star (S h') * S h' *
+            (if IsUnit h' then (q.totient : ℂ) else 0) := by
+          refine Finset.sum_congr rfl (fun h' _ => ?_)
+          rw [Finset.sum_eq_single h' _ _]
+          · by_cases hu : IsUnit h'
+            · rw [ite_eq_left ⟨rfl, hu⟩, ite_eq_left hu]
+            · rw [ite_eq_right (fun e => hu e.2), ite_eq_right hu, mul_zero]
+          · intro x _ hxne
+            rw [ite_eq_right (fun e => hxne e.1), mul_zero]
+          · simp
+      _ = ∑ h' ∈ Finset.univ.filter (fun h => IsUnit h),
+            star (S h') * S h' * (q.totient : ℂ) := by
+          have hmul : ∀ h' : ZMod q,
+              star (S h') * S h' * (if IsUnit h' then (q.totient : ℂ) else 0) =
+                if IsUnit h' then star (S h') * S h' * (q.totient : ℂ) else 0 := by
+            intro h'
+            by_cases hu : IsUnit h'
+            · rw [ite_eq_left hu, ite_eq_left hu]
+            · rw [ite_eq_right hu, ite_eq_right hu, mul_zero]
+          rw [Finset.sum_congr rfl (fun h' _ => hmul h')]
+          rw [Finset.sum_filter]
+      _ = (q.totient : ℂ) *
+            ∑ h' ∈ Finset.univ.filter (fun h => IsUnit h), star (S h') * S h' := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun h' _ => ?_)
+          ring
+  -- assemble
+  rw [hA, hC]
+
 end PsiQ2
