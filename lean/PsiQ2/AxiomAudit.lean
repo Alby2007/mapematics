@@ -61,6 +61,10 @@ import PsiQ2.SophieGermain.FamilyClosedForm
 import PsiQ2.SophieGermain.RefinedInterval42
 import PsiQ2.SophieGermain.AllX42
 import PsiQ2.SophieGermain.RefinedTail42
+import PsiQ2.SophieGermain.LowerBound.Basic
+import PsiQ2.SophieGermain.LowerBound.ChenWeight
+import PsiQ2.SophieGermain.LowerBound.LocalDensity
+import PsiQ2.SophieGermain.LowerBound.ConditionalChen
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1210,3 +1214,34 @@ import PsiQ2.SophieGermain.RefinedTail42
 #print axioms PsiQ2.fixedIntervalConst42_46_129_142_le_28
 #print axioms PsiQ2.fixedIntervalConst42_52_142_160_le_28
 #print axioms PsiQ2.piSG_le_28_of_two_pow99_le
+
+#print axioms PsiQ2.sieveProduct
+#print axioms PsiQ2.sgChenValues
+#print axioms PsiQ2.siftedSum
+#print axioms PsiQ2.chenTriplesSmall
+#print axioms PsiQ2.chenTriplesLarge
+#print axioms PsiQ2.chenSmallCount
+#print axioms PsiQ2.chenWeight2
+#print axioms PsiQ2.chenExceptions
+#print axioms PsiQ2.chenWeightedSum
+#print axioms PsiQ2.ChenWeightedSieveInput
+#print axioms PsiQ2.prime_dvd_sieveProduct
+#print axioms PsiQ2.coprime_sieveProduct_iff
+#print axioms PsiQ2.sgChenValues_card
+#print axioms PsiQ2.isAlmostPrime_two_iff
+#print axioms PsiQ2.mem_chenTriplesSmall
+#print axioms PsiQ2.mem_chenTriplesLarge
+#print axioms PsiQ2.chenTriplesSmall_nonempty_of_small_one
+#print axioms PsiQ2.chenTriplesLarge_nonempty_of_small_zero
+#print axioms PsiQ2.chenWeight2_pos_length_le_two
+#print axioms PsiQ2.chenWeight2_le_two
+#print axioms PsiQ2.chenWeight2_pos_isAlmostPrime
+#print axioms PsiQ2.two_not_dvd_two_mul_add_one
+#print axioms PsiQ2.prime_dvd_prime_eq
+#print axioms PsiQ2.chenBadClasses_eq_singleton_of_odd_prime
+#print axioms PsiQ2.card_chenBadClasses_odd_prime
+#print axioms PsiQ2.card_linBadClasses_le_one_of_odd_prime
+#print axioms PsiQ2.exists_admissible_residue_shifted_pair
+#print axioms PsiQ2.mem_chenExceptions
+#print axioms PsiQ2.exists_pos_weight_nonexception_of_input
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput

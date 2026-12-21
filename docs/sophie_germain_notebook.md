@@ -1384,6 +1384,49 @@ counting bounds used by the routes above:
 | `piSG_le_of_interval_numeric_40` | — | `2^a ≤ x < 2^b` | fixed interval, nine-digit `log 2` bounds |
 | `piSG_le_add_one_add_siftedSum` | — | parametric | support split below the sieve height |
 
+### Brief 44: the lower-bound route map (research and architecture, no theorem)
+
+Brief 44 was a research and architecture brief, not a theorem brief.  Its
+deliverable is `docs/sg_lower_bound_route.md`: a literature-verified answer to
+the question *what is the shortest mathematically credible route from the
+existing Sophie Germain infrastructure to a Chen-type almost-prime theorem*.
+In one paragraph, its conclusion: the almost-prime target (infinitely many
+primes `p` with `2p + 1` a product of at most two primes) is a theorem of the
+published literature — the weighted Chen theorem for admissible pairs of
+linear forms — so the only question is what machine-checking it costs.  The
+finite weighting device and the local arithmetic are cheap; the linear sieve is
+a substantial but self-contained formalization; and the single deep analytic
+rock is a Bombieri–Vinogradov-type distribution estimate, which no proof
+assistant has completed and which is a multi-year, landmark-scale effort.  The
+project's explicit upper-bound machinery does not transfer to the asymptotic
+problem.  The Sophie Germain conjecture itself (tier 3) remains mathematically
+open, blocked by the parity barrier.  **No lower-bound theorem was proved in
+this brief**; nothing in the constants tables changes.
+
+The brief did machine-check the finite core of the argument, in
+`SophieGermain/LowerBound/` — with no analytic input anywhere:
+
+- `chenWeight2_pos_length_le_two` — the combinatorial heart of Chen's
+  weighting device: an integer `m` coprime to the sieve product, with no
+  squared prime factor in the weighting range, whose integerised Chen weight
+  is positive must have at most two prime factors counted with multiplicity
+  (the numerology `N < z·y³` abstracts the literature exponents);
+- the two witness constructions behind it, the `w(m) ≤ 1` bound, and the
+  restatement `chenWeight2_pos_isAlmostPrime` in the project's existing
+  almost-prime language;
+- the dimension-1 local facts of the transfer (`card_chenBadClasses_odd_prime`:
+  one residue class per odd prime; `two_not_dvd_two_mul_add_one`: the prime 2
+  never divides a sifted value) and the admissibility of the shifted pair
+  `{n + 1, 2n + 3}` used by the literature application
+  (`exists_admissible_residue_shifted_pair`);
+- the conditional architecture isolating the analytic boundary:
+  `ChenWeightedSieveInput` is a named, unproved hypothesis in the `SGDyadic`
+  pattern bundling all deep analytic content, and
+  `exists_prime_almostPrime_two_mul_add_one_of_chenInput` chains it to the
+  conclusion — infinitely many primes `p` with `2p + 1` a `P₂` — using no
+  analytic machinery.  The machine-checked chain is complete except exactly at
+  the black box.
+
 ## 9. Classification summary
 
 ### Unconditional Lean
@@ -1429,6 +1472,9 @@ counting bounds used by the routes above:
   `3 ∣ 2q+1`, and compositeness of `4q+1`;
 - `eventually_sg_interval_of_sgDyadic` and `eventually_NT_of_sgDyadic`,
   hypothesis: `SGDyadic`;
+- `exists_prime_almostPrime_two_mul_add_one_of_chenInput`, hypothesis:
+  `ChenWeightedSieveInput` (Brief 44 — a conditional almost-prime infinitude,
+  not a proved lower bound);
 - group-theoretic Sophie Germain endpoints such as `sophieGermain_sharp` and
   `sophieGermain_attained`, hypotheses: primality of the particular `q` and
   `2q+1`.
@@ -1437,6 +1483,8 @@ counting bounds used by the routes above:
 
 - `SGInfinite`;
 - `SGDyadic`;
+- `ChenWeightedSieveInput` (the black-boxed analytic input of the Chen-type
+  route, Brief 44);
 - the Hardy–Littlewood/Bateman–Horn asymptotic;
 - every lower-bound statement for `piSG`;
 - the stronger statement that `2p+1` is prime infinitely often, as opposed to

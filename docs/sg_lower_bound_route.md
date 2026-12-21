@@ -614,3 +614,72 @@ reaches it.
   the type-II instances: a multi-year program to be scheduled only when the ecosystem's
   state justifies it, possibly never in this project's frame — the conditional theorem of
   Brief C remains a permanent, honest deliverable regardless.
+
+## 5. Where the mathematics stops, and the Workstream 4 foundation that landed
+
+### 5.1 The plain statement, without softening
+
+The shortest mathematically credible route from this project's infrastructure to a
+Chen-type almost-prime theorem for Sophie Germain primes runs through a formalization of
+the linear sieve **and** a Bombieri–Vinogradov-type distribution estimate — and
+Bombieri–Vinogradov is a landmark-scale formalization effort that no proof assistant has
+completed and that the one ongoing Lean attempt itself premises on Siegel–Walfisz and the
+large sieve inequality as unproved assumptions (§4.4). There is no shortcut. The explicit
+upper-bound machinery that constitutes this project's deepest investment — the covers, the
+family bound, the remainder polynomials — does not transfer to the asymptotic lower-bound
+problem at all (§3.4): it is benchmark material and engineering heritage, not reuse. The
+weighted Chen theorem for the pair {n + 1, 2n + 3} is a theorem of the published
+literature (§2.2), so nothing here is a research result; the only question any of this
+answers is what the proof costs to machine-check, and the honest answer is: the weighting
+device and the local arithmetic cost weeks, the sieve machinery costs months to a year,
+and the analytic distribution inputs cost years — if they are within reach of the current
+ecosystem at all, which is unverified. Tier 3 — the actual Sophie Germain conjecture — is
+not merely unformalized but mathematically open, and the parity barrier (§4.2) is the
+precise reason no sieve machinery of the kind formalizable along this route can ever
+reach it: sieve methods with only Type I information cannot distinguish primes from
+products of two primes, and Chen's device escapes the barrier only far enough to count
+almost-primes, never to isolate primes.
+
+### 5.2 What Workstream 4 actually landed in Lean
+
+The gate was satisfied (the boundary map of §§1–4 was written first), and the foundation
+was built under `lean/PsiQ2/SophieGermain/LowerBound/`, every definition and statement
+citing the section it implements. What is machine-checked, with no analytic input and no
+scaffolding anywhere:
+
+1. **The sieve bookkeeping** (`Basic.lean`, §4.1 nodes A2–A3): the sieve product `P(z)`
+   as a finite product, the coprimality expansion, the sifted sequence `sgChenValues x`
+   of the values `2p + 1` with its injectivity count, the sifted-sum notation, and the
+   identification of the literature's `P₂` with the project's existing `IsAlmostPrime 2`
+   exactly as the reuse audit prescribed (§3.8).
+2. **The combinatorial heart of Chen's theorem** (`ChenWeight.lean`, §4.1 node A1): the
+   weighting device with both correction sums, defined exactly as in the literature, and
+   the master theorem `chenWeight2_pos_length_le_two` — *positive weight, in the presence
+   of the numerology `N < z·y³`, the coprimality to `P(z)`, and the squarefree-in-`[z,y)`
+   condition, forces `Ω(m) ≤ 2`* — proved in full, together with the two witness
+   constructions and the `w ≤ 1` bound. This is the finite fact at the exact center of
+   Chen's argument, now machine-checked.
+3. **The dimension-1 local density** (`LocalDensity.lean`, §4.3): the prime 2 never
+   divides a sifted value; exactly one residue class per odd prime `q` makes
+   `q ∣ 2n + 1` (sieve dimension `κ = 1`); the linear-uniqueness lemma behind it; and the
+   admissibility of the shifted pair `{n + 1, 2n + 3}` of the literature application
+   (§2.2) — all elementary, all proved.
+4. **The isolation of the analytic boundary** (`ConditionalChen.lean`, §4.1 layer C):
+   the black-boxed input `ChenWeightedSieveInput` as a named `Prop` in the `SGDyadic`
+   pattern, and the chaining theorem
+   `exists_prime_almostPrime_two_mul_add_one_of_chenInput` — *from the input, infinitely
+   many primes `p` with `2p + 1` a `P₂`* — proved with no analytic machinery. The
+   machine-checked chain is complete except exactly where the missing inputs of §4.5
+   enter, and the `Prop` names that spot.
+
+The infrastructure fix the brief mandated: the `check.sh` forbidden-artifact scan now
+covers `PsiQ2/*/*/*.lean` (tested against a planted artifact), without which this
+directory would have escaped the scan.
+
+### 5.3 What was deliberately not done
+
+No `sorry`, no new axiom, no forced theorem. The conditional chain was within reach and
+was proved; nothing beyond it was attempted. No existing statement was altered; the
+almost-prime predicate was reused, not generalized, exactly as the audit directed. The
+Zenodo 2026 preprints (§1) played no role anywhere in the verification or the
+formalization.

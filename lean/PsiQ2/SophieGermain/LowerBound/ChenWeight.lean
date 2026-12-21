@@ -58,6 +58,8 @@ theorem mem_chenTriplesSmall {z y N m p₁ p₂ p₃ : ℕ} :
   simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, zero_le, true_and]
   tauto
 
+/-- Membership in the large-triples set, unfolded (route document §4.1,
+node A1). -/
 theorem mem_chenTriplesLarge {z y N m p₁ p₂ p₃ : ℕ} :
     (p₁, p₂, p₃) ∈ chenTriplesLarge z y N m ↔
       p₁.Prime ∧ p₂.Prime ∧ p₃.Prime ∧ p₁ * p₂ * p₃ = m ∧

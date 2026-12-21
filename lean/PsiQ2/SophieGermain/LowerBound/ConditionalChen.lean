@@ -7,7 +7,7 @@ import PsiQ2.SophieGermain.LowerBound.LocalDensity
 This module implements route document §4.1 layer C and §4.5: the analytic
 inputs of the Chen-type Sophie Germain theorem as named `Prop` hypotheses in
 the project's conditional style (the `SGDyadic` precedent — route document
-§3.5).  Nothing here is assumed: the inputs are explicit hypotheses of the
+§3.7).  Nothing here is assumed: the inputs are explicit hypotheses of the
 conditional theorems, exactly as prescribed.
 
 The input `ChenWeightedSieveInput` bundles the entire analytic content of the

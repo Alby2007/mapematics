@@ -17,7 +17,7 @@ fi
 mkdir -p .lake/psiq2-fingerprint
 out=.lake/psiq2-fingerprint/Fingerprint.lean
 {
-  for file in PsiQ2/*.lean PsiQ2/*/*.lean; do
+  for file in PsiQ2/*.lean PsiQ2/*/*.lean PsiQ2/*/*/*.lean; do
     [ -e "$file" ] || continue
     module="${file%.lean}"
     module="${module//\//.}"

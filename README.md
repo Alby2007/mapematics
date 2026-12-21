@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-42`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-44`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -61,7 +61,15 @@ valid for `k ≥ 7` when `2^k ≤ z`, has a **positive** linear coefficient
 drops from `59` to `46` (round intermediates `50`, `55`) at cutover `2^33`,
 the large-range constant at `2^99` drops from `30` to `28`, and the `2^160`
 tail is re-proved at `28` with the quadratic-only coefficient exactly `1/3`.
-These are upper bounds only.
+These are upper bounds only. Brief 43 was a consolidation brief (documentation
+cleanup, the verified fact sheet, and the paper update) with no new
+mathematics. Brief 44 was a research and architecture brief, not a theorem
+brief: it mapped the shortest mathematically credible route from the existing
+infrastructure to a Chen-type almost-prime theorem (`docs/sg_lower_bound_route.md`),
+and machine-checked the finite combinatorial heart of Chen's weighting argument
+together with the conditional architecture that isolates exactly where the deep
+analytic inputs would enter. No lower-bound theorem was proved; every endpoint
+in this project remains an upper bound.
 
 ### Formal verification status
 
@@ -273,7 +281,7 @@ These briefs built and sharpened the analytic-number-theory track:
   (intermediates `50`, `55`), the large-range constant `28` already at
   `2^99`, and the `2^160` tail re-proved at `28` with coefficient `1/3`.
 
-See `specs/math-atlas-brief-43.md` for the current brief and
+See `specs/math-atlas-brief-44.md` for the current brief and
 `docs/sophie_germain_notebook.md` for the proved proof chain.
 
 ## Licences and credits
