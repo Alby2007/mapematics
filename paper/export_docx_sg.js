@@ -3,11 +3,21 @@
 // italic, inline code and <sub>/<sup> tags.  Uses only the already-installed
 // docx package.  Does not share code with export_docx.js (which is hard-wired
 // to paper/report.md and left unchanged).
+//
+// The output format follows the circulated versions of the paper (the
+// "… input N.docx" series): Cambria throughout at 11pt, A4 with 1-inch
+// margins, centred title block, centred bold "Abstract" label with the
+// abstract text justified and indented both sides, justified body text at
+// 1.15 line spacing, black bold 12pt section headings, tables with single
+// borders, and a centred page number in the footer.
 const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow,
-  TableCell, WidthType,
+  TableCell, WidthType, AlignmentType, Footer, PageNumber, BorderStyle,
+  LineRuleType,
 } = require('docx');
+
+const FONT = 'Cambria';
 
 // Unescape the markdown escapes used in the source: \|  \[  \]
 function unescapeMd(text) {
@@ -20,13 +30,13 @@ function unescapeMd(text) {
 // (e.g. <sup>...<sub>2</sub>...</sup>) cannot be represented in a flat run,
 // so the OUTERMOST open alignment wins for the whole nested region: the
 // script keeps a stack and the bottom of the stack decides.
-function inlineRuns(text) {
+function inlineRuns(text, extra = {}) {
   const runs = [];
   let cur = '';
   const state = { bold: false, italics: false, code: false, vstack: [] };
   const flush = () => {
     if (cur.length) {
-      const opts = { text: unescapeMd(cur) };
+      const opts = { text: unescapeMd(cur), font: FONT, ...extra };
       if (state.bold) opts.bold = true;
       if (state.italics) opts.italics = true;
       if (state.code) opts.font = 'Consolas';
@@ -54,7 +64,18 @@ function inlineRuns(text) {
     i += 1;
   }
   flush();
-  return runs.length ? runs : [new TextRun({ text: '' })];
+  return runs.length ? runs : [new TextRun({ text: '', font: FONT, ...extra })];
+}
+
+// Body paragraph defaults: justified, spacing after 120, line spacing 276
+// (1.15).  Front-matter and special paragraphs override these.
+function bodyPara(text, extra = {}) {
+  return new Paragraph({
+    children: inlineRuns(text),
+    alignment: AlignmentType.JUSTIFIED,
+    spacing: { after: 120, line: 276, lineRule: LineRuleType.AUTO },
+    ...extra,
+  });
 }
 
 function convert(md) {
@@ -62,9 +83,18 @@ function convert(md) {
   const children = [];
   let i = 0;
   let listBuffer = [];
+  // Front matter: the title is the first `#` line; every plain line between
+  // it and the first `##` heading is centred front matter (author, draft
+  // line).  The `## Abstract` heading itself becomes the centred bold label.
+  let inFrontMatter = true;
   const flushList = () => {
     for (const item of listBuffer) {
-      children.push(new Paragraph({ children: inlineRuns(item), bullet: { level: 0 } }));
+      children.push(new Paragraph({
+        children: inlineRuns(item),
+        bullet: { level: 0 },
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { after: 80, line: 276, lineRule: LineRuleType.AUTO },
+      }));
     }
     listBuffer = [];
   };
@@ -83,20 +113,28 @@ function convert(md) {
       }
       if (rows.length) {
         const ncol = Math.max(...rows.map(r => r.length));
+        const border = { style: BorderStyle.SINGLE, size: 4, color: 'auto' };
+        // full text width on A4 with 1-inch margins, split evenly —
+        // matches the circulated versions' tables
+        const totalW = 9024;
+        const colW = Math.floor(totalW / ncol);
+        const colWidths = Array.from({ length: ncol }, (_, ci) => ci === 0 ? totalW - colW * (ncol - 1) : colW);
         children.push(new Table({
-          width: { size: 100, type: WidthType.PERCENTAGE },
+          width: { size: totalW, type: WidthType.DXA },
+          columnWidths: colWidths,
+          borders: {
+            top: border, bottom: border, left: border, right: border,
+            insideHorizontal: border, insideVertical: border,
+          },
           rows: rows.map((r, ri) => new TableRow({
             children: Array.from({ length: ncol }, (_, ci) => new TableCell({
               children: [new Paragraph({
-                children: inlineRuns(r[ci] || '').map(run => {
-                  if (ri === 0) run.bold = true;
-                  return run;
-                }),
+                children: inlineRuns(r[ci] || '', ri === 0 ? { bold: true } : {}),
               })],
             })),
           })),
         }));
-        children.push(new Paragraph({ children: [new TextRun({ text: '' })] }));
+        children.push(bodyPara(''));
       }
       i = j;
       continue;
@@ -105,20 +143,46 @@ function convert(md) {
     const hm = line.match(/^(#{1,4})\s+(.*)/);
     if (hm) {
       flushList();
-      const lvl = hm[1].length === 1 ? HeadingLevel.TITLE
-        : hm[1].length === 2 ? HeadingLevel.HEADING_1
-        : hm[1].length === 3 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3;
-      children.push(new Paragraph({ children: inlineRuns(hm[2]), heading: lvl }));
+      const level = hm[1].length;
+      const text = hm[2];
+      if (level === 1) {
+        // the paper title: centred, bold, 16pt
+        children.push(new Paragraph({
+          children: inlineRuns(text, { bold: true, size: 32 }),
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 160 },
+        }));
+      } else if (level === 2 && text.trim() === 'Abstract') {
+        inFrontMatter = false;
+        children.push(new Paragraph({
+          children: inlineRuns(text, { bold: true }),
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 120, after: 80 },
+        }));
+      } else {
+        inFrontMatter = false;
+        const lvl = level === 2 ? HeadingLevel.HEADING_1
+          : level === 3 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3;
+        const sz = level === 2 ? 24 : level === 3 ? 24 : 22;
+        const before = level === 2 ? 280 : level === 3 ? 240 : 200;
+        children.push(new Paragraph({
+          children: inlineRuns(text, { bold: true, size: sz }),
+          heading: lvl,
+          spacing: { before, after: 120 },
+        }));
+      }
       i++;
       continue;
     }
-    // blockquote
+    // blockquote (the abstract body): justified, indented both sides
     if (line.trim().startsWith('>')) {
       flushList();
       const text = line.trim().replace(/^>\s?/, '');
       children.push(new Paragraph({
         children: inlineRuns(text),
-        indent: { left: 720 },
+        alignment: AlignmentType.JUSTIFIED,
+        indent: { left: 567, right: 567 },
+        spacing: { after: 240, line: 276, lineRule: LineRuleType.AUTO },
       }));
       i++;
       continue;
@@ -132,7 +196,18 @@ function convert(md) {
     }
     flushList();
     if (line.trim() === '') { i++; continue; }
-    children.push(new Paragraph({ children: inlineRuns(line.trim()) }));
+    if (inFrontMatter) {
+      // author line (regular) and draft line (italic in the source):
+      // centred; the italic line gets the larger gap after it
+      const isDraftLine = line.trim().startsWith('*');
+      children.push(new Paragraph({
+        children: inlineRuns(line.trim()),
+        alignment: AlignmentType.CENTER,
+        spacing: { after: isDraftLine ? 240 : 60, line: 276, lineRule: LineRuleType.AUTO },
+      }));
+    } else {
+      children.push(bodyPara(line.trim()));
+    }
     i++;
   }
   flushList();
@@ -145,7 +220,71 @@ const md = fs.readFileSync(src, 'utf-8');
 const doc = new Document({
   title: 'Sophie Germain primes and the arithmetic input',
   creator: 'Albert Jemmett',
-  sections: [{ children: convert(md) }],
+  styles: {
+    default: {
+      document: {
+        run: { font: FONT, size: 22 },
+      },
+    },
+    paragraphStyles: [
+      {
+        id: 'Heading1',
+        name: 'Heading 1',
+        basedOn: 'Normal',
+        next: 'Normal',
+        quickFormat: true,
+        run: { font: FONT, bold: true, size: 24 },
+        paragraph: {
+          keepNext: true,
+          spacing: { before: 280, after: 120 },
+          outlineLevel: 0,
+        },
+      },
+      {
+        id: 'Heading2',
+        name: 'Heading 2',
+        basedOn: 'Normal',
+        next: 'Normal',
+        quickFormat: true,
+        run: { font: FONT, bold: true, size: 24 },
+        paragraph: {
+          keepNext: true,
+          spacing: { before: 240, after: 120 },
+          outlineLevel: 1,
+        },
+      },
+      {
+        id: 'Heading3',
+        name: 'Heading 3',
+        basedOn: 'Normal',
+        next: 'Normal',
+        quickFormat: true,
+        run: { font: FONT, bold: true, size: 22 },
+        paragraph: {
+          keepNext: true,
+          spacing: { before: 200, after: 100 },
+          outlineLevel: 2,
+        },
+      },
+    ],
+  },
+  sections: [{
+    properties: {
+      page: {
+        size: { width: 11906, height: 16838 },
+        margin: { top: 1440, right: 1440, bottom: 1440, left: 1440, header: 708, footer: 708 },
+      },
+    },
+    footers: {
+      default: new Footer({
+        children: [new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 18 })],
+        })],
+      }),
+    },
+    children: convert(md),
+  }],
 });
 Packer.toBuffer(doc).then(buf => {
   fs.writeFileSync(out, buf);

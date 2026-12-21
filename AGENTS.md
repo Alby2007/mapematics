@@ -95,6 +95,17 @@ bash PsiQ2/check.sh
   already present there (the Sophie Germain paper reached 10 before the
   Brief-49 update, which is therefore 11). The repository itself keeps only
   the canonical unnumbered docx in `paper/`; never commit numbered copies.
+- **The docx format is part of the deliverable.** The circulated format is
+  fixed: Cambria throughout (11pt body), A4 with 1-inch margins, centred
+  title block (bold 16pt title, author, italic draft line), centred bold
+  "Abstract" label with the abstract justified and indented both sides,
+  justified body at 1.15 line spacing, black bold 12pt section headings,
+  full-width single-bordered tables, centred page number in the footer.
+  `paper/export_docx_sg.js` implements this format directly — do not
+  "simplify" it back to library defaults, and after regenerating, verify
+  the look against the previous numbered copy before circulating. (The
+  first version-11 export lost the format by relying on the docx library's
+  built-in defaults; caught by the user, fixed in the script.)
 
 ## Cost-conscious verification
 
