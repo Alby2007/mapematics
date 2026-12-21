@@ -311,3 +311,287 @@ the assembled composite-modulus norm (costed, small) — the transfer is a cheap
 target. Nothing the *distribution* side consumes beyond the large sieve is
 present except the deep L-function infrastructure — the distribution side is
 the expensive one, as §§4–5 detail.
+
+## 4. From the character large sieve to the distribution propositions
+
+This section traces, for each analytic obligation the Chen chain names, the
+literature proof from its large-sieve consumption to the stated proposition.
+The four distribution-side inputs of Brief 48 are `wellFactorableBV_obligation`
+(Hypothesis 6.3(1), both coefficient shapes), `almostPrimeDistribution_obligation`
+(Hypothesis 6.3(2)), `nonConcentration_obligation` (Hypothesis 6.3(3)), and the
+pair `typeI_obligation`/`typeII_obligation` the literature assembles them from;
+`siegelWalfisz_obligation` is the fifth, independent input. The verdicts are
+assembled in §5.
+
+### 4.1 `typeI_obligation` — Bombieri–Vinogradov-strength input
+
+*Literature trace* (Harper, Theorem 7.1 and its proof, read in full): the
+Bombieri–Vinogradov theorem is proved from exactly three inputs:
+
+1. **the large sieve in coprime form** (Harper's Theorem 7.2) — itself derived
+   "exactly like the various proofs we have already seen, but translating from
+   exponentials `e(na/q)` to Dirichlet characters which detect the coprimality
+   conditions" — i.e., the character-form large sieve of §1 *is* the input;
+2. **Vaughan's identity** (Proposition 7.8 in Harper's use) — an exact
+   combinatorial decomposition of the von Mangoldt count into bilinear pieces
+   `µ(b)w(m)` with `w(m) = log m − Σ_{c|m, c≤x^{1/5}} log c` — finite algebra,
+   no analysis;
+3. **Siegel–Walfisz-type input for small moduli**, entering exactly once: in
+   Harper's words, "the quantity `R` measures the equidistribution of `(µ(b))`
+   to small moduli, and it is a zeta function type fact (equivalent to the
+   Siegel–Walfisz theorem) that we may take `R = log^C x` for any fixed `C`",
+   plus a strong form of the prime number theorem for the main-term comparison.
+
+The bilinear engine consuming the large sieve is Harper's Proposition 7.4
+(§4.2 below). The assembly is triangle-inequality bookkeeping over dyadic
+decompositions of the convolution ranges. The type-I obligation of the project
+— the bilinear remainder with trivial second coefficient — is, in the
+literature's architecture, precisely the piece that collapses to this
+averaged-distribution input: the inner sum becomes a primes-in-progressions
+object and Vaughan is not even needed at full strength. **No input beyond the
+three listed enters anywhere.**
+
+### 4.2 `typeII_obligation` — the genuinely bilinear shape
+
+*Literature trace*: Harper's Proposition 7.4 is the verbatim shape (read in
+full): for sequences `(αu)_{u≤U}`, `(βv)_{v≤V}`, if `β` is equidistributed to
+small moduli at scale `R` (exactly the Siegel–Walfisz-flavoured hypothesis),
+then
+
+```
+Σ_{q≤Q} max_{(a,q)=1} |Σ_{uv≡a (q)} αuβv − (1/φ(q)) Σ_{(uv,q)=1} αuβv|
+    ≪ (Q + √(U+V) log²(QUV) + √(UV) log³Q/√R) · (Σ|αu|²)^{1/2}(Σ|βv|²)^{1/2}
+```
+
+Its proof (the sketch Harper gives, and the omitted full proof of Theorem 7.2
+it rests on) is large-sieve consumption: coprime residue detection by
+characters, Cauchy–Schwarz to the bilinear form, the character large sieve for
+the inner kernel. **This is the exact point where the character-form large
+sieve enters the whole edifice** — the type-II estimate *is* the large sieve
+applied bilinearly. The project's `typeII_obligation` is the Sophie-Germain
+instance of this shape (with the localization `x^δ ≤ M, N` the literature's
+standard edge-trimming). The passage to the `max` over residue classes is part
+of the statement itself, not an additional step.
+
+**The maximum-over-`u` (endpoint) question the spec asks about**: in the
+classical literature, distribution estimates are often stated with `max_{y≤x}`.
+The finding here is that *the project's obligations need no such passage*: the
+verbatim MS granularity is the dyadic window `[x, 2x)` at fixed `x` (visible in
+Hypothesis 6.3 verbatim and in the project's `msRemainder x r`), and Lemmas
+8.1/8.2 of MS — the distribution estimates actually consumed — are likewise at
+fixed `x` with `max` over residue classes only. Where the classical endpoint
+maximum is needed elsewhere, it is recovered by partial summation over dyadic
+blocks at the cost of a log factor (the same mechanism Harper uses at the main
+term); since the targets here are `(log x)⁻¹⁰`-scale savings, the log cost is
+absorbable. No additional large-sieve machinery is involved in that passage —
+it is partial summation, full stop.
+
+### 4.3 `wellFactorableBV_obligation` — Hypothesis 6.3(1), the critical one
+
+*What the hypothesis is*: weighted control of the remainder at level
+`x^{1/2−ε}` for well-factorable coefficients, in two shapes (plain
+well-factorable `λ`, and the prime-shifted convolution `1_{p∈[P,P')} ∗ λ'`).
+
+*Literature trace — the verification mechanism actually used* (MS2017,
+Appendix B, read in full at the gluing argument): the well-factorability of `λ`
+— the convolution factorization `λ = γ ∗ δ` at **every** prescribed factor
+scale — is used to split the modulus `r` into two dyadic pieces `d ≤ D`,
+`r′ ≤ R′` with the split point chosen relative to the bilinear ranges. In MS's
+verbatim words, "by the well-factorability property we always get for the left
+hand side … the upper bound `Σ_{d≤D} Σ_{r′≤R′} …`", after which "the claim
+follows from Lemma 8.4 after dividing the variables `d` and `r′` dyadically."
+The gluing is **finite bookkeeping**: divisor-lattice reindexing and dyadic
+decomposition, no analytic content.
+
+*What the pieces cost*: the estimates the glued pieces are fed into are MS's
+Lemmas 8.1/8.2 (major-arc distribution) and 8.4 (type-II bilinear). Of these:
+
+* **Lemma 8.1** — the primes-in-progressions distribution at level `x^{1/2−ε}`
+  with `max` over coprime classes — is proved, in MS's words verbatim, by
+  reduction to "**the Bombieri–Vinogradov prime number theorem**" (after
+  partial summation in the exponential parameter). Class of input: §4.1.
+* **Lemma 8.2** — the bilinear companion — "follows from type II information
+  used in the proof of the Bombieri–Vinogradov prime number theorem, see e.g.
+  [13, Theorem 17.4]" where [13] is Iwaniec–Kowalski. Theorem 17.4 of IK is
+  not directly accessible to this audit (the book is paywalled); the honest
+  evidence is twofold and indirect: (i) MS's own description of what they cite
+  — "type II information used in the proof of the Bombieri–Vinogradov theorem"
+  — i.e., nothing beyond the BV proof's internal machinery; (ii) Harper's
+  Proposition 7.4, which is exactly that information in open form, proved from
+  the character large sieve. On this evidence the input is class (i); the
+  paywalled anchor is flagged as a fidelity limitation exactly as in Brief 48.
+
+*The dispersion-method question*: Iwaniec 1980's introduction (read from the
+scan) names three methods for treating the well-factorable remainder
+`R±(A,M,N)`: Fourier expansion with Cauchy–Schwarz to exponential sums;
+Perron-integral/mean-value methods for Dirichlet polynomials; and "Linnik's
+dispersion method". A legitimate concern is whether the dispersion method —
+additional machinery of some cost — is forced. **Finding: it is not, for this
+chain.** The MS verification never uses dispersion; the gluing plus
+type-I/type-II inputs of BV kind suffice. The dispersion method is the engine
+of *other* applications (and of beyond-1/2 levels), not of level-1/2
+well-factorable distribution. The chain as consumed by the Chen argument stays
+inside class (i) machinery.
+
+*The level*: `x^{1/2−ε}` — strictly below the classical BV level `x^{1/2}
+log^{-B} x` for large `x` (since `x^{1/2−ε} < x^{1/2}/log^B x` eventually),
+with error demand `(log x)⁻¹⁰`-scale — exactly what BV-strength input
+delivers. The prime-shifted second shape `1_{p∈[P,P')} ∗ λ'` consumes the same
+inputs after one more convolution layer (visible in the structure of MS's
+verification of (10.1), where the shifted shape is absorbed by the same
+Lemmas). **No input beyond large sieve + Siegel–Walfisz + elementary bilinear
+identities enters.**
+
+### 4.4 `almostPrimeDistribution_obligation` — Hypothesis 6.3(2)
+
+*Literature trace* (MS §10.2, read): the almost-prime indicator of `B₁` is
+written as a convolution `1_{L2∈B1} = Σ_{mp = …} a_m` with `a_m` supported on
+`m ∈ [x^{1/3}, x^{2/3}]` — a dyadic bilinear shape with one factor localized
+in the middle range. The verification then proceeds by the same type-II
+machinery (the same Lemmas, the same gluing) as §4.3. The almost-prime case is
+"type-II in kind", as the project's obligation file already records: the
+coefficient systems are different but the input class is identical. No new
+tool appears.
+
+### 4.5 `nonConcentration_obligation` — Hypothesis 6.3(3)
+
+*Literature trace* (MS at (6.3), read): the density of `Bⱼ` in
+`[L₂(x), L₂(2x))` is an explicit two-dimensional logarithmic integral
+`δ(Bⱼ)` — MS write it out exactly — and the non-concentration comparison is a
+prime-number-theorem-scale asymptotic: elementary sieve upper bounds plus the
+density computation. There is no large-sieve consumption here at all; the
+input class is elementary + PNT-scale, strictly weaker than everything above.
+
+### 4.6 `siegelWalfisz_obligation` — the independent input
+
+Siegel–Walfisz is **not** downstream of the large sieve in any sense: it is
+zero-free-region mathematics for Dirichlet L-functions. It enters the chain of
+§§4.1–4.3 as a *primitive input* at small moduli. Its own cost class and its
+ineffectivity are assessed in §5.3 — they are the feasibility finding's other
+half.
+
+## 5. The level-of-distribution classification
+
+### 5.1 The classification table
+
+The spec's classes: **(i)** within large sieve + Siegel–Walfisz + elementary
+identities (classical Bombieri–Vinogradov territory, level 1/2); **(ii)**
+requiring Kloosterman-fraction, spectral-theoretic (Deshouillers–Iwaniec) or
+other deep exponential-sum technology; **(iii)** requiring zero-density
+estimates or other zero-free-region input.
+
+| Obligation | Level of distribution | Class | Tools required (verified chain) |
+|---|---|---|---|
+| `typeI_obligation` | `x^{1/2−ε}`, `(log x)⁻¹⁰` error | **(i)** | character large sieve + Vaughan (elementary) + Siegel–Walfisz at small moduli + PNT (Harper Thm 7.1 chain) |
+| `typeII_obligation` | `x^{1/2−ε}`, both factors localized `≥ x^δ` | **(i)** | character large sieve applied bilinearly (Harper Prop 7.4 verbatim) + the small-modulus equidistribution input |
+| `wellFactorableBV_obligation` | `x^{1/2−ε}`, both coefficient shapes | **(i)** | the gluing (finite bookkeeping) + Lemmas 8.1/8.2-type inputs = BV + type-II, i.e., the two rows above |
+| `almostPrimeDistribution_obligation` | `x^{1/2−ε}` | **(i)** | same machinery, type-II in kind (MS §10.2) |
+| `nonConcentration_obligation` | — (density asymptotic) | **(i)**, weaker | elementary sieve bounds + the explicit `δ(Bⱼ)` density integrals |
+| `siegelWalfisz_obligation` | `q ≤ (log x)^A` pointwise | input **of class-(i) arguments**, itself **class-(iii) mathematics** | zero-free regions + Siegel's theorem — see §5.3 |
+| `largeSieve_obligation` (canonical `N+Q²`) | — | proved already in relaxed form; canonical form open | Montgomery–Vaughan generalized Hilbert inequality (§5.4 node G7) |
+
+### 5.2 The plain answer
+
+**Yes — Hypothesis 6.3's level and shape lie within class (i).** Concretely,
+verified against the literature actually opened:
+
+1. The level `x^{1/2−ε}` is below the classical Bombieri–Vinogradov range, and
+   the error demand `(log x)⁻¹⁰` is the kind of saving BV-strength input
+   delivers. Nothing in the level itself requires new technology.
+2. Every input in the verified chain — character large sieve, Vaughan's
+   identity, the gluing, dyadic bookkeeping, partial summation — is finite
+   algebra or class-(i) machinery, **with the single exception of
+   Siegel–Walfisz**, which is a primitive input at small moduli (and is class
+   (i) per the spec's taxonomy, which deliberately includes it there).
+3. **No** Kloosterman-fraction or spectral-theoretic (Deshouillers–Iwaniec)
+   input appears anywhere in the chain — those enter the literature at
+   beyond-`1/2` levels (Fouvry–Iwaniec, Bombieri–Friedlander–Iwaniec), which
+   this project does not need. **No** zero-density estimate appears either —
+   zero-density methods are an *alternative* architecture for BV-type results,
+   not a requirement of the classical one Harper exhibits.
+4. The dispersion method, though named in Iwaniec 1980 as one of three methods
+   for the well-factorable remainder, is **not used** in the verification
+   chain MS actually run — the gluing replaces it (§4.3). It is elementary in
+   kind in any case (Cauchy–Schwarz rearrangement), but the point is moot.
+
+The feasibility finding is therefore **not** a wall of class (ii)/(iii)
+technology inside the distribution chain. It is twofold and different:
+**(a)** the sheer *size* of the class-(i) formalization program (§6), and
+**(b)** Siegel–Walfisz's ineffectivity, which is not a cost problem but a
+*kind* problem for this project (§5.3).
+
+### 5.3 Siegel–Walfisz and ineffectivity — the honest consequence
+
+*What Siegel–Walfisz requires.* The theorem's proof needs zero-free regions
+for Dirichlet L-functions in a strip of width `c/log(q(|t|+1))`-type, with the
+exceptional-zero analysis — Siegel's theorem that `L(1,χ) ≳ q^{-ε}` with an
+**ineffective** constant (the class-number problem connection; the constant
+cannot be computed because a Siegel zero, if it exists, would only make the
+constant better). At the pin: mathlib has the analytic continuation and
+functional equation of Dirichlet L-functions, nonvanishing on the closed
+half-plane `re s ≥ 1` (`LFunction_ne_zero_of_one_le_re`), Dirichlet's theorem
+(qualitative), and *no* zero-free region of any positive width, no
+quantitative prime counting in progressions, no Siegel-zero material — all
+confirmed by source search (§3.3 item I14). The distance from the pin to
+Siegel–Walfisz is therefore: classical zero-free region + quantitative
+PNT-in-progressions error terms + Siegel's theorem — a major analytic program
+in its own right, larger than everything else in the chain combined, though
+built on infrastructure (the L-function continuation) that the pin unusually
+*does* have.
+
+*What ineffectivity does to this project.* The project's explicit-constants
+discipline — every threshold explicit, every constant machine-checkable —
+**cannot survive Siegel–Walfisz as an input**. Any theorem whose proof passes
+through Siegel–Walfisz inherits the ineffectivity: the conclusion would read
+"for all sufficiently large `x`" with the threshold not effectively computable
+even in principle, in the literature as it stands. The honest consequences:
+
+* the Brun-sieve side of the project (Briefs 44–47) is **unaffected** — it is
+  sieve-pure and never touches L-functions, which is exactly why its explicit
+  constants exist;
+* the Chen-chain side — everything downstream of `wellFactorableBV_obligation`
+  — would inherit the ineffectivity *at the point Siegel–Walfisz is
+  discharged*, not before: the conditional chain can be machine-checked with
+  full explicitness (the hypotheses are explicit-shape statements), but any
+  completed unconditional endpoint would carry a non-effective threshold;
+* this is not a defect of the project's design — it is the state of the
+  mathematical literature. Effective substitutes for Siegel–Walfisz at the
+  required strength do not exist; the ineffectivity is a theorem of the
+  subject, not of the formalization.
+
+### 5.4 The dependency graph
+
+Every node from the additive large sieve to the distribution propositions.
+Status: `proved` (in the project), `mathlib` (at the pin), `missing` (neither).
+Cost bases are labelled: `[analogy]` = by analogy to completed briefs,
+`[lit]` = literature page-count/difficulty estimate, and say which. **No node
+is left unknown** — where resolution is limited by access, the node says what
+blocks it.
+
+| node | statement | status | class | cost estimate (basis) |
+|---|---|---|---|---|
+| G1 | additive large sieve, relaxed constants | **proved** (Brief 50) | — | done |
+| G2 | composite-modulus Gauss norm, elementary route | missing — costed sub-deliverable | finite algebra | small: 150–300 lines `[analogy: GallagherChain]` |
+| G3 | conductor-reorganization bookkeeping | missing — costed | finite algebra | small: ~100 lines `[analogy]` |
+| G4 | additive→character transfer (LS3.16/17 shape) | missing — route fully designed in §2 | finite algebra | small-medium: one brief-scale workstream `[analogy: Brief 50 was 4 modules for the analytic core; this is finite-sum manipulation throughout]` |
+| G5 | character large sieve, relaxed constants | = G1+G2+G4 assembled | finite algebra | sum of the above |
+| G6 | coprime-form / variance-form large sieve packaging for BV use | missing | finite algebra over G5 | small `[analogy]` — repackaging, no new content |
+| G7 | canonical sharp additive sieve `N + Q²` (and hence sharp character form) | **open item** — must not be obscured by the proved relaxed form | Montgomery–Vaughan generalized Hilbert inequality: matrix operator-norm estimates (Jameson LS1.3–1.6, MV1973); Selberg's harmonic-analysis alternative noted by Jameson as "considerably harder" | medium-large: a different machinery class (finite-dimensional operator norms) `[lit: Jameson devotes ~10 pp to the MV route]`; **not required downstream** — the relaxed constant propagates verbatim (Brief-50 audit §2.2/§6) |
+| G8 | Vaughan's identity for the instance | missing | elementary (finite algebra of arithmetic functions) | small-medium `[analogy: arithmetic-function manipulation is well-developed in mathlib]` |
+| G9 | type-II bilinear estimate (Harper 7.4 shape) | missing | class (i) — consumes G5/G6 | medium `[lit: the proof is one dense page in Harper + the omitted Theorem 7.2 internals]` |
+| G10 | type-I / BV assembly (Harper 7.1 shape) | missing | class (i) | medium-large: the dyadic assembly is the bulk `[lit: several pages in Harper]` |
+| G11 | Siegel–Walfisz | missing | class (iii) mathematics — zero-free regions + Siegel's theorem | **large — the dominant single node** `[lit: a full chapter of Davenport]`; and **ineffective even when done** (§5.3) |
+| G12 | zero-free regions for Dirichlet L-functions | missing (pin has line-of-convergence nonvanishing only) | class (iii) | large `[lit]`; prerequisite of G11 |
+| G13 | well-factorable gluing | missing | finite bookkeeping | small `[analogy]` |
+| G14 | `wellFactorableBV_obligation` discharge | = G9+G10+G11+G13 assembled | class (i) given G11 | sum of the above |
+| G15 | `almostPrimeDistribution_obligation` discharge | same machinery as G14, type-II in kind | class (i) | medium — reuses G9/G13 `[analogy]` |
+| G16 | `nonConcentration_obligation` discharge | missing | elementary + PNT-scale | small-medium `[analogy: the project has strong Mertens-type infrastructure from Briefs 44–47]` |
+| G17 | IK Theorem 17.4 fidelity check | **access-blocked** (paywalled) — resolution needs the book; the indirect evidence (MS's own description + Harper's open equivalent) is recorded in §4.3 | — | blocked on library access, not on mathematics |
+
+The chain to the critical obligation is G1→(G2,G4)→G5→G6→G9→G14, with
+G8→G10→G14, G11←G12 feeding G10 and G9's small-modulus hypothesis, and G13 the
+finite glue. The L3 sieve machine (the well-factorable linear sieve itself —
+Iwaniec 1980 Theorem 1, whose proof is **combinatorial sieve iteration**,
+verified from the scan: the `W±` identities — no analytic input) sits
+downstream of G14 and is documented in `docs/sg_l3_transformation.md`; it is
+not re-audited here.
