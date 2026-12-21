@@ -84,6 +84,7 @@ import PsiQ2.Analytic.GallagherChain
 import PsiQ2.Analytic.ArcSum
 import PsiQ2.Analytic.LargeSieve
 import PsiQ2.SophieGermain.LowerBound.LargeSieveBridge
+import PsiQ2.SophieGermain.LowerBound.CharacterObligations
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1585,3 +1586,10 @@ import PsiQ2.SophieGermain.LowerBound.LargeSieveBridge
 #print axioms PsiQ2.largeSieveUniform_obligation
 #print axioms PsiQ2.largeSieveUniform_holds
 #print axioms PsiQ2.largeSieve_obligation_implies_uniform
+#print axioms PsiQ2.characterSum
+#print axioms PsiQ2.characterLargeSieve_obligation
+#print axioms PsiQ2.additiveToCharacterTransfer_obligation
+#print axioms PsiQ2.gaussSumNormPrimitive_obligation
+#print axioms PsiQ2.conductorReorganization_obligation
+#print axioms PsiQ2.bilinearDeviation
+#print axioms PsiQ2.bilinearDistribution_obligation

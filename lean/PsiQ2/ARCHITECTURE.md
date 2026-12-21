@@ -354,3 +354,11 @@ The bridge `LargeSieveBridge.lean` states the amended obligation
 `largeSieveUniform_obligation`, proves it (`largeSieveUniform_holds`), and
 proves that the canonical `largeSieve_obligation` implies it.  The canonical
 obligation is unchanged and still unproved.
+
+`CharacterObligations.lean` (Brief 51) is the character-form interface
+register: five `Prop` obligations — the character large sieve in the
+audit-fixed shape, the additive-to-character transfer as an explicit
+implication, the composite-modulus Gauss-sum norm interface, the
+conductor-reorganization identity, and the bilinear distribution estimate in
+Harper's Proposition-7.4 shape.  Statements only; nothing in the file is
+proved, and none of it is a distribution estimate.

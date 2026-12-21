@@ -25,6 +25,7 @@ fixed to that brief's era but remains the correct reference for its topic.
 |---|---|
 | `sg_chen_bridge.md` | Briefs 48/48a/49 — the obligation-level audit of the analytic inputs of a Chen-type theorem: every obligation named, the decomposition algebra, the unconditional exception bound, the typed gap where the linear sieve is missing, the degenerate-decomposition resolution, and the exception-dominance closure. |
 | `sg_large_sieve.md` | Brief 50 — the additive large sieve inequality, machine-checked: the proof-strategy audit, the constant decision (relaxed `πN + Q²`), the construction record, and the downstream-consumption note for the character form. |
+| `sg_character_large_sieve.md` | Brief 51 — audit only, nothing proved: the character-form transfer route decided (direct, primitive characters), the composite-modulus Gauss-norm finding, the level-of-distribution classification, the Siegel–Walfisz ineffectivity wall, the dependency graph, the decision document. |
 | `sg_l3_transformation.md` | Brief 49 — the specification (not implementation) of what exact theorem turns the well-factorable distribution estimates into the four L2 sieve-output hypotheses: four instantiation chains, the DDE cost separation, the reuse matrix, the priced fork. |
 | `sg_lower_bound_route.md` | Brief 44 — the route analysis from sieve upper bounds to a Chen-type almost-prime theorem: the tier table, the literature verification, the cost accounting. |
 | `sg_brun_sieve.md` | Brief 45 — Brun's pure lower-bound sieve in dimension 2, machine-checked; why the exponent is 16. |

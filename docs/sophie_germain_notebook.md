@@ -1738,3 +1738,45 @@ honesty frame, as strict as the brief demands:
   the `q/φ(q)` weights), and the status of the claim that the relaxed constant
   propagates harmlessly into BV-type arguments — a documented expectation from
   the literature, not a machine-checked consequence.
+
+## Brief 51 — the character large sieve and transfer audit: nothing proved, the reach mapped
+
+**The frame, verbatim because it is the content**: this brief is an **audit**.
+No analytic theorem was proved, no proof was attempted, and every new Lean
+declaration is a `Prop` obligation — a shape of a statement, not a result.
+Nothing in the brief is a distribution estimate or progress on prime
+distribution.
+
+- **The transfer route, decided.** The passage from the additive large sieve
+  (proved in Brief 50) to the character form is **direct for primitive
+  characters** — enlargement plus character orthogonality, both finite exact
+  algebra; no duality argument and no Cauchy–Schwarz step anywhere, and the
+  constant transfers losslessly. A misdescription in the Brief-50 audit
+  ("Cauchy–Schwarz over `h`") was corrected in place.
+- **The composite-modulus Gauss-sum norm finding.** `‖τ(χ)‖ = √q` for primitive
+  `χ` at composite `q` **does** exist in mathlib at the pin — but its proof
+  routes through the functional equation of Dirichlet L-functions. The
+  elementary finite Fourier derivation is costed instead (small; every
+  ingredient verified present by compilation).
+- **The reach audit — the plain answer.** Hypothesis 6.3's level `x^{1/2−ε}`
+  and shape lie within class (i): large sieve + Siegel–Walfisz + elementary
+  bilinear identities. No spectral or Kloosterman technology, no zero-density
+  input, and the dispersion method is not used in the verification chain the
+  literature actually runs. **But** Siegel–Walfisz itself is class-(iii)
+  mathematics (zero-free regions) and is **ineffective**: any Chen-type
+  endpoint built on it would carry a non-effective threshold, ending the
+  project's explicit-constants discipline at exactly that wall — the small
+  moduli of the Bombieri–Vinogradov assembly. The Brun side is unaffected.
+- **The interface.** `PsiQ2/SophieGermain/LowerBound/CharacterObligations.lean`
+  registers five obligations: the character large sieve in the audit-fixed
+  shape, the additive-to-character transfer as an explicit implication, the
+  Gauss-norm interface with both discharge routes documented, the
+  conductor-reorganization identity, and the bilinear distribution estimate in
+  Harper's verbatim shape. The canonical `largeSieve_obligation` (`N + Q²`)
+  is registered as an explicit open item with the Montgomery–Vaughan/Selberg
+  route — un-obscured by the proved relaxed form.
+- **The decision document.** `docs/sg_character_large_sieve.md` §6 prices the
+  options — transfer (small), bilinear/BV machinery (large, class (i)
+  throughout), the Siegel–Walfisz wall (dominant cost, kind-changing
+  ineffectivity), the sharp sieve (optional), redirecting — and advocates
+  none.

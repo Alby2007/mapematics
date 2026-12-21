@@ -737,6 +737,19 @@ almost-prime predicate was reused, not generalized, exactly as the audit directe
 Zenodo 2026 preprints (§1) played no role anywhere in the verification or the
 formalization.
 
+### 4.5f Bridge note (2026-12-21, Brief 51)
+
+Brief 51 was an audit — nothing proved, no Chen-type claim moved. It fixed the
+direct primitive-character transfer route from the additive large sieve to the
+character form (no duality, no Cauchy–Schwarz, lossless constant), classified
+the distribution chain's reach — Hypothesis 6.3 lies within classical
+large-sieve/Siegel–Walfisz territory with no spectral input, but Siegel–Walfisz
+itself is zero-free-region mathematics whose ineffectivity would end explicit
+thresholds at any completed endpoint — and registered the exact interface as
+`Prop` obligations (`PsiQ2/SophieGermain/LowerBound/CharacterObligations.lean`).
+See `docs/sg_character_large_sieve.md`. No obligation of §4.5 changes status.
+Pointer note only.
+
 ### 4.5e Bridge note (2026-12-21, Brief 50)
 
 Brief 50 machine-checked the additive large sieve inequality

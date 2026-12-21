@@ -101,7 +101,11 @@ it (`docs/sg_l3_transformation.md`); the chain remains exactly as conditional
 as before. Brief 50 machine-checked the additive large sieve inequality
 unconditionally, at the relaxed constant `πN + Q²` rather than the sharp one — an
 inequality about exponential sums, not a distribution estimate and not a Chen-type
-result (`docs/sg_large_sieve.md`).
+result (`docs/sg_large_sieve.md`). Brief 51 was an audit brief — no theorem
+proved — fixing the character-form transfer route, classifying the distribution
+chain's reach (within classical large-sieve territory, with Siegel–Walfisz's
+ineffectivity identified as the explicit-constants wall), and registering the
+exact interface as unproved obligations (`docs/sg_character_large_sieve.md`).
 
 ### Formal verification status
 
