@@ -1,0 +1,344 @@
+/-
+Copyright (c) 2026 Albert Jemmett-Waite. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Albert Jemmett-Waite, Devin
+-/
+import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
+import PsiQ2.SophieGermain.LowerBound.CharacterTransfer
+
+/-!
+# The coprime reduction (Brief 53, Workstream 2)
+
+Unconditional finite algebra reducing the coprime-variance large sieve to
+primitive character sums, per the audit `docs/sg_character_large_sieve.md` §9:
+
+1. **The variance identity**: for each modulus `q`, the sum over coprime
+   residue classes of the squared deviation from the coprime mean equals
+   `(1/φ(q))` times the sum over non-principal characters of `‖S(χ)‖²` —
+   exact, no inequality.
+2. **The Möbius coprimality expansion**: `1[(n,q)=1] = Σ_{e∣(n,q)} μ(e)`,
+   the divisor-sum detector kernel.
+3. **The imprimitive expansion**: for `χ` mod `q` induced by primitive `χ*`
+   mod `d`, `S(χ) = Σ_{e∣q} μ(e) χ*(e) Tₑ(χ*)` where `Tₑ` is the diluted
+   character sum.
+
+**Nothing here is a distribution estimate**; everything is exact finite
+algebra about finite sums with arbitrary complex coefficients.
+-/
+
+noncomputable section
+
+attribute [local instance] Classical.propDecidable
+
+open Finset DirichletCharacter ZMod ArithmeticFunction Complex
+
+namespace PsiQ2
+
+section MoebiusKernel
+
+/-- **The divisor-sum Möbius detector** (integer form):
+`Σ_{d∣m} μ(d) = 1` if `m = 1` and `0` otherwise — the pointwise evaluation of
+the convolution inversion `μ * ζ = 1`. -/
+theorem moebius_divisor_sum_int (m : ℕ) :
+    (∑ d ∈ m.divisors, (ArithmeticFunction.moebius d : ℤ)) =
+      if m = 1 then 1 else 0 := by
+  rw [← ArithmeticFunction.coe_mul_zeta_apply, ArithmeticFunction.moebius_mul_coe_zeta]
+  rcases eq_or_ne m 1 with h | h <;> simp [h]
+
+/-- The complex form of the detector, as consumed in the expansions. -/
+theorem moebius_divisor_sum_complex (m : ℕ) :
+    (∑ d ∈ m.divisors, ((ArithmeticFunction.moebius d : ℤ) : ℂ)) =
+      if m = 1 then 1 else 0 := by
+  have h := moebius_divisor_sum_int m
+  exact_mod_cast h
+
+/-- **The coprimality detector** in the operational form: summing `μ` over the
+common divisors of `n` and `q` detects `Nat.Coprime n q`. Requires
+`1 ≤ q` (at `q = 0` the divisor finset is empty and the identity fails). -/
+theorem moebius_coprime_detector (n q : ℕ) (hq : 1 ≤ q) :
+    (∑ e ∈ q.divisors.filter (· ∣ n), ((ArithmeticFunction.moebius e : ℤ) : ℂ)) =
+      if n.Coprime q then 1 else 0 := by
+  -- the filter over q.divisors is exactly the divisors of the gcd
+  have hfilter : q.divisors.filter (· ∣ n) = (n.gcd q).divisors := by
+    ext e
+    rw [Finset.mem_filter, Nat.mem_divisors, Nat.mem_divisors, Nat.dvd_gcd_iff]
+    constructor
+    · intro ⟨⟨heq, _⟩, hen⟩
+      exact ⟨⟨hen, heq⟩, (Nat.gcd_pos_of_pos_right n (by omega : 0 < q)).ne'⟩
+    · intro ⟨hdvd, hg0⟩
+      exact ⟨⟨hdvd.2, by omega⟩, hdvd.1⟩
+  rw [hfilter, moebius_divisor_sum_complex]
+
+end MoebiusKernel
+
+section VarianceIdentity
+
+/-- **The class sum** over the window `Ico M (M+N)`, indexed by a point of
+`ZMod q`: the sum of coefficients in the congruence class of `x`. This is the
+`ZMod`-indexed form; the `%`-congruence bridge to the frozen style is a
+separate lemma. -/
+def classSumZ (q : ℕ) (M N : ℕ) (cf : ℕ → ℂ) (x : ZMod q) : ℂ :=
+  ∑ n ∈ Finset.Ico M (M + N), if (n : ZMod q) = x then cf n else 0
+
+/-- **Regrouping**: the character sum is the sum over classes of `χ(x) Z'(x)`.
+The proof is the Kronecker collapse after swapping the two finite sums. -/
+theorem characterSum_eq_sum_classes (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) :
+    characterSum q M N cf χ = ∑ x : ZMod q, χ x * classSumZ q M N cf x := by
+  classical
+  symm
+  calc ∑ x : ZMod q, χ x * classSumZ q M N cf x
+      = ∑ x : ZMod q, ∑ n ∈ Finset.Ico M (M + N),
+          χ x * (if (n : ZMod q) = x then cf n else 0) := by
+        refine Finset.sum_congr rfl (fun x _ => ?_)
+        rw [classSumZ, Finset.mul_sum]
+    _ = ∑ n ∈ Finset.Ico M (M + N), ∑ x : ZMod q,
+          χ x * (if (n : ZMod q) = x then cf n else 0) :=
+        Finset.sum_comm
+    _ = ∑ n ∈ Finset.Ico M (M + N), cf n * χ (n : ZMod q) := by
+        refine Finset.sum_congr rfl (fun n _ => ?_)
+        rw [Finset.sum_eq_single ((n : ZMod q)) _ _]
+        · rw [if_pos rfl]
+          ring
+        · intro x _ hxne
+          rw [if_neg (Ne.symm hxne)]
+          exact mul_zero _
+        · simp
+    _ = characterSum q M N cf χ := rfl
+
+
+/-- **The character expansion of a class sum** (exact): for `x` a unit,
+`φ(q)·Z'(x)` is the sum over all characters of `χ⁻¹(x) S(χ)`. The inverse
+character appears through the pointwise orthogonality `inner_char_sum`. -/
+theorem character_expansion_at_unit (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ)
+    (x : ZMod q) (hx : IsUnit x) :
+    (q.totient : ℂ) * classSumZ q M N cf x =
+      ∑ χ : DirichletCharacter ℂ q, χ⁻¹ x * characterSum q M N cf χ := by
+  classical
+  symm
+  calc ∑ χ : DirichletCharacter ℂ q, χ⁻¹ x * characterSum q M N cf χ
+      = ∑ χ : DirichletCharacter ℂ q, χ⁻¹ x *
+          ∑ y : ZMod q, χ y * classSumZ q M N cf y :=
+        Finset.sum_congr rfl (fun χ _ =>
+          congrArg (χ⁻¹ x * ·) (characterSum_eq_sum_classes q M N cf χ))
+    _ = ∑ y : ZMod q, ∑ χ : DirichletCharacter ℂ q,
+          χ⁻¹ x * (χ y * classSumZ q M N cf y) := by
+        rw [Finset.sum_congr rfl (fun χ _ => Finset.mul_sum _ _ _), Finset.sum_comm]
+    _ = ∑ y : ZMod q, (∑ χ : DirichletCharacter ℂ q, χ⁻¹ x * χ y) *
+          classSumZ q M N cf y := by
+        refine Finset.sum_congr rfl (fun y _ => ?_)
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun χ _ => ?_)
+        ring
+    _ = ∑ y : ZMod q, (if x = y then (q.totient : ℂ) else 0) *
+          classSumZ q M N cf y := by
+        refine Finset.sum_congr rfl (fun y _ => ?_)
+        have ih := inner_char_sum q x y
+        rw [ih]
+        simp only [hx, and_true]
+    _ = (q.totient : ℂ) * classSumZ q M N cf x := by
+        rw [Finset.sum_eq_single x _ _]
+        · rw [if_pos rfl]
+        · intro y _ hyne
+          rw [if_neg (Ne.symm hyne)]
+          exact zero_mul _
+        · simp
+
+/-- **The trivial character's sum is the coprime sum** — since `1` is the
+unit-indicator as a `MulChar` on `ZMod q`. -/
+theorem characterSum_one_eq (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
+    characterSum q M N cf (1 : DirichletCharacter ℂ q) =
+      ∑ n ∈ Finset.Ico M (M + N), if IsUnit (n : ZMod q) then cf n else 0 := by
+  classical
+  unfold characterSum
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  by_cases hu : IsUnit (n : ZMod q)
+  · rw [if_pos hu, MulChar.one_apply hu, mul_one]
+  · rw [if_neg hu, MulChar.map_nonunit _ hu, mul_zero]
+
+/-- **The deviation expansion** (exact): at a unit `x`, the deviation of the
+class sum from the coprime mean is `(1/φ(q))` times the sum over non-principal
+characters. Written multiplicatively to avoid division. -/
+theorem deviation_expansion (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ)
+    (x : ZMod q) (hx : IsUnit x) :
+    (q.totient : ℂ) * (classSumZ q M N cf x -
+        (q.totient : ℂ)⁻¹ * characterSum q M N cf (1 : DirichletCharacter ℂ q)) =
+      ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+        χ⁻¹ x * characterSum q M N cf χ := by
+  classical
+  rw [mul_sub, character_expansion_at_unit q M N cf x hx]
+  have hone : (q.totient : ℂ) * ((q.totient : ℂ)⁻¹ *
+      characterSum q M N cf (1 : DirichletCharacter ℂ q)) =
+      characterSum q M N cf (1 : DirichletCharacter ℂ q) := by
+    have hpos : (q.totient : ℂ) ≠ 0 := by
+      have hp : 0 < q.totient := Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+      exact_mod_cast Nat.ne_of_gt hp
+    rw [← mul_assoc, mul_inv_cancel₀ hpos, one_mul]
+  rw [hone]
+  -- split off the principal character from the full sum
+  have hsplit : ∑ χ : DirichletCharacter ℂ q, χ⁻¹ x * characterSum q M N cf χ =
+      ((1 : DirichletCharacter ℂ q)⁻¹) x * characterSum q M N cf (1 : DirichletCharacter ℂ q) +
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          χ⁻¹ x * characterSum q M N cf χ := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun χ => χ = 1) (fun χ => χ⁻¹ x * characterSum q M N cf χ)]
+    have hsingle : ∑ χ ∈ Finset.univ.filter (fun χ => χ = 1),
+        χ⁻¹ x * characterSum q M N cf χ =
+        ((1 : DirichletCharacter ℂ q)⁻¹) x * characterSum q M N cf (1 : DirichletCharacter ℂ q) := by
+      have hf1 : Finset.univ.filter (fun χ : DirichletCharacter ℂ q => χ = 1) = {1} := by
+        ext χ
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      rw [hf1, Finset.sum_singleton]
+    rw [hsingle]
+  rw [hsplit]
+  have h1x : ((1 : DirichletCharacter ℂ q)⁻¹) x * characterSum q M N cf (1 : DirichletCharacter ℂ q) =
+      characterSum q M N cf (1 : DirichletCharacter ℂ q) := by
+    have hinv : ((1 : DirichletCharacter ℂ q)⁻¹) = 1 := inv_one
+    rw [hinv, MulChar.one_apply hx, one_mul]
+  rw [h1x]
+  ring
+
+/-- **First orthogonality over points**: the sum of a character over all of
+`ZMod q` is `φ(q)` for the trivial character and `0` otherwise. Non-unit
+terms vanish, so this is also the sum over units. Directly from mathlib's
+finite-ring character sums. -/
+theorem sum_character_points (q : ℕ) [NeZero q] (ψ : DirichletCharacter ℂ q) :
+    ∑ x : ZMod q, ψ x = if ψ = 1 then (q.totient : ℂ) else 0 := by
+  classical
+  by_cases h : ψ = 1
+  · rw [if_pos h, h, MulChar.sum_one_eq_card_units]
+    have hc := ZMod.card_units_eq_totient q
+    exact_mod_cast hc
+  · rw [if_neg h]
+    exact MulChar.sum_eq_zero_of_ne_one h
+
+/-- **The scaled-deviation expansion** in direct form: at a unit `x`,
+`φ(q)·Z'(x) − S(1)` is the sum over non-principal characters. -/
+theorem scaled_deviation_expansion (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ)
+    (x : ZMod q) (hx : IsUnit x) :
+    (q.totient : ℂ) * classSumZ q M N cf x -
+        characterSum q M N cf (1 : DirichletCharacter ℂ q) =
+      ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+        χ⁻¹ x * characterSum q M N cf χ := by
+  have h := deviation_expansion q M N cf x hx
+  rw [mul_sub] at h
+  have hpos : (q.totient : ℂ) ≠ 0 := by
+    have hp : 0 < q.totient := Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+    exact_mod_cast Nat.ne_of_gt hp
+  rw [← mul_assoc, mul_inv_cancel₀ hpos, one_mul] at h
+  exact h
+
+/-- **The Parseval variance identity** (scaled form, complex accumulation):
+the sum over coprime classes of the squared scaled deviation equals `φ(q)`
+times the sum over non-principal characters of `‖S(χ)‖²`. Exact — no
+inequality. This is the dual of `orthogonality_V_complex`, with the roles of
+points and characters interchanged; the inner orthogonality is the first
+orthogonality over points. -/
+theorem variance_parseval_complex (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
+    ((∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+        ‖(q.totient : ℂ) * classSumZ q M N cf x -
+          characterSum q M N cf (1 : DirichletCharacter ℂ q)‖ ^ 2 : ℝ) : ℂ) =
+      (q.totient : ℂ) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1),
+          ((‖characterSum q M N cf χ‖ ^ 2 : ℝ) : ℂ) := by
+  classical
+  -- abbreviations
+  set G : Finset (DirichletCharacter ℂ q) :=
+    (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ ≠ 1) with hG
+  set S : DirichletCharacter ℂ q → ℂ := characterSum q M N cf with hS
+  set D : ZMod q → ℂ := fun x =>
+    (q.totient : ℂ) * classSumZ q M N cf x - S (1 : DirichletCharacter ℂ q) with hD
+  -- step A: the cast real sum is the sum of star·self products
+  have hA : ((∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, ‖D x‖ ^ 2 : ℝ) : ℂ) =
+      ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, star (D x) * D x := by
+    rw [Complex.ofReal_sum]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    rw [Complex.ofReal_pow, RCLike.star_def]
+    exact (Complex.conj_mul' (D x)).symm
+  -- step B: the expansion of D at units
+  have hB : ∀ x : ZMod q, IsUnit x → D x = ∑ χ ∈ G, χ⁻¹ x * S χ := by
+    intro x hx
+    exact scaled_deviation_expansion q M N cf x hx
+  -- step C: the conjugate expansion at units
+  have hC : ∀ x : ZMod q, IsUnit x → star (D x) = ∑ χ ∈ G, χ x * star (S χ) := by
+    intro x hx
+    rw [hB x hx, star_sum]
+    refine Finset.sum_congr rfl (fun χ _ => ?_)
+    have hstar : star ((χ⁻¹) x) = χ x := by
+      have := MulChar.star_apply' (χ⁻¹ : DirichletCharacter ℂ q) x
+      rwa [inv_inv] at this
+    rw [star_mul, hstar]
+    ring
+  -- the main computation
+  have hmain : ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, star (D x) * D x =
+      (q.totient : ℂ) * ∑ χ ∈ G, star (S χ) * S χ := by
+    calc ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, star (D x) * D x
+        = ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+            (∑ χ₁ ∈ G, χ₁ x * star (S χ₁)) * (∑ χ₂ ∈ G, χ₂⁻¹ x * S χ₂) := by
+          refine Finset.sum_congr rfl (fun x hx => ?_)
+          rw [Finset.mem_filter] at hx
+          rw [hC x hx.2, hB x hx.2]
+      _ = ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+            ∑ χ₁ ∈ G, ∑ χ₂ ∈ G,
+              (χ₁ x * star (S χ₁)) * (χ₂⁻¹ x * S χ₂) := by
+          refine Finset.sum_congr rfl (fun x _ => ?_)
+          rw [Finset.sum_mul_sum]
+      _ = ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+            ∑ χ₁ ∈ G, ∑ χ₂ ∈ G,
+              star (S χ₁) * S χ₂ * ((χ₁ * χ₂⁻¹) x) := by
+          refine Finset.sum_congr rfl (fun x _ =>
+            Finset.sum_congr rfl (fun χ₁ _ =>
+              Finset.sum_congr rfl (fun χ₂ _ => ?_)))
+          rw [MulChar.mul_apply]
+          ring
+      _ = ∑ χ₁ ∈ G, ∑ χ₂ ∈ G,
+            star (S χ₁) * S χ₂ *
+              ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit, (χ₁ * χ₂⁻¹) x := by
+          -- swap the point sum inside and factor
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun χ₁ _ => ?_)
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun χ₂ _ => ?_)
+          rw [← Finset.mul_sum]
+      _ = ∑ χ₁ ∈ G, ∑ χ₂ ∈ G,
+            star (S χ₁) * S χ₂ *
+              (if χ₁ * χ₂⁻¹ = 1 then (q.totient : ℂ) else 0) := by
+          refine Finset.sum_congr rfl (fun χ₁ _ =>
+            Finset.sum_congr rfl (fun χ₂ _ => ?_))
+          congr 1
+          -- the filtered point sum equals the full sum (non-units vanish),
+          -- then first orthogonality
+          have hfull : ∑ x ∈ (Finset.univ : Finset (ZMod q)).filter IsUnit,
+              (χ₁ * χ₂⁻¹) x = ∑ x : ZMod q, (χ₁ * χ₂⁻¹) x := by
+            refine Finset.sum_subset (Finset.filter_subset _ _) (fun x _ hxn => ?_)
+            rw [Finset.mem_filter] at hxn
+            exact MulChar.map_nonunit _ (fun hu => hxn ⟨Finset.mem_univ x, hu⟩)
+          rw [hfull, sum_character_points]
+      _ = ∑ χ₁ ∈ G, star (S χ₁) * S χ₁ * (q.totient : ℂ) := by
+          refine Finset.sum_congr rfl (fun χ₁ hg1 => ?_)
+          rw [Finset.sum_eq_single χ₁ _ _]
+          · have hd : χ₁ * χ₁⁻¹ = 1 := mul_inv_cancel χ₁
+            rw [hd]
+            rw [if_pos rfl]
+          · intro χ₂ hg2 hne
+            have hne2 : χ₁ * χ₂⁻¹ ≠ 1 := by
+              intro heq
+              exact hne (eq_of_mul_inv_eq_one (a := χ₁) (b := χ₂) heq).symm
+            rw [if_neg hne2]
+            exact mul_zero _
+          · intro hnot
+            exact absurd hg1 hnot
+      _ = (q.totient : ℂ) * ∑ χ₁ ∈ G, star (S χ₁) * S χ₁ := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun χ₁ _ => ?_)
+          ring
+  -- assemble
+  rw [hA, hmain]
+  refine congrArg ((q.totient : ℂ) * ·) ?_
+  refine Finset.sum_congr rfl (fun χ _ => ?_)
+  rw [Complex.ofReal_pow, RCLike.star_def]
+  exact Complex.conj_mul' (S χ)
+
+
+end VarianceIdentity
+
+end PsiQ2
