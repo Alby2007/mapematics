@@ -1886,3 +1886,59 @@ proved, and the type-II estimate is untouched.
   in that obligation is an assumed hypothesis, not a theorem about primes;
   Siegel–Walfisz — its discharge for the primes' own coefficient sequence —
   remains the wall, untouched.
+
+## Brief 54 — the divisor-arithmetic inputs, machine-checked: every row of the consumption table
+
+Brief 54 took up the fracture point of Brief 53: the arithmetic inputs (C3)
+that the coprime large sieve consumes. The brief's consumption audit
+(`docs/sg_character_large_sieve.md` §10) fixed the exact rows backwards from
+the assembly's consumption sites before any proof work; the proofs were then
+carried out row by row. **Every row of the consumption table is now a proved
+theorem at exactly the strength the audit fixes** — all unconditional,
+elementary divisor-sum manipulation, explicit constants, no analytic input.
+Nothing here is a distribution estimate; nothing about primes in arithmetic
+progressions is proved; the coprime large sieve itself and everything
+downstream remain open.
+
+- **What is proved** (`PsiQ2/SophieGermain/LowerBound/DivisorArithmetic.lean`,
+  all at standard axioms).
+
+  *L1*: `sum_div_totient_le_exp_mul` — `Σ_{r≤R} r/φ(r) ≤ e·R` with the
+  constant exactly Euler's number. *L2*:
+  `sum_inv_totient_le_exp_mul_one_add_log` — `Σ_{r≤R} 1/φ(r) ≤ e(1+log R)`.
+  Both route through the divisor expansion `r/φ(r) = Σ_{k|r} μ²(k)/φ(k)`
+  (machine-checked from the Euler product through the squarefree reindexing),
+  the exact divisor-multiple swaps, the Euler-product majorization by
+  prime-support injection, and telescoping `Σ_{n≥2} 1/(n(n−1)) = 1` — no
+  analytic input anywhere, no use of primality beyond the definition.
+
+  *L3*: `Nat.totient_super_multiplicative` — already in mathlib, inventory
+  confirmed. *L7*: `tau_mul_le` — divisor-count submultiplicativity from the
+  prime-factorization product formula.
+
+  *L4*: `sum_tau_sq_le` — `Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴`. The audit had
+  priced the classical fourfold-divisor comparison `τ² ≤ τ₄`; the actual
+  proof found a cheaper route the audit's discipline sanctions — expand one
+  copy of `τ` as a divisor sum, swap, apply τ-submultiplicativity (L7), and
+  use the τ-harmonic bound `Σ_{t≤Y} τ(t)/t ≤ (1+log Y)²` twice. No `τ₄`
+  anywhere.
+
+  *L5*: `dyadic_series_exact` — the exact closed form
+  `Σ_{j≤J} (j+2)²/2^j = 22 − (J²+8J+18)/2^J` by induction, hence
+  `dyadic_series_le_26`: the dyadic absorption constants are bounded by 22
+  (the table allowed any explicit `K ≤ 26`).
+
+  *L6*: `sum_tau_div_totient_le` — `Σ_{m≤X} τ(m)/φ(m) ≤ e(1+log X)³` by the
+  audit-sanctioned direct multiplicative route: the divisor expansion of
+  `m/φ(m)`, the two-variable swap, τ-submultiplicativity, the τ-harmonic
+  bound, the crude `τ(k) ≤ k` absorption, and L2.
+
+- **What this is not.** The coprime large sieve part 1 is **not** proved:
+  between the rows and the sieve stands the assembly — the dyadic absorption
+  arrangement of audit §10.2, the rearrangement over conductor blocks, the
+  absorption of the divisor weights by exactly these rows. The WS3 entry
+  condition (every row proved at strength) now holds; the assembly itself —
+  costed at 500–900 lines of the most intricate finite bookkeeping the
+  project has attempted — was not entered in this brief's session and is the
+  immediate next workstream's content. The sharp sieve constant, the
+  type-II estimate, and Siegel–Walfisz are all untouched, exactly as before.

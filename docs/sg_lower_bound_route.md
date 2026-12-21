@@ -787,3 +787,16 @@ arithmetic inputs (C3), which remain the dominant cost and the next brief's
 center of gravity. All exact finite algebra about character sums; nothing
 distributional, nothing about primes in progressions; Siegel–Walfisz
 untouched. Pointer note only.
+
+### 4.5i Bridge note (2026-12-21, Brief 54)
+
+Brief 54 machine-checked the divisor-arithmetic inputs of the coprime large
+sieve (`PsiQ2/SophieGermain/LowerBound/DivisorArithmetic.lean`): every row of
+the consumption table at exact strength — `Σ r/φ(r) ≤ eR` (L1),
+`Σ 1/φ(r) ≤ e(1+log R)` (L2), totient supermultiplicativity (L3),
+`Σ τ(m)² ≤ N(1+log N)⁴` (L4), the dyadic absorption constants ≤ 22 (L5),
+`Σ τ(m)/φ(m) ≤ e(1+log X)³` (L6), τ-submultiplicativity (L7) — all
+elementary, explicit, unconditional. The coprime large sieve part 1 itself is
+**not** proved: the WS3 entry condition now holds and the dyadic-absorption
+assembly is the immediate next workstream. Nothing distributional, nothing
+about primes in progressions; Siegel–Walfisz untouched. Pointer note only.
