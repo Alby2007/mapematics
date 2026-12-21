@@ -568,6 +568,56 @@ theorem characterSum_changeLevel_expansion (q d M N : ℕ) [NeZero q] (hdvd : d 
           dilatedCharacterSum d M N cf χ₀ e := rfl
 
 
+/-- **The per-character divisor-weight inequality**: the squared norm of an
+induced character sum is at most the divisor count of `q` times the sum of
+squared dilated sums — the triangle inequality followed by the counting
+Cauchy–Schwarz. The weights `|μ(e)| ≤ 1` and `‖χ₀(e)‖ ≤ 1` are absorbed
+pointwise. This is the exact output of the imprimitive reduction consumed by
+the per-modulus assembly. -/
+theorem norm_sq_characterSum_changeLevel_le (q d M N : ℕ) [NeZero q] (hdvd : d ∣ q)
+    (χ₀ : DirichletCharacter ℂ d) (cf : ℕ → ℂ) (hq : 1 ≤ q) :
+    ‖characterSum q M N cf (changeLevel hdvd χ₀)‖ ^ 2 ≤
+      (q.divisors.card : ℝ) *
+        ∑ e ∈ q.divisors, ‖dilatedCharacterSum d M N cf χ₀ e‖ ^ 2 := by
+  classical
+  rw [characterSum_changeLevel_expansion q d M N hdvd χ₀ cf hq]
+  set T : ℕ → ℂ := fun e => dilatedCharacterSum d M N cf χ₀ e with hT
+  -- the pointwise weight bounds
+  have hm : ∀ e : ℕ, ‖((ArithmeticFunction.moebius e : ℤ) : ℂ)‖ ≤ 1 := by
+    intro e
+    have h2 : |(ArithmeticFunction.moebius e : ℤ)| ≤ 1 := abs_moebius_le_one
+    rw [Complex.norm_intCast, ← Int.cast_abs]
+    exact_mod_cast h2
+  have hterm : ∀ e ∈ q.divisors,
+      ‖((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) * T e‖ ≤ ‖T e‖ := by
+    intro e _
+    rw [norm_mul, norm_mul]
+    have hc : ‖χ₀ (e : ZMod d)‖ ≤ 1 := DirichletCharacter.norm_le_one χ₀ _
+    calc ‖((ArithmeticFunction.moebius e : ℤ) : ℂ)‖ * ‖χ₀ (e : ZMod d)‖ * ‖T e‖
+        ≤ 1 * 1 * ‖T e‖ := by
+          apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+          exact mul_le_mul (hm e) hc (norm_nonneg _) zero_le_one
+      _ = ‖T e‖ := by rw [one_mul, one_mul]
+  -- triangle + comparison
+  have hsum : ‖∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) * T e‖ ≤
+      ∑ e ∈ q.divisors, ‖T e‖ :=
+    le_trans (norm_sum_le _ _) (Finset.sum_le_sum hterm)
+  -- square both sides (everything nonneg)
+  have hsq : ‖∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) * T e‖ ^ 2 ≤
+      (∑ e ∈ q.divisors, ‖T e‖) ^ 2 := by
+    have hnn : 0 ≤ ‖∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) * T e‖ :=
+      norm_nonneg _
+    nlinarith [hsum, hnn]
+  -- the counting Cauchy–Schwarz
+  have hcs : (∑ e ∈ q.divisors, ‖T e‖) ^ 2 ≤
+      (q.divisors.card : ℝ) * ∑ e ∈ q.divisors, ‖T e‖ ^ 2 := by
+    have h := sum_mul_sq_le_sq_mul_sq q.divisors (fun e => ‖T e‖) (fun _ => (1 : ℝ))
+    simp only [mul_one, one_pow, Finset.sum_const, nsmul_eq_mul] at h
+    rw [mul_comm (∑ e ∈ q.divisors, ‖T e‖ ^ 2) ((q.divisors.card : ℝ))] at h
+    exact h
+  exact le_trans hsq hcs
+
+
 end ImprimitiveExpansion
 
 end PsiQ2
