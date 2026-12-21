@@ -268,4 +268,133 @@ theorem orthogonality_V_complex (q : ℕ) [NeZero q] (S : ZMod q → ℂ) :
   -- assemble
   rw [hA, hC]
 
+/-- **The master orthogonality identity** (chain step 4), real-valued:
+`Σ_{χ mod q} ‖V(χ)‖² = φ(q) Σ_{h unit} ‖S_h‖²`. Extracted from the
+complexified version by `Complex.ofReal` injectivity; the conjugate products
+are the squared norms by `Complex.conj_mul'` termwise. -/
+theorem orthogonality_V (q : ℕ) [NeZero q] (S : ZMod q → ℂ) :
+    ∑ χ : DirichletCharacter ℂ q, ‖∑ h : ZMod q, χ⁻¹ h * S h‖ ^ 2 =
+      (q.totient : ℝ) *
+        ∑ h ∈ Finset.univ.filter (fun h => IsUnit h), ‖S h‖ ^ 2 := by
+  apply Complex.ofReal_injective
+  rw [orthogonality_V_complex q S]
+  push_cast
+  congr 1
+  refine Finset.sum_congr rfl (fun h _ => ?_)
+  rw [RCLike.star_def]
+  exact Complex.conj_mul' (S h)
+
+/-- **Chain steps 5–6, the per-modulus inequality** — in exactly the form that
+sums: the primitive-character sum at modulus `q`, weighted by `q/φ(q)`, is at
+most the Farey sum over coprime `h < q` at the project-form exponentials.
+The right side is the additive large sieve's inner sum verbatim; the
+reindexing from `ZMod q` units to coprime naturals is `Finset.sum_bij` with
+`ZMod.val`. -/
+theorem per_modulus_inequality (q M N : ℕ) [NeZero q] (a : ℕ → ℂ) :
+    ((q : ℝ) / q.totient) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖characterSum q M N a χ‖ ^ 2
+      ≤ ∑ h ∈ (Finset.range q).filter (fun h => Nat.Coprime h q),
+        ‖∑ n ∈ Finset.Ico M (M + N),
+          a n * Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I)‖ ^ 2 := by
+  classical
+  -- the S function of the orthogonality identity, in stdAddChar form
+  set S : ZMod q → ℂ := fun x => ∑ n ∈ Finset.Ico M (M + N),
+    a n * stdAddChar (x * (n : ZMod q)) with hS
+  -- step A: q · Σ* ‖T‖² = Σ* ‖V‖² pointwise (norm_sq_characterSum)
+  have hA : (q : ℝ) * ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive), ‖characterSum q M N a χ‖ ^ 2
+      = ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive),
+        ‖∑ h : ZMod q, χ⁻¹ h * ∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar (h * (n : ZMod q))‖ ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun χ hχ => ?_)
+    exact norm_sq_characterSum q M N a χ (Finset.mem_filter.mp hχ).2
+  -- step B: enlargement — primitive ⊆ all, termwise nonnegative
+  have hB : ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive),
+        ‖∑ h : ZMod q, χ⁻¹ h * ∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar (h * (n : ZMod q))‖ ^ 2
+      ≤ ∑ χ : DirichletCharacter ℂ q,
+        ‖∑ h : ZMod q, χ⁻¹ h * ∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar (h * (n : ZMod q))‖ ^ 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun χ _ _ => sq_nonneg _)
+  -- step C: orthogonality
+  have hC : ∑ χ : DirichletCharacter ℂ q,
+        ‖∑ h : ZMod q, χ⁻¹ h * ∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar (h * (n : ZMod q))‖ ^ 2
+      = (q.totient : ℝ) * ∑ h ∈ Finset.univ.filter (fun h : ZMod q => IsUnit h),
+        ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2 :=
+    orthogonality_V q S
+  -- assemble: q · Σ* ‖T‖² ≤ φ · Σ_unit ‖S‖²
+  have hTotPos : (0 : ℝ) < q.totient := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hMain : (q : ℝ) * ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive), ‖characterSum q M N a χ‖ ^ 2
+      ≤ (q.totient : ℝ) * ∑ h ∈ Finset.univ.filter (fun h : ZMod q => IsUnit h),
+        ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2 := by
+    rw [hA]; exact le_trans hB (le_of_eq hC)
+  -- divide by φ(q) > 0
+  have hDiv : ((q : ℝ) / q.totient) * ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive), ‖characterSum q M N a χ‖ ^ 2
+      ≤ ∑ h ∈ Finset.univ.filter (fun h : ZMod q => IsUnit h),
+        ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hTotPos]
+    rw [show (∑ h ∈ Finset.univ.filter (fun h : ZMod q => IsUnit h),
+          ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2) *
+        (q.totient : ℝ) = (q.totient : ℝ) * (∑ h ∈ Finset.univ.filter
+          (fun h : ZMod q => IsUnit h),
+          ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2) from
+      mul_comm _ _]
+    exact hMain
+  -- step D: reindex the unit sum to coprime naturals in range q
+  have hReindex : ∑ h ∈ Finset.univ.filter (fun h : ZMod q => IsUnit h),
+        ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar (h * (n : ZMod q))‖ ^ 2
+      = ∑ h ∈ (Finset.range q).filter (fun h => Nat.Coprime h q),
+        ‖∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar ((h : ZMod q) * (n : ZMod q))‖ ^ 2 := by
+    refine Finset.sum_bij (fun x _ => x.val) ?_ ?_ ?_ ?_
+    · intro x hx
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+      simp only [Finset.mem_filter, Finset.mem_range]
+      refine ⟨ZMod.val_lt x, ?_⟩
+      have e : ((x.val : ℕ) : ZMod q) = x := by
+        rw [ZMod.natCast_zmod_val]
+      rw [← ZMod.isUnit_iff_coprime x.val q]
+      rwa [e]
+    · intro x₁ _ x₂ _ hh
+      exact ZMod.val_injective q hh
+    · intro h hh
+      simp only [Finset.mem_filter, Finset.mem_range] at hh
+      refine ⟨(h : ZMod q), ?_, ?_⟩
+      · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        rw [ZMod.isUnit_iff_coprime h q]
+        exact hh.2
+      · rw [ZMod.val_natCast, Nat.mod_eq_of_lt hh.1]
+    · intro x _
+      have e : ((x.val : ℕ) : ZMod q) = x := ZMod.natCast_zmod_val x
+      rw [e]
+  -- step E: the exponential bridge, pointwise in h n
+  have hBridge : ∀ h : ℕ, h ∈ (Finset.range q).filter (fun h => Nat.Coprime h q) →
+      ‖∑ n ∈ Finset.Ico M (M + N), a n * stdAddChar ((h : ZMod q) * (n : ZMod q))‖ ^ 2
+        = ‖∑ n ∈ Finset.Ico M (M + N),
+          a n * Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I)‖ ^ 2 := by
+    intro h hh
+    have esum : (∑ n ∈ Finset.Ico M (M + N),
+          a n * stdAddChar ((h : ZMod q) * (n : ZMod q)))
+        = ∑ n ∈ Finset.Ico M (M + N),
+          a n * Complex.exp (↑(2 * Real.pi * h * n / q : ℝ) * Complex.I) := by
+      refine Finset.sum_congr rfl (fun n _ => ?_)
+      have ecast : ((h : ZMod q) * (n : ZMod q)) = ((h * n : ℕ) : ZMod q) := by
+        push_cast
+        rfl
+      rw [ecast, stdAddChar_mul_eq_project_exp q h n]
+    rw [esum]
+  rw [hReindex] at hDiv
+  rw [Finset.sum_congr rfl hBridge] at hDiv
+  exact hDiv
+
 end PsiQ2
