@@ -1,0 +1,7 @@
+{
+  // The paper's mathematical typesetting is inline HTML: <sup>/<sub> are the
+  // only portable super/subscript mechanism in markdown, and export_docx_sg.js
+  // parses them into Word superscript/subscript runs. They are intentional and
+  // load-bearing throughout (100+ uses), so MD033 is disabled for this folder.
+  "MD033": false
+}
