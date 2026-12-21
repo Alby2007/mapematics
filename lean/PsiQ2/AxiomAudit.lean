@@ -88,6 +88,7 @@ import PsiQ2.SophieGermain.LowerBound.CharacterObligations
 import PsiQ2.SophieGermain.LowerBound.CharacterTransfer
 import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
 import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
+import PsiQ2.SophieGermain.LowerBound.DivisorArithmetic
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1641,3 +1642,33 @@ import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
 #print axioms PsiQ2.sum_units_eq_sum_coprime_range
 #print axioms PsiQ2.characterSum_one_eq_coprime_nat
 #print axioms PsiQ2.variance_identity_coprime_classes
+
+/-! Brief 54: the divisor-arithmetic inputs (C3) of the coprime large sieve. -/
+
+#print axioms PsiQ2.telescope_inv_mul_sub_one
+#print axioms PsiQ2.harmonic_step
+#print axioms PsiQ2.sum_inv_le_one_add_log
+#print axioms PsiQ2.tau_mul_le
+#print axioms PsiQ2.rat_div_totient_eq_prod
+#print axioms PsiQ2.totient_prod_primes
+#print axioms PsiQ2.powerset_term_eq_inv_totient
+#print axioms PsiQ2.normalizedFactors_toFinset_eq_primeFactors
+#print axioms PsiQ2.moebius_sq_sum_eq_sum_squarefree
+#print axioms PsiQ2.rat_div_totient_eq_sum_sq_moebius_div_totient
+#print axioms PsiQ2.divisors_eq_filter_icc
+#print axioms PsiQ2.sum_icc_sum_divisors_swap
+#print axioms PsiQ2.real_div_totient_eq_sum_sq_moebius
+#print axioms PsiQ2.one_div_nat_mul_sub_one_nonneg
+#print axioms PsiQ2.prod_one_add_le_exp_sum
+#print axioms PsiQ2.squarefree_inv_mul_totient
+#print axioms PsiQ2.sum_sq_moebius_div_le_euler_prod
+#print axioms PsiQ2.sum_prime_inv_mul_sub_one_le_one
+#print axioms PsiQ2.sum_div_totient_le_exp_mul
+#print axioms PsiQ2.sum_icc_sum_divisors_swap₂
+#print axioms PsiQ2.sum_inv_totient_le_exp_mul_one_add_log
+#print axioms PsiQ2.divisors_card_le_self
+#print axioms PsiQ2.sum_tau_div_le_one_add_log_sq
+#print axioms PsiQ2.sum_tau_sq_le
+#print axioms PsiQ2.dyadic_series_exact
+#print axioms PsiQ2.dyadic_series_le_26
+#print axioms PsiQ2.sum_tau_div_totient_le

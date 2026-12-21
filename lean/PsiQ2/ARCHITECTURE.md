@@ -383,3 +383,12 @@ sums (`characterSum_changeLevel_expansion`), and the per-character
 divisor-weight inequality.  The coprime large sieve itself is not here — the
 arithmetic inputs (divisor sums) are the documented fracture point; nothing
 distributional, nothing about primes in progressions.
+
+`DivisorArithmetic.lean` (Brief 54) machine-checks the divisor-arithmetic inputs
+of the coprime large sieve — every row of the Brief-54 consumption table at exact
+strength: the telescoping and harmonic comparisons, the divisor expansion of
+`r/φ(r)` as a squarefree-divisor sum, the exact divisor-multiple swaps, the
+Euler-product domination, `Σ r/φ(r) ≤ eR` (L1), `Σ 1/φ(r) ≤ e(1+log R)` (L2),
+τ-submultiplicativity (L7), `Σ τ(m)² ≤ N(1+log N)⁴` (L4), the exact dyadic
+series closed form (L5), and `Σ τ(m)/φ(m) ≤ e(1+log X)³` (L6). Standalone
+elementary divisor-sum manipulation; no analytic input.

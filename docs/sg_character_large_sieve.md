@@ -1442,3 +1442,29 @@ to the Brief-53 detector chain.
   is the honest reading, not a workaround: the rows are consumed by any
   correct assembly, including a future one, regardless of how the dyadic
   constants land.
+
+---
+
+## §11 Obligation-register update (Brief 54, after WS2)
+
+**The consumption table of §10.3 is discharged in full.** Every row is a
+proved theorem of `PsiQ2/SophieGermain/LowerBound/DivisorArithmetic.lean`,
+at exactly the strength fixed, all at standard axioms:
+
+- L1 `sum_div_totient_le_exp_mul` — `Σ_{r≤R} r/φ(r) ≤ e·R`, constant exactly `e`.
+- L2 `sum_inv_totient_le_exp_mul_one_add_log` — `Σ_{r≤R} 1/φ(r) ≤ e(1+log R)`.
+- L3 `Nat.totient_super_multiplicative` — mathlib, as inventoried.
+- L4 `sum_tau_sq_le` — `Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴`, by the cheaper
+  submultiplicativity route (no τ₄ machinery).
+- L5 `dyadic_series_exact` / `dyadic_series_le_26` — exact closed form
+  `22 − (J²+8J+18)/2^J`; absorption constants bounded by 22.
+- L6 `sum_tau_div_totient_le` — `Σ_{m≤X} τ(m)/φ(m) ≤ e(1+log X)³` by the
+  sanctioned direct multiplicative route.
+- L7 `tau_mul_le` — pointwise submultiplicativity.
+
+**Open, unchanged:** the coprime large sieve part 1 — the WS3 entry
+condition now holds; the dyadic-absorption assembly of §10.2 (costed at
+500–900 lines) is the sole remaining gap before it and the immediate next
+workstream. The type-II estimate (`bilinearDistribution_obligation`), the
+canonical sharp sieve `N + Q²`, Siegel–Walfisz, and everything downstream
+remain exactly as registered in §9. Nothing distributional is proved.
