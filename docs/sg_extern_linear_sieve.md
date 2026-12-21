@@ -422,3 +422,148 @@ per-divisor hypothesis `(*)`, not the well-factorable remainder of [Iwaniec1980]
 [FI2010] Theorems 12.19/12.20 — the form the Chen application requires.** "Full-strength
 for dimension 1" here means full strength *for the 1971 machine*; the 1980 refinement is a
 separate, absent layer, costed in Workstream 3.
+
+## 3. Workstream 3: the gap analysis
+
+Taking the best verdict of Workstream 2 — full-strength for the 1971 machine — what
+remains missing for the tier-2 route? Layers kept separate throughout, against the route
+document's missing-input list (`docs/sg_lower_bound_route.md` §4.5).
+
+### 3.1 Layer by layer: what the external project actually covers
+
+| Layer | Content | Covered externally? |
+|---|---|---|
+| (a) combinatorial sieve core | truncation inequalities, Rosser supports, Buchstab iteration, the sieve property | **Yes** — in more generality than the route needs (arbitrary truncation functions, general modulus, multisets), proved, elementary |
+| (b) linear-sieve estimates | the `f`/`F` main-term bounds at the sifting limit, the defect estimates, the support-size bounds | **Yes** — full-strength for the 1971 form, at dimension 1 (the dimension the Chen application uses) |
+| (c) distribution estimates | Bombieri–Vinogradov, in any form | **No** — nothing of the kind anywhere in the project or its dependency surface |
+| (d) well-factorable remainder machinery | the 1980 refinement re-forming the remainder over well-factorable coefficient functions | **No** — entirely absent (Workstream 2, §2.3) |
+| (e) Chen weighting and switched sums | the weighting device, the switching rule, the type-II instances | **No** — and note this project already has the weighting combinatorics in conditional form (Brief 44); it is not double-counted as missing |
+
+The cost model therefore moves exactly at layers (a) and (b) — genuinely, if one accepts
+the external work — and nowhere else.
+
+### 3.2 BV remains the rock
+
+**A successful audit of the sieve machine does not reduce the estimated cost of the
+distribution estimates by anything.** Bombieri–Vinogradov is not in the external project,
+not in its vendored dependencies, and not closer because of anything the project contains.
+The large sieve and Siegel–Walfisz — the inputs even the Bombieri–Vinogradov satellite
+takes as axioms — are untouched. The single most important line in this gap analysis is
+this one: *the linear sieve was the centerpiece missing input of the route document only
+among the sieve-theoretic items; the analytic inputs were always the larger cost, and they
+are exactly where they were.*
+
+### 3.3 Node by node
+
+Against the route document's §4.5 list:
+
+1. **The linear sieve** (missing input 1, "the natural center of gravity"): the external
+   project covers it — machine, main terms, support bounds — at full 1971 strength, with
+   the kernel-level evidence of Workstream 1. What it does **not** include: the modern
+   remainder forms, and dimension ≠ 1 variants (not needed for Chen).
+2. **The large sieve** (missing input 2): absent from the external project and its
+   dependency surface. Unchanged: expert-scale.
+3. **Siegel–Walfisz** (missing input 3): absent. Unchanged: expert-scale, plausibly the
+   largest single item.
+4. **Well-factorable BV** (missing input 4): absent on both sides of the split — neither
+   base BV (the satellite's in-progress target) nor the well-factorable refinement
+   (additional even when base BV lands). Unchanged.
+5. **Type-II switched-sequence instances** (missing input 5): absent. Unchanged:
+   months-scale once C1/C3 exist, trivial before.
+6. **The weighting assembly, densities, SG-instance transfer, singular series**: the
+   weighting assembly this project already holds in conditional form (Brief 44) — not
+   missing at all; the rest remain weeks-scale elementary items, unaffected.
+
+**Does the external dependency surface touch the analytic inputs at all?** Yes — in
+exactly one place, and it matters for calibration: the vendored closure contains the *de
+la Vallée Poussin* prime number theorem, fully proved (zero-free-region machinery, Perron
+formulas, the works — 17,274 lines). Nothing in it is the large sieve, Siegel–Walfisz, or
+BV; but it is proof-of-existence, in the same ecosystem and at a close-by mathlib pin,
+that the analytic-input genus *is being* formalized to completion somewhere. The route
+document's cost classes for the analytic inputs were calibrated on landmarks; this is one
+more landmark, sitting inside the audited dependency closure.
+
+### 3.4 The remainder-form gap, costed
+
+The Chen application needs the sieve in the well-factorable remainder form (Hypothesis 6.3
+of [MS2017], level 1/2). The external project provides only the 1971 classical form.
+Closing exactly this gap is the content of Iwaniec's 1980 paper (Acta Arith. 37, 307–320,
+~13 pages), which *re-uses* the 1971 machine and re-shapes the remainder term — it is a
+refinement layer, not a rebuild. Honest estimate, in the route document's calibration:
+the refinement is sieve-combinatorial, not analytic — it does not require any new
+distribution input — but it is intricate (the well-factorable decomposition combinatorics
+and the bilinear re-summation). In isolation: weeks-to-months-scale for an expert
+formalization effort, small next to the analytic inputs, but strictly additional — and
+worthless until the distribution inputs exist to feed it, since its entire content is the
+interface to them.
+
+### 3.5 The ecosystem state, re-examined (dated 2026-12-21)
+
+- **mathlib PR #41394** (teorth, all three Mertens theorems): **still open**, last updated
+  2026-12-09 — not merged. If it lands, the prime-form second theorem enters mathlib
+  directly.
+- **The BV satellite** (`amellendijk/lean-bombieri-vinogradov`): last pushed 2026-11-03.
+  No change to the Brief-44 audit position (Vaughan's identity and type-I essentially
+  done; Siegel–Walfisz and the large sieve axiomatic even in the target state).
+- **PrimeNumberTheoremAnd**: active (last push 2026-11-26); the rev vendored by the
+  audited project is from its Lean-4.35.0 era.
+- **The audited linear-sieve repository itself**: unchanged since the Palomar-registered
+  commit — remote HEAD at the audit date is the audited `84dfeff`. Nothing new in
+  LeanPool affecting this assessment.
+- **New since Brief 44's inventory, flagged without weight**: a repository
+  (`muxkin/goldbach-asymmetric-eh-bv188-lean4`, first pushed within the last few weeks)
+  claims zero-`sorry` Lean 4.36.0 formalizations of Chen-type results at exponents beyond
+  the published literature — including "unconditional" theorems "via pure
+  Bombieri–Vinogradov" — and contains what looks like large-sieve machinery
+  (`AnalyticLargeSieve.lean`, 928 lines, with Parseval and Gallagher-type ingredients) at
+  *this project's own mathlib pin* (`fc4f59e5`). The claims surpass published mathematics
+  and are unreviewed, self-published, and machine-generated in appearance; whether the
+  analytic inputs inside it are proved, hypothesized, or vacuous is **unverified** — a
+  proper answer is its own audit brief, not a section here. It is recorded because it
+  exists; it carries no evidentiary weight in this assessment, and nothing in the gap
+  analysis or the options below relies on it.
+
+### 3.6 The exponent-16 question
+
+Does the external project contain anything that could help improve the project's
+elementary prime-reciprocal input `primeReciprocalSum_le_eight_log_log_add_twenty` —
+the input whose constant `8` forces the exponent `16` in Brief 45's endpoint?
+
+**Yes — with specific evidence, and a boundary.**
+
+Evidence: the vendored `IEANTN/Mertens.lean` (proved, axiom-audited in the closure) gives
+Mertens' theorems in forms with explicit constant witnesses — notably
+`E₃.abs_le : ∃ C, ∀ x, 2 ≤ x → |E₃ x| ≤ C / log x` whose proof instantiates the witness
+as the closed-form expression `4 + (log 4 + 6 + E₁)`, and the prime-form second theorem
+`Σ_{p≤x} 1/p = log log x + M + O(1/log x)` with the error chain explicit in the same
+sense. A prime-reciprocal bound of the correct order — `Σ_{p≤z} 1/p ≤ log log z + B`
+with `B` a small explicit constant — is exactly the input that would collapse the
+project's exponent from `2·8 = 16` to `≈ 2` in the Brief-45 machine (the exponent is twice
+the Mertens-input constant, by the mechanism documented in `docs/sg_brun_sieve.md` §6 D6).
+
+Three honest boundaries:
+
+1. **Provenance of the method, not the constant**: the proof method is Goldmakher's
+   elementary partial summation from Chebyshev-type bounds — the file imports
+   `Mathlib.NumberTheory.Chebyshev` and does **not** import `StrongPNT` or the zeta
+   machinery (verified: its only project-internal imports are `EulerMaclaurin` and
+   `Architect`; "needs only EulerMaclaurin and Architect besides Mathlib" per the vendored
+   README). But the file *does* import mathlib L-series modules for other purposes, so
+   "elementary" is established at the method level, not yet as a precise statement about
+   the exact formal dependency closure of the specific explicit-bound declarations — the
+   first question a future brief answering this would resolve.
+2. **Witness extraction is work**: the theorem statements existentially quantify the
+   constants; turning the proof witnesses into named, numerically bounded constants the
+   project's explicit machine can consume is real (if modest) formalization work, and
+   *re-deriving them independently* — the only route consistent with this project's
+   no-copying constraint — means re-proving Goldmakher's chain, weeks-scale at project
+   capability, not days.
+3. **Not the point of the external project**: nothing about sieve theory is needed for
+   this — the Mertens input is incidental cargo in the vendored PNT closure. Sieve
+   machines and explicit Mertens inputs are different mathematics; the help exists, but
+   it is orthogonal to what the repository is for.
+
+Independent corroborating fact: mathlib PR #41394 (open) would put Mertens' theorems into
+mathlib proper; and the project's own crude input was always a convenience, not a
+mathematical necessity — the exponent-16 question was never blocked on anything deep,
+only on nobody having done the explicit-constant bookkeeping in this project.
