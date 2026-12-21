@@ -138,4 +138,88 @@ theorem normsq_trigSum_eq_translated (a : ℕ → ℂ) (M N : ℕ) (x : ℝ) :
     ‖trigSum a M N x‖ ^ 2 = ‖translatedTrigSum a M N x‖ ^ 2 := by
   rw [norm_trigSum_eq_translated]
 
+
+/-! ## Differentiation — the termwise derivative package
+
+The derivative of `x ↦ e(k x)` is `2πi k · e(k x)` — one-variable calculus
+through the chain rule `HasDerivAt.cexp`, the linear inner map's derivative
+being its complex slope. Everything downstream — the Parseval identity of
+the derivative and the C¹ hypothesis of the Sobolev application — rests on
+this section. Still zero arithmetic content.
+-/
+
+/-- The real-coercion inclusion is differentiable with derivative `1` —
+the base case of the chain. -/
+private theorem hasDerivAt_ofReal_cast (x : ℝ) :
+    HasDerivAt (fun y : ℝ => (↑y : ℂ)) 1 x := by
+  have h := ContinuousLinearMap.hasDerivAt Complex.ofRealCLM (x := x)
+  have h1 : Complex.ofRealCLM 1 = 1 := by
+    have : Complex.ofRealCLM (1 : ℝ) = ((1 : ℝ) : ℂ) := rfl
+    rw [this]
+    exact Complex.ofReal_one
+  rw [h1] at h
+  exact h
+
+/-- The scaled circle exponential: `d/dx e(k x) = e(k x)·(2π i k)`, as a
+`HasDerivAt` package. The derivative is written in the factored form the
+termwise sum consumes. -/
+theorem hasDerivAt_circleExp_scaled (k : ℝ) (x : ℝ) :
+    HasDerivAt (fun y => circleExp (k * y))
+      (circleExp (k * x) * ((↑(2 * Real.pi * k) : ℂ) * Complex.I)) x := by
+  have hfun : (fun y => circleExp (k * y)) =
+      (fun y : ℝ => Complex.exp ((↑(2 * Real.pi * k) : ℂ) * Complex.I * (↑y : ℂ))) := by
+    funext y
+    unfold circleExp
+    congr 1
+    push_cast
+    ring
+  rw [hfun]
+  have hlin : HasDerivAt (fun y : ℝ => (↑(2 * Real.pi * k) : ℂ) * Complex.I * (↑y : ℂ))
+      ((↑(2 * Real.pi * k) : ℂ) * Complex.I * 1) x :=
+    (hasDerivAt_ofReal_cast x).const_mul _
+  have hexp := hlin.cexp
+  rw [mul_one] at hexp
+  have hpt : Complex.exp ((↑(2 * Real.pi * k) : ℂ) * Complex.I * (↑x : ℂ)) =
+      circleExp (k * x) := by
+    unfold circleExp
+    congr 1
+    push_cast
+    ring
+  rw [hpt] at hexp
+  exact hexp
+
+/-- Termwise differentiation of the trigonometric sum: the derivative is
+the finite sum with coefficients `a n · 2π i n` — the exact form the
+derivative-Parseval consumes. -/
+theorem hasDerivAt_trigSum (a : ℕ → ℂ) (M N : ℕ) (x : ℝ) :
+    HasDerivAt (trigSum a M N)
+      (∑ n ∈ Finset.Ico M (M + N),
+        a n * ((↑(2 * Real.pi * n) : ℂ) * Complex.I) * circleExp ((n : ℝ) * x)) x := by
+  unfold trigSum
+  apply HasDerivAt.fun_sum
+  intro n hn
+  have hsc := hasDerivAt_circleExp_scaled (n : ℝ) x
+  have hterm := hsc.const_mul (a n)
+  -- shape: a n * (circleExp(nx) * c) versus a n * c * circleExp(nx) — reassociate
+  have hreshuffle : a n * (circleExp ((n : ℝ) * x) * ((↑(2 * Real.pi * n) : ℂ) * Complex.I)) =
+      a n * ((↑(2 * Real.pi * n) : ℂ) * Complex.I) * circleExp ((n : ℝ) * x) := by ring
+  rw [← hreshuffle]
+  exact hterm
+
+/-- The derivative is itself a trigonometric sum with modified
+coefficients — the bridge to the Parseval evaluation of its energy. -/
+theorem trigSum_deriv_eq_weighted (a : ℕ → ℂ) (M N : ℕ) :
+    deriv (trigSum a M N) = fun x =>
+      ∑ n ∈ Finset.Ico M (M + N),
+        a n * ((↑(2 * Real.pi * n) : ℂ) * Complex.I) * circleExp ((n : ℝ) * x) := by
+  funext x
+  exact (hasDerivAt_trigSum a M N x).deriv
+
+/-- Continuity of the trigonometric sum — finite sums of continuous
+functions. -/
+theorem continuous_trigSum (a : ℕ → ℂ) (M N : ℕ) :
+    Continuous (trigSum a M N) := by
+  unfold trigSum
+  fun_prop
+
 end PsiQ2

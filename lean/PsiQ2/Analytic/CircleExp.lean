@@ -110,4 +110,12 @@ theorem circleExp_nat_mul_eq_pow (n : ℕ) (x : ℝ) :
     ring
   rw [hshape, Complex.exp_nat_mul]
 
+/-- The circle exponential is continuous — composition of continuous maps.
+The C¹ hypotheses of the Sobolev application rest on this and on the
+termwise differentiability of the finite sums. -/
+@[fun_prop]
+theorem continuous_circleExp : Continuous circleExp := by
+  unfold circleExp
+  fun_prop
+
 end PsiQ2
