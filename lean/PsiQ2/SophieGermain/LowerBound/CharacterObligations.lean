@@ -16,9 +16,9 @@ interface register fixed by the Brief-51 audit (`docs/sg_character_large_sieve.m
 in the project's obligation-catalogue pattern: every declaration is a
 `def … : Prop` naming a statement the literature consumes, together with its
 source theorem and what would discharge it. **Nothing here is a theorem, a
-distribution estimate, or progress on prime distribution.** No `sorry`, no
-`native_decide`, no new axioms — statements only, per the brief's hard gate
-against implementation creep.
+distribution estimate, or progress on prime distribution.** No proof
+placeholders, no decision procedures, no new axioms — statements only, per the
+brief's hard gate against implementation creep.
 
 ## The register
 

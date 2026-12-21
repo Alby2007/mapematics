@@ -595,3 +595,116 @@ Iwaniec 1980 Theorem 1, whose proof is **combinatorial sieve iteration**,
 verified from the scan: the `W±` identities — no analytic input) sits
 downstream of G14 and is documented in `docs/sg_l3_transformation.md`; it is
 not re-audited here.
+
+## 6. The decision document
+
+This section prices the options the audit reveals. It advocates none: the
+decision belongs to the project owner. Cost units are calibrated against the
+project's own history — one "brief-scale workstream" is the size of a Brief-50
+module chain (roughly 300–800 lines of dense Lean plus its audit). Every cost
+below is uncertain in the usual way; the *shape* of the pricing — what is
+small, what is large, and where the wall is — is the reliable content.
+
+### Option A — formalize the character transfer (nodes G2, G3, G4, G5)
+
+*Content*: the elementary Gauss-norm derivation (finite Fourier computation,
+all ingredients at the pin), the conductor bookkeeping if wanted, and the
+transfer itself — enlargement plus orthogonality plus verbatim application of
+the proved additive theorem.
+
+*Cost*: small. One brief-scale workstream, possibly less. The audit verified
+every ingredient's presence at the pin; the work is finite-sum manipulation of
+exactly the density the project has repeatedly done (Brief 50's modules). No
+new mathematics, no analytic input, no dependency risk. The relaxed constant
+`πN + Q²` transfers losslessly.
+
+*Value*: completes the large-sieve layer as a self-contained artifact — the
+form the literature actually consumes. **Honest negative**: by itself it
+advances no distribution claim whatsoever; it is infrastructure whose only
+consumer is the bilinear machinery of Option B.
+
+### Option B — the bilinear/Bombieri–Vinogradov machinery (G6, G8, G9, G10, G13)
+
+*Content*: the coprime-form large sieve packaging, Vaughan's identity, the
+type-II bilinear estimate (Harper 7.4), the type-I/BV assembly (Harper 7.1),
+the well-factorable gluing.
+
+*Cost*: large but bounded — a multi-brief program of perhaps four to eight
+brief-scale workstreams on the evidence of the literature's page count and the
+project's historical velocity. The mathematics is all class (i): no spectral
+input, no zero-density input, no dispersion needed. The hardest single piece
+is likely the type-II estimate (Cauchy–Schwarz inside the character sieve with
+the kernel analysis Harper compresses), not any conceptual wall.
+
+*Dependency*: **this option does not include Siegel–Walfisz** — see the wall
+below. Options A+B without the wall produce the full conditional machinery:
+every leaf of the Chen chain discharged *except* the small-modulus input.
+
+### The wall — Siegel–Walfisz (G12, G11), and its exact location
+
+The class-(iii) wall appears at **exactly one point**: the small-modulus
+equidistribution input — the scale `R` in Harper's Proposition 7.4 hypothesis
+and the `R = log^C x` invocation in the Bombieri–Vinogradov assembly. That is
+the precise location. Everything upstream of it is class (i); nothing else in
+the chain is class (iii).
+
+*Cost of breaching it*: zero-free regions for Dirichlet L-functions (absent
+from the pin — the pin has nonvanishing *on* the line `re s = 1` only), then
+quantitative distribution in progressions, then Siegel's theorem for the
+exceptional modulus. The pin unusually *does* have the analytic continuation
+and functional equation of the L-functions — the deepest infrastructure —
+but the remaining distance is still the largest single cost in this entire
+document: plausibly exceeding Options A+B combined. Basis: literature scale
+(a full chapter of Davenport plus the class-number-flavoured exceptional-zero
+theory) and the absence of every intermediate in the pin.
+
+*The kind problem, independent of cost*: even completely formalized,
+Siegel–Walfisz is **ineffective** — the literature cannot compute its
+constants. A Chen-type endpoint built on it would carry a non-effective
+threshold "for all sufficiently large `x`", permanently. This is not a
+formalization failure; it is the state of mathematics. The project's
+explicit-threshold discipline, maintained across every brief so far, ends at
+exactly this wall. (The Brun side is untouched — it never consumes
+Siegel–Walfisz.)
+
+### Option C — the sharp large sieve (G7)
+
+*Content*: the canonical `N + Q²` additive form via the Montgomery–Vaughan
+generalized Hilbert inequality — finite-dimensional operator-norm machinery,
+a *different* cost class from the Gallagher calculus route the project used.
+
+*Cost*: medium — one or two brief-scale workstreams; self-contained; Jameson
+documents the route in about ten pages including the slack intermediate
+constant `2/√3` that the full MV argument removes.
+
+*Value*: the sharp constant, satisfying as mathematics. **Not required
+downstream**: the relaxed constant propagates through the transfer and is
+absorbed in every application (Brief-50 audit §2.2 evidence, unchanged by
+anything in this audit). Decision-relevant note: the transfer preserves
+whatever constant the additive input carries, so completing Option A first
+does not preclude upgrading later — the character form would improve for free.
+
+### Option D — stop at the large sieve and redirect
+
+*Content*: declare the large-sieve layer complete at the relaxed constant
+(already proved) and redirect effort to where the project's explicitness
+discipline survives — the Brun-sieve side, the group-theoretic core, or
+consolidation.
+
+*Honest pricing*: the cost is the abandonment of the Chen-chain completion as
+a goal. What would be abandoned is, on this audit's evidence, a multi-brief
+class-(i) program (Options A+B) feeding an endpoint that — even at total
+success — is non-effective because of the wall. The audit does not price the
+value of the endpoint itself; that is the owner's call. What the audit does
+establish: **there is no hidden wall before the visible one** — the path to
+the wall is exactly as long as it appears, no longer.
+
+### The pricing table
+
+| option | cost | class wall | effectivity of outcome |
+|---|---|---|---|
+| A — transfer | small (~1 workstream) | none — finite algebra | fully explicit |
+| B — bilinear/BV | large (4–8 workstreams) | none — class (i) throughout | fully explicit *as conditional machinery* |
+| wall — SW | largest single item | class (iii), at the small-modulus input exactly | **ineffective even when complete** |
+| C — sharp sieve | medium (1–2 workstreams) | none | fully explicit; optional upgrade |
+| D — redirect | the endpoint itself | — | preserves the explicit-only track record |
