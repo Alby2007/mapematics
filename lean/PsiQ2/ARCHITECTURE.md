@@ -373,3 +373,13 @@ inequality, and the assembly into `characterLargeSieve_holds` (uniform form
 double-sum identity by induction on the modulus bound, using mathlib's
 conductor machinery; consumed by later briefs, not by the transfer.  All of it
 is exact finite algebra about finite character sums; nothing distributional.
+
+`CoprimeReduction.lean` (Brief 53) machine-checks the coprime reduction of the
+variance large sieve end to end: the variance identity in exact classical form
+(`variance_identity_coprime_classes` — the φ(q)-weighted sum over coprime
+classes of squared deviations equals the non-principal character sum), the
+Möbius coprimality detector, the imprimitive expansion of induced character
+sums (`characterSum_changeLevel_expansion`), and the per-character
+divisor-weight inequality.  The coprime large sieve itself is not here — the
+arithmetic inputs (divisor sums) are the documented fracture point; nothing
+distributional, nothing about primes in progressions.
