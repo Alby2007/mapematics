@@ -922,3 +922,251 @@ The character theorem in both forms, as machine-checked:
    project policy.
 8. No frozen statement was edited. All new declarations are theorems at
    `[propext, Classical.choice, Quot.sound]` — nothing else.
+
+## 9. The re-costing audit (Brief 53, Workstream 1 — fixed before proof work)
+
+*Added in Brief 53. The spec's premise, confirmed below: the Brief-51 costing
+of the coprime-form packaging ("small, repackaging, no new content") does not
+survive contact with the proof. Every statement below was read at the source
+this session; the source list with exact locations is at the end of the
+section.*
+
+### 9.1 The literature finding: the proof exists nowhere in the open literature in Harper's exact form
+
+Harper's Theorem 7.2 is stated with its proof **omitted** in his own notes
+("it works exactly like the various proofs we have already seen, but
+translating from exponentials e(na/q) to so-called Dirichlet characters which
+detect the coprimality conditions"). The candidate sources named by the spec
+were each opened and read at the specific chapters:
+
+- **Davenport, *Multiplicative Number Theory* (2nd ed.), chapter 27** (read in
+  full, `tmp/davenport_ch27_28.txt`): the additive large sieve as a bilinear
+  form, Gallagher's method (the very proof machine-checked in Brief 50 — the
+  `(sin)²` kernel discussion confirms the audit's constant comparison), and
+  Rényi's variance form **at prime moduli only** — `Σ_{p≤Q} pV(p) ≤ (N+3Q²)Z`
+  for the counting function. The coprime composite-modulus variance with the
+  `(n,q)=1`-restricted mean is **not there**.
+- **Montgomery's math775 lecture notes, chapters 19–20** (read in full,
+  `tmp/montgomery_ch19.txt`, `tmp/montgomery_ch20.txt`): chapter 19 proves the
+  multiplicative (primitive-character) large sieve exactly as machine-checked
+  in Brief 52 and relegates the imprimitive character interaction to
+  *exercises* (19.4.1 ex. 3 — under a support restriction, not in general);
+  chapter 20 proves the Bombieri–Vinogradov mean-value theorem **bypassing
+  the variance form entirely** — primitive-character bilinear bounds plus
+  Vaughan's identity plus Siegel's theorem. The coprime variance large sieve
+  for general sequences is **not there**.
+- **A complete modern chapter treatment** (`oussamasegh.github.io/
+  Order-and-Chance/read/volume14-primes/4-ch-largesieve.html`, read in full):
+  the same architecture — multiplicative sieve (Theorem 4.1), Vaughan, the
+  type-II bilinear estimate in **character** form (Proposition 4.4, explicit
+  constant `C₈`, Perron-untying proof read in full), BV, and the
+  Barban–Davenport–Halberstam variance theorem **for primes**. The BDH proof
+  is the one place the imprimitive-character bookkeeping appears in full —
+  but it exploits a primes-specific fact (`|ψ(x,χ)−ψ(x,χ*)| ≤ 2ℒ²`) that no
+  general sequence satisfies. The general-sequence coprime variance sieve is
+  **not there** either.
+
+**The canonical source is Montgomery's *Topics in Multiplicative Number
+Theory* (1971), access-blocked.** What the open literature establishes beyond
+doubt is the proof's *shape*, because every ingredient appears explicitly
+somewhere, and the BDH proof shows the exact bookkeeping pattern. The chain
+below is assembled from verified pieces; where a step has no citable
+sequence-general source it is flagged **[reconstruction]** — meaning the audit
+vouches for the mathematics but not for a literature location.
+
+### 9.2 The proof chain, written out
+
+**Step 1 — the variance identity (exact finite algebra, sequence-general).**
+Fix `q`. For `(a,q) = 1` write `Z(q,a) = Σ_{n≡a (q)} aₙ` and
+`M_q = (1/φ(q)) Σ_{(n,q)=1} aₙ`; note `Σ_{a∈(Z/q)×} Z(q,a) = φ(q) M_q`
+exactly. Fourier inversion on the group of units `(Z/q)×` — the same
+orthogonality machine-checked in Brief 52 — gives the exact identity
+
+    Σ_{(a,q)=1} |Z(q,a) − M_q|² = (1/φ(q)) Σ_{χ mod q, χ≠χ₀} |S(χ)|²,
+    S(χ) := Σₙ aₙ χ(n).
+
+The principal character is excluded exactly because its coefficient sum is
+the mean being subtracted. **Cost: small; the pattern is Brief-52's
+`orthogonality_V` machinery transposed.** Nothing imprimitive here yet: the
+identity holds for all characters of the modulus.
+
+**Step 2 — the imprimitive reduction [reconstruction, pattern verified in
+the BDH proof].** Group the non-principal characters of all moduli `q ≤ Q` by
+conductor: each is induced by a unique primitive `χ* mod d`, `d ∣ q`, `d ≥ 2`
+— this regrouping is machine-checked (`conductorReorganization_holds`,
+Brief 52). The induced character satisfies `χ(n) = χ*(n)·1[(n,q)=1]`, so
+
+    S(χ) = Σ_{(n,q)=1} aₙ χ*(n) = Σ_{e∣q} μ(e) χ*(e) Tₑ(χ*),
+    Tₑ(χ*) := Σ_{m : em ∈ (M, M+N]} a_{em} χ*(m),
+
+by the exact Möbius expansion `1[(n,q)=1] = Σ_{e∣(n,q)} μ(e)` and the
+multiplicativity `χ*(em) = χ*(e)χ*(m)`. **This step is what the primes case
+never needs** (there `|ψ(x,χ)−ψ(x,χ*)| ≤ 2ℒ²` trivially) and is the precise
+point where divisor-function losses enter the general-sequence theory. Each
+`Tₑ(χ*)` is a primitive-character sum of the diluted sequence `m ↦ a_{em}`
+over a window of length `≈ N/e` — the character large sieve applies to it
+with no coprimality obstruction.
+
+**Step 3 — the bookkeeping (explicit, elementary).** Cauchy–Schwarz on the
+divisor sum, then summation over `q = dk`, `k ≤ Q/d`:
+
+    Σ_{q≤Q} (1/φ(q)) Σ_{χ≠χ₀} |S(χ)|²
+      ≤ Σ_{2≤d≤Q} Σ*_{χ* mod d} Σ_{k≤Q/d} (τ(dk)/φ(dk)) Σ_{e∣dk} |Tₑ(χ*)|²
+
+and the arithmetic inputs — all elementary divisor-sum manipulations, read
+with proofs in the chapter treatment's Lemma 4.2 — are:
+
+    (L1) Σ_{r≤R} r/φ(r) ≤ eR                        (L2) Σ_{r≤R} 1/φ(r) ≤ e(1+log R)
+    (L3) φ(q₁r) ≥ φ(q₁)φ(r)                         (L4) Σ_{m≤N} τ(m)² ≤ N(1+log N)⁴
+
+Rearranging the divisor sum over `e` and applying the character large sieve
+at conductor `d` to each `Tₑ` (window `N/e`, coefficient sequence `a_{e·}`)
+produces part 1's bracket `Q(Q+N)`; the divisor weights are exactly absorbed
+by (L1)–(L4) — this absorption is the content of the classical proof and the
+reason no logarithm appears in part 1. **[reconstruction: the exact constant
+of part 1 depends on the exact arrangement of this step, which the audit
+prices below as the largest single risk.]**
+
+**Step 4 — part 2: small conductors through the equidistribution hypothesis.**
+For small `d` (the exact cutoff is `R`-dependent), expand instead
+
+    Tₑ(χ*) = Σ_{c mod d} χ*(c) Σ_{m≡c (d)} a_{em}
+
+and note the inner sum is a residue-class sum of the diluted sequence. The
+equidistribution hypothesis bounds each such deviation by
+`√((N/e)Σ|a_{em}|²)/R⁴`-shape after re-scaling; since `χ*` is non-principal
+the mean cancels exactly. Summing over `c` costs `φ(d) ≤ d`, and the `R⁴`
+denominator dominates everything the small-conductor bookkeeping produces —
+this is the source of the `√N log³Q/R` term: the `log³` is the divisor
+bookkeeping (L4-flavoured), the `1/R` is what remains of `1/R⁴` after the
+character-sum expansion costs. **[reconstruction at the exact powers; the
+mechanism is verified in the BDH proof's Step 3, where Siegel's theorem
+plays the role Harper assigns to the equidistribution hypothesis.]**
+
+**Step 5 — Proposition 7.4.** Harper's sketch (read in full) is complete and
+correct in structure: the parametrization `uv ≡ a (q) ⇔ u ≡ h, v ≡ ah⁻¹ (q)`
+with `(h,q)=1`, the triangle inequality freeing `u`, Cauchy–Schwarz
+separating the variables, Theorem 7.2 part 2 applied to the `v`-sum
+(the residue class `a_q h⁻¹` varies over coprime classes as `h` does — a
+bijection), dyadic decomposition `q ∈ (Q/2^{j+1}, Q/2^j]` with
+`Σ_j (j+2)-type` weights producing the extra logarithm, and part 1 applied to
+the `u`-sum after splitting `|u|`-deviation into mean-plus-deviation. The
+`Σ 1/φ(q) ≪ log` input is (L2). Every step is elementary given parts 1–2 —
+**but the stronger bound requires part 2 in exactly the form stated**, as
+Harper's own parenthetical admits.
+
+### 9.3 The frozen statement: well-formed and true as written, with one documented weakening
+
+`bilinearDistribution_obligation` (`CharacterObligations.lean`, bit-identical
+since Brief 51) was checked against Harper's Proposition 7.4 line by line:
+
+- **The equidistribution hypothesis** matches verbatim: deviation in coprime
+  classes `≤ √(V·Σ‖βv‖²)/R⁴` for all `(a,r)=1`, `r ≤ Q`.
+- **The deviation** matches verbatim: convolution over `uv ≡ a (q)` minus the
+  coprimality-restricted mean `φ(q)⁻¹`.
+- **The left side** matches verbatim: sum over `q ≤ Q` of the *maximum* over
+  coprime classes, in finset-max form. Edge cases: at `q = 1`,
+  `range 1 = {0}` and `Nat.Coprime 0 1` holds, so the image is nonempty and
+  the `max.getD 0` default never fires for `1 ≤ q`; for `U = 0` or `V = 0`
+  the intervals are empty, every deviation vanishes, and the inequality is
+  `0 ≤ C₁Q` — true. `Real.log 0 = 0` and `Real.log 1 = 0` produce no
+  negative or divergent terms anywhere (every occurrence is multiplied out
+  of nonnegativity-critical positions). **Well-formed.**
+- **The bracket, compared honestly**: the frozen third term is
+  `C₃·√(UV)·log³Q/√R`, while Harper's is `√(UV·log³Q/R) =
+  √(UV)·(log Q)^{3/2}/√R`. The frozen form is larger — hence a *weaker*
+  claim — exactly when `log Q ≥ 1`, and smaller when `log Q < 1` (i.e.
+  `Q = 1, 2`). At those two moduli counts the left side is bounded trivially
+  (the total is at most `Q` residue-class deviations, each
+  `≤ √(UV)·‖α‖‖β‖` by Cauchy–Schwarz), so the existential constants absorb
+  all small `Q`. **Verdict: the frozen statement is true as written** — it
+  follows from the literature statement plus trivial small-moduli bounds —
+  and it suffices downstream, because the loss is purely logarithmic in a
+  term already carrying `log³`. No finding, no amendment.
+- **The constants `C₁, C₂, C₃` are existential** — the obligation does not
+  fix them; exhibiting them is part of the discharge, exactly as the
+  interface intends.
+
+### 9.4 The sharp-constant separation, confirmed from the proof
+
+Read at the actual proof chain of §9.2: the character large sieve enters
+**only** as a black-box inequality applied to (i) the diluted sequences
+`m ↦ a_{em}` in Step 3 and (ii) the `v`-sum in Proposition 7.4's dyadic
+decomposition. In every application the constant — whether `N + Q²`,
+`πN + Q²` or anything of the same shape — passes into the final bracket
+**verbatim and uninspected**: there is no step that compares the constant
+against another term, no induction on it, no optimization that would notice
+the difference. The remaining steps are exact finite algebra (variance
+identity, Möbius expansion, orthogonality) or `≪`-type bookkeeping (the
+divisor sums L1–L4, the dyadic summation) whose own constants dominate.
+**Conclusion: no step consumes the sharp constant — the Brief-50 audit's
+§2.2 expectation is now confirmed against the actual proof, not repeated
+from the literature.** The canonical `largeSieve_obligation` remains an
+open, separate item (G7), unpursued here.
+
+### 9.5 The re-costed graph, honestly
+
+The Brief-51 costing of G6 ("small, repackaging") is **wrong** and is
+corrected here. The work, in dependency order with honest line estimates at
+this project's demonstrated pace:
+
+| piece | content | estimate | new mathlib needs |
+|---|---|---|---|
+| C1 | variance identity (exact, units-group Parseval with mean subtraction) | 150–250 lines | none beyond Brief-52's pattern |
+| C2 | Möbius coprimality expansion + dilation multiplicativity `χ*(em) = χ*(e)χ*(m)` + divisor reorganization of `Tₑ` | 200–350 lines | `Nat` Möbius inversion (inventory needed), `ArithmeticFunction` infrastructure |
+| C3 | arithmetic inputs: `φ(q₁r) ≥ φ(q₁)φ(r)` (L3, small), `Σ r/φ(r) ≤ eR` and `Σ 1/φ(r) ≤ e(1+log R)` (L1/L2, divisor-sum swapping + Euler-product constant), `Σ τ² ≤ N(1+log N)⁴` (L4, divisor convolution) | 600–1000 lines | `ArithmeticFunction` sigma/tau API, `Real.exp`/`log` elementary bounds — **the largest single block of genuinely new mathematics** |
+| C4 | coprime sieve part 1 assembly: conductor grouping (have it), Cauchy on divisor sums, rearrangement, absorption | 300–500 lines | dyadic/monotone rearrangement glue |
+| C5 | part 2: residue-class expansion of `Tₑ` at small conductors, mean cancellation for non-principal `χ*`, the `R⁴`-absorption | 250–450 lines | finite algebra; no new input |
+| C6 | Proposition 7.4: the `(h, ah⁻¹)` parametrization bijection, triangle/CS decomposition, dyadic summation, the frozen max-form statement | 400–600 lines | `Finset` maxAPI, bijection bookkeeping |
+
+**Total: 1900–3100 lines of difficult Lean — three to five brief-scale
+workstreams, with C3 the dominant risk.** The end-state IS reachable —
+nothing in the chain is beyond class-(i) mathematics and every ingredient
+either exists at the pin or is elementary divisor-sum manipulation — but it
+is not one small brief, and the fracture ladder of §9.6 is load-bearing.
+Revised costing of the remaining Option-B nodes, updated: G8 (Vaughan)
+unpriced here but unaffected; G9's consumption — the bilinear estimate is
+exactly Harper's 7.4 as frozen; G10/G13 unchanged; the Siegel–Walfisz wall
+unchanged.
+
+### 9.6 The fracture ladder, fixed in advance
+
+- **Rung (a)** — Theorem 7.2 part 1 alone: the coprime variance sieve at the
+  `Q(Q+N)` bracket. Yields only the weak bilinear bound (Harper's
+  parenthetical: BV only up to a small power of `x`) — insufficient for the
+  Chen level. **Infrastructure, not the goal.**
+- **Rung (b)** — plus part 2: the coprime sieve with the `log³Q/R` saving
+  under the equidistribution hypothesis. The first rung at which the
+  Chen-relevant strength exists.
+- **Rung (c)** — plus Proposition 7.4: the frozen
+  `bilinearDistribution_obligation` discharged. The brief's end-state.
+
+**Expectation stated in advance**: rung (a) is the most mechanically
+treacherous per line (C3's divisor sums) but the most certain in
+mathematical content; (b) is finite algebra once (a) exists; (c) is
+bookkeeping once (b) exists. The dominant risk is concentrated in C3. If C3
+stalls irrecoverably, the deliverable is C1+C2 and the audit — the fracture
+leaves the project exactly here, with the coprime reduction machine-checked
+but no sieve.
+
+### 9.7 Source list (every item opened and read at the statements this session)
+
+1. Harper, *Elementary methods in analytic number theory*, notes 2
+   (`tmp/harper2.txt`): Theorem 7.2 statement and omission note, Remark 7.3,
+   Proposition 7.4 statement and sketch proof, Remark 7.5 — lines 761–960.
+2. Davenport, *Multiplicative Number Theory* 2nd ed., chapter 27
+   (`tmp/davenport_ch27_28.txt`, full chapter): bilinear-form large sieve,
+   Gallagher's method, Rényi's prime-modulus variance — the coprime form
+   absent.
+3. Montgomery, math775 notes chapters 19–20 (`tmp/montgomery_ch19.txt`,
+   `tmp/montgomery_ch20.txt`, both full): the multiplicative sieve as
+   machine-checked, the imprimitive interaction as exercises, BV bypassing
+   the variance form.
+4. *Order and Chance — the primes*, chapter "The large sieve and
+   Bombieri–Vinogradov" (`tmp/ls_bv_chapter.txt`, full): Theorem 4.1
+   (multiplicative sieve), Lemma 4.2 (the explicit divisor/totient quartet,
+   with proof), Proposition 4.4 (character-form bilinear estimate, full
+   Perron-untying proof), Lemma 4.6 (Siegel-strength small moduli), the BDH
+   proof (the imprimitive bookkeeping pattern, Steps 1–4, read in full).
+5. Montgomery–Vaughan, *The large sieve* (Mathematika 1973, first pages):
+   the sharp-constant context for G7 — not consumed here.
