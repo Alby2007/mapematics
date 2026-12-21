@@ -46,7 +46,7 @@ fixed to that brief's era but remains the correct reference for its topic.
 | `findings.md`, `findings-2.md` … `findings-16.md` | The contemporary writeups of Briefs 1–16 (concept graphs, alignment, generalisation testing, the invariant atlas). `findings-*-corrections.md` and `findings-9-retest.md` are their frozen companion pieces. |
 | `sg_paper_facts.md` | The Brief 43 verified fact sheet: every claim pinned to a verification command at tag `brief-42`. |
 | `brief40_baseline.md` | The Brief 40 T0 baseline record frozen at tag `brief-39`. |
-| `decisions.md` | The decision log of the atlas era, Briefs 1–16e. Not updated for later briefs. |
+| `decisions.md` | The decision log of the atlas era, Briefs 1–16b. Not updated for later briefs. |
 | `history-rewrite.md` | The record of the 2026-12-16 pre-publication history rewrite. |
 
 ## Superseded — retained for provenance, banners in place

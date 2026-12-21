@@ -1,6 +1,6 @@
 # Decisions and pins
 
-> **Scope: the atlas era, Briefs 1–16e.** This log covers the original
+> **Scope: the atlas era, Briefs 1–16b.** This log covers the original
 > concept-graph/alignment pipeline and the finite-group invariant atlas; its
 > last entries are the Brief 16/16b outcomes of 2026-12-18. It is not updated
 > for later briefs. From Brief 17 onward (the `PsiQ2` formalisation and the
