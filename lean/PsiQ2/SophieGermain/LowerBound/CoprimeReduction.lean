@@ -420,4 +420,154 @@ theorem variance_identity_real (q M N : ℕ) [NeZero q] (cf : ℕ → ℂ) :
 
 end VarianceIdentity
 
+section ImprimitiveExpansion
+
+/-- **The induced character at coprime naturals**: for `χ₀` of level `d ∣ q`
+and `n` coprime to `q`, the induced character agrees with `χ₀` at `n`. This
+is the coprimality half of the pointwise decomposition; the other half is
+annihilation at non-coprime `n`. -/
+theorem changeLevel_apply_coprime_nat (q d : ℕ) [NeZero q] (hdvd : d ∣ q)
+    (χ₀ : DirichletCharacter ℂ d) (n : ℕ) (hcop : n.Coprime q) :
+    (changeLevel hdvd χ₀) (n : ZMod q) = χ₀ (n : ZMod d) := by
+  classical
+  have hic : IsCoprime (n : ℤ) (q : ℤ) := by
+    rw [Int.isCoprime_iff_gcd_eq_one]
+    exact_mod_cast hcop
+  have h := DirichletCharacter.changeLevel_eq_cast_of_dvd' χ₀ hdvd hic
+  rw [show ((n : ℤ) : ZMod q) = (n : ZMod q) from Int.cast_natCast n] at h
+  rw [show ((n : ℤ) : ZMod d) = (n : ZMod d) from Int.cast_natCast n] at h
+  exact h
+
+/-- **The pointwise decomposition**: the induced character at `n` is `χ₀(n)`
+times the Möbius coprimality detector — exact for every `n`, coprime or not. -/
+theorem changeLevel_apply_eq_primitive_mul_detector (q d : ℕ) [NeZero q] (hdvd : d ∣ q)
+    (χ₀ : DirichletCharacter ℂ d) (n : ℕ) (hq : 1 ≤ q) :
+    (changeLevel hdvd χ₀) (n : ZMod q) =
+      χ₀ (n : ZMod d) *
+        (∑ e ∈ q.divisors.filter (· ∣ n), ((ArithmeticFunction.moebius e : ℤ) : ℂ)) := by
+  classical
+  rw [moebius_coprime_detector n q hq]
+  by_cases hcop : n.Coprime q
+  · rw [if_pos hcop, mul_one]
+    exact changeLevel_apply_coprime_nat q d hdvd χ₀ n hcop
+  · rw [if_neg hcop, mul_zero]
+    exact MulChar.map_nonunit _ (fun hu => hcop ((isUnit_iff_coprime n q).mp hu))
+
+/-- **The dilated character sum**: the sum of `cf(e·m)·χ₀(m)` over the `m`
+with `e·m` in the window. The window preimage is written in filter form —
+the exact integer endpoints are irrelevant at this stage, since the identity
+holds for this exact finset whatever it is. -/
+def dilatedCharacterSum (d M N : ℕ) (cf : ℕ → ℂ) (χ₀ : DirichletCharacter ℂ d)
+    (e : ℕ) : ℂ :=
+  ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+    cf (e * m) * χ₀ (m : ZMod d)
+
+/-- **The window-dilation finset identity**: the `e`-divisible elements of the
+window are exactly the image under `m ↦ e·m` of the dilation preimage.
+Requires `1 ≤ e`. -/
+theorem window_filter_dvd_eq_image (e M N : ℕ) (he : 1 ≤ e) :
+    (Finset.Ico M (M + N)).filter (e ∣ ·) =
+      ((Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N))).image (e * ·) := by
+  classical
+  ext n
+  rw [Finset.mem_filter, Finset.mem_image]
+  constructor
+  · intro ⟨hnW, hndvd⟩
+    obtain ⟨m, hm⟩ := hndvd
+    refine ⟨m, ?_, ?_⟩
+    · rw [Finset.mem_filter, Finset.mem_Ico]
+      refine ⟨⟨Nat.zero_le _, ?_⟩, ?_⟩
+      · calc m ≤ e * m := Nat.le_mul_of_pos_left m he
+          _ = n := hm.symm
+          _ < M + N := (Finset.mem_Ico.mp hnW).2
+      · rw [← hm]
+        exact hnW
+    · exact hm.symm
+  · intro ⟨m, hmm, hmn⟩
+    rw [Finset.mem_filter] at hmm
+    subst hmn
+    exact ⟨hmm.2, ⟨m, rfl⟩⟩
+
+/-- **The Möbius expansion of an induced character sum** (exact finite
+algebra): the character sum of `changeLevel hdvd χ₀` over the window is the
+divisor sum over `e ∣ q` of `μ(e)·χ₀(e)` times the dilated character sum.
+This is the exact content of the imprimitive reduction — no inequality. -/
+theorem characterSum_changeLevel_expansion (q d M N : ℕ) [NeZero q] (hdvd : d ∣ q)
+    (χ₀ : DirichletCharacter ℂ d) (cf : ℕ → ℂ) (hq : 1 ≤ q) :
+    characterSum q M N cf (changeLevel hdvd χ₀) =
+      ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) *
+        dilatedCharacterSum d M N cf χ₀ e := by
+  classical
+  unfold characterSum dilatedCharacterSum
+  -- step 1: substitute the pointwise decomposition and multiply in
+  have step1 : ∀ n : ℕ, cf n * (changeLevel hdvd χ₀) (n : ZMod q) =
+      ∑ e ∈ q.divisors.filter (· ∣ n),
+        cf n * χ₀ (n : ZMod d) * ((ArithmeticFunction.moebius e : ℤ) : ℂ) := by
+    intro n
+    rw [changeLevel_apply_eq_primitive_mul_detector q d hdvd χ₀ n hq]
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun e _ => ?_)
+    ring
+  calc ∑ n ∈ Finset.Ico M (M + N), cf n * (changeLevel hdvd χ₀) (n : ZMod q)
+      = ∑ n ∈ Finset.Ico M (M + N), ∑ e ∈ q.divisors.filter (· ∣ n),
+          cf n * χ₀ (n : ZMod d) * ((ArithmeticFunction.moebius e : ℤ) : ℂ) :=
+        Finset.sum_congr rfl (fun n _ => step1 n)
+    _ = ∑ n ∈ Finset.Ico M (M + N), ∑ e ∈ q.divisors,
+          (if e ∣ n then cf n * χ₀ (n : ZMod d) *
+            ((ArithmeticFunction.moebius e : ℤ) : ℂ) else 0) := by
+        refine Finset.sum_congr rfl (fun n _ => ?_)
+        rw [Finset.sum_filter]
+    _ = ∑ e ∈ q.divisors, ∑ n ∈ Finset.Ico M (M + N),
+          (if e ∣ n then cf n * χ₀ (n : ZMod d) *
+            ((ArithmeticFunction.moebius e : ℤ) : ℂ) else 0) :=
+        Finset.sum_comm
+    _ = ∑ e ∈ q.divisors, ∑ n ∈ (Finset.Ico M (M + N)).filter (e ∣ ·),
+          cf n * χ₀ (n : ZMod d) * ((ArithmeticFunction.moebius e : ℤ) : ℂ) := by
+        refine Finset.sum_congr rfl (fun e _ => ?_)
+        rw [Finset.sum_filter]
+    _ = ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) *
+          ∑ n ∈ (Finset.Ico M (M + N)).filter (e ∣ ·), cf n * χ₀ (n : ZMod d) := by
+        refine Finset.sum_congr rfl (fun e _ => ?_)
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun n _ => ?_)
+        ring
+    _ = ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) *
+          ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+            cf (e * m) * χ₀ ((e * m : ℕ) : ZMod d) := by
+        refine Finset.sum_congr rfl (fun e he => ?_)
+        congr 1
+        have hepos : 1 ≤ e := Nat.pos_of_mem_divisors he
+        have hdil : ∑ n ∈ (Finset.Ico M (M + N)).filter (e ∣ ·), cf n * χ₀ (n : ZMod d) =
+            ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+              cf (e * m) * χ₀ ((e * m : ℕ) : ZMod d) := by
+          rw [window_filter_dvd_eq_image e M N hepos]
+          exact Finset.sum_image (fun x _ y _ hxy => Nat.mul_left_cancel (by omega : 0 < e) hxy)
+        rw [hdil]
+    _ = ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) *
+          ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+            cf (e * m) * (χ₀ (e : ZMod d) * χ₀ (m : ZMod d)) := by
+        refine Finset.sum_congr rfl (fun e _ => ?_)
+        congr 1
+        refine Finset.sum_congr rfl (fun m _ => ?_)
+        congr 1
+        rw [Nat.cast_mul, map_mul]
+    _ = ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) *
+          ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+            cf (e * m) * χ₀ (m : ZMod d) := by
+        refine Finset.sum_congr rfl (fun e _ => ?_)
+        have hfactor : ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+            cf (e * m) * (χ₀ (e : ZMod d) * χ₀ (m : ZMod d)) =
+            χ₀ (e : ZMod d) * ∑ m ∈ (Finset.Ico 0 (M + N)).filter (fun m => e * m ∈ Finset.Ico M (M + N)),
+              cf (e * m) * χ₀ (m : ZMod d) := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun m _ => ?_)
+          ring
+        rw [hfactor]
+        ring
+    _ = ∑ e ∈ q.divisors, ((ArithmeticFunction.moebius e : ℤ) : ℂ) * χ₀ (e : ZMod d) *
+          dilatedCharacterSum d M N cf χ₀ e := rfl
+
+
+end ImprimitiveExpansion
+
 end PsiQ2
