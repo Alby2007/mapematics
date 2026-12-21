@@ -8,10 +8,11 @@ acceptance test, not a documentation nicety. Hypotheses drawn from different
 stages of the sieve literature can be individually well-formed yet jointly
 vacuous; this module extracts every parameter inequality of
 `ChenSieveOutputInput`, identifies the shared parameters, and machine-checks
-the elementary compatibility content. What cannot be machine-checked
-elementarily is marked as an explicit open item, per the spec — a conditional
-theorem whose hypotheses cannot be jointly satisfied is vacuous, and the map
-must say so if so.
+the elementary compatibility content. **Updated in Brief 49**: the one item
+this audit originally deferred — the exception-dominance comparison at
+concrete parameters — is closed in `ChenDominance.lean`; the open-item Prop
+is retained as the specification, now inhabited, and this module's docstrings
+are corrected in place, correction-visible.
 
 ## (a) The parameter inequalities of the hypothesis set, extracted
 
@@ -72,12 +73,17 @@ parameters are a witness.
 The full asymptotic verification of C9 at concrete parameters — e.g.
 `z x = ⌊x^{1/10}⌋` — requires the real asymptotic `log²x = o(x^{1/10})`-scale
 input (available in mathlib as `isLittleO` facts through the rpow machinery)
-chained into the eventually-inequality with explicit witnesses. This is real
-work orthogonal to the brief's map deliverable and is **marked here as an
-open compatibility item**: it is not a vacuity risk (the exponent arithmetic
-above shows no contradiction, and the direction of the asymptotics is the
-classical correct one), but the machine-checked exhibit is deferred. The map
-references this item by name: `chen_exception_dominance_open_item`.
+chained into the eventually-inequality with explicit witnesses. **Closed in
+Brief 49** — and notably without the `isLittleO` machinery this audit
+predicted: `ChenDominance.lean` proves the comparison by explicit inequality
+chaining from the power-log bound `log x ≤ 30·x^{1/30}` at extractible
+thresholds, with the literature-scale witness `z(x) = ⌊x^{1/10}⌋`,
+`y(x) = ⌊x^{19/60}⌋` — including the joint compatibility of the full
+constraint system (the growth, the numerology `z·y³ > 2x+1`, the parameter
+ordering). The specification `chen_exception_dominance_open_item` below is
+now inhabited by `chen_exception_dominance_witnessed`; the original
+deferral note is corrected here, correction-visible, per the track's
+practice.
 -/
 
 namespace PsiQ2
@@ -153,25 +159,26 @@ theorem exception_dominance_impossible_at_zero_margin (z : ℕ → ℕ)
     div_pos hnum hden
   linarith
 
-/-- **The open compatibility item**, named for the map: the machine-checked
-exhibit of concrete parameter functions `z, y` satisfying the
-exception-dominance constraint C9 at the literature's exponent scale. The
-exponent polytope witness shows no arithmetic obstruction exists; the missing
-piece is the real-asymptotic chaining `log²x = o(x^{1/10})`-scale into the
-eventually-inequality, deferred as orthogonal work. This Prop is the audit's
-explicit blocker declaration — referenced by the machine-checked map, never
-silently absent. -/
+/-- **The exception-dominance specification** — formerly the audit's open
+compatibility item, **closed in Brief 49** by
+`chen_exception_dominance_witnessed` (`ChenDominance.lean`): the
+literature-scale witness `z(x) = ⌊x^{1/10}⌋` is exhibited, with the dominance
+comparison proved by explicit inequality chaining at extractible thresholds
+(the power-log comparison `log x ≤ 30·x^{1/30}`, no asymptotic machinery, no
+nonconstructive compactness argument). The Prop is retained as the
+specification of what the constraint means — now an inhabited one. -/
 def chen_exception_dominance_open_item : Prop :=
   ∃ z : ℕ → ℕ, Filter.Tendsto z atTop atTop ∧
     ∀ c : ℝ, 0 < c → ∀ᶠ x : ℕ in atTop,
       (2 * (x : ℝ) + 1) / ((z x : ℝ) - 1) < c * ((x : ℝ) / (Real.log x) ^ 2)
 
-/-- The open item is sufficient for the dominance constraint at any positive
-margin — the machine-checked reduction showing exactly what remains to be
-exhibited: one parameter function dominating every fixed constant multiple
-of the logarithmic scale. The quantifier form matches what the literature's
-`z = x^{1/10}` delivers, since `x^{0.9}` outgrows `x/(log x)^A` for every
-fixed `A`. -/
+/-- The dominance constraint at any positive margin follows from the
+specification — the machine-checked reduction showing exactly what the
+witness parameters deliver: one parameter function dominating every fixed
+constant multiple of the logarithmic scale. In Brief 49 this reduction is
+discharged at the exhibited witness: see `chenWeightedSum_gt_exceptions_at_witness`
+in `ChenDominance.lean` for the end-to-end consumption. -/
+
 theorem dominance_of_open_item (z : ℕ → ℕ)
     (_hz : Filter.Tendsto z atTop atTop)
     (hdom : ∀ c : ℝ, 0 < c → ∀ᶠ x : ℕ in atTop,

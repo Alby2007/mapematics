@@ -1,4 +1,4 @@
-import PsiQ2.SophieGermain.LowerBound.ChenConsistency
+import PsiQ2.SophieGermain.LowerBound.ChenDominance
 import PsiQ2.SophieGermain.LowerBound.AnalyticObligations
 import PsiQ2.SophieGermain.LowerBound.WellFactorable
 
@@ -49,11 +49,18 @@ L4 side can reach the L2 side.
 ## The consistency audit's standing
 
 `ChenConsistency.lean` machine-checks the elementary compatibility of the
-parameter cluster and names the one open item,
-`chen_exception_dominance_open_item`: the concrete-parameter asymptotic
-verification of exception dominance. It is an explicit blocker of the map —
-not a vacuity risk (the exponent polytope is nonempty, machine-checked) —
-and is referenced by the dependency documentation of this module.
+parameter cluster and names the exception-dominance specification,
+`chen_exception_dominance_open_item`. **Closed in Brief 49**: the
+specification is inhabited by `chen_exception_dominance_witnessed`
+(`ChenDominance.lean`) — the literature-scale witness `z(x) = ⌊x^{1/10}⌋`
+exhibited, the dominance comparison proved by explicit inequality chaining at
+extractible thresholds, and the end-to-end consumption machine-checked in
+`chenWeightedSum_gt_exceptions_at_witness` — so the parameter cluster of the
+chain is now entirely unconditional. What remains conditional is exactly the
+analytic input: the four L2 sieve-output estimates and the L4 distribution
+inputs upstream of them. This module's dependency documentation is updated
+accordingly; the change is recorded correction-visible in
+`docs/sg_chen_bridge.md`.
 -/
 
 namespace PsiQ2
@@ -172,5 +179,19 @@ theorem map_exception_bound_unconditional :
     ∀ (x z y : ℕ), 2 ≤ z →
       ((chenExceptions x z y).card : ℝ) ≤ (2 * x + 1) / ((z : ℝ) - 1) :=
   chenExceptions_card_le
+
+/-- **The exception dominance, closed — the map's row updated** (Brief 49).
+What this audit formerly named as its one blocker is now a theorem:
+`chen_exception_dominance_witnessed` inhabits the specification with the
+literature-scale witness, by explicit inequality chaining — and the
+comparison is consumed end to end in
+`chenWeightedSum_gt_exceptions_at_witness`. The map's conditional content is
+thereby sharpened, visibly: the exception side of the chain carries no
+remaining hypotheses of any kind, and the parameter cluster needs no
+numerology assumptions. Nothing about the L4 distribution inputs or the L3
+missing span changes — those remain exactly the conditional content of the
+chain. -/
+theorem map_exception_dominance_closed : chen_exception_dominance_open_item :=
+  chen_exception_dominance_witnessed
 
 end PsiQ2

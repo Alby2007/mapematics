@@ -807,3 +807,46 @@ such: the universal quantification over decompositions is strong enough to
 constrain the pointwise behavior of the system itself, and the degenerate
 case of a universal quantifier must always be checked before reasoning about
 what the quantifier does not imply.
+
+## 9. Brief 49 addendum: the exception-dominance blocker, closed (dated 2026-12-21)
+
+The one item the consistency audit (§6 of this document, Brief 48) deferred
+as an explicit blocker — the exception-dominance comparison at concrete
+parameters — is **closed, unconditionally**, in `ChenDominance.lean`. What
+was proved, exactly:
+
+- `chen_exception_dominance_witnessed : chen_exception_dominance_open_item` —
+  the specification is inhabited. The witness is the literature-scale
+  parameter in the exact floor form `z(x) = ⌊(x:ℝ)^{1/10}⌋₊`,
+  `y(x) = ⌊(x:ℝ)^{19/60}⌋₊` (`ε = 1/60`, the polytope witness of the
+  consistency audit).
+- The comparison is proved by **explicit inequality chaining**, not
+  asymptotic machinery: the power-log ingredient is the pointwise
+  `log x ≤ 30·x^{1/30}` (from `log u ≤ u − 1` at `u = x^{1/30}`, one line of
+  mathematics), squared to `(log x)² ≤ 900·x^{1/15}` and chained against
+  `x^{1/10} = x^{1/15}·x^{1/30}`. The threshold is visible in the proof:
+  `(2700/c + 2)^{30}` for the dominance comparison at constant `c`, `48^{20}`
+  for the numerology — extractible in principle, deliberately unoptimised.
+  The audit's own prediction that mathlib's `isLittleO` facts would be the
+  input was *not* how it closed; the explicit elementary chain was both
+  sufficient and cleaner, and this correction is recorded here, visibly.
+- The chain uses the exact `chenExceptions` bound — `chenExceptions_card_le`
+  feeding the dominance comparison at `(2x+1)/(z−1)`, never a substitute set —
+  and is consumed at the actual consumption site:
+  `dominance_of_open_item` instantiates the `exception_dominance` field, and
+  `chenWeightedSum_gt_exceptions_at_witness` assembles a full
+  `ChenSieveOutputInput` whose **every** numerology field (parameter
+  ordering, numerology `z·y³ > 2x+1` at `y = x^{19/60}`, growth,
+  exception-dominance) is discharged by theorem — the hypotheses that remain
+  are exactly the four analytic sieve-output estimates and the margin.
+- Joint compatibility machine-checked: `z(x) ≤ y(x)` pointwise,
+  `z(x) → ∞`, `2 ≤ z(x)` eventually, `2x + 1 < z(x)·y(x)³` eventually — the
+  constraint system is non-vacuous at the exhibited parameters, not merely
+  consistent in isolation.
+
+**What changes in the map**: nothing about the conditional status of the
+chain — the L4 distribution inputs and the L3 missing span are exactly where
+they were. What sharpens is the parameter cluster: it is now entirely
+unconditional, so the chain's conditional content is *only* the analytic
+input, visibly. The map's row is updated in `map_exception_dominance_closed`;
+this addendum is the correction-visible record, per the track's practice.
