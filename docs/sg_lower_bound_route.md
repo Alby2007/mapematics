@@ -156,3 +156,135 @@ Tier 2 is a theorem of the published literature, with the citation chain and the
 instance-verification of §2.2. The research question for this project is entirely what the
 proof costs to formalize — and that question is the subject of the dependency graph and the
 missing-input list below.
+
+## 3. Workstream 2: reuse audit of the existing project
+
+A formal inventory of what the upper-bound project contributes to the lower-bound
+direction. The direction of the inequalities matters throughout; nothing here is
+assumed to transfer without a reason. The eight required questions, answered
+explicitly.
+
+### 3.1 Local admissibility and the exact local factors at 2 and 3
+
+**Question**: do the same local densities g(q) appear in the linear sieve for the
+sequence {2p + 1 : p prime}, and in what form?
+
+**Answer: no — the density function is a different, simpler one, and the exact
+local factors at 2 and 3 do not transfer as results.** The upper-bound project
+sifts the product n(2n + 1): two residue classes modulo each odd prime
+(`sgBadResidues`, the pair {0, −2⁻¹} in `Admissibility.lean`), a dimension-2
+sieve density, and the Selberg denominator analysis depends on the exact local
+factors of the dimension-2 density sgH at the primes 2 and 3. The Chen sieve for
+the almost-prime problem sifts only the values 2p + 1: exactly **one** residue
+class modulo each odd prime q (the class p ≡ −2⁻¹ mod q making q | 2p + 1), a
+dimension-1 — linear — sieve. Its density function g satisfies g(q) = q/(q − 1)
+-type behaviour at primes not dividing the determinant, and the prime 2 never
+enters the sieve at all (2p + 1 is odd). What genuinely transfers is the
+underlying computation layer: `ZMod` residue arithmetic, the inversion of 2
+modulo odd primes, the exact root-counting technique of `CRT.lean`
+(root counts multiplicative over squarefree moduli), and the admissibility
+verification method. These are the facts a formalization would re-prove in a
+day; the polished exact-factor theorems themselves have no target in the
+lower-bound sieve.
+
+### 3.2 The coprime-to-6 and arithmetic-progression estimates
+
+**Answer: specific to upper-bound remainder control; no direct ingredient.** The
+cop6 machinery (`sgCop6Upto`, the chains 6j + 1 / 6j + 5, the linear-coefficient
+sum estimates for Σ τ(m)/m over coprime-to-6 m) exists to lower-bound the
+Selberg denominator of the upper-bound sieve. A lower-bound sieve has no such
+denominator: its analytic work is upper bounds for remainder sums and the
+asymptotics of the sieve functions F(s), f(s). The chain-decomposition
+*technique* (splitting a sum over coprime-to-6 integers into explicit arithmetic
+progressions) is a reusable method for elementary local computations, but the
+proved estimates themselves answer questions the lower-bound direction never
+asks.
+
+### 3.3 The radical-block decomposition and the family bound
+
+**Answer: none, plainly.** The family bound
+(`truncatedSelbergDenominator_ge_family` and its closed form) is a lower bound
+for a *denominator* inside an upper-bound sieve: it makes the upper bound on
+πSG(x) smaller. A lower-bound sieve argument contains no object for it to bound.
+The radical-block decomposition (n = 2^a 3^b m with rad costing nothing) is a
+structural trick specific to that denominator's multiplicative weight sgH. No
+use in the lower-bound direction was found, and the honest inventory records
+none.
+
+### 3.4 The explicit denominator bounds and covers
+
+**Answer: benchmark only, no reuse, plainly.** Chen-type infinitude results are
+purely asymptotic: big-O suffices everywhere, no explicit constant is ever
+needed, and indeed the classical proofs are ineffective (Siegel zeros) — no
+explicit constant exists to compete with. The project's hardest-won machinery —
+the explicit piecewise covers, the cutover numerics, the ceiling optimizations —
+answers a question (explicit upper bounds for all x) that the lower-bound
+direction does not pose. It remains valuable as the project's identity and as a
+benchmark of what machine-checked explicit sieve work looks like, but a
+lower-bound brief should expect to reuse none of it.
+
+### 3.5 The arithmetic-function infrastructure — the genuine reuse
+
+**Answer: this is the load-bearing reusable asset.** A weighted-sieve
+formalization needs, and the project already has, machine-checked:
+
+- the `primeFactorsList` API and Ω-counting with multiplicity, including the
+  exact almost-prime predicate `IsAlmostPrime k n` (see §3.8);
+- `Nat.prime_of_mem_primeFactorsList`, `Nat.dvd_of_mem_primeFactorsList`,
+  `Nat.prod_primeFactorsList` — the membership/divisibility/product triangle
+  used in every almost-prime manipulation;
+- divisor-count facts: `tau_div_eq_prod_factorization`, divisor antidiagonal
+  decompositions (`disjoint_divisorsAntidiagonal_of_ne` and the box-covering
+  lemmas) — the shape of argument that elementary convolutions in sieve error
+  manipulation take;
+- multiplicative arithmetic functions: sgH as a completely multiplicative
+  `ArithmeticFunction ℝ`, including the prime-power evaluations — the exact
+  machinery in which sieve density functions g(d) are defined and manipulated;
+- squarefree divisor sums and the CRT multiplicativity of root counts
+  (`CRT.lean`) — the local counting structure of sieve densities;
+- elementary `ZMod` arithmetic for small primes, inversion of fixed integers
+  modulo prime moduli, `decide`-scale finite verification;
+- finset-based sifted-sum manipulation: filtering intervals by coprimality and
+  congruence conditions, cardinality bounds for filtered finite sets — the
+  project's entire established style, which the literature skeleton's
+  `Finset`-based definitions match directly.
+
+### 3.6 Finite combinatorial verification and the engineering
+
+**Answer: transfers directly, essentially unchanged.** `check.sh`'s
+forbidden-artifact scan, the statement fingerprints, the dependency-closure
+analysis, the axiom audit — all are mathematics-agnostic infrastructure. The
+finite combinatorial verification capability (kernel-checked computation on
+small cases, used for residue-class counts) is exactly what the weighting
+argument's finite identities need. One engineering caveat, fixed in this brief:
+the forbidden-artifact scan covered only one directory level; see Workstream 4.
+
+### 3.7 The conditional-hypothesis pattern
+
+**Answer: confirmed — it is the right pattern, with one scaling note.**
+`SGDyadic` in `ConditionalDensity.lean` is a plain `def … : Prop` with every use
+explicit in the hypothesis position and confined to files named `Conditional*`.
+It is never assumed, never an axiom, and the axiom audit sees nothing nonstandard.
+Black-boxing Bombieri–Vinogradov and the linear-sieve bounds as named `Prop`
+definitions in the same style is exactly the right mechanism: the conditional
+theorems then carry their analytic debt visibly in their type signatures. The
+scaling note: the inputs the lower-bound route needs are more complex than
+`SGDyadic` — they are statements about sequences, levels, and sieve functions
+with parameters — so the `Prop` definitions will be longer and must be written
+with extreme care against the literature statements (a malformed black box is
+worse than none). The pattern itself scales without modification.
+
+### 3.8 The existing almost-prime and survivor definitions
+
+**Answer: `IsAlmostPrime` matches the literature exactly and is reusable as-is;
+`sgSurvivor` does not match the Chen sieve and must not be reused for it.**
+`IsAlmostPrime k n` is `n ≠ 0 ∧ n.primeFactorsList.length ≤ k` — precisely the
+literature's P_k (at most k prime factors counted with multiplicity). The
+`P₂` of the Chen theorem is `IsAlmostPrime 2`. By contrast, `sgSurvivor x z n`
+sifts the product n(2n + 1) — both forms at once, two classes per odd prime —
+which is the upper-bound Sophie Germain sieve, not the Chen sieve: the Chen
+argument sifts the sequence of values 2p + 1 (p prime) over odd primes alone,
+one class per prime, and its survivor structure is a different object. The
+survivor-almost-prime lemma (`survivor_almostPrime`) is structurally related to
+but much cruder than Chen's weighting device; the weighting inequality of the
+Chen argument (Workstream 4) is a new formalization, not an adaptation of it.
