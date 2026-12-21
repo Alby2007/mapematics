@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-49`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-50`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -98,7 +98,10 @@ span a typed named gap — conditional throughout, no Chen-type theorem claimed
 unconditionally — an asymptotic comparison theorem, not a sieve result — and
 specified the missing linear-sieve transformation without implementing any of
 it (`docs/sg_l3_transformation.md`); the chain remains exactly as conditional
-as before.
+as before. Brief 50 machine-checked the additive large sieve inequality
+unconditionally, at the relaxed constant `πN + Q²` rather than the sharp one — an
+inequality about exponential sums, not a distribution estimate and not a Chen-type
+result (`docs/sg_large_sieve.md`).
 
 ### Formal verification status
 

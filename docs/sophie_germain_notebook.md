@@ -1696,3 +1696,45 @@ hypotheses. The honesty frame, as strict as the brief demands:
   No part of the machine was implemented; the decision itself is the
   reviewer's and the user's.
 - **No Chen-type theorem is claimed, here or anywhere in the project.**
+
+## Brief 50 — the additive large sieve, machine-checked
+
+Brief 50 proves an unconditional inequality about finite exponential sums. The
+honesty frame, as strict as the brief demands:
+
+- **The large sieve is an inequality about exponential sums, not a distribution
+  estimate.** `large_sieve_inequality` states that for every `a : ℕ → ℂ`
+  supported in a window `[M, M + N)`, the sum over all Farey points `h/q`
+  (`q ≤ Q`, `(h, q) = 1`) of `‖Σ aₙ e(hn/q)‖²` is at most
+  `(Q² + 2π⌊N/2⌋) · Σ‖aₙ‖²`, and `large_sieve_inequality_uniform` gives the
+  interface form `(πN + Q²)`. It has **no arithmetic content beyond the
+  coprimality of Farey fractions**. It proves nothing about primes in
+  arithmetic progressions by itself, and **advances no Chen-type claim**: it
+  is infrastructure toward infrastructure.
+- **The constant is the relaxed one, not the sharp one.** The classical
+  sharp-adjacent constant `N + Q²` (and the Montgomery–Vaughan/Selberg
+  `N − 1 + Q²`) is **not** proved. The Gallagher calculus route, taken through
+  the integer centering, delivers `πN + Q²`; the audit (`docs/sg_large_sieve.md`
+  §2.3) records why that is sufficient for the downstream use and why the sharp
+  route is out of scope.
+- **The obligation catalogue.** The canonical `largeSieve_obligation` (constant
+  `N + Q²`) remains an **unproved** `Prop`, bit-identical. The amended
+  obligation `largeSieveUniform_obligation` (constant `πN + Q²`) is a new
+  declaration, **proved** as `largeSieveUniform_holds`; the canonical form is
+  machine-checked to imply it (`largeSieve_obligation_implies_uniform`) and not
+  conversely. The audit planned an in-place amendment; that would have changed
+  a declaration pinned by the frozen Brief-48/49 fingerprints, so the
+  amendment is by addition — recorded in the audit, mechanism only.
+- **The chain's conditional status has not changed.** Nothing in the Chen chain
+  consumed the large sieve as a hypothesis (audit §3). The conditional content
+  of the machine-checked map is exactly what it was.
+- **The proof, for the record.** Midpoint Sobolev (`midpoint_sobolev`, constants
+  exactly `1/δ` and `1/2`) applied to `‖U‖²` on arcs of length `1/Q²` centred at
+  the Farey points; the arcs summed over the circle with the wraparound arcs
+  handled explicitly (`arc_sum_le_circle`); the cross term separated by integral
+  Cauchy–Schwarz and the two Parseval identities (`cross_term_bound`).
+- **Downstream.** `docs/sg_large_sieve.md` §6 records what consuming the theorem
+  in the character-form large sieve would take, the gaps (primitive characters,
+  the `q/φ(q)` weights), and the status of the claim that the relaxed constant
+  propagates harmlessly into BV-type arguments — a documented expectation from
+  the literature, not a machine-checked consequence.

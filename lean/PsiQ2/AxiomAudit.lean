@@ -75,6 +75,15 @@ import PsiQ2.SophieGermain.LowerBound.ChenSieveOutputChain
 import PsiQ2.SophieGermain.LowerBound.ChenConsistency
 import PsiQ2.SophieGermain.LowerBound.ChenMap
 import PsiQ2.SophieGermain.LowerBound.ChenDominance
+import PsiQ2.Analytic.CircleExp
+import PsiQ2.Analytic.FareySpacing
+import PsiQ2.Analytic.TrigSum
+import PsiQ2.Analytic.CircleIntegral
+import PsiQ2.Analytic.MidpointSobolev
+import PsiQ2.Analytic.GallagherChain
+import PsiQ2.Analytic.ArcSum
+import PsiQ2.Analytic.LargeSieve
+import PsiQ2.SophieGermain.LowerBound.LargeSieveBridge
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1501,3 +1510,78 @@ import PsiQ2.SophieGermain.LowerBound.ChenDominance
 #print axioms PsiQ2.chenWitness_two_le_eventually
 #print axioms PsiQ2.chenWeightedSum_gt_exceptions_at_witness
 #print axioms PsiQ2.map_exception_dominance_closed
+#print axioms PsiQ2.circleExp
+#print axioms PsiQ2.circleExp_exponent_factor
+#print axioms PsiQ2.circleExp_add
+#print axioms PsiQ2.circleExp_zero
+#print axioms PsiQ2.norm_circleExp
+#print axioms PsiQ2.circleExp_int
+#print axioms PsiQ2.circleExp_nat
+#print axioms PsiQ2.circleExp_one
+#print axioms PsiQ2.circleExp_periodic
+#print axioms PsiQ2.circleExp_add_int
+#print axioms PsiQ2.circleExp_add_nat
+#print axioms PsiQ2.circleExp_neg
+#print axioms PsiQ2.conj_circleExp
+#print axioms PsiQ2.circleExp_nat_mul_eq_pow
+#print axioms PsiQ2.continuous_circleExp
+#print axioms PsiQ2.circDist01
+#print axioms PsiQ2.farey_linear_spacing
+#print axioms PsiQ2.farey_wraparound_spacing
+#print axioms PsiQ2.farey_circular_spacing
+#print axioms PsiQ2.trigSum
+#print axioms PsiQ2.trigSum_mul_conj
+#print axioms PsiQ2.centerFreq
+#print axioms PsiQ2.centerFreq_deviation
+#print axioms PsiQ2.translatedTrigSum
+#print axioms PsiQ2.trigSum_centering_factor
+#print axioms PsiQ2.norm_trigSum_eq_translated
+#print axioms PsiQ2.translatedTrigSum_periodic
+#print axioms PsiQ2.normsq_translated_periodic
+#print axioms PsiQ2.normsq_trigSum_eq_translated
+#print axioms PsiQ2.hasDerivAt_circleExp_scaled
+#print axioms PsiQ2.hasDerivAt_trigSum
+#print axioms PsiQ2.trigSum_deriv_eq_weighted
+#print axioms PsiQ2.continuous_trigSum
+#print axioms PsiQ2.continuous_circleExp_scaled
+#print axioms PsiQ2.circleOrthogonality
+#print axioms PsiQ2.circleOrthogonality_zero
+#print axioms PsiQ2.shiftedTrigSum
+#print axioms PsiQ2.conj_shifted_mul_shifted
+#print axioms PsiQ2.circleExp_integral_eval
+#print axioms PsiQ2.continuous_shiftedTrigSum
+#print axioms PsiQ2.conj_mul_coe
+#print axioms PsiQ2.parseval_shifted
+#print axioms PsiQ2.hasDerivAt_translatedTrigSum
+#print axioms PsiQ2.deriv_translatedTrigSum_eq
+#print axioms PsiQ2.deriv_translated_eq_shifted
+#print axioms PsiQ2.norm_slope
+#print axioms PsiQ2.parseval_deriv_translated
+#print axioms PsiQ2.translated_eq_shifted
+#print axioms PsiQ2.parseval_translated
+#print axioms PsiQ2.parseval_trigSum
+#print axioms PsiQ2.freq_deviation_real
+#print axioms PsiQ2.freq_energy_le
+#print axioms PsiQ2.tent_parts
+#print axioms PsiQ2.tent_norm_le
+#print axioms PsiQ2.midpoint_sobolev
+#print axioms PsiQ2.sobolev_normsq
+#print axioms PsiQ2.integral_mul_sq_le
+#print axioms PsiQ2.continuous_translatedTrigSum
+#print axioms PsiQ2.continuous_deriv_translatedTrigSum
+#print axioms PsiQ2.periodic_deriv_translatedTrigSum
+#print axioms PsiQ2.cross_term_bound
+#print axioms PsiQ2.gap_sum_le
+#print axioms PsiQ2.arc_integral_shift
+#print axioms PsiQ2.reducedStart
+#print axioms PsiQ2.arc_integral_reduce
+#print axioms PsiQ2.reducedStart_cases
+#print axioms PsiQ2.reduced_separation
+#print axioms PsiQ2.arc_sum_le_circle
+#print axioms PsiQ2.farey_pair_eq
+#print axioms PsiQ2.farey_term_eq
+#print axioms PsiQ2.large_sieve_inequality
+#print axioms PsiQ2.large_sieve_inequality_uniform
+#print axioms PsiQ2.largeSieveUniform_obligation
+#print axioms PsiQ2.largeSieveUniform_holds
+#print axioms PsiQ2.largeSieve_obligation_implies_uniform

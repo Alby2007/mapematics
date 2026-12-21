@@ -320,3 +320,37 @@ itself machine-checked, so that the missing linear-sieve span is visible in
 the actual dependencies as the typed named gap `chenL3MissingSpan` — the only
 junction through which the distribution-estimate side (L4) can reach the
 sieve-output side (L2).
+
+## Analytic (the track-independent harmonic analysis, Brief 50)
+
+The `Analytic/` directory holds the additive large sieve inequality and its
+supporting calculus.  It is deliberately outside `SophieGermain/`: nothing in
+it mentions primes, Sophie Germain pairs, or the Chen architecture.  The one
+connection to the Sophie Germain obligation catalogue is the bridge module
+`SophieGermain/LowerBound/LargeSieveBridge.lean`.  Everything here is
+unconditional.  The modules, in dependency order:
+
+`CircleExp.lean` is the circle exponential `e(x) = exp(2πix)`: algebra,
+periodicity, continuity.  `FareySpacing.lean` proves that distinct Farey
+fractions of order `Q` are circularly separated by at least `1/Q²`, including
+the wraparound case.  `TrigSum.lean` defines the windowed trigonometric sum
+and the integer-centered translated sum, with the centering factorization, the
+norm invariance, the periodicity of the translated sum, the exact frequency
+deviation bound `⌊N/2⌋`, and termwise differentiation.  `CircleIntegral.lean`
+is circle integration: Fourier orthogonality by the fundamental theorem of
+calculus, the shift-general Parseval identity and its instances, the
+derivative energy `4π² Σ freq² ‖aₙ‖²`, and the frequency-energy bound.
+`MidpointSobolev.lean` is the one-variable midpoint Sobolev inequality with
+constants exactly `1/δ` and `1/2`, by tent-weight integration by parts.
+`GallagherChain.lean` specializes it to `‖U‖²`, proves integral
+Cauchy–Schwarz by a discriminant argument, and assembles the cross-term bound
+`∫₀¹ ‖U‖‖U'‖ ≤ 2π⌊N/2⌋ Σ‖aₙ‖²`.  `ArcSum.lean` is the circle comparison: arcs
+reduced to starts in `[0, 1)` by an explicit period shift, gap telescoping, and
+the bound `Σ arcs ≤ ∫₀¹` for nonnegative continuous periodic integrands.
+`LargeSieve.lean` assembles `large_sieve_inequality` (constant
+`Q² + 2π⌊N/2⌋`) and `large_sieve_inequality_uniform` (constant `πN + Q²`).
+
+The bridge `LargeSieveBridge.lean` states the amended obligation
+`largeSieveUniform_obligation`, proves it (`largeSieveUniform_holds`), and
+proves that the canonical `largeSieve_obligation` implies it.  The canonical
+obligation is unchanged and still unproved.

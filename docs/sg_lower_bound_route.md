@@ -736,3 +736,13 @@ was proved; nothing beyond it was attempted. No existing statement was altered; 
 almost-prime predicate was reused, not generalized, exactly as the audit directed. The
 Zenodo 2026 preprints (§1) played no role anywhere in the verification or the
 formalization.
+
+### 4.5e Bridge note (2026-12-21, Brief 50)
+
+Brief 50 machine-checked the additive large sieve inequality
+(`docs/sg_large_sieve.md`; `PsiQ2/Analytic/`) at the relaxed constant `πN + Q²`,
+unconditionally, and discharged the *amended* large-sieve obligation
+(`largeSieveUniform_obligation`). The canonical `largeSieve_obligation` is
+unchanged and unproved. No other obligation of §4.5 moves; nothing in the
+chain consumed the large sieve as a hypothesis, so the chain remains exactly
+as conditional as before and no Chen-type theorem is claimed. Pointer note only.
