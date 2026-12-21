@@ -101,10 +101,10 @@ Command sequence, run unmodified at the audited commit in the isolated environme
 #### 1.5.1 Build outcome
 
 **Outcome: the build succeeds unmodified.** Exact sequence: fresh isolated elan home,
- (9,031 mathlib cache files, ), then  —
-"Build completed successfully (9132 jobs)", , zero errors. The build
-includes the vendored PNT closure, the full library,  (warnings only, the
-deliberate s of the audit-surface file) and . Machine: this project's
+`lake exe cache get` (9,031 mathlib cache files, `CACHE_EXIT:0`), then `lake build` —
+"Build completed successfully (9132 jobs)", `BUILD_EXIT:0`, zero errors. The build
+includes the vendored PNT closure, the full library, `Challenge` (warnings only, the
+deliberate `sorry`s of the audit-surface file) and `Solution`. Machine: this project's
 Windows host, git-bash environment; no modification of anything in either project. Total
 wall time dominated by the mathlib cache download; the library's own build after the
 cache is of the order of tens of minutes single-project.
