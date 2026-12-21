@@ -604,6 +604,24 @@ reach the conclusion. Nothing about the tier-2 costing changes — the map makes
 exactly where the cost lives, which is what the assessments above already said. The
 chain remains conditional; no Chen-type theorem is claimed. Pointer note only.
 
+### 4.5d Bridge note (2026-12-21, Brief 49)
+
+Two additions to the picture, neither a sieve result. First, the consistency audit's
+one deferred blocker — exception dominance at concrete parameters — is closed
+unconditionally in `ChenDominance.lean`: the literature-scale parameters are
+exhibited and the comparison proved by explicit inequality chaining with extractible
+thresholds; the chain's parameter cluster is now hypothesis-free, isolating the
+analytic input as the chain's only conditional content, visibly. Second, the missing
+linear-sieve span is now specified at instantiation granularity in
+`docs/sg_l3_transformation.md`: four separate chains documented against the
+literature, the delay-differential-equation costs separated and priced, the reuse
+matrix of the Brief-46 external machine resolved cell by cell (most of it survives
+mathematically; the remainder-dependent inch is what Iwaniec 1980 exists to
+replace), and the three-path fork costed — the decision is the reviewer's. Nothing
+about the tier costing changes: the analytic inputs remain the rock, and the
+specification's own verdict is that the sieve machine is finite infrastructure
+whose correct role is readiness. Pointer note only.
+
 ### 4.6 Tier costing
 
 The reviewer-supplied hypothesis, checked: **confirmed.** Tier 1 over the integers needs

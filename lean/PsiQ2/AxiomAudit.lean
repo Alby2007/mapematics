@@ -74,6 +74,7 @@ import PsiQ2.SophieGermain.LowerBound.ChenExceptionBound
 import PsiQ2.SophieGermain.LowerBound.ChenSieveOutputChain
 import PsiQ2.SophieGermain.LowerBound.ChenConsistency
 import PsiQ2.SophieGermain.LowerBound.ChenMap
+import PsiQ2.SophieGermain.LowerBound.ChenDominance
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1478,3 +1479,25 @@ import PsiQ2.SophieGermain.LowerBound.ChenMap
 #print axioms PsiQ2.wellFactorable_pointwise_le_one
 #print axioms PsiQ2.wellFactorable_support
 #print axioms PsiQ2.msWellFactorable_iff_wellFactorable
+#print axioms PsiQ2.chenWitnessZ
+#print axioms PsiQ2.chenWitnessY
+#print axioms PsiQ2.chenWitnessZ_le
+#print axioms PsiQ2.chenWitnessZ_lt_succ
+#print axioms PsiQ2.chenWitnessZ_sub_two_lt
+#print axioms PsiQ2.chenWitnessZ_half_le
+#print axioms PsiQ2.chenWitnessY_le
+#print axioms PsiQ2.chenWitnessY_half_le
+#print axioms PsiQ2.chenWitnessZ_le_Y
+#print axioms PsiQ2.chenWitnessZ_tendsto
+#print axioms PsiQ2.chen_log_le_thirty_rpow
+#print axioms PsiQ2.chen_log_sq_le
+#print axioms PsiQ2.le_rpow_one_div_of_pow_le
+#print axioms PsiQ2.lt_rpow_one_div_of_pow_lt
+#print axioms PsiQ2.chenWitness_dominance_pointwise
+#print axioms PsiQ2.chenWitness_dominance_eventually
+#print axioms PsiQ2.chen_exception_dominance_witnessed
+#print axioms PsiQ2.chenWitness_numerology_pointwise
+#print axioms PsiQ2.chenWitness_numerology_eventually
+#print axioms PsiQ2.chenWitness_two_le_eventually
+#print axioms PsiQ2.chenWeightedSum_gt_exceptions_at_witness
+#print axioms PsiQ2.map_exception_dominance_closed

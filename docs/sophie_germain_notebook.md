@@ -1657,3 +1657,42 @@ neither formulation implies the other; the input is a faithful abstraction of th
 proof's internal comparison, not of Theorem 6.4's statement) is
 `docs/sg_chen_bridge.md`; the map module is
 `lean/PsiQ2/SophieGermain/LowerBound/ChenMap.lean`.
+
+## Brief 49 — the dominance blocker closed, and the L3 transformation specified
+
+Brief 49 does two things, neither of which is a sieve result: it closes the one
+outstanding unconditional obligation Brief 48 deferred — the exception-dominance
+comparison — and it produces the specification of exactly what theorem would turn
+the well-factorable distribution estimates into the four L2 sieve-output
+hypotheses. The honesty frame, as strict as the brief demands:
+
+- **The exception dominance is an asymptotic comparison theorem, not a sieve
+  result.** `chen_exception_dominance_witnessed` inhabits what was the audit's
+  blocker Prop: the literature-scale parameters `z(x) = ⌊x^{1/10}⌋`,
+  `y(x) = ⌊x^{19/60}⌋` are exhibited, and the comparison
+  `(2x+1)/(z−1) < c·x/(log x)²` is proved for every positive `c` by explicit
+  inequality chaining — the power-log bound `log x ≤ 30·x^{1/30}`, thresholds
+  `(2700/c+2)^{30}` and `48^{20}` visible in the proof, no asymptotic machinery,
+  no nonconstructive compactness. This is real-analytic bookkeeping about
+  explicit functions. **It proves nothing about primes, nothing about sieves,
+  and nothing about the distribution of either.** Its content is that the
+  chain's parameter cluster is non-vacuous and now hypothesis-free.
+- **The chain's conditional status has not changed.** What remains conditional
+  is exactly the analytic input: the four L2 sieve-output estimates, and the
+  L4 distribution obligations upstream of them. The closure sharpens this
+  visibly — the parameter cluster (ordering, numerology, growth, exception
+  dominance) is now discharged by theorems everywhere it appears — but the
+  machine-checked map's conditional content is untouched. The end-to-end
+  artifact `chenWeightedSum_gt_exceptions_at_witness` makes the boundary
+  exact: hypotheses are the four analytic estimates and the margin; everything
+  else is theorem.
+- **The L3 document is a specification, not an implementation.**
+  `docs/sg_l3_transformation.md` answers what exact theorem — the linear sieve
+  with well-factorable error term, instantiated in four distinct chains — would
+  fill the named gap `chenL3MissingSpan`, with the formalization costs
+  separated: the sieve functions, the rigorous numerics, and the arithmetic
+  connection are separately priced, and the document states plainly that
+  formalising the first two without the third proves nothing about sieves.
+  No part of the machine was implemented; the decision itself is the
+  reviewer's and the user's.
+- **No Chen-type theorem is claimed, here or anywhere in the project.**

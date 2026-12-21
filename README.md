@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-48`**. Brief 37 proved the all-range
+Current frozen research tag: **`brief-49`**. Brief 37 proved the all-range
 upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
 `C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
 Brief 38 re-proved the large-range tail so that these all-range endpoints rest
@@ -94,7 +94,11 @@ theorems remain in place unchanged; the project carries both endpoints
 every obligation named, the weighted-sum decomposition and the exception
 count machine-checked (the latter unconditionally), the missing linear-sieve
 span a typed named gap — conditional throughout, no Chen-type theorem claimed
-(`docs/sg_chen_bridge.md`).
+(`docs/sg_chen_bridge.md`). Brief 49 closed the exception-dominance blocker
+unconditionally — an asymptotic comparison theorem, not a sieve result — and
+specified the missing linear-sieve transformation without implementing any of
+it (`docs/sg_l3_transformation.md`); the chain remains exactly as conditional
+as before.
 
 ### Formal verification status
 
