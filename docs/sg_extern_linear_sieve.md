@@ -567,3 +567,136 @@ Independent corroborating fact: mathlib PR #41394 (open) would put Mertens' theo
 mathlib proper; and the project's own crude input was always a convenience, not a
 mathematical necessity — the exponent-16 question was never blocked on anything deep,
 only on nobody having done the explicit-constant bookkeeping in this project.
+
+## 4. Workstream 4: the options document
+
+The decision-framing section. Five options, presented without ranking, each costed in the
+route document's calibration style. The document does not make the decision; it costs the
+options. Throughout: "the sieve layer" means items (a)+(b) of Workstream 3 — the
+combinatorial core and the 1971-form linear-sieve estimates — and "the analytic rock"
+means the large sieve, Siegel–Walfisz, and Bombieri–Vinogradov in well-factorable form,
+which **no option reduces**.
+
+### 4.1 The five options
+
+| Option | Approach | Principal consideration |
+|---|---|---|
+| 1 | **Ignore** — formalize the linear sieve in this project independently (the route document's original Brief B) | Preserves independence and existing architecture; cost estimate using Brief 45's calibration |
+| 2 | **Reference-guided formalisation** — same theorem, own proofs, reading their structure where the mathematics is hard | Learn from the external implementation without importing its code; costs nothing in provenance |
+| 3 | **Port** — copy implementation into the project | Gated absolutely on the licensing facts of Workstream 1; provenance and standards costs stated plainly |
+| 4 | **Depend** — consume it as a library dependency | External dependency and its maintenance obligations; version-fragility and provenance costs stated honestly |
+| 5 | **Defer** — continue with the existing programme until the ecosystem matures | What pausing costs and what it preserves |
+
+### 4.2 Option 1 — Ignore
+
+Independent formalization of the linear sieve, as the route document's Brief B proposed.
+Evidence this audit adds to the cost estimate: the external implementation of exactly
+this layer is **16,360 lines** of dense expert-written-in-appearance Lean (plus the
+17,274-line vendored analytic input it rides on), spanning real analysis this project has
+never needed — measure-theoretic integrals, delay-differential equations, Laplace
+transforms, the Dickman function's asymptotics. Brief 45's cost retrospective measured
+Brun's *pure* sieve — elementary finite combinatorics with no analysis at all — at one
+brief at its upper end, with asymptotic bookkeeping dominating. The linear sieve has
+strictly worse bookkeeping *plus* a genuinely new analysis genus for the project, *plus*
+one fact this audit makes sharp: **operating the machine at the sifting limit requires a
+PNT-strength Mertens input** (the main term there has size `1/log z`, so prime sums are
+needed to relative error `o(1/log x)`). A weaker operation is possible with elementary
+inputs — but then part of the point (the level `x^{1/2}`-scale operation the Chen
+numerology wants) is exactly what is missing. Cost estimate: the route document's
+"multi-month, 15–30k-line expert effort" is **corroborated by direct evidence** — the
+external project is precisely that size — and the PNT-input entanglement makes the lower
+end of that range implausible for full operation.
+
+### 4.3 Option 2 — Reference-guided formalisation
+
+Same theorem, own proofs, reading the external structure where the mathematics is hard:
+the blueprint (`BLUEPRINT.md`, 66k, mapping every lemma to its Lean statement with every
+deviation) is a mine of exactly the information a formalizer most needs — which arguments
+are inductive on what, where the slack must be, which printed formulas are misprints.
+Nothing in this option imports code; reading is unconstrained. Cost estimate: the design-risk
+component of Option 1 largely disappears (the dead ends are already mapped, the misprints
+already caught) but the volume component does not — proofs must still be written, and the
+analysis genus is still new to the project. Honest estimate: **60–80% of Option 1's cost**,
+in the same class; the provenance ledger stays clean for free. The licensing facts are
+irrelevant here in the best possible way: mathematical ideas are free.
+
+### 4.4 Option 3 — Port
+
+Copy the implementation into the project. Licensing: **permitted in principle** —
+Apache-2.0 throughout the closure, attribution/notice obligations apply and this project
+currently has no machinery for them. The technical facts, plainly:
+
+- The pins differ: external mathlib `v4.35.0` vs this project `fc4f59e5`/Lean 4.36.0.
+  Mathlib does not mix versions in one build; the port is a *migration across a major
+  revision*, not a copy — every mathlib-facing proof is exposed to upstream churn.
+- The external project uses the Lean module system (`module`/`public import`/`@[expose]`)
+  throughout; this project's library does not. Either the ported material is rewritten to
+  the project's style (more churn) or the project adopts the module system locally (a
+  decision about this project's own future, out of scope here).
+- The vendored strong-PNT closure comes with the machine whether wanted or not — the
+  main-term input `hR` is instantiated from it. Porting the sieve means porting or
+  re-anchoring that input: **+17,274 lines or a redesign**.
+- Provenance, stated plainly: the code is AI-written and self-assessed with no independent
+  human review, however impressive its mechanical checks. This project's standard for its
+  own theorems is that the mathematics is understood by the project — a ported
+  16-thousand-line analytic machine fails that standard unless reviewed essentially line
+  by line, and that review is a large fraction of the cost of having written it.
+
+Cost estimate: migration + adaptation + the review the project's standards demand —
+**weeks-to-months-scale, cheaper than Option 1 in volume, but not by an order of
+magnitude, and it ends with the project maintaining code its own provenance rules would
+not have produced**. The licensing permits it; everything else prices it.
+
+### 4.5 Option 4 — Depend
+
+Consume the external project as a library dependency. The version facts first, because
+they are decisive at the audit date: the external project is pinned to mathlib `v4.35.0`
+and this project to `fc4f59e5` (4.36.0) — **a lake dependency is impossible today**;
+there is no build configuration in which both resolve. Depending therefore means one of:
+(a) this project downgrades mathlib a generation — backwards motion for every other part
+of the project; (b) the external project upgrades — outside this project's control, and
+its repository has not moved since October; (c) fork-and-upgrade — which is Option 3 with
+worse provenance. Even setting versions aside: depending imports the provenance wholesale
+(AI-written, self-assessed) into the trusted base of every downstream theorem, adds a
+permanent maintenance obligation to track upstream, and — unlike a paper citation —
+cannot be partially accepted. Cost estimate: **infeasible at the audit date without
+version-alignment work; if alignment ever becomes free, the integration itself is cheap
+and the maintenance obligation is permanent**. Stated honestly: this is the option whose
+headline cost is lowest and whose tail costs are least bounded.
+
+### 4.6 Option 5 — Defer
+
+Continue the existing programme; revisit when the ecosystem matures. What pausing costs:
+time-to-tier-2 in the worlds where the ecosystem does not deliver — and nothing else;
+tier 1 is delivered, the upper-bound track is finished, the route document is written,
+and Brief 45's foundation stone is in place. What it preserves: independence, provenance
+standards, and option value — the ecosystem state of §3.5 is genuinely moving (mathlib's
+Mertens PR open and active; PNT+ active; the BV satellite in progress; the linear sieve
+itself appeared within the last two months), and every option above gets cheaper or
+clearer with time: a mathlib-merged Mertens, an upgraded external pin, a matured BV
+satellite, or simply more review attention on the external project all rewrite this table
+in the project's favor. Cost estimate: zero direct cost; the cost is purely the
+opportunity cost of the tier-2 clock.
+
+### 4.7 Updated tier-2 totals, by option
+
+In the route document's calibration, respecting the Workstream-3 constraint — totals move
+only where something is genuinely replaced. The invariant core, **same under every
+option**: large sieve (expert-scale) + Siegel–Walfisz (expert-scale, plausibly largest) +
+well-factorable BV (ecosystem-dependent, plus the refinement's own work) + type-II
+instances (months once the rock moves) + the transfer/singular-series weeks. That core
+was and remains **multi-year, landmark-scale** — the audit changes nothing about it.
+
+| Option | Sieve-layer cost | Tier-2 total estimate |
+|---|---|---|
+| 1 — Ignore | multi-month, 15–30k lines, corroborated; plus the sifting-limit input entanglement | invariant core + full sieve cost — the route document's original total, unchanged |
+| 2 — Reference-guided | 60–80% of Option 1 | invariant core + reduced sieve cost — the first genuinely cheaper total that keeps provenance clean |
+| 3 — Port | weeks-to-months migration+review, plus the PNT-closure question | invariant core + migration cost + permanent provenance/maintenance drag |
+| 4 — Depend | infeasible today (pin mismatch); if aligned: cheap integration, unbounded tail | not costable as a plan at the audit date |
+| 5 — Defer | zero now | invariant core in full, deferred; with re-pricing events expected as the ecosystem moves |
+
+**The single sentence version, for the decision-maker**: the audit moves the sieve layer
+from "missing everywhere, multi-month" to "existing externally at full 1971 strength,
+trustable as mechanics, usable in several differently-priced ways" — and leaves the
+analytic rock exactly where it was, so the tier-2 decision was and remains a decision
+about the distribution estimates, not about the sieve.
