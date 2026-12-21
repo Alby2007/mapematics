@@ -87,6 +87,7 @@ import PsiQ2.SophieGermain.LowerBound.LargeSieveBridge
 import PsiQ2.SophieGermain.LowerBound.CharacterObligations
 import PsiQ2.SophieGermain.LowerBound.CharacterTransfer
 import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
+import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1614,3 +1615,29 @@ import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
 #print axioms PsiQ2.divisors_eq_filter_Icc
 #print axioms PsiQ2.conductorReorganization_allQ
 #print axioms PsiQ2.conductorReorganization_holds
+
+-- Brief 53: the coprime reduction — variance identity and imprimitive expansion
+#print axioms PsiQ2.moebius_divisor_sum_int
+#print axioms PsiQ2.moebius_divisor_sum_complex
+#print axioms PsiQ2.moebius_coprime_detector
+#print axioms PsiQ2.classSumZ
+#print axioms PsiQ2.characterSum_eq_sum_classes
+#print axioms PsiQ2.character_expansion_at_unit
+#print axioms PsiQ2.characterSum_one_eq
+#print axioms PsiQ2.deviation_expansion
+#print axioms PsiQ2.sum_character_points
+#print axioms PsiQ2.scaled_deviation_expansion
+#print axioms PsiQ2.variance_parseval_complex
+#print axioms PsiQ2.variance_identity_real
+#print axioms PsiQ2.changeLevel_apply_coprime_nat
+#print axioms PsiQ2.changeLevel_apply_eq_primitive_mul_detector
+#print axioms PsiQ2.dilatedCharacterSum
+#print axioms PsiQ2.window_filter_dvd_eq_image
+#print axioms PsiQ2.characterSum_changeLevel_expansion
+#print axioms PsiQ2.norm_sq_characterSum_changeLevel_le
+#print axioms PsiQ2.classSumNat
+#print axioms PsiQ2.classSumZ_natCast
+#print axioms PsiQ2.units_filter_eq_image_coprime
+#print axioms PsiQ2.sum_units_eq_sum_coprime_range
+#print axioms PsiQ2.characterSum_one_eq_coprime_nat
+#print axioms PsiQ2.variance_identity_coprime_classes
