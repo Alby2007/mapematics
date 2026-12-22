@@ -1468,3 +1468,174 @@ condition now holds; the dyadic-absorption assembly of §10.2 (costed at
 workstream. The type-II estimate (`bilinearDistribution_obligation`), the
 canonical sharp sieve `N + Q²`, Siegel–Walfisz, and everything downstream
 remain exactly as registered in §9. Nothing distributional is proved.
+
+---
+
+## §12 The dyadic-absorption assembly — WS1 derivation and the obstruction analysis (Brief 55)
+
+**Status: derivation attempted in full; the arrangement does not close at the
+`Q(Q+N)` shape with the machinery currently visible. This section records the
+exact chain, the precise point of failure with numerical evidence, and what
+closure would cost. Per the spec's fracture rule, no logarithm-bearing
+weakening is or will be formalized.**
+
+### §12.1 The normalization, resolved
+
+The Brief-55 target weights the coprime class variance by `q.totient` — the
+`φ(q)` weight, not Harper's `q` weight. This resolves the ambiguity flagged at
+the brief's opening in the favorable direction: the machine-checked variance
+identity `variance_identity_coprime_classes` (Brief 53) is exactly
+
+```
+φ(q)·Σ_{(a,q)=1} ‖Z(q,a) − M_q‖² = Σ_{χ≠χ₀ mod q} ‖S(χ)‖²
+```
+
+so summing over `q ≤ Q` converts the target's left side into the **unweighted**
+character sum `Λ := Σ_{q≤Q} Σ_{χ≠1} ‖S(χ)‖²` with zero loss and zero extra
+factors. No `q/φ` weight ever appears on the character side. (The `q`-weighted
+Harper form would be strictly stronger and is not the target.)
+
+### §12.2 The exact chain after steps A/B/C — the part that is solid
+
+Every step in this subsection is either machine-checked or a finite bookkeeping
+identity, with no analytic content:
+
+1. **Conductor reorganization** (`conductorReorganization_holds`, Brief 52),
+   plus the bookkeeping lemma that nonprincipal characters have conductor
+   `d ≥ 2` (the principal character is the only one induced from modulus 1):
+
+   `Λ = Σ_{d=2}^{Q} Σ*_{χ₀ mod d} Σ_{r ≤ Q/d} ‖S(χ₀^{(dr)})‖²` — exact equality.
+
+2. **Imprimitive expansion** (`characterSum_changeLevel_expansion`, Brief 53):
+   `S(χ₀^{(dr)}) = Σ_{e|dr} μ(e)χ₀(e)·Tₑ(χ₀)` where
+   `Tₑ(χ₀) = Σ_{m : em ∈ [M,M+N)} a(em)·χ₀(m)` is the dilated primitive sum —
+   itself a character sum of the coefficient sequence `b(m) = a(em)` supported
+   in an interval of length `≈ N/e`. Terms with `(e,d) > 1` vanish exactly
+   (`χ₀(e) = 0`), so the effective range is the divisors of `dr` coprime to
+   `d`, a subset of the divisors of `r`.
+
+3. **Divisor-weighted Cauchy–Schwarz.** The machine-checked
+   `norm_sq_characterSum_changeLevel_le` gives the lossy form with weight
+   `τ(dr)`; the refined form dropping vanishing terms first gives
+
+   `‖S(χ₀^{(dr)})‖² ≤ τ(r)·Σ_{e|r} ‖Tₑ(χ₀)‖²`.
+
+4. **Rearrangement** with `r = ek`:
+
+   `Λ ≤ Σ_{d=2}^Q Σ*_{χ₀} Σ_{e ≤ Q/d} W(d,e)·‖Tₑ(χ₀)‖²`,
+   `W(d,e) := Σ_{k ≤ Q/(de)} τ(ek)`.
+
+5. **Chain bound** via `tau_mul_le` (L7) and the τ-harmonic input:
+   `W(d,e) ≤ τ(e)·Y(1+log Y)²` with `Y = Q/(de)`.
+   *Numerical check (Q=1000, d=2): the chain bound overestimates the true `W`
+   by a factor 7–10 uniformly — the chain bound is NOT the obstruction.*
+
+### §12.3 The sieve input and the per-block application
+
+The character large sieve (machine-checked, uniform form):
+`Σ_{q≤D} (q/φ(q))Σ*‖S_b(χ)‖² ≤ (πN′ + D²)·Σ‖b‖²` for `b` supported in a window
+of length `N′`. Applied per dyadic conductor block `d ∈ (R, 2R]` to the dilated
+sequence `b(m) = a(em)` (window `Nₑ ≈ N/e`, mass `Mₑ := Σ_m‖a(em)‖²`), using
+`d/φ(d) ≥ 1` to introduce the sieve weight for free:
+
+`Σ_{d∈(R,2R]} Σ*‖Tₑ(χ₀)‖² ≤ (πNₑ + 4R²)·Mₑ`.
+
+### §12.4 The scaling analysis — what closes and what does not
+
+Group by `e` first: `Λ ≤ Σ_{e ≤ Q/2} τ(e)·I(e)` with
+`I(e) := Σ_{d=2}^{Q/e} Y_d(1+log Y_d)²·B_d(e)`, `Y_d = Q/(de)`,
+`B_d(e) = Σ*_{χ₀ mod d}‖Tₑ‖²`. Dyadic blocks in `d`:
+
+**The Q²-part of the sieve bracket closes.** The weighted block sum
+`Σ_s Y_s(1+log Y_s)²·4R_s²` with `Y_s·R_s² = (Q/e)·2^s` is geometrically
+dominated by its top block (`2^s ≈ Q/e`), where `Y ≈ 1`; the tail decays as
+`2^{-t}` against polynomial `(1+t·log 2)²` growth, converging to an absolute
+constant times `(Q/e)²`. Summed over `e`:
+`Q²·Σₑ τ(e)/e²·Mₑ = Q²·Σₙ ‖aₙ‖²·Σ_{e|n} τ(e)/e² ≤ ζ(2)²·Q²·Σ‖aₙ‖²`,
+since `Σ_{e|n} τ(e)/e² ≤ Π_p (1−p⁻²)^{-2} = ζ(2)²` **uniformly in `n`** —
+a clean absolute constant. This half of the bracket is exactly the `Q²` part
+of the target `Q(Q+N) = Q² + QN`. **No obstruction here.**
+
+**The N-part leaks — this is the obstruction.** The same computation with the
+window term `πNₑ ≈ πN/e` gives, per fixed `e`:
+
+`N-part(e) ≤ c·π·(N/e)·(Q/e)·(1+log(Q/e))²·Mₑ`
+
+for an absolute constant `c`. Summing over `e`:
+
+`Λ_N ≤ cπ·QN·Σₙ‖aₙ‖²·Σ_{e|n, e≤Q/2} τ(e)/e²·(1+log(Q/e))²`.
+
+The inner divisor sum is the crux. **Numerical evidence** (Q = 10⁶, worst-case
+primorial `n`): the sum converges in the divisor structure but its value is
+≈ 420–424 — against `(1+log Q)² ≈ 219.5`. The `e = 1` channel alone
+contributes `(1+log Q)²`, and the total is `≈ 2·(1+log Q)²`, growing
+quadratically in `log Q` without bound. Every arrangement variant tested —
+per-block sieve application, single-shot sieve at level `Q/e`, max-weight
+extraction — hits the same wall: the chain weight `W(d,e)` is genuinely of
+size `≈ τ(e)·(Q/de)·log(Q/de)` (numerically confirmed: `W/(Y log Y)` ratios
+1.0–3.1), the linear-in-`Y` part is unavoidable because the `r`-multiplicity
+is a genuine count (unlike BDH, where the primes shortcut makes all `r`-levels
+contribute the *same* primitive sum with only `1/φ(r)` damping), and the
+logarithmic factor in the τ-chain sum is genuine, not an artifact of the
+chain bound.
+
+**This is exactly the fracture the audit predicted and the spec forbids
+accepting**: a termwise rearrangement producing `QN(1+log Q)²·Σ‖aₙ‖²` compiles
+in principle but is not Harper's part 1.
+
+### §12.5 Why BDH does not transfer, precisely
+
+In the Barban–Davenport–Halberstam proof (read in full this session, section
+4.5 of the chapter treatment), the weight per primitive character is
+`(1+log(Q/q₁))/φ(q₁)` — logarithmic in the ratio — for two independent reasons,
+both unavailable here:
+
+1. The primes shortcut `|ψ(x,χ) − ψ(x,χ*)| ≤ 2ℒ²` makes every induced
+   character at every level `q₁r` contribute the *same* primitive sum — the
+   `r`-sum is a pure count damped by `Σ 1/φ(r) ≤ e(1+log·)` — no dilation, no
+   divisor expansion, no τ-weights.
+2. The variance side there carries `1/φ(q)` per character (no external φ
+   weight), so super-multiplicativity `φ(q₁r) ≥ φ(q₁)φ(r)` distributes the
+   damping across the levels.
+
+Our target's `φ(q)` weight cancels the `1/φ` damping exactly (§12.1), and the
+general-sequence induced sums genuinely differ across levels — the dilation
+expansion is unavoidable. The structural mismatch is exact, not a matter of
+constant care.
+
+### §12.6 What closure would cost — the open arrangement problem
+
+The obstruction is concentrated in one place: the interaction of (a) the
+linear `r`-multiplicity count, (b) the τ-chain weights, and (c) the
+dilation-coupled windows, specifically in the N-part of the sieve bracket at
+small `e`. Closure at the exact `Q(Q+N)` shape requires an arrangement in
+which the small-`e` channels do **not** carry the `(1+log Q)²` factor.
+Candidate mechanisms not yet exhausted, in order of promise:
+
+1. **Exploiting coprimality-in-`k` structure**: the effective `e` are coprime
+   to `d`; a more precise rearrangement grouping `r` by `g = (r,d)`-type data
+   before any CS may redistribute the chain weight.
+2. **Not reorganizing small-conductor characters at all**: treating moduli
+   `q` with small radical part directly through the additive sieve, reserving
+   the primitive expansion for a range where the chain weights are genuinely
+   small.
+3. **The Gauss-weighted route** (the `μ²(r)` structure visible in the
+   Bombieri–Davenport remarks for `P`-free sequences): the vanishing of μ² on
+   non-squarefree `r` and the Gauss weight `qμ²(r)/φ(qr)` produce genuinely
+   different bookkeeping; whether a general-sequence version exists is open.
+4. Montgomery's *Topics* (1971), the canonical source, remains access-blocked;
+   the arrangement there is unknown to this project.
+
+None of these is a proved obstruction to closure — but none has closed on
+paper this session, and the spec's discipline forbids proceeding to proof Lean
+without a closed paper derivation.
+
+### §12.7 Honest status
+
+- Machine-checked and consumed-ready: everything in §12.2 (variance identity,
+  reorganization, expansion, refined or unrefined CS), the character sieve at
+  both constant forms, all of L1–L7.
+- Not closed: the bookkeeping arrangement of §12.4 for the N-part at the exact
+  `Q(Q+N)` shape.
+- Nothing in this section is a theorem-in-progress; no Lean for the assembly
+  has been written. The coprime large sieve part 1 remains unproved.
