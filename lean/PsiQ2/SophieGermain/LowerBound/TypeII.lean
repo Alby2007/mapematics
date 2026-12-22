@@ -322,6 +322,130 @@ theorem numerator_bound (x : ℕ) (hx : 2 ≤ x) {y : ℕ} (hyx : y ≤ x) (a : 
 
 end Discretization
 
+section Rearrangement
+
+/-- **The hyperbola region** `{(m,n) : 1 ≤ mn ≤ y}` as a finite set — the
+biUnion of divisor antidiagonals, the finite-set form of the source's
+hyperbola-method rearrangement. -/
+noncomputable def hyperbolaRegion (y : ℕ) : Finset (ℕ × ℕ) :=
+  (Finset.range (y + 1)).biUnion Nat.divisorsAntidiagonal
+
+/-- Membership in the hyperbola region: positive product at most `y`. -/
+theorem mem_hyperbolaRegion {y : ℕ} {p : ℕ × ℕ} :
+    p ∈ hyperbolaRegion y ↔ 1 ≤ p.1 * p.2 ∧ p.1 * p.2 ≤ y := by
+  rw [hyperbolaRegion, Finset.mem_biUnion]
+  constructor
+  · intro h
+    rcases h with ⟨n', hn', hp⟩
+    rw [Nat.mem_divisorsAntidiagonal] at hp
+    have hn'y : n' ≤ y := by
+      have hlt : n' < y + 1 := Finset.mem_range.mp hn'
+      omega
+    omega
+  · intro h
+    exact ⟨p.1 * p.2, Finset.mem_range.mpr (by omega),
+      Nat.mem_divisorsAntidiagonal.mpr ⟨rfl, by omega⟩⟩
+
+/-- The divisor antidiagonals are pairwise disjoint — the product value is
+determined by the pair. -/
+theorem divisorsAntidiagonal_pairwiseDisjoint (y : ℕ) :
+    (↑(Finset.range (y + 1)) : Set ℕ).PairwiseDisjoint Nat.divisorsAntidiagonal := by
+  intro a _ b _ hab
+  show Disjoint (Nat.divisorsAntidiagonal a) (Nat.divisorsAntidiagonal b)
+  rw [Finset.disjoint_left]
+  intro p hpa hpb
+  rw [Nat.mem_divisorsAntidiagonal] at hpa hpb
+  exact hab (hpa.1.symm.trans hpb.1)
+
+/-- **The hyperbola rearrangement**: the truncated convolution character sum
+equals the rectangle double sum with the product-cutoff indicator — the
+finite algebra at the heart of Theorem 26.6's opening move, exact content.
+The character factor stays un-split as `χ(mn)`; the factorization into
+`χ(m)χ(n)` happens at the twisted-sum stage downstream. -/
+theorem convC_truncated_eq_double_sum (q y M N : ℕ) (f g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q)
+    (hf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q) =
+      ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) * (if m * n ≤ y then 1 else 0) := by
+  classical
+  -- The fiberwise expansion of the convolution into antidiagonal pairs.
+  have hfiber : ∀ n' ∈ Finset.range (y + 1),
+      dirichletConvC f g n' * χ (n' : ZMod q)
+        = ∑ p ∈ n'.divisorsAntidiagonal, f p.1 * g p.2 * χ (n' : ZMod q) := by
+    intro n' _
+    rw [dirichletConvC, Finset.sum_mul,
+      ← Nat.sum_divisorsAntidiagonal (fun a b => f a * g b * χ (n' : ZMod q))]
+  -- Within each fiber, the character argument is the product.
+  have hprod : ∀ n' ∈ Finset.range (y + 1),
+      (∑ p ∈ n'.divisorsAntidiagonal, f p.1 * g p.2 * χ (n' : ZMod q))
+        = ∑ p ∈ n'.divisorsAntidiagonal,
+            f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) := by
+    intro n' _
+    apply Finset.sum_congr rfl
+    intro p hp
+    rw [Nat.mem_divisorsAntidiagonal] at hp
+    rw [← hp.1]
+  -- The rectangle comparison pieces.
+  have hsub : (Finset.Icc 1 M ×ˢ Finset.Icc 1 N).filter (fun p => p.1 * p.2 ≤ y)
+      ⊆ hyperbolaRegion y := by
+    intro p hp
+    rw [Finset.mem_filter] at hp
+    rw [mem_hyperbolaRegion]
+    have hm1 : 1 ≤ p.1 := (Finset.mem_Icc.mp (Finset.mem_product.mp hp.1).1).1
+    have hn1 : 1 ≤ p.2 := (Finset.mem_Icc.mp (Finset.mem_product.mp hp.1).2).1
+    refine ⟨?_, hp.2⟩
+    calc 1 = 1 * 1 := rfl
+      _ ≤ p.1 * p.2 := Nat.mul_le_mul hm1 hn1
+  have hvanish : ∀ p ∈ hyperbolaRegion y,
+      p ∉ (Finset.Icc 1 M ×ˢ Finset.Icc 1 N).filter (fun p => p.1 * p.2 ≤ y) →
+      f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) = 0 := by
+    intro p hp hpnot
+    rw [mem_hyperbolaRegion] at hp
+    rw [Finset.mem_filter] at hpnot
+    push_neg at hpnot
+    by_cases hm : p.1 ∈ Finset.Icc 1 M
+    · by_cases hn : p.2 ∈ Finset.Icc 1 N
+      · exfalso
+        exact absurd hp.2 (not_le_of_gt (hpnot (Finset.mem_product.mpr ⟨hm, hn⟩)))
+      · have hg0 : g p.2 = 0 := hg p.2 hn
+        rw [hg0]
+        ring
+    · have hf0 : f p.1 = 0 := hf p.1 hm
+      rw [hf0]
+      ring
+  -- The assembly.
+  calc ∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)
+      = ∑ n' ∈ Finset.range (y + 1), ∑ p ∈ n'.divisorsAntidiagonal,
+          f p.1 * g p.2 * χ (n' : ZMod q) :=
+        Finset.sum_congr rfl hfiber
+    _ = ∑ n' ∈ Finset.range (y + 1), ∑ p ∈ n'.divisorsAntidiagonal,
+          f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) :=
+        Finset.sum_congr rfl hprod
+    _ = ∑ p ∈ hyperbolaRegion y, f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) := by
+        rw [hyperbolaRegion]
+        exact (Finset.sum_biUnion (divisorsAntidiagonal_pairwiseDisjoint y)).symm
+    _ = ∑ p ∈ (Finset.Icc 1 M ×ˢ Finset.Icc 1 N).filter (fun p => p.1 * p.2 ≤ y),
+          f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) :=
+        (Finset.sum_subset hsub hvanish).symm
+    _ = ∑ p ∈ Finset.Icc 1 M ×ˢ Finset.Icc 1 N,
+          (if p.1 * p.2 ≤ y then f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) else 0) :=
+        Finset.sum_filter _ _
+    _ = ∑ p ∈ Finset.Icc 1 M ×ˢ Finset.Icc 1 N,
+          f p.1 * g p.2 * χ ((p.1 * p.2 : ℕ) : ZMod q) *
+            (if p.1 * p.2 ≤ y then 1 else 0) := by
+        apply Finset.sum_congr rfl
+        intro p _
+        by_cases hpred : p.1 * p.2 ≤ y
+        · simp only [hpred, ite_true, mul_one]
+        · simp only [hpred, ite_false, mul_zero]
+    _ = ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+          f m * g n * χ ((m * n : ℕ) : ZMod q) * (if m * n ≤ y then 1 else 0) :=
+        Finset.sum_product _ _ _
+
+end Rearrangement
+
 end
 
 end PsiQ2
