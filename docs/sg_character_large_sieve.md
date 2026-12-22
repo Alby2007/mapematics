@@ -2283,3 +2283,346 @@ equidistribution-conditional improvement, where the genuine sieve content
 lives — remains untargeted and is the next mathematical phase; the character
 machinery of Briefs 51–54, orphaned for part 1, has its prospective
 consumption site there.
+
+
+---
+
+# §14 Brief 58 — the deep-half extraction: Harper 7.2 part 2 and Proposition 7.4
+
+*Extraction brief, not a proof brief. Nothing in this section is a theorem of
+the project; nothing distributional is proved here or claimed. Every statement
+below is literature extraction with exact page positions, project-notation
+renderings of what the literature contains, or honestly-marked template-level
+analysis. The distinction between the three is maintained throughout.*
+
+## §14.1 The statements, verbatim, positionally confirmed
+
+All positional confirmations below are from `tmp/harper2.pdf` (Harper,
+*Elementary analytic methods, lecture notes 2*) rendered at 150 dpi, pages
+8–15 (PDF pages 9–16); the flattened text extraction is ambiguous at exactly
+the weight positions, so the page images are the authority.
+
+**Theorem 7.2 (Large Sieve Inequality, Coprime Version)** [p. 12]. Let
+`Q ≥ 1`, `M ∈ ℤ`, `(aₙ)_{M<n≤M+N}` any sequence. Part 1:
+
+```
+Σ_{q≤Q} q · Σ_{(a,q)=1} | Z(q,a) − (1/φ(q)) · Σ_{(n,q)=1} aₙ |²  ≪  Q(Q+N) · Σ |aₙ|²
+```
+
+where `Z(q,a) = Σ_{M<n≤M+N, n≡a(q)} aₙ`. — **Part 2**: if `2 ≤ R ≤ Q` and
+
+```
+| Z(r,a) − (1/φ(r)) · Σ_{(n,r)=1} aₙ |  ≤  √( N · Σ_{M<n≤M+N} |aₙ|² ) / R⁴      ∀(a,r)=1, ∀r ≤ Q
+```
+
+then
+
+```
+Σ_{q≤Q} q · Σ_{(a,q)=1} | Z(q,a) − (1/φ(q)) Σ_{(n,q)=1} aₙ |²  ≪  Q(Q + N log³Q / R) · Σ |aₙ|².
+```
+
+**Proof of Theorem 7.2** [p. 12, verbatim]: *"The proof is omitted [[and
+therefore non-examinable, of course]] to save time — it works exactly like the
+various proofs we have already seen, but translating from exponentials
+`e(na/q)` to so-called Dirichlet characters which detect the coprimality
+conditions."*
+
+**Remark 7.3** [p. 12, verbatim, key content]: *"In the second part we ask for
+a bound that is valid for all `r ≤ Q`, rather than just `r ≤ R`, but in fact
+the bound is trivial for `r` large enough since (if `N ≥ r`) we have*
+
+```
+| Σ_{n≡a(r)} aₙ | ≤ √( (Σ|aₙ|²)(Σ_{n≡a(r)} 1) ) ≪ √( N·Σ|aₙ|² / r )
+```
+
+*by the Cauchy–Schwarz inequality."* — the triviality threshold: the input is
+non-vacuous only where `√(NΣ/r)` exceeds `√(NΣ)/R⁴`, i.e. roughly `r < R⁸`
+(loose, Harper's own bookkeeping; the mean subtraction is ignored in the
+remark).
+
+**Proposition 7.4** [p. 13, verbatim]. Let `2 ≤ R ≤ Q`, `(αᵤ)_{1≤u≤U}`,
+`(βᵥ)_{1≤v≤V}` any sequences. Suppose
+
+```
+| Σ_{v≤V, v≡a(r)} βᵥ − (1/φ(r)) Σ_{v≤V, (v,r)=1} βᵥ |  ≤  √( V·Σ_{v≤V}|βᵥ|² ) / R⁴     ∀(a,r)=1, ∀r ≤ Q.
+```
+
+Then
+
+```
+Σ_{q≤Q} max_{(a,q)=1} | Σ_{u≤U,v≤V, uv≡a(q)} αᵤβᵥ − (1/φ(q)) Σ_{u≤U,v≤V,(uv,q)=1} αᵤβᵥ |
+   ≪ ( Q + √(U+V)·log²(QUV) + √(UV)·log³Q/√R ) · √( Σᵤ|αᵤ|² · Σᵥ|βᵥ|² ).
+```
+
+**The weak/strong caveat** [p. 13, verbatim]: *"(We shall prove the weaker
+bound `≪ (Q + √Q·√(U+V)·log²(QUV) + √(UV)·log³Q/√R)·√(Σ|α|²Σ|β|²)`, which
+would suffice to prove the Bombieri–Vinogradov theorem with the sum over
+`q ≤ √x/log^B x` replaced by a sum over `q` up to a small power of `x`. The
+proof of the stronger bound would require us to look inside the proof of
+Theorem 7.2, which we omitted.)"*
+
+**Remark 7.5** [p. 13]: with `UV ≈ x` and coefficients of average size ~1, the
+bound is roughly `≪ (Q + √(U+V)log²(Qx) + (√x·log³Q/√R))·√x` — so `Q` a bit
+less than `√x`, `U,V` a bit less than `x`, `R` not too small gives a bit less
+than `x` — the BV-shaped saving.
+
+## §14.2 The additive template — Harper's Lemma 6.9 and Lemma 6.10, extracted line by line
+
+These are the proofs Harper instructs the reader to imitate. They are written
+out in full in the notes [pp. 8–10, positionally confirmed] and are extracted
+here completely; they are the only complete version of the mechanism that
+exists anywhere in the accessible literature.
+
+**The sieve input — Corollary 5.6** [p. 3, verbatim]: for `Q ≥ 1` and any
+complex `(aₙ)_{M<n≤M+N}`,
+
+```
+Σ_{q≤Q} Σ_{(a,q)=1} |S_A(a/q)|²  ≤  (Q² + 2πN) · Σ_{M<n≤M+N} |aₙ|²
+```
+
+where `S_A(θ) = Σₙ aₙ e(nθ)`. Proof: the points `a/q` with `(a,q)=1`, `q ≤ Q`
+are `1/Q²`-spaced (if `a/q ≠ b/r` then `|a/q − b/r| = |ar−bq|/(qr) ≥ 1/(qr) ≥
+1/Q²` mod 1), so Theorem 5.4 (the spaced-points large sieve, `(δ⁻¹ + 2πN)`,
+itself proved in the notes in full via Fourier analysis) applies verbatim.
+**This is the additive coprime large sieve — exactly the shape of the
+project's Theorem 20** (project constant `πN + Q²` relaxed-proved; Harper's
+`2πN + Q²`; the constant difference is inessential everywhere it is consumed
+below, since all uses are inside `≪`).
+
+**Lemma 6.9** [p. 8–9, verbatim statement]: for any sequence,
+
+```
+Σ_{q≤Q} q · Σ_{a=1}^{q} | Z(q,a) − X/q |²  ≤  Q(8Q + 2πN) · Σ|aₙ|²
+```
+
+where `X = Σₙ aₙ` (the FLAT mean `X/q` — all classes, not just coprime).
+Extracted proof, line by line:
+
+1. **Per-modulus Parseval identity** [p. 9]: "The same proof as in Theorem
+   6.1 shows that for any `q ≤ Q`":
+   ```
+   q·Σ_{a=1}^q |Z(q,a) − X/q|²  =  q·( Σ_{a=1}^q |Z(q,a)|² − |X|²/q )  =  Σ_{a=1}^{q-1} |S_A(a/q)|².
+   ```
+   The first equality is the variance expansion `Σ|Z − X/q|² = Σ|Z|² −
+   2(X/q)ΣZ + q(X/q)² = Σ|Z|² − |X|²/q` (using `Σ_a Z(q,a) = X`, real-case
+   display; the complex case is the same with conjugates). The second is
+   discrete Parseval: `q·Σ_{a mod q}|Z(q,a)|² = Σ_{a=0}^{q-1}|S_A(a/q)|²`,
+   and the zero frequency contributes `|S_A(0)|² = |X|²`, leaving frequencies
+   `a = 1, …, q−1`.
+2. **Lowest-terms regrouping** [p. 9]: the frequency sum is over ALL `a`, not
+   coprime `a`; writing each fraction `a/q` in lowest terms,
+   ```
+   Σ_{a=1}^{q-1} |S_A(a/q)|²  =  Σ_{r|q, r≠1} Σ_{(b,r)=1} |S_A(b/r)|².
+   ```
+   **Critical structural fact: the same exponential sum `S_A(b/r)` appears —
+   unchanged — at every modulus `q` that is a multiple of `r`.** The `r = 1`
+   term is absent because it is exactly the zero frequency, already removed
+   with the mean.
+3. **Multiplicity bookkeeping** [p. 9]: summing over `q ≤ Q` and exchanging,
+   each primitive fraction `b/r` appears once per multiple `q` of `r` with
+   `q ≤ Q` — at most `Q/r` times:
+   ```
+   Σ_{q≤Q} Σ_{r|q,r≠1} Σ_{(b,r)=1} |S_A(b/r)|²  ≤  Σ_{2≤r≤Q} (Q/r) · Σ_{(b,r)=1} |S_A(b/r)|².
+   ```
+4. **Dyadic sieve input** [p. 9]: for `R ≤ r ≤ 2R` (one dyadic shell),
+   `(Q/r) ≤ Q/R` and the coprime-point sum is bounded by Corollary 5.6 at
+   level `2R`:
+   ```
+   Σ_{R≤r≤2R} (Q/r) Σ_{(b,r)=1} |S_A(b/r)|²  ≤  (Q/R)((2R)² + 2πN) Σ|aₙ|²  =  Q(4R + 2πN/R) Σ|aₙ|².
+   ```
+5. **Dyadic summation** [p. 9]: summing over `R = 2^j ≤ Q`,
+   ```
+   Q·( 4·Σ_{2^j≤Q} 2^j + 2πN·Σ_{2^j≤Q} 1/2^j )·Σ|aₙ|²  ≤  Q(8Q + 2πN)·Σ|aₙ|²
+   ```
+   — geometric series: `Σ2^j ≤ 2Q`·(the doubling end), `Σ1/2^j ≤ 1`. ∎
+
+The notes then observe [p. 9] that Lemma 6.9 is much weaker than the
+prime-modulus theorem because of the `2πQN` term: a sequence badly
+distributed to one small modulus `r` is badly distributed modulo every
+multiple of `r` — the propagation phenomenon in its negative form — and Lemma
+6.10 is exactly the repair, using small-moduli equidistribution as input.
+
+**Lemma 6.10** [pp. 9–10, verbatim statement]: same setup; also `2 ≤ R ≤ Q`
+and suppose the EQUIDISTRIBUTION INPUT
+
+```
+| Z(r,a) − X/r |  ≤  |X|/R²      ∀1 ≤ a ≤ r, ∀r ≤ R
+```
+
+(note: ALL classes `1 ≤ a ≤ r`, no coprimality; deviation relative to the
+flat mean, scaled in `|X|`, at strength `R²`; moduli only up to `R`). Then
+
+```
+Σ_{q≤Q} q·Σ_{a=1}^q |Z(q,a) − X/q|²  ≪  Q(Q + N/R)·Σ|aₙ|².
+```
+
+Extracted proof, line by line [p. 10]:
+
+1. **Split the primitive fractions at `r = R`**: "Following the proof of
+   Lemma 6.9, but separating out those `r ≤ R` and then summing over values
+   `2^j` starting from `R` rather than from 2":
+   ```
+   Σ_{q≤Q} q·Σ_a |Z(q,a) − X/q|²  ≪  Σ_{2≤r≤R} (Q/r) Σ_{(b,r)=1}|S_A(b/r)|²  +  Q(Q + N/R)·Σ|aₙ|²
+   ```
+   — the large-`r` part is Lemma 6.9's machinery verbatim, except the dyadic
+   geometric series now starts at `R`: `Σ_{2^j ≥ R} 2^j` still costs `≪ Q`
+   (dominated by the top shell) but `N·Σ_{2^j≥R} 2^{-j} ≪ N/R` — **this is
+   where the `N/R` saving comes from: the large-moduli contribution is small
+   because small moduli are simply excluded from the regrouping.**
+2. **Small-`r` primitive sums via the input — the geometric-cancellation
+   engine** [p. 10]: for `r ≤ R`, `(b,r)=1`, regroup the exponential sum by
+   classes and insert the input:
+   ```
+   S_A(b/r) = Σₙ aₙ e(nb/r) = Σ_{a=1}^r e(ab/r)·Z(r,a) = Σ_{a=1}^r e(ab/r)·( X/r + O(|X|/R²) ).
+   ```
+   The main term vanishes EXACTLY: `Σ_{a=1}^r e(ab/r)·(X/r) = (X/r)·0 = 0` —
+   the full period of a non-zero frequency sums to zero, geometric series,
+   using `(b,r)=1` so `b/r` is nonintegral. Hence
+   ```
+   |S_A(b/r)|  ≤  Σ_{a=1}^r |X|/R²  =  r·|X|/R²  ≤  |X|/R.
+   ```
+3. **Small-`r` aggregation** [p. 10]:
+   ```
+   Σ_{2≤r≤R} (Q/r) Σ_{(b,r)=1} |S_A(b/r)|²  ≤  Σ_{2≤r≤R} (Q/r)·r·|X|²/R²  ≤  Q·|X|²/R
+   ```
+   — `φ(r) ≤ r` primitive fractions per modulus, multiplicity `Q/r`, each
+   term `≤ |X|²/R²`; the `r` cancels and `Σ_{r≤R} 1 = R` gives one net factor.
+4. **Cauchy–Schwarz conversion** [p. 10]: `|X|² = |Σaₙ|² ≤ N·Σ|aₙ|²`, so the
+   small-`r` total is `≪ (QN/R)Σ|aₙ|²` — "acceptable". ∎
+
+**Template summary, the five moving parts**: (T1) variance-Parseval per
+modulus; (T2) lowest-terms regrouping with UNCHANGED primitive objects;
+(T3) multiplicity `Q/r` per conductor; (T4) dyadic additive sieve at large
+conductors, geometric series giving `N/R` when the shells start at `R`;
+(T5) exact cancellation of the input's main term at small conductors, the
+deviation surviving pointwise, converted by one Cauchy–Schwarz. The engine is
+T5; the saving is T4; the cost is T3.
+
+## §14.3 WS1 item 2 — the classical literature at the propagation mechanism: what each source contains
+
+The question put to each source was specific: how does equidistribution at
+small moduli propagate into the improved variance bound at all moduli — the
+splitting, the sieve input at each range, the exact source of the `log³Q/R`
+factor — for a GENERAL sequence. Every source below was opened and read at
+the relevant mechanism.
+
+**Koukoulopoulos, GSM 203 (preliminary author PDF, local), ch. 25–26.** The
+closest classical treatment. Contents at the mechanism:
+
+- **Theorem 25.15** [multiplicative large sieve]: `Σ_{q≤Q} (q/φ(q)) Σ*_{χ mod q}
+  |S×(χ)|² ≤ (Q² + 2πN)·Σ|cₙ|²`-shape — primitive characters only — the
+  character-side sieve input. (Exact shape verified in Brief 52's extraction;
+  the project's machine-checked version exists.)
+- **Theorem 26.4** [p. 281]: for `χ` of modulus `q ≤ (log x)^C`, `max_{y≤x}
+  |Σ_{n≤y} Λ♭(n)χ(n)1_{(n,r)=1}| ≪_{A,C} x/(log x)^A` — the SMALL-CONDUCTOR
+  input, primes-sequence-specific, proved by "a modification of the second
+  part of the proof of Theorem 24.3 … use Corollary 13.4. We leave the
+  details as an exercise." **Note the shape: the coprimality restriction
+  `1_{(n,r)=1}` is INSIDE the small-conductor input.**
+- **The conductor split** [pp. 282–283, extracted verbatim]: the deviation
+  expands by orthogonality, `max_a|Δ(q,a)| ≤ (1/φ(q))Σ_{χ≠χ₀}|S(χ)|`; each
+  `χ` induced by primitive `ξ` mod `d`, `d|q`, with the exact identity
+  `χ(n) = 1_{(n,q)=1}ξ(n) = 1_{(n,q/d)=1}ξ(n)` (the coprimality at `d` is
+  already encoded in `ξ`); small conductors `d ≤ (log x)^C` are absorbed by
+  Theorem 26.4 — at most `(log x)^{2C}` pairs `(d,ξ)`; large conductors are
+  regrouped `q = dr` using `φ(q) ≥ φ(d)φ(r)` into `Σ_{r≤Q} Tr(x,Q)/φ(r)`
+  where `Tr` is the conductor-filtered primitive-character sum.
+- **Theorem 26.6** [p. 283, verbatim]: for `f`, `g` supported on `[1,M]`,
+  `[1,N]`,
+  ```
+  Σ_{q≤Q} Σ*_{χ mod q} (q/φ(q)) max_{y≤x} |Σ_{n≤y} (f∗g)(n)χ(n)|
+     ≪ (√(MN) + √(MQ) + √(NQ) + Q²)·(log x)·‖f‖₂‖g‖₂
+  ```
+  — **the general-sequence type-II bilinear first-moment template, fully
+  proved in the book**: Cauchy–Schwarz to two second moments, Perron's
+  formula for the max and the convolution indicator, the multiplicative
+  large sieve on each variable. This is a general-sequence result, but it is
+  a FIRST-moment bilinear estimate — it does not itself contain any
+  equidistribution-propagation variance mechanism; the saving over trivial
+  comes from the bilinear structure, not from small-moduli input.
+- **Remark 26.5** [p. 281, verbatim]: *"bilinear methods will handle
+  characters of large conductor, but we have to resort to the Siegel–Walfisz
+  theorem … to handle characters of small conductor."* — the architecture in
+  one sentence.
+
+**Verdict**: the propagation mechanism is present in full — but organized
+per-application for the specific sequence `Λ♭`, with the small-conductor
+input being a primes-specific theorem, not a hypothesis on a general
+sequence. There is no general-sequence variance improvement theorem. The
+`log` shape of the book's assembly is `(log x)`-powers from the SW input
+range, not `log³Q/R`.
+
+**Davenport, *Multiplicative Number Theory* (3rd ed., local PDF), §27–28.**
+Vaughan's elementary proof of Bombieri's theorem. Contents at the mechanism
+[pp. 161–168, extracted]:
+
+- The reduction: with `E(x;q,a) = ψ(x;q,a) − x/φ(q)`, `E*`,
+  the theorem follows from the primitive-character first-moment bound
+  `Σ_{q≤Q} (1/φ(q))·max_y|ψ′(y,χ)| ≪ (x + x^{1/2}Q + x^{1/2}Q²)(log Qx)⁴`.
+- **The induced-character correction** [p. 163, verbatim]: if `χ` mod `q` is
+  induced by primitive `χ₁` mod `q₁`,
+  ```
+  ψ(y,χ₁) − ψ(y,χ) = Σ_{p|q} χ₁(pᵏ)log p   (sum over prime powers)
+  ```
+  bounded trivially by `(log qy)²` — **the primes shortcut, in exactly the
+  form Brief 56 documented: for the von Mangoldt sequence the
+  induced/imprimitive correction is a sum over the prime divisors of `q`
+  only, because the sequence itself vanishes off prime powers.** Nothing in
+  this step generalizes to arbitrary sequences; for a general sequence the
+  correction is the full Möbius-dilation expansion (the project's Brief-53
+  machinery).
+- **The conductor regrouping** [p. 163]: primitive `χ` mod `q` induces to
+  multiples `kq`, `Σ_{k≤Q/q} 1/(kq)`-type weights controlled by
+  `φ(kq) ≥ φ(k)φ(q)` — elementary.
+- The assembly [pp. 165–168]: Vaughan's identity decomposition `S₁…S₄`,
+  large sieve for large conductors, Pólya–Vinogradov for type-I pieces —
+  primes-specific throughout.
+- The reference for the large-sieve zero-density lineage: Montgomery,
+  *Topics in multiplicative number theory*, ch. 12 — access-blocked, as
+  recorded in Brief 56.
+
+**Verdict**: same architecture, same primes specificity. No general-sequence
+propagation theorem.
+
+**Montgomery–Vaughan, Vol. 2 (local PDF), ch. 19–20.** Re-examined at the
+variance discussion: **Lemma 19.6** [extracted in full] is the variance–
+Parseval identity `q·Σ_{h=1}^q|Z(q,h) − Z/q|² = Σ_{a=1}^{q-1}|T(a/q)|²` "for
+arbitrary complex numbers `cₙ`" — the additive-template piece T1 in
+textbook form, general-sequence but unconditional-identity only. Chapter 20's
+BV proof uses Siegel–Walfisz through the primes major-arc structure; the
+variance/BDH material is primes-specific; composite-modulus bookkeeping is
+in exercises, as recorded in Brief 56. The bibliography [pp. 562–563]
+confirms the variance literature: Vaughan 1998a/b "On a variance associated
+with the distribution of general sequences in arithmetic progressions I/II"
+(paywalled) — these concern variance ASYMPTOTICS/refinements, not
+equidistribution-conditional large-sieve improvement; Hooley's k-free
+variance paper — sequence-specific.
+
+**Verdict**: no general-sequence propagation theorem.
+
+**Harper–Soundararajan 2016** (arXiv:1602.01984, read in Brief 56): the
+Ramanujan/divisor-lattice identity `qV(q;A) = Σ_{d|q}H(d;A)` for general
+sequences — a structural rearrangement of the variance itself, with no
+equidistribution-conditional improvement either.
+
+**Bombieri 1965 / Montgomery 1968 / Montgomery's Topics**: access-blocked or
+not acquired; per all secondary evidence their general machinery is the
+arithmetic large sieve (sieving hypotheses direction) or the primes
+application, not the general-sequence equidistribution propagation.
+
+### §14.3.1 The literature verdict, stated plainly
+
+**No accessible source writes the proof of the general-sequence
+equidistribution-conditional coprime variance theorem.** The theorem as
+stated is Harper's pedagogical abstraction; its proof is omitted even in
+Harper's own notes, with the instruction to imitate Lemma 6.10 "translating
+from exponentials to Dirichlet characters." The mechanism exists in the
+literature in exactly two forms: (a) complete, for the additive all-class
+analog (Harper 6.9/6.10, extracted in §14.2); (b) complete but
+sequence-specific, inside the classical Bombieri–Vinogradov proofs
+(Koukoulopoulos ch. 26, Davenport §28), where the small-conductor input is a
+theorem about primes and the induced-character correction exploits the
+primes support. The translation step (a) → coprime general sequence is
+asserted in one sentence and written nowhere. This is the unresolved fact,
+with the evidence; it is not an access problem — the sources were opened and
+the proof is not there.
