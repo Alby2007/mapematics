@@ -160,6 +160,196 @@ theorem perronIntegrand_eq_inv_add_removable (y : ℝ) {s : ℂ} (hs : s ≠ 0) 
   unfold perronIntegrand
   ring
 
+/-- The real FTC instance every arctan computation in this file reduces to:
+`∫ c/(x²+c²) = arctan(x/c)` between endpoints. -/
+theorem perron_arctan_ftc (a b c : ℝ) (hc : c ≠ 0) :
+    ∫ x in a..b, c / (x^2 + c^2) = Real.arctan (b/c) - Real.arctan (a/c) := by
+  have hnn : ∀ x : ℝ, (0:ℝ) < x^2 + c^2 := fun x => by
+    have hc2 : (0:ℝ) < c^2 := by positivity
+    positivity
+  have hder : ∀ x ∈ uIcc a b, HasDerivAt (fun y => Real.arctan (y/c)) (c/(x^2+c^2)) x := by
+    intro x _
+    have h1 : HasDerivAt (fun y => y/c) (1/c) x := (hasDerivAt_id x).div_const c
+    have h3 := (hasDerivAt_arctan (x/c)).comp x h1
+    have heq : (1/(1+(x/c)^2)) * (1/c) = c/(x^2+c^2) := by
+      field_simp
+      ring
+    rw [← heq]; exact h3
+  have hint : IntervalIntegrable (fun x => c/(x^2+c^2)) MeasureTheory.volume a b :=
+    (continuous_const.div (by continuity) (fun x => (hnn x).ne')).intervalIntegrable a b
+  exact integral_eq_sub_of_hasDerivAt hder hint
+
+/-- The horizontal pair of the `1/s` rectangle boundary, combined before
+integration: the real (logarithmic) parts cancel pointwise and what remains
+is pure arctan. The first half of the explicit residue computation. -/
+theorem perron_horizontal_inv (A α T : ℝ) (hT : 0 < T) :
+    (∫ x in (-A)..α, ((x:ℂ) - T*I)⁻¹) - (∫ x in (-A)..α, ((x:ℂ) + T*I)⁻¹)
+      = 2*I*(Real.arctan (α/T) + Real.arctan (A/T)) := by
+  have hne1 : ∀ x : ℝ, ((x:ℂ) - T*I) ≠ 0 := by
+    intro x h
+    have him := congrArg Complex.im h
+    rw [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_im] at him
+    ring_nf at him
+    exact hT.ne' (neg_eq_zero.mp him)
+  have hne2 : ∀ x : ℝ, ((x:ℂ) + T*I) ≠ 0 := by
+    intro x h
+    have him := congrArg Complex.im h
+    rw [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im] at him
+    ring_nf at him
+    exact hT.ne' him
+  have hcont1 : Continuous fun x : ℝ => ((x:ℂ) - T*I)⁻¹ :=
+    Continuous.inv₀ (by continuity) hne1
+  have hcont2 : Continuous fun x : ℝ => ((x:ℂ) + T*I)⁻¹ :=
+    Continuous.inv₀ (by continuity) hne2
+  rw [← integral_sub (hcont1.intervalIntegrable _ _) (hcont2.intervalIntegrable _ _)]
+  have halg : ∀ x : ℝ, ((x:ℂ) - T*I)⁻¹ - ((x:ℂ) + T*I)⁻¹ = 2*T*I/(x^2+T^2) := by
+    intro x
+    have h1 := hne1 x
+    have h2 := hne2 x
+    have hp : (0:ℝ) < x^2+T^2 := by positivity
+    have h3 : ((x:ℂ)^2 + (T:ℂ)^2) ≠ 0 := by
+      have heq : ((x:ℂ)^2 + (T:ℂ)^2) = ((x^2+T^2 : ℝ) : ℂ) := by push_cast; ring
+      rw [heq]
+      exact_mod_cast hp.ne'
+    field_simp
+    ring_nf
+    have hi3 : (I:ℂ)^3 = -I := by rw [pow_succ, Complex.I_sq]; ring
+    rw [hi3]
+    ring
+  rw [intervalIntegral.integral_congr (fun x _ => halg x)]
+  have hcast : ∀ x : ℝ, (2*T*I/(x^2+T^2) : ℂ) = (2*I) * ((T/(x^2+T^2) : ℝ) : ℂ) := by
+    intro x
+    rw [div_eq_mul_inv]
+    push_cast
+    ring
+  rw [intervalIntegral.integral_congr (fun x _ => hcast x),
+    intervalIntegral.integral_const_mul]
+  have hreal : ∫ x in (-A)..α, ((T/(x^2+T^2) : ℝ) : ℂ)
+      = ((Real.arctan (α/T) - Real.arctan ((-A)/T) : ℝ) : ℂ) := by
+    rw [intervalIntegral.integral_ofReal, perron_arctan_ftc (-A) α T hT.ne']
+  rw [hreal]
+  have hodd : Real.arctan ((-A)/T) = -Real.arctan (A/T) := by
+    rw [neg_div, Real.arctan_neg]
+  rw [hodd]
+  push_cast
+  ring
+
+/-- The symmetric vertical integral of `1/(σ + ti)` for nonzero real `σ`,
+computed by the pairing arrangement: the integral equals its image under
+`t ↦ -t`, hence half the integral of the pair sum `2σ/(σ²+t²)` — real, and
+integrating to arctan exactly. -/
+theorem perron_vertical_inv (σ T : ℝ) (hσ : σ ≠ 0) (hT : 0 < T) :
+    ∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹ = 2*Real.arctan (T/σ) := by
+  have hne : ∀ t : ℝ, ((σ:ℂ) + t*I) ≠ 0 := by
+    intro t h
+    have hr := congrArg Complex.re h
+    rw [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_re] at hr
+    ring_nf at hr
+    exact hσ hr
+  have hne' : ∀ t : ℝ, ((σ:ℂ) - t*I) ≠ 0 := by
+    intro t h
+    have hr := congrArg Complex.re h
+    rw [Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_re] at hr
+    ring_nf at hr
+    exact hσ hr
+  have hcont : Continuous fun t : ℝ => ((σ:ℂ) + t*I)⁻¹ :=
+    Continuous.inv₀ (by continuity) hne
+  have hcont' : Continuous fun t : ℝ => ((σ:ℂ) - t*I)⁻¹ :=
+    Continuous.inv₀ (by continuity) hne'
+  have hneg : (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹) = ∫ t in (-T)..T, ((σ:ℂ) - t*I)⁻¹ := by
+    have key := intervalIntegral.integral_comp_neg (fun t => ((σ:ℂ) + t*I)⁻¹) (a := -T) (b := T)
+    simp only [neg_neg] at key
+    -- key : ∫ t in (-T)..T, (σ + (-t)*I)⁻¹ = ∫ t in (-T)..T, (σ + t*I)⁻¹
+    rw [← key]
+    have hfun : (fun t => ((σ:ℂ) + (-t)*I)⁻¹) = (fun t => ((σ:ℂ) - t*I)⁻¹) := by
+      funext t
+      congr 1
+      ring
+    exact intervalIntegral.integral_congr (a := -T) (b := T)
+      (f := fun t => ((σ:ℂ) + (-t)*I)⁻¹) (g := fun t => ((σ:ℂ) - t*I)⁻¹)
+      (fun t _ => by
+        show ((σ:ℂ) + (-t)*I)⁻¹ = ((σ:ℂ) - t*I)⁻¹
+        congr 1
+        ring)
+  have hpair : ∀ t : ℝ, ((σ:ℂ) + t*I)⁻¹ + ((σ:ℂ) - t*I)⁻¹ = 2*σ/(σ^2+t^2) := by
+    intro t
+    have h1 := hne t
+    have h2 := hne' t
+    have hp : (0:ℝ) < σ^2+t^2 := by positivity
+    have h3 : ((σ:ℂ)^2 + (t:ℂ)^2) ≠ 0 := by
+      have heq : ((σ:ℂ)^2 + (t:ℂ)^2) = ((σ^2+t^2 : ℝ) : ℂ) := by push_cast; ring
+      rw [heq]
+      exact_mod_cast hp.ne'
+    field_simp
+    ring_nf
+    rw [Complex.I_sq]
+    ring
+  have hdbl : 2 * (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹)
+      = ∫ t in (-T)..T, (2*σ/(σ^2+t^2) : ℂ) := by
+    have hsum : (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹) + (∫ t in (-T)..T, ((σ:ℂ) - t*I)⁻¹)
+        = ∫ t in (-T)..T, (((σ:ℂ) + t*I)⁻¹ + ((σ:ℂ) - t*I)⁻¹) := by
+      rw [intervalIntegral.integral_add (hcont.intervalIntegrable _ _) (hcont'.intervalIntegrable _ _)]
+    have h2f : 2 * (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹)
+        = (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹) + (∫ t in (-T)..T, ((σ:ℂ) - t*I)⁻¹) := by
+      rw [hneg]
+      ring
+    rw [h2f, hsum]
+    exact intervalIntegral.integral_congr (a := -T) (b := T)
+      (f := fun t => ((σ:ℂ) + t*I)⁻¹ + ((σ:ℂ) - t*I)⁻¹) (g := fun t => (2*σ/(σ^2+t^2) : ℂ))
+      (fun t _ => hpair t)
+  have hreal : (∫ t in (-T)..T, (2*σ/(σ^2+t^2) : ℂ))
+      = ((2*(Real.arctan (T/σ) - Real.arctan ((-T)/σ)) : ℝ) : ℂ) := by
+    have hcast : ∀ t : ℝ, (2*σ/(σ^2+t^2) : ℂ) = 2 * ((σ/(t^2+σ^2) : ℝ) : ℂ) := by
+      intro t
+      rw [div_eq_mul_inv]
+      push_cast
+      ring
+    rw [intervalIntegral.integral_congr (a := -T) (b := T)
+      (f := fun t => (2*σ/(σ^2+t^2) : ℂ)) (g := fun t => 2 * ((σ/(t^2+σ^2) : ℝ) : ℂ))
+      (fun t _ => hcast t), intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_ofReal, perron_arctan_ftc (-T) T σ hσ]
+    push_cast
+    ring
+  -- final assembly: 2F = 4·arctan(T/σ) as a complex equality, then halve
+  have hodd : Real.arctan ((-T)/σ) = -Real.arctan (T/σ) := by
+    rw [neg_div, Real.arctan_neg]
+  have hfin : (2:ℂ) * (∫ t in (-T)..T, ((σ:ℂ) + t*I)⁻¹)
+      = (2:ℂ) * (2*Real.arctan (T/σ) : ℂ) := by
+    rw [hdbl, hreal, hodd]
+    push_cast
+    ring
+  exact mul_left_cancel₀ two_ne_zero hfin
+
+/-- The full rectangle boundary integral of `s ↦ 1/s` over the rectangle with
+vertices `-A - iT` and `α + iT` is exactly `2πi` — the explicit residue
+computation, by real FTC and the arctan addition law; no residue theorem
+anywhere. This is the entire content of the residue pickup in the Perron
+deformation. -/
+theorem perron_boundary_inv (A α T : ℝ) (hA : 0 < A) (hα : 0 < α) (hT : 0 < T) :
+    (∫ x in (-A)..α, ((x:ℂ) - T*I)⁻¹) - (∫ x in (-A)..α, ((x:ℂ) + T*I)⁻¹) +
+      I • (∫ t in (-T)..T, ((α:ℂ) + t*I)⁻¹) - I • (∫ t in (-T)..T, (((-A:ℝ):ℂ) + t*I)⁻¹)
+      = 2*Real.pi*I := by
+  rw [perron_horizontal_inv A α T hT, perron_vertical_inv α T hα.ne' hT,
+    perron_vertical_inv (-A) T (neg_ne_zero.mpr hA.ne') hT]
+  have hαT : (0:ℝ) < α/T := div_pos hα hT
+  have hAT : (0:ℝ) < A/T := div_pos hA hT
+  have hp1 : Real.arctan (T/α) = Real.pi/2 - Real.arctan (α/T) := by
+    have hu : T/α = (α/T)⁻¹ := by field_simp
+    rw [hu, Real.arctan_inv_of_pos hαT]
+  have hp2 : Real.arctan (T/(-A)) = -Real.arctan (T/A) := by
+    rw [div_neg, Real.arctan_neg]
+  have hp3 : Real.arctan (T/A) = Real.pi/2 - Real.arctan (A/T) := by
+    have hu : T/A = (A/T)⁻¹ := by field_simp
+    rw [hu, Real.arctan_inv_of_pos hAT]
+  rw [hp2, hp1, hp3]
+  simp only [smul_eq_mul]
+  push_cast
+  ring
+
 end
 
 end PsiQ2
