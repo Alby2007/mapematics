@@ -95,6 +95,13 @@ level before:
   as real-threshold indicators. The ranges `U ∈ [1,x]`,
   `V ∈ [e^{√log x}, x]` are universally quantified *inside* `∀ x`, verbatim
   the source's quantifier order.
+- **The lower bound on `x` in the 26.6 registration** is `2 ≤ x`, where the
+  source writes `x, Q ≥ 1` (p. 294). The deviation is the exactness
+  resolution of asymptotic notation, not a weakening: at `x = 1` the
+  logarithm factor vanishes while the truncated sums need not, so the
+  literal inequality cannot hold there — the source's `x ≥ 1` is the
+  conventional sloppiness of `≪`-statements, which assert growth behaviour
+  for large `x`. The registration writes the meaningful range explicitly.
 - **What was fixed verbatim from which source line**: the 26.6 bracket
   `(√MN + √MQ + √NQ + Q²)(log x)‖f‖₂‖g‖₂` from p. 294; the 26.4 savings
   `x/(log x)^A` and modulus cap `(log x)^C` from p. 292; the weight-class
