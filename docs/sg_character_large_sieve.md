@@ -2753,3 +2753,195 @@ the mechanism's effectiveness threshold `r ≲ R⁸` therefore permits `R` at
 most a fixed log-power, whence the `log³Q/R` saving is a log-power saving —
 exactly the shape of Bombieri–Vinogradov's `log^B x` range loss. This is the
 arithmetic the project needs pinned, and it is now pinned.
+
+## §14.6 WS2 item 1 — Harper's Proposition 7.4 proof, extracted line by line
+
+The proof IS written in the notes [pp. 13–15, positionally confirmed] — for
+the weaker bound, as a "sketch" that is in fact complete at the level of
+detail of the surrounding text. Extracted in full:
+
+**Step 1 — worst-class reduction** [p. 13]. For each `q ≤ Q` let `a_q` be the
+coprime class mod `q` at which the inner maximum is attained; the target sum
+is then written with `a_q` in place of the max. Finite, exact.
+
+**Step 2 — the convolution decomposition** [p. 13, verbatim mechanism]:
+`uv ≡ a_q (mod q)` with `(a_q,q)=1` forces `(u,q)=1`; writing `u ≡ h (mod q)`
+the condition becomes `v ≡ a_q·h⁻¹ (mod q)` with `(h,q)=1`, bijective in `h`.
+The double sum rewrites exactly as a sum over `(h,q)=1` of class pairs
+`(u ≡ h, v ≡ a_qh⁻¹)`. Finite, exact — no analytic content.
+
+**Step 3 — triangle and Cauchy–Schwarz separation** [p. 14]. Pulling `|αᵤ|`
+out by the triangle inequality, then Cauchy–Schwarz in the `(q,h)`-sum:
+
+```
+total ≤ √( Σ_{q≤Q} Σ_{(h,q)=1} ( Σ_{u≤U, u≡h(q)} |αᵤ| )² )  ×  √( Σ_{q≤Q} Σ_{(h,q)=1} | devᵥ(q, a_qh⁻¹) |² )
+```
+
+where `devᵥ(q,c) = Σ_{v≡c(q)}βᵥ − (1/φ(q))Σ_{(v,q)=1}βᵥ`. Exact finite algebra.
+
+**Step 4 — the v-part: consumption of Theorem 7.2 part 2** [p. 14, verbatim].
+As `h` runs over coprime classes mod `q`, so does `a_qh⁻¹` (bijection), so
+the inner sum over `h` is exactly the coprime-class variance sum at modulus
+`q` — except for the missing `q`-weight. On the dyadic range `Q/2 < q ≤ Q`,
+`1 ≤ (2/Q)·q`, so
+
+```
+Σ_{Q/2<q≤Q} Σ_{(h,q)=1} |devᵥ|²  ≤  (2/Q)·Σ_{Q/2<q≤Q} q·Σ_{(h,q)=1} |devᵥ|²  ≪  (Q + V log³Q/R)·Σᵥ|βᵥ|²
+```
+
+by Theorem 7.2 part 2 applied at level `Q` (the `2/Q` multiplication absorbs
+into the first term's scaling — the extraction notes the displayed bound is
+`(Q + V log³Q/R)Σ|βᵥ|²` for the dyadic piece). **This is the exact point
+where the q-weight of Theorem 7.2 is consumed — proof-level corroboration of
+Brief 56's weight decision.** Summing the dyadic pieces
+`Q/2^{j+1} < q ≤ Q/2^j` over `0 ≤ j ≤ log₂Q`: the first terms give a
+geometric sum `≪ Q`; **the second terms each cost `V log³(Q/2^j)/R` and there
+are `log Q` pieces — hence `V log⁴Q/R` in this sketch's bookkeeping** [p. 14,
+verbatim: `(Q + V log⁴Q/R)Σ|βᵥ|²`]. The log⁴-vs-log³ discrepancy against the
+proposition statement is visible in the text itself; the statement's `log³`
+with `√R` in place of `R` reflects a parameter rebalancing the sketch does
+not perform (recorded exactly as it stands, per the extraction standard).
+
+**Step 5 — the u-part: split into deviation and mean** [p. 14]:
+
+```
+Σ_{q≤Q} Σ_{(h,q)=1} ( Σ_{u≡h(q)} |αᵤ| )²  ≪  Σ_{q,h} ( |cls(u)| − (1/φ(q))Σ_{(u,q)=1}|αᵤ| )²  +  Σ_{q,h} ( (1/φ(q))Σ_{(u,q)=1}|αᵤ| )²
+```
+
+(a deviation/mean split of the NONNEGATIVE sequence `|αᵤ|` — note the classes
+here are all `h` coprime, and the mean is the coprime mean of `|α|`).
+
+**Step 6 — the mean term: elementary totient bookkeeping** [pp. 14–15,
+verbatim]. The `h`-sum gives `φ(q)` copies:
+
+```
+Σ_{q≤Q} (1/φ(q))·( Σ_{(u,q)=1} |αᵤ| )²  ≤  Σ_{q≤Q} (1/φ(q))·U·Σᵤ|αᵤ|²  ≪  U·log Q·Σᵤ|αᵤ|²
+```
+
+where Cauchy–Schwarz `(Σ_{(u,q)=1}|αᵤ|)² ≤ U·Σ|αᵤ|²` is per-modulus and the
+crucial input is `Σ_{q≤Q} 1/φ(q) ≪ log Q`, proved in the text elementarily:
+`1/φ(q) = (1/q)∏_{p|q}(1−1/p)⁻¹ ≪ (1/q)∏_{p|q}(1+1/p) ≤ (1/q)Σ_{d|q}1/d`,
+then `Σ_q (1/q)Σ_{d|q}1/d = Σ_{d≤Q} 1/d² · Σ_{m≤Q/d} 1/m ≪ log Q`. —
+**Exactly the arithmetic of the project's machine-checked Brief-54 divisor
+lemmas (L1/L2 family)** — the project HAS this input.
+
+**Step 7 — the deviation term: consumption of Theorem 7.2 part 1** [p. 15,
+verbatim]: "The first term can be bounded using the first part of the
+Coprime Large Sieve, similarly as above, showing it is
+`≪ (Q + U log Q)Σᵤ|αᵤ|²`." — the dyadic q-weight multiplication trick of
+Step 4 applied to part 1 of Theorem 7.2, with the dyadic summation now
+costing one logarithm (hence `U log Q`). **This is the exact consumption
+site of part 1 — the project's machine-checked Theorem 22** (constant-1
+sharp form more than suffices inside `≪`).
+
+**Step 8 — assembly** [p. 15, verbatim]:
+
+```
+total ≪ √( (Q + U log Q)Σ|α|² · (Q + V log⁴Q/R)Σ|β|² )
+      ≪ ( Q + √(QU log Q) + √(QV log⁴Q/R) + √(UV log⁵Q/R) ) · √(Σ|α|²Σ|β|²)
+```
+
+"which is good enough for the weaker bound that we said we would prove." ∎
+
+### §14.6.1 The weak/strong question, answered with evidence
+
+**The weaker bound suffices only for the small-power range of `q`; the full
+BV range needs the strong bound.** Evidence, verbatim [p. 13]: the weaker
+bound "would suffice to prove the Bombieri–Vinogradov theorem **with the sum
+over `q ≤ √x/log^B x` replaced by a sum over `q` up to a small power of
+`x`**". The arithmetic: in the weaker bound the middle term is
+`√Q·√(U+V)·log²`; at the BV edge `Q ≈ √x` with `U,V` near `x`-scale this term
+is of order `x^{3/4}`·polylog·(mass factors) — acceptable only when `Q` is a
+small power of `x`; the strong bound removes the `√Q` factor and reaches the
+full range. Harper's reason the strong bound is out of reach of the sketch,
+verbatim: "The proof of the stronger bound would require us to **look inside
+the proof of Theorem 7.2**, which we omitted." — i.e. the strong form does
+NOT follow from part 2 as a black box; it requires the internal structure of
+the missing proof (the bilinear second-moment treatment applied to both
+variables symmetrically, in the manner of Koukoulopoulos' Theorem 26.6,
+rather than the crude mean/deviation split of Step 5).
+
+## §14.7 WS2 item 2 — the frozen `bilinearDistribution_obligation` fidelity verdict
+
+The frozen obligation (`CharacterObligations.lean`, verbatim in §9) is
+compared against what the extracted proofs deliver, point by point:
+
+1. **Shape and strength**: the obligation targets Harper's **strong** form
+   exactly — `Q + √(U+V)·log²(QUV) + √(UV)·log³Q/√R` — matching the
+   proposition as STATED. ✓ faithful to the literature statement.
+2. **Consumability through Harper's proof**: **fails as stated** — Harper's
+   written proof delivers only the weaker bound, and the strong bound
+   requires the internals of Theorem 7.2's proof, which is written nowhere.
+   A black-box discharge of Theorem 7.2 part 2 would NOT suffice even if
+   part 2 were fully formalized: the consumption is proof-internal. This is
+   a finding, stated plainly per the spec.
+3. **The alternative classical path exists and is fully written**:
+   Koukoulopoulos' Theorem 26.6 machinery — general-sequence, first-moment,
+   bilinear, fully proved in the book — provides a different discharge route
+   for the same obligation: expand the class deviation over characters
+   (orthogonality, finite), split conductors, bound large conductors by the
+   26.6-form bilinear sieve estimate and small conductors by the
+   equidistribution input. This path does not pass through Harper's 7.4 at
+   all, and every piece of it is written in the accessible literature — but
+   for the bilinear large-sieve core only; the small-conductor input passage
+   is the same translation gap as in §14.4 Piece 4.
+4. **The `log³` vs `log^{3/2}` question**: verified at proof level now, not
+   just statement level — the written proof's own bookkeeping produces
+   `log⁴`/`log⁵` forms (Steps 4 and 8), reconciled with the statement's
+   `log³` only through parameter rebalancing the text does not perform.
+   The frozen obligation's `log³` matches the proposition STATEMENT; whether
+   the underlying mathematics delivers `log³` exactly is part of the same
+   missing-proof question — the obligation's existential constants `C₁ C₂
+   C₃` correctly absorb this uncertainty at the interface.
+5. **The hypothesis shape**: the obligation's input matches Harper's exactly
+   (pointwise, all coprime classes, `r ≤ Q`, coprime mean, `R⁴` strength in
+   root-mass units). ✓ verified verbatim.
+
+**Verdict, stated plainly**: the frozen obligation is faithful to the
+literature statement. It is NOT consumable through any proof that exists in
+the accessible literature as written — the strong form needs either the
+unwritten internals of part 2 or the 26.6-path assembly whose
+equidistribution-input passage is the same unwritten translation. This is
+the unresolved fact at the exact point of consumption; it is not a defect of
+the obligation — the obligation correctly states the literature's claim.
+
+## §14.8 A structural finding, recorded undeveloped — the additive route
+
+Harper–Soundararajan's Proposition 4 (`qV(q;A) = Σ_{d|q}H(d;A)`, read in full
+in Brief 56) rearranges the coprime variance into additive coprime energies
+`H(d)` at the DIVISORS — and coprime additive energies are exactly what
+Corollary 5.6 / the project's Theorem 20 bounds. **If the equidistribution
+propagation can be arranged on the additive side through this identity, no
+Dirichlet characters enter the part-2 mechanism at all.** This is a
+candidate arrangement observed during extraction — recorded as a finding per
+the hard gate, not developed, not costed. Its status: the small-moduli input
+would need to propagate into the additive energies through the same
+cancellation engine (T5 has an additive unit-group analog); the obstruction
+mapped in Brief 55/56 (the Ramanujan off-diagonal mass) sits exactly here.
+Nothing more is claimed.
+
+## §14.9 WS2 item 3 — the consumption map onto project theorems
+
+| extracted step | consumes | project status |
+|---|---|---|
+| 7.4 Step 1 worst-class reduction | nothing — finite algebra | would be glue |
+| 7.4 Step 2 convolution decomposition | nothing — finite bijection | would be glue |
+| 7.4 Step 3 triangle/CS separation | nothing — finite algebra | would be glue |
+| 7.4 Step 4 v-part dyadic variance | **Theorem 7.2 part 2** — the unwritten proof | no target registered |
+| 7.4 Step 5 deviation/mean split | nothing — finite algebra | would be glue |
+| 7.4 Step 6 mean term | `Σ_{q≤Q}1/φ(q) ≪ log Q` | **machine-checked, Brief 54 (L2 family)** |
+| 7.4 Step 7 u-part deviation | **Theorem 7.2 part 1** | **machine-checked, Brief 57 (Theorem 22)** |
+| part-2 Piece 1 variance expansion | variance identity | machine-checked, Brief 53 |
+| part-2 Piece 2 conductor regrouping | conductor reorganization + dilation expansion | machine-checked, Briefs 53/54 |
+| part-2 Piece 3 cancellation engine | character orthogonality + class decomposition | orthogonality in mathlib; decomposition machine-checked |
+| part-2 Piece 4 dilation pieces | **NOTHING — the precise gap** | the unwritten arrangement |
+| part-2 Piece 5 large-conductor sieve | primitive-character large sieve | machine-checked, Brief 52 |
+| part-2 Piece 6 aggregation | divisor/totient arithmetic | machine-checked, Brief 54 (L1–L7 family) |
+
+The orphan accounting, honestly: for the part-2 mechanism as Harper frames
+it, essentially ALL of the Brief 51–54 machinery has consumption sites —
+the character sieve (Piece 5), the variance identity (Piece 1), the
+conductor reorganization and dilation expansion (Piece 2), the divisor
+arithmetic (Piece 6 and 7.4 Step 6). The machinery is orphaned no longer —
+IF the character route is taken. The one missing piece is exactly Piece 4:
+the small-conductor dilation arrangement, which exists in no text.
