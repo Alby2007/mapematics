@@ -1110,6 +1110,106 @@ theorem perronMean_right_deformation (y : ℝ) (A α T : ℝ)
     exact mul_left_cancel₀ Complex.I_ne_zero hmul.symm
   rw [key]
 
+/-- The width-`A` estimate for `y > 1`: the rightward deformation triangle
+with horizontal and right-side bounds inserted — exact at every width. -/
+theorem perronMean_norm_le_width_right (y α T A : ℝ) (hy1 : 1 < y)
+    (hα : 0 < α) (hT : 0 < T) (hαA : α < A) :
+    ‖perronMean y α T‖ ≤ Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) +
+      T * Real.exp (-A * Real.log y) / (Real.pi * A) := by
+  have hdef := perronMean_right_deformation y A α T hα hαA hT
+  have hbnd := perron_horizontal_integral_le_right y hy1 A α T hα hT hαA.le
+  have hright := perron_right_integral_le y A T (by linarith) hT
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hn2 : ‖(2 : ℂ) * (Real.pi : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul]
+    simp [abs_of_pos hpi]
+  have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
+  rw [hdef, norm_div, hn2]
+  have hsub : ‖(∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) -
+      I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)))‖ ≤
+      2 * T * Real.exp (-A * Real.log y) / A +
+        (Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+          Real.exp (-α * Real.log y) / (T * |Real.log y|)) := by
+    have h1 : ‖(∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) -
+        I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)))‖ ≤
+        ‖∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)‖ +
+          ‖I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+            (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)))‖ :=
+      norm_sub_le _ _
+    have h2 : ‖I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)))‖ =
+        ‖(∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I))‖ := by
+      rw [norm_mul, Complex.norm_I, one_mul]
+    have h3 : ‖(∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I))‖ ≤
+        Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+          Real.exp (-α * Real.log y) / (T * |Real.log y|) :=
+      (norm_sub_le _ _).trans (add_le_add hbnd.1 hbnd.2)
+    rw [h2] at h1
+    exact h1.trans (add_le_add hright h3)
+  calc ‖(∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) -
+        I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)))‖/(2*Real.pi)
+      ≤ (2 * T * Real.exp (-A * Real.log y) / A +
+          (Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+            Real.exp (-α * Real.log y) / (T * |Real.log y|)))/(2*Real.pi) :=
+        (div_le_div_iff_of_pos_right h2pi).mpr hsub
+    _ = Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) +
+          T * Real.exp (-A * Real.log y) / (Real.pi * A) := by ring
+
+/-- The width elimination for `y > 1`: `exp(-A·log y) → 0` since `log y > 0`,
+so the width-`A` estimate degenerates to the width-free bound — the `y > 1`
+mirror of the main limit argument. -/
+theorem perronMean_norm_le_right (y α T : ℝ) (hy1 : 1 < y)
+    (hα : 0 < α) (hT : 0 < T) :
+    ‖perronMean y α T‖ ≤ Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) := by
+  have hLpos : 0 < Real.log y := Real.log_pos hy1
+  have hAL : Filter.Tendsto (fun A : ℝ => A * Real.log y) Filter.atTop Filter.atTop :=
+    (tendsto_mul_const_atTop_of_pos hLpos).mpr tendsto_id
+  have hALbot : Filter.Tendsto (fun A : ℝ => -(A * Real.log y)) Filter.atTop Filter.atBot :=
+    (tendsto_neg_atBot_iff).mpr hAL
+  have hexp0 : Filter.Tendsto (fun A : ℝ => Real.exp (-A * Real.log y)) Filter.atTop (𝓝 0) := by
+    have h1 : Filter.Tendsto (fun A : ℝ => Real.exp (-(A * Real.log y))) Filter.atTop (𝓝 0) :=
+      Real.tendsto_exp_atBot.comp hALbot
+    have heq : (fun A : ℝ => Real.exp (-(A * Real.log y))) = fun A => Real.exp (-A * Real.log y) := by
+      funext A; congr 1; ring
+    rw [heq] at h1
+    exact h1
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have le_of_eps : ∀ x c : ℝ, (∀ ε, 0 < ε → x ≤ c + ε) → x ≤ c := by
+    intro x c h
+    by_contra hlt
+    push_neg at hlt
+    have h2 := h ((x - c)/2) (by linarith)
+    linarith
+  apply le_of_eps
+  intro ε hε
+  have hcp : (0:ℝ) < ε * Real.pi / T := by positivity
+  have hev : ∀ᶠ A in Filter.atTop, Real.exp (-A * Real.log y) < ε * Real.pi / T :=
+    hexp0.eventually (Iio_mem_nhds hcp)
+  obtain ⟨A, ⟨⟨hA1, hAα⟩, hAeps⟩⟩ := (((Filter.eventually_ge_atTop 1).and
+    (Filter.eventually_gt_atTop α)).and hev).exists
+  have hA0 : (0:ℝ) < A := by linarith
+  have key := perronMean_norm_le_width_right y α T A hy1 hα hT hAα
+  have hcorr : T * Real.exp (-A * Real.log y) / (Real.pi * A) ≤ T * Real.exp (-A * Real.log y) / Real.pi := by
+    have hnum : (0:ℝ) ≤ T * Real.exp (-A * Real.log y) := by positivity
+    have hle : Real.pi ≤ Real.pi * A := by
+      have h3 := mul_le_mul_of_nonneg_left hA1 hpi.le
+      rw [mul_one] at h3
+      exact h3
+    exact div_le_div_of_nonneg_left hnum hpi hle
+  have hfinal : T * Real.exp (-A * Real.log y) / Real.pi < ε := by
+    rw [div_lt_iff₀ hpi]
+    calc T * Real.exp (-A * Real.log y) < T * (ε * Real.pi / T) :=
+          mul_lt_mul_of_pos_left hAeps hT
+      _ = ε * Real.pi := by field_simp
+  have htotal : T * Real.exp (-A * Real.log y) / (Real.pi * A) < ε := hcorr.trans_lt hfinal
+  linarith
+
+
 end
 
 end PsiQ2
