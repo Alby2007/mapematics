@@ -688,6 +688,58 @@ theorem perronMean_sub_one_le_width (y α T A : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
           T * Real.exp (A * Real.log y) / (Real.pi * A) := by
         ring
 
+/-- The width elimination: `exp(A·log y) → 0` for `y < 1`, so the width-`A`
+estimate degenerates to the width-free bound — the machine-checked content of
+the source's "letting `A → ∞`, we have `I0 → 0`". The width-free bound is
+exactly the source's `y^{-α}/(T·|log y|)` at constant `1/π`. -/
+theorem perronMean_sub_one_le (y α T : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (hα : 0 < α) (hT : 0 < T) :
+    ‖perronMean y α T - 1‖ ≤ Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) := by
+  have hLneg : Real.log y < 0 := Real.log_neg hy0 hy1
+  have hLne : Real.log y ≠ 0 := ne_of_lt hLneg
+  have hLabs : |Real.log y| = -Real.log y := abs_of_neg hLneg
+  have hAL : Filter.Tendsto (fun A : ℝ => A * Real.log y) Filter.atTop Filter.atBot := by
+    have hpos : Filter.Tendsto (fun A : ℝ => A * |Real.log y|) Filter.atTop Filter.atTop := by
+      have h0 : (0:ℝ) < |Real.log y| := abs_pos.mpr hLne
+      exact (tendsto_mul_const_atTop_of_pos h0).mpr tendsto_id
+    have hneg : (fun A : ℝ => A * Real.log y) = fun A => -(A * |Real.log y|) := by
+      funext A
+      rw [hLabs]
+      ring
+    rw [hneg]
+    exact (tendsto_neg_atBot_iff).mpr hpos
+  have hexp0 : Filter.Tendsto (fun A : ℝ => Real.exp (A * Real.log y)) Filter.atTop (𝓝 0) :=
+    Real.tendsto_exp_atBot.comp hAL
+  have le_of_eps : ∀ x c : ℝ, (∀ ε, 0 < ε → x ≤ c + ε) → x ≤ c := by
+    intro x c h
+    by_contra hlt
+    push_neg at hlt
+    have h2 := h ((x - c)/2) (by linarith)
+    linarith
+  apply le_of_eps
+  intro ε hε
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hcp : (0:ℝ) < ε * Real.pi / T := by positivity
+  have hev : ∀ᶠ A in Filter.atTop, Real.exp (A * Real.log y) < ε * Real.pi / T :=
+    hexp0.eventually (Iio_mem_nhds hcp)
+  obtain ⟨A, hA1, hAeps⟩ := ((Filter.eventually_ge_atTop 1).and hev).exists
+  have hA0 : (0:ℝ) < A := by linarith
+  have key := perronMean_sub_one_le_width y α T A hy0 hy1 hα hT hA0
+  have hcorr : T * Real.exp (A * Real.log y) / (Real.pi * A) ≤ T * Real.exp (A * Real.log y) / Real.pi := by
+    have hnum : (0:ℝ) ≤ T * Real.exp (A * Real.log y) := by positivity
+    have hle : Real.pi ≤ Real.pi * A := by
+      have h3 := mul_le_mul_of_nonneg_left hA1 hpi.le
+      rw [mul_one] at h3
+      exact h3
+    exact div_le_div_of_nonneg_left hnum hpi hle
+  have hfinal : T * Real.exp (A * Real.log y) / Real.pi < ε := by
+    rw [div_lt_iff₀ hpi]
+    calc T * Real.exp (A * Real.log y) < T * (ε * Real.pi / T) :=
+          mul_lt_mul_of_pos_left hAeps hT
+      _ = ε * Real.pi := by field_simp
+  have htotal : T * Real.exp (A * Real.log y) / (Real.pi * A) < ε := hcorr.trans_lt hfinal
+  linarith
+
 end
 
 end PsiQ2
