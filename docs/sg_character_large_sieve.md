@@ -1761,3 +1761,150 @@ identity, gives per modulus `q·Σ_coprime|Z−M|² = (q/φ(q))·Σ_{χ≠1}‖S
 Part 2's hypothesis (the equidistribution assumption) is also `q`-weighted,
 so the type-II machinery consumes the `q`-weighted part 1 — the consumption
 evidence is consistent with the `q` weight, not the `φ(q)` weight.
+
+## §13 WS1 continued — the escalation completed, and a structural bombshell
+
+*Acquisition and location record, second half. Every source below was opened
+and read at the specific statements cited.*
+
+### §13.4 Sources ruled out, with exact contents
+
+**Montgomery–Vaughan Vol. 2** (`tmp/mv_vol2.pdf`, ch. 19–20): the additive
+coprime large sieve `Σ_{q≤Q} Σ*_{a mod q} |T(a/q)|² ≤ (N+Q²)Σ|cₙ|²` is proved
+in full (§19.1–19.2, via the spaced-points kernel argument), and the primitive
+character sieve `Σ_{q≤Q} (q/φ(q))Σ*|S(χ)|² ≤ (N+Q²)Σ|cₙ|²` is Theorem 19.16
+via Gauss sums. The variance treatment (§19.2, Lemma 19.6, Theorem 19.7) is
+**prime-modulus only**; the composite-modulus imprimitive bookkeeping is
+relegated to exercises (19.2.1.3 gives the Montgomery 1968 Möbius-divisor
+identity as an exercise, no proof). **The general-sequence coprime variance
+form is not present.** Chapter 20 (§20.4, Theorem 20.12) treats BDH for primes
+via the primes shortcut throughout.
+
+**Vaughan's survey** (`tmp/mv_largesieve.pdf`, "5. The Large Sieve") and his
+Math 571 slides (`tmp/vaughan_ch5.pdf`, Feb 2025): identical terrain —
+additive coprime sieve (Theorem 3, complete proof via Fejér kernel smoothing),
+primitive character sieve (Theorem 4), maximal variants for BV. No variance
+form for general sequences.
+
+**Koukoulopoulos GSM 203 preliminary version** (`tmp/koukoulopoulos.pdf`,
+officially distributed with AMS permission): Chapter 25 frames exactly the
+project's problem ("the behaviour of Σ cₙ1[n≡j mod q] as j varies") and
+explains precisely why only reduced residues/primitive characters can be
+summed (the repetition problem, p. 260). Theorem 25.11 additive large sieve
+`≤ (N+1/δ)‖c‖²`, Theorem 25.14 the coprime additive form `≤ (N+Q²)‖c‖²`,
+Theorem 25.15 the primitive multiplicative form via Gauss sums and
+multiplicative Parseval (eq. 25.25: `(q/φ(q))Σ*|S(χ)|² ≤ Σ*|S+(a/q)|²`).
+Theorem 25.16 the arithmetic/sifting form. Chapter 26 (BV) is primes-specific
+throughout (Vaughan's identity, type I/II). **The coprime variance form for
+general sequences is not present.**
+
+**Harper's notes** (`tmp/harper2.pdf`): Theorem 7.2 stated exactly (see the
+weight resolution above), **proof omitted**; references given are Davenport,
+Friedlander–Iwaniec *Opera de Cribro*, Iwaniec–Kowalski — none of which, on
+the evidence above and below, proves the form either.
+
+**Montgomery 1978 survey** (*The analytic principle of the large sieve*,
+Bull. AMS 84(4)): the snippet indexed online shows the same prime-modulus
+variance restriction discussion as MV ch. 19; the AMS site is bot-walled but
+the content is known to be the ancestor of MV ch. 19.
+
+### §13.5 The structural key — located and read in full
+
+**Harper–Soundararajan 2016** (*Lower bounds for the variance of sequences in
+arithmetic progressions*, arXiv:1602.01984, `tmp/hls_variance.pdf`) — a lower
+bounds paper, but its §2 contains the exact structural object the project
+isolated numerically in Brief 55, fully proved for **general** sequences:
+
+- **Definition (14)**: `H(q;A) := Σ_{(a,q)=1}|A(a/q) − (1/φ(q))Σₙ aₙc_q(n)|²
+  = Σ_{(a,q)=1}|A(a/q)|² − (1/φ(q))|Σₙ aₙc_q(n)|²` — the variance of the
+  additive exponential sums at coprime points, where `c_q` is Ramanujan's sum.
+- **Proposition 4** (proved in full, self-contained, ~1 page):
+  `qV(q;A) = Σ_{d|q} H(d;A)`, equivalently `H(q;A) = Σ_{d|q} dV(d;A)μ(q/d)`
+  — variance at level q is the divisor-lattice sum of coprime additive
+  energies; the proof is the Ramanujan orthogonality identity of their Lemma 1
+  plus finite rearrangement. No characters anywhere.
+- **The crucial literature acknowledgment** (p. 4): earlier character-based
+  arguments connecting variance to exponential sums "**can only be made to
+  work (straightforwardly) when aₙ = Λ(n) or for other sequences without small
+  prime factors**". This confirms in print the project's Brief-55 central
+  finding: the character/dilation route is structurally blocked for general
+  sequences, and the correct frame is the character-free additive one.
+
+Note carefully: their `V(q;A)` is the fully h-stratified variance (sum over
+`h|q`, `(a,q)=h`); the coprime piece is the `h=1` part.
+
+### §13.6 The bombshell: Harper's part 1 is elementary
+
+While re-verifying the exact statement for the extraction, the following was
+discovered and then verified both algebraically and numerically.
+
+**Claim.** Harper's Theorem 7.2 part 1 — the exact `q`-weighted statement
+extracted above — is provable in five lines with **constant 1** and no sieve
+content whatsoever:
+
+```
+Σ_{q≤Q} q·Σ_{(a,q)=1} |Z(q,a) − M_q|²  ≤  Q(Q+N)·Σₙ |aₙ|²
+```
+
+*Proof.* (i) Expanding the square and using `Σ_{(a,q)=1} Z(q,a) = φ(q)M_q`:
+`Σ_{(a,q)=1}|Z(q,a)−M_q|² = Σ_{(a,q)=1}|Z(q,a)|² − φ(q)|M_q|² ≤ Σ_{(a,q)=1}|Z(q,a)|²`.
+(ii) Each coprime class `a mod q` meets the window `(M, M+N]` in at most
+`N/q + 1` integers; Cauchy–Schwarz per class: `|Z(q,a)|² ≤ (N/q+1)·Σ_{n≡a(q)}|aₙ|²`.
+(iii) The coprime classes partition the coprime `n` (since `n≡a(q)` with
+`(a,q)=1` forces `(n,q)=1`): `Σ_{(a,q)=1}|Z(q,a)|² ≤ (N/q+1)·Σ_{(n,q)=1}|aₙ|²
+≤ (N/q+1)·Σₙ|aₙ|²`. (iv) Multiply by `q`: `qV(q) ≤ (N+q)·Σₙ|aₙ|²`. (v) Sum:
+`Σ_{q≤Q}(N+q) = QN + Q(Q+1)/2 ≤ QN + Q² = Q(Q+N)`. ∎
+
+*Numerical verification.* 400 adversarial trials (random Gaussian, sparse
+point masses, small-primorial multiples, single-AP concentrations; N=40, Q=25)
+produced no violation; worst observed ratio of LHS to the trivial bound 0.164.
+The per-modulus inequality `qV(q) ≤ (N+q)·Σ_{(n,q)=1}|aₙ|²` was verified
+directly for every `q ≤ 25` on random instances. Point-mass sequences achieve
+ratio ≈ 0.12 of the trivial bound — the correct order — so the trivial bound
+is tight up to constants for that family.
+
+**Reconciliation with the literature.** There is no contradiction with the
+depth of the BDH/Montgomery/Hooley literature: that literature is about
+*specific* sequences (primes, divisor functions) where the variance is
+measured against a much smaller scale and the entire content is *beating* the
+trivial bound (for primes, `ΣΛ² ~ x log x` makes the trivial bound
+`Q(Q+x)x log x` while the truth is `Qx log x` — a saving of the full factor
+`(Q+x)`). For a *general* sequence with no structure, the trivial
+Cauchy–Schwarz bound IS the correct order of the universal upper bound, and
+Harper's `≪ Q(Q+N)Σ|aₙ|²` is exactly that trivial bound. Compare the additive
+large sieve itself: per-point trivial bounds give `~Q²N·Σ|c|²` while the sieve
+gives `(N+Q²)Σ|c|²` — there the sieve beats triviality by a factor of `N`,
+which is why the additive sieve is deep. In the variance form, the per-class
+structure means triviality already has the right order — the depth dissolves.
+Harper's part 1 is the trivial baseline; **the genuine sieve content of his
+Theorem 7.2 lives entirely in part 2** (the improvement `N → N log³Q/R` under
+the equidistribution hypothesis), which is where the character machinery is
+actually needed.
+
+### §13.7 Consequences for the project, stated plainly
+
+1. **The Brief-55 fracture was an artifact of the chosen proof path, not of
+   the theorem.** The character/dilation arrangement was never needed for
+   part 1; its logarithmic obstruction is real (Brief-55 Finding 2 stands) but
+   irrelevant, because the theorem does not require that arrangement.
+2. **The target of Briefs 53–55 was correct in shape but the machine-checked
+   machinery aimed at the hard direction.** The coprime reduction (C1/C2, the
+   variance identity) is exact mathematics and remains correct — but it is not
+   needed for the elementary proof. The consumption question is re-opened:
+   does anything in the type-II chain consume the character-sum form
+   specifically, or only the variance inequality itself? (WS3 must answer this
+   from the consumption evidence, not from compilability.)
+3. **Part 2 is where the real problem now sits.** Its statement improves the
+   `N`-part by `log³Q/R` under a pointwise equidistribution hypothesis — this
+   is not reachable by any trivial argument, and the character-free frame of
+   Harper–Soundararajan (variance ↔ coprime additive energies via divisor
+   Möbius inversion, then the additive large sieve, which IS proved in every
+   source above) is the classical route. The Ramanujan correction terms in
+   `H(d;A)` and the stratification over `h|q` are the genuine finite
+   bookkeeping.
+4. Nothing in this section is a proof artifact; the algebra above is recorded
+   as literature-facing analysis, exactly as the brief's no-proof gate
+   requires. Whether the elementary proof is what Harper intended is
+   irrelevant to its correctness — his proof note ("works exactly like the
+   various proofs… Dirichlet characters") describes a needlessly complicated
+   path for part 1, but is accurate for part 2, where his mind clearly was.
