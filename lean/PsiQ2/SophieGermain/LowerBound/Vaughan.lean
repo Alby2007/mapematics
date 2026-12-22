@@ -674,6 +674,227 @@ theorem lambdaSharp_eq_short_pieces (U V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
 
 end LambdaSharp
 
+section CoprimalityFactorization
+
+/-! ## The coprimality factorization
+
+Brief 60's dependency map lists `1_{(kℓ,r)=1} = 1_{(k,r)=1}·1_{(ℓ,r)=1}` as
+"not yet machine-checked" — here it is, through `Nat.coprime_mul_iff_left`,
+and with it the factorization of `Λ♭ · 1_{(·,r)=1}` into the restricted
+pieces that Corollary 26.7's α_j, β_j carry. Exact algebra throughout. -/
+
+/-- **The coprimality indicator** `1_{(n,r)=1}` as a complex-valued sequence
+in `n`, parametrized by `r`. -/
+def coprimeInd (r n : ℕ) : ℂ := if Nat.Coprime n r then 1 else 0
+
+/-- **The multiplicativity of the coprimality indicator over a divisor
+split** — for `k ∣ n`, `1_{(k,r)=1}·1_{(n/k,r)=1} = 1_{(n,r)=1}`: the exact
+pointwise form of the indicator identity. Both directions of the coprimality
+transfer appear: forward through `Nat.coprime_mul_iff_left` with
+`k·(n/k) = n`, backward through divisors of a coprime being coprime. -/
+theorem coprimeInd_mul_of_mem_divisors {n k r : ℕ} (hk : k ∈ n.divisors) :
+    coprimeInd r k * coprimeInd r (n / k) = coprimeInd r n := by
+  unfold coprimeInd
+  have hkdvd : k ∣ n := Nat.dvd_of_mem_divisors hk
+  by_cases hcop : Nat.Coprime n r
+  · have hkcop : Nat.Coprime k r := hcop.coprime_dvd_left hkdvd
+    have hnkcop : Nat.Coprime (n / k) r := by
+      have hdvd2 : n / k ∣ n := ⟨k, (Nat.mul_div_cancel' hkdvd).symm.trans (Nat.mul_comm _ _)⟩
+      exact hcop.coprime_dvd_left hdvd2
+    rw [if_pos hkcop, if_pos hnkcop, if_pos hcop, one_mul]
+  · rw [if_neg hcop]
+    by_cases hkcop : Nat.Coprime k r
+    · have hnkcop : ¬ Nat.Coprime (n / k) r := by
+        intro hcontra
+        have hmul : (k * (n / k)).Coprime r := Nat.coprime_mul_iff_left.mpr ⟨hkcop, hcontra⟩
+        rw [Nat.mul_div_cancel' hkdvd] at hmul
+        exact hcop hmul
+      rw [if_pos hkcop, if_neg hnkcop, mul_zero]
+    · rw [if_neg hkcop, zero_mul]
+
+/-- **The coprimality factorization of `Λ♭`** — WS2.1 of the brief:
+`Λ♭(n)·1_{(n,r)=1}` equals the divisor sum of the restricted pieces. The
+proof is one stroke of sum algebra: the indicator factors into each term by
+the multiplicativity lemma, and the factors redistribute by commutativity. -/
+theorem lambdaFlat_mul_coprime_indicator (U V : ℝ) (r n : ℕ) :
+    lambdaFlat U V n * coprimeInd r n =
+      ∑ k ∈ n.divisors, (oneConvTruncMangoldtAbove U k * coprimeInd r k) *
+        (truncMoebiusAbove V (n / k) * coprimeInd r (n / k)) := by
+  unfold lambdaFlat
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [← coprimeInd_mul_of_mem_divisors hk]
+  ring
+
+end CoprimalityFactorization
+
+section DyadicDecomposition
+
+/-! ## The dyadic decomposition of `Λ♭`
+
+Corollary 26.7's construction as exact identities (§19.1 item 2): the pieces
+`α_j`, `β_j` verbatim, and the decomposition of `Λ♭ · 1_{(·,r)=1}` into
+their convolutions over `j ∈ [1, ⌊log₂ x⌋ + 1]`. The cutoff on `ℓ` never
+removes a term — `cutoff_automatic` machine-checks that it is automatic, not
+an approximation — and the decomposition is an unconditional equality for
+`1 ≤ n ≤ x`. Exact finite algebra throughout. -/
+
+/-- **Dyadic block existence** — every `k` with `2 ≤ k ≤ x` lies in a block
+`(2^{j-1}, 2^j]` with `j ∈ [1, ⌊log₂ x⌋ + 1]`. Constructive: the block index
+is read off `Nat.log 2 k`, with the boundary case `k = 2^t` taking the
+earlier block. -/
+theorem block_exists (x k : ℕ) (hx : 1 ≤ x) (hk2 : 2 ≤ k) (hkx : k ≤ x) :
+    ∃ j ∈ Finset.Icc 1 (Nat.log 2 x + 1), 2^(j-1) < k ∧ k ≤ 2^j := by
+  set t := Nat.log 2 k with ht
+  have htge : 2^t ≤ k := Nat.pow_log_le_self 2 (by omega)
+  have htlt : k < 2^(t+1) := Nat.lt_pow_succ_log_self (by norm_num) k
+  have ht1 : 1 ≤ t := by
+    rcases Nat.eq_zero_or_pos t with h0 | hpos
+    · rw [h0] at htlt; simp at htlt; omega
+    · exact hpos
+  have htB : t ≤ Nat.log 2 x := by
+    have h1 : 2^t ≤ x := htge.trans hkx
+    have h2 : x < 2^(Nat.log 2 x + 1) := Nat.lt_pow_succ_log_self (by norm_num) x
+    have h3 : 2^t < 2^(Nat.log 2 x + 1) := lt_of_le_of_lt h1 h2
+    have h4 : t < Nat.log 2 x + 1 := (Nat.pow_lt_pow_iff_right (by norm_num)).mp h3
+    omega
+  rcases lt_or_eq_of_le htge with htless | hteq
+  · refine ⟨t + 1, ?_, ?_, ?_⟩
+    · simp only [Finset.mem_Icc]
+      exact ⟨by omega, by omega⟩
+    · have htm : (t + 1) - 1 = t := by omega
+      rw [htm]; exact htless
+    · exact le_of_lt htlt
+  · refine ⟨t, ?_, ?_, ?_⟩
+    · simp only [Finset.mem_Icc]
+      exact ⟨ht1, by omega⟩
+    · have hpowlt : 2^(t-1) < 2^t := Nat.pow_lt_pow_right (by norm_num) (by omega)
+      rw [hteq] at hpowlt
+      exact hpowlt
+    · rw [hteq]
+
+/-- **The cutoff never removes a term** — the exactness content of the
+dyadic decomposition: for `k` a divisor of `n` in the block `(2^{j-1}, 2^j]`,
+the cofactor `ℓ = n/k` satisfies `ℓ ≤ x / 2^{j-1}` *automatically* — natural
+division, no approximation. The chain: `ℓ·2^{j-1} ≤ ℓ·(2^{j-1}+1) ≤ ℓ·k = n
+≤ x`. -/
+theorem cutoff_automatic (x n k j : ℕ) (hn : 1 ≤ n) (hnx : n ≤ x)
+    (hk : k ∈ n.divisors) (hblock : 2^(j-1) < k) :
+    n / k ≤ x / 2^(j-1) := by
+  have hkdvd : k ∣ n := Nat.dvd_of_mem_divisors hk
+  have hkpos : 0 < k := Nat.pos_of_mem_divisors hk
+  have hklmul : k * (n / k) = n := Nat.mul_div_cancel' hkdvd
+  have chain : (n / k) * 2^(j-1) ≤ x := by
+    calc (n / k) * 2^(j-1) ≤ (n / k) * (2^(j-1) + 1) :=
+          Nat.mul_le_mul_left _ (Nat.le_succ _)
+      _ ≤ (n / k) * k := Nat.mul_le_mul_left _ hblock
+      _ = k * (n / k) := Nat.mul_comm _ _
+      _ = n := hklmul
+      _ ≤ x := hnx
+  exact (Nat.le_div_iff_mul_le (pow_pos (by norm_num : (0:ℕ) < 2) _)).mpr chain
+
+/-- **The dyadic piece `α_j`** of Corollary 26.7, verbatim from the source
+(§19.1): `(1 ∗ Λ_{>U})(k)·1_{2^{j−1} < k ≤ 2^j}·1_{(k,r)=1}`, the block
+condition in natural arithmetic. -/
+def vaughanAlpha (U : ℝ) (r j k : ℕ) : ℂ :=
+  oneConvTruncMangoldtAbove U k *
+    (if (2^(j-1) < k ∧ k ≤ 2^j) then (1:ℂ) else 0) *
+    coprimeInd r k
+
+/-- **The dyadic piece `β_j`** of Corollary 26.7, verbatim:
+`μ_{>V}(ℓ)·1_{ℓ ≤ x/2^{j−1}}·1_{(ℓ,r)=1}`, the cutoff in natural division. -/
+def vaughanBeta (V : ℝ) (r x j ℓ : ℕ) : ℂ :=
+  truncMoebiusAbove V ℓ *
+    (if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0) *
+    coprimeInd r ℓ
+
+/-- **`(1 ∗ Λ_{>U})(1) = 0`** — the covering gap at `k = 1` is invisible
+because `Λ(1) = 0` already kills the convolution factor there: the divisors
+of `1` are `{1}` alone, and `Λ_{>U}(1) = 0` whatever `U` is. -/
+theorem oneConv_apply_one (U : ℝ) : oneConvTruncMangoldtAbove U 1 = 0 := by
+  unfold oneConvTruncMangoldtAbove
+  rw [Nat.divisors_one, Finset.sum_singleton, Nat.div_one, one_mul]
+  unfold truncMangoldtAbove
+  split_ifs with h
+  · exact_mod_cast ArithmeticFunction.vonMangoldt_apply_one
+  · rfl
+
+/-- **The per-divisor collapse** — the heart of the decomposition: at each
+divisor `k` of `n`, the sum over the dyadic index collapses to the single
+block containing `k`, whose cutoff indicator is automatic. At `k = 1` every
+piece vanishes with the convolution factor. -/
+theorem dyadic_piece_collapse (U V : ℝ) (r x n k : ℕ) (hx : 1 ≤ x) (hn : 1 ≤ n)
+    (hnx : n ≤ x) (hk : k ∈ n.divisors) :
+    ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+      vaughanAlpha U r j k * vaughanBeta V r x j (n / k) =
+      (oneConvTruncMangoldtAbove U k * coprimeInd r k) *
+        (truncMoebiusAbove V (n / k) * coprimeInd r (n / k)) := by
+  have hkdvd : k ∣ n := Nat.dvd_of_mem_divisors hk
+  have hkpos : 0 < k := Nat.pos_of_mem_divisors hk
+  rcases Nat.lt_or_ge k 2 with hk1 | hk2
+  · have hk_eq1 : k = 1 := by omega
+    subst hk_eq1
+    have hone : oneConvTruncMangoldtAbove U 1 = 0 := oneConv_apply_one U
+    have hsum0 : ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+        vaughanAlpha U r j 1 * vaughanBeta V r x j (n / 1) = 0 := by
+      apply Finset.sum_eq_zero
+      intro j hj
+      simp only [vaughanAlpha, hone]
+      ring
+    rw [hsum0, hone]
+    ring
+  · have hkx : k ≤ x := (Nat.le_of_dvd hn hkdvd).trans hnx
+    obtain ⟨j0, hj0mem, hj0lt, hj0le⟩ := block_exists x k hx hk2 hkx
+    rw [Finset.sum_eq_single j0]
+    · unfold vaughanAlpha vaughanBeta
+      rw [if_pos ⟨hj0lt, hj0le⟩,
+        if_pos (cutoff_automatic x n k j0 hn hnx hk hj0lt)]
+      ring
+    · intro j hj hjne
+      unfold vaughanAlpha
+      have hblockfalse : ¬ (2^(j-1) < k ∧ k ≤ 2^j) := by
+        rcases Nat.lt_or_ge j j0 with hlt | hge
+        · intro hcon
+          have hjj : j ≤ j0 - 1 := by omega
+          have hp1 : 2^j ≤ 2^(j0-1) := Nat.pow_le_pow_right (by norm_num) hjj
+          exact absurd (hcon.2.trans hp1) (not_le.mpr hj0lt)
+        · intro hcon
+          have hjj : j0 + 1 ≤ j := by omega
+          have hjm : j0 ≤ j - 1 := by omega
+          have hp1 : 2^j0 ≤ 2^(j-1) := Nat.pow_le_pow_right (by norm_num) hjm
+          exact absurd (hj0le.trans hp1) (not_le.mpr hcon.1)
+      rw [if_neg hblockfalse]
+      ring
+    · intro hnotmem
+      exact absurd hj0mem hnotmem
+
+/-- **The dyadic decomposition of `Λ♭`** — WS2.3 of the brief, the exact
+identity behind Corollary 26.7's opening line: for `1 ≤ n ≤ x`,
+
+`Λ♭(n)·1_{(n,r)=1} = Σ_{j ∈ [1, ⌊log₂ x⌋+1]} (α_j ∗ β_j)(n)`.
+
+The equality is exact and unconditional within the range — the cutoff on `ℓ`
+is automatic by `cutoff_automatic`, never an approximation — and every
+divisor `k ≥ 2` of `n` lies in exactly one block, visible in the proof's
+per-divisor collapse. -/
+theorem lambdaFlat_dyadic_decomposition (U V : ℝ) (r x n : ℕ)
+    (hx : 1 ≤ x) (hn : 1 ≤ n) (hnx : n ≤ x) :
+    lambdaFlat U V n * coprimeInd r n =
+      ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+        dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n := by
+  rw [lambdaFlat_mul_coprime_indicator]
+  have hexpand : ∀ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+      dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n =
+        ∑ k ∈ n.divisors, vaughanAlpha U r j k * vaughanBeta V r x j (n / k) :=
+    fun j hj => rfl
+  rw [Finset.sum_congr rfl hexpand, Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact (dyadic_piece_collapse U V r x n k hx hn hnx hk).symm
+
+end DyadicDecomposition
+
 end Vaughan
 
 end
