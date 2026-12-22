@@ -1941,4 +1941,848 @@ theorem integral_inv_max_le (x : ℕ) (hx : 2 ≤ x) :
 
 end TIntegration
 
+
+section FinalAssembly
+/-- sqrt of a sum is at most the sum of the sqrts. -/
+theorem sqrt_add_le_add_sqrt' (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
+  rw [Real.sqrt_le_iff]
+  constructor
+  · exact add_nonneg (Real.sqrt_nonneg a) (Real.sqrt_nonneg b)
+  · have key : (Real.sqrt a + Real.sqrt b) ^ 2
+        = (Real.sqrt a)^2 + (Real.sqrt b)^2 + 2 * (Real.sqrt a * Real.sqrt b) := by ring
+    rw [Real.sq_sqrt ha, Real.sq_sqrt hb] at key
+    rw [key]
+    have hnn : 0 ≤ Real.sqrt a * Real.sqrt b := mul_nonneg (Real.sqrt_nonneg a) (Real.sqrt_nonneg b)
+    linarith
+
+/-- The number of primitive Dirichlet characters mod q is at most φ(q). -/
+theorem primitive_char_card_le (q : ℕ) [NeZero q] :
+    (((Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+      (fun χ => χ.IsPrimitive)).card : ℝ) ≤ (Nat.totient q : ℝ) := by
+  have h1 : ((Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive)).card
+      ≤ (Finset.univ : Finset (DirichletCharacter ℂ q)).card := Finset.card_filter_le _ _
+  have h2 : (Finset.univ : Finset (DirichletCharacter ℂ q)).card
+      = Fintype.card (DirichletCharacter ℂ q) := Finset.card_univ
+  have h3 : Fintype.card (DirichletCharacter ℂ q) = q.totient := by
+    rw [← Nat.card_eq_fintype_card]
+    exact DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ q
+  calc (((Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive)).card : ℝ)
+      ≤ ((Finset.univ : Finset (DirichletCharacter ℂ q)).card : ℝ) := by exact_mod_cast h1
+    _ = (q.totient : ℝ) := by rw [h2, h3]
+
+/-- twice the floor of M/2 is at most M, as reals. -/
+theorem two_mul_cast_div_two_le (M : ℕ) : 2 * ((M / 2 : ℕ) : ℝ) ≤ (M : ℝ) := by
+  have h := Nat.div_mul_le_self M 2
+  have h2 : ((M / 2 : ℕ) : ℝ) * 2 ≤ (M : ℝ) := by exact_mod_cast h
+  linarith
+
+/-- the truncated ℓ² sum over the truncated support is at most the original over [1,M]. -/
+theorem sum_norm_sq_trunc_mono (x M : ℕ) (f : ℕ → ℂ) :
+    ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖ ^ 2
+      ≤ ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2 := by
+  have step1 : ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖ ^ 2
+      ≤ ∑ m ∈ Finset.Icc 1 (min M x), ‖f m‖ ^ 2 :=
+    sum_norm_sq_truncAt_le x (min M x) f
+  have step2 : ∑ m ∈ Finset.Icc 1 (min M x), ‖f m‖ ^ 2
+      ≤ ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2 := by
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · exact Finset.Icc_subset_Icc_right (min_le_left M x)
+    · intro i _ _
+      exact sq_nonneg _
+  exact step1.trans step2
+
+/-- the logarithmic integral factor absorbed: 2 + 6 log x ≤ 9 log x for x ≥ 2. -/
+theorem two_add_six_log_le_nine_log (x : ℕ) (hx : 2 ≤ x) :
+    2 + 6 * Real.log (x : ℝ) ≤ 9 * Real.log (x : ℝ) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hlog2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlogx : Real.log 2 ≤ Real.log (x : ℝ) := Real.log_le_log (by norm_num) hxR
+  nlinarith
+
+/-- sqrt pi ≤ pi since pi ≥ 1. -/
+theorem sqrt_pi_le_pi : Real.sqrt Real.pi ≤ Real.pi := by
+  rw [Real.sqrt_le_iff]
+  constructor
+  · exact le_of_lt Real.pi_pos
+  · nlinarith [Real.pi_gt_three]
+
+/-- The key expansion: sqrt((Q²+πM)(Q²+πN)) ≤ π·(√(MN) + Q√M + Q√N + Q²). -/
+theorem sqrt_sieve_factor_le (M N Q : ℕ) :
+    Real.sqrt (((Q:ℝ)^2 + Real.pi * M) * ((Q:ℝ)^2 + Real.pi * N))
+      ≤ Real.pi * (Real.sqrt ((M:ℝ) * N) + (Q:ℝ) * Real.sqrt M +
+          (Q:ℝ) * Real.sqrt N + (Q:ℝ)^2) := by
+  have hQnn : (0:ℝ) ≤ (Q:ℝ) := Nat.cast_nonneg Q
+  have hMnn : (0:ℝ) ≤ (M:ℝ) := Nat.cast_nonneg M
+  have hNnn : (0:ℝ) ≤ (N:ℝ) := Nat.cast_nonneg N
+  have hpinn : (0:ℝ) ≤ Real.pi := le_of_lt Real.pi_pos
+  -- expand the product
+  have hexpand : ((Q:ℝ)^2 + Real.pi * M) * ((Q:ℝ)^2 + Real.pi * N)
+      = (Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M + Real.pi * (Q:ℝ)^2 * N + Real.pi^2 * (M * N) := by ring
+  -- the four square-root evaluations
+  have e1 : Real.sqrt ((Q:ℝ)^4) = (Q:ℝ)^2 := by
+    have : (Q:ℝ)^4 = ((Q:ℝ)^2)^2 := by ring
+    rw [this, Real.sqrt_sq (sq_nonneg _)]
+  have e2 : Real.sqrt (Real.pi * (Q:ℝ)^2 * M) = Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt M := by
+    have h1 : Real.pi * (Q:ℝ)^2 * (M:ℝ) = (Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt M)^2 := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt hpinn, Real.sq_sqrt hMnn]
+    rw [h1, Real.sqrt_sq (by positivity)]
+  have e3 : Real.sqrt (Real.pi * (Q:ℝ)^2 * N) = Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt N := by
+    have h1 : Real.pi * (Q:ℝ)^2 * (N:ℝ) = (Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt N)^2 := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt hpinn, Real.sq_sqrt hNnn]
+    rw [h1, Real.sqrt_sq (by positivity)]
+  have e4 : Real.sqrt (Real.pi^2 * ((M:ℝ) * N)) = Real.pi * Real.sqrt ((M:ℝ) * N) := by
+    have h1 : Real.pi^2 * ((M:ℝ) * N) = (Real.pi * Real.sqrt ((M:ℝ) * N))^2 := by
+      rw [mul_pow, Real.sq_sqrt (mul_nonneg hMnn hNnn)]
+    rw [h1, Real.sqrt_sq (by positivity)]
+  -- nonneg pieces for the iterated add lemma
+  have nn1 : (0:ℝ) ≤ (Q:ℝ)^4 := by positivity
+  have nn2 : (0:ℝ) ≤ Real.pi * (Q:ℝ)^2 * M := by positivity
+  have nn3 : (0:ℝ) ≤ Real.pi * (Q:ℝ)^2 * N := by positivity
+  have nn4 : (0:ℝ) ≤ Real.pi^2 * ((M:ℝ) * N) := by positivity
+  -- iterate sqrt-add
+  have hadd := sqrt_add_le_add_sqrt' ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M + Real.pi * (Q:ℝ)^2 * N)
+    (Real.pi^2 * ((M:ℝ) * N)) (by positivity) nn4
+  have hadd2 := sqrt_add_le_add_sqrt' ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M)
+    (Real.pi * (Q:ℝ)^2 * N) (by positivity) nn3
+  have hadd3 := sqrt_add_le_add_sqrt' ((Q:ℝ)^4) (Real.pi * (Q:ℝ)^2 * M) nn1 nn2
+  -- coefficient comparisons
+  have c1 : (Q:ℝ)^2 ≤ Real.pi * (Q:ℝ)^2 := by
+    have : (1:ℝ) ≤ Real.pi := by linarith [Real.pi_gt_three]
+    nlinarith [sq_nonneg (Q:ℝ)]
+  have c2 : Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt M ≤ Real.pi * (Q:ℝ) * Real.sqrt M := by
+    have h := mul_le_mul_of_nonneg_right sqrt_pi_le_pi (mul_nonneg hQnn (Real.sqrt_nonneg (M:ℝ)))
+    calc Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt M
+        = Real.sqrt Real.pi * ((Q:ℝ) * Real.sqrt M) := by ring
+      _ ≤ Real.pi * ((Q:ℝ) * Real.sqrt M) := h
+      _ = Real.pi * (Q:ℝ) * Real.sqrt M := by ring
+  have c3 : Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt N ≤ Real.pi * (Q:ℝ) * Real.sqrt N := by
+    have h := mul_le_mul_of_nonneg_right sqrt_pi_le_pi (mul_nonneg hQnn (Real.sqrt_nonneg (N:ℝ)))
+    calc Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt N
+        = Real.sqrt Real.pi * ((Q:ℝ) * Real.sqrt N) := by ring
+      _ ≤ Real.pi * ((Q:ℝ) * Real.sqrt N) := h
+      _ = Real.pi * (Q:ℝ) * Real.sqrt N := by ring
+  calc Real.sqrt (((Q:ℝ)^2 + Real.pi * M) * ((Q:ℝ)^2 + Real.pi * N))
+      = Real.sqrt ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M + Real.pi * (Q:ℝ)^2 * N + Real.pi^2 * (M * N)) := by
+        rw [hexpand]
+    _ ≤ Real.sqrt ((Q:ℝ)^4) + Real.sqrt (Real.pi * (Q:ℝ)^2 * M) +
+          Real.sqrt (Real.pi * (Q:ℝ)^2 * N) + Real.sqrt (Real.pi^2 * (M * N)) := by
+        have s1 := hadd
+        have s2 := add_le_add_right hadd2 (Real.sqrt (Real.pi^2 * (M * N)))
+        have s3 := add_le_add_right hadd3 (Real.sqrt (Real.pi * (Q:ℝ)^2 * N) + Real.sqrt (Real.pi^2 * (M * N)))
+        linarith [s1, s2, s3]
+    _ = (Q:ℝ)^2 + Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt M +
+          Real.sqrt Real.pi * (Q:ℝ) * Real.sqrt N + Real.pi * Real.sqrt ((M:ℝ) * N) := by
+        rw [e1, e2, e3, e4]
+    _ ≤ Real.pi * (Q:ℝ)^2 + Real.pi * (Q:ℝ) * Real.sqrt M +
+          Real.pi * (Q:ℝ) * Real.sqrt N + Real.pi * Real.sqrt ((M:ℝ) * N) := by
+        linarith [c1, c2, c3]
+    _ = Real.pi * (Real.sqrt ((M:ℝ) * N) + (Q:ℝ) * Real.sqrt M +
+          (Q:ℝ) * Real.sqrt N + (Q:ℝ)^2) := by ring
+
+/-- **The error-sum bound** — the Perron expansion error summed over the
+weighted primitive characters, after Cauchy–Schwarz converts the first
+moments and the truncated lengths are absorbed by √(M'N') ≤ x. -/
+theorem typeII_error_sum_le (M' N' x Q : ℕ) (hx : 2 ≤ x) (hM'x : M' ≤ x) (hN'x : N' ≤ x)
+    (f g : ℕ → ℂ) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) *
+            (∑ m ∈ Finset.Icc 1 M', ‖f m‖) * (∑ n ∈ Finset.Icc 1 N', ‖g n‖)
+      ≤ 10 * Real.exp 2 * (Q : ℝ)^2 *
+          Real.sqrt (∑ m ∈ Finset.Icc 1 M', ‖f m‖^2) *
+          Real.sqrt (∑ n ∈ Finset.Icc 1 N', ‖g n‖^2) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxpos : (0 : ℝ) < (x : ℝ) := by linarith
+  set L1f : ℝ := ∑ m ∈ Finset.Icc 1 M', ‖f m‖ with hL1f
+  set L1g : ℝ := ∑ n ∈ Finset.Icc 1 N', ‖g n‖ with hL1g
+  set Sf : ℝ := ∑ m ∈ Finset.Icc 1 M', ‖f m‖^2 with hSf
+  set Sg : ℝ := ∑ n ∈ Finset.Icc 1 N', ‖g n‖^2 with hSg
+  set E : ℝ := (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) * L1f * L1g with hEdef
+  have hL1fnn : (0 : ℝ) ≤ L1f := Finset.sum_nonneg fun m _ => norm_nonneg _
+  have hL1gnn : (0 : ℝ) ≤ L1g := Finset.sum_nonneg fun n _ => norm_nonneg _
+  have hEnn : (0 : ℝ) ≤ E := by
+    rw [hEdef]
+    positivity
+  -- per-q comparison: the inner sum is #prim copies of E, and #prim ≤ φ(q)
+  have hperq : ∀ q ∈ Finset.Icc 1 Q,
+      ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive), E
+        ≤ (q : ℝ) * E := by
+    intro q hq
+    have hq1 : 1 ≤ q := (Finset.mem_Icc.mp hq).1
+    have hqpos : 0 < q := hq1
+    haveI : NeZero q := ⟨by omega⟩
+    have hsum : ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), E
+        = (((Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive)).card : ℝ) * E := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+    rw [hsum]
+    have hcard := primitive_char_card_le q
+    have hφpos : (0 : ℝ) < (Nat.totient q : ℝ) := by
+      have h1 := Nat.totient_pos.mpr hqpos
+      exact_mod_cast h1
+    have hwnn : (0 : ℝ) ≤ (q : ℝ)/(Nat.totient q : ℝ) := by positivity
+    calc ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ((((Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive)).card : ℝ) * E)
+        ≤ ((q : ℝ) / (Nat.totient q : ℝ)) * ((Nat.totient q : ℝ) * E) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcard hEnn) hwnn
+      _ = (q : ℝ) * E := by
+          field_simp
+  -- sum of q over Icc 1 Q is at most Q²
+  have hsumq : ∑ q ∈ Finset.Icc 1 Q, (q : ℝ) ≤ (Q : ℝ)^2 := by
+    calc ∑ q ∈ Finset.Icc 1 Q, (q : ℝ)
+        ≤ ∑ q ∈ Finset.Icc 1 Q, (Q : ℝ) := by
+          apply Finset.sum_le_sum
+          intro q hq
+          have h1 := (Finset.mem_Icc.mp hq).2
+          exact_mod_cast h1
+      _ = (Q : ℝ) * (Q : ℝ) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+          have hcard : (Finset.Icc 1 Q).card = Q := by
+            rw [Nat.card_Icc]
+            omega
+          rw [hcard]
+      _ = (Q : ℝ)^2 := by ring
+  -- the core error estimate: E ≤ 10e²·√Sf·√Sg
+  have hsqrtM'x : Real.sqrt (M' : ℝ) ≤ Real.sqrt (x : ℝ) :=
+    Real.sqrt_le_sqrt (by exact_mod_cast hM'x)
+  have hsqrtN'x : Real.sqrt (N' : ℝ) ≤ Real.sqrt (x : ℝ) :=
+    Real.sqrt_le_sqrt (by exact_mod_cast hN'x)
+  have hsqrtMN : Real.sqrt (M' : ℝ) * Real.sqrt (N' : ℝ) ≤ (x : ℝ) := by
+    calc Real.sqrt (M' : ℝ) * Real.sqrt (N' : ℝ)
+        ≤ Real.sqrt (x : ℝ) * Real.sqrt (x : ℝ) :=
+          mul_le_mul hsqrtM'x hsqrtN'x (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+      _ = (x : ℝ) := Real.mul_self_sqrt (Nat.cast_nonneg x)
+  have hcsf := sum_norm_icc_le M' f
+  have hcsg := sum_norm_icc_le N' g
+  have hprodfac : L1f * L1g ≤ (x : ℝ) * (Real.sqrt Sf * Real.sqrt Sg) := by
+    have h1 : L1f * L1g ≤ (Real.sqrt (M' : ℝ) * Real.sqrt Sf) * (Real.sqrt (N' : ℝ) * Real.sqrt Sg) :=
+      mul_le_mul hcsf hcsg hL1gnn (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+    calc L1f * L1g
+        ≤ (Real.sqrt (M' : ℝ) * Real.sqrt Sf) * (Real.sqrt (N' : ℝ) * Real.sqrt Sg) := h1
+      _ = (Real.sqrt (M' : ℝ) * Real.sqrt (N' : ℝ)) * (Real.sqrt Sf * Real.sqrt Sg) := by ring
+      _ ≤ (x : ℝ) * (Real.sqrt Sf * Real.sqrt Sg) :=
+          mul_le_mul_of_nonneg_right hsqrtMN (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+  have hKnn : (0 : ℝ) ≤ Real.sqrt Sf * Real.sqrt Sg :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have hcoefnn : (0 : ℝ) ≤ 8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2 := by positivity
+  have hhalf : ((x : ℝ) + 1/2) / (x : ℝ) ≤ 5/4 := by
+    rw [div_le_iff₀ hxpos]
+    nlinarith [hxR]
+  have hEbound : E ≤ 10 * Real.exp 2 * (Real.sqrt Sf * Real.sqrt Sg) := by
+    have hstep1 : E ≤ (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) *
+        ((x : ℝ) * (Real.sqrt Sf * Real.sqrt Sg)) := by
+      rw [hEdef, mul_assoc]
+      exact mul_le_mul_of_nonneg_left hprodfac hcoefnn
+    have hstep2 : (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) *
+          ((x : ℝ) * (Real.sqrt Sf * Real.sqrt Sg))
+        = (8 * Real.exp 2 * (((x : ℝ) + 1/2) / (x : ℝ))) * (Real.sqrt Sf * Real.sqrt Sg) := by
+      field_simp
+    have hstep3 : (8 * Real.exp 2 * (((x : ℝ) + 1/2) / (x : ℝ))) * (Real.sqrt Sf * Real.sqrt Sg)
+        ≤ (8 * Real.exp 2 * (5/4)) * (Real.sqrt Sf * Real.sqrt Sg) := by
+      apply mul_le_mul_of_nonneg_right _ hKnn
+      apply mul_le_mul_of_nonneg_left hhalf
+      positivity
+    calc E ≤ (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) *
+            ((x : ℝ) * (Real.sqrt Sf * Real.sqrt Sg)) := hstep1
+      _ = (8 * Real.exp 2 * (((x : ℝ) + 1/2) / (x : ℝ))) * (Real.sqrt Sf * Real.sqrt Sg) := hstep2
+      _ ≤ (8 * Real.exp 2 * (5/4)) * (Real.sqrt Sf * Real.sqrt Sg) := hstep3
+      _ = 10 * Real.exp 2 * (Real.sqrt Sf * Real.sqrt Sg) := by ring
+  -- assemble
+  calc ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ)^2) *
+            (∑ m ∈ Finset.Icc 1 M', ‖f m‖) * (∑ n ∈ Finset.Icc 1 N', ‖g n‖)
+      = ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), E := rfl
+    _ ≤ ∑ q ∈ Finset.Icc 1 Q, (q : ℝ) * E :=
+        Finset.sum_le_sum hperq
+    _ = (∑ q ∈ Finset.Icc 1 Q, (q : ℝ)) * E := by
+        rw [Finset.sum_mul]
+    _ ≤ (Q : ℝ)^2 * E :=
+        mul_le_mul_of_nonneg_right hsumq hEnn
+    _ ≤ (Q : ℝ)^2 * (10 * Real.exp 2 * (Real.sqrt Sf * Real.sqrt Sg)) :=
+        mul_le_mul_of_nonneg_left hEbound (sq_nonneg _)
+    _ = 10 * Real.exp 2 * (Q : ℝ)^2 *
+          Real.sqrt (∑ m ∈ Finset.Icc 1 M', ‖f m‖^2) *
+          Real.sqrt (∑ n ∈ Finset.Icc 1 N', ‖g n‖^2) := by ring
+
+/-- **The main-term interchange bound** — the weighted primitive-character
+sum of the Perron main integrals, with the finite `(q,χ)`-sum moved inside
+the `t`-integral, bounded pointwise by the twisted first moment and then
+integrated against `∫ dt/max{α,|t|} ≤ 2 + 6 log x`. -/
+theorem typeII_main_sum_le (M N x Q : ℕ) (hM : 1 ≤ M) (hN : 1 ≤ N)
+    (hx : 2 ≤ x) (hQ : 1 ≤ Q) (f g : ℕ → ℂ)
+    (hsuppf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hsuppg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (Real.exp 2 / (2 * Real.pi)) *
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|)
+      ≤ (Real.exp 2 / (2 * Real.pi)) * (2 + 6 * Real.log (x : ℝ)) *
+          Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+            ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+          Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+            ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hαnn : (0 : ℝ) ≤ 1 / Real.log (x : ℝ) := by positivity
+  have hc0nn : (0 : ℝ) ≤ Real.exp 2 / (2 * Real.pi) := by positivity
+  have hB0nn : (0 : ℝ) ≤ Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+      Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  -- per-q integrability of the weighted inner character sum
+  have hintq : ∀ q ∈ Finset.Icc 1 Q,
+      IntervalIntegrable (fun t : ℝ => ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+        MeasureTheory.volume (-((x : ℝ)^2)) ((x : ℝ)^2) := by
+    intro q hq
+    have hinner : IntervalIntegrable (fun t : ℝ =>
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+        MeasureTheory.volume (-((x : ℝ)^2)) ((x : ℝ)^2) := by
+      have hsum := IntervalIntegrable.sum
+        ((Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive))
+        (fun χ _ => twisted_integrand_integrable q M N x hx f g χ)
+      have heq : (∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive), fun t : ℝ =>
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+          = (fun t : ℝ =>
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) := by
+        funext t
+        rw [Finset.sum_apply]
+      rw [← heq]
+      exact hsum
+    exact hinner.const_mul ((q : ℝ) / (Nat.totient q : ℝ))
+  -- integrability of the full pointwise weighted sum
+  have hinttotal : IntervalIntegrable (fun t : ℝ =>
+        ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+      MeasureTheory.volume (-((x : ℝ)^2)) ((x : ℝ)^2) := by
+    have hsum := IntervalIntegrable.sum (Finset.Icc 1 Q) (fun q hq => hintq q hq)
+    have heq : (∑ q ∈ Finset.Icc 1 Q, fun t : ℝ => ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+        = (fun t : ℝ =>
+          ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) := by
+      funext t
+      rw [Finset.sum_apply]
+    rw [← heq]
+    exact hsum
+  -- per-q: move the character sum inside the t-integral
+  have step1 : ∀ q ∈ Finset.Icc 1 Q,
+      ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|)
+        = ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2), ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t| := by
+    intro q hq
+    calc ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|)
+        = ((q : ℝ) / (Nat.totient q : ℝ)) *
+          (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) := by
+          congr 1
+          exact (intervalIntegral.integral_finsetSum
+            (f := fun χ => fun t : ℝ =>
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|)
+            (fun χ _ => twisted_integrand_integrable q M N x hx f g χ)).symm
+      _ = ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2), ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t| :=
+          (intervalIntegral.integral_const_mul _ _).symm
+  -- the full interchange
+  have hrewrite : (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|))
+      = ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+        ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t| := by
+    calc (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|))
+        = ∑ q ∈ Finset.Icc 1 Q, (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+            ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) :=
+          Finset.sum_congr rfl step1
+      _ = ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+          ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t| :=
+          (intervalIntegral.integral_finsetSum
+            (f := fun q : ℕ => fun t : ℝ => ((q : ℝ) / (Nat.totient q : ℝ)) *
+              ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+                (fun χ => χ.IsPrimitive),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)
+            (fun q hq => hintq q hq)).symm
+  -- the pointwise bound: factor 1/max out of the finite sum, then the
+  -- twisted first moment
+  have hpoint : ∀ t : ℝ, t ∈ Set.Icc (-((x : ℝ)^2)) ((x : ℝ)^2) →
+      (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+        ≤ (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (max (1 / Real.log (x : ℝ)) |t|)⁻¹ := by
+    intro t _ht
+    have hmnormnn : (0 : ℝ) ≤ (max (1 / Real.log (x : ℝ)) |t|)⁻¹ :=
+      inv_nonneg.mpr (le_trans hαnn (le_max_left _ _))
+    have hfm := twisted_first_moment_le M N Q hM hN hQ
+      (1 / Real.log (x : ℝ)) t hαnn f g hsuppf hsuppg
+    -- per-q factoring of the common inverse
+    have h1 : ∀ q ∈ Finset.Icc 1 Q,
+        ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|
+          = (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+            (((q : ℝ) / (Nat.totient q : ℝ)) *
+              ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+                (fun χ => χ.IsPrimitive),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖) := by
+      intro q hq
+      calc ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|
+          = ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ((q : ℝ) / (Nat.totient q : ℝ)) *
+              (‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) :=
+            Finset.mul_sum _ _ _
+        _ = ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+              (((q : ℝ) / (Nat.totient q : ℝ)) *
+                (‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖)) := by
+            apply Finset.sum_congr rfl
+            intro χ _
+            rw [div_eq_mul_inv]
+            ring
+        _ = (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+              ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+                (fun χ => χ.IsPrimitive),
+                ((q : ℝ) / (Nat.totient q : ℝ)) *
+                (‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖) :=
+            (Finset.mul_sum _ _ _).symm
+        _ = (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+            (((q : ℝ) / (Nat.totient q : ℝ)) *
+              ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+                (fun χ => χ.IsPrimitive),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖) := by
+            rw [← Finset.mul_sum]
+    calc (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|)
+        = ∑ q ∈ Finset.Icc 1 Q, (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+            (((q : ℝ) / (Nat.totient q : ℝ)) *
+              ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+                (fun χ => χ.IsPrimitive),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖) :=
+          Finset.sum_congr rfl h1
+      _ = (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+          ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ :=
+          (Finset.mul_sum _ _ _).symm
+      _ ≤ (max (1 / Real.log (x : ℝ)) |t|)⁻¹ *
+          (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) :=
+          mul_le_mul_of_nonneg_left hfm hmnormnn
+      _ = (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (max (1 / Real.log (x : ℝ)) |t|)⁻¹ := by ring
+  -- integrability of the comparison function
+  have hxcrit : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  have hintRHS : IntervalIntegrable (fun t : ℝ =>
+        (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (max (1 / Real.log (x : ℝ)) |t|)⁻¹)
+      MeasureTheory.volume (-((x : ℝ)^2)) ((x : ℝ)^2) := by
+    have hcont : Continuous fun t : ℝ => (max (1 / Real.log (x : ℝ)) |t|)⁻¹ :=
+      inv_max_continuous _ hxcrit
+    exact (hcont.intervalIntegrable _ _).const_mul _
+  have hab : (-((x : ℝ)^2)) ≤ ((x : ℝ)^2) :=
+    (neg_nonpos.mpr (sq_nonneg (x : ℝ))).trans (sq_nonneg (x : ℝ))
+  -- the c0-free key bound
+  have key : (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|))
+      ≤ (2 + 6 * Real.log (x : ℝ)) *
+        (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+            ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+          Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+            ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) := by
+    calc (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|))
+        = ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+          ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t| := hrewrite
+      _ ≤ ∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+          (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (max (1 / Real.log (x : ℝ)) |t|)⁻¹ :=
+          intervalIntegral.integral_mono_on hab hinttotal hintRHS hpoint
+      _ = (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+            (max (1 / Real.log (x : ℝ)) |t|)⁻¹) :=
+          intervalIntegral.integral_const_mul _ _
+      _ ≤ (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) *
+          (2 + 6 * Real.log (x : ℝ)) :=
+          mul_le_mul_of_nonneg_left (integral_inv_max_le x hx) hB0nn
+      _ = (2 + 6 * Real.log (x : ℝ)) *
+          (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) := by ring
+  -- factor c0 out of the goal and multiply through
+  have hfactor : ∀ q ∈ Finset.Icc 1 Q,
+      ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (Real.exp 2 / (2 * Real.pi)) *
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)
+        = (Real.exp 2 / (2 * Real.pi)) *
+          (((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)) := by
+    intro q hq
+    calc ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (Real.exp 2 / (2 * Real.pi)) *
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)
+        = ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (Real.exp 2 / (2 * Real.pi)) *
+            (((q : ℝ) / (Nat.totient q : ℝ)) *
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro χ _
+          ring
+      _ = (Real.exp 2 / (2 * Real.pi)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (((q : ℝ) / (Nat.totient q : ℝ)) *
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)) :=
+          (Finset.mul_sum _ _ _).symm
+      _ = (Real.exp 2 / (2 * Real.pi)) *
+          (((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)) := by
+          rw [← Finset.mul_sum]
+  calc ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          (Real.exp 2 / (2 * Real.pi)) *
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|)
+      = ∑ q ∈ Finset.Icc 1 Q, (Real.exp 2 / (2 * Real.pi)) *
+          (((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+                ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                  ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                  max (1 / Real.log (x : ℝ)) |t|)) :=
+        Finset.sum_congr rfl hfactor
+    _ = (Real.exp 2 / (2 * Real.pi)) *
+        ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            (∫ t in (-((x : ℝ)^2))..((x : ℝ)^2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) :=
+        (Finset.mul_sum _ _ _).symm
+    _ ≤ (Real.exp 2 / (2 * Real.pi)) *
+        ((2 + 6 * Real.log (x : ℝ)) *
+          (Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+              ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+            Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+              ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2))) :=
+        mul_le_mul_of_nonneg_left key hc0nn
+    _ = (Real.exp 2 / (2 * Real.pi)) * (2 + 6 * Real.log (x : ℝ)) *
+        Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+          ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+        Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+          ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := by ring
+
+-- assumes probe A lemmas are already in TypeII.lean:
+-- sqrt_add_le_add_sqrt', primitive_char_card_le, two_mul_cast_div_two_le,
+-- sum_norm_sq_trunc_mono, two_add_six_log_le_nine_log, sqrt_pi_le_pi,
+-- sqrt_sieve_factor_le
+
+/-- **Relaxation of the twisted first-moment factor to the bracket form** —
+the floors and truncated supports are expanded back, and the geometric
+mean of the sieve factors opens into the four-term bracket times π. -/
+theorem first_moment_factor_relax (M N x Q : ℕ) (f g : ℕ → ℂ) :
+    Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min M x) / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2) *
+      Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min N x) / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2)
+    ≤ Real.pi * (Real.sqrt ((M : ℝ) * N) + (Q : ℝ) * Real.sqrt M +
+          (Q : ℝ) * Real.sqrt N + (Q : ℝ)^2) *
+        Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+        Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := by
+  have hpi : (0 : ℝ) ≤ Real.pi := le_of_lt Real.pi_pos
+  -- the floor factors relax to πM, πN
+  have hfloorM : 2 * (((min M x) / 2 : ℕ) : ℝ) ≤ (M : ℝ) :=
+    le_trans (two_mul_cast_div_two_le (min M x)) (by exact_mod_cast min_le_left M x)
+  have hfloorN : 2 * (((min N x) / 2 : ℕ) : ℝ) ≤ (N : ℝ) :=
+    le_trans (two_mul_cast_div_two_le (min N x)) (by exact_mod_cast min_le_left N x)
+  have hfac1 : (Q : ℝ)^2 + 2 * Real.pi * (((min M x) / 2 : ℕ) : ℝ)
+      ≤ (Q : ℝ)^2 + Real.pi * M := by
+    have e1 : (2 : ℝ) * Real.pi * (((min M x) / 2 : ℕ) : ℝ)
+        = Real.pi * (2 * (((min M x) / 2 : ℕ) : ℝ)) := by ring
+    have h1 : Real.pi * (2 * (((min M x) / 2 : ℕ) : ℝ)) ≤ Real.pi * (M : ℝ) :=
+      mul_le_mul_of_nonneg_left hfloorM hpi
+    rw [e1]
+    linarith
+  have hfac2 : (Q : ℝ)^2 + 2 * Real.pi * (((min N x) / 2 : ℕ) : ℝ)
+      ≤ (Q : ℝ)^2 + Real.pi * N := by
+    have e1 : (2 : ℝ) * Real.pi * (((min N x) / 2 : ℕ) : ℝ)
+        = Real.pi * (2 * (((min N x) / 2 : ℕ) : ℝ)) := by ring
+    have h1 : Real.pi * (2 * (((min N x) / 2 : ℕ) : ℝ)) ≤ Real.pi * (N : ℝ) :=
+      mul_le_mul_of_nonneg_left hfloorN hpi
+    rw [e1]
+    linarith
+  -- the truncated ℓ² sums relax
+  have hSf : ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2
+      ≤ ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2 := sum_norm_sq_trunc_mono x M f
+  have hSg : ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2
+      ≤ ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2 := sum_norm_sq_trunc_mono x N g
+  have hSf'nn : (0 : ℝ) ≤ ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2 :=
+    Finset.sum_nonneg fun m _ => sq_nonneg _
+  have hSg'nn : (0 : ℝ) ≤ ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2 :=
+    Finset.sum_nonneg fun n _ => sq_nonneg _
+  have hfac1tgt_nn : (0 : ℝ) ≤ (Q : ℝ)^2 + Real.pi * M := by positivity
+  have hfac2tgt_nn : (0 : ℝ) ≤ (Q : ℝ)^2 + Real.pi * N := by positivity
+  -- the inside-sqrt products relax
+  have hprod1 : ((Q : ℝ)^2 + 2 * Real.pi * (((min M x) / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2
+      ≤ ((Q : ℝ)^2 + Real.pi * M) * ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2 :=
+    mul_le_mul hfac1 hSf hSf'nn hfac1tgt_nn
+  have hprod2 : ((Q : ℝ)^2 + 2 * Real.pi * (((min N x) / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2
+      ≤ ((Q : ℝ)^2 + Real.pi * N) * ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2 :=
+    mul_le_mul hfac2 hSg hSg'nn hfac2tgt_nn
+  -- square-root monotonicity and product
+  have hs1 := Real.sqrt_le_sqrt hprod1
+  have hs2 := Real.sqrt_le_sqrt hprod2
+  have hsprod : Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min M x) / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2) *
+      Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min N x) / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2)
+    ≤ Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+      Real.sqrt (((Q : ℝ)^2 + Real.pi * N) * ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) :=
+    mul_le_mul hs1 hs2 (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  -- factor the square roots apart and regroup
+  have hfactor : Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+        Real.sqrt (((Q : ℝ)^2 + Real.pi * N) * ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)
+      = Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ((Q : ℝ)^2 + Real.pi * N)) *
+        (Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+          Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) := by
+    have e3 : Real.sqrt ((Q : ℝ)^2 + Real.pi * M) * Real.sqrt ((Q : ℝ)^2 + Real.pi * N)
+        = Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ((Q : ℝ)^2 + Real.pi * N)) :=
+      (Real.sqrt_mul hfac1tgt_nn _).symm
+    rw [Real.sqrt_mul hfac1tgt_nn _, Real.sqrt_mul hfac2tgt_nn _, mul_mul_mul_comm, e3]
+  -- apply the sieve expansion
+  have hexp := sqrt_sieve_factor_le M N Q
+  have hKnn : (0 : ℝ) ≤ Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+      Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  calc Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min M x) / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 (min M x), ‖truncAt x f m‖^2) *
+      Real.sqrt (((Q : ℝ)^2 + 2 * Real.pi * (((min N x) / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 (min N x), ‖truncAt x g n‖^2)
+      ≤ Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+        Real.sqrt (((Q : ℝ)^2 + Real.pi * N) * ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := hsprod
+    _ = Real.sqrt (((Q : ℝ)^2 + Real.pi * M) * ((Q : ℝ)^2 + Real.pi * N)) *
+        (Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+          Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) := hfactor
+    _ ≤ (Real.pi * (Real.sqrt ((M : ℝ) * N) + (Q : ℝ) * Real.sqrt M +
+          (Q : ℝ) * Real.sqrt N + (Q : ℝ)^2)) *
+        (Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+          Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2)) :=
+        mul_le_mul_of_nonneg_right hexp hKnn
+    _ = Real.pi * (Real.sqrt ((M : ℝ) * N) + (Q : ℝ) * Real.sqrt M +
+          (Q : ℝ) * Real.sqrt N + (Q : ℝ)^2) *
+        Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖^2) *
+        Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := by ring
+
+/-- **The explicit constant** — the main-term coefficient `(9/2)e²` plus the
+error coefficient `10e²/log 2` is at most 150. Numerically:
+`(9/2)e² ≈ 33.2508` and `10e²/log 2 ≈ 106.587`, total `≈ 139.84`. -/
+theorem typeII_constants_le_150 :
+    (9/2) * Real.exp 2 + 10 * Real.exp 2 / Real.log 2 ≤ 150 := by
+  have he2 : Real.exp 2 < (7.3890561 : ℝ) := by
+    have h1 : Real.exp 1 < (2.7182818286 : ℝ) := Real.exp_one_lt_d9
+    have hpos : (0 : ℝ) < Real.exp 1 := Real.exp_pos 1
+    have e : Real.exp 2 = Real.exp 1 * Real.exp 1 := by
+      rw [show (2 : ℝ) = 1 + 1 from by norm_num, Real.exp_add]
+    rw [e]
+    nlinarith [h1, hpos]
+  have hlog2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog2pos : (0 : ℝ) < Real.log 2 := by linarith
+  have hp1 : (9/2) * Real.exp 2 ≤ 34 := by nlinarith [he2]
+  have hp2 : 10 * Real.exp 2 / Real.log 2 ≤ 107 := by
+    rw [div_le_iff₀ hlog2pos]
+    nlinarith [he2, hlog2]
+  linarith [hp1, hp2]
+
+end FinalAssembly
+
 end PsiQ2
