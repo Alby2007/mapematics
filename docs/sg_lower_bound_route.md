@@ -922,3 +922,19 @@ distribution estimate, no prime content. Nothing distributional is
 proved; the Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §17.
 Pointer note only.
+
+
+### 4.5q Bridge note (2026-12-22, Brief 62)
+
+Brief 62 corrected the type-II registration following the large-sieve
+precedent: `typeIICharacterSumCorrected_obligation` alongside the frozen
+one, discharged as `typeIICharacterSumCorrected_holds` at the same
+explicit constant 150; the frozen obligation superseded, not discharged,
+very probably false on the reviewer's numerical evidence, the erratum in
+`docs/corrections.md`. The consumption re-audit at the true bracket found
+every site surviving — the §15.5.1 conductor-multiplicity argument
+unchanged (convergent weights either way), the 26.4+26.6 supply side
+verbatim intact (confirmed at book pages 284–286). Nothing distributional
+is proved; the Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §18.
+Pointer note only.

@@ -2368,3 +2368,66 @@ unconditional lower-bound result.
   association-normalization of the constant-collection algebra, and the
   piecewise-FTC `t`-integral carried its own share. The arrangement
   itself was followed literally, with no rearrangement anywhere.
+
+## Brief 62 — the corrected type-II obligation, discharged; the consumption re-audit at the true bracket
+
+Brief 62 was a correction-and-audit brief: it registered the corrected
+type-II obligation alongside the frozen one, discharged it, and re-audited
+every place where the project's analysis had used the misread bracket. The
+honesty frame is unchanged and bears repeating in full: **Theorem 26.6 is
+a general-sequence inequality, not a distribution estimate, with no prime
+content anywhere** — nothing about Sophie Germain pairs is advanced, and
+the Brun survivor lower bound remains the project's only unconditional
+lower-bound result.
+
+- **The correction mechanism** — the `largeSieve_obligation` →
+  `largeSieveUniform_obligation` precedent exactly
+  (`lean/PsiQ2/SophieGermain/LowerBound/TypeIIBridge.lean`):
+  `typeIICharacterSumCorrected_obligation` copies the frozen registration
+  with the single change that the bracket is the true one,
+  `√(MN) + Q√M + Q√N + Q²`, its docstring quoting the source page verbatim
+  and classifying the statement honestly — not a genuine analytic input,
+  since its only non-elementary input is the machine-checked character
+  large sieve. `typeIICharacterSum_obligation_implies_corrected`
+  machine-checks the logical relationship at the same constant: the
+  frozen form is strictly stronger, since `√(MQ) ≤ Q√M` for `Q ≥ 1`
+  (`sqrt_mul_cast_le_cast_mul_sqrt`). `typeIICharacterSumCorrected_holds`
+  discharges the corrected obligation — witness `C = 150`, a few lines
+  off `typeIICharacterSum_holds_QsqrtM`, no new mathematics.
+  `KFrameInterface.lean` untouched; the frozen obligation stays
+  bit-identical and is **superseded, not discharged** — very probably
+  false as written, on the reviewer's numerical evidence.
+
+- **The WS1 stretch, honestly recorded.** The machine-checked disproof
+  `not_typeIICharacterSum_obligation` was assessed and stopped before any
+  library line was written: the counterexample mechanism is understood
+  completely (the orthogonality-kernel family, diagonal contributions
+  adding across primes against the orthogonality-controlled ℓ² norm),
+  and mathlib's pinned revision now even carries Chebyshev's θ-bounds —
+  but the exact floor-count arithmetic of the off-diagonal inner products
+  alone exceeds the 300-line budget, with the aggregate honest estimate
+  at 500–900 lines. The obstruction inventory is in
+  `docs/sg_character_large_sieve.md` §18.5 so the attempt is not repeated
+  blindly.
+
+- **The consumption re-audit** (`docs/sg_character_large_sieve.md` §18):
+  every site that used the wrong bracket re-derived at the true one. The
+  extraction sites and the substantive §15.5.1 conductor-multiplicity
+  argument **survive unchanged** — the corrected middle pieces carry the
+  convergent weight `Σ 1/(mφ(m))` and the `Q²`-piece `Σ 1/(m²φ(m))`, so
+  only the bracket-independent `√(MN)`-piece picks up the single
+  logarithm, exactly as originally concluded. The supply-side question
+  answered from the book's pages (284–286): no step of the 26.4+26.6
+  deduction depends on the `√(MQ)` shape — Corollary 26.7's per-block
+  middle term prints as `2^{j/2}Q` with no radical over the `Q`, the
+  book's own application confirming the corrected form at the
+  consumption site; the deduction's dyadic mechanism is exponent-identical
+  either way and the final large-modulus piece is carried by the
+  bracket-independent `Q²`-piece. The supply side is verbatim intact.
+
+- **Costing, honestly itemized.** The bridge file is 187 lines for the
+  three core declarations — within expectations for a correction wrapper,
+  the compile friction limited to one missing local instance
+  (`Classical.propDecidable`, file-local in the imports) and one
+  rewrite-shape slip in the pointwise comparison. The disproof stretch
+  was stopped on budget as recorded.

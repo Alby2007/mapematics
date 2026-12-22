@@ -442,3 +442,22 @@ final assembly with the explicit constant.  The endpoint is
 inequality, not a distribution estimate, no prime content.  The frozen
 `typeIICharacterSum_obligation` is **not** discharged: its bracket misread
 the source's vinculum extents; see `docs/sg_character_large_sieve.md` §17.
+
+`ChenDominance.lean` (Brief 49-family infrastructure, entry repaired in
+Brief 62) closes the exception-dominance open item: at the witness
+`z(x) = ⌊x^{1/10}⌋` the squarefull-exception count is dominated by any
+positive multiple of the weighted sum's scale, proved by explicit
+pointwise inequality chaining — no asymptotic machinery — with the
+threshold extractible in principle from the proof term.
+
+`TypeIIBridge.lean` (Brief 62) is the corrected type-II interface, the
+analogue of `LargeSieveBridge.lean`: `typeIICharacterSumCorrected_obligation`
+registers Theorem 26.6 at the true bracket `√(MN) + Q√M + Q√N + Q²` (the
+frozen `typeIICharacterSum_obligation` misread the source's vinculum
+extents and stays bit-identical, superseded);
+`typeIICharacterSum_obligation_implies_corrected` machine-checks that the
+frozen form is strictly stronger; `typeIICharacterSumCorrected_holds`
+discharges the corrected obligation at the explicit constant 150 off
+`typeIICharacterSum_holds_QsqrtM` — no new mathematics.  A
+general-sequence inequality, not a distribution estimate, no prime
+content.

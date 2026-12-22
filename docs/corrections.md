@@ -86,3 +86,32 @@ mis-encoded the restricted maximum as `85/301` rather than `679/2623`.  The
 definition has been corrected in place to require `q < ℓ`.  This was a Brief 22
 definitions-only interface with no downstream uses, so no theorem or proof is
 affected.  Error caught by the independent reviewer.
+
+## 2026-12-22 — the frozen type-II obligation misread the source bracket (Brief 62)
+
+`typeIICharacterSum_obligation` in
+`lean/PsiQ2/SophieGermain/LowerBound/KFrameInterface.lean` (frozen at Brief 60)
+registers Koukoulopoulos' Theorem 26.6 with the bracket
+`√(MN) + √(MQ) + √(NQ) + Q²`. The source — GSM 203, book page 283 (the
+statement page; PDF page index 293 of the preliminary version in circulation) —
+prints `(√MN + √M Q + √N Q + Q²)(log x)‖f‖₂‖g‖₂` with the second and third
+radicals' vinculums extending over `M` and `N` **only**: the true bracket is
+`√(MN) + Q√M + Q√N + Q²`. The extraction that fed the registration misread the
+vinculum extents. Evidence: the glyph-level check of the rendered page in
+Brief 61 (recorded in `docs/sg_character_large_sieve.md` §17.2), the proof's
+own expansion `√((M+Q²)(N+Q²))` — whose radicals carry `Q²`, resolving to
+`Q√M` with no algebra path to `√(MQ)` — the book's own application in
+Corollary 26.7 (book page 285), where the per-dyadic-block middle term prints
+as `2^{j/2}Q` with no radical over the `Q`, and the reviewer's numerical test
+(`review/independent_scoring/typeII-bracket-test.py`), whose rising ratios
+indicate the frozen form is false for every constant. The frozen form is
+strictly stronger than the theorem since `√(MQ) ≤ Q√M` for `Q ≥ 1`.
+Correction mechanism, following the `largeSieve_obligation` →
+`largeSieveUniform_obligation` precedent: the frozen registration stays
+bit-identical; the corrected registration
+`typeIICharacterSumCorrected_obligation` lives alongside it in
+`lean/PsiQ2/SophieGermain/LowerBound/TypeIIBridge.lean` and is discharged as
+`typeIICharacterSumCorrected_holds` (explicit constant 150). The downstream
+consumption re-audit is `docs/sg_character_large_sieve.md` §18: every use
+survives, the supply side verbatim intact. Frozen material untouched; this
+entry is the correction.
