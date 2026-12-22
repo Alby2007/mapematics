@@ -1596,4 +1596,160 @@ theorem twisted_second_moment (M Q : ℕ) (hM : 1 ≤ M) (hQ : 1 ≤ Q) (α t : 
 
 end SieveBridge
 
+section FirstMoment
+
+/-- **The weighted first moment becomes two second moments** — step 7 of the
+fixed arrangement, machine-checked: for each fixed `t`, Cauchy–Schwarz over
+the sigma finset of primitive characters, with the weight `q/φ(q)` split as
+`√w·√w`. The two second-moment factors are exactly the objects bounded by
+`twisted_second_moment`. -/
+theorem twisted_first_moment_cs (M N Q : ℕ) (α t : ℝ) (f g : ℕ → ℂ) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖
+      ≤ Real.sqrt (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2) *
+        Real.sqrt (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive), ‖twistedG q N α t g χ‖ ^ 2) := by
+  -- abbreviations for the pointwise quantities
+  set w : ℕ → ℝ := fun q => (q : ℝ) / (Nat.totient q : ℝ) with hwdef
+  -- step 1: distribute the weight inside the character sum, pointwise in q
+  have hdist : ∀ q ∈ Finset.Icc 1 Q,
+      w q * ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖
+        = ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          w q * (‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖) := by
+    intro q _
+    rw [Finset.mul_sum]
+  -- step 2: rewrite the double sum as a sigma sum
+  have hsigma : ∑ q ∈ Finset.Icc 1 Q,
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          w q * (‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖)
+      = ∑ p ∈ (Finset.Icc 1 Q).sigma
+          (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive)),
+          w p.1 * (‖twistedF p.1 M α t f p.2‖ * ‖twistedG p.1 N α t g p.2‖) := by
+    rw [Finset.sum_sigma]
+  -- step 3: pointwise split w·F·G = (√w·F)·(√w·G)
+  have hsplit : ∀ p : (q : ℕ) × DirichletCharacter ℂ q,
+      w p.1 * (‖twistedF p.1 M α t f p.2‖ * ‖twistedG p.1 N α t g p.2‖)
+        = (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) *
+          (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) := by
+    intro p
+    have hwnn : (0 : ℝ) ≤ w p.1 := by
+      rw [hwdef]
+      positivity
+    have hwsqrt : Real.sqrt (w p.1) * Real.sqrt (w p.1) = w p.1 :=
+      Real.mul_self_sqrt hwnn
+    calc w p.1 * (‖twistedF p.1 M α t f p.2‖ * ‖twistedG p.1 N α t g p.2‖)
+        = (Real.sqrt (w p.1) * Real.sqrt (w p.1)) *
+          (‖twistedF p.1 M α t f p.2‖ * ‖twistedG p.1 N α t g p.2‖) := by
+          rw [hwsqrt]
+      _ = (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) *
+          (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) := by ring
+  -- step 4: Cauchy–Schwarz on the sigma finset
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq
+    ((Finset.Icc 1 Q).sigma
+      (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+        (fun χ => χ.IsPrimitive)))
+    (fun p => Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖)
+    (fun p => Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖)
+  -- step 5: the squared sums convert back to the weighted second moments
+  have hsqF : ∑ p ∈ (Finset.Icc 1 Q).sigma
+        (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive)),
+        (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) ^ 2
+      = ∑ q ∈ Finset.Icc 1 Q, w q *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2 := by
+    rw [Finset.sum_sigma]
+    apply Finset.sum_congr rfl
+    intro q _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro χ _
+    have hwnn : (0 : ℝ) ≤ w q := by
+      rw [hwdef]
+      positivity
+    calc (Real.sqrt (w q) * ‖twistedF q M α t f χ‖) ^ 2
+        = (Real.sqrt (w q)) ^ 2 * ‖twistedF q M α t f χ‖ ^ 2 := by ring
+      _ = w q * ‖twistedF q M α t f χ‖ ^ 2 := by rw [Real.sq_sqrt hwnn]
+  have hsqG : ∑ p ∈ (Finset.Icc 1 Q).sigma
+        (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive)),
+        (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) ^ 2
+      = ∑ q ∈ Finset.Icc 1 Q, w q *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedG q N α t g χ‖ ^ 2 := by
+    rw [Finset.sum_sigma]
+    apply Finset.sum_congr rfl
+    intro q _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro χ _
+    have hwnn : (0 : ℝ) ≤ w q := by
+      rw [hwdef]
+      positivity
+    calc (Real.sqrt (w q) * ‖twistedG q N α t g χ‖) ^ 2
+        = (Real.sqrt (w q)) ^ 2 * ‖twistedG q N α t g χ‖ ^ 2 := by ring
+      _ = w q * ‖twistedG q N α t g χ‖ ^ 2 := by rw [Real.sq_sqrt hwnn]
+  -- step 6: assemble — the first sum rewritten through sigma is the CS input
+  have hmain : ∑ q ∈ Finset.Icc 1 Q, w q *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖
+      = ∑ p ∈ (Finset.Icc 1 Q).sigma
+          (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive)),
+          (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) *
+          (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) := by
+    calc ∑ q ∈ Finset.Icc 1 Q, w q *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖
+        = ∑ q ∈ Finset.Icc 1 Q,
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            w q * (‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖) :=
+          Finset.sum_congr rfl hdist
+      _ = ∑ p ∈ (Finset.Icc 1 Q).sigma
+            (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive)),
+            w p.1 * (‖twistedF p.1 M α t f p.2‖ * ‖twistedG p.1 N α t g p.2‖) :=
+          hsigma
+      _ = ∑ p ∈ (Finset.Icc 1 Q).sigma
+            (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive)),
+            (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) *
+            (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) :=
+          Finset.sum_congr rfl fun p _ => hsplit p
+  -- step 7: square-root both sides of Cauchy–Schwarz
+  have hnn : (0 : ℝ) ≤ ∑ p ∈ (Finset.Icc 1 Q).sigma
+        (fun q => (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive)),
+        (Real.sqrt (w p.1) * ‖twistedF p.1 M α t f p.2‖) *
+        (Real.sqrt (w p.1) * ‖twistedG p.1 N α t g p.2‖) :=
+    Finset.sum_nonneg fun p _ => mul_nonneg
+      (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+      (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+  rw [hsqF, hsqG] at hcs
+  have hsqrt := Real.sqrt_le_sqrt hcs
+  rw [Real.sqrt_sq hnn] at hsqrt
+  have hSFnn : (0 : ℝ) ≤ ∑ q ∈ Finset.Icc 1 Q, w q *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2 :=
+    Finset.sum_nonneg fun q _ => mul_nonneg (by
+      rw [hwdef]; positivity) (Finset.sum_nonneg fun χ _ => sq_nonneg _)
+  rw [Real.sqrt_mul hSFnn] at hsqrt
+  rw [hmain]
+  exact hsqrt
+
+end FirstMoment
+
 end PsiQ2
