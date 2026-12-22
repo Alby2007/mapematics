@@ -1153,6 +1153,255 @@ theorem truncated_le_norm_integral (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤
 
 end MeanSquareAssembly
 
+section YIndependence
+
+/-- **The half-integer dominance** — `x + 1/2 ≤ x²` for `x ≥ 2`, the
+elementary input of the uniform exponential bound. -/
+theorem half_add_le_sq (x : ℝ) (hx : 2 ≤ x) : x + 1/2 ≤ x^2 := by nlinarith
+
+/-- **The uniform exponential bound** — `exp((1/log x)·log(y + 1/2)) ≤ e²`
+for `y ≤ x`, the `y`-independence input of the fixed arrangement's step 6:
+since `y + 1/2 ≤ x²`, the exponent is at most `(1/log x)·2·log x = 2`. -/
+theorem exp_logY_le_exp_two (x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x) :
+    Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) ≤ Real.exp 2 := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hyR : (y : ℝ) ≤ (x : ℝ) := by exact_mod_cast hyx
+  have h1 : (y : ℝ) + 1/2 ≤ (x : ℝ) + 1/2 := by linarith
+  have h2 : (x : ℝ) + 1/2 ≤ (x : ℝ) ^ 2 := half_add_le_sq (x : ℝ) hxR
+  have h3 : (y : ℝ) + 1/2 ≤ (x : ℝ) ^ 2 := h1.trans h2
+  have hpos : (0 : ℝ) < (y : ℝ) + 1/2 := by
+    have hym : (0 : ℝ) ≤ (y : ℝ) := Nat.cast_nonneg y
+    linarith
+  have hlog : Real.log ((y : ℝ) + 1/2) ≤ 2 * Real.log (x : ℝ) := by
+    have h4 : Real.log ((y : ℝ) + 1/2) ≤ Real.log ((x : ℝ) ^ 2) :=
+      Real.log_le_log hpos h3
+    have h5 : Real.log ((x : ℝ) ^ 2) = 2 * Real.log (x : ℝ) := by
+      rw [Real.log_pow]
+      ring
+    rw [h5] at h4
+    exact h4
+  apply Real.exp_le_exp.mpr
+  calc (1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)
+      ≤ (1 / Real.log (x : ℝ)) * (2 * Real.log (x : ℝ)) :=
+        mul_le_mul_of_nonneg_left hlog (by positivity)
+    _ = 2 := by field_simp
+
+/-- **Continuity of the twist factor in the real parameter** — the
+exponential of a continuous affine composite. -/
+theorem twistExp_continuous (α0 : ℝ) (m : ℕ) :
+    Continuous fun t : ℝ => twistExp α0 t m := by
+  unfold twistExp
+  fun_prop
+
+/-- **Continuity of the twisted sums in the real parameter** — finite sums
+of continuous twists. -/
+theorem twistedF_continuous (q M : ℕ) (α0 : ℝ) (f : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) :
+    Continuous fun t : ℝ => twistedF q M α0 t f χ := by
+  unfold twistedF
+  apply continuous_finsetSum
+  intro m hm
+  exact continuous_const.mul (twistExp_continuous α0 m)
+
+theorem twistedG_continuous (q N : ℕ) (α0 : ℝ) (g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) :
+    Continuous fun t : ℝ => twistedG q N α0 t g χ := by
+  unfold twistedG
+  apply continuous_finsetSum
+  intro n hn
+  exact continuous_const.mul (twistExp_continuous α0 n)
+
+/-- **The pointwise integrand bound with the max-denominator** — the
+arrangement's `1/|α + it| ≤ 1/max{α, |t|}` composed with the exponential
+bound, pointwise in `t`. -/
+theorem integrand_norm_le_max_form (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q) (t : ℝ) :
+    ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+        ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+        (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+          ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)
+      ≤ ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+        ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+        (Real.exp 2 / max (1 / Real.log (x : ℝ)) |t|) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hα : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  have hE := exp_logY_le_exp_two x y hx hyx
+  have hmaxle := path_norm_ge_max (1 / Real.log (x : ℝ)) t hα
+  have hmaxpos : (0 : ℝ) < max (1 / Real.log (x : ℝ)) |t| :=
+    lt_of_lt_of_le hα (le_max_left _ _)
+  have hpathpos : (0 : ℝ) < ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖ :=
+    lt_of_lt_of_le hmaxpos hmaxle
+  have he2nn : (0 : ℝ) ≤ Real.exp 2 := by positivity
+  have step1 : Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+        ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖
+      ≤ Real.exp 2 / ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖ :=
+    (div_le_div_iff_of_pos_right hpathpos).mpr hE
+  have step2 : Real.exp 2 / ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖
+      ≤ Real.exp 2 / max (1 / Real.log (x : ℝ)) |t| :=
+    div_le_div_of_nonneg_left he2nn hmaxpos hmaxle
+  have step12 := step1.trans step2
+  exact mul_le_mul_of_nonneg_left step12
+    (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
+/-- **The uniform-in-`y` truncated bound** — the arrangement's step 6
+discharge: after the exponential and denominator bounds, nothing on the
+right depends on `y` any more. -/
+theorem truncated_le_uniform (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q)
+    (hf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ‖∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)‖
+      ≤ (Real.exp 2 / (2 * Real.pi)) *
+          (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|) +
+        (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hyR : (y : ℝ) ≤ (x : ℝ) := by exact_mod_cast hyx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hα : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  have h0 := truncated_le_norm_integral q M N x y hx hyx f g χ hf hg
+  have hab : -((x : ℝ) ^ 2) ≤ (x : ℝ) ^ 2 := by
+    have hxnn : (0 : ℝ) ≤ (x : ℝ) ^ 2 := sq_nonneg _
+    linarith
+  -- continuity and integrability of both integrands
+  have hmaxpos_t : ∀ t : ℝ, (0 : ℝ) < max (1 / Real.log (x : ℝ)) |t| :=
+    fun t => lt_of_lt_of_le hα (le_max_left _ _)
+  have hpathpos_t : ∀ t : ℝ, (0 : ℝ) < ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖ :=
+    fun t => lt_of_lt_of_le (hmaxpos_t t) (path_norm_ge_max _ t hα)
+  have hFnorm : Continuous fun t : ℝ => ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ :=
+    (twistedF_continuous q M _ f χ).norm
+  have hGnorm : Continuous fun t : ℝ => ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ :=
+    (twistedG_continuous q N _ g χ).norm
+  have hpathnorm : Continuous fun t : ℝ => ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖ := by
+    have hpath : Continuous fun t : ℝ => (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) := by
+      fun_prop
+    exact hpath.norm
+  have hint1 : IntervalIntegrable (fun t : ℝ =>
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+            ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖))
+      MeasureTheory.volume (-((x : ℝ) ^ 2)) ((x : ℝ) ^ 2) := by
+    apply Continuous.intervalIntegrable
+    exact (hFnorm.mul hGnorm).mul (continuous_const.div hpathnorm (fun t =>
+      ne_of_gt (hpathpos_t t)))
+  have hint2 : IntervalIntegrable (fun t : ℝ =>
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp 2 / max (1 / Real.log (x : ℝ)) |t|))
+      MeasureTheory.volume (-((x : ℝ) ^ 2)) ((x : ℝ) ^ 2) := by
+    apply Continuous.intervalIntegrable
+    have hmaxcont : Continuous fun t : ℝ => max (1 / Real.log (x : ℝ)) |t| := by
+      fun_prop
+    exact (hFnorm.mul hGnorm).mul (continuous_const.div hmaxcont (fun t =>
+      ne_of_gt (hmaxpos_t t)))
+  -- the integral comparison
+  have hcmp : (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+            ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖))
+      ≤ ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp 2 / max (1 / Real.log (x : ℝ)) |t|) :=
+    intervalIntegral.integral_mono_on hab hint1 hint2 (fun t _ =>
+      integrand_norm_le_max_form q M N x y hx hyx f g χ t)
+  -- the max-form integral equals e2 times the bare integral, pointwise algebra
+  have hrewrite : ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp 2 / max (1 / Real.log (x : ℝ)) |t|)
+      = Real.exp 2 * ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+          max (1 / Real.log (x : ℝ)) |t| := by
+    rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro t _
+    ring
+  -- the error monotonicity in y
+  have hypos : (0 : ℝ) < (y : ℝ) + 1/2 := by
+    have hym : (0 : ℝ) ≤ (y : ℝ) := Nat.cast_nonneg y
+    linarith
+  have hxhalf : (0 : ℝ) < (x : ℝ) ^ 2 := by positivity
+  have herr : (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖)
+      ≤ (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    apply (div_le_div_iff_of_pos_right hxhalf).mpr
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    linarith
+  -- assembly
+  calc ‖∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)‖
+      ≤ (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+            ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+            (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+              ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)) / (2 * Real.pi) +
+          (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+            (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := h0
+    _ ≤ (Real.exp 2 * ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+            ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+            max (1 / Real.log (x : ℝ)) |t|) / (2 * Real.pi) +
+          (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+            (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+        have hdivle : (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+                (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+                  ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)) / (2 * Real.pi)
+            ≤ (Real.exp 2 * ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+                max (1 / Real.log (x : ℝ)) |t|) / (2 * Real.pi) := by
+          rw [← hrewrite]
+          apply (div_le_div_iff_of_pos_right (by positivity : (0 : ℝ) < 2 * Real.pi)).mpr
+          exact hcmp
+        exact add_le_add hdivle herr
+    _ = (Real.exp 2 / (2 * Real.pi)) *
+          (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|) +
+          (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+            (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+        ring
+
+/-- **The maximum discharge** — the uniform bound applies at every
+truncation point, so it applies to their maximum. This is the exact point
+where the maximum over `y` leaves the estimate. -/
+theorem maxTruncated_le_uniform (q M N x : ℕ) (hx : 2 ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q)
+    (hf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    maxTruncatedCharSum q x (dirichletConvC f g) χ
+      ≤ (Real.exp 2 / (2 * Real.pi)) *
+          (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+              ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+              max (1 / Real.log (x : ℝ)) |t|) +
+        (8 * Real.exp 2 * ((x : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+  unfold maxTruncatedCharSum
+  apply Finset.sup'_le
+  intro y hy
+  have hyx : y ≤ x := by
+    have : y < x + 1 := Finset.mem_range.mp hy
+    omega
+  exact truncated_le_uniform q M N x y hx hyx f g χ hf hg
+
+end YIndependence
+
+
 
 
 end
