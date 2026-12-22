@@ -1885,7 +1885,6 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.Vaughan.dirichletConvC_add_left
 #print axioms PsiQ2.Vaughan.dirichletConvC_add_left_fun
 #print axioms PsiQ2.Vaughan.dirichletConvC_apply_zero
-#print axioms PsiQ2.Vaughan.dirichletConvC_apply_zero'
 #print axioms PsiQ2.Vaughan.dirichletConvC_assoc
 #print axioms PsiQ2.Vaughan.dirichletConvC_assoc_fun
 #print axioms PsiQ2.Vaughan.dirichletConvC_comm
@@ -1923,7 +1922,7 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.Vaughan.moebius_conv_one_eq_delta
 #print axioms PsiQ2.Vaughan.moebius_conv_one_eq_delta_fun
 #print axioms PsiQ2.Vaughan.moebius_sum_divisors
-#print axioms PsiQ2.Vaughan.nnreal_coe_sup'
+#print axioms PsiQ2.Vaughan.nnreal_coe_sup_eq
 #print axioms PsiQ2.Vaughan.norm_truncMangoldtAbove_le
 #print axioms PsiQ2.Vaughan.norm_truncMoebiusAbove_le_one
 #print axioms PsiQ2.Vaughan.oneConvTruncMangoldtAbove_eq_zero_of_le

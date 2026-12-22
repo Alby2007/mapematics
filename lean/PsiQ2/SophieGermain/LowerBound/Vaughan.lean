@@ -1188,6 +1188,8 @@ the full maximum `max_{y≤x}` (the direction the corollary consumes), and
 the decomposition distributes inside the maximum at the cost of the sum
 over blocks — max of a sum ≤ sum of maxes, exact finite algebra. -/
 
+/-- **The restriction inside the frozen sum is `coprimeInd`** — exact
+rewriting of `restrictedTwistedSum` as a twisted sum of `c·1_{(·,r)=1}`. -/
 theorem restrictedTwistedSum_eq_plain (q y : ℕ) (c : ℕ → ℂ) (χ : DirichletCharacter ℂ q) (r : ℕ) :
     restrictedTwistedSum q y c χ r =
       ∑ n ∈ Finset.range (y + 1),
@@ -1197,7 +1199,9 @@ theorem restrictedTwistedSum_eq_plain (q y : ℕ) (c : ℕ → ℂ) (χ : Dirich
   intro n hn
   by_cases hcop : Nat.Coprime n r <;> simp [hcop]
 
-theorem nnreal_coe_sup' (s : Finset ℕ) (hs : s.Nonempty) (f : ℕ → ℝ≥0) :
+/-- **The coercion `ℝ≥0 → ℝ` commutes with `Finset.sup'`** — bookkeeping for
+the windowed maximum, which the frozen definition takes in `ℝ≥0`. -/
+theorem nnreal_coe_sup_eq (s : Finset ℕ) (hs : s.Nonempty) (f : ℕ → ℝ≥0) :
     ((s.sup' hs f : ℝ≥0) : ℝ) = s.sup' hs (fun y => (f y : ℝ)) := by
   have gsup : ∀ x y : ℝ≥0, ((x ⊔ y : ℝ≥0) : ℝ) = (x : ℝ) ⊔ (y : ℝ) := by
     intro x y
@@ -1210,6 +1214,9 @@ theorem nnreal_coe_sup' (s : Finset ℕ) (hs : s.Nonempty) (f : ℕ → ℝ≥0)
       rw [sup_eq_left.mpr h']
   exact Finset.apply_sup'_eq_sup'_comp hs (fun v : ℝ≥0 => (v : ℝ)) gsup
 
+/-- **Windowed ≤ full** — the frozen windowed maximum is at most the maximum
+over all `y ≤ x` of the coprimality-restricted sequence. A comparison of
+finite maxima, for any sequence `c`. -/
 theorem windowedMaxRestricted_le_maxTruncated (q x : ℕ) (c : ℕ → ℂ)
     (χ : DirichletCharacter ℂ q) (r : ℕ) :
     windowedMaxRestricted q x c χ r ≤
@@ -1237,21 +1244,20 @@ theorem windowedMaxRestricted_le_maxTruncated (q x : ℕ) (c : ℕ → ℂ)
     change ((⊥ : ℝ≥0) : ℝ) ≤ _
     rw [show ((⊥ : ℝ≥0) : ℝ) = 0 from rfl]
     exact hnn
-  · rw [← Finset.sup'_eq_sup hnemp, nnreal_coe_sup' _ hnemp]
+  · rw [← Finset.sup'_eq_sup hnemp, nnreal_coe_sup_eq _ hnemp]
     apply Finset.sup'_le
     intro y hy
     rw [coe_nnnorm]
     exact key y hy
 
+/-- `Λ♭(0) = 0` — the divisor set of `0` is empty. -/
 theorem lambdaFlat_apply_zero (U V : ℝ) : lambdaFlat U V 0 = 0 := by
   unfold lambdaFlat
   rw [Nat.divisors_zero, Finset.sum_empty]
 
-theorem dirichletConvC_apply_zero' (f g : ℕ → ℂ) : dirichletConvC f g 0 = 0 := by
-  unfold dirichletConvC
-  rw [Nat.divisors_zero, Finset.sum_empty]
-
--- the per-y twisted sum equality, full range including n = 0
+/-- **The decomposition under a twisted sum** — for `y ≤ x`, the dyadic
+decomposition of `Λ♭·1_{(·,r)=1}` summed against `χ` over `n ≤ y`, including
+the vanishing term `n = 0`. Exact finite algebra. -/
 theorem twistedSum_eq_sum_conv (q x y : ℕ) (U V : ℝ) (r : ℕ) (χ : DirichletCharacter ℂ q)
     (hx : 1 ≤ x) (hy : y ≤ x) :
     ∑ n ∈ Finset.range (y + 1), (lambdaFlat U V n * coprimeInd r n) * χ (n : ZMod q) =
@@ -1270,11 +1276,14 @@ theorem twistedSum_eq_sum_conv (q x y : ℕ) (U V : ℝ) (r : ℕ) (χ : Dirichl
     symm
     apply Finset.sum_eq_zero
     intro j hj
-    rw [dirichletConvC_apply_zero']
+    rw [dirichletConvC_apply_zero]
     exact zero_mul _
   · have hdecomp := lambdaFlat_dyadic_decomposition U V r x n hx hnpos hnx
     rw [hdecomp, Finset.sum_mul]
 
+/-- **The decomposition inside the maximum** — the maximal twisted sum of
+`Λ♭·1_{(·,r)=1}` is at most the sum over blocks of the block maxima (max of a
+sum ≤ sum of maxima). -/
 theorem maxTruncated_decomposition_le (q x : ℕ) (U V : ℝ) (r : ℕ)
     (χ : DirichletCharacter ℂ q) (hx : 1 ≤ x) :
     maxTruncatedCharSum q x (fun n => lambdaFlat U V n * coprimeInd r n) χ ≤

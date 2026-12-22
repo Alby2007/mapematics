@@ -1,6 +1,6 @@
 # PsiQ2 statement fingerprint
 # pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
-# entries: 3141
+# entries: 3140
 @@DECL PsiQ2.AAIStatement
 Prop
 @@VALUE
@@ -6530,9 +6530,6 @@ Eq.{1} (PsiQ2.Vaughan.deltaSeq 0) 0
 @@DECL PsiQ2.Vaughan.dirichletConvC_apply_zero
 ∀ (f g : ℕ → ℂ), Eq.{1} (PsiQ2.dirichletConvC f g 0) 0
 @@END
-@@DECL PsiQ2.Vaughan.dirichletConvC_apply_zero'
-∀ (f g : ℕ → ℂ), Eq.{1} (PsiQ2.dirichletConvC f g 0) 0
-@@END
 @@DECL PsiQ2.Vaughan.dirichletConvC_assoc
 ∀ (f g h : ℕ → ℂ) (n : ℕ),
   Eq.{1} (PsiQ2.dirichletConvC (PsiQ2.dirichletConvC f g) h n)
@@ -6739,7 +6736,7 @@ Eq.{1} (PsiQ2.dirichletConvC PsiQ2.Vaughan.moebiusSeq PsiQ2.Vaughan.oneSeq) PsiQ
 @@DECL PsiQ2.Vaughan.moebius_sum_divisors
 ∀ (n : ℕ), Eq.{1} (∑ i ∈ n.divisors, ArithmeticFunction.moebius i) (ite.{1} (Eq.{1} n 1) 1 0)
 @@END
-@@DECL PsiQ2.Vaughan.nnreal_coe_sup'
+@@DECL PsiQ2.Vaughan.nnreal_coe_sup_eq
 ∀ (s : Finset.{0} ℕ) (hs : Finset.Nonempty.{0} s) (f : ℕ → NNReal),
   Eq.{1} (↑(Finset.sup'.{0, 0} s hs f)) (Finset.sup'.{0, 0} s hs fun y => ↑(f y))
 @@END
