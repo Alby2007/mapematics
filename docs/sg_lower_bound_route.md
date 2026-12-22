@@ -800,3 +800,18 @@ elementary, explicit, unconditional. The coprime large sieve part 1 itself is
 **not** proved: the WS3 entry condition now holds and the dyadic-absorption
 assembly is the immediate next workstream. Nothing distributional, nothing
 about primes in progressions; Siegel–Walfisz untouched. Pointer note only.
+
+### 4.5j Bridge note (2026-12-22, Brief 55)
+
+Brief 55 attempted the coprime large sieve part 1 assembly and closed in its
+spec's fracture state: **unproved, no Lean written, obstruction documented**
+(`docs/sg_character_large_sieve.md` §12). The documented obstruction is
+structural, not a constant-care issue: any arrangement through per-level
+divisor expansions carries an intrinsic logarithm (the divisor-chain sum is
+genuinely `~τ(e)·Y·log Y`), while the theorem itself is numerically confirmed
+at the exact `Q(Q+N)` shape. The variance identity, conductor reorganization,
+imprimitive expansion, divisor arithmetic L1–L7, and the character sieve all
+remain proved; nothing distributional is touched; the Brun survivor lower
+bound remains the project's only unconditional lower-bound result. The next
+step is literature extraction of the classical proof, not further
+reconstruction. Pointer note only.

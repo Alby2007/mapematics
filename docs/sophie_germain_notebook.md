@@ -1942,3 +1942,46 @@ downstream remain open.
   project has attempted — was not entered in this brief's session and is the
   immediate next workstream's content. The sharp sieve constant, the
   type-II estimate, and Siegel–Walfisz are all untouched, exactly as before.
+
+## Brief 55 — fracture, honestly recorded: the expansion arrangement is structurally insufficient
+
+Brief 55 was the single-theorem assembly brief: the coprime large sieve part 1
+at the exact `C₁·Q(Q+N)·Σ‖aₙ‖²` shape. It ended in the fracture its own spec
+contemplated — **nothing is proved, no Lean was written, and the failure is
+documented rather than papered over**. The full record is
+`docs/sg_character_large_sieve.md` §12.
+
+- **What was established on paper** (§12.1–12.7). The normalization resolves
+  favorably: the `φ(q)`-weighted target converts through the machine-checked
+  variance identity into the unweighted character sum at zero cost. The chain
+  after the variance identity, conductor reorganization, and imprimitive
+  expansion is solid bookkeeping. One half of the sieve bracket — the `Q²`
+  part — provably closes: the dyadic block sums converge geometrically and
+  the mass weight `Σ_{e|n} τ(e)/e² ≤ ζ(2)²` is a clean absolute constant.
+
+- **Why it fractally fails anyway** (§12.8, the bounded-scope attack). The
+  `N`-part of the bracket leaks `(1+log Q)²` through the small-dilation
+  channels, and the bounded-scope investigation proved this is **intrinsic**:
+  the divisor-chain sum `Σ_{k≤Y} τ(ek)` genuinely has size `~τ(e)·Y·log Y`
+  (numerically confirmed at ratio 1.0–3.1), so one power of logarithm survives
+  *any* refinement of the estimates. Meanwhile the theorem itself is
+  numerically confirmed at the exact `Q(Q+N)` shape (ratio stable at
+  0.02–0.06 across doubling for every adversarial sequence family tested).
+  Conclusion: **no arrangement passing through per-level divisor expansions
+  can prove it** — the correct classical arrangement must work differently.
+  Two further structural facts were isolated: pointwise induced/primitive
+  comparison is false (cancellation-breaking gives ratios up to 170×), but
+  character-averaged induced mass is conserved (mean ratio 0.5–1.2); and the
+  target admits the exact character-free form
+  `Σ_q φ(q)·Σ_{(a,q)=1}|Z(q,a)|² − Σ_q|X_q|²`.
+
+- **The honesty frame, unchanged.** The coprime large sieve part 1 is
+  unproved. There is no Bombieri–Vinogradov estimate, no type-II machinery,
+  no new lower bound for prime pairs, no infinitude result for Sophie
+  Germain primes anywhere in this project. **The Brun survivor lower bound
+  remains the project's only unconditional lower-bound result.** The
+  machine-checked pieces (variance identity, conductor reorganization,
+  imprimitive expansion, divisor arithmetic L1–L7, character sieve at both
+  constant forms) remain proved and available; whether the correct
+  arrangement consumes them or orphans them is a question the literature
+  extraction of the next brief answers with evidence, not sentiment.
