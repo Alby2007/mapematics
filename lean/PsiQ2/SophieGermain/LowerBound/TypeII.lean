@@ -548,6 +548,135 @@ theorem rectangle_factorization (q M N y : ℕ) (f g : ℕ → ℂ)
   rw [twistedF, twistedG]
   ring
 
+section ExpansionError
+
+/-- **The indicator conversion**: the natural cutoff `a ≤ y` agrees with the
+real ratio cutoff `a/Y < 1` at the half-integer — the pointwise bridge from
+the rearranged sum to the Perron input. -/
+theorem indicator_eq_ratio_ite (y a : ℕ) :
+    (if a ≤ y then (1 : ℂ) else 0) = (if ((a : ℝ) / ((y : ℝ) + 1/2)) < 1 then (1 : ℂ) else 0) := by
+  have hYpos : (0 : ℝ) < (y : ℝ) + 1/2 := by
+    have hym : (0 : ℝ) ≤ (y : ℝ) := Nat.cast_nonneg y
+    linarith
+  have heq : (a ≤ y) ↔ ((a : ℝ) / ((y : ℝ) + 1/2)) < 1 := by
+    rw [div_lt_one hYpos]
+    constructor
+    · intro h
+      have h1 : (a : ℝ) ≤ (y : ℝ) := by exact_mod_cast h
+      linarith
+    · intro h
+      by_contra hc
+      have hlt : y < a := by omega
+      have h2 : (y : ℝ) + 1 ≤ (a : ℝ) := by exact_mod_cast hlt
+      linarith
+  by_cases h : a ≤ y
+  · rw [ite_eq_left h, ite_eq_left (heq.mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun hlt => h (heq.mpr hlt))]
+
+/-- **The per-pair Perron error bound** — the verbatim application of
+`perron_lemma` at `α = 1/log x`, `T = x²`, ratio `mn/Y`, simplified through
+the discretization bounds: the numerator `(Y/mn)^{1/log x}` is at most `e²`
+and the log-separation is at least `1/(4Y)`, so each pair's error is at most
+`8e²Y/x²`. The ratio is never `1` (the integrality non-collision), so
+`perron_lemma` applies unconditionally. -/
+theorem per_pair_perron_error (x y m n : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (hm : 1 ≤ m) (hn : 1 ≤ n) :
+    ‖(if m * n ≤ y then (1 : ℂ) else 0) -
+        perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖
+      ≤ 8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2 := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxpos : (0 : ℝ) < (x : ℝ) := by linarith
+  have hxne : (x : ℝ) ≠ 0 := ne_of_gt hxpos
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := by
+    apply Real.log_pos
+    linarith
+  have hα : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  have hT : (1 : ℝ) ≤ (x : ℝ) ^ 2 := by nlinarith [hxR]
+  have hmposR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hnposR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  have hcast : ((m * n : ℕ) : ℝ) = (m : ℝ) * (n : ℝ) := Nat.cast_mul m n
+  have hmnpos : (0 : ℝ) < ((m * n : ℕ) : ℝ) := by
+    rw [hcast]
+    positivity
+  have hmnne : ((m * n : ℕ) : ℝ) ≠ 0 := ne_of_gt hmnpos
+  have hYpos : (0 : ℝ) < (y : ℝ) + 1/2 := by
+    have hym : (0 : ℝ) ≤ (y : ℝ) := Nat.cast_nonneg y
+    linarith
+  have hYne : ((y : ℝ) + 1/2) ≠ 0 := ne_of_gt hYpos
+  have hratiopos : (0 : ℝ) < ((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2) := div_pos hmnpos hYpos
+  have hratione : ((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2) ≠ 1 := by
+    intro h1
+    have key := half_int_ne_nat y (m * n)
+    apply key
+    have h2 : ((m * n : ℕ) : ℝ) = (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) * ((y : ℝ) + 1/2) := by
+      rw [div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ hYne, mul_one]
+    rw [h1] at h2
+    linarith [h2]
+  -- The numerator simplification: the exponent sign flip and the `e²` bound.
+  have hexpflip : -(1 / Real.log (x : ℝ)) * Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+      = (1 / Real.log (x : ℝ)) * Real.log (((y : ℝ) + 1/2) / ((m * n : ℕ) : ℝ)) := by
+    have hlogflip : Real.log (((y : ℝ) + 1/2) / ((m * n : ℕ) : ℝ))
+        = -Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) := by
+      rw [Real.log_div hYne hmnne, Real.log_div hmnne hYne]
+      ring
+    rw [hlogflip]
+    ring
+  have hmn1 : 1 ≤ m * n := Nat.mul_le_mul hm hn
+  have hnum := numerator_bound x hx hyx (m * n) hmn1
+  have hexpbound : Real.exp (-(1 / Real.log (x : ℝ)) *
+        Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))) ≤ Real.exp 2 := by
+    rw [hexpflip]
+    exact hnum
+  -- The log-separation in the needed sign.
+  have hlogflip2 : Real.log (((y : ℝ) + 1/2) / ((m * n : ℕ) : ℝ))
+      = -Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) := by
+    rw [Real.log_div hYne hmnne, Real.log_div hmnne hYne]
+    ring
+  have hsep0 := log_separation_half y (m * n) hmn1
+  have hsep : (1 : ℝ) / (4 * ((y : ℝ) + 1/2))
+      ≤ |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))| := by
+    rw [hlogflip2, abs_neg] at hsep0
+    exact hsep0
+  -- The denominator chain.
+  have hlogpos : (0 : ℝ) < |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))| := by
+    have h1 : 0 < (1 : ℝ) / (4 * ((y : ℝ) + 1/2)) := by positivity
+    linarith [hsep]
+  have hden0 : (x : ℝ) ^ 2 * (1 / (4 * ((y : ℝ) + 1/2)))
+      ≤ (x : ℝ) ^ 2 * |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))| := by
+    apply mul_le_mul_of_nonneg_left hsep
+    positivity
+  have hden : (x : ℝ) ^ 2 * (1 / (4 * ((y : ℝ) + 1/2)))
+      ≤ max 1 ((x : ℝ) ^ 2 * |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))|) :=
+    hden0.trans (le_max_right _ _)
+  have hmaxpos : (0 : ℝ) < max 1 ((x : ℝ) ^ 2 *
+      |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))|) :=
+    lt_of_lt_of_le one_pos (le_max_left _ _)
+  have he2 : (0 : ℝ) ≤ 2 * Real.exp 2 := by positivity
+  have hD'pos : (0 : ℝ) < (x : ℝ) ^ 2 * (1 / (4 * ((y : ℝ) + 1/2))) := by positivity
+  -- The main chain.
+  have hp := perron_lemma (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ))
+    ((x : ℝ) ^ 2) hratiopos hratione hα hT
+  rw [indicator_eq_ratio_ite y (m * n), norm_sub_rev]
+  calc ‖perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2) -
+        if ((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2) < 1 then (1 : ℂ) else 0‖
+      ≤ 2 * Real.exp (-(1 / Real.log (x : ℝ)) *
+          Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))) /
+        max 1 ((x : ℝ) ^ 2 * |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))|) := hp
+    _ ≤ 2 * Real.exp 2 / max 1 ((x : ℝ) ^ 2 *
+          |Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))|) := by
+        apply (div_le_div_iff_of_pos_right hmaxpos).mpr
+        apply mul_le_mul_of_nonneg_left hexpbound
+        norm_num
+    _ ≤ 2 * Real.exp 2 / ((x : ℝ) ^ 2 * (1 / (4 * ((y : ℝ) + 1/2)))) :=
+        div_le_div_of_nonneg_left he2 hD'pos hden
+    _ = 8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2 := by
+        have h4Yne : 4 * ((y : ℝ) + 1/2) ≠ 0 := by positivity
+        have hx2ne : (x : ℝ) ^ 2 ≠ 0 := by positivity
+        field_simp
+        ring
+
+end ExpansionError
+
 end
 
 end PsiQ2
