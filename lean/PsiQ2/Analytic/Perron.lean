@@ -920,6 +920,42 @@ theorem perronMean_sub_one_le_small (y α T : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
         linarith
     _ = 3 * Real.exp (α * |Real.log y|) / Real.pi := by ring
 
+/-- The trivial vertical mean bound, no contour needed: pointwise numerator
+`exp(-α·log y)`, denominator at least `α`, length `2T`. Valid for every `y`
+in every regime — the `α ≥ T` case's only input. -/
+theorem perronMean_norm_le (y α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
+    ‖perronMean y α T‖ ≤ T * Real.exp (-α * Real.log y) / (Real.pi * α) := by
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpt : ∀ t : ℝ, ‖perronIntegrand y ((α:ℂ) + t*I)‖ ≤
+      Real.exp (-α * Real.log y) / α := by
+    intro t
+    have hre : ((α:ℂ) + t*I).re = α := by simp
+    have hdenom := perron_vertical_norm_ge α t hα
+    rw [perronIntegrand_norm_eq, hre]
+    exact div_le_div_of_nonneg_left (Real.exp_nonneg _) hα hdenom
+  have hab : -T ≤ T := le_trans (neg_nonpos.mpr hT.le) hT.le
+  have hstep : ‖∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I)‖ ≤
+      ∫ t in (-T)..T, Real.exp (-α * Real.log y) / α := by
+    apply intervalIntegral.norm_integral_le_of_norm_le hab
+    · filter_upwards with t _
+      exact hpt t
+    · exact continuous_const.intervalIntegrable _ _
+  rw [intervalIntegral.integral_const] at hstep
+  simp only [smul_eq_mul, sub_neg_eq_add] at hstep
+  have hn2 : ‖(2 : ℂ) * (Real.pi : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul]
+    simp [abs_of_pos hpi]
+  unfold perronMean
+  rw [norm_div, hn2]
+  have heq : (T + T) * (Real.exp (-α * Real.log y) / α) = 2 * T * Real.exp (-α * Real.log y) / α := by
+    ring
+  rw [heq] at hstep
+  have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
+  calc ‖∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I)‖/(2*Real.pi)
+      ≤ (2 * T * Real.exp (-α * Real.log y) / α)/(2*Real.pi) :=
+        (div_le_div_iff_of_pos_right h2pi).mpr hstep
+    _ = T * Real.exp (-α * Real.log y) / (Real.pi * α) := by ring
+
 end
 
 end PsiQ2
