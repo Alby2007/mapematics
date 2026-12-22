@@ -646,6 +646,34 @@ theorem vaughan_identity (U V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
 
 end VaughanIdentity
 
+section LambdaSharp
+
+/-! ## The complement `lambdaSharp`
+
+The object the type-I brief consumes: everything in `Λ` except the type-II
+piece `Λ♭`. *Convention record* (§19.1): the book's `Λ♯` ((23.10), book page
+237) is only the two type-I pieces `μ_{≤V} ∗ log − (Λ_{≤U} ∗ μ_{≤V}) ∗ 1`;
+the complement `Λ − Λ♭` additionally carries `Λ_{≤U}`, three short pieces.
+The project name `lambdaSharp` is the **complement**, not the book's `Λ♯` —
+the difference is the `Λ_{≤U}` summand, recorded here and in §19.1. -/
+
+/-- **The complement of `Λ♭`** — `Λ − Λ♭` pointwise, the object whose pieces
+are all of type-I or trivially bounded shape. -/
+def lambdaSharp (U V : ℝ) (n : ℕ) : ℂ := mangoldtSeq n - lambdaFlat U V n
+
+/-- **The complement is the three short pieces** — the rearrangement of
+`vaughan_identity`: `Λ − Λ♭ = Λ_{≤U} + (μ_{≤V} ∗ log) − ((μ_{≤V} ∗ Λ_{≤U}) ∗ 1)`.
+Exact algebra, no content beyond the identity itself. -/
+theorem lambdaSharp_eq_short_pieces (U V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
+    lambdaSharp U V n = truncMangoldtBelow U n +
+      dirichletConvC (truncMoebiusBelow V) logSeq n -
+      dirichletConvC (dirichletConvC (truncMoebiusBelow V) (truncMangoldtBelow U)) oneSeq n := by
+  unfold lambdaSharp
+  have h := vaughan_identity U V hn
+  linear_combination h
+
+end LambdaSharp
+
 end Vaughan
 
 end
