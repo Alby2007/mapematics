@@ -1908,3 +1908,44 @@ actually needed.
    irrelevant to its correctness — his proof note ("works exactly like the
    various proofs… Dirichlet characters") describes a needlessly complicated
    path for part 1, but is accurate for part 2, where his mind clearly was.
+
+### §13.8 WS1 item 3 — Harper's consumption sites, read in full
+
+*Proposition 7.4 and the sketch proof in `tmp/harper2.pdf` pp. 13–15, read at
+the exact lines.*
+
+**The chain.** Proposition 7.4 bounds the type-II bilinear deviation
+`max_{(a,q)=1}|Σ_{uv≡a(q)}uv − (1/φ(q))Σ_{(uv,q)=1}uv|` summed over `q ≤ Q`,
+by `(Q + √(QU)log²(QUV) + √(UV)log³Q/R)·‖u‖₂‖v‖₂` (weaker form, sufficient
+for BV). The proof structure:
+
+1. The coprime class `uv ≡ a (q)` is reparametrized as `u ≡ h (q)`,
+   `v ≡ ah⁻¹ (q)` with `(h,q)=1` — exact, a bijection on coprime classes.
+2. Triangle inequality in `u`, then Cauchy–Schwarz separating the `u`-sum and
+   the `v`-sum.
+3. **The `v`-sum consumes Theorem 7.2 part 2** per dyadic block
+   `q ∈ (Q/2^{j+1}, Q/2^j]` — each block bounded `(Q/2^j + V log³Q/R)·‖v‖²`,
+   the geometric sum over `j` producing one extra logarithm
+   (`V log⁴Q/R` overall).
+4. **The `u`-sum consumes Theorem 7.2 part 1** — as a black box. The exact
+   text: "The first term can be bounded using the first part of the Coprime
+   Large Sieve, similarly as above, showing it is `(Q + U log Q)·Σ|u|²`".
+   The mean term is bounded trivially by `U log Q·‖u‖²` using
+   `Σ_{q≤Q} 1/φ(q) ≪ log Q` (the project's L2 row — confirming the Brief-54
+   consumption table correctly identified this input).
+
+**The critical consumption verdict.** Part 1 is consumed **purely as the
+variance inequality itself** — a black-box analytic input. Nothing in the
+type-II chain consumes the character-sum form `Σ_{χ≠χ₀}‖S(χ)‖²`, the
+primitive/primitive decomposition, or any piece of the proof internals. Harper
+does note that the *stronger* form of Proposition 7.4 "would require us to
+look inside the proof of Theorem 7.2" — but (a) he is explicit that the weaker
+form suffices for Bombieri–Vinogradov, and (b) the internals needed are those
+of the proof of part **2** (the equidistribution-improved variant), not of
+part 1.
+
+**Consequence.** The elementary Cauchy–Schwarz proof of part 1 recorded in
+§13.6 is *fully sufficient for the entire consumption chain* — no large sieve,
+no characters, no dilation machinery is needed downstream of part 1 anywhere
+in Harper's notes. The genuine analytic depth of the route to Bombieri–
+Vinogradov through these notes is exactly Theorem 7.2 part 2.
