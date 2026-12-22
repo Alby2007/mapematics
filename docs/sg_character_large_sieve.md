@@ -1949,3 +1949,173 @@ part 1.
 no characters, no dilation machinery is needed downstream of part 1 anywhere
 in Harper's notes. The genuine analytic depth of the route to Bombieri–
 Vinogradov through these notes is exactly Theorem 7.2 part 2.
+
+## §13.9 WS2 — the faithful extraction
+
+*Per the spec: the complete proof written out line by line in project
+notation, every index, weight, range and constant written down, and the four
+reading-guide questions answered explicitly. The extraction's central fact is
+not what the brief premise assumed: no sieve-based classical proof of part 1
+exists in any accessible source, because the statement is elementary. What
+follows is the complete proof — five lines — exactly as verified, followed by
+the four answers.*
+
+### §13.9.1 The exact statement (read, not recalled)
+
+Re-extracted from `tmp/harper2.pdf` p. 11 with positional fidelity this
+session:
+
+**Theorem 7.2 part 1 (Harper), verbatim.** Let `Q ≥ 1`, `M ∈ ℤ`, and
+`A = (aₙ)_{M<n≤M+N}` any sequence of complex numbers. Then
+
+```
+Σ_{q≤Q}  q · Σ_{1≤a≤q, (a,q)=1} | Z(q,a) − (1/φ(q))·Σ_{M<n≤M+N, (n,q)=1} aₙ |²
+     ≪  Q(Q+N) · Σ_{M<n≤M+N} |aₙ|²
+```
+
+where `Z(q,a) := Σ_{M<n≤M+N, n≡a (mod q)} aₙ`. The weight is `q` (plain) —
+confirmed by the layout extraction; the mean is the coprime-class mean
+`M_q := (1/φ(q))Σ_{(n,q)=1} aₙ`; the bracket is exactly `Q(Q+N)`; the constant
+is implicit (`≪`); uniformity is in all of `M, N, Q` and the sequence.
+
+### §13.9.2 The complete proof, line by line
+
+**Step 1** (variance expansion, exact). For each `q`:
+
+```
+Σ_{(a,q)=1} |Z(q,a) − M_q|²
+  = Σ_{(a,q)=1} |Z(q,a)|²  −  2·Re( M̄_q · Σ_{(a,q)=1} Z(q,a) )  +  φ(q)·|M_q|²
+  = Σ_{(a,q)=1} |Z(q,a)|²  −  φ(q)·|M_q|²
+  ≤ Σ_{(a,q)=1} |Z(q,a)|² ,
+```
+
+using `Σ_{(a,q)=1} Z(q,a) = Σ_{(n,q)=1} aₙ = φ(q)·M_q` — the coprime classes
+are summed over exactly the coprime integers because `n ≡ a (q)` with
+`(a,q)=1` forces `(n,q)=1` — so the cross-term is `−2φ(q)|M_q|²` and the
+completing term `+φ(q)|M_q|²` nets `−φ(q)|M_q|² ≤ 0`, which is discarded.
+
+**Step 2** (per-class Cauchy–Schwarz). For each coprime class `a`, the class
+`n ≡ a (mod q)` meets the window `(M, M+N]` in at most `⌊N/q⌋ + 1 ≤ N/q + 1`
+integers (any residue class meets any interval of length `N` in at most
+`⌈N/q⌉` points). Hence
+
+```
+|Z(q,a)|²  =  | Σ_{n≡a(q)} aₙ |²  ≤  (N/q + 1) · Σ_{n≡a(q)} |aₙ|² .
+```
+
+**Step 3** (class partition, exact). The coprime classes `a mod q` partition
+the coprime integers `n` of the window:
+
+```
+Σ_{(a,q)=1} Σ_{n≡a(q)} |aₙ|²  =  Σ_{(n,q)=1} |aₙ|²  ≤  Σ_{M<n≤M+N} |aₙ|² ,
+```
+
+so `Σ_{(a,q)=1} |Z(q,a)|² ≤ (N/q+1)·Σₙ |aₙ|²`.
+
+**Step 4** (the q-weight, exact). Multiplying Step 3 by `q`:
+
+```
+q · Σ_{(a,q)=1} |Z(q,a) − M_q|²  ≤  q·(N/q+1)·Σₙ|aₙ|²  =  (N+q)·Σₙ|aₙ|² .
+```
+
+**Step 5** (summation, exact). Summing over `q = 1, …, Q`:
+
+```
+Σ_{q≤Q} q·V(q)  ≤  ( N·Q + Q(Q+1)/2 )·Σₙ|aₙ|²  ≤  (NQ + Q²)·Σₙ|aₙ|²
+               =  Q(Q+N)·Σₙ|aₙ|² .                                            ∎
+```
+
+Constant: **1**, with the sharper explicit form `NQ + Q(Q+1)/2`. No large
+sieve, no characters, no coprimality detection, no divisor expansions, no
+truncation — nothing beyond finite Cauchy–Schwarz and the class partition.
+
+*Numerical verification (this session, reproducible)*: 400 adversarial trials
+at `(N,Q) = (40,25)` — gaussian, sparse point masses, small-primorial
+multiples, single-AP concentrations — no violation, worst ratio to the trivial
+bound `0.164`; the per-modulus inequality of Step 4 verified directly for
+every `q ≤ 25`; the point-mass family realizes ratio `≈ 0.12`, confirming the
+trivial bound is attained up to a constant factor (the bound cannot be
+improved uniformly by more than a constant).
+
+### §13.9.3 The four reading-guide questions, answered verbatim
+
+**Q1. Where does mass-averaging happen before truncation?**
+*Answer: nowhere — there is no truncation, because the proof never leaves the
+class-sum frame.* The character-averaged induced-mass conservation of §12.8
+Finding 3 is a true phenomenon (numerically confirmed, mean ratio 0.5–1.2) but
+it belongs to the character frame, which the correct proof of part 1 does not
+use at all. In the literature's treatment of the *refined* questions (where
+one goes below the trivial scale), mass-averaging happens in exactly one
+place: the additive large sieve itself, applied once to the whole family of
+coprime additive energies rather than level by level — see
+Harper–Soundararajan Proposition 4, where `qV(q;A) = Σ_{d|q} H(d;A)` with
+`H(d;A)` the coprime additive energy at level `d`, so summing over `q ≤ Q`
+collects into `Q`-weighted additive energies and the additive sieve
+`Σ_{d≤Q}Σ*_{a}|A(a/d)|² ≤ (N+Q²)Σ|aₙ|²` applies to all levels simultaneously.
+That is the only averaging-before-truncation mechanism in any source read,
+and it is needed only for the refined (below-trivial) bounds, not for part 1.
+
+**Q2. How is coprimality detected without per-level divisor expansions?**
+*Answer: it is not detected at all — there is nothing to detect.* The coprime
+classes mod `q` partition the coprime integers directly (Step 3); no
+multiplicative structure of `q` enters; no Möbius expansion
+`1[(n,q)=1] = Σ_{e|(n,q)} μ(e)` ever appears. This is exactly why the
+intrinsic logarithm of §12.8 Finding 2 — which is real, and kills every
+arrangement passing through per-level divisor expansions — is irrelevant:
+the correct proof has no divisors in it. In the character-free literature
+frame (Harper–Soundararajan), coprimality enters through Ramanujan sums
+`c_q(n) = Σ_{d|(q,n)} μ(q/d)·d` — an exact finite kernel, not an expansion of
+the sequence — and the bookkeeping closes through the divisor-lattice Möbius
+inversion of Proposition 4, again for the refined bounds only.
+
+**Q3. The exact statement proved.**
+The weight is `q` (plain), read positionally from the PDF, not recalled. The
+bracket is exactly `Q(Q+N)`. Uniformity: all `M ∈ ℤ`, `N, Q ≥ 1`, all complex
+sequences. The constant is implicit in Harper and explicit (`1`) in the
+elementary proof. Reconciliation with the project's history: the Brief-55
+§10.1 target was fixed with the `φ(q)` weight — strictly weaker than Harper's
+since `φ(q) ≤ q`, and the elementary proof covers it as well
+(`φ(q)V(q) ≤ qV(q) ≤ (N+q)Σ|aₙ|²` termwise). The machine-checked
+`variance_identity_coprime_classes` matches the `φ(q)`-weighted form — it is
+exact mathematics, but it is not needed for the elementary proof of either
+weight, and it does not directly produce the `q`-weighted form without the
+unbounded `q/φ(q)` factor (which is precisely where the Brief-55 arrangements
+died — unnecessarily, as it now turns out).
+
+**Q4. Constant visibility.**
+The bracket is exactly `Q(Q+N)`-shaped; the elementary proof delivers the
+fully explicit `NQ + Q(Q+1)/2`, constant 1 throughout; no constants hide in
+the proof because there is nothing in the proof that could hide them. Harper's
+`≪` is consistent with constant 1. The sharper uniform truth is smaller by a
+constant factor (numerically `≈ 0.02–0.16` of the trivial bound across
+adversarial families), but no uniform improvement in order is possible —
+point masses realize the order.
+
+### §13.9.4 What the classical literature actually contains — the honest map
+
+- **The elementary proof above does not appear in any source read.** It is
+  the project's own extraction-time verification, recorded here per the
+  spec's demand for a complete inequality chain. The brief's premise — that a
+  sieve-based canonical proof text exists to be read — is false in a stronger
+  sense than access-blocking: the text does not exist because the statement
+  needs none.
+- **What exists instead**: (a) the additive coprime large sieve, proved
+  completely in MV Vol. 2 §19.1–19.2, Koukoulopoulos Theorem 25.11/25.14,
+  Vaughan Theorem 3 — input to everything refined; (b) the character-free
+  variance ↔ additive-energy frame of Harper–Soundararajan 2016 §2
+  (Proposition 4, Lemma 1), proved completely, descending from Hooley [14]
+  §4 — the machinery for going *below* the trivial scale for structured
+  sequences; (c) the deep primes-specific literature (Montgomery 1970,
+  Hooley's series, the survey arXiv:2605.18996 read this session) which is
+  entirely about beating the trivial scale for `Λ`.
+- **Vaughan [1998a, 1998b]** (*On a variance associated with the distribution
+  of general sequences in arithmetic progressions I, II*, Phil. Trans. R.
+  Soc. Lond. A 356) are the canonical general-sequence variance papers;
+  they are paywalled and were not read. The survey's account indicates their
+  content is the refined structure (asymptotic main terms, below-trivial
+  behaviour for classes of sequences), not the universal upper bound —
+  consistent with the upper bound being elementary. **This is the one
+  remaining location uncertainty**, recorded per the spec: if any text in the
+  literature states the trivial upper bound explicitly with attribution, it
+  would be in these two papers. Resolving it is not necessary for WS3, since
+  the elementary proof stands on its own correctness regardless of priority.
