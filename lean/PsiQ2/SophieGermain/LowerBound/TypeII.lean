@@ -1406,7 +1406,11 @@ end YIndependence
 
 end
 
-end PsiQ2
+
+-- The primitive-character filters below need classical decidability; the
+-- instance declared inside the original `noncomputable section` does not
+-- reach past its closing `end`, so it is re-declared here, still file-local.
+attribute [local instance] Classical.propDecidable
 
 section ErrorControl
 
@@ -1472,3 +1476,124 @@ theorem expansion_error_le_l2 (M N x y : ℕ) (f g : ℕ → ℂ) :
         (Real.sqrt (N : ℝ) * Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2)) := by ring
 
 end ErrorControl
+
+section SieveBridge
+
+/-- **The window conversion** — `Ico 1 (1 + M)` as a finset of naturals is
+exactly `Icc 1 M`, the bridge between the sieve's window shape and the
+project's support intervals. -/
+theorem ico_one_add_eq_icc (M : ℕ) : Finset.Ico 1 (1 + M) = Finset.Icc 1 M := by
+  ext n
+  simp only [Finset.mem_Ico, Finset.mem_Icc]
+  omega
+
+/-- **The twist norm, exact** — `‖m^{-(α+it)}‖ = exp(-α log m)`, an
+application of WS1's `perron_norm_exp`. -/
+theorem twistExp_norm (α t : ℝ) (m : ℕ) :
+    ‖twistExp α t m‖ = Real.exp (-α * Real.log (m : ℝ)) := by
+  unfold twistExp
+  rw [perron_norm_exp]
+  have hre : (((α : ℂ) + t * Complex.I).re) = α := by simp
+  rw [hre]
+
+/-- **The twist absorption** — `‖m^{-(α+it)}‖ ≤ 1` for `α ≥ 0`, the
+machine-checked form of the arrangement's "the twist is just another
+complex sequence of no larger ℓ² norm". For `m = 0` the logarithm is the
+junk value `0` and the twist norm is exactly `1`; for `m ≥ 1` the exponent
+is nonpositive. -/
+theorem twistExp_norm_le_one (α t : ℝ) (m : ℕ) (hα : 0 ≤ α) :
+    ‖twistExp α t m‖ ≤ 1 := by
+  rw [twistExp_norm]
+  have hlognn : (0 : ℝ) ≤ Real.log (m : ℝ) := by
+    rcases Nat.eq_zero_or_pos m with hm | hm
+    · rw [hm]
+      simp
+    · have h1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+      exact Real.log_nonneg h1
+  have hexp : -α * Real.log (m : ℝ) ≤ 0 := by
+    have := mul_nonneg hα hlognn
+    linarith
+  calc Real.exp (-α * Real.log (m : ℝ)) ≤ Real.exp 0 := Real.exp_le_exp.mpr hexp
+    _ = 1 := Real.exp_zero
+
+/-- **The twisted sequence's pointwise ℓ² absorption** — `‖f(m)·twist‖² ≤
+‖f(m)‖²`, uniformly in `t`. -/
+theorem twisted_sq_norm_le (α t : ℝ) (hα : 0 ≤ α) (f : ℕ → ℂ) (m : ℕ) :
+    ‖f m * twistExp α t m‖ ^ 2 ≤ ‖f m‖ ^ 2 := by
+  rw [norm_mul, mul_pow]
+  have h1 := twistExp_norm_le_one α t m hα
+  have h2 : ‖twistExp α t m‖ ^ 2 ≤ 1 := by
+    have hnn := norm_nonneg (twistExp α t m)
+    nlinarith [h1]
+  calc ‖f m‖ ^ 2 * ‖twistExp α t m‖ ^ 2
+      ≤ ‖f m‖ ^ 2 * 1 :=
+        mul_le_mul_of_nonneg_left h2 (sq_nonneg ‖f m‖)
+    _ = ‖f m‖ ^ 2 := mul_one _
+
+/-- **The bridge** — the twisted sum `F_t(χ)` is exactly the sieve's
+`characterSum` of the twisted sequence over the window `Ico 1 (1 + M)`:
+termwise commutativity after the finset conversion. -/
+theorem twistedF_eq_characterSum (q M : ℕ) (α t : ℝ) (f : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) :
+    twistedF q M α t f χ =
+      characterSum q 1 M (fun n => f n * twistExp α t n) χ := by
+  unfold twistedF characterSum
+  rw [← ico_one_add_eq_icc M]
+  apply Finset.sum_congr rfl
+  intro m _
+  ring
+
+/-- **Support of the twisted sequence** — it vanishes off the window
+because the base sequence does. -/
+theorem twisted_support (M : ℕ) (α t : ℝ) (f : ℕ → ℂ)
+    (hsupp : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0) :
+    ∀ n : ℕ, n ∉ Finset.Ico 1 (1 + M) → f n * twistExp α t n = 0 := by
+  intro n hn
+  rw [ico_one_add_eq_icc M] at hn
+  rw [hsupp n hn]
+  simp
+
+/-- **The second moment of the twisted sums** — the arrangement's first
+sieve application, machine-checked: the weighted primitive-character second
+moment of `F_t(χ)` is at most `(Q² + 2π⌊M/2⌋)` times the ℓ² mass of `f`,
+uniformly in `t`. This is `characterLargeSieve_primary` applied to the
+twisted sequence, the twist absorbed pointwise. -/
+theorem twisted_second_moment (M Q : ℕ) (hM : 1 ≤ M) (hQ : 1 ≤ Q) (α t : ℝ)
+    (hα : 0 ≤ α) (f : ℕ → ℂ)
+    (hsupp : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2
+      ≤ ((Q : ℝ) ^ 2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2 := by
+  -- step 1: rewrite the twistedF sum as the characterSum sum
+  have htransform :
+      ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2
+        = ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            ‖characterSum q 1 M (fun n => f n * twistExp α t n) χ‖ ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro q _
+    congr 1
+    apply Finset.sum_congr rfl
+    intro χ _
+    rw [twistedF_eq_characterSum q M α t f χ]
+  rw [htransform]
+  -- step 2: the sieve applied to the twisted sequence
+  have hsieve := characterLargeSieve_primary M Q 1 hM hQ
+    (fun n => f n * twistExp α t n) (twisted_support M α t f hsupp)
+  -- step 3: twist absorption on the coefficient mass
+  have habsorb : ∑ n ∈ Finset.Ico 1 (1 + M), ‖f n * twistExp α t n‖ ^ 2
+      ≤ ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2 := by
+    rw [← ico_one_add_eq_icc M]
+    exact Finset.sum_le_sum fun m _ => twisted_sq_norm_le α t hα f m
+  -- step 4: chain — the sieve's mass factor is nonnegative
+  have hmassnn : (0 : ℝ) ≤ (Q : ℝ) ^ 2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ) := by positivity
+  exact le_trans hsieve (mul_le_mul_of_nonneg_left habsorb hmassnn)
+
+end SieveBridge
+
+end PsiQ2
