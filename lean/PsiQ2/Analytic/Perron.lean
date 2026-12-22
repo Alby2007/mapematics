@@ -1009,6 +1009,83 @@ theorem perron_boundary_integrand_right (y : ℝ) (A α T : ℝ)
       rw [hbot x])] at key
   simpa using key
 
+/-- The horizontal integral bound mirrored for the right rectangle,
+`y > 1`: exact exponential integration over `[α, A]`, the subtracted piece
+positive — uniform in `A` at the source's `y^{-α}/(T·|log y|)` shape. -/
+theorem perron_horizontal_integral_le_right (y : ℝ) (hy1 : 1 < y)
+    (A α T : ℝ) (hα : 0 < α) (hT : 0 < T) (hαA : α ≤ A) :
+    ‖∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+      Real.exp (-α * Real.log y) / (T * |Real.log y|) ∧
+    ‖∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+      Real.exp (-α * Real.log y) / (T * |Real.log y|) := by
+  have hy0 : 0 < y := by linarith
+  have hLpos : 0 < Real.log y := Real.log_pos hy1
+  have hLne : Real.log y ≠ 0 := ne_of_gt hLpos
+  have hLabs : |Real.log y| = Real.log y := abs_of_pos hLpos
+  rw [hLabs]
+  have hpos_denom : (0:ℝ) < Real.log y := hLpos
+  have hconv : (fun x => Real.exp (-x * Real.log y)) =
+      (fun x => Real.exp ((-Real.log y) * x)) := by
+    funext x; congr 1; ring
+  have hexact : ∫ x in α..A, Real.exp (-x * Real.log y) =
+      (Real.exp (-α * Real.log y) - Real.exp (-A * Real.log y)) / Real.log y := by
+    rw [hconv, perron_exp_integral α A (-Real.log y) (neg_ne_zero.mpr hLne)]
+    have he1 : (-Real.log y) * α = -α * Real.log y := by ring
+    have he2 : (-Real.log y) * A = -A * Real.log y := by ring
+    rw [he1, he2]
+    field_simp
+    ring
+  have hsub : Real.exp (-α * Real.log y) - Real.exp (-A * Real.log y) ≤
+      Real.exp (-α * Real.log y) :=
+    sub_le_self _ (Real.exp_nonneg _)
+  have hbound1 : ∫ x in α..A, Real.exp (-x * Real.log y) / T ≤
+      Real.exp (-α * Real.log y) / (T * Real.log y) := by
+    rw [intervalIntegral.integral_div, hexact, div_div, mul_comm (Real.log y) T]
+    have hpos2 : (0:ℝ) < T * Real.log y := mul_pos hT hpos_denom
+    exact (div_le_div_iff_of_pos_right hpos2).mpr hsub
+  constructor
+  · have hstep1 : ‖∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+        ∫ x in α..A, Real.exp (-x * Real.log y) / T := by
+      apply intervalIntegral.norm_integral_le_of_norm_le hαA
+      · filter_upwards with x _
+        exact (perronIntegrand_horizontal_le y T x hT).1
+      · exact (((continuous_neg.mul continuous_const).rexp).div_const T).intervalIntegrable _ _
+    exact hstep1.trans hbound1
+  · have hstep2 : ‖∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+        ∫ x in α..A, Real.exp (-x * Real.log y) / T := by
+      apply intervalIntegral.norm_integral_le_of_norm_le hαA
+      · filter_upwards with x _
+        exact (perronIntegrand_horizontal_le y T x hT).2
+      · exact (((continuous_neg.mul continuous_const).rexp).div_const T).intervalIntegrable _ _
+    exact hstep2.trans hbound1
+
+/-- The right-vertical integral bound: numerator `exp(-A·log y)` decaying for
+`y > 1`, denominator at least `A`, length `2T`. -/
+theorem perron_right_integral_le (y : ℝ) (A T : ℝ) (hA : 0 < A) (hT : 0 < T) :
+    ‖∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)‖ ≤
+      2 * T * Real.exp (-A * Real.log y) / A := by
+  have hpt : ∀ t : ℝ, ‖perronIntegrand y ((A:ℂ) + t*I)‖ ≤
+      Real.exp (-A * Real.log y) / A := by
+    intro t
+    have hre : ((A:ℂ) + t*I).re = A := by simp
+    have hdenom := perron_vertical_norm_ge A t hA
+    rw [perronIntegrand_norm_eq, hre]
+    exact div_le_div_of_nonneg_left (Real.exp_nonneg _) hA hdenom
+  have hab : -T ≤ T := le_trans (neg_nonpos.mpr hT.le) hT.le
+  have hstep : ‖∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)‖ ≤
+      ∫ t in (-T)..T, Real.exp (-A * Real.log y) / A := by
+    apply intervalIntegral.norm_integral_le_of_norm_le hab
+    · filter_upwards with t _
+      exact hpt t
+    · exact continuous_const.intervalIntegrable _ _
+  rw [intervalIntegral.integral_const] at hstep
+  simp only [smul_eq_mul, sub_neg_eq_add] at hstep
+  have heq : (T + T) * (Real.exp (-A * Real.log y) / A) = 2 * T * Real.exp (-A * Real.log y) / A := by
+    ring
+  rw [heq] at hstep
+  exact hstep
+
+
 end
 
 end PsiQ2
