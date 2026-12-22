@@ -838,3 +838,22 @@ the arrangement plan is costed at 400–800 lines of finite algebra glue. The
 genuine sieve content lives in part 2, out of scope. The Brun survivor lower
 bound remains the project's only unconditional lower-bound result. Pointer
 note only.
+
+
+### 4.5l Bridge note (2026-12-23, Brief 57)
+
+Brief 57 discharged the frozen `coprimeVarianceLargeSieve_obligation`:
+`coprimeVarianceLargeSieve_holds` is machine-checked in
+`PsiQ2/SophieGermain/LowerBound/CoprimeVarianceProof.lean` — the
+`q`-weighted coprime-class variance of an arbitrary coefficient sequence is
+at most `Q·(Q+N)` times the squared mass, constant exactly 1, proved
+**exactly as the frozen statement was written**. Read the honesty frame
+before using it: this is an *elementary* inequality — finite Cauchy–Schwarz,
+the coprime-class partition, finite arithmetic; **no sieve machinery enters
+its proof** — it is not a distribution estimate, not a Bombieri–Vinogradov
+result, nothing about primes in arithmetic progressions, no new lower bound
+for prime pairs, and no Sophie Germain infinitude consequence. Part 2 (the
+equidistribution-conditional improvement, where the genuine sieve content
+lives) and the type-II estimate remain open; Siegel–Walfisz untouched; the
+Brun survivor lower bound remains the project's only unconditional
+lower-bound result. Pointer note only.

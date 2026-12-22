@@ -401,3 +401,14 @@ frozen register. The Brief-56 extraction (`docs/sg_character_large_sieve.md`
 no sieve input), that the Brief-55 `φ`-weighted fixing was compilability-driven
 and strictly weaker than the literature, and that the Brief-53/54 character
 machinery is orphaned for this target.
+`CoprimeVarianceProof.lean` (Brief 57) discharges the frozen
+`coprimeVarianceLargeSieve_obligation` exactly as written:
+`coprimeVarianceLargeSieve_holds` — the `q`-weighted coprime-class variance
+of an arbitrary complex coefficient sequence is at most `Q·(Q+N)` times the
+squared mass, constant exactly 1 (sharper form `NQ + Q(Q+1)/2`). The proof is
+**elementary** in the strict sense — finite counting Cauchy–Schwarz per
+residue class at the exact count `N/q + 1` (block induction, no division
+algebra), the coprime-class partition of the window, the exact variance
+expansion, finite summation; no characters, no sieve machinery, no
+coprimality detection anywhere in it. It is not a distribution estimate,
+nothing about primes in arithmetic progressions.

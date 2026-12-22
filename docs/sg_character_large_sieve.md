@@ -2258,3 +2258,28 @@ remains proved, and is now recorded as orphaned for the part-1 target —
 exact mathematics the correct arrangement does not consume.
 
 **Nothing distributional is proved. Nothing in this brief is a theorem.**
+
+## §11b Obligation-register update (Brief 57, after WS3)
+
+**Discharged:**
+
+- `coprimeVarianceLargeSieve_obligation` — now proved exactly as written by
+  `coprimeVarianceLargeSieve_holds`
+  (`PsiQ2/SophieGermain/LowerBound/CoprimeVarianceProof.lean`). The proof is
+  the elementary arrangement of §13.9.2 verbatim: counting Cauchy–Schwarz per
+  class at the exact count `N/q + 1` (block induction, no division algebra),
+  the coprime-class partition, the exact variance expansion, finite
+  summation — constant exactly 1, sharper form `NQ + Q(Q+1)/2`. No sieve
+  machinery anywhere in the proof; it is an elementary inequality about
+  arbitrary coefficient sequences, not a distribution estimate. The frozen
+  statement was not edited, restated, or weakened; its support hypothesis is
+  unused, as registered.
+
+**Unchanged open register:** the type-II estimate
+(`bilinearDistribution_obligation`), the canonical sharp sieve `N + Q²`
+(`largeSieve_obligation`), Siegel–Walfisz, and everything downstream remain
+exactly as registered in §9. Harper's Theorem 7.2 **part 2** — the
+equidistribution-conditional improvement, where the genuine sieve content
+lives — remains untargeted and is the next mathematical phase; the character
+machinery of Briefs 51–54, orphaned for part 1, has its prospective
+consumption site there.

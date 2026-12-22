@@ -2051,3 +2051,51 @@ distributional advances.** The full record is `docs/sg_character_large_sieve.md`
   honestly: Vaughan's 1998a/b papers (the canonical general-sequence variance
   references) are paywalled and unread; the elementary proof stands on its
   own correctness regardless of what they contain.
+
+## Brief 57 — the coprime large sieve part 1, machine-checked: an elementary inequality, honestly framed
+
+Brief 57 was the single-theorem proof brief: discharge the frozen
+`coprimeVarianceLargeSieve_obligation` by exactly the elementary arrangement
+written down in Brief 56 (`docs/sg_character_large_sieve.md` §13.9.2). **It is
+now a machine-checked theorem**: `coprimeVarianceLargeSieve_holds` in
+`lean/PsiQ2/SophieGermain/LowerBound/CoprimeVarianceProof.lean`.
+
+- **What is proved, precisely.** For arbitrary complex coefficient sequences
+  `aₙ` in a window of length `N`, and every `Q ≥ 1`: the `q`-weighted sum
+  over moduli `q ≤ Q` of the coprime-class variance of the windowed class
+  sums about the coprime mean is at most `Q·(Q+N)` times the total squared
+  mass — constant exactly `1`, delivered in the sharper form
+  `NQ + Q(Q+1)/2`. The frozen obligation was proved **exactly as written** —
+  no restatement, no weakening, no added hypothesis; its support hypothesis
+  is part of the frozen shape and is unused, as the audit predicted.
+
+- **What kind of theorem this is — read this before reading anything else
+  into it.** The proof is *elementary* in the strict sense: finite
+  Cauchy–Schwarz per residue class, the coprime-class partition of the
+  window, and finite arithmetic. **No large sieve enters it** — no
+  characters, no exponential sums, no coprimality detection, no divisor
+  expansions anywhere in the proof. It is not a distribution estimate, not a
+  Bombieri–Vinogradov-type result, and it says nothing about primes in
+  arithmetic progressions. Its content is exactly as deep as the trivial
+  counting bound on residue classes in an interval — which is to say, not
+  deep at all; Brief 56 established that this is precisely why no classical
+  proof text exists.
+
+- **The construction, for the record.** The count bound is proved in the
+  exact nat form `card ≤ N/q + 1` by induction on the number of length-`q`
+  blocks — no division algebra anywhere — with the real-cast chain through
+  `Nat.cast_div_le` making the final arithmetic exact. The variance expansion
+  is exact finite algebra over the coprime-class finset. The per-modulus
+  assembly chains them with the class partition; the `q = 1` edge falls out
+  uniformly (totient 1, single class, deviation zero — no patching). Total:
+  539 lines, inside the 400–800 costing; the friction was exactly where the
+  spec predicted (the count bound) and nowhere else.
+
+- **What remains open, un-obscured.** Part 2 of Harper's Theorem 7.2 — the
+  equidistribution-conditional improvement, where the genuine sieve content
+  lives — the type-II estimate, Vaughan's identity, the Bombieri–Vinogradov
+  assembly, Siegel–Walfisz: all exactly as open as before this brief. The
+  character machinery of Briefs 51–54 remains proved and now has its first
+  prospective consumption site in the part-2 arrangement. **The Brun
+  survivor lower bound remains the project's only unconditional lower-bound
+  result.** Nothing here is evidence toward the Sophie Germain conjecture.

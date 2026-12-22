@@ -90,6 +90,7 @@ import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
 import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
 import PsiQ2.SophieGermain.LowerBound.DivisorArithmetic
 import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceObligation
+import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceProof
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1680,3 +1681,31 @@ verified clean: it must depend on nothing beyond the standard three axioms
 since it is a `def` of sort `Prop` with no proof content). -/
 
 #print axioms PsiQ2.coprimeVarianceLargeSieve_obligation
+
+/-! Brief 57: the coprime variance large sieve part 1, discharged — the frozen
+obligation `coprimeVarianceLargeSieve_obligation` is proved by
+`coprimeVarianceLargeSieve_holds` through exactly the elementary arrangement of
+the audit §13.9.2. Every declaration of the proof file is audited: all must
+depend on nothing beyond the standard three axioms, confirming the proof is
+genuinely elementary finite algebra with no hidden classical or choice content
+beyond the project's universal baseline. -/
+
+#print axioms PsiQ2.at_most_one_per_short_window
+#print axioms PsiQ2.card_modEq_blocks_le
+#print axioms PsiQ2.card_window_modEq_le
+#print axioms PsiQ2.norm_sq_sum_le_card_mul
+#print axioms PsiQ2.coprime_mod_left_iff
+#print axioms PsiQ2.inner_collapse
+#print axioms PsiQ2.coprime_class_partition
+#print axioms PsiQ2.sum_coprime_classSumNat_eq
+#print axioms PsiQ2.variance_pointwise
+#print axioms PsiQ2.coprime_filter_card
+#print axioms PsiQ2.variance_expansion_algebra
+#print axioms PsiQ2.coprime_variance_expansion
+#print axioms PsiQ2.coprime_variance_le_sum_sq
+#print axioms PsiQ2.classSumNat_eq_sum_filter
+#print axioms PsiQ2.per_class_cs
+#print axioms PsiQ2.coprime_mass_partition
+#print axioms PsiQ2.perModulus_coprime_variance_le
+#print axioms PsiQ2.sum_Icc_one_add_real
+#print axioms PsiQ2.coprimeVarianceLargeSieve_holds
