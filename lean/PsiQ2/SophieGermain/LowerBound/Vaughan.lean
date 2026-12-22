@@ -895,6 +895,286 @@ theorem lambdaFlat_dyadic_decomposition (U V : ℝ) (r x n : ℕ)
 
 end DyadicDecomposition
 
+section NormSupport
+
+/-! ## Norm and support facts — what the type-II engine consumes
+
+The inputs that Theorem 26.6's hypotheses and right-hand side need for
+each dyadic piece (§19.1 item 2): the `(1 ∗ Λ_{>U})` factor's norm bound
+`≤ log k`, its vanishing below the truncation, the support ranges of
+`α_j` and `β_j` in exactly the `Finset.Icc` form of
+`typeIICharacterSumCorrected_obligation`'s hypotheses, and the `ℓ²`
+bounds. Exact finite algebra and real-analysis arithmetic throughout. -/
+
+/-- **Pointwise norm bound on the truncation** —
+`‖Λ_{>U}(d)‖ ≤ Λ(d)`: either the truncation keeps the value, whose norm
+is itself since `Λ(d) ≥ 0` (the coercion dance is `RCLike.norm_ofReal`
+through the `change`-resolvable `RCLike`/`Complex` `ofReal` split), or it
+zeros it. -/
+theorem norm_truncMangoldtAbove_le (U : ℝ) (d : ℕ) :
+    ‖truncMangoldtAbove U d‖ ≤ (ArithmeticFunction.vonMangoldt d : ℝ) := by
+  unfold truncMangoldtAbove
+  split_ifs with h
+  · change ‖RCLike.ofReal (ArithmeticFunction.vonMangoldt d)‖ ≤ _
+    rw [RCLike.norm_ofReal]
+    exact le_of_eq (abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg)
+  · rw [norm_zero]
+    exact ArithmeticFunction.vonMangoldt_nonneg
+
+/-- **WS3.1 — the divisor-sum norm bound** — `‖(1 ∗ Λ_{>U})(k)‖ ≤ log k`
+for `k ≥ 1`: the triangle inequality, the pointwise truncation bound, the
+complement reindexing `Σ_{m|k} f(k/m) = Σ_{m|k} f(m)` (mathlib's
+`Nat.sum_div_divisors`), and the full divisor-sum identity
+`Σ_{d|k} Λ(d) = log k`. Holds because `Λ ≥ 0` and the truncation can only
+shrink terms. -/
+theorem oneConvTruncMangoldtAbove_norm_le_log (U : ℝ) {k : ℕ} (hk : 1 ≤ k) :
+    ‖oneConvTruncMangoldtAbove U k‖ ≤ Real.log k := by
+  unfold oneConvTruncMangoldtAbove
+  calc ‖∑ m ∈ k.divisors, (1:ℂ) * truncMangoldtAbove U (k / m)‖
+      ≤ ∑ m ∈ k.divisors, ‖(1:ℂ) * truncMangoldtAbove U (k / m)‖ :=
+        norm_sum_le _ _
+    _ = ∑ m ∈ k.divisors, ‖truncMangoldtAbove U (k / m)‖ := by
+        apply Finset.sum_congr rfl
+        intro m hm
+        simp [norm_one]
+    _ ≤ ∑ m ∈ k.divisors, (ArithmeticFunction.vonMangoldt (k / m) : ℝ) := by
+        apply Finset.sum_le_sum
+        intro m hm
+        exact norm_truncMangoldtAbove_le U (k / m)
+    _ = ∑ m ∈ k.divisors, (ArithmeticFunction.vonMangoldt m : ℝ) :=
+        Nat.sum_div_divisors k (fun d => (ArithmeticFunction.vonMangoldt d : ℝ))
+    _ = Real.log k := ArithmeticFunction.vonMangoldt_sum
+
+/-- **WS3.2 — the truncation vanishes below `U`** — `(1 ∗ Λ_{>U})(k) = 0`
+when `k ≤ U`: every complementary divisor `k/m ≤ k ≤ U`, so each
+truncated term is zero. -/
+theorem oneConvTruncMangoldtAbove_eq_zero_of_le (U : ℝ) {k : ℕ} (hk : (k : ℝ) ≤ U) :
+    oneConvTruncMangoldtAbove U k = 0 := by
+  unfold oneConvTruncMangoldtAbove
+  apply Finset.sum_eq_zero
+  intro m hm
+  have hmp : 1 ≤ m := Nat.pos_of_mem_divisors hm
+  have hdiv : k / m ≤ k := Nat.div_le_self k m
+  have h1 : ((k / m : ℕ) : ℝ) ≤ (k : ℝ) := by exact_mod_cast hdiv
+  have hnot : ¬ (U < ((k / m : ℕ) : ℝ)) := by linarith
+  unfold truncMangoldtAbove
+  rw [if_neg hnot]
+  exact mul_zero 1
+
+/-- **WS3.3 — the `α` support**, in exactly the form of
+`typeIICharacterSumCorrected_obligation`'s support hypothesis with
+`M = 2^j`: `α_j` vanishes outside `Finset.Icc 1 (2^j)`. At `k = 0` the
+divisor sum is empty; at `k > 2^j` the block indicator is off. -/
+theorem vaughanAlpha_eq_zero_of_not_mem (U : ℝ) (r j k : ℕ)
+    (hk : k ∉ Finset.Icc 1 (2^j)) : vaughanAlpha U r j k = 0 := by
+  unfold vaughanAlpha
+  rcases Nat.eq_zero_or_pos k with hk0 | hkpos
+  · subst hk0
+    have hz : oneConvTruncMangoldtAbove U 0 = 0 := by
+      unfold oneConvTruncMangoldtAbove
+      rw [Nat.divisors_zero, Finset.sum_empty]
+    rw [hz]
+    ring
+  · have hgt : 2^j < k := by
+      have hnotmem : ¬ (1 ≤ k ∧ k ≤ 2^j) := fun hcon => hk (Finset.mem_Icc.mpr hcon)
+      omega
+    have hfalse : ¬ (2^(j-1) < k ∧ k ≤ 2^j) := fun hcon => absurd hcon.2 (not_le.mpr hgt)
+    rw [if_neg hfalse]
+    ring
+
+/-- **WS3.3 — the `β` support**, with `N = x / 2^{j-1}` (natural
+division): `β_j` vanishes outside `Finset.Icc 1 (x / 2^{j-1})`. -/
+theorem vaughanBeta_eq_zero_of_not_mem (V : ℝ) (r x j ℓ : ℕ)
+    (hℓ : ℓ ∉ Finset.Icc 1 (x / 2^(j-1))) : vaughanBeta V r x j ℓ = 0 := by
+  unfold vaughanBeta
+  rcases Nat.eq_zero_or_pos ℓ with hℓ0 | hℓpos
+  · subst hℓ0
+    rw [truncMoebiusAbove_zero]
+    ring
+  · have hgt : x / 2^(j-1) < ℓ := by
+      have hnotmem : ¬ (1 ≤ ℓ ∧ ℓ ≤ x / 2^(j-1)) :=
+        fun hcon => hℓ (Finset.mem_Icc.mpr hcon)
+      omega
+    rw [if_neg (not_le.mpr hgt)]
+    ring
+
+/-- **`2^j = 2·2^{j-1}` for `j ≥ 1`** — the power arithmetic behind the
+block count. -/
+theorem pow_two_eq_two_mul_pred (j : ℕ) (hj : 1 ≤ j) : 2^j = 2 * 2^(j-1) := by
+  conv_lhs => rw [← Nat.sub_add_cancel hj]
+  rw [pow_add, pow_one]
+  exact mul_comm _ _
+
+/-- **The dyadic block cardinality** — `(2^{j-1}, 2^j]` carries exactly
+`2^{j-1}` integers: `2^j − 2^{j-1} = 2^{j-1}`. This is where the
+dyadic decomposition's saving lives. -/
+theorem card_dyadic_block (j : ℕ) (hj : 1 ≤ j) :
+    (Finset.Ioc (2^(j-1)) (2^j)).card = 2^(j-1) := by
+  rw [Nat.card_Ioc, pow_two_eq_two_mul_pred j hj]
+  omega
+
+/-- **The block sits inside the engine's range** —
+`Finset.Ioc (2^{j-1}) (2^j) ⊆ Finset.Icc 1 (2^j)` for `j ≥ 1`. -/
+theorem dyadic_block_subset_Icc (j : ℕ) (hj : 1 ≤ j) :
+    Finset.Ioc (2^(j-1)) (2^j) ⊆ Finset.Icc 1 (2^j) := by
+  intro k hk
+  simp only [Finset.mem_Ioc] at hk
+  simp only [Finset.mem_Icc]
+  have h2pos : 1 ≤ 2^(j-1) := Nat.one_le_pow _ _ (by norm_num)
+  exact ⟨by omega, hk.2⟩
+
+/-- **`log k ≤ j·log 2` for `1 ≤ k ≤ 2^j`** — the logarithm monotonicity
+chain with `log(2^j) = j·log 2`. -/
+theorem log_le_j_mul_log2 (j k : ℕ) (hk : k ≤ 2^j) (hkpos : 1 ≤ k) :
+    Real.log k ≤ (j : ℝ) * Real.log 2 := by
+  have h1 : Real.log (k : ℝ) ≤ Real.log ((2^j : ℕ) : ℝ) := by
+    apply Real.log_le_log
+    · exact_mod_cast hkpos
+    · exact_mod_cast hk
+  have h2 : Real.log ((2^j : ℕ) : ℝ) = (j : ℝ) * Real.log 2 := by
+    rw [Nat.cast_pow, Real.log_pow]
+    norm_num
+  linarith
+
+/-- **`‖μ(ℓ)‖ ≤ 1`** — the complex norm of the Möbius value, through
+`Complex.norm_intCast` and the integer bound `|μ| ≤ 1`. -/
+theorem moebius_cast_norm_le_one (ℓ : ℕ) :
+    ‖((ArithmeticFunction.moebius ℓ : ℤ) : ℂ)‖ ≤ 1 := by
+  rw [Complex.norm_intCast]
+  have habs : |ArithmeticFunction.moebius ℓ| ≤ 1 := ArithmeticFunction.abs_moebius_le_one
+  rw [← Int.cast_abs]
+  exact_mod_cast habs
+
+/-- **`‖μ_{>V}(ℓ)‖ ≤ 1`** — the truncation can only shrink. -/
+theorem norm_truncMoebiusAbove_le_one (V : ℝ) (ℓ : ℕ) :
+    ‖truncMoebiusAbove V ℓ‖ ≤ 1 := by
+  unfold truncMoebiusAbove
+  split_ifs with h
+  · exact moebius_cast_norm_le_one ℓ
+  · rw [norm_zero]
+    exact zero_le_one
+
+/-- **`‖1_{(k,r)=1}‖ ≤ 1`** — the coprimality indicator is `0` or `1`. -/
+theorem coprimeInd_norm_le_one (r k : ℕ) : ‖coprimeInd r k‖ ≤ 1 := by
+  unfold coprimeInd
+  split_ifs <;> simp [norm_one, norm_zero]
+
+/-- **The `α` norm factorization** — the indicators factor out of the
+norm at cost at most `1`: `‖α_j(k)‖ ≤ ‖(1 ∗ Λ_{>U})(k)‖`. -/
+theorem vaughanAlpha_norm_le_oneConv (U : ℝ) (r j k : ℕ) :
+    ‖vaughanAlpha U r j k‖ ≤ ‖oneConvTruncMangoldtAbove U k‖ := by
+  unfold vaughanAlpha
+  rw [norm_mul, norm_mul]
+  have hb : ‖(if 2^(j-1) < k ∧ k ≤ 2^j then (1:ℂ) else 0)‖ ≤ 1 := by
+    split_ifs <;> simp [norm_one, norm_zero]
+  have hc : ‖coprimeInd r k‖ ≤ 1 := coprimeInd_norm_le_one r k
+  have hA : 0 ≤ ‖oneConvTruncMangoldtAbove U k‖ := norm_nonneg _
+  have hCn : 0 ≤ ‖coprimeInd r k‖ := norm_nonneg _
+  have hBC : ‖(if 2^(j-1) < k ∧ k ≤ 2^j then (1:ℂ) else 0)‖ * ‖coprimeInd r k‖ ≤ 1 := by
+    have hstep := mul_le_mul hb hc hCn zero_le_one
+    rwa [one_mul] at hstep
+  calc ‖oneConvTruncMangoldtAbove U k‖ *
+        ‖if 2^(j-1) < k ∧ k ≤ 2^j then (1:ℂ) else 0‖ * ‖coprimeInd r k‖
+      = ‖oneConvTruncMangoldtAbove U k‖ *
+          (‖if 2^(j-1) < k ∧ k ≤ 2^j then (1:ℂ) else 0‖ * ‖coprimeInd r k‖) := by
+        ring
+    _ ≤ ‖oneConvTruncMangoldtAbove U k‖ * 1 :=
+        mul_le_mul_of_nonneg_left hBC hA
+    _ = ‖oneConvTruncMangoldtAbove U k‖ := mul_one _
+
+/-- **WS3.4 — the `α` `ℓ²` bound** — the engine's right-hand-side input
+with `M = 2^j`:
+
+`Σ_{k ∈ [1, 2^j]} ‖α_j(k)‖² ≤ 2^{j-1}·(j·log 2)²`.
+
+The chain: terms outside the block vanish exactly (the support), each
+surviving term is at most `(j·log 2)²` (the norm factorization, the
+divisor-sum bound, and `log k ≤ j·log 2`), and the block carries exactly
+`2^{j-1}` integers. -/
+theorem vaughanAlpha_sum_norm_sq_le (U : ℝ) (r j : ℕ) (hj : 1 ≤ j) :
+    ∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2 ≤
+      (2:ℝ)^(j-1) * ((j : ℝ) * Real.log 2)^2 := by
+  have hvanish : ∀ k ∈ Finset.Icc 1 (2^j),
+      k ∉ Finset.Ioc (2^(j-1)) (2^j) → ‖vaughanAlpha U r j k‖^2 = 0 := by
+    intro k hkmem hknot
+    have hfalse : ¬ (2^(j-1) < k ∧ k ≤ 2^j) :=
+      fun hcon => hknot (Finset.mem_Ioc.mpr hcon)
+    have hz : vaughanAlpha U r j k = 0 := by
+      simp only [vaughanAlpha]
+      rw [if_neg hfalse]
+      ring
+    rw [hz]
+    simp
+  rw [(Finset.sum_subset (dyadic_block_subset_Icc j hj) hvanish).symm]
+  calc ∑ k ∈ Finset.Ioc (2^(j-1)) (2^j), ‖vaughanAlpha U r j k‖^2
+      ≤ ∑ k ∈ Finset.Ioc (2^(j-1)) (2^j), ((j : ℝ) * Real.log 2)^2 := by
+        apply Finset.sum_le_sum
+        intro k hk
+        simp only [Finset.mem_Ioc] at hk
+        have hk1 : 1 ≤ k := by
+          have h2pos : 1 ≤ 2^(j-1) := Nat.one_le_pow _ _ (by norm_num)
+          omega
+        have hle : ‖vaughanAlpha U r j k‖ ≤ (j : ℝ) * Real.log 2 :=
+          ((vaughanAlpha_norm_le_oneConv U r j k).trans
+            (oneConvTruncMangoldtAbove_norm_le_log U hk1)).trans
+            (log_le_j_mul_log2 j k hk.2 hk1)
+        have hnn : 0 ≤ ‖vaughanAlpha U r j k‖ := norm_nonneg _
+        nlinarith [sq_nonneg ((j : ℝ) * Real.log 2 - ‖vaughanAlpha U r j k‖),
+          mul_nonneg hnn hnn]
+    _ = (Finset.Ioc (2^(j-1)) (2^j)).card • (((j : ℝ) * Real.log 2)^2) :=
+        (Finset.sum_const _)
+    _ = (2:ℝ)^(j-1) * ((j : ℝ) * Real.log 2)^2 := by
+        rw [card_dyadic_block j hj, nsmul_eq_mul]
+        push_cast
+        ring
+
+/-- **The `β` norm factorization** — `‖β_j(ℓ)‖ ≤ 1`: the Möbius factor is
+bounded by `1` and the indicators factor out at cost at most `1`. -/
+theorem vaughanBeta_norm_le_one (V : ℝ) (r x j ℓ : ℕ) :
+    ‖vaughanBeta V r x j ℓ‖ ≤ 1 := by
+  unfold vaughanBeta
+  rw [norm_mul, norm_mul]
+  have hm : ‖truncMoebiusAbove V ℓ‖ ≤ 1 := norm_truncMoebiusAbove_le_one V ℓ
+  have hb : ‖(if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0)‖ ≤ 1 := by
+    split_ifs <;> simp [norm_one, norm_zero]
+  have hc : ‖coprimeInd r ℓ‖ ≤ 1 := coprimeInd_norm_le_one r ℓ
+  have hmn : 0 ≤ ‖truncMoebiusAbove V ℓ‖ := norm_nonneg _
+  have hbn : 0 ≤ ‖(if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0)‖ := norm_nonneg _
+  have hCn : 0 ≤ ‖coprimeInd r ℓ‖ := norm_nonneg _
+  have hBC : ‖(if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0)‖ * ‖coprimeInd r ℓ‖ ≤ 1 := by
+    have hstep := mul_le_mul hb hc hCn zero_le_one
+    rwa [one_mul] at hstep
+  calc ‖truncMoebiusAbove V ℓ‖ * ‖if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0‖ * ‖coprimeInd r ℓ‖
+      = ‖truncMoebiusAbove V ℓ‖ *
+          (‖if ℓ ≤ x / 2^(j-1) then (1:ℂ) else 0‖ * ‖coprimeInd r ℓ‖) := by
+        ring
+    _ ≤ ‖truncMoebiusAbove V ℓ‖ * 1 :=
+        mul_le_mul_of_nonneg_left hBC hmn
+    _ = ‖truncMoebiusAbove V ℓ‖ := mul_one _
+    _ ≤ 1 := hm
+
+/-- **WS3.4 — the `β` `ℓ²` bound** — with `N = x / 2^{j-1}`:
+
+`Σ_{ℓ ∈ [1, N]} ‖β_j(ℓ)‖² ≤ N`,
+
+since every term is at most `1` in squared norm and the range carries
+exactly `N` integers. -/
+theorem vaughanBeta_sum_norm_sq_le (V : ℝ) (r x j : ℕ) :
+    ∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2 ≤
+      ((x / 2^(j-1) : ℕ) : ℝ) := by
+  calc ∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2
+      ≤ ∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), (1:ℝ) := by
+        apply Finset.sum_le_sum
+        intro ℓ hℓ
+        have hle : ‖vaughanBeta V r x j ℓ‖ ≤ 1 := vaughanBeta_norm_le_one V r x j ℓ
+        have hnn : 0 ≤ ‖vaughanBeta V r x j ℓ‖ := norm_nonneg _
+        nlinarith [sq_nonneg (1 - ‖vaughanBeta V r x j ℓ‖), mul_nonneg hnn hnn]
+    _ = (Finset.Icc 1 (x / 2^(j-1))).card • (1:ℝ) := (Finset.sum_const _)
+    _ = ((x / 2^(j-1) : ℕ) : ℝ) := by
+        rw [nsmul_eq_mul, mul_one, Nat.card_Icc, Nat.add_sub_cancel]
+
+end NormSupport
+
 end Vaughan
 
 end
