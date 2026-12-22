@@ -91,6 +91,7 @@ import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
 import PsiQ2.SophieGermain.LowerBound.DivisorArithmetic
 import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceObligation
 import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceProof
+import PsiQ2.SophieGermain.LowerBound.KFrameInterface
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1709,3 +1710,16 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.perModulus_coprime_variance_le
 #print axioms PsiQ2.sum_Icc_one_add_real
 #print axioms PsiQ2.coprimeVarianceLargeSieve_holds
+
+#print axioms PsiQ2.PrimeConvolvedWellFactorable
+#print axioms PsiQ2.dirichletConvC
+#print axioms PsiQ2.maxTruncatedCharSum
+#print axioms PsiQ2.typeIICharacterSum_obligation
+#print axioms PsiQ2.truncMangoldtAbove
+#print axioms PsiQ2.truncMoebiusAbove
+#print axioms PsiQ2.oneConvTruncMangoldtAbove
+#print axioms PsiQ2.lambdaFlat
+#print axioms PsiQ2.restrictedTwistedSum
+#print axioms PsiQ2.windowedMaxRestricted
+#print axioms PsiQ2.RestrictionAwareSmallConductorInput
+#print axioms PsiQ2.smallConductorInput_obligation

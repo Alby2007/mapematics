@@ -3793,3 +3793,169 @@ the Chen derivation will need; registering it now would preempt that pin.
 Brief-52 character obligations remain discharged; `bilinearDistribution_obligation`
 and the canonical sharp `largeSieve_obligation` remain open and unchanged.
 No Lean file was created or modified anywhere in this brief.
+
+
+## §16 Brief 60 — the K-frame interface, typed and audited
+
+Brief 60 is an interface-and-scope brief: the only Lean content is the
+compile-only contract `KFrameInterface.lean` (definitions and `Prop`
+registrations — no proofs, no proof attempts, no obligation discharged).
+Everything here is interface analysis; the honesty frame is unchanged.
+
+### §16.1 WS1 — the typed contract, what was written
+
+`lean/PsiQ2/SophieGermain/LowerBound/KFrameInterface.lean` — compiles clean
+at the project pin. Contents, with the design decisions documented in the
+file header (binder structure, coprimality placement, level and savings
+parameterisation, verbatim source anchors, the NNReal-sup and `∀`-window
+conventions):
+
+1. `PrimeConvolvedWellFactorable lam P P' D` — the second coefficient class
+   of MS Hypothesis 6.3(1), extracted as a named definition: `∃ lam'`,
+   MS-well-factorable of level `D/P`, with `lam` the Dirichlet convolution
+   of `primeRangeIndicator P P'` with `lam'`. The range hypotheses
+   (`2P ≥ P' ≥ P`, `P ∈ [x^{1/10}, x^{1/3−ε}]`) stay at the use site,
+   exactly as in the second conjunct of `wellFactorableBV_obligation` —
+   the extraction is definitionally verbatim.
+2. `typeIICharacterSum_obligation` — Koukoulopoulos Theorem 26.6 verbatim
+   (p. 294): the primitive-character first moment of the truncated
+   convolution, bracket `(√MN + √MQ + √NQ + Q²)(log x)‖f‖₂‖g‖₂`, implicit
+   constant as `∃ C`. **Not a genuine analytic input** — the registration
+   is the formalization target the costing prices.
+3. `truncMangoldtAbove`, `truncMoebiusAbove`,
+   `oneConvTruncMangoldtAbove`, `lambdaFlat` — the pieces of the opened `Λ♭`
+   convolution, exactly as the source opens it (p. 292).
+4. `restrictedTwistedSum`, `windowedMaxRestricted`,
+   `RestrictionAwareSmallConductorInput` — the 26.4-shape predicate:
+   restriction inside, log-power moduli, uniformity in the restriction
+   parameter, windowed maximum.
+5. `smallConductorInput_obligation` — the named genuine analytic obligation
+   at the verbatim object `Λ♭`, with the source's exact quantifier nesting
+   (`U, V` inside `∀ x`, the constant uniform over them).
+
+**Reuse-verbatim register** (nothing re-registered): the weight classes and
+rearrangement algebra of `WellFactorable.lean`; the whole consumption-side
+catalogue of `AnalyticObligations.lean`. The frozen
+`bilinearDistribution_obligation` is untouched, as the spec requires — the
+register entry in §11d already records its relationship to the adopted
+frame.
+
+### §16.2 WS2 — the dependency map, every component classified
+
+| contract component | classification | exact evidence |
+|---|---|---|
+| weight classes `WellFactorable`/`MSWellFactorable`, equivalence, rearrangement algebra | **discharged** — machine-checked finite algebra | `WellFactorable.lean`, Brief 48/48a |
+| `dirichletConvC`, truncation and maximum operators | definitions — no mathematical content | this file |
+| the character large sieve inside 26.6's proof | **discharged** — `characterLargeSieve_holds`; exact-shape verification below | Brief 52 |
+| `typeIICharacterSum_obligation` | **elementary formalisation** — classical analysis and finite algebra on a discharged input; the Perron handling is the dominant uncertainty, costed in §16.4 | §15.1–15.4 extraction |
+| `smallConductorInput_obligation` | **genuine analytic obligation** — literature supply: Corollary 13.4 (Siegel–Walfisz-strength Möbius-in-progressions input with coprimality restrictions); ineffective constants, no effectivity asserted | p. 292 proof direction |
+| the linear sieve machine with well-factorable remainder (L3) | **elementary formalisation** — combinatorial sieve analysis; the sieve functions are classical continuous DDE solutions; no analytic input beyond the distribution inputs it consumes | MS Lemma A.1; Iwaniec 1980 Theorem 1 (now read direct, §16.3) |
+| the Vaughan decomposition | **elementary formalisation — and required**: the dependency-map answer to the spec's explicit question is **yes** — the literature-derived K-frame assembly decomposes the prime sequence into convolution pieces of exactly the Vaughan family (Corollary 26.7's `αj = (Λ_{>U}∗1)·dyadic·1_{(·,r)=1}`, `βj = μ_{>V}·1·1_{(·,r)=1}`); the decomposition identity is pure finite algebra, independent in kind from every analytic input | Corollary 26.7, p. 285 |
+| the coprimality factorization `1_{(kl,r)=1} = 1_{(k,r)=1}1_{(l,r)=1}` | elementary formalisation — finite algebra, not yet machine-checked | §15.5 |
+| conductor reorganization, `changeLevel` machinery | **discharged** — machine-checked | Briefs 53/54 |
+| divisor-arithmetic bookkeeping (`Σ1/φ ≪ log` family) | **discharged** — machine-checked at exact strengths | Brief 54 |
+| the instance `L2` sieve-output estimates | consumed, not inputs — the chain target | `ChenSieveOutputChain.lean` |
+
+**The exact-shape verification of the discharge claim** (spec: "at the
+exact-shape level, not narratively"). Theorem 25.15 (re-extracted verbatim,
+p. 281): window `H < n ≤ H+N` — integers of `(H, H+N]`, length exactly `N`;
+primitive characters only; weight `q/φ(q)`; bound `≪ (N+Q²)‖c‖₂²` for
+complex coefficients. The discharged `characterLargeSieve_obligation`:
+window `Ico M (M+N)` — integers of `[M, M+N)`, length exactly `N` — the
+same length-`N` window family under the reindexing `H = M−1`; the primitive
+filter `χ.IsPrimitive` exact; the weight exact; complex coefficients exact;
+the bound `(πN + Q²)` — a relaxation of the literature's `(N+Q²)` *in the
+constant only*, immaterial because 26.6 consumes the sieve inside a `≪` —
+the constant `C` of the obligation absorbs any fixed factor. **Verdict:
+discharged at exact shape, constant-relaxed, the relaxation inert.**
+
+**The Vaughan question, answered explicitly per the constraint**: yes, the
+literature-derived proof requires it — Corollary 26.7's decomposition of
+`Λ♭`-type objects into dyadic convolution pieces is the mechanism by which
+the prime sequence acquires the convolution structure the type-II engine
+consumes. It is finite algebra throughout: the identity is exact, no
+analytic input enters it, and it interacts with nothing else — independent
+in kind, required in fact. The constraint is satisfied because the
+requirement is literature-derived, not convenience-derived.
+
+### §16.3 WS3 — the Chen assembly audit against the typed interface
+
+Sources re-opened for this audit: MS Lemma A.1 verbatim (extracted);
+Iwaniec 1980 **now read directly** — correcting Brief 59's access record:
+the paper (`tmp/iwaniec1980.pdf`, Acta Arith. XXXVII, 8pp.) was present in
+scratch all along, scanned; Theorem 1 read at the page image. Its error
+term is *already bilinear-factorized*: `R^ν(A,M,N) = Σ_{l<exp(8ε^{-3})}
+Σ_{m<M,n<N} a^ν_{m,l}(M,N,ε)·b^ν_{n,l}(M,N,ε)·r(A,mn)` with coefficients
+1-bounded, depending at most on `M, N, ε`, and the optional strengthening
+`mn | P(z)`. The MS Lemma A.1 form — for each `l`, `λ±_l` well-factorable
+of level `D` — is the Opera de Cribro repackaging (their citation: Thms
+12.19–12.20); the count `L(ε) = e^{1/ε³}` vs Iwaniec's `exp(8ε^{-3})` shows
+the refinement is not verbatim the 1980 original. **Audit note, stated
+plainly: the well-factorable packaging is strictly the modern form — the
+1980 theorem gives factorization at the chosen split with coefficients
+depending on the split; the every-split universality of the well-factorable
+definition is the Opera refinement. The project's registrations follow the
+modern form, matching MS exactly — no hidden strengthening, since the
+consumption (Hypothesis 6.3) is itself stated in the modern form.**
+
+**The term-by-term threading** — the transformation spec's four chains
+(`docs/sg_l3_transformation.md` §3) against the typed input:
+
+| chain | consumes | typed registration | verdict |
+|---|---|---|---|
+| S1 `main_lower` | Hypothesis 6.3(1) **first case** — plain well-factorable, level `x^{1/2−ε}`, sieve level `D` identical | `wellFactorableBV_obligation` first conjunct | exact match — level, savings `(log x)^{-10}`, uniformity inside `∀ x` all verbatim |
+| S2 `small_upper` | Hypothesis 6.3(1) **second case** — prime-convolved, level `x^{1/2−ε}/P` per block, `P ∈ [x^{1/10}, x^{1/3−ε}]` | `wellFactorableBV_obligation` second conjunct; the class now named `PrimeConvolvedWellFactorable` | exact match — the ranges are verbatim identical |
+| T1 `triplesSmall_upper` | Hypothesis 6.3(2) `j = 1`, switched, sifting level `x^{1/6}` | `almostPrimeDistribution_obligation` first conjunct | exact match |
+| T2 `triplesLarge_upper` | Hypothesis 6.3(2) `j = 2` | `almostPrimeDistribution_obligation` second conjunct | exact match |
+| chains 3–4 densities | Hypothesis 6.3(3) non-concentration | `nonConcentration_obligation` | exact match |
+
+**Mismatch findings, stated first per the spec** — there are two, both in
+the safe direction, both already documented at their registration sites:
+
+1. The obligations quantify over *all* odd squarefree moduli below level;
+   the sieve consumes only `d | P(z)`. The typed input is **stronger than
+   the consumption requires** — a surplus, not a deficit; nothing downstream
+   must supply more than the literature already proves. (Brief 48 record.)
+2. The savings `(log x)^{-10}` is consumed against the `L(ε) = e^{1/ε³}`
+   multiplicity — a constant in `x`, so no additional log-power is needed;
+   the threading is exact with no slack required. (Transformation spec §3.1.)
+
+No deficit mismatch found: nothing in the consumption needs more than the
+typed interface provides, and nothing in the typed interface is weaker than
+the consumption at any point audited.
+
+**The membership/decomposition obligations the consumption chain requires
+as typed obligations** — the exact list, per the spec's hard rule (no
+informal well-factorability claim substitutes):
+
+1. For each `l < L(ε)` at each of the four sieve applications:
+   `MSWellFactorable (λ±_l) D` at the matching level — **internal lemmas of
+   the L3 machine**, since the weights are constructed by the sieve
+   combinatorics (Lemma A.1's content includes their well-factorability);
+   they are not analytic inputs but they are required typed proof
+   obligations of the sieve formalization, costed in §16.4 item 3.
+2. Chain 2's per-prime-block applications: the membership of the convolved
+   weight in `PrimeConvolvedWellFactorable` at level `D/p` — again internal
+   to the machine, now with a named target class.
+3. The decomposition instantiations: when the bilinear method controls the
+   factorized remainder, the factorization witnesses at each chosen split
+   `(M, N)` must be produced from the universal quantifier of
+   `WellFactorable` — pure extraction, no content, but explicitly required
+   at each use site.
+4. **The instance-sequence convolution obligations — the finding this audit
+   exists to catch**: the supply-side engine `typeIICharacterSum_obligation`
+   consumes *convolution* sequences. The instance remainder's sequence
+   (primes in the progressions of the instance) is not a convolution — it
+   becomes one only through the Vaughan-family decomposition. The typed
+   obligations required: the decomposition identity itself (finite algebra),
+   **and** the instantiation of `smallConductorInput_obligation` at each
+   convolution piece — the obligation as typed covers the `Λ♭` family
+   verbatim, which is exactly the prime-side piece family; for the
+   *switched* almost-prime sums of chains 3–4, the rigid three-prime
+   factorization of the `Bⱼ` values means the character sums factor into
+   prime-supported pieces of the same family — the arrangement is
+   literature-standard (MS establish their hypothesis for their own
+   sequence by the same bilinear methods) but it is arrangement work the
+   assembly must carry, not a new input in kind. Stated plainly: **the
+   typed contract is sufficient for the consumption; the bridge work is
+   arrangement, priced in §16.4, not missing input.**
