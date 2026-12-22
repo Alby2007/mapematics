@@ -2626,3 +2626,130 @@ primes support. The translation step (a) → coprime general sequence is
 asserted in one sentence and written nowhere. This is the unresolved fact,
 with the evidence; it is not an access problem — the sources were opened and
 the proof is not there.
+
+## §14.4 The translation inventory — what "translating to Dirichlet characters" actually requires
+
+Harper's one-sentence instruction, expanded into its actual content against
+the template of §14.2. Each piece is listed with its exact classical status
+and its exact project status. **This subsection is an inventory, not a proof:
+where the literature writes nothing, the inventory says so rather than
+filling the gap.**
+
+**Piece 1 — the variance expansion (replacing T1).** The coprime variance
+expands over Dirichlet characters rather than additive frequencies:
+`φ(q)·Σ_{(a,q)=1}|Z(q,a) − M_q|² = Σ_{χ≠χ₀ mod q}|S(χ)|²` where
+`S(χ) = Σₙ aₙχ(n)`. Classical status: standard (the same orthogonality
+computation as MV Lemma 19.6 with the unit group replacing the additive
+group). **Project status: machine-checked** (Brief 53, the variance identity,
+exactly this shape).
+
+Consequence for the q-weighted target:
+`q·V(q) = (q/φ(q))·Σ_{χ≠χ₀}|S(χ)|²` — **the `q/φ(q)` weight reappears**, as
+it must: the primitive-character large sieve is natively `q/φ(q)`-weighted
+(Theorem 25.15 shape). The q-weight of Theorem 7.2 is exactly what the
+character frame produces — independent corroboration of Brief 56's
+positional weight reading.
+
+**Piece 2 — the conductor regrouping (replacing T2).** Characters mod `q`
+decompose by conductor: each nonprincipal `χ` mod `q` is induced by a unique
+primitive `χ*` mod `d`, `d|q`, `d > 1`. Classical status: standard, written
+in every source above. **Project status: machine-checked** (Brief 53/54:
+conductor reorganization, `changeLevel` machinery). — **But the structural
+difference from the additive case is exact and load-bearing**: in the
+additive template the regrouped objects `S_A(b/r)` are literally unchanged
+across moduli; in the character case the induced sum `S_q(χ)` is NOT the
+primitive sum `S_d(χ*)` — it is the primitive sum with the coprimality
+restriction at `q` imposed, and the exact relationship is the Möbius
+dilation expansion `S_q(χ) = Σ_{e|q} μ(e)χ*(e)·T_e(χ*)` with `T_e` the
+dilated sums (project machine-checked, Brief 53). **This difference is the
+entire content of the translation**: it is why the coprime theorem has a
+`log³Q` the additive lemma does not, and it is precisely the step no source
+writes for general sequences.
+
+**Piece 3 — the cancellation engine (replacing T5).** For primitive `χ*` mod
+`d`, insert the equidistribution input: `S(χ*) = Σ_{(a,d)=1} χ*(a)·Z(d,a)` —
+valid because `χ*` vanishes off coprime classes — then
+`S(χ*) = M_d·Σ_{(a,d)=1}χ*(a) + Σχ*(a)·dev(d,a)`. The main-term cancellation
+is character orthogonality `Σ_{(a,d)=1}χ*(a) = 0` for nonprincipal `χ*` —
+the exact analog of the geometric-series cancellation, and **unlike the
+dilation bookkeeping this step is exact and writes itself**. Pointwise:
+`|S(χ*)| ≤ φ(d)·max_a|dev(d,a)| ≤ φ(d)·√(NΣ)/R⁴`. Classical status: standard
+orthogonality. Project status: the character sum decomposition into classes
+is machine-checked (Brief 53, the class-decomposition family).
+
+**Piece 4 — the small-conductor dilation pieces.** The primitive sum at
+conductor `d` is bounded by Piece 3, but the induced sums at moduli `q = dm`
+involve the dilation pieces `T_e(χ*)` for `e|m`, which are character sums of
+the e-dilated subsequence. **What constrains them is exactly the arrangement
+question no text writes.** The structural facts available: (a) the e-dilated
+sequence in classes mod `d` is the original sequence in classes mod `ed`
+(with divisibility side-conditions), so the input at moduli up to `Q`
+indirectly constrains dilates with `ed ≤ Q`; (b) the trivial Cauchy–Schwarz
+bound on each piece loses nothing but constants and divisor-multiplicity
+factors — and there is `log³Q` of slack to absorb them; (c) in the primes
+literature this step is void (the support shortcut) or absorbed into the
+input itself (Koukoulopoulos' Theorem 26.4 includes the coprimality
+restriction in its statement). Which arrangement closes at exactly `log³Q`
+is not written anywhere. — **This is the precise gap, named.**
+
+**Piece 5 — the large-conductor sieve input (replacing T4).** Primitive
+characters of large conductor are bounded in mean square by the
+primitive-character large sieve — **project machine-checked** (Brief 52, the
+multiplicative large sieve, Theorem 25.15's shape family) — applied per
+dyadic shell exactly as in T4. The geometric-series saving at shells
+starting from `R`-scale works identically. Classical status: Theorem 25.15.
+No gap here at the level of the sieve input itself; the glue is the
+weight-and-multiplicity bookkeeping of Piece 2.
+
+**Piece 6 — the aggregation arithmetic.** The additive template's
+aggregation `(Q/r)·r·|X|²/R² ≤ Q|X|²/R` has its character analog with
+`φ`-factors in place of class counts and `√(NΣ)/R⁴` in place of `|X|/R²`;
+the final Cauchy–Schwarz conversion is unchanged. No gap in principle; the
+exact constant and log bookkeeping is unwritten.
+
+### §14.4.1 The `log³Q` question, at template level
+
+**The following is template-level analysis, honestly marked — no text writes
+it, and it is recorded as a finding about the shape of the missing step, not
+as a derivation.** The three logarithms plausibly resolve as: one from the
+divisor-multiplicity of the dilation expansion (the number of pieces `e|q`
+per induced character, log-scale on average over `q`); one from the dyadic
+summation over conductor shells; one from the `q/φ`-weight bookkeeping
+summed over multiples (`Σ1/φ` ≪ log — the project's machine-checked L2 is
+exactly this arithmetic). This accounting is consistent with everything
+extracted but is confirmed by no text. Whether the arrangement closes at
+exactly `log³` — or needs more slack, or less — is the content of the missing
+proof. **Notably, Harper's exponent may itself be unoptimized: the notes are
+pedagogical, the statement non-examinable, and no sharpness claim is made.**
+
+## §14.5 WS1 item 3 — the two reading-guide questions, answered verbatim
+
+**(i) Where exactly does the character large sieve enter — which of the
+project's theorems is consumed?** At the primitive characters of large
+conductor, per dyadic shell, in mean square — exactly the primitive-character
+multiplicative large sieve, i.e. **the project's Brief-52 machine-checked
+sieve is the consumed input** (the `q/φ(q)`-weighted primitive sum, Theorem
+25.15 shape). In the additive template the corresponding input is Corollary
+5.6 — **the project's Theorem 20 shape** — and in the coprime translation it
+is the character sieve that plays the role. The additive sieve is not
+directly consumed by the character mechanism as Harper frames it. (The
+Ramanujan/divisor-lattice alternative of Harper–Soundararajan — the additive
+route — is recorded in §14.8 as a structural finding, undeveloped.)
+
+**(ii) What exactly is the shape of the small-moduli equidistribution
+input — the future Siegel–Walfisz interface?** Pinned precisely from the
+positional extraction: **pointwise**, at **every coprime class** `(a,r)=1`
+individually (not averaged), for **all moduli `r ≤ Q`** in the hypothesis as
+stated — but effectively only for `r` below the triviality threshold
+`r ≲ R⁸` of Remark 7.3 — with deviation measured **against the coprime mean**
+`(1/φ(r))Σ_{(n,r)=1}aₙ` and scaled as **`√(N·Σ|aₙ|²)/R⁴`** — root-mass units,
+fourth-power strength in `R`. The consumption passes through character
+orthogonality (Piece 3), so the input is consumed in exactly this shape — no
+coprimality-restricted dilate inputs appear in Harper's hypothesis, unlike
+Koukoulopoulos' Theorem 26.4 shape where the coprimality restriction is
+inside the input. **The interface arithmetic**: Siegel–Walfisz-strength
+input exists classically at moduli `r ≤ (log x)^A` for arbitrary fixed `A`;
+the mechanism's effectiveness threshold `r ≲ R⁸` therefore permits `R` at
+most a fixed log-power, whence the `log³Q/R` saving is a log-power saving —
+exactly the shape of Bombieri–Vinogradov's `log^B x` range loss. This is the
+arithmetic the project needs pinned, and it is now pinned.
