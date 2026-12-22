@@ -315,7 +315,7 @@ The type-II estimate is now proved. Its one analytic tool beyond Theorem 21 is P
 
 Like Theorems 20–22, Theorem 24 is an inequality about arbitrary sequences. It has no arithmetic content beyond character orthogonality and the large sieve. It is not a distribution estimate and proves nothing about primes. Its only non-elementary input is Theorem 21.
 
-**On the bracket.** The source prints the middle terms as √M·Q and √N·Q, with each radical covering M or N alone. An earlier registration of this target in the project's obligation register read them as √(MQ) and √(NQ). That form is stronger than the argument gives, and a numerical test indicates that it is false. The project's obligation in that form is therefore recorded as not discharged and listed among the corrections. Theorem 24 is the statement in the form the source and its proof support.
+**On the bracket.** The source prints the middle terms as √M·Q and √N·Q, with each radical covering M or N alone. An earlier registration of this target in the project's obligation register read them as √(MQ) and √(NQ). That form is stronger than the argument gives, and a numerical test indicates that it is false. The project's obligation in that form is therefore recorded as not discharged and listed among the corrections. Theorem 24 is the statement in the form the source and its proof support, and the obligation re-registered in that form is discharged. Every use the project's earlier analysis made of the misread bracket was re-derived with the true one, and each survives, as does the book's own deduction of the Bombieri–Vinogradov theorem from Theorem 24, which uses it in the printed form.
 
 ## 9. Computations
 
@@ -336,7 +336,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-61. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-62. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -364,7 +364,7 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - sum_div_totient_le_exp_mul, sum_inv_totient_le_exp_mul_one_add_log, sum_tau_sq_le, dyadic_series_exact and dyadic_series_le_26, sum_tau_div_totient_le and tau_mul_le (the divisor-arithmetic inputs of the coprime large sieve assembly, at exact elementary strengths — machinery only; the coprime large sieve is not itself proved);
 - coprimeVarianceLargeSieve_holds (Theorem 22, discharging the registered obligation coprimeVarianceLargeSieve_obligation exactly as written), with variance_expansion_algebra, card_window_modEq_le, norm_sq_sum_le_card_mul and perModulus_coprime_variance_le (its elementary ingredients);
 - perron_lemma and perronMean_one_sub_half (Lemma 23), with perronMean_deformation, perronMean_right_deformation, perronMean_sub_one_le, perronMean_norm_le_right and perronMean_norm_le_right_small (the contour deformations and the side estimates);
-- typeIICharacterSum_holds_QsqrtM (Theorem 24), with maxTruncated_le_uniform, mainTerm_eq_integral, twisted_first_moment_le and integral_inv_max_le (the Perron expansion, the sieve step for each t, and the t-integral). The earlier registration typeIICharacterSum_obligation, whose bracket misread the source, is not discharged.
+- typeIICharacterSum_holds_QsqrtM (Theorem 24), with maxTruncated_le_uniform, mainTerm_eq_integral, twisted_first_moment_le and integral_inv_max_le (the Perron expansion, the sieve step for each t, and the t-integral). The obligation in the form the source prints, typeIICharacterSumCorrected_obligation, is discharged by typeIICharacterSumCorrected_holds. The earlier registration typeIICharacterSum_obligation, whose bracket misread the source, is not discharged; typeIICharacterSum_obligation_implies_corrected records that it would imply the corrected form.
 
 The large-sieve development of Theorem 20 and the Perron lemma of Lemma 23 live in the track-independent folder lean/PsiQ2/Analytic; the transfer of Theorem 21 lives in lean/PsiQ2/SophieGermain/LowerBound. The lower-bound development lives in the subfolder lean/PsiQ2/SophieGermain/LowerBound. It reuses the sieve setup and elementary local data of the upper-bound track — the congruence sieve, its arithmetic-progression restriction, admissibility, almost-prime structure — but none of the Selberg weight machinery: Brun's pure sieve needs no weights at all, only the truncation combinatorics, exact finite algebra, and the explicit prime-reciprocal input.
 
