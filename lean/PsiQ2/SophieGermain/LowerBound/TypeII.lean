@@ -121,6 +121,207 @@ theorem support_truncAt (x M : ℕ) (f : ℕ → ℂ)
 
 end SupportReduction
 
+section Discretization
+
+/-- **The integrality non-collision**: a natural number never equals a
+half-integer — the reason the `y = 1` case of the Perron lemma never occurs
+in the expansion, written out as exact content. -/
+theorem half_int_ne_nat (y a : ℕ) : (a : ℝ) ≠ (y : ℝ) + 1/2 := by
+  intro h
+  have h2 : (2 : ℝ) * (a : ℝ) = 2 * ((y : ℝ) + 1/2) := by rw [h]
+  have h3 : (2 : ℝ) * (a : ℝ) = 2 * (y : ℝ) + 1 := by
+    rw [h2]
+    ring
+  have h4 : 2 * a = 2 * y + 1 := by
+    have h5 : ((2 * a : ℕ) : ℝ) = ((2 * y + 1 : ℕ) : ℝ) := by
+      push_cast
+      linarith [h3]
+    exact_mod_cast h5
+  omega
+
+/-- **The integrality gap**: for naturals `a, y`, the orderings at `y` and at
+the half-integer `y + 1/2` agree — the discretization step of the fixed
+arrangement, exact. -/
+theorem nat_le_iff_le_half (y a : ℕ) : a ≤ y ↔ (a : ℝ) ≤ (y : ℝ) + 1/2 := by
+  constructor
+  · intro h
+    have h1 : (a : ℝ) ≤ (y : ℝ) := by exact_mod_cast h
+    linarith
+  · intro h
+    by_contra hlt
+    push_neg at hlt
+    have hya : y + 1 ≤ a := hlt
+    have h2 : (y : ℝ) + 1 ≤ (a : ℝ) := by exact_mod_cast hya
+    linarith
+
+/-- The real gap: a natural and a half-integer are at least `1/2` apart. -/
+theorem half_int_gap (y a : ℕ) : (1:ℝ)/2 ≤ |(y:ℝ) + 1/2 - (a:ℝ)| := by
+  rcases le_or_gt a y with h | h
+  · have h1 : (a:ℝ) ≤ (y:ℝ) := by exact_mod_cast h
+    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ (y:ℝ) + 1/2 - (a:ℝ))]
+    linarith
+  · have hya : y + 1 ≤ a := h
+    have h1 : (y:ℝ) + 1 ≤ (a:ℝ) := by exact_mod_cast hya
+    rw [abs_of_nonpos (by linarith : (y:ℝ) + 1/2 - (a:ℝ) ≤ 0)]
+    linarith
+
+/-- **The log-separation bound**, the case-split at `2Y` of the source's
+compressed "`|log(y/mn)| ≫ 1/y`" written out in full: for the half-integer
+`Y = y + 1/2` and positive natural `a`, `1/(4Y) ≤ |log(Y/a)|`. The regimes:
+`A < Y` uses `log v ≤ v − 1` at `v = A/Y`; `Y < A` uses the dual inequality
+`1 − 1/v ≤ log v` at `v = A/Y`, split at `2Y` for the denominator control. -/
+theorem log_separation_half (y a : ℕ) (ha : 0 < a) :
+    (1:ℝ)/(4 * ((y:ℝ) + 1/2)) ≤ |Real.log (((y:ℝ) + 1/2) / (a:ℝ))| := by
+  set Y : ℝ := (y:ℝ) + 1/2 with hYdef
+  have hY0 : (0:ℝ) < Y := by
+    rw [hYdef]
+    positivity
+  have hYhalf : (1:ℝ)/2 ≤ Y := by
+    rw [hYdef]
+    have hynn : (0:ℝ) ≤ (y:ℝ) := Nat.cast_nonneg y
+    linarith
+  have hA0 : (0:ℝ) < (a:ℝ) := by exact_mod_cast ha
+  have hne : (a:ℝ) ≠ Y := by
+    rw [hYdef]
+    exact half_int_ne_nat y a
+  have hgap : (1:ℝ)/2 ≤ |Y - (a:ℝ)| := by
+    rw [hYdef]
+    exact half_int_gap y a
+  have hlogge : ∀ v : ℝ, 0 < v → 1 - 1/v ≤ Real.log v := by
+    intro v hv
+    rw [one_div]
+    have h1 := Real.log_le_sub_one_of_pos (inv_pos.mpr hv)
+    rw [Real.log_inv] at h1
+    linarith
+  have hqh : (1:ℝ)/(4*Y) ≤ 1/(2*Y) :=
+    div_le_div_of_nonneg_left one_pos.le (by linarith) (by linarith)
+  have hsign : Real.log (Y/(a:ℝ)) = -Real.log ((a:ℝ)/Y) := by
+    have hinv : (Y/(a:ℝ)) = ((a:ℝ)/Y)⁻¹ := by
+      field_simp
+    rw [hinv, Real.log_inv]
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · -- `A < Y`: the log is positive, bounded below through `log v ≤ v − 1`.
+    have hA' : (0:ℝ) < (a:ℝ)/Y := div_pos hA0 hY0
+    have h1 := Real.log_le_sub_one_of_pos hA'
+    have h3 : (a:ℝ)/Y - 1 = ((a:ℝ) - Y)/Y := by field_simp
+    have h2 : (Y - (a:ℝ))/Y ≤ Real.log (Y/(a:ℝ)) := by
+      rw [hsign]
+      have hid : (Y - (a:ℝ))/Y = 1 - (a:ℝ)/Y := by field_simp
+      rw [hid]
+      linarith [h1]
+    have hgap' : (1:ℝ)/2 ≤ Y - (a:ℝ) := by
+      have h4 : |Y - (a:ℝ)| = Y - (a:ℝ) := abs_of_pos (by linarith)
+      rw [h4] at hgap
+      exact hgap
+    have h5 : ((1:ℝ)/2)/Y ≤ (Y - (a:ℝ))/Y :=
+      (div_le_div_iff_of_pos_right hY0).mpr hgap'
+    have hposlog : (0:ℝ) < Real.log (Y/(a:ℝ)) := by
+      apply Real.log_pos
+      rw [one_lt_div hA0]
+      exact hlt
+    rw [abs_of_pos hposlog]
+    calc (1:ℝ)/(4*Y) ≤ 1/(2*Y) := hqh
+      _ = ((1:ℝ)/2)/Y := by ring
+      _ ≤ (Y - (a:ℝ))/Y := h5
+      _ ≤ Real.log (Y/(a:ℝ)) := h2
+  · -- `A > Y`: the log is negative; its absolute value is `log(A/Y)`.
+    have hposlog : (0:ℝ) < Real.log ((a:ℝ)/Y) := by
+      apply Real.log_pos
+      rw [one_lt_div hY0]
+      exact hgt
+    have hneglog : Real.log (Y/(a:ℝ)) < 0 := by linarith [hposlog]
+    rw [abs_of_neg hneglog, hsign, neg_neg]
+    have hratio : (0:ℝ) < (a:ℝ)/Y := div_pos hA0 hY0
+    have h1 := hlogge ((a:ℝ)/Y) hratio
+    have hinv2 : 1/((a:ℝ)/Y) = Y/(a:ℝ) := by field_simp
+    rw [hinv2] at h1
+    have h2 : 1 - Y/(a:ℝ) = ((a:ℝ) - Y)/(a:ℝ) := by field_simp
+    rw [h2] at h1
+    have hgap' : (1:ℝ)/2 ≤ (a:ℝ) - Y := by
+      have h5 : Y - (a:ℝ) < 0 := by linarith
+      have h6 : |Y - (a:ℝ)| = -(Y - (a:ℝ)) := abs_of_neg h5
+      rw [h6] at hgap
+      linarith
+    by_cases hA2 : (a:ℝ) ≤ 2*Y
+    · -- near regime: `(A−Y)/A ≥ (1/2)/A ≥ (1/2)/(2Y) = 1/(4Y)`.
+      have h7 : ((1:ℝ)/2)/(a:ℝ) ≤ ((a:ℝ) - Y)/(a:ℝ) :=
+        (div_le_div_iff_of_pos_right hA0).mpr hgap'
+      have h10 : (1/2)/(2*Y) ≤ (1/2)/(a:ℝ) :=
+        div_le_div_of_nonneg_left (by norm_num) hA0 hA2
+      have h11 : (1:ℝ)/(4*Y) = (1/2)/(2*Y) := by ring
+      have h8 : (1:ℝ)/(4*Y) ≤ ((1:ℝ)/2)/(a:ℝ) := by
+        rw [h11]
+        exact h10
+      exact h8.trans (h7.trans h1)
+    · -- far regime: `Y/A < 1/2`, so `(A−Y)/A = 1 − Y/A > 1/2 ≥ 1/(4Y)`.
+      push_neg at hA2
+      have hYA : Y/(a:ℝ) < 1/2 := by
+        rw [div_lt_iff₀ hA0]
+        linarith
+      have h12 : (1:ℝ)/2 ≤ ((a:ℝ) - Y)/(a:ℝ) := by
+        have h13 : ((a:ℝ) - Y)/(a:ℝ) = 1 - Y/(a:ℝ) := by field_simp
+        rw [h13]
+        linarith
+      have h14 : (1:ℝ)/(4*Y) ≤ 1/2 :=
+        div_le_div_of_nonneg_left one_pos.le (by norm_num) (by linarith)
+      exact h14.trans (h12.trans h1)
+
+/-- **The numerator bound**: with `α = 1/log x` and `Y ≤ x + 1/2`, the error
+numerator `(Y/a)^α` is at most `e²` — the exact content of the source's
+"`(y/mn)^α ≪ 1`", through `log(Y/a) ≤ log(x²) = 2 log x`. -/
+theorem numerator_bound (x : ℕ) (hx : 2 ≤ x) {y : ℕ} (hyx : y ≤ x) (a : ℕ) (ha : 1 ≤ a) :
+    Real.exp ((1/Real.log (x:ℝ)) * Real.log (((y:ℝ) + 1/2) / (a:ℝ))) ≤ Real.exp 2 := by
+  have hxR : (2:ℝ) ≤ (x:ℝ) := by exact_mod_cast hx
+  have hxpos : (0:ℝ) < (x:ℝ) := by linarith
+  have hxlog : (0:ℝ) < Real.log (x:ℝ) := by
+    apply Real.log_pos
+    linarith
+  have hα : (0:ℝ) < 1/Real.log (x:ℝ) := by positivity
+  set Y : ℝ := (y:ℝ) + 1/2 with hYdef
+  have hY0 : (0:ℝ) < Y := by
+    rw [hYdef]
+    positivity
+  have hA0 : (0:ℝ) < (a:ℝ) := by exact_mod_cast ha
+  have hYle : Y ≤ (x:ℝ) + 1/2 := by
+    rw [hYdef]
+    have h1 : (y:ℝ) ≤ (x:ℝ) := by exact_mod_cast hyx
+    linarith
+  have hlogchain : Real.log (Y/(a:ℝ)) ≤ 2 * Real.log (x:ℝ) := by
+    have haR : (1:ℝ) ≤ (a:ℝ) := by exact_mod_cast ha
+    have hYA : Y/(a:ℝ) ≤ Y := by
+      rw [div_le_iff₀ hA0]
+      have h2 : Y * 1 ≤ Y * (a:ℝ) := mul_le_mul_of_nonneg_left haR hY0.le
+      rw [mul_one] at h2
+      exact h2
+    have hstep1 : Real.log (Y/(a:ℝ)) ≤ Real.log Y :=
+      Real.log_le_log (div_pos hY0 hA0) hYA
+    have hstep2 : Real.log Y ≤ Real.log ((x:ℝ) + 1/2) :=
+      Real.log_le_log hY0 hYle
+    have hstep3 : Real.log ((x:ℝ) + 1/2) ≤ Real.log ((x:ℝ)^2) := by
+      apply Real.log_le_log (by linarith)
+      have h2 : (x:ℝ) + 1/2 ≤ 2*(x:ℝ) := by linarith
+      have h3 : 2*(x:ℝ) ≤ (x:ℝ)*(x:ℝ) :=
+        mul_le_mul_of_nonneg_right hxR (by linarith)
+      have h4 : (x:ℝ)^2 = (x:ℝ)*(x:ℝ) := by ring
+      linarith [h3]
+    have hstep4 : Real.log ((x:ℝ)^2) = 2 * Real.log (x:ℝ) := by
+      have h1 : (x:ℝ)^2 = (x:ℝ)*(x:ℝ) := by ring
+      rw [h1, Real.log_mul (ne_of_gt hxpos) (ne_of_gt hxpos)]
+      ring
+    linarith [hstep1, hstep2, hstep3]
+  have hfinal : (1/Real.log (x:ℝ)) * Real.log (Y/(a:ℝ)) ≤ 2 := by
+    have h1 : (1/Real.log (x:ℝ)) * Real.log (Y/(a:ℝ)) ≤
+        (1/Real.log (x:ℝ)) * (2 * Real.log (x:ℝ)) :=
+      mul_le_mul_of_nonneg_left hlogchain hα.le
+    have h2 : (1/Real.log (x:ℝ)) * (2 * Real.log (x:ℝ)) = 2 := by
+      field_simp
+    calc (1/Real.log (x:ℝ)) * Real.log (Y/(a:ℝ))
+        ≤ (1/Real.log (x:ℝ)) * (2 * Real.log (x:ℝ)) := h1
+      _ = 2 := h2
+  exact Real.exp_le_exp.mpr hfinal
+
+end Discretization
+
 end
 
 end PsiQ2
