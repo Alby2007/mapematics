@@ -3,5 +3,9 @@
   // only portable super/subscript mechanism in markdown, and export_docx_sg.js
   // parses them into Word superscript/subscript runs. They are intentional and
   // load-bearing throughout (100+ uses), so MD033 is disabled for this folder.
-  "MD033": false
+  "MD033": false,
+  // The paper source is written one paragraph per line, deliberately: the
+  // docx exporter consumes paragraphs, not lines, and re-wrapping prose would
+  // be pure diff noise. MD013 is disabled for this folder.
+  "MD013": false
 }
