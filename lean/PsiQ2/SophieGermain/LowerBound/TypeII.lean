@@ -862,6 +862,167 @@ theorem mainTerm_eq_integral (q M N x y : ℕ) (hx : 2 ≤ x) (f g : ℕ → ℂ
 
 end InterchangeAssembly
 
+section ErrorSumAssembly
+
+/-- **The error-sum bound**: the total Perron-approximation error over the
+rectangle is at most `(8e²Y/x²)·(Σ‖f‖)·(Σ‖g‖)` — the explicit constant
+behind the source's `O(x⁻¹ Σ_m |f(m)| Σ_n |g(n)|)`, with the `y`-dependence
+kept exact at this stage. -/
+theorem expansion_error_norm_le (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q) :
+    ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          ((if m * n ≤ y then (1 : ℂ) else 0) -
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖
+      ≤ (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+  set c : ℝ := 8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2 with hcdef
+  have hterm : ∀ m ∈ Finset.Icc 1 M, ∀ n ∈ Finset.Icc 1 N,
+      ‖f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          ((if m * n ≤ y then (1 : ℂ) else 0) -
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖
+        ≤ ‖f m‖ * ‖g n‖ * c := by
+    intro m hm n hn
+    have hm1 : 1 ≤ m := (Finset.mem_Icc.mp hm).1
+    have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
+    have hd := per_pair_perron_error x y m n hx hyx hm1 hn1
+    have hχ : ‖χ ((m * n : ℕ) : ZMod q)‖ ≤ 1 := DirichletCharacter.norm_le_one _ _
+    rw [← hcdef] at hd
+    have h1 : ‖χ ((m * n : ℕ) : ZMod q)‖ *
+          ‖(if m * n ≤ y then (1 : ℂ) else 0) -
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖
+        ≤ 1 * c :=
+      mul_le_mul hχ hd (norm_nonneg _) zero_le_one
+    have h2 : ‖f m‖ * ‖g n‖ * (‖χ ((m * n : ℕ) : ZMod q)‖ *
+          ‖(if m * n ≤ y then (1 : ℂ) else 0) -
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖)
+        ≤ ‖f m‖ * ‖g n‖ * (1 * c) :=
+      mul_le_mul_of_nonneg_left h1 (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    calc ‖f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ((if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖
+        = ‖f m‖ * ‖g n‖ * ‖χ ((m * n : ℕ) : ZMod q)‖ *
+            ‖(if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖ := by
+          rw [norm_mul, norm_mul, norm_mul]
+      _ = ‖f m‖ * ‖g n‖ * (‖χ ((m * n : ℕ) : ZMod q)‖ *
+            ‖(if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖) := by
+          ring
+      _ ≤ ‖f m‖ * ‖g n‖ * (1 * c) := h2
+      _ = ‖f m‖ * ‖g n‖ * c := by ring
+  calc ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          ((if m * n ≤ y then (1 : ℂ) else 0) -
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖
+      ≤ ∑ m ∈ Finset.Icc 1 M, ‖∑ n ∈ Finset.Icc 1 N,
+          f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ((if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖ :=
+        norm_sum_le _ _
+    _ ≤ ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+          ‖f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ((if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖ := by
+        apply Finset.sum_le_sum
+        intro m _
+        exact norm_sum_le _ _
+    _ ≤ ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N, ‖f m‖ * ‖g n‖ * c := by
+        apply Finset.sum_le_sum
+        intro m hm
+        apply Finset.sum_le_sum
+        intro n hn
+        exact hterm m hm n hn
+    _ = c * (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+        calc ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N, ‖f m‖ * ‖g n‖ * c
+            = ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N, (c * ‖f m‖) * ‖g n‖ := by
+              apply Finset.sum_congr rfl
+              intro m _
+              apply Finset.sum_congr rfl
+              intro n _
+              ring
+          _ = (∑ m ∈ Finset.Icc 1 M, c * ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+              rw [← Finset.sum_mul_sum]
+          _ = (c * ∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+              rw [← Finset.mul_sum]
+          _ = c * (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+              ring
+
+/-- **The truncated-sum bound at a fixed `y`** — the assembly of the fixed
+arrangement's opening moves at one truncation point: rearrangement, per-pair
+split, triangle inequality, the sum–integral interchange for the main term
+and the explicit error bound for the remainder. This is the per-`y` content
+of equation (26.12), exact. -/
+theorem typeII_truncated_le (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q)
+    (hf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ‖∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)‖
+      ≤ ‖(∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+              twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+              (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+                  (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi)‖ +
+        (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+  have hrearr := convC_truncated_eq_double_sum q y M N f g χ hf hg
+  rw [hrearr]
+  have hsplit : ∀ m ∈ Finset.Icc 1 M, ∀ n ∈ Finset.Icc 1 N,
+      f m * g n * χ ((m * n : ℕ) : ZMod q) * (if m * n ≤ y then (1 : ℂ) else 0)
+        = f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2) +
+          f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ((if m * n ≤ y then (1 : ℂ) else 0) -
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)) := by
+    intro m _ n _
+    ring
+  calc ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) * (if m * n ≤ y then (1 : ℂ) else 0)‖
+      = ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+          (f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2) +
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              ((if m * n ≤ y then (1 : ℂ) else 0) -
+                perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)))‖ := by
+        congr 1
+        apply Finset.sum_congr rfl
+        intro m hm
+        apply Finset.sum_congr rfl
+        intro n hn
+        exact hsplit m hm n hn
+    _ = ‖(∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)) +
+          (∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              ((if m * n ≤ y then (1 : ℂ) else 0) -
+                perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)))‖ := by
+        congr 1
+        exact (Finset.sum_congr rfl (fun m _ => Finset.sum_add_distrib)).trans Finset.sum_add_distrib
+    _ ≤ ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)‖ +
+        ‖∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              ((if m * n ≤ y then (1 : ℂ) else 0) -
+                perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2))‖ :=
+        norm_add_le _ _
+    _ ≤ ‖(∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+              twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+              (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+                  (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi)‖ +
+        (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+        apply add_le_add
+        · exact le_of_eq (congrArg (fun z => ‖z‖) (mainTerm_eq_integral q M N x y hx f g χ))
+        · exact expansion_error_norm_le q M N x y hx hyx f g χ
+
+end ErrorSumAssembly
+
+
 end
 
 end PsiQ2
