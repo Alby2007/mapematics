@@ -3959,3 +3959,130 @@ informal well-factorability claim substitutes):
    assembly must carry, not a new input in kind. Stated plainly: **the
    typed contract is sufficient for the consumption; the bridge work is
    arrangement, priced in §16.4, not missing input.**
+
+
+### §16.4 WS4 — the costing, separated (entry condition met: WS1 typed, WS3 traced)
+
+Calibration basis: Brief 57's 539 lines for well-understood finite algebra;
+the analytic track's calculus files at 120–375 lines each; Brief 58's
+conditional-glue costing of 1000–2000 lines for the (smaller) Proposition
+7.4 assembly. All costs are honest estimates with the uncertainty named, not
+commitments.
+
+#### Item 1 — the 26.6 core: 1500–3000 lines, and the Perron investigation
+
+**The Perron question, investigated as spec'd.** What 26.6 consumes is
+Lemma 7.1 (re-extracted verbatim, p. 82): the truncated integral
+`(1/2πi)∫_{Re(s)=α, |Im(s)|≤T} y^{−s}/s·ds = 1_{0<y<1} +
+O(y^{−α}/max{1, T|log y|})`, uniformly in `y > 0, α > 0, T ≥ 1`. The
+investigation outcomes:
+
+1. **Its proof is not contour-free.** Re-extracted (p. 89): the proof
+   deforms the segment into a rectangle and picks up the residue at
+   `s = 0` — Cauchy's theorem for rectangles plus elementary piecewise
+   estimation of the three moved sides. Mathlib state: no Perron formula
+   exists anywhere in the pinned library (grep-verified — the superficial
+   `perron` hits are unrelated); but rectangle contour integration, residue
+   at a simple pole, and the real-variable estimation machinery all exist
+   in principle. The cost is API friction and oscillatory-estimate glue,
+   not missing mathematics: **500–1000 lines for the lemma alone**, the
+   dominant single uncertainty of the engine. The lemma is classical
+   analysis with no arithmetic input — elementary formalisation in the
+   dependency map's sense, priced not waived.
+2. **The project's Sobolev/Gallagher chain is not a substitute.** It
+   converts maxima of *smooth* one-parameter families into integral
+   averages; the truncation `y ↦ Σ_{n≤y}` is a step function and the
+   coupling `kl ≤ y` it induces is an exact combinatorial constraint, not
+   a smooth maximum. Verdict recorded plainly.
+3. **The boundary-slab alternative is arrangement-uncertain.** Refined
+   dyadic decomposition localizes the coupling `kl ≤ x` into thin boundary
+   cells, which are then bounded trivially — no Perron anywhere — but the
+   slab arithmetic is delicate (the trivial bound inside the slab is only
+   log-thin at refined granularity) and no classical write-up of this exact
+   avoidance is among the opened sources. Recorded as an unverified
+   alternative, not a costed path: the Perron route is the canonical one
+   and the one the literature writes.
+4. **Dropping the max-over-`y` does not help.** The coupling `kl ≤ y` is
+   present even at fixed `y = x` — the separation problem is intrinsic to
+   the truncated convolution, independent of the maximum. The Chen
+   consumption indeed needs no maximum (the `msBilinearRemSum` sums are
+   full-length), but the Perron core is needed regardless. Honest negative
+   finding, recorded so it is not rediscovered.
+
+**The full engine costing**: Perron lemma 500–1000; oscillatory/integral
+error bookkeeping feeding it 300–600; the twisted-sum algebra
+(`F_t(χ), G_t(χ)` constructions and their support bookkeeping) 200–400;
+the Cauchy–Schwarz assembly in mean square (patterns machine-checked,
+application glue new) 200–400; the sieve application per piece (the input
+discharged, the invocation glue new) 100–300; the half-integer truncation
+reduction and the final integration bookkeeping 200–300. **Aggregate
+1500–3000 lines**, dominant uncertainty the Perron lemma, second the
+integration bookkeeping. No analytic input beyond the discharged sieve
+anywhere in it.
+
+#### Item 2 — the 26.4 small-conductor input: downstream of the genuine obligations, honestly not priced
+
+Per the spec this is marked, not costed: `smallConductorInput_obligation` is
+a genuine analytic obligation. Its literature supply chain (p. 292's proof
+direction) runs: Siegel–Walfisz-strength zero-free input → Corollary 13.4
+(Möbius in progressions with coprimality restrictions) → the 26.4
+modification — every step analytic, carrying the documented ineffectivity.
+**No formalisation cost is assigned because no formalisation path exists
+that does not first discharge Siegel–Walfisz-strength input** — a research-
+scale programme of its own, out of scope in perpetuity for the explicit-
+constants discipline, exactly as the route document already records at the
+SW wall. What this brief fixes is the exact shape of the target, which is
+the deliverable.
+
+#### Item 3 — the final Chen assembly, re-costed against the typed interface
+
+The Brief-49 fork is unchanged in structure but now exactly junctioned.
+Separated blocks:
+
+1. **The BV assembly** — from the typed supply pieces
+   (`typeIICharacterSum_obligation` discharged, `smallConductorInput_obligation`
+   as input) to `wellFactorableBV_obligation` and
+   `almostPrimeDistribution_obligation`: the character expansion of the
+   remainder, the conductor split, the Vaughan decomposition of the
+   instance sequence (finite algebra, machine-checkable independently),
+   the convolution factorization algebra, the modulus-weight
+   rearrangement (machine-checked pieces exist), the bookkeeping. The
+   closest calibration is Brief 58's 1000–2000 for a smaller assembly;
+   this is larger by the Vaughan and factorization blocks: **2000–4000
+   lines**, conditional on the two inputs. No hidden analytic content —
+   every input is typed.
+2. **The L3 sieve machine** (path (a) of Brief 49, unchanged by this
+   brief): sieve functions small-medium; combinatorial core medium;
+   main-term conversion medium-large with the Mertens-strength question;
+   the Iwaniec-1980 remainder reformation — now with the primary source
+   read directly — weeks-to-months of exact combinatorics; the four
+   instantiation chains with their chain-specific work as documented in
+   the transformation spec. Aggregate unchanged: **multi-month but finite**,
+   downstream infrastructure.
+3. **The genuine analytic inputs** (path (b) — the irreducible core):
+   `smallConductorInput_obligation` and its almost-prime/switched family —
+   research-scale, ineffective, not priced.
+
+#### Item 4 — the first theorem provable without new analytic assumptions
+
+**Named exactly: `typeIICharacterSum_obligation` — the Koukoulopoulos 26.6
+estimate.** Full input inventory, per the spec:
+
+- the primitive character large sieve — **discharged**, machine-checked,
+  exact-shape verified in §16.2;
+- the Cauchy–Schwarz finite algebra — patterns machine-checked
+  (`sum_mul_sq_le_sq_mul_sq` family, Brief 57 usage), application glue new
+  but elementary;
+- the conductor/primitivity infrastructure — machine-checked (Brief 52/53);
+- the Perron truncation estimate — elementary formalisation, classical
+  analysis, the costed dominant piece — **no arithmetic input**;
+- everything else finite rearrangement.
+
+This is the unique candidate at this junction: every other component of the
+chain either is already machine-checked, or is finite algebra beneath
+theorem grade, or requires the genuine analytic inputs. It is the next
+proof brief's target candidate, recommended with the Perron-lemma-first
+ordering the costing implies — the lemma is the only piece whose feasibility
+in the pinned mathlib is not already evidenced inside the project, so it is
+the correct first object to attempt, and its failure modes would be learned
+at the smallest possible cost.
