@@ -3078,6 +3078,62 @@ irrespective of route. Neither is blocked on Piece 4.
 exists because extraction and invention are different disciplines, and
 choosing among (a)–(e) is exactly the reviewer's re-scoping call.
 
+### §14.11.4 The conditional decomposition — what the proof briefs would be, per branch
+
+WS3 item 1 asks for the decomposition into proof briefs with honest costing.
+Since the entry condition failed for exactly one piece, the decomposition is
+stated conditionally per re-scoping branch — with costing only where the
+extracted material supports it, and explicit non-costing where it does not.
+
+**Pieces common to branches (a) and (b), costable with evidence** — the
+Proposition 7.4 glue, given its inputs as hypotheses or theorems:
+
+- *The convolution decomposition and worst-class reduction* (Steps 1–2):
+  finite bijection combinatorics over finsets — comparable in kind to the
+  Brief-57 finite algebra, though larger in scope; evidence-based estimate
+  300–600 lines. The bijection `h ↦ a_q·h⁻¹` on coprime classes is a unit-group
+  fact mathlib partially has.
+- *The Cauchy–Schwarz separation* (Step 3): the project's counting-CS engine
+  (`norm_sq_sum_le_card_mul`, Brief 57) plus finset bookkeeping; 100–300 lines.
+- *The mean term* (Step 6): consumes the Brief-54 totient arithmetic directly;
+  the per-modulus CS exists; 200–400 lines of glue.
+- *The u-part deviation consumption of Theorem 22* (Step 7): dyadic
+  decomposition, the weight-multiplication trick, summation; 200–400 lines.
+- *The v-part consumption* (Step 4): identical in form, with part 2 in place
+  of part 1 — costed only as an interface, since part 2 itself is the gap.
+- *Assembly* (Step 8): sqrt-expansion algebra; small.
+
+Total for the 7.4 glue with both variance inputs given: of order 1000–2000
+lines, one brief or two — the costing is evidence-based (Brief 57's 539 lines
+for a strictly simpler single inequality is the calibration point) but
+genuinely uncertain at the finset-friction level. **This decomposition is
+the same in every branch — it is blocked only on the inputs, not on any
+extraction.**
+
+**Branch (a) — reconstruction of Piece 4**: the missing piece as a research
+brief. No costing is offered — the spec's prohibition on fake costing applies
+with full force to exactly this item. The only honest observations: the
+target has `log³Q` of slack; the trivial-bookkeeping candidate exists; the
+Brief-55 fracture is the cost of a wrong structural guess (a full brief);
+the Brief-56/57 pair is the cost profile when the arrangement is right (one
+extraction brief plus one 539-line proof brief).
+
+**Branch (b) — the additive route**: one bounded investigation brief
+(symbolic+numeric only, the Brief-55 discipline) before any formalization
+commitment; cost bounded by construction. If the investigation produces a
+candidate arrangement, a subsequent extraction-style brief would price the
+formalization; if it closes in documented obstruction, that is the
+deliverable.
+
+**Branch (e) — independent fronts**: Vaughan's identity is pure finite
+algebra, fully written in the notes [p. 15, extracted incidentally in the
+7.4 reading]: `Λ(n) = Σ_{b|n, b≤y} μ(b)(log(n/b) − Σ_{c|(n/b), c≤z} Λ(c)) +
+Σ_{b|n, b>y} μ(b)(log(n/b) − Σ_{c|(n/b), c≤z} Λ(c))` for `n > z` — a
+divisor-sum rearrangement with no analytic content, costable at the Brief-54
+scale of evidence (elementary divisor bookkeeping, machine-checkable
+directly); Siegel–Walfisz is out of scope here and priced nowhere in this
+project yet.
+
 ## §14.12 The extraction completeness declaration
 
 Per the spec's report requirements: the extraction is complete for every
