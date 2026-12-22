@@ -1752,4 +1752,72 @@ theorem twisted_first_moment_cs (M N Q : ℕ) (α t : ℝ) (f g : ℕ → ℂ) :
 
 end FirstMoment
 
+section FirstMomentAssembly
+
+/-- **The per-t first moment bound, assembled** — step 7 of the fixed
+arrangement complete: Cauchy–Schwarz followed by the two sieve
+applications, one per twisted sequence. The bound is uniform in `t`, which
+is what the `t`-integration consumes. -/
+theorem twisted_first_moment_le (M N Q : ℕ) (hM : 1 ≤ M) (hN : 1 ≤ N) (hQ : 1 ≤ Q)
+    (α t : ℝ) (hα : 0 ≤ α) (f g : ℕ → ℂ)
+    (hsuppf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hsuppg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          ‖twistedF q M α t f χ‖ * ‖twistedG q N α t g χ‖
+      ≤ Real.sqrt (((Q : ℝ) ^ 2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+            ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2) *
+        Real.sqrt (((Q : ℝ) ^ 2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+            ∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2) := by
+  have hcs := twisted_first_moment_cs M N Q α t f g
+  have hsF := twisted_second_moment M Q hM hQ α t hα f hsuppf
+  have hsG := twisted_second_moment N Q hN hQ α t hα g hsuppg
+  -- monotonicity of the square root factors in the second moments
+  have hsqrtF : Real.sqrt (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedF q M α t f χ‖ ^ 2)
+      ≤ Real.sqrt (((Q : ℝ) ^ 2 + 2 * Real.pi * ((M / 2 : ℕ) : ℝ)) *
+        ∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2) :=
+    Real.sqrt_le_sqrt hsF
+  have hsqrtG : Real.sqrt (∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive), ‖twistedG q N α t g χ‖ ^ 2)
+      ≤ Real.sqrt (((Q : ℝ) ^ 2 + 2 * Real.pi * ((N / 2 : ℕ) : ℝ)) *
+        ∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2) :=
+    Real.sqrt_le_sqrt hsG
+  exact le_trans hcs (mul_le_mul hsqrtF hsqrtG (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _))
+
+end FirstMomentAssembly
+
+section TIntegration
+
+/-- **Interval integrability of the twisted integrand** — the pointwise
+continuous quotient, denominator nonzero since `max (1/log x) |t|` is at
+least `1/log x > 0`. Standalone so the interchange lemmas can consume it
+per index. -/
+theorem twisted_integrand_integrable (q M N x : ℕ) (hx : 2 ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q) :
+    IntervalIntegrable (fun t : ℝ =>
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ /
+          max (1 / Real.log (x : ℝ)) |t|)
+      MeasureTheory.volume (-((x : ℝ) ^ 2)) ((x : ℝ) ^ 2) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hα : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  have hFnorm : Continuous fun t : ℝ => ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ :=
+    (twistedF_continuous q M _ f χ).norm
+  have hGnorm : Continuous fun t : ℝ => ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ :=
+    (twistedG_continuous q N _ g χ).norm
+  have hmaxcont : Continuous fun t : ℝ => max (1 / Real.log (x : ℝ)) |t| := by
+    fun_prop
+  have hmaxne : ∀ t : ℝ, max (1 / Real.log (x : ℝ)) |t| ≠ 0 :=
+    fun t => ne_of_gt (lt_of_lt_of_le hα (le_max_left _ _))
+  apply Continuous.intervalIntegrable
+  exact (hFnorm.mul hGnorm).div hmaxcont hmaxne
+
+end TIntegration
+
 end PsiQ2
