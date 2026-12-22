@@ -3358,3 +3358,147 @@ piece is not a question about Theorem 26.6; it is the question of WS2, and
 it is answered there. What WS1 establishes is that the bilinear sieve core
 itself is entirely in hand — if any bridge exists whose other inputs are
 elementary, the K-frame bypasses the missing Harper argument completely.
+
+
+## §15.5 WS2 — what well-factorability buys: the five convolution questions, answered with citations
+
+**Sources opened for this workstream**: Koukoulopoulos GSM 203 ch. 26
+(local, read at the mechanism); Matomäki–Shao, *Vinogradov's three primes
+theorem with almost twin primes*, Compos. Math. 153 (2017), arXiv:1512.03213
+v2 (downloaded in full, 41 pp.); the linear-sieve error-term structure as
+transmitted verbatim in Matomäki–Shao's Lemma A.1 (their Appendix, citing
+Friedlander–Iwaniec, *Opera de Cribro*, Theorems 12.19–12.20) and the
+well-factorable definition as transmitted in Shao–Teräväinen
+arXiv:2006.05954 (Definition 1.5, citing Opera de Cribro Lemma 12.16).
+**Iwaniec's 1980 original (*Acta Arith.* 37, "A new form of the error term
+in the linear sieve") is access-blocked** — no freely available PDF located;
+its content is recorded here exclusively through those two independent
+citation chains, both opened and read, and is flagged as second-hand
+transmission accordingly.
+
+### The verbatim questions
+
+**(1) Which factor is associated with the prime variable?** In
+Koukoulopoulos' Corollary 26.7 [p. 285, verbatim]: the dyadic decomposition
+writes `Λ♭(n)1_{(n,r)=1} = Σ_j (αj ∗ βj)(n)` with
+`αj(k) = (Λ_{>U} ∗ 1)(k)·1_{2^{j−1}<k≤2^j}·1_{(k,r)=1}` and
+`βj(ℓ) = μ_{>V}(ℓ)·1_{ℓ≤x/2^{j−1}}·1_{(ℓ,r)=1}` — the α-factor carries the
+prime-adjacent arithmetic structure (`Λ_{>U} ∗ 1`), the β-factor the
+Möbius/sieve structure. In Matomäki–Shao's Hypothesis 6.3(1) [p. 15,
+verbatim], the prime variable appears in a second, distinct position: as a
+possible convolution factor of the modulus weight itself —
+`λ = 1_{p∈[P,P′)} ∗ λ′` with `λ′` well-factorable — i.e. in the modern
+Chen-input shape the prime variable can sit inside the *modulus-indexed*
+convolution, not only inside the distributed sequence.
+
+**(2) Which factor is summed over moduli or divisors?** In the conductor
+regrouping [K pp. 282–283]: the modulus factors as `q = dm` with `d` the
+conductor, and it is the multiplicity factor `m` whose coprimality
+restriction enters the induced character sums — distributed into *both*
+convolution coefficients (see Q4). In the well-factorable frame, the
+modulus-indexed weight `λ` itself is the object factored as `γ ∗ δ` — the
+divisor sum is rearranged over the convolution variables `d₁d₂`, with the
+support split `[1,S]×[1,T]` chosen freely per the definition.
+
+**(3) Does the factorisation permit rearrangement before taking absolute
+values?** **Yes — this is exactly what it is for.** Verbatim evidence of the
+mechanism at both levels: (a) in the sequence convolution, the exact
+identity `1_{(kℓ,r)=1} = 1_{(k,r)=1}·1_{(ℓ,r)=1}` — multiplicativity of the
+coprimality indicator — applied inside exact equalities, before any
+absolute value appears: `(f∗g)(n)·1_{(n,r)=1} = (f·1_{(·,r)=1} ∗
+g·1_{(·,r)=1})(n)`, visible in the construction of Corollary 26.7's
+coefficients [p. 285]; (b) in the modulus convolution, the remainder sum
+`Σ_d λ(d)·r(A,d)` with `λ = γ ∗ δ` rearranges as the bilinear form
+`Σ_{d₁,d₂} γ(d₁)δ(d₂)·r(A,d₁d₂)` — signed, unseparated, cancellation intact —
+and absolute values enter only after the inner variable sums are formed.
+The rearrangement-before-estimation is the entire reason well-factorable
+weights exist as a concept.
+
+**(4) Does it provide cancellation or merely reduce multiplicities?**
+**Neither — it is an exact algebraic identity, and that is precisely its
+strength.** The coprimality factorization transfers the constraint into the
+coefficients at zero cost: no Möbius expansion, no divisor sums, no
+approximation of any kind. The cancellation in the estimates comes from the
+same two sources as always — character orthogonality at small conductors,
+mean-square sieve input at large conductors — and is unaffected. What the
+convolution structure *eliminates* is the need to *detect* coprimality
+inside the character sums — and detecting coprimality is exactly what the
+Möbius dilation expansion (the Brief-55/58 obstruction) was for.
+
+**(5) Which hypotheses from Iwaniec 1980 and Matomäki–Shao 2017 are actually
+consumed?** Recorded exactly:
+
+- **Iwaniec's linear-sieve error term** [transmitted as MS Lemma A.1, their
+  Appendix p. 30, citing Opera de Cribro Thms 12.19–12.20]: the sieve
+  inequalities read
+  `S(A,z) ≤ XV(z)(F(s) + O(ε)) + Σ_{l<L(ε)} Σ_{d|P(z)} λ⁺_l(d)r(A,d)` and
+  the lower-bound analogue, where **for each `l` the `λ±_l` are
+  well-factorable functions of level `D`**, `L(ε) = e^{1/ε³}`, and the
+  well-factorable definition is: `λ : [1,R] → [−1,1]` such that for *every*
+  `ST = R` one can write `λ = γ ∗ δ` with 1-bounded `γ, δ` supported on
+  `[1,S]`, `[1,T]` [definition verbatim in MS §6 and Shao–Teräväinen Def.
+  1.5]. **Consumption consequence: a distribution input in the form "for
+  every well-factorable `λ` of level `D`, the signed weighted sum
+  `Σ_d λ(d)r(A,d)` is small" suffices EXACTLY for the sieve application** —
+  the max-over-classes form is never needed downstream. This is a weakening
+  of the required input shape, because the weights replace absolute values
+  with rearrangeable structure.
+- **Matomäki–Shao Hypothesis 6.3(1)** [p. 15, verbatim]: the actual
+  Chen-input shape consumed in the modern literature — squarefree moduli
+  coprime to the determinant twist `u₂(u₂v₁−u₁v₂)`, the prime-count in the
+  sieved progression against its coprime expectation, saving
+  `(log x)^{10}` against total mass, level `x^{1/2−ε}`, for `λ`
+  well-factorable *or* prime-convolved well-factorable. Part (2) of the same
+  hypothesis is the almost-prime analogue. — the exact interface the
+  project would pin.
+
+### §15.5.1 The decisive analysis — does the convolution structure defeat the dilation obstruction?
+
+**Yes at the sieve side, exactly — with one residual question at the input
+side, and the classical answer to it named.** Precisely:
+
+1. **The sieve-side dilation obstruction is defused completely.** The
+   §14.4 Piece-4 obstruction was: induced character sums are Möbius-dilation
+   combinations whose pieces no input controls. In the convolution frame
+   that expansion never appears: the induced sum `Σ_n c_nξ(n)1_{(n,m)=1}`
+   with `c = f ∗ g` a convolution is *exactly* the primitive-character sum
+   of the restricted convolution `(f_m ∗ g_m)`, and Theorem 26.6 applies to
+   it uniformly — the estimate depends only on ℓ² norms, which restriction
+   only decreases. The conductor-multiplicity bookkeeping then costs
+   convergent or single-logarithm series: summing per-`m` applications of
+   the 26.6 bound over `m ≤ Q` with weight `1/φ(m)`, the `√(MQ)`- and
+   `Q²`-pieces carry the convergent weights `Σ1/(φ(m)√m)` and
+   `Σ1/(φ(m)m²)`, and only the `√(MN)`-piece picks up `Σ1/φ(m) ≪ log Q` —
+   one logarithm, absorbed in the existing polylogarithmic factors of every
+   target shape in play. **No τ-weights, no chains, no intrinsic
+   logarithm — the Brief-55 obstruction was an artifact of forcing the
+   general sequence through the dilation expansion, exactly as Brief 58
+   suspected but could not prove without attempting the arrangement.**
+   *(This paragraph is paper-level arrangement analysis, honestly marked —
+   the algebra is exact and the convergence arithmetic is elementary, but
+   no step of it has been machine-checked or even fully written as a proof.)*
+2. **The residual input-side question**: at small conductors the primitive
+   sums must be small through the equidistribution input — but the sums in
+   question are coprimality-*restricted*, and Harper's class input speaks
+   about the original sequence only. **The classical answer is visible in
+   the sources already extracted**: Theorem 26.4 has the restriction inside
+   the input (`max_y|Σ Λ♭(n)χ(n)1_{(n,r)=1}| ≪ x/(log x)^A`, uniformly in
+   `r`), and MS Hypothesis 6.3 is consumed in exactly the restriction-aware
+   weighted form. In the classical chain this shape is natural because the
+   small-moduli input is *proved* through type-I structure, where
+   divisibility constraints are native. **The project's Chen-input
+   interface should therefore be pinned in restriction-aware form** — not
+   Harper's bare class input. This is a concrete interface-shape finding,
+   and it costs nothing downstream: the type-I derivation of the input
+   produces the restricted form directly.
+3. **What well-factorability proper adds** — distinct from sequence
+   convolution structure: the modulus weights in the remainder sum become
+   rearrangeable convolutions, removing the max-form entirely from the
+   consumption chain. The frozen `bilinearDistribution_obligation` is
+   max-shaped (Harper's pedagogical form); the actual Chen consumption is
+   well-factorable-shaped. **The frozen max-shaped obligation is therefore
+   faithful to Harper but strictly stronger than the consumption requires**:
+   the project's actual downstream consumption is well-factorable-weighted,
+   and the classical machinery delivers the weighted form directly — a
+   sharper version of Brief 58's fidelity verdict, and a direct input to
+   the WS5 decision.
