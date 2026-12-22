@@ -1407,3 +1407,68 @@ end YIndependence
 end
 
 end PsiQ2
+
+section ErrorControl
+
+/-- **Cauchy–Schwarz for the first moment of a finite sequence** — step 5 of
+the fixed arrangement, generic form: the ℓ¹ sum is at most `√card` times the
+ℓ² norm, by `Finset.sum_mul_sq_le_sq_mul_sq` against the constant-one
+sequence. -/
+theorem sum_norm_le_sqrt_card_mul_sqrt (s : Finset ℕ) (f : ℕ → ℂ) :
+    (∑ m ∈ s, ‖f m‖) ≤
+      Real.sqrt (s.card : ℝ) * Real.sqrt (∑ m ∈ s, ‖f m‖ ^ 2) := by
+  have hcs : (∑ m ∈ s, (1 : ℝ) * ‖f m‖) ^ 2 ≤
+      (∑ m ∈ s, (1 : ℝ) ^ 2) * ∑ m ∈ s, ‖f m‖ ^ 2 :=
+    Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => 1) (fun m => ‖f m‖)
+  have hs1 : (∑ m ∈ s, (1 : ℝ) * ‖f m‖) = ∑ m ∈ s, ‖f m‖ := by
+    apply Finset.sum_congr rfl
+    intro m _
+    ring
+  have hcard : (∑ m ∈ s, (1 : ℝ) ^ 2) = (s.card : ℝ) := by simp
+  rw [hs1, hcard] at hcs
+  have hsnn : (0 : ℝ) ≤ ∑ m ∈ s, ‖f m‖ :=
+    Finset.sum_nonneg fun m _ => norm_nonneg _
+  have key := Real.sqrt_le_sqrt hcs
+  rw [Real.sqrt_sq hsnn, Real.sqrt_mul (Nat.cast_nonneg (s.card))] at key
+  exact key
+
+/-- **The specialized first-moment bound on `[1, M]`** — the card is exactly
+`M`. -/
+theorem sum_norm_icc_le (M : ℕ) (f : ℕ → ℂ) :
+    (∑ m ∈ Finset.Icc 1 M, ‖f m‖) ≤
+      Real.sqrt (M : ℝ) * Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2) := by
+  have h := sum_norm_le_sqrt_card_mul_sqrt (Finset.Icc 1 M) f
+  have hcard : (Finset.Icc 1 M).card = M := by
+    rw [Nat.card_Icc]
+    omega
+  rw [hcard] at h
+  exact h
+
+/-- **The per-pair expansion error bounded by the ℓ² norms** — the
+arrangement's `O(‖f‖₂‖g‖₂)` shape before the support bookkeeping: the
+first-moment factors are absorbed by Cauchy–Schwarz, with the square roots
+of the support endpoints factored out. -/
+theorem expansion_error_le_l2 (M N x y : ℕ) (f g : ℕ → ℂ) :
+    (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖)
+      ≤ (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (Real.sqrt (M : ℝ) * Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2)) *
+        (Real.sqrt (N : ℝ) * Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2)) := by
+  have hf := sum_norm_icc_le M f
+  have hg := sum_norm_icc_le N g
+  have hCnn : (0 : ℝ) ≤ 8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2 := by positivity
+  have h1 := mul_le_mul hf hg (Finset.sum_nonneg fun n _ => norm_nonneg _)
+    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+  calc (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖)
+      = (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        ((∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖)) := by ring
+    _ ≤ (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        ((Real.sqrt (M : ℝ) * Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2)) *
+        (Real.sqrt (N : ℝ) * Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2))) :=
+        mul_le_mul_of_nonneg_left h1 hCnn
+    _ = (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+        (Real.sqrt (M : ℝ) * Real.sqrt (∑ m ∈ Finset.Icc 1 M, ‖f m‖ ^ 2)) *
+        (Real.sqrt (N : ℝ) * Real.sqrt (∑ n ∈ Finset.Icc 1 N, ‖g n‖ ^ 2)) := by ring
+
+end ErrorControl
