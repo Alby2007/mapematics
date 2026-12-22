@@ -446,6 +446,108 @@ theorem convC_truncated_eq_double_sum (q y M N : ℕ) (f g : ℕ → ℂ)
 
 end Rearrangement
 
+section TwistedSums
+
+/-- **The twist factor** `m^{-(α+it)}` in real-exponential representation —
+no complex-power machinery, exactly the numerator factor of
+`perronIntegrand` at the ratio `mn/Y` after the log-separation of variables. -/
+noncomputable def twistExp (α t : ℝ) (m : ℕ) : ℂ :=
+  Complex.exp (-((α : ℂ) + t * Complex.I) * (Real.log (m : ℝ) : ℂ))
+
+/-- **The twisted sum** `F_t(χ) = Σ_{m ≤ M} f(m)χ(m)/m^{α+it}` of the fixed
+arrangement — a plain finite sum with the twist in real-exponential
+representation. -/
+noncomputable def twistedF (q M : ℕ) (α t : ℝ) (f : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) : ℂ :=
+  ∑ m ∈ Finset.Icc 1 M, f m * χ (m : ZMod q) * twistExp α t m
+
+/-- **The twisted sum** `G_t(χ)` for the second factor. -/
+noncomputable def twistedG (q N : ℕ) (α t : ℝ) (g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) : ℂ :=
+  ∑ n ∈ Finset.Icc 1 N, g n * χ (n : ZMod q) * twistExp α t n
+
+/-- The three-factor exponential split, written out once for reuse. -/
+theorem complex_exp_three (a b c : ℂ) :
+    Complex.exp (a + b + c) = Complex.exp a * Complex.exp b * Complex.exp c := by
+  rw [Complex.exp_add, Complex.exp_add]
+
+/-- **The numerator separation of variables** — the exact algebra behind
+`(Y/mn)^{α+it} = Y^{α+it}·m^{-(α+it)}·n^{-(α+it)}` in real-exponential
+representation: the per-pair Perron integrand at the ratio `mn/Y` factors
+into a pair-independent `Y`-part times the two twist factors. This is the
+step that makes the double sum factorize. -/
+theorem perronIntegrand_factorization (y m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (α t : ℝ) :
+    perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) ((α : ℂ) + t * Complex.I)
+      = Complex.exp (((α : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+          ((α : ℂ) + t * Complex.I) * twistExp α t m * twistExp α t n := by
+  have hmpos : (0 : ℝ) < (m : ℝ) := by
+    have h1 : 0 < m := hm
+    exact_mod_cast h1
+  have hnpos : (0 : ℝ) < (n : ℝ) := by
+    have h1 : 0 < n := hn
+    exact_mod_cast h1
+  have hcast : ((m * n : ℕ) : ℝ) = (m : ℝ) * (n : ℝ) := Nat.cast_mul m n
+  have hmnnz : ((m * n : ℕ) : ℝ) ≠ 0 := by
+    rw [hcast]
+    exact mul_ne_zero (ne_of_gt hmpos) (ne_of_gt hnpos)
+  have hYpos : (0 : ℝ) < (y : ℝ) + 1/2 := by
+    have hym : (0 : ℝ) ≤ (y : ℝ) := Nat.cast_nonneg y
+    linarith
+  have hYne : ((y : ℝ) + 1/2) ≠ 0 := ne_of_gt hYpos
+  have hlog : Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+      = Real.log (m : ℝ) + Real.log (n : ℝ) - Real.log ((y : ℝ) + 1/2) := by
+    rw [Real.log_div hmnnz hYne, hcast, Real.log_mul (ne_of_gt hmpos) (ne_of_gt hnpos)]
+  have keyid : -((α : ℂ) + t * Complex.I) *
+        (Real.log (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) : ℂ)
+      = ((α : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ) +
+        (-((α : ℂ) + t * Complex.I) * (Real.log (m : ℝ) : ℂ)) +
+        (-((α : ℂ) + t * Complex.I) * (Real.log (n : ℝ) : ℂ)) := by
+    rw [hlog]
+    push_cast
+    ring
+  rw [perronIntegrand, keyid, complex_exp_three, twistExp, twistExp]
+  ring
+
+end TwistedSums
+
+
+/-- **The character splits over the product**: `χ(mn) = χ(m)χ(n)` with the
+nat cast inside — the multiplicativity step of the factorization. -/
+theorem char_mul_cast (q : ℕ) (χ : DirichletCharacter ℂ q) (m n : ℕ) :
+    χ ((m * n : ℕ) : ZMod q) = χ (m : ZMod q) * χ (n : ZMod q) := by
+  have hcast : ((m * n : ℕ) : ZMod q) = (m : ZMod q) * (n : ZMod q) := by
+    exact_mod_cast Nat.cast_mul m n
+  rw [hcast, map_mul]
+
+/-- **The rectangle factorization** — at each `t`, the per-pair integrand
+double sum factorizes exactly into the product of the two twisted sums times
+the pair-independent `Y`-numerator over `α+it`. The finite-algebra heart of
+equation (26.12)'s main term. -/
+theorem rectangle_factorization (q M N y : ℕ) (f g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) (α t : ℝ) :
+    ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) ((α : ℂ) + t * Complex.I)
+      = twistedF q M α t f χ * twistedG q N α t g χ *
+          (Complex.exp (((α : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+            ((α : ℂ) + t * Complex.I)) := by
+  have hterm : ∀ m ∈ Finset.Icc 1 M, ∀ n ∈ Finset.Icc 1 N,
+      f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) ((α : ℂ) + t * Complex.I)
+        = (Complex.exp (((α : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+            ((α : ℂ) + t * Complex.I) * (f m * χ (m : ZMod q) * twistExp α t m)) *
+            (g n * χ (n : ZMod q) * twistExp α t n) := by
+    intro m hm n hn
+    have hm1 : 1 ≤ m := (Finset.mem_Icc.mp hm).1
+    have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
+    rw [perronIntegrand_factorization y m n hm1 hn1 α t, char_mul_cast]
+    ring
+  rw [Finset.sum_congr rfl (fun m hm => Finset.sum_congr rfl (fun n hn => hterm m hm n hn)),
+    ← Finset.sum_mul_sum, ← Finset.mul_sum]
+  rw [twistedF, twistedG]
+  ring
+
 end
 
 end PsiQ2
