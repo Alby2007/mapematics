@@ -412,3 +412,33 @@ algebra), the coprime-class partition of the window, the exact variance
 expansion, finite summation; no characters, no sieve machinery, no
 coprimality detection anywhere in it. It is not a distribution estimate,
 nothing about primes in arithmetic progressions.
+
+`KFrameInterface.lean` (Brief 60) is the typed K-frame interface — a
+compile-only contract, no proofs: the prime-convolved weight class, the
+26.6 type-II formalization target `typeIICharacterSum_obligation` as a
+frozen `Prop`, and the restriction-aware small-conductor analytic
+obligation, with the dependency map of `docs/sg_character_large_sieve.md`
+§16.  Nothing in the file is proved; the obligations are statements only.
+
+`Perron.lean` (Brief 61, under `Analytic/`) is the truncated Perron lemma
+machine-checked in full: `perron_lemma` — for `0 < y`, `y ≠ 1`, `0 < α`,
+`1 ≤ T`, the mean `perronMean y α T` differs from the `y < 1` indicator by
+at most `2·exp(−α log y)/max(1, T|log y|)` — with `perronMean_one_sub_half`
+covering `y = 1`.  The proof is rectangle contour deformation with the
+removable singularity peeled off as its own construction, the horizontal
+and vertical boundary estimates segment by segment, and arctan elementary
+calculus; no prime content, unconditional.
+
+`TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
+machine-checked end to end, following the fixed §15.1 arrangement
+literally: support reduction, the half-integer discretization, the
+hyperbola rearrangement, the rectangle factorization, the Perron expansion
+`mainTerm_eq_integral` (equation 26.12), the mean-square assembly through
+the machine-checked character large sieve applied twice per `t`, and the
+final assembly with the explicit constant.  The endpoint is
+`typeIICharacterSum_holds_QsqrtM`: for sequences supported on `[1, M]` and
+`[1, N]`, the primitive-character type-II sum is at most
+`150·(√(MN) + Q√M + Q√N + Q²)·log x·‖f‖₂·‖g‖₂` — a general-sequence
+inequality, not a distribution estimate, no prime content.  The frozen
+`typeIICharacterSum_obligation` is **not** discharged: its bracket misread
+the source's vinculum extents; see `docs/sg_character_large_sieve.md` §17.
