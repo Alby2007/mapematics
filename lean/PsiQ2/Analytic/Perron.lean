@@ -548,6 +548,53 @@ theorem perron_exp_integral (a b c : ℝ) (hc : c ≠ 0) :
   rw [integral_eq_sub_of_hasDerivAt hder hint]
   ring
 
+/-- The horizontal integral norm bound, uniform in `A` — the machine-checked
+content of the source's `(1/T)∫_{-A}^α y^{-σ}dσ ≤ y^{-α}/(T|log y|)`: exact
+integration of the exponential majorant, the subtracted piece positive. -/
+theorem perron_horizontal_integral_le (y : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (A α T : ℝ) (hA : 0 < A) (hα : 0 < α) (hT : 0 < T) :
+    ‖∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+      Real.exp (-α * Real.log y) / (T * |Real.log y|) ∧
+    ‖∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+      Real.exp (-α * Real.log y) / (T * |Real.log y|) := by
+  have hLneg : Real.log y < 0 := Real.log_neg hy0 hy1
+  have hLne : Real.log y ≠ 0 := ne_of_lt hLneg
+  have hab : -A ≤ α := by linarith
+  have hLabs : |Real.log y| = -Real.log y := abs_of_neg hLneg
+  have hpos_denom : (0:ℝ) < |Real.log y| := abs_pos.mpr hLne
+  have hconv : (fun x => Real.exp (-x * Real.log y)) =
+      (fun x => Real.exp ((-Real.log y) * x)) := by
+    funext x; congr 1; ring
+  have hexact : ∫ x in (-A)..α, Real.exp (-x * Real.log y) =
+      (Real.exp (-α * Real.log y) - Real.exp (A * Real.log y)) / |Real.log y| := by
+    rw [hconv, perron_exp_integral (-A) α (-Real.log y) (neg_ne_zero.mpr hLne)]
+    have he1 : (-Real.log y) * α = -α * Real.log y := by ring
+    have he2 : (-Real.log y) * (-A) = A * Real.log y := by ring
+    rw [he1, he2, ← hLabs]
+  have hsub : Real.exp (-α * Real.log y) - Real.exp (A * Real.log y) ≤
+      Real.exp (-α * Real.log y) :=
+    sub_le_self _ (Real.exp_nonneg _)
+  have hbound1 : ∫ x in (-A)..α, Real.exp (-x * Real.log y) / T ≤
+      Real.exp (-α * Real.log y) / (T * |Real.log y|) := by
+    rw [intervalIntegral.integral_div, hexact, div_div, mul_comm |Real.log y| T]
+    have hpos2 : (0:ℝ) < T * |Real.log y| := mul_pos hT hpos_denom
+    exact (div_le_div_iff_of_pos_right hpos2).mpr hsub
+  constructor
+  · have hstep1 : ‖∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+        ∫ x in (-A)..α, Real.exp (-x * Real.log y) / T := by
+      apply intervalIntegral.norm_integral_le_of_norm_le hab
+      · filter_upwards with x _
+        exact (perronIntegrand_horizontal_le y T x hT).1
+      · exact (((continuous_neg.mul continuous_const).rexp).div_const T).intervalIntegrable _ _
+    exact hstep1.trans hbound1
+  · have hstep2 : ‖∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+        ∫ x in (-A)..α, Real.exp (-x * Real.log y) / T := by
+      apply intervalIntegral.norm_integral_le_of_norm_le hab
+      · filter_upwards with x _
+        exact (perronIntegrand_horizontal_le y T x hT).2
+      · exact (((continuous_neg.mul continuous_const).rexp).div_const T).intervalIntegrable _ _
+    exact hstep2.trans hbound1
+
 end
 
 end PsiQ2
