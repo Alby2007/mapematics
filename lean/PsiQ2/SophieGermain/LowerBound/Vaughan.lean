@@ -1175,6 +1175,132 @@ theorem vaughanBeta_sum_norm_sq_le (V : ℝ) (r x j : ℕ) :
 
 end NormSupport
 
+section WindowedComparison
+
+/-! ## The windowed comparison and the decomposition inside the maximum
+
+The bridge from the dyadic decomposition to the type-II engine's object:
+the coprimality restriction inside `restrictedTwistedSum` matches
+`coprimeInd` exactly, the windowed maximum `max_{√x≤y≤x}` is bounded by
+the full maximum `max_{y≤x}` (the direction the corollary consumes), and
+the decomposition distributes inside the maximum at the cost of the sum
+over blocks — max of a sum ≤ sum of maxes, exact finite algebra. -/
+
+theorem restrictedTwistedSum_eq_plain (q y : ℕ) (c : ℕ → ℂ) (χ : DirichletCharacter ℂ q) (r : ℕ) :
+    restrictedTwistedSum q y c χ r =
+      ∑ n ∈ Finset.range (y + 1),
+        (c n * coprimeInd r n) * χ (n : ZMod q) := by
+  unfold restrictedTwistedSum coprimeInd
+  apply Finset.sum_congr rfl
+  intro n hn
+  by_cases hcop : Nat.Coprime n r <;> simp [hcop]
+
+theorem nnreal_coe_sup' (s : Finset ℕ) (hs : s.Nonempty) (f : ℕ → ℝ≥0) :
+    ((s.sup' hs f : ℝ≥0) : ℝ) = s.sup' hs (fun y => (f y : ℝ)) := by
+  have gsup : ∀ x y : ℝ≥0, ((x ⊔ y : ℝ≥0) : ℝ) = (x : ℝ) ⊔ (y : ℝ) := by
+    intro x y
+    rcases le_total x y with h | h
+    · rw [sup_eq_right.mpr h]
+      have h' : (x : ℝ) ≤ (y : ℝ) := by exact_mod_cast h
+      rw [sup_eq_right.mpr h']
+    · rw [sup_eq_left.mpr h]
+      have h' : (y : ℝ) ≤ (x : ℝ) := by exact_mod_cast h
+      rw [sup_eq_left.mpr h']
+  exact Finset.apply_sup'_eq_sup'_comp hs (fun v : ℝ≥0 => (v : ℝ)) gsup
+
+theorem windowedMaxRestricted_le_maxTruncated (q x : ℕ) (c : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) (r : ℕ) :
+    windowedMaxRestricted q x c χ r ≤
+      maxTruncatedCharSum q x (fun n => c n * coprimeInd r n) χ := by
+  have key : ∀ y ∈ (Finset.range (x + 1)).filter (fun y : ℕ => Real.sqrt (x : ℝ) ≤ (y : ℝ)),
+      ‖restrictedTwistedSum q y c χ r‖ ≤
+        maxTruncatedCharSum q x (fun n => c n * coprimeInd r n) χ := by
+    intro y hy
+    have hyr : y ∈ Finset.range (x + 1) := (Finset.mem_filter.mp hy).1
+    rw [restrictedTwistedSum_eq_plain]
+    unfold maxTruncatedCharSum
+    exact Finset.le_sup' (f := fun y' => ‖∑ n ∈ Finset.range (y' + 1),
+        ((fun m => c m * coprimeInd r m) n) * χ (n : ZMod q)‖) hyr
+  have hnn : 0 ≤ maxTruncatedCharSum q x (fun n => c n * coprimeInd r n) χ := by
+    unfold maxTruncatedCharSum
+    have h0 : (0:ℝ) ≤ ‖∑ n ∈ Finset.range (0 + 1),
+        ((fun m => c m * coprimeInd r m) n) * χ (n : ZMod q)‖ := norm_nonneg _
+    exact h0.trans (Finset.le_sup' (f := fun y' => ‖∑ n ∈ Finset.range (y' + 1),
+        ((fun m => c m * coprimeInd r m) n) * χ (n : ZMod q)‖)
+      (Finset.mem_range.mpr (Nat.succ_pos x)))
+  unfold windowedMaxRestricted
+  rcases ((Finset.range (x + 1)).filter
+      (fun y : ℕ => Real.sqrt (x : ℝ) ≤ (y : ℝ))).eq_empty_or_nonempty with hempty | hnemp
+  · rw [hempty, Finset.sup_empty]
+    change ((⊥ : ℝ≥0) : ℝ) ≤ _
+    rw [show ((⊥ : ℝ≥0) : ℝ) = 0 from rfl]
+    exact hnn
+  · rw [← Finset.sup'_eq_sup hnemp, nnreal_coe_sup' _ hnemp]
+    apply Finset.sup'_le
+    intro y hy
+    rw [coe_nnnorm]
+    exact key y hy
+
+theorem lambdaFlat_apply_zero (U V : ℝ) : lambdaFlat U V 0 = 0 := by
+  unfold lambdaFlat
+  rw [Nat.divisors_zero, Finset.sum_empty]
+
+theorem dirichletConvC_apply_zero' (f g : ℕ → ℂ) : dirichletConvC f g 0 = 0 := by
+  unfold dirichletConvC
+  rw [Nat.divisors_zero, Finset.sum_empty]
+
+-- the per-y twisted sum equality, full range including n = 0
+theorem twistedSum_eq_sum_conv (q x y : ℕ) (U V : ℝ) (r : ℕ) (χ : DirichletCharacter ℂ q)
+    (hx : 1 ≤ x) (hy : y ≤ x) :
+    ∑ n ∈ Finset.range (y + 1), (lambdaFlat U V n * coprimeInd r n) * χ (n : ZMod q) =
+      ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+        ∑ n ∈ Finset.range (y + 1),
+          dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q) := by
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro n hn
+  have hny : n ≤ y := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)
+  have hnx : n ≤ x := hny.trans hy
+  rcases Nat.eq_zero_or_pos n with hn0 | hnpos
+  · subst hn0
+    rw [lambdaFlat_apply_zero]
+    simp only [zero_mul]
+    symm
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [dirichletConvC_apply_zero']
+    exact zero_mul _
+  · have hdecomp := lambdaFlat_dyadic_decomposition U V r x n hx hnpos hnx
+    rw [hdecomp, Finset.sum_mul]
+
+theorem maxTruncated_decomposition_le (q x : ℕ) (U V : ℝ) (r : ℕ)
+    (χ : DirichletCharacter ℂ q) (hx : 1 ≤ x) :
+    maxTruncatedCharSum q x (fun n => lambdaFlat U V n * coprimeInd r n) χ ≤
+      ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+        maxTruncatedCharSum q x (dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j)) χ := by
+  unfold maxTruncatedCharSum
+  apply Finset.sup'_le
+  intro y hy
+  have hyx : y ≤ x := Nat.lt_succ_iff.mp (Finset.mem_range.mp hy)
+  have heq := twistedSum_eq_sum_conv q x y U V r χ hx hyx
+  calc ‖∑ n ∈ Finset.range (y + 1), ((fun m => lambdaFlat U V m * coprimeInd r m) n) * χ (n : ZMod q)‖
+      = ‖∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1), ∑ n ∈ Finset.range (y + 1),
+          dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q)‖ := by
+        rw [heq]
+    _ ≤ ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1), ‖∑ n ∈ Finset.range (y + 1),
+          dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q)‖ :=
+        norm_sum_le _ _
+    _ ≤ ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+          (Finset.range (x + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos x)⟩
+            (fun y' => ‖∑ n ∈ Finset.range (y' + 1),
+              dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q)‖) := by
+        apply Finset.sum_le_sum
+        intro j hj
+        exact Finset.le_sup' (f := fun y' => ‖∑ n ∈ Finset.range (y' + 1),
+            dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q)‖) hy
+
+end WindowedComparison
+
 end Vaughan
 
 end
