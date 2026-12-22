@@ -145,6 +145,199 @@ theorem moebiusSeq_zero : moebiusSeq 0 = 0 := by
 theorem deltaSeq_zero : deltaSeq 0 = 0 := by
   unfold deltaSeq; rw [if_neg (by norm_num : (0 : ℕ) ≠ 1)]
 
+section ConvolutionAlgebra
+
+/-! ## The convolution algebra for `dirichletConvC`
+
+The brief's WS1.2, through the `ArithmeticFunction` bridge: a single
+reindexing lemma equates the divisor-sum convolution with mathlib's
+`divisorsAntidiagonal` convolution, after which commutativity and
+associativity are evaluations of the ring identities of
+`ArithmeticFunction ℂ`. Distributivity is proved directly — it is pointwise
+finite-sum algebra needing no bridge. All endpoints are hypothesis-free:
+values at `0` never enter a convolution at positive `n` (both divisor
+indices are positive), and at `n = 0` every convolution vanishes
+definitionally, so the zero-normalization used to construct the bridge is
+invisible. The route taken is recorded in the module header: the
+`ArithmeticFunction` bridge, as the brief anticipated. -/
+
+/-- **The arithmetic-function realization of a sequence** — `ZeroHom.mk`
+with the vanishing proof, the constructor through which mathlib's ring
+structure is accessed. -/
+def seqToAF (f : ℕ → ℂ) (hf : f 0 = 0) : ArithmeticFunction ℂ := ⟨f, hf⟩
+
+/-- **The divisor reindexing** — the sum over `m ∣ n` of `F m (n/m)` equals
+the sum over the divisor antidiagonal of `F x.1 x.2`. The first projection
+of the antidiagonal maps it bijectively onto the divisors, each pair
+determined by its first component since `x.1 * x.2 = n` fixes `x.2 = n/x.1`. -/
+theorem divisors_sum_eq_antidiagonal_sum (n : ℕ) (F : ℕ → ℕ → ℂ) :
+    ∑ m ∈ n.divisors, F m (n / m) = ∑ x ∈ n.divisorsAntidiagonal, F x.1 x.2 := by
+  conv_lhs => rw [← Nat.image_fst_divisorsAntidiagonal]
+  rw [Finset.sum_image]
+  · apply Finset.sum_congr rfl
+    intro x hx
+    have hmem := Nat.mem_divisorsAntidiagonal.mp hx
+    have h1 : x.1 ≠ 0 := Nat.left_ne_zero_of_mem_divisorsAntidiagonal hx
+    congr 1
+    have hdiv : n / x.1 = x.2 := by
+      rw [← hmem.1]
+      exact Nat.mul_div_cancel_left x.2 (Nat.pos_of_ne_zero h1)
+    exact hdiv
+  · intro x hx y hy hxy
+    have hxm := Nat.mem_divisorsAntidiagonal.mp hx
+    have hym := Nat.mem_divisorsAntidiagonal.mp hy
+    have h1 : x.1 ≠ 0 := Nat.left_ne_zero_of_mem_divisorsAntidiagonal hx
+    have e1 : x.1 * x.2 = x.1 * y.2 := by
+      have e0 : x.1 * x.2 = y.1 * y.2 := hxm.1.trans hym.1.symm
+      rwa [← hxy] at e0
+    have h2eq : x.2 = y.2 := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero h1) e1
+    exact Prod.ext hxy h2eq
+
+/-- **The pointwise bridge** — for sequences vanishing at `0`, the
+`dirichletConvC` evaluation is the `ArithmeticFunction` multiplication
+evaluation. -/
+theorem dirichletConvC_eq_af_mul (f g : ℕ → ℂ) (hf : f 0 = 0) (hg : g 0 = 0)
+    (n : ℕ) :
+    dirichletConvC f g n = (seqToAF f hf * seqToAF g hg) n := by
+  rw [ArithmeticFunction.mul_apply]
+  exact divisors_sum_eq_antidiagonal_sum n (fun a b => f a * g b)
+
+/-- Every convolution vanishes at `0` — the divisor set is empty. -/
+theorem dirichletConvC_apply_zero (f g : ℕ → ℂ) : dirichletConvC f g 0 = 0 := by
+  unfold dirichletConvC
+  rw [Nat.divisors_zero, Finset.sum_empty]
+
+/-- **Zero normalization** — the sequence forced to vanish at `0`, agreeing
+with the original everywhere else. -/
+def zeroNorm (f : ℕ → ℂ) : ℕ → ℂ := fun n => if n = 0 then 0 else f n
+
+theorem zeroNorm_zero (f : ℕ → ℂ) : zeroNorm f 0 = 0 := if_pos rfl
+
+theorem zeroNorm_apply_of_ne_zero (f : ℕ → ℂ) {n : ℕ} (hn : n ≠ 0) :
+    zeroNorm f n = f n := if_neg hn
+
+/-- **The canonical arithmetic function of a sequence** — the zero-normalized
+realization, defined for every sequence with no hypotheses. -/
+def afOf (f : ℕ → ℂ) : ArithmeticFunction ℂ := seqToAF (zeroNorm f) (zeroNorm_zero f)
+
+/-- The evaluation of the canonical realization is the zero-normalized
+sequence — definitionally, exposed for rewriting. -/
+theorem afOf_apply (f : ℕ → ℂ) (n : ℕ) : (afOf f) n = zeroNorm f n := rfl
+
+/-- **Normalization invisibility at positive `n`** — a convolution never
+evaluates its arguments at `0` (both divisor indices of a positive integer
+are positive), so zero-normalizing them changes nothing. -/
+theorem dirichletConvC_eq_zeroNorm (f g : ℕ → ℂ) {n : ℕ} (hn : 1 ≤ n) :
+    dirichletConvC f g n = dirichletConvC (zeroNorm f) (zeroNorm g) n := by
+  unfold dirichletConvC
+  apply Finset.sum_congr rfl
+  intro m hm
+  have hmpos : m ≠ 0 := ne_of_gt (Nat.pos_of_mem_divisors hm)
+  have hnmp : n / m ≠ 0 := by
+    have hle : m ≤ n := Nat.le_of_dvd (by omega) (Nat.dvd_of_mem_divisors hm)
+    exact ne_of_gt (Nat.div_pos hle (by omega))
+  rw [zeroNorm_apply_of_ne_zero f hmpos, zeroNorm_apply_of_ne_zero g hnmp]
+
+/-- **The function-level normalization invisibility** — the convolution of
+two sequences is the convolution of their zero-normalizations, as functions:
+at `0` both vanish, at positive `n` the previous lemma. -/
+theorem dirichletConvC_eq_zeroNorm_fun (f g : ℕ → ℂ) :
+    dirichletConvC f g = dirichletConvC (zeroNorm f) (zeroNorm g) := by
+  funext n
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rw [hn, dirichletConvC_apply_zero, dirichletConvC_apply_zero]
+  · exact dirichletConvC_eq_zeroNorm f g hn
+
+/-- **The master bridge** — every convolution evaluation is the
+`ArithmeticFunction` multiplication evaluation of the canonical realizations,
+with no hypotheses. -/
+theorem dirichletConvC_eval (f g : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC f g n = (afOf f * afOf g) n := by
+  rw [dirichletConvC_eq_zeroNorm_fun]
+  exact dirichletConvC_eq_af_mul _ _ _ _ n
+
+/-- **The transfer** — the canonical realization of a convolution is the
+product of the canonical realizations. -/
+theorem afOf_conv (f g : ℕ → ℂ) :
+    afOf (dirichletConvC f g) = afOf f * afOf g := by
+  ext n
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rw [hn, afOf_apply, ArithmeticFunction.mul_apply]
+    have hzn : zeroNorm (dirichletConvC f g) 0 = 0 := zeroNorm_zero _
+    rw [hzn, Nat.divisorsAntidiagonal_zero, Finset.sum_empty]
+  · rw [afOf_apply]
+    have hzv : zeroNorm (dirichletConvC f g) n = dirichletConvC f g n :=
+      zeroNorm_apply_of_ne_zero _ (ne_of_gt hn)
+    rw [hzv]
+    exact dirichletConvC_eval f g n
+
+/-- **Commutativity** of the complex Dirichlet convolution. -/
+theorem dirichletConvC_comm (f g : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC f g n = dirichletConvC g f n := by
+  rw [dirichletConvC_eval, dirichletConvC_eval, mul_comm]
+
+/-- **Associativity** of the complex Dirichlet convolution. -/
+theorem dirichletConvC_assoc (f g h : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC (dirichletConvC f g) h n =
+      dirichletConvC f (dirichletConvC g h) n := by
+  rw [dirichletConvC_eval, dirichletConvC_eval, afOf_conv, afOf_conv, mul_assoc]
+
+/-- **Right distributivity over addition**, pointwise finite-sum algebra. -/
+theorem dirichletConvC_add (f₁ f₂ g : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC (fun m => f₁ m + f₂ m) g n =
+      dirichletConvC f₁ g n + dirichletConvC f₂ g n := by
+  unfold dirichletConvC
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro m hm
+  ring
+
+/-- **Right distributivity over subtraction**. -/
+theorem dirichletConvC_sub (f₁ f₂ g : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC (fun m => f₁ m - f₂ m) g n =
+      dirichletConvC f₁ g n - dirichletConvC f₂ g n := by
+  unfold dirichletConvC
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro m hm
+  ring
+
+/-- **Left distributivity over addition**. -/
+theorem dirichletConvC_add_left (f g₁ g₂ : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC f (fun m => g₁ m + g₂ m) n =
+      dirichletConvC f g₁ n + dirichletConvC f g₂ n := by
+  unfold dirichletConvC
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro m hm
+  ring
+
+/-- **Left distributivity over subtraction**. -/
+theorem dirichletConvC_sub_left (f g₁ g₂ : ℕ → ℂ) (n : ℕ) :
+    dirichletConvC f (fun m => g₁ m - g₂ m) n =
+      dirichletConvC f g₁ n - dirichletConvC f g₂ n := by
+  unfold dirichletConvC
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro m hm
+  ring
+
+/-- **The convolution unit** — `δ ∗ f = f` at positive `n`: the divisor sum
+collapses to the `m = 1` term. -/
+theorem dirichletConvC_deltaSeq (f : ℕ → ℂ) {n : ℕ} (hn : 1 ≤ n) :
+    dirichletConvC deltaSeq f n = f n := by
+  unfold dirichletConvC deltaSeq
+  rw [Finset.sum_eq_single 1]
+  · rw [if_pos rfl, one_mul]
+    congr 1
+    exact Nat.div_one n
+  · intro m hm hm1
+    rw [if_neg hm1, zero_mul]
+  · intro h1
+    exact absurd (Nat.one_mem_divisors.mpr (ne_of_gt hn)) h1
+
+end ConvolutionAlgebra
+
 end Vaughan
 
 end
