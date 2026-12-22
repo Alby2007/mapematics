@@ -2222,3 +2222,56 @@ not a theorem. Everything is in `docs/sg_character_large_sieve.md` §15.
   is approached. **The Brun survivor lower bound remains the project's
   only unconditional lower-bound result.**
 
+## Brief 60 — the K-frame interface, typed and audited (not a proof)
+
+Brief 60 was an interface-and-scope brief: **the only Lean content is the
+compile-only contract** `KFrameInterface.lean` — definitions and `Prop`
+registrations, no proofs, no proof attempts, no obligation discharged. The
+honesty frame is unchanged: nothing distributional is proved, and the Brun
+survivor lower bound remains the project's only unconditional lower-bound
+result.
+
+- **What the contract types.** The K-frame inputs exactly as Brief 59's
+  decision fixed them: the prime-convolved well-factorable class extracted
+  as a named definition; `typeIICharacterSum_obligation` — Koukoulopoulos
+  Theorem 26.6 verbatim, the formalization target of the large-conductor
+  limb, *not* a genuine analytic input (its only non-elementary input is
+  the machine-checked character sieve); and
+  `smallConductorInput_obligation` — the genuine analytic obligation in
+  Theorem 26.4's exact shape: coprimality restriction inside, log-power
+  moduli, uniformity in the restriction parameter, the interface the
+  eventual type-I/Siegel–Walfisz derivation must supply. Every design
+  decision documented in the file header with verbatim source anchors.
+
+- **The dependency map.** Every contract component classified: the
+  character sieve input discharged at exact shape (constant-relaxed, the
+  relaxation inert); the 26.6 engine elementary-on-discharged-inputs; the
+  linear sieve machine elementary formalisation; the small-conductor input
+  genuinely analytic and ineffective; and the spec's explicit question
+  answered — **yes, the literature-derived proof requires the Vaughan
+  decomposition**, at exactly the point where the prime sequence acquires
+  convolution structure; it is finite algebra, independent in kind.
+
+- **The assembly audit.** The four instantiation chains thread exactly
+  against the typed obligations — level, savings, uniformity all verbatim;
+  two mismatches found, both in the safe direction (input stronger than
+  consumption). Iwaniec 1980 was read directly this time (it was in scratch
+  all along, scanned): the error term is bilinear-factorized in the
+  original; the every-split well-factorable packaging is the Opera
+  refinement — matching what the project types. The exact list of
+  membership/decomposition obligations the consumption requires is recorded
+  in §16.3 — internal lemmas of the sieve machine, not analytic inputs.
+
+- **The costing.** The 26.6 core: 1500–3000 lines, the truncated Perron
+  estimate the dominant uncertainty (its proof is contour-shifting, not
+  contour-free; no Perron formula exists in mathlib; the project's Sobolev
+  machinery is not a substitute; dropping the max-over-y does not help —
+  all recorded). The first theorem provable without new analytic
+  assumptions: **`typeIICharacterSum_obligation` itself**, with its full
+  input inventory — the next proof brief's target candidate.
+
+- **The honesty frame, unchanged.** Nothing in this brief is a theorem;
+  the typed obligations are registrations, never assumptions in use; no
+  distribution estimate is advanced; no Sophie Germain infinitude
+  consequence exists or is approached.
+

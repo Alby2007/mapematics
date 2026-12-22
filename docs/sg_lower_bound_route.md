@@ -892,3 +892,16 @@ pieces are population-invisible to coprime-class input), the additive route
 killed in bounded attempt. Nothing distributional is proved; the Brun
 survivor lower bound remains the project's only unconditional lower-bound
 result. Details: `docs/sg_character_large_sieve.md` §15. Pointer note only.
+
+### 4.5o Bridge note (2026-12-23, Brief 60)
+
+Brief 60 typed the K-frame interface — compile-only, no proofs: the
+prime-convolved weight class, the 26.6 type-II target, and the
+restriction-aware small-conductor obligation in exact literature shapes.
+Dependency map: everything elementary-or-discharged except the genuine
+small-conductor analytic input. Assembly audit: the four chains thread
+exactly; two safe-direction mismatches; membership obligations listed.
+Costing: 26.6 core 1500–3000 lines, Perron dominant; first-theorem
+candidate `typeIICharacterSum_obligation`. Nothing distributional proved;
+the Brun survivor lower bound remains the only unconditional lower-bound
+result. Details: `docs/sg_character_large_sieve.md` §16. Pointer note only.

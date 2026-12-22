@@ -4086,3 +4086,34 @@ ordering the costing implies — the lemma is the only piece whose feasibility
 in the pinned mathlib is not already evidenced inside the project, so it is
 the correct first object to attempt, and its failure modes would be learned
 at the smallest possible cost.
+
+
+## §11e Obligation-register update (Brief 60, after WS5)
+
+**New registrations** (compile-only `Prop`s in `KFrameInterface.lean`, all
+axiom-audited standard-only):
+
+- `typeIICharacterSum_obligation` — Koukoulopoulos Theorem 26.6 verbatim.
+  **Formalization target, not an analytic input**: its only non-elementary
+  dependency (the primitive character large sieve) is machine-checked.
+  Status: open, the next proof brief's target candidate.
+- `smallConductorInput_obligation` — Theorem 26.4's shape at the verbatim
+  object `Λ♭`. **Genuine analytic obligation**: the interface the eventual
+  type-I/Siegel–Walfisz derivation must supply; ineffective lineage; never
+  an assumption in use. Status: open, research-scale downstream.
+- `RestrictionAwareSmallConductorInput` — the sequence-parameterized
+  predicate scheme; `PrimeConvolvedWellFactorable` — the named weight
+  class. Definitions supporting the above.
+
+**Relationship to the unchanged Harper registrations, recorded plainly**:
+`bilinearDistribution_obligation` is untouched, faithful to Harper as
+registered, and remains open — the K-frame path does not pass through it
+(§15.8.3 item 2) but nothing about it is contradicted or superseded as a
+literature registration. `coprimeVarianceLargeSieve_obligation` remains
+discharged (Brief 57); the Brief-52 character obligations remain
+discharged; `largeSieve_obligation` (the sharp canonical form) remains
+open and is not downstream-critical at the relaxed constant. The
+Brief-48 consumption-side catalogue (`wellFactorableBV_obligation` and
+siblings) is unchanged and now exactly junctioned to the supply side
+through this brief's audit. No frozen obligation was modified anywhere in
+this brief.
