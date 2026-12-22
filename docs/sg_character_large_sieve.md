@@ -4507,3 +4507,106 @@ No frozen statement was modified anywhere in this brief. The consumption
 audit of §16 stands verbatim, with the single correction that the supply
 engine its item 3 consumes is now the corrected registration — at an
 explicit constant, which is strictly more than the audit assumed.
+
+## §19 Brief 63 — Vaughan's identity and the dyadic decomposition, machine-checked as exact algebra
+
+Brief 63 is a proof brief, elementary throughout: Vaughan's identity is an
+exact algebraic identity, and nothing about the distribution of primes
+follows from it. The Brun survivor lower bound remains the project's only
+unconditional lower-bound result. This section records the source
+extraction (WS0) before the machine-checking, per the brief's discipline.
+
+### §19.1 WS0 — the source extraction, verbatim with page references
+
+**Item 1 — Vaughan's identity as the book states it** [Lemma 23.1, book
+page 237, PDF page index 247]:
+
+```
+(23.9)   Λ = μ≤V ∗ log − (Λ≤U ∗ μ≤V) ∗ 1 + (Λ>U ∗ 1) ∗ μ>V + Λ≤U
+```
+
+"For any `U, V ≥ 1`" — an identity of arithmetic functions, no constraint
+on `n`. The truncation conventions are equation (23.6), same page:
+`f≤V(n) := 1_{n≤V}·f(n)` and `f>V(n) := 1_{n>V}·f(n)` — **non-strict at
+the ≤ side, strict at the > side**, exactly matching the project's frozen
+`truncMangoldtAbove`/`truncMoebiusAbove` (`if (U : ℝ) < n`) and the
+companion `Below` truncations of this brief. The book's names for the
+pieces, same page:
+
+```
+(23.10)   Λ♯ := μ≤V ∗ log − (Λ≤U ∗ μ≤V) ∗ 1     — the "structured" part
+(23.11)   Λ♭ := (Λ>U ∗ 1) ∗ μ>V                  — the type-II part
+```
+
+with the derivation input `(23.8)  μ>V ∗ 1 = δ − μ≤V ∗ 1` where
+`δ(n) = 1_{n=1}`, and the classical inversion `Λ = μ ∗ log` used in the
+form `log = 1 ∗ Λ`. The three-way split consumed in chapter 26 (book
+page 279) is `Λ = Λ♯ + Λ♭ + Λ≤U` — note the book's `Λ♯` is only the two
+type-I pieces; the full complement `Λ − Λ♭` is `Λ♯ + Λ≤U`, three short
+pieces. The project's `lambdaSharp` is the **complement** (the object the
+type-I brief consumes), and this convention difference is recorded in its
+docstring.
+
+*Comparison with the brief's expected shape*: identical modulo
+commutativity of the convolution — the book writes `(Λ≤U ∗ μ≤V) ∗ 1`
+where the expected shape writes `μ≤V ∗ Λ≤U ∗ 1`, and `(Λ>U ∗ 1) ∗ μ>V`
+where the frozen `lambdaFlat` is the same convolution with the inner
+factors commuted. No substantive difference; the book's form and the
+expected shape are one theorem.
+
+**Item 2 — Corollary 26.7 in full** [book page 285, PDF page index 295]:
+
+```
+Corollary 26.7. For x, Q ≥ 2, U, V ∈ [1, x] and r ∈ ℕ, we have
+  Σ_{q≤Q} Σ*_{χ mod q} (q/φ(q))·S_r(y, χ)
+    ≪ ( x + Qx/√U + Qx/√V + Q²√x )(log x)³.
+```
+
+(The statement prints `S_r(y, χ)`; the quantity `S_r` was defined on book
+page 282 as the windowed maximum
+`S_r(x, χ) = max_{√x≤y≤x} |Σ_{n≤y} Λ♭(n)χ(n)1_{(n,r)=1}|` — a maximum,
+not a function of `y` — so the `y` in the corollary's print is the book's
+own slip for `x`. Recorded verbatim here.) The proof opens with the
+dyadic decomposition of `Λ♭` multiplied by the coprimality indicator:
+
+```
+Λ♭(n)1_{(n,r)=1} = Σ_{U<2^j≤2x/V} (α_j ∗ β_j)(n)      for n ≤ x,
+```
+
+where verbatim [same page]:
+
+```
+α_j(k) = (Λ>U ∗ 1)(k)·1_{2^{j−1}<k≤2^j}·1_{(k,r)=1}
+β_j(ℓ) = μ>V(ℓ)·1_{ℓ≤x/2^{j−1}}·1_{(ℓ,r)=1}
+```
+
+the range of `j` being `U < 2^j ≤ 2x/V`. Theorem 26.6 is then applied per
+dyadic block with `f = α_j`, `M = 2^j`, `g = β_j`, `N = x/2^{j−1}`, the
+norms bounded by `O(√x log x)` using `|α_j| ≤ log` and `|β_j| ≤ 1`, and
+the estimate summed over the `≪ log x` dyadic blocks. The decomposition
+(23.12) itself [book page 238, PDF page index 248, Remark 23.2] is the
+`r = 1` case: `Λ♭(n) = Σ_{U<2^j≤2x/V} (f_j ∗ g_j)(n)` for `n ≤ x`, with
+the same pieces without the coprimality factor, and the cutoff on `ℓ`
+automatic since `ℓ = n/k ≤ x/2^{j−1}` — exact, not an approximation.
+
+**Item 3 — where the non-Λ♭ pieces go in the book's BV proof** [book
+pages 278–286, PDF indices 288–296]:
+
+- **`Λ≤U` — the trivial bound.** `Σ_{n≤U} Λ(n) ≪ U`, so
+  `Δ_{Λ≤U}(y; q, a) ≪ U ≤ √x` for all `q, a` and `y ≤ x`, summed in
+  (26.7) to `Q√x ≤ x/(log x)^{A+2}` under `Q ≤ √x/(log x)^{A+3}` [book
+  page 279]. *No machinery at all.*
+- **`Λ♯` — type-I estimation.** Corollary 26.3 [book page 281]:
+  `max_{y≤x} max_a |Δ_{Λ♯}(y; q, a)| ≪ UV log x`, itself from Theorem
+  26.2's hyperbola-method type-I estimate; summed in (26.9) to
+  `QUV log x ≤ x/(log x)^{A+2}` under `UV ≤ √x` (condition (26.6)).
+- **`Λ♭` — the type-II machinery.** Split by conductor at
+  `d = (log x)^C`: small conductors handled by Theorem 26.4 (the genuine
+  analytic input, through Corollary 13.4/Siegel–Walfisz-strength input),
+  large conductors regrouped `q = dr` into `T_r(x; Q)` and bounded
+  through Corollary 26.7 and the dyadic trick of book page 285 —
+  (26.11)–(26.13) [book pages 282–285], completed at `C = A+4`,
+  `U = V = e^{√log x}` [book page 286].
+
+This item is recorded for scope only; nothing of it is formalised in this
+brief.
