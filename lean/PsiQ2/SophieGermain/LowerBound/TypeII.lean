@@ -1944,7 +1944,7 @@ end TIntegration
 
 section FinalAssembly
 /-- sqrt of a sum is at most the sum of the sqrts. -/
-theorem sqrt_add_le_add_sqrt' (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+theorem sqrt_add_le_add_sqrt_of_nonneg (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
   rw [Real.sqrt_le_iff]
   constructor
@@ -2041,11 +2041,11 @@ theorem sqrt_sieve_factor_le (M N Q : ℕ) :
   have nn3 : (0:ℝ) ≤ Real.pi * (Q:ℝ)^2 * N := by positivity
   have nn4 : (0:ℝ) ≤ Real.pi^2 * ((M:ℝ) * N) := by positivity
   -- iterate sqrt-add
-  have hadd := sqrt_add_le_add_sqrt' ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M + Real.pi * (Q:ℝ)^2 * N)
+  have hadd := sqrt_add_le_add_sqrt_of_nonneg ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M + Real.pi * (Q:ℝ)^2 * N)
     (Real.pi^2 * ((M:ℝ) * N)) (by positivity) nn4
-  have hadd2 := sqrt_add_le_add_sqrt' ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M)
+  have hadd2 := sqrt_add_le_add_sqrt_of_nonneg ((Q:ℝ)^4 + Real.pi * (Q:ℝ)^2 * M)
     (Real.pi * (Q:ℝ)^2 * N) (by positivity) nn3
-  have hadd3 := sqrt_add_le_add_sqrt' ((Q:ℝ)^4) (Real.pi * (Q:ℝ)^2 * M) nn1 nn2
+  have hadd3 := sqrt_add_le_add_sqrt_of_nonneg ((Q:ℝ)^4) (Real.pi * (Q:ℝ)^2 * M) nn1 nn2
   -- coefficient comparisons
   have c1 : (Q:ℝ)^2 ≤ Real.pi * (Q:ℝ)^2 := by
     have : (1:ℝ) ≤ Real.pi := by linarith [Real.pi_gt_three]
@@ -2661,7 +2661,7 @@ theorem typeII_main_sum_le (M N x Q : ℕ) (hM : 1 ≤ M) (hN : 1 ≤ N)
           ∑ n ∈ Finset.Icc 1 N, ‖g n‖^2) := by ring
 
 -- assumes probe A lemmas are already in TypeII.lean:
--- sqrt_add_le_add_sqrt', primitive_char_card_le, two_mul_cast_div_two_le,
+-- sqrt_add_le_add_sqrt_of_nonneg, primitive_char_card_le, two_mul_cast_div_two_le,
 -- sum_norm_sq_trunc_mono, two_add_six_log_le_nine_log, sqrt_pi_le_pi,
 -- sqrt_sieve_factor_le
 

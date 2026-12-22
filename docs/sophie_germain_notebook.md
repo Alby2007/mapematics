@@ -2352,11 +2352,19 @@ unconditional lower-bound result.
   `first_moment_factor_relax` opening `√((Q²+πM)(Q²+πN))` into the
   four-term bracket times `π`, and the constant comparison.
 
-- **Costing against the 1500–3000 estimate.** The Perron workstream
-  (WS1) landed within its 500–1000 sub-estimate; the engine workstreams
-  (WS2–WS4) brought `TypeII.lean` to about 2800 lines, inside the
-  1500–3000 bracket with the fixed arrangement followed literally and no
-  rearrangement anywhere. The compile friction was concentrated where the
-  costing predicted: the integrability bookkeeping of the
-  finite-sum/integral interchange, and association-normalization in the
-  constant-collection algebra.
+- **Costing against the estimates, honestly itemized.** Both
+  workstreams ran over their line brackets. The Perron development
+  (WS1, `lean/PsiQ2/Analytic/Perron.lean`, a file created in this brief)
+  is 1499 lines against its 500–1000 sub-estimate — about half again over
+  the top of the bracket; the contour deformation needed the removable
+  singularity peeled off as its own construction and the rectangle
+  boundary estimates proved segment by segment, each with its
+  differentiability side-conditions, where the estimate had priced the
+  deformation as lighter machinery. The engine development (WS2–WS4,
+  `TypeII.lean`, likewise created in this brief) is 3223 lines against
+  the 1500–3000 bracket — about 7% over; the compile friction was
+  concentrated where the costing predicted, in the integrability
+  bookkeeping of the finite-sum/integral interchange and in
+  association-normalization of the constant-collection algebra, and the
+  piecewise-FTC `t`-integral carried its own share. The arrangement
+  itself was followed literally, with no rearrangement anywhere.

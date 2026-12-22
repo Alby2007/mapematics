@@ -1814,7 +1814,7 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.perron_vertical_norm_ge
 #print axioms PsiQ2.primitive_char_card_le
 #print axioms PsiQ2.rectangle_factorization
-#print axioms PsiQ2.sqrt_add_le_add_sqrt'
+#print axioms PsiQ2.sqrt_add_le_add_sqrt_of_nonneg
 #print axioms PsiQ2.sqrt_pi_le_pi
 #print axioms PsiQ2.sqrt_sieve_factor_le
 #print axioms PsiQ2.sum_norm_icc_le

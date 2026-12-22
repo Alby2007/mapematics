@@ -82099,7 +82099,7 @@ Prop
       LE.le.{0} (HPow.hPow.{0, 0, 0} (∑ a ∈ PsiQ2.sgOddSquareSide R, HDiv.hDiv.{0, 0, 0} 1 ↑a) 2)
         (PsiQ2.truncatedSelbergDenominator (PsiQ2.sgBoundingSieve x z) R)
 @@END
-@@DECL PsiQ2.sqrt_add_le_add_sqrt'
+@@DECL PsiQ2.sqrt_add_le_add_sqrt_of_nonneg
 ∀ (a b : ℝ),
   LE.le.{0} 0 a → LE.le.{0} 0 b → LE.le.{0} (√(HAdd.hAdd.{0, 0, 0} a b)) (HAdd.hAdd.{0, 0, 0} √a √b)
 @@END
