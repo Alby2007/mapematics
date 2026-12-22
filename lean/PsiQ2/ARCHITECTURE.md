@@ -461,3 +461,16 @@ discharges the corrected obligation at the explicit constant 150 off
 `typeIICharacterSum_holds_QsqrtM` — no new mathematics.  A
 general-sequence inequality, not a distribution estimate, no prime
 content.
+
+`Vaughan.lean` (Brief 63) is the passage from `Λ` to the sequences the type-II
+engine consumes.  `vaughan_identity` is Vaughan's identity (Koukoulopoulos
+Lemma 23.1) as exact algebra of finite divisor sums, through a convolution
+algebra for `dirichletConvC` built on a bridge to mathlib's
+`ArithmeticFunction` ring; `lambdaSharp` is the complement `Λ − Λ♭`.
+`lambdaFlat_dyadic_decomposition` cuts `Λ♭·1_{(·,r)=1}` into the convolutions
+of `vaughanAlpha` and `vaughanBeta`, with their support and `ℓ²` facts, and
+`corollary26_7_holds` applies the engine block by block: the primitive
+character sum of the maximal twisted sums of `Λ♭` is at most
+`1800·(x + Qx/√U + Qx/√V + Q²√x)·(log x)³`.  Exact algebra and a
+general-sequence inequality; not a distribution estimate, and nothing about
+the distribution of primes follows.

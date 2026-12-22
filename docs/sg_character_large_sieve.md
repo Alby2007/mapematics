@@ -4610,3 +4610,71 @@ pages 278–286, PDF indices 288–296]:
 
 This item is recorded for scope only; nothing of it is formalised in this
 brief.
+
+### §19.2 WS1–WS4 — what is machine-checked
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/Vaughan.lean`, namespace
+`PsiQ2.Vaughan`. Exact finite algebra, then one application of the
+general-sequence engine per dyadic block. Nothing here is a distribution
+estimate, and nothing about primes follows from it.
+
+- **Vaughan's identity** — `vaughan_identity`: for all real `U`, `V` and
+  every `n ≥ 1`,
+  `Λ(n) = Λ_{≤U}(n) + (μ_{≤V} ∗ log)(n) − ((μ_{≤V} ∗ Λ_{≤U}) ∗ 1)(n) + Λ♭(n)`,
+  with `Λ♭` the frozen `lambdaFlat`. The book states it for `U, V ≥ 1`; no
+  such hypothesis is needed. The convolution algebra was taken through a
+  bridge to mathlib's `ArithmeticFunction` ring
+  (`dirichletConvC_eq_af_mul`), used inside proofs only.
+- **The complement** — `lambdaSharp_eq_short_pieces`: `Λ − Λ♭` is the three
+  short pieces.
+- **Coprimality factorization and dyadic decomposition** —
+  `lambdaFlat_mul_coprime_indicator`, `lambdaFlat_dyadic_decomposition`
+  (`j ∈ [1, ⌊log₂ x⌋ + 1]`, the cut-off on `ℓ` automatic).
+- **Norm and support facts** — `vaughanAlpha_eq_zero_of_not_mem`,
+  `vaughanBeta_eq_zero_of_not_mem`, `vaughanAlpha_sum_norm_sq_le`,
+  `vaughanBeta_sum_norm_sq_le`.
+- **Corollary 26.7** — `corollary26_7_holds`: for `x, Q ≥ 2`,
+  `U, V ∈ [1, x]` and `r ∈ ℕ`,
+
+  ```
+  Σ_{q≤Q} (q/φ(q)) Σ*_{χ mod q} max_{y≤x} |Σ_{n≤y} Λ♭(n)·1_{(n,r)=1}·χ(n)|
+    ≤ 1800 · (x + Qx/√U + Qx/√V + Q²√x) · (log x)³,
+  ```
+
+  and `corollary26_7_holds_windowed`, the same bound for the frozen
+  `windowedMaxRestricted`.
+
+**Where the machine-checked form differs from the book's page** (§19.1
+item 2):
+
+- *The maximum.* `corollary26_7_holds` takes the maximum over all `y ≤ x`,
+  which contains the book's window `√x ≤ y ≤ x`. The project's windowed
+  maximum ranges over **integers** `y ≥ √x`; the book's real `y` in
+  `[√x, ⌈√x⌉)` gives the partial sum at `⌊√x⌋`, which that integer window
+  omits. The full-maximum form covers it; the windowed form on its own does
+  not.
+- *The range of `j`.* The book sums over `U < 2^j ≤ 2x/V`. Here the sum runs
+  over `j ∈ [1, ⌊log₂ x⌋ + 1]` and the blocks outside that range are shown to
+  vanish.
+- *The summation.* The book gets one fewer logarithm on the two middle terms
+  through geometric series; its stated bound carries `(log x)³` throughout,
+  and counting the blocks (`≤ 3 log x`) gives that directly.
+- *Variables.* `Q` is a natural number; `N = ⌊x/2^{j−1}⌋`; the hypotheses
+  `U ≤ x` and `V ≤ x` are kept from the source and not used.
+- *The engine call.* The proof applies `typeIICharacterSum_holds_QsqrtM`
+  directly, which is the body of `typeIICharacterSumCorrected_holds` at the
+  explicit constant 150.
+
+### §19.3 Obligation register — the §18.6 successor
+
+| Item | Status after Brief 63 |
+|---|---|
+| Vaughan decomposition (§16.2 dependency map, "elementary formalisation — and required") | **Discharged** — `vaughan_identity`, `lambdaFlat_dyadic_decomposition`. |
+| Coprimality factorization (§16.2, "not yet machine-checked") | **Discharged** — `lambdaFlat_mul_coprime_indicator`. |
+| Corollary 26.7 | **Proved** — `corollary26_7_holds`, `corollary26_7_holds_windowed`, constant 1800. |
+| Type-I estimates for the short pieces (§19.1 item 3) | **Open** — not attempted. |
+| `smallConductorInput_obligation` | **Open** — untouched; the genuine analytic input of the K-frame. |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | Superseded, not discharged; unchanged. |
+| `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
+
+No frozen statement was modified.

@@ -2431,3 +2431,40 @@ lower-bound result.
   (`Classical.propDecidable`, file-local in the imports) and one
   rewrite-shape slip in the pointwise comparison. The disproof stretch
   was stopped on budget as recorded.
+
+## Brief 63 — Vaughan's identity, the dyadic decomposition of `Λ♭`, and Corollary 26.7
+
+Brief 63 was a proof brief, elementary throughout. The honesty frame is
+unchanged and bears repeating in full: **Vaughan's identity is exact algebra,
+and nothing about the distribution of primes follows from it. Corollary 26.7
+is an inequality about the sequence `Λ♭` that depends only on the
+general-sequence engine** — it is not a distribution estimate. Nothing about
+Sophie Germain pairs is advanced, and the Brun survivor lower bound remains
+the project's only unconditional lower-bound result.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/Vaughan.lean`, namespace `PsiQ2.Vaughan`.
+
+- **Source first.** Lemma 23.1 (book p. 237) and Corollary 26.7 (p. 285) were
+  recorded verbatim in `docs/sg_character_large_sieve.md` §19.1 before any
+  Lean.
+- **Endpoints.** `vaughan_identity` (every real `U`, `V` and `n ≥ 1`),
+  `lambdaSharp_eq_short_pieces`, `lambdaFlat_mul_coprime_indicator`,
+  `lambdaFlat_dyadic_decomposition`, the support and `ℓ²` facts for
+  `vaughanAlpha` and `vaughanBeta`, `corollary26_7_holds` and
+  `corollary26_7_holds_windowed`.
+- **Corollary 26.7 as proved.** For `x, Q ≥ 2`, `U, V ∈ [1, x]`, `r ∈ ℕ`, the
+  primitive-character sum of the maxima is at most
+  `1800 · (x + Qx/√U + Qx/√V + Q²√x) · (log x)³`. The engine is applied once
+  per block and the blocks are counted, with no geometric series.
+- **One difference worth knowing.** The integer window `√x ≤ y ≤ x` omits
+  the partial sum at `⌊√x⌋`, which the book's real window contains. The
+  full-maximum form `corollary26_7_holds` covers it (§19.2).
+- **Costing, honestly itemized.** WS1–WS3 came to about 1180 lines against a
+  400–800 estimate, docstrings included; the convolution algebra, the identity
+  and the norm facts are each about 200–300 lines. WS4 came to about 480 lines
+  against 200–500. The per-block product of square roots over a natural
+  division, on which an earlier attempt stalled, goes through by combining the
+  roots and using `2^{j−1}·⌊x/2^{j−1}⌋ ≤ x`.
+- **What remains.** The type-I estimates for the short pieces, and the
+  small-conductor analytic input, which is open and untouched.

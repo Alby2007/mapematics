@@ -938,3 +938,15 @@ verbatim intact (confirmed at book pages 284–286). Nothing distributional
 is proved; the Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §18.
 Pointer note only.
+
+### 4.5r Bridge note (2026-12-22, Brief 63)
+
+Brief 63 machine-checked Vaughan's identity, the coprimality factorization
+and the dyadic decomposition of `Λ♭` as exact algebra, and then Corollary
+26.7 at the explicit constant 1800 from the general-sequence type-II engine,
+one block at a time. The identity says nothing about the distribution of
+primes, and Corollary 26.7 is an inequality about `Λ♭`, not a distribution
+estimate. The type-I estimates for the short pieces and the small-conductor
+input remain open. Nothing distributional is proved; the Brun survivor lower
+bound remains the only unconditional lower-bound result. Details:
+`docs/sg_character_large_sieve.md` §19. Pointer note only.
