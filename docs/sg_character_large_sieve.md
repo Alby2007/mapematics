@@ -4260,3 +4260,250 @@ The constant 150 is not fitted; it is collected:
 No frozen statement was modified anywhere in this brief; the new
 declarations were added alongside the frozen material exactly as the
 established discipline requires.
+## §18 Brief 62 — the consumption re-audit at the true bracket
+
+Brief 62 is a correction-and-audit brief: no new mathematics anywhere in
+this section. Brief 61 machine-checked Koukoulopoulos' Theorem 26.6 as
+`typeIICharacterSum_holds_QsqrtM` — bracket `√(MN) + Q√M + Q√N + Q²`,
+explicit constant 150 — and found that the frozen registration
+`typeIICharacterSum_obligation` misread the source: it carries `√(MQ)` and
+`√(NQ)` where book page 283 prints `√M·Q` and `√N·Q`, the vinculums of the
+second and third radicals extending over `M` and `N` only. The frozen form
+is strictly stronger than the theorem, and the reviewer's numerical test
+indicates it is false for every constant. Brief 62 registers the corrected
+obligation alongside the frozen one — `typeIICharacterSumCorrected_obligation`
+in `lean/PsiQ2/SophieGermain/LowerBound/TypeIIBridge.lean`, the analogue of
+the `largeSieve_obligation` → `largeSieveUniform_obligation` correction —
+discharges it as `typeIICharacterSumCorrected_holds` (witness `C = 150`,
+no new mathematics), and machine-checks the logical relationship
+`typeIICharacterSum_obligation_implies_corrected`: the frozen form implies
+the corrected one, since `√(MQ) ≤ Q√M` for `Q ≥ 1`. This section re-audits
+every place where the project's analysis used the wrong bracket. The
+honesty frame is unchanged: Theorem 26.6 is a general-sequence inequality,
+not a distribution estimate, nothing about primes is proved, and the Brun
+survivor lower bound remains the project's only unconditional lower-bound
+result.
+
+### §18.1 The site inventory
+
+The grep of record (patterns `√(MQ)`, `√MQ`, `√(NQ)`, `√NQ`,
+`sqrt (M * Q)`, `Real.sqrt ((M : ℝ) * Q)`, run over the repository at the
+brief's base commit) finds the wrong bracket in exactly five analysis
+sites, all in this document, plus the frozen registration itself
+(`KFrameInterface.lean`, untouchable), the Brief-61 discrepancy records
+(§17, the route pointer, the notebook — intentional and correct as
+written), and the Brief-62 correction material itself. The five sites,
+with the reviewer's table reproduced and confirmed:
+
+| line (approx.) | section | use |
+|---|---|---|
+| 2534 | §14 | statement of 26.6 as first extracted |
+| 3200, 3251 | §15.1 | the extraction and the proof's final step |
+| 3469 | §15.5.1 | the conductor-multiplicity argument — the one substantive consumption |
+| 3822 | §16.1 | the typed contract description |
+
+### §18.2 The sites, one by one
+
+**Site at line 2534 (§14, the first extraction).** As originally written:
+the statement of Theorem 26.6 transcribed with bracket
+`(√(MN) + √(MQ) + √(NQ) + Q²)·(log x)·‖f‖₂‖g‖₂`, marked as verbatim from
+p. 283. Re-derived with the corrected bracket: the same sentence reads
+`(√(MN) + Q√M + Q√N + Q²)·(log x)·‖f‖₂‖g‖₂`. **Verdict: survives
+unchanged.** The site is a statement-of-record, not a consumption; the
+analysis built on it there — the classification as a general-sequence
+first-moment bilinear template, fully proved in the book, whose only
+sieve input is the multiplicative large sieve — is bracket-independent.
+The transcription itself is corrected by the erratum in
+`docs/corrections.md`; the theorem the site points to is now
+machine-checked in exactly the corrected form.
+
+**Sites at lines 3200 and 3251 (§15.1, the extraction and the proof's
+final step).** As originally written: the verbatim statement again at
+line 3200, and at line 3251 the proof's final step — "the
+`√((M+Q²)(N+Q²))` factor expands to `√(MN) + √(MQ) + √(NQ) + Q²`".
+Re-derived: `√((M+Q²)(N+Q²)) = √(MN + MQ² + NQ² + Q⁴)`, and square-root
+subadditivity gives `≤ √(MN) + √(MQ²) + √(NQ²) + √(Q⁴)`
+`= √(MN) + Q√M + Q√N + Q²`. Note what this says about the misread: the
+radicals in the unexpanded form carry `Q²`, not `Q` — `√(MQ²)` resolves
+to `Q√M` by arithmetic, and there is no algebra path from the proof's own
+expansion to `√(MQ)`. The corrected reading is not merely consistent
+with the proof; it is the only reading consistent with it. **Verdict:
+survives unchanged** — the step as re-derived is the same step, at the
+same cost (nothing: it is a pointwise inequality), and the extraction's
+surrounding analysis was already machine-checked end to end in Brief 61
+at the corrected bracket.
+
+**Site at line 3822 (§16.1, the typed contract description).** As
+originally written: the description of item 2 of the typed interface —
+"`typeIICharacterSum_obligation` — Koukoulopoulos Theorem 26.6 verbatim
+(p. 294): the primitive-character first moment of the truncated
+convolution, bracket `(√MN + √MQ + √NQ + Q²)(log x)‖f‖₂‖g‖₂`, implicit
+constant as `∃ C`". Re-derived: the sentence accurately describes the
+frozen registration as registered — the frozen object does carry that
+bracket — so no transcription error exists at this site; what changes is
+the status of the object described. The corrected contract is
+`typeIICharacterSumCorrected_obligation` — same binders, same hypotheses,
+same left side, bracket `(√MN + Q√M + Q√N + Q²)(log x)‖f‖₂‖g‖₂` — and it
+is discharged. **Verdict: survives with a changed cost** in exactly one
+respect: the sentence "(p. 294)"'s page anchor and bracket belong to the
+superseded registration, and the contract the BV assembly now consumes is
+the corrected one at explicit constant 150 — a strengthening of the
+supply side, not a weakening: where the assembly costed an unspecified
+`∃ C`, it now holds a machine-checked explicit constant. Nothing in the
+threading changes shape; see §18.4.
+
+**Site at line 3469 (§15.5.1, the conductor-multiplicity argument — the
+one substantive consumption).** Treated in full in §18.3.
+
+### §18.3 The conductor-multiplicity argument, re-derived
+
+*As originally written* (§15.5.1 item 1): "summing per-`m` applications
+of the 26.6 bound over `m ≤ Q` with weight `1/φ(m)`, the `√(MQ)`- and
+`Q²`-pieces carry the convergent weights `Σ 1/(φ(m)√m)` and
+`Σ 1/(φ(m)m²)`, and only the `√(MN)`-piece picks up `Σ 1/φ(m) ≪ log Q` —
+one logarithm, absorbed in the existing polylogarithmic factors of every
+target shape in play."
+
+*The arrangement, read off the original text.* The weights as written fix
+how `Q` enters per conductor: the per-`m` application has modulus range
+`Q/m`. With the wrong bracket, the `√(MQ)`-piece per `m` is
+`√(M·(Q/m)) = √(MQ)/√m` — hence the weight `Σ 1/(φ(m)√m)` — and the
+`Q²`-piece is `(Q/m)²` — hence the weight `Σ 1/(φ(m)m²)`. This matches
+the reviewer's expectation, confirmed against the text rather than copied.
+
+*Re-derived with the corrected bracket.* Per conductor `m`, the
+coprimality-restricted convolution `(f_m ∗ g_m)` has support inside
+`[1, M]·[1, N]` with no larger ℓ² norms (restriction only decreases
+them), and Theorem 26.6 at modulus range `Q/m` gives the bracket
+
+```
+√(MN) + (Q/m)√M + (Q/m)√N + (Q/m)²
+```
+
+multiplied by `(log x)‖f‖₂‖g‖₂`. Summing over `m ≤ Q` with weight
+`1/φ(m)`:
+
+- the `√(MN)`-piece carries `Σ_{m≤Q} 1/φ(m) ≪ log Q` — one logarithm,
+  exactly as before;
+- the corrected `Q√M`-piece carries `Q√M · Σ_m 1/(mφ(m))` — and
+  `Σ 1/(mφ(m))` **converges** (`φ(m) ≫ m/log log m`-type lower bounds
+  make it smaller than a constant multiple of `Σ (log log m)/m²`);
+  total cost `O(Q√M)` — the cost of a single application, nothing
+  additional;
+- the corrected `Q√N`-piece likewise, `O(Q√N)`;
+- the `Q²`-piece carries `Q² · Σ 1/(m²φ(m))`, again convergent, total
+  `O(Q²)`.
+
+**Verdict: survives unchanged.** The conclusion "one logarithm, absorbed"
+is exactly the conclusion of the original text — the corrected middle
+pieces are larger pointwise than the misread ones but carry convergent
+weights either way, and the only piece that ever picked up a logarithm is
+the bracket-independent `√(MN)`. The defusing of the sieve-side dilation
+obstruction — the substantive content of §15.5.1 — is unaffected: it is
+a structural argument about convolution restriction, not a constant
+argument. The paragraph's own honesty marking stands: paper-level
+arrangement analysis, not machine-checked.
+
+### §18.4 The supply-side question, answered from the book's pages
+
+The question: does any step of the supply-side derivation that turns
+Theorems 26.4 + 26.6 into the typed distribution obligations
+(`wellFactorableBV_obligation` and family), as costed in §16.4, depend on
+the `√(MQ)` shape? **Answer: no — verified at the pages, with the
+deduction's own internal evidence.**
+
+The book's deduction (Koukoulopoulos ch. 26, opened at the pages for this
+audit):
+
+1. **End of Theorem 26.6's proof, book page 284**: the expansion
+   `√((M+Q²)(N+Q²)) ≍ √(MN) + √M Q + √N Q + Q²`, the integral
+   `∫_{-x²}^{x²} dt/max{α,|t|} ≪ log x`, "the theorem has been
+   established."
+2. **Corollary 26.7, book page 285**: Theorem 26.6 applied dyadically
+   with `f = α_j`, `M = 2^j`, `g = β_j`, `N = x/2^{j−1}` to the pieces of
+   the opened `Λ♭` convolution. The per-`j` bracket prints as
+   `(√x + 2^{j/2}Q + √x·2^{−j/2}Q + Q²)(log x)‖α_j‖₂‖β_j‖₂`. **This line
+   is independent textual confirmation at the consumption site itself**:
+   the middle term `2^{j/2}Q` carries no radical over `Q` — it is what
+   `Q√M` becomes at `M = 2^j`. Had the bracket carried `√(MQ)`, the term
+   would have been `2^{j/2}·√Q` with a visible radical over the `Q`. The
+   book's own application uses the corrected form; it is not merely the
+   statement page that prints it.
+3. **The dyadic conductor decomposition, book page 285**: `Tr(x; Q)` is
+   bounded by shells `(log x)^C < 2^j ≤ 2Q/r` with weight `1/2^{j−1}`;
+   Corollary 26.7 per shell, and the three elementary estimates
+   `Σ 2^{−j} ≪ (log x)^{−C}`, `Σ 1 ≪ log x`, `Σ 2^j ≪ Q/r` give (26.13):
+   `x/(log x)^{C−3} + x(log x)^4/√U + x(log x)^4/√V + Q√x(log x)^3/r`.
+   Reading the trace piece by piece: the `Q√x` final term is carried by
+   the **`Q²`-piece** of the 26.6 bracket (shell substitution `(2^j)² =
+   4^j`, weighted sum `Σ 2^j ≪ Q/r`); the middle-piece contributions are
+   the `x/√U` and `x/√V` terms, absorbed because `U, V → ∞` with `x`;
+   the geometric summation of the middle pieces per shell is dyadic in
+   the exponent of `2^j` — exponent `1/2` either way, `√(MQ)` or `Q√M`
+   alike — so the summation mechanism itself is bracket-independent.
+4. **Completion, book page 286**: `C = A + 4` and `U = V = e^{√log x}`,
+   closing (26.10) and hence Bombieri–Vinogradov.
+
+Since the deduction as written uses exactly the corrected form, nothing
+in it can depend on the stronger misread form. The project-side audit
+confirms the same from the other end: §16.3's threading is
+quantifier-structure throughout (levels, savings, uniformity — never
+constants), and the §16.4 item-3 BV assembly costing is structural
+(character expansion, conductor split, Vaughan decomposition, modulus-weight
+rearrangement) — no step prices or consumes the numerical shape of the
+bracket. **The supply side is verbatim intact; it never used the extra
+strength, and the consumption re-audit costs nothing downstream.**
+
+### §18.5 The WS1 stretch, recorded honestly
+
+The stretch was `not_typeIICharacterSum_obligation` — a machine-checked
+disproof of the frozen obligation by counterexample family. Attempt
+record, per the brief's stop-and-record clause:
+
+- *The mechanism* (understood completely, following the reviewer's
+  `typeII-bracket-test.py`): take `g = δ₁`, `N = 1`, `f` the sum over
+  primes `p ≤ Q` of the explicit orthogonality kernels
+  `w_p(n) = (p−1)·1_{n≡1(p)} − 1_{p∤n}`, `M = Q⁴`. At each prime modulus
+  the aggregate primitive sum evaluates exactly — no analytic input —
+  and the diagonal contribution `⟨w_p, w_p⟩` is of order `M(p−1)`.
+  The contributions add across primes in the left side while the ℓ²
+  norm of `f` grows only orthogonality-controlled, so the ratio against
+  the frozen bracket grows like `√Q/(log Q)^{O(1)}`; against the true
+  bracket it stays bounded.
+- *Where the machine proof fractures on budget*: the rigorous version
+  needs (a) character orthogonality for the primitive aggregate —
+  finite algebra but not in the project's library; (b) the exact
+  floor-count arithmetic of the off-diagonal inner products
+  `⟨w_p, w_{p'}⟩` — CRT-based exact counting with error control, alone
+  estimated at or beyond the entire 300-line budget; (c) the conversion
+  of Chebyshev-strength prime input into the sum `Σ_{p≤Q}(p−1)` —
+  positive finding: mathlib's pinned revision now carries
+  `Chebyshev.theta_ge` and `Chebyshev.theta_le_log4_mul_x`
+  (`Mathlib/NumberTheory/Chebyshev.lean`), so the analytic input is *not*
+  the obstruction; and (d) the per-prime primitivity identification
+  (every non-principal character modulo a prime is primitive). Items
+  (a), (b) and (d) are finite but voluminous bookkeeping; the aggregate
+  honest estimate is 500–900 lines against the 300-line budget.
+- *Decision, per the brief*: stopped before any library line was written.
+  The frozen obligation stands as **not discharged, very probably false
+  (numerical evidence)** — the reviewer's ratios 0.096, 0.104, 0.124,
+  0.141 at `Q = 20, 40, 60, 80` rising like `√Q/log Q`, against flat
+  ratios at the true bracket. The obstruction inventory above is recorded
+  so the attempt is not repeated blindly: the missing pieces are finite
+  algebra of volume, not missing mathematics.
+
+### §18.6 Obligation register — the §17.5 successor
+
+| Obligation | Status after Brief 62 |
+|---|---|
+| `typeIICharacterSumCorrected_obligation` (Brief 62) | **Discharged** — `typeIICharacterSumCorrected_holds`, witness `C = 150` explicit, unconditional, its only non-elementary input the machine-checked character large sieve. The logical relationship machine-checked both ways it can be: the frozen form implies it (`typeIICharacterSum_obligation_implies_corrected`). |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | **Superseded, not discharged.** Very probably false as written — numerical evidence (the reviewer's test) and the glyph-level source reading agree; the machine-checked disproof was attempted as the WS1 stretch and stopped on budget, recorded in §18.5. Stays bit-identical in `KFrameInterface.lean`; the correction lives in `TypeIIBridge.lean` and `docs/corrections.md`. |
+| `bilinearDistribution_obligation` | **Open** — untouched. |
+| canonical `largeSieve_obligation` | **Open** — untouched. |
+| `smallConductorInput_obligation` | **Open** — untouched; the genuine analytic input of the K-frame, unchanged by anything in this brief. |
+| `coprimeVarianceLargeSieve_obligation` and the Brief-52 character obligations | Discharged previously; unchanged. |
+
+No frozen statement was modified anywhere in this brief. The consumption
+audit of §16 stands verbatim, with the single correction that the supply
+engine its item 3 consumes is now the corrected registration — at an
+explicit constant, which is strictly more than the audit assumed.
