@@ -1086,6 +1086,30 @@ theorem perron_right_integral_le (y : ℝ) (A T : ℝ) (hA : 0 < A) (hT : 0 < T)
   exact hstep
 
 
+/-- The rightward deformation equation, exact for every width: the vertical
+mean is the right-side correction minus the horizontal correction — no
+residue, since none lies inside. The `y > 1` rearrangement. -/
+theorem perronMean_right_deformation (y : ℝ) (A α T : ℝ)
+    (hα : 0 < α) (hαA : α < A) (hT : 0 < T) :
+    perronMean y α T = ((∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) -
+      I * ((∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I))))/(2*Real.pi) := by
+  have hcg := perron_boundary_integrand_right y A α T hα hαA hT
+  simp only [smul_eq_mul] at hcg
+  unfold perronMean
+  set B := (∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) with hB
+  set Tp := (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)) with hTp
+  set VA := (∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) with hVA
+  set Va := (∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I)) with hVa
+  have key : Va = VA - I*(B - Tp) := by
+    have hmul : I * (VA - I*(B - Tp)) = I * Va := by
+      have hII : I*I = -1 := I_mul_I
+      calc I * (VA - I*(B - Tp)) = I*VA - I*I*(B - Tp) := by ring
+        _ = I*VA + (B - Tp) := by rw [hII]; ring
+        _ = I * Va := by linear_combination hcg
+    exact mul_left_cancel₀ Complex.I_ne_zero hmul.symm
+  rw [key]
+
 end
 
 end PsiQ2
