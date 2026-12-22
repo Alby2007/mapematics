@@ -3,6 +3,7 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Topology.Piecewise
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # The truncated Perron integral
@@ -1209,6 +1210,289 @@ theorem perronMean_norm_le_right (y α T : ℝ) (hy1 : 1 < y)
   have htotal : T * Real.exp (-A * Real.log y) / (Real.pi * A) < ε := hcorr.trans_lt hfinal
   linarith
 
+
+/-- The right-edge pointwise sup-bound for the small `y > 1` regime: at real
+part `α+T` the numerator decays below `exp(-α·log y)` (since `log y > 0`) and
+the denominator is at least `T` — a length-times-sup input, nothing integrated. -/
+theorem perronIntegrand_right_edge_le_sup (y : ℝ) (hy1 : 1 < y) (α T t : ℝ)
+    (hα : 0 < α) (hT : 0 < T) :
+    ‖perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)‖ ≤ Real.exp (-α * Real.log y) / T := by
+  have hLpos : 0 < Real.log y := Real.log_pos hy1
+  have hAT : (0:ℝ) < α + T := by positivity
+  have hre : (((α+T : ℝ) : ℂ) + t*I).re = α + T := by simp
+  have hdenom : T ≤ ‖(((α+T : ℝ) : ℂ) + t*I)‖ :=
+    le_trans (by linarith) (perron_vertical_norm_ge (α+T) t hAT)
+  rw [perronIntegrand_norm_eq, hre]
+  have hnum : Real.exp (-(α+T) * Real.log y) ≤ Real.exp (-α * Real.log y) := by
+    apply Real.exp_le_exp.mpr
+    have h2 : α * Real.log y ≤ (α+T) * Real.log y :=
+      mul_le_mul_of_nonneg_right (by linarith) hLpos.le
+    linarith
+  have hnormpos : (0:ℝ) < ‖(((α+T : ℝ) : ℂ) + t*I)‖ := lt_of_lt_of_le hT hdenom
+  calc Real.exp (-(α+T) * Real.log y) / ‖(((α+T : ℝ) : ℂ) + t*I)‖
+      ≤ Real.exp (-α * Real.log y) / ‖(((α+T : ℝ) : ℂ) + t*I)‖ :=
+        (div_le_div_iff_of_pos_right hnormpos).mpr hnum
+    _ ≤ Real.exp (-α * Real.log y) / T :=
+        div_le_div_of_nonneg_left (Real.exp_nonneg _) hT hdenom
+
+/-- The horizontal pointwise sup-bound for the small `y > 1` regime: for
+`α ≤ x` the exponent `-x·log y` is at most `-α·log y` since `log y > 0`. -/
+theorem perronIntegrand_horizontal_le_sup_right (y : ℝ) (hy1 : 1 < y)
+    (T x α : ℝ) (hT : 0 < T) (hx : α ≤ x) :
+    ‖perronIntegrand y ((x:ℂ) - T*I)‖ ≤ Real.exp (-α * Real.log y) / T ∧
+    ‖perronIntegrand y ((x:ℂ) + T*I)‖ ≤ Real.exp (-α * Real.log y) / T := by
+  have hLpos : 0 < Real.log y := Real.log_pos hy1
+  have hb := perronIntegrand_horizontal_le y T x hT
+  have hexp_le : Real.exp (-x * Real.log y) ≤ Real.exp (-α * Real.log y) := by
+    apply Real.exp_le_exp.mpr
+    have h2 : α * Real.log y ≤ x * Real.log y :=
+      mul_le_mul_of_nonneg_right hx hLpos.le
+    linarith
+  constructor
+  · exact hb.1.trans ((div_le_div_iff_of_pos_right hT).mpr hexp_le)
+  · exact hb.2.trans ((div_le_div_iff_of_pos_right hT).mpr hexp_le)
+
+/-- The small-regime horizontal integral bound on `[α, α+T]` for `y > 1`:
+length `T` times sup `y^{-α}/T` — no integration, exactly as in the `y < 1`
+small regime. -/
+theorem perron_horizontal_integral_le_sup_right (y : ℝ) (hy1 : 1 < y)
+    (α T : ℝ) (hT : 0 < T) :
+    ‖∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)‖ ≤ Real.exp (-α * Real.log y) ∧
+    ‖∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)‖ ≤ Real.exp (-α * Real.log y) := by
+  have hmem : ∀ x ∈ Set.uIoc α (α+T), α ≤ x := by
+    intro x hx
+    rcases Set.mem_uIoc.mp hx with h | h
+    · exact h.1.le
+    · linarith
+  have hlen : |(α+T) - α| = T := by
+    rw [add_sub_cancel_left, abs_of_pos hT]
+  have hT0 : T ≠ 0 := hT.ne'
+  have halg : Real.exp (-α * Real.log y) / T * T = Real.exp (-α * Real.log y) := by
+    field_simp
+  constructor
+  · have hb1 : ∀ x ∈ Set.uIoc α (α+T), ‖perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+        Real.exp (-α * Real.log y) / T := by
+      intro x hx
+      exact (perronIntegrand_horizontal_le_sup_right y hy1 T x α hT (hmem x hx)).1
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const hb1
+    rw [hlen] at h
+    rw [halg] at h
+    exact h
+  · have hb2 : ∀ x ∈ Set.uIoc α (α+T), ‖perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+        Real.exp (-α * Real.log y) / T := by
+      intro x hx
+      exact (perronIntegrand_horizontal_le_sup_right y hy1 T x α hT (hmem x hx)).2
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const hb2
+    rw [hlen] at h
+    rw [halg] at h
+    exact h
+
+/-- The right-edge integral bound at width `α+T` for the small `y > 1` regime:
+length `2T` times sup `y^{-α}/T`, giving `2·y^{-α}` outright. -/
+theorem perron_right_integral_le_sup_small (y : ℝ) (hy1 : 1 < y) (α T : ℝ)
+    (hα : 0 < α) (hT : 0 < T) :
+    ‖∫ t in (-T)..T, perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)‖ ≤
+      2 * Real.exp (-α * Real.log y) := by
+  have hb : ∀ t ∈ Set.uIoc (-T) T, ‖perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)‖ ≤
+      Real.exp (-α * Real.log y) / T := by
+    intro t _
+    exact perronIntegrand_right_edge_le_sup y hy1 α T t hα hT
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const hb
+  have hlen : |T - (-T)| = 2 * T := by
+    have h2 : T - (-T) = 2 * T := by ring
+    rw [h2]
+    exact abs_of_pos (by linarith)
+  rw [hlen] at h
+  have hT0 : T ≠ 0 := hT.ne'
+  have halg : Real.exp (-α * Real.log y) / T * (2 * T) = 2 * Real.exp (-α * Real.log y) := by
+    field_simp
+  rw [halg] at h
+  exact h
+
+/-- The small-regime assembly for `y > 1`: the right rectangle of width `T`
+carries no residue, the right edge costs at most `2·y^{-α}` and the two
+horizontal edges at most `y^{-α}` each, all by length times sup — total
+`2·y^{-α}/π` after the `2π` division. -/
+theorem perronMean_norm_le_right_small (y α T : ℝ) (hy1 : 1 < y)
+    (hα : 0 < α) (hT : 0 < T) (_hαT : α ≤ T) :
+    ‖perronMean y α T‖ ≤ 2 * Real.exp (-α * Real.log y) / Real.pi := by
+  have hdef := perronMean_right_deformation y (α+T) α T hα (by linarith) hT
+  have hbnd := perron_horizontal_integral_le_sup_right y hy1 α T hT
+  have hright := perron_right_integral_le_sup_small y hy1 α T hα hT
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hn2 : ‖(2 : ℂ) * (Real.pi : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul]
+    simp [abs_of_pos hpi]
+  have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
+  rw [hdef, norm_div, hn2]
+  have hsub : ‖(∫ t in (-T)..T, perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)) -
+      I * ((∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)))‖ ≤
+      2 * Real.exp (-α * Real.log y) +
+        (Real.exp (-α * Real.log y) + Real.exp (-α * Real.log y)) := by
+    have h1 : ‖(∫ t in (-T)..T, perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)) -
+        I * ((∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)))‖ ≤
+        ‖∫ t in (-T)..T, perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)‖ +
+          ‖I * ((∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+            (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)))‖ :=
+      norm_sub_le _ _
+    have h2 : ‖I * ((∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)))‖ =
+        ‖(∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I))‖ := by
+      rw [norm_mul, Complex.norm_I, one_mul]
+    have h3 : ‖(∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I))‖ ≤
+        Real.exp (-α * Real.log y) + Real.exp (-α * Real.log y) :=
+      (norm_sub_le _ _).trans (add_le_add hbnd.1 hbnd.2)
+    rw [h2] at h1
+    exact h1.trans (add_le_add hright h3)
+  calc ‖(∫ t in (-T)..T, perronIntegrand y (((α+T : ℝ) : ℂ) + t*I)) -
+        I * ((∫ x in α..(α+T), perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in α..(α+T), perronIntegrand y ((x:ℂ) + T*I)))‖/(2*Real.pi)
+      ≤ (2 * Real.exp (-α * Real.log y) +
+          (Real.exp (-α * Real.log y) + Real.exp (-α * Real.log y)))/(2*Real.pi) :=
+        (div_le_div_iff_of_pos_right h2pi).mpr hsub
+    _ = 2 * Real.exp (-α * Real.log y) / Real.pi := by ring
+
+/-- The uniform scaling step shared by every leaf of the assembled case split:
+a bound of shape `c·E/m` with `c ≤ 2` is a bound by `2·E/m`. -/
+theorem perron_scale_bound {x E m : ℝ} (hE : 0 ≤ E) (hm : 0 < m)
+    (c : ℝ) (hc : c ≤ 2) (h : x ≤ c * E / m) : x ≤ 2 * E / m := by
+  apply h.trans
+  apply (div_le_div_iff_of_pos_right hm).mpr
+  exact mul_le_mul_of_nonneg_right hc hE
+
+/-- The trivial-regime ratio bound: with `T ≤ α` the no-contour estimate
+`T·y^{-α}/(π·α)` improves to `y^{-α}/π`. -/
+theorem perron_trivial_ratio (y α T : ℝ) (hα : 0 < α) (hTα : T ≤ α) :
+    T * Real.exp (-α * Real.log y) / (Real.pi * α) ≤
+      Real.exp (-α * Real.log y) / Real.pi := by
+  have hTdiv : T/α ≤ 1 := by
+    rw [div_le_one hα]
+    exact hTα
+  have hα0 : α ≠ 0 := hα.ne'
+  have hpi0 : Real.pi ≠ 0 := Real.pi_pos.ne'
+  have hid : T * Real.exp (-α * Real.log y) / (Real.pi * α) =
+      (T/α) * (Real.exp (-α * Real.log y) / Real.pi) := by
+    field_simp
+  rw [hid]
+  have hEπnn : 0 ≤ Real.exp (-α * Real.log y) / Real.pi := by positivity
+  calc (T/α) * (Real.exp (-α * Real.log y) / Real.pi)
+      ≤ 1 * (Real.exp (-α * Real.log y) / Real.pi) :=
+        mul_le_mul_of_nonneg_right hTdiv hEπnn
+    _ = Real.exp (-α * Real.log y) / Real.pi := one_mul _
+
+/-- **Lemma 7.1 of Koukoulopoulos, assembled**: the truncated Perron integral
+at height `T ≥ 1` approximates the indicator of `y < 1` with error
+`2·y^{-α}/max{1, T·|log y|}` — the uniform explicit constant `2` collected
+over the six regime leaves, each of which is one machine-checked estimation
+lemma plus monotone division. The `y = 1` case is `perronMean_one_sub_half`. -/
+theorem perron_lemma (y α T : ℝ) (hy0 : 0 < y) (hyne : y ≠ 1)
+    (hα : 0 < α) (hT : 1 ≤ T) :
+    ‖perronMean y α T - (if y < 1 then 1 else 0)‖
+      ≤ 2 * Real.exp (-α * Real.log y) / max 1 (T * |Real.log y|) := by
+  have hT0 : (0:ℝ) < T := lt_of_lt_of_le one_pos hT
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hEnn : 0 ≤ Real.exp (-α * Real.log y) := Real.exp_nonneg _
+  have hc2 : (1:ℝ)/Real.pi ≤ 2 := by
+    rw [div_le_iff₀ hpi]
+    linarith [Real.pi_gt_three]
+  rcases lt_or_gt_of_ne hyne with hy1 | hy1
+  · rw [ite_eq_left hy1]
+    have hLneg : Real.log y < 0 := Real.log_neg hy0 hy1
+    have hLabs : |Real.log y| = -Real.log y := abs_of_neg hLneg
+    have hLapos : (0:ℝ) < |Real.log y| := abs_pos.mpr (ne_of_lt hLneg)
+    have hmpos : (0:ℝ) < T * |Real.log y| := mul_pos hT0 hLapos
+    have hErw : Real.exp (α * |Real.log y|) = Real.exp (-α * Real.log y) := by
+      congr 1
+      rw [hLabs]
+      ring
+    have hEge1 : (1:ℝ) ≤ Real.exp (-α * Real.log y) := by
+      apply Real.one_le_exp
+      exact mul_nonneg_of_nonpos_of_nonpos (by linarith) hLneg.le
+    by_cases hm1 : 1 ≤ T * |Real.log y|
+    · rw [max_eq_right hm1]
+      have key : ‖perronMean y α T - 1‖ ≤
+          (1/Real.pi) * Real.exp (-α * Real.log y) / (T * |Real.log y|) := by
+        have hmain := perronMean_sub_one_le y α T hy0 hy1 hα hT0
+        have hshape : Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) =
+            (1/Real.pi) * Real.exp (-α * Real.log y) / (T * |Real.log y|) := by ring
+        rw [hshape] at hmain
+        exact hmain
+      exact perron_scale_bound hEnn hmpos _ hc2 key
+    · rw [max_eq_left (lt_of_not_ge hm1).le]
+      by_cases hαT : α ≤ T
+      · have key : ‖perronMean y α T - 1‖ ≤
+            (3/Real.pi) * Real.exp (-α * Real.log y) / 1 := by
+          have hsmall := perronMean_sub_one_le_small y α T hy0 hy1 hα hT0 hαT
+          rw [hErw] at hsmall
+          have hshape : 3 * Real.exp (-α * Real.log y) / Real.pi =
+              (3/Real.pi) * Real.exp (-α * Real.log y) / 1 := by ring
+          rw [hshape] at hsmall
+          exact hsmall
+        have hc3 : (3:ℝ)/Real.pi ≤ 2 := by
+          rw [div_le_iff₀ hpi]
+          linarith [Real.pi_gt_three]
+        exact perron_scale_bound hEnn one_pos _ hc3 key
+      · have htriv := perronMean_norm_le y α T hα hT0
+        have hαgt : T < α := lt_of_not_ge hαT
+        have hstep1 := perron_trivial_ratio y α T hα hαgt.le
+        have htri : ‖perronMean y α T - 1‖ ≤ ‖perronMean y α T‖ + 1 := by
+          have h := norm_sub_le (perronMean y α T) (1:ℂ)
+          rw [norm_one] at h
+          exact h
+        have key : ‖perronMean y α T - 1‖ ≤
+            (1/Real.pi + 1) * Real.exp (-α * Real.log y) / 1 := by
+          calc ‖perronMean y α T - 1‖
+              ≤ ‖perronMean y α T‖ + 1 := htri
+            _ ≤ Real.exp (-α * Real.log y) / Real.pi + 1 :=
+                add_le_add (htriv.trans hstep1) le_rfl
+            _ ≤ Real.exp (-α * Real.log y) / Real.pi + Real.exp (-α * Real.log y) :=
+                add_le_add le_rfl hEge1
+            _ = (1/Real.pi + 1) * Real.exp (-α * Real.log y) / 1 := by ring
+        have hc4 : (1:ℝ)/Real.pi + 1 ≤ 2 := by
+          have h1p : (1:ℝ)/Real.pi ≤ 1 := by
+            rw [div_le_iff₀ hpi]
+            linarith [Real.pi_gt_three]
+          linarith
+        exact perron_scale_bound hEnn one_pos _ hc4 key
+  · rw [ite_eq_right (not_lt.mpr hy1.le), sub_zero]
+    have hLpos : 0 < Real.log y := Real.log_pos hy1
+    have hLapos : (0:ℝ) < |Real.log y| := abs_pos.mpr (ne_of_gt hLpos)
+    have hmpos : (0:ℝ) < T * |Real.log y| := mul_pos hT0 hLapos
+    by_cases hm1 : 1 ≤ T * |Real.log y|
+    · rw [max_eq_right hm1]
+      have key : ‖perronMean y α T‖ ≤
+          (1/Real.pi) * Real.exp (-α * Real.log y) / (T * |Real.log y|) := by
+        have hmain := perronMean_norm_le_right y α T hy1 hα hT0
+        have hshape : Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) =
+            (1/Real.pi) * Real.exp (-α * Real.log y) / (T * |Real.log y|) := by ring
+        rw [hshape] at hmain
+        exact hmain
+      exact perron_scale_bound hEnn hmpos _ hc2 key
+    · rw [max_eq_left (lt_of_not_ge hm1).le]
+      by_cases hαT : α ≤ T
+      · have key : ‖perronMean y α T‖ ≤
+            (2/Real.pi) * Real.exp (-α * Real.log y) / 1 := by
+          have hsmall := perronMean_norm_le_right_small y α T hy1 hα hT0 hαT
+          have hshape : 2 * Real.exp (-α * Real.log y) / Real.pi =
+              (2/Real.pi) * Real.exp (-α * Real.log y) / 1 := by ring
+          rw [hshape] at hsmall
+          exact hsmall
+        have hc5 : (2:ℝ)/Real.pi ≤ 2 := by
+          rw [div_le_iff₀ hpi]
+          linarith [Real.pi_gt_three]
+        exact perron_scale_bound hEnn one_pos _ hc5 key
+      · have htriv := perronMean_norm_le y α T hα hT0
+        have hαgt : T < α := lt_of_not_ge hαT
+        have hstep1 := perron_trivial_ratio y α T hα hαgt.le
+        have hcomb := htriv.trans hstep1
+        have hshape : Real.exp (-α * Real.log y) / Real.pi =
+            (1/Real.pi) * Real.exp (-α * Real.log y) / 1 := by ring
+        rw [hshape] at hcomb
+        exact perron_scale_bound hEnn one_pos _ hc2 hcomb
 
 end
 
