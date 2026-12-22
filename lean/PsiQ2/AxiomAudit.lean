@@ -94,6 +94,7 @@ import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceProof
 import PsiQ2.SophieGermain.LowerBound.KFrameInterface
 import PsiQ2.Analytic.Perron
 import PsiQ2.SophieGermain.LowerBound.TypeII
+import PsiQ2.SophieGermain.LowerBound.TypeIIBridge
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1852,3 +1853,8 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.typeII_error_sum_le
 #print axioms PsiQ2.typeII_main_sum_le
 #print axioms PsiQ2.typeII_truncated_le
+
+#print axioms PsiQ2.sqrt_mul_cast_le_cast_mul_sqrt
+#print axioms PsiQ2.typeIICharacterSumCorrected_holds
+#print axioms PsiQ2.typeIICharacterSumCorrected_obligation
+#print axioms PsiQ2.typeIICharacterSum_obligation_implies_corrected
