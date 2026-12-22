@@ -595,6 +595,99 @@ theorem perron_horizontal_integral_le (y : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
       · exact (((continuous_neg.mul continuous_const).rexp).div_const T).intervalIntegrable _ _
     exact hstep2.trans hbound1
 
+/-- The left-vertical integral bound: numerator `exp(A·log y)` decaying,
+denominator at least `A`, length `2T`. -/
+theorem perron_left_integral_le (y : ℝ) (A T : ℝ) (hA : 0 < A) (hT : 0 < T) :
+    ‖∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I)‖ ≤
+      2 * T * Real.exp (A * Real.log y) / A := by
+  have hpt : ∀ t : ℝ, ‖perronIntegrand y (((-A:ℝ):ℂ) + t*I)‖ ≤
+      Real.exp (A * Real.log y) / A := by
+    intro t
+    have hre : (((-A:ℝ):ℂ) + t*I).re = -A := by simp
+    have hnormA : A ≤ ‖((-A:ℝ):ℂ) + t*I‖ := by
+      have h := Complex.abs_re_le_norm (((-A:ℝ):ℂ) + t*I)
+      rw [hre, abs_neg, abs_of_pos hA] at h
+      exact h
+    rw [perronIntegrand_norm_eq, hre]
+    have heq : -(-A) * Real.log y = A * Real.log y := by ring
+    rw [heq]
+    have hexp : 0 ≤ Real.exp (A * Real.log y) := Real.exp_nonneg _
+    exact div_le_div_of_nonneg_left hexp hA hnormA
+  have hab : -T ≤ T := le_trans (neg_nonpos.mpr hT.le) hT.le
+  have hstep : ‖∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I)‖ ≤
+      ∫ t in (-T)..T, Real.exp (A * Real.log y) / A := by
+    apply intervalIntegral.norm_integral_le_of_norm_le hab
+    · filter_upwards with t _
+      exact hpt t
+    · exact continuous_const.intervalIntegrable _ _
+  rw [intervalIntegral.integral_const] at hstep
+  simp only [smul_eq_mul, sub_neg_eq_add] at hstep
+  have heq : (T + T) * (Real.exp (A * Real.log y) / A) = 2 * T * Real.exp (A * Real.log y) / A := by
+    ring
+  rw [heq] at hstep
+  exact hstep
+
+/-- The width-`A` estimate for `y < 1`: the deformation triangle with the
+horizontal and left bounds inserted — exact at every width. -/
+theorem perronMean_sub_one_le_width (y α T A : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (hα : 0 < α) (hT : 0 < T) (hA : 0 < A) :
+    ‖perronMean y α T - 1‖ ≤ Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) +
+      T * Real.exp (A * Real.log y) / (Real.pi * A) := by
+  have hdef := perronMean_deformation y A α T hA hα hT
+  have hbnd := perron_horizontal_integral_le y hy0 hy1 A α T hA hα hT
+  have hleft := perron_left_integral_le y A T hA hT
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have h1 : perronMean y α T - 1 =
+      -(((∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I)) +
+        (∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I))/(2*Real.pi) := by
+    rw [hdef]
+    ring
+  have hn1 : ‖(2 * Real.pi * I : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul, Complex.norm_I, mul_one]
+    simp [abs_of_pos hpi]
+  have hn2 : ‖(2 : ℂ) * (Real.pi : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul]
+    simp [abs_of_pos hpi]
+  calc ‖perronMean y α T - 1‖
+      = ‖-(((∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I)) +
+          (∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I))/(2*Real.pi)‖ := by
+        rw [h1]
+    _ ≤ ‖-(((∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I))‖ +
+          ‖(∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I))/(2*Real.pi)‖ :=
+        norm_add_le _ _
+    _ = ‖(∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I))‖/(2*Real.pi) +
+          ‖(∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I))/(2*Real.pi)‖ := by
+        rw [norm_neg, norm_div, hn1]
+    _ = ‖(∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I))‖/(2*Real.pi) +
+          ‖∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I)‖/(2*Real.pi) := by
+        rw [norm_div, hn2]
+    _ ≤ ((Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+          Real.exp (-α * Real.log y) / (T * |Real.log y|)))/(2*Real.pi) +
+          (2 * T * Real.exp (A * Real.log y) / A)/(2*Real.pi) := by
+        have hsub : ‖(∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+            (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I))‖ ≤
+            Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+            Real.exp (-α * Real.log y) / (T * |Real.log y|) :=
+          (norm_sub_le _ _).trans (add_le_add hbnd.1 hbnd.2)
+        have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
+        have hs1 : ‖(∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+            (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I))‖/(2*Real.pi) ≤
+            (Real.exp (-α * Real.log y) / (T * |Real.log y|) +
+            Real.exp (-α * Real.log y) / (T * |Real.log y|))/(2*Real.pi) :=
+          (div_le_div_iff_of_pos_right h2pi).mpr hsub
+        have hs2 : ‖∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I)‖/(2*Real.pi) ≤
+            (2 * T * Real.exp (A * Real.log y) / A)/(2*Real.pi) :=
+          (div_le_div_iff_of_pos_right h2pi).mpr hleft
+        exact add_le_add hs1 hs2
+    _ = Real.exp (-α * Real.log y) / (Real.pi * T * |Real.log y|) +
+          T * Real.exp (A * Real.log y) / (Real.pi * A) := by
+        ring
+
 end
 
 end PsiQ2
