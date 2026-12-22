@@ -391,6 +391,87 @@ theorem perron_boundary_removable (y : ℝ) (A α T : ℝ) (hA : 0 < A) (hα : 0
       rw [hbot x])] at key
   simpa using key
 
+/-- Side-splitting: on any parameterized side avoiding the origin, the
+integrand's interval integral splits into the `1/s` and removable pieces. -/
+theorem perron_side_split (y : ℝ) (a b : ℝ) (f : ℝ → ℂ)
+    (hcont : Continuous f) (hne : ∀ x, f x ≠ 0) :
+    ∫ x in a..b, perronIntegrand y (f x) =
+      (∫ x in a..b, (f x)⁻¹) + ∫ x in a..b, perronRemovable y (f x) := by
+  have hsplit : ∀ x : ℝ, perronIntegrand y (f x) = (f x)⁻¹ + perronRemovable y (f x) := by
+    intro x
+    rw [perronIntegrand_eq_inv_add_removable y (hne x), one_div]
+  rw [intervalIntegral.integral_congr (fun x _ => hsplit x)]
+  exact intervalIntegral.integral_add
+    ((hcont.inv₀ hne).continuousOn.intervalIntegrable)
+    (((continuous_perronRemovable y).comp hcont).continuousOn.intervalIntegrable)
+
+/-- The deformation equation, exact for every width `A`: the vertical mean is
+the residue `1` minus the horizontal correction plus the left-side correction.
+This is the machine-checked content of the contour rearrangement in Lemma
+7.1's proof — the residue `1` computed by real FTC, the removable part killed
+by Cauchy–Goursat, the sides split by the pointwise decomposition. -/
+theorem perronMean_deformation (y : ℝ) (A α T : ℝ) (hA : 0 < A) (hα : 0 < α) (hT : 0 < T) :
+    perronMean y α T = 1 - ((∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+      (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I) +
+      (∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I))/(2*Real.pi) := by
+  have hbnd := perron_boundary_inv A α T hA hα hT
+  have hbR := perron_boundary_removable y A α T hA hα hT
+  have hbotf : Continuous fun x : ℝ => ((x:ℂ) - T*I) := by fun_prop
+  have htopf : Continuous fun x : ℝ => ((x:ℂ) + T*I) := by fun_prop
+  have hrightf : Continuous fun t : ℝ => ((α:ℂ) + t*I) := by fun_prop
+  have hleftf : Continuous fun t : ℝ => (((-A:ℝ):ℂ) + t*I) := by fun_prop
+  have hne1 : ∀ x : ℝ, ((x:ℂ) - T*I) ≠ 0 := by
+    intro x h
+    have him := congrArg Complex.im h
+    rw [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_im] at him
+    ring_nf at him
+    exact hT.ne' (neg_eq_zero.mp him)
+  have hne2 : ∀ x : ℝ, ((x:ℂ) + T*I) ≠ 0 := by
+    intro x h
+    have him := congrArg Complex.im h
+    rw [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_im] at him
+    ring_nf at him
+    exact hT.ne' him
+  have hne3 : ∀ t : ℝ, ((α:ℂ) + t*I) ≠ 0 := by
+    intro t h
+    have hr := congrArg Complex.re h
+    rw [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_re] at hr
+    ring_nf at hr
+    exact hα.ne' hr
+  have hne4 : ∀ t : ℝ, (((-A:ℝ):ℂ) + t*I) ≠ 0 := by
+    intro t h
+    have hr := congrArg Complex.re h
+    rw [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_re] at hr
+    ring_nf at hr
+    exact neg_ne_zero.mpr hA.ne' hr
+  have hsplitbot := perron_side_split y (-A) α (fun x : ℝ => ((x:ℂ) - T*I)) hbotf hne1
+  have hsplittop := perron_side_split y (-A) α (fun x : ℝ => ((x:ℂ) + T*I)) htopf hne2
+  have hsplitright := perron_side_split y (-T) T (fun t : ℝ => ((α:ℂ) + t*I)) hrightf hne3
+  have hsplitleft := perron_side_split y (-T) T (fun t : ℝ => (((-A:ℝ):ℂ) + t*I)) hleftf hne4
+  have hbI : (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+      (∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I)) +
+      I • (∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I)) -
+      I • (∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I)) = 2*Real.pi*I := by
+    rw [hsplitbot, hsplittop, hsplitright, hsplitleft]
+    simp only [smul_eq_mul] at hbnd hbR ⊢
+    linear_combination hbnd + hbR
+  unfold perronMean
+  have hpi : (2*Real.pi*I : ℂ) ≠ 0 := by
+    simp [Real.pi_ne_zero]
+  have hpi2 : (2*Real.pi : ℂ) ≠ 0 := by
+    simp [Real.pi_ne_zero]
+  simp only [smul_eq_mul] at hbI
+  set bIv := ∫ x in (-A)..α, perronIntegrand y ((x:ℂ) - T*I) with hbIn
+  set tIv := ∫ x in (-A)..α, perronIntegrand y ((x:ℂ) + T*I) with htIn
+  set rIv := ∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I) with hrIn
+  set lIv := ∫ t in (-T)..T, perronIntegrand y (((-A:ℝ):ℂ) + t*I) with hlIn
+  field_simp [hpi, hpi2]
+  linear_combination hbI
+
 end
 
 end PsiQ2
