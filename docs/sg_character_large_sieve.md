@@ -3640,3 +3640,135 @@ its unique selling point (character-free machinery, Theorem 20 consumption)
 does not materialize because the input-transfer obstruction is invariant
 under the change of frame, while the K-frame's input shape answers that
 obstruction classically.
+
+
+## §15.8 WS5 — the decision, with evidence
+
+**Entry condition met**: WS1–WS4 complete. The criterion ordering is the
+reviewer's verbatim rule: weakest assumptions, exact theorem strength,
+shortest defensible path to the Chen input. Existing-Lean-code reuse is
+reported for information only and plays no role in the decision.
+
+### §15.8.1 The criterion-by-criterion comparison
+
+**Assumptions (weakest first).**
+
+- *K-frame*: the type-II core (Theorem 26.6) assumes **nothing** beyond the
+  character large sieve — no equidistribution input, no multiplicativity,
+  no support condition. The small-conductor limb assumes restriction-aware
+  equidistribution input at log-power moduli — and that input is needed for
+  Chen's theorem regardless of frame, so it is not an additional assumption
+  but the shared one. The convolution structure required of the sequence is
+  not an assumption but a property the type-II decomposition provides.
+- *H-frame*: requires Harper's coprime-class input — and WS3 found that
+  input **structurally insufficient** for the mechanism; closing it would
+  require strengthening to restriction-aware input anyway, at which point
+  the assumptions strictly dominate the K-frame's.
+- *Additive frame*: same input deficit, plus the unmapped Ramanujan
+  correction propagation. Dominated.
+- *Structured Chen/well-factorable frame*: not a separate assumption set —
+  it is the input-shape component of the K-frame (see §15.8.2).
+
+**Exact theorem strength.**
+
+- *K-frame*: delivers the well-factorable-weighted log-power-saving input
+  shape — exactly Matomäki–Shao Hypothesis 6.3's form, exactly what the
+  linear sieve's error term (Iwaniec's well-factorable weights) consumes.
+  No max-form strength is needed anywhere downstream; the weighted form is
+  at the exact strength of the consumption.
+- *H-frame*: even if closed, would deliver the max-form variance
+  improvement — stronger than needed, at the cost of stronger-than-available
+  input. Strength exceeding consumption is not a virtue here; it is the
+  source of the obstruction.
+- *Additive*: unclosed; hypothetical strength identical in kind to H-frame.
+
+**Shortest defensible path to the Chen input.**
+
+- *K-frame*: every mechanism piece is written in accessible literature and
+  extracted — Theorem 26.6 fully proved (p. 283–284), the conductor split
+  verbatim (pp. 282–283), the convolution factorization exact, the
+  well-factorable error-term shape verbatim (MS Lemma A.1). The primitive
+  character sieve — the sole non-elementary ingredient — is machine-checked
+  in the project already. What remains is assembly glue and the input
+  interface pin, both identified piece by piece.
+- *H-frame*: the central mechanism exists in no text, and the bounded test
+  found a structural obstruction in the literal input — the path is not
+  merely long but absent.
+- *Additive*: killed in the bounded attempt.
+
+### §15.8.2 The decision table
+
+| outcome | consequence | verdict |
+| --- | --- | --- |
+| Koukoulopoulos + SW inputs suffice | adopt the K-frame | **MARKED — the evidence closes this row** |
+| well-factorability resolves the dilation problem | adopt the structured Chen/type-II frame | closes as the *enabling mechanism* of the marked row, not as a separate frame — the convolution factorization is exactly why the K-frame's bridge exists; both rows describe one frame, and the reviewer's one-row rule is served by marking the row that names the machine-checked-core route |
+| Harper reconstruction closes within the logarithmic budget | retain the H-frame | does not close — structural residual (§15.6): the literal input is population-disjoint from the pieces it must control; the log budget itself is coherent but is not the obstruction |
+| additive route closes | adopt the additive frame | documented kill (§15.7) — obstruction invariant under the change of frame |
+| none closes | register the exact missing analytic input | not applicable |
+
+**Decision: adopt the K-frame** — the type-II machinery of Koukoulopoulos
+ch. 26 (Theorem 26.6 core, conductor split, convolution factorization),
+consumption targeted in the well-factorable-weighted input shape of the
+modern Chen literature (MS Hypothesis 6.3 form), small-conductor input
+pinned in restriction-aware form at log-power moduli — the shape the
+eventual type-I/Siegel–Walfisz derivation naturally produces.
+
+### §15.8.3 Consequences of the decision, registered honestly
+
+1. **The input interface is re-pinned.** The project's Chen-distribution
+   input should be shaped: *for every well-factorable weight `λ` of level
+   `D`, the signed weighted remainder sum is small* — with coprimality
+   restrictions carried inside — rather than Harper's max-over-classes bare
+   class form. This is a weakening of what would have been required, and it
+   matches the consumption exactly.
+2. **The frozen `bilinearDistribution_obligation` is not the target.** It
+   is faithful to Harper (Brief 58) but max-shaped — stronger than the
+   consumption requires and oriented at a mechanism now known to be
+   obstructed. It is **not ill-formed and not wrong** — it remains a valid
+   registration of the literature claim — but the K-frame path does not
+   pass through it. Whether a weighted-shape obligation is registered is
+   the next brief's scoping decision, not this one's (no obligations are
+   registered or adjusted in this brief).
+3. **Reuse inventory — for information only, per the tie-break rule.** The
+   K-frame consumes: the character large sieve (Brief 52), the conductor
+   reorganization and `changeLevel` machinery (Brief 53/54, in the exact
+   regrouping step), the divisor-arithmetic family (Brief 54, in the
+   multiplicity bookkeeping), the counting-Cauchy–Schwarz patterns
+   (Brief 57). It does not consume: the variance identity or the dilation
+   expansion in their coprime-variance roles (those were the H-frame's
+   spine), nor Theorem 22 directly (the type-II path no longer passes
+   through the variance improvement). This inventory played no role in the
+   decision and is reported only because the spec requires it be separable
+   from the decision.
+4. **The Harper question remains intellectually open** — the WS3 finding
+   (literal input population-disjoint from the dilation pieces) means
+   either Harper's omitted proof uses a fundamentally different arrangement,
+   or the notes' sketch is optimistic. The draft question is a report
+   deliverable (§15.9), not a blocker: the K-frame decision stands on
+   written literature regardless of the answer.
+
+## §15.9 The draft question to Adam Harper (report deliverable only — not sent)
+
+> *Professor Harper — a technical question about your Part III notes
+> (Elementary Methods, notes 2). In Theorem 7.2 part 2, the variance
+> improvement `Q(Q + N log³Q/R)` is stated under the coprime-class
+> equidistribution hypothesis at strength `R⁴`, with the proof omitted
+> ("translating from exponentials to Dirichlet characters"). In attempting
+> the translation in detail I arrive at the following structural difficulty.
+> After the variance is expanded over characters and regrouped by conductor,
+> the induced character sums at moduli `q = dm` involve coprimality-restricted
+> primitive sums, whose Möbius expansion in the restriction parameter
+> produces dilated pieces `T_e` supported on multiples of `e`. For `e ≥ 2`
+> these multiples are disjoint from every coprime residue class, so the
+> hypothesis — which constrains only coprime-class deviations — does not
+> control them, and trivial bounds for these pieces exceed the `log³Q/R`
+> saving. Clearly the theorem as you state it either uses a different
+> arrangement that avoids the dilation expansion at this point, or handles
+> these pieces through a feature of the input I am missing. Could you
+> indicate how the small-conductor induced sums are controlled in the proof
+> you had in mind? I am not assuming the answer is elementary — only trying
+> to locate the step, which does not appear in the literature I can access.*
+
+*Delivery status: draft only. Sending requires the reviewer's explicit
+approval and an available channel; it is not this brief's act, and nothing
+has been or will be posted without that approval.*
