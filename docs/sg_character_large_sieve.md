@@ -1639,3 +1639,48 @@ without a closed paper derivation.
   `Q(Q+N)` shape.
 - Nothing in this section is a theorem-in-progress; no Lean for the assembly
   has been written. The coprime large sieve part 1 remains unproved.
+
+### §12.8 The bounded-scope attack: outcomes (continuation of the WS1 investigation)
+
+Following the reviewer's direction, the coprimality-in-`k` regrouping was tested
+symbolically and numerically. Four decisive findings:
+
+**Finding 1 — the theorem is true at the exact shape.** For every adversarial
+sequence family tested (point masses, primorial multiples, coprime indicators,
+divisor-weighted, gaussian), the ratio `Λ/(Q(Q+N)Σ‖aₙ‖²)` is stable at 0.02–0.06
+across doubling scales. No logarithmic growth exists in the truth.
+
+**Finding 2 — the expansion+CS frame cannot close, structurally.** The τ-chain
+sum `Σ_{k≤Y}τ(ek)` has genuine size `~τ(e)·Y·log Y` (numerically confirmed:
+ratios 1.0–3.1) — the logarithm is intrinsic to the chain, not an artifact of
+the chain bound. One power of log survives any refinement of the estimates.
+Since the truth has no logarithm, the correct arrangement cannot pass through
+per-level divisor expansions at all. Coprimality-in-`k` regrouping (stripping
+`d`-prime factors, refining `τ(r)` to `2^{ω(r⁻)}`) improves constants but does
+not reduce the logarithmic power — **option 1 is insufficient as a fix**.
+
+**Finding 3 — pointwise induced-vs-primitive comparison is false.**
+Cancellation-breaking sequences achieve single-character ratios
+`‖S(χ₀^{(dr)})‖²/‖S(χ₀)‖²` of 29–170×. No pointwise inequality exists. But
+**averaged over the primitive characters at fixed conductor, the induced mass
+is conserved**: mean ratio 0.5–1.2 across `r` for random sequences. The mass
+does not grow — it redistributes.
+
+**Finding 4 — the exact character-free form.** Summing the variance identity
+over `q` and applying the conductor-partition Parseval per modulus:
+
+`Λ = Σ_{q≤Q} φ(q)·Σ_{(a,q)=1}|Z(q,a)|² − Σ_{q≤Q}|X_q|²`
+
+The first piece is a pure coprime-class object — characters were only a proof
+device. The open arrangement problem is now precisely stated: bound the
+coprime-class energy through the additive sieve plus finite bookkeeping,
+without the divisor expansion. The obstruction is the Ramanujan off-diagonal
+mass in finite Fourier inversion on the units group.
+
+**Answers to the four required questions** (coprimality-in-`k` test):
+reordering is exact (yes); it does not reduce the log power (no — Finding 2);
+multiplicities cannot be bounded uniformly in `Q` within the expansion frame
+(no); the shape is not preserved by that method (no). The test is complete and
+negative — but it isolated the exact failure point: the per-level CS step, and
+it produced the character-free reformulation that any successful arrangement
+must exploit.
