@@ -3090,3 +3090,35 @@ section is a proof; no arrangement step was attempted; the honesty frame is
 unchanged — nothing distributional is proved, no new lower bound exists, the
 Brun survivor count remains the project's only unconditional lower-bound
 result.
+
+## §11c Obligation-register update (Brief 58, after WS2/WS3)
+
+**No adjustments, no new registrations — verification recorded per the
+freeze protocol.** The fidelity audit of WS2 (§14.7) found
+`bilinearDistribution_obligation` **faithful to the literature statement** —
+the strong form of Harper's Proposition 7.4, matching exactly. The
+consumability failure documented there is a property of the literature (the
+strong form's proof requires internals of a proof written nowhere), not a
+defect of the frozen statement: the obligation correctly registers what the
+literature claims, and its existential constants `C₁ C₂ C₃` already absorb
+the constant-level uncertainty. It is therefore unchanged.
+
+**Theorem 7.2 part 2 is deliberately NOT registered as an obligation in this
+brief**, and the reasoning is recorded: (i) the brief closed in the
+unresolved-extraction outcome — the re-scoping question is explicitly
+returned to the reviewer, and registering a target pre-commits part of that
+scoping; (ii) the exponent bookkeeping in Harper's own proof sketch produces
+`log⁴`/`log⁵` shapes reconciled with the statement's `log³` only by unwritten
+parameter rebalancing — so even the exact target shape (literal `log³Q/R` vs
+an existential-constant form) is genuinely open, and a literal registration
+risks pinning an unprovable-in-that-shape statement; (iii) nothing is
+blocked by the absence, since no proof brief is being launched until the
+reviewer chooses among the §14.11.3 options. The statement itself is
+positionally pinned in §14.1 verbatim, ready for registration in whichever
+shape the re-scoping selects.
+
+`coprimeVarianceLargeSieve_obligation` remains discharged (Brief 57);
+`characterLargeSieve_obligation`, `additiveToCharacterTransfer_obligation`,
+`gaussSumNormPrimitive_obligation`, `conductorReorganization_obligation`
+remain discharged (Brief 52); `bilinearDistribution_obligation` and the
+canonical sharp `largeSieve_obligation` remain open, exactly as registered.

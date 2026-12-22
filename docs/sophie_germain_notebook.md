@@ -2099,3 +2099,71 @@ now a machine-checked theorem**: `coprimeVarianceLargeSieve_holds` in
   prospective consumption site in the part-2 arrangement. **The Brun
   survivor lower bound remains the project's only unconditional lower-bound
   result.** Nothing here is evidence toward the Sophie Germain conjecture.
+
+## Brief 58 — the deep-half extraction: what the literature does not contain
+
+Brief 58 was a pure literature-and-audit brief: extract the classical proofs
+of Harper's Theorem 7.2 part 2 (the equidistribution-conditional improvement
+of the coprime variance) and Proposition 7.4 (the type-II bilinear estimate),
+verify the frozen `bilinearDistribution_obligation` against them, and scope
+the proof briefs. **No proof of any step was attempted; nothing is machine-
+checked in this brief; nothing distributional advanced.** Everything is in
+`docs/sg_character_large_sieve.md` §14.
+
+- **The headline finding, stated plainly.** The classical proof of part 2
+  exists in no accessible source — not as a gap in the project's access but
+  as a fact about the literature. Harper's notes omit it ("works exactly like
+  the various proofs we have already seen, but translating from exponentials
+  to Dirichlet characters"); every classical treatment (Koukoulopoulos ch.
+  26, Davenport §28, Montgomery–Vaughan ch. 19–20) carries the mechanism only
+  inside primes-specific applications, where the small-conductor input is a
+  theorem about primes and the induced-character correction collapses onto
+  prime divisors. The state-of-the-art general-sequence literature (Vaughan
+  1998, Hooley's Criterion U lineage, surveyed in Harper's own 2024 paper)
+  proves variance *asymptotics* under infinitary axioms — a different object.
+  The theorem as Harper states it — finite window, root-mass-scaled input at
+  strength `R⁴`, `log³Q/R` improvement — is his pedagogical abstraction, and
+  its proof is written nowhere.
+
+- **What IS extracted, completely.** (i) The additive template — Harper's
+  Lemma 6.9/6.10 — line by line: the variance-Parseval identity, the
+  lowest-terms regrouping with unchanged primitive objects, the `Q/r`
+  multiplicity, the dyadic sieve at large conductors, the geometric
+  cancellation engine at small ones. (ii) Proposition 7.4 — line by line:
+  worst-class reduction, the convolution decomposition, the
+  Cauchy–Schwarz separation, the v-part consumption of part 2 (where the
+  `q`-weight is consumed — proof-level corroboration of Brief 56's weight
+  decision), the u-part mean via `Σ1/φ(q) ≪ log Q` (the project's
+  machine-checked divisor arithmetic), the u-part deviation consuming
+  **Theorem 22** — part 1 has its first consumption site. (iii) The
+  translation inventory: exactly which pieces of the character mechanism are
+  machine-checked (variance identity, conductor reorganization, dilation
+  expansion, primitive large sieve, divisor arithmetic — essentially all of
+  Briefs 51–54) and exactly which piece exists in no text.
+
+- **The precise gap, named.** One step: the small-conductor dilation
+  arrangement — how the Möbius-dilation pieces of induced character sums are
+  bounded for a general sequence, whether trivial bookkeeping amortizes into
+  the `log³Q` slack. Everywhere else the machinery is machine-checked or
+  standard finite algebra. The re-scoping options — reconstruction brief,
+  bounded additive-route investigation, further literature escalation,
+  advancing independent fronts — are enumerated in §14.11.3 for the reviewer.
+
+- **The frozen-obligation fidelity verdict.** `bilinearDistribution_obligation`
+  is faithful to Harper's statement — the strong form. But the strong form is
+  not consumable through any proof that exists in writing: Harper's written
+  proof delivers only the weaker bound, the strong bound requires the
+  internals of the unwritten part-2 proof, and even the weaker form consumes
+  part 2 directly — no form of the type-II estimate escapes the missing
+  piece. The obligation is not defective; the literature's proof is absent.
+  No obligation adjustments were registered: the exact target-shape question
+  (literal `log³` vs existential constants) is itself part of the re-scoping,
+  and the exponent bookkeeping in Harper's own sketch (`log⁴`/`log⁵` shapes)
+  makes literal registration premature.
+
+- **The honesty frame, unchanged.** Nothing in this brief is a theorem.
+  Nothing distributional is proved; there is no new lower bound for prime
+  pairs or prime tuples; no Sophie Germain infinitude consequence exists or
+  is approached by this brief. **The Brun survivor lower bound remains the
+  project's only unconditional lower-bound result.**
+

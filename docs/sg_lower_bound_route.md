@@ -857,3 +857,23 @@ equidistribution-conditional improvement, where the genuine sieve content
 lives) and the type-II estimate remain open; Siegel–Walfisz untouched; the
 Brun survivor lower bound remains the project's only unconditional
 lower-bound result. Pointer note only.
+
+### 4.5m Bridge note (2026-12-23, Brief 58)
+
+Brief 58 extracted the deep half of the coprime sieve track — Harper's
+Theorem 7.2 part 2 and Proposition 7.4 — as literature audit only: **no
+proof attempted, nothing machine-checked, nothing distributional advanced**.
+The findings (`docs/sg_character_large_sieve.md` §14): the classical proof of
+part 2 exists in no accessible source — the mechanism lives only inside
+primes-specific applications, and the general-sequence literature proves
+asymptotics under infinitary axioms, a different object. Exactly one step is
+missing, named: the small-conductor dilation arrangement for general
+sequences. Everything else is extracted line by line (the additive template
+6.9/6.10, Proposition 7.4 complete) or machine-checked (essentially all of
+Briefs 51–54 now has consumption sites, including **Theorem 22's first**:
+the u-part deviation of Proposition 7.4). The frozen
+`bilinearDistribution_obligation` is faithful to the literature but not
+consumable through any written proof — a finding, not a defect. The
+re-scoping options are with the reviewer (§14.11.3). The Brun survivor
+lower bound remains the project's only unconditional lower-bound result.
+Pointer note only.
