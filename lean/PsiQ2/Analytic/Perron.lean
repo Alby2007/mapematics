@@ -1,6 +1,7 @@
 import PsiQ2.Analytic.CircleIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Topology.Piecewise
 
 /-!
@@ -739,6 +740,56 @@ theorem perronMean_sub_one_le (y α T : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
       _ = ε * Real.pi := by field_simp
   have htotal : T * Real.exp (A * Real.log y) / (Real.pi * A) < ε := hcorr.trans_lt hfinal
   linarith
+
+/-- The `y = 1` case, exact: the integrand degenerates to `1/s`, whose
+vertical integral is the already-computed arctan. -/
+theorem perronMean_one (α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
+    perronMean 1 α T = Real.arctan (T/α) / Real.pi := by
+  unfold perronMean
+  have hpts : ∀ t : ℝ, perronIntegrand 1 ((α:ℂ) + t*I) = ((α:ℂ) + t*I)⁻¹ := by
+    intro t
+    unfold perronIntegrand
+    rw [Real.log_one]
+    simp
+  rw [intervalIntegral.integral_congr (fun t _ => hpts t), perron_vertical_inv α T hα.ne' hT]
+  have hpi : (Real.pi:ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  push_cast
+  field_simp
+
+/-- `arctan u ≤ u` for positive `u`, through `x ≤ tan x`. -/
+theorem perron_arctan_le (u : ℝ) (hu : 0 ≤ u) : Real.arctan u ≤ u := by
+  have h1 : 0 ≤ Real.arctan u := Real.arctan_nonneg.mpr hu
+  have h2 : Real.arctan u < Real.pi/2 := Real.arctan_lt_pi_div_two u
+  have h3 := Real.le_tan h1 h2
+  rwa [Real.tan_arctan] at h3
+
+/-- The `y = 1` error, exact shape first: `mean - 1/2 = -arctan(α/T)/π`. -/
+theorem perronMean_one_sub_half_eq (α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
+    perronMean 1 α T - 1/2 = -((Real.arctan (α/T)/Real.pi : ℝ) : ℂ) := by
+  rw [perronMean_one α T hα hT]
+  have hαT : (0:ℝ) < α/T := div_pos hα hT
+  have hp1 : Real.arctan (T/α) = Real.pi/2 - Real.arctan (α/T) := by
+    have hu : T/α = (α/T)⁻¹ := by field_simp
+    rw [hu, Real.arctan_inv_of_pos hαT]
+  rw [hp1]
+  have hpi : (Real.pi:ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  push_cast
+  field_simp
+  ring
+
+/-- The `y = 1` error bound, explicit: `arctan(α/T)/π ≤ α/(πT)`. -/
+theorem perronMean_one_sub_half (α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
+    ‖perronMean 1 α T - 1/2‖ ≤ α/(Real.pi * T) := by
+  rw [perronMean_one_sub_half_eq α T hα hT, norm_neg]
+  have hnn0 : 0 ≤ Real.arctan (α/T) := Real.arctan_nonneg.mpr (div_pos hα hT).le
+  have hnn : 0 ≤ Real.arctan (α/T)/Real.pi := div_nonneg hnn0 Real.pi_pos.le
+  have hnrm : ‖((Real.arctan (α/T)/Real.pi : ℝ) : ℂ)‖ = Real.arctan (α/T)/Real.pi := by
+    simp [abs_of_nonneg hnn]
+    positivity
+  rw [hnrm]
+  calc Real.arctan (α/T)/Real.pi ≤ (α/T)/Real.pi :=
+        (div_le_div_iff_of_pos_right Real.pi_pos).mpr (perron_arctan_le _ (div_pos hα hT).le)
+    _ = α/(Real.pi * T) := by ring
 
 end
 
