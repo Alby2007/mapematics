@@ -791,6 +791,135 @@ theorem perronMean_one_sub_half (α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
         (div_le_div_iff_of_pos_right Real.pi_pos).mpr (perron_arctan_le _ (div_pos hα hT).le)
     _ = α/(Real.pi * T) := by ring
 
+/-- The horizontal integrand sup-bound for the small regime: for `x ≤ α` the
+exponent `-x·log y` is at most `α·|log y|` — no division by `|log y|` anywhere,
+which is exactly why this arrangement exists. -/
+theorem perronIntegrand_horizontal_le_sup (y : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (T x α : ℝ) (hT : 0 < T) (hx : x ≤ α) :
+    ‖perronIntegrand y ((x:ℂ) - T*I)‖ ≤ Real.exp (α * |Real.log y|) / T ∧
+    ‖perronIntegrand y ((x:ℂ) + T*I)‖ ≤ Real.exp (α * |Real.log y|) / T := by
+  have hLneg : Real.log y < 0 := Real.log_neg hy0 hy1
+  have hb := perronIntegrand_horizontal_le y T x hT
+  have hexp_le : Real.exp (-x * Real.log y) ≤ Real.exp (α * |Real.log y|) := by
+    apply Real.exp_le_exp.mpr
+    have he : -x * Real.log y = x * |Real.log y| := by
+      rw [abs_of_neg hLneg]
+      ring
+    rw [he]
+    exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
+  constructor
+  · exact hb.1.trans ((div_le_div_iff_of_pos_right hT).mpr hexp_le)
+  · exact hb.2.trans ((div_le_div_iff_of_pos_right hT).mpr hexp_le)
+
+/-- The small-regime horizontal integral bound at width `T`: length times sup,
+no integration — the arrangement that avoids dividing by `|log y|`. Uses the
+membership-aware constant bound so the pointwise hypothesis only has to hold
+on the interval. -/
+theorem perron_horizontal_integral_le_sup (y : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (α T : ℝ) (hα : 0 < α) (hT : 0 < T) (hαT : α ≤ T) :
+    ‖∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)‖ ≤ 2 * Real.exp (α * |Real.log y|) ∧
+    ‖∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I)‖ ≤ 2 * Real.exp (α * |Real.log y|) := by
+  have hmem : ∀ x ∈ Set.uIoc (-T) α, x ≤ α := by
+    intro x hx
+    rcases Set.mem_uIoc.mp hx with h | h
+    · exact h.2
+    · linarith
+  have hlen : |α - (-T)| = α + T := by
+    rw [sub_neg_eq_add, abs_of_nonneg (by linarith)]
+  have hexpnn : 0 ≤ Real.exp (α * |Real.log y|) := Real.exp_nonneg _
+  have halg : Real.exp (α * |Real.log y|) / T * (α + T) ≤ 2 * Real.exp (α * |Real.log y|) := by
+    have h1 : Real.exp (α * |Real.log y|) / T * (α + T) =
+        ((α + T)/T) * Real.exp (α * |Real.log y|) := by ring
+    rw [h1]
+    have h2 : (α + T)/T ≤ 2 := by
+      rw [div_le_iff₀ hT]
+      linarith
+    exact mul_le_mul_of_nonneg_right h2 hexpnn
+  constructor
+  · have hb1 : ∀ x ∈ Set.uIoc (-T) α, ‖perronIntegrand y ((x:ℂ) - T*I)‖ ≤
+        Real.exp (α * |Real.log y|) / T := by
+      intro x hx
+      exact (perronIntegrand_horizontal_le_sup y hy0 hy1 T x α hT (hmem x hx)).1
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const hb1
+    rw [hlen] at h
+    exact h.trans halg
+  · have hb2 : ∀ x ∈ Set.uIoc (-T) α, ‖perronIntegrand y ((x:ℂ) + T*I)‖ ≤
+        Real.exp (α * |Real.log y|) / T := by
+      intro x hx
+      exact (perronIntegrand_horizontal_le_sup y hy0 hy1 T x α hT (hmem x hx)).2
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const hb2
+    rw [hlen] at h
+    exact h.trans halg
+
+/-- The small-regime assembly at width `T`: `T·|log y| ≤ 1` and `α ≤ T`, so
+the horizontal pieces cost at most `2·y^{-α}` each by length-times-sup and the
+left piece at most `2` outright — total `3·y^{-α}/π` after the `2π` division. -/
+theorem perronMean_sub_one_le_small (y α T : ℝ) (hy0 : 0 < y) (hy1 : y < 1)
+    (hα : 0 < α) (hT : 0 < T) (hαT : α ≤ T) :
+    ‖perronMean y α T - 1‖ ≤ 3 * Real.exp (α * |Real.log y|) / Real.pi := by
+  have hdef := perronMean_deformation y T α T hT hα hT
+  have hbnd := perron_horizontal_integral_le_sup y hy0 hy1 α T hα hT hαT
+  have hleft := perron_left_integral_le y T T hT hT
+  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hLneg : Real.log y < 0 := Real.log_neg hy0 hy1
+  have hEpos : (0:ℝ) < Real.exp (α * |Real.log y|) := Real.exp_pos _
+  have hEge : (1:ℝ) ≤ Real.exp (α * |Real.log y|) := by
+    apply Real.one_le_exp
+    apply mul_nonneg hα.le (abs_nonneg _)
+  have hleftdecay : Real.exp (T * Real.log y) ≤ 1 := by
+    have : T * Real.log y ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hT.le hLneg.le
+    exact Real.exp_le_one_iff.mpr this
+  have h1 : perronMean y α T - 1 =
+      -(((∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+        (∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I)) +
+        (∫ t in (-T)..T, perronIntegrand y (((-T:ℝ):ℂ) + t*I))/(2*Real.pi) := by
+    rw [hdef]
+    ring
+  have hn1 : ‖(2 * Real.pi * I : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul, Complex.norm_I, mul_one]
+    simp [abs_of_pos hpi]
+  have hn2 : ‖(2 : ℂ) * (Real.pi : ℂ)‖ = 2 * Real.pi := by
+    rw [norm_mul]
+    simp [abs_of_pos hpi]
+  have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
+  have hsub : ‖(∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+      (∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I))‖ ≤
+      2 * Real.exp (α * |Real.log y|) + 2 * Real.exp (α * |Real.log y|) :=
+    (norm_sub_le _ _).trans (add_le_add hbnd.1 hbnd.2)
+  have hleft2 : 2 * T * Real.exp (T * Real.log y) / T ≤ 2 := by
+    have hc : 2 * T * Real.exp (T * Real.log y) / T = 2 * Real.exp (T * Real.log y) := by
+      field_simp
+    rw [hc]
+    linarith [hleftdecay]
+  calc ‖perronMean y α T - 1‖
+      = ‖-(((∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I)) +
+          (∫ t in (-T)..T, perronIntegrand y (((-T:ℝ):ℂ) + t*I))/(2*Real.pi)‖ := by
+        rw [h1]
+    _ ≤ ‖-(((∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I)))/(2*Real.pi*I))‖ +
+          ‖(∫ t in (-T)..T, perronIntegrand y (((-T:ℝ):ℂ) + t*I))/(2*Real.pi)‖ :=
+        norm_add_le _ _
+    _ = ‖(∫ x in (-T)..α, perronIntegrand y ((x:ℂ) - T*I)) -
+          (∫ x in (-T)..α, perronIntegrand y ((x:ℂ) + T*I))‖/(2*Real.pi) +
+          ‖∫ t in (-T)..T, perronIntegrand y (((-T:ℝ):ℂ) + t*I)‖/(2*Real.pi) := by
+        rw [norm_neg, norm_div, hn1, norm_div, hn2]
+    _ ≤ (2 * Real.exp (α * |Real.log y|) + 2 * Real.exp (α * |Real.log y|))/(2*Real.pi) +
+          (2 * T * Real.exp (T * Real.log y) / T)/(2*Real.pi) := by
+        exact add_le_add ((div_le_div_iff_of_pos_right h2pi).mpr hsub)
+          ((div_le_div_iff_of_pos_right h2pi).mpr hleft)
+    _ ≤ (2 * Real.exp (α * |Real.log y|) + 2 * Real.exp (α * |Real.log y|))/(2*Real.pi) +
+          2/(2*Real.pi) := by
+        have hdiv2 : 2 * T * Real.exp (T * Real.log y) / T/(2*Real.pi) ≤ 2/(2*Real.pi) :=
+          (div_le_div_iff_of_pos_right h2pi).mpr hleft2
+        linarith
+    _ = 2 * Real.exp (α * |Real.log y|)/Real.pi + 1/Real.pi := by ring
+    _ ≤ 2 * Real.exp (α * |Real.log y|)/Real.pi + Real.exp (α * |Real.log y|)/Real.pi := by
+        have hEpi : (1:ℝ)/Real.pi ≤ Real.exp (α * |Real.log y|)/Real.pi :=
+          (div_le_div_iff_of_pos_right hpi).mpr hEge
+        linarith
+    _ = 3 * Real.exp (α * |Real.log y|) / Real.pi := by ring
+
 end
 
 end PsiQ2
