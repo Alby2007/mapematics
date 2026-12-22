@@ -460,6 +460,192 @@ theorem mangoldt_eq_moebius_conv_log :
 
 end ClassicalInputs
 
+section VaughanIdentity
+
+/-! ## Vaughan's identity
+
+The main derivation, at the function level so the inputs rewrite inside
+convolution arguments. The arrangement is the source's (23.7)–(23.9)
+literally: expand `Λ = μ ∗ log` along the truncation split of `μ`, rewrite
+`log` as `1 ∗ Λ` in the `μ_{>V}` piece, split `Λ` at `U`, and apply the
+Möbius inversion `(23.8)` — `μ_{>V} ∗ 1 = δ − μ_{≤V} ∗ 1` — to the small
+part only. -/
+
+/-- **The splitting of `Λ` at the function level**. -/
+theorem truncMangoldt_split_fun (U : ℝ) :
+    (fun m => truncMangoldtBelow U m + truncMangoldtAbove U m) = mangoldtSeq :=
+  funext (truncMangoldtBelow_add_truncMangoldtAbove U)
+
+/-- **The splitting of `μ` at the function level**. -/
+theorem truncMoebius_split_fun (V : ℝ) :
+    (fun m => truncMoebiusBelow V m + truncMoebiusAbove V m) = moebiusSeq :=
+  funext (truncMoebiusBelow_add_truncMoebiusAbove V)
+
+/-- **Right distributivity over addition at the function level**. -/
+theorem dirichletConvC_add_fun (f₁ f₂ g : ℕ → ℂ) :
+    dirichletConvC (fun m => f₁ m + f₂ m) g =
+      fun n => dirichletConvC f₁ g n + dirichletConvC f₂ g n :=
+  funext fun n => dirichletConvC_add f₁ f₂ g n
+
+/-- **Left distributivity over addition at the function level**. -/
+theorem dirichletConvC_add_left_fun (f g₁ g₂ : ℕ → ℂ) :
+    dirichletConvC f (fun m => g₁ m + g₂ m) =
+      fun n => dirichletConvC f g₁ n + dirichletConvC f g₂ n :=
+  funext fun n => dirichletConvC_add_left f g₁ g₂ n
+
+/-- **Right distributivity over subtraction at the function level**. -/
+theorem dirichletConvC_sub_fun (f₁ f₂ g : ℕ → ℂ) :
+    dirichletConvC (fun m => f₁ m - f₂ m) g =
+      fun n => dirichletConvC f₁ g n - dirichletConvC f₂ g n :=
+  funext fun n => dirichletConvC_sub f₁ f₂ g n
+
+/-- **`oneConvTruncMangoldtAbove` is the convolution** `1 ∗ Λ_{>U}` — the
+frozen divisor sum against the constant-`1` sequence: at positive divisors
+`oneSeq` evaluates to the literal `1` of the frozen definition, and both
+sums vanish at `0`. -/
+theorem oneConv_eq_conv (U : ℝ) :
+    oneConvTruncMangoldtAbove U = dirichletConvC oneSeq (truncMangoldtAbove U) := by
+  funext k
+  unfold oneConvTruncMangoldtAbove dirichletConvC
+  apply Finset.sum_congr rfl
+  intro m hm
+  have hmpos : 0 < m := Nat.pos_of_mem_divisors hm
+  unfold oneSeq
+  rw [if_neg (ne_of_gt hmpos)]
+
+/-- **The `μ_{>V} ∗ log` expansion** — sub-lemma A of the derivation:
+`log = 1 ∗ Λ` inside the convolution, then reassociation. -/
+theorem convAboveMoebius_log (V : ℝ) :
+    dirichletConvC (truncMoebiusAbove V) logSeq =
+      dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) mangoldtSeq := by
+  conv_lhs => rw [← mangoldt_conv_one_eq_log_fun]
+  rw [dirichletConvC_comm_fun mangoldtSeq oneSeq]
+  rw [← dirichletConvC_assoc_fun]
+
+/-- **The (23.8) substitution at the function level** — `μ_{>V} ∗ 1 = δ −
+μ_{≤V} ∗ 1`: the two pieces sum to `μ ∗ 1 = δ` by distributivity backwards
+along the truncation split. -/
+theorem convAboveMoebius_one (V : ℝ) :
+    dirichletConvC (truncMoebiusAbove V) oneSeq =
+      fun m => deltaSeq m - dirichletConvC (truncMoebiusBelow V) oneSeq m := by
+  have h1 : (fun m => dirichletConvC (truncMoebiusBelow V) oneSeq m +
+      dirichletConvC (truncMoebiusAbove V) oneSeq m) = deltaSeq := by
+    rw [← dirichletConvC_add_fun, truncMoebius_split_fun]
+    exact moebius_conv_one_eq_delta_fun
+  funext m
+  have hm := congrFun h1 m
+  linear_combination hm
+
+/-- **The small-part substitution** — `(μ_{>V} ∗ 1) ∗ Λ_{≤U}` expands along
+(23.8) to `Λ_{≤U} − (μ_{≤V} ∗ 1) ∗ Λ_{≤U}`: right-distributivity over the
+subtraction, then the convolution unit. -/
+theorem convAboveMoebius_one_small (U V : ℝ) :
+    dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtBelow U) =
+      fun n => truncMangoldtBelow U n -
+        dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) n := by
+  calc dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtBelow U)
+      = dirichletConvC (fun m => deltaSeq m - dirichletConvC (truncMoebiusBelow V) oneSeq m)
+        (truncMangoldtBelow U) := by rw [convAboveMoebius_one]
+    _ = fun n => dirichletConvC deltaSeq (truncMangoldtBelow U) n -
+        dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) n :=
+        dirichletConvC_sub_fun _ _ _
+    _ = fun n => truncMangoldtBelow U n -
+        dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) n := by
+        rw [dirichletConvC_deltaSeq_fun (truncMangoldtBelow U) (truncMangoldtBelow_zero U)]
+
+/-- **The small-piece rearrangement** — `(μ_{≤V} ∗ 1) ∗ Λ_{≤U}` is
+`(μ_{≤V} ∗ Λ_{≤U}) ∗ 1`, the association/commutation chain of the final
+shape. -/
+theorem rearrange_small_piece (U V : ℝ) :
+    dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) =
+      dirichletConvC (dirichletConvC (truncMoebiusBelow V) (truncMangoldtBelow U)) oneSeq := by
+  rw [dirichletConvC_assoc_fun, dirichletConvC_comm_fun oneSeq (truncMangoldtBelow U),
+    ← dirichletConvC_assoc_fun]
+
+/-- **The flat-piece rearrangement** — `(μ_{>V} ∗ 1) ∗ Λ_{>U}` is
+`(1 ∗ Λ_{>U}) ∗ μ_{>V}`, the frozen `lambdaFlat` convolution shape. -/
+theorem rearrange_flat_piece (U V : ℝ) :
+    dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtAbove U) =
+      dirichletConvC (dirichletConvC oneSeq (truncMangoldtAbove U)) (truncMoebiusAbove V) := by
+  rw [dirichletConvC_assoc_fun,
+    dirichletConvC_comm_fun (truncMoebiusAbove V) (dirichletConvC oneSeq (truncMangoldtAbove U))]
+
+/-- **The `Λ`-split of the flat source** — `(μ_{>V} ∗ 1) ∗ Λ` distributes
+over the truncation split of `Λ` at `U`. -/
+theorem convAboveMoebius_one_mangoldt_split (U V : ℝ) :
+    dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) mangoldtSeq =
+      fun n => dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtBelow U) n +
+        dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtAbove U) n := by
+  rw [← truncMangoldt_split_fun U]
+  exact dirichletConvC_add_left_fun _ _ _
+
+/-- **Vaughan's identity, master assembly at the function level** — the exact
+algebra of Lemma 23.1 (23.9): `Λ` expanded along the inversion and the
+truncation splits, the `μ_{>V}` piece rewritten through `log = 1 ∗ Λ`, split
+at `U`, the small part opened by (23.8), and the pieces rearranged to the
+final shape. The `lambdaFlat` convolution appears through the frozen
+`oneConvTruncMangoldtAbove`, which is exactly `1 ∗ Λ_{>U}` by
+`oneConv_eq_conv`. -/
+theorem vaughan_identity_fun (U V : ℝ) :
+    mangoldtSeq = fun n => truncMangoldtBelow U n +
+      dirichletConvC (truncMoebiusBelow V) logSeq n -
+      dirichletConvC (dirichletConvC (truncMoebiusBelow V) (truncMangoldtBelow U)) oneSeq n +
+      dirichletConvC (oneConvTruncMangoldtAbove U) (truncMoebiusAbove V) n := by
+  have stepA : mangoldtSeq =
+      fun n => dirichletConvC (truncMoebiusBelow V) logSeq n +
+        dirichletConvC (truncMoebiusAbove V) logSeq n := by
+    calc mangoldtSeq = dirichletConvC moebiusSeq logSeq := mangoldt_eq_moebius_conv_log
+      _ = dirichletConvC (fun m => truncMoebiusBelow V m + truncMoebiusAbove V m) logSeq := by
+          rw [← truncMoebius_split_fun]
+      _ = fun n => dirichletConvC (truncMoebiusBelow V) logSeq n +
+            dirichletConvC (truncMoebiusAbove V) logSeq n := dirichletConvC_add_fun _ _ _
+  have stepB : dirichletConvC (truncMoebiusAbove V) logSeq =
+      fun n => truncMangoldtBelow U n -
+        dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) n +
+        dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtAbove U) n := by
+    calc dirichletConvC (truncMoebiusAbove V) logSeq
+        = dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) mangoldtSeq :=
+          convAboveMoebius_log V
+      _ = fun n => dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq)
+            (truncMangoldtBelow U) n +
+            dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq)
+              (truncMangoldtAbove U) n :=
+          convAboveMoebius_one_mangoldt_split U V
+      _ = fun n => truncMangoldtBelow U n -
+            dirichletConvC (dirichletConvC (truncMoebiusBelow V) oneSeq) (truncMangoldtBelow U) n +
+            dirichletConvC (dirichletConvC (truncMoebiusAbove V) oneSeq) (truncMangoldtAbove U) n := by
+          rw [convAboveMoebius_one_small U V]
+  calc mangoldtSeq = fun n => dirichletConvC (truncMoebiusBelow V) logSeq n +
+        dirichletConvC (truncMoebiusAbove V) logSeq n := stepA
+    _ = fun n => truncMangoldtBelow U n +
+        dirichletConvC (truncMoebiusBelow V) logSeq n -
+        dirichletConvC (dirichletConvC (truncMoebiusBelow V) (truncMangoldtBelow U)) oneSeq n +
+        dirichletConvC (oneConvTruncMangoldtAbove U) (truncMoebiusAbove V) n := by
+        rw [stepB, rearrange_small_piece U V, rearrange_flat_piece U V, ← oneConv_eq_conv U]
+        funext m
+        ring
+
+/-- **Vaughan's identity** — Lemma 23.1, equation (23.9) of Koukoulopoulos
+(GSM 203, book page 237), machine-checked as exact algebra of finite divisor
+sums, for every real `U` and `V` and every `n ≥ 1`:
+
+`Λ(n) = Λ_{≤U}(n) + (μ_{≤V} ∗ log)(n) − ((μ_{≤V} ∗ Λ_{≤U}) ∗ 1)(n) + Λ♭(n)`
+
+with `Λ♭` exactly the frozen `lambdaFlat`. No hypothesis on `U, V` beyond
+reality; no analytic content of any kind — the proof is the four-line
+expansion of the source through the machine-checked convolution algebra and
+the two classical inputs. -/
+theorem vaughan_identity (U V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
+    mangoldtSeq n = truncMangoldtBelow U n +
+      dirichletConvC (truncMoebiusBelow V) logSeq n -
+      dirichletConvC (dirichletConvC (truncMoebiusBelow V) (truncMangoldtBelow U)) oneSeq n +
+      lambdaFlat U V n := by
+  have h := congrFun (vaughan_identity_fun U V) n
+  rw [h]
+  rfl
+
+end VaughanIdentity
+
 end Vaughan
 
 end
