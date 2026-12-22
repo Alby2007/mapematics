@@ -956,6 +956,59 @@ theorem perronMean_norm_le (y α T : ℝ) (hα : 0 < α) (hT : 0 < T) :
         (div_le_div_iff_of_pos_right h2pi).mpr hstep
     _ = T * Real.exp (-α * Real.log y) / (Real.pi * α) := by ring
 
+/-- The integrand itself is differentiable off the origin — for the `y > 1`
+rightward deformation, where no pole lies inside and Cauchy–Goursat applies
+directly. -/
+theorem differentiableAt_perronIntegrand (y : ℝ) {s : ℂ} (hs : s ≠ 0) :
+    DifferentiableAt ℂ (perronIntegrand y) s := by
+  unfold perronIntegrand
+  apply DifferentiableAt.div _ differentiableAt_id hs
+  fun_prop
+
+/-- The integrand is continuous at every nonzero point. -/
+theorem continuousAt_perronIntegrand (y : ℝ) {s : ℂ} (hs : s ≠ 0) :
+    ContinuousAt (perronIntegrand y) s :=
+  (differentiableAt_perronIntegrand y hs).continuousAt
+
+/-- A complex number with positive real part is nonzero — the rectangle
+membership extraction's only output. -/
+theorem perron_ne_zero_of_re_pos {x : ℂ} {c : ℝ} (hc : 0 < c) (hx : c ≤ x.re) : x ≠ 0 := by
+  intro h0
+  rw [h0] at hx
+  simp at hx
+  linarith
+
+/-- The right-rectangle boundary of the integrand vanishes — direct
+Cauchy–Goursat, no residue anywhere, the `y > 1` deformation's core. -/
+theorem perron_boundary_integrand_right (y : ℝ) (A α T : ℝ)
+    (hα : 0 < α) (hαA : α < A) (hT : 0 < T) :
+    (∫ x in α..A, perronIntegrand y ((x:ℂ) - T*I)) - (∫ x in α..A, perronIntegrand y ((x:ℂ) + T*I)) +
+      I • (∫ t in (-T)..T, perronIntegrand y ((A:ℂ) + t*I)) -
+      I • (∫ t in (-T)..T, perronIntegrand y ((α:ℂ) + t*I)) = 0 := by
+  have hrect_re : ∀ x : ℂ, x ∈ Set.uIcc α A ×ℂ Set.uIcc (-T) T → α ≤ x.re := by
+    intro x hx
+    have hxre := (Complex.mem_reProdIm.mp hx).1
+    rcases Set.mem_uIcc.mp hxre with h | h
+    · exact h.1
+    · linarith
+  have Hc : ContinuousOn (perronIntegrand y) (Set.uIcc α A ×ℂ Set.uIcc (-T) T) := by
+    apply continuousOn_of_forall_continuousAt
+    intro x hx
+    exact continuousAt_perronIntegrand y (perron_ne_zero_of_re_pos hα (hrect_re x hx))
+  have key := integral_boundary_rect_eq_zero_of_differentiable_on_off_countable
+    (perronIntegrand y) ⟨α, -T⟩ ⟨A, T⟩ {0} (countable_singleton 0) Hc
+    (fun x hx => differentiableAt_perronIntegrand y (by
+      have h2 := hx.2
+      simp only [mem_singleton_iff] at h2
+      exact h2))
+  have hbot : ∀ x : ℝ, (↑x + ↑(-T) * I : ℂ) = (↑x - ↑T * I) := by
+    intro x; push_cast; ring
+  rw [intervalIntegral.integral_congr (f := fun x => perronIntegrand y (↑x + ↑(-T) * I))
+    (g := fun x => perronIntegrand y (↑x - ↑T * I)) (fun x _ => by
+      show perronIntegrand y (↑x + ↑(-T) * I) = perronIntegrand y (↑x - ↑T * I)
+      rw [hbot x])] at key
+  simpa using key
+
 end
 
 end PsiQ2
