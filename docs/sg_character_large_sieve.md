@@ -1684,3 +1684,80 @@ multiplicities cannot be bounded uniformly in `Q` within the expansion frame
 negative — but it isolated the exact failure point: the per-level CS step, and
 it produced the character-free reformulation that any successful arrangement
 must exploit.
+
+---
+
+## §13 The classical proof: acquisition, location, and faithful extraction (Brief 56)
+
+### §13.1 Acquisition record (WS1 item 1)
+
+- **Montgomery–Vaughan, *Multiplicative Number Theory II: Primes and Sieves***
+  (Cambridge, 2023–24 draft, freely distributed by the authors):
+  downloaded 2026-12-22 from `personal.science.psu.edu/rcv4/Vol2/Vol2.pdf`
+  into `tmp/mv_vol2.pdf` (gitignored, not committed — copyright).
+- Harper's Part III notes (already in the project): re-extracted Theorem 7.2
+  with exact positional layout — see §13.3.
+
+### §13.2 What Montgomery–Vaughan Vol. 2 contains — exact references (WS1 item 2)
+
+Chapter 19 "The Large Sieve" (pp. 159–197):
+
+- **Lemma 19.6 (p. 170)**: the additive variance identity —
+  `q·Σ_{h=1}^q |Z(q,h) − Z/q|² = Σ_{a=1}^{q-1} |T(a/q)|²` — exact, all
+  classes, uniform mean `Z/q`.
+- **Theorem 19.7 (p. 171)**: prime-modulus variance
+  `Σ_{p≤Q} p·Σ_h (Z(p,h) − Z/p)² ≤ (N+Q²)Z` — the prime-only version.
+- **Exercise 19.2.1.1 (p. 179)**: the all-moduli, ALL-classes variance
+  `Σ_{q≤Q} q·Σ_{h=1}^q |Z(q,h) − Z/q|² ≤ (N+Q²)·Σ|cₙ|²`,
+  via part (a) `Σ_{q≤Q}Σ_{a=1}^{q-1}|T(a/q)|² ≤ (N+Q²)Σ|cₙ|²`. Note: all
+  classes `h`, uniform mean `Z/q` — NOT the coprime-class, coprime-mean form.
+- **Lemma 19.15 (p. 185)**: the Gauss-expansion transfer —
+  `Σ*χ |S(χ)|² ≤ (q/φ(q))·Σ_{(a,q)=1}|T(a/q)|²` for primitive characters.
+- **Theorem 19.16 (p. 186)**: the primitive character large sieve at the
+  SHARP constant — `Σ_{q≤Q}(q/φ(q))Σ*χ |S(χ)|² ≤ (N+Q²)Σ|cₙ|²`.
+- **Exercise 19.2.1.3 (Montgomery 1968, p. 179)**: the Ramanujan-Möbius
+  identity `q·Σ_{(a,q)=1}|T(a/q)|² = Σ_h |Σ_{d|q} μ(q/d)·d·Z(d,h)|²` —
+  the exact coprime-frequency energy in terms of Möbius-weighted class sums.
+
+Chapter 20 "Primes in arithmetic progressions III":
+
+- **Theorem 20.12 (p. 228)** and **Theorem 20.14 B-D-H (p. 230)**: the
+  Barban–Davenport–Halberstam mean square distribution for PRIMES — the
+  proof uses the primes-specific input `ψ(x,χ) ≈ ψ(x,χ*)` (equation 20.19)
+  and the `Σ_{q≤Q, d|q} 1/φ(q)` damping — neither transferable to general
+  sequences, exactly as documented in §12.5.
+
+**Negative finding, exactly stated**: the coprime-class variance for general
+sequences in Harper's Theorem 7.2 part 1 shape (coprime classes,
+coprime-restricted mean `X_q/φ(q)`) is **not a theorem of Montgomery–Vaughan
+Vol. 2**. The book contains the all-classes variant (Exercise 19.2.1.1) and
+the primes-specific coprime version (Theorem 20.12), but the general-sequence
+coprime-class form with its proof is not present.
+
+### §13.3 Harper's Theorem 7.2, exact statement (layout-verified)
+
+Re-extracted from the notes PDF with positional layout (page 11 of the
+elementary-methods notes):
+
+```
+Σ_{q≤Q} q · Σ_{(a,q)=1} | Σ_{n≡a(q)} aₙ − (1/φ(q))·Σ_{(n,q)=1} aₙ |²  ≪  Q(Q+N)·Σ|aₙ|²
+```
+
+- **Weight: `q`** — multiplying the squared deviation per modulus (the same
+  `q` is visible in part 2's hypothesis where it cannot be a summation index).
+  NOT `φ(q)`.
+- **Mean: `(1/φ(q))·Σ_{(n,q)=1} aₙ`** — the coprime-restricted mean,
+  matching the project's `classSumNat`/`characterSum` formulation exactly.
+- **Bracket: `≪ Q(Q+N)`** — an implicit constant, no explicit value claimed.
+- **Proof: omitted** — "it works exactly like the various proofs we have
+  already seen, but translating from exponentials e(na/q) to so-called
+  Dirichlet characters which detect the coprimality conditions."
+
+**Consequence for the project**: the Brief-55 §10.1 target with the `φ(q)`
+weight is **mis-fixed relative to Harper's statement** — it is the weaker
+form. The `q`-weighted form, converted by the machine-checked variance
+identity, gives per modulus `q·Σ_coprime|Z−M|² = (q/φ(q))·Σ_{χ≠1}‖S(χ)‖²`
+— a genuinely harder object carrying the unbounded `q/φ(q)` factor.
+Part 2's hypothesis (the equidistribution assumption) is also `q`-weighted,
+so the type-II machinery consumes the `q`-weighted part 1 — the consumption
+evidence is consistent with the `q` weight, not the `φ(q)` weight.
