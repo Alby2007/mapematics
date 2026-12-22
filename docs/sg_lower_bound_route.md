@@ -815,3 +815,26 @@ remain proved; nothing distributional is touched; the Brun survivor lower
 bound remains the project's only unconditional lower-bound result. The next
 step is literature extraction of the classical proof, not further
 reconstruction. Pointer note only.
+
+### 4.5k Bridge note (2026-12-22, Brief 56)
+
+Brief 56 was the literature-extraction and audit brief: read the classical
+proof of the coprime large sieve part 1 and re-fix the target
+(`docs/sg_character_large_sieve.md` §13). **Nothing distributional was
+proved.** The extraction's central fact: no sieve-based classical proof text
+exists in any accessible source — Montgomery–Vaughan Vol. 2, Vaughan's
+notes, Koukoulopoulos, the BDH literature all prove the additive and
+primitive-character sieves but never the general-sequence coprime variance
+form — because the statement is elementary: Harper's `q`-weighted part 1 is
+provable in five lines of Cauchy–Schwarz with constant 1, verified
+algebraically and numerically (§13.9). The Brief-55 fracture was thereby an
+artifact of the character/dilation proof path, and the Brief-53/54 machinery
+is orphaned for this target (sunk cost, honestly recorded). The re-fixed
+target `coprimeVarianceLargeSieve_obligation` — Harper's verbatim
+`q`-weighted statement, explicit constant 1, bracket `Q·(Q+N)` — is
+registered as a compile-only `Prop` in
+`PsiQ2/SophieGermain/LowerBound/CoprimeVarianceObligation.lean`, **unproved**;
+the arrangement plan is costed at 400–800 lines of finite algebra glue. The
+genuine sieve content lives in part 2, out of scope. The Brun survivor lower
+bound remains the project's only unconditional lower-bound result. Pointer
+note only.

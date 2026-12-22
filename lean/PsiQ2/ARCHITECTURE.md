@@ -392,3 +392,12 @@ Euler-product domination, `Σ r/φ(r) ≤ eR` (L1), `Σ 1/φ(r) ≤ e(1+log R)` 
 τ-submultiplicativity (L7), `Σ τ(m)² ≤ N(1+log N)⁴` (L4), the exact dyadic
 series closed form (L5), and `Σ τ(m)/φ(m) ≤ e(1+log X)³` (L6). Standalone
 elementary divisor-sum manipulation; no analytic input.
+`CoprimeVarianceObligation.lean` (Brief 56) registers the re-fixed coprime
+variance large sieve target as a compile-only `Prop` obligation — Harper's
+Theorem 7.2 part 1 verbatim, `q`-weighted, explicit constant 1, bracket
+`Q·(Q+N)`. **No proof, no analytic content** — statement only, alongside the
+frozen register. The Brief-56 extraction (`docs/sg_character_large_sieve.md`
+§13) established that the statement is elementary (per-class Cauchy–Schwarz,
+no sieve input), that the Brief-55 `φ`-weighted fixing was compilability-driven
+and strictly weaker than the literature, and that the Brief-53/54 character
+machinery is orphaned for this target.

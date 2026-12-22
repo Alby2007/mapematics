@@ -2234,3 +2234,27 @@ more *and* closes the exact literature statement rather than a weakening.
 - **No weakening of the frozen register.** The frozen
   `characterLargeSieve_obligation` and its siblings stand unchanged; they are
   the primitive character sieve interface, a different theorem.
+
+## §11a Obligation-register update (Brief 56, after WS3)
+
+**Newly registered, unproved, compile-only:**
+
+- `coprimeVarianceLargeSieve_obligation`
+  (`PsiQ2/SophieGermain/LowerBound/CoprimeVarianceObligation.lean`) — the
+  re-fixed coprime variance large sieve part 1: Harper's Theorem 7.2 part 1
+  verbatim, `q`-weighted, explicit constant 1, bracket `Q·(Q+N)`. *Discharged
+  by*: the elementary arrangement of §13.9.2 (costed 400–800 lines of finite
+  algebra glue — the next brief's center of gravity). This obligation
+  **replaces in intent** the never-registered Brief-55 §10.1 target, which
+  was mis-fixed at the `φ(q)` weight for compilability reasons; since §10.1
+  existed only in documentation, nothing frozen is contradicted.
+
+**Unchanged open register:** the type-II estimate
+(`bilinearDistribution_obligation`), the canonical sharp sieve `N + Q²`
+(`largeSieve_obligation`), Siegel–Walfisz, and everything downstream remain
+exactly as registered in §9. The frozen character-sieve obligations of Brief
+51 stand discharged by Brief 52 exactly as before; the Brief-53/54 machinery
+remains proved, and is now recorded as orphaned for the part-1 target —
+exact mathematics the correct arrangement does not consume.
+
+**Nothing distributional is proved. Nothing in this brief is a theorem.**

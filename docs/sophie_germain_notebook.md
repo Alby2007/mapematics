@@ -1985,3 +1985,69 @@ documented rather than papered over**. The full record is
   constant forms) remain proved and available; whether the correct
   arrangement consumes them or orphans them is a question the literature
   extraction of the next brief answers with evidence, not sentiment.
+
+## Brief 56 — the classical proof does not exist, because the theorem is elementary: extraction and re-targeting
+
+Brief 56 was the literature-acquisition and audit brief: read the classical
+proof of the coprime large sieve part 1 from Montgomery–Vaughan and the
+primary literature, extract it faithfully, and re-fix the Lean target. **No
+proof of any arrangement step was attempted or produced; nothing
+distributional advances.** The full record is `docs/sg_character_large_sieve.md`
+§13.
+
+- **The escalation is exhaustive and negative** (§13.4). Montgomery–Vaughan
+  Vol. 2, Vaughan's survey and 2025 slides, Koukoulopoulos GSM 203 chapters
+  25–26, the BDH literature — all opened and read at the specific statements:
+  the additive coprime large sieve and the primitive character sieve are
+  proved everywhere; the general-sequence coprime *variance* form is proved
+  **nowhere**. Every composite-modulus treatment either restricts to primes
+  or relegates the imprimitive bookkeeping to exercises. Harper–Soundararajan
+  2016 (arXiv:1602.01984) supplied the structural key — the character-free
+  divisor-lattice inversion connecting variance to coprime additive energies
+  — and confirms in print that character-based arguments "can only be made to
+  work (straightforwardly) when aₙ = Λ(n) or for other sequences without small
+  prime factors", exactly the project's Brief-55 finding.
+
+- **Why no classical proof text exists: the statement is elementary** (§13.6,
+  §13.9). While re-extracting Harper's exact statement positionally (the
+  weight is `q`, read not recalled), the brief discovered — and verified
+  algebraically and numerically — that Theorem 7.2 part 1 is provable in five
+  lines with constant 1: variance expansion, per-class Cauchy–Schwarz with the
+  class count `N/q + 1`, the coprime-class partition, multiplication by `q`,
+  finite summation. No sieve, no characters, no coprimality detection, no
+  divisor expansions. Four hundred adversarial numerical trials produced no
+  violation, and point-mass sequences realize the order, so the trivial bound
+  cannot be uniformly improved. The depth of the BDH/Montgomery/Hooley
+  literature is entirely about *beating* this trivial scale for specific
+  structured sequences — for a general sequence, the trivial bound is the
+  correct order. **The genuine sieve content of Harper's Theorem 7.2 lives
+  entirely in its part 2**, which is out of scope here.
+
+- **What this means, stated plainly.** The Brief-55 fracture was an artifact
+  of the character/dilation proof path, not of the theorem: the intrinsic
+  logarithm of the divisor-chain arrangement is real but irrelevant, because
+  the correct proof has no divisors in it. The Brief-53/54 machinery —
+  variance identity, imprimitive expansion, divisor rows L1–L7 — is exact,
+  correct, machine-checked mathematics that no step of the correct
+  arrangement of part 1 consumes. It is orphaned for this target; sunk cost
+  is not hidden.
+
+- **The re-targeting** (§13.10). The `§10.1` target was mis-fixed with the
+  `φ(q)` weight — chosen for compilability, weaker than Harper's `q`-weighted
+  statement. The re-fixed target `coprimeVarianceLargeSieve_obligation` is
+  now registered in `lean/PsiQ2/SophieGermain/LowerBound/CoprimeVarianceObligation.lean`:
+  Harper's verbatim `q`-weighted statement with explicit constant 1 and
+  bracket `Q·(Q+N)`, compile-only, **no proof**. The arrangement plan is
+  costed honestly at 400–800 lines of finite algebra glue — against the
+  1900–3100 lines the character route was costed at, and closing the exact
+  literature statement rather than a weakening.
+
+- **The honesty frame, unchanged.** The coprime large sieve part 1 remains
+  unproved — the obligation is a `Prop`, nothing more. There is no
+  Bombieri–Vinogradov estimate, no type-II machinery, no new lower bound for
+  prime pairs, no infinitude result for Sophie Germain primes anywhere in
+  this project. **The Brun survivor lower bound remains the project's only
+  unconditional lower-bound result.** One literature uncertainty is recorded
+  honestly: Vaughan's 1998a/b papers (the canonical general-sequence variance
+  references) are paywalled and unread; the elementary proof stands on its
+  own correctness regardless of what they contain.

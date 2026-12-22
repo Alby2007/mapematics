@@ -89,6 +89,7 @@ import PsiQ2.SophieGermain.LowerBound.CharacterTransfer
 import PsiQ2.SophieGermain.LowerBound.ConductorReorganization
 import PsiQ2.SophieGermain.LowerBound.CoprimeReduction
 import PsiQ2.SophieGermain.LowerBound.DivisorArithmetic
+import PsiQ2.SophieGermain.LowerBound.CoprimeVarianceObligation
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1672,3 +1673,10 @@ import PsiQ2.SophieGermain.LowerBound.DivisorArithmetic
 #print axioms PsiQ2.dyadic_series_exact
 #print axioms PsiQ2.dyadic_series_le_26
 #print axioms PsiQ2.sum_tau_div_totient_le
+
+/-! Brief 56: the re-fixed coprime variance target (compile-only `Prop`
+obligation, no proof — the audit includes it so the obligation itself is
+verified clean: it must depend on nothing beyond the standard three axioms
+since it is a `def` of sort `Prop` with no proof content). -/
+
+#print axioms PsiQ2.coprimeVarianceLargeSieve_obligation
