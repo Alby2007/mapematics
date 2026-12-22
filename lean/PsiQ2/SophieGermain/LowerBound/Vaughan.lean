@@ -338,6 +338,128 @@ theorem dirichletConvC_deltaSeq (f : ℕ → ℂ) {n : ℕ} (hn : 1 ≤ n) :
 
 end ConvolutionAlgebra
 
+section ClassicalInputs
+
+/-! ## The two classical inputs in `dirichletConvC` form
+
+`(Λ ∗ 1)(n) = log n` and `(μ ∗ 1)(n) = δ(n)` — the content of equations
+(23.7)–(23.8) of the source, transferred from mathlib's
+`ArithmeticFunction.vonMangoldt_sum` and `moebius_mul_coe_zeta`. They hold at
+every `n` (at `0` both sides vanish), hence in particular for the `n ≥ 1` of
+the brief's statement. These are exact finite divisor-sum identities with no
+analytic content of any kind.
+
+The algebra of the main proof is written at the function level so that the
+inputs rewrite inside convolution arguments; the pointwise endpoints are
+recovered by application. -/
+
+/-- **The Möbius divisor sum in `ℤ`** — `Σ_{m ∣ n} μ(m) = 1` if `n = 1` and
+`0` otherwise: the evaluation of mathlib's `moebius_mul_coe_zeta` through
+`coe_mul_zeta_apply`. -/
+theorem moebius_sum_divisors (n : ℕ) :
+    ∑ i ∈ n.divisors, (ArithmeticFunction.moebius i : ℤ) = if n = 1 then 1 else 0 := by
+  have h2 : (ArithmeticFunction.moebius * ArithmeticFunction.zeta : ArithmeticFunction ℤ) n =
+      (1 : ArithmeticFunction ℤ) n := by
+    rw [ArithmeticFunction.moebius_mul_coe_zeta]
+  rw [ArithmeticFunction.coe_mul_zeta_apply] at h2
+  rw [h2]
+  exact ArithmeticFunction.one_apply.symm
+
+/-- **The first classical input** — `(Λ ∗ 1)(n) = log n` at every `n`, the
+complex-sequence form of `ArithmeticFunction.vonMangoldt_sum`. The `oneSeq`
+factors collapse because every divisor complement of a positive integer is
+positive. -/
+theorem mangoldt_conv_one_eq_log (n : ℕ) :
+    dirichletConvC mangoldtSeq oneSeq n = logSeq n := by
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rw [hn, dirichletConvC_apply_zero]
+    simp [logSeq]
+  · unfold dirichletConvC logSeq mangoldtSeq
+    have h1 : ∀ m ∈ n.divisors, oneSeq (n / m) = 1 := by
+      intro m hm
+      have hmpos : 0 < m := Nat.pos_of_mem_divisors hm
+      have hle : m ≤ n := Nat.le_of_dvd hn (Nat.dvd_of_mem_divisors hm)
+      unfold oneSeq
+      rw [if_neg]
+      exact ne_of_gt (Nat.div_pos hle hmpos)
+    rw [Finset.sum_congr rfl (fun m hm => by rw [h1 m hm, mul_one])]
+    have hcast : (∑ m ∈ n.divisors, (ArithmeticFunction.vonMangoldt m : ℂ)) =
+        ((∑ m ∈ n.divisors, ArithmeticFunction.vonMangoldt m : ℝ) : ℂ) := by
+      push_cast
+      rfl
+    rw [hcast, ArithmeticFunction.vonMangoldt_sum]
+
+/-- **The second classical input** — `(μ ∗ 1)(n) = δ(n)` at every `n`: the
+complex-sequence form of the Möbius divisor sum. -/
+theorem moebius_conv_one_eq_delta (n : ℕ) :
+    dirichletConvC moebiusSeq oneSeq n = deltaSeq n := by
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rw [hn, dirichletConvC_apply_zero]
+    simp [deltaSeq]
+  · unfold dirichletConvC deltaSeq moebiusSeq
+    have h1 : ∀ m ∈ n.divisors, oneSeq (n / m) = 1 := by
+      intro m hm
+      have hmpos : 0 < m := Nat.pos_of_mem_divisors hm
+      have hle : m ≤ n := Nat.le_of_dvd hn (Nat.dvd_of_mem_divisors hm)
+      unfold oneSeq
+      rw [if_neg]
+      exact ne_of_gt (Nat.div_pos hle hmpos)
+    rw [Finset.sum_congr rfl (fun m hm => by rw [h1 m hm, mul_one])]
+    have hcast : (∑ m ∈ n.divisors, (ArithmeticFunction.moebius m : ℂ)) =
+        ((∑ m ∈ n.divisors, ArithmeticFunction.moebius m : ℤ) : ℂ) := by
+      push_cast
+      rfl
+    rw [hcast, moebius_sum_divisors]
+    split_ifs <;> norm_num
+
+/-- **The first input at the function level** — for rewriting inside
+convolution arguments. -/
+theorem mangoldt_conv_one_eq_log_fun :
+    dirichletConvC mangoldtSeq oneSeq = logSeq :=
+  funext mangoldt_conv_one_eq_log
+
+/-- **The second input at the function level**. -/
+theorem moebius_conv_one_eq_delta_fun :
+    dirichletConvC moebiusSeq oneSeq = deltaSeq :=
+  funext moebius_conv_one_eq_delta
+
+/-- **Commutativity at the function level**. -/
+theorem dirichletConvC_comm_fun (f g : ℕ → ℂ) :
+    dirichletConvC f g = dirichletConvC g f :=
+  funext (dirichletConvC_comm f g)
+
+/-- **Associativity at the function level**. -/
+theorem dirichletConvC_assoc_fun (f g h : ℕ → ℂ) :
+    dirichletConvC (dirichletConvC f g) h =
+      dirichletConvC f (dirichletConvC g h) :=
+  funext (dirichletConvC_assoc f g h)
+
+/-- **The convolution unit at the function level**, for sequences vanishing
+at `0` — the arithmetic-function convention of every sequence in play. -/
+theorem dirichletConvC_deltaSeq_fun (f : ℕ → ℂ) (hf : f 0 = 0) :
+    dirichletConvC deltaSeq f = f := by
+  funext n
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rw [hn, dirichletConvC_apply_zero, hf]
+  · exact dirichletConvC_deltaSeq f hn
+
+/-- **`Λ = μ ∗ log`** — the inversion at the heart of Vaughan's identity,
+derived (not assumed): `μ ∗ log = μ ∗ (Λ ∗ 1) = (μ ∗ 1) ∗ Λ = δ ∗ Λ = Λ`,
+at the function level. The arrangement is the source's (23.7) lineage. -/
+theorem mangoldt_eq_moebius_conv_log :
+    mangoldtSeq = dirichletConvC moebiusSeq logSeq := by
+  calc mangoldtSeq = dirichletConvC deltaSeq mangoldtSeq :=
+        (dirichletConvC_deltaSeq_fun mangoldtSeq mangoldtSeq_zero).symm
+    _ = dirichletConvC (dirichletConvC moebiusSeq oneSeq) mangoldtSeq := by
+        rw [moebius_conv_one_eq_delta_fun]
+    _ = dirichletConvC moebiusSeq (dirichletConvC oneSeq mangoldtSeq) :=
+        dirichletConvC_assoc_fun _ _ _
+    _ = dirichletConvC moebiusSeq (dirichletConvC mangoldtSeq oneSeq) := by
+        rw [dirichletConvC_comm_fun oneSeq mangoldtSeq]
+    _ = dirichletConvC moebiusSeq logSeq := by rw [mangoldt_conv_one_eq_log_fun]
+
+end ClassicalInputs
+
 end Vaughan
 
 end
