@@ -677,6 +677,191 @@ theorem per_pair_perron_error (x y m n : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
 
 end ExpansionError
 
+section InterchangeAssembly
+
+/-- **Continuity of the Perron integrand in the real parameter** — the path
+`t ↦ α + it` never hits the origin when `α > 0`, since its real part is
+`α`. Proved through the decomposition into the inverse part and the globally
+continuous removable part, the integrability input of the sum–integral
+interchange. -/
+theorem perronIntegrand_continuous_in_t (y0 α : ℝ) (hα : 0 < α) :
+    Continuous fun t : ℝ => perronIntegrand y0 ((α : ℂ) + t * Complex.I) := by
+  have hpath : Continuous fun t : ℝ => ((α : ℂ) + (t : ℂ) * Complex.I) := by fun_prop
+  have hne : ∀ t : ℝ, ((α : ℂ) + (t : ℂ) * Complex.I) ≠ 0 := by
+    intro t
+    apply perron_ne_zero_of_re_pos hα
+    have hre : (((α : ℂ) + (t : ℂ) * Complex.I).re) = α := by
+      simp [Complex.add_re, Complex.mul_re]
+    exact le_of_eq hre.symm
+  have h1 : Continuous fun t : ℝ => (((α : ℂ) + (t : ℂ) * Complex.I))⁻¹ := hpath.inv₀ hne
+  have h2 : Continuous fun t : ℝ => perronRemovable y0 ((α : ℂ) + (t : ℂ) * Complex.I) :=
+    (continuous_perronRemovable y0).comp hpath
+  have h3 : Continuous fun t : ℝ =>
+      (((α : ℂ) + (t : ℂ) * Complex.I))⁻¹ + perronRemovable y0 ((α : ℂ) + (t : ℂ) * Complex.I) :=
+    h1.add h2
+  have hsplit : ∀ t : ℝ, perronIntegrand y0 ((α : ℂ) + t * Complex.I)
+      = (((α : ℂ) + (t : ℂ) * Complex.I))⁻¹ + perronRemovable y0 ((α : ℂ) + (t : ℂ) * Complex.I) := by
+    intro t
+    rw [perronIntegrand_eq_inv_add_removable y0 (hne t), one_div]
+  have hfun : (fun t : ℝ => perronIntegrand y0 ((α : ℂ) + t * Complex.I))
+      = (fun t : ℝ => (((α : ℂ) + (t : ℂ) * Complex.I))⁻¹ +
+          perronRemovable y0 ((α : ℂ) + (t : ℂ) * Complex.I)) :=
+    funext fun t => hsplit t
+  rw [hfun]
+  exact h3
+
+/-- **The sum–integral interchange**: the main term — the rectangle sum of
+the pair terms weighted by `perronMean` — is exactly `(2π)⁻¹` times the
+integral of the factorized twisted-sum product. Equation (26.12)'s main
+term, exact. -/
+theorem mainTerm_eq_integral (q M N x y : ℕ) (hx : 2 ≤ x) (f g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) :
+    ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)
+      = (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+            twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+            (Complex.exp (((1 / Real.log (x : ℝ) : ℝ) + t * Complex.I) *
+                (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+              (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi) := by
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hα : (0 : ℝ) < 1 / Real.log (x : ℝ) := by positivity
+  -- integrability of each pair integrand
+  have hint : ∀ m ∈ Finset.Icc 1 M, ∀ n ∈ Finset.Icc 1 N,
+      IntervalIntegrable (fun t : ℝ =>
+          f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+              (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+        MeasureTheory.volume (-((x : ℝ) ^ 2)) ((x : ℝ) ^ 2) := by
+    intro m _ n _
+    exact (continuous_const.mul
+      (perronIntegrand_continuous_in_t _ _ hα)).intervalIntegrable _ _
+  -- integrability of the inner sums, converted to the pointwise-lambda form
+  have hint2 : ∀ m ∈ Finset.Icc 1 M,
+      IntervalIntegrable (fun t : ℝ =>
+          ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+        MeasureTheory.volume (-((x : ℝ) ^ 2)) ((x : ℝ) ^ 2) := by
+    intro m hm
+    have hsum := IntervalIntegrable.sum (Finset.Icc 1 N) (fun n hn => hint m hm n hn)
+    have heq : (∑ n ∈ Finset.Icc 1 N, fun t : ℝ =>
+          f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+              (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+        = (fun t : ℝ => ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) := by
+      funext t
+      rw [Finset.sum_apply]
+    rw [← heq]
+    exact hsum
+  -- per-pair: move the coefficient inside the integral
+  have hpair : ∀ m ∈ Finset.Icc 1 M, ∀ n ∈ Finset.Icc 1 N,
+      f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)
+        = (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+    intro m _ n _
+    calc f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)
+        = f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ((∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi)) := rfl
+      _ = (f m * g n * χ ((m * n : ℕ) : ZMod q) *
+            ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+          ring
+      _ = (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+          congr 1
+          exact (intervalIntegral.integral_const_mul _ _).symm
+  -- the assembly
+  calc ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+        f m * g n * χ ((m * n : ℕ) : ZMod q) *
+          perronMean (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2)) (1 / Real.log (x : ℝ)) ((x : ℝ) ^ 2)
+      = ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+          (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+        apply Finset.sum_congr rfl
+        intro m hm
+        apply Finset.sum_congr rfl
+        intro n hn
+        exact hpair m hm n hn
+    _ = (∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+          ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+        exact (Finset.sum_congr rfl (fun m _ => (Finset.sum_div _ _ _).symm)).trans (Finset.sum_div _ _ _).symm
+    _ = (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+            f m * g n * χ ((m * n : ℕ) : ZMod q) *
+              perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)) / (2 * Real.pi) := by
+        congr 1
+        have hinner : ∀ m ∈ Finset.Icc 1 M,
+            (∑ n ∈ Finset.Icc 1 N,
+              ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+                f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                  perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                    (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+            = ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ∑ n ∈ Finset.Icc 1 N,
+                f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                  perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                    (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) := by
+          intro m hm
+          exact (intervalIntegral.integral_finsetSum
+            (f := fun n => fun t : ℝ =>
+              f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                  (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+            (fun n hn => hint m hm n hn)).symm
+        have houter : (∑ m ∈ Finset.Icc 1 M,
+            ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ∑ n ∈ Finset.Icc 1 N,
+                f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                  perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                    (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+            = ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ∑ m ∈ Finset.Icc 1 M, ∑ n ∈ Finset.Icc 1 N,
+                f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                  perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                    (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) := by
+          exact (intervalIntegral.integral_finsetSum
+            (f := fun m => fun t : ℝ =>
+              ∑ n ∈ Finset.Icc 1 N,
+                f m * g n * χ ((m * n : ℕ) : ZMod q) *
+                  perronIntegrand (((m * n : ℕ) : ℝ) / ((y : ℝ) + 1/2))
+                    (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))
+(fun m hm => hint2 m hm)).symm
+        exact (Finset.sum_congr rfl hinner).trans houter
+    _ = (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+            twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+            (Complex.exp (((1 / Real.log (x : ℝ) : ℝ) + t * Complex.I) *
+                (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+              (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi) := by
+        congr 1
+        apply intervalIntegral.integral_congr
+        intro t _
+        exact rectangle_factorization q M N y f g χ (1 / Real.log (x : ℝ)) t
+
+end InterchangeAssembly
+
 end
 
 end PsiQ2
