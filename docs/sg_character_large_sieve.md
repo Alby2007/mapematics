@@ -2945,3 +2945,148 @@ conductor reorganization and dilation expansion (Piece 2), the divisor
 arithmetic (Piece 6 and 7.4 Step 6). The machinery is orphaned no longer —
 IF the character route is taken. The one missing piece is exactly Piece 4:
 the small-conductor dilation arrangement, which exists in no text.
+
+## §14.10 Additional literature evidence — the general-sequence variance landscape
+
+Two items beyond the spec's candidate list, checked in one bounded step and
+recorded for completeness:
+
+**Harper 2024** (arXiv:2412.19644, *Simple BDH type asymptotics for general
+sequences*, 23 pp., downloaded and read at the introduction). The state-of-
+the-art survey of the general-sequence variance literature, by the same
+author: the "axiomatic" general-sequence treatments (Vaughan 1998 [24],
+Hooley's Criterion U and successors) assume **infinitary** equidistribution
+hypotheses — `A(z;q,a) = zf(q,(a,q)) + O(z/Ψ(z))` for ALL `z ≥ 1` and all
+moduli simultaneously — and derive variance **asymptotics** (main terms plus
+error terms), a different mathematical object from Harper 7.2 part 2's
+finite-window large-sieve improvement. The paper's own upper-bound methods
+are described as elementary (corroborating the Brief-56 direction). The
+equidistribution-conditional improvement in finite-window root-mass shape —
+the exact form the project needs — appears nowhere here either.
+
+**Hooley's BDH survey lineage** (hrj.episciences.org, surface-checked):
+sequence-specific variance refinements throughout, consistent with the
+verdict.
+
+The literature search is closed: the verdict of §14.3.1 stands with the
+strongest available evidence — the theorem exists as a statement only in
+Harper's lecture notes, its proof in no accessible text, and the surrounding
+research literature is organized around different objects (primes-specific
+mechanisms; infinitary-axiom asymptotics).
+
+## §14.11 WS3 — the arrangement assessment and the re-scoping account
+
+**Entry condition, honestly evaluated**: WS1 and WS2 have produced complete
+extractions of everything the literature contains — the additive template in
+full, Proposition 7.4 in full, the classical distributed mechanism in full,
+the translation inventory complete with every piece's project status. They
+have NOT produced a complete extraction of part 2's proof, because that
+proof exists in no accessible source — the brief therefore closes in the
+**unresolved-extraction** outcome for the part-2 mechanism proper, and per
+the spec this section contains no pretend arrangement and no fake costing.
+
+### §14.11.1 The precise account of what remains unclear — which step, in which source
+
+Exactly one step is missing, named with full precision:
+
+**The small-conductor dilation arrangement (Piece 4 of §14.4).** When the
+variance is expanded over characters, regrouped by conductor, and the
+primitive sums at small conductors are bounded through the orthogonality
+cancellation fed by the equidistribution input, the INDUCED sums at moduli
+`q = dm` are not the primitive sums: they are Möbius-dilation combinations
+`Σ_{e|m} μ(e)χ*(e)T_e(χ*)` whose pieces are character sums of dilated
+subsequences. The input hypothesis constrains the original sequence in
+classes — nothing in any opened text says how the dilated pieces are
+bounded, how the divisor-multiplicity is amortized across `q ≤ Q`, and
+whether exactly `log³Q` suffices. In every classical treatment this step is
+void (primes support: Davenport's correction is a sum over prime divisors)
+or absorbed into a stronger input (Koukoulopoulos' Theorem 26.4 includes the
+coprimality restriction in the input itself — an input shape Harper's
+hypothesis does not provide). In which source: none. Evidence: §14.3
+verbatim extractions.
+
+Secondary unwritten items: the exact exponent bookkeeping (`log³` vs the
+`log⁴`/`log⁵` visible in Harper's own 7.4 sketch arithmetic, reconciled by
+unwritten rebalancing), and the strong-form passage inside 7.4 (the
+bilinear second-moment treatment of both variables — written for the sieve
+core as Koukoulopoulos 26.6, its marriage with equidistribution input
+unwritten for general sequences).
+
+### §14.11.2 The elementary-attack check (standing policy, one bounded step)
+
+Before accepting that deep machinery is needed for the missing piece, the
+elementary possibilities were assessed at inventory level — assessment only,
+no derivation, per the hard gate:
+
+1. **The dilation pieces admit trivial Cauchy–Schwarz bounds** losing only
+   divisor-multiplicity factors, and the target carries `log³Q` of slack.
+   Whether trivial bookkeeping amortized across `q ≤ Q` closes the
+   arrangement is exactly the unwritten proof — it cannot be settled without
+   attempting it, which the gate forbids. Recorded as the precise question.
+2. **The additive route (§14.8)** would bypass characters entirely: the
+   divisor-lattice identity `qV(q) = Σ_{d|q}H(d)` plus coprime additive
+   energies bounded by the additive large sieve (project Theorem 20,
+   machine-checked). The equidistribution input would need to propagate
+   into the additive energies through the same cancellation engine; the
+   Brief-55/56 Ramanujan off-diagonal obstruction sits exactly here. Also
+   unsettleable without an attempt.
+3. **The small-moduli end IS elementary in the additive template** (Lemma
+   6.10's small-`r` treatment is pure finite algebra given the input), and
+   the cancellation engine (Piece 3) is exact orthogonality in the character
+   frame — the depth of the missing piece is bookkeeping depth, not
+   analytic depth: it is the kind of step the project has repeatedly found
+   closable once attempted in earnest, but that is a statement about the
+   project's history, not about this proof.
+
+### §14.11.3 The re-scoping options, back to the reviewer
+
+Stated plainly, with honest cost characterizations — no fake line counts:
+
+**(a) A reconstruction brief for the missing piece.** The project writes the
+small-conductor dilation arrangement itself, guided by the extracted
+template, with `log³Q` slack to spend and the trivial-bookkeeping candidate
+as the first attack. This is original proof-construction, not extraction —
+a change of discipline requiring explicit reviewer approval. Cost honestly
+unbounded: the Brief-55 fracture is the cautionary precedent, the Brief-56
+elementarity the encouraging one. If it closes, everything downstream is
+consumption of machine-checked machinery (§14.9's map).
+
+**(b) A bounded additive-route investigation first.** Symbolic+numeric paper
+work only (the Brief-55 discipline), testing whether the divisor-lattice
+identity plus the additive sieve can carry the propagation — potentially
+avoiding the character machinery entirely. Bounded by construction; produces
+either a candidate arrangement or a documented obstruction.
+
+**(c) Literature escalation, round 2.** Friedlander–Iwaniec *Opera de
+Cribro*, Iwaniec–Kowalski ch. 17–18, Vaughan's 1998 papers, Bombieri's 1965
+original — none acquired (paywalled/library-only); the evidence that any of
+them writes Harper's exact finite-window form is weak (the Harper-2024
+survey frames the literature exactly as §14.10 records), but a reviewer with
+institutional access could settle it definitively.
+
+**(d) Re-targeting to the weaker 7.4 is NOT a workaround** — recorded
+because it is the obvious false exit: even the weaker Proposition 7.4
+consumes Theorem 7.2 part 2 directly (Step 4), so no form of the type-II
+estimate escapes the missing piece.
+
+**(e) Advance independent fronts meanwhile.** Vaughan's identity is pure
+finite algebra, fully written everywhere, needed regardless of how the
+type-II question resolves; Siegel–Walfisz is the other missing input
+irrespective of route. Neither is blocked on Piece 4.
+
+**The brief's recommendation is not the brief's to make** — the hard gate
+exists because extraction and invention are different disciplines, and
+choosing among (a)–(e) is exactly the reviewer's re-scoping call.
+
+## §14.12 The extraction completeness declaration
+
+Per the spec's report requirements: the extraction is complete for every
+item the accessible literature contains — statements (positional), the
+additive template (line by line), Proposition 7.4 (line by line), the
+classical mechanism in distributed form (verbatim at the key steps), the
+consumption map (exact). It is unresolved for exactly one named step, with
+the evidence that the step exists nowhere accessible. Nothing in this
+section is a proof; no arrangement step was attempted; the honesty frame is
+unchanged — nothing distributional is proved, no new lower bound exists, the
+Brun survivor count remains the project's only unconditional lower-bound
+result.
