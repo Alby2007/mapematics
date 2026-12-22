@@ -2119,3 +2119,118 @@ point masses realize the order.
   literature states the trivial upper bound explicitly with attribution, it
   would be in these two papers. Resolving it is not necessary for WS3, since
   the elementary proof stands on its own correctness regardless of priority.
+
+## §13.10 WS3 — the re-targeting audit
+
+*WS2 produced a complete mathematical extraction — the full inequality chain
+of §13.9.2 with every index, weight, range and constant written down — so the
+WS3 entry condition is met. Nothing in this section is decided for
+compilability; every decision is tied to consumption evidence or to the
+extracted literature statement.*
+
+### §13.10.1 The consumption-side weight requirement — `q`, with evidence
+
+The evidence assembled in WS1 item 3 (§13.8) and the positional re-extraction
+(§13.9.1):
+
+1. **Harper's statement itself is `q`-weighted** — read positionally from the
+   PDF, not recalled: `Σ_{q≤Q} q·Σ_{(a,q)=1} |…|²`.
+2. **Harper's part-2 hypothesis is `q`-weighted** — the pointwise
+   equidistribution assumption is stated at coprime classes with the same
+   normalization, and part 2's conclusion carries the same `q` weight on the
+   left.
+3. **The type-II consumption uses part 1 as a black-box variance inequality**
+   (the exact text: "The first term can be bounded using the first part of
+   the Coprime Large Sieve, similarly as above") — nothing downstream
+   consumes the character form, the `φ`-weighted form, or any proof
+   internals. Since `q ≥ φ(q)` termwise, the `q`-weighted part 1 implies the
+   `φ`-weighted one for free, so consuming the `q`-weighted form is
+   consistent with everything downstream.
+
+**Decision: the re-fixed target is `q`-weighted, matching the literature
+verbatim.** Note that under the elementary arrangement this decision carries
+no cost — the elementary proof delivers the `q`-weighted form directly, so
+for once the evidence-based choice and the easy choice coincide.
+
+### §13.10.2 The before/after evidence — the §10.1 target was mis-fixed
+
+*Before* (Brief-55 §10.1, never registered in Lean): the `φ(q)`-weighted
+target, chosen — as the audit text itself records — "because the
+machine-checked `variance_identity_coprime_classes` produces" it. That is a
+compilability-driven fixing. It is strictly weaker than Harper's statement
+term-by-term (`φ(q) ≤ q`), and the brief-55 struggle against the `q/φ(q)`
+conversion factor — the entire fracture — was the price of trying to close
+the gap through characters.
+
+*After* (this brief): the `q`-weighted target, Harper's verbatim statement,
+registered as `coprimeVarianceLargeSieve_obligation` in
+`lean/PsiQ2/SophieGermain/LowerBound/CoprimeVarianceObligation.lean` —
+compile-only, no proof, alongside the frozen register. The constant is the
+explicit `1` with bracket `Q·(Q+N)`, which the elementary proof delivers in
+the sharper form `NQ + Q(Q+1)/2`; nothing frozen is contradicted (the §10.1
+target existed only in documentation), and the `φ`-weighted statement remains
+true, following termwise.
+
+### §13.10.3 The arrangement plan and the honest cost
+
+The extracted proof mapped onto the project's machinery:
+
+**Consumed: nothing from Briefs 53–54.** The elementary arrangement uses
+exactly four ingredients:
+
+1. **The variance expansion** `Σ_{(a,q)=1}|Z−M|² = Σ|Z|² − φ(q)|M_q|²` —
+   finite algebra over the coprime-class finset; the reindexing infrastructure
+   of `units_filter_eq_image_coprime`/`sum_units_eq_sum_coprime_range` (Brief
+   53) is adjacent and partially reusable, but the character machinery built
+   on top of it is not needed.
+2. **Per-class Cauchy–Schwarz** `|Z(q,a)|² ≤ (N/q+1)·Σ_{n≡a}|aₙ|²` — mathlib's
+   finite-sum Cauchy–Schwarz plus the class-cardinality count. The counting
+   input is the same family of fact as Brief 54's
+   `Ioc_filter_dvd_card_eq_div` usage (classes in windows), but the Brief-54
+   *rows* themselves (L1–L7 divisor sums) are not consumed.
+3. **The coprime-class partition** — coprime classes mod `q` partition the
+   coprime integers of the window; finite reindexing.
+4. **The final summation** `Σ_{q≤Q}(N+q) = NQ + Q(Q+1)/2 ≤ Q(Q+N)` — finite
+   arithmetic.
+
+**Orphaned (sunk cost, stated plainly):** the entire character-side edifice —
+`variance_identity_coprime_classes` and its supporting C1 machinery
+(Möbius detectors, coprime-class reindexing as a character tool), the C2
+imprimitive expansion chain (`changeLevel` dilation, the τ-weighted
+Cauchy–Schwarz), the conductor reorganization, the character transfer, and
+every Brief-54 divisor row L1–L7 — is exact, correct, machine-checked
+mathematics that **no step of the correct arrangement of part 1 consumes**.
+It remains in the library as proved mathematics; it is not dead weight in the
+library sense, but it is dead weight for this target, and the project records
+that without flinching. Its relevance to part 2 (where character or
+character-free sieve content genuinely lives) is a question for the brief
+that scopes part 2 — the character-free Harper–Soundararajan frame suggests
+even part 2 may not need it.
+
+**The glue that is missing** (the actual remaining cost):
+- the class-cardinality count in `Finset` form (`card{n ∈ Ico M (M+N) :
+  n ≡ a (mod q)} ≤ N/q + 1`), careful with nat/real division — the trap
+  documented in Brief 54;
+- the windowed class-sum/`%`-congruence reindexing linking `classSumNat` to
+  the cardinality count (partially present);
+- the coprime-partition sum identity over the window;
+- the real-arithmetic assembly, including the variance expansion for
+  complex-valued sums with the coprime mean in principal-character form.
+
+**Honest cost estimate: 400–800 lines, one brief-scale workstream** —
+finite algebra and real analysis glue, no new mathematics, no analytic input.
+The dominant risk is the usual one: reindexing friction and nat/real cast
+friction, not depth. Compare the 1900–3100 lines costed in Brief 53 for the
+character route — the correct arrangement is cheaper by a factor of three or
+more *and* closes the exact literature statement rather than a weakening.
+
+### §13.10.4 What is deliberately not registered
+
+- **No part-2 obligation.** Part 2 (the `log³Q/R` improvement under
+  equidistribution) is out of scope per the spec, and its correct frame
+  (character-free, through Ramanujan kernels and the additive sieve) is not
+  yet costed. Registering a target for it now would be exactly the
+  pretend-representation the spec forbids.
+- **No weakening of the frozen register.** The frozen
+  `characterLargeSieve_obligation` and its siblings stand unchanged; they are
+  the primitive character sieve interface, a different theorem.
