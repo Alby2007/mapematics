@@ -1022,6 +1022,138 @@ theorem typeII_truncated_le (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
 
 end ErrorSumAssembly
 
+section MeanSquareAssembly
+
+/-- **The path denominator dominates the max** — `max(α, |t|) ≤ |α + it|`,
+the pointwise fact behind the `|α + it| ≍ max{α, |t|}` of the fixed
+arrangement's step 6. -/
+theorem path_norm_ge_max (α t : ℝ) (hα : 0 < α) :
+    max α |t| ≤ ‖(α : ℂ) + t * Complex.I‖ := by
+  have h1 : α ≤ ‖(α : ℂ) + t * Complex.I‖ := perron_vertical_norm_ge α t hα
+  have h2 : |t| ≤ ‖(α : ℂ) + t * Complex.I‖ := by
+    have him : ((α : ℂ) + t * Complex.I).im = t := by
+      simp [Complex.add_im, Complex.mul_im]
+    have h := Complex.abs_im_le_norm ((α : ℂ) + t * Complex.I)
+    rw [him] at h
+    exact h
+  exact max_le h1 h2
+
+/-- **The integrand-norm factorization, pointwise in `t`** — the norm of the
+twisted-sum product times the `Y`-factor splits exactly, with the
+exponential numerator contributing `exp(α·log Y)`. -/
+theorem twisted_factor_norm_eq (q M N y : ℕ) (f g : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) (α0 t : ℝ) :
+    ‖twistedF q M α0 t f χ * twistedG q N α0 t g χ *
+        (Complex.exp (((α0 : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+          ((α0 : ℂ) + t * Complex.I))‖
+      = ‖twistedF q M α0 t f χ‖ * ‖twistedG q N α0 t g χ‖ *
+          (Real.exp (α0 * Real.log ((y : ℝ) + 1/2)) / ‖(α0 : ℂ) + t * Complex.I‖) := by
+  have hre : (((α0 : ℂ) + t * Complex.I) * (Real.log ((y : ℝ) + 1/2) : ℂ)).re
+      = α0 * Real.log ((y : ℝ) + 1/2) := by
+    simp [Complex.mul_re, Complex.add_re, Complex.add_im]
+  rw [norm_mul, norm_mul, norm_div, Complex.norm_exp, hre]
+
+/-- **The division-by-`2π` norm**, exact for the positive real divisor. -/
+theorem norm_div_two_pi (z : ℂ) : ‖z / (2 * Real.pi)‖ = ‖z‖ / (2 * Real.pi) := by
+  rw [norm_div]
+  congr 1
+  have h2pi : (2 : ℂ) * (Real.pi : ℂ) = (((2 * Real.pi : ℝ)) : ℂ) := by push_cast; ring
+  rw [h2pi]
+  exact (RCLike.norm_ofReal (K := ℂ) (2 * Real.pi)).trans (abs_of_pos (by positivity))
+
+/-- **The truncated-sum bound in integral-of-norm form** — the per-`(q, χ, y)`
+chain: the (26.12) expansion, the norm of the integral majorized by the
+integral of the norm, and the pointwise factorization. This is the raw input
+to the mean-square assembly, before the `y`-independence discharge. -/
+theorem truncated_le_norm_integral (q M N x y : ℕ) (hx : 2 ≤ x) (hyx : y ≤ x)
+    (f g : ℕ → ℂ) (χ : DirichletCharacter ℂ q)
+    (hf : ∀ m : ℕ, m ∉ Finset.Icc 1 M → f m = 0)
+    (hg : ∀ n : ℕ, n ∉ Finset.Icc 1 N → g n = 0) :
+    ‖∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)‖
+      ≤ (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+            ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+            (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+              ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)) / (2 * Real.pi) +
+        (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+          (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+  have h0 := typeII_truncated_le q M N x y hx hyx f g χ hf hg
+  have hxpos : (0 : ℝ) < (x : ℝ) ^ 2 := by
+    have : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+    positivity
+  have hab : -((x : ℝ) ^ 2) ≤ (x : ℝ) ^ 2 := by linarith [sq_nonneg (x : ℝ)]
+  -- the norm-of-integral majorization
+  have hnormint : ‖∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+          twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+          (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+              (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+            (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))‖
+      ≤ ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+          twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+          (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+              (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+            (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))‖ :=
+    intervalIntegral.norm_integral_le_integral_norm hab
+  -- the pointwise factorization rewrites the norm integral
+  have hfact : ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+          twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+          (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+              (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+            (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))‖
+      = ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+        ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+          ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+          (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+            ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖) := by
+    apply intervalIntegral.integral_congr
+    intro t _
+    exact twisted_factor_norm_eq q M N y f g χ (1 / Real.log (x : ℝ)) t
+  -- assemble: the divisor norm, the majorization, the congruence
+  have hdiv := norm_div_two_pi (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+    twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+      twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+      (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+          (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+        (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)))
+  have hpipos : (0 : ℝ) < 2 * Real.pi := by positivity
+  calc ‖∑ n' ∈ Finset.range (y + 1), dirichletConvC f g n' * χ (n' : ZMod q)‖
+      ≤ ‖(∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+            twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+              twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+              (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+                  (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+                (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi)‖ +
+          (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+            (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := h0
+    _ ≤ (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+          ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+            ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+            (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+              ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)) / (2 * Real.pi) +
+          (8 * Real.exp 2 * ((y : ℝ) + 1/2) / (x : ℝ) ^ 2) *
+            (∑ m ∈ Finset.Icc 1 M, ‖f m‖) * (∑ n ∈ Finset.Icc 1 N, ‖g n‖) := by
+        have hstep : ‖(∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              twistedF q M (1 / Real.log (x : ℝ)) t f χ *
+                twistedG q N (1 / Real.log (x : ℝ)) t g χ *
+                (Complex.exp ((((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I) *
+                    (Real.log ((y : ℝ) + 1/2) : ℂ)) /
+                  (((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I))) / (2 * Real.pi)‖
+            ≤ (∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2),
+              ‖twistedF q M (1 / Real.log (x : ℝ)) t f χ‖ *
+                ‖twistedG q N (1 / Real.log (x : ℝ)) t g χ‖ *
+                (Real.exp ((1 / Real.log (x : ℝ)) * Real.log ((y : ℝ) + 1/2)) /
+                  ‖(((1 / Real.log (x : ℝ)) : ℝ) + t * Complex.I)‖)) / (2 * Real.pi) := by
+          rw [hdiv]
+          apply (div_le_div_iff_of_pos_right hpipos).mpr
+          exact hnormint.trans_eq hfact
+        exact add_le_add hstep le_rfl
+
+end MeanSquareAssembly
+
+
 
 end
 
