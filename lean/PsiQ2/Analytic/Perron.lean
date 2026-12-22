@@ -472,6 +472,82 @@ theorem perronMean_deformation (y : ℝ) (A α T : ℝ) (hA : 0 < A) (hα : 0 < 
   field_simp [hpi, hpi2]
   linear_combination hbI
 
+/-- The norm of the exponential numerator: `‖exp(-s·L)‖ = exp(-re(s)·L)` for
+real `L`, by the real/imaginary decomposition. -/
+theorem perron_norm_exp (s : ℂ) (L : ℝ) :
+    ‖Complex.exp (-s * (L:ℂ))‖ = Real.exp (-s.re * L) := by
+  have hdecomp : -s * (L:ℂ) = ((-s.re * L : ℝ):ℂ) + ((-s.im * L : ℝ):ℂ) * I := by
+    have hs : s = (s.re:ℂ) + (s.im:ℂ) * I := (Complex.re_add_im s).symm
+    conv_lhs => rw [hs]
+    push_cast
+    ring
+  rw [hdecomp, Complex.exp_add, norm_mul, Complex.norm_exp_ofReal,
+    Complex.norm_exp_ofReal_mul_I, mul_one]
+
+/-- The pointwise integrand norm, exact. -/
+theorem perronIntegrand_norm_eq (y : ℝ) (s : ℂ) :
+    ‖perronIntegrand y s‖ = Real.exp (-s.re * Real.log y) / ‖s‖ := by
+  unfold perronIntegrand
+  rw [norm_div, perron_norm_exp]
+
+/-- The horizontal-side denominator bound: the imaginary part is `±T`. -/
+theorem perron_horizontal_norm_ge (x T : ℝ) (hT : 0 < T) :
+    T ≤ ‖(x:ℂ) - T*I‖ ∧ T ≤ ‖(x:ℂ) + T*I‖ := by
+  have him1 : ((x:ℂ) - T*I).im = -T := by simp
+  have him2 : ((x:ℂ) + T*I).im = T := by simp
+  have hTa : |T| = T := abs_of_pos hT
+  constructor
+  · have h := Complex.abs_im_le_norm ((x:ℂ) - T*I)
+    rw [him1, abs_neg, hTa] at h
+    exact h
+  · have h := Complex.abs_im_le_norm ((x:ℂ) + T*I)
+    rw [him2, hTa] at h
+    exact h
+
+/-- The vertical-side denominator bound: the real part is `σ`. -/
+theorem perron_vertical_norm_ge (σ t : ℝ) (hσ : 0 < σ) :
+    σ ≤ ‖(σ:ℂ) + t*I‖ := by
+  have hre : ((σ:ℂ) + t*I).re = σ := by simp
+  have h := Complex.abs_re_le_norm ((σ:ℂ) + t*I)
+  rw [hre] at h
+  have h2 : |σ| = σ := abs_of_pos hσ
+  rw [h2] at h
+  exact h
+
+/-- The pointwise horizontal integrand bound, both signs. -/
+theorem perronIntegrand_horizontal_le (y T x : ℝ) (hT : 0 < T) :
+    ‖perronIntegrand y ((x:ℂ) - T*I)‖ ≤ Real.exp (-x * Real.log y) / T ∧
+    ‖perronIntegrand y ((x:ℂ) + T*I)‖ ≤ Real.exp (-x * Real.log y) / T := by
+  have hn := perron_horizontal_norm_ge x T hT
+  have hre1 : ((x:ℂ) - T*I).re = x := by simp
+  have hre2 : ((x:ℂ) + T*I).re = x := by simp
+  have hexp : 0 ≤ Real.exp (-x * Real.log y) := Real.exp_nonneg _
+  constructor
+  · rw [perronIntegrand_norm_eq, hre1]
+    exact div_le_div_of_nonneg_left hexp hT hn.1
+  · rw [perronIntegrand_norm_eq, hre2]
+    exact div_le_div_of_nonneg_left hexp hT hn.2
+
+/-- The real exponential integral, exact by FTC: the antiderivative of
+`exp(c·x)` is `exp(c·x)/c`. -/
+theorem perron_exp_integral (a b c : ℝ) (hc : c ≠ 0) :
+    ∫ x in a..b, Real.exp (c * x) = (Real.exp (c * b) - Real.exp (c * a)) / c := by
+  have hder : ∀ x ∈ uIcc a b, HasDerivAt (fun x => Real.exp (c * x) / c)
+      (Real.exp (c * x)) x := by
+    intro x _
+    have h1 : HasDerivAt (fun x : ℝ => c * x) c x := by
+      have h0 := (hasDerivAt_id x).const_mul c
+      simpa using h0
+    have h2 := (Real.hasDerivAt_exp (c * x)).comp x h1
+    have h3 := h2.div_const c
+    have heq : Real.exp (c * x) * c / c = Real.exp (c * x) := by
+      field_simp
+    rwa [heq] at h3
+  have hint : IntervalIntegrable (fun x => Real.exp (c * x)) MeasureTheory.volume a b :=
+    ((continuous_const.mul continuous_id).rexp).intervalIntegrable a b
+  rw [integral_eq_sub_of_hasDerivAt hder hint]
+  ring
+
 end
 
 end PsiQ2
