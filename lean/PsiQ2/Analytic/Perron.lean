@@ -350,6 +350,47 @@ theorem perron_boundary_inv (A α T : ℝ) (hA : 0 < A) (hα : 0 < α) (hT : 0 <
   push_cast
   ring
 
+/-- `perronRemovable y` is complex-differentiable at every nonzero point:
+the chain rule through the exponential quotient, with the `log y = 0`
+degeneracy constant. -/
+theorem differentiableAt_perronRemovable (y : ℝ) {s : ℂ} (hs : s ≠ 0) :
+    DifferentiableAt ℂ (perronRemovable y) s := by
+  unfold perronRemovable
+  by_cases hL : Real.log y = 0
+  · have hzero : (fun s' => (-(Real.log y) : ℂ) * expQuot (-s' * Real.log y)) = fun _ => 0 := by
+      funext s'
+      rw [hL]
+      simp
+    rw [hzero]
+    exact differentiableAt_const 0
+  · have hLc : (Real.log y : ℂ) ≠ 0 := by exact_mod_cast hL
+    have hinner : (-s * Real.log y) ≠ 0 :=
+      mul_ne_zero (neg_ne_zero.mpr hs) hLc
+    have hin : DifferentiableAt ℂ (fun s' => -s' * (Real.log y : ℂ)) s := by fun_prop
+    exact ((differentiableAt_expQuot_of_ne_zero hinner).comp s hin).const_mul _
+
+/-- The rectangle boundary of the removable part vanishes — the off-countable
+Cauchy–Goursat with exception set `{0}`. This is the exact machine-checked
+content of "the deformation picks up no residue from `g`". -/
+theorem perron_boundary_removable (y : ℝ) (A α T : ℝ) (hA : 0 < A) (hα : 0 < α) (hT : 0 < T) :
+    (∫ x in (-A)..α, perronRemovable y ((x:ℂ) - T*I)) - (∫ x in (-A)..α, perronRemovable y ((x:ℂ) + T*I)) +
+      I • (∫ t in (-T)..T, perronRemovable y ((α:ℂ) + t*I)) -
+      I • (∫ t in (-T)..T, perronRemovable y (((-A:ℝ):ℂ) + t*I)) = 0 := by
+  have key := integral_boundary_rect_eq_zero_of_differentiable_on_off_countable
+    (perronRemovable y) ⟨-A, -T⟩ ⟨α, T⟩ {0} (countable_singleton 0)
+    (continuous_perronRemovable y).continuousOn
+    (fun x hx => differentiableAt_perronRemovable y (by
+      have h2 := hx.2
+      simp only [mem_singleton_iff] at h2
+      exact h2))
+  have hbot : ∀ x : ℝ, (↑x + ↑(-T) * I : ℂ) = (↑x - ↑T * I) := by
+    intro x; push_cast; ring
+  rw [intervalIntegral.integral_congr (f := fun x => perronRemovable y (↑x + ↑(-T) * I))
+    (g := fun x => perronRemovable y (↑x - ↑T * I)) (fun x _ => by
+      show perronRemovable y (↑x + ↑(-T) * I) = perronRemovable y (↑x - ↑T * I)
+      rw [hbot x])] at key
+  simpa using key
+
 end
 
 end PsiQ2
