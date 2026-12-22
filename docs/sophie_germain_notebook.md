@@ -2167,3 +2167,58 @@ checked in this brief; nothing distributional advanced.** Everything is in
   is approached by this brief. **The Brun survivor lower bound remains the
   project's only unconditional lower-bound result.**
 
+## Brief 59 — the frame decision: the Koukoulopoulos route, on evidence
+
+Brief 59 was an audit-and-decision brief — **no proof formalized, no Lean
+file touched anywhere**. Four candidate frames for the type-II distribution
+input were investigated in parallel; the output is a decision with evidence,
+not a theorem. Everything is in `docs/sg_character_large_sieve.md` §15.
+
+- **What the extraction found.** Koukoulopoulos' Theorem 26.6 — the
+  general-sequence bilinear character-sum estimate — is fully proved in the
+  book and consumes *nothing* beyond the primitive-character large sieve,
+  which the project already holds machine-checked (Brief 52). No
+  Siegel–Walfisz, no equidistribution input, no distribution hypothesis of
+  any kind enters it: the answer to the workstream's critical question was
+  vacuously yes. The small-conductor limb (Theorem 26.4) is where
+  prime-distribution input enters, with the coprimality restriction carried
+  inside the input — the exact shape the eventual type-I derivation
+  naturally produces.
+
+- **What well-factorability buys.** The decisive structural finding: for
+  convolution sequences the coprimality restriction factors into the
+  coefficients by exact multiplicativity — `1_{(kl,r)=1} =
+  1_{(k,r)=1}·1_{(l,r)=1}` — so the Möbius dilation expansion of Briefs
+  55/58 *never appears* in the type-II machinery. The obstruction that
+  killed the general-sequence arrangements is defused exactly, and the
+  conductor-multiplicity bookkeeping costs convergent or single-logarithm
+  series. Separately, the modern Chen literature consumes distribution
+  input in well-factorable-weighted form, not max-over-class form — the
+  frozen `bilinearDistribution_obligation` is faithful but strictly
+  stronger than the consumption requires.
+
+- **What the bounded tests found.** The Harper reconstruction (WS3): the
+  `log³Q` budget structure is coherent (one log for τ-multiplicity, one
+  dyadic, one for φ-weights — the last being machine-checked arithmetic),
+  but the arrangement fails structurally upstream of all bookkeeping — the
+  dilation pieces live on multiples of `e`, a population disjoint from
+  every coprime class, so Harper's literal input cannot control them. The
+  notes' "routine translation" is therefore non-mechanical at best. The
+  additive route (WS4): documented kill — the input-transfer obstruction is
+  invariant under the change of frame, and the Ramanujan correction's
+  propagation remains unmapped.
+
+- **The decision: adopt the K-frame.** Criterion-by-criterion under the
+  reviewer's rule (weakest assumptions, exact strength, shortest defensible
+  path — never code reuse): the K-frame assumes nothing the Chen input
+  does not already need, delivers exactly the consumed strength, and every
+  mechanism piece exists in written literature. Consequences registered:
+  the input interface re-pinned in restriction-aware well-factorable form;
+  no obligations registered or adjusted in this brief.
+
+- **The honesty frame, unchanged.** Nothing in this brief is a theorem;
+  nothing distributional is proved; there is no new lower bound for prime
+  pairs or prime tuples; no Sophie Germain infinitude consequence exists or
+  is approached. **The Brun survivor lower bound remains the project's
+  only unconditional lower-bound result.**
+

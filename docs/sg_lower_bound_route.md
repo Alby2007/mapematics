@@ -877,3 +877,18 @@ consumable through any written proof — a finding, not a defect. The
 re-scoping options are with the reviewer (§14.11.3). The Brun survivor
 lower bound remains the project's only unconditional lower-bound result.
 Pointer note only.
+
+### 4.5n Bridge note (2026-12-23, Brief 59)
+
+Brief 59 made the frame decision for the type-II distribution input — audit
+only, no Lean file touched. **Decision: adopt the K-frame** — Koukoulopoulos'
+Theorem 26.6 bilinear machinery (whose sole non-elementary input, the
+primitive character large sieve, the project already machine-checks) plus
+convolution factorization, which defuses the Brief-55/58 dilation
+obstruction exactly; input pinned in restriction-aware well-factorable form
+matching the modern Chen literature (Matomäki–Shao Hypothesis 6.3 shape).
+The Harper reconstruction was found structurally obstructed (the dilation
+pieces are population-invisible to coprime-class input), the additive route
+killed in bounded attempt. Nothing distributional is proved; the Brun
+survivor lower bound remains the project's only unconditional lower-bound
+result. Details: `docs/sg_character_large_sieve.md` §15. Pointer note only.

@@ -3772,3 +3772,24 @@ eventual type-I/Siegel–Walfisz derivation naturally produces.
 *Delivery status: draft only. Sending requires the reviewer's explicit
 approval and an available channel; it is not this brief's act, and nothing
 has been or will be posted without that approval.*
+
+
+## §11d Obligation-register update (Brief 59, after WS5)
+
+**No registrations, no adjustments — verification recorded per the freeze
+protocol.** The frame decision (§15.8) bears on the obligation register in
+exactly one way, recorded here without action: the frozen
+`bilinearDistribution_obligation` is faithful to Harper's statement (Brief
+58, unchanged this brief) but max-shaped — strictly stronger than the
+consumption the K-frame path actually requires, and oriented at a mechanism
+(the variance-improvement route) that the bounded test found obstructed at
+the literal input. It is not ill-formed and not contradicted; it remains a
+correct registration of what the literature claims. The K-frame path does
+not pass through it. Whether a well-factorable-weighted replacement
+obligation should be registered — and in what exact shape — is the next
+brief's scoping decision, taken with knowledge of the exact input interface
+the Chen derivation will need; registering it now would preempt that pin.
+`coprimeVarianceLargeSieve_obligation` remains discharged (Brief 57); the
+Brief-52 character obligations remain discharged; `bilinearDistribution_obligation`
+and the canonical sharp `largeSieve_obligation` remain open and unchanged.
+No Lean file was created or modified anywhere in this brief.
