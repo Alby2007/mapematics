@@ -3178,3 +3178,183 @@ shape the re-scoping selects.
 `gaussSumNormPrimitive_obligation`, `conductorReorganization_obligation`
 remain discharged (Brief 52); `bilinearDistribution_obligation` and the
 canonical sharp `largeSieve_obligation` remain open, exactly as registered.
+
+
+---
+
+# §15 Brief 59 — the frame decision: four routes to the type-II input, compared on evidence
+
+*Audit and analysis only. No proof of any step is formalized in this brief;
+no Lean file is touched; nothing distributional advances; the honesty frame
+is unchanged. Every statement is literature extraction with exact citations,
+paper-level analysis honestly marked, or a decision record.*
+
+## §15.1 WS1 — Koukoulopoulos' Theorem 26.6, extracted completely
+
+**Statement** [GSM 203 preliminary author PDF, p. 283, verbatim]: Let `f`
+and `g` be arithmetic functions supported on `[1,M]` and `[1,N]`. For
+`x, Q ≥ 1`,
+
+```
+Σ_{q≤Q} Σ*_{χ mod q} (q/φ(q)) · max_{y≤x} | Σ_{n≤y} (f∗g)(n)χ(n) |
+   ≪ ( √(MN) + √(MQ) + √(NQ) + Q² ) · (log x) · ‖f‖₂ ‖g‖₂
+```
+
+where `*` runs over primitive characters and the norms are the ℓ² norms of
+the coefficient sequences.
+
+**Coefficient and sequence hypotheses**: none beyond arbitrary complex-valued
+arithmetic functions with the stated supports — a completely general
+sequence pair. No coprimality restriction, no multiplicativity, no
+equidistribution input, no positivity.
+
+**The proof, step by step** [pp. 283–284, extracted in full]:
+
+1. *Support reduction*: since only `n ≤ x` matter, replace `f` by
+   `f·1_{[1,x]}` etc., so `M, N ≤ x` without loss. Trivial.
+2. *The obstacle, verbatim*: the variables are tangled in the convolution
+   indicator `1_{mn≤y}`, and the maximum over `y` must be handled. Both are
+   resolved "simultaneously by an application of Perron's inversion formula."
+3. *Discretization*: `mn ≤ y` iff `mn ≤ ⌊y⌋ + 1/2`, so the max reduces to
+   half-integer values `y = k + 1/2`, and then `|y − mn| ≥ 1/2` for all
+   integers `m,n` — the log-in denominator of Perron's error is bounded below
+   by `≫ 1/x`.
+4. *Perron truncation* [Lemma 7.1, exact statement extracted in §15.3 below]
+   with `α = 1/log x`, `T = x²`:
+   ```
+   Σ_{m,n} f(m)χ(m)g(n)χ(n)1_{mn≤y}
+     = (1/2π) ∫_{-x²}^{x²} F_t(χ)G_t(χ) · y^{α+it}/(α+it) dt
+       + O( x⁻¹ Σ_m|f(m)| Σ_n|g(n)| )
+   ```
+   where `F_t(χ) = Σ_{m≤M} f(m)χ(m)/m^{α+it}`, `G_t` likewise. — **The
+   decisive structural move: the twists `1/m^{α+it}` are absorbed into the
+   coefficients.** The twisted sequence `c_m = f(m)/m^{α+it}` is just
+   another complex sequence, and its ℓ² norm is at most `‖f‖₂` because
+   `|m^{−α−it}| = m^{−α} ≤ 1`. Nothing about the sequence is used.
+5. *Error control*: `Σ_m|f(m)| ≤ x^{1/2}‖f‖₂` by Cauchy–Schwarz (using
+   `M ≤ x`), so the error term is `O(‖f‖₂‖g‖₂)` after the `x⁻¹` factor.
+   Elementary.
+6. *y-independence*: `|y^{α+it}| ≪ 1` and `|α+it| ≍ max{α,|t|}`, so the
+   right side no longer depends on `y` — the max over `y` is discharged
+   exactly here.
+7. *The first moment becomes two second moments*: for each fixed `t`,
+   ```
+   Σ_{q≤Q}Σ*_{χ} (q/φ(q))·|F_t(χ)|·|G_t(χ)|
+      ≤ √( Σ(q/φ)Σ*|F_t|² ) · √( Σ(q/φ)Σ*|G_t|² )
+      ≪ √( (M+Q²)(N+Q²) ) · ‖f‖₂‖g‖₂
+   ```
+   by Cauchy–Schwarz and **two applications of Theorem 25.15 — one to the
+   twisted `f`-sequence, one to the twisted `g`-sequence**. This is the only
+   sieve input in the entire proof.
+8. *The t-integral*: `∫_{-x²}^{x²} dt/max{α,|t|} ≪ log x` — one logarithm,
+   exactly accounted. The `√(M+Q²)(N+Q²)` factor expands to
+   `√(MN) + √(MQ) + √(NQ) + Q²`. ∎
+
+**Delegation inventory — what Theorem 26.6 actually consumes**:
+
+| input | nature | where proved | project status |
+|---|---|---|---|
+| Theorem 25.15, the multiplicative (primitive-character) large sieve, `Σ(q/φ)Σ*|S(χ)|² ≪ (N+Q²)‖c‖²` | general-sequence second moment | proved in the book ch. 25 via the Gauss-sum transfer from the additive sieve 25.11 | **machine-checked, Brief 52 — `characterLargeSieve_holds`, same shape at relaxed constant `πN+Q²`** |
+| Lemma 7.1, Perron truncation `1_{y<1}` contour integral with error `y^{−α}/max{1,T\|log y\|}` | elementary complex analysis, self-contained | proved in the book, end of ch. 7 | not machine-checked; finite classical analysis |
+| Cauchy–Schwarz, dyadic/support bookkeeping | finite algebra | — | machine-checked patterns exist |
+
+**There is no Siegel–Walfisz, no prime-distribution input, and no
+equidistribution hypothesis anywhere in Theorem 26.6 or its proof.** It is
+a general-sequence inequality whose single non-elementary input is the
+character large sieve.
+
+## §15.2 WS1 — Theorem 26.4 and the delegation chain
+
+**Statement** [p. 281, verbatim]: Fix `A, C ≥ 1`. If `x ≥ 3`, `U ∈ [1,x]`,
+`V ∈ [e^{√log x}, x]`, `r ∈ ℕ_{≤x}` and `χ` is a character of modulus
+`q ≤ (log x)^C`, then
+
+```
+max_{√x≤y≤x} | Σ_{n≤y} Λ♭(n)χ(n)1_{(n,r)=1} |  ≪_{A,C}  x/(log x)^A .
+```
+
+- **Coefficient/sequence hypotheses**: the sequence is `Λ♭` — the type-II
+  piece of the von Mangoldt decomposition — **primes-specific, not general**.
+- **The coprimality restriction `1_{(n,r)=1}` is inside the input** — the
+  theorem asserts cancellation in the presence of the restriction directly.
+- **Uniformity**: modulus `q` up to an arbitrary fixed log-power; `r`
+  arbitrary up to `x` with no restriction beyond size — the uniformity in
+  `r` is a strong feature.
+- **Proof status**: NOT fully proved in the book. Verbatim: "The result is
+  proven by a modification of the second part of the proof of Theorem 24.3.
+  First, we open the convolution `Λ♭(n) = Σ_{kℓ=n}(1∗Λ_{>U})(k)μ_{>V}(ℓ)`.
+  Then, we fix the congruence class of `ℓ (mod q)` and use Corollary 13.4.
+  **We leave the details as an exercise.**"
+- **The delegation chain**: Corollary 13.4 [p. 153, verbatim statement]:
+  `Σ_{n≤x, n≡a(q), (n,m)=1} μ(n) ≪ x/(log x)^A` for `q ≤ (log x)^C`,
+  `ω(m) ≤ exp{(log x)^{1−ε}}` — Möbius in arithmetic progressions with a
+  coprimality restriction — proved in the book from Theorem 13.2 (mean
+  values of multiplicative functions, Halász-type machinery) fed by **Theorem
+  12.1 — the Siegel–Walfisz theorem** [p. 131]. This is exactly the
+  classical interface: prime-distribution input at log-power moduli, with
+  the coprimality restriction carried inside.
+
+**Verbatim conclusion for WS1's critical comparison**: the K-frame has two
+independent limbs. The type-II bilinear core (26.6) is general-sequence and
+consumes only the character large sieve. The small-conductor limb (26.4) is
+where prime-distribution input enters, in the shape "multiplicative-function
+sums in classes to log-power moduli, with coprimality restrictions inside."
+
+
+## §15.3 The exact input statements, for the record
+
+**Theorem 25.15** [p. 276, verbatim]: Let `Q ≥ 1`, `H ∈ ℤ`, `N ≥ 1`,
+`c ∈ ℂ^N` windowed at `(H, H+N]`. Then
+
+```
+Σ_{q≤Q} Σ*_{χ mod q} (q/φ(q)) · | Σ_{H<n≤H+N} cₙχ(n) |²  ≪  (N + Q²)·‖c‖₂²
+```
+
+over primitive characters. Proof in the book: for primitive `χ` mod `q` the
+Gauss-sum expansion gives `S×(χ) = (1/G(χ))Σ_{a∈(Z/qZ)*} χ̄(a)S+(a/q)`
+(Theorem 10.3 input), whence `(q/φ(q))Σ*|S×(χ)|² ≤ Σ_{a∈(Z/qZ)*}|S+(a/q)|²`
+using `|G(χ)|² = q` for primitive `χ` and orthogonality in `a`, and the
+additive large sieve Theorem 25.11 finishes. — **This is exactly the
+transfer route the project machine-checked in Briefs 51–52**; the project's
+relaxed constant `πN + Q²` against the book's implicit `(N+Q²)` is absorbed
+in every downstream `≪`.
+
+**Lemma 7.1** [p. 75, verbatim]: uniformly for `y > 0`, `α > 0`, `T ≥ 1`,
+the truncated contour integral `(1/2πi)∫_{Re s=α, |Im s|≤T} y^{−s}/s ds`
+equals `1` for `0 < y < 1` with error `O(y^{−α}/max{1, T|log y|})`, and
+`1/2 + O(α/T)` at `y = 1`. Self-contained contour-shifting; proved at the
+end of ch. 7. No analytic input beyond elementary complex analysis.
+
+## §15.4 WS1 — the hypothesis-by-hypothesis comparison, and the critical question
+
+**Theorem 26.6's complete non-elementary hypothesis inventory** — there is
+exactly one entry:
+
+| # | hypothesis/input of Theorem 26.6 | exact shape required | what supplies it | verdict |
+|---|---|---|---|---|
+| 1 | the primitive-character large sieve, second moment, general sequence | `Σ_{q≤Q}(q/φ(q))Σ*|S(χ)|² ≪ (N+Q²)‖c‖²` for arbitrary windowed complex coefficients | **the project's machine-checked `characterLargeSieve_holds` (Brief 52), same shape at relaxed constant — absorbed in `≪`** | discharged, in hand |
+| 2 | Perron truncation, elementary | Lemma 7.1 shape — contour integral estimate, no analytic input | finite classical analysis; mathlib has the contour machinery; machine-checkable in principle, unmachine-checked at present | elementary, not a distribution input |
+
+**The critical question, verbatim, answered**:
+
+> **Can the project discharge every non-elementary hypothesis of Theorem
+> 26.6 using the distribution inputs it already needs for Chen's theorem?**
+
+**Yes — and vacuously so: Theorem 26.6 has no distribution hypotheses at
+all.** Its unique non-elementary input is the character large sieve, which
+the project already holds machine-checked in exactly the consumed shape.
+No Siegel–Walfisz, no Chen input, no equidistribution hypothesis enters
+Theorem 26.6 or any step of its proof. The answer is not "complete modulo
+Siegel–Walfisz" — it is complete modulo nothing.
+
+**The honest caveat that keeps this in proportion**: Theorem 26.6 is a
+*character-sum* estimate, not a class-deviation estimate. The project's
+type-II target (the frozen `bilinearDistribution_obligation` shape, or the
+Chen-input shape) is the maximum over coprime classes of a bilinear
+deviation. The bridge between the two objects — orthogonality expansion,
+conductor regrouping, the coprimality restriction — is exactly where Brief
+58's missing piece lives. Whether the K-frame's bridge avoids that missing
+piece is not a question about Theorem 26.6; it is the question of WS2, and
+it is answered there. What WS1 establishes is that the bilinear sieve core
+itself is entirely in hand — if any bridge exists whose other inputs are
+elementary, the K-frame bypasses the missing Harper argument completely.
