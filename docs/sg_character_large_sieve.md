@@ -4117,3 +4117,146 @@ Brief-48 consumption-side catalogue (`wellFactorableBV_obligation` and
 siblings) is unchanged and now exactly junctioned to the supply side
 through this brief's audit. No frozen obligation was modified anywhere in
 this brief.
+
+## §17 Brief 61 — the type-II character-sum estimate, machine-checked in the form the proof gives
+
+Brief 61 is a proof brief: it machine-checked the proof of Koukoulopoulos'
+Theorem 26.6 following the fixed §15.1 arrangement literally, end to end,
+with zero `sorry` and no rearrangement. The honesty frame is unchanged and
+load-bearing: **this is a general-sequence inequality, not a distribution
+estimate, with no prime content anywhere** — the objects are arbitrary
+finite-support arithmetic functions, and nothing in the statement or the
+proof mentions primes. The Brun survivor lower bound remains the project's
+only unconditional lower-bound result.
+
+### §17.1 The proved endpoint
+
+`typeIICharacterSum_holds_QsqrtM`
+(`lean/PsiQ2/SophieGermain/LowerBound/TypeII.lean`): for
+`1 ≤ M`, `1 ≤ N`, `2 ≤ x`, `1 ≤ Q` and `f g : ℕ → ℂ` supported on
+`[1, M]`, `[1, N]`,
+
+```
+Σ_{q≤Q} (q/φ(q)) Σ*_{χ mod q} max_{y≤x} ‖Σ_{n≤y} (f∗g)(n)χ(n)‖
+  ≤ 150 · (√(MN) + Q√M + Q√N + Q²) · (log x) · ‖f‖₂ · ‖g‖₂
+```
+
+the sum over primitive characters only, the constant **150 explicit** —
+there is no `∃ C` anywhere in the machine-checked statement. The sole
+non-elementary input is the machine-checked character large sieve
+`characterLargeSieve_holds` (Brief 52, relaxed constant — immaterial to
+the `≪`-shape, exactly as the Brief-60 dependency map recorded), applied
+twice per `t` through the twisted second moment.
+
+### §17.2 The bracket discrepancy — the frozen obligation is not discharged
+
+The frozen `typeIICharacterSum_obligation` (Brief 60) carries the bracket
+`√(MN) + √(MQ) + √(NQ) + Q²`. What the proof arrangement produces is the
+bracket `√(MN) + Q√M + Q√N + Q²` — weaker since `Q√M ≥ √(MQ)` for
+`Q ≥ 1`. The reviewer's independent numerical test
+(`review/independent_scoring/typeII-bracket-test.py`), using only rigorous
+lower bounds on the left-hand side with a primitive-character test
+sequence, found the ratio against the frozen bracket rising with `Q`
+(0.096, 0.104, 0.124, 0.141 at `Q = 20, 40, 60, 80`, consistent with the
+heuristic growth `√Q/log Q`) while the ratio against the `Q√M` form stays
+flat (0.028, 0.021, 0.020, 0.019) — the frozen form is very probably false
+as written, for every constant.
+
+The source was re-opened for this brief. Theorem 26.6, book page 283
+(GSM 203; the statement page, PDF page index 293 of the preliminary
+version in circulation), prints the bracket
+
+> `(√MN + √M Q + √N Q + Q²)(log x)‖f‖₂‖g‖₂`
+
+with the second and third radicals' vinculums extending over `M` and `N`
+**only** — verified at the glyph level: the vinculum over the first
+radical covers both letters `MN`; the vinculum over the second ends before
+the `Q` glyph begins, and likewise for the third. The verbatim reading is
+therefore `Q` outside the radical — `√(MN) + Q√M + Q√N + Q²` — exactly
+what the proof's own expansion `√((M+Q²)(N+Q²))` produces (proof, same
+page) and what is machine-checked here. The extraction that fed the
+frozen obligation misread the vinculum extents.
+
+**`typeIICharacterSum_obligation` is not discharged — not in this brief,
+not anywhere — and nothing downstream was touched.** How the frozen
+obligation and its consumers are corrected is the reviewer's decision;
+the consumption audit (the typed junction of Brief 60) may be affected,
+so the correction is deferred to a later brief rather than improvised
+here.
+
+### §17.3 The explicit constant, with its derivation
+
+The constant 150 is not fitted; it is collected:
+
+1. **The main term.** `maxTruncated_le_uniform` contributes the per-pair
+   factor `e²/2π` times the `t`-integral; `integral_inv_max_le` gives
+   `∫_{-x²}^{x²} dt/max{1/log x, |t|} ≤ 2 + 6 log x ≤ 9 log x` for
+   `x ≥ 2` (since `log x ≥ log 2 > 0.693 > 2/3`,
+   `two_add_six_log_le_nine_log`). The twisted first moment contributes
+   `√((Q²+2π⌊M'/2⌋)(Q²+2π⌊N'/2⌋))` times the `ℓ²` factors, which relaxes
+   to `√((Q²+πM)(Q²+πN)) ≤ π·(√(MN) + Q√M + Q√N + Q²)` through the
+   truncation `M' = min(M, x)`, the floor bound `2⌊M'/2⌋ ≤ M`, and the
+   square-root expansion (`sqrt_sieve_factor_le` — with the
+   vinculum-corrected bracket appearing exactly). Coefficient:
+   `(e²/2π) · 9 · π = (9/2)e² ≈ 33.2508`.
+2. **The Perron error.** The per-pair error `8e²(x+½)/x²` summed over the
+   weighted primitive characters: the primitive count is at most `φ(q)`
+   per modulus (`primitive_char_card_le`, mathlib's cardinality theory for
+   Dirichlet characters at `HasEnoughRootsOfUnity ℂ`), so the moduli sum
+   to at most `Q²` copies of the error. Cauchy–Schwarz converts the first
+   moments, `√(M'N') ≤ x` absorbs the lengths, and `(x+½)/x ≤ 5/4` for
+   `x ≥ 2` gives the `10e²` shape (`typeII_error_sum_le`). Conversion into
+   the `log x` form multiplies by `log x/log 2 ≤ log x / 0.693` —
+   coefficient `10e²/log 2 ≈ 106.587`.
+3. **The sum.** `(9/2)e² + 10e²/log 2 ≈ 139.84 ≤ 150`
+   (`typeII_constants_le_150`, machine-checked from `exp 1 < 2.7182818286`
+   and `log 2 > 0.6931471803` with slack: the pieces are bounded
+   separately by `34` and `107`).
+
+### §17.4 The construction record, per workstream
+
+- **WS1 — the truncated Perron lemma** (`lean/PsiQ2/Analytic/Perron.lean`,
+  about 1500 lines): `perron_lemma` — for `0 < y`, `y ≠ 1`, `0 < α`,
+  `1 ≤ T`, the mean `perronMean y α T` differs from `1_{y<1}` by at most
+  `2·exp(−α log y)/max(1, T|log y|)`, with `perronMean_one_sub_half`
+  covering `y = 1`. The proof is contour deformation on the rectangle
+  with the removable singularity peeled off (`perronRemovable`, the
+  update-of-`(exp w − 1)/w` construction), the horizontal and vertical
+  boundary estimates by FTC on line segments, and the arctan elementary
+  calculus — no contour-integration machinery beyond what the project
+  already held. Verified by the reviewer from a fresh clone at the
+  Brief-61 checkpoint protocol.
+- **WS2 — truncation and expansion** (`TypeII.lean`): support reduction
+  (`truncAt`, `maxTruncatedCharSum_truncAt`, `sum_norm_sq_truncAt_le`,
+  `support_truncAt`); the half-integer discretization
+  (`log_separation_half`, `numerator_bound`); the hyperbola rearrangement
+  (`convC_truncated_eq_double_sum`); the twisted sums and the rectangle
+  factorization; the per-pair Perron error `8e²Y/x²`
+  (`per_pair_perron_error`); the expansion `mainTerm_eq_integral`
+  (equation 26.12 verbatim).
+- **WS3 — the mean-square assembly**: `maxTruncated_le_uniform` (per
+  `(q,χ)`); `sum_norm_icc_le`; the twist absorption
+  `twistExp_norm_le_one`; `twisted_second_moment` (the sieve application);
+  `twisted_first_moment_le` (the per-`t` first moment);
+  `twisted_integrand_integrable`; the `t`-integral `integral_inv_max_le`
+  by piecewise FTC with the evenness reduction.
+- **WS4 — the final assembly**: `primitive_char_card_le`,
+  `typeII_error_sum_le`, `typeII_main_sum_le` (the interchange moving the
+  finite `(q,χ)`-sum inside the `t`-integral, the pointwise first-moment
+  bound, the integral comparison), `first_moment_factor_relax` (the
+  bracket expansion), `typeII_constants_le_150`, and the endpoint
+  `typeIICharacterSum_holds_QsqrtM`.
+
+### §17.5 Obligation-register update (Brief 61)
+
+| Obligation | Status after Brief 61 |
+|---|---|
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | **Open — not discharged.** The frozen bracket `√(MN) + √(MQ) + √(NQ) + Q²` misread the source's vinculum extents and is very probably false as written (§17.2). The proved form is `typeIICharacterSum_holds_QsqrtM` — same binders and hypotheses, bracket `√(MN) + Q√M + Q√N + Q²`, explicit constant 150. Correction of the frozen obligation and its downstream consumers deferred to a later brief by reviewer decision. |
+| `bilinearDistribution_obligation` | **Open** — untouched. |
+| canonical `largeSieve_obligation` | **Open** — untouched. |
+| `smallConductorInput_obligation` | **Open** — untouched; the genuine analytic input of the K-frame, unchanged by anything in this brief. |
+| `coprimeVarianceLargeSieve_obligation` and the Brief-52 character obligations | Discharged previously; unchanged. |
+
+No frozen statement was modified anywhere in this brief; the new
+declarations were added alongside the frozen material exactly as the
+established discipline requires.

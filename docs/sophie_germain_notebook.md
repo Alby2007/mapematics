@@ -2275,3 +2275,88 @@ result.
   distribution estimate is advanced; no Sophie Germain infinitude
   consequence exists or is approached.
 
+
+## Brief 61 — the type-II character-sum estimate, machine-checked in the form the proof gives
+
+Brief 61 was a proof brief: it machine-checked Koukoulopoulos' Theorem 26.6
+proof — the type-II character-sum estimate — following the fixed §15.1
+arrangement line by line. The honesty frame is unchanged and bears
+repeating in full: **this is a general-sequence inequality, not a
+distribution estimate, with no prime content anywhere** — `f` and `g` are
+arbitrary finite-support arithmetic functions, nothing in the statement or
+the proof mentions primes, and nothing about Sophie Germain pairs is
+advanced. The Brun survivor lower bound remains the project's only
+unconditional lower-bound result.
+
+- **The proved endpoint**
+  (`lean/PsiQ2/SophieGermain/LowerBound/TypeII.lean`):
+  `typeIICharacterSum_holds_QsqrtM` — for `1 ≤ M`, `1 ≤ N`, `2 ≤ x`,
+  `1 ≤ Q` and `f g : ℕ → ℂ` supported on `[1, M]`, `[1, N]`,
+
+  ```
+  Σ_{q≤Q} (q/φ(q)) Σ*_{χ mod q} max_{y≤x} ‖Σ_{n≤y} (f∗g)(n)χ(n)‖
+    ≤ 150 · (√(MN) + Q√M + Q√N + Q²) · (log x) · ‖f‖₂ · ‖g‖₂
+  ```
+
+  with the constant **150 explicit**: the Perron main term contributes
+  `(e²/2π)·9·π = (9/2)e² ≈ 33.25` through the sieve-factor expansion and
+  the logarithmic integral `∫_{-x²}^{x²} dt/max{1/log x, |t|} ≤ 2 + 6 log x
+  ≤ 9 log x`; the Perron error contributes `10e²/log 2 ≈ 106.59` after the
+  truncated lengths are absorbed by `√(M'N') ≤ x`, the factor
+  `(x + ½)/x ≤ 5/4`, and the conversion of the error into the `log x`
+  shape through `log x ≥ log 2`; the sum `≈ 139.84` is bounded by 150
+  (`typeII_constants_le_150`). The sole non-elementary input is the
+  machine-checked character large sieve `characterLargeSieve_holds`,
+  applied twice per `t` through the twisted second moment
+  `twisted_second_moment` — exactly the input inventory the Brief-60
+  dependency map predicted.
+
+- **The bracket discrepancy, recorded plainly.** The frozen
+  `typeIICharacterSum_obligation` (Brief 60) carries the bracket
+  `√(MN) + √(MQ) + √(NQ) + Q²`. What the proof arrangement produces is the
+  weaker bracket `√(MN) + Q√M + Q√N + Q²` — the expansion of
+  `√((Q²+πM)(Q²+πN))`. The reviewer's numerical test found the frozen form
+  very probably false as written (the ratio against it grows like
+  `√Q/log Q` on a primitive-character test sequence). The source was
+  re-opened for this brief: Theorem 26.6, book page 283 (GSM 203), states
+  the bracket with the second and third radicals' vinculums extending over
+  `M` and `N` only — the verbatim reading is
+
+  > `(√MN + √M Q + √N Q + Q²)(log x)‖f‖₂‖g‖₂`
+
+  — that is, `Q` *outside* the radical, matching what the proof's own
+  expansion produces and what is machine-checked here. The extraction that
+  fed the frozen obligation misread the vinculum extents. **`typeIICharacterSum_obligation`
+  is not discharged — not here, not anywhere** — and nothing downstream
+  was touched; how the frozen obligation and its consumers are corrected
+  is the reviewer decision the checkpoint protocol assigned to the next
+  brief.
+
+- **What was machine-checked, in arrangement order** (all in
+  `TypeII.lean` unless noted): the truncated Perron lemma
+  (`perron_lemma`, `perronMean_one_sub_half`, `Analytic/Perron.lean`) —
+  contour deformation with the removable singularity peeled off, the
+  horizontal/vertical boundary estimates, and the arctan elementary
+  calculus, with no contour integration machinery beyond FTC on line
+  segments; the support reduction, the half-integer discretization, the
+  hyperbola rearrangement, and the rectangle factorization (WS2);
+  `mainTerm_eq_integral` (equation 26.12), the per-pair error
+  `8e²Y/x²`, `maxTruncated_le_uniform`; the Cauchy–Schwarz first moment,
+  the twist absorption `twistExp_norm_le_one`, and the sieve application
+  `twisted_second_moment` giving `twisted_first_moment_le`; the
+  `t`-integral `integral_inv_max_le` by piecewise FTC; and the final
+  assembly — the primitive character count `primitive_char_card_le`
+  (at most `φ(q)` per modulus, mathlib's cardinality theory), the error
+  sum `typeII_error_sum_le`, the interchange `typeII_main_sum_le` moving
+  the finite `(q,χ)`-sum inside the `t`-integral, the relaxation
+  `first_moment_factor_relax` opening `√((Q²+πM)(Q²+πN))` into the
+  four-term bracket times `π`, and the constant comparison.
+
+- **Costing against the 1500–3000 estimate.** The Perron workstream
+  (WS1) landed within its 500–1000 sub-estimate; the engine workstreams
+  (WS2–WS4) brought `TypeII.lean` to about 2800 lines, inside the
+  1500–3000 bracket with the fixed arrangement followed literally and no
+  rearrangement anywhere. The compile friction was concentrated where the
+  costing predicted: the integrability bookkeeping of the
+  finite-sum/integral interchange, and association-normalization in the
+  constant-collection algebra.

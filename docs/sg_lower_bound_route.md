@@ -905,3 +905,20 @@ Costing: 26.6 core 1500–3000 lines, Perron dominant; first-theorem
 candidate `typeIICharacterSum_obligation`. Nothing distributional proved;
 the Brun survivor lower bound remains the only unconditional lower-bound
 result. Details: `docs/sg_character_large_sieve.md` §16. Pointer note only.
+
+
+### 4.5p Bridge note (2026-12-23, Brief 61)
+
+Brief 61 machine-checked the Theorem 26.6 proof: the type-II
+character-sum estimate in the form the arrangement gives,
+`typeIICharacterSum_holds_QsqrtM` with bracket `√(MN) + Q√M + Q√N + Q²`
+and explicit constant 150, its sole non-elementary input the
+machine-checked character large sieve. The frozen
+`typeIICharacterSum_obligation` is **not** discharged: its bracket
+`√(MN) + √(MQ) + √(NQ) + Q²` is strictly stronger than what the proof
+gives and very probably false as written; the source (book p. 283) reads
+with `Q` outside the radicals. A general-sequence inequality, not a
+distribution estimate, no prime content. Nothing distributional is
+proved; the Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §17.
+Pointer note only.
