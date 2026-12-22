@@ -7,7 +7,9 @@ This module machine-checks Vaughan's identity — Lemma 23.1 of Koukoulopoulos
 (GSM 203, book page 237), extracted verbatim in `docs/sg_character_large_sieve.md`
 §19.1 — as exact algebra of arithmetic functions, together with the
 coprimality factorization and the dyadic decomposition of `Λ♭` that feed the
-type-II engine (`typeIICharacterSumCorrected_holds`, Brief 62).
+type-II engine (`typeIICharacterSumCorrected_holds`, Brief 62). It closes with
+Corollary 26.7 (book page 285), the engine applied block by block
+(`corollary26_7_holds`, explicit constant `1800`).
 
 **Honesty frame, unchanged.** Vaughan's identity is an exact algebraic
 identity of finite divisor sums. It is not a prime-distribution result, and
@@ -1300,6 +1302,362 @@ theorem maxTruncated_decomposition_le (q x : ℕ) (U V : ℝ) (r : ℕ)
             dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n * χ (n : ZMod q)‖) hy
 
 end WindowedComparison
+
+section Corollary267
+
+attribute [local instance] Classical.propDecidable
+
+/-! ## Corollary 26.7
+
+Koukoulopoulos, Corollary 26.7 (GSM 203, book page 285, recorded in §19.1):
+for `x, Q ≥ 2`, `U, V ∈ [1, x]` and `r ∈ ℕ`,
+
+```
+Σ_{q≤Q} (q/φ(q)) Σ*_χ S_r(x, χ) ≪ (x + Qx/√U + Qx/√V + Q²√x)·(log x)³.
+```
+
+The engine `typeIICharacterSum_holds_QsqrtM` is applied once per dyadic block,
+with `M = 2^j` and `N = ⌊x/2^{j−1}⌋`, and the blocks are summed by counting
+them. The book obtains one fewer logarithm on the two middle terms through
+geometric series; its stated bound carries `(log x)³` on every term, which the
+crude count already gives, so no geometric series is used here.
+
+Everything below is an inequality about the sequence `Λ♭`, resting only on the
+general-sequence engine. It is not a distribution estimate, and nothing about
+primes follows from it. -/
+
+/-- **`α_j` vanishes on blocks below `U`** — if `2^j ≤ U` then every `k` in
+the block is at most `U`, where `1 ∗ Λ_{>U}` is zero. -/
+theorem vaughanAlpha_eq_zero_of_pow_le (U : ℝ) (r j k : ℕ) (h : (2:ℝ)^j ≤ U) :
+    vaughanAlpha U r j k = 0 := by
+  by_cases hk : k ≤ 2^j
+  · have hkR : (k : ℝ) ≤ (2:ℝ)^j := by exact_mod_cast hk
+    unfold vaughanAlpha
+    rw [oneConvTruncMangoldtAbove_eq_zero_of_le U (hkR.trans h), zero_mul, zero_mul]
+  · apply vaughanAlpha_eq_zero_of_not_mem
+    rw [Finset.mem_Icc]
+    exact fun hcon => hk hcon.2
+
+/-- **`β_j` vanishes on blocks whose cut-off is below `V`** — if
+`⌊x/2^{j−1}⌋ ≤ V` then every `ℓ` in range is at most `V`, where `μ_{>V}` is
+zero. -/
+theorem vaughanBeta_eq_zero_of_le (V : ℝ) (r x j ℓ : ℕ)
+    (h : ((x / 2^(j-1) : ℕ) : ℝ) ≤ V) : vaughanBeta V r x j ℓ = 0 := by
+  by_cases hℓ : ℓ ≤ x / 2^(j-1)
+  · have hℓR : (ℓ : ℝ) ≤ ((x / 2^(j-1) : ℕ) : ℝ) := by exact_mod_cast hℓ
+    have hμ : truncMoebiusAbove V ℓ = 0 := by
+      unfold truncMoebiusAbove
+      exact ite_eq_right (not_lt.mpr (hℓR.trans h))
+    unfold vaughanBeta
+    rw [hμ, zero_mul, zero_mul]
+  · apply vaughanBeta_eq_zero_of_not_mem
+    rw [Finset.mem_Icc]
+    exact fun hcon => hℓ hcon.2
+
+/-- **A non-contributing block has zero maximum** — when `2^j ≤ U` or
+`⌊x/2^{j−1}⌋ ≤ V`, one of the two factors vanishes identically, hence so do the
+convolution and its maximal twisted sum. -/
+theorem maxTruncatedCharSum_vaughan_block_eq_zero (q x r j : ℕ) (U V : ℝ)
+    (χ : DirichletCharacter ℂ q)
+    (h : (2:ℝ)^j ≤ U ∨ ((x / 2^(j-1) : ℕ) : ℝ) ≤ V) :
+    maxTruncatedCharSum q x
+      (dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j)) χ = 0 := by
+  have hconv : ∀ n, dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j) n = 0 := by
+    intro n
+    unfold dirichletConvC
+    apply Finset.sum_eq_zero
+    intro k _
+    rcases h with h | h
+    · rw [vaughanAlpha_eq_zero_of_pow_le U r j k h, zero_mul]
+    · rw [vaughanBeta_eq_zero_of_le V r x j _ h, mul_zero]
+  unfold maxTruncatedCharSum
+  simp only [hconv, zero_mul, Finset.sum_const_zero, norm_zero]
+  exact Finset.sup'_const _ _
+
+/-- **The natural-division product** — `2^{j−1}·⌊x/2^{j−1}⌋ ≤ x`, in `ℝ`. -/
+theorem two_pow_pred_mul_div_le (x j : ℕ) :
+    (2:ℝ)^(j-1) * ((x / 2^(j-1) : ℕ) : ℝ) ≤ (x : ℝ) := by
+  have h : 2^(j-1) * (x / 2^(j-1)) ≤ x := Nat.mul_div_le x (2^(j-1))
+  exact_mod_cast h
+
+/-- **The block area** — `2^j·⌊x/2^{j−1}⌋ ≤ 2x` for `j ≥ 1`. -/
+theorem two_pow_mul_div_le (x j : ℕ) (hj : 1 ≤ j) :
+    (2:ℝ)^j * ((x / 2^(j-1) : ℕ) : ℝ) ≤ 2 * (x : ℝ) := by
+  have hpow : (2:ℝ)^j = 2 * (2:ℝ)^(j-1) := by exact_mod_cast pow_two_eq_two_mul_pred j hj
+  rw [hpow, mul_assoc]
+  exact mul_le_mul_of_nonneg_left (two_pow_pred_mul_div_le x j) (by norm_num)
+
+/-- **The block index against the logarithm** — `j·log 2 ≤ 2·log x` for every
+`j ≤ ⌊log₂ x⌋ + 1` and `x ≥ 2`. -/
+theorem block_index_mul_log_two_le (x j : ℕ) (hx : 2 ≤ x) (hj : j ≤ Nat.log 2 x + 1) :
+    (j : ℝ) * Real.log 2 ≤ 2 * Real.log x := by
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have h2x : Real.log 2 ≤ Real.log x :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hx)
+  have hL : (Nat.log 2 x : ℝ) ≤ Real.log x / Real.log 2 := by
+    have h := Real.natLog_le_logb x 2
+    simpa [Real.logb] using h
+  have hL' : (Nat.log 2 x : ℝ) * Real.log 2 ≤ Real.log x := (le_div_iff₀ hlog2).mp hL
+  have hjR : (j : ℝ) ≤ (Nat.log 2 x : ℝ) + 1 := by exact_mod_cast hj
+  have hmul := mul_le_mul_of_nonneg_right hjR hlog2.le
+  linarith
+
+/-- **The number of blocks** — `⌊log₂ x⌋ + 1 ≤ 3·log x` for `x ≥ 2`. -/
+theorem block_count_le_three_log (x : ℕ) (hx : 2 ≤ x) :
+    ((Nat.log 2 x + 1 : ℕ) : ℝ) ≤ 3 * Real.log x := by
+  have h := block_index_mul_log_two_le x (Nat.log 2 x + 1) hx le_rfl
+  have hlog2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hn : (0:ℝ) ≤ ((Nat.log 2 x + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+  have hmul := mul_le_mul_of_nonneg_left hlog2.le hn
+  have hxlog : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ x))
+  linarith
+
+/-- **The norm product on one block** —
+`‖α_j‖₂·‖β_j‖₂ ≤ 2·log x·√x`. The two square roots are combined, never split:
+the radicand is `(j·log 2)²·(2^{j−1}·⌊x/2^{j−1}⌋) ≤ (j·log 2)²·x`. -/
+theorem vaughan_norm_product_le (U V : ℝ) (r x j : ℕ) (hx : 2 ≤ x) (hj1 : 1 ≤ j)
+    (hjJ : j ≤ Nat.log 2 x + 1) :
+    Real.sqrt (∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2) *
+        Real.sqrt (∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2) ≤
+      2 * Real.log x * Real.sqrt x := by
+  have hα := vaughanAlpha_sum_norm_sq_le U r j hj1
+  have hβ := vaughanBeta_sum_norm_sq_le V r x j
+  have hjlog : 0 ≤ (j : ℝ) * Real.log 2 :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by norm_num))
+  have hprod : (∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2) *
+      (∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2) ≤
+        ((j : ℝ) * Real.log 2)^2 * (x : ℝ) := by
+    calc (∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2) *
+          (∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2)
+        ≤ ((2:ℝ)^(j-1) * ((j : ℝ) * Real.log 2)^2) * ((x / 2^(j-1) : ℕ) : ℝ) :=
+          mul_le_mul hα hβ (Finset.sum_nonneg fun _ _ => sq_nonneg _) (by positivity)
+      _ = ((j : ℝ) * Real.log 2)^2 * ((2:ℝ)^(j-1) * ((x / 2^(j-1) : ℕ) : ℝ)) := by ring
+      _ ≤ ((j : ℝ) * Real.log 2)^2 * (x : ℝ) :=
+          mul_le_mul_of_nonneg_left (two_pow_pred_mul_div_le x j) (sq_nonneg _)
+  rw [← Real.sqrt_mul (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  calc Real.sqrt ((∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2) *
+          (∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2))
+      ≤ Real.sqrt (((j : ℝ) * Real.log 2)^2 * (x : ℝ)) := Real.sqrt_le_sqrt hprod
+    _ = (j : ℝ) * Real.log 2 * Real.sqrt x := by
+        rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hjlog]
+    _ ≤ 2 * Real.log x * Real.sqrt x :=
+        mul_le_mul_of_nonneg_right (block_index_mul_log_two_le x j hx hjJ)
+          (Real.sqrt_nonneg _)
+
+/-- **A square-root comparison** — `a·W ≤ 4x` with `W > 0` gives
+`√a ≤ 2·√x/√W`. -/
+theorem sqrt_le_two_sqrt_div (a x W : ℝ) (hW : 0 < W) (h : a * W ≤ 4 * x) :
+    Real.sqrt a ≤ 2 * Real.sqrt x / Real.sqrt W := by
+  have hsW : 0 < Real.sqrt W := Real.sqrt_pos.mpr hW
+  rw [le_div_iff₀ hsW, ← Real.sqrt_mul' a hW.le]
+  have h4 : Real.sqrt (4 * x) = 2 * Real.sqrt x := by
+    rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 4),
+      show (4:ℝ) = 2^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]
+  rw [← h4]
+  exact Real.sqrt_le_sqrt h
+
+/-- **The bracket term `√(MN)`** — at most `2·√x`. -/
+theorem vaughan_sqrt_area_le (x j : ℕ) (hj1 : 1 ≤ j) :
+    Real.sqrt ((2:ℝ)^j * ((x / 2^(j-1) : ℕ) : ℝ)) ≤ 2 * Real.sqrt x := by
+  have h := two_pow_mul_div_le x j hj1
+  have hx0 : (0:ℝ) ≤ (x : ℝ) := Nat.cast_nonneg _
+  have h' := sqrt_le_two_sqrt_div ((2:ℝ)^j * ((x / 2^(j-1) : ℕ) : ℝ)) x 1 one_pos
+    (by linarith)
+  simpa using h'
+
+/-- **The bracket term `√M`** — on a block with `V < ⌊x/2^{j−1}⌋`, at most
+`2·√x/√V`. -/
+theorem vaughan_sqrt_M_le (V : ℝ) (x j : ℕ) (hV : 0 < V) (hj1 : 1 ≤ j)
+    (hVj : V < ((x / 2^(j-1) : ℕ) : ℝ)) :
+    Real.sqrt ((2:ℝ)^j) ≤ 2 * Real.sqrt x / Real.sqrt V := by
+  apply sqrt_le_two_sqrt_div _ _ _ hV
+  have h1 : (2:ℝ)^j * V ≤ (2:ℝ)^j * ((x / 2^(j-1) : ℕ) : ℝ) :=
+    mul_le_mul_of_nonneg_left hVj.le (by positivity)
+  have h2 := two_pow_mul_div_le x j hj1
+  have hx0 : (0:ℝ) ≤ (x : ℝ) := Nat.cast_nonneg _
+  linarith
+
+/-- **The bracket term `√N`** — on a block with `U < 2^j`, at most
+`2·√x/√U`. -/
+theorem vaughan_sqrt_N_le (U : ℝ) (x j : ℕ) (hU : 0 < U) (hj1 : 1 ≤ j)
+    (hUj : U < (2:ℝ)^j) :
+    Real.sqrt ((x / 2^(j-1) : ℕ) : ℝ) ≤ 2 * Real.sqrt x / Real.sqrt U := by
+  apply sqrt_le_two_sqrt_div _ _ _ hU
+  have h1 : ((x / 2^(j-1) : ℕ) : ℝ) * U ≤ ((x / 2^(j-1) : ℕ) : ℝ) * (2:ℝ)^j :=
+    mul_le_mul_of_nonneg_left hUj.le (Nat.cast_nonneg _)
+  have h2 := two_pow_mul_div_le x j hj1
+  have hx0 : (0:ℝ) ≤ (x : ℝ) := Nat.cast_nonneg _
+  linarith
+
+/-- **The block arithmetic** — the engine's right-hand side with each factor
+replaced by its bound, as a statement about nonnegative reals only. -/
+theorem vaughan_block_arith (Q s tV tU A B C L P : ℝ) (hQ : 0 ≤ Q) (hs : 0 ≤ s)
+    (hL : 0 ≤ L) (hP0 : 0 ≤ P) (hA0 : 0 ≤ A)
+    (hB0 : 0 ≤ B) (hC0 : 0 ≤ C) (hA : A ≤ 2 * s) (hB : B ≤ 2 * s * tV)
+    (hC : C ≤ 2 * s * tU) (hP : P ≤ 2 * L * s) :
+    150 * (A + Q * B + Q * C + Q^2) * L * P ≤
+      600 * (s^2 + Q * s^2 * tV + Q * s^2 * tU + Q^2 * s) * L^2 := by
+  have hbr : A + Q * B + Q * C + Q^2 ≤
+      2 * s + Q * (2 * s * tV) + Q * (2 * s * tU) + Q^2 := by
+    have h1 := mul_le_mul_of_nonneg_left hB hQ
+    have h2 := mul_le_mul_of_nonneg_left hC hQ
+    linarith
+  have hbr0 : 0 ≤ A + Q * B + Q * C + Q^2 := by positivity
+  have hslack : 0 ≤ 300 * L^2 * Q^2 * s := by positivity
+  calc 150 * (A + Q * B + Q * C + Q^2) * L * P
+      ≤ 150 * (2 * s + Q * (2 * s * tV) + Q * (2 * s * tU) + Q^2) * L * (2 * L * s) := by
+        apply mul_le_mul _ hP hP0
+        · exact mul_nonneg (mul_nonneg (by norm_num) (hbr0.trans hbr)) hL
+        · exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hbr (by norm_num)) hL
+    _ ≤ 600 * (s^2 + Q * s^2 * tV + Q * s^2 * tU + Q^2 * s) * L^2 := by
+        linarith
+
+/-- **Corollary 26.7, one contributing block** — on a block with `U < 2^j` and
+`V < ⌊x/2^{j−1}⌋`, the engine gives
+`600·(x + Qx/√V + Qx/√U + Q²√x)·(log x)²`. -/
+theorem corollary26_7_block_le (x Q r j : ℕ) (U V : ℝ) (hx : 2 ≤ x) (hQ : 1 ≤ Q)
+    (hU : 0 < U) (hV : 0 < V) (hj1 : 1 ≤ j) (hjJ : j ≤ Nat.log 2 x + 1)
+    (hUj : U < (2:ℝ)^j) (hVj : V < ((x / 2^(j-1) : ℕ) : ℝ)) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          maxTruncatedCharSum q x
+            (dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j)) χ
+      ≤ 600 * ((x : ℝ) + (Q : ℝ) * x / Real.sqrt V + (Q : ℝ) * x / Real.sqrt U +
+          (Q : ℝ)^2 * Real.sqrt x) * (Real.log x)^2 := by
+  have hN : 1 ≤ x / 2^(j-1) := by
+    have h : (0:ℝ) < ((x / 2^(j-1) : ℕ) : ℝ) := hV.trans hVj
+    exact_mod_cast h
+  have hM : 1 ≤ 2^j := Nat.one_le_pow _ _ (by norm_num)
+  have hengine := typeIICharacterSum_holds_QsqrtM (2^j) (x / 2^(j-1)) x Q hM hN hx hQ
+    (vaughanAlpha U r j) (vaughanBeta V r x j)
+    (fun k hk => vaughanAlpha_eq_zero_of_not_mem U r j k hk)
+    (fun ℓ hℓ => vaughanBeta_eq_zero_of_not_mem V r x j ℓ hℓ)
+  have hcast : (((2^j : ℕ)) : ℝ) = (2:ℝ)^j := by norm_num
+  rw [hcast] at hengine
+  refine hengine.trans ?_
+  have hL : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ x))
+  have hB : Real.sqrt ((2:ℝ)^j) ≤ 2 * Real.sqrt x * (Real.sqrt V)⁻¹ := by
+    rw [← div_eq_mul_inv]
+    exact vaughan_sqrt_M_le V x j hV hj1 hVj
+  have hC : Real.sqrt ((x / 2^(j-1) : ℕ) : ℝ) ≤ 2 * Real.sqrt x * (Real.sqrt U)⁻¹ := by
+    rw [← div_eq_mul_inv]
+    exact vaughan_sqrt_N_le U x j hU hj1 hUj
+  have harith := vaughan_block_arith (Q : ℝ) (Real.sqrt x) (Real.sqrt V)⁻¹ (Real.sqrt U)⁻¹
+    (Real.sqrt ((2:ℝ)^j * ((x / 2^(j-1) : ℕ) : ℝ))) (Real.sqrt ((2:ℝ)^j))
+    (Real.sqrt ((x / 2^(j-1) : ℕ) : ℝ)) (Real.log x)
+    (Real.sqrt (∑ k ∈ Finset.Icc 1 (2^j), ‖vaughanAlpha U r j k‖^2) *
+      Real.sqrt (∑ ℓ ∈ Finset.Icc 1 (x / 2^(j-1)), ‖vaughanBeta V r x j ℓ‖^2))
+    (Nat.cast_nonneg _) (Real.sqrt_nonneg _) hL
+    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) (vaughan_sqrt_area_le x j hj1) hB hC
+    (vaughan_norm_product_le U V r x j hx hj1 hjJ)
+  rw [Real.sq_sqrt (Nat.cast_nonneg x)] at harith
+  simp only [div_eq_mul_inv]
+  rw [mul_assoc _ (Real.sqrt _) (Real.sqrt _)]
+  exact harith
+
+/-- **The weighted character sum splits over the blocks** — the decomposition
+inside the maximum, carried through the sums over `q` and `χ` and exchanged
+with them. -/
+theorem sum_maxTruncated_le_sum_blocks (x Q r : ℕ) (U V : ℝ) (hx : 1 ≤ x) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          maxTruncatedCharSum q x (fun n => lambdaFlat U V n * coprimeInd r n) χ
+      ≤ ∑ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+          ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+            ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+              (fun χ => χ.IsPrimitive),
+              maxTruncatedCharSum q x
+                (dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j)) χ := by
+  rw [Finset.sum_comm]
+  apply Finset.sum_le_sum
+  intro q _
+  rw [← Finset.mul_sum, Finset.sum_comm]
+  apply mul_le_mul_of_nonneg_left _ (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+  apply Finset.sum_le_sum
+  intro χ _
+  exact maxTruncated_decomposition_le q x U V r χ hx
+
+/-- **Corollary 26.7** — Koukoulopoulos (GSM 203, book page 285), with the
+explicit constant `1800`: for `x, Q ≥ 2`, `U, V ∈ [1, x]` and `r ∈ ℕ`,
+
+`Σ_{q≤Q} (q/φ(q)) Σ*_χ max_{y≤x} |Σ_{n≤y} Λ♭(n)·1_{(n,r)=1}·χ(n)|
+  ≤ 1800·(x + Qx/√U + Qx/√V + Q²√x)·(log x)³`.
+
+The maximum is over all `y ≤ x`, which contains the source's window
+`√x ≤ y ≤ x`. The upper bounds `U ≤ x` and `V ≤ x` are the source's hypotheses
+and are not used by the proof. Unconditional: the only non-elementary input of
+the engine is the machine-checked character large sieve. An inequality about
+`Λ♭`, not a distribution estimate; nothing about primes. -/
+theorem corollary26_7_holds (x Q r : ℕ) (U V : ℝ) (hx : 2 ≤ x) (hQ : 2 ≤ Q)
+    (hU : 1 ≤ U) (_hUx : U ≤ (x : ℝ)) (hV : 1 ≤ V) (_hVx : V ≤ (x : ℝ)) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          maxTruncatedCharSum q x (fun n => lambdaFlat U V n * coprimeInd r n) χ
+      ≤ 1800 * ((x : ℝ) + (Q : ℝ) * x / Real.sqrt U + (Q : ℝ) * x / Real.sqrt V +
+          (Q : ℝ)^2 * Real.sqrt x) * (Real.log x)^3 := by
+  set T : ℝ := (x : ℝ) + (Q : ℝ) * x / Real.sqrt U + (Q : ℝ) * x / Real.sqrt V +
+    (Q : ℝ)^2 * Real.sqrt x with hT
+  have hT0 : 0 ≤ T := by positivity
+  have hL : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ x))
+  have hB0 : 0 ≤ 600 * T * (Real.log x)^2 := by positivity
+  have hblock : ∀ j ∈ Finset.Icc 1 (Nat.log 2 x + 1),
+      ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+          ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+            (fun χ => χ.IsPrimitive),
+            maxTruncatedCharSum q x
+              (dirichletConvC (vaughanAlpha U r j) (vaughanBeta V r x j)) χ
+        ≤ 600 * T * (Real.log x)^2 := by
+    intro j hj
+    rw [Finset.mem_Icc] at hj
+    by_cases h : (2:ℝ)^j ≤ U ∨ ((x / 2^(j-1) : ℕ) : ℝ) ≤ V
+    · refine le_of_eq_of_le ?_ hB0
+      apply Finset.sum_eq_zero
+      intro q _
+      refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun χ _ => ?_)
+      exact maxTruncatedCharSum_vaughan_block_eq_zero q x r j U V χ h
+    · obtain ⟨hUj, hVj⟩ := not_or.mp h
+      have hb := corollary26_7_block_le x Q r j U V hx (by omega) (by linarith)
+        (by linarith) hj.1 hj.2 (not_le.mp hUj) (not_le.mp hVj)
+      have hswap : (x : ℝ) + (Q : ℝ) * x / Real.sqrt V + (Q : ℝ) * x / Real.sqrt U +
+          (Q : ℝ)^2 * Real.sqrt x = T := by
+        rw [hT]; ring
+      rwa [hswap] at hb
+  refine (sum_maxTruncated_le_sum_blocks x Q r U V (by omega)).trans ?_
+  refine (Finset.sum_le_sum hblock).trans ?_
+  rw [Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul]
+  refine (mul_le_mul_of_nonneg_right (block_count_le_three_log x hx) hB0).trans
+    (le_of_eq ?_)
+  ring
+
+/-- **Corollary 26.7 at the windowed maximum** — the same bound with the
+project's frozen `windowedMaxRestricted`, the maximum over integers
+`√x ≤ y ≤ x` with the coprimality restriction inside the sum. Deduced from
+`corollary26_7_holds` by `windowedMaxRestricted_le_maxTruncated`. The source's
+window is over real `y`; its partial sums on `[√x, ⌈√x⌉)` are those at `⌊√x⌋`,
+which the integer window omits and the full maximum of `corollary26_7_holds`
+includes. -/
+theorem corollary26_7_holds_windowed (x Q r : ℕ) (U V : ℝ) (hx : 2 ≤ x) (hQ : 2 ≤ Q)
+    (hU : 1 ≤ U) (hUx : U ≤ (x : ℝ)) (hV : 1 ≤ V) (hVx : V ≤ (x : ℝ)) :
+    ∑ q ∈ Finset.Icc 1 Q, ((q : ℝ) / (Nat.totient q : ℝ)) *
+        ∑ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)).filter
+          (fun χ => χ.IsPrimitive),
+          windowedMaxRestricted q x (lambdaFlat U V) χ r
+      ≤ 1800 * ((x : ℝ) + (Q : ℝ) * x / Real.sqrt U + (Q : ℝ) * x / Real.sqrt V +
+          (Q : ℝ)^2 * Real.sqrt x) * (Real.log x)^3 := by
+  refine le_trans ?_ (corollary26_7_holds x Q r U V hx hQ hU hUx hV hVx)
+  apply Finset.sum_le_sum
+  intro q _
+  apply mul_le_mul_of_nonneg_left _ (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+  apply Finset.sum_le_sum
+  intro χ _
+  exact windowedMaxRestricted_le_maxTruncated q x (lambdaFlat U V) χ r
+
+end Corollary267
 
 end Vaughan
 
