@@ -1818,6 +1818,127 @@ theorem twisted_integrand_integrable (q M N x : ℕ) (hx : 2 ≤ x)
   apply Continuous.intervalIntegrable
   exact (hFnorm.mul hGnorm).div hmaxcont hmaxne
 
+
+/-- **The twisted-max integrand is continuous** — the denominator is
+`max α |t| ≥ α > 0` everywhere. -/
+theorem inv_max_continuous (α : ℝ) (hα : 0 < α) :
+    Continuous fun t : ℝ => (max α |t|)⁻¹ := by
+  have hmaxcont : Continuous fun t : ℝ => max α |t| := by fun_prop
+  exact hmaxcont.inv₀ (fun t => ne_of_gt (lt_of_lt_of_le hα (le_max_left _ _)))
+
+/-- **The t-integral of the arrangement's step 8** —
+`∫_{-x²}^{x²} dt/max{α,|t|} ≤ 2 + 6 log x` for `α = 1/log x`, machine-checked
+by piecewise FTC: the middle piece is exactly `2`, the flanks are each
+`log x² - log α` by the logarithm FTC, the flank integrands identified
+through the evenness of the integrand and `intervalIntegral.integral_comp_neg`. -/
+theorem integral_inv_max_le (x : ℕ) (hx : 2 ≤ x) :
+    ∫ t in (-((x : ℝ) ^ 2))..((x : ℝ) ^ 2), (max (1 / Real.log (x : ℝ)) |t|)⁻¹
+      ≤ 2 + 6 * Real.log (x : ℝ) := by
+  set α : ℝ := 1 / Real.log (x : ℝ) with hαdef
+  set T : ℝ := (x : ℝ) ^ 2 with hTdef
+  have hxR : (2 : ℝ) ≤ (x : ℝ) := by exact_mod_cast hx
+  have hxlog : (0 : ℝ) < Real.log (x : ℝ) := Real.log_pos (by linarith)
+  have hα : (0 : ℝ) < α := by positivity
+  have hT : (0 : ℝ) < T := by positivity
+  have hαT : α ≤ T := by
+    have h1 : 1 / Real.log (x : ℝ) ≤ 1 / Real.log 2 :=
+      div_le_div_of_nonneg_left zero_le_one (Real.log_pos (by norm_num : (1:ℝ) < 2))
+        (Real.log_le_log (by norm_num) hxR)
+    have h2 : 1 / Real.log 2 ≤ 2 := by
+      have hlog2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+      rw [div_le_iff₀ (by linarith : (0 : ℝ) < Real.log 2)]
+      nlinarith
+    calc α ≤ 1 / Real.log 2 := h1
+      _ ≤ 2 := h2
+      _ ≤ T := by
+        rw [hTdef]
+        have : (2 : ℝ) ^ 2 ≤ (x : ℝ) ^ 2 := by nlinarith [hxR]
+        nlinarith
+  have hcont := inv_max_continuous α hα
+  have hI : ∀ a b : ℝ, IntervalIntegrable (fun t : ℝ => (max α |t|)⁻¹)
+      MeasureTheory.volume a b :=
+    fun a b => hcont.intervalIntegrable a b
+  -- the evenness of the integrand
+  have heven : ∀ t : ℝ, (max α |(-t)|)⁻¹ = (max α |t|)⁻¹ := by
+    intro t
+    rw [abs_neg]
+  -- the right piece, exact by FTC
+  have hright : ∫ t in α..T, (max α |t|)⁻¹ = Real.log T - Real.log α := by
+    have hcong : ∀ t ∈ Set.uIcc α T, (max α |t|)⁻¹ = t⁻¹ := by
+      intro t ht
+      have hmem : t ∈ Set.Icc α T := Set.uIcc_of_le hαT ▸ ht
+      have htpos : α ≤ t := hmem.1
+      have htnn : (0 : ℝ) ≤ t := lt_of_lt_of_le hα htpos |>.le
+      have hmax : max α |t| = t := by
+        rw [abs_of_nonneg htnn]
+        exact max_eq_right htpos
+      rw [hmax]
+    rw [intervalIntegral.integral_congr hcong]
+    have hderiv : ∀ t ∈ Set.uIcc α T, HasDerivAt Real.log t⁻¹ t := by
+      intro t ht
+      have hmem : t ∈ Set.Icc α T := Set.uIcc_of_le hαT ▸ ht
+      exact Real.hasDerivAt_log (ne_of_gt (lt_of_lt_of_le hα hmem.1))
+    have hint : IntervalIntegrable (fun t : ℝ => t⁻¹) MeasureTheory.volume α T := by
+      apply ContinuousOn.intervalIntegrable
+      apply continuousOn_inv₀.mono
+      intro t ht
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+      have hmem : t ∈ Set.Icc α T := Set.uIcc_of_le hαT ▸ ht
+      exact ne_of_gt (lt_of_lt_of_le hα hmem.1)
+    exact intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
+  -- the left piece reduces to the right by evenness
+  have hleft : ∫ t in (-T)..(-α), (max α |t|)⁻¹ = Real.log T - Real.log α := by
+    calc ∫ t in (-T)..(-α), (max α |t|)⁻¹
+        = ∫ t in (-T)..(-α), (fun u : ℝ => (max α |u|)⁻¹) (-t) := by
+          apply intervalIntegral.integral_congr
+          intro t _
+          simp only [abs_neg]
+      _ = ∫ t in α..T, (max α |t|)⁻¹ := by
+          have h := intervalIntegral.integral_comp_neg
+            (f := fun u : ℝ => (max α |u|)⁻¹) (a := -T) (b := -α)
+          simp only [neg_neg] at h
+          exact h
+      _ = Real.log T - Real.log α := hright
+  -- the middle piece, exact
+  have hmid : ∫ t in (-α)..α, (max α |t|)⁻¹ = 2 := by
+    have hcong : ∀ t ∈ Set.uIcc (-α) α, (max α |t|)⁻¹ = α⁻¹ := by
+      intro t ht
+      have hmem : t ∈ Set.Icc (-α) α := Set.uIcc_of_le (by linarith : -α ≤ α) ▸ ht
+      have hle : |t| ≤ α := abs_le.mpr ⟨hmem.1, hmem.2⟩
+      rw [max_eq_left hle]
+    rw [intervalIntegral.integral_congr hcong, intervalIntegral.integral_const]
+    have hne : α ≠ 0 := ne_of_gt hα
+    rw [smul_eq_mul, show α - -α = 2 * α by ring, mul_assoc, mul_inv_cancel₀ hne, mul_one]
+  -- the split
+  have hsplit1 : ∫ t in (-T)..T, (max α |t|)⁻¹
+      = (∫ t in (-T)..(-α), (max α |t|)⁻¹) + ∫ t in (-α)..T, (max α |t|)⁻¹ :=
+    (intervalIntegral.integral_add_adjacent_intervals (hI _ _) (hI _ _)).symm
+  have hsplit2 : ∫ t in (-α)..T, (max α |t|)⁻¹
+      = (∫ t in (-α)..α, (max α |t|)⁻¹) + ∫ t in α..T, (max α |t|)⁻¹ :=
+    (intervalIntegral.integral_add_adjacent_intervals (hI _ _) (hI _ _)).symm
+  -- the logarithm arithmetic
+  have hlogT : Real.log T = 2 * Real.log (x : ℝ) := by
+    rw [hTdef, Real.log_pow]
+    push_cast
+    ring
+  have hlogα : Real.log α = -Real.log (Real.log (x : ℝ)) := by
+    rw [hαdef, one_div, Real.log_inv]
+  have hloglog : Real.log (Real.log (x : ℝ)) ≤ Real.log (x : ℝ) := by
+    have h := Real.log_le_sub_one_of_pos hxlog
+    linarith
+  -- assembly
+  calc ∫ t in (-T)..T, (max α |t|)⁻¹
+      = (∫ t in (-T)..(-α), (max α |t|)⁻¹) +
+        ((∫ t in (-α)..α, (max α |t|)⁻¹) + ∫ t in α..T, (max α |t|)⁻¹) := by
+        rw [hsplit1, hsplit2]
+    _ = (Real.log T - Real.log α) + (2 + (Real.log T - Real.log α)) := by
+        rw [hleft, hmid, hright]
+    _ = 2 + 2 * (2 * Real.log (x : ℝ) + Real.log (Real.log (x : ℝ))) := by
+        rw [hlogT, hlogα]
+        ring
+    _ ≤ 2 + 6 * Real.log (x : ℝ) := by
+        nlinarith [hloglog, hxlog]
+
 end TIntegration
 
 end PsiQ2
