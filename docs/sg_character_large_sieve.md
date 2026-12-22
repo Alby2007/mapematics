@@ -3502,3 +3502,141 @@ side, and the classical answer to it named.** Precisely:
    and the classical machinery delivers the weighted form directly — a
    sharper version of Brief 58's fidelity verdict, and a direct input to
    the WS5 decision.
+
+
+## §15.6 WS3 — the bounded Harper reconstruction test: the explicit budget arithmetic and the exact residual
+
+Paper-level arrangement analysis per the spec — understanding-by-proving
+recorded as a finding, never an undertaking. The four spec questions are
+answered in order; the numerics are diagnostic only.
+
+**The arrangement skeleton tested** (the natural one, forced by the
+template): split the q-weighted variance sum by modulus size at `D₀` and by
+conductor size within the character expansion of the large-modulus part.
+
+- **Part A — small moduli `q ≤ D₀`, no characters.** The input at modulus
+  `q` directly controls the variance at modulus `q`:
+  `q·V(q) ≤ q·φ(q)·NΣ/R⁸`, summed to `≈ (D₀³/3)·NΣ/R⁸`. Against the budget
+  `QNΣ·log³Q/R` this closes with large slack for any `D₀ ≲ R^{8/3}` — the
+  input strength `R⁴` is more than sufficient here. **Closes cleanly.**
+- **Part B — large moduli, large conductors `d > D₀`, sieve only, no
+  input.** Conductor-regroup, apply the primitive-character sieve per dyadic
+  conductor shell `[D, 2D]` to the coprimality-restricted primitive sums —
+  legitimate because the restricted sequence `a_n·1_{(n,m)=1}` is just
+  another sequence with no larger ℓ² norm, and the sieve is
+  sequence-independent. Per shell the cost is `(cQ/D)(N + 4D²)Σ` with
+  `Σ_{m≤Q/D} m/φ(m) ≈ cQ/D` (diagnostic: ratio stable ≈ 2.5·Y·log Y scale,
+  one logarithm — see Q1 below); the shell series are geometric both ways —
+  `N`-pieces dominated by the bottom shell `≈ QN/D₀`, `D²`-pieces by the top
+  `≈ Q²`. The improvement shape `Q(Q + N/D₀)` requires `D₀ ≳ R/log³Q` —
+  **compatible with Part A's `D₀ ≲ R^{8/3}` with a wide margin. Closes
+  cleanly, conditional only on Part C.**
+- **Part C — large moduli, small conductors `d ≤ D₀`.** The crux. The
+  primitive characters of small conductor induce characters at moduli
+  `q = dm` far above the input range, where the induced sums are
+  coprimality-restricted primitive sums `T_m(ξ) = Σ_n a_nξ(n)1_{(n,m)=1}`.
+
+**The exact point of failure — structural, not arithmetic.** Expand the
+restriction by Möbius: `T_m(ξ) = Σ_{e|m}μ(e)ξ(e)T_e(ξ)` with `T_e` the
+e-dilated character sums. One clean exact point in the expansion's favour:
+since the character decomposition is over *coprime* classes mod `d`, pieces
+with `(e,d) > 1` vanish exactly — a coprime class mod `d` contains no
+multiples of any `e` sharing a prime with `d`. The `e = 1` piece is the
+primitive sum, input-controlled by orthogonality cancellation. **But the
+pieces with `e ≥ 2` are sums over multiples of `e` — and multiples of `e`
+are disjoint from every coprime class modulo `ed`, so Harper's hypothesis,
+which constrains only coprime-class deviations of the original sequence,
+says literally nothing about them.** The input populations and the dilation
+populations are disjoint sets of integers; there is no finite rearrangement
+connecting them. This is not a loss to be amortized — it is an absence of
+input.
+
+**The trivial bounds confirm the gap is load-bearing.** Pricing the `e ≥ 2`
+pieces trivially by per-class Cauchy–Schwarz, `|T_e|² ≤ (N/e + 1)·Σ`, and
+aggregating with the multiplicity inversion (each `e` appearing in
+`≈ Q/(de)` multiples): the convergent `Στ(e)/e²` tail is benign
+(diagnostic: tail beyond `E₀ = 100` is 2.5% of the full sum), but the
+leading `1/e` decay is too slow — the trivial treatment of the
+small-conductor pieces alone aggregates to the scale of the entire
+unimproved trivial bound before any saving. The cleanest comparison: the
+sieve handles all large conductors at total cost `QNΣ/D₀`-scale, while the
+trivial small-conductor bookkeeping costs more than that saving is worth —
+so input control of exactly these pieces is essential, and it is exactly
+what the hypothesis does not provide. (The precise tracking is
+arrangement-dependent; what is arrangement-independent is that no
+cancellation is available for these pieces from any input-free source.)
+
+**The four spec questions, answered:**
+
+1. **Can the divisor-multiplicity loss be absorbed by one logarithm?**
+   Yes — diagnostic confirmation: `Σ_{m≤Y}τ(m)·m/φ(m) ≈ 2.5·Y·log Y` with
+   ratio stable across `Y = 10³…10⁵`; the τ-loss is exactly one logarithm
+   at constant ~2.5. The arithmetic is elementary and machine-checkable in
+   principle (the Brief-54 divisor machinery is exactly this family).
+2. **Does dyadic decomposition account for another?** Yes — both shell
+   series in Part B are geometric in the right directions; the dyadic
+   summation costs exactly one further logarithm where it does not
+   converge outright.
+3. **Does the existing L2 arithmetic supply the third?** Yes in principle —
+   the φ-weight bookkeeping is precisely the machine-checked Brief-54
+   family (`Σ1/φ ≪ log`, `m/φ` averages). The log³ budget structure is
+   therefore coherent: one log for τ-multiplicity, one for dyadic shells,
+   one for φ-weights.
+4. **Is the resulting bound uniform in all parameters?** **No — the
+   arrangement does not close, because Part C fails before uniformity
+   questions are reached.** The logarithmic budget is not the obstruction;
+   the obstruction is upstream of all bookkeeping.
+
+**The exact residual, per the spec's requirement**: not a loss but a
+missing input — the dilation pieces `T_e(ξ)` for `e ≥ 2` live on multiples
+of `e`, a population disjoint from every coprime class, hence invisible to
+Harper's hypothesis as stated; the trivial substitute exceeds the budget by
+a factor of order `R·log D₀/log³Q` at the small-conductor step (Part C),
+and no arrangement within the coprime-class-input frame was found in the
+bounded attempt that escapes this. **Corollary observation, stated plainly:
+if the input is strengthened to restriction-aware form — controlling the
+sequence in coprimality-restricted and diluted classes — the obstruction
+evaporates, but that strengthened input is exactly the K-frame's input
+shape (Theorem 26.4 with `1_{(n,r)=1}` inside), not Harper's.** The H-frame
+with Harper's literal input is therefore not merely unwritten — the bounded
+test found a structural reason the literal input is insufficient for the
+mechanism as Harper sketches it, which sharpens the Brief-58 verdict from
+"unwritten" to "unwritten and non-mechanical": the translation is not a
+routine exercise, whatever Harper's notes imply. (Recorded as a finding
+from paper-level analysis; nothing here is machine-checked or claimed as a
+proof of impossibility — a cleverer arrangement is not excluded.)
+
+## §15.7 WS4 — the additive route: the bounded attempt, and the exact obstruction
+
+The route: `qV(q) = Σ_{d|q}H(d)` (Harper–Soundararajan Proposition 4,
+character-free), with `H(d)` coprime additive energies consumable in
+principle by the additive large sieve (project Theorem 20, machine-checked)
+— no Dirichlet characters anywhere. One bounded attempt was given to the
+propagation of the equidistribution input into this frame.
+
+**The obstruction, exact and doubled:**
+
+1. **The energy pieces are not aligned with the input's centering.** `H(d)`
+   involves the additive energies `Σ_{(b,r)=1}|S(b/r)|²` *and* the Ramanujan
+   correction `(1/φ)|Σaₙc_q(n)|²`. The additive cancellation engine (Lemma
+   6.10's T5) works on deviations from the *flat* mean `X/q`; the coprime
+   variance is centered at the *coprime* mean. The mismatch is precisely
+   the Ramanujan mass mapped in Briefs 55–56 — and the propagation of the
+   input into that correction term is exactly the unmapped territory. The
+   bounded attempt did not produce an arrangement controlling it; this is
+   the same obstruction surface as Brief 55's, now wearing the input.
+2. **The same population disjointness as WS3** — and this is the decisive
+   doubling: the coprime additive energies are themselves built on
+   coprimality detection (the `(b,r)=1` constraint couples to the sequence
+   through units-group Fourier inversion), so the input-transfer problem
+   reappears inside the additive frame in essentially the same shape. The
+   route does not avoid the small-conductor input question; it re-encodes
+   it.
+
+**Binary verdict: documented kill for decision purposes** — not a proof of
+impossibility, but a bounded-attempt failure with the obstruction named in
+both layers. The additive frame is dominated by the K-frame on every axis:
+its unique selling point (character-free machinery, Theorem 20 consumption)
+does not materialize because the input-transfer obstruction is invariant
+under the change of frame, while the K-frame's input shape answers that
+obstruction classically.
