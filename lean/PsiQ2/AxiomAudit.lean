@@ -105,6 +105,8 @@ import PsiQ2.SophieGermain.LowerBound.MeanValueElementary
 import PsiQ2.Audit.ObligationAuditLater
 import PsiQ2.SophieGermain.LowerBound.MoebiusPNT
 import PsiQ2.Audit.ObligationAuditRun
+import PsiQ2.SophieGermain.LowerBound.ChenDistribution
+import PsiQ2.Audit.ObligationAuditBrief71
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2401,3 +2403,68 @@ beyond the project's universal baseline. -/
 -- Brief 70: the reusable audit runner and its headline list (Audit/ObligationAuditRun.lean); programs, no theorems
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief70
 #print axioms PsiQ2.ObligationAudit.runObligationAudit
+
+-- Brief 71: Bombieri–Vinogradov for the Chen sequence from Siegel–Walfisz, its divisor-weighted form,
+-- the three Chen distribution obligations reduced, and the Chen chain re-anchored at Siegel–Walfisz
+#print axioms PsiQ2.ChenDistribution.abel_bound
+#print axioms PsiQ2.ChenDistribution.abel_identity
+#print axioms PsiQ2.ChenDistribution.abel_identity._f
+#print axioms PsiQ2.ChenDistribution.abs_msRemainder_le
+#print axioms PsiQ2.ChenDistribution.abs_msRemainder_le_trivial
+#print axioms PsiQ2.ChenDistribution.abs_mul_le_one_of
+#print axioms PsiQ2.ChenDistribution.abs_primeCount_sub_le
+#print axioms PsiQ2.ChenDistribution.apDiscrepancy_succ
+#print axioms PsiQ2.ChenDistribution.bound_bv_term
+#print axioms PsiQ2.ChenDistribution.bound_middle_term
+#print axioms PsiQ2.ChenDistribution.bound_prime_count_term
+#print axioms PsiQ2.ChenDistribution.bv_level_cond
+#print axioms PsiQ2.ChenDistribution.chenDistributionInputs_of_siegelWalfisz
+#print axioms PsiQ2.ChenDistribution.chenRemainder_sum_le_of_siegelWalfisz
+#print axioms PsiQ2.ChenDistribution.close_square
+#print axioms PsiQ2.ChenDistribution.coprime_half_odd
+#print axioms PsiQ2.ChenDistribution.coprime_of_prime_gt
+#print axioms PsiQ2.ChenDistribution.divisorWeighted_remainder_le_of_siegelWalfisz
+#print axioms PsiQ2.ChenDistribution.dvd_two_mul_add_one_iff
+#print axioms PsiQ2.ChenDistribution.eventually_conditions
+#print axioms PsiQ2.ChenDistribution.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap
+#print axioms PsiQ2.ChenDistribution.floor_level_le
+#print axioms PsiQ2.ChenDistribution.gcd_odd_two
+#print axioms PsiQ2.ChenDistribution.if_neg_of
+#print axioms PsiQ2.ChenDistribution.invLog
+#print axioms PsiQ2.ChenDistribution.invLog_le_two
+#print axioms PsiQ2.ChenDistribution.invLog_nonneg
+#print axioms PsiQ2.ChenDistribution.invLog_succ_le
+#print axioms PsiQ2.ChenDistribution.mangoldtSeq_eq_add
+#print axioms PsiQ2.ChenDistribution.maxDiscrepancy_nonneg
+#print axioms PsiQ2.ChenDistribution.msBilinearRemSum_regroup
+#print axioms PsiQ2.ChenDistribution.msLogWeightSum_eq
+#print axioms PsiQ2.ChenDistribution.msRemainder_eq
+#print axioms PsiQ2.ChenDistribution.norm_apDiscrepancy_le_two_sum
+#print axioms PsiQ2.ChenDistribution.norm_apDiscrepancy_theta_le
+#print axioms PsiQ2.ChenDistribution.norm_primeDisc_le
+#print axioms PsiQ2.ChenDistribution.odd_pos
+#print axioms PsiQ2.ChenDistribution.one_le_card_divisors
+#print axioms PsiQ2.ChenDistribution.ppSeq
+#print axioms PsiQ2.ChenDistribution.primeCountDyadic
+#print axioms PsiQ2.ChenDistribution.primeCount_sub_eq_abel
+#print axioms PsiQ2.ChenDistribution.primeDisc
+#print axioms PsiQ2.ChenDistribution.primeDisc_eq_abel
+#print axioms PsiQ2.ChenDistribution.rpow_half_sub_mul_sqrt
+#print axioms PsiQ2.ChenDistribution.rpow_ten_eq
+#print axioms PsiQ2.ChenDistribution.sqrt_two_mul_le
+#print axioms PsiQ2.ChenDistribution.sum_Ioc_telescope
+#print axioms PsiQ2.ChenDistribution.sum_Ioc_telescope._f
+#print axioms PsiQ2.ChenDistribution.sum_abs_msRemainder_le
+#print axioms PsiQ2.ChenDistribution.sum_norm_ppSeq
+#print axioms PsiQ2.ChenDistribution.sum_tau_sq_div_le
+#print axioms PsiQ2.ChenDistribution.sum_tau_sq_div_totient_le
+#print axioms PsiQ2.ChenDistribution.tau_sq_point
+#print axioms PsiQ2.ChenDistribution.thetaSeq
+#print axioms PsiQ2.ChenDistribution.theta_succ
+#print axioms PsiQ2.ChenDistribution.typeII_of_siegelWalfisz
+#print axioms PsiQ2.ChenDistribution.typeI_of_siegelWalfisz
+#print axioms PsiQ2.ChenDistribution.weightedRem_support_subset
+#print axioms PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz
+
+-- Brief 71: the headline list (Audit/ObligationAuditBrief71.lean); a program, no theorems
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief71
