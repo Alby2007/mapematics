@@ -270,6 +270,147 @@ theorem rosserRem_smallSeq_le (a : ℕ → ℝ) (N : ℕ) (X : ℝ) (δ : ℕ �
     _ ≤ D * ((∏ p ∈ Q₀, p : ℕ) : ℝ) := mul_le_mul_of_nonneg_left hTle hD0
     _ ≤ E := hDE
 
+/-! ### E2. The `(1 + ε)` dimension condition from Axiom 2 (§39.1 items 2–3) -/
+
+open LinearSieveMain (Vb Vb_split Vb_nonneg Vb_pos Vb_eq_prod)
+
+/-- **E2, the boundary slack** (§39.1 item 2). With `log w = 1 + 6C/ε`, `0 < ε ⩽ 1`,
+`θ = 1/(1 + ε/3)` and `w ⩽ u ⩽ v`, the point `y₁ = u^θ` satisfies `3/2 ⩽ y₁ < u` and
+`(1 + C/log y₁)·(log v/log y₁) ⩽ (1 + ε)·(log v/log u)`. -/
+theorem slack_le {C ε w u v : ℝ} (hC : 0 ≤ C) (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    (hw : Real.log w = 1 + 6 * C / ε) (hw0 : 0 < w) (hwu : w ≤ u) (huv : u ≤ v) :
+    3 / 2 ≤ u ^ (1 / (1 + ε / 3)) ∧ u ^ (1 / (1 + ε / 3)) < u ∧
+      (1 + C / Real.log (u ^ (1 / (1 + ε / 3)))) *
+          (Real.log v / Real.log (u ^ (1 / (1 + ε / 3)))) ≤
+        (1 + ε) * (Real.log v / Real.log u) := by
+  set θ := 1 / (1 + ε / 3) with hθ
+  have hu0 : 0 < u := hw0.trans_le hwu
+  have hCε : 0 ≤ 6 * C / ε := by positivity
+  have hlw : 1 ≤ Real.log w := by rw [hw]; linarith
+  have hlwu : Real.log w ≤ Real.log u := Real.log_le_log hw0 hwu
+  have hlu1 : 1 ≤ Real.log u := hlw.trans hlwu
+  have hluv : Real.log u ≤ Real.log v := Real.log_le_log hu0 huv
+  have hθ1 : θ < 1 := by rw [hθ, div_lt_one (by linarith)]; linarith
+  have hθ2 : 1 / 2 ≤ θ := by rw [hθ, le_div_iff₀ (by linarith)]; linarith
+  have hθ0 : 0 < θ := by linarith
+  have hu1 : 1 < u := by
+    by_contra h
+    have := Real.log_nonpos hu0.le (not_lt.mp h)
+    linarith
+  have hly : Real.log (u ^ θ) = θ * Real.log u := Real.log_rpow hu0 θ
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Real.rpow_def_of_pos hu0]
+    have h1 : (1 / 2 : ℝ) ≤ Real.log u * θ := by nlinarith
+    have h2 : (1 / 2 : ℝ) + 1 ≤ Real.exp (1 / 2) := Real.add_one_le_exp _
+    have h3 : Real.exp (1 / 2) ≤ Real.exp (Real.log u * θ) := Real.exp_le_exp.mpr h1
+    linarith
+  · calc u ^ θ < u ^ (1 : ℝ) := Real.rpow_lt_rpow_of_exponent_lt hu1 hθ1
+      _ = u := Real.rpow_one u
+  · rw [hly]
+    have hCw : C ≤ ε * Real.log w / 6 := by
+      have : 6 * C / ε ≤ Real.log w := by linarith
+      rw [div_le_iff₀ hε0] at this
+      linarith
+    have hlu0 : 0 < Real.log u := by linarith
+    have hden : 0 < θ * Real.log u := by positivity
+    have hA : C / (θ * Real.log u) ≤ ε / 3 := by
+      rw [div_le_iff₀ hden]
+      have : ε / 3 * (1 / 2) * Real.log u ≤ ε / 3 * θ * Real.log u := by
+        have := mul_le_mul_of_nonneg_left hθ2 (show 0 ≤ ε / 3 by positivity)
+        exact mul_le_mul_of_nonneg_right this hlu0.le
+      nlinarith
+    have hB : Real.log v / (θ * Real.log u) = (1 + ε / 3) * (Real.log v / Real.log u) := by
+      rw [hθ]
+      field_simp
+    rw [hB]
+    set t := Real.log v / Real.log u
+    have ht : 0 ≤ t := div_nonneg (by linarith) hlu0.le
+    have hε3 : 0 ≤ 1 + ε / 3 := by positivity
+    calc (1 + C / (θ * Real.log u)) * ((1 + ε / 3) * t)
+        ≤ (1 + ε / 3) * ((1 + ε / 3) * t) :=
+          mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg hε3 ht)
+      _ = ((1 + ε / 3) * (1 + ε / 3)) * t := by ring
+      _ ≤ (1 + ε) * t := by
+          have hq : (1 + ε / 3) * (1 + ε / 3) ≤ 1 + ε := by nlinarith
+          exact mul_le_mul_of_nonneg_right hq ht
+
+/-- `V(u) = 1` when no prime of `P₁` is below `u`. -/
+theorem Vb_eq_one_of_le {P₁ : Finset ℕ} {δ : ℕ → ℝ} {u : ℝ}
+    (h : ∀ p ∈ P₁, u ≤ (p : ℝ)) : Vb P₁ δ u = 1 := by
+  unfold Vb
+  rw [Finset.filter_false_of_mem (fun p hp => not_lt.mpr (h p hp)), Finset.prod_empty]
+
+/-- **E2, case `u ⩾ w`**: Axiom 2 between `y₁ = u^θ` and `v`, then the slack. -/
+theorem hdim_big {P P₁ : Finset ℕ} {δ : ℕ → ℝ} {C ε w : ℝ}
+    (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hC : 0 ≤ C) (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    (hw : Real.log w = 1 + 6 * C / ε) (hw0 : 0 < w)
+    (hax2 : ∀ y₁ y₂ : ℝ, 3 / 2 ≤ y₁ → y₁ ≤ y₂ →
+      ∏ p ∈ P.filter (fun p : ℕ => y₁ < (p : ℝ) ∧ (p : ℝ) ≤ y₂), (1 - δ p)⁻¹ ≤
+        (1 + C / Real.log y₁) * (Real.log y₂ / Real.log y₁))
+    (hP₁ : P₁ ⊆ P) {u v : ℝ} (hwu : w ≤ u) (huv : u ≤ v) :
+    Vb P₁ δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v := by
+  obtain ⟨hy1, hy2, hsl⟩ := slack_le hC hε0 hε1 hw hw0 hwu huv
+  have hδ₁ : ∀ p ∈ P₁, 0 ≤ δ p ∧ δ p < 1 := fun p hp => hδ p (hP₁ hp)
+  set F := P₁.filter (fun p : ℕ => u ≤ (p : ℝ) ∧ (p : ℝ) < v)
+  have hsplit : Vb P₁ δ v = Vb P₁ δ u * ∏ p ∈ F, (1 - δ p) := Vb_split P₁ δ huv
+  have hpos : ∀ p ∈ F, 0 < 1 - δ p := fun p hp => by
+    linarith [(hδ₁ p (mem_filter.mp hp).1).2]
+  have hPi : 0 < ∏ p ∈ F, (1 - δ p) := prod_pos hpos
+  have hinv : (∏ p ∈ F, (1 - δ p))⁻¹ ≤ (1 + ε) * (Real.log v / Real.log u) := by
+    rw [← Finset.prod_inv_distrib]
+    refine le_trans ?_ ((hax2 _ v hy1 (hy2.le.trans huv)).trans hsl)
+    apply Finset.prod_le_prod_of_subset_of_one_le₀
+    · intro p hp
+      obtain ⟨hp1, hp2, hp3⟩ := (mem_filter.mp hp).1, (mem_filter.mp hp).2.1,
+        (mem_filter.mp hp).2.2
+      exact mem_filter.mpr ⟨hP₁ hp1, hy2.trans_le hp2, hp3.le⟩
+    · intro p hp
+      exact (inv_pos.mpr (hpos p hp)).le
+    · intro p hp _
+      have h1 := hδ p (mem_filter.mp hp).1
+      exact (one_le_inv₀ (by linarith)).mpr (by linarith)
+  have hVu0 : 0 ≤ Vb P₁ δ u := Vb_nonneg hδ₁ u
+  calc Vb P₁ δ u = Vb P₁ δ u * (∏ p ∈ F, (1 - δ p)) * (∏ p ∈ F, (1 - δ p))⁻¹ := by
+        field_simp
+    _ ≤ Vb P₁ δ u * (∏ p ∈ F, (1 - δ p)) * ((1 + ε) * (Real.log v / Real.log u)) :=
+        mul_le_mul_of_nonneg_left hinv (mul_nonneg hVu0 hPi.le)
+    _ = (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v := by rw [hsplit]; ring
+
+/-- **E2, the dimension condition** (§39.1 item 3): for `P₁ ⊆ P` with every prime at
+least `w`, Axiom 2 for `P` gives the exact hypothesis `hdim` of `rosserG_upper_le` and
+`rosserG_lower_ge` for `P₁`. -/
+theorem hdim_of_axiom2 {P P₁ : Finset ℕ} {δ : ℕ → ℝ} {C ε w : ℝ}
+    (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hC : 0 ≤ C) (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    (hw : Real.log w = 1 + 6 * C / ε) (hw0 : 0 < w)
+    (hax2 : ∀ y₁ y₂ : ℝ, 3 / 2 ≤ y₁ → y₁ ≤ y₂ →
+      ∏ p ∈ P.filter (fun p : ℕ => y₁ < (p : ℝ) ∧ (p : ℝ) ≤ y₂), (1 - δ p)⁻¹ ≤
+        (1 + C / Real.log y₁) * (Real.log y₂ / Real.log y₁))
+    (hP₁ : P₁ ⊆ P) (hw₁ : ∀ p ∈ P₁, w ≤ (p : ℝ)) :
+    ∀ u v, 1 < u → u ≤ v → Vb P₁ δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v := by
+  intro u v hu huv
+  have hδ₁ : ∀ p ∈ P₁, 0 ≤ δ p ∧ δ p < 1 := fun p hp => hδ p (hP₁ hp)
+  rcases le_or_gt w u with hwu | huw
+  · exact hdim_big hδ hC hε0 hε1 hw hw0 hax2 hP₁ hwu huv
+  · have hVu : Vb P₁ δ u = 1 := Vb_eq_one_of_le fun p hp => huw.le.trans (hw₁ p hp)
+    have hlu : 0 < Real.log u := Real.log_pos hu
+    have hluv : Real.log u ≤ Real.log v := Real.log_le_log (by linarith) huv
+    have hV0 : 0 ≤ Vb P₁ δ v := Vb_nonneg hδ₁ v
+    rw [hVu]
+    rcases le_or_gt v w with hvw | hwv
+    · have hVv : Vb P₁ δ v = 1 := Vb_eq_one_of_le fun p hp => hvw.trans (hw₁ p hp)
+      rw [hVv, mul_one]
+      have : 1 ≤ Real.log v / Real.log u := (one_le_div hlu).mpr hluv
+      nlinarith
+    · have hb := hdim_big hδ hC hε0 hε1 hw hw0 hax2 hP₁ (le_refl w) hwv.le
+      have hVw : Vb P₁ δ w = 1 := Vb_eq_one_of_le fun p hp => hw₁ p hp
+      rw [hVw] at hb
+      have hlw : Real.log u ≤ Real.log w := Real.log_le_log (by linarith) huw.le
+      have hdiv : Real.log v / Real.log w ≤ Real.log v / Real.log u :=
+        div_le_div_of_nonneg_left (by linarith) hlu hlw
+      calc (1 : ℝ) ≤ (1 + ε) * (Real.log v / Real.log w) * Vb P₁ δ v := hb
+        _ ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hdiv (by linarith)) hV0
+
 end LinearSieveProof
 
 end PsiQ2
