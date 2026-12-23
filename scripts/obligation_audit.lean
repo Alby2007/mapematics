@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditBrief75
+import PsiQ2.Audit.ObligationAuditBrief76
 
 /-!
 Runs the Brief 68 obligation audit, extended in Brief 69 to the headline
@@ -7,12 +7,13 @@ theorems of `Audit/ObligationAuditLater.lean` and in Brief 70 to those of
 `Audit/ObligationAuditBrief71.lean`, in Brief 72 to those of
 `Audit/ObligationAuditBrief72.lean`, in Brief 73 to those of
 `Audit/ObligationAuditBrief73.lean`, in Brief 74 to those of
-`Audit/ObligationAuditBrief74.lean` and in Brief 75 to those of
-`Audit/ObligationAuditBrief75.lean`. From the `lean/` directory:
+`Audit/ObligationAuditBrief74.lean`, in Brief 75 to those of
+`Audit/ObligationAuditBrief75.lean` and in Brief 76 to those of
+`Audit/ObligationAuditBrief76.lean`. From the `lean/` directory:
 
     lake env lean ../scripts/obligation_audit.lean
 
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_through75
+#obligation_audit_through76
