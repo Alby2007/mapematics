@@ -9,6 +9,7 @@ HEADLINE PsiQ2.ChenDistribution.exists_prime_almostPrime_two_mul_add_one_of_sieg
 HEADLINE PsiQ2.ChenDistribution.typeII_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenMainTerms.chenMain_lower | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenMargin.chenDelta1_eq | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenMargin.chenDelta2_eq | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenMargin.chenMargin_ge | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -20,9 +21,18 @@ HEADLINE PsiQ2.ChenMargin.mul_sieveF0_of_mem | premises=[] | other=[LE.le] | axi
 HEADLINE PsiQ2.ChenMargin.mul_sieveSmallF0_of_mem | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenPositiveCount.chenType_positiveCount_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenPositiveCount.exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenSmallTerm.chenMainSmall_combined | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenSmallTerm.chenSmall_upper | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenSmallTerm.riemann_upper | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenSmallTerm.two_chenMargin_eq | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.FundamentalLemma.fundamental_lemma_lower | premises=[] | other=[<forall>, LE.le, bundle:PsiQ2.FundamentalLemma.SieveSetup] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.LinearSieve.linearSieveHyp_nonvacuous | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.exercise14_8_linear | premises=[] | other=[LE.le, Or] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MertensPowerRange.V1_ratio_tendsto | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MertensPowerRange.V1_ratio_tendsto_chen | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MertensPowerRange.sum_prime_reciprocal_Ioc_ge | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MertensPowerRange.sum_primesRange_inv_pred_bounds | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MertensTwoSided.prod_inv_one_sub_le | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -183,6 +193,7 @@ HEADLINE_CLOSURE PsiQ2.ChenDistribution.exists_prime_almostPrime_two_mul_add_one
 HEADLINE_CLOSURE PsiQ2.ChenDistribution.typeII_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeII_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeI_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.wellFactorableBV_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenMainTerms.chenMain_lower | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenMargin.chenDelta1_eq | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenMargin.chenDelta2_eq | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenMargin.chenMargin_ge | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -194,9 +205,18 @@ HEADLINE_CLOSURE PsiQ2.ChenMargin.mul_sieveF0_of_mem | assumed=[] | proved=[] | 
 HEADLINE_CLOSURE PsiQ2.ChenMargin.mul_sieveSmallF0_of_mem | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenPositiveCount.chenType_positiveCount_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenPositiveCount.exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenSmallTerm.chenMainSmall_combined | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenSmallTerm.chenSmall_upper | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenSmallTerm.riemann_upper | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenSmallTerm.two_chenMargin_eq | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.FundamentalLemma.fundamental_lemma_lower | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.LinearSieve.linearSieveHyp_nonvacuous | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.exercise14_8_linear | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MertensPowerRange.V1_ratio_tendsto | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MertensPowerRange.V1_ratio_tendsto_chen | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MertensPowerRange.sum_prime_reciprocal_Ioc_ge | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MertensPowerRange.sum_primesRange_inv_pred_bounds | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MertensTwoSided.prod_inv_one_sub_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation] | inside=[] | unjustified=[]
@@ -370,6 +390,7 @@ HYP PsiQ2.coprimeVarianceLargeSieve_obligation | kind=obligation | status=proved
 HYP PsiQ2.gaussSumNormPrimitive_obligation | kind=obligation | status=open
 HYP PsiQ2.largeSieveUniform_obligation | kind=obligation | status=proved
 HYP PsiQ2.largeSieve_obligation | kind=obligation | status=open
+HYP PsiQ2.linearSieve_obligation | kind=obligation | status=open
 HYP PsiQ2.nonConcentration_obligation | kind=obligation | status=proved
 HYP PsiQ2.siegelWalfisz_obligation | kind=obligation | status=open
 HYP PsiQ2.smallConductorInput_obligation | kind=obligation | status=reduced

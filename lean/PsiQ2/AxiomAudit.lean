@@ -114,6 +114,11 @@ import PsiQ2.SophieGermain.LowerBound.ChenPositiveCount
 import PsiQ2.Audit.ObligationAuditBrief72
 import PsiQ2.SophieGermain.LowerBound.ChenMargin
 import PsiQ2.Audit.ObligationAuditBrief73
+import PsiQ2.SophieGermain.LowerBound.LinearSieve
+import PsiQ2.SophieGermain.LowerBound.MertensPowerRange
+import PsiQ2.SophieGermain.LowerBound.ChenMainTerms
+import PsiQ2.SophieGermain.LowerBound.ChenSmallTerm
+import PsiQ2.Audit.ObligationAuditBrief74
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2946,3 +2951,121 @@ beyond the project's universal baseline. -/
 
 -- Brief 73: the headline list (Audit/ObligationAuditBrief73.lean); a program, no theorems
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief73
+
+-- Brief 74: the linear-sieve registration (conditional definitions and the unconditional witness),
+-- the Mertens lower half and power ranges, and the conditional main and small terms of Chen's sum
+#print axioms PsiQ2.ChenMainTerms.NChen
+#print axioms PsiQ2.ChenMainTerms.P1
+#print axioms PsiQ2.ChenMainTerms.S1
+#print axioms PsiQ2.ChenMainTerms.axiom2_inst
+#print axioms PsiQ2.ChenMainTerms.chenMain_lower
+#print axioms PsiQ2.ChenMainTerms.divSum_seqA
+#print axioms PsiQ2.ChenMainTerms.eventually_log_le_mul_rpow
+#print axioms PsiQ2.ChenMainTerms.gInst_mem
+#print axioms PsiQ2.ChenMainTerms.linearSieveHyp_S1
+#print axioms PsiQ2.ChenMainTerms.mem_P1
+#print axioms PsiQ2.ChenMainTerms.msLogWeightSum_ge_half
+#print axioms PsiQ2.ChenMainTerms.msLogWeightSum_le
+#print axioms PsiQ2.ChenMainTerms.msLogWeightSum_size
+#print axioms PsiQ2.ChenMainTerms.seqA
+#print axioms PsiQ2.ChenMainTerms.sieveRemainder_seqA
+#print axioms PsiQ2.ChenMainTerms.sieveV_P1
+#print axioms PsiQ2.ChenMainTerms.siftedSum_seqA
+#print axioms PsiQ2.ChenMainTerms.size_transfer
+#print axioms PsiQ2.ChenMainTerms.sum_abs_remainder_le
+#print axioms PsiQ2.ChenMainTerms.sum_seqA_filter
+#print axioms PsiQ2.ChenMainTerms.three_le_of_mem_P1
+#print axioms PsiQ2.ChenMainTerms.two_mul_add_one_mem
+#print axioms PsiQ2.ChenMainTerms.zChen
+#print axioms PsiQ2.ChenMainTerms.zChen_nonneg
+#print axioms PsiQ2.ChenMainTerms.zChen_rpow
+#print axioms PsiQ2.ChenMainTerms.zChen_rpow_main
+#print axioms PsiQ2.ChenSmallTerm.Fu
+#print axioms PsiQ2.ChenSmallTerm.Fu_continuousOn
+#print axioms PsiQ2.ChenSmallTerm.Fu_pos
+#print axioms PsiQ2.ChenSmallTerm.Rp
+#print axioms PsiQ2.ChenSmallTerm.S2
+#print axioms PsiQ2.ChenSmallTerm.S2_le_sum_pieces
+#print axioms PsiQ2.ChenSmallTerm.XB
+#print axioms PsiQ2.ChenSmallTerm.chenG_eq
+#print axioms PsiQ2.ChenSmallTerm.chenMainSmall_combined
+#print axioms PsiQ2.ChenSmallTerm.chenSmall_upper
+#print axioms PsiQ2.ChenSmallTerm.exists_piece
+#print axioms PsiQ2.ChenSmallTerm.inv_intervalIntegrable
+#print axioms PsiQ2.ChenSmallTerm.linearSieveHyp_piece
+#print axioms PsiQ2.ChenSmallTerm.log_ratio_piece_pos
+#print axioms PsiQ2.ChenSmallTerm.log_ratio_pos
+#print axioms PsiQ2.ChenSmallTerm.remainder_piece_le
+#print axioms PsiQ2.ChenSmallTerm.riemann_piece
+#print axioms PsiQ2.ChenSmallTerm.riemann_upper
+#print axioms PsiQ2.ChenSmallTerm.seqB
+#print axioms PsiQ2.ChenSmallTerm.sieveF0_pos
+#print axioms PsiQ2.ChenSmallTerm.sieveRemainder_seqB
+#print axioms PsiQ2.ChenSmallTerm.siftedSum_seqB
+#print axioms PsiQ2.ChenSmallTerm.step_nonneg
+#print axioms PsiQ2.ChenSmallTerm.sum_log_ratio
+#print axioms PsiQ2.ChenSmallTerm.sum_seqB_filter
+#print axioms PsiQ2.ChenSmallTerm.tJ
+#print axioms PsiQ2.ChenSmallTerm.tJ_ge
+#print axioms PsiQ2.ChenSmallTerm.tJ_le
+#print axioms PsiQ2.ChenSmallTerm.tJ_lt_succ
+#print axioms PsiQ2.ChenSmallTerm.tJ_pos
+#print axioms PsiQ2.ChenSmallTerm.tJ_self
+#print axioms PsiQ2.ChenSmallTerm.tJ_succ
+#print axioms PsiQ2.ChenSmallTerm.tJ_zero
+#print axioms PsiQ2.ChenSmallTerm.two_chenMargin_eq
+#print axioms PsiQ2.ChenSmallTerm.uJ
+#print axioms PsiQ2.ChenSmallTerm.uJ_mem
+#print axioms PsiQ2.ChenSmallTerm.zChen_le_of_mem_Rp
+#print axioms PsiQ2.LinearSieve.LinearSieveConcl
+#print axioms PsiQ2.LinearSieve.LinearSieveHyp
+#print axioms PsiQ2.LinearSieve.abs_floor_div_sub_le
+#print axioms PsiQ2.LinearSieve.divSum
+#print axioms PsiQ2.LinearSieve.divSum_one
+#print axioms PsiQ2.LinearSieve.eventually_log_rpow_le
+#print axioms PsiQ2.LinearSieve.linearSieveHyp_nonvacuous
+#print axioms PsiQ2.LinearSieve.log_natCast_nonneg_witness
+#print axioms PsiQ2.LinearSieve.mem_oddPrimesUpToLog
+#print axioms PsiQ2.LinearSieve.oddPrimesUpToLog
+#print axioms PsiQ2.LinearSieve.sieveRemainder
+#print axioms PsiQ2.LinearSieve.sieveV
+#print axioms PsiQ2.LinearSieve.siftedSum
+#print axioms PsiQ2.LinearSieve.witnessDensity
+#print axioms PsiQ2.LinearSieve.witness_axiom2
+#print axioms PsiQ2.LinearSieve.witness_remainder_sum_le
+#print axioms PsiQ2.MertensPowerRange.V1
+#print axioms PsiQ2.MertensPowerRange.V1_eq_mul
+#print axioms PsiQ2.MertensPowerRange.V1_pos
+#print axioms PsiQ2.MertensPowerRange.V1_ratio_bounds
+#print axioms PsiQ2.MertensPowerRange.V1_ratio_tendsto
+#print axioms PsiQ2.MertensPowerRange.V1_ratio_tendsto_chen
+#print axioms PsiQ2.MertensPowerRange.ceil_sub_one_ge
+#print axioms PsiQ2.MertensPowerRange.ceil_sub_one_lt
+#print axioms PsiQ2.MertensPowerRange.disjoint_oddPrimesBelow_primesRange
+#print axioms PsiQ2.MertensPowerRange.eventually_rpow_log_ge
+#print axioms PsiQ2.MertensPowerRange.exp_le_prod_factor
+#print axioms PsiQ2.MertensPowerRange.factor_pos
+#print axioms PsiQ2.MertensPowerRange.inv_le_inv_pred_le
+#print axioms PsiQ2.MertensPowerRange.log_mul_diff_ge
+#print axioms PsiQ2.MertensPowerRange.log_sub_log_sub_le
+#print axioms PsiQ2.MertensPowerRange.log_sub_one_ge
+#print axioms PsiQ2.MertensPowerRange.log_sub_sub_log_ge
+#print axioms PsiQ2.MertensPowerRange.mem_oddPrimesBelow
+#print axioms PsiQ2.MertensPowerRange.mem_primesRange
+#print axioms PsiQ2.MertensPowerRange.oddPrimesBelow
+#print axioms PsiQ2.MertensPowerRange.oddPrimesBelow_eq_union
+#print axioms PsiQ2.MertensPowerRange.one_lt_log_three
+#print axioms PsiQ2.MertensPowerRange.primesRange
+#print axioms PsiQ2.MertensPowerRange.primesRange_eq_Ioc
+#print axioms PsiQ2.MertensPowerRange.prod_factor_le_exp
+#print axioms PsiQ2.MertensPowerRange.sum_inv_sq_Ioc_le
+#print axioms PsiQ2.MertensPowerRange.sum_prime_reciprocal_Ioc_ge
+#print axioms PsiQ2.MertensPowerRange.sum_primesRange_inv_ge
+#print axioms PsiQ2.MertensPowerRange.sum_primesRange_inv_ge_real
+#print axioms PsiQ2.MertensPowerRange.sum_primesRange_inv_pred_bounds
+#print axioms PsiQ2.MertensPowerRange.sum_primesRange_inv_sub_two_le
+#print axioms PsiQ2.MertensPowerRange.sum_primesRange_inv_sub_two_le_real
+#print axioms PsiQ2.MertensPowerRange.three_le_of_mem_oddPrimesBelow
+#print axioms PsiQ2.MertensPowerRange.three_le_of_mem_primesRange
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief74
+#print axioms PsiQ2.linearSieve_obligation
