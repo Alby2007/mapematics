@@ -41,7 +41,11 @@ In brief:
   and is ineffective. Three of the
   Chen chain's distribution obligations for `2p + 1` now follow from
   Siegel–Walfisz; the chain still assumes the linear sieve (the missing
-  span), the switched-sums distribution and non-concentration.
+  span) and the switched-sums distribution (non-concentration is proved,
+  its instance being degenerate). Conditional on Siegel–Walfisz,
+  infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`: a known result, far
+  weaker than Chen's theorem, and the project's first lower bound for
+  primes rather than sieve survivors.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 

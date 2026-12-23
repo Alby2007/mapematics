@@ -228,3 +228,21 @@ Throughout:
 - The Brun survivor lower bound stays the only unconditional lower-bound
   result until something unconditional replaces it, and nothing in this
   plan does.
+
+## Status after Brief 72
+
+Brief 72 merged the plan's Briefs 72 and 73:
+- non-concentration is proved outright (`nonConcentration_obligation_holds`);
+  the registered instance is degenerate, as item 4 of §28.2 predicted;
+- the two-sided Mertens estimates and the dimension condition for `1/(p − 1)`
+  (`MertensTwoSided.lean`);
+- the lower-bound fundamental lemma (`FundamentalLemma.lean`), at
+  `α = 299/500` with constant `1/5`, rather than the planned `59/100` and
+  `3/50` (§29.2 of `sg_character_large_sieve.md`);
+- the positive count and `Ω(2p + 1) ⩽ 7`, conditional on Siegel–Walfisz alone
+  (`ChenPositiveCount.lean`), with `z = x^{50/399}` rather than `x^{5/39}`.
+
+The Chen chain now assumes `siegelWalfisz_obligation`,
+`almostPrimeDistribution_obligation` and `chenL3MissingSpan`. What remains of
+the plan is unchanged in substance: the rigorous margin (plan Brief 74), a
+faithful linear sieve (plan Brief 75) and the switched sums (plan Brief 76).

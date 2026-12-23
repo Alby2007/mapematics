@@ -554,6 +554,20 @@ assuming `almostPrimeDistribution_obligation`, `nonConcentration_obligation`
 and `chenL3MissingSpan`). `Audit/ObligationAuditBrief71.lean` lists its
 headlines for the obligation audit.
 
+`NonConcentration.lean` (Brief 72) proves `nonConcentration_obligation`
+outright (the registered instance is degenerate) and the Chen chain with three
+hypotheses. `MertensTwoSided.lean` proves two-sided Mertens estimates with
+explicit constants, the dimension condition for the density `1/(p − 1)`
+(`prod_inv_one_sub_le`) and a lower bound for `V` (`prod_one_sub_ge`).
+`FundamentalLemma.lean` proves the lower-bound fundamental lemma
+(`fundamental_lemma_lower`, GSM 203 Theorem 19.1 at `κ = 1`, `J = 0`,
+unconditional), with the support bound `Dset_log_le`. `ChenPositiveCount.lean`
+applies it to `2p + 1` with Brief 71's remainder bound:
+`chenType_positiveCount_of_siegelWalfisz` and
+`exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz`, both assuming
+`siegelWalfisz_obligation` only. `Audit/ObligationAuditBrief72.lean` lists the
+headlines for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

@@ -2814,3 +2814,43 @@ All declarations are in
 - **Audit**: the seven headlines are listed in
   `Audit/ObligationAuditBrief71.lean`. `typeI_obligation` moved from open to
   reduced; `siegelWalfisz_obligation` is open.
+
+## Brief 72 — the first positive count: the fundamental lemma, and `Ω(2p + 1) ⩽ 7` conditional on Siegel–Walfisz
+
+**Conditional on `siegelWalfisz_obligation` alone, a positive proportion
+`c x/(log x)²` of the primes `p ∈ (x, 2x]` have `2p + 1` free of prime factors
+up to `x^{50/399}`, and so infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`**
+(`chenType_positiveCount_of_siegelWalfisz`,
+`exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz`).
+
+The honesty frame, in full:
+
+- Both results are conditional on `siegelWalfisz_obligation`, which is not
+  proved here and is ineffective; the range of `x` is not effective.
+- They are of a known type (GSM 203 Corollary 18.13), far weaker than Chen's
+  theorem. Nothing is new.
+- This is the project's first lower bound for primes `p` rather than for sieve
+  survivors. It is not about Sophie Germain primes and is not evidence for the
+  Sophie Germain conjecture; the Brun survivor bound remains the only
+  unconditional lower-bound result.
+- `nonConcentration_obligation` is proved outright because the registered
+  instance is degenerate. That is a statement about the registration, not a
+  Chen-type advance.
+
+- **WS0** (§29.1): GSM 203 Axioms 1–3 (pp. 185–188), Theorem 18.11 (p. 190),
+  Corollary 18.13 (pp. 190–191) and Theorem 19.1 (pp. 195–199) at the page;
+  the `2p + 1` instance checked against the axioms (Brief 71's `X`, `ν` and
+  remainder serve unchanged).
+- **WS1** (`NonConcentration.lean`): `nonConcentration_obligation_holds` and
+  the Chen chain with three hypotheses.
+- **WS2** (`MertensTwoSided.lean`): two-sided Mertens estimates with explicit
+  constants, the dimension condition `prod_inv_one_sub_le` and the lower bound
+  `prod_one_sub_ge` for `V`.
+- **WS3** (`FundamentalLemma.lean`): `fundamental_lemma_lower`, the lower-bound
+  fundamental lemma at `κ = 1`, `J = 0`, `α = 299/500`, constant `1/5`;
+  unconditional.
+- **WS4** (`ChenPositiveCount.lean`): the instance, the count and the
+  `Ω ⩽ 7` corollary.
+- **Audit**: six headlines in `Audit/ObligationAuditBrief72.lean`;
+  `nonConcentration_obligation` moved from reduced to proved; the two endpoints
+  have premises exactly `[siegelWalfisz_obligation]`.

@@ -2,20 +2,20 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 71.
+Sophie Germain paper. It is a living document, current at Brief 72.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
 produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
-extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean` and
-`Audit/ObligationAuditBrief71.lean`) and
+extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
+`Audit/ObligationAuditBrief71.lean` and `Audit/ObligationAuditBrief72.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-159 headline theorems.
+165 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -110,6 +110,20 @@ about primes by itself.
   `theorem13_2_obligation`, proved. Its case `κ = −1` is proved only from
   Siegel–Walfisz (Brief 70, §2), so the obligation is reduced, not proved.
 
+**The fundamental lemma and Mertens (Brief 72).** Unconditional.
+
+- `fundamental_lemma_lower` (`SophieGermain/LowerBound/FundamentalLemma.lean`):
+  the lower-bound fundamental lemma, GSM 203 Theorem 19.1 at `κ = 1`, `J = 0`,
+  with constant `1/5`. It applies to any finite family satisfying its
+  hypotheses, so by itself it says nothing about primes.
+- `prod_inv_one_sub_le`, `prod_one_sub_ge`
+  (`SophieGermain/LowerBound/MertensTwoSided.lean`): the dimension condition
+  and a lower bound for `V` for the density `1/(p − 1)`, explicit constants.
+- `nonConcentration_obligation_holds`
+  (`SophieGermain/LowerBound/NonConcentration.lean`): the registered
+  `nonConcentration_obligation`, proved outright because its instance is
+  degenerate; not a Chen-type advance.
+
 ## 2. Conditional results
 
 The named hypotheses each theorem assumes, exactly as the baseline lists them.
@@ -133,6 +147,9 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation`, `chenL3MissingSpan` |
 | `chenDistributionInputs_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation` |
 | `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz`, `typeII_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation` |
+| `chenType_positiveCount_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
+| `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
+| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched` | `LowerBound/NonConcentration.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `chenL3MissingSpan` |
 | `chenRemainder_sum_le_of_siegelWalfisz`, `divisorWeighted_remainder_le_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation` |
 | `exists_prime_almostPrime_two_mul_add_one_of_chenInput` | `LowerBound/ConditionalChen.lean` | `ChenWeightedSieveInput` |
 | `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap` | `LowerBound/ChenMap.lean` | `chenL3MissingSpan`, and the bundle `ChenDistributionInputs` (the four obligations `wellFactorableBV`, `almostPrimeDistribution`, `nonConcentration`, `typeII`) |
@@ -165,6 +182,19 @@ exactly these. `wellFactorableBV_obligation`, `typeI_obligation` and
 `typeII_obligation` follow from Siegel–Walfisz at level `x^{1/2−ε}`. No
 positive Chen-weighted count is proved: the positivity lives inside
 `chenL3MissingSpan`. The plan from here is `docs/chen_positivity_plan.md`.
+
+**Conditional lower bounds for primes (Brief 72).** Distinct from the
+unconditional Brun survivor bound, which counts survivors, not primes.
+`chenType_positiveCount_of_siegelWalfisz` gives, eventually,
+`c x/(log x)² ⩽ #{x < p ⩽ 2x : p prime, 2p + 1 has no prime factor ⩽ x^{50/399}}`,
+and `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` gives
+infinitely many primes `p` with `Ω(2p + 1) ⩽ 7`. Both assume
+`siegelWalfisz_obligation` alone, so neither constant range is effective. They
+are known results of the type of GSM 203 Corollary 18.13, far weaker than
+Chen's theorem, and not about Sophie Germain primes. Since Brief 72 the Chen
+chain also has a three-hypothesis form
+(`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched`), as
+`nonConcentration_obligation` is proved.
 
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
@@ -206,7 +236,7 @@ The registering brief is the commit that introduced the definition.
 | `coprimeVarianceLargeSieve_obligation` | `CoprimeVarianceObligation.lean` | 56 | proved | Harper's Theorem 7.2 part 1 |
 | `wellFactorableBV_obligation` | `AnalyticObligations.lean` | 48 | reduced | [MS2017] Hypothesis 6.3(1), well-factorable BV at level `x^{1/2−ε}`; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `almostPrimeDistribution_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(2) |
-| `nonConcentration_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(3) |
+| `nonConcentration_obligation` | `AnalyticObligations.lean` | 48 | proved | [MS2017] Hypothesis 6.3(3); proved outright, its instance being degenerate (`nonConcentration_obligation_holds`, Brief 72) |
 | `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced | the bilinear type-II distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
@@ -225,7 +255,8 @@ whose fields are the four Chen distribution obligations themselves. In
 substance these two are open: nothing in the library proves them. Since
 Brief 71 this footnote no longer applies to `wellFactorableBV_obligation`,
 `typeI_obligation` and `typeII_obligation`, which follow from
-`siegelWalfisz_obligation` (`LowerBound/ChenDistribution.lean`).
+`siegelWalfisz_obligation` (`LowerBound/ChenDistribution.lean`), and since
+Brief 72 not to `nonConcentration_obligation`, which is proved.
 
 † Concluded only by the two `sgInfinite_of_NT_…` theorems of §2, from the
 open hypothesis that NT holds infinitely often. In substance the conjecture

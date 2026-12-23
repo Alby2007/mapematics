@@ -6892,3 +6892,88 @@ different `X`, no different `ν`, and no remainder beyond Brief 71's.**
   It is not a different argument.
 - The count takes `z = x^{5/39}` (the book's `x^{1/7.8}`) and
   `D = x^{1/2−1/1000}`, so `log D/log z = 3.8922`.
+
+### §29.2 What is proved, and the obligation register (the §28.3 successor)
+
+Four new files under `lean/PsiQ2/SophieGermain/LowerBound/`:
+
+- `NonConcentration.lean` (WS1), namespace `PsiQ2.NonConcentration`:
+  - `nonConcentration_obligation_holds : nonConcentration_obligation`, proved
+    outright. At the registered instance the two counts the obligation
+    compares are equal, through the bijection `n ↦ 2n + 3` onto the odd
+    numbers (§29.1, `docs/corrections.md`). This is a statement about the
+    registration, not a Chen-type advance.
+  - `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched`:
+    the Chen chain with three hypotheses, `siegelWalfisz_obligation`,
+    `almostPrimeDistribution_obligation` and `chenL3MissingSpan`.
+- `MertensTwoSided.lean` (WS2), namespace `PsiQ2.MertensTwoSided`:
+  - `sum_prime_reciprocal_Ioc_le`: for `2 ⩽ Y ⩽ N`,
+    `Σ_{Y<p⩽N} 1/p ⩽ log log N − log log Y + 6/log Y`;
+  - `prod_inv_one_sub_le`: for `3/2 ⩽ y₁ ⩽ y₂` and any set `S` of odd primes
+    in `(y₁, y₂]`, `∏_{p∈S} (1 − 1/(p − 1))^{−1} ⩽ (1 + C₀/log y₁)(log y₂/log y₁)`
+    with `C₀ = dimConst = 22e^{32}`: the dimension condition (Axiom 2 at
+    `κ = 1`) for the density `1/(p − 1)`;
+  - `prod_one_sub_ge`: `c₀/log N ⩽ ∏_{2<p⩽N} (1 − 1/(p − 1))` with
+    `c₀ = vConst = exp(−(6/log 2 + 2 − log log 2))`.
+  Both constants are explicit and crude; `e^γ` is never needed, because the
+  count needs only a lower bound for `V`.
+- `FundamentalLemma.lean` (WS3), namespace `PsiQ2.FundamentalLemma`:
+  `fundamental_lemma_lower`, unconditional. For a set of primes `P ⊆ [2, y]`,
+  a density `0 ⩽ g < 1` with the dimension condition (constant `C`,
+  `C/log w ⩽ 10^{−4}`, `2 ⩽ w ⩽ y`), any finite family `n : I → ℕ` and any
+  `X ⩾ 0`, if `#{i : d | n_i} = X ∏_{q|d} g(q) + R_d` for every `d` in the
+  support `Dset P y w`, then
+  `#{i : (n_i, ∏P) = 1} ⩾ X ∏_{q∈P}(1 − g(q))/5 − Σ_{d∈Dset} |R_d|`.
+  The support satisfies `log d ⩽ (799/201) log y + (log 4) w` (`Dset_log_le`).
+- `ChenPositiveCount.lean` (WS4), namespace `PsiQ2.ChenPositiveCount`:
+  - `chenType_positiveCount_of_siegelWalfisz`: `∃ c > 0`, eventually
+    `c x/(log x)² ⩽ #{x < p ⩽ 2x : p prime, (2p + 1, primorial ⌊x^{50/399}⌋) = 1}`,
+    with `c = c₀/20`;
+  - `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz`: for every
+    `P₀` there is a prime `p > P₀` with `Ω(2p + 1) ⩽ 7` (`k = 7`, from
+    `z^8 = x^{400/399} > 4x + 1`).
+  Both assume `siegelWalfisz_obligation` only; it enters solely through
+  Brief 71's `chenRemainder_sum_le_of_siegelWalfisz` at `A = 3`,
+  `ε = 1/1000`. The range of `x` is not effective.
+
+**Changes from the §29.1 plan.**
+- `α = 299/500` instead of `59/100`. Then `(1 + α)/(1 − α) = 799/201 ≈ 3.975`,
+  the series of (19.18) is bounded by `0.7925` (an exact 19-term partial sum
+  `⩽ 0.6936` plus a geometric tail `⩽ 0.0989` from Stirling with ratio
+  `409/500`), and with the factor `1 + 10^{−4}` from `C/log w` the defect is
+  at most `(4/5)V`. The constant in the lower bound is therefore `1/5`, not
+  `3/50`. The change was made because the series bound at `59/100` was harder
+  to close by exact rational arithmetic; it is a choice of parameter inside
+  the book's argument, not a different argument.
+- `z = x^{50/399}` (that is `x^{1/7.98}`) instead of `x^{5/39}`. With
+  `D = x^{1/2−1/1000}` the available `s = log D/log z ≈ 3.982`, against
+  `799/201 ≈ 3.975` needed; the margin `δ = 499/1000 − (799/201)(50/399) ≈ 0.00086`
+  absorbs the `(log 4) w` term of the support once `log x` is large.
+- `w` is a fixed constant, `w = exp(10^4 C₀)`, so that `C₀/log w = 10^{−4}`.
+
+**Weaker than the book.** Lower bound only (no `λ^+`); one fixed constant at
+one `α`; the regime `J = 0`; dimension `κ = 1` only; no `u^{−u/2}` asymptotic.
+None of these is needed for the count.
+
+| hypothesis | status after Brief 72 | note |
+|---|---|---|
+| `siegelWalfisz_obligation` | **open** | Not proved; ineffective. The only hypothesis of the positive count and of `Ω(2p + 1) ⩽ 7`. |
+| `nonConcentration_obligation` | **proved**, frozen | `nonConcentration_obligation_holds`, no premises; the instance is degenerate. |
+| `almostPrimeDistribution_obligation` | reduced\* (open in substance), frozen | Not touched. |
+| `chenL3MissingSpan` | **open** | Not touched; the P₂ endpoint still needs it. |
+| `wellFactorableBV_obligation`, `typeI_obligation`, `typeII_obligation` | reduced, frozen | Unchanged since Brief 71. |
+
+\* Concluded only by the projections out of the bundle `ChenDistributionInputs`.
+
+**Closure check.** The audit reports the positive count and the `Ω ⩽ 7`
+corollary with premises exactly `[siegelWalfisz_obligation]`; in their
+closures `pntLogPowerError`, `primeInputForThm13_2`, `theorem13_2_obligation`,
+`corollary13_4_obligation` and `smallConductorInput_obligation` appear only as
+statements that are proved, and nothing is unjustified. Axioms: `propext`,
+`Classical.choice`, `Quot.sound`.
+
+The count is the project's first lower bound for primes `p` rather than for
+sieve survivors. It is of a known type (GSM 203 Corollary 18.13 states the
+analogue for `p + 2`), far weaker than Chen's theorem (`Ω ⩽ 2`), and it is not
+about Sophie Germain primes. Nothing here is new. The Brun survivor lower bound
+remains the only unconditional lower-bound result.

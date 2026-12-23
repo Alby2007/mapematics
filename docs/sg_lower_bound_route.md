@@ -1057,3 +1057,18 @@ Chen-weighted count is proved; the positivity lives inside
 Nothing here is evidence toward the Sophie Germain conjecture, and the Brun
 survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §28. Pointer note only.
+
+### 4.5z Bridge note (2026-12-23, Brief 72)
+
+Brief 72 proved the lower-bound fundamental lemma (GSM 203 Theorem 19.1 at
+`κ = 1`, `J = 0`; unconditional) and, from it and Brief 71's remainder bound,
+that conditional on `siegelWalfisz_obligation` a positive proportion
+`c x/(log x)²` of the primes `p ∈ (x, 2x]` have `2p + 1` free of prime factors
+up to `x^{50/399}`; hence infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`. This
+is the project's first lower bound for primes rather than sieve survivors; it
+is a known result of the type of GSM 203 Corollary 18.13, far weaker than
+Chen's theorem, and not about Sophie Germain primes. `nonConcentration_obligation`
+is proved outright (the registered instance is degenerate). Siegel–Walfisz is
+not proved and is ineffective. The Brun survivor lower bound remains the only
+unconditional lower-bound result. Details: `docs/sg_character_large_sieve.md`
+§29. Pointer note only.
