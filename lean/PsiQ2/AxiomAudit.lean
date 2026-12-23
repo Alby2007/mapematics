@@ -127,6 +127,8 @@ import PsiQ2.Audit.ObligationAuditBrief75
 import PsiQ2.SophieGermain.LowerBound.ConvolutionBV
 import PsiQ2.SophieGermain.LowerBound.SwitchedBV
 import PsiQ2.Audit.ObligationAuditBrief76
+import PsiQ2.SophieGermain.LowerBound.RosserWeights
+import PsiQ2.Audit.ObligationAuditBrief77
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3348,3 +3350,47 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.SwitchedBV.zN_le_yN
 #print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz
 #print axioms PsiQ2.switchedDistribution_of_siegelWalfisz
+
+-- Brief 77
+#print axioms PsiQ2.RosserWeights.E_dvdInd
+#print axioms PsiQ2.RosserWeights.abs_rosserLam_le
+#print axioms PsiQ2.RosserWeights.abs_rosserLower_le
+#print axioms PsiQ2.RosserWeights.abs_rosserUpper_le
+#print axioms PsiQ2.RosserWeights.abs_sum_lam_rem_le
+#print axioms PsiQ2.RosserWeights.below_sup_succ
+#print axioms PsiQ2.RosserWeights.dvdInd
+#print axioms PsiQ2.RosserWeights.dvdInd_mem
+#print axioms PsiQ2.RosserWeights.filter_lt_insert_self
+#print axioms PsiQ2.RosserWeights.nat_mul_le_cube
+#print axioms PsiQ2.RosserWeights.prod_dvd_iff_of_prime
+#print axioms PsiQ2.RosserWeights.prod_filter_lt_insert_of_mem
+#print axioms PsiQ2.RosserWeights.rosserAdm
+#print axioms PsiQ2.RosserWeights.rosserAdm_empty
+#print axioms PsiQ2.RosserWeights.rosserAdm_insert
+#print axioms PsiQ2.RosserWeights.rosserAdm_one_of_rosserLam_ne_zero
+#print axioms PsiQ2.RosserWeights.rosserAdm_prod_lt
+#print axioms PsiQ2.RosserWeights.rosserG
+#print axioms PsiQ2.RosserWeights.rosserG_upper_trivial
+#print axioms PsiQ2.RosserWeights.rosserLam
+#print axioms PsiQ2.RosserWeights.rosserLower
+#print axioms PsiQ2.RosserWeights.rosserLower_sandwich
+#print axioms PsiQ2.RosserWeights.rosserLower_support
+#print axioms PsiQ2.RosserWeights.rosserLower_trivial
+#print axioms PsiQ2.RosserWeights.rosserRem
+#print axioms PsiQ2.RosserWeights.rosserRem_le_axiom3
+#print axioms PsiQ2.RosserWeights.rosserUpper
+#print axioms PsiQ2.RosserWeights.rosserUpper_sandwich
+#print axioms PsiQ2.RosserWeights.rosserUpper_support
+#print axioms PsiQ2.RosserWeights.rosserUpper_trivial
+#print axioms PsiQ2.RosserWeights.rosserW
+#print axioms PsiQ2.RosserWeights.rosserW_sign
+#print axioms PsiQ2.RosserWeights.rosserW_succ
+#print axioms PsiQ2.RosserWeights.rosserW_zero
+#print axioms PsiQ2.RosserWeights.rosserWeight
+#print axioms PsiQ2.RosserWeights.rosserWeight_prod
+#print axioms PsiQ2.RosserWeights.siftedSum_eq_sum_mul
+#print axioms PsiQ2.RosserWeights.siftedSum_ge_rosser
+#print axioms PsiQ2.RosserWeights.siftedSum_le_rosser
+#print axioms PsiQ2.RosserWeights.sum_lam_divSum
+#print axioms PsiQ2.RosserWeights.sum_mul_sum_rosser
+#print axioms PsiQ2.RosserWeights.sum_rosserLam_dvd_eq_W
