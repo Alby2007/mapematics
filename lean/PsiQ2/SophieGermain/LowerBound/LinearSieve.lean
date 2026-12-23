@@ -12,8 +12,8 @@ for the proof; that source was not opened.
 
 The registration follows the fidelity rule of Briefs 66–67: the printed theorem must
 imply the registered `Prop`. Hypotheses are only added, ranges only restricted, and
-the printed `o(1)` is read in its weakest form (a fixed family, a fixed `u`, a fixed
-axiom constant, `∀ η > 0, eventually`). The sieve functions are given by Brief 73's
+the printed `o(1)` is read in its weakest form (a fixed family, a fixed `u`, one
+constant in Axiom 2, `∀ η > 0, eventually`). The sieve functions are given by Brief 73's
 closed forms: `F = 2e^γ·sieveF0`, `f = 2e^γ·sieveSmallF0`, whose consistency with the
 printed delay-differential system is `ChenMargin`'s WS3. The reading, item by item, is
 §31.2 of `docs/sg_character_large_sieve.md`.
