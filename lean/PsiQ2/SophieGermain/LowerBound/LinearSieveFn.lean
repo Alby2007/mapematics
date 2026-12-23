@@ -430,6 +430,351 @@ theorem Hfn_three_le {s : ℝ} (h1 : 1 ≤ s) (h3 : s ≤ 3) : Hfn 3 ≤ 9214 / 
   have he := exp_pos (-2)
   nlinarith
 
+/-! ### The functions `f_n` -/
+
+/-- The lower limit `c_n` of (16)–(17): `3` for odd `n`, `2` for even `n`. -/
+noncomputable def cLow (n : ℕ) : ℝ := if n % 2 = 1 then 3 else 2
+
+theorem two_le_cLow (n : ℕ) : 2 ≤ cLow n := by
+  unfold cLow; split_ifs <;> norm_num
+
+/-- The functions `f_n` of [BJS] (15)–(17). `f_1(s) = max(3 − s, 0)/s`, and for `n ⩾ 2`,
+`f_n(s) = s⁻¹ ∫_{max(s, c_n)}^{n+2} f_{n−1}(t − 1) dt`. The upper limit `n + 2` loses
+nothing, by the support (`fn_eq_zero`); `fn_recursion` gives the form with `∫^∞`. -/
+noncomputable def fn : ℕ → ℝ → ℝ
+  | 0, _ => 0
+  | 1, s => max (3 - s) 0 / s
+  | n + 2, s => (∫ t in (max s (cLow (n + 2)))..((n : ℝ) + 4), fn (n + 1) (t - 1)) / s
+
+theorem fn_two_add (n : ℕ) (s : ℝ) :
+    fn (n + 2) s = (∫ t in (max s (cLow (n + 2)))..((n : ℝ) + 4), fn (n + 1) (t - 1)) / s :=
+  rfl
+
+/-- The four properties carried by the induction: support (B3), nonnegativity, continuity
+and monotonicity, the last three on `(0, ∞)`. -/
+def FnGood (n : ℕ) : Prop :=
+  (∀ s : ℝ, (n : ℝ) + 2 ≤ s → fn n s = 0) ∧ (∀ s : ℝ, 0 < s → 0 ≤ fn n s) ∧
+    ContinuousOn (fn n) (Ioi 0) ∧ AntitoneOn (fn n) (Ioi 0)
+
+theorem fnGood_one : FnGood 1 := by
+  refine ⟨fun s hs => ?_, fun s hs => ?_, ?_, ?_⟩
+  · show max (3 - s) 0 / s = 0
+    norm_num at hs
+    rw [max_eq_right (by linarith)]; simp
+  · exact div_nonneg (le_max_right _ _) hs.le
+  · show ContinuousOn (fun s : ℝ => max (3 - s) 0 / s) (Ioi 0)
+    exact ((continuous_const.sub continuous_id).max continuous_const).continuousOn.div
+      continuousOn_id fun s hs => (ne_of_gt hs)
+  · intro s hs s' hs' hss'
+    show max (3 - s') 0 / s' ≤ max (3 - s) 0 / s
+    have h1 : max (3 - s') 0 ≤ max (3 - s) 0 := max_le_max (by linarith) le_rfl
+    calc max (3 - s') 0 / s' ≤ max (3 - s) 0 / s' :=
+          div_le_div_of_nonneg_right h1 (le_of_lt hs')
+      _ ≤ max (3 - s) 0 / s :=
+          div_le_div_of_nonneg_left (le_max_right _ _) hs hss'
+
+section Step
+
+variable (n : ℕ)
+
+/-- The clamped integrand `g(t) = f_{n+1}(max(t, 2) − 1)`, which agrees with
+`f_{n+1}(t − 1)` for `t ⩾ 2`. -/
+noncomputable def gClamp (t : ℝ) : ℝ := fn (n + 1) (max t 2 - 1)
+
+/-- `J(x) = ∫_x^{n+4} g`. -/
+noncomputable def Jfn (x : ℝ) : ℝ := ∫ t in x..((n : ℝ) + 4), gClamp n t
+
+variable {n}
+
+theorem max_sub_one_pos (t : ℝ) : 0 < max t 2 - 1 := by
+  have := le_max_right t 2; linarith
+
+theorem gClamp_continuous (h : FnGood (n + 1)) : Continuous (gClamp n) :=
+  h.2.2.1.comp_continuous ((continuous_id.max continuous_const).sub continuous_const)
+    fun t => max_sub_one_pos t
+
+theorem gClamp_nonneg (h : FnGood (n + 1)) (t : ℝ) : 0 ≤ gClamp n t :=
+  h.2.1 _ (max_sub_one_pos t)
+
+theorem gClamp_eq_zero (h : FnGood (n + 1)) {t : ℝ} (ht : (n : ℝ) + 4 ≤ t) : gClamp n t = 0 := by
+  unfold gClamp
+  rw [max_eq_left (by linarith)]
+  exact h.1 _ (by push_cast; linarith)
+
+theorem Jfn_antitone (h : FnGood (n + 1)) : Antitone (Jfn n) := by
+  intro x x' hxx'
+  unfold Jfn
+  have hi : ∀ a b : ℝ, IntervalIntegrable (gClamp n) volume a b :=
+    fun a b => (gClamp_continuous h).intervalIntegrable a b
+  rw [← intervalIntegral.integral_add_adjacent_intervals (hi x x') (hi x' _)]
+  have : 0 ≤ ∫ t in x..x', gClamp n t :=
+    intervalIntegral.integral_nonneg hxx' fun t _ => gClamp_nonneg h t
+  linarith
+
+theorem Jfn_eq_zero (h : FnGood (n + 1)) {x : ℝ} (hx : (n : ℝ) + 4 ≤ x) : Jfn n x = 0 := by
+  unfold Jfn
+  rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) fun t ht => ?_]
+  · simp
+  · rw [uIcc_of_ge hx] at ht
+    exact gClamp_eq_zero h ht.1
+
+theorem Jfn_nonneg (h : FnGood (n + 1)) (x : ℝ) : 0 ≤ Jfn n x := by
+  have h1 := Jfn_antitone h (le_max_left x ((n : ℝ) + 4))
+  rw [Jfn_eq_zero h (le_max_right _ _)] at h1
+  exact h1
+
+theorem Jfn_continuous (h : FnGood (n + 1)) : Continuous (Jfn n) := by
+  have hc := intervalIntegral.continuous_primitive (μ := volume)
+    (fun a b => (gClamp_continuous h).intervalIntegrable a b) ((n : ℝ) + 4)
+  have : Jfn n = fun x => -∫ t in ((n : ℝ) + 4)..x, gClamp n t := by
+    funext x; unfold Jfn; rw [intervalIntegral.integral_symm]
+  rw [this]; exact hc.neg
+
+/-- For `x ⩾ 2` the clamped and unclamped integrals agree. -/
+theorem integral_eq_Jfn {x : ℝ} (hx : 2 ≤ x) :
+    ∫ t in x..((n : ℝ) + 4), fn (n + 1) (t - 1) = Jfn n x := by
+  unfold Jfn
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  have : 2 ≤ t := by
+    have h4 : (2 : ℝ) ≤ (n : ℝ) + 4 := by have := n.cast_nonneg (α := ℝ); linarith
+    rcases le_total x ((n : ℝ) + 4) with hle | hle
+    · rw [uIcc_of_le hle] at ht; linarith [ht.1]
+    · rw [uIcc_of_ge hle] at ht; linarith [ht.1]
+  simp only [gClamp, max_eq_left this]
+
+theorem fn_two_add_eq (s : ℝ) : fn (n + 2) s = Jfn n (max s (cLow (n + 2))) / s := by
+  rw [fn_two_add, integral_eq_Jfn (le_trans (two_le_cLow _) (le_max_right _ _))]
+
+theorem fnGood_step (h : FnGood (n + 1)) : FnGood (n + 2) := by
+  have hfun : fn (n + 2) = fun s => Jfn n (max s (cLow (n + 2))) / s :=
+    funext fun s => fn_two_add_eq s
+  refine ⟨fun s hs => ?_, fun s hs => ?_, ?_, ?_⟩
+  · rw [fn_two_add_eq, Jfn_eq_zero h (le_trans (by push_cast at hs ⊢; linarith) (le_max_left _ _))]
+    simp
+  · rw [fn_two_add_eq]; exact div_nonneg (Jfn_nonneg h _) hs.le
+  · rw [hfun]
+    exact ((Jfn_continuous h).comp (continuous_id.max continuous_const)).continuousOn.div
+      continuousOn_id fun s hs => ne_of_gt hs
+  · intro s hs s' hs' hss'
+    rw [fn_two_add_eq, fn_two_add_eq]
+    have h1 : Jfn n (max s' (cLow (n + 2))) ≤ Jfn n (max s (cLow (n + 2))) :=
+      Jfn_antitone h (max_le_max hss' le_rfl)
+    calc Jfn n (max s' (cLow (n + 2))) / s' ≤ Jfn n (max s (cLow (n + 2))) / s' :=
+          div_le_div_of_nonneg_right h1 (le_of_lt hs')
+      _ ≤ Jfn n (max s (cLow (n + 2))) / s :=
+          div_le_div_of_nonneg_left (Jfn_nonneg h _) hs hss'
+
+end Step
+
+theorem fnGood : ∀ n : ℕ, 1 ≤ n → FnGood n
+  | 0, h => absurd h (by norm_num)
+  | 1, _ => fnGood_one
+  | n + 2, _ => fnGood_step (fnGood (n + 1) (by omega))
+
+/-- **B3** (the support): `f_n(s) = 0` for `s ⩾ n + 2`. -/
+theorem fn_eq_zero {n : ℕ} (hn : 1 ≤ n) {s : ℝ} (hs : (n : ℝ) + 2 ≤ s) : fn n s = 0 :=
+  (fnGood n hn).1 s hs
+
+theorem fn_nonneg {n : ℕ} (hn : 1 ≤ n) {s : ℝ} (hs : 0 < s) : 0 ≤ fn n s :=
+  (fnGood n hn).2.1 s hs
+
+theorem fn_continuousOn {n : ℕ} (hn : 1 ≤ n) : ContinuousOn (fn n) (Ioi 0) :=
+  (fnGood n hn).2.2.1
+
+theorem fn_antitoneOn {n : ℕ} (hn : 1 ≤ n) : AntitoneOn (fn n) (Ioi 0) :=
+  (fnGood n hn).2.2.2
+
+/-! ### The recursion with `∫^∞` -/
+
+theorem gClamp_integrableOn {n : ℕ} (h : FnGood (n + 1)) (y : ℝ) :
+    IntegrableOn (gClamp n) (Ioi y) := by
+  have h1 : IntegrableOn (gClamp n) (Icc y ((n : ℝ) + 4)) :=
+    (gClamp_continuous h).integrableOn_Icc
+  have h2 : IntegrableOn (gClamp n) (Ioi ((n : ℝ) + 4)) :=
+    (integrableOn_zero).congr_fun (fun t ht => (gClamp_eq_zero h (le_of_lt ht)).symm)
+      measurableSet_Ioi
+  refine (h1.union h2).mono_set fun t ht => ?_
+  rcases le_or_gt t ((n : ℝ) + 4) with h4 | h4
+  · exact Or.inl ⟨le_of_lt ht, h4⟩
+  · exact Or.inr h4
+
+theorem setIntegral_gClamp {n : ℕ} (h : FnGood (n + 1)) (x : ℝ) :
+    ∫ t in Ioi x, gClamp n t = Jfn n x := by
+  have hzero : ∀ y : ℝ, (n : ℝ) + 4 ≤ y → ∫ t in Ioi y, gClamp n t = 0 := fun y hy => by
+    rw [setIntegral_congr_fun measurableSet_Ioi (g := fun _ => (0 : ℝ))
+      fun t ht => gClamp_eq_zero h (le_trans hy (le_of_lt ht))]
+    simp
+  rcases le_total x ((n : ℝ) + 4) with hx | hx
+  · rw [← intervalIntegral.integral_interval_add_Ioi (gClamp_integrableOn h x)
+      (gClamp_integrableOn h _), hzero _ le_rfl, add_zero]
+    rfl
+  · rw [hzero x hx, Jfn_eq_zero h hx]
+
+/-- **The recursion** (16)–(17) of [BJS]: for `n ⩾ 2` and `s > 0`,
+`s·f_n(s) = ∫_{max(s, c_n)}^∞ f_{n−1}(t − 1) dt`. For odd `n` and `s ⩽ 3` the lower limit
+is `3`, which is (17). -/
+theorem fn_recursion (n : ℕ) {s : ℝ} (hs : 0 < s) :
+    s * fn (n + 2) s = ∫ t in Ioi (max s (cLow (n + 2))), fn (n + 1) (t - 1) := by
+  have h := fnGood (n + 1) (by omega)
+  have hx : 2 ≤ max s (cLow (n + 2)) := le_trans (two_le_cLow _) (le_max_right _ _)
+  rw [setIntegral_congr_fun measurableSet_Ioi (g := gClamp n) fun t ht => by
+      simp only [gClamp, max_eq_left (le_trans hx (le_of_lt ht))],
+    setIntegral_gClamp h, fn_two_add_eq]
+  field_simp
+
+/-! ### B6: the geometric decay -/
+
+/-- The threshold of (18): `1` for odd `n`, `2` for even `n`. -/
+noncomputable def thr (n : ℕ) : ℝ := if n % 2 = 1 then 1 else 2
+
+theorem one_le_thr (n : ℕ) : 1 ≤ thr n := by unfold thr; split_ifs <;> norm_num
+
+theorem thr_le_two (n : ℕ) : thr n ≤ 2 := by unfold thr; split_ifs <;> norm_num
+
+theorem thr_succ_le (n : ℕ) : thr (n + 1) ≤ cLow (n + 2) - 1 := by
+  unfold thr cLow
+  split_ifs <;> norm_num
+  omega
+
+/-- The constant `κ = 0.9607`. -/
+theorem Hfn_max_le (n : ℕ) {s : ℝ} (hs : thr (n + 2) ≤ s) :
+    Hfn (max s (cLow (n + 2))) ≤ 9607 / 10000 * s * hfn s := by
+  unfold thr at hs
+  unfold cLow
+  split_ifs with h
+  · simp only [h, ↓reduceIte] at hs
+    rcases le_total s 3 with h3 | h3
+    · rw [max_eq_right h3]
+      have := Hfn_three_le hs h3
+      have : 0 ≤ s * hfn s := mul_nonneg (by linarith) (hfn_nonneg s)
+      nlinarith
+    · rw [max_eq_left h3]; exact Hfn_le (by linarith)
+  · simp only [h, ↓reduceIte] at hs
+    rw [max_eq_left hs]; exact Hfn_le hs
+
+theorem integral_fn_le {n : ℕ} (h : FnGood (n + 1)) {K : ℝ} (hK : 0 ≤ K)
+    (hP : ∀ u : ℝ, thr (n + 1) ≤ u → fn (n + 1) u ≤ K * hfn u) {x : ℝ}
+    (hx : cLow (n + 2) ≤ x) : Jfn n x ≤ K * Hfn x := by
+  have hx2 : 2 ≤ x := le_trans (two_le_cLow _) hx
+  rcases le_total x ((n : ℝ) + 4) with hU | hU
+  · have hg : Continuous fun t : ℝ => K * hfn (t - 1) :=
+      continuous_const.mul (hfn_continuous.comp (continuous_id.sub continuous_const))
+    calc Jfn n x ≤ ∫ t in x..((n : ℝ) + 4), K * hfn (t - 1) := by
+          refine intervalIntegral.integral_mono_on hU
+            ((gClamp_continuous h).intervalIntegrable _ _) (hg.intervalIntegrable _ _)
+            fun t ht => ?_
+          have ht2 : 2 ≤ t := le_trans hx2 ht.1
+          simp only [gClamp, max_eq_left ht2]
+          exact hP _ (by linarith [thr_succ_le n, ht.1])
+      _ = K * ∫ u in (x - 1)..((n : ℝ) + 4 - 1), hfn u := by
+          rw [intervalIntegral.integral_const_mul,
+            intervalIntegral.integral_comp_sub_right (fun u => hfn u)]
+      _ ≤ K * Hfn x := by
+          refine mul_le_mul_of_nonneg_left ?_ hK
+          unfold Hfn
+          rw [intervalIntegral.integral_of_le (by linarith)]
+          exact setIntegral_mono_set (integrableOn_hfn _)
+            (Filter.Eventually.of_forall fun u => hfn_nonneg u)
+            (Filter.Eventually.of_forall fun u (hu : u ∈ Ioc _ _) => Ioc_subset_Ioi_self hu)
+  · rw [Jfn_eq_zero h hU]
+    exact mul_nonneg hK (Hfn_nonneg x)
+
+theorem fn_one_le {s : ℝ} (hs : 1 ≤ s) : fn 1 s ≤ 2 * exp 2 * (9607 / 10000) ^ (1 - 1) * hfn s := by
+  simp only [Nat.sub_self, pow_zero, mul_one]
+  show max (3 - s) 0 / s ≤ 2 * exp 2 * hfn s
+  have hs0 : 0 < s := by linarith
+  rcases le_total s 2 with h2 | h2
+  · rw [hfn_of_le_two h2, mul_assoc, ← exp_add]
+    norm_num
+    rw [div_le_iff₀ hs0]
+    exact max_le (by linarith) (by linarith)
+  · rcases le_total s 3 with h3 | h3
+    · rw [hfn_of_mem h2 h3, mul_assoc, ← exp_add, max_eq_left (by linarith)]
+      have he : exp (-1) ≤ exp (2 + -s) := exp_le_exp.mpr (by linarith)
+      have h1 := exp_neg_one_mem.1
+      rw [div_le_iff₀ hs0]
+      nlinarith
+    · rw [max_eq_right (by linarith), zero_div]
+      exact mul_nonneg (by positivity) (hfn_nonneg s)
+
+/-- The decay, all parities at once. -/
+theorem fn_decay : ∀ n : ℕ, 1 ≤ n → ∀ s : ℝ, thr n ≤ s →
+    fn n s ≤ 2 * exp 2 * (9607 / 10000) ^ (n - 1) * hfn s
+  | 0, h => absurd h (by norm_num)
+  | 1, _ => fun s hs => fn_one_le (by simpa [thr] using hs)
+  | n + 2, _ => fun s hs => by
+      have hgood := fnGood (n + 1) (by omega)
+      have hP := fn_decay (n + 1) (by omega)
+      have hs0 : 0 < s := lt_of_lt_of_le (by norm_num) (le_trans (one_le_thr _) hs)
+      have hK : (0 : ℝ) ≤ 2 * exp 2 * (9607 / 10000) ^ (n + 1 - 1) := by positivity
+      have hJ := integral_fn_le hgood hK hP (le_max_right s (cLow (n + 2)))
+      have hH := Hfn_max_le n hs
+      rw [fn_two_add_eq, div_le_iff₀ hs0]
+      have hstep : 2 * exp 2 * (9607 / 10000) ^ (n + 1 - 1) * Hfn (max s (cLow (n + 2))) ≤
+          2 * exp 2 * (9607 / 10000) ^ (n + 1 - 1) * (9607 / 10000 * s * hfn s) :=
+        mul_le_mul_of_nonneg_left hH hK
+      have : (2 * exp 2 * (9607 / 10000 : ℝ) ^ (n + 2 - 1) * hfn s) * s =
+          2 * exp 2 * (9607 / 10000) ^ (n + 1 - 1) * (9607 / 10000 * s * hfn s) := by
+        rw [show n + 2 - 1 = (n + 1 - 1) + 1 by omega, pow_succ]; ring
+      rw [this]
+      exact hJ.trans hstep
+
+/-- **B6** for odd `n` ([BJS] (18) with Lemma 8): `f_n(s) ⩽ 2e²κ^{n−1}h(s)` for `s ⩾ 1`,
+with `κ = 0.9607`. -/
+theorem fn_le_of_odd {n : ℕ} (hn : n % 2 = 1) {s : ℝ} (hs : 1 ≤ s) :
+    fn n s ≤ 2 * exp 2 * (9607 / 10000) ^ (n - 1) * hfn s :=
+  fn_decay n (by omega) s (by simpa [thr, hn] using hs)
+
+/-- **B6** for even `n ⩾ 2`: `f_n(s) ⩽ 2e²κ^{n−1}h(s)` for `s ⩾ 2`. -/
+theorem fn_le_of_even {n : ℕ} (hn : n % 2 = 0) (hn2 : 2 ≤ n) {s : ℝ} (hs : 2 ≤ s) :
+    fn n s ≤ 2 * exp 2 * (9607 / 10000) ^ (n - 1) * hfn s :=
+  fn_decay n (by omega) s (le_trans (thr_le_two n) hs)
+
+/-! ### Summability -/
+
+theorem kappa_lt_one : (9607 / 10000 : ℝ) < 1 := by norm_num
+
+/-- For `s ⩾ 2`, `Σ_{n⩾1} f_n(s)` converges, with sum at most `2e²h(s)/(1 − κ)`. -/
+theorem fn_summable_and_tsum_le {s : ℝ} (hs : 2 ≤ s) :
+    Summable (fun n : ℕ => fn (n + 1) s) ∧
+      ∑' n : ℕ, fn (n + 1) s ≤ 2 * exp 2 * hfn s / (1 - 9607 / 10000) := by
+  have hg : Summable (fun n : ℕ => 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n) :=
+    (summable_geometric_of_lt_one (by norm_num) kappa_lt_one).mul_left _
+  have hle : ∀ n : ℕ, fn (n + 1) s ≤ 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n := fun n => by
+    have := fn_decay (n + 1) (by omega) s (le_trans (thr_le_two _) hs)
+    simpa [mul_comm, mul_assoc, mul_left_comm] using this
+  have h0 : ∀ n : ℕ, 0 ≤ fn (n + 1) s := fun n => fn_nonneg (by omega) (by linarith)
+  have hsum : Summable (fun n : ℕ => fn (n + 1) s) := hg.of_nonneg_of_le h0 hle
+  refine ⟨hsum, ?_⟩
+  calc ∑' n : ℕ, fn (n + 1) s ≤ ∑' n : ℕ, 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n :=
+        hsum.tsum_le_tsum hle hg
+    _ = 2 * exp 2 * hfn s / (1 - 9607 / 10000) := by
+        rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) kappa_lt_one]; ring
+
+/-- For `s ⩾ 1`, the odd-index series `Σ_{n⩾0} f_{2n+1}(s)` converges, with sum at most
+`2e²h(s)/(1 − κ)`. -/
+theorem fn_odd_summable_and_tsum_le {s : ℝ} (hs : 1 ≤ s) :
+    Summable (fun n : ℕ => fn (2 * n + 1) s) ∧
+      ∑' n : ℕ, fn (2 * n + 1) s ≤ 2 * exp 2 * hfn s / (1 - 9607 / 10000) := by
+  have hg : Summable (fun n : ℕ => 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n) :=
+    (summable_geometric_of_lt_one (by norm_num) kappa_lt_one).mul_left _
+  have hc : 0 ≤ 2 * exp 2 * hfn s := by have := hfn_nonneg s; positivity
+  have hle : ∀ n : ℕ, fn (2 * n + 1) s ≤ 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n :=
+    fun n => by
+      have h1 := fn_le_of_odd (n := 2 * n + 1) (by omega) hs
+      have h2 : (9607 / 10000 : ℝ) ^ (2 * n + 1 - 1) ≤ (9607 / 10000 : ℝ) ^ n :=
+        pow_le_pow_of_le_one (by norm_num) kappa_lt_one.le (by omega)
+      calc fn (2 * n + 1) s ≤ 2 * exp 2 * (9607 / 10000) ^ (2 * n + 1 - 1) * hfn s := h1
+        _ = 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ (2 * n + 1 - 1) := by ring
+        _ ≤ 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n := mul_le_mul_of_nonneg_left h2 hc
+  have h0 : ∀ n : ℕ, 0 ≤ fn (2 * n + 1) s := fun n => fn_nonneg (by omega) (by linarith)
+  have hsum : Summable (fun n : ℕ => fn (2 * n + 1) s) := hg.of_nonneg_of_le h0 hle
+  refine ⟨hsum, ?_⟩
+  calc ∑' n : ℕ, fn (2 * n + 1) s ≤ ∑' n : ℕ, 2 * exp 2 * hfn s * (9607 / 10000 : ℝ) ^ n :=
+        hsum.tsum_le_tsum hle hg
+    _ = 2 * exp 2 * hfn s / (1 - 9607 / 10000) := by
+        rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) kappa_lt_one]; ring
+
 end LinearSieveFn
 
 end PsiQ2
