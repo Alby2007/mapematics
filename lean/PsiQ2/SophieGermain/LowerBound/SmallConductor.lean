@@ -324,6 +324,275 @@ theorem norm_moebiusPrefix_sub_le (q : ℕ) [NeZero q] (χ : DirichletCharacter 
 
 end Classes
 
+section Eventual
+
+/-! ## WS2 Eventual inequalities, each with an explicit threshold -/
+
+/-- `2^{ω(m)} ≤ m` for `m ⩾ 1`: the product of the distinct prime factors
+divides `m`, and each factor is at least 2. -/
+theorem two_pow_cardDistinctFactors_le (m : ℕ) (hm : 1 ≤ m) :
+    2 ^ ArithmeticFunction.cardDistinctFactors m ≤ m := by
+  rw [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors]
+  calc 2 ^ m.primeFactors.card ≤ ∏ p ∈ m.primeFactors, p :=
+        Finset.pow_card_le_prod _ _ _ (fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le)
+    _ ≤ m := Nat.le_of_dvd hm (Nat.prod_primeFactors_dvd m)
+
+/-- `ω(m) ≤ 2 log x` for `1 ≤ m ≤ x`. -/
+theorem cardDistinctFactors_le_two_log (m x : ℕ) (hm : 1 ≤ m) (hmx : m ≤ x) :
+    (ArithmeticFunction.cardDistinctFactors m : ℝ) ≤ 2 * Real.log x := by
+  have h1 : (2 : ℝ) ^ ArithmeticFunction.cardDistinctFactors m ≤ m := by
+    exact_mod_cast two_pow_cardDistinctFactors_le m hm
+  have h2 : (ArithmeticFunction.cardDistinctFactors m : ℝ) * Real.log 2 ≤ Real.log m := by
+    have h := Real.log_le_log (pow_pos two_pos _) h1
+    rwa [Real.log_pow] at h
+  have h3 : Real.log m ≤ Real.log x := TypeI.log_natCast_le_log_natCast hmx
+  have hl2 : (1 / 2 : ℝ) ≤ Real.log 2 := by
+    have := Real.log_two_gt_d9
+    linarith
+  have hω : 0 ≤ (ArithmeticFunction.cardDistinctFactors m : ℝ) := Nat.cast_nonneg _
+  nlinarith
+
+/-- The modulus cap moves scale: if `L ≤ 4ℓ²` and `4^C ≤ ℓ`, then
+`L^C ≤ ℓ^{2C+1}`. -/
+theorem rpow_le_rpow_two_mul_add_one (L ls C : ℝ) (hL : 0 ≤ L) (hC : 0 ≤ C) (hls : 0 < ls)
+    (hLls : L ≤ 4 * ls ^ 2) (h4 : (4 : ℝ) ^ C ≤ ls) :
+    L ^ C ≤ ls ^ (2 * C + 1) := by
+  calc L ^ C ≤ (4 * ls ^ 2) ^ C := Real.rpow_le_rpow hL hLls hC
+    _ = (4 : ℝ) ^ C * ls ^ (2 * C) := by
+        rw [Real.mul_rpow (by norm_num) (by positivity), ← Real.rpow_natCast_mul hls.le]
+        norm_num
+    _ ≤ ls * ls ^ (2 * C) := mul_le_mul_of_nonneg_right h4 (Real.rpow_nonneg hls.le _)
+    _ = ls ^ (2 * C + 1) := by
+        rw [Real.rpow_add hls, Real.rpow_one]
+        ring
+
+/-- **Eventual inequality** (threshold `ℓ ⩾ 32⁴`) — `2L ≤ e^{√ℓ}` when
+`L ≤ 4ℓ²`. With `ℓ = log s`, this is the condition
+`ω(r) ≤ exp{(log s)^{1/2}}` of Corollary 13.4 at `ε = 1/2`. -/
+theorem two_mul_le_exp_sqrt (L ls : ℝ) (hLls : L ≤ 4 * ls ^ 2) (h32 : (32 : ℝ) ^ 4 ≤ ls) :
+    2 * L ≤ Real.exp (Real.sqrt ls) := by
+  have hls : 0 < ls := lt_of_lt_of_le (by norm_num) h32
+  have h3 : 3 ≤ ls := le_trans (by norm_num) h32
+  have hq := BVAssembly.rpow_le_exp_sqrt_half 4 ls (by norm_num) hls
+    (BVAssembly.le_sqrt_sqrt_of_pow_four_le 4 ls (by norm_num) (by norm_num; linarith))
+  rw [show ((4 : ℝ)) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at hq
+  have h8a : 8 ≤ ls ^ 2 := by nlinarith
+  have h8 : 8 * ls ^ 2 ≤ ls ^ 4 := by nlinarith [sq_nonneg ls]
+  have hexp : Real.exp (Real.sqrt ls / 2) ≤ Real.exp (Real.sqrt ls) :=
+    Real.exp_le_exp.mpr (by linarith [Real.sqrt_nonneg ls])
+  linarith
+
+/-- The saving moves scale: if `√L/2 ≤ ℓ` then
+`L^{A+C+2} ≤ 2^{2(A+C+2)} ℓ^{2(A+C+2)}`. -/
+theorem rpow_le_two_rpow_mul_rpow (L ls A C : ℝ) (hL : 0 ≤ L) (hls : Real.sqrt L / 2 ≤ ls)
+    (hAC : 0 ≤ A + C + 2) :
+    L ^ (A + C + 2) ≤ 2 ^ (2 * (A + C + 2)) * ls ^ (2 * (A + C + 2)) := by
+  have h0 : 0 ≤ Real.sqrt L / 2 := by positivity
+  have h1 : (Real.sqrt L / 2) ^ (2 * (A + C + 2)) ≤ ls ^ (2 * (A + C + 2)) :=
+    Real.rpow_le_rpow h0 hls (by linarith)
+  have h2 : (Real.sqrt L / 2) ^ (2 * (A + C + 2)) =
+      L ^ (A + C + 2) / 2 ^ (2 * (A + C + 2)) := by
+    rw [Real.div_rpow (Real.sqrt_nonneg _) (by norm_num), Real.sqrt_eq_rpow,
+      ← Real.rpow_mul hL, show (1 : ℝ) / 2 * (2 * (A + C + 2)) = A + C + 2 by ring]
+  rw [h2, div_le_iff₀ (by positivity)] at h1
+  rw [mul_comm]
+  exact h1
+
+/-- **Eventual inequality** (threshold `log x ⩾ 4`) — for
+`V ⩾ e^{√log x}`, `⌊V⌋₊ ⩾ e^{√(log x)/2}`. -/
+theorem exp_half_le_floor (L V : ℝ) (hL : 4 ≤ L) (hV : Real.exp (Real.sqrt L) ≤ V) :
+    Real.exp (Real.sqrt L / 2) ≤ (⌊V⌋₊ : ℝ) := by
+  have hsq : 2 ≤ Real.sqrt L := by
+    have h4 : Real.sqrt 4 = 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [← h4]
+    exact Real.sqrt_le_sqrt hL
+  have he2 : 2 ≤ Real.exp (Real.sqrt L / 2) := by
+    have := Real.add_one_le_exp (Real.sqrt L / 2)
+    linarith
+  have hee : Real.exp (Real.sqrt L) =
+      Real.exp (Real.sqrt L / 2) * Real.exp (Real.sqrt L / 2) := by
+    rw [← Real.exp_add, add_halves]
+  have hfl := Nat.lt_floor_add_one V
+  nlinarith
+
+end Eventual
+
+section OneScale
+
+/-! ## WS2 One scale: Corollary 13.4 at `x = s` -/
+
+/-- **One scale** — at every natural scale `s ⩾ e^{√L/2}`, where `L = log x`
+is past the threshold `W ≤ √L/2` with `W = max(4^C, 32⁴, x₁)`,
+Corollary 13.4 (at exponent `2(A+C+2)`, modulus exponent `2C+1` and
+`ε = 1/2`) bounds the class sum:
+`|S_b(s)| ≤ K₁·2^{2(A+C+2)}·s/L^{A+C+2}`. The modulus cap, the `ω(r)`
+condition and `s ⩾ x₁` are each checked at scale `s`. -/
+theorem abs_moebiusClassSum_le (L A C K₁ : ℝ) (x₁ q r b s : ℕ)
+    (hcor : ∀ x : ℕ, x₁ ≤ x → ∀ q a m : ℕ, 1 ≤ q →
+      (q : ℝ) ≤ Real.log x ^ (2 * C + 1) → 1 ≤ m →
+      (ArithmeticFunction.cardDistinctFactors m : ℝ) ≤ Real.exp (Real.log x ^ ((1 : ℝ) - 1 / 2)) →
+      |∑ n ∈ (Finset.Icc 1 x).filter (fun n => n ≡ a [MOD q] ∧ Nat.Coprime n m),
+          (ArithmeticFunction.moebius n : ℝ)| ≤ K₁ * x / Real.log x ^ (2 * (A + C + 2)))
+    (hK₁ : 0 < K₁) (hA : 0 ≤ A) (hC : 1 ≤ C) (hL : 0 < L)
+    (hW : max (max ((4 : ℝ) ^ C) (32 ^ 4)) (x₁ : ℝ) ≤ Real.sqrt L / 2)
+    (hq1 : 1 ≤ q) (hqL : (q : ℝ) ≤ L ^ C) (hr1 : 1 ≤ r)
+    (hrL : (ArithmeticFunction.cardDistinctFactors r : ℝ) ≤ 2 * L)
+    (hs : Real.exp (Real.sqrt L / 2) ≤ s) :
+    |moebiusClassSum q r b s| ≤ K₁ * 2 ^ (2 * (A + C + 2)) * s / L ^ (A + C + 2) := by
+  have hW4 : (4 : ℝ) ^ C ≤ Real.sqrt L / 2 := le_trans (le_trans (le_max_left _ _)
+    (le_max_left _ _)) hW
+  have hW32 : (32 : ℝ) ^ 4 ≤ Real.sqrt L / 2 := le_trans (le_trans (le_max_right _ _)
+    (le_max_left _ _)) hW
+  have hWx : (x₁ : ℝ) ≤ Real.sqrt L / 2 := le_trans (le_max_right _ _) hW
+  have hs0 : (0 : ℝ) < s := (Real.exp_pos _).trans_le hs
+  have hls : Real.sqrt L / 2 ≤ Real.log s := (Real.le_log_iff_exp_le hs0).mpr hs
+  have hlspos : 0 < Real.log s := lt_of_lt_of_le (by norm_num) (hW32.trans hls)
+  have hsx1 : x₁ ≤ s := by
+    have h1 := Real.add_one_le_exp (Real.sqrt L / 2)
+    have h2 : (x₁ : ℝ) ≤ s := by linarith
+    exact_mod_cast h2
+  have hLls : L ≤ 4 * Real.log s ^ 2 := by
+    have hsq := Real.mul_self_sqrt hL.le
+    nlinarith [Real.sqrt_nonneg L]
+  have hq' := rpow_le_rpow_two_mul_add_one L (Real.log s) C hL.le (by linarith) hlspos hLls
+    (hW4.trans hls)
+  have hω : (ArithmeticFunction.cardDistinctFactors r : ℝ) ≤
+      Real.exp (Real.log s ^ ((1 : ℝ) - 1 / 2)) := by
+    rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, ← Real.sqrt_eq_rpow]
+    exact hrL.trans (two_mul_le_exp_sqrt L (Real.log s) hLls (hW32.trans hls))
+  have hb := hcor s hsx1 q b r hq1 (hqL.trans hq') hr1 hω
+  unfold moebiusClassSum
+  refine hb.trans ?_
+  have hP : 0 < Real.log s ^ (2 * (A + C + 2)) := Real.rpow_pos_of_pos hlspos _
+  have hLp : 0 < L ^ (A + C + 2) := Real.rpow_pos_of_pos hL _
+  have hE := rpow_le_two_rpow_mul_rpow L (Real.log s) A C hL.le hls (by linarith)
+  rw [div_le_div_iff₀ hP hLp]
+  have hKs : 0 ≤ K₁ * s := mul_nonneg hK₁.le hs0.le
+  calc K₁ * s * L ^ (A + C + 2)
+      ≤ K₁ * s * (2 ^ (2 * (A + C + 2)) * Real.log s ^ (2 * (A + C + 2))) :=
+        mul_le_mul_of_nonneg_left hE hKs
+    _ = K₁ * 2 ^ (2 * (A + C + 2)) * s * Real.log s ^ (2 * (A + C + 2)) := by ring
+
+/-- **The Möbius part, at every length** — if every class sum at a scale
+`s ⩾ ⌊V⌋₊` is at most `D·s`, and `q ≤ Qb`, then `‖M(t)‖ ≤ 2·Qb·D·t`. -/
+theorem norm_moebiusPart_le (q : ℕ) [NeZero q] (V : ℝ) (hV : 0 ≤ V)
+    (χ : DirichletCharacter ℂ q) (r : ℕ) (Qb D : ℝ) (hD : 0 ≤ D) (hQb : (q : ℝ) ≤ Qb)
+    (hS : ∀ b s : ℕ, ⌊V⌋₊ ≤ s → |moebiusClassSum q r b s| ≤ D * s) (t : ℕ) :
+    ‖moebiusPart q V χ r t‖ ≤ 2 * Qb * D * t := by
+  have hQb0 : 0 ≤ Qb := (Nat.cast_nonneg q).trans hQb
+  by_cases ht : t ≤ ⌊V⌋₊
+  · rw [moebiusPart_eq_zero q V hV χ r t ht, norm_zero]
+    positivity
+  · have ht' : ⌊V⌋₊ ≤ t := (not_le.mp ht).le
+    rw [moebiusPart_eq_sub q V hV χ r t ht']
+    refine (norm_moebiusPrefix_sub_le q χ r t ⌊V⌋₊).trans ?_
+    have hvt : (⌊V⌋₊ : ℝ) ≤ t := by exact_mod_cast ht'
+    have hterm : ∀ b ∈ Finset.range q,
+        |moebiusClassSum q r b t| + |moebiusClassSum q r b ⌊V⌋₊| ≤ 2 * D * t := by
+      intro b _
+      have h1 := hS b t ht'
+      have h2 := hS b ⌊V⌋₊ le_rfl
+      have h3 := mul_le_mul_of_nonneg_left hvt hD
+      linarith
+    refine (Finset.sum_le_card_nsmul _ _ _ hterm).trans ?_
+    rw [Finset.card_range, nsmul_eq_mul]
+    have h4 := mul_le_mul_of_nonneg_right hQb
+      (by positivity : (0 : ℝ) ≤ 2 * D * t)
+    linarith
+
+end OneScale
+
+section Assembly
+
+/-! ## WS2 Assembly of the bound -/
+
+/-- `‖1_{(k,r)=1}‖ ≤ 1`. -/
+theorem norm_coprimeInd_le (r k : ℕ) : ‖coprimeInd r k‖ ≤ 1 := by
+  unfold coprimeInd
+  split_ifs <;> simp
+
+/-- `Σ_{k≤y} 1/k ≤ 1 + log x` for `y ≤ x`. -/
+theorem sum_Icc_inv_le_one_add_log (y x : ℕ) (hyx : y ≤ x) :
+    ∑ k ∈ Finset.Icc 1 y, (1 : ℝ) / k ≤ 1 + Real.log x := by
+  have h : (harmonic y : ℝ) = ∑ k ∈ Finset.Icc 1 y, (1 : ℝ) / k := by
+    simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, one_div]
+  rw [← h]
+  have h1 := harmonic_le_one_add_log y
+  have h2 := TypeI.log_natCast_le_log_natCast hyx
+  linarith
+
+/-- **The restricted sum at one `y`** — if `‖M(t)‖ ≤ E·t` for every `t`, then
+for `y ≤ x`,
+`‖Σ_{n≤y} Λ♭(n)χ(n)1_{(n,r)=1}‖ ≤ E·log x·x·(1 + log x)`, using
+`‖(1 ∗ Λ_{>U})(k)‖ ≤ log k` (Brief 63) and `⌊y/k⌋ ≤ y/k`. -/
+theorem norm_restrictedTwistedSum_lambdaFlat_le (q y x : ℕ) (U V : ℝ)
+    (χ : DirichletCharacter ℂ q) (r : ℕ) (E : ℝ) (hE : 0 ≤ E) (hyx : y ≤ x)
+    (hM : ∀ t : ℕ, ‖moebiusPart q V χ r t‖ ≤ E * t) :
+    ‖restrictedTwistedSum q y (lambdaFlat U V) χ r‖ ≤
+      E * Real.log x * x * (1 + Real.log x) := by
+  rw [restrictedTwistedSum_lambdaFlat_eq_sum_moebiusPart]
+  have hlogx : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have hterm : ∀ k ∈ Finset.Icc 1 y,
+      ‖(oneConvTruncMangoldtAbove U k * coprimeInd r k) * χ (k : ZMod q) *
+          moebiusPart q V χ r (y / k)‖ ≤ (E * Real.log x * y) * ((1 : ℝ) / k) := by
+    intro k hk
+    have hk1 : 1 ≤ k := (Finset.mem_Icc.mp hk).1
+    have hky : k ≤ y := (Finset.mem_Icc.mp hk).2
+    have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
+    have h1 : ‖oneConvTruncMangoldtAbove U k‖ ≤ Real.log x :=
+      (oneConvTruncMangoldtAbove_norm_le_log U hk1).trans
+        (TypeI.log_natCast_le_log_natCast (hky.trans hyx))
+    have h2 := norm_coprimeInd_le r k
+    have h3 : ‖χ (k : ZMod q)‖ ≤ 1 := DirichletCharacter.norm_le_one χ _
+    have h4 : ‖moebiusPart q V χ r (y / k)‖ ≤ E * ((y : ℝ) / k) :=
+      (hM (y / k)).trans (mul_le_mul_of_nonneg_left Nat.cast_div_le hE)
+    have h12 : ‖oneConvTruncMangoldtAbove U k‖ * ‖coprimeInd r k‖ ≤ Real.log x * 1 :=
+      mul_le_mul h1 h2 (norm_nonneg _) hlogx
+    have h123 : ‖oneConvTruncMangoldtAbove U k‖ * ‖coprimeInd r k‖ * ‖χ (k : ZMod q)‖ ≤
+        Real.log x * 1 * 1 :=
+      mul_le_mul h12 h3 (norm_nonneg _) (by linarith)
+    calc ‖(oneConvTruncMangoldtAbove U k * coprimeInd r k) * χ (k : ZMod q) *
+            moebiusPart q V χ r (y / k)‖
+        = ‖oneConvTruncMangoldtAbove U k‖ * ‖coprimeInd r k‖ * ‖χ (k : ZMod q)‖ *
+            ‖moebiusPart q V χ r (y / k)‖ := by rw [norm_mul, norm_mul, norm_mul]
+      _ ≤ Real.log x * 1 * 1 * (E * ((y : ℝ) / k)) :=
+          mul_le_mul h123 h4 (norm_nonneg _) (by linarith)
+      _ = (E * Real.log x * y) * ((1 : ℝ) / k) := by
+          field_simp
+  have hEy : 0 ≤ E * Real.log x * y := by positivity
+  calc _ ≤ ∑ k ∈ Finset.Icc 1 y, ‖(oneConvTruncMangoldtAbove U k * coprimeInd r k) *
+          χ (k : ZMod q) * moebiusPart q V χ r (y / k)‖ := norm_sum_le _ _
+    _ ≤ ∑ k ∈ Finset.Icc 1 y, (E * Real.log x * y) * ((1 : ℝ) / k) :=
+        Finset.sum_le_sum hterm
+    _ = (E * Real.log x * y) * ∑ k ∈ Finset.Icc 1 y, (1 : ℝ) / k := by rw [Finset.mul_sum]
+    _ ≤ (E * Real.log x * y) * (1 + Real.log x) :=
+        mul_le_mul_of_nonneg_left (sum_Icc_inv_le_one_add_log y x hyx) hEy
+    _ ≤ E * Real.log x * x * (1 + Real.log x) := by
+        have hyx' : (y : ℝ) ≤ x := by exact_mod_cast hyx
+        have hEl : 0 ≤ E * Real.log x := mul_nonneg hE hlogx
+        have h1 : 0 ≤ 1 + Real.log x := by linarith
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hyx' hEl) h1
+
+/-- A bound for every `y ≤ x` bounds the windowed maximum. -/
+theorem windowedMaxRestricted_le_of_forall (q x : ℕ) (c : ℕ → ℂ)
+    (χ : DirichletCharacter ℂ q) (r : ℕ) (B : ℝ) (hB : 0 ≤ B)
+    (h : ∀ y : ℕ, y ≤ x → ‖restrictedTwistedSum q y c χ r‖ ≤ B) :
+    windowedMaxRestricted q x c χ r ≤ B := by
+  unfold windowedMaxRestricted
+  have hsup : ((Finset.range (x + 1)).filter (fun y : ℕ => Real.sqrt (x : ℝ) ≤ (y : ℝ))).sup
+      (fun y => ‖restrictedTwistedSum q y c χ r‖₊) ≤ B.toNNReal := by
+    apply Finset.sup_le
+    intro y hy
+    have hyx : y ≤ x :=
+      Nat.lt_succ_iff.mp (Finset.mem_range.mp (Finset.mem_filter.mp hy).1)
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ hB]
+    exact h y hyx
+  have h2 := NNReal.coe_le_coe.mpr hsup
+  rwa [Real.coe_toNNReal _ hB] at h2
+
+end Assembly
+
 end SmallConductor
 
 end
