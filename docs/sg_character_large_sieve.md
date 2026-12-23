@@ -6750,3 +6750,145 @@ No positive Chen-weighted count is proved. Chen's theorem is known; nothing
 here is new, and nothing here is evidence about Sophie Germain primes. The
 derivation of the three obligations is a standard use of Bombieri–Vinogradov,
 written out, not a citation.
+
+## §29 Brief 72 — the first positive count: the fundamental lemma, and Ω(2p + 1) ≤ 7 conditional on Siegel–Walfisz
+
+The aim is the first lower bound in the project for primes `p`, rather than
+for sieve survivors. It is conditional on `siegelWalfisz_obligation`, which is
+not proved and is ineffective. The result is of a known type (GSM 203
+Corollary 18.13 states it for `p + 2`), far weaker than Chen's theorem, and
+it says nothing about Sophie Germain primes.
+
+### §29.1 Extraction at the page (GSM 203; book page = zero-based PDF index − 10)
+
+The mathematical statements below are recorded exactly; the prose around
+them is paraphrased.
+
+**1. The axioms (pp. 185–188).** The setting: a sequence `A = (a_n)` of
+non-negative reals with finite total mass, a set of primes `P`, and
+`S(A, P) = Σ_{(n,P)=1} a_n`, with `A_d = Σ_{d|n} a_n` ((18.2)).
+- *Axiom 1* (p. 185): there are a multiplicative function `ν`, a parameter
+  `X` and remainders `(r_d)_{d|P}` with `A_d = (ν(d)/d)·X + r_d` for all
+  `d | P`, and `ν(p) < p` for all `p ∈ P`. The density is
+  `δ(d) = ν(d)/d ∈ [0, 1]` ((18.5)).
+- *Axiom 2* (p. 187, the Iwaniec condition): there are constants `κ ⩾ 0`
+  and `C > 0` with
+  `Π_{p∈P∩(y₁,y₂]} (1 − ν(p)/p)^{−1} ⩽ (1 + C/log y₁)·(log y₂/log y₁)^κ`
+  uniformly for `3/2 ⩽ y₁ ⩽ y₂ ⩽ max P`. `κ` is the sifting dimension.
+  The table on p. 187 lists Example 18.4 (the primes `p` with `p + 2`
+  sifted) as `ν(p) = 1_{p>2}·p/(p − 1)`, `κ = 1`.
+- *Axiom 2′* (p. 188): `Σ_{p∈P∩[1,w]} ν(p) log p/p = κ log w + O(1)` and
+  `ν(p) ⩽ min{(1 − ε)p, k}`. It implies Axiom 2 with `C = C(ε, k, κ)`.
+- *Axiom 3* (p. 188): there are `A > 0`, `m ∈ ℕ` and `D ⩾ 1` with
+  `Σ_{d⩽D, d|P} τ_m(d)|r_d| ⩽ X/(log X)^A`. `D` is the level of
+  distribution; ch. 19 uses `m = 1`.
+
+**2. Theorem 18.11 (p. 190).** Assume Axioms 1 and 2 for some `κ, C > 0`.
+Put `y = max P` and `u_κ = 1 + 2/(e^{0.53/κ} − 1)`; the book notes
+`1 < u_κ < 1 + 3.8κ`.
+- (a) Uniformly for `u ⩾ 1`,
+  `S(A, P) = (1 + O_{κ,C}(u^{−u/2}))·X·Π_{p∈P}(1 − ν(p)/p) + O(Σ_{d⩽y^u, d|P} |r_d|)`.
+- (b) Assume Axiom 3 with `m = 1`, `A = κ + 1` and `D ⩾ y^{u_κ}`. If
+  `log X ≫ log y` and `D, X` are large in terms of `κ, C`, then
+  `(X/100)·Π(1 − ν(p)/p) ⩽ S(A, P) ⩽ 5X·Π(1 − ν(p)/p)`.
+
+The proof of 18.11 from 19.1 is on p. 196. With `λ^±` from 19.1, `S(A, P)` is
+at most `X Σ λ^+(d)ν(d)/d + R^+` ((19.9)) and at least
+`X Σ λ^−(d)ν(d)/d + R^−` ((19.10)), where `R^± = Σ λ^±(d) r_d`. So
+`|R^±| ⩽ Σ_{d|P, d⩽D} |r_d|`.
+
+**3. Corollary 18.13 (pp. 190–191)** states `π₂(x) ≪ x/(log x)²` and
+`#{p ⩽ x : Ω(p + 2) ⩽ 7} ≫ x/(log x)²`. The proof:
+- It takes `A = {p + 2 : p ⩽ x}` and `P = {p ⩽ x^{1/7.8}}`.
+- It applies 18.11(b) with `X = li(x)` and `ν(d) = 1_{(d,2)=1}·d/φ(d)`,
+  at level `D ≍ √x/(log x)^{100}`, assuming Bombieri–Vinogradov.
+- Mertens' third estimate gives `S(A, P) ≍ x/(log x)²`.
+- An integer up to `x + 2` has at most seven prime factors above
+  `x^{1/7.8}`.
+
+The constant `u₁` enters only through the condition `D ⩾ y^{u₁}`: here
+`log D/log y → 7.8/2 = 3.9 > u₁ ≈ 3.8615`. Remark 18.14 says Chen improved 7
+to 2, and points to Friedlander–Iwaniec §25.6 and Halberstam–Richert ch. 11.
+
+**4. Theorem 19.1 (p. 195) and its proof (pp. 196–199).**
+- *Statement.* Let `κ > 0`, `C ⩾ 1`, `y ⩾ 1`, `P ⊆ {p ⩽ y}` and `D = y^u`
+  with `u ⩾ u_κ`. If `D` is large in terms of `κ` and `C`, there are
+  `λ^±` with:
+  - (a) `λ^±(1) = 1`, `|λ^±| ⩽ 1`, and `supp λ^± ⊂ {d | P : d ⩽ D}`;
+  - (b) `(1 ∗ λ^−)(n) ⩽ 1_{(n,P)=1} ⩽ (1 ∗ λ^+)(n)` for all `n`;
+  - (c) for every multiplicative `ν` with `0 ⩽ ν(p) < p` on `P` that
+    satisfies Axiom 2 with `κ, C`: `(11/10³)·V ⩽ Σ λ^−ν/d ⩽ Σ λ^+ν/d ⩽ 4.9·V`
+    with `V = Π_{p∈P}(1 − ν(p)/p)`, and `Σ λν/d = (1 + O(u^{−u/2}))·V`.
+- *Buchstab's identity* (19.1), p. 192:
+  `S(A, P) = Σ_n a_n − Σ_{p₁∈P} Σ_{P^−(m)⩾p₁} a_{p₁m}`, where `P^−(n)` is the
+  least prime factor of `n` in `P` (and 1 if there is none). Iterating it
+  and discarding terms (p. 193) gives `S ⩽ Σ_{d∈D^+} μ(d)A_d` ((19.2)) and
+  `S ⩾ Σ_{d∈D^−} μ(d)A_d` ((19.4)). Here `D^±` consists of
+  `d = p₁⋯p_r` with `p₁ > ⋯ > p_r` in `P`, and `(p₁,…,p_j) ∈ Π_j` for every
+  odd `j` (`D^+`, (19.3)) or every even `j` (`D^−`, (19.5)).
+- *The cut-offs* (p. 195): `Π_j` is the set of decreasing tuples with
+  `p_j ⩽ y_j` ((19.7)). The parameters `y_{2j−1} = y_{2j}` are `y` for
+  `j ⩽ J`, `y^{α^{j−J}}` for `J < j ⩽ K`, and `w` after that ((19.8)).
+- *Parameters* (p. 197): `w = ε log y/2`. For `u_κ ⩽ u ⩽ u*`, `J = 0` and
+  `α = e^{−0.53001/κ}`; for `u > u*`, `α = e^{−5/u}` and `J = ⌈3u/10⌉`.
+  `λ^±(d) = 1_{d∈D^±}μ(d)`.
+- *Support (a)* (p. 197): write `d = p₁⋯p_s d₀`, where the `p_i > w` and
+  `d₀` is a product of primes `⩽ w`. The Prime Number Theorem gives
+  `d₀ ⩽ Π_{p⩽w} p ⩽ y^ε`, and then (19.11):
+  `log d/log y ⩽ ε + 2J + 1 + 2Σ_{j⩾J+1} α^{j−J} ⩽ ε + 2J + 1 + 2/(α^{−1} − 1)`.
+  For `J = 0` this is at most `u` once `ε` is small, by the definition of
+  `u_κ`. The same holds for `D^+`.
+- *Property (b)* (p. 197): it follows from the indicator form of Buchstab
+  (19.12), or by applying (19.2) and (19.4) to `a_k = 1_{k=n}`.
+- *The main term (c)* (pp. 197–199):
+  - Put `V(z) = Π_{p∈P, p<z}(1 − ν(p)/p)` and `β = −κ log α`. From Axiom 2,
+    (19.13) gives `V(y_{2j−h})/V(y) ⩽ (1 + C/log w)·α^{−κ(j−J)} ⩽ exp((j − J)β + ε)`,
+    once `w ⩾ e^{C/ε}`.
+  - With `ν(p)/p ⩽ −log(1 − ν(p)/p)`, (19.14) gives
+    `Σ_{p∈P∩(y_{2j−h},y]} ν(p)/p ⩽ (j − J)β + ε`.
+  - Each `d ∉ D^−` factors uniquely at its first bad even position. So
+    `V(y) − Σ λ^−ν/d = Σ_{j>J} V_{2j}` ((19.17); (19.16) for `D^+`), where
+    `V_m` sums `ν(p₁)⋯ν(p_m)/(p₁⋯p_m)·V(p_m)` over decreasing chains with
+    `p_m > y_m` and the parity conditions.
+  - Dropping the conditions and symmetrising gives
+    `V_m ⩽ V(y_m)·(Σ_{p∈P∩(y_m,y]} ν(p)/p)^m/m!`, hence
+    `Σ_{j>J} V_{2j−h} ⩽ V(y) Σ_{ℓ⩾1} e^{βℓ+ε}(βℓ + ε)^{2J+2ℓ−h}/(2J + 2ℓ − h)!`
+    ((19.18)).
+  - At `J = 0`, `βℓ + ε ⩽ 0.53002ℓ`. The book bounds the resulting series
+    by `1 − 11/10³` for `h = 0` and by `3.9` for `h = 1`, a fact it reports
+    as checked numerically. The `u > u*` case gives `u^{−u/2}`.
+- *Lemmas cited:* Buchstab's identity (proved on the spot), the Prime
+  Number Theorem (only to bound `Π_{p⩽w} p ⩽ y^ε`; Chebyshev's
+  `θ(w) ⩽ w log 4` suffices), `n! ⩾ (n/e)^n` (only for `u > u*`), and
+  `ν(p)/p ⩽ −log(1 − ν(p)/p)`.
+
+**The `2p + 1` instance against the axioms.** The setting:
+- `A = {2p + 1 : x < p ⩽ 2x, p prime}` (so `a_n = 1` at those values);
+- `P` = the odd primes below `z`;
+- `X = Σ_{x⩽n<2x} 1/log(n + 1)` (`msLogWeightSum x`);
+- `ν(d)/d = 1/φ(d)` for odd squarefree `d`, so `ν(q) = q/(q − 1)` for odd
+  primes `q`, with 2 not sifted (every `2p + 1` is odd).
+
+Then `A_d = msPrimeAPCount x d` (`p ∈ [x + 1, 2x + 1)` with `d | 2p + 1`),
+and `r_d = A_d − X/φ(d)` is exactly `msRemainder x d`. Every `d | P` is odd,
+and `d ⩽ D ⩽ 2x^{1/2−ε}` lies in the range of
+`chenRemainder_sum_le_of_siegelWalfisz`. The dimension is `κ = 1`, as in the
+book's Example 18.4, which has the same `ν`. **The instance needs no
+different `X`, no different `ν`, and no remainder beyond Brief 71's.**
+
+**What this brief formalises, and how it differs from the book.**
+- Theorem 19.1 is formalised at `κ = 1`, in the regime `J = 0`, and for the
+  lower-bound sieve `λ^−` only: support, the sieve inequality, and the lower
+  bound on `Σ λ^−ν/d`. The upper-bound sieve and the `u^{−u/2}` asymptotic
+  are not formalised; neither is needed for the count.
+- The book's `α = e^{−0.53001}` serves every `u ⩾ u₁ ≈ 3.8615`. The count
+  only needs `u ⩾ 3.89`, so the formalisation takes `α = 59/100`. Then
+  `1 + 2/(α^{−1} − 1) = 159/41 ≈ 3.878`, and the series in (19.18) is a
+  series of rationals:
+  `Σ_ℓ (100/59)^ℓ (0.528ℓ)^{2ℓ}/(2ℓ)! ≈ 0.9346`.
+  So the constant in (c) is `3/50` rather than `11/10³`. This is a choice of
+  parameter inside the book's argument, made because the formal statement
+  needs only `u ⩾ 3.89` and the margin makes the numerical step provable.
+  It is not a different argument.
+- The count takes `z = x^{5/39}` (the book's `x^{1/7.8}`) and
+  `D = x^{1/2−1/1000}`, so `log D/log z = 3.8922`.
