@@ -124,6 +124,9 @@ import PsiQ2.SophieGermain.LowerBound.SwitchedMass
 import PsiQ2.SophieGermain.LowerBound.SwitchedSieve
 import PsiQ2.SophieGermain.LowerBound.ChenDyadic
 import PsiQ2.Audit.ObligationAuditBrief75
+import PsiQ2.SophieGermain.LowerBound.ConvolutionBV
+import PsiQ2.SophieGermain.LowerBound.SwitchedBV
+import PsiQ2.Audit.ObligationAuditBrief76
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3251,3 +3254,97 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.SwitchedSieve.zN_le_of_dvd
 #print axioms PsiQ2.SwitchedSieve.zN_le_yN
 #print axioms PsiQ2.switchedDistribution_obligation
+
+-- Brief 76
+#print axioms PsiQ2.ConvolutionBV.betaWindowSum
+#print axioms PsiQ2.ConvolutionBV.block_typeII_le
+#print axioms PsiQ2.ConvolutionBV.charWeight
+#print axioms PsiQ2.ConvolutionBV.clog_bounds
+#print axioms PsiQ2.ConvolutionBV.clog_le_three_log
+#print axioms PsiQ2.ConvolutionBV.conv_coprimeInd_eq_sum_blocks
+#print axioms PsiQ2.ConvolutionBV.fBlock
+#print axioms PsiQ2.ConvolutionBV.gBlock
+#print axioms PsiQ2.ConvolutionBV.large_le
+#print axioms PsiQ2.ConvolutionBV.ne_one_of_isPrimitive
+#print axioms PsiQ2.ConvolutionBV.norm_apDiscrepancy_one_le
+#print axioms PsiQ2.ConvolutionBV.norm_restrictedTwistedSum_windowConv_le
+#print axioms PsiQ2.ConvolutionBV.norm_restrictedTwistedSum_windowConv_le_of_beta
+#print axioms PsiQ2.ConvolutionBV.norm_window_le_two_maxTruncated
+#print axioms PsiQ2.ConvolutionBV.primSum
+#print axioms PsiQ2.ConvolutionBV.primSum_le_sum
+#print axioms PsiQ2.ConvolutionBV.primSum_nonneg
+#print axioms PsiQ2.ConvolutionBV.restrictedTwistedSum_windowConv_eq
+#print axioms PsiQ2.ConvolutionBV.shell_le
+#print axioms PsiQ2.ConvolutionBV.small_le
+#print axioms PsiQ2.ConvolutionBV.sqrt_mul_sqrt_le_of
+#print axioms PsiQ2.ConvolutionBV.sum_norm_apDiscrepancy_windowConv_le
+#print axioms PsiQ2.ConvolutionBV.sum_norm_sq_fBlock_le
+#print axioms PsiQ2.ConvolutionBV.sum_norm_sq_gBlock_le
+#print axioms PsiQ2.ConvolutionBV.sum_range_eq_sum_Icc
+#print axioms PsiQ2.ConvolutionBV.sum_range_sum_divisors_eq
+#print axioms PsiQ2.ConvolutionBV.windowConv
+#print axioms PsiQ2.ConvolutionBV.windowConv_zero
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief76
+#print axioms PsiQ2.SwitchedBV.K₁_facts
+#print axioms PsiQ2.SwitchedBV.betaWindowSum_switchedBeta_eq
+#print axioms PsiQ2.SwitchedBV.bracket_le
+#print axioms PsiQ2.SwitchedBV.bracket_nonneg
+#print axioms PsiQ2.SwitchedBV.cardDistinctFactors_le_two_log
+#print axioms PsiQ2.SwitchedBV.div_log_pow_le_div_log_rpow
+#print axioms PsiQ2.SwitchedBV.eventually_log_ge
+#print axioms PsiQ2.SwitchedBV.eventually_log_pow_mul_exp_le
+#print axioms PsiQ2.SwitchedBV.eventually_log_pow_mul_rpow_le
+#print axioms PsiQ2.SwitchedBV.eventually_rpow_ge
+#print axioms PsiQ2.SwitchedBV.exists_pair_of_switchedAlpha_ne_zero
+#print axioms PsiQ2.SwitchedBV.expanded_le
+#print axioms PsiQ2.SwitchedBV.logL_le
+#print axioms PsiQ2.SwitchedBV.log_four_mul_add_two_le
+#print axioms PsiQ2.SwitchedBV.log_switchedQ_le
+#print axioms PsiQ2.SwitchedBV.mem_switchedPairs
+#print axioms PsiQ2.SwitchedBV.mem_switchedTriples_iff_pair
+#print axioms PsiQ2.SwitchedBV.norm_betaWindowSum_switchedBeta_le
+#print axioms PsiQ2.SwitchedBV.norm_primeCharSum_coprime_sub_le
+#print axioms PsiQ2.SwitchedBV.norm_primeCharSum_le_sum_classes
+#print axioms PsiQ2.SwitchedBV.norm_primeSumCoprime_le
+#print axioms PsiQ2.SwitchedBV.norm_switchedAlpha_le
+#print axioms PsiQ2.SwitchedBV.norm_switchedBeta_le
+#print axioms PsiQ2.SwitchedBV.one_le_switchedLevel
+#print axioms PsiQ2.SwitchedBV.ordered_prime_pair_unique
+#print axioms PsiQ2.SwitchedBV.pairOK
+#print axioms PsiQ2.SwitchedBV.pairOK_bounds
+#print axioms PsiQ2.SwitchedBV.piece_exp_le
+#print axioms PsiQ2.SwitchedBV.piece_main_le
+#print axioms PsiQ2.SwitchedBV.piece_power_le
+#print axioms PsiQ2.SwitchedBV.pow_le_div_pow_succ
+#print axioms PsiQ2.SwitchedBV.primeCharSum_small_of_siegelWalfisz
+#print axioms PsiQ2.SwitchedBV.primeSumCoprime
+#print axioms PsiQ2.SwitchedBV.rpow_le_rpow_theta
+#print axioms PsiQ2.SwitchedBV.rpow_two_fifths_le_zN_mul_yN
+#print axioms PsiQ2.SwitchedBV.seven_rpow_two_thirds_cube
+#print axioms PsiQ2.SwitchedBV.sqrt_K₁_mul_Y_le
+#print axioms PsiQ2.SwitchedBV.sum_Ioc_filter_eq_sub
+#print axioms PsiQ2.SwitchedBV.sum_filter_switchedConv
+#print axioms PsiQ2.SwitchedBV.sum_filter_windowConv
+#print axioms PsiQ2.SwitchedBV.switchedA_eq_conv
+#print axioms PsiQ2.SwitchedBV.switchedA_eq_zero_of_even
+#print axioms PsiQ2.SwitchedBV.switchedAlpha
+#print axioms PsiQ2.SwitchedBV.switchedAlpha_support
+#print axioms PsiQ2.SwitchedBV.switchedBeta
+#print axioms PsiQ2.SwitchedBV.switchedBeta_zero
+#print axioms PsiQ2.SwitchedBV.switchedConv
+#print axioms PsiQ2.SwitchedBV.switchedLevel_le_self
+#print axioms PsiQ2.SwitchedBV.switchedPairs
+#print axioms PsiQ2.SwitchedBV.switchedQ
+#print axioms PsiQ2.SwitchedBV.switchedQ_le
+#print axioms PsiQ2.SwitchedBV.switchedQ_mul_sqrt_le
+#print axioms PsiQ2.SwitchedBV.switchedRemSum_le
+#print axioms PsiQ2.SwitchedBV.switchedWCoprime_eq_two_mul
+#print axioms PsiQ2.SwitchedBV.switched_rhs_le
+#print axioms PsiQ2.SwitchedBV.switched_small
+#print axioms PsiQ2.SwitchedBV.switched_term_eq
+#print axioms PsiQ2.SwitchedBV.two_Y_div_sqrt_K₀_le
+#print axioms PsiQ2.SwitchedBV.two_le_switchedQ
+#print axioms PsiQ2.SwitchedBV.zN_facts
+#print axioms PsiQ2.SwitchedBV.zN_le_yN
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz
+#print axioms PsiQ2.switchedDistribution_of_siegelWalfisz
