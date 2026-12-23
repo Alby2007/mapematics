@@ -6147,3 +6147,75 @@ Only opened sources are cited.
 No opened source gives an elementary route to the `κ = −1` case with
 log-power savings. That case reduces, by Exercise 14.9, to the Möbius form of
 the Prime Number Theorem with error term `x/(log x)^A`.
+
+## §26 Brief 69 — Theorem 13.2, part 1: `Λ_f`, `τ_f`, Exercise 14.8 and the case `κ = 0`
+
+Lean module: `lean/PsiQ2/SophieGermain/LowerBound/MeanValueElementary.lean`.
+The sources were read at the page image of the author's preliminary copy of
+GSM 203 (book page = zero-based PDF index − 10). Formulas are given as
+printed. The connecting prose is paraphrased, with short quotations only.
+
+### §26.1 Book §14.1, pages 143–145 (PDF 153–155)
+
+- **(14.1)**, book p. 143. For `f` with Dirichlet series `F`, the identity
+  `F′ = (F′/F)·F` gives `f log = Λ_f ∗ f`, where `Λ_f` is the arithmetic
+  function of the Dirichlet series `−F′/F`. It generalises von Mangoldt's
+  function (the case `f = 1`). The book notes that `Λ_f(p) = f(p) log p`.
+- **Support**, book p. 144. Like `Λ`, the function `Λ_f` is supported on
+  prime powers (the book cites Exercise 4.7).
+- **Example 14.1**, book p. 144.
+  - (a) If `f = τ_κ`, then `F = ζ^κ` and `Λ_f = κΛ`.
+  - (b) If `f = μ²κ^ω`, then `Λ_f(p^m) = (−1)^{m−1}κ^m log p`, which grows
+    exponentially in `m` when `|κ| > 1`.
+- **(14.2)**, book p. 144:
+  `Σ_{n⩽x} f(n) log n = Σ_{a⩽x} Λ_f(a) Σ_{b⩽x/a} f(b)`.
+- **(14.3)**, book p. 144. `τ_f` is the multiplicative function whose formal
+  Dirichlet series is `Π_p (1 − 1/p^s)^{−f(p)}`, that is,
+  `τ_f(p^m) = binom(f(p) + m − 1, m)` for all prime powers `p^m`.
+  - Its Dirichlet inverse is `τ_{−f}`.
+  - `Λ_{τ_f}(p^m) = f(p) log p` for all prime powers `p^m`.
+- **The decomposition**, book p. 144. Write `f = τ_f ∗ r_f`; then `r_f` is
+  supported on square-full integers.
+- **(14.4)**, book pp. 144–145. `r_f` often satisfies
+  `Σ_{n⩽x} |r_f(n)| ≪ x^{1−δ}` for `x ⩾ 1`, for some fixed `δ > 0`.
+  - If `|f| ⩽ τ_k`, then `|r_f| = |f ∗ τ_{−f}| ⩽ τ_{2k}`, and (14.4) holds
+    for every `δ < 1/2`.
+  - The book cites Exercises 2.9(f) and 1.6(b) for this.
+- **(14.5)–(14.6)**, book p. 145: the hyperbola method that combines (14.4)
+  with the partial sums of `τ_f`. Brief 69 uses only the identity
+  `Σ_{n⩽x} f(n) = Σ_{r⩽x} r_f(r) Σ_{b⩽x/r} τ_f(b)` from it.
+
+**What Brief 69 formalises, and how.**
+
+| book | Lean | route |
+|---|---|---|
+| (14.1), for every `f` with `f(1) = 1` | `lamF`, `sum_divisors_lamF`, `lamF_mul` | `Λ_f` is defined by the recursion that (14.1) gives at `n`, `Λ_f(n) = f(n) log n − Σ_{d∣n, d<n} Λ_f(d) f(n/d)` (well-founded recursion on `n`), so (14.1) holds by definition. `eq_lamF_of_sum` proves uniqueness. |
+| support on prime powers | `lamF_eq_zero_of_not_isPrimePow` | (14.1) is checked multiplicatively (`sum_divisors_of_prime_pow`), then uniqueness applies |
+| `Λ_f(p) = f(p) log p` | `lamF_prime` | |
+| (14.3) | `tauF`, `tauF_prime_pow`; the coefficient is `gbin`, equal to mathlib's `Ring.multichoose` (`gbin_eq_multichoose`) | |
+| inverse `τ_{−f}` | `tauF_mul_tauF_neg` | Vandermonde for `Ring.multichoose` |
+| `Λ_{τ_f}(p^m) = f(p) log p` | `lamF_tauF_eq`, `lamTau_prime_pow` | |
+| `|Λ_{τ_f}| ⩽ kΛ` | `norm_lamTau_le` | |
+| `|τ_f| ⩽ τ_k` | `norm_tauF_le` | for every `k`, not only `k ∈ {1, 2}` |
+| `τ_k` | `tauK`, `tauK_succ` (`τ_{k+1} = τ_k ∗ 1`), `tauK_one_apply`, `tauK_two_apply` (`τ_2` = number of divisors) | |
+| `f = τ_f ∗ r_f`, `r_f(p) = 0` | `remF`, `tauF_mul_remF`, `remF_prime` | |
+| `|r_f(p^m)| ⩽ τ_{2k}(p^m)` | `norm_remF_prime_pow_le` | |
+| (14.4) | `remWeight_sum_le`, `rem_sum_le`, `rem_sum_div_le` | below |
+| (14.2) | `sum_mul_log_eq`, `sum_mul_log_split` | |
+
+**The bound (14.4).** Brief 69 proves the weighted form
+`Σ_{n⩽N} |r_f(n)| n^{−3/4} ⩽ W` (`remWeight_sum_le`). `W` depends only on
+`k` and holds uniformly over every multiplicative `f` with `|f| ⩽ τ_k`.
+
+- The proof uses mathlib's finite Euler product over smooth numbers
+  (`EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_tsum`),
+  `r_f(p) = 0`, and `τ_{2k}(p^m) ⩽ (m + 1)^{2k}`.
+- It does not use the book's Exercises 2.9(f) and 1.6(b).
+- **Consequences:**
+  - (14.4) with `δ = 1/4`: `Σ_{n⩽N} |r_f(n)| ⩽ W N^{3/4}` (`rem_sum_le`).
+    The book allows any `δ < 1/2`, so this exponent is within its range.
+  - The tail bound `Σ_{R<n⩽N} |r_f(n)|/n ⩽ W R^{−1/4}` (`rem_sum_div_le`).
+
+**Differences from the expected shapes.** The brief asked for `k ∈ {1, 2}`;
+every WS1 statement holds for all `k`, at no extra cost. Λ_f is defined for
+every `f` with `f(1) = 1`, not prime power by prime power.
