@@ -8935,3 +8935,331 @@ All in `lean/PsiQ2/SophieGermain/LowerBound/LinearSieveConst.lean`, namespace
   `siegelWalfisz_obligation` stay open, no obligation changes status, and the `P₂`
   endpoint for `2p + 1` is still conditional on both. This is the fourth stage
   (C5–C6) of the proof of the linear sieve; the main terms are Brief 81.
+
+## §38 Brief 81 — the linear sieve, part 5: the main terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`
+
+### §38.1 Paper derivations (WS0)
+
+Sources, opened in Brief 77 (§34.1) and re-read for this brief:
+- [L] Lichtman, arXiv 2109.02851, (4.3)–(4.5), PDF p. 16;
+- [BJS] Bordignon–Johnston–Starichkova, arXiv 2207.09452v6, (28) p. 10, Lemma 11 and
+  its proof pp. 10–13;
+- [B20] arXiv 2007.08774, Lemma 7, PDF pp. 9–10 (Nathanson's Lemma 9.8, stated
+  without proof).
+
+Nathanson's ch. 9 is cited by these sources and was not opened. Every step below is
+marked **from source** (with the page) or **derived here**; the derivations are
+complete, and Lean checks them in WS1–WS4.
+
+**Notation.**
+- `P` is a finite set of primes and `δ : ℕ → ℝ` has `0 ⩽ δ(p) < 1` on `P`. For a
+  finite set `B`, `δ(B) = ∏_{p∈B} δ(p)` and `∏B` is the product of its elements.
+- `V(u) = ∏_{p∈P, p<u}(1 − δ(p))` for real `u`, with the **strict** inequality
+  `p < u`. Then `V(p⁺) := V(p)(1 − δ(p))` is `V` just above the prime `p`, and for
+  `a ⩽ u`, `V(u) = V(a)·∏_{p∈P, a⩽p<u}(1 − δ(p))` (the half-open interval `[a, u)`).
+- `s = log D/log z` for real `D, z > 1`; `z₃ = D^{1/3}`, so `p³ < D ⟺ p < z₃`.
+- `G_k^D(Q) = Σ_{S⊆Q} λ_k^D(S)δ(S)` is Brief 77's `rosserG D k δ Q`, where
+  `λ_k^D(S) = (−1)^{|S|}` if `rosserAdm D k 1 S` and `0` otherwise. `G⁺ = G_1`,
+  `G⁻ = G_0`. The positions are counted from the largest element (`pos`), and the
+  position `m` is tested iff `k + m` is even.
+- `κ = 0.9607`, `κ̃ = 0.9214`, `h`, `H`, `f_n` are those of Brief 78
+  (`LinearSieveFn`); `thr(n) = 1` for odd and `2` for even `n`.
+
+**1. D1, the main-term identity.** *Derived here*, following the decomposition of [L]
+(4.3)–(4.4), p. 16 (stated there for a modified set of weights, without the proof of
+the grouping).
+
+*Definition of `T_n`.* A set `A = {p₁ > ⋯ > p_n}` of primes of `P` below `z` is
+written `A = B ∪ {q}` with `q = p_n = min A` and `B = {p₁, …, p_{n−1}}`, all of whose
+elements exceed `q`. The positions of the elements of `B` in `A` are their positions
+in `B` (`q` lies below all of them), and the running product of an element of `B` is
+the same in `A` and in `B`. The position of `q` is `n`, with running product `∏B`. So
+`A` "fails first at position `n`" exactly when
+- `rosserAdm D (n mod 2) 1 B` (every tested position `m < n`, `m ≡ n`, passes), and
+- `(∏B)·q³ ⩾ D` (the tested position `n` fails).
+
+Define, for `n ⩾ 1`,
+
+`T_n(D, z) = Σ_{q∈P, q<z} Σ_{B ⊆ {p∈P : q<p<z}, |B|=n−1, rosserAdm D (n mod 2) 1 B, (∏B)q³ ⩾ D} δ(q)δ(B)V(q).`
+
+This is [BJS] (28) (p. 10): `y_m = (D/(p₁⋯p_m))^{1/2}`, and `p_m < y_m ⟺
+p₁⋯p_{m−1}p_m³ < D`.
+
+*The general weighted sum.* For finite sets `R, Q` of positive integers, a level
+`D`, an offset `k` and weights `w : ℕ → ℝ`, put
+
+`Ψ_R(Q, D, k, w) = Σ_{q∈Q} Σ_{B ⊆ {p∈Q : p>q}, rosserAdm D k 1 B, (∏B)q³ ⩾ D} w(|B|)·δ(q)δ(B)·V_R(q),`
+
+where `V_R` is `V` for the set `R`. Then `T_n(D, z) = Ψ_P(P_{<z}, D, n mod 2, 1_{·+1=n})`.
+
+*Two facts about admissibility* (Brief 77's insertion rule `rosserAdm_insert`, plus
+scaling). For `a` above every element of `S`, and `a > 0`:
+- `rosserAdm D k 1 (S ∪ {a}) ⟺ allowed_k^D(a) ∧ rosserAdm (D/a) (k+1) 1 S`, where
+  `allowed_k^D(a)` means "`k + 1` even ⟹ `a³ < D`";
+- `rosserAdm D k m S ⟺ rosserAdm (D/m) k 1 S` for `m > 0` (divide each tested
+  inequality by `m`), and `rosserAdm D k m S ⟺ rosserAdm D (k mod 2) m S`.
+
+*Insertion lemmas.* Let `a` exceed every element of `Q`.
+- (G) `G_k^D(Q ∪ {a}) = G_k^D(Q) − 1[allowed_k^D(a)]·δ(a)·G_{k+1}^{D/a}(Q)`. The
+  subsets of `Q ∪ {a}` not containing `a` give `G_k^D(Q)`. Those containing `a` are
+  `S ∪ {a}` with `S ⊆ Q`, and `λ_k^D(S ∪ {a}) = −1[allowed]·λ_{k+1}^{D/a}(S)` by the
+  two facts.
+- (Ψ) `Ψ_R(Q ∪ {a}, D, k, w) = Ψ_R(Q, D, k, w) + 1[a³ ⩾ D]·w(0)·δ(a)V_R(a)
+  + 1[allowed_k^D(a)]·δ(a)·Ψ_R(Q, D/a, k+1, w(· + 1))`.
+  - The outer index `q = a` admits only `B = ∅` (nothing in `Q ∪ {a}` exceeds `a`):
+    the second term.
+  - For `q ∈ Q`, the sets `B ⊆ {p ∈ Q∪{a} : p > q}` either avoid `a` (the first term)
+    or are `B′ ∪ {a}`. For those, admissibility splits by the first fact, the failing
+    condition `a(∏B′)q³ ⩾ D ⟺ (∏B′)q³ ⩾ D/a`, `δ(B′ ∪ {a}) = δ(a)δ(B′)` and
+    `|B′ ∪ {a}| = |B′| + 1`: the third term.
+
+*The identity.* With `w_k(c) = (−1)^{c+1}·1[k + c + 1 even]`, for every finite set
+`Q` of positive integers, every `D` and every `k`:
+
+`G_k^D(Q) = ∏_{p∈Q}(1 − δ(p)) − Ψ_Q(Q, D, k, w_k).`
+
+*Proof:* induction on `Q`, adding its largest element `a` (`Finset.induction_on_max`),
+for all `D, k` at once.
+- `Q = ∅`: `1 = 1 − 0`.
+- Step. `V_{Q∪{a}}(a) = ∏_Q(1 − δ)` and `V_{Q∪{a}}(q) = V_Q(q)` for `q ∈ Q`. Also
+  `w_k(0) = −1[k odd]` and `w_k(c + 1) = −w_{k+1}(c)`. By (Ψ),
+  `Ψ_{Q∪{a}}(Q∪{a}, D, k, w_k) = Ψ_Q(Q, D, k, w_k) − 1[a³⩾D ∧ k odd]δ(a)∏_Q(1−δ)
+  − 1[allowed]δ(a)Ψ_Q(Q, D/a, k+1, w_{k+1})`.
+  By (G) and the induction hypothesis (at `(D, k)` and at `(D/a, k+1)`), both sides
+  of the identity for `Q ∪ {a}` agree, because
+  `1[allowed_k^D(a)] = 1 − 1[k odd ∧ a³ ⩾ D]`.
+
+*Grading.* `Ψ` is linear in `w`, and `|B| < |Q|`, so
+`Ψ_Q(Q, D, k, w) = Σ_{c<|Q|} w(c)·Ψ_Q(Q, D, k, 1_{·=c})`, and
+`Ψ_Q(Q, D, k, 1_{·=c}) = T_{c+1}` when `k ≡ c + 1 (mod 2)`. Since `w_1(c) = −1[c even]`
+and `w_0(c) = 1[c odd]`, for `P` below `z`:
+
+**`G⁺ = V(z) + Σ_{n odd} T_n(D, z)` and `G⁻ = V(z) − Σ_{n even ⩾ 2} T_n(D, z)`,**
+
+finite sums (`n ⩽ |P|`). In Lean: the sums over `m < |P|` of `T_{2m+1}` and `T_{2m+2}`.
+
+**2. D2, the recursion and `T₁`.** *Derived here* (cited by [BJS] to Nathanson (9.13),
+not opened).
+
+*The recursion.* For `n ⩾ 1`,
+
+`T_{n+1}(D, z) = Σ_{p∈P, p<z, [n+1 odd ⟹ p³ < D]} δ(p)·T_n(D/p, p).`
+
+The recursion removes the **largest** prime `p = p₁` of `A`. What remains lies below
+`p` at level `D/p`, and the parities of the positions shift by one. The brief's phrase
+"by removing the smallest prime of `S`" is read as the largest: the smallest prime of
+`A` carries the failing condition and cannot be removed this way. *Proof:* induction
+on `Q = P_{<z}`, adding its largest element `a`, with (Ψ) at `w = 1_{·+1=n+1}`.
+- `w(0) = 0` since `n ⩾ 1`, and `w(· + 1) = 1_{·+1=n}`.
+- `allowed_{(n+1) mod 2}^D(a)` is "`n + 1` odd ⟹ `a³ < D`", and
+  `(n+1) mod 2 + 1 ≡ n`.
+- So `T_{n+1}` over `Q ∪ {a}` gains exactly the term `p = a` of the right side. The
+  other terms are unchanged, since `{p ∈ Q ∪ {a} : p < p′} = {p ∈ Q : p < p′}` for
+  `p′ ∈ Q`.
+
+*`T₁`.* `n = 1` forces `B = ∅`, so `T₁(D, z) = Σ_{p∈P, p<z, p³⩾D} δ(p)V(p)
+= Σ_{p∈P, z₃⩽p<z} δ(p)V(p)`.
+
+*The telescoping.* For `a ⩽ b`, `Σ_{p∈P, a⩽p<b} δ(p)V(p) = V(a) − V(b)`. Proof:
+`V(p) = V(a)∏_{q∈P, a⩽q<p}(1 − δ(q))` and mathlib's
+`∏_{i∈S}(1 − x_i) = 1 − Σ_{i∈S} x_i ∏_{j∈S, j<i}(1 − x_j)` (`Finset.prod_one_sub_ordered`),
+with `S = P ∩ [a, b)`. Hence
+
+**`T₁(D, z) = V(D^{1/3}) − V(z)` for `1 ⩽ s ⩽ 3`, and `T₁(D, z) = 0` for `s > 3`**
+
+(`s ⩽ 3 ⟺ z₃ ⩽ z`; for `s > 3` the range `[z₃, z)` is empty). The convention
+`V(u) = ∏_{p<u}` makes the interval half-open, `[a, b)`, and is the one fixed
+throughout.
+
+**3. D3, partial summation.** *Derived here*; the statement is [B20] Lemma 7,
+pp. 9–10 (Nathanson Lemma 9.8), stated there without proof.
+
+*Statement.* Let `1 < w ⩽ z` and `K ⩾ 1`, and let the dimension condition hold:
+`V(u) ⩽ K·(log z/log u)·V(z)` for `1 < u < z` (at `u = z` it is `V(z) ⩽ KV(z)`,
+automatic). Let `Φ` be nondecreasing on `[w, z]` with `Φ(w) ⩾ 0`. Then
+
+`Σ_{p∈P, w⩽p<z} δ(p)V(p)Φ(p) ⩽ (K − 1)V(z)Φ(z) + K·V(z)·∫_w^z Φ(u)·log z/(u (log u)²) du.`
+
+*The Stieltjes integral.* With `L(u) = log z/log u`, `dL = −log z/(u(log u)²) du`, so
+the printed `−∫_w^z Φ(u) d(log z/log u)` is exactly the Lebesgue integral above with
+the explicit positive density `log z/(u(log u)²)` on `(1, ∞)`. The proof uses the
+integral only through:
+- (J) for `w ⩽ a ⩽ b ⩽ z`, `∫_a^b Φ·(−L′) ⩾ Φ(a)·(L(a) − L(b))`, by monotonicity of
+  `Φ` and the FTC `∫_a^b (−L′) = L(a) − L(b)`;
+- additivity over adjacent intervals.
+
+So the core lemma is stated for any function `J` with `J(a) − J(b) ⩾ Φ(a)(L(a) − L(b))`,
+with `J(w) − J(z)` in place of the integral, and is used again in D4 with `J` written
+in the variable `t = log D/log u`.
+
+*Hypotheses, compared with [B20].*
+- `Φ` monotone suffices; continuity is not used (a monotone function is integrable on
+  a compact interval).
+- **`Φ(w) ⩾ 0` is needed**, and [B20] does not state it. With `Φ ≡ −1` the inequality
+  reduces to `V(w) ⩾ KL(w)V(z)`, which contradicts the dimension condition unless it
+  is an equality. In every application `Φ ⩾ 0`.
+
+*Proof.* Write `S(t) = Σ_{p∈P, t⩽p<z} δ(p)V(p)Φ(p)`. Claim, for `w ⩽ t ⩽ z`:
+
+`S(t) ⩽ V(t)Φ(t) − KV(z)L(t)Φ(t) + (K − 1)V(z)Φ(z) + KV(z)(J(t) − J(z)).`
+
+The proof is by induction on the number of primes of `P` in `[t, z)`.
+- *None.* `S(t) = 0` and `V(t) = V(z)`. By (J), `J(t) − J(z) ⩾ Φ(t)(L(t) − 1)`. The
+  right side is then `⩾ (K − 1)V(z)(Φ(z) − Φ(t)) ⩾ 0`.
+- *Step.* Let `q` be the least prime of `P` in `[t, z)`, and `t′ = min(q + 1, z)`.
+  - The primes of `P` in `[t′, z)` are those in `[t, z)` other than `q` (they are
+    integers).
+  - `S(t) = δ(q)V(q)Φ(q) + S(t′)`, `V(t) = V(q)` and `V(t′) = (1 − δ(q))V(q)`.
+  - With the induction hypothesis at `t′`, (J) on `[t, q]` and on `[q, t′]`, the
+    right side minus the left side is at least
+    `(KV(z)L(q) − V(q))(Φ(q) − Φ(t)) + (KV(z)L(t′) − V(t′))(Φ(t′) − Φ(q))`.
+  - Both products are `⩾ 0`, by the dimension condition at `q` and at `t′` (`t′ ⩽ z`)
+    and by monotonicity.
+- *The endpoint.* At `t = w`, `V(w)Φ(w) − KV(z)L(w)Φ(w) ⩽ 0` by the dimension
+  condition at `w` and `Φ(w) ⩾ 0`. That leaves the statement.
+
+The endpoint terms are thus `(K − 1)V(z)Φ(z)` at `z`, and at `w` a term that is
+dropped (it is `⩽ 0`).
+
+**4. D4, the induction, with the single ratio.** *Derived here*, following the
+structure of [BJS] Lemma 11 (pp. 10–13) with the project's simplification (§34.2,
+§35.1 item 2).
+
+*Constants.* `K = 1 + ε` with `0 ⩽ ε ⩽ 1/150`; `ρ = 0.9913`; `c = 10`; `τ₁ = 3` and
+`τ_n = ρτ_{n−1} + 10κ^{n−2}` for `n ⩾ 2`. These are independent of `ε`. The ratio
+`r(ε) = κ + (4e/3 + κ)ε ⩽ 0.9607 + 4.58508/150 = 0.99126717 ⩽ ρ`, using `e ⩽ 2.7182819`.
+
+*Claim.* Assume the dimension condition `V(u) ⩽ (1 + ε)(log v/log u)V(v)` for all
+`1 < u ⩽ v`. Then for `n ⩾ 1` and all `D, z > 1` with `s = log D/log z ⩾ thr(n)`:
+
+`T_n(D, z) ⩽ V(z)·(f_n(s) + ε·τ_n·e²·h(s)).`
+
+The condition is for all pairs `u ⩽ v`, since the induction uses it with `v = p < z`.
+
+*`n = 1`* ([BJS] p. 11 gives this case).
+- If `s > 3`, then `T₁ = 0 ⩽` the right side.
+- If `1 ⩽ s ⩽ 3`, then `T₁ = V(z₃) − V(z)`, and the dimension condition at
+  `u = z₃ ⩽ z` gives `V(z₃) ⩽ (1 + ε)(3/s)V(z)`, since `log z/log z₃ = 3/s`. So
+  `T₁/V(z) ⩽ (3 − s)/s + 3ε/s = f₁(s) + 3ε/s`.
+- And `3/s ⩽ 3e²h(s)` because `e^{−2} ⩽ s·h(s)` on `[1, 3]` (Brief 78,
+  `exp_neg_two_le_mul_hfn`). This gives `τ₁ = 3`.
+
+*The step, `n ⩾ 2`.* Assume the claim for `n − 1`. Put
+`φ(t) = f_{n−1}(t − 1) + ετ_{n−1}e²h(t − 1)`, `λ(u) = log D/log u` and
+`Φ(u) = φ(λ(u))`, so `Φ(p) = f_{n−1}(s_p) + ετ_{n−1}e²h(s_p)` with
+`s_p = log(D/p)/log p = λ(p) − 1`.
+
+*Range checks.*
+- `n` even (`n − 1` odd, `thr = 1`), at any `z′` with `s′ = λ(z′) ⩾ 2`: `p < z′`
+  gives `log D ⩾ 2log z′ > 2log p`, so `s_p > 1`.
+- `n` odd (`n − 1` even, `thr = 2`): the recursion keeps only `p³ < D`, so
+  `log D > 3 log p` and `s_p > 2`.
+
+So D2 and the induction hypothesis give
+`T_n(D, z′) ⩽ Σ_{p∈P, p<z′, [n odd ⟹ p³<D]} δ(p)V(p)Φ(p)`.
+
+*Monotonicity of `Φ`.* `λ` is decreasing on `(1, ∞)` (`log D > 0`), and `f_{n−1}`
+(Brief 78, antitone on `(0, ∞)`; here `t − 1 ⩾ s′ − 1 ⩾ 1`) and `h` (antitone on
+`ℝ`) are nonincreasing. So `Φ` is nondecreasing on `[2, z′]`, and `Φ ⩾ 0`.
+
+*(★), the bound at a scale `z′` where every prime below `z′` qualifies* (`s′ ⩾ 2`
+for even `n`, `s′ ⩾ 3` for odd `n`; then `p < z′ ⩽ D^{1/3}` gives `p³ < D`):
+- Apply the core of D3 with `w = 2` (primes are `⩾ 2`; if `z′ ⩽ 2` the sum is empty)
+  and `J(u) = (1/s′)∫_{s′}^{λ(u)} φ(t) dt`.
+  - `L(u) = log z′/log u = λ(u)/s′`, so (J) holds: `φ` is nonincreasing on
+    `[λ(b), λ(a)] ⊆ [s′, ∞)`, hence `∫_{λ(b)}^{λ(a)} φ ⩾ φ(λ(a))(λ(a) − λ(b))`.
+  - `J(z′) = 0`.
+  - This **is the substitution `t = log D/log u`**: `∫_w^{z′} Φ(u)(−L′(u)) du =
+    (1/s′)∫_{s′}^{λ(w)} φ(t) dt`. Using it as the definition of `J` avoids a change
+    of variables in Lean.
+- `∫_{s′}^{λ(2)} φ ⩽ ∫_{s′}^∞ φ = s′f_n(s′) + ετ_{n−1}e²H(s′)`, by the recursion of
+  Brief 78 (`fn_recursion`, lower limit `max(s′, c_n) = s′`) and the definition of
+  `H`.
+- Hence
+
+  `T_n(D, z′)/V(z′) ⩽ ε(f_{n−1}(s′ − 1) + ετ_{n−1}e²h(s′ − 1)) + (1 + ε)(f_n(s′) + ετ_{n−1}e²H(s′)/s′).   (★)`
+
+*Case (a): `n` even with `s ⩾ 2`, or `n` odd with `s ⩾ 3`.* Apply (★) at `z′ = z` and
+bound:
+- `f_{n−1}(s − 1) ⩽ 2e²κ^{n−2}h(s − 1)` (B6 at `s − 1 ⩾ thr(n − 1)`);
+- `h(s − 1) ⩽ (4e/3)h(s)` (B4, `s ⩾ 2`);
+- `H(s) ⩽ κ·s·h(s)` (B5, `s ⩾ 2`);
+- `εf_n(s) ⩽ ε·2e²κ^{n−1}h(s)` (B6).
+
+The coefficient of `εe²h(s)` is then
+`τ_{n−1}(κ + (4e/3 + κ)ε) + κ^{n−2}(8e/3 + 2κ) ⩽ ρτ_{n−1} + 10κ^{n−2} = τ_n`, since
+`8e/3 + 2κ ⩽ 9.1702`.
+
+*Case (b): `n ⩾ 3` odd, `1 ⩽ s ⩽ 3`* ([BJS] p. 12 notes that Nathanson errs here).
+- Every `p` in the recursion has `p < z₃ ⩽ z`, so `T_n(D, z) = T_n(D, z₃)` (D2 at both
+  scales).
+- Apply (★) at `z′ = z₃`, where `s′ = 3`, and `V(z₃) ⩽ (1 + ε)(3/s)V(z)`.
+- `(3/s)f_n(3) = f_n(s)` (`fn_recursion` at `s` and at `3`: both lower limits are
+  `3`).
+- `(3/s)h(2) ⩽ 3h(s)` (`e^{−2} ⩽ s·h(s)`), `f_{n−1}(2) ⩽ 2e²κ^{n−2}h(2)` (B6), and
+  `H(3) ⩽ κ̃·s·h(s)` on `[1, 3]` (Brief 78, `Hfn_three_le`).
+- The coefficient of `εe²h(s)` is
+  `τ_{n−1}(3ε(1 + ε) + (1 + ε)²κ̃) + κ^{n−2}(6(1 + ε) + 2(2 + ε)κ)`.
+- At `ε = 1/150` the multiplier is `0.95386 ⩽ ρ`, and it is increasing in `ε`. The
+  constant is `9.8956 ⩽ 10`. So the claim holds with the same `τ_n`.
+
+*The bound on `Σ τ_n`.* `Σ_{n=1}^{N+1} τ_n = 3 + ρΣ_{n=1}^{N} τ_n + 10Σ_{j<N}κ^j`,
+and `τ_n ⩾ 0`, so `(1 − ρ)Σ_{n⩽N+1} τ_n ⩽ 3 + 10/(1 − κ)`. Hence
+
+**`Σ_n τ_n ⩽ C_τ := (3 + 10/(1 − κ))/(1 − ρ) = 1011790000/34191 = 29592.3… ⩽ 29600`.**
+
+**5. D5, the conclusion.** *Derived here*, from D1 and D4; the statement is [BJS]
+Prop. 13 with the project's constants. Brief 78 gives `h ⩽ e^{−2}` everywhere, so
+`e²h ⩽ 1`. For `P` below `z`, `s ⩾ 1`:
+
+`G⁺ = V(z) + Σ_{n odd} T_n ⩽ V(z)(1 + Σ_{n odd} f_n(s) + εΣ τ_n) ⩽ V(z)(𝔽(s) + 29600ε),`
+
+using that the partial sums of the nonnegative summable series `Σ_{m} f_{2m+1}(s)`
+are at most its sum `𝔽(s) − 1`. For `s ⩾ 2`:
+
+`G⁻ = V(z) − Σ_{n even} T_n ⩾ V(z)(1 − Σ_{m} f_{2m+2}(s) − εΣ τ_n) = V(z)(𝕗(s) − 29600ε).`
+
+**So `C = 29600`**, an explicit numeral, `⩾ e²·sup h·Σ τ_n`.
+
+*Hypotheses of D5:*
+- `P` a finite set of primes below `z`, with `0 ⩽ δ < 1` on `P`;
+- the `(1 + ε)` dimension condition for all `1 < u ⩽ v`;
+- `0 ⩽ ε ⩽ 1/150`;
+- `1 < D` and `1 < z`;
+- `s ⩾ 1` (upper) or `s ⩾ 2` (lower).
+
+No obligation appears.
+
+**Sanity checks** (`scripts/linear_sieve_main_check.py`; evidence only).
+
+*D1 and D2, exactly, in rational arithmetic.* The cases are `P` = the primes below
+`z ∈ {30, 50}`, `δ(p) ∈ {1/p, 1/(p − 1)}` and `D ∈ {100, 1000, 10⁴}`, 12 in all. In
+every one, these hold exactly:
+- `G⁺ = V + Σ_{odd} T_n` and `G⁻ = V − Σ_{even} T_n`, with `T_n` computed from its
+  definition;
+- the recursion D2, for every `n ⩽ |P|`;
+- the `T₁` formula.
+
+`δ = 1/(p − 1)` has `δ(2) = 1`; the identities are algebraic and still hold. Sample
+values:
+
+| `z` | `δ` | `D` | `G⁺` | `G⁻` |
+|---|---|---|---|---|
+| 30 | `1/p` | 100 | 0.3333333333 | −0.1498889883 |
+| 30 | `1/p` | 1000 | 0.2285714286 | 0.1094886633 |
+| 30 | `1/p` | 10⁴ | 0.1761266597 | 0.1452134929 |
+| 50 | `1/p` | 10⁴ | 0.1761266597 | 0.1110247609 |
+
+*D3, numerically.* `Φ(u) = log u`, `δ(p) = 1/p`, `P` = the primes in `[w, z)`, and
+`K` the least constant for which the dimension condition holds. The integral is
+`log z·(log log z − log log w)`.
+
+| `w` | `z` | `K` | left side | right side |
+|---|---|---|---|---|
+| 2 | 10⁴ | 1.236066 | 1.43187180 | 1.92543910 |
+| 10 | 10⁴ | 1.000751 | 3.15337046 | 3.40547825 |
+| 100 | 10⁵ | 1.000193 | 4.19149448 | 4.27628292 |
+| 2 | 10⁵ | 1.234921 | 1.55656690 | 2.07959046 |
+
+Neither stop rule applies: D1 and D2 hold exactly, and D4 closes for both parities
+with the stated ranges.
