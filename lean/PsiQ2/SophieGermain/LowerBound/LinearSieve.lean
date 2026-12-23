@@ -155,7 +155,7 @@ theorem abs_floor_div_sub_le (x d : ℕ) (hd : 0 < d) :
     linarith
   rw [abs_le]; constructor <;> linarith
 
-theorem log_natCast_nonneg' (x : ℕ) : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+theorem log_natCast_nonneg_witness (x : ℕ) : 0 ≤ Real.log x := Real.log_natCast_nonneg x
 
 /-- Axiom 2 for the witness: `(1 − 1/p)⁻¹ ⩽ (1 − 1/(p − 1))⁻¹` on odd primes, then
 `prod_inv_one_sub_le`. -/
@@ -198,7 +198,7 @@ theorem witness_remainder_sum_le (x : ℕ) :
         Real.log x ^ (2 : ℝ) := by
   set D : ℝ := Real.log x ^ (2 : ℝ)
   set Ds := (oddPrimesUpToLog x).powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ D)
-  have hD0 : 0 ≤ D := Real.rpow_nonneg (log_natCast_nonneg' x) _
+  have hD0 : 0 ≤ D := Real.rpow_nonneg (log_natCast_nonneg_witness x) _
   have hprime : ∀ S ∈ Ds, ∀ q ∈ S, q.Prime := fun S hS q hq =>
     (mem_oddPrimesUpToLog.mp (mem_powerset.mp (mem_filter.mp hS).1 hq)).2.1
   have hterm : ∀ S ∈ Ds, |sieveRemainder (fun _ => (1 : ℝ)) x (x : ℝ) witnessDensity S| ≤ 1 := by
@@ -256,7 +256,7 @@ theorem linearSieveHyp_nonvacuous :
     ?_, ?_⟩
   · intro x p hp
     obtain ⟨hpl, hpr, -⟩ := mem_oddPrimesUpToLog.mp hp
-    exact ⟨hpr, (Nat.cast_le.mpr hpl).trans (Nat.floor_le (log_natCast_nonneg' x))⟩
+    exact ⟨hpr, (Nat.cast_le.mpr hpl).trans (Nat.floor_le (log_natCast_nonneg_witness x))⟩
   · intro x p hp
     obtain ⟨-, hpr, -⟩ := mem_oddPrimesUpToLog.mp hp
     have h2 : (2 : ℝ) ≤ p := by exact_mod_cast hpr.two_le
