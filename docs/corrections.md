@@ -173,3 +173,33 @@ the repository's history. The tests it describes are in
 `tests/test_source_rules.py` (`test_exclusion_rule_catches_compiler_names`
 and its neighbours). Found by `tools/check_doc_links.py`, which lists this
 reference among its documented known exceptions.
+
+## 2026-12-23 — the stated difficulty of three Chen distribution obligations (Brief 71)
+
+Brief 71 proved `wellFactorableBV_obligation`, `typeI_obligation` and
+`typeII_obligation` from `siegelWalfisz_obligation`
+(`wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz`,
+`typeII_of_siegelWalfisz` in
+`lean/PsiQ2/SophieGermain/LowerBound/ChenDistribution.lean`). All three
+are stated at level `x^{1/2−ε}`. At that level each one weights the Chen
+remainder `msRemainder x r` with coefficients bounded by `1` or by `τ(r)`
+on odd moduli up to `2x^{1/2−ε}`, and so follows from the Bombieri–Vinogradov
+theorem for the Chen sequence by Cauchy–Schwarz (the reviewer's observation,
+checked against the definitions in §28.1 of `docs/sg_character_large_sieve.md`).
+Several sentences in the frozen file
+`lean/PsiQ2/SophieGermain/LowerBound/AnalyticObligations.lean` (Brief 50)
+describe these obligations as harder than that. They are left unedited;
+this entry is the correction.
+
+| where | frozen text says | correction |
+|---|---|---|
+| `wellFactorableBV_obligation` docstring | a sum of absolute remainders is "a strictly stronger, different, and incorrect-at-this-level statement" | At level `x^{1/2−ε}` the sum of absolute remainders over odd moduli is true under Siegel–Walfisz (`chenRemainder_sum_le_of_siegelWalfisz`). It is stronger than the weighted form, not incorrect. The weighted form with well-factorable weights matters beyond level `1/2`, which these obligations do not state. |
+| module docstring, the obligation list | well-factorable BV is "assembled *from* type-I, type-II, Siegel–Walfisz … and the large sieve; depends on all four. **This is the critical obligation.**" | At the stated level it follows from Siegel–Walfisz alone, through Bombieri–Vinogradov for `Λ` (Briefs 61–70) and the Brief 71 reduction. |
+| module docstring, the obligation list | type-II is "strictly harder in kind, independent of type-I" | At level `x^{1/2−ε}` it reduces exactly like type-I: grouping by `d = mn` gives coefficients at most `τ(d)`. The edge conditions `x^δ ⩽ M, N` are not needed. |
+| `typeII_obligation` docstring | type-II is "strictly harder in kind than type-I: it is not a primes-in-progressions statement at all but cancellation in the bilinear form itself" | At the stated level it is a divisor-weighted primes-in-progressions statement. Genuine bilinear cancellation is needed only beyond level `1/2`. |
+| `AnalyticObligations.lean` header (the dependency picture) | the three are presented as independent inputs needing the large sieve and oscillation arguments | At the stated level all three are consequences of `siegelWalfisz_obligation`. Their statements are unchanged and stay frozen. They are now reduced, not proved, because Siegel–Walfisz is not proved here. |
+
+Nothing here changes what the Chen chain assumes beyond these three:
+`almostPrimeDistribution_obligation`, `nonConcentration_obligation` and
+`chenL3MissingSpan` are untouched, and no positive Chen-weighted count is
+proved.

@@ -698,6 +698,563 @@ theorem chenRemainder_sum_le_of_siegelWalfisz (h : siegelWalfisz_obligation) :
 
 end Endpoint
 
+section DivisorWeighted
+
+/-! ## The divisor-weighted form -/
+
+/-- **The trivial bound** `|R(x, r)| ⩽ 6x/φ(r)` for odd `r ⩽ x`. -/
+theorem abs_msRemainder_le_trivial (x r : ℕ) (hr : Odd r) (hr1 : 1 ≤ r) (hrx : r ≤ x) :
+    |msRemainder x r| ≤ 6 * x / Nat.totient r := by
+  have hx1 : 1 ≤ x := le_trans hr1 hrx
+  have hr0 : 0 < r := hr1
+  have hφ : (0 : ℝ) < Nat.totient r := by exact_mod_cast Nat.totient_pos.mpr hr0
+  have hφr : (Nat.totient r : ℝ) ≤ r := by exact_mod_cast Nat.totient_le r
+  have hX : (1 : ℝ) ≤ x := by exact_mod_cast hx1
+  have hRr : (1 : ℝ) ≤ r := by exact_mod_cast hr1
+  have hrX : (r : ℝ) ≤ x := by exact_mod_cast hrx
+  -- the count
+  have hsub : (Ico (x + 1) (2 * x + 1)).filter (fun p => p.Prime ∧ r ∣ 2 * p + 1) ⊆
+      (range (2 * x + 1)).filter (fun n => Nat.ModEq r n (r / 2)) := by
+    intro p hp
+    rw [mem_filter, mem_Ico] at hp
+    rw [mem_filter, mem_range]
+    exact ⟨hp.1.2, (dvd_two_mul_add_one_iff hr p).1 hp.2.2⟩
+  have hcnt : (msPrimeAPCount x r : ℝ) ≤ ((2 * x + 1) / r : ℕ) + 1 := by
+    have h1 := card_le_card hsub
+    rw [← Nat.count_eq_card_filter_range, Nat.count_modEq_card (hr := hr0)] at h1
+    have h2 : (2 * x + 1) / r + (if r / 2 % r < (2 * x + 1) % r then 1 else 0) ≤
+        (2 * x + 1) / r + 1 := by split_ifs <;> omega
+    exact_mod_cast (h1.trans h2)
+  have hdiv : (((2 * x + 1) / r : ℕ) : ℝ) ≤ (2 * x + 1) / r := by
+    have := Nat.cast_div_le (α := ℝ) (m := 2 * x + 1) (n := r)
+    push_cast at this
+    exact this
+  have hcnt2 : (msPrimeAPCount x r : ℝ) ≤ 4 * x / Nat.totient r := by
+    have h3 : (2 * (x : ℝ) + 1) / r + 1 ≤ 4 * x / r := by
+      rw [div_add_one (by linarith), div_le_div_iff_of_pos_right (by linarith)]
+      linarith
+    have h4 : 4 * (x : ℝ) / r ≤ 4 * x / Nat.totient r :=
+      div_le_div_of_nonneg_left (by positivity) hφ hφr
+    linarith
+  -- the main term
+  have hLW0 : 0 ≤ msLogWeightSum x := by
+    rw [msLogWeightSum_eq]
+    exact sum_nonneg fun n _ => invLog_nonneg n
+  have hLW : msLogWeightSum x ≤ 2 * x := by
+    rw [msLogWeightSum_eq]
+    calc ∑ n ∈ Ioc x (2 * x), invLog n ≤ ∑ n ∈ Ioc x (2 * x), (2 : ℝ) :=
+          sum_le_sum fun n hn => invLog_le_two (by rw [mem_Ioc] at hn; omega)
+      _ = 2 * x := by
+          rw [sum_const, Nat.card_Ioc, nsmul_eq_mul, show 2 * x - x = x by omega]
+          ring
+  have hcnt0 : (0 : ℝ) ≤ msPrimeAPCount x r := Nat.cast_nonneg _
+  have hmain0 : 0 ≤ 1 / (Nat.totient r : ℝ) * msLogWeightSum x := by positivity
+  have hmain : 1 / (Nat.totient r : ℝ) * msLogWeightSum x ≤ 2 * x / Nat.totient r := by
+    rw [one_div_mul_eq_div]
+    exact div_le_div_of_nonneg_right hLW hφ.le
+  rw [msRemainder, abs_le]
+  have e : 6 * (x : ℝ) / Nat.totient r = 4 * x / Nat.totient r + 2 * x / Nat.totient r := by
+    ring
+  constructor <;> linarith
+
+/-- `Σ_{m⩽N} τ(m)²/m ⩽ (1 + log N)⁴` — the inner step of `sum_tau_sq_le`, as a lemma. -/
+theorem sum_tau_sq_div_le (N : ℕ) :
+    ∑ m ∈ Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 / m ≤ (1 + Real.log N) ^ 4 := by
+  rcases Nat.eq_zero_or_pos N with (rfl | hN)
+  · simp
+  have hlognn : 0 ≤ 1 + Real.log (N : ℝ) := by
+    have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+    have := Real.log_nonneg hN1
+    linarith
+  have hexpand : ∀ m ∈ Icc 1 N, ((Nat.divisors m).card : ℝ) ^ 2 / m =
+      ∑ a ∈ m.divisors, ((Nat.divisors m).card : ℝ) / m := by
+    intro m hm
+    rw [mem_Icc] at hm
+    have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    rw [sum_const, nsmul_eq_mul]
+    field_simp
+  rw [sum_congr rfl hexpand]
+  rw [sum_icc_sum_divisors_swap₂ N (fun m a => ((Nat.divisors m).card : ℝ) / m)]
+  have hpoint : ∀ a ∈ Icc 1 N, ∀ b ∈ Icc 1 (N / a),
+      ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ) ≤
+        ((Nat.divisors a).card : ℝ) / a * (((Nat.divisors b).card : ℝ) / b) := by
+    intro a ha b hb
+    rw [mem_Icc] at ha hb
+    have hsubR : ((Nat.divisors (a * b)).card : ℝ) ≤
+        ((Nat.divisors a).card : ℝ) * (Nat.divisors b).card := by exact_mod_cast tau_mul_le a b
+    push_cast at hsubR ⊢
+    rw [_root_.div_mul_div_comm]
+    gcongr
+  have hfact : ∀ a ∈ Icc 1 N,
+      ∑ b ∈ Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ) ≤
+        ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 := by
+    intro a ha
+    rw [mem_Icc] at ha
+    calc ∑ b ∈ Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ)
+        ≤ ∑ b ∈ Icc 1 (N / a),
+            ((Nat.divisors a).card : ℝ) / a * (((Nat.divisors b).card : ℝ) / b) :=
+          sum_le_sum (fun b hb => hpoint a (mem_Icc.mpr ha) b hb)
+      _ = ((Nat.divisors a).card : ℝ) / a *
+            ∑ b ∈ Icc 1 (N / a), ((Nat.divisors b).card : ℝ) / b := by
+          rw [mul_sum]
+      _ ≤ ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 := by
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          have hNa1 : 1 ≤ N / a := Nat.div_pos ha.2 ha.1
+          have hb := sum_tau_div_le_one_add_log_sq (N / a)
+          have hle : ((N / a : ℕ) : ℝ) ≤ (N : ℝ) := by exact_mod_cast Nat.div_le_self N a
+          have hpos : (0 : ℝ) < ((N / a : ℕ) : ℝ) := by exact_mod_cast hNa1
+          have hlog := Real.log_le_log hpos hle
+          have hs0 : 0 ≤ 1 + Real.log ((N / a : ℕ) : ℝ) := by
+            have hN1 : (1 : ℝ) ≤ ((N / a : ℕ) : ℝ) := by exact_mod_cast hNa1
+            have := Real.log_nonneg hN1
+            linarith
+          have hs1 : 1 + Real.log ((N / a : ℕ) : ℝ) ≤ 1 + Real.log N := by linarith [hlog]
+          have hsq : (1 + Real.log ((N / a : ℕ) : ℝ)) ^ 2 ≤ (1 + Real.log N) ^ 2 := by
+            nlinarith [mul_le_mul hs1 hs1 hs0 hlognn]
+          exact hb.trans hsq
+  calc ∑ a ∈ Icc 1 N,
+        ∑ b ∈ Icc 1 (N / a), ((Nat.divisors (a * b)).card : ℝ) / ((a * b : ℕ) : ℝ)
+      ≤ ∑ a ∈ Icc 1 N, ((Nat.divisors a).card : ℝ) / a * (1 + Real.log N) ^ 2 :=
+        sum_le_sum hfact
+    _ = (1 + Real.log N) ^ 2 * ∑ a ∈ Icc 1 N, ((Nat.divisors a).card : ℝ) / a := by
+        rw [← sum_mul]; ring
+    _ ≤ (1 + Real.log N) ^ 2 * (1 + Real.log N) ^ 2 := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact sum_tau_div_le_one_add_log_sq N
+    _ = (1 + Real.log N) ^ 4 := by ring
+
+/-- The pointwise step of `sum_tau_sq_div_totient_le`. -/
+theorem tau_sq_point (k t : ℕ) (hk : 1 ≤ k) (ht : 1 ≤ t) :
+    ((Nat.divisors (k * t)).card : ℝ) ^ 2 / ((k * t : ℕ) : ℝ) *
+        ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) ≤
+      ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) *
+        (((Nat.divisors t).card : ℝ) ^ 2 / t) := by
+  have habc : ((Nat.divisors (k * t)).card : ℝ) ≤
+      ((Nat.divisors k).card : ℝ) * ((Nat.divisors t).card : ℝ) := by
+    exact_mod_cast tau_mul_le k t
+  have hbk : ((Nat.divisors k).card : ℝ) ≤ k := by
+    exact_mod_cast divisors_card_le_self k (by omega)
+  set a : ℝ := ((Nat.divisors (k * t)).card : ℝ)
+  set b : ℝ := ((Nat.divisors k).card : ℝ)
+  set c : ℝ := ((Nat.divisors t).card : ℝ)
+  set m : ℝ := (((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2
+  have hφ : (0 : ℝ) < Nat.totient k := by exact_mod_cast Nat.totient_pos.mpr hk
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have ht0 : (0 : ℝ) < t := by exact_mod_cast ht
+  have ha0 : 0 ≤ a := Nat.cast_nonneg _
+  have hb0 : 0 ≤ b := Nat.cast_nonneg _
+  have hc0 : 0 ≤ c := Nat.cast_nonneg _
+  have hm0 : 0 ≤ m := sq_nonneg _
+  have hm1 : m ≤ 1 := by
+    rw [sq_le_one_iff_abs_le_one]
+    exact_mod_cast ArithmeticFunction.abs_moebius_le_one
+  have ha2 : a ^ 2 ≤ b ^ 2 * c ^ 2 := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ ha0 habc 2
+  have hb2 : b ^ 2 ≤ b * k := by nlinarith
+  have key : a ^ 2 * m ≤ b * k * c ^ 2 := by
+    have h1 : a ^ 2 * m ≤ a ^ 2 := by nlinarith [sq_nonneg a]
+    have h2 : b ^ 2 * c ^ 2 ≤ b * k * c ^ 2 := mul_le_mul_of_nonneg_right hb2 (sq_nonneg c)
+    linarith
+  push_cast
+  rw [div_mul_div_comm, div_mul_div_comm, div_le_div_iff₀ (by positivity) (by positivity)]
+  have := mul_le_mul_of_nonneg_right key (by positivity : (0 : ℝ) ≤ Nat.totient k * t)
+  nlinarith
+
+/-- **`Σ_{r⩽X} τ(r)²/φ(r) ⩽ e(1 + log X)⁷`**: `r/φ(r) = Σ_{k∣r} μ(k)²/φ(k)`, the swap,
+`τ(kt) ⩽ τ(k)τ(t)`, `τ(k) ⩽ k`, then `Σ τ(t)²/t` and `Σ τ(k)/φ(k)`. -/
+theorem sum_tau_sq_div_totient_le (X : ℕ) :
+    ∑ r ∈ Icc 1 X, ((Nat.divisors r).card : ℝ) ^ 2 / (Nat.totient r : ℝ) ≤
+      Real.exp 1 * (1 + Real.log X) ^ 7 := by
+  rcases Nat.eq_zero_or_pos X with (rfl | hX)
+  · simp
+    positivity
+  have hlognn : 0 ≤ 1 + Real.log (X : ℝ) := by
+    have hX1 : (1 : ℝ) ≤ (X : ℝ) := by exact_mod_cast hX
+    have := Real.log_nonneg hX1
+    linarith
+  set F : ℕ → ℕ → ℝ := fun r k => ((Nat.divisors r).card : ℝ) ^ 2 / (r : ℝ) *
+    ((((ArithmeticFunction.moebius k : ℤ) : ℝ)) ^ 2 / (Nat.totient k : ℝ)) with hF
+  have hstep : ∀ r ∈ Icc 1 X, ((Nat.divisors r).card : ℝ) ^ 2 / (Nat.totient r : ℝ) =
+      ∑ k ∈ r.divisors, F r k := by
+    intro r hr
+    rw [mem_Icc] at hr
+    simp only [hF]
+    rw [← mul_sum, ← real_div_totient_eq_sum_sq_moebius r (by omega)]
+    have hr0 : (r : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hφ : (Nat.totient r : ℝ) ≠ 0 := by
+      have := Nat.totient_pos.mpr (show 0 < r by omega)
+      positivity
+    field_simp
+  rw [sum_congr rfl hstep, sum_icc_sum_divisors_swap₂ X F]
+  have hfact : ∀ k ∈ Icc 1 X, ∑ t ∈ Icc 1 (X / k), F (k * t) k ≤
+      ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) * (1 + Real.log X) ^ 4 := by
+    intro k hk
+    rw [mem_Icc] at hk
+    have hXk1 : 1 ≤ X / k := Nat.div_pos hk.2 hk.1
+    calc ∑ t ∈ Icc 1 (X / k), F (k * t) k
+        ≤ ∑ t ∈ Icc 1 (X / k), ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) *
+            (((Nat.divisors t).card : ℝ) ^ 2 / t) := by
+          refine sum_le_sum fun t ht => ?_
+          rw [mem_Icc] at ht
+          exact tau_sq_point k t hk.1 ht.1
+      _ = ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) *
+            ∑ t ∈ Icc 1 (X / k), ((Nat.divisors t).card : ℝ) ^ 2 / t := by rw [mul_sum]
+      _ ≤ ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) * (1 + Real.log X) ^ 4 := by
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          have hle : ((X / k : ℕ) : ℝ) ≤ (X : ℝ) := by exact_mod_cast Nat.div_le_self X k
+          have hpos : (0 : ℝ) < ((X / k : ℕ) : ℝ) := by exact_mod_cast hXk1
+          have hlog := Real.log_le_log hpos hle
+          have hs0 : 0 ≤ 1 + Real.log ((X / k : ℕ) : ℝ) := by
+            have hX1 : (1 : ℝ) ≤ ((X / k : ℕ) : ℝ) := by exact_mod_cast hXk1
+            have := Real.log_nonneg hX1
+            linarith
+          have hs1 : 1 + Real.log ((X / k : ℕ) : ℝ) ≤ 1 + Real.log X := by linarith [hlog]
+          exact (sum_tau_sq_div_le (X / k)).trans (pow_le_pow_left₀ hs0 hs1 4)
+  calc ∑ k ∈ Icc 1 X, ∑ t ∈ Icc 1 (X / k), F (k * t) k
+      ≤ ∑ k ∈ Icc 1 X, ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) *
+          (1 + Real.log X) ^ 4 := sum_le_sum hfact
+    _ = (1 + Real.log X) ^ 4 *
+          ∑ k ∈ Icc 1 X, ((Nat.divisors k).card : ℝ) / (Nat.totient k : ℝ) := by
+        rw [← sum_mul]; ring
+    _ ≤ (1 + Real.log X) ^ 4 * (Real.exp 1 * (1 + Real.log X) ^ 3) :=
+        mul_le_mul_of_nonneg_left (sum_tau_div_totient_le X) (by positivity)
+    _ = Real.exp 1 * (1 + Real.log X) ^ 7 := by ring
+
+end DivisorWeighted
+
+section DivisorWeightedEndpoint
+
+/-- Closing the Cauchy–Schwarz square. -/
+theorem close_square (W Y Z X L P : ℝ) (hW : 0 ≤ W) (hX : 0 ≤ X) (hP : 0 < P)
+    (hL : 2100 ≤ L) (hsq : W ^ 2 ≤ Y * Z) (hZ0 : 0 ≤ Z)
+    (hY : Y ≤ 6 * X * (Real.exp 1 * (2 * L) ^ 7)) (hZ : Z ≤ X / (P * P * L ^ 8)) :
+    W ≤ X / P := by
+  have hL0 : 0 < L := by linarith
+  have he := Real.exp_one_lt_d9
+  have h1 : Y * Z ≤ (6 * X * (Real.exp 1 * (2 * L) ^ 7)) * (X / (P * P * L ^ 8)) :=
+    mul_le_mul hY hZ hZ0 (by positivity)
+  have h2 : (6 * X * (Real.exp 1 * (2 * L) ^ 7)) * (X / (P * P * L ^ 8)) ≤ (X / P) ^ 2 := by
+    rw [div_pow, mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
+    have hQ : 0 ≤ X ^ 2 * P ^ 2 * L ^ 7 := by positivity
+    have e1 : 6 * X * (Real.exp 1 * (2 * L) ^ 7) * X * P ^ 2 =
+        768 * Real.exp 1 * (X ^ 2 * P ^ 2 * L ^ 7) := by ring
+    have e2 : X ^ 2 * (P * P * L ^ 8) = L * (X ^ 2 * P ^ 2 * L ^ 7) := by ring
+    rw [e1, e2]
+    exact mul_le_mul_of_nonneg_right (by linarith) hQ
+  exact (sq_le_sq₀ hW (by positivity)).1 (hsq.trans (h1.trans h2))
+
+open MoebiusPNT in
+/-- **The divisor-weighted form, from Siegel–Walfisz.** For every `A, ε > 0`, for all large
+`x`, every set `S` of odd moduli up to `2x^{1/2−ε}` and every coefficient system with
+`|c_r| ⩽ τ(r)` on `S`: `|Σ_{r∈S} c_r R(x, r)| ⩽ x/(log x)^A`. Proof: Cauchy–Schwarz
+`(Σ τ|R|)² ⩽ (Σ τ²|R|)(Σ |R|)`, the trivial bound `|R| ⩽ 6x/φ(r)`,
+`Σ τ²/φ ⩽ e(1 + log)⁷`, and `chenRemainder_sum_le_of_siegelWalfisz` with saving
+`2A + 8`. **Conditional** on `siegelWalfisz_obligation` (not proved here; ineffective). -/
+theorem divisorWeighted_remainder_le_of_siegelWalfisz (h : siegelWalfisz_obligation) :
+    ∀ A ε : ℝ, 0 < A → 0 < ε → ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ (S : Finset ℕ) (c : ℕ → ℝ),
+        S ⊆ (Finset.Icc 1 ⌊2 * (x : ℝ) ^ (1 / 2 - ε)⌋₊).filter (fun r => Odd r) →
+        (∀ r ∈ S, |c r| ≤ ((Nat.divisors r).card : ℝ)) →
+          |∑ r ∈ S, c r * msRemainder x r| ≤ x / Real.log x ^ A := by
+  intro A ε hA hε
+  obtain ⟨x₁, hx₁⟩ := chenRemainder_sum_le_of_siegelWalfisz h (A + A + 8) ε (by linarith) hε
+  have hev : ∀ᶠ x : ℕ in Filter.atTop, (4 : ℝ) ≤ x ∧ (2100 : ℝ) ≤ Real.log x := by
+    have h1 : ∀ᶠ X : ℝ in Filter.atTop, 4 ≤ X ∧ 2100 ≤ Real.log X :=
+      (Filter.eventually_ge_atTop 4).and (Real.tendsto_log_atTop.eventually_ge_atTop _)
+    exact tendsto_natCast_atTop_atTop.eventually h1
+  obtain ⟨x₂, hx₂⟩ := Filter.eventually_atTop.mp hev
+  refine ⟨max x₁ x₂, fun x hx S c hS hc => ?_⟩
+  obtain ⟨c1, c2⟩ := hx₂ x (le_of_max_le_right hx)
+  have hsum := hx₁ x (le_of_max_le_left hx)
+  have hDx := floor_level_le x ε hε c1
+  set D := ⌊2 * (x : ℝ) ^ (1 / 2 - ε)⌋₊ with hDdef
+  set T := (Icc 1 D).filter (fun r => Odd r) with hTdef
+  set L := Real.log x with hLdef
+  have hX0 : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  have hL0 : 0 < L := by linarith
+  have hR : ∀ r ∈ T, |msRemainder x r| ≤ 6 * x / Nat.totient r := fun r hr => by
+    rw [hTdef, mem_filter, mem_Icc] at hr
+    exact abs_msRemainder_le_trivial x r hr.2 hr.1.1 (by omega)
+  set W := ∑ r ∈ S, ((Nat.divisors r).card : ℝ) * |msRemainder x r| with hWdef
+  have hW0 : 0 ≤ W := sum_nonneg fun r _ => by positivity
+  have h1 : |∑ r ∈ S, c r * msRemainder x r| ≤ W := by
+    refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun r hr => ?_)
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right (hc r hr) (abs_nonneg _)
+  have hsq : W ^ 2 ≤ (∑ r ∈ S, ((Nat.divisors r).card : ℝ) ^ 2 * |msRemainder x r|) *
+      ∑ r ∈ S, |msRemainder x r| :=
+    sum_sq_le_sum_mul_sum_of_sq_le_mul S (fun r _ => by positivity)
+      (fun r _ => abs_nonneg _) (fun r _ => le_of_eq (by ring))
+  have hlogD : 0 ≤ 1 + Real.log D ∧ 1 + Real.log D ≤ 2 * L := by
+    rcases Nat.eq_zero_or_pos D with hD0 | hD0
+    · rw [hD0, Nat.cast_zero, Real.log_zero]
+      constructor <;> linarith
+    · have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD0
+      have := Real.log_nonneg hD1
+      have := Real.log_le_log (by linarith) (show (D : ℝ) ≤ x by exact_mod_cast hDx)
+      constructor <;> linarith
+  have hY : ∑ r ∈ S, ((Nat.divisors r).card : ℝ) ^ 2 * |msRemainder x r| ≤
+      6 * x * (Real.exp 1 * (2 * L) ^ 7) := by
+    calc ∑ r ∈ S, ((Nat.divisors r).card : ℝ) ^ 2 * |msRemainder x r|
+        ≤ ∑ r ∈ T, ((Nat.divisors r).card : ℝ) ^ 2 * |msRemainder x r| :=
+          sum_le_sum_of_subset_of_nonneg hS fun r _ _ => by positivity
+      _ ≤ ∑ r ∈ T, 6 * x * (((Nat.divisors r).card : ℝ) ^ 2 / Nat.totient r) := by
+          refine sum_le_sum fun r hr => ?_
+          have := mul_le_mul_of_nonneg_left (hR r hr)
+            (sq_nonneg ((Nat.divisors r).card : ℝ))
+          calc ((Nat.divisors r).card : ℝ) ^ 2 * |msRemainder x r|
+              ≤ ((Nat.divisors r).card : ℝ) ^ 2 * (6 * x / Nat.totient r) := this
+            _ = 6 * x * (((Nat.divisors r).card : ℝ) ^ 2 / Nat.totient r) := by ring
+      _ = 6 * x * ∑ r ∈ T, ((Nat.divisors r).card : ℝ) ^ 2 / Nat.totient r := by
+          rw [mul_sum]
+      _ ≤ 6 * x * ∑ r ∈ Icc 1 D, ((Nat.divisors r).card : ℝ) ^ 2 / Nat.totient r := by
+          refine mul_le_mul_of_nonneg_left
+            (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun r _ _ => by positivity)
+            (by positivity)
+      _ ≤ 6 * x * (Real.exp 1 * (1 + Real.log D) ^ 7) :=
+          mul_le_mul_of_nonneg_left (sum_tau_sq_div_totient_le D) (by positivity)
+      _ ≤ 6 * x * (Real.exp 1 * (2 * L) ^ 7) := by
+          gcongr
+          exact hlogD.2
+  have hpow : L ^ (A + A + 8) = L ^ A * L ^ A * L ^ 8 := by
+    rw [Real.rpow_add hL0, Real.rpow_add hL0]
+    congr 1
+    exact_mod_cast Real.rpow_natCast L 8
+  have hZ : ∑ r ∈ S, |msRemainder x r| ≤ x / (L ^ A * L ^ A * L ^ 8) := by
+    rw [← hpow]
+    exact (sum_le_sum_of_subset_of_nonneg hS fun r _ _ => abs_nonneg _).trans hsum
+  exact h1.trans (close_square W _ _ x L (L ^ A) hW0 hX0 (Real.rpow_pos_of_pos hL0 A) c2
+    hsq (sum_nonneg fun r _ => abs_nonneg _) hY hZ)
+
+end DivisorWeightedEndpoint
+
+section Regroup
+
+/-! ## Bilinear sums grouped by `d = mn` -/
+
+theorem if_neg_of {c : Prop} [Decidable c] {a : ℝ} (hc : ¬ c) : (if c then a else 0) = 0 := by
+  simp [hc]
+
+theorem abs_mul_le_one_of {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) : |a| * |b| ≤ 1 := by
+  calc |a| * |b| ≤ 1 * 1 := mul_le_mul ha hb (abs_nonneg _) zero_le_one
+    _ = 1 := one_mul 1
+
+theorem odd_pos {d : ℕ} (hd : Odd d) : 1 ≤ d := by
+  obtain ⟨k, rfl⟩ := hd
+  omega
+
+/-- **The regrouping**: a bilinear remainder sum with 1-bounded coefficients and `MN ⩽ D`
+is `Σ_{d⩽D, d odd} c_d R(x, d)` with `|c_d| ⩽ τ(d)`. -/
+theorem msBilinearRemSum_regroup (x : ℕ) (α β : ℕ → ℝ) (M N D : ℕ) (hα : ∀ m, |α m| ≤ 1)
+    (hβ : ∀ n, |β n| ≤ 1) (hMN : M * N ≤ D) :
+    ∃ c : ℕ → ℝ, (∀ d, |c d| ≤ ((Nat.divisors d).card : ℝ)) ∧
+      msBilinearRemSum x α β M N =
+        ∑ d ∈ (Icc 1 D).filter (fun d => Odd d), c d * msRemainder x d := by
+  classical
+  set P := range (M + 1) ×ˢ range (N + 1) with hP
+  set w : ℕ × ℕ → ℝ := fun p =>
+    if Odd (p.1 * p.2) ∧ Squarefree (p.1 * p.2) then α p.1 * β p.2 else 0 with hw
+  have hw1 : ∀ p, |w p| ≤ 1 := by
+    intro p
+    simp only [hw]
+    split_ifs
+    · rw [abs_mul]
+      exact abs_mul_le_one_of (hα _) (hβ _)
+    · simp
+  refine ⟨fun d => ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), w p, ?_, ?_⟩
+  · intro d
+    by_cases hd : Odd d ∧ Squarefree d
+    · have hd0 : d ≠ 0 := by have := odd_pos hd.1; omega
+      have hcard : (P.filter (fun p => p.1 * p.2 = d)).card ≤ (Nat.divisors d).card := by
+        refine card_le_card_of_injOn Prod.fst (fun p hp => ?_) (fun p hp q hq hpq => ?_)
+        · rw [mem_coe, mem_filter] at hp
+          rw [mem_coe, Nat.mem_divisors]
+          exact ⟨⟨p.2, hp.2.symm⟩, hd0⟩
+        · rw [mem_coe, mem_filter] at hp hq
+          have hp0 : p.1 ≠ 0 := by
+            rintro h0
+            rw [h0, zero_mul] at hp
+            exact hd0 hp.2.symm
+          have h2 : p.2 = q.2 := by
+            have : p.1 * p.2 = p.1 * q.2 := by rw [hp.2, hpq, hq.2]
+            exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hp0) this
+          exact Prod.ext hpq h2
+      calc |∑ p ∈ P.filter (fun p => p.1 * p.2 = d), w p|
+          ≤ ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), |w p| := abs_sum_le_sum_abs _ _
+        _ ≤ ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), (1 : ℝ) := sum_le_sum fun p _ => hw1 p
+        _ = ((P.filter (fun p => p.1 * p.2 = d)).card : ℝ) := by simp
+        _ ≤ ((Nat.divisors d).card : ℝ) := by exact_mod_cast hcard
+    · have h0 : ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), w p = 0 := by
+        refine sum_eq_zero fun p hp => ?_
+        rw [mem_filter] at hp
+        simp only [hw, hp.2]
+        exact if_neg_of hd
+      beta_reduce
+      rw [h0, abs_zero]
+      exact Nat.cast_nonneg _
+  · have hmaps : ∀ p ∈ P, p.1 * p.2 ∈ range (D + 1) := by
+      intro p hp
+      rw [hP, mem_product, mem_range, mem_range] at hp
+      rw [mem_range]
+      have := Nat.mul_le_mul (Nat.lt_succ_iff.1 hp.1) (Nat.lt_succ_iff.1 hp.2)
+      omega
+    have hF : ∀ p : ℕ × ℕ, (if Odd (p.1 * p.2) ∧ Squarefree (p.1 * p.2) then
+        α p.1 * β p.2 * msRemainder x (p.1 * p.2) else 0) = w p * msRemainder x (p.1 * p.2) := by
+      intro p
+      simp only [hw]
+      split_ifs <;> ring
+    unfold msBilinearRemSum
+    rw [← Finset.sum_product' (range (M + 1)) (range (N + 1)) (fun m n =>
+      if Odd (m * n) ∧ Squarefree (m * n) then α m * β n * msRemainder x (m * n) else 0)]
+    rw [← hP, ← Finset.sum_fiberwise_of_maps_to hmaps]
+    have hinner : ∀ d ∈ range (D + 1),
+        ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), (if Odd (p.1 * p.2) ∧ Squarefree (p.1 * p.2)
+          then α p.1 * β p.2 * msRemainder x (p.1 * p.2) else 0) =
+        (∑ p ∈ P.filter (fun p => p.1 * p.2 = d), w p) * msRemainder x d := by
+      intro d _
+      rw [sum_mul]
+      refine sum_congr rfl fun p hp => ?_
+      rw [mem_filter] at hp
+      rw [hF p, hp.2]
+    rw [sum_congr rfl hinner]
+    symm
+    refine sum_subset (fun d hd => ?_) (fun d hd hdn => ?_)
+    · rw [mem_filter, mem_Icc] at hd
+      rw [mem_range]
+      omega
+    · have hodd : ¬ Odd d := by
+        intro ho
+        apply hdn
+        rw [mem_range] at hd
+        rw [mem_filter, mem_Icc]
+        exact ⟨⟨odd_pos ho, by omega⟩, ho⟩
+      have h0 : ∑ p ∈ P.filter (fun p => p.1 * p.2 = d), w p = 0 := by
+        refine sum_eq_zero fun p hp => ?_
+        rw [mem_filter] at hp
+        simp only [hw, hp.2]
+        split_ifs with hh
+        · exact absurd hh.1 hodd
+        · rfl
+      beta_reduce
+      rw [h0, zero_mul]
+
+end Regroup
+
+section Reductions
+
+/-! ## The three Chen distribution obligations from Siegel–Walfisz -/
+
+theorem one_le_card_divisors {r : ℕ} (hr : 1 ≤ r) : (1 : ℝ) ≤ ((Nat.divisors r).card : ℝ) := by
+  have : 0 < (Nat.divisors r).card := card_pos.2 ⟨1, Nat.one_mem_divisors.2 (by omega)⟩
+  exact_mod_cast this
+
+theorem rpow_ten_eq (y : ℝ) : y ^ (10 : ℝ) = y ^ (10 : ℕ) := by
+  exact_mod_cast Real.rpow_natCast y 10
+
+/-- The moduli of `msWeightedRemSum` at level `R ⩽ 2x^{1/2−ε}` lie in the range of
+`divisorWeighted_remainder_le_of_siegelWalfisz`. -/
+theorem weightedRem_support_subset (x : ℕ) (ε R : ℝ) (hR : R ≤ 2 * (x : ℝ) ^ (1 / 2 - ε)) :
+    (range (⌊R⌋₊ + 1)).filter (fun r => Odd r ∧ Squarefree r) ⊆
+      (Icc 1 ⌊2 * (x : ℝ) ^ (1 / 2 - ε)⌋₊).filter (fun r => Odd r) := by
+  intro r hr
+  rw [mem_filter, mem_range] at hr
+  rw [mem_filter, mem_Icc]
+  refine ⟨⟨odd_pos hr.2.1, ?_⟩, hr.2.1⟩
+  exact (Nat.lt_succ_iff.1 hr.1).trans (Nat.floor_le_floor hR)
+
+/-- **`wellFactorableBV_obligation` from Siegel–Walfisz.** Both parts are instances of the
+divisor-weighted form: in part (1) `|λ(r)| ⩽ 1`; in part (2) the convolution coefficient
+`Σ_{m∣r} 1_{p∈[P,P')}(m) λ'(r/m)` is at most `τ(r)`, since `λ'` is 1-bounded up to its
+level and vanishes beyond it (`wellFactorable_support`; the level `x^{1/2−ε}/P` is at least
+`1`). **Conditional** on `siegelWalfisz_obligation`; `wellFactorableBV_obligation` is
+reduced, not proved, and stays registered and frozen. -/
+theorem wellFactorableBV_of_siegelWalfisz (h : siegelWalfisz_obligation) :
+    wellFactorableBV_obligation := by
+  intro ε hε _hε10
+  obtain ⟨x₀, hx₀⟩ := divisorWeighted_remainder_le_of_siegelWalfisz h 10 ε (by norm_num) hε
+  refine ⟨max x₀ 1, fun x hx => ?_⟩
+  have hx1 : (1 : ℝ) ≤ x := by exact_mod_cast le_of_max_le_right hx
+  have hR0 : 0 ≤ (x : ℝ) ^ (1 / 2 - ε) := Real.rpow_nonneg (by linarith) _
+  have key := hx₀ x (le_of_max_le_left hx)
+  rw [rpow_ten_eq] at key
+  constructor
+  · intro lam hlam
+    refine key _ lam (weightedRem_support_subset x ε _ (by linarith)) fun r hr => ?_
+    rw [mem_filter, mem_range] at hr
+    have hrR : (r : ℝ) ≤ (x : ℝ) ^ (1 / 2 - ε) :=
+      (Nat.le_floor_iff hR0).1 (Nat.lt_succ_iff.1 hr.1)
+    exact (hlam.2 r hrR).trans (one_le_card_divisors (odd_pos hr.2.1))
+  · intro P P' _h1 _h2 h3 h4 lam' hlam'
+    have hP0 : 0 < P := lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) _) h3
+    have hexp : (x : ℝ) ^ (1 / 3 - ε) ≤ (x : ℝ) ^ (1 / 2 - ε) :=
+      Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)
+    have hR1 : 1 ≤ (x : ℝ) ^ (1 / 2 - ε) / P := by
+      rw [le_div_iff₀ hP0]
+      linarith
+    refine key _ _ (weightedRem_support_subset x ε _ le_rfl) fun r hr => ?_
+    rw [mem_filter, mem_range] at hr
+    have hr1 := odd_pos hr.2.1
+    unfold dirichletConv
+    calc |∑ m ∈ r.divisors, primeRangeIndicator P P' m * lam' (r / m)|
+        ≤ ∑ m ∈ r.divisors, |primeRangeIndicator P P' m * lam' (r / m)| :=
+          abs_sum_le_sum_abs _ _
+      _ ≤ ∑ m ∈ r.divisors, (1 : ℝ) := by
+          refine sum_le_sum fun m hm => ?_
+          rw [Nat.mem_divisors] at hm
+          have hm0 : 0 < m := Nat.pos_of_dvd_of_pos hm.1 (by omega)
+          have hd1 : 1 ≤ r / m := Nat.div_pos (Nat.le_of_dvd (by omega) hm.1) hm0
+          have hind : |primeRangeIndicator P P' m| ≤ 1 := by
+            unfold primeRangeIndicator
+            split_ifs <;> simp
+          have hlam1 : |lam' (r / m)| ≤ 1 := by
+            by_cases hle : ((r / m : ℕ) : ℝ) ≤ (x : ℝ) ^ (1 / 2 - ε) / P
+            · exact hlam'.2 _ hle
+            · rw [wellFactorable_support hlam'.1 hR1 hd1 (lt_of_not_ge hle), abs_zero]
+              exact zero_le_one
+          rw [abs_mul]
+          exact abs_mul_le_one_of hind hlam1
+      _ = ((Nat.divisors r).card : ℝ) := by simp
+
+/-- **`typeI_obligation` from Siegel–Walfisz**: group by `d = mn` (`msBilinearRemSum_regroup`,
+coefficient at most `τ(d)`), then the divisor-weighted form. The support condition on `α`
+is not needed. **Conditional** on `siegelWalfisz_obligation`; `typeI_obligation` is reduced,
+not proved, and stays registered and frozen. -/
+theorem typeI_of_siegelWalfisz (h : siegelWalfisz_obligation) : typeI_obligation := by
+  intro ε hε _hε10
+  obtain ⟨x₀, hx₀⟩ := divisorWeighted_remainder_le_of_siegelWalfisz h 10 ε (by norm_num) hε
+  refine ⟨x₀, fun x hx M N hMN α hα _ => ?_⟩
+  have key := hx₀ x hx
+  rw [rpow_ten_eq] at key
+  have hR0 : 0 ≤ (x : ℝ) ^ (1 / 2 - ε) := Real.rpow_nonneg (Nat.cast_nonneg x) _
+  have hD : M * N ≤ ⌊2 * (x : ℝ) ^ (1 / 2 - ε)⌋₊ := by
+    apply Nat.le_floor
+    push_cast
+    linarith
+  obtain ⟨c, hc, heq⟩ := msBilinearRemSum_regroup x α (fun _ => 1) M N _ hα (fun _ => by simp) hD
+  rw [heq]
+  exact key _ c subset_rfl fun r _ => hc r
+
+/-- **`typeII_obligation` from Siegel–Walfisz**: as for type I; neither the edge conditions
+`x^δ ⩽ M, N` nor the supports are needed. **Conditional** on `siegelWalfisz_obligation`;
+`typeII_obligation` is reduced, not proved, and stays registered and frozen. -/
+theorem typeII_of_siegelWalfisz (h : siegelWalfisz_obligation) : typeII_obligation := by
+  intro ε δ hε _hε10 _hδ _hδ10
+  obtain ⟨x₀, hx₀⟩ := divisorWeighted_remainder_le_of_siegelWalfisz h 10 ε (by norm_num) hε
+  refine ⟨x₀, fun x hx M N hMN _ _ α β hα hβ _ _ => ?_⟩
+  have key := hx₀ x hx
+  rw [rpow_ten_eq] at key
+  have hR0 : 0 ≤ (x : ℝ) ^ (1 / 2 - ε) := Real.rpow_nonneg (Nat.cast_nonneg x) _
+  have hD : M * N ≤ ⌊2 * (x : ℝ) ^ (1 / 2 - ε)⌋₊ := by
+    apply Nat.le_floor
+    push_cast
+    linarith
+  obtain ⟨c, hc, heq⟩ := msBilinearRemSum_regroup x α β M N _ hα hβ hD
+  rw [heq]
+  exact key _ c subset_rfl fun r _ => hc r
+
+end Reductions
+
 end ChenDistribution
 
 end
