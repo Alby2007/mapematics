@@ -9335,3 +9335,127 @@ The constant is the explicit numeral `C = 29600`.
   `siegelWalfisz_obligation` stay open, no obligation changes status, and the `P₂`
   endpoint for `2p + 1` is still conditional on both. This is the fifth stage
   (D1–D5) of the proof of the linear sieve; the assembly is Brief 82.
+
+## §39 Brief 82 — the linear sieve, part 6: the assembly, `linearSieve_proved`
+
+### §39.1 The paper proof (WS0)
+
+The chain below combines Brief 77's reduction, Brief 81's main terms and Brief 80's
+identification into the registered `linearSieve_obligation` (`LinearSieve.lean`), as
+stated. It is the builder's derivation, following the reviewer's outline E0–E5 in the
+Brief 82 spec, and it is not a citation. Two choices differ from the outline (items 2
+and 4), and both make the Lean simpler; the outline's choices would also work.
+
+**Setting.** Fix `N, a, P, δ, X, y, u, C` with `LinearSieveHyp N a P δ X y u C`, and
+fix `η > 0`. If `u < 1`, both halves of `LinearSieveConcl` are vacuous. Otherwise
+`u ⩾ 1`. Write `V = sieveV δ (P x)`, `S = siftedSum (a x) (N x) (P x)`, and
+`R(x) = Σ_{S ⊆ P x, ∏S ⩽ y^u} |r_S|`, the Axiom 3 sum of the hypothesis.
+
+**1 (E0). Choices independent of `x`.**
+- `K₀ = 100000` and `ε = min(1/150, η/K₀)`, so `0 < ε ⩽ 1/150`.
+- `θ = 1/(1 + ε/3)`, so `1/2 ⩽ θ ⩽ 1`.
+- `w = exp(1 + 6C/ε)`, so `log w = 1 + 6C/ε ⩾ 1` and `C ⩽ (ε/6)·log w`.
+- `M = 4^{⌊w⌋₊}` (a natural power) and `m = log M ⩾ 0`.
+- `K_C = (1 + C/log(3/2))/log(3/2)`.
+
+**2 (E2, the boundary slack). For `u ⩾ w` and `v ⩾ u`, with `y₁ = u^θ`:**
+`3/2 ⩽ y₁ ⩽ v` and `(1 + C/log y₁)·(log v/log y₁) ⩽ (1 + ε)·(log v/log u)`.
+- `log y₁ = θ log u ⩾ θ log w ⩾ 1/2`, so `y₁ ⩾ e^{1/2} ⩾ 1 + 1/2`
+  (`Real.add_one_le_exp`). And `y₁ ⩽ u ⩽ v` since `u ⩾ 1`, `θ ⩽ 1`.
+- `log u/log y₁ = 1/θ = 1 + ε/3` exactly (`Real.log_rpow`).
+- `C/log y₁ = (1 + ε/3)·C/log u ⩽ 2·(ε/6)·log w/log u ⩽ ε/3`, using `log w ⩽ log u`.
+- So the left side is at most `(1 + ε/3)²·log v/log u`, and `(1 + ε/3)² ⩽ 1 + ε` for
+  `ε ⩽ 3`.
+
+The outline takes `y₁ ∈ (u − 1, u)`. Here `y₁ = u^θ < u` serves the same purpose: every
+prime `p ⩾ u` satisfies `p > y₁`, and the ratio `log u/log y₁` is exact.
+
+**3 (E2, the dimension condition).** Let `P₁ ⊆ P x` with every `p ∈ P₁` at least `w`.
+Then for all `1 < u ⩽ v`: `Vb P₁ δ u ⩽ (1 + ε)·(log v/log u)·Vb P₁ δ v`, the exact
+hypothesis `hdim` of `rosserG_upper_le` and `rosserG_lower_ge`.
+- Case `u ⩾ w`. By `Vb_split`, `Vb v = Vb u·Π` with `Π = ∏_{p∈P₁, u⩽p<v}(1 − δ(p))`.
+  Since `Vb u > 0` (`Vb_pos`), the claim is `Π⁻¹ ⩽ (1 + ε)·log v/log u`. Each factor
+  `(1 − δ)⁻¹ ⩾ 1` and the primes of `P₁` in `[u, v)` lie in `P x ∩ (y₁, v]`. So
+  `Π⁻¹ ⩽ ∏_{p∈P x, y₁<p⩽v}(1 − δ)⁻¹ ⩽ (1 + C/log y₁)·log v/log y₁` (Axiom 2), and
+  item 2 finishes.
+- Case `u < w`. `Vb P₁ δ u = 1`, since no element of `P₁` is below `u`. If `v ⩽ w`,
+  then `Vb P₁ δ v = 1` and `(1 + ε)·log v/log u ⩾ 1`. If `v > w`, the first case at
+  `(w, v)` gives `1 = Vb P₁ δ w ⩽ (1 + ε)(log v/log w)·Vb v`, and
+  `log v/log w ⩽ log v/log u`.
+
+**4 (E1, removing the small primes; finite algebra).** Let `Q₀ = (P x) ∩ [1, w)` and
+`P' = (P x) ∩ [w, ∞)`. Put `a'(n) = a(n)·[no p ∈ Q₀ divides n]` and
+`X' = X·∏_{Q₀}(1 − δ)`. Then:
+- (i) for `P₁` disjoint from `Q₀`, `siftedSum a' N P₁ = siftedSum a N (Q₀ ∪ P₁)`; in
+  particular `siftedSum a' N P' = S`.
+- (ii) if `a ⩾ 0` on `[1, N]` and `P₁ ⊆ P₂`, then `siftedSum a N P₂ ⩽ siftedSum a N P₁`.
+- (iii) the Axiom 1 identity: for a set `T₀` of primes disjoint from `Q₀`,
+  `r'_{T₀} = Σ_{T⊆Q₀}(−1)^{|T|} r_{T₀∪T}`, where `r'` is `sieveRemainder` for
+  `(a', X')` and `r` for `(a, X)`. Proof: `[no p∈Q₀ divides n] = Σ_{T⊆Q₀, ∏T∣n}(−1)^{|T|}`
+  (`sum_powerset_neg_one_pow_card` applied to the primes of `Q₀` dividing `n`), and
+  `∏T₀ ∣ n ∧ ∏T ∣ n ⟺ ∏(T₀ ∪ T) ∣ n` for disjoint sets of primes. This gives
+  `A'_{∏T₀} = Σ_T(−1)^{|T|}A_{∏(T₀∪T)}`. Also
+  `∏_{Q₀}(1 − δ) = Σ_{T⊆Q₀}(−1)^{|T|}∏_Tδ` (`prod_add`).
+- (iv) `X'·sieveV δ P' = X·V` (`prod_union`).
+- (v) the remainder comparison: for `P₁ ⊆ P'`, any level `D'` and any `E` with
+  `D'·M ⩽ E`, `rosserRem a' N X' δ P₁ D' ⩽ Σ_{S'⊆P x, ∏S' ⩽ E}|r_{S'}|`. Proof: by (iii)
+  and the triangle inequality the left side is at most `Σ_{T₀, T}|r_{T₀∪T}|` over
+  `T₀ ⊆ P₁` with `∏T₀ < D'` and `T ⊆ Q₀`. The map `(T₀, T) ↦ T₀ ∪ T` is injective on
+  disjoint pairs, and `∏(T₀ ∪ T) = ∏T₀·∏T < D'·∏Q₀ ⩽ D'·M ⩽ E`, because
+  `∏Q₀ ⩽ primorial ⌊w⌋₊ ⩽ 4^{⌊w⌋₊}` (`primorial_le_four_pow`).
+
+**5 (E3, the level).** Take `z = 2y` and `D' = y^u/M`. With `L = log y`,
+`s' = log D'/log z = (uL − m)/(L + log 2) = u − (m + u log 2)/(L + log 2)`, so `s' → u`
+as `L → ∞`. Every `p ∈ P'` satisfies `p ⩽ y < z`. The outline's `z = y + 1/2` also
+works; `z = 2y` makes `s'` a rational function of `L`. Eventually, since `L → ∞`:
+- `y ⩾ 3/2`, `z > 1` and `D' > 1` (that is, `uL > m`);
+- for `u > 1`: `s' ⩾ 1`; for `u > 2`: `s' ⩾ 2`, and `y < D'` (that is, `(u − 1)L > m`),
+  so every prime of `P'` is below `D'`;
+- for `u = 1`: `log z/log D' = (L + log 2)/(L − m) ⩽ 1 + ε`.
+
+**6 (E4, the remainder).**
+- Lower bound on `V`. Every `p ∈ P x` is a prime `⩽ y`, so it lies in `(3/2, y]`.
+  Axiom 2 from `3/2` to `y` gives `V⁻¹ ⩽ K_C·log y`, so `V ⩾ 1/(K_C log y)` for `y > 1`.
+- `log y ⩽ log X`, since `y^u ⩽ X` with `u ⩾ 1` and `y ⩾ 1`.
+- Axiom 3 at `A = 2`: eventually `R(x) ⩽ X/(log X)²`. With `log X ⩾ 3K_C/η` (eventually,
+  since `X → ∞`), `R(x) ⩽ (η/3)·X/(K_C log X) ⩽ (η/3)·X·V`.
+- Every remainder of item 4(v) is at most `R(x)`, with `E = y^u` and `D' = y^u/M`.
+- `X > 0` eventually, so `X' ⩾ 0` and `X·V ⩾ 0`.
+
+**7 (E3–E5, the four cases).** In each case `S = siftedSum a' N P'` (item 4(i)).
+- **The upper bound for `1 < u ⩽ 5`.** `siftedSum_le_rosser` for `(a', X', P', D')`,
+  then `rosserG_upper_le` at `(D', z)` with `s' ⩾ 1` and item 3 for `P₁ = P'`:
+  `S ⩽ X'·Vb P' δ z·(𝔽(s') + 29600ε) + R(x) = X·V·(𝔽(s') + 29600ε) + R(x)`
+  (`Vb_eq_prod`, 4(iv)). By `FF_continuousOn` on `[1, ∞)`, eventually
+  `𝔽(s') ⩽ 𝔽(u) + η/3`. Since `29600ε ⩽ 0.296η`, `S ⩽ X·V·(𝔽(u) + η)`, and
+  `𝔽(u) = 2e^γ·sieveF0(u)` by `FF_eq_sieveF0`.
+- **The upper bound at `u = 1`.** Here `s' < 1`. Let `P'' = P' ∩ [1, D')`. By 4(ii),
+  `S ⩽ siftedSum a' N P''`. `siftedSum_le_rosser` and `rosserG_upper_le` at `(D', D')`
+  (so `s = 1`, item 3 for `P₁ = P''`) give
+  `S ⩽ X'·Vb P'' δ D'·(𝔽(1) + 29600ε) + R(x)`. Then `Vb P'' δ D' = Vb P' δ D'`, and item 3
+  for `P'` at `(D', z)` gives `Vb P' δ D' ⩽ (1 + ε)(log z/log D')·Vb P' δ z`. With
+  `log z/log D' ⩽ 1 + ε` and `𝔽(1) = A = 2e^γ ⩽ 4` (`mul_FF_eq_Aconst`,
+  `Aconst_eq_two_exp_eulerMascheroni`, `γ < 2/3 < log 2`):
+  `(1 + ε)²(A + 29600ε) ⩽ (1 + 3ε)(A + 29600ε) ⩽ A + ε(29600 + 12 + 88800/150) =
+  A + 30204ε ⩽ A + 0.30204η`. Adding `R(x) ⩽ (η/3)·X·V` gives
+  `S ⩽ X·V·(𝔽(1) + η)`.
+- **The lower bound for `2 < u ⩽ 6`.** `siftedSum_ge_rosser` for `(a', X', P', D')`
+  (every prime of `P'` is below `D'`, item 5), then `rosserG_lower_ge` with `s' ⩾ 2`:
+  `S ⩾ X·V·(𝕗(s') − 29600ε) − R(x)`. By `ff_continuous`, eventually
+  `𝕗(s') ⩾ 𝕗(u) − η/3`, so `S ⩾ X·V·(𝕗(u) − η)`, and `𝕗(u) = 2e^γ·sieveSmallF0(u)` by
+  `ff_eq_sieveSmallF0`.
+- **The lower bound at `u = 2`.** `2e^γ·sieveSmallF0(2) = 𝕗(2) = 0`
+  (`ff_eq_sieveSmallF0`, `ff_two_eq_zero`). So the claim is `X·V·(−η) ⩽ S`, which holds
+  since `S ⩾ 0` (`a ⩾ 0`) and `X·V ⩾ 0`.
+
+**8. The collected thresholds.** All of items 5–7 hold for `x` beyond the maximum of
+finitely many thresholds, each from `y → ∞`, `X → ∞`, `y^u ⩽ X` eventually, Axiom 3 at
+`A = 2`, or the continuity of `𝔽`, `𝕗` at `u` composed with `s' → u`. None depends on
+anything but the family, `u`, `C` and `η`. This is `LinearSieveConcl`.
+
+**9. Corollary.** Brief 76's
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, applied to
+`linearSieve_proved`, gives the `P₂` endpoint for `2p + 1` with premises exactly
+`[siegelWalfisz_obligation]`.
+
+Every step closes on paper; the stop rule does not apply.
