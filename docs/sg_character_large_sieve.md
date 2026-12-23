@@ -8802,3 +8802,63 @@ Brief 78.
   `siegelWalfisz_obligation` stay open, no obligation changes status, and the
   `P₂` endpoint for `2p + 1` is still conditional on both. This is the third
   stage (C1–C4) of the proof of the linear sieve; the constant `2e^γ` is next.
+
+## §37 Brief 80 — the linear sieve, part 4: the constant A = 2e^γ, and the match with the registered closed forms
+
+Stage C, nodes C5–C6, of the §34.2 blueprint. Everything is about explicit real
+functions. It is unconditional, and no obligation changes status. The derivation
+is the builder's (Brief 77, node C5), checked by the reviewer; it is not a
+citation.
+
+### §37.1 The paper proof, with every passage justified (WS0)
+
+Notation:
+- `Ein(x) = ∫_0^x ε(t) dt`, where `ε(t) = (1 − e^{−t})/t` for `t ≠ 0` and `ε(0) = 1`;
+- `φ(x) = exp(−Ein(x))`;
+- `q(s) = ∫_{Ioi 0} e^{−sx}φ(x) dx` for `s > 0`;
+- `P = 𝔽 + 𝕗` and `⟨P, q⟩(s) = sP(s)q(s) + ∫_{s−1}^s P(t)q(t + 1) dt`.
+
+`𝔽`, `𝕗` and `A = 3𝔽(3)` are those of Brief 79 (§36).
+
+| # | Passage | Justification to be formalised |
+|---|---|---|
+| J1 | `Ein` is defined and continuous on `ℝ`, with `Ein′(x) = ε(x)` everywhere | `ε` is the difference slope `dslope (t ↦ 1 − e^{−t}) 0`; it is continuous at `0` because `t ↦ 1 − e^{−t}` is differentiable there (derivative `1`), and at `t ≠ 0` as a quotient. FTC for the continuous integrand. |
+| J2 | `0 ⩽ Ein(x) ⩽ x` for `x ⩾ 0`, so `e^{−x} ⩽ φ(x) ⩽ 1`; `φ` is continuous with `φ(0) = 1` | `0 ⩽ ε(t) ⩽ 1` for `t ⩾ 0`, from `1 − e^{−t} ∈ [0, t]` (`1 + u ⩽ e^u`); monotonicity of the integral; continuity of `exp`. |
+| J3 | `e^{−sx}φ(x)` and `x·e^{−sx}φ(x)` are integrable on `Ioi 0` for `s > 0` | the integrands are continuous, with `0 ⩽ e^{−sx}φ ⩽ e^{−sx}` and `0 ⩽ x·e^{−sx}φ ⩽ x·e^{−sx} ⩽ (2/s)e^{−(s/2)x}` (from `sx/2 ⩽ e^{sx/2}`); `exp_neg_integrableOn_Ioi`. |
+| J4 | `q` is differentiable at every `s > 0`, with `q′(s) = −∫ x·e^{−sx}φ` | differentiation under the integral (`hasDerivAt_integral_of_dominated_loc_of_deriv_le`) on the ball of radius `s/2`, with the bound `x·e^{−(s/2)x}`, integrable by J3. |
+| J5 | `s·q′(s) = −q(s + 1)` for `s > 0` | integration by parts on `Ioi 0` (`integral_Ioi_mul_deriv_eq_deriv_mul`) with `u = e^{−sx}`, `v = xφ(x)`. `v′ = e^{−x}φ` everywhere, because `x·ε(x) = 1 − e^{−x}` for every `x` (J1). Boundary terms: `u·v` is continuous with value `0` at `0`; at `∞`, `0 ⩽ e^{−sx}xφ(x) ⩽ x·e^{−sx} → 0` (`tendsto_pow_mul_exp_neg_atTop_nhds_zero` at `sx`). Integrability of `u·v′ = e^{−(s+1)x}φ` and `u′·v = −s·x·e^{−sx}φ` from J3. |
+| J6 | `1/(s + 1) ⩽ q(s) ⩽ 1/s`, so `0 < q(s)`; `q` is continuous on `Ioi 0` | `e^{−(s+1)x} ⩽ e^{−sx}φ ⩽ e^{−sx}` from J2, monotonicity of the integral, `∫_{Ioi 0} e^{−bx} = 1/b`; continuity from J4. |
+| J7 | `⟨P, q⟩` is constant on `[2, ∞)` | FTC with derivatives. By Brief 79, `𝕗` is continuous on `(0, ∞)` and `0` on `(−∞, 2)`, hence continuous on all of `ℝ`, and `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt` holds for **every** `s ⩾ 1` (for `s ⩽ 3` both sides are `A`, the integrand vanishing on `[s, 3]`). With `s𝕗(s) = ∫_2^s 𝔽(t − 1) dt` (`s ⩾ 2`, `𝔽` clamped below `1` to be continuous), `sP(s)` is, for `s ⩾ 2`, a function `G` differentiable everywhere with `G′(s) = 𝕗(s − 1) + 𝔽(s − 1) = P(s − 1)`. The integral term is `Ψ(s) − Ψ(s − 1)` for a primitive `Ψ` of a continuous clamped integrand equal to `P(t)q(t + 1)` for `t ⩾ 1`. The derivative of `G·q + Ψ − Ψ(· − 1)` at `s > 2` is `P(s − 1)q(s) + P(s)·s·q′(s) + P(s)q(s + 1) − P(s − 1)q(s) = 0` by J5. Constancy on `(2, ∞)` (`IsOpen.is_const_of_deriv_eq_zero`), then at `2` by continuity from the right. **`s = 3` needs no special treatment**: the kink of `𝔽` at `3` is absorbed by the unified integral form, whose integrand `𝕗(t − 1)` is continuous. |
+| J8 | `s·q(s) → 1` as `s → ∞` | `s·q(s) = ∫_{Ioi 0} e^{−y}φ(y/s) dy` (`integral_comp_mul_left_Ioi`); dominated convergence along `atTop` with the bound `e^{−y}` and the pointwise limit `e^{−y}φ(0) = e^{−y}` (continuity of `φ` at `0`, J2); `∫_{Ioi 0} e^{−y} = 1`. |
+| J9 | `P(s) → 2` | Brief 79's C3 bounds `|𝔽 − 1|, |𝕗 − 1| ⩽ 3c·e^{−s}/s` (`s ⩾ 3`), squeezed to `0`. |
+| J10 | `∫_{s−1}^s P(t)q(t + 1) dt → 0` | `|P(t)| ⩽ 2 + 4/(1 − κ)` for `t ⩾ 2` (Brief 79's C1 bounds with `h ⩽ e^{−2}`) and `0 < q(t + 1) ⩽ 1/(t + 1) ⩽ 1/s` (J6), so the integral is at most `(2 + 4/(1 − κ))/s` (`norm_integral_le_of_norm_le_const`). |
+| J11 | `⟨P, q⟩(2) = A·q(1)` | `P(t) = A/t` on `[1, 2]` (`t𝔽(t) = A`, and `𝕗 = 0` on `[1, 2]` by `ff_of_lt` and `ff_two_eq_zero`); by J5, `q` has derivative `−q(t + 1)/t` on `[1, 2]`, continuous there, so FTC gives `∫_1^2 (A/t)q(t + 1) dt = −A(q(2) − q(1))`; and `2P(2)q(2) = A·q(2)`. |
+| J12 | `q(1) = lim_{X→∞} X·φ(X)` | `q(1) = ∫_{Ioi 0} e^{−x}φ`; FTC on `[0, X]` for `xφ(x)`, whose derivative is `e^{−x}φ` everywhere (J5) and which vanishes at `0`: `∫_0^X e^{−x}φ = X·φ(X)`; then `X → ∞` by `intervalIntegral_tendsto_integral_Ioi`, using J3. |
+| J13 | for `x > 0`: `Ein(x) − log x = −e^{−x}·log x − ∫_0^x e^{−t} log t dt` | integration by parts on `[δ, x]` for `δ ∈ (0, x)` (`integral_mul_deriv_eq_deriv_mul`) with `u = 1 − e^{−t}`, `v = log t`: `∫_δ^x ε = (1 − e^{−x})log x − (1 − e^{−δ})log δ − ∫_δ^x e^{−t} log t`. Then `δ → 0⁺`: `∫_δ^x ε = Ein(x) − Ein(δ) → Ein(x)` (J1); `|(1 − e^{−δ})log δ| ⩽ |δ log δ| → 0` (`0 ⩽ 1 − e^{−δ} ⩽ δ`; `continuous_mul_log`); `∫_δ^x e^{−t} log t → ∫_0^x` because `e^{−t} log t` is interval integrable (`intervalIntegrable_log'` times a continuous function) and the primitive is continuous. |
+| J14 | `Ein(x) − log x → γ` | by J13: `0 ⩽ e^{−x} log x ⩽ x·e^{−x} → 0` for `x ⩾ 1`; `∫_0^x log t·e^{−t} → ∫_{Ioi 0} log t·e^{−t}` by `intervalIntegral_tendsto_integral_Ioi`, the integrand being integrable on `Ioc 0 1` (`|log|` integrable, `e^{−t} ⩽ 1`) and on `Ioi 1` (`0 ⩽ log t ⩽ t`, J3); and `γ = −∫_{Ioi 0} log t·e^{−t}` (`Real.eulerMascheroniConstant_eq_neg_integral_log`). |
+| J15 | `X·φ(X) → e^{−γ}`, so `q(1) = e^{−γ}` | `X·φ(X) = exp(log X − Ein(X))` for `X > 0`; continuity of `exp` and J14; uniqueness of limits with J12. |
+
+**The conclusion.** By J7, J8–J10 and J11, `A·q(1) = lim ⟨P, q⟩ = 2`, so by
+J15 `A·e^{−γ} = 2`, that is `A = 2e^γ` (C5). Then C6 follows on the closed
+intervals in four steps:
+1. `𝔽 = A/s = 2e^γ·F₀` on `[1, 3]`;
+2. `𝕗 = 2e^γ·f₀` on `[2, 4]`, from `s𝕗(s) = ∫_2^s 𝔽(t − 1) dt` and step 1;
+3. `𝔽 = 2e^γ·F₀` on `[3, 5]`, from `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt`, step 2, and
+   `sF₀(s) = 1 + ∫_3^s f₀(t − 1) dt`, by FTC (Brief 73's
+   `hasDerivAt_mul_sieveF0` on the open interval, continuity on the closed one);
+4. `𝕗 = 2e^γ·f₀` on `[2, 6]`, from `s𝕗(s) = ∫_2^s 𝔽(t − 1) dt`, steps 1 and 3,
+   and `sf₀(s) = ∫_2^s F₀(t − 1) dt` (Brief 73's `hasDerivAt_mul_sieveSmallF0`).
+
+Every passage closes on paper.
+
+**Sanity computation** (`scripts/linear_sieve_fn_check.py`, extended; evidence
+only; `Ein` by the trapezoid rule with step `1/2000` up to `80`, `q` by Simpson's
+rule, and `P` from the truncated series of Brief 79):
+
+| Check | Result |
+|---|---|
+| `q(1)` against `e^{−γ}` | `0.5614594819` against `0.5614594836` (difference `−1.6·10⁻⁹`) |
+| `⟨P, q⟩(s)` at `s = 2, 2.5, 3, 5, 8` | `1.9999998`, `1.9999998`, `1.9999998`, `2.0000000`, `2.0000000` |
+| `A·q(1)` | `1.9999988` (with the truncated `A`) |
+| `s·q(s)` at `s = 10, 100, 1000` | `0.9126734`, `0.9901473`, `0.9990015` (in the substituted form of J8) |
+

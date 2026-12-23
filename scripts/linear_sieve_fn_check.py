@@ -20,6 +20,11 @@ value f(2) (which should be 0), the residuals of the integral system
     s F(s) = A + int_3^s f(t - 1) dt  (s >= 3),   s f(s) = 2 f(2) + int_2^s F(t - 1) dt  (s >= 2),
 with f = 0 below 2, at s = 2.5, 3.5, 4.5, 6, and the decay of F - 1 and f - 1 at s = 4, 6, 8, 10.
 
+Brief 80 adds (evidence only): Ein(x) = int_0^x (1 - e^-t)/t dt, phi = exp(-Ein),
+q(s) = int_0^inf e^{-sx} phi(x) dx; the value q(1) against e^{-gamma}; the adjoint
+    <P, q>(s) = s P(s) q(s) + int_{s-1}^s P(t) q(t + 1) dt,   P = F + f,
+at s = 2, 2.5, 3, 5, 8 (it should be the constant 2); and s q(s) at s = 10, 100, 1000.
+
 Run:  python3 scripts/linear_sieve_fn_check.py
 """
 
@@ -169,6 +174,59 @@ def main():
         i = int(round((s - S0) * D))
         print(f"C3 at s = {s}: F - 1 = {Fg[i] - 1:.3e}, 1 - f = {1 - fg[i]:.3e},"
               f" s^2 (F - f) = {s * s * (Fg[i] - fg[i]):.3e}")
+
+    # Brief 80: Ein, phi, q, q(1) against e^-gamma, and the adjoint <P, q>
+    XE, DE = 80.0, 2000
+    ne = int(XE * DE)
+    ein = [0.0] * (ne + 1)
+
+    def eint(t):
+        return 1.0 if t == 0 else (1 - exp(-t)) / t
+
+    for j in range(ne):
+        ein[j + 1] = ein[j] + (eint(j / DE) + eint((j + 1) / DE)) / (2 * DE)
+    phi = [exp(-e) for e in ein]
+    step = 4                                   # Simpson on the grid of step 4/DE
+    xs = list(range(0, ne + 1, step))
+
+    def q(sv):
+        w = step / DE
+        acc = 0.0
+        for k, j in enumerate(xs):
+            c = 1 if k in (0, len(xs) - 1) else (4 if k % 2 else 2)
+            acc += c * exp(-sv * j / DE) * phi[j]
+        return acc * w / 3
+
+    q1 = q(1.0)
+    print(f"q(1) = {q1:.10f}, e^-gamma = {exp(-GAMMA):.10f}, difference = {q1 - exp(-GAMMA):.2e}")
+    Pg = [Fg[i] + fg[i] for i in range(m + 1)]
+    Ac = A
+    for sv in [2.0, 2.5, 3.0, 5.0, 8.0]:
+        i = int(round((sv - S0) * D))
+        nt = 40
+        w = 1.0 / nt
+        acc = 0.0
+        for k in range(nt + 1):
+            t = sv - 1 + k * w
+            it = int(round((t - S0) * D))
+            c = 1 if k in (0, nt) else (4 if k % 2 else 2)
+            acc += c * Pg[it] * q(t + 1)
+        val = sv * Pg[i] * q(sv) + acc * w / 3
+        print(f"<P, q>({sv}) = {val:.7f}")
+    print(f"A q(1) = {Ac * q1:.7f}")
+    def phi_at(x):                             # linear interpolation on the Ein grid
+        j = min(int(x * DE), ne - 1)
+        r = x * DE - j
+        return phi[j] * (1 - r) + phi[j + 1] * r
+
+    for sv in [10.0, 100.0, 1000.0]:           # s q(s) = int_0^inf e^-y phi(y/s) dy
+        ny, yw = 8000, 40.0 / 8000
+        acc = 0.0
+        for k in range(ny + 1):
+            y = k * yw
+            c = 1 if k in (0, ny) else (4 if k % 2 else 2)
+            acc += c * exp(-y) * phi_at(y / sv)
+        print(f"s q(s) at s = {sv:g}: {acc * yw / 3:.7f}")
 
 
 if __name__ == "__main__":
