@@ -24,7 +24,7 @@ A refinement of the argument in \[6\] lowers the threshold to about 2/q<sup>2</s
 
 The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes.
 
-Section 8 is in the other direction. Brun's pure sieve lower-bounds the survivors of the sieving process itself, and its formalisation needs no analytic input at all: the survivors up to x at an explicit slowly growing level number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> (Theorem 15). The survivors are not Sophie Germain primes — the sieve cannot detect primality — but the lower bound is unconditional, and it is the classical Brun rate rather than a weakening of it. The same section machine-checks the finite combinatorial core of Chen's weighting device and isolates, as named hypotheses, exactly the analytic inputs a Chen-type theorem for 2p + 1 would require. It also machine-checks unconditional inequalities of classical analysis that those inputs would consume: three forms of the large sieve, Perron's truncated inversion formula, a type-II character-sum estimate, Vaughan's identity, both halves of the Bombieri–Vinogradov argument for the primes, and its assembly into the Bombieri–Vinogradov theorem conditional on one named hypothesis, Koukoulopoulos's Corollary 13.4 on Möbius sums in progressions, which is not proved here (Theorems 20–29). They are inequalities about arbitrary finite sequences and prove nothing about primes by themselves.
+Section 8 is in the other direction. Brun's pure sieve lower-bounds the survivors of the sieving process itself, and its formalisation needs no analytic input at all: the survivors up to x at an explicit slowly growing level number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> (Theorem 15). The survivors are not Sophie Germain primes — the sieve cannot detect primality — but the lower bound is unconditional, and it is the classical Brun rate rather than a weakening of it. The same section machine-checks the finite combinatorial core of Chen's weighting device and isolates, as named hypotheses, exactly the analytic inputs a Chen-type theorem for 2p + 1 would require. It also machine-checks unconditional inequalities of classical analysis that those inputs would consume: three forms of the large sieve, Perron's truncated inversion formula, a type-II character-sum estimate, Vaughan's identity, both halves of the Bombieri–Vinogradov argument for the primes, and its assembly into the Bombieri–Vinogradov theorem conditional on two named hypotheses, the Siegel–Walfisz theorem and a mean-value theorem for multiplicative functions (Koukoulopoulos's Theorem 13.2), neither proved here (Theorems 20–30). They are inequalities about arbitrary finite sequences and prove nothing about primes by themselves.
 
 Every numbered result is formalised in Lean 4 (Section 10). The computations in Section 9 are supporting evidence and are not used in any proof.
 
@@ -379,6 +379,28 @@ This is Koukoulopoulos's Corollary 13.4 \[13\], in a form that his printed state
 
 So the one unproved input behind Theorem 28 is now Hypothesis (M), a statement the book proves, rather than Hypothesis (S), which it leaves as an exercise. Theorem 29 writes out that exercise; it is not a new result.
 
+The book's own proof of Corollary 13.4 is also formalised. It uses two inputs.
+
+**Hypothesis (SW)** (Siegel–Walfisz). *For every A > 0 there are C, c > 0 and x<sub>0</sub> such that for x ≥ x<sub>0</sub>, 1 ≤ q ≤ (log x)<sup>A</sup> and (a, q) = 1,*
+
+*|π(x; q, a) − li(x)/φ(q)| ≤ C x e<sup>−c√log x</sup>.*
+
+This is Koukoulopoulos's Theorem 12.1 \[13\], in a form that his printed statement implies; li(x) is the integral of 1/log t from 2 to x. Its proof rests on Siegel's theorem, so C is not effective.
+
+**Hypothesis (T).** *Let κ ∈ {0, −1}, ε > 0 and J ≥ 1. Suppose f is multiplicative, |f(n)| ≤ 1, Q ≥ 2, and for every A > 0 there is C<sub>A</sub> with*
+
+*|Σ<sub>p≤x</sub> f(p) log p − κx| ≤ C<sub>A</sub> x/(log x)<sup>A</sup> for all x ≥ Q.*
+
+*Then Σ<sub>n≤x</sub> f(n) ≪ x (log Q)<sup>J+1</sup>/(log x)<sup>J+1−κ</sup> for x ≥ exp((log Q)<sup>1+ε</sup>), with an implied constant depending only on ε, J, κ and the constants C<sub>A</sub>.*
+
+This is the case k = 1, κ ∈ {0, −1} of Koukoulopoulos's Theorem 13.2 \[13\], a mean-value theorem for multiplicative functions. Its main terms carry the factor 1/Γ(κ − j), which vanishes at these κ (his Remark 13.3), so only the error term remains. Its proof in the book uses complex analysis and the non-vanishing of ζ(s) on Re s = 1. It is not proved here.
+
+**Theorem 30.** *Hypotheses (T) and (SW) imply Hypothesis (M). Hence Theorem 28 holds under Hypotheses (T) and (SW).*
+
+*Proof sketch.* Following \[13\]: with d = (a, q), the sum in Hypothesis (M) is μ(d) times a sum over a reduced class mod q/d, with the coprimality condition widened to dm. Expand that class in characters χ mod q/d, and apply Hypothesis (T) to f = 1<sub>(n,dm)=1</sub> μ χ, with κ = −1 for the principal character and κ = 0 otherwise. Its hypothesis on primes follows from Hypothesis (SW). Partial summation turns prime counts into sums of log p, orthogonality turns classes into characters, and the primes dividing dm cost at most ω(dm) log x. The condition on ω(m) is what keeps that cost small, and fixes Q. The book leaves the partial-summation step to the reader; the formal proof writes it out. ∎
+
+So the one assumption behind Theorem 28 that mentions primes is now Hypothesis (SW). Hypothesis (T) is a statement about multiplicative functions in general, not an elementary one.
+
 ## 9. Computations
 
 Nothing in this section is used in any proof. The numbers are checks on the statements above, and the comparisons with limiting shapes are heuristic.
@@ -398,7 +420,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-66. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-67. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -432,6 +454,7 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - theorem26_2_holds, corollary26_3_holds and lambdaSharp_apDiscrepancy_le (Theorem 27), with apDiscrepancy_conv_one_le, apDiscrepancy_conv_log_le, sum_maxDiscrepancy_lambdaSharpBook_le and sum_maxDiscrepancy_truncMangoldtBelow_le_sqrt (the type-I bounds and their sums over moduli).
 - bombieriVinogradov_of_smallConductorInput (Theorem 28), whose one hypothesis is the registered obligation smallConductorInput_obligation (Hypothesis (S)), with sum_maxDiscrepancy_mangoldtSeq_le (the explicit bound before the choice of parameters), small_conductor_sum_le and large_conductor_sum_le.
 - smallConductorInput_of_corollary13_4 (Theorem 29) and bombieriVinogradov_of_corollary13_4 (Theorem 28 under Hypothesis (M)), whose one hypothesis is the registered obligation corollary13_4_obligation (Hypothesis (M)).
+- corollary13_4_of_theorem13_2 (Theorem 30) and bombieriVinogradov_of_theorem13_2_and_siegelWalfisz (Theorem 28 under Hypotheses (T) and (SW)), whose two hypotheses are the registered obligations theorem13_2_obligation (Hypothesis (T)) and siegelWalfisz_obligation (Hypothesis (SW)).
 
 The large-sieve development of Theorem 20 and the Perron lemma of Lemma 23 live in the track-independent folder lean/PsiQ2/Analytic; the transfer of Theorem 21 lives in lean/PsiQ2/SophieGermain/LowerBound. The lower-bound development lives in the subfolder lean/PsiQ2/SophieGermain/LowerBound. It reuses the sieve setup and elementary local data of the upper-bound track — the congruence sieve, its arithmetic-progression restriction, admissibility, almost-prime structure — but none of the Selberg weight machinery: Brun's pure sieve needs no weights at all, only the truncation combinatorics, exact finite algebra, and the explicit prime-reciprocal input.
 
