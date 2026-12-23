@@ -766,6 +766,25 @@ the supports (`rosserUpper_support`, `rosserLower_support`, via
 `rosserRem_le_axiom3`). `Audit/ObligationAuditBrief77.lean` lists the headlines
 for the obligation audit.
 
+`LinearSieveFn.lean` (Brief 78, unconditional) is the second stage (B1–B6 of
+§34.2). It defines `hfn` (`h` of [BJS] (7)), `Hfn` (`H`, as `∫_{s−1}^∞ h`) and
+`Etail` (`E₁(3)`), and proves B4 (`hfn_sub_one_le`), B5 (`Hfn_le`) and (26)
+(`Hfn_three_le`). The numerical core is `three_Etail_le`:
+- `Etail_le_sum` splits the integral, and `piece_le` bounds each piece by a
+  degree-8 alternating Taylor polynomial (`taylorInv`);
+- the moments are exact (`mom`, `mom_succ`, `momPoly`);
+- `Etail_poly_le` is the final polynomial inequality, with `e^{−1}` enclosed by
+  `exp_neg_one_mem`.
+
+It then defines the `f_n` (`fn`, with lower limits `cLow`) and proves, by one
+induction (`FnGood`, `fnGood`, through the clamped integrand `gClamp` and its
+primitive `Jfn`), the support `fn_eq_zero`, nonnegativity, continuity and
+antitonicity. On these rest the recursion `fn_recursion` with `∫^∞`, the decay
+B6 (`fn_decay`, `fn_le_of_odd`, `fn_le_of_even`, with thresholds `thr`), and the
+summability corollaries `fn_summable_and_tsum_le` and
+`fn_odd_summable_and_tsum_le`. `Audit/ObligationAuditBrief78.lean` lists the
+headlines for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It
