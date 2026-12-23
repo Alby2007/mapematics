@@ -276,7 +276,7 @@ is open.
 ## 4. The paper map
 
 The numbered results of `paper/Sophie Germain primes and the arithmetic input.md`
-(tag `brief-71`) with the declaration that backs each and the named
+(tag `brief-72`) with the declaration that backs each and the named
 hypotheses it assumes. Differences of substance between the paper's wording
 and the Lean statement are listed for the reviewer in §24.2 of
 `docs/sg_character_large_sieve.md`.
@@ -317,6 +317,8 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 31 | `exercise14_8_linear`, `theorem13_2_kappa_zero` | none |
 | Theorem 32 | `pntLogPowerError_of_siegelWalfisz`, `moebius_sum_le_of_pnt`, `theorem13_2_case_neg_one_of_pnt`, with `theorem13_2_obligation_of_siegelWalfisz`, `corollary13_4_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 33 | `chenRemainder_sum_le_of_siegelWalfisz`, `divisorWeighted_remainder_le_of_siegelWalfisz`, with `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz` and `typeII_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
+| Theorem 34 | `fundamental_lemma_lower`, with `sum_prime_reciprocal_Ioc_le`, `prod_inv_one_sub_le` and `prod_one_sub_ge` | none |
+| Theorem 35 | `chenType_positiveCount_of_siegelWalfisz`, `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 
 ## 5. What is not claimed
 
