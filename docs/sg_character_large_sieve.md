@@ -4678,3 +4678,78 @@ item 2):
 | `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
 
 No frozen statement was modified.
+
+## §20 Brief 64 — the type-I half: the short pieces of Vaughan's identity in progressions
+
+Brief 64 is a proof brief, elementary throughout: bounds for the discrepancy
+of short convolutions in progressions. They hold for any coefficients of the
+stated size, contain no prime-distribution content, and say nothing about
+primes in progressions by themselves. The Brun survivor lower bound remains
+the project's only unconditional lower-bound result.
+
+### §20.1 WS0 — the source extraction, verbatim with page references
+
+Read at the pages (page images, not only the text layer) of the preliminary
+GSM 203 copy. PDF page indices are zero-based, as in §19.1.
+
+**Item 1 — the discrepancy** [book page 278, PDF page index 288]:
+
+```
+Δ_f(x; q, a) = Σ_{n≤x, n≡a (mod q)} f(n) − (1/φ(q)) Σ_{n≤x, (n,q)=1} f(n),
+```
+
+"where f is an arithmetic function, x ∈ R≥1, q ∈ N and a ∈ (Z/qZ)*". The
+mean subtracted is the **coprime** mean, and `a` is a reduced class. With the
+character form (26.3): `Δ_f(y; q, a) = (1/φ(q)) Σ_{χ≠χ₀} χ̄(a) Σ_{n≤y} f(n)χ(n)`
+(not needed in this brief).
+
+**Item 2 — Theorem 26.2** [book page 280, PDF page index 290]:
+
+```
+Theorem 26.2. Let v ≥ 0, and let f be an arithmetic function supported
+on [1, y]. For x ≥ 2, q ∈ N and a ∈ (Z/qZ)*, we have
+  |Δ_{f∗log^v}(x; q, a)| ≤ 2 (log x)^v Σ_{k≤y} |f(k)|.
+```
+
+The proof reduces to (26.8), `|Δ_{log^v}(t; q, j)| ≤ 2(log t)^v`
+(`t ≥ 1`, `j ∈ (Z/qZ)*`), proved for `v = 0` by the class count — the number
+of `n ∈ [1, t]` in a class is `⌊t/q⌋` or `⌊t/q⌋ + 1`, giving the stronger
+`|Δ_1(t; q, j)| ≤ 1` — and for `v > 0` by partial summation. (The proof's
+first display prints `1/φ(k)` where `1/φ(q)` is meant: a slip in the copy,
+recorded.)
+
+**Item 3 — Corollary 26.3 and Λ♯** [book page 281, PDF page index 291]:
+
+```
+Corollary 26.3. For U, V ≥ 1, x ≥ 2, q ∈ N and a ∈ (Z/qZ)*, we have
+  max_{y≤x} max_{a∈(Z/qZ)*} |Δ_{Λ♯}(y; q, a)| ≪ U V log x.
+```
+
+The definition [book page 279, PDF page index 289]:
+`Λ = Λ♯ + Λ♭ + Λ≤U` with `Λ♯ = μ≤V ∗ log − (Λ≤U ∗ μ≤V) ∗ 1` and
+`Λ♭ = (Λ>U ∗ 1) ∗ μ>V`, "for some U, V ∈ [1, x] to be chosen later". So the
+book's `Λ♯` **does not include** `Λ≤U`. The project's `lambdaSharp = Λ − Λ♭`
+does: `lambdaSharp = Λ♯ + Λ≤U`. Results are stated for both. The corollary
+carries **no hypothesis `UV ≤ x`**; the condition (26.6), `UV ≤ √x` and
+`U, V ≥ e^{√log x}`, enters only in the assembly.
+
+**Item 4 — the trivial bound and the summed forms** [book pages 279 and 281]:
+"we simply note that `Σ_{n≤U} Λ(n) ≪ U`, whence
+`Δ_{Λ≤U}(y; q, a) ≪ U ≤ √x` for all `q, a ∈ N` and all `y ≤ x`. As a
+consequence,"
+
+```
+(26.7)  Σ_{q≤Q} max_{y≤x} max_{a∈(Z/qZ)*} |Δ_{Λ≤U}(y; q, a)| ≪ Q√x ≤ x/(log x)^{A+2}
+(26.9)  Σ_{q≤Q} max_{y≤x} max_{a∈(Z/qZ)*} |Δ_{Λ♯}(y; q, a)| ≪ Q U V log x.
+```
+
+**Where the book differs from the brief's plan, and which governs** (the book):
+
+- Theorem 26.2 covers every real `v ≥ 0` with constant 2, not only `v = 0`
+  and `v = 1`. It is formalised in that shape.
+- Corollary 26.3 needs no `UV ≤ x`. None is assumed.
+- The trivial bound is `≪ U` (Chebyshev), not `U log U`. Both forms are
+  formalised: the elementary one the brief asks for, and the book's, through
+  mathlib's `Chebyshev.psi_le_const_mul_self`.
+- `x` is real in the book and natural here. `Δ_f(x)` depends only on `⌊x⌋`
+  and every bound is nondecreasing in `x`, so nothing is lost.
