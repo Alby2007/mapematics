@@ -1544,6 +1544,206 @@ theorem theta_bound (h : siegelWalfisz_obligation) (M B : ℝ) (hM : 0 < M) (hB 
 
 end SWError
 
+section CharacterPrimeSum
+
+/-! ## WS3 Characters: `Σ_{p⩽N} χ(p) log p = 1_{χ=χ₀} N + O(N/(log N)^A)` -/
+
+/-- `Σ_{p⩽N} χ(p) log p`. -/
+def primeCharSum (q : ℕ) (χ : DirichletCharacter ℂ q) (N : ℕ) : ℂ :=
+  ∑ p ∈ (Finset.range (N + 1)).filter Nat.Prime, χ p * (Real.log p : ℂ)
+
+/-- Splitting by the class of `p` mod `q`:
+`Σ_{p⩽N} χ(p) log p = Σ_{b<q} χ(b) θ(N; q, b)`. -/
+theorem primeCharSum_eq_sum_classes (q : ℕ) (hq : 1 ≤ q) (χ : DirichletCharacter ℂ q)
+    (N : ℕ) :
+    primeCharSum q χ N = ∑ b ∈ Finset.range q, χ b * (thetaAP N q b : ℂ) := by
+  unfold primeCharSum thetaAP
+  have hfib : ∀ b ∈ Finset.range q,
+      (Finset.range (N + 1)).filter (fun p => p.Prime ∧ p ≡ b [MOD q]) =
+        ((Finset.range (N + 1)).filter Nat.Prime).filter (fun p => p % q = b) := by
+    intro b hb
+    rw [Finset.filter_filter]
+    apply Finset.filter_congr
+    intro p _
+    have hbq : b % q = b := Nat.mod_eq_of_lt (Finset.mem_range.mp hb)
+    unfold Nat.ModEq
+    rw [hbq]
+  rw [← Finset.sum_fiberwise_of_maps_to (g := fun p => p % q) (t := Finset.range q)
+    (fun p _ => Finset.mem_range.mpr (Nat.mod_lt p (by omega)))]
+  apply Finset.sum_congr rfl
+  intro b hb
+  rw [hfib b hb]
+  push_cast
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p hp
+  have hpb : p % q = b := (Finset.mem_filter.mp hp).2
+  have hcast : ((p : ℕ) : ZMod q) = ((b : ℕ) : ZMod q) := by
+    rw [ZMod.natCast_eq_natCast_iff']
+    rw [← hpb, Nat.mod_mod]
+  rw [hcast]
+
+/-- `Σ_{b<q} χ(b) = 1_{χ=χ₀} φ(q)`. -/
+theorem sum_range_char (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) :
+    ∑ b ∈ Finset.range q, χ b = if χ = 1 then (q.totient : ℂ) else 0 := by
+  split_ifs with hχ
+  · subst hχ
+    have h1 : ∀ b ∈ Finset.range q, (1 : DirichletCharacter ℂ q) b =
+        if Nat.Coprime b q then 1 else 0 := by
+      intro b _
+      split_ifs with hb
+      · exact MulChar.one_apply ((ZMod.isUnit_iff_coprime b q).mpr hb)
+      · exact MulChar.map_nonunit _ (fun hu => hb ((ZMod.isUnit_iff_coprime b q).mp hu))
+    rw [Finset.sum_congr rfl h1, Finset.sum_boole, Nat.totient_eq_card_coprime]
+    congr 2
+    apply Finset.filter_congr
+    intro b _
+    exact Nat.coprime_comm
+  · have hsum : ∑ b ∈ Finset.range q, χ b = ∑ a : ZMod q, χ a := by
+      apply Finset.sum_nbij' (fun b : ℕ => (b : ZMod q)) (fun a : ZMod q => a.val)
+      · intro b _
+        exact Finset.mem_univ _
+      · intro a _
+        exact Finset.mem_range.mpr (ZMod.val_lt a)
+      · intro b hb
+        simp [ZMod.val_natCast, Nat.mod_eq_of_lt (Finset.mem_range.mp hb)]
+      · intro a _
+        simp
+      · intro b _
+        rfl
+    rw [hsum]
+    exact MulChar.sum_eq_zero_of_ne_one hχ
+
+/-- **Eventual inequality** (threshold `L ⩾ max(3, (4(A+1))²)`) —
+`(2 + 2L) L^A ⩽ e^L`. -/
+theorem two_add_two_mul_le (L A : ℝ) (hA : 0 ≤ A) (hL3 : 3 ≤ L)
+    (hLA : (4 * (A + 1)) ^ 2 ≤ L) : (2 + 2 * L) * L ^ A ≤ Real.exp L := by
+  have hL0 : 0 < L := by linarith
+  have h1 := rpow_le_exp_half L (A + 1) (by linarith) hLA hL0
+  have hLA1 : L ^ (A + 1) = L * L ^ A := by rw [Real.rpow_add hL0, Real.rpow_one, mul_comm]
+  have hpos : 0 ≤ L ^ A := Real.rpow_nonneg hL0.le A
+  have h2 : (2 + 2 * L) * L ^ A ≤ 4 * (L * L ^ A) := by nlinarith
+  have h16 : (16 : ℝ) ≤ L := by nlinarith
+  have h4 : (4 : ℝ) ≤ Real.exp (L / 2) := by
+    have := Real.add_one_le_exp (L / 2)
+    linarith
+  have h5 : Real.exp L = Real.exp (L / 2) * Real.exp (L / 2) := by
+    rw [← Real.exp_add, add_halves]
+  have h6 : 0 ≤ Real.exp (L / 2) := (Real.exp_pos _).le
+  rw [h5]
+  rw [hLA1] at h1
+  nlinarith
+
+/-- **The character sum in `N`, from θ.** For every `M, A > 0` there are `K`
+and `N₁` with `‖Σ_{p⩽N} χ(p) log p − 1_{χ=χ₀} N‖ ⩽ K N/(log N)^A` for
+`N ⩾ N₁`, `1 ⩽ q ⩽ (log N)^M` and every `χ` mod `q`. -/
+theorem primeCharSum_bound (h : siegelWalfisz_obligation) (M A : ℝ) (hM : 0 < M)
+    (hA : 0 < A) :
+    ∃ K : ℝ, ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N → ∀ (q : ℕ) (χ : DirichletCharacter ℂ q), 1 ≤ q →
+      (q : ℝ) ≤ Real.log N ^ M →
+        ‖primeCharSum q χ N - (if χ = 1 then (N : ℂ) else 0)‖ ≤ K * N / Real.log N ^ A := by
+  obtain ⟨Kθ, Nθ, hθ⟩ := theta_bound h M (A + M) hM (by linarith)
+  obtain ⟨Lth, hLth⟩ : ∃ Lth : ℝ, Lth = max 3 ((4 * (A + 1)) ^ 2) := ⟨_, rfl⟩
+  refine ⟨max Kθ 0 + 1, max Nθ ⌈Real.exp Lth⌉₊, ?_⟩
+  intro N hN q χ hq hqM
+  have : NeZero q := ⟨by omega⟩
+  have hNe : Real.exp Lth ≤ (N : ℝ) :=
+    (Nat.le_ceil _).trans (by exact_mod_cast (le_max_right _ _).trans hN)
+  have hN0 : (0 : ℝ) < N := (Real.exp_pos _).trans_le hNe
+  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Real.log N := ⟨_, rfl⟩
+  have hLL : Lth ≤ L := by rw [hLdef]; exact (Real.le_log_iff_exp_le hN0).mpr hNe
+  rw [hLth] at hLL
+  have hL3 : 3 ≤ L := (le_max_left _ _).trans hLL
+  have hLA : (4 * (A + 1)) ^ 2 ≤ L := (le_max_right _ _).trans hLL
+  have hL0 : 0 < L := by linarith
+  have hN2 : 2 ≤ N := by
+    have h1 : (2 : ℝ) ≤ N := by
+      have := Real.add_one_le_exp Lth
+      linarith [(le_max_left _ _ : (3 : ℝ) ≤ max 3 ((4 * (A + 1)) ^ 2)), hLth ▸ hLL]
+    exact_mod_cast h1
+  rw [← hLdef] at hqM ⊢
+  have hφ0 : (q.totient : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.totient_pos.mpr (by omega)).ne'
+  have hLApos : 0 < L ^ A := Real.rpow_pos_of_pos hL0 A
+  have hLMpos : 0 < L ^ M := Real.rpow_pos_of_pos hL0 M
+  -- the classes
+  have hsplit : primeCharSum q χ N - (if χ = 1 then (liAbel N : ℂ) else 0) =
+      ∑ b ∈ Finset.range q, χ b * ((thetaAP N q b - liAbel N / (q.totient : ℝ) : ℝ) : ℂ) := by
+    rw [primeCharSum_eq_sum_classes q hq χ N]
+    have h1 : (if χ = 1 then (liAbel N : ℂ) else 0) =
+        (liAbel N / (q.totient : ℝ) : ℂ) * ∑ b ∈ Finset.range q, χ b := by
+      rw [sum_range_char q χ]
+      split_ifs
+      · have hφc : (q.totient : ℂ) ≠ 0 := by exact_mod_cast hφ0
+        push_cast
+        rw [div_mul_cancel₀ _ hφc]
+      · simp
+    rw [h1, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro b _
+    push_cast
+    ring
+  have hclass : ∀ b ∈ Finset.range q,
+      ‖χ b * ((thetaAP N q b - liAbel N / (q.totient : ℝ) : ℝ) : ℂ)‖ ≤
+        Kθ * N / L ^ (A + M) := by
+    intro b _
+    by_cases hb : Nat.Coprime b q
+    · rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+      have h1 := hθ N ((le_max_left _ _).trans hN) q b hq (by rw [← hLdef]; exact hqM) hb
+      rw [← hLdef] at h1
+      exact (mul_le_of_le_one_left (abs_nonneg _) (DirichletCharacter.norm_le_one χ _)).trans h1
+    · have h0 : χ b = 0 := MulChar.map_nonunit _
+        (fun hu => hb ((ZMod.isUnit_iff_coprime b q).mp hu))
+      rw [h0, zero_mul, norm_zero]
+      have := hθ N ((le_max_left _ _).trans hN) 1 0 le_rfl (by
+        rw [← hLdef, Nat.cast_one]
+        exact Real.one_le_rpow (by linarith) hM.le) (Nat.coprime_one_right 0)
+      exact (abs_nonneg _).trans (hLdef ▸ this)
+  have hsum : ‖∑ b ∈ Finset.range q,
+      χ b * ((thetaAP N q b - liAbel N / (q.totient : ℝ) : ℝ) : ℂ)‖ ≤ Kθ * N / L ^ A := by
+    refine (norm_sum_le _ _).trans ?_
+    refine (Finset.sum_le_card_nsmul _ _ _ hclass).trans ?_
+    rw [Finset.card_range, nsmul_eq_mul, Real.rpow_add hL0]
+    have hKN : 0 ≤ Kθ * N / (L ^ A * L ^ M) := by
+      have := hclass 0 (Finset.mem_range.mpr (by omega))
+      exact (norm_nonneg _).trans (by rwa [Real.rpow_add hL0] at this)
+    calc (q : ℝ) * (Kθ * N / (L ^ A * L ^ M)) ≤ L ^ M * (Kθ * N / (L ^ A * L ^ M)) :=
+          mul_le_mul_of_nonneg_right hqM hKN
+      _ = Kθ * N / L ^ A := by
+          field_simp
+  have hmain : ‖(if χ = 1 then (liAbel N : ℂ) else 0) - (if χ = 1 then (N : ℂ) else 0)‖ ≤
+      2 + 2 * L := by
+    split_ifs
+    · rw [← Complex.ofReal_natCast, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+      rw [hLdef]
+      exact abs_liAbel_sub_le N hN2
+    · simp
+      linarith
+  have hsmall : 2 + 2 * L ≤ N / L ^ A := by
+    rw [le_div_iff₀ hLApos]
+    have := two_add_two_mul_le L A hA.le hL3 hLA
+    rw [hLdef, Real.exp_log hN0] at this
+    rw [hLdef]
+    exact this
+  have htot : ‖primeCharSum q χ N - (if χ = 1 then (N : ℂ) else 0)‖ ≤
+      Kθ * N / L ^ A + N / L ^ A := by
+    have : primeCharSum q χ N - (if χ = 1 then (N : ℂ) else 0) =
+        (primeCharSum q χ N - (if χ = 1 then (liAbel N : ℂ) else 0)) +
+          ((if χ = 1 then (liAbel N : ℂ) else 0) - (if χ = 1 then (N : ℂ) else 0)) := by ring
+    rw [this]
+    refine (norm_add_le _ _).trans ?_
+    rw [hsplit]
+    linarith
+  refine le_trans (le_of_eq (by congr 3)) (htot.trans ?_)
+  have hNL : 0 ≤ (N : ℝ) / L ^ A := by positivity
+  have hK : Kθ * N / L ^ A ≤ max Kθ 0 * N / L ^ A :=
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hN0.le) hLApos.le
+  calc Kθ * N / L ^ A + N / L ^ A ≤ max Kθ 0 * N / L ^ A + N / L ^ A := by linarith
+    _ = (max Kθ 0 + 1) * N / L ^ A := by ring
+
+end CharacterPrimeSum
+
+
 
 
 
