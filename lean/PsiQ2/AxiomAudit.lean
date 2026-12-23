@@ -129,6 +129,8 @@ import PsiQ2.SophieGermain.LowerBound.SwitchedBV
 import PsiQ2.Audit.ObligationAuditBrief76
 import PsiQ2.SophieGermain.LowerBound.RosserWeights
 import PsiQ2.Audit.ObligationAuditBrief77
+import PsiQ2.SophieGermain.LowerBound.LinearSieveFn
+import PsiQ2.Audit.ObligationAuditBrief78
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3394,3 +3396,87 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.RosserWeights.sum_lam_divSum
 #print axioms PsiQ2.RosserWeights.sum_mul_sum_rosser
 #print axioms PsiQ2.RosserWeights.sum_rosserLam_dvd_eq_W
+
+-- Brief 78
+#print axioms PsiQ2.LinearSieveFn.Etail
+#print axioms PsiQ2.LinearSieveFn.Etail_le_sum
+#print axioms PsiQ2.LinearSieveFn.Etail_poly_le
+#print axioms PsiQ2.LinearSieveFn.FnGood
+#print axioms PsiQ2.LinearSieveFn.Hfn
+#print axioms PsiQ2.LinearSieveFn.Hfn_eq_of_le_three
+#print axioms PsiQ2.LinearSieveFn.Hfn_le
+#print axioms PsiQ2.LinearSieveFn.Hfn_le_exp
+#print axioms PsiQ2.LinearSieveFn.Hfn_max_le
+#print axioms PsiQ2.LinearSieveFn.Hfn_nonneg
+#print axioms PsiQ2.LinearSieveFn.Hfn_three_eq
+#print axioms PsiQ2.LinearSieveFn.Hfn_three_le
+#print axioms PsiQ2.LinearSieveFn.Jfn
+#print axioms PsiQ2.LinearSieveFn.Jfn_antitone
+#print axioms PsiQ2.LinearSieveFn.Jfn_continuous
+#print axioms PsiQ2.LinearSieveFn.Jfn_eq_zero
+#print axioms PsiQ2.LinearSieveFn.Jfn_nonneg
+#print axioms PsiQ2.LinearSieveFn.cLow
+#print axioms PsiQ2.LinearSieveFn.exp_neg_natCast
+#print axioms PsiQ2.LinearSieveFn.exp_neg_one_mem
+#print axioms PsiQ2.LinearSieveFn.exp_neg_two_le_mul_hfn
+#print axioms PsiQ2.LinearSieveFn.exp_one_le_kappa_mul_three
+#print axioms PsiQ2.LinearSieveFn.exp_one_le_three
+#print axioms PsiQ2.LinearSieveFn.fn
+#print axioms PsiQ2.LinearSieveFn.fnGood
+#print axioms PsiQ2.LinearSieveFn.fnGood_one
+#print axioms PsiQ2.LinearSieveFn.fnGood_step
+#print axioms PsiQ2.LinearSieveFn.fn_antitoneOn
+#print axioms PsiQ2.LinearSieveFn.fn_continuousOn
+#print axioms PsiQ2.LinearSieveFn.fn_decay
+#print axioms PsiQ2.LinearSieveFn.fn_eq_zero
+#print axioms PsiQ2.LinearSieveFn.fn_le_of_even
+#print axioms PsiQ2.LinearSieveFn.fn_le_of_odd
+#print axioms PsiQ2.LinearSieveFn.fn_nonneg
+#print axioms PsiQ2.LinearSieveFn.fn_odd_summable_and_tsum_le
+#print axioms PsiQ2.LinearSieveFn.fn_one_le
+#print axioms PsiQ2.LinearSieveFn.fn_recursion
+#print axioms PsiQ2.LinearSieveFn.fn_summable_and_tsum_le
+#print axioms PsiQ2.LinearSieveFn.fn_two_add
+#print axioms PsiQ2.LinearSieveFn.fn_two_add_eq
+#print axioms PsiQ2.LinearSieveFn.gClamp
+#print axioms PsiQ2.LinearSieveFn.gClamp_continuous
+#print axioms PsiQ2.LinearSieveFn.gClamp_eq_zero
+#print axioms PsiQ2.LinearSieveFn.gClamp_integrableOn
+#print axioms PsiQ2.LinearSieveFn.gClamp_nonneg
+#print axioms PsiQ2.LinearSieveFn.hfn
+#print axioms PsiQ2.LinearSieveFn.hfn_continuous
+#print axioms PsiQ2.LinearSieveFn.hfn_le_exp_neg
+#print axioms PsiQ2.LinearSieveFn.hfn_nonneg
+#print axioms PsiQ2.LinearSieveFn.hfn_of_ge
+#print axioms PsiQ2.LinearSieveFn.hfn_of_le_two
+#print axioms PsiQ2.LinearSieveFn.hfn_of_mem
+#print axioms PsiQ2.LinearSieveFn.hfn_pos
+#print axioms PsiQ2.LinearSieveFn.hfn_sub_one_le
+#print axioms PsiQ2.LinearSieveFn.integrableOn_exp_neg_div
+#print axioms PsiQ2.LinearSieveFn.integrableOn_hfn
+#print axioms PsiQ2.LinearSieveFn.integral_eq_Jfn
+#print axioms PsiQ2.LinearSieveFn.integral_exp_neg_interval
+#print axioms PsiQ2.LinearSieveFn.integral_fn_le
+#print axioms PsiQ2.LinearSieveFn.integral_shift_mom
+#print axioms PsiQ2.LinearSieveFn.intervalIntegrable_exp_neg_div
+#print axioms PsiQ2.LinearSieveFn.inv_le_taylorInv
+#print axioms PsiQ2.LinearSieveFn.kappa_lt_one
+#print axioms PsiQ2.LinearSieveFn.max_sub_one_pos
+#print axioms PsiQ2.LinearSieveFn.mom
+#print axioms PsiQ2.LinearSieveFn.momPoly
+#print axioms PsiQ2.LinearSieveFn.mom_eq_momPoly
+#print axioms PsiQ2.LinearSieveFn.mom_succ
+#print axioms PsiQ2.LinearSieveFn.mom_zero
+#print axioms PsiQ2.LinearSieveFn.one_le_thr
+#print axioms PsiQ2.LinearSieveFn.piece_le
+#print axioms PsiQ2.LinearSieveFn.setIntegral_gClamp
+#print axioms PsiQ2.LinearSieveFn.tail_le
+#print axioms PsiQ2.LinearSieveFn.tangent_le
+#print axioms PsiQ2.LinearSieveFn.taylorInv
+#print axioms PsiQ2.LinearSieveFn.taylorInv_mul
+#print axioms PsiQ2.LinearSieveFn.thr
+#print axioms PsiQ2.LinearSieveFn.thr_le_two
+#print axioms PsiQ2.LinearSieveFn.thr_succ_le
+#print axioms PsiQ2.LinearSieveFn.three_Etail_le
+#print axioms PsiQ2.LinearSieveFn.two_le_cLow
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief78
