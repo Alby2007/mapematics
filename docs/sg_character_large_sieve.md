@@ -5187,3 +5187,131 @@ for n = 1, and Λ♭(1) = 0.
   gives the character-twisted Möbius bound, and (13.13) gives Corollary
   13.4. The O_A in Theorem 12.1 is not effective (Siegel's theorem), so
   neither are Corollary 13.4's constants.
+
+### §22.2 WS1–WS3 — what is machine-checked
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/SmallConductor.lean`, namespace
+`PsiQ2.SmallConductor`.
+
+**The registered obligation (WS1, frozen at this brief).**
+
+```lean
+def corollary13_4_obligation : Prop :=
+  ∀ A C ε : ℝ, 1 ≤ A → 1 ≤ C → 0 < ε → ε ≤ 1 / 2 →
+    ∃ K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ q a m : ℕ, 1 ≤ q → (q : ℝ) ≤ (Real.log x) ^ C → 1 ≤ m →
+        (ArithmeticFunction.cardDistinctFactors m : ℝ) ≤
+          Real.exp ((Real.log x) ^ (1 - ε)) →
+        |∑ n ∈ (Finset.Icc 1 x).filter (fun n => n ≡ a [MOD q] ∧ Nat.Coprime n m),
+            (ArithmeticFunction.moebius n : ℝ)| ≤ K * x / (Real.log x) ^ A
+```
+
+*Why it is implied by the printed statement.* It keeps every side condition
+of Corollary 13.4: A, C ⩾ 1; ε ∈ (0, 1/2]; q, m ⩾ 1; q ⩽ (log x)^C; and
+ω(m) ⩽ exp{(log x)^{1−ε}}. K depends only on (A, C, ε) and is uniform in x,
+q, a and m, as the book's ≪_{ε,A,C}. It is weaker in three recorded ways:
+- natural x ⩾ x₀ instead of every real x ⩾ 2;
+- natural a instead of every integer;
+- 0 < K, which costs nothing, since the book's constant can be replaced by
+  max(K, 1).
+
+It is not stronger anywhere. The brief's draft had A, C > 0 and ε ∈ (0, 1),
+which would have been stronger, and was corrected against §22.1.
+
+**The endpoints.**
+
+```lean
+theorem smallConductorInput_of_corollary13_4
+    (h : corollary13_4_obligation) : smallConductorInput_obligation
+
+theorem bombieriVinogradov_of_corollary13_4
+    (h : corollary13_4_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A
+```
+
+The frozen `smallConductorInput_obligation` is proved as stated, with no
+restatement. The constant is K = 4·K₁·2^{2(A+C+2)}, where K₁ is Corollary
+13.4's constant at (A′, C′, ε) = (2(A+C+2), 2C+1, 1/2). It is uniform over
+U, V, q, χ and r. The threshold is log x ⩾ 4W², with
+W = max(4^C, 32⁴, x₁) and x₁ Corollary 13.4's threshold. The second endpoint
+is the one-line composition with Brief 65's
+`bombieriVinogradov_of_smallConductorInput`, so B = A + 3 as there.
+
+**The route: the book's sketch** (the second part of the proof of Theorem
+24.3, book page 254). The reviewer's suggested route coincides with it.
+
+1. *r = 0* (`restrictedTwistedSum_lambdaFlat_zero`). (n, 0) = 1 only for
+   n = 1, and Λ♭(1) = 0. This case is outside Corollary 13.4 (m ⩾ 1).
+2. *Opening the convolution* (`restrictedTwistedSum_lambdaFlat_eq_sum_moebiusPart`):
+   Σ_{n⩽y} Λ♭(n)χ(n)1_{(n,r)=1} = Σ_{k⩽y} (1∗Λ_{>U})(k)1_{(k,r)=1}χ(k)·M(⌊y/k⌋),
+   with M(t) = Σ_{V<ℓ⩽t} μ(ℓ)χ(ℓ)1_{(ℓ,r)=1}. It uses Brief 63's
+   coprimality factorization and the hyperbola rearrangement
+   `convC_truncated_eq_double_sum` (Brief 61).
+3. *Fixing the class* (`moebiusPrefix_eq_sum_classes`, `moebiusPart_eq_sub`).
+   M(t) = Σ_{b<q} χ(b)(S_b(t) − S_b(⌊V⌋₊)) for t > ⌊V⌋₊, and M(t) = 0
+   otherwise, where S_b(t) = Σ_{n⩽t, n≡b (q), (n,r)=1} μ(n) is exactly the
+   obligation's sum. Corollary 13.4 needs no coprimality of the class.
+   χ(b) = 0 for (b, q) > 1 in any case.
+4. *One scale* (`abs_moebiusClassSum_le`). For a natural s ⩾ e^{√(log x)/2}
+   (true for s ⩾ ⌊V⌋₊, by `exp_half_le_floor`), each condition of Corollary
+   13.4 at x = s is a separate lemma with an explicit threshold:
+   - log s ⩾ √(log x)/2;
+   - q ⩽ (log x)^C ⩽ (log s)^{2C+1} (`rpow_le_rpow_two_mul_add_one`, once
+     log s ⩾ 4^C);
+   - ω(r) ⩽ 2 log x ⩽ exp{(log s)^{1/2}} (`cardDistinctFactors_le_two_log`
+     from 2^{ω(r)} ⩽ r, then `two_mul_le_exp_sqrt` once log s ⩾ 32⁴);
+   - s ⩾ x₁.
+
+   Together they give |S_b(s)| ⩽ K₁·2^{2(A+C+2)}·s/(log x)^{A+C+2}
+   (`rpow_le_two_rpow_mul_rpow`).
+5. *The assembly* (`norm_moebiusPart_le`, `norm_restrictedTwistedSum_lambdaFlat_le`).
+   Summing over the q ⩽ (log x)^C classes gives
+   ‖M(t)‖ ⩽ 2K₁2^{2(A+C+2)}·t/(log x)^{A+2}. Then |(1∗Λ_{>U})(k)| ⩽ log k
+   (Brief 63), ⌊y/k⌋ ⩽ y/k and Σ_{k⩽y} 1/k ⩽ 1 + log x bound every y ⩽ x,
+   and `windowedMaxRestricted_le_of_forall` bounds the windowed maximum.
+
+**Closure check.** I walked both endpoints' dependency closures. The only
+obligation in either is `corollary13_4_obligation`, and the only one that is
+assumed is that hypothesis. `smallConductorInput_obligation` appears only as
+the proved conclusion of the first endpoint, and as an intermediate proved
+statement in the second. The closures also contain an auto-generated
+auxiliary constant `corollary13_4_obligation._proof_1`, a numeral-instance
+proof `(1 + 1).AtLeastTwo` inside the definition, not an obligation. Axioms:
+`propext`, `Classical.choice`, `Quot.sound`.
+
+**Costing.** `SmallConductor.lean` is about 750 lines, docstrings included,
+against a 500–1200 estimate.
+
+### §22.3 Obligation register — the §21.3 successor
+
+| Item | Status after Brief 66 |
+|---|---|
+| `smallConductorInput_obligation` (frozen, Brief 60) | **Reduced, not discharged** — implied by `corollary13_4_obligation` (`smallConductorInput_of_corollary13_4`, machine-checked). Still registered and frozen. |
+| `corollary13_4_obligation` (frozen, Brief 66) | **Open** — Corollary 13.4 (book page 135). The book proves it from Theorem 13.2 (book page 134) fed by Theorem 12.1, Siegel–Walfisz (book page 118). Ineffective. Not proved here. |
+| The Bombieri–Vinogradov theorem for Λ, Δ_Λ form | **Conditional on `corollary13_4_obligation` alone** — `bombieriVinogradov_of_corollary13_4`. |
+| `siegelWalfisz_obligation` | **Open, unchanged.** |
+| `wellFactorableBV_obligation` | **Open, unchanged.** |
+| `typeI_obligation` | **Open, unchanged.** |
+| Chen-chain input `ChenWeightedSieveInput` | **Open, unchanged.** |
+| `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | Superseded, not discharged; unchanged. |
+
+**How `corollary13_4_obligation` relates to `siegelWalfisz_obligation`.**
+The shapes differ in three ways:
+- *what is counted:* `corollary13_4_obligation` bounds Möbius sums over the
+  integers n ⩽ x in any class a (mod q) with (n, m) = 1, where
+  ω(m) ⩽ exp{(log x)^{1−ε}}. `siegelWalfisz_obligation` bounds prime counts
+  π(x; q, a) − li(x)/φ(q) in coprime classes, with no condition on m;
+- *the error:* x/(log x)^A for every fixed A, against a fixed
+  x·e^{−c√log x};
+- *the moduli:* both are pointwise at log-power moduli.
+
+Neither is claimed here to imply the other. In the book, Corollary 13.4 is
+derived from Theorem 12.1 through Theorem 13.2, and that derivation is not
+formalised.
+
+No frozen statement was modified.

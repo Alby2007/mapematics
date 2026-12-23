@@ -976,3 +976,18 @@ weights and levels. Nothing here is evidence toward the Sophie Germain
 conjecture. The Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §21. Pointer
 note only.
+
+### 4.5u Bridge note (2026-12-23, Brief 66)
+
+Brief 66 reduced the small-conductor input to Corollary 13.4 (Möbius sums in
+progressions, book page 135), registered as `corollary13_4_obligation`.
+`smallConductorInput_of_corollary13_4` writes out the exercise the book
+leaves for Theorem 26.4, and `bombieriVinogradov_of_corollary13_4` makes the
+Bombieri–Vinogradov theorem for `Λ` conditional on Corollary 13.4 alone.
+Corollary 13.4 is not proved; its literature proof runs through
+Siegel–Walfisz and is ineffective. `smallConductorInput_obligation` is
+reduced, not discharged. `wellFactorableBV_obligation`, `typeI_obligation`,
+`siegelWalfisz_obligation` and the Chen-chain input are unchanged. Nothing
+here is evidence toward the Sophie Germain conjecture. The Brun survivor
+lower bound remains the only unconditional lower-bound result. Details:
+`docs/sg_character_large_sieve.md` §22. Pointer note only.

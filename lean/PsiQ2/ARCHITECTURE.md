@@ -496,3 +496,13 @@ reduction.  `bombieriVinogradov_of_smallConductorInput` is the endpoint,
 **conditional** on `smallConductorInput_obligation` alone.  It discharges
 none of `wellFactorableBV_obligation`, `typeI_obligation` or the Chen-chain
 input.
+
+`SmallConductor.lean` (Brief 66) registers Koukoulopoulos' Corollary 13.4 as
+`corollary13_4_obligation` (Möbius sums in progressions, with the printed side
+conditions).  It derives the frozen `smallConductorInput_obligation` from it
+(`smallConductorInput_of_corollary13_4`): open `Λ♭` with the Möbius variable
+innermost, split it by class mod `q`, apply the obligation at each scale, and
+sum.  It composes this with Brief 65 into
+`bombieriVinogradov_of_corollary13_4`.  It is **conditional** on Corollary
+13.4, which is not proved; the small-conductor input is reduced, not
+discharged.

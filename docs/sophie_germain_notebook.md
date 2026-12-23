@@ -2555,3 +2555,54 @@ All declarations are in
   - Details in §21.2.
 - **Costing.** `BVAssembly.lean` is about 1230 lines against a 1000–2000
   estimate.
+
+## Brief 66 — Theorem 26.4 from Corollary 13.4: the small-conductor input reduced to Möbius sums in progressions
+
+**The statement is conditional.** `bombieriVinogradov_of_corollary13_4`
+says: *if* `corollary13_4_obligation` holds, then the Bombieri–Vinogradov
+bound of Brief 65 holds, in the same form (`Δ_Λ`, `B = A + 3`).
+`corollary13_4_obligation` is Koukoulopoulos' Corollary 13.4 (book page
+135): Möbius sums in arithmetic progressions, with a coprimality condition,
+at log-power moduli. The book proves it from Theorem 13.2 and the
+Siegel–Walfisz theorem; the project has not proved it.
+
+The honesty frame, in full:
+
+- Everything remains conditional. The constants of Corollary 13.4 are not
+  effective in the literature, and nothing here asserts an effective
+  constant.
+- `smallConductorInput_obligation` is reduced, not discharged:
+  `smallConductorInput_of_corollary13_4` proves that Corollary 13.4 implies
+  it. It stays registered and frozen.
+- This is not the Sophie Germain conjecture and not evidence for it. It
+  discharges none of `wellFactorableBV_obligation`, `typeI_obligation`,
+  `siegelWalfisz_obligation` or the Chen-chain input.
+- Writing out a step the textbook leaves as an exercise is not new
+  mathematics.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/SmallConductor.lean`, namespace
+`PsiQ2.SmallConductor`.
+
+- **Source first.** These were read at the pages and recorded in
+  `docs/sg_character_large_sieve.md` §22.1 before any Lean:
+  - Corollary 13.4 (page 135);
+  - Theorem 26.4 and its proof sketch (page 281);
+  - the second part of the proof of Theorem 24.3 (page 254);
+  - Theorems 13.2 (page 134) and 12.1 (page 118).
+
+  Three page citations in earlier material were wrong, and are corrected in
+  `docs/corrections.md`.
+- **Fidelity.** The registered statement keeps every side condition of the
+  printed Corollary 13.4: `A, C ⩾ 1`, `0 < ε ⩽ 1/2`, `q, m ⩾ 1`, and the
+  `ω(m)` bound, with no condition on the class `a`. It is weaker only in
+  natural `x ⩾ x₀`, natural `a`, and `0 < K`.
+- **Route.** The book's sketch: open `Λ♭` with the Möbius variable
+  innermost, fix its class mod `q`, apply Corollary 13.4 at the scales
+  `⌊y/k⌋` and `⌊V⌋₊` with `ε = 1/2` and `m = r`. The case `r = 0` is
+  separate.
+- **Closure check.** Both endpoints assume only
+  `corollary13_4_obligation`. `smallConductorInput_obligation` appears only
+  as a proved statement. The axioms are the standard three.
+- **Costing.** `SmallConductor.lean` is about 750 lines against a 500–1200
+  estimate.
