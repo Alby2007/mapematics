@@ -99,6 +99,7 @@ import PsiQ2.SophieGermain.LowerBound.Vaughan
 import PsiQ2.SophieGermain.LowerBound.TypeI
 import PsiQ2.SophieGermain.LowerBound.BVAssembly
 import PsiQ2.SophieGermain.LowerBound.SmallConductor
+import PsiQ2.SophieGermain.LowerBound.MoebiusProgressions
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2106,3 +2107,5 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.SmallConductor.two_mul_le_exp_sqrt
 #print axioms PsiQ2.SmallConductor.two_pow_cardDistinctFactors_le
 #print axioms PsiQ2.SmallConductor.windowedMaxRestricted_le_of_forall
+-- Brief 67: Corollary 13.4 from Theorem 13.2 and Siegel–Walfisz
+#print axioms PsiQ2.MoebiusProgressions.theorem13_2_obligation
