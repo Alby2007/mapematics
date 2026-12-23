@@ -1,4 +1,5 @@
 import PsiQ2.SophieGermain.LowerBound.MoebiusPNT
+import PsiQ2.SophieGermain.LowerBound.ChenMap
 
 /-!
 # The Chen boundary, part 1: the distribution layer from Siegel–Walfisz (Brief 71)
@@ -1254,6 +1255,40 @@ theorem typeII_of_siegelWalfisz (h : siegelWalfisz_obligation) : typeII_obligati
   exact key _ c subset_rfl fun r _ => hc r
 
 end Reductions
+
+section ChenEndpoint
+
+/-! ## The Chen chain re-anchored at Siegel–Walfisz -/
+
+/-- **The Chen distribution inputs, three of four from Siegel–Walfisz.** -/
+theorem chenDistributionInputs_of_siegelWalfisz (hSW : siegelWalfisz_obligation)
+    (hAP : almostPrimeDistribution_obligation) (hNC : nonConcentration_obligation) :
+    ChenDistributionInputs :=
+  ⟨wellFactorableBV_of_siegelWalfisz hSW, hAP, hNC, typeII_of_siegelWalfisz hSW⟩
+
+/-- **The Chen-type conclusion for `2p + 1`, re-anchored at Siegel–Walfisz.** For every
+`P₀` there is a prime `p > P₀` with `2p + 1` a product of at most two primes — **conditional
+on four named hypotheses**, none proved in this project:
+- `siegelWalfisz_obligation` (ineffective; it now supplies `wellFactorableBV_obligation`
+  and `typeII_obligation`, through Bombieri–Vinogradov for the Chen sequence);
+- `almostPrimeDistribution_obligation` ([MS2017] Hypothesis 6.3(2), the switched sums);
+- `nonConcentration_obligation` ([MS2017] Hypothesis 6.3(3));
+- `chenL3MissingSpan`: the linear sieve with well-factorable remainder at the Chen
+  instance, with its constants ([MS2017] Lemma A.1 and Appendix A).
+
+No positive Chen-weighted count is proved here: the positivity lives entirely inside
+`chenL3MissingSpan`. Chen's theorem for `p + 2` and its `2p + 1` analogue are known
+theorems; this is a formalisation of their conditional structure, not evidence about
+Sophie Germain primes, and the Brun survivor lower bound remains the project's only
+unconditional lower-bound result. -/
+theorem exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap
+    (hSW : siegelWalfisz_obligation) (hAP : almostPrimeDistribution_obligation)
+    (hNC : nonConcentration_obligation) (hgap : chenL3MissingSpan) (P₀ : ℕ) :
+    ∃ p : ℕ, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) :=
+  exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap
+    (chenDistributionInputs_of_siegelWalfisz hSW hAP hNC) hgap P₀
+
+end ChenEndpoint
 
 end ChenDistribution
 
