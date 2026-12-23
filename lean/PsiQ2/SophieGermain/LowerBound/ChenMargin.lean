@@ -526,4 +526,120 @@ theorem chenG_integral_upper :
       have hb : 0 < t := by linarith
       exact (mul_pos hb ha).ne'
 
+/-! ### Consistency with the delay-differential system (WS3)
+
+[MS2017] Lemma A.1 (p. 30) defines `F` and `f` as the continuous solutions of
+`sF(s) = 2e^γ` on `[1, 3]`, `sf(s) = 0` on `[1, 2]`, `(sF(s))′ = f(s − 1)` for `s > 3`
+and `(sf(s))′ = F(s − 1)` for `s > 2`. After division by `2e^γ`, the closed forms
+satisfy this system on the ranges they are used on. -/
+
+/-- `I` frozen below 3, divided by its argument: `t ↦ I(max t 3)/max t 3`. It is
+continuous everywhere and vanishes for `t ⩽ 3`. -/
+noncomputable def psiC (t : ℝ) : ℝ := Iu (max t 3 - 1) / max t 3
+
+theorem psiC_continuous : Continuous psiC := by
+  unfold psiC
+  refine Continuous.div ?_ (continuous_id.max continuous_const) fun t => ?_
+  · exact Iu_continuous.comp ((continuous_id.max continuous_const).sub continuous_const)
+  · have := le_max_right t 3
+    show max t 3 ≠ 0
+    linarith
+
+theorem psiC_of_le {t : ℝ} (ht : t ≤ 3) : psiC t = 0 := by
+  unfold psiC; rw [max_eq_right ht]; norm_num [Iu_two]
+
+/-- The `f₀` integral through `psiC`, valid for every `s`. -/
+theorem sieveSmallF0_integral_eq (s : ℝ) :
+    ∫ t in (3 : ℝ)..(max s 4 - 1), sieveI t / t = ∫ t in (3 : ℝ)..(s - 1), psiC t := by
+  rcases le_total 4 s with h | h
+  · rw [max_eq_left h]
+    refine integral_congr fun t ht => ?_
+    rw [uIcc_of_le (by linarith)] at ht
+    simp only [psiC, max_eq_left ht.1, sieveI_eq ht.1]
+  · rw [max_eq_right h]
+    norm_num
+    rw [integral_congr (g := fun _ => (0 : ℝ)) (fun t ht => by
+      rw [uIcc_of_ge (by linarith)] at ht
+      exact psiC_of_le ht.2)]
+    simp
+
+theorem sieveSmallF0_eq (s : ℝ) :
+    sieveSmallF0 s = (Real.log (max s 2 - 1) + ∫ t in (3 : ℝ)..(s - 1), psiC t) / s := by
+  unfold sieveSmallF0; rw [sieveSmallF0_integral_eq]
+
+/-- `sF₀(s) = 1` on `[1, 3]`. -/
+theorem mul_sieveF0_of_mem {s : ℝ} (h1 : 1 ≤ s) (h3 : s ≤ 3) : s * sieveF0 s = 1 := by
+  rw [sieveF0_of_le h3]; field_simp
+
+/-- `sf₀(s) = 0` on `[1, 2]`. -/
+theorem mul_sieveSmallF0_of_mem {s : ℝ} (_h1 : 1 ≤ s) (h2 : s ≤ 2) : s * sieveSmallF0 s = 0 := by
+  rw [sieveSmallF0_of_le_two h2, mul_zero]
+
+/-- `(sF₀(s))′ = f₀(s − 1)` on `(3, 5)`. -/
+theorem hasDerivAt_mul_sieveF0 {s : ℝ} (h3 : 3 < s) (h5 : s < 5) :
+    HasDerivAt (fun s => s * sieveF0 s) (sieveSmallF0 (s - 1)) s := by
+  have hd : HasDerivAt (fun s => 1 + Iu (s - 1)) (phiC (s - 1)) s := by
+    have := (Iu_hasDerivAt (s - 1)).comp s ((hasDerivAt_id' s).sub_const 1)
+    simpa using this.const_add 1
+  have hval : phiC (s - 1) = sieveSmallF0 (s - 1) := by
+    rw [phiC_of_ge (by linarith), sieveSmallF0_of_mem (by linarith) (by linarith), phiI]
+  rw [← hval]
+  refine hd.congr_of_eventuallyEq ?_
+  filter_upwards [lt_mem_nhds h3] with x hx
+  rw [sieveF0_eq, max_eq_left hx.le]
+  field_simp
+
+/-- `(sf₀(s))′ = F₀(s − 1)` on `(2, 6)`. -/
+theorem hasDerivAt_mul_sieveSmallF0 {s : ℝ} (h2 : 2 < s) (_h6 : s < 6) :
+    HasDerivAt (fun s => s * sieveSmallF0 s) (sieveF0 (s - 1)) s := by
+  have hlog : HasDerivAt (fun s => Real.log (s - 1)) (1 / (s - 1)) s := by
+    have := ((hasDerivAt_id' s).sub_const 1).log (by linarith : s - 1 ≠ 0)
+    simpa using this
+  have hint : HasDerivAt (fun s => ∫ t in (3 : ℝ)..(s - 1), psiC t) (psiC (s - 1)) s := by
+    have := (psiC_continuous.integral_hasStrictDerivAt 3 (s - 1)).hasDerivAt.comp s
+      ((hasDerivAt_id' s).sub_const 1)
+    rw [mul_one] at this
+    exact this
+  have hval : 1 / (s - 1) + psiC (s - 1) = sieveF0 (s - 1) := by
+    have hs1 : 0 < s - 1 := by linarith
+    rw [sieveF0_eq]
+    rcases le_total (s - 1) 3 with h | h
+    · rw [psiC_of_le h, max_eq_right h]; norm_num [Iu_two]
+    · simp only [psiC, max_eq_left h]
+      field_simp
+  rw [← hval]
+  refine (hlog.add hint).congr_of_eventuallyEq ?_
+  filter_upwards [lt_mem_nhds h2] with x hx
+  rw [sieveSmallF0_eq, max_eq_left hx.le]
+  simp only [Pi.add_apply]
+  field_simp
+
+/-- `F₀` is continuous on `(0, ∞)`, in particular at the join `s = 3`. -/
+theorem sieveF0_continuousOn : ContinuousOn sieveF0 (Ioi 0) := by
+  have h : ∀ s, sieveF0 s = (1 + Iu (max s 3 - 1)) / s := sieveF0_eq
+  refine ContinuousOn.congr ?_ (fun s _ => h s)
+  refine ContinuousOn.div ?_ continuousOn_id fun s hs => ?_
+  · exact (continuous_const.add (Iu_continuous.comp
+      ((continuous_id.max continuous_const).sub continuous_const))).continuousOn
+  · exact (ne_of_gt hs)
+
+/-- `f₀` is continuous on `(0, ∞)`, in particular at the joins `s = 2` and `s = 4`. -/
+theorem sieveSmallF0_continuousOn : ContinuousOn sieveSmallF0 (Ioi 0) := by
+  refine ContinuousOn.congr ?_ (fun s _ => sieveSmallF0_eq s)
+  refine ContinuousOn.div ?_ continuousOn_id fun s hs => ne_of_gt hs
+  refine ContinuousOn.add ?_ ?_
+  · refine ContinuousOn.log ?_ fun s _ => ?_
+    · exact ((continuous_id.max continuous_const).sub continuous_const).continuousOn
+    · have := le_max_right s 2
+      show max s 2 - 1 ≠ 0
+      linarith
+  · exact (continuous_primitive (psiC_continuous.intervalIntegrable) 3 |>.comp
+      (continuous_id.sub continuous_const)).continuousOn
+
+theorem sieveF0_continuousAt_three : ContinuousAt sieveF0 3 :=
+  sieveF0_continuousOn.continuousAt (Ioi_mem_nhds (by norm_num))
+
+theorem sieveSmallF0_continuousAt_four : ContinuousAt sieveSmallF0 4 :=
+  sieveSmallF0_continuousOn.continuousAt (Ioi_mem_nhds (by norm_num))
+
 end PsiQ2.ChenMargin
