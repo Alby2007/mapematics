@@ -403,6 +403,65 @@ theorem Ein_sub_log_eq {x : ℝ} (hx : 0 < x) :
   have := tendsto_nhds_unique (hL.congr' hEq) hR
   rw [this]; ring
 
+/-! ### Deliverable 3. J14, J15: Euler's constant -/
+
+/-- `log t·e^{−t}` is integrable on `(0, ∞)`: on `(0, 1]` as `log` times a bounded
+continuous function, on `(1, ∞)` dominated by `t e^{−t}`. -/
+theorem integrableOn_log_mul_exp_neg : IntegrableOn (fun t => log t * exp (-t)) (Ioi 0) := by
+  have h1 : IntegrableOn (fun t => log t * exp (-t)) (Ioc 0 1) :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mp
+      (intervalIntegrable_log_mul_exp_neg 0 1)
+  have h2 : IntegrableOn (fun t => log t * exp (-t)) (Ioi 1) := by
+    refine ((integrableOn_mul_exp_neg_mul one_pos).mono_set
+      (Ioi_subset_Ioi zero_le_one)).mono' ?_ ?_
+    · refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
+      have hsub : Ioi (1 : ℝ) ⊆ {0}ᶜ := fun t (ht : 1 < t) => by
+        simp only [mem_compl_iff, mem_singleton_iff]; linarith
+      exact (continuousOn_log.mono hsub).mul (by fun_prop)
+    · refine ae_restrict_of_forall_mem measurableSet_Ioi fun t (ht : 1 < t) => ?_
+      have hl : 0 ≤ log t := log_nonneg ht.le
+      rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hl (exp_pos _).le), neg_mul, one_mul]
+      exact mul_le_mul_of_nonneg_right ((log_le_sub_one_of_pos (by linarith)).trans
+        (by linarith)) (exp_pos _).le
+  have := h1.union h2
+  rwa [Ioc_union_Ioi_eq_Ioi zero_le_one] at this
+
+/-- `e^{−x} log x → 0` as `x → ∞`. -/
+theorem tendsto_exp_neg_mul_log : Tendsto (fun x => exp (-x) * log x) atTop (𝓝 0) := by
+  have hx := tendsto_mul_exp_neg_mul_atTop one_pos
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hx ?_ ?_
+  · filter_upwards [eventually_ge_atTop 1] with x hx1
+    exact mul_nonneg (exp_pos _).le (log_nonneg hx1)
+  · filter_upwards [eventually_ge_atTop 1] with x hx1
+    rw [neg_mul, one_mul, mul_comm]
+    exact mul_le_mul_of_nonneg_right ((log_le_sub_one_of_pos (by linarith)).trans
+      (by linarith)) (exp_pos _).le
+
+/-- **J14**: `Ein(x) − log x → γ`, through J13 and
+`γ = −∫_0^∞ log t·e^{−t} dt` (`Real.eulerMascheroniConstant_eq_neg_integral_log`). -/
+theorem tendsto_Ein_sub_log :
+    Tendsto (fun x => Ein x - log x) atTop (𝓝 eulerMascheroniConstant) := by
+  have hI := intervalIntegral_tendsto_integral_Ioi 0 integrableOn_log_mul_exp_neg tendsto_id
+  have h := (tendsto_exp_neg_mul_log.neg).sub hI
+  rw [neg_zero, zero_sub, ← eulerMascheroniConstant_eq_neg_integral_log] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with x hx
+  simp only [id]
+  rw [Ein_sub_log_eq hx]
+
+/-- **J15**: `Xφ(X) → e^{−γ}`, from `Xφ(X) = exp(−(Ein X − log X))`. -/
+theorem tendsto_mul_phiE_exp :
+    Tendsto (fun X => X * phiE X) atTop (𝓝 (exp (-eulerMascheroniConstant))) := by
+  have h := (continuous_exp.tendsto _).comp tendsto_Ein_sub_log.neg
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with X hX
+  simp only [Function.comp, phiE]
+  rw [neg_sub, sub_eq_add_neg, exp_add, exp_log hX]
+
+/-- **J15**: `q(1) = e^{−γ}`. -/
+theorem qfun_one_eq : qfun 1 = exp (-eulerMascheroniConstant) :=
+  tendsto_nhds_unique tendsto_mul_phiE_qfun_one tendsto_mul_phiE_exp
+
 end LinearSieveConst
 
 end PsiQ2
