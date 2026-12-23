@@ -203,3 +203,22 @@ Nothing here changes what the Chen chain assumes beyond these three:
 `almostPrimeDistribution_obligation`, `nonConcentration_obligation` and
 `chenL3MissingSpan` are untouched, and no positive Chen-weighted count is
 proved.
+
+## 2026-12-23 — `nonConcentration_obligation` is degenerate at its instance (Brief 72)
+
+`lean/PsiQ2/SophieGermain/LowerBound/AnalyticObligations.lean` (frozen, Brief
+48) registers `nonConcentration_obligation` as the instance of [MS2017]
+Hypothesis 6.3(3). Its docstring, and `docs/sg_chen_bridge.md` O3, treat it as
+carrying the prime-number-theorem-scale content of the density count (6.3).
+At the registered instance (`ω ≡ 1`, `L₂(n) = 2n + 3`) it carries none.
+- It compares `msBTotal x B = #{n ∈ [x, 2x) : 2n + 3 ∈ B}` with
+  `msBValueCount x B = #{m ∈ [2x + 3, 4x + 3) : m ∈ B}`.
+- The map `n ↦ 2n + 3` sends the first set injectively into the second, for
+  every `B`. So the obligation holds trivially, with threshold `0`.
+- It is machine-checked as `nonConcentration_obligation_holds`
+  (`NonConcentration.lean`).
+
+The density asymptotic (6.3), `|B_j ∩ [L₂(x), L₂(2x))| = (δ(B_j) + o(1))u₂x/log x`
+([MS2017] p. 16), is a separate statement. It is not part of the registered
+obligation. When the Chen assembly needs it, it must be stated and proved on its
+own. The frozen file is not edited.
