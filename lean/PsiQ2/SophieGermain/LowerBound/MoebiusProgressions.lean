@@ -571,6 +571,430 @@ theorem twistedMoebius_sum_le (h₁ : theorem13_2_obligation) (ε' : ℝ) (J : �
 
 end ApplyTheorem132
 
+section Eventual
+
+/-! ## WS2 Eventual inequalities, each with an explicit threshold -/
+
+/-- `log L ⩽ 2√L`. -/
+theorem log_le_two_sqrt (L : ℝ) (hL : 0 < L) : Real.log L ≤ 2 * Real.sqrt L := by
+  have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hL)
+  have h2 : Real.log (Real.sqrt L ^ 2) = 2 * Real.log (Real.sqrt L) := by
+    rw [Real.log_pow]
+    norm_num
+  rw [Real.sq_sqrt hL.le] at h2
+  linarith
+
+/-- **Threshold `L ⩾ max(4, (8C)²)`** — `log 2 + C log L ⩽ L/2`. -/
+theorem log_two_add_mul_log_le (C L : ℝ) (hC : 0 ≤ C) (h8 : (8 * C) ^ 2 ≤ L) (h4 : 4 ≤ L) :
+    Real.log 2 + C * Real.log L ≤ L / 2 := by
+  have hL0 : 0 < L := by linarith
+  have hlog := log_le_two_sqrt L hL0
+  have hsq : 8 * C ≤ Real.sqrt L := by
+    have := Real.sqrt_le_sqrt h8
+    rwa [Real.sqrt_sq (by linarith)] at this
+  have hss := Real.mul_self_sqrt hL0.le
+  have hl2 : Real.log 2 < 1 := by
+    have := Real.log_two_lt_d9
+    linarith
+  have h1 : C * Real.log L ≤ C * (2 * Real.sqrt L) := mul_le_mul_of_nonneg_left hlog hC
+  nlinarith [Real.sqrt_nonneg L]
+
+/-- **Threshold `L ⩾ 2^{1/t}`** — `2 ⩽ L^t`. -/
+theorem two_le_rpow_of_le (L t : ℝ) (ht : 0 < t) (hL : (2 : ℝ) ^ (1 / t) ≤ L) :
+    2 ≤ L ^ t := by
+  calc (2 : ℝ) = ((2 : ℝ) ^ (1 / t)) ^ t := by
+        rw [← Real.rpow_mul (by norm_num), one_div_mul_cancel ht.ne', Real.rpow_one]
+    _ ≤ L ^ t := Real.rpow_le_rpow (by positivity) hL ht.le
+
+/-- **Threshold `L ⩾ 512`** — `2L ⩽ e^{√L}`. -/
+theorem two_mul_le_exp_sqrt' (L : ℝ) (hL : 512 ≤ L) : 2 * L ≤ Real.exp (Real.sqrt L) := by
+  have hL0 : 0 < L := by linarith
+  set t := Real.sqrt L / 4 with ht
+  have ht0 : 0 ≤ t := by positivity
+  have hte : t ≤ Real.exp t := by linarith [Real.add_one_le_exp t]
+  have h4 : Real.exp (Real.sqrt L) = Real.exp t ^ 4 := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    rw [ht]
+    push_cast
+    ring
+  have hpow : t ^ 4 ≤ Real.exp t ^ 4 := pow_le_pow_left₀ ht0 hte 4
+  have hss := Real.sq_sqrt hL0.le
+  have ht4 : t ^ 4 = L ^ 2 / 256 := by
+    rw [ht, div_pow, show Real.sqrt L ^ 4 = (Real.sqrt L ^ 2) ^ 2 by ring, hss]
+    norm_num
+  rw [h4]
+  nlinarith
+
+/-- **Threshold `L ⩾ max(512, 2^{2/ε})`** — for `0 < ε ⩽ 1/2`,
+`2L + e^{L^{1−ε}} ⩽ e^{L^{1−ε/2}}`. This is where the `ω(m)` condition is
+spent: `ω(dm) ⩽ ω(d) + ω(m) ⩽ 2 log x + e^{(log x)^{1−ε}}`. -/
+theorem two_mul_add_exp_le (L ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (h512 : 512 ≤ L)
+    (h2 : (2 : ℝ) ^ (1 / (ε / 2)) ≤ L) :
+    2 * L + Real.exp (L ^ (1 - ε)) ≤ Real.exp (L ^ (1 - ε / 2)) := by
+  have hL1 : 1 ≤ L := by linarith
+  have hL0 : 0 < L := by linarith
+  have ha : Real.sqrt L ≤ L ^ (1 - ε) := by
+    rw [Real.sqrt_eq_rpow]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have h2L : 2 * L ≤ Real.exp (L ^ (1 - ε)) :=
+    (two_mul_le_exp_sqrt' L h512).trans (Real.exp_le_exp.mpr ha)
+  have ha1 : 1 ≤ L ^ (1 - ε) := Real.one_le_rpow hL1 (by linarith)
+  have hsplit : L ^ (1 - ε / 2) = L ^ (1 - ε) * L ^ (ε / 2) := by
+    rw [← Real.rpow_add hL0]
+    ring_nf
+  have hhalf := two_le_rpow_of_le L (ε / 2) (by linarith) h2
+  have hb : L ^ (1 - ε) + 1 ≤ L ^ (1 - ε / 2) := by
+    rw [hsplit]
+    nlinarith
+  have he : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
+  calc 2 * L + Real.exp (L ^ (1 - ε)) ≤ 2 * Real.exp (L ^ (1 - ε)) := by linarith
+    _ ≤ Real.exp 1 * Real.exp (L ^ (1 - ε)) :=
+        mul_le_mul_of_nonneg_right he (Real.exp_pos _).le
+    _ = Real.exp (L ^ (1 - ε) + 1) := by rw [← Real.exp_add, add_comm]
+    _ ≤ Real.exp (L ^ (1 - ε / 2)) := Real.exp_le_exp.mpr hb
+
+/-- `ω(dm) ⩽ ω(d) + ω(m)`. -/
+theorem cardDistinctFactors_mul_le (d m : ℕ) (hd : d ≠ 0) (hm : m ≠ 0) :
+    ArithmeticFunction.cardDistinctFactors (d * m) ≤
+      ArithmeticFunction.cardDistinctFactors d + ArithmeticFunction.cardDistinctFactors m := by
+  simp only [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors,
+    Nat.primeFactors_mul hd hm]
+  exact Finset.card_union_le _ _
+
+/-- The shortened range: `⌊x/d⌋ ⩾ x/(2 (log x)^C)` when `d ⩽ q ⩽ (log x)^C`
+and `2(log x)^C ⩽ x`. -/
+theorem div_ge_of_le (x d q : ℕ) (P : ℝ) (hd : 1 ≤ d) (hdq : d ≤ q) (hqP : (q : ℝ) ≤ P)
+    (hP : 2 * P ≤ x) : (x : ℝ) / (2 * P) ≤ ((x / d : ℕ) : ℝ) := by
+  have hq0 : 0 < q := by omega
+  have hP0 : 0 < P := lt_of_lt_of_le (by exact_mod_cast hq0) hqP
+  have hxq : ((x / q : ℕ) : ℝ) ≤ ((x / d : ℕ) : ℝ) :=
+    Nat.cast_le.mpr (Nat.div_le_div_left hdq (by omega))
+  have hlt : x < q * (x / q + 1) := Nat.lt_mul_div_succ x hq0
+  have hlt' : (x : ℝ) < q * (((x / q : ℕ) : ℝ) + 1) := by exact_mod_cast hlt
+  have hq0' : (0 : ℝ) < q := by exact_mod_cast hq0
+  have h1 : (x : ℝ) / q - 1 ≤ ((x / q : ℕ) : ℝ) := by
+    rw [div_sub_one hq0'.ne', div_le_iff₀ hq0']
+    linarith
+  have h2 : (x : ℝ) / P ≤ (x : ℝ) / q :=
+    div_le_div_of_nonneg_left (Nat.cast_nonneg x) hq0' hqP
+  have h3 : (x : ℝ) / (2 * P) ≤ (x : ℝ) / P - 1 := by
+    have : (x : ℝ) / P - 1 - (x : ℝ) / (2 * P) = ((x : ℝ) - 2 * P) / (2 * P) := by
+      field_simp
+      ring
+    have h4 : 0 ≤ ((x : ℝ) - 2 * P) / (2 * P) := div_nonneg (by linarith) (by positivity)
+    linarith
+  linarith
+
+/-- `log ⌊x/d⌋ ⩾ (log x)/2` once `log 2 + C log log x ⩽ (log x)/2`. -/
+theorem half_log_le_log_div (x : ℕ) (C : ℝ) (X : ℝ) (hx : 0 < (x : ℝ))
+    (hL : 0 < Real.log x) (hX : (x : ℝ) / (2 * Real.log x ^ C) ≤ X)
+    (hE : Real.log 2 + C * Real.log (Real.log x) ≤ Real.log x / 2) :
+    Real.log x / 2 ≤ Real.log X := by
+  have hP : 0 < Real.log x ^ C := Real.rpow_pos_of_pos hL C
+  have hpos : 0 < (x : ℝ) / (2 * Real.log x ^ C) := by positivity
+  have h1 : Real.log ((x : ℝ) / (2 * Real.log x ^ C)) =
+      Real.log x - Real.log 2 - C * Real.log (Real.log x) := by
+    rw [Real.log_div hx.ne' (by positivity), Real.log_mul (by norm_num) hP.ne',
+      Real.log_rpow hL]
+    ring
+  have h2 := Real.log_le_log hpos hX
+  linarith
+
+/-- **The saving.** If `log X ⩾ L/2`, `X ⩽ x`, `L ⩾ 1` and
+`θ(J+1) + A ⩽ J + 1`, then `K X (L^θ)^{J+1}/(log X)^{J+1} ⩽ 2^{J+1} K x/L^A`. -/
+theorem saving_le (K X x L θ A : ℝ) (J : ℕ) (hK : 0 ≤ K) (hX0 : 0 ≤ X) (hXx : X ≤ x)
+    (hL1 : 1 ≤ L) (hlX : L / 2 ≤ Real.log X)
+    (hexp : θ * ((J : ℝ) + 1) + A ≤ (J : ℝ) + 1) :
+    K * X * (L ^ θ) ^ (J + 1) / Real.log X ^ (J + 1) ≤ K * 2 ^ (J + 1) * x / L ^ A := by
+  have hL0 : 0 < L := by linarith
+  have hLθ : 0 ≤ L ^ θ := Real.rpow_nonneg hL0.le θ
+  have hhalf : 0 < L / 2 := by linarith
+  have hden : (L / 2) ^ (J + 1) ≤ Real.log X ^ (J + 1) := pow_le_pow_left₀ hhalf.le hlX _
+  have hLA : 0 < L ^ A := Real.rpow_pos_of_pos hL0 A
+  have hkey : (L ^ θ) ^ (J + 1) * L ^ A ≤ L ^ (J + 1) := by
+    rw [← Real.rpow_natCast (L ^ θ), ← Real.rpow_mul hL0.le, ← Real.rpow_add hL0,
+      ← Real.rpow_natCast L]
+    apply Real.rpow_le_rpow_of_exponent_le hL1
+    push_cast
+    linarith
+  have hnum : 0 ≤ K * X * (L ^ θ) ^ (J + 1) := by positivity
+  calc K * X * (L ^ θ) ^ (J + 1) / Real.log X ^ (J + 1)
+      ≤ K * X * (L ^ θ) ^ (J + 1) / (L / 2) ^ (J + 1) :=
+        div_le_div_of_nonneg_left hnum (by positivity) hden
+    _ ≤ K * x * (L ^ θ) ^ (J + 1) / (L / 2) ^ (J + 1) := by
+        apply div_le_div_of_nonneg_right _ (by positivity)
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hXx hK) (by positivity)
+    _ = K * 2 ^ (J + 1) * x * ((L ^ θ) ^ (J + 1) / L ^ (J + 1)) := by
+        rw [div_pow]
+        field_simp
+    _ ≤ K * 2 ^ (J + 1) * x * (1 / L ^ A) := by
+        apply mul_le_mul_of_nonneg_left _ (by
+          have : (0 : ℝ) ≤ x := hX0.trans hXx
+          positivity)
+        rw [div_le_div_iff₀ (by positivity) hLA, one_mul]
+        exact hkey
+    _ = K * 2 ^ (J + 1) * x / L ^ A := by ring
+
+end Eventual
+
+section MoebiusSide
+
+/-! ## WS2 The Möbius side: Corollary 13.4 from Theorem 13.2 and the prime input -/
+
+/-- The reduced class sum, as a complex class sum of `1_{(r,n₀)=1} μ(r)`. -/
+theorem moebiusAP_cast (X q a n₀ : ℕ) :
+    ((moebiusAP X q a n₀ : ℝ) : ℂ) =
+      ∑ r ∈ (Finset.Icc 1 X).filter (fun r => r ≡ a [MOD q]),
+        (if Nat.Coprime r n₀ then (ArithmeticFunction.moebius r : ℂ) else 0) := by
+  unfold moebiusAP
+  rw [← Finset.filter_filter, Finset.sum_filter (fun r => Nat.Coprime r n₀), Complex.ofReal_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  split_ifs <;> simp
+
+/-- Exponent arithmetic: `(1 − ε/4)(1 + ε/8) ⩽ 1 − ε/8`. -/
+theorem exponent_range (ε : ℝ) : (1 - ε / 4) * (1 + ε / 8) ≤ 1 - ε / 8 := by
+  nlinarith [sq_nonneg ε]
+
+/-- Exponent arithmetic: `1 − ε/2 ⩽ (1 − ε/4)²`. -/
+theorem exponent_omega (ε : ℝ) : 1 - ε / 2 ≤ (1 - ε / 4) * (1 - ε / 4) := by
+  nlinarith [sq_nonneg ε]
+
+/-- Exponent arithmetic: `C ⩽ (1 − ε/4)·2C` for `C ⩾ 0`, `ε ⩽ 2`. -/
+theorem exponent_modulus (C ε : ℝ) (hC : 0 ≤ C) (hε : ε ≤ 2) :
+    C ≤ (1 - ε / 4) * (2 * C) := by
+  nlinarith
+
+/-- Exponent arithmetic: `(1 − ε/4)(J + 1) + A ⩽ J + 1` when `J ⩾ 4A/ε`. -/
+theorem exponent_saving (A ε : ℝ) (J : ℕ) (hε : 0 < ε) (hJA : 4 * A / ε ≤ J) :
+    (1 - ε / 4) * ((J : ℝ) + 1) + A ≤ (J : ℝ) + 1 := by
+  have h1 : A ≤ ε / 4 * J := by
+    have := mul_le_mul_of_nonneg_left hJA (by linarith : (0 : ℝ) ≤ ε / 4)
+    rwa [show ε / 4 * (4 * A / ε) = A by field_simp] at this
+  nlinarith
+
+/-- **The range of Theorem 13.2** — with `log Q = L^{1−ε/4}`,
+`e^{(log Q)^{1+ε/8}} ⩽ X` once `log X ⩾ L/2` and `L ⩾ 2^{8/ε}`. -/
+theorem range_ok (L ε X : ℝ) (hε : 0 < ε) (hL1 : 1 ≤ L) (hL8 : (2 : ℝ) ^ (1 / (ε / 8)) ≤ L)
+    (hX0 : 0 < X) (hlogX : L / 2 ≤ Real.log X) :
+    Real.exp ((L ^ (1 - ε / 4)) ^ (1 + ε / 8)) ≤ X := by
+  have hL0 : 0 < L := by linarith
+  rw [← Real.rpow_mul hL0.le]
+  have h1 : L ^ ((1 - ε / 4) * (1 + ε / 8)) ≤ L ^ (1 - ε / 8) :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (exponent_range ε)
+  have hsp : L ^ (1 - ε / 8) * L ^ (ε / 8) = L := by
+    rw [← Real.rpow_add hL0]
+    simp
+  have h8 := two_le_rpow_of_le L (ε / 8) (by linarith) hL8
+  have hpos : 0 ≤ L ^ (1 - ε / 8) := Real.rpow_nonneg hL0.le _
+  have h3 := mul_le_mul_of_nonneg_left h8 hpos
+  have h2 : L ^ (1 - ε / 8) ≤ L / 2 := by linarith
+  calc Real.exp (L ^ ((1 - ε / 4) * (1 + ε / 8)))
+      ≤ Real.exp (Real.log X) := Real.exp_le_exp.mpr (h1.trans (h2.trans hlogX))
+    _ = X := Real.exp_log hX0
+
+/-- **The modulus condition at every `w ⩾ Q`** — `q₁ ⩽ (log w)^{2C}`. -/
+theorem modulus_ok (L C ε w : ℝ) (q₁ q : ℕ) (hL1 : 1 ≤ L) (hC : 0 ≤ C) (hε2 : ε ≤ 1 / 2)
+    (hq₁q : q₁ ≤ q) (hqC : (q : ℝ) ≤ L ^ C) (hlw : L ^ (1 - ε / 4) ≤ Real.log w) :
+    (q₁ : ℝ) ≤ Real.log w ^ (2 * C) := by
+  have hL0 : 0 < L := by linarith
+  have h1 : (q : ℝ) ≤ L ^ ((1 - ε / 4) * (2 * C)) :=
+    hqC.trans (Real.rpow_le_rpow_of_exponent_le hL1 (exponent_modulus C ε hC (by linarith)))
+  rw [Real.rpow_mul hL0.le] at h1
+  have h2 : (L ^ (1 - ε / 4)) ^ (2 * C) ≤ Real.log w ^ (2 * C) :=
+    Real.rpow_le_rpow (Real.rpow_nonneg hL0.le _) hlw (by linarith)
+  have h3 : (q₁ : ℝ) ≤ q := Nat.cast_le.mpr hq₁q
+  linarith
+
+/-- **The `ω` condition at every `w ⩾ Q`** — `ω(dm) ⩽ exp{(log w)^{1−ε/4}}`,
+from `ω(d) ⩽ 2L` and `ω(m) ⩽ exp{L^{1−ε}}`. -/
+theorem omega_ok (L ε w : ℝ) (d m : ℕ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hL512 : 512 ≤ L)
+    (hL2 : (2 : ℝ) ^ (1 / (ε / 2)) ≤ L) (hd : d ≠ 0) (hm : m ≠ 0)
+    (hωd : (ArithmeticFunction.cardDistinctFactors d : ℝ) ≤ 2 * L)
+    (hωm : (ArithmeticFunction.cardDistinctFactors m : ℝ) ≤ Real.exp (L ^ (1 - ε)))
+    (hlw : L ^ (1 - ε / 4) ≤ Real.log w) :
+    (ArithmeticFunction.cardDistinctFactors (d * m) : ℝ) ≤
+      Real.exp (Real.log w ^ (1 - ε / 4)) := by
+  have hL0 : 0 < L := by linarith
+  have hL1 : 1 ≤ L := by linarith
+  have hωdm : (ArithmeticFunction.cardDistinctFactors (d * m) : ℝ) ≤
+      (ArithmeticFunction.cardDistinctFactors d : ℝ) +
+        ArithmeticFunction.cardDistinctFactors m := by
+    exact_mod_cast cardDistinctFactors_mul_le d m hd hm
+  have hsum := two_mul_add_exp_le L ε hε hε2 hL512 hL2
+  have hexp1 : L ^ (1 - ε / 2) ≤ (L ^ (1 - ε / 4)) ^ (1 - ε / 4) := by
+    rw [← Real.rpow_mul hL0.le]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (exponent_omega ε)
+  have hexp2 : (L ^ (1 - ε / 4)) ^ (1 - ε / 4) ≤ Real.log w ^ (1 - ε / 4) :=
+    Real.rpow_le_rpow (Real.rpow_nonneg hL0.le _) hlw (by linarith)
+  have hfin : Real.exp (L ^ (1 - ε / 2)) ≤ Real.exp (Real.log w ^ (1 - ε / 4)) :=
+    Real.exp_le_exp.mpr (hexp1.trans hexp2)
+  linarith
+
+/-- **The sizes at scale `x`.** With `L = log x ⩾ max(512, (8C)²)` and
+`d ⩽ q ⩽ L^C`: `d ⩽ x`, `⌊x/d⌋ > 0` and `log⌊x/d⌋ ⩾ L/2`. -/
+theorem sizes_ok (x d q : ℕ) (C : ℝ) (hC : 1 ≤ C) (hx0 : (0 : ℝ) < x)
+    (hL512 : 512 ≤ Real.log x) (hL8C : (8 * C) ^ 2 ≤ Real.log x) (hd1 : 1 ≤ d) (hdq : d ≤ q)
+    (hqC : (q : ℝ) ≤ Real.log x ^ C) :
+    d ≤ x ∧ (0 : ℝ) < ((x / d : ℕ) : ℝ) ∧ Real.log x / 2 ≤ Real.log ((x / d : ℕ) : ℝ) := by
+  have hL0 : 0 < Real.log x := by linarith
+  have hE2 := log_two_add_mul_log_le C (Real.log x) (by linarith) hL8C (by linarith)
+  have hPpos : 0 < Real.log x ^ C := Real.rpow_pos_of_pos hL0 C
+  have hP : 2 * Real.log x ^ C ≤ (x : ℝ) := by
+    have h1 : Real.log (2 * Real.log x ^ C) ≤ Real.log x := by
+      rw [Real.log_mul (by norm_num) hPpos.ne', Real.log_rpow hL0]
+      linarith
+    exact (Real.log_le_log_iff (by positivity) hx0).mp h1
+  have hdx : (d : ℝ) ≤ x := (Nat.cast_le.mpr hdq).trans (by linarith)
+  have hXlow := div_ge_of_le x d q _ hd1 hdq hqC hP
+  have hlogX := half_log_le_log_div x C _ hx0 hL0 hXlow hE2
+  have hX0 : (0 : ℝ) < ((x / d : ℕ) : ℝ) := by
+    by_contra hneg
+    have h0 : ((x / d : ℕ) : ℝ) = 0 := le_antisymm (not_lt.mp hneg) (Nat.cast_nonneg _)
+    rw [h0, Real.log_zero] at hlogX
+    linarith
+  exact ⟨by exact_mod_cast hdx, hX0, hlogX⟩
+
+/-- **One reduced modulus.** For `d = (a, q)`, every character mod `q/d`
+gives a twisted sum of `1_{(r,dm)=1} μ` up to `⌊x/d⌋` of size at most
+`K⌊x/d⌋(L^{1−ε/4})^{J+1}/(log⌊x/d⌋)^{J+1}`, and so does the reduced class
+sum. -/
+theorem reduced_le (K : ℝ) (Cf : ℝ → ℝ) (J : ℕ) (C ε L : ℝ) (x d q a m : ℕ)
+    (hK : ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) (Q : ℝ), 2 ≤ Q →
+      (∀ A : ℝ, 0 < A → ∀ w : ℝ, Q ≤ w →
+        ‖primeSumDev q χ n₀ w‖ ≤ Cf A * w / Real.log w ^ A) →
+      ∀ X : ℕ, Real.exp (Real.log Q ^ (1 + ε / 8)) ≤ X → 1 ≤ Real.log X →
+        ‖∑ n ∈ Finset.Icc 1 X, twistedMoebius q χ n₀ n‖ ≤
+          K * X * Real.log Q ^ (J + 1) / Real.log X ^ (J + 1))
+    (hCf : ∀ A : ℝ, 0 < A → ∀ w : ℝ, 2 ≤ w →
+      ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ),
+        1 ≤ q → 1 ≤ n₀ → (q : ℝ) ≤ Real.log w ^ (2 * C) →
+        (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) ≤
+          Real.exp (Real.log w ^ (1 - ε / 4)) →
+        ‖primeSumDev q χ n₀ w‖ ≤ Cf A * w / Real.log w ^ A)
+    (hC : 1 ≤ C) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hL512 : 512 ≤ L)
+    (hL8 : (2 : ℝ) ^ (1 / (ε / 8)) ≤ L) (hL2 : (2 : ℝ) ^ (1 / (ε / 2)) ≤ L)
+    (hd1 : 1 ≤ d) (hdq : d ≤ q) (hm : 1 ≤ m) (hcop : Nat.Coprime a (q / d)) [NeZero (q / d)]
+    (hqC : (q : ℝ) ≤ L ^ C) (hωd : (ArithmeticFunction.cardDistinctFactors d : ℝ) ≤ 2 * L)
+    (hω : (ArithmeticFunction.cardDistinctFactors m : ℝ) ≤ Real.exp (L ^ (1 - ε)))
+    (hX0 : (0 : ℝ) < ((x / d : ℕ) : ℝ)) (hlogX : L / 2 ≤ Real.log ((x / d : ℕ) : ℝ)) :
+    |moebiusAP (x / d) (q / d) a (d * m)| ≤
+      K * ((x / d : ℕ) : ℝ) * (L ^ (1 - ε / 4)) ^ (J + 1) /
+        Real.log ((x / d : ℕ) : ℝ) ^ (J + 1) := by
+  have hL1 : 1 ≤ L := by linarith
+  have hθ0 : 0 < 1 - ε / 4 := by linarith
+  have hLθ : 1 ≤ L ^ (1 - ε / 4) := Real.one_le_rpow hL1 hθ0.le
+  have hQ2 : (2 : ℝ) ≤ Real.exp (L ^ (1 - ε / 4)) := by
+    have := Real.add_one_le_exp (L ^ (1 - ε / 4))
+    linarith
+  have hlogQ : Real.log (Real.exp (L ^ (1 - ε / 4))) = L ^ (1 - ε / 4) := Real.log_exp _
+  have hq₁ : 1 ≤ q / d := Nat.div_pos hdq hd1
+  have hdm1 : 1 ≤ d * m := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
+  have hdev : ∀ χ : DirichletCharacter ℂ (q / d), ∀ A' : ℝ, 0 < A' → ∀ w : ℝ,
+      Real.exp (L ^ (1 - ε / 4)) ≤ w →
+      ‖primeSumDev (q / d) χ (d * m) w‖ ≤ Cf A' * w / Real.log w ^ A' := by
+    intro χ A' hA' w hw
+    have hlw : L ^ (1 - ε / 4) ≤ Real.log w := by
+      rw [← hlogQ]
+      exact Real.log_le_log (Real.exp_pos _) hw
+    exact hCf A' hA' w (hQ2.trans hw) (q / d) χ (d * m) hq₁ hdm1
+      (modulus_ok L C ε w (q / d) q hL1 (by linarith) hε2 (Nat.div_le_self _ _) hqC hlw)
+      (omega_ok L ε w d m hε hε2 hL512 hL2 (by omega) (by omega) hωd hω hlw)
+  have hXQ : Real.exp (Real.log (Real.exp (L ^ (1 - ε / 4))) ^ (1 + ε / 8)) ≤
+      ((x / d : ℕ) : ℝ) := by
+    rw [hlogQ]
+    exact range_ok L ε _ hε hL1 hL8 hX0 hlogX
+  have hlX1 : 1 ≤ Real.log ((x / d : ℕ) : ℝ) := by linarith
+  have hB : ∀ χ : DirichletCharacter ℂ (q / d),
+      ‖∑ r ∈ Finset.Icc 1 (x / d),
+          (if Nat.Coprime r (d * m) then (ArithmeticFunction.moebius r : ℂ) else 0) * χ r‖ ≤
+        K * ((x / d : ℕ) : ℝ) * (L ^ (1 - ε / 4)) ^ (J + 1) /
+          Real.log ((x / d : ℕ) : ℝ) ^ (J + 1) := by
+    intro χ
+    rw [← sum_twistedMoebius, ← hlogQ]
+    exact hK (q / d) χ (d * m) _ hQ2 (hdev χ) (x / d) hXQ hlX1
+  have hcls := norm_sum_class_le (q / d) a hcop (Finset.Icc 1 (x / d)) _ _ hB
+  rw [← moebiusAP_cast, Complex.norm_real, Real.norm_eq_abs] at hcls
+  exact hcls
+
+/-- **Corollary 13.4 from Theorem 13.2 and the prime input** (the intermediate
+endpoint). The frozen `corollary13_4_obligation` (Brief 66), proved as stated
+from `theorem13_2_obligation` and `primeInputForThm13_2`.
+
+**Conditional**, on both hypotheses. `primeInputForThm13_2` is proved from
+Siegel–Walfisz in `primeInputForThm13_2_of_siegelWalfisz`; the final endpoint
+is `corollary13_4_of_theorem13_2`. This intermediate form is not the final one.
+
+**Route: the book's proof** (book page 135).
+- Reduce through `d = (a, q)` (`abs_moebiusAP_le`).
+- Expand the class `r ≡ a/d (mod q/d)` in characters (`norm_sum_class_le`).
+- Apply Theorem 13.2 to `f = 1_{(n,dm)=1} μ χ` (`twistedMoebius_sum_le`),
+  with `κ = −1_{χ=χ₀}` and `k = 1`.
+- Feed (13.1) from the prime input at every `w ⩾ Q` (`primeInput_all_scales`).
+
+**Parameters**, for the target `A, C ⩾ 1`, `0 < ε ⩽ 1/2`:
+- `log Q = (log x)^θ` with `θ = 1 − ε/4`;
+- the prime input at `M = 2C`, `δ = ε/4`;
+- Theorem 13.2 at `ε′ = ε/8` and `J = ⌈4A/ε⌉`.
+
+These differ from the book's (it takes `log Q` from `q` and `ω(m)` directly);
+the formal choice makes every range check a monotone inequality in `log x`.
+The book's check is at `x`, while Theorem 13.2 is applied at `x/d`; here
+`log⌊x/d⌋ ⩾ (log x)/2` is proved (`half_log_le_log_div`). Constant:
+`2^{J+1} K + 1`, with `K` from Theorem 13.2. Threshold:
+`log x ⩾ max(512, (8C)², 2^{8/ε}, 2^{4/ε})`.
+
+Not the Sophie Germain conjecture and not evidence for it. -/
+theorem corollary13_4_of_theorem13_2_and_primeInput
+    (h₁ : theorem13_2_obligation) (h₂ : primeInputForThm13_2) :
+    SmallConductor.corollary13_4_obligation := by
+  intro A C ε hA hC hε hε2
+  obtain ⟨Cf, hCf⟩ := primeInput_all_scales h₂ (2 * C) (ε / 4) (by linarith) (by linarith)
+  obtain ⟨J, hJdef⟩ : ∃ J : ℕ, J = ⌈4 * A / ε⌉₊ := ⟨_, rfl⟩
+  have hJ1 : 1 ≤ J := by
+    rw [hJdef]
+    exact Nat.ceil_pos.mpr (by positivity)
+  have hJA : 4 * A / ε ≤ J := by
+    rw [hJdef]
+    exact Nat.le_ceil _
+  obtain ⟨K, hK0, hK⟩ := twistedMoebius_sum_le h₁ (ε / 8) J Cf (by linarith) hJ1
+  obtain ⟨Ls, hLsdef⟩ : ∃ Ls : ℝ, Ls = max (max 512 ((8 * C) ^ 2))
+      (max ((2 : ℝ) ^ (1 / (ε / 8))) ((2 : ℝ) ^ (1 / (ε / 2)))) := ⟨_, rfl⟩
+  refine ⟨K * 2 ^ (J + 1) + 1, by positivity, ⌈Real.exp Ls⌉₊, ?_⟩
+  intro x hx q a m hq hqC hm hω
+  have hxe : Real.exp Ls ≤ (x : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hx)
+  have hx0 : (0 : ℝ) < x := (Real.exp_pos _).trans_le hxe
+  have hLs : Ls ≤ Real.log x := (Real.le_log_iff_exp_le hx0).mpr hxe
+  rw [hLsdef] at hLs
+  have hL512 : 512 ≤ Real.log x := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hLs
+  have hL8C : (8 * C) ^ 2 ≤ Real.log x :=
+    le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hLs
+  have hL8 : (2 : ℝ) ^ (1 / (ε / 8)) ≤ Real.log x :=
+    le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hLs
+  have hL2 : (2 : ℝ) ^ (1 / (ε / 2)) ≤ Real.log x :=
+    le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hLs
+  change |moebiusAP x q a m| ≤ _
+  refine (abs_moebiusAP_le x q a m hq).trans ?_
+  have hd1 : 1 ≤ Nat.gcd a q := Nat.gcd_pos_of_pos_right _ hq
+  have hdq : Nat.gcd a q ≤ q := Nat.gcd_le_right _ hq
+  have hcop : Nat.Coprime (a / Nat.gcd a q) (q / Nat.gcd a q) :=
+    Nat.coprime_div_gcd_div_gcd hd1
+  have : NeZero (q / Nat.gcd a q) := ⟨by have := Nat.div_pos hdq hd1; omega⟩
+  obtain ⟨hdx, hX0, hlogX⟩ := sizes_ok x (Nat.gcd a q) q C hC hx0 hL512 hL8C hd1 hdq hqC
+  have hωd : (ArithmeticFunction.cardDistinctFactors (Nat.gcd a q) : ℝ) ≤ 2 * Real.log x :=
+    SmallConductor.cardDistinctFactors_le_two_log _ x hd1 hdx
+  refine (reduced_le K Cf J C ε (Real.log x) x (Nat.gcd a q) q (a / Nat.gcd a q) m hK hCf
+    hC hε hε2 hL512 hL8 hL2 hd1 hdq hm hcop hqC hωd hω hX0 hlogX).trans ?_
+  refine (saving_le K _ x (Real.log x) (1 - ε / 4) A J hK0 hX0.le
+    (Nat.cast_le.mpr (Nat.div_le_self _ _)) (by linarith) hlogX
+    (exponent_saving A ε J hε hJA)).trans ?_
+  apply div_le_div_of_nonneg_right _ (Real.rpow_pos_of_pos (by linarith) A).le
+  exact mul_le_mul_of_nonneg_right (by linarith) hx0.le
+
+end MoebiusSide
+
+
 
 
 end MoebiusProgressions
