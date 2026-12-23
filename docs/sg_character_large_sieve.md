@@ -7487,3 +7487,58 @@ the window is `x < p ⩽ 2x`, the library's `primesIn x`, and the values are
   (Brief 73), with `F = 2e^γF₀`.
 
 **The normalisation closes; the stop rule does not trigger.**
+
+### §32.2 The registered switched distribution (WS1)
+
+`switchedDistribution_obligation`
+(`lean/PsiQ2/SophieGermain/LowerBound/SwitchedDistribution.lean`):
+- **Statement.** For `j = 0, 1` (the paper's `T₁`, `T₂`) and every `A > 0`, eventually
+  in `x`,
+  `Σ_{r ⩽ x^{499/1000}, r squarefree} |Σ_{m∈[2x+3,4x+3), m≡1 (2r)} a_j(x, m) − W_j^{(r)}(x)/φ(2r)| ⩽ x/(log x)^A`.
+- **The weights.** `a_j(x, m) = #switchedTriples j x m`, which is
+  `chenTriplesSmall`/`chenTriplesLarge` at `z = ⌈x^{1/10}⌉`,
+  `y = ⌈x^{997/3000}⌉`, `N = 4x + 3`. `W_j^{(r)}` is the sum over `m`
+  coprime to `r`.
+- **The class condition.** With `m = 2n + 3`, `m ≡ 1 (mod 2r)` is `r ∣ n + 1`
+  (`modEq_one_iff_dvd`).
+
+**Changes from the reviewer's proposed form.** None in substance. The index `j`
+runs over `Fin 2 = {0, 1}`, with `0 ↔ T₁` and `1 ↔ T₂`.
+
+**Relation to Hypothesis 6.3(2)** ([MS2017] p. 15), as printed at this
+instance. For odd `r` the two agree in substance, with four differences:
+1. **Absolute values summed over `r`.** The print uses a well-factorable
+   weight `λ_r`. The absolute-value form is what the linear sieve's Axiom 3
+   consumes, and it is a strengthening.
+2. **The triple weighting `a_j`.** The print uses the indicator of `B_j`; the
+   two differ by `o(x/log x)` (§32.1 item 1).
+3. **The main term over the `m` coprime to `r`.** This is what orthogonality
+   mod `2r` produces. The print's main term is the total `X_j/φ_{L₂}(r)`. The
+   difference comes from the `m` sharing a prime `q ∈ [x^{1/10}, x^{1/6})`
+   with `r`, which is negligible.
+4. **The saving and the moduli.** The saving is `(log x)^{−A}` for every `A`
+   rather than `(log x)^{−10}`, and the moduli are all squarefree `r`, even
+   included, rather than odd `r` only.
+
+`almostPrimeDistribution_obligation` is neither edited nor re-registered.
+
+**Numerical sanity check** (`scripts/brief75_switched_sanity.py`; evidence only,
+no proof depends on it). For each squarefree `r ⩽ 200` it compares the class sum
+against the registered main term `W_j^{(r)}/φ(2r)`, and against the wrong main term
+`W_j^{(r)}/φ(r)` for contrast.
+
+| `x` | `j` | `W_j` | `W_j/(2x/log x)` | max relative discrepancy, `1/φ(2r)` | `Σ_r` discrepancy / `W_j`, `1/φ(2r)` | max relative discrepancy, `1/φ(r)` | `Σ_r` discrepancy / `W_j`, `1/φ(r)` |
+|---|---|---|---|---|---|---|---|
+| `10⁶` | `T₁` | 80700 | 0.5575 | 0.0745 (`r = 187`) | 0.0256 | 0.5201 | 1.4706 |
+| `10⁶` | `T₂` | 2713 | 0.0187 | 0.5926 (`r = 167`) | 0.2123 | 0.7162 | 1.7480 |
+| `10⁷` | `T₁` | 622782 | 0.5019 | 0.0128 (`r = 191`) | 0.0053 | 0.5049 | 1.5106 |
+| `10⁷` | `T₂` | 15819 | 0.0127 | 0.2468 (`r = 199`) | 0.0573 | 0.5949 | 1.6057 |
+
+The registered main term fits the data, and its discrepancies shrink from `10⁶`
+to `10⁷`. The wrong term `1/φ(r)` is off by about 150% in total. `W₁/(2x/log x)`
+at `10⁷` (0.502) is close to `δ₁(1/1000) ≈ 0.499` (quadrature).
+
+`W₂` is far above its limiting density `δ₂(1/1000) ≈ 4·10⁻⁵` at these sizes. The
+region `p₁ ⩾ x^{1/3−ε}`, `p₁p₂² ⩽ 4x + 3` has logarithmic width about
+`log 4/(3 log x) ≈ 0.029` at `x = 10⁷`, far more than `ε = 0.001`. This is a
+finite-`x` boundary effect; the density bound of WS2 is asymptotic.
