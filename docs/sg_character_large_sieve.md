@@ -7542,3 +7542,111 @@ at `10⁷` (0.502) is close to `δ₁(1/1000) ≈ 0.499` (quadrature).
 region `p₁ ⩾ x^{1/3−ε}`, `p₁p₂² ⩽ 4x + 3` has logarithmic width about
 `log 4/(3 log x) ≈ 0.029` at `x = 10⁷`, far more than `ε = 0.001`. This is a
 finite-`x` boundary effect; the density bound of WS2 is asymptotic.
+
+### §32.3 What is proved (WS2–WS5)
+
+**WS2, `SwitchedMass.lean`, conditional on `siegelWalfisz_obligation`.**
+- `switchedMass_le`: for `j = 0, 1` and every `η > 0`, eventually
+  `W_j(x) ⩽ (D_j + η)·2x/log x`, with `D₀ = 23/40` and `D₁ = 7/5000`
+  (`switchedDensityBound`).
+  - The triples are grouped by `(p₁, p₂)` in boxes `[x^{a_i}, x^{a_{i+1}}) ×
+    [x^{b_k}, x^{b_{k+1}})` of side `1/200` in the exponent.
+  - In each fibre the count of `p₃` with `2x + 3 ⩽ p₁p₂p₃ < 4x + 3` is at most
+    `(1 + η)(2x/(p₁p₂))/log(x/(p₁p₂))` (`fiberCount_le`, from the θ-form of
+    Siegel–Walfisz at `q = 1`).
+  - The `p₁`, `p₂` sums are Brief 74's power-range sums. The box sums are then
+    explicit rationals (`gridSum0_le`, `gridSum1_le`).
+- `switchedW_ge`: eventually `c·x/log x ⩽ W_j(x)` for some `c > 0`, from one box
+  in each region.
+
+**WS3, `SwitchedSieve.lean`, conditional on all three named hypotheses.**
+- The switched sequence `seqB j x k = a_j(2k + 1)` on `k ∈ [x + 1, 2x]`, sifted
+  by all primes below `x^{1/6}`, 2 included, with `δ(2) = 1/2` and
+  `δ(p) = 1/(p − 1)` (`deltaSw`, `prod_deltaSw : Π_{p|d} δ(p) = 1/φ(2d)`).
+- `switchedT_le_siftedSum`: `T_j(x) = Σ_{p∈primesIn x} a_j(2p + 1)` is at most
+  the sifted sum.
+- `linearSieveHyp_switched`: the family satisfies the linear sieve's hypotheses
+  at `s = 2.994`, level `x^{499/1000}`, with `X = W_j`.
+  - Axiom 3 comes from `switchedDistribution_obligation`.
+  - The main terms over the `m` coprime to `r` are replaced by `W_j/φ(2r)` at a
+    cost `≪ x^{29/30} log x` (`correction_eventually`), since every prime factor
+    of a counted `m` is at least `x^{1/10}` and `a_j ⩽ 9`.
+- `switched_upper`: for every `η > 0`, eventually
+  `T_j(x) ⩽ W_j(x)·V(P₂)·(2e^γF₀(2.994) + η)`.
+
+**WS4.** `switched_upper_normalised`: for every `η > 0`, eventually
+`T_j(x) ⩽ X₁V₁(x^{1/10})·(2e^γ·(3/5)F₀(2.994)·D_j + η)`. This uses
+`sieveV_P2 : V(P₂) = ½V₁(x^{1/6})`, Brief 74's `V1_ratio_tendsto_chen`, WS2's
+`switchedMass_le` and `X₁ ⩾ x/((1 + ε) log x)`.
+
+**WS5, `ChenDyadic.lean`.**
+- `chenMarginD_ge` (no premises):
+  `2f₀(4.99) − ∫_{1/10}^{997/3000} F₀(4.99 − 10t)/t dt − (6/5)F₀(2.994)(D₀/2 + D₁) ⩾ 1/100`.
+  It uses Brief 73's rational enclosures; the value reached is about `0.0101`.
+- `dyadicWeighted_ge` (no premises): `2S₁ − S₂ − T₁ − 2T₂ ⩽ Σ_{p} w(2p + 1)`.
+  - The sum is over `S₁`'s support (`dyadicSupport`).
+  - `w` is Brief 50's `chenWeight2` at `z = ⌈x^{1/10}⌉`, `y = ⌈x^{997/3000}⌉`,
+    `N = 4x + 3`.
+  - The small-prime counts sum exactly to Brief 74's `S2` (`sum_smallCount_eq_S2`).
+  - The triple counts over the support are at most the switched sums over all of
+    `primesIn x`.
+- `card_dyadicExc_le` (no premises): the exceptions `q² | 2p + 1`,
+  `q ∈ [z, y)` prime, number at most `(4x + 1)/(z − 1)`, by the injection
+  `p ↦ 2p + 1` into Brief 48's `chenExceptions (2x)`.
+- `V1_zChen_ge` (no premises): `V₁(x^{1/10}) ⩾ c₀/log x`, from Brief 72's `V_ge`.
+- `dyadic_positive` (all three named hypotheses): eventually
+  `2·#exceptions < Σ_p w(2p + 1)`.
+- `exists_prime_almostPrime_two_mul_add_one_of_linearSieve` (all three named
+  hypotheses): `∀ P₀, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2p + 1)`.
+  - Some non-exceptional `p` in the support has positive weight.
+  - `chenWeight2_pos_isAlmostPrime` applies with `N < z·y³`
+    (`NS_lt_zN_mul_yN_cube`, since `1/10 + 3·997/3000 > 201/200`).
+
+The frozen `p ⩽ x` chain of Briefs 48–50 (`ConditionalChen`,
+`chenL3MissingSpan`) is not touched. The dyadic chain is separate.
+
+### §32.4 Differences from the spec, and the margin budget
+
+1. **The densities `D_j` instead of `δ_j`.** WS2 proves the upper bounds
+   `D₀ = 23/40` (box sum `0.5747…`, against `δ₁(1/1000) ≈ 0.499`) and
+   `D₁ = 7/5000` (box sum `0.00139…`, against `δ₂(1/1000) ⩽ 4.1·10⁻⁵`), not the
+   limits `δ_j`. The positivity is therefore proved against the margin with `D_j`
+   (`chenMarginD_ge ⩾ 1/100`), not against `2M(1/1000) ⩾ 1/50`.
+   - The cost of the replacement is `(6/5)F₀(2.994)((D₀ − δ₁)/2 + (D₁ − δ₂))`,
+     about `0.016` in floating point.
+   - `ε = 1/1000` and every threshold of Briefs 73–74 are unchanged.
+2. **The lower bound for `W_j`.** WS3 says `W_j ⩾ x^{1/2}` would suffice. It
+   does not: Brief 74's `size_transfer` needs `W_j ⩾ c·x/log x`, to compare
+   `x/(log x)^{A+2}` with `W_j/(log W_j)^A`. `switchedW_ge` proves that bound.
+3. **The η budget.** With the common factor `X₁V₁(x^{1/10})·2e^γ` taken out:
+   - the main and small terms (`chenMainSmall_combined`) lose `1/400`;
+   - the three switched bounds (`T₁` once, `T₂` twice) lose `3·(1/1200) = 1/400`;
+   - the total is `1/200`, below the spec's budget of `1/50`, and below the
+     proved `1/100` of the `D_j` margin.
+
+   What remains, `1/200`, gives `Σ w ⩾ X₁V₁·2e^γ/200 ⩾ c₀·2e^γ·x/(400(log x)²)`,
+   which beats `2(4x + 1)/(x^{1/10} − 1)` eventually (`exc_small`).
+
+### §32.5 The register (the §31.3 successor)
+
+- `switchedDistribution_obligation` is registered, with audit status **open**.
+  It is to be derived from `siegelWalfisz_obligation` in Brief 76.
+- `switchedMass_le` and `switchedW_ge` have premises exactly
+  `[siegelWalfisz_obligation]`.
+- `switched_upper`, `switched_upper_normalised`, `dyadic_positive` and the
+  endpoint have premises exactly
+  `[linearSieve_obligation, siegelWalfisz_obligation, switchedDistribution_obligation]`.
+  In the closures of the last two, `pntLogPowerError`, `primeInputForThm13_2`,
+  `theorem13_2_obligation`, `corollary13_4_obligation` and
+  `smallConductorInput_obligation` appear only as proved statements, and nothing
+  is unjustified.
+- `chenMarginD_ge`, `dyadicWeighted_ge` and `card_dyadicExc_le` have no premises.
+- No existing obligation changes status. `almostPrimeDistribution_obligation`
+  and `chenL3MissingSpan` are unchanged.
+
+**What this is and is not.** The endpoint is the analogue of Chen's theorem for
+`2p + 1` (infinitely many primes `p` with `2p + 1` a `P₂`), a known result. Here
+it is conditional on three named hypotheses, none proved in this project. It is
+not a statement about Sophie Germain primes, for which `2p + 1` must be prime,
+and not evidence for their infinitude. The Brun survivor bound remains the
+project's only unconditional lower-bound result.

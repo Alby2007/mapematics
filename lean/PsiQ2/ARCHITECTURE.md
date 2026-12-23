@@ -713,6 +713,24 @@ and `chenMainSmall_combined`. Both assume `linearSieve_obligation` and
 `Audit/ObligationAuditBrief74.lean` lists the headlines for the obligation
 audit.
 
+`SwitchedDistribution.lean` (Brief 75, conditional file) defines the switched
+weights `switchedA` (triples of `T₁`, `T₂` at `z = ⌈x^{1/10}⌉`,
+`y = ⌈x^{997/3000}⌉`, `N = 4x + 3`), their classes `m ≡ 1 (mod 2r)` and the
+remainder sum `switchedRemSum`, and registers `switchedDistribution_obligation`.
+`SwitchedMass.lean` proves the density bound `switchedMass_le` (explicit
+`D₀ = 23/40`, `D₁ = 7/5000`, by generated box sums `grid0_col_*`) and the lower
+bound `switchedW_ge`, from Siegel–Walfisz alone. `SwitchedSieve.lean` builds the
+switched sequence (`seqB`, sifted by all primes below `x^{1/6}`, density
+`deltaSw`), proves `linearSieveHyp_switched`, `switched_upper` and
+`switched_upper_normalised`. `ChenDyadic.lean` assembles the dyadic chain:
+`chenMarginD_ge` (unconditional), the decomposition `dyadicWeighted_ge`, the
+exceptions `card_dyadicExc_le`, `dyadic_positive`, and the endpoint
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, assuming
+`linearSieve_obligation`, `siegelWalfisz_obligation` and
+`switchedDistribution_obligation`. The frozen `p ⩽ x` chain is untouched.
+`Audit/ObligationAuditBrief75.lean` lists the headlines for the obligation
+audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

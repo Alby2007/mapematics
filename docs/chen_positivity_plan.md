@@ -299,3 +299,38 @@ Two extraction findings (§31.1) change the rest of the plan.
 Plan Brief 76, the switched sums from Siegel–Walfisz, must then prove the form
 Brief 75 registers. After Brief 76, the Chen-type endpoint would rest on
 `siegelWalfisz_obligation` and `linearSieve_obligation` only.
+
+## Status after Brief 75
+
+Brief 75 carried out the revised plan above, by the first of its two options.
+- **The switched distribution is registered** as
+  `switchedDistribution_obligation` (`SwitchedDistribution.lean`): Hypothesis
+  6.3(2) at this instance over all squarefree `r ⩽ x^{0.499}`, main term
+  `W_j^{(r)}/φ(2r)`, absolute values, saving `(log x)^{−A}` for every `A`. The
+  fidelity reading and a numerical sanity check are §32.2 of
+  `sg_character_large_sieve.md`. `almostPrimeDistribution_obligation` is not
+  edited.
+- **The density** is proved as an upper bound from Siegel–Walfisz alone, with
+  explicit constants `D₀ = 23/40` and `D₁ = 7/5000` in place of `δ₁ ≈ 0.499` and
+  `δ₂ ⩽ 4.1·10⁻⁵` (`switchedMass_le`). The margin with these constants is still
+  at least `1/100` (`chenMarginD_ge`).
+- **The switched terms** are bounded by the upper linear sieve, sifting by all
+  primes below `x^{1/6}`, 2 included (`switched_upper`,
+  `switched_upper_normalised`).
+- **The assembly** is done on the dyadic window, directly into an almost-prime
+  endpoint rather than through `ChenSieveOutputInput`:
+  `exists_prime_almostPrime_two_mul_add_one_of_linearSieve` gives infinitely
+  many primes `p` with `2p + 1` a `P₂`. It assumes `linearSieve_obligation`,
+  `siegelWalfisz_obligation` and `switchedDistribution_obligation`, none proved
+  here. The η-losses total `1/200` of the normalised margin (§32.4).
+
+This is the analogue of Chen's theorem for `2p + 1`, a known result,
+formalised; it is not about Sophie Germain primes.
+
+**Brief 76's task.** Derive `switchedDistribution_obligation` from
+`siegelWalfisz_obligation`: the switched sums `T₁`, `T₂` are bilinear in
+`p₁p₂` against `p₃`, so the route is the type-II (bilinear) Bombieri–Vinogradov
+machinery of Briefs 62–65 with the even moduli `2r` included. After Brief 76
+the `P₂` endpoint for `2p + 1` would rest on `linearSieve_obligation` and
+`siegelWalfisz_obligation` only.
+

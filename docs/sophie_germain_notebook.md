@@ -2942,3 +2942,45 @@ Files:
   - `linearSieve_obligation` is registered, with status open.
   - The three conditional headlines assume exactly the two obligations.
   - No status changed.
+
+## Brief 75 — the switched sums, and the dyadic Chen chain: a `P₂` endpoint for `2p + 1` from named hypotheses
+
+**Conditional on `linearSieve_obligation`, `siegelWalfisz_obligation` and
+`switchedDistribution_obligation`, there are infinitely many primes `p` with
+`2p + 1` a product of at most two primes**
+(`exists_prime_almostPrime_two_mul_add_one_of_linearSieve`).
+
+The honesty frame, in full:
+- Everything is conditional on three named hypotheses, none proved here:
+  - `linearSieve_obligation` (GSM 203 p. 202);
+  - `siegelWalfisz_obligation` (ineffective);
+  - `switchedDistribution_obligation` (registered in this brief; Brief 76 is to
+    derive it from Siegel–Walfisz).
+- The analogue of Chen's theorem for `2p + 1` is known. This is the textbook
+  argument ([MS2017] Appendix A) formalised, not new mathematics.
+- It is not a statement about Sophie Germain primes (`2p + 1` prime) and not
+  evidence for their infinitude.
+- The Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§32.1): [MS2017] pp. 15–16, 30–33 at the page. The multiplicity
+  (triples against the indicator) differs by `o(x/log x)`, and the
+  formalisation uses triples. The switched sieve sifts all primes below
+  `x^{1/6}`, 2 included. The normalisation closes.
+- **WS1** (`SwitchedDistribution.lean`): `switchedDistribution_obligation`,
+  with the fidelity reading against 6.3(2) and a numerical sanity check
+  (`scripts/brief75_switched_sanity.py`, evidence only) in §32.2.
+- **WS2** (`SwitchedMass.lean`, Siegel–Walfisz only): `switchedMass_le` with
+  explicit densities `D₀ = 23/40`, `D₁ = 7/5000`, and the lower bound
+  `switchedW_ge`.
+- **WS3** (`SwitchedSieve.lean`): `switched_upper`, the upper linear sieve on
+  the switched sequence at `s = 2.994`.
+- **WS4**: `switched_upper_normalised`, against `X₁V₁(x^{1/10})`.
+- **WS5** (`ChenDyadic.lean`): the dyadic decomposition, the margin with `D_j`
+  (`chenMarginD_ge ⩾ 1/100`, unconditional), the exceptions,
+  `dyadic_positive` and the endpoint. The η-losses total `1/200` (§32.4).
+- **Audit**: nine headlines in `Audit/ObligationAuditBrief75.lean`.
+  - `switchedDistribution_obligation` is registered, with status open.
+  - The endpoint's premises are exactly the three hypotheses.
+  - No existing status changed.
+

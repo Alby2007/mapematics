@@ -16,9 +16,9 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 74**, the linear sieve as one named
-textbook theorem and the main and small terms of Chen's sum. Its local tag is
-`brief-74`; tags are pushed after independent review. The one-page
+The latest frozen brief is **Brief 75**, the switched sums and the dyadic
+Chen chain: a `P₂` endpoint for `2p + 1` from named hypotheses. Its local tag
+is `brief-75`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -52,8 +52,11 @@ In brief:
   switched sums are still needed. The linear sieve is registered as a single named
   obligation faithful to GSM 203 p. 202 (not proved); with it and
   Siegel–Walfisz, the main and small terms of Chen's sum are bounded with
-  the constants of that margin, and the switched terms and the assembly
-  remain.
+  the constants of that margin. Chen's argument for `2p + 1` is now
+  machine-checked end to end, conditional on the linear sieve, Siegel–Walfisz
+  and the switched distribution, none of which is proved here, and the last of
+  which is to be derived from Siegel–Walfisz next; it is a known result
+  formalised, not a new one.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 
@@ -67,7 +70,7 @@ the repository got here".
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
   `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, 44,
-  45, 47–54, 56, 57 and 60–74, runs the axiom audit and the proof-term
+  45, 47–54, 56, 57 and 60–75, runs the axiom audit and the proof-term
   closure check, checks the documentation links
   (`tools/check_doc_links.py`), and compares the obligation audit with its
   baseline (`lean/PsiQ2/OBLIGATIONS_baseline.txt`).

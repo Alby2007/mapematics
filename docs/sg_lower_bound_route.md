@@ -1103,3 +1103,21 @@ prime 2 is sifted in the switched sequence; Brief 75 must register a form that
 does. Nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §31. Pointer note only.
+
+### 4.5ac Bridge note (2026-12-23, Brief 75)
+
+Brief 75 registered the switched distribution in the form the switched sieve
+consumes, `switchedDistribution_obligation`, and did not prove it. With it,
+`linearSieve_obligation` and `siegelWalfisz_obligation`, Chen's argument for
+`2p + 1` is machine-checked end to end on the dyadic window:
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve` gives infinitely many
+primes `p` with `2p + 1` a `P₂`. The switched densities enter as explicit upper
+bounds (`switchedMass_le`, from Siegel–Walfisz alone), and the margin with them
+is still at least `1/100`. None of the three hypotheses is proved here; Brief 76
+is to derive the switched distribution from Siegel–Walfisz. This is the analogue
+of Chen's theorem for `2p + 1`, a known result formalised, not new. It is not
+about Sophie Germain primes, nothing here is evidence toward the Sophie Germain
+conjecture, and the Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §32. Pointer
+note only.
+
