@@ -98,6 +98,7 @@ import PsiQ2.SophieGermain.LowerBound.TypeIIBridge
 import PsiQ2.SophieGermain.LowerBound.Vaughan
 import PsiQ2.SophieGermain.LowerBound.TypeI
 import PsiQ2.SophieGermain.LowerBound.BVAssembly
+import PsiQ2.SophieGermain.LowerBound.SmallConductor
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2074,3 +2075,6 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le
 #print axioms PsiQ2.BVAssembly.sum_windowedMax_all_characters_eq
 #print axioms PsiQ2.BVAssembly.windowedMaxRestricted_changeLevel
+
+-- Brief 66: Theorem 26.4 from Corollary 13.4
+#print axioms PsiQ2.SmallConductor.corollary13_4_obligation
