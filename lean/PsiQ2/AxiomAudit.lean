@@ -2078,3 +2078,31 @@ beyond the project's universal baseline. -/
 
 -- Brief 66: Theorem 26.4 from Corollary 13.4
 #print axioms PsiQ2.SmallConductor.corollary13_4_obligation
+#print axioms PsiQ2.SmallConductor.Icc_one_eq_Ioc_zero
+#print axioms PsiQ2.SmallConductor.abs_moebiusClassSum_le
+#print axioms PsiQ2.SmallConductor.bombieriVinogradov_of_corollary13_4
+#print axioms PsiQ2.SmallConductor.cardDistinctFactors_le_two_log
+#print axioms PsiQ2.SmallConductor.exp_half_le_floor
+#print axioms PsiQ2.SmallConductor.lambdaFlat_one
+#print axioms PsiQ2.SmallConductor.moebiusClassSum
+#print axioms PsiQ2.SmallConductor.moebiusPart
+#print axioms PsiQ2.SmallConductor.moebiusPart_eq_sub
+#print axioms PsiQ2.SmallConductor.moebiusPart_eq_zero
+#print axioms PsiQ2.SmallConductor.moebiusPrefix
+#print axioms PsiQ2.SmallConductor.moebiusPrefix_eq_sum_classes
+#print axioms PsiQ2.SmallConductor.norm_coprimeInd_le
+#print axioms PsiQ2.SmallConductor.norm_moebiusPart_le
+#print axioms PsiQ2.SmallConductor.norm_moebiusPrefix_sub_le
+#print axioms PsiQ2.SmallConductor.norm_restrictedTwistedSum_lambdaFlat_le
+#print axioms PsiQ2.SmallConductor.oneConvTruncMangoldtAbove_one
+#print axioms PsiQ2.SmallConductor.restrictedTwistedSum_lambdaFlat_eq_conv
+#print axioms PsiQ2.SmallConductor.restrictedTwistedSum_lambdaFlat_eq_sum_moebiusPart
+#print axioms PsiQ2.SmallConductor.restrictedTwistedSum_lambdaFlat_zero
+#print axioms PsiQ2.SmallConductor.rpow_le_rpow_two_mul_add_one
+#print axioms PsiQ2.SmallConductor.rpow_le_two_rpow_mul_rpow
+#print axioms PsiQ2.SmallConductor.smallConductorInput_of_corollary13_4
+#print axioms PsiQ2.SmallConductor.sum_Icc_inv_le_one_add_log
+#print axioms PsiQ2.SmallConductor.sum_range_convC_mul_char
+#print axioms PsiQ2.SmallConductor.two_mul_le_exp_sqrt
+#print axioms PsiQ2.SmallConductor.two_pow_cardDistinctFactors_le
+#print axioms PsiQ2.SmallConductor.windowedMaxRestricted_le_of_forall
