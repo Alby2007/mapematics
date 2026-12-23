@@ -783,4 +783,122 @@ theorem switched_upper (hLS : linearSieve_obligation) (hSW : siegelWalfisz_oblig
     eventually_ge_atTop 1] with x hx hx1
   exact (switchedT_le_siftedSum j x hx1).trans (hx.2 (by norm_num) (by norm_num))
 
+/-! ### WS4: the normalisation -/
+
+/-- For `y > 2`, the primes below `y` are `2` and the odd primes below `y`. -/
+theorem primesBelow_eq_insert {y : ℝ} (hy : 2 < y) : primesBelow y = insert 2 (oddPrimesBelow y) := by
+  ext p
+  rw [mem_insert, mem_primesBelow, mem_oddPrimesBelow]
+  constructor
+  · rintro ⟨hp, hpy⟩
+    by_cases h : p = 2
+    · exact Or.inl h
+    · exact Or.inr ⟨hp, h, hpy⟩
+  · rintro (rfl | ⟨hp, -, hpy⟩)
+    · exact ⟨Nat.prime_two, by push_cast; exact hy⟩
+    · exact ⟨hp, hpy⟩
+
+/-- **`V₂ = ½·V₁`**: for `y > 2`, `∏_{p < y} (1 − δ(p)) = ½·∏_{2 < p < y} (1 − 1/(p − 1))`. -/
+theorem sieveV_P2 (x : ℕ) (hy : 2 < ySw x) : sieveV deltaSw (P2 x) = 1 / 2 * V1 (ySw x) := by
+  unfold sieveV P2 V1
+  rw [primesBelow_eq_insert hy, prod_insert (fun h => (mem_oddPrimesBelow.mp h).2.1 rfl)]
+  congr 1
+  · simp [deltaSw]; norm_num
+  · refine prod_congr rfl fun p hp => ?_
+    simp [deltaSw, (mem_oddPrimesBelow.mp hp).2.1]
+
+theorem two_exp_sieveF0_pos : 0 < 2 * Real.exp Real.eulerMascheroniConstant *
+    ChenMargin.sieveF0 (2994 / 1000) := by
+  rw [ChenMargin.sieveF0_of_le (by norm_num)]
+  positivity
+
+/-- `x/log x ⩽ (1 + ε)·X₁` eventually. -/
+theorem div_log_le_msLogWeightSum {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ x : ℕ in atTop, (x : ℝ) / Real.log x ≤ (1 + ε) * msLogWeightSum x := by
+  have hlog : Tendsto (fun x : ℕ => Real.log x) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hlog.eventually_ge_atTop (Real.log 2 / ε + 1), eventually_ge_atTop 2]
+    with x hl hx2
+  have hx : (2 : ℝ) ≤ x := by exact_mod_cast hx2
+  have hl2 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have hL0 : 0 < Real.log x := by have : 0 ≤ Real.log 2 / ε := by positivity
+                                  linarith
+  have hge := msLogWeightSum_ge x (by omega)
+  have hlog2x : Real.log (2 * x) ≤ (1 + ε) * Real.log x := by
+    rw [Real.log_mul (by norm_num) (by linarith)]
+    have : Real.log 2 ≤ ε * Real.log x := by
+      have h := (div_le_iff₀ hε).mp (by linarith : Real.log 2 / ε ≤ Real.log x)
+      linarith
+    linarith
+  have hl2x : 0 < Real.log (2 * x) := Real.log_pos (by linarith)
+  calc (x : ℝ) / Real.log x = (1 + ε) * (x / ((1 + ε) * Real.log x)) := by
+        field_simp
+    _ ≤ (1 + ε) * (x / Real.log (2 * x)) := by
+        refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+        exact div_le_div_of_nonneg_left (by linarith) hl2x hlog2x
+    _ ≤ (1 + ε) * msLogWeightSum x := mul_le_mul_of_nonneg_left hge (by linarith)
+
+/-- **The switched sums, normalised** (WS4), conditional on `linearSieve_obligation`,
+`siegelWalfisz_obligation` and `switchedDistribution_obligation`: for `j = 0, 1` and every
+`η > 0`, eventually
+`T_j(x) ⩽ X₁·V₁(x^{1/10})·(2e^γ·(3/5)·F₀(2.994)·D_j + η)`, with `X₁ = msLogWeightSum`,
+`D₀ = 23/40`, `D₁ = 7/5000` (`switchedDensityBound`, upper Riemann sums for `δ(B_j)`): the
+normalisation `W_j V₂(x^{1/6}) ⩽ D_j·(3/5)·X₁V₁(x^{1/10})·(1 + o(1))` of [MS2017] p. 33, from
+`V₂ = ½V₁(x^{1/6})`, `V₁(x^{1/6})/V₁(x^{1/10}) → 3/5` (Brief 74) and `X₁ ~ x/log x`. This
+is the `T`-part of `chenMargin` with `D_j` in place of `δ(B_j)`. Not a positive count. -/
+theorem switched_upper_normalised (hLS : linearSieve_obligation) (hSW : siegelWalfisz_obligation)
+    (hSD : switchedDistribution_obligation) (j : Fin 2) :
+    ∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in atTop,
+      switchedT j x ≤ msLogWeightSum x * V1 (zChen x) *
+        (2 * Real.exp Real.eulerMascheroniConstant *
+          (3 / 5 * ChenMargin.sieveF0 (2994 / 1000) * switchedDensityBound j) + η) := by
+  intro η hη
+  set F := 2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 (2994 / 1000) with hF
+  set D := switchedDensityBound j with hD
+  have hF0 : 0 < F := two_exp_sieveF0_pos
+  have hD0 : 0 ≤ D := by rw [hD]; unfold switchedDensityBound; split_ifs <;> norm_num
+  -- the choice of `ε`
+  set g : ℝ → ℝ := fun ε => (D + ε) * (1 + ε) * (3 / 5 + ε) * (F + ε) with hg
+  have hgc : Continuous g := by rw [hg]; fun_prop
+  have hlim : Tendsto g (nhdsWithin 0 (Set.Ioi 0)) (nhds (g 0)) :=
+    hgc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  obtain ⟨ε, hgε, hε⟩ := ((hlim.eventually (gt_mem_nhds (lt_add_of_pos_right (g 0) hη))).and
+    self_mem_nhdsWithin).exists
+  have hε : (0 : ℝ) < ε := hε
+  have hg0 : g 0 = 2 * Real.exp Real.eulerMascheroniConstant *
+      (3 / 5 * ChenMargin.sieveF0 (2994 / 1000) * D) := by rw [hg, hF]; ring
+  have hy : Tendsto (fun x : ℕ => ySw x) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop
+  have hratio := V1_ratio_tendsto_chen.eventually (gt_mem_nhds (lt_add_of_pos_right (3 / 5 : ℝ) hε))
+  filter_upwards [switched_upper hLS hSW hSD j ε hε, switchedMass_le hSW j hε,
+    div_log_le_msLogWeightSum hε, hratio, hy.eventually_gt_atTop 2, eventually_ge_atTop 2]
+    with x hT hW hX hV hy2 hx2
+  have hx1 : (1 : ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+  have hlx : 0 < Real.log x := Real.log_pos hx1
+  have hVz : 0 < V1 (zChen x) := V1_pos _
+  have hVy : 0 < V1 (ySw x) := V1_pos _
+  have hVy' : V1 (ySw x) ≤ (3 / 5 + ε) * V1 (zChen x) := by
+    have : V1 (ySw x) / V1 (zChen x) < 3 / 5 + ε := hV
+    rw [div_lt_iff₀ hVz] at this; exact this.le
+  have hX0 : 0 ≤ msLogWeightSum x := by
+    unfold msLogWeightSum
+    refine sum_nonneg fun n hn => div_nonneg zero_le_one (Real.log_nonneg ?_)
+    have := (mem_Ico.mp hn).1; have : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
+    linarith
+  rw [sieveV_P2 x hy2] at hT
+  calc switchedT j x ≤ (switchedW j x : ℝ) * (1 / 2 * V1 (ySw x)) * (F + ε) := hT
+    _ ≤ ((D + ε) * (2 * x / Real.log x)) * (1 / 2 * V1 (ySw x)) * (F + ε) := by
+        refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hW (by positivity)) ?_
+        linarith
+    _ = (D + ε) * ((x : ℝ) / Real.log x) * V1 (ySw x) * (F + ε) := by ring
+    _ ≤ (D + ε) * ((1 + ε) * msLogWeightSum x) * ((3 / 5 + ε) * V1 (zChen x)) * (F + ε) := by
+        have h1 : 0 ≤ D + ε := by linarith
+        have h2 : 0 ≤ F + ε := by linarith
+        have h3 : 0 ≤ (x : ℝ) / Real.log x := by positivity
+        gcongr
+    _ = msLogWeightSum x * V1 (zChen x) * g ε := by rw [hg]; ring
+    _ ≤ msLogWeightSum x * V1 (zChen x) * (g 0 + η) :=
+        mul_le_mul_of_nonneg_left hgε.le (mul_nonneg hX0 hVz.le)
+    _ = _ := by rw [hg0]
+
 end PsiQ2.SwitchedSieve
