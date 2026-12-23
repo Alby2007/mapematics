@@ -97,6 +97,7 @@ import PsiQ2.SophieGermain.LowerBound.TypeII
 import PsiQ2.SophieGermain.LowerBound.TypeIIBridge
 import PsiQ2.SophieGermain.LowerBound.Vaughan
 import PsiQ2.SophieGermain.LowerBound.TypeI
+import PsiQ2.SophieGermain.LowerBound.BVAssembly
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2031,3 +2032,45 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.TypeI.sum_norm_Icc_le_of_support
 #print axioms PsiQ2.TypeI.theorem26_2_holds
 #print axioms PsiQ2.TypeI.truncMoebiusBelow_eq_zero_of_not_mem
+
+-- Brief 65: the Bombieri–Vinogradov assembly, conditional on smallConductorInput_obligation
+#print axioms PsiQ2.BVAssembly.apDiscrepancy_congr_of_le
+#print axioms PsiQ2.BVAssembly.apDiscrepancy_eq_sum_nontrivial_characters
+#print axioms PsiQ2.BVAssembly.apDiscrepancy_mangoldtSeq_eq
+#print axioms PsiQ2.BVAssembly.apDiscrepancy_smul
+#print axioms PsiQ2.BVAssembly.bombieriVinogradov_of_smallConductorInput
+#print axioms PsiQ2.BVAssembly.card_primitive_le_totient
+#print axioms PsiQ2.BVAssembly.exp_sqrt_log_mul_self_le_sqrt
+#print axioms PsiQ2.BVAssembly.inner_conductor_sum_le
+#print axioms PsiQ2.BVAssembly.isUnit_inv_natCast
+#print axioms PsiQ2.BVAssembly.large_conductor_sum_le
+#print axioms PsiQ2.BVAssembly.le_sqrt_sqrt_of_pow_four_le
+#print axioms PsiQ2.BVAssembly.mangoldtSeq_eq_pieces
+#print axioms PsiQ2.BVAssembly.maxDiscrepancy_mangoldtSeq_le
+#print axioms PsiQ2.BVAssembly.norm_apDiscrepancy_lambdaFlat_le
+#print axioms PsiQ2.BVAssembly.norm_apDiscrepancy_le_sum_characters
+#print axioms PsiQ2.BVAssembly.norm_apDiscrepancy_mangoldtSeq_le
+#print axioms PsiQ2.BVAssembly.norm_apDiscrepancy_mangoldtSeq_le_split
+#print axioms PsiQ2.BVAssembly.norm_restrictedTwistedSum_le_windowedMax
+#print axioms PsiQ2.BVAssembly.one_add_log_le_two_log
+#print axioms PsiQ2.BVAssembly.one_character_apply_natCast
+#print axioms PsiQ2.BVAssembly.primWindowedSum
+#print axioms PsiQ2.BVAssembly.primWindowedSum_nonneg
+#print axioms PsiQ2.BVAssembly.principal_term_eq
+#print axioms PsiQ2.BVAssembly.restrictedTwistedSum_changeLevel
+#print axioms PsiQ2.BVAssembly.rpow_le_exp_sqrt_half
+#print axioms PsiQ2.BVAssembly.shell_sum_le
+#print axioms PsiQ2.BVAssembly.small_conductor_sum_le
+#print axioms PsiQ2.BVAssembly.sqrt_exp_eq
+#print axioms PsiQ2.BVAssembly.sum_Icc_one_eq_sum_range
+#print axioms PsiQ2.BVAssembly.sum_Icc_sum_divisors_eq
+#print axioms PsiQ2.BVAssembly.sum_Icc_two_pow_le
+#print axioms PsiQ2.BVAssembly.sum_all_characters_eq
+#print axioms PsiQ2.BVAssembly.sum_characters_inv_mul
+#print axioms PsiQ2.BVAssembly.sum_div_sq_le_of_partial_le
+#print axioms PsiQ2.BVAssembly.sum_inv_mul_totient_le
+#print axioms PsiQ2.BVAssembly.sum_inv_totient_sum_divisors_le
+#print axioms PsiQ2.BVAssembly.sum_lambdaFlat_eq_restrictedTwistedSum_one
+#print axioms PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le
+#print axioms PsiQ2.BVAssembly.sum_windowedMax_all_characters_eq
+#print axioms PsiQ2.BVAssembly.windowedMaxRestricted_changeLevel
