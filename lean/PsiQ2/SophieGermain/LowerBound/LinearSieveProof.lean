@@ -981,4 +981,53 @@ end Family
 
 end LinearSieveProof
 
+open LinearSieveProof
+
+/-- **The linear sieve, proved** (Brief 82): `linearSieve_obligation` (GSM 203 p. 202,
+Iwaniec's beta sieve at `κ = 1`, as registered in Brief 74) holds. **Unconditional**: no
+premises. It assembles Brief 77's reduction, Brief 81's main terms with `C = 29600` and
+Brief 80's identification `𝔽 = 2e^γ·sieveF0`, `𝕗 = 2e^γ·sieveSmallF0` (§39.1 of
+`docs/sg_character_large_sieve.md`). This is a formalisation of a known theorem, not a
+new result. -/
+theorem linearSieve_proved : linearSieve_obligation := by
+  intro N a P δ X y u C h η hη
+  have hL : ∀ᶠ x in atTop, 2 ≤ u → u ≤ 6 →
+      X x * LinearSieve.sieveV δ (P x) *
+          (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveSmallF0 u - η) ≤
+        LinearSieve.siftedSum (a x) (N x) (P x) := by
+    rcases lt_or_ge 2 u with h2 | h2
+    · by_cases h6 : u ≤ 6
+      · filter_upwards [eventually_lower h h2 h6 hη] with x hx using fun _ _ => hx
+      · exact Eventually.of_forall fun x _ h6' => absurd h6' h6
+    · rcases eq_or_lt_of_le h2 with h2' | h2'
+      · subst h2'
+        filter_upwards [eventually_lower_two h hη] with x hx using fun _ _ => hx
+      · exact Eventually.of_forall fun x h2'' _ => absurd h2'' (not_le.mpr h2')
+  have hU : ∀ᶠ x in atTop, 1 ≤ u → u ≤ 5 →
+      LinearSieve.siftedSum (a x) (N x) (P x) ≤ X x * LinearSieve.sieveV δ (P x) *
+        (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 u + η) := by
+    rcases lt_or_ge 1 u with h1 | h1
+    · by_cases h5 : u ≤ 5
+      · filter_upwards [eventually_upper h h1 h5 hη] with x hx using fun _ _ => hx
+      · exact Eventually.of_forall fun x _ h5' => absurd h5' h5
+    · rcases eq_or_lt_of_le h1 with h1' | h1'
+      · subst h1'
+        filter_upwards [eventually_upper_one h hη] with x hx using fun _ _ => hx
+      · exact Eventually.of_forall fun x h1'' _ => absurd h1'' (not_le.mpr h1')
+  filter_upwards [hL, hU] with x h1 h2 using ⟨h1, h2⟩
+
+/-- **Chen's argument for `2p + 1` on Siegel–Walfisz alone** (Brief 82): for every `P₀`
+there is a prime `p > P₀` with `2p + 1` a product of at most two primes. **Conditional**:
+its only premise is `siegelWalfisz_obligation` (the Siegel–Walfisz theorem, GSM 203
+Theorem 12.1, in a form its printed statement implies), which is **not proved here** and
+is ineffective. It is Brief 76's
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz` with
+`linearSieve_proved`. The result is known (Chen's theorem for `2p + 1`); this is a
+formalisation, not a new theorem. It is not about Sophie Germain primes, and it is no
+evidence toward the Sophie Germain conjecture. -/
+theorem exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz
+    (hSW : siegelWalfisz_obligation) :
+    ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) :=
+  exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz linearSieve_proved hSW
+
 end PsiQ2
