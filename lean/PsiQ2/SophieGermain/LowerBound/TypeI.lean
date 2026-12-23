@@ -31,7 +31,6 @@ project's only unconditional lower-bound result.
 namespace PsiQ2
 
 open Finset
-open scoped ArithmeticFunction
 
 noncomputable section
 
@@ -532,6 +531,438 @@ theorem theorem26_2_holds (x q a D : ℕ) (v : ℝ) (hv : 0 ≤ v) (f : ℕ → 
   linarith
 
 end TypeIEstimate
+
+section Coefficients
+
+/-! ## The coefficient sizes of the short pieces -/
+
+/-- `‖Λ_{≤U}(n)‖ ≤ Λ(n)`. -/
+theorem norm_truncMangoldtBelow_le (U : ℝ) (n : ℕ) :
+    ‖truncMangoldtBelow U n‖ ≤ ArithmeticFunction.vonMangoldt n := by
+  unfold truncMangoldtBelow
+  split_ifs
+  · rw [Complex.norm_real, Real.norm_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+  · rw [norm_zero]
+    exact ArithmeticFunction.vonMangoldt_nonneg
+
+/-- `‖μ_{≤V}(n)‖ ≤ 1`. -/
+theorem norm_truncMoebiusBelow_le_one (V : ℝ) (n : ℕ) : ‖truncMoebiusBelow V n‖ ≤ 1 := by
+  unfold truncMoebiusBelow
+  split_ifs
+  · exact moebius_cast_norm_le_one n
+  · rw [norm_zero]
+    exact zero_le_one
+
+/-- `μ_{≤V}` is supported on `[1, ⌊V⌋]`. -/
+theorem truncMoebiusBelow_eq_zero_of_not_mem (V : ℝ) (hV : 0 ≤ V) (d : ℕ)
+    (hd : d ∉ Finset.Icc 1 ⌊V⌋₊) : truncMoebiusBelow V d = 0 := by
+  rcases Nat.eq_zero_or_pos d with h0 | hpos
+  · rw [h0]
+    exact truncMoebiusBelow_zero V
+  · rw [Finset.mem_Icc] at hd
+    have hlt : V < (d : ℝ) := (Nat.floor_lt hV).mp (by omega)
+    unfold truncMoebiusBelow
+    rw [ite_eq_right (not_le.mpr hlt)]
+
+/-- **The size of `β = Λ_{≤U} ∗ μ_{≤V}`** — `‖β(d)‖ ≤ log d`, since
+`Σ_{e ∣ d} Λ(e) = log d` and `|μ| ≤ 1`. -/
+theorem norm_mangoldtBelow_conv_moebiusBelow_le_log (U V : ℝ) (d : ℕ) :
+    ‖dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V) d‖ ≤ Real.log d := by
+  unfold dirichletConvC
+  rw [← ArithmeticFunction.vonMangoldt_sum]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m _ => ?_)
+  rw [norm_mul]
+  calc ‖truncMangoldtBelow U m‖ * ‖truncMoebiusBelow V (d / m)‖
+      ≤ ArithmeticFunction.vonMangoldt m * 1 :=
+        mul_le_mul (norm_truncMangoldtBelow_le U m) (norm_truncMoebiusBelow_le_one V _)
+          (norm_nonneg _) ArithmeticFunction.vonMangoldt_nonneg
+    _ = ArithmeticFunction.vonMangoldt m := mul_one _
+
+/-- **The support of `β`** — `Λ_{≤U} ∗ μ_{≤V}` vanishes outside `[1, ⌊UV⌋]`. -/
+theorem mangoldtBelow_conv_moebiusBelow_eq_zero_of_not_mem (U V : ℝ) (hU : 0 ≤ U)
+    (hV : 0 ≤ V) (d : ℕ) (hd : d ∉ Finset.Icc 1 ⌊U * V⌋₊) :
+    dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V) d = 0 := by
+  rcases Nat.eq_zero_or_pos d with h0 | hpos
+  · rw [h0]
+    exact dirichletConvC_apply_zero _ _
+  rw [Finset.mem_Icc] at hd
+  have hlt : U * V < (d : ℝ) := (Nat.floor_lt (mul_nonneg hU hV)).mp (by omega)
+  unfold dirichletConvC
+  apply Finset.sum_eq_zero
+  intro m hm
+  by_cases hmU : (m : ℝ) ≤ U
+  · by_cases hmV : ((d / m : ℕ) : ℝ) ≤ V
+    · have hmul : (m : ℝ) * ((d / m : ℕ) : ℝ) = (d : ℝ) := by
+        exact_mod_cast Nat.mul_div_cancel' (Nat.dvd_of_mem_divisors hm)
+      have hle := mul_le_mul hmU hmV (Nat.cast_nonneg _) hU
+      linarith
+    · have : truncMoebiusBelow V (d / m) = 0 := by
+        unfold truncMoebiusBelow
+        rw [ite_eq_right hmV]
+      rw [this, mul_zero]
+  · have : truncMangoldtBelow U m = 0 := by
+      unfold truncMangoldtBelow
+      rw [ite_eq_right hmU]
+    rw [this, zero_mul]
+
+/-- A norm sum over `[1, y]` of a sequence supported on `[1, D]` and bounded by
+`B` there is at most `D·B`. -/
+theorem sum_norm_Icc_le_mul (α : ℕ → ℂ) (D y : ℕ) (B : ℝ) (hB : 0 ≤ B)
+    (hα : ∀ d, d ∉ Finset.Icc 1 D → α d = 0) (hb : ∀ d ∈ Finset.Icc 1 y, ‖α d‖ ≤ B) :
+    ∑ d ∈ Finset.Icc 1 y, ‖α d‖ ≤ D * B := by
+  rw [← Finset.sum_filter_of_ne (s := Finset.Icc 1 y) (p := fun d => d ∈ Finset.Icc 1 D)
+    (f := fun d => ‖α d‖) (fun d _ hne => by
+      by_contra h
+      exact hne (by rw [hα d h, norm_zero]))]
+  refine (Finset.sum_le_card_nsmul _ _ B
+    (fun d hd => hb d (Finset.mem_filter.mp hd).1)).trans ?_
+  rw [nsmul_eq_mul]
+  refine mul_le_mul_of_nonneg_right ?_ hB
+  have hsub : (Finset.Icc 1 y).filter (fun d => d ∈ Finset.Icc 1 D) ⊆ Finset.Icc 1 D :=
+    fun d hd => (Finset.mem_filter.mp hd).2
+  have hcard := Finset.card_le_card hsub
+  rw [Nat.card_Icc, Nat.add_sub_cancel] at hcard
+  exact_mod_cast hcard
+
+/-- **The elementary bound for `ψ(U)`** — `Σ_{n ≤ U} Λ(n) ≤ U·log U`. -/
+theorem sum_mangoldt_le_mul_log (U : ℝ) (hU : 1 ≤ U) :
+    ∑ n ∈ Finset.Icc 1 ⌊U⌋₊, ArithmeticFunction.vonMangoldt n ≤ U * Real.log U := by
+  have hU0 : 0 ≤ U := by linarith
+  have hL : 0 ≤ Real.log U := Real.log_nonneg hU
+  have h := Finset.sum_le_card_nsmul (Finset.Icc 1 ⌊U⌋₊)
+    (fun n => ArithmeticFunction.vonMangoldt n) (Real.log U) (fun n hn => by
+      rw [Finset.mem_Icc] at hn
+      refine ArithmeticFunction.vonMangoldt_le_log.trans
+        (Real.log_le_log (by exact_mod_cast hn.1) ?_)
+      exact (Nat.cast_le.mpr hn.2).trans (Nat.floor_le hU0))
+  rw [Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul] at h
+  exact h.trans (mul_le_mul_of_nonneg_right (Nat.floor_le hU0) hL)
+
+/-- **Chebyshev's bound for `ψ(U)`** — `Σ_{n ≤ U} Λ(n) ≤ (log 4 + 4)·U`, the
+source's `≪ U`, from mathlib. -/
+theorem sum_mangoldt_le_chebyshev (U : ℝ) (hU : 0 ≤ U) :
+    ∑ n ∈ Finset.Icc 1 ⌊U⌋₊, ArithmeticFunction.vonMangoldt n ≤ (Real.log 4 + 4) * U := by
+  have h := Chebyshev.psi_le_const_mul_self hU
+  have hset : Finset.Icc 1 ⌊U⌋₊ = Finset.Ioc 0 ⌊U⌋₊ := by
+    ext n
+    simp only [Finset.mem_Icc, Finset.mem_Ioc]
+    omega
+  rw [hset]
+  exact h
+
+end Coefficients
+
+section ShortPieces
+
+/-! ## The four short pieces and Corollary 26.3 -/
+
+/-- **The trivial bound, at the sum** — `|Δ_{Λ≤U}(y; q, a)|` is at most
+`Σ_{n ≤ y, n ≤ U} Λ(n)`: the class sum and the coprime mean both lie between
+`0` and that sum. No condition on `q` or `a`. -/
+theorem norm_apDiscrepancy_truncMangoldtBelow_le_sum (U : ℝ) (y q a : ℕ) :
+    ‖apDiscrepancy (truncMangoldtBelow U) y q a‖ ≤
+      ∑ n ∈ (Finset.Icc 1 y).filter (fun n : ℕ => (n : ℝ) ≤ U),
+        ArithmeticFunction.vonMangoldt n := by
+  set c : ℕ → ℝ := fun n => if (n : ℝ) ≤ U then ArithmeticFunction.vonMangoldt n else 0
+    with hc
+  set M := ∑ n ∈ (Finset.Icc 1 y).filter (fun n : ℕ => (n : ℝ) ≤ U),
+    ArithmeticFunction.vonMangoldt n with hM
+  have hc0 : ∀ n, 0 ≤ c n := by
+    intro n
+    simp only [hc]
+    split_ifs
+    · exact ArithmeticFunction.vonMangoldt_nonneg
+    · exact le_rfl
+  have hcast : ∀ n, truncMangoldtBelow U n = (c n : ℂ) := by
+    intro n
+    simp only [hc, truncMangoldtBelow]
+    split_ifs <;> simp
+  have hsub : ∀ (P : ℕ → Prop) [DecidablePred P],
+      ∑ n ∈ (Finset.Icc 1 y).filter P, c n ≤ M := by
+    intro P _
+    rw [hM, Finset.sum_filter (fun n : ℕ => (n : ℝ) ≤ U)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun n _ _ => hc0 n)
+  have hreal : apDiscrepancy (truncMangoldtBelow U) y q a =
+      ((∑ n ∈ (Finset.Icc 1 y).filter (fun n => Nat.ModEq q n a), c n -
+        (Nat.totient q : ℝ)⁻¹ *
+          ∑ n ∈ (Finset.Icc 1 y).filter (fun n => Nat.Coprime n q), c n : ℝ) : ℂ) := by
+    unfold apDiscrepancy
+    simp only [hcast]
+    push_cast
+    ring
+  have hA0 : 0 ≤ ∑ n ∈ (Finset.Icc 1 y).filter (fun n => Nat.ModEq q n a), c n :=
+    Finset.sum_nonneg fun n _ => hc0 n
+  have hB0 : 0 ≤ ∑ n ∈ (Finset.Icc 1 y).filter (fun n => Nat.Coprime n q), c n :=
+    Finset.sum_nonneg fun n _ => hc0 n
+  have hφ0 : (0 : ℝ) ≤ (Nat.totient q : ℝ)⁻¹ := inv_nonneg.mpr (Nat.cast_nonneg _)
+  have hmean := mul_le_of_le_one_left hB0 (Nat.cast_inv_le_one (α := ℝ) (Nat.totient q))
+  have hmean0 := mul_nonneg hφ0 hB0
+  have hA := hsub (fun n => Nat.ModEq q n a)
+  have hB := hsub (fun n => Nat.Coprime n q)
+  rw [hreal, Complex.norm_real, Real.norm_eq_abs, abs_sub_le_iff]
+  exact ⟨by linarith, by linarith⟩
+
+/-- **The trivial bound, elementary form** — `|Δ_{Λ≤U}(y; q, a)| ≤ 2U·log x`
+for `y ≤ x`. -/
+theorem apDiscrepancy_truncMangoldtBelow_le (U : ℝ) (hU : 0 ≤ U) (x y q a : ℕ) (hy : y ≤ x) :
+    ‖apDiscrepancy (truncMangoldtBelow U) y q a‖ ≤ 2 * U * Real.log x := by
+  refine (norm_apDiscrepancy_truncMangoldtBelow_le_sum U y q a).trans ?_
+  have hL : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have h := Finset.sum_le_card_nsmul
+    ((Finset.Icc 1 y).filter (fun n : ℕ => (n : ℝ) ≤ U))
+    (fun n => ArithmeticFunction.vonMangoldt n) (Real.log x) (fun n hn => by
+      have hn' := Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1
+      refine ArithmeticFunction.vonMangoldt_le_log.trans
+        (Real.log_le_log (by exact_mod_cast hn'.1) ?_)
+      exact_mod_cast hn'.2.trans hy)
+  rw [nsmul_eq_mul] at h
+  have hcard : (((Finset.Icc 1 y).filter (fun n : ℕ => (n : ℝ) ≤ U)).card : ℝ) ≤ U := by
+    have hsub : (Finset.Icc 1 y).filter (fun n : ℕ => (n : ℝ) ≤ U) ⊆ Finset.Icc 1 ⌊U⌋₊ := by
+      intro n hn
+      rw [Finset.mem_filter, Finset.mem_Icc] at hn
+      exact Finset.mem_Icc.mpr ⟨hn.1.1, Nat.le_floor hn.2⟩
+    have hc := Finset.card_le_card hsub
+    rw [Nat.card_Icc, Nat.add_sub_cancel] at hc
+    exact (Nat.cast_le.mpr hc).trans (Nat.floor_le hU)
+  have h2 := h.trans (mul_le_mul_of_nonneg_right hcard hL)
+  have h3 := mul_nonneg hU hL
+  linarith
+
+/-- **The trivial bound, the source's form** (book page 279) —
+`|Δ_{Λ≤U}(y; q, a)| ≤ (log 4 + 4)·U`, for all `y`, `q`, `a`. -/
+theorem apDiscrepancy_truncMangoldtBelow_le_mul (U : ℝ) (hU : 0 ≤ U) (y q a : ℕ) :
+    ‖apDiscrepancy (truncMangoldtBelow U) y q a‖ ≤ (Real.log 4 + 4) * U := by
+  refine (norm_apDiscrepancy_truncMangoldtBelow_le_sum U y q a).trans
+    (le_trans ?_ (sum_mangoldt_le_chebyshev U hU))
+  refine Finset.sum_le_sum_of_subset_of_nonneg ?_
+    (fun _ _ _ => ArithmeticFunction.vonMangoldt_nonneg)
+  intro n hn
+  rw [Finset.mem_filter, Finset.mem_Icc] at hn
+  exact Finset.mem_Icc.mpr ⟨hn.1.1, Nat.le_floor hn.2⟩
+
+/-- `log y ≤ log x` for naturals `y ≤ x`, including `y = 0`. -/
+theorem log_natCast_le_log_natCast {x y : ℕ} (h : y ≤ x) : Real.log y ≤ Real.log x := by
+  rcases Nat.eq_zero_or_pos y with h0 | hpos
+  · rw [h0, Nat.cast_zero, Real.log_zero]
+    exact Real.log_natCast_nonneg x
+  · exact Real.log_le_log (by exact_mod_cast hpos) (by exact_mod_cast h)
+
+/-- **The piece `μ_{≤V} ∗ log`** — `|Δ(y; q, a)| ≤ V·log x` for `y ≤ x`. -/
+theorem apDiscrepancy_moebiusBelow_log_le (V : ℝ) (hV : 0 ≤ V) (x y q a : ℕ) (hy : y ≤ x)
+    (hq : 1 ≤ q) (ha : Nat.Coprime a q) :
+    ‖apDiscrepancy (dirichletConvC (truncMoebiusBelow V) logSeq) y q a‖ ≤
+      V * Real.log x := by
+  have hsupp := truncMoebiusBelow_eq_zero_of_not_mem V hV
+  refine (apDiscrepancy_conv_log_le _ ⌊V⌋₊ hsupp y q a hq ha).trans ?_
+  have hS : ∑ d ∈ Finset.Icc 1 ⌊V⌋₊, ‖truncMoebiusBelow V d‖ ≤ V := by
+    have h := sum_norm_Icc_le_mul _ ⌊V⌋₊ ⌊V⌋₊ 1 zero_le_one hsupp
+      (fun d _ => norm_truncMoebiusBelow_le_one V d)
+    rw [mul_one] at h
+    exact h.trans (Nat.floor_le hV)
+  exact mul_le_mul hS (log_natCast_le_log_natCast hy) (Real.log_natCast_nonneg y) hV
+
+/-- **The piece `(Λ_{≤U} ∗ μ_{≤V}) ∗ 1`** — `|Δ(y; q, a)| ≤ 2UV·log x` for
+`y ≤ x`. No condition relating `UV` to `x`: only `d ≤ y` enter. -/
+theorem apDiscrepancy_shortTriple_le (U V : ℝ) (hU : 0 ≤ U) (hV : 0 ≤ V) (x y q a : ℕ)
+    (hy : y ≤ x) (hq : 1 ≤ q) (ha : Nat.Coprime a q) :
+    ‖apDiscrepancy (dirichletConvC
+      (dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V)) oneSeq) y q a‖ ≤
+      2 * (U * V) * Real.log x := by
+  have hL : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have h := norm_apDiscrepancy_conv_le_of_monotone
+    (dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V)) oneSeq (fun _ => 1) y q a hq ha
+    (fun m hm => by
+      unfold oneSeq
+      rw [ite_eq_right (by omega : m ≠ 0), Complex.ofReal_one])
+    (fun _ => zero_le_one) (fun _ _ _ _ _ => le_rfl)
+  rw [one_mul] at h
+  have hS := sum_norm_Icc_le_mul
+    (dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V)) ⌊U * V⌋₊ y (Real.log x) hL
+    (mangoldtBelow_conv_moebiusBelow_eq_zero_of_not_mem U V hU hV)
+    (fun d hd => (norm_mangoldtBelow_conv_moebiusBelow_le_log U V d).trans
+      (log_natCast_le_log_natCast ((Finset.mem_Icc.mp hd).2.trans hy)))
+  have hfloor := mul_le_mul_of_nonneg_right (Nat.floor_le (mul_nonneg hU hV)) hL
+  have hnn := mul_nonneg (mul_nonneg hU hV) hL
+  linarith
+
+/-- **The book's `Λ♯`** ((23.10), book page 279):
+`μ_{≤V} ∗ log − (Λ_{≤U} ∗ μ_{≤V}) ∗ 1`. It does not contain `Λ_{≤U}`; the
+project's `lambdaSharp = Λ − Λ♭` does. -/
+def lambdaSharpBook (U V : ℝ) (n : ℕ) : ℂ :=
+  dirichletConvC (truncMoebiusBelow V) logSeq n -
+    dirichletConvC (dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V)) oneSeq n
+
+/-- The project's complement is the book's `Λ♯` plus `Λ_{≤U}`. -/
+theorem lambdaSharp_eq_book_add (U V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
+    lambdaSharp U V n = lambdaSharpBook U V n + truncMangoldtBelow U n := by
+  rw [lambdaSharp_eq_short_pieces U V hn]
+  unfold lambdaSharpBook
+  rw [dirichletConvC_comm_fun (truncMoebiusBelow V) (truncMangoldtBelow U)]
+  ring
+
+/-- **Corollary 26.3, at a point** — `|Δ_{Λ♯}(y; q, a)| ≤ 3UV·log x` for
+`y ≤ x`. -/
+theorem norm_apDiscrepancy_lambdaSharpBook_le (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V)
+    (x y q a : ℕ) (hy : y ≤ x) (hq : 1 ≤ q) (ha : Nat.Coprime a q) :
+    ‖apDiscrepancy (lambdaSharpBook U V) y q a‖ ≤ 3 * (U * V) * Real.log x := by
+  have hU0 : 0 ≤ U := by linarith
+  have hV0 : 0 ≤ V := by linarith
+  have h1 := apDiscrepancy_moebiusBelow_log_le V hV0 x y q a hy hq ha
+  have h2 := apDiscrepancy_shortTriple_le U V hU0 hV0 x y q a hy hq ha
+  have hsplit : apDiscrepancy (lambdaSharpBook U V) y q a =
+      apDiscrepancy (dirichletConvC (truncMoebiusBelow V) logSeq) y q a -
+        apDiscrepancy (dirichletConvC
+          (dirichletConvC (truncMangoldtBelow U) (truncMoebiusBelow V)) oneSeq) y q a :=
+    apDiscrepancy_sub _ _ y q a
+  have hVUV : V * Real.log x ≤ U * V * Real.log x :=
+    mul_le_mul_of_nonneg_right (le_mul_of_one_le_left hV0 hU) (Real.log_natCast_nonneg x)
+  rw [hsplit]
+  refine (norm_sub_le _ _).trans ?_
+  linarith
+
+/-- **The complement `Λ − Λ♭` in progressions** —
+`|Δ_{lambdaSharp}(y; q, a)| ≤ 5UV·log x` for `y ≤ x`. -/
+theorem lambdaSharp_apDiscrepancy_le (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V)
+    (x y q a : ℕ) (hy : y ≤ x) (hq : 1 ≤ q) (ha : Nat.Coprime a q) :
+    ‖apDiscrepancy (lambdaSharp U V) y q a‖ ≤ 5 * (U * V) * Real.log x := by
+  have hU0 : 0 ≤ U := by linarith
+  have h1 := norm_apDiscrepancy_lambdaSharpBook_le U V hU hV x y q a hy hq ha
+  have h2 := apDiscrepancy_truncMangoldtBelow_le U hU0 x y q a hy
+  have hsplit : apDiscrepancy (lambdaSharp U V) y q a =
+      apDiscrepancy (lambdaSharpBook U V) y q a +
+        apDiscrepancy (truncMangoldtBelow U) y q a := by
+    rw [← apDiscrepancy_add]
+    exact apDiscrepancy_congr (fun n hn => lambdaSharp_eq_book_add U V hn) y q a
+  have hUUV : U * Real.log x ≤ U * V * Real.log x :=
+    mul_le_mul_of_nonneg_right (le_mul_of_one_le_right hU0 hV) (Real.log_natCast_nonneg x)
+  rw [hsplit]
+  refine (norm_add_le _ _).trans ?_
+  linarith
+
+end ShortPieces
+
+section Summed
+
+/-! ## The maxima and the summed forms (26.7) and (26.9) -/
+
+/-- Representatives of the reduced classes modulo `q`, with `1` adjoined so
+that the set is never empty. -/
+def coprimeResidues (q : ℕ) : Finset ℕ := insert 1 (coprimeReps q)
+
+/-- Every representative is coprime to `q`. -/
+theorem coprime_of_mem_coprimeResidues {q a : ℕ} (h : a ∈ coprimeResidues q) :
+    Nat.Coprime a q := by
+  rcases Finset.mem_insert.mp h with h1 | h2
+  · rw [h1]
+    exact Nat.coprime_one_left q
+  · exact (Finset.mem_filter.mp h2).2
+
+/-- **The maximal discrepancy** `max_{y ≤ x} max_{a ∈ (ℤ/qℤ)*} |Δ_f(y; q, a)|`
+of the summed forms. -/
+def maxDiscrepancy (f : ℕ → ℂ) (x q : ℕ) : ℝ :=
+  (Finset.range (x + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos x)⟩
+    (fun y => (coprimeResidues q).sup' (Finset.insert_nonempty _ _)
+      (fun a => ‖apDiscrepancy f y q a‖))
+
+/-- The maximum covers every `y ≤ x` and every `a` coprime to `q`. -/
+theorem norm_apDiscrepancy_le_maxDiscrepancy (f : ℕ → ℂ) {x y q a : ℕ} (hy : y ≤ x)
+    (hq : 1 ≤ q) (ha : Nat.Coprime a q) :
+    ‖apDiscrepancy f y q a‖ ≤ maxDiscrepancy f x q := by
+  have hmem : a % q ∈ coprimeResidues q := by
+    refine Finset.mem_insert_of_mem (Finset.mem_filter.mpr
+      ⟨Finset.mem_range.mpr (Nat.mod_lt _ hq), ?_⟩)
+    unfold Nat.Coprime
+    rw [← Nat.gcd_rec, Nat.gcd_comm]
+    exact ha
+  rw [← apDiscrepancy_mod]
+  refine le_trans (Finset.le_sup' (f := fun b => ‖apDiscrepancy f y q b‖) hmem) ?_
+  exact Finset.le_sup' (f := fun z => (coprimeResidues q).sup' (Finset.insert_nonempty _ _)
+    (fun b => ‖apDiscrepancy f z q b‖)) (Finset.mem_range.mpr (by omega))
+
+/-- A bound holding at every `y ≤ x` and every `a` coprime to `q` bounds the
+maximum. -/
+theorem maxDiscrepancy_le (f : ℕ → ℂ) (x q : ℕ) (B : ℝ)
+    (h : ∀ y ≤ x, ∀ a, Nat.Coprime a q → ‖apDiscrepancy f y q a‖ ≤ B) :
+    maxDiscrepancy f x q ≤ B := by
+  unfold maxDiscrepancy
+  refine Finset.sup'_le _ _ fun y hy => Finset.sup'_le _ _ fun a ha => ?_
+  exact h y (Nat.lt_succ_iff.mp (Finset.mem_range.mp hy)) a
+    (coprime_of_mem_coprimeResidues ha)
+
+/-- Summing a uniform bound over the moduli `q ≤ Q`. -/
+theorem sum_Icc_le_natCast_mul (F : ℕ → ℝ) (Q : ℕ) (B : ℝ)
+    (h : ∀ q ∈ Finset.Icc 1 Q, F q ≤ B) : ∑ q ∈ Finset.Icc 1 Q, F q ≤ Q * B := by
+  have h' := Finset.sum_le_card_nsmul (Finset.Icc 1 Q) F B h
+  rwa [Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul] at h'
+
+/-- **Corollary 26.3** — Koukoulopoulos (GSM 203, book page 281), with the
+explicit constant `3`: for `U, V ≥ 1`, `x ≥ 2` and `q ≥ 1`,
+
+`max_{y ≤ x} max_{a ∈ (ℤ/qℤ)*} |Δ_{Λ♯}(y; q, a)| ≤ 3·UV·log x`,
+
+for the book's `Λ♯` (`lambdaSharpBook`). Elementary and unconditional; no
+hypothesis `UV ≤ x`. A bound for short convolutions, with no
+prime-distribution content. -/
+theorem corollary26_3_holds (x q : ℕ) (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V) (_hx : 2 ≤ x)
+    (hq : 1 ≤ q) :
+    maxDiscrepancy (lambdaSharpBook U V) x q ≤ 3 * (U * V) * Real.log x :=
+  maxDiscrepancy_le _ _ _ _ fun y hy a ha =>
+    norm_apDiscrepancy_lambdaSharpBook_le U V hU hV x y q a hy hq ha
+
+/-- **The type-I contribution (26.9)** —
+`Σ_{q ≤ Q} max |Δ_{Λ♯}| ≤ 3·Q·UV·log x`. -/
+theorem sum_maxDiscrepancy_lambdaSharpBook_le (x Q : ℕ) (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V)
+    (hx : 2 ≤ x) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy (lambdaSharpBook U V) x q ≤
+      3 * Q * (U * V) * Real.log x := by
+  refine (sum_Icc_le_natCast_mul _ Q _ fun q hq =>
+    corollary26_3_holds x q U V hU hV hx (Finset.mem_Icc.mp hq).1).trans (le_of_eq ?_)
+  ring
+
+/-- **The same sum for the project's `lambdaSharp`** —
+`Σ_{q ≤ Q} max |Δ_{Λ−Λ♭}| ≤ 5·Q·UV·log x`. -/
+theorem sum_maxDiscrepancy_lambdaSharp_le (x Q : ℕ) (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy (lambdaSharp U V) x q ≤
+      5 * Q * (U * V) * Real.log x := by
+  refine (sum_Icc_le_natCast_mul _ Q (5 * (U * V) * Real.log x) fun q hq =>
+    maxDiscrepancy_le _ _ _ _ fun y hy a ha =>
+      lambdaSharp_apDiscrepancy_le U V hU hV x y q a hy (Finset.mem_Icc.mp hq).1 ha).trans
+    (le_of_eq ?_)
+  ring
+
+/-- **The trivial contribution, elementary form** —
+`Σ_{q ≤ Q} max |Δ_{Λ≤U}| ≤ 2·Q·U·log x`. -/
+theorem sum_maxDiscrepancy_truncMangoldtBelow_le (x Q : ℕ) (U : ℝ) (hU : 0 ≤ U) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy (truncMangoldtBelow U) x q ≤
+      2 * Q * U * Real.log x := by
+  refine (sum_Icc_le_natCast_mul _ Q (2 * U * Real.log x) fun q _ =>
+    maxDiscrepancy_le _ _ _ _ fun y hy a _ =>
+      apDiscrepancy_truncMangoldtBelow_le U hU x y q a hy).trans (le_of_eq ?_)
+  ring
+
+/-- **The trivial contribution, the source's form** —
+`Σ_{q ≤ Q} max |Δ_{Λ≤U}| ≤ (log 4 + 4)·Q·U`. -/
+theorem sum_maxDiscrepancy_truncMangoldtBelow_le_mul (x Q : ℕ) (U : ℝ) (hU : 0 ≤ U) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy (truncMangoldtBelow U) x q ≤
+      (Real.log 4 + 4) * Q * U := by
+  refine (sum_Icc_le_natCast_mul _ Q ((Real.log 4 + 4) * U) fun q _ =>
+    maxDiscrepancy_le _ _ _ _ fun y _ a _ =>
+      apDiscrepancy_truncMangoldtBelow_le_mul U hU y q a).trans (le_of_eq ?_)
+  ring
+
+/-- **(26.7)** (book page 279) — for `U ≤ √x`,
+`Σ_{q ≤ Q} max |Δ_{Λ≤U}| ≤ (log 4 + 4)·Q·√x`. -/
+theorem sum_maxDiscrepancy_truncMangoldtBelow_le_sqrt (x Q : ℕ) (U : ℝ) (hU : 0 ≤ U)
+    (hUx : U ≤ Real.sqrt x) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy (truncMangoldtBelow U) x q ≤
+      (Real.log 4 + 4) * Q * Real.sqrt x := by
+  refine (sum_maxDiscrepancy_truncMangoldtBelow_le_mul x Q U hU).trans ?_
+  have hc : 0 ≤ Real.log 4 + 4 :=
+    add_nonneg (Real.log_nonneg (by norm_num)) (by norm_num)
+  exact mul_le_mul_of_nonneg_left hUx (mul_nonneg hc (Nat.cast_nonneg _))
+
+end Summed
 
 end TypeI
 
