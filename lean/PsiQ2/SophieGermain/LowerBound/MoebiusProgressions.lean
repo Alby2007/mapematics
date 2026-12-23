@@ -1285,6 +1285,266 @@ theorem abs_swError_le (n q b : ℕ) (hn : 2 ≤ n) : |swError n q b| ≤ 4 * n 
 
 end PartialSummation
 
+section SWError
+
+/-! ## WS3 The Siegel–Walfisz error after partial summation -/
+
+/-- **The error sum, abstractly.** If `|E(n)| ⩽ 4n` always and
+`|E(n)| ⩽ D n η` for `T ⩽ n ⩽ N`, then
+`|E(N) log N − Σ_{2⩽n<N} E(n)Δ_n| ⩽ D N η log N + 4T + D N η`. -/
+theorem abs_remainder_le (E : ℕ → ℝ) (N T : ℕ) (D η : ℝ) (hD : 0 ≤ D) (hη : 0 ≤ η)
+    (hN : 1 ≤ N) (hTN : T ≤ N)
+    (hsmall : ∀ n, 2 ≤ n → |E n| ≤ 4 * n)
+    (hlarge : ∀ n, T ≤ n → n ≤ N → |E n| ≤ D * n * η) :
+    |E N * Real.log N - ∑ n ∈ Finset.Ico 2 N, E n * logStep n| ≤
+      D * N * η * Real.log N + 4 * T + D * N * η := by
+  have hlogN : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN)
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have h1 : |E N * Real.log N| ≤ D * N * η * Real.log N := by
+    rw [abs_mul, abs_of_nonneg hlogN]
+    exact mul_le_mul_of_nonneg_right (hlarge N hTN le_rfl) hlogN
+  have hterm : ∀ n ∈ Finset.Ico 2 N, |E n * logStep n| ≤
+      (if n < T then 4 else D * η) := by
+    intro n hn
+    have hn2 : 2 ≤ n := (Finset.mem_Ico.mp hn).1
+    have hnN : n ≤ N := (Finset.mem_Ico.mp hn).2.le
+    have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+    obtain ⟨hs0, hs1⟩ := logStep_bounds n (by omega)
+    rw [abs_mul, abs_of_nonneg hs0]
+    have hEs : |E n| * logStep n ≤ |E n| * (1 / n) := mul_le_mul_of_nonneg_left hs1 (abs_nonneg _)
+    split_ifs with hT
+    · refine hEs.trans ?_
+      rw [mul_one_div, div_le_iff₀ hn0]
+      exact hsmall n hn2
+    · refine hEs.trans ?_
+      rw [mul_one_div, div_le_iff₀ hn0]
+      have := hlarge n (not_lt.mp hT) hnN
+      linarith
+  have h2 : |∑ n ∈ Finset.Ico 2 N, E n * logStep n| ≤ 4 * T + D * N * η := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    refine (Finset.sum_le_sum hterm).trans ?_
+    rw [Finset.sum_ite]
+    simp only [Finset.sum_const, nsmul_eq_mul]
+    have hc1 : (((Finset.Ico 2 N).filter (fun n => n < T)).card : ℝ) ≤ T := by
+      have : ((Finset.Ico 2 N).filter (fun n => n < T)).card ≤ T := by
+        calc _ ≤ (Finset.range T).card := Finset.card_le_card (fun n hn =>
+              Finset.mem_range.mpr (Finset.mem_filter.mp hn).2)
+          _ = T := Finset.card_range T
+      exact_mod_cast this
+    have hc2 : (((Finset.Ico 2 N).filter (fun n => ¬ n < T)).card : ℝ) ≤ N := by
+      have : ((Finset.Ico 2 N).filter (fun n => ¬ n < T)).card ≤ N :=
+        (Finset.card_filter_le _ _).trans (by simp)
+      exact_mod_cast this
+    have hDη : 0 ≤ D * η := mul_nonneg hD hη
+    nlinarith
+  calc _ ≤ |E N * Real.log N| + |∑ n ∈ Finset.Ico 2 N, E n * logStep n| := abs_sub _ _
+    _ ≤ _ := by linarith
+
+/-- `log n ⩾ (log N)/2` gives `√(log n) ⩾ √(log N)/2`. -/
+theorem half_sqrt_le_sqrt (L l : ℝ) (hL : 0 ≤ L) (hl : L / 2 ≤ l) :
+    Real.sqrt L / 2 ≤ Real.sqrt l := by
+  have h : (Real.sqrt L / 2) ^ 2 ≤ l := by
+    rw [div_pow, Real.sq_sqrt hL]
+    linarith
+  have := Real.sqrt_le_sqrt h
+  rwa [Real.sqrt_sq (by positivity)] at this
+
+/-- **Eventual inequality** (threshold `L ⩾ (4B)²`) — `L^B ⩽ e^{L/2}`. -/
+theorem rpow_le_exp_half (L B : ℝ) (hB : 0 ≤ B) (hL : (4 * B) ^ 2 ≤ L) (hL0 : 0 < L) :
+    L ^ B ≤ Real.exp (L / 2) := by
+  have h := BVAssembly.rpow_le_exp_sqrt_half (B / 2) (L ^ 2) (by positivity) (by positivity)
+    (by
+      rw [Real.sqrt_sq hL0.le]
+      have := Real.sqrt_le_sqrt hL
+      rw [Real.sqrt_sq (by positivity)] at this
+      linarith)
+  rw [Real.sqrt_sq hL0.le, ← Real.rpow_natCast, ← Real.rpow_mul hL0.le] at h
+  convert h using 2
+  push_cast
+  ring
+
+/-- **Eventual inequality** (threshold `c²L ⩾ (8n)⁴`) —
+`(c²)^n L^n ⩽ e^{(c/2)√L}`. -/
+theorem rpow_le_exp_mul_sqrt (L n c : ℝ) (hn : 0 ≤ n) (hc : 0 < c) (hL0 : 0 < L)
+    (hL : (8 * n) ^ 4 ≤ c ^ 2 * L) :
+    (c ^ 2) ^ n * L ^ n ≤ Real.exp (c / 2 * Real.sqrt L) := by
+  have ht : 0 < c ^ 2 * L := by positivity
+  have h := BVAssembly.rpow_le_exp_sqrt_half n (c ^ 2 * L) hn ht
+    (BVAssembly.le_sqrt_sqrt_of_pow_four_le n _ hn hL)
+  rw [Real.mul_rpow (by positivity) hL0.le] at h
+  have hs : Real.sqrt (c ^ 2 * L) = c * Real.sqrt L := by
+    rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hc.le]
+  rw [hs] at h
+  convert h using 2
+  ring
+
+/-- **The error at `n ∈ [√N, N]`.** If Siegel–Walfisz holds at exponent
+`M + 1` beyond `x₀`, `√N ⩾ x₀`, `L = log N ⩾ 2^{M+1}` and `q ⩽ L^M`, then
+`|E(n)| ⩽ C n e^{−(c/2)√L}` for `√N ⩽ n ⩽ N`. -/
+theorem swError_large (Csw c M L : ℝ) (x₀ N q b n : ℕ) (hCsw : 0 < Csw) (hM : 0 < M)
+    (hsw : ∀ x : ℕ, x₀ ≤ x → ∀ q a : ℕ, 1 ≤ q → (q : ℝ) ≤ Real.log x ^ (M + 1) →
+      Nat.Coprime a q →
+        |(primeCountAP x q a : ℝ) - logIntegral x / (Nat.totient q : ℝ)| ≤
+          Csw * x * Real.exp (-c * Real.sqrt (Real.log x)))
+    (hc : 0 < c) (hq : 1 ≤ q) (hbq : Nat.Coprime b q) (hN0 : (0 : ℝ) < N)
+    (_hLdef : L = Real.log N) (hLM : (2 : ℝ) ^ (M + 1) ≤ L) (hqM : (q : ℝ) ≤ L ^ M)
+    (hsqN : Real.sqrt N = Real.exp (L / 2)) (hsqx : (x₀ : ℝ) ≤ Real.sqrt N)
+    (hsq1 : 1 ≤ Real.sqrt N) (hnsq : Real.sqrt N ≤ n) :
+    |swError n q b| ≤ Csw * n * Real.exp (-(c / 2 * Real.sqrt L)) := by
+  have h2M : (2 : ℝ) ^ M ≤ 2 ^ (M + 1) / 2 := by
+    rw [Real.rpow_add (by norm_num), Real.rpow_one]
+    linarith [Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) M]
+  have h2M0 : (0 : ℝ) < 2 ^ M := Real.rpow_pos_of_pos (by norm_num) M
+  have hL0 : 0 < L := by linarith
+  have hn0 : (0 : ℝ) < n := lt_of_lt_of_le (by linarith) hnsq
+  have hx₀n : x₀ ≤ n := by
+    have : (x₀ : ℝ) ≤ n := hsqx.trans hnsq
+    exact_mod_cast this
+  have hlogn : L / 2 ≤ Real.log n := by
+    have h1 := Real.log_le_log (Real.sqrt_pos.mpr hN0) hnsq
+    rw [hsqN, Real.log_exp] at h1
+    exact h1
+  have hlogn0 : 0 < Real.log n := by linarith
+  have hqn : (q : ℝ) ≤ Real.log n ^ (M + 1) := by
+    have h1 : L ^ M ≤ (2 * Real.log n) ^ M := Real.rpow_le_rpow hL0.le (by linarith) hM.le
+    have h2 : (2 * Real.log n) ^ M = 2 ^ M * Real.log n ^ M :=
+      Real.mul_rpow (by norm_num) hlogn0.le
+    have h3 : (2 : ℝ) ^ M ≤ Real.log n := by linarith
+    have h4 : Real.log n ^ (M + 1) = Real.log n * Real.log n ^ M := by
+      rw [Real.rpow_add hlogn0, Real.rpow_one, mul_comm]
+    have h5 : 2 ^ M * Real.log n ^ M ≤ Real.log n * Real.log n ^ M :=
+      mul_le_mul_of_nonneg_right h3 (Real.rpow_nonneg hlogn0.le _)
+    rw [h4]
+    linarith
+  have hsw' := hsw n hx₀n q b hq hqn hbq
+  have hsq : Real.sqrt L / 2 ≤ Real.sqrt (Real.log n) := half_sqrt_le_sqrt L _ hL0.le hlogn
+  have hexp : Real.exp (-c * Real.sqrt (Real.log n)) ≤ Real.exp (-(c / 2 * Real.sqrt L)) := by
+    apply Real.exp_le_exp.mpr
+    have := mul_le_mul_of_nonneg_left hsq hc.le
+    linarith
+  unfold swError
+  exact hsw'.trans (mul_le_mul_of_nonneg_left hexp (by positivity))
+
+/-- **The remainder, numerically.** With `P = L^B ⩽ s = √N`, `s ⩾ 4`,
+`T ⩽ s + 1`, `L ⩾ 1` and `L P η ⩽ κ`:
+`C N η L + 4T + C N η ⩽ (2Cκ + 5) N/P`. -/
+theorem remainder_total_le (Csw N L P T η κ s : ℝ) (hCsw : 0 ≤ Csw) (hP : 0 < P)
+    (hL1 : 1 ≤ L) (hη : 0 ≤ η) (hPs : P ≤ s) (hs : s * s = N) (hs4 : 4 ≤ s)
+    (hT : T ≤ s + 1) (hκ : L * P * η ≤ κ) :
+    Csw * N * η * L + 4 * T + Csw * N * η ≤ (2 * Csw * κ + 5) * N / P := by
+  have hs0 : 0 ≤ s := by linarith
+  have hN0 : 0 ≤ N := by rw [← hs]; positivity
+  rw [le_div_iff₀ hP]
+  have h1 : Csw * N * η * L * P ≤ Csw * N * κ := by
+    have := mul_le_mul_of_nonneg_left hκ (mul_nonneg hCsw hN0)
+    calc Csw * N * η * L * P = Csw * N * (L * P * η) := by ring
+      _ ≤ Csw * N * κ := this
+  have h2 : Csw * N * η * P ≤ Csw * N * η * L * P := by
+    have h0 : 0 ≤ Csw * N * η * P := by positivity
+    have := mul_le_mul_of_nonneg_left hL1 h0
+    calc Csw * N * η * P = Csw * N * η * P * 1 := by ring
+      _ ≤ Csw * N * η * P * L := this
+      _ = Csw * N * η * L * P := by ring
+  have h3 : 4 * T * P ≤ 4 * (s + 1) * s := by
+    have hT0 : 4 * T * P ≤ 4 * (s + 1) * P :=
+      mul_le_mul_of_nonneg_right (by linarith) hP.le
+    have : 4 * (s + 1) * P ≤ 4 * (s + 1) * s := mul_le_mul_of_nonneg_left hPs (by linarith)
+    linarith
+  have h4 : 4 * s ≤ s * s := mul_le_mul_of_nonneg_right hs4 hs0
+  have h5 : 4 * (s + 1) * s = 4 * (s * s) + 4 * s := by ring
+  calc (Csw * N * η * L + 4 * T + Csw * N * η) * P
+      = Csw * N * η * L * P + 4 * T * P + Csw * N * η * P := by ring
+    _ ≤ Csw * N * κ + (4 * (s * s) + 4 * s) + Csw * N * κ := by linarith
+    _ ≤ (2 * Csw * κ + 5) * N := by rw [← hs]; nlinarith
+
+/-- `L^{B+1} e^{−(c/2)√L} ⩽ 1/(c²)^{B+1}` once `c²L ⩾ (8(B+1))⁴`. -/
+theorem rpow_mul_exp_le (L B c : ℝ) (hB : 0 ≤ B) (hc : 0 < c) (hL0 : 0 < L)
+    (hL : (8 * (B + 1)) ^ 4 ≤ c ^ 2 * L) :
+    L * L ^ B * Real.exp (-(c / 2 * Real.sqrt L)) ≤ 1 / (c ^ 2) ^ (B + 1) := by
+  have hEV := rpow_le_exp_mul_sqrt L (B + 1) c (by linarith) hc hL0 hL
+  have hc2pos : 0 < (c ^ 2) ^ (B + 1) := Real.rpow_pos_of_pos (by positivity) _
+  have hLB1 : L ^ (B + 1) = L * L ^ B := by rw [Real.rpow_add hL0, Real.rpow_one, mul_comm]
+  have e1 : Real.exp (c / 2 * Real.sqrt L) * Real.exp (-(c / 2 * Real.sqrt L)) = 1 := by
+    rw [← Real.exp_add]
+    simp
+  have hηnn := (Real.exp_pos (-(c / 2 * Real.sqrt L))).le
+  have h1 : (c ^ 2) ^ (B + 1) * L ^ (B + 1) * Real.exp (-(c / 2 * Real.sqrt L)) ≤ 1 := by
+    calc _ ≤ Real.exp (c / 2 * Real.sqrt L) * Real.exp (-(c / 2 * Real.sqrt L)) :=
+          mul_le_mul_of_nonneg_right hEV hηnn
+      _ = 1 := e1
+  rw [le_div_iff₀ hc2pos, ← hLB1]
+  linarith [mul_comm ((c ^ 2) ^ (B + 1)) (L ^ (B + 1))]
+
+/-- **The θ error from Siegel–Walfisz.** For every `M, B > 0` there are `K`
+and `N₁` with `|θ(N; q, b) − liAbel(N)/φ(q)| ⩽ K N/(log N)^B` for `N ⩾ N₁`,
+`1 ⩽ q ⩽ (log N)^M` and `(b, q) = 1`. Siegel–Walfisz is applied at exponent
+`M + 1` to every `n ∈ [√N, N]`, where `q ⩽ (log n)^{M+1}`; below `√N` the
+trivial bound `|E(n)| ⩽ 4n` is used. -/
+theorem theta_bound (h : siegelWalfisz_obligation) (M B : ℝ) (hM : 0 < M) (hB : 0 < B) :
+    ∃ K : ℝ, ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N → ∀ q b : ℕ, 1 ≤ q →
+      (q : ℝ) ≤ Real.log N ^ M → Nat.Coprime b q →
+        |thetaAP N q b - liAbel N / (Nat.totient q : ℝ)| ≤ K * N / Real.log N ^ B := by
+  obtain ⟨Csw, c, hCsw, hc, x₀, hsw⟩ := h (M + 1) (by linarith)
+  obtain ⟨Lth, hLth⟩ : ∃ Lth : ℝ, Lth = max (max ((2 : ℝ) ^ (M + 1)) ((4 * B) ^ 2))
+      (max ((8 * (B + 1)) ^ 4 / c ^ 2) (2 * Real.log (max (x₀ : ℝ) 4))) := ⟨_, rfl⟩
+  refine ⟨2 * Csw * (1 / (c ^ 2) ^ (B + 1)) + 5, ⌈Real.exp Lth⌉₊, ?_⟩
+  intro N hN q b hq hqM hbq
+  have hNe : Real.exp Lth ≤ (N : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hN)
+  have hN0 : (0 : ℝ) < N := (Real.exp_pos _).trans_le hNe
+  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Real.log N := ⟨_, rfl⟩
+  have hLL : Lth ≤ L := by rw [hLdef]; exact (Real.le_log_iff_exp_le hN0).mpr hNe
+  rw [hLth] at hLL
+  have hLM : (2 : ℝ) ^ (M + 1) ≤ L := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hLL
+  have hLB : (4 * B) ^ 2 ≤ L := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hLL
+  have hLc : (8 * (B + 1)) ^ 4 / c ^ 2 ≤ L :=
+    le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hLL
+  have hLx : 2 * Real.log (max (x₀ : ℝ) 4) ≤ L :=
+    le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hLL
+  have h2M : (2 : ℝ) ≤ 2 ^ (M + 1) := by
+    calc (2 : ℝ) = 2 ^ (1 : ℝ) := (Real.rpow_one 2).symm
+      _ ≤ 2 ^ (M + 1) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
+  have hL0 : 0 < L := by linarith
+  rw [← hLdef] at hqM ⊢
+  have hsqN : Real.sqrt N = Real.exp (L / 2) := by
+    rw [show (N : ℝ) = Real.exp L by rw [hLdef, Real.exp_log hN0]]
+    exact BVAssembly.sqrt_exp_eq L
+  have hsqx : max (x₀ : ℝ) 4 ≤ Real.sqrt N := by
+    rw [hsqN]
+    have hpos : 0 < max (x₀ : ℝ) 4 := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
+    calc max (x₀ : ℝ) 4 = Real.exp (Real.log (max (x₀ : ℝ) 4)) := (Real.exp_log hpos).symm
+      _ ≤ Real.exp (L / 2) := Real.exp_le_exp.mpr (by linarith)
+  have hsq4 : 4 ≤ Real.sqrt N := (le_max_right _ _).trans hsqx
+  have hNsq : Real.sqrt N * Real.sqrt N = N := Real.mul_self_sqrt hN0.le
+  have hN1 : 1 ≤ N := by
+    have : (1 : ℝ) ≤ N := by nlinarith
+    exact_mod_cast this
+  have hTle : (⌈Real.sqrt N⌉₊ : ℝ) ≤ Real.sqrt N + 1 :=
+    (Nat.ceil_lt_add_one (Real.sqrt_nonneg _)).le
+  have hTN : ⌈Real.sqrt N⌉₊ ≤ N := by
+    apply Nat.ceil_le.mpr
+    nlinarith
+  have hlarge : ∀ n, ⌈Real.sqrt N⌉₊ ≤ n → n ≤ N →
+      |swError n q b| ≤ Csw * n * Real.exp (-(c / 2 * Real.sqrt L)) := by
+    intro n hTn _
+    exact swError_large Csw c M L x₀ N q b n hCsw hM hsw hc hq hbq hN0 hLdef hLM hqM hsqN
+      ((le_max_left _ _).trans hsqx) (by linarith)
+      ((Nat.le_ceil _).trans (by exact_mod_cast hTn))
+  have hrem := abs_remainder_le (fun n => swError n q b) N ⌈Real.sqrt N⌉₊ Csw _ hCsw.le
+    (Real.exp_pos _).le hN1 hTN (fun n hn => abs_swError_le n q b hn) hlarge
+  rw [thetaAP_eq_main_add q b N hN1, add_sub_cancel_left]
+  refine hrem.trans ?_
+  rw [← hLdef]
+  have hc2 : (8 * (B + 1)) ^ 4 ≤ c ^ 2 * L := by
+    rw [div_le_iff₀ (by positivity)] at hLc
+    linarith
+  exact remainder_total_le Csw N L (L ^ B) _ _ _ (Real.sqrt N) hCsw.le
+    (Real.rpow_pos_of_pos hL0 B) (by linarith) (Real.exp_pos _).le
+    (hsqN ▸ rpow_le_exp_half L B hB.le hLB hL0) hNsq hsq4 hTle
+    (rpow_mul_exp_le L B c hB.le hc hL0 hc2)
+
+end SWError
+
+
 
 
 
