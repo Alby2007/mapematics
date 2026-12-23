@@ -101,6 +101,8 @@ import PsiQ2.SophieGermain.LowerBound.BVAssembly
 import PsiQ2.SophieGermain.LowerBound.SmallConductor
 import PsiQ2.SophieGermain.LowerBound.MoebiusProgressions
 import PsiQ2.Audit.ObligationAudit
+import PsiQ2.SophieGermain.LowerBound.MeanValueElementary
+import PsiQ2.Audit.ObligationAuditLater
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2214,3 +2216,129 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.showNames
 #print axioms PsiQ2.ObligationAudit.showStrs
 #print axioms PsiQ2.ObligationAudit.valueOf?
+
+-- Brief 69: Λ_f, τ_f, Exercise 14.8 and the case κ = 0 (SophieGermain/LowerBound/MeanValueElementary.lean)
+#print axioms PsiQ2.MeanValueElementary.GoodScale
+#print axioms PsiQ2.MeanValueElementary.Ioc_zero_eq_Icc
+#print axioms PsiQ2.MeanValueElementary.aExp
+#print axioms PsiQ2.MeanValueElementary.aExp_ge_one
+#print axioms PsiQ2.MeanValueElementary.asc_eval_eq_prod
+#print axioms PsiQ2.MeanValueElementary.cSec
+#print axioms PsiQ2.MeanValueElementary.cSec_mul
+#print axioms PsiQ2.MeanValueElementary.cSec_nonneg
+#print axioms PsiQ2.MeanValueElementary.div_log_rpow_le
+#print axioms PsiQ2.MeanValueElementary.epsK
+#print axioms PsiQ2.MeanValueElementary.epsK_le
+#print axioms PsiQ2.MeanValueElementary.epsK_mul
+#print axioms PsiQ2.MeanValueElementary.epsK_pos
+#print axioms PsiQ2.MeanValueElementary.eventually_goodScale
+#print axioms PsiQ2.MeanValueElementary.exercise14_8_linear
+#print axioms PsiQ2.MeanValueElementary.exercise14_8_linear_of_le
+#print axioms PsiQ2.MeanValueElementary.first_sum_le
+#print axioms PsiQ2.MeanValueElementary.floor_rpow_facts
+#print axioms PsiQ2.MeanValueElementary.gbin
+#print axioms PsiQ2.MeanValueElementary.gbinR
+#print axioms PsiQ2.MeanValueElementary.gbinR_add
+#print axioms PsiQ2.MeanValueElementary.gbinR_cast
+#print axioms PsiQ2.MeanValueElementary.gbinR_le_pow
+#print axioms PsiQ2.MeanValueElementary.gbinR_mono
+#print axioms PsiQ2.MeanValueElementary.gbinR_nonneg
+#print axioms PsiQ2.MeanValueElementary.gbinR_one
+#print axioms PsiQ2.MeanValueElementary.gbinR_one_left
+#print axioms PsiQ2.MeanValueElementary.gbinR_succ_left
+#print axioms PsiQ2.MeanValueElementary.gbinR_zero
+#print axioms PsiQ2.MeanValueElementary.gbinR_zero_left
+#print axioms PsiQ2.MeanValueElementary.gbin_add
+#print axioms PsiQ2.MeanValueElementary.gbin_eq_multichoose
+#print axioms PsiQ2.MeanValueElementary.gbin_mul_sum
+#print axioms PsiQ2.MeanValueElementary.gbin_one
+#print axioms PsiQ2.MeanValueElementary.gbin_succ
+#print axioms PsiQ2.MeanValueElementary.gbin_zero
+#print axioms PsiQ2.MeanValueElementary.gbin_zero_left
+#print axioms PsiQ2.MeanValueElementary.integral_term_le
+#print axioms PsiQ2.MeanValueElementary.lamAux
+#print axioms PsiQ2.MeanValueElementary.lamAux._unsafe_rec
+#print axioms PsiQ2.MeanValueElementary.lamAux_eq
+#print axioms PsiQ2.MeanValueElementary.lamF
+#print axioms PsiQ2.MeanValueElementary.lamF_apply
+#print axioms PsiQ2.MeanValueElementary.lamF_eq_zero_of_not_isPrimePow
+#print axioms PsiQ2.MeanValueElementary.lamF_mul
+#print axioms PsiQ2.MeanValueElementary.lamF_one
+#print axioms PsiQ2.MeanValueElementary.lamF_prime
+#print axioms PsiQ2.MeanValueElementary.lamF_tauF_eq
+#print axioms PsiQ2.MeanValueElementary.lamTau
+#print axioms PsiQ2.MeanValueElementary.lamTau_partial_sum_le
+#print axioms PsiQ2.MeanValueElementary.lamTau_prime_pow
+#print axioms PsiQ2.MeanValueElementary.log_natDiv_le
+#print axioms PsiQ2.MeanValueElementary.log_rpow_le
+#print axioms PsiQ2.MeanValueElementary.mul_apply_prime_pow
+#print axioms PsiQ2.MeanValueElementary.norm_div_le_remWeight
+#print axioms PsiQ2.MeanValueElementary.norm_gbin_le
+#print axioms PsiQ2.MeanValueElementary.norm_lamTau_le
+#print axioms PsiQ2.MeanValueElementary.norm_le_of_prime_pow
+#print axioms PsiQ2.MeanValueElementary.norm_log_succ_sub_le
+#print axioms PsiQ2.MeanValueElementary.norm_prime_sum_le_log4
+#print axioms PsiQ2.MeanValueElementary.norm_psum_le_trivial
+#print axioms PsiQ2.MeanValueElementary.norm_psum_one_le
+#print axioms PsiQ2.MeanValueElementary.norm_remF_prime_pow_le
+#print axioms PsiQ2.MeanValueElementary.norm_sum_Ioc_le
+#print axioms PsiQ2.MeanValueElementary.norm_tauF_le
+#print axioms PsiQ2.MeanValueElementary.ofPP
+#print axioms PsiQ2.MeanValueElementary.ofPP_apply
+#print axioms PsiQ2.MeanValueElementary.ofPP_isMultiplicative
+#print axioms PsiQ2.MeanValueElementary.ofPP_prime_pow
+#print axioms PsiQ2.MeanValueElementary.one_le_two_mul_log_two
+#print axioms PsiQ2.MeanValueElementary.psum
+#print axioms PsiQ2.MeanValueElementary.psum_bound_succ
+#print axioms PsiQ2.MeanValueElementary.psum_mul_log_eq
+#print axioms PsiQ2.MeanValueElementary.psum_one
+#print axioms PsiQ2.MeanValueElementary.psum_zero
+#print axioms PsiQ2.MeanValueElementary.remF
+#print axioms PsiQ2.MeanValueElementary.remF_isMultiplicative
+#print axioms PsiQ2.MeanValueElementary.remF_prime
+#print axioms PsiQ2.MeanValueElementary.remWeight
+#print axioms PsiQ2.MeanValueElementary.remWeight_nonneg
+#print axioms PsiQ2.MeanValueElementary.remWeight_sum_le
+#print axioms PsiQ2.MeanValueElementary.rem_sum_div_le
+#print axioms PsiQ2.MeanValueElementary.rem_sum_le
+#print axioms PsiQ2.MeanValueElementary.second_sum_le
+#print axioms PsiQ2.MeanValueElementary.step_bound
+#print axioms PsiQ2.MeanValueElementary.sum_Ioc_swap
+#print axioms PsiQ2.MeanValueElementary.sum_divisors_lamF
+#print axioms PsiQ2.MeanValueElementary.sum_divisors_lamTau
+#print axioms PsiQ2.MeanValueElementary.sum_divisors_of_prime_pow
+#print axioms PsiQ2.MeanValueElementary.sum_divisors_pp_mul
+#print axioms PsiQ2.MeanValueElementary.sum_inv_Ioc_le
+#print axioms PsiQ2.MeanValueElementary.sum_inv_log_rpow_le
+#print axioms PsiQ2.MeanValueElementary.sum_mul_log_eq
+#print axioms PsiQ2.MeanValueElementary.sum_mul_log_split
+#print axioms PsiQ2.MeanValueElementary.sum_mul_sub_eq
+#print axioms PsiQ2.MeanValueElementary.sum_split_swap
+#print axioms PsiQ2.MeanValueElementary.sum_tauK_div_le
+#print axioms PsiQ2.MeanValueElementary.sum_tauK_le
+#print axioms PsiQ2.MeanValueElementary.sum_vonMangoldt_div_le
+#print axioms PsiQ2.MeanValueElementary.summable_pow_mul_geom
+#print axioms PsiQ2.MeanValueElementary.tail_factor_le
+#print axioms PsiQ2.MeanValueElementary.tauF
+#print axioms PsiQ2.MeanValueElementary.tauF_isMultiplicative
+#print axioms PsiQ2.MeanValueElementary.tauF_mul_remF
+#print axioms PsiQ2.MeanValueElementary.tauF_mul_tauF_neg
+#print axioms PsiQ2.MeanValueElementary.tauF_prime
+#print axioms PsiQ2.MeanValueElementary.tauF_prime_pow
+#print axioms PsiQ2.MeanValueElementary.tauK
+#print axioms PsiQ2.MeanValueElementary.tauK_isMultiplicative
+#print axioms PsiQ2.MeanValueElementary.tauK_nonneg
+#print axioms PsiQ2.MeanValueElementary.tauK_one_apply
+#print axioms PsiQ2.MeanValueElementary.tauK_prime
+#print axioms PsiQ2.MeanValueElementary.tauK_prime_pow
+#print axioms PsiQ2.MeanValueElementary.tauK_succ
+#print axioms PsiQ2.MeanValueElementary.tauK_two_apply
+#print axioms PsiQ2.MeanValueElementary.tau_sum_bound
+#print axioms PsiQ2.MeanValueElementary.theorem13_2_case
+#print axioms PsiQ2.MeanValueElementary.theorem13_2_case_zero
+#print axioms PsiQ2.MeanValueElementary.theorem13_2_kappa_zero
+#print axioms PsiQ2.MeanValueElementary.theorem13_2_obligation_iff
+#print axioms PsiQ2.MeanValueElementary.transfer_bound
+
+-- Brief 69: the headline list past Brief 68 (Audit/ObligationAuditLater.lean); a program, no theorems
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsLater
