@@ -128,6 +128,278 @@ def theorem13_2_obligation : Prop :=
 
 end Obligation
 
+attribute [local instance 10] Classical.propDecidable
+
+section PrimeInput
+
+/-- **The prime input of Theorem 13.2, as Corollary 13.4's proof uses it.**
+For a character `χ` mod `q` and `n₀ ⩾ 1`:
+`‖Σ_{p⩽w, (p,n₀)=1} χ(p) log p − 1_{χ=χ₀} w‖ ⩽ C w/(log w)^A`.
+It holds for every `M, δ, A > 0`, with `C` and `w₀` depending only on them,
+for all real `w ⩾ w₀`, `1 ⩽ q ⩽ (log w)^M` and `ω(n₀) ⩽ exp{(log w)^{1−δ}}`.
+
+This is what the hypothesis (13.1) of Theorem 13.2 needs for
+`f = 1_{(n,n₀)=1} μ χ`, whose prime values are `−χ(p)1_{(p,n₀)=1}`. It is the
+first display of the book's proof of Corollary 13.4 (book page 135), with the
+error `w e^{−c√log w} + ω(dm) log w` already turned into `w/(log w)^A`.
+
+**Not an obligation.** It is a named hypothesis of the intermediate endpoint
+`corollary13_4_of_theorem13_2_and_primeInput`, and it is proved from
+`siegelWalfisz_obligation` by `primeInputForThm13_2_of_siegelWalfisz`. -/
+def primeInputForThm13_2 : Prop :=
+  ∀ M δ A : ℝ, 0 < M → 0 < δ → 0 < A → ∃ C w₀ : ℝ,
+    ∀ w : ℝ, w₀ ≤ w → ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ),
+      1 ≤ q → 1 ≤ n₀ → (q : ℝ) ≤ Real.log w ^ M →
+      (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) ≤ Real.exp (Real.log w ^ (1 - δ)) →
+      ‖∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+          χ p * (Real.log p : ℂ) - (if χ = 1 then (w : ℂ) else 0)‖ ≤
+        C * w / Real.log w ^ A
+
+end PrimeInput
+
+section Reduction
+
+/-! ## WS2 The reduction through `d = (a, q)` -/
+
+/-- The Möbius class sum of Corollary 13.4. -/
+def moebiusAP (x q a m : ℕ) : ℝ :=
+  ∑ n ∈ (Finset.Icc 1 x).filter (fun n => n ≡ a [MOD q] ∧ Nat.Coprime n m),
+    (ArithmeticFunction.moebius n : ℝ)
+
+/-- If `(d, m) > 1`, with `d = (a, q)`, the class sum is empty. -/
+theorem moebiusAP_eq_zero (x q a m : ℕ) (h : ¬ Nat.Coprime (Nat.gcd a q) m) :
+    moebiusAP x q a m = 0 := by
+  unfold moebiusAP
+  apply Finset.sum_eq_zero
+  intro n hn
+  exfalso
+  obtain ⟨_, hna, hnm⟩ := Finset.mem_filter.mp hn
+  have hdn : Nat.gcd a q ∣ n :=
+    (hna.dvd_iff (Nat.gcd_dvd_right a q)).mpr (Nat.gcd_dvd_left a q)
+  exact h (Nat.Coprime.coprime_dvd_left hdn hnm)
+
+/-- `n ↦ n/d` and `r ↦ dr` match the class `n ≡ a (mod q)`, `(n, m) = 1` with
+`r ≡ a/d (mod q/d)`, `(r, m) = 1`, for `d = (a, q)` coprime to `m`. -/
+theorem moebiusAP_eq_sum_mul (x q a m : ℕ) (hq : 1 ≤ q) :
+    moebiusAP x q a m =
+      ∑ r ∈ (Finset.Icc 1 (x / Nat.gcd a q)).filter
+          (fun r => r ≡ a / Nat.gcd a q [MOD q / Nat.gcd a q] ∧
+            Nat.Coprime (Nat.gcd a q * r) m),
+        (ArithmeticFunction.moebius (Nat.gcd a q * r) : ℝ) := by
+  set d := Nat.gcd a q with hd
+  have hd0 : 0 < d := Nat.gcd_pos_of_pos_right a (by omega)
+  have hda : d * (a / d) = a := Nat.mul_div_cancel' (Nat.gcd_dvd_left a q)
+  have hdq : d * (q / d) = q := Nat.mul_div_cancel' (Nat.gcd_dvd_right a q)
+  unfold moebiusAP
+  symm
+  apply Finset.sum_nbij' (fun r => d * r) (fun n => n / d)
+  · intro r hr
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hr ⊢
+    obtain ⟨⟨hr1, hrx⟩, hra, hrm⟩ := hr
+    refine ⟨⟨?_, ?_⟩, ?_, hrm⟩
+    · exact Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero hd0.ne' (by omega))
+    · exact (Nat.le_div_iff_mul_le hd0).mp hrx |>.trans' (by rw [Nat.mul_comm])
+    · have := Nat.ModEq.mul_left' d hra
+      rwa [hda, hdq] at this
+  · intro n hn
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hn ⊢
+    obtain ⟨⟨hn1, hnx⟩, hna, hnm⟩ := hn
+    have hdn : d ∣ n := (hna.dvd_iff (Nat.gcd_dvd_right a q)).mpr (Nat.gcd_dvd_left a q)
+    have hdn' : d * (n / d) = n := Nat.mul_div_cancel' hdn
+    refine ⟨⟨?_, Nat.div_le_div_right hnx⟩, ?_, ?_⟩
+    · exact Nat.div_pos (Nat.le_of_dvd (by omega) hdn) hd0
+    · apply Nat.ModEq.mul_left_cancel' hd0.ne'
+      rw [hdn', hda, hdq]
+      exact hna
+    · rwa [hdn']
+  · intro r _
+    simp [Nat.mul_div_cancel_left r hd0]
+  · intro n hn
+    simp only [Finset.mem_filter] at hn
+    exact Nat.mul_div_cancel' ((hn.2.1.dvd_iff (Nat.gcd_dvd_right a q)).mpr (Nat.gcd_dvd_left a q))
+  · intro r _
+    rfl
+
+/-- **The reduction** (book page 135): for `d = (a, q)` coprime to `m`,
+`Σ_{n⩽x, (n,m)=1, n≡a (q)} μ(n) = μ(d) Σ_{r⩽x/d, (r,dm)=1, r≡a/d (q/d)} μ(r)`. -/
+theorem moebiusAP_eq (x q a m : ℕ) (hq : 1 ≤ q) (hdm : Nat.Coprime (Nat.gcd a q) m) :
+    moebiusAP x q a m =
+      (ArithmeticFunction.moebius (Nat.gcd a q) : ℝ) *
+        moebiusAP (x / Nat.gcd a q) (q / Nat.gcd a q) (a / Nat.gcd a q)
+          (Nat.gcd a q * m) := by
+  rw [moebiusAP_eq_sum_mul x q a m hq]
+  set d := Nat.gcd a q
+  unfold moebiusAP
+  rw [Finset.mul_sum]
+  have hfilt : (Finset.Icc 1 (x / d)).filter
+        (fun r => r ≡ a / d [MOD q / d] ∧ Nat.Coprime r (d * m)) =
+      ((Finset.Icc 1 (x / d)).filter
+        (fun r => r ≡ a / d [MOD q / d] ∧ Nat.Coprime (d * r) m)).filter
+        (fun r => Nat.Coprime d r) := by
+    rw [Finset.filter_filter]
+    apply Finset.filter_congr
+    intro r _
+    rw [Nat.coprime_mul_iff_right, Nat.coprime_mul_iff_left]
+    constructor
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨⟨h1, hdm, h3⟩, h2.symm⟩
+    · rintro ⟨⟨h1, _, h3⟩, h4⟩
+      exact ⟨h1, h4.symm, h3⟩
+  rw [hfilt]
+  conv_rhs => rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro r _
+  split_ifs with hc
+  · rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hc]
+    push_cast
+    ring
+  · have hns : ¬ Squarefree (d * r) := fun hs => hc (Nat.squarefree_mul_iff.mp hs).1
+    rw [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hns]
+    simp
+
+/-- `|Σ μ(n)| ⩽ |Σ μ(r)|` after the reduction, in every case. -/
+theorem abs_moebiusAP_le (x q a m : ℕ) (hq : 1 ≤ q) :
+    |moebiusAP x q a m| ≤
+      |moebiusAP (x / Nat.gcd a q) (q / Nat.gcd a q) (a / Nat.gcd a q) (Nat.gcd a q * m)| := by
+  by_cases hdm : Nat.Coprime (Nat.gcd a q) m
+  · rw [moebiusAP_eq x q a m hq hdm, abs_mul]
+    have h1 : |(ArithmeticFunction.moebius (Nat.gcd a q) : ℝ)| ≤ 1 := by
+      have := ArithmeticFunction.abs_moebius_le_one (n := Nat.gcd a q)
+      exact_mod_cast this
+    exact mul_le_of_le_one_left (abs_nonneg _) h1
+  · rw [moebiusAP_eq_zero x q a m hdm, abs_zero]
+    exact abs_nonneg _
+
+end Reduction
+
+section Expansion
+
+/-! ## WS2 The character expansion (13.13) -/
+
+/-- The class detector: for `(a, q) = 1`,
+`Σ_χ χ(a)⁻¹χ(r) = φ(q)·1_{r≡a (q)}`. -/
+theorem sum_char_inv_mul_char_natCast (q : ℕ) [NeZero q] (a r : ℕ) (ha : Nat.Coprime a q) :
+    ∑ χ : DirichletCharacter ℂ q, χ ((a : ZMod q)⁻¹) * χ r =
+      if r ≡ a [MOD q] then (q.totient : ℂ) else 0 := by
+  have hu : IsUnit (a : ZMod q) := (ZMod.isUnit_iff_coprime a q).mpr ha
+  rw [DirichletCharacter.sum_char_inv_mul_char_eq ℂ hu]
+  congr 1
+  rw [ZMod.natCast_eq_natCast_iff]
+  exact propext ⟨Nat.ModEq.symm, Nat.ModEq.symm⟩
+
+/-- **The character expansion** (13.13), in norm: if every twisted sum
+`Σ_{r∈s} g(r)χ(r)` is at most `B`, so is the class sum
+`Σ_{r∈s, r≡a (q)} g(r)`, for `(a, q) = 1`. -/
+theorem norm_sum_class_le (q : ℕ) [NeZero q] (a : ℕ) (ha : Nat.Coprime a q)
+    (s : Finset ℕ) (g : ℕ → ℂ) (B : ℝ)
+    (hB : ∀ χ : DirichletCharacter ℂ q, ‖∑ r ∈ s, g r * χ r‖ ≤ B) :
+    ‖∑ r ∈ s.filter (fun r => r ≡ a [MOD q]), g r‖ ≤ B := by
+  have hexp : (q.totient : ℂ) * ∑ r ∈ s.filter (fun r => r ≡ a [MOD q]), g r =
+      ∑ χ : DirichletCharacter ℂ q, χ ((a : ZMod q)⁻¹) * ∑ r ∈ s, g r * χ r := by
+    rw [Finset.sum_filter, Finset.mul_sum]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro r _
+    have h := sum_char_inv_mul_char_natCast q a r ha
+    calc (q.totient : ℂ) * (if r ≡ a [MOD q] then g r else 0)
+        = g r * (if r ≡ a [MOD q] then (q.totient : ℂ) else 0) := by
+          split_ifs <;> ring
+      _ = g r * ∑ χ : DirichletCharacter ℂ q, χ ((a : ZMod q)⁻¹) * χ r := by rw [h]
+      _ = ∑ χ : DirichletCharacter ℂ q, χ ((a : ZMod q)⁻¹) * (g r * χ r) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro χ _
+          ring
+  have hφ : (1 : ℝ) ≤ q.totient := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hcard : (Finset.univ : Finset (DirichletCharacter ℂ q)).card = q.totient := by
+    rw [Finset.card_univ, ← Nat.card_eq_fintype_card,
+      DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity]
+  have hB0 : 0 ≤ B := le_trans (norm_nonneg _) (hB 1)
+  have hmain : (q.totient : ℝ) * ‖∑ r ∈ s.filter (fun r => r ≡ a [MOD q]), g r‖ ≤
+      (q.totient : ℝ) * B := by
+    have h1 := congrArg norm hexp
+    rw [norm_mul, Complex.norm_natCast] at h1
+    rw [h1]
+    calc ‖∑ χ : DirichletCharacter ℂ q, χ ((a : ZMod q)⁻¹) * ∑ r ∈ s, g r * χ r‖
+        ≤ ∑ χ : DirichletCharacter ℂ q, ‖χ ((a : ZMod q)⁻¹) * ∑ r ∈ s, g r * χ r‖ :=
+          norm_sum_le _ _
+      _ ≤ ∑ _χ : DirichletCharacter ℂ q, B := by
+          apply Finset.sum_le_sum
+          intro χ _
+          rw [norm_mul]
+          exact (mul_le_mul (DirichletCharacter.norm_le_one χ _) (hB χ) (norm_nonneg _)
+            zero_le_one).trans_eq (one_mul _)
+      _ = (q.totient : ℝ) * B := by rw [Finset.sum_const, hcard, nsmul_eq_mul]
+  exact le_of_mul_le_mul_left hmain (by linarith)
+
+end Expansion
+
+section TwistedMoebius
+
+/-! ## WS2 The function `f = 1_{(n,n₀)=1} μ χ` -/
+
+/-- `f(n) = 1_{(n,n₀)=1} μ(n) χ(n)`, the function of the book's proof. -/
+def twistedMoebius (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) : ArithmeticFunction ℂ :=
+  ⟨fun n => if Nat.Coprime n n₀ then (ArithmeticFunction.moebius n : ℂ) * χ n else 0,
+    by simp⟩
+
+theorem twistedMoebius_apply (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ n : ℕ) :
+    twistedMoebius q χ n₀ n =
+      if Nat.Coprime n n₀ then (ArithmeticFunction.moebius n : ℂ) * χ n else 0 := rfl
+
+/-- `f` is multiplicative. -/
+theorem twistedMoebius_isMultiplicative (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) :
+    (twistedMoebius q χ n₀).IsMultiplicative := by
+  refine ⟨by simp [twistedMoebius_apply], ?_⟩
+  intro m n hmn
+  simp only [twistedMoebius_apply]
+  rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hmn, Nat.cast_mul,
+    map_mul]
+  simp only [Nat.coprime_mul_iff_left]
+  split_ifs <;> first | (push_cast; ring1) | (exfalso; tauto)
+
+/-- `|f| ⩽ 1`, which is (13.2) with `k = 1`. -/
+theorem norm_twistedMoebius_le (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ n : ℕ) :
+    ‖twistedMoebius q χ n₀ n‖ ≤ 1 := by
+  rw [twistedMoebius_apply]
+  split_ifs
+  · rw [norm_mul]
+    have h1 : ‖(ArithmeticFunction.moebius n : ℂ)‖ ≤ 1 := by
+      rw [Complex.norm_intCast]
+      exact_mod_cast ArithmeticFunction.abs_moebius_le_one
+    exact (mul_le_mul h1 (DirichletCharacter.norm_le_one χ _) (norm_nonneg _)
+      zero_le_one).trans_eq (one_mul _)
+  · simp
+
+/-- At primes, `f(p) = −χ(p)1_{(p,n₀)=1}`, so the prime sum of (13.1) is minus
+the coprime prime sum of `χ`. -/
+theorem sum_prime_twistedMoebius (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ N : ℕ) :
+    ∑ p ∈ (Finset.Icc 1 N).filter Nat.Prime, twistedMoebius q χ n₀ p * (Real.log p : ℂ) =
+      -∑ p ∈ (Finset.Icc 1 N).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+        χ p * (Real.log p : ℂ) := by
+  rw [← Finset.filter_filter, Finset.sum_filter (fun p => Nat.Coprime p n₀),
+    ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro p hp
+  have hpp := (Finset.mem_filter.mp hp).2
+  rw [twistedMoebius_apply, ArithmeticFunction.moebius_apply_prime hpp]
+  split_ifs <;> simp
+
+/-- The partial sums of `f` are the coprime twisted Möbius sums. -/
+theorem sum_twistedMoebius (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ X : ℕ) :
+    ∑ n ∈ Finset.Icc 1 X, twistedMoebius q χ n₀ n =
+      ∑ n ∈ Finset.Icc 1 X,
+        (if Nat.Coprime n n₀ then (ArithmeticFunction.moebius n : ℂ) else 0) * χ n := by
+  apply Finset.sum_congr rfl
+  intro n _
+  rw [twistedMoebius_apply]
+  split_ifs <;> simp
+
+end TwistedMoebius
+
+
 end MoebiusProgressions
 
 end
