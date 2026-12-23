@@ -1,0 +1,247 @@
+# Status of the formal results
+
+A one-page summary of what `lean/PsiQ2` proves, what it proves only under
+named hypotheses, and which declaration backs each numbered result of the
+Sophie Germain paper. It is a living document, current at Brief 68.
+
+The lists of hypotheses below are copied from the machine-checked obligation
+audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
+produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`) and
+compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
+`Prop` the library defines and uses as an assumption: every `_obligation`, and
+the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
+`primeInputForThm13_2` and the other closed `Prop` definitions the audit
+lists. Every theorem named here depends only on Lean's standard axioms
+`propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
+144 headline theorems.
+
+Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
+are book pages; the zero-based PDF index of the author's preliminary copy is
+the book page + 10. Wrong page citations in frozen files are tabulated in
+`docs/corrections.md`.
+
+## 1. Unconditional results
+
+Each needs no named hypothesis. Paths are under `lean/PsiQ2/`.
+
+**Sums of element orders.**
+
+- `main` (`Q3/Main.lean`) and `main_sharp` (`Q3/Equality.lean`): for `G` of odd
+  order, smallest prime divisor 3, `9 ∣ |G|` and not nilpotent,
+  `ψ′(G) ≤ 679/2623`, with the equality cases classified.
+- `sophieGermain_sharp`, `sophieGermain_attained`
+  (`Parametric/SophieGermain.lean`): the sharp bound and equality cases at a
+  prime `q` with `2q + 1` prime. The primality of that particular `q` and
+  `2q + 1` is a hypothesis of the theorem; nothing asserts that infinitely
+  many such `q` exist.
+
+**Sophie Germain upper bounds.** All are upper bounds for `piSG`.
+
+- `piSG_le_46_of_two_le` (`SophieGermain/AllX42.lean`):
+  `piSG x ≤ 46·x/(log x)²` for every `x ≥ 2`.
+- `piSG_le_28_of_two_pow99_le` (`SophieGermain/RefinedTail42.lean`): constant
+  28 for `x ≥ 2^99`.
+- `summable_inv_sophieGermain` (`SophieGermain/Reciprocals.lean`) and
+  `piSG_isLittleO_primeCounting` (`SophieGermain/UpperBound.lean`):
+  the reciprocals converge, and `piSG = o(π)`.
+- `primeCountingAP_le` (`SophieGermain/BrunTitchmarshExplicit.lean`): an
+  explicit Brun–Titchmarsh bound for primes in a progression to a prime
+  modulus.
+
+**Sieve lower bound for survivors.**
+
+- `sg_brun_lower_bound_exp_two` (`SophieGermain/LowerBound/BrunEndpointExpTwo.lean`):
+  Brun's pure sieve in dimension 2. The Sophie Germain sieve survivors up to
+  `x` at level `z(x) = exp(log x/(320 log log x))` number at least
+  `c·x·(log log x)²/(log x)²` for an explicit `c > 0` and all large `x`.
+  This is the project's only unconditional lower bound. It counts sieve
+  survivors: it is not a lower bound for `piSG` and not a statement about
+  bounded almost-primes. `sg_brun_omega_unbounded_exp_two` is its corollary
+  on `Ω(n(2n + 1))`.
+
+**Chen-chain pieces proved outright.**
+
+- `chenWeight2_pos_length_le_two` (`SophieGermain/LowerBound/ChenWeight.lean`):
+  the finite combinatorics of Chen's weights.
+- `chenExceptions_card_le` (`SophieGermain/LowerBound/ChenExceptionBound.lean`):
+  the squarefull-exception count.
+- `chen_exception_dominance_witnessed` (`SophieGermain/LowerBound/ChenDominance.lean`):
+  the exception-dominance comparison at the witness parameters.
+
+**Large-sieve and bilinear inequalities.** Inequalities about arbitrary finite
+sums; none is a distribution estimate.
+
+- `large_sieve_inequality_uniform` (`Analytic/LargeSieve.lean`): the additive
+  large sieve with constant `πN + Q²`.
+- `characterLargeSieve_holds` (`SophieGermain/LowerBound/CharacterTransfer.lean`):
+  the primitive-character large sieve, same constant.
+- `coprimeVarianceLargeSieve_holds` (`SophieGermain/LowerBound/CoprimeVarianceProof.lean`):
+  the coprime variance form, constant 1, elementary.
+- `perron_lemma` (`Analytic/Perron.lean`): Koukoulopoulos' Lemma 7.1 (book
+  p. 71) with constant 2.
+- `typeIICharacterSum_holds_QsqrtM` (`SophieGermain/LowerBound/TypeII.lean`)
+  and `typeIICharacterSumCorrected_holds` (`TypeIIBridge.lean`, same folder):
+  Theorem 26.6 (book p. 283) with constant 150.
+- `vaughan_identity`, `corollary26_7_holds`, `corollary26_7_holds_windowed`
+  (`SophieGermain/LowerBound/Vaughan.lean`): Vaughan's identity and Corollary
+  26.7 (book p. 285) with constant 1800.
+- `theorem26_2_holds`, `corollary26_3_holds` (`SophieGermain/LowerBound/TypeI.lean`):
+  Theorem 26.2 and Corollary 26.3 (book pp. 280–281), the type-I bounds.
+- `sum_maxDiscrepancy_mangoldtSeq_le` (`SophieGermain/LowerBound/BVAssembly.lean`):
+  the explicit Bombieri–Vinogradov reduction. It is proved outright, but the
+  small-conductor input enters it as an ordinary hypothesis bounding the
+  small-conductor sums by a number `κ`, so by itself it says nothing about
+  primes.
+
+## 2. Conditional results
+
+The named hypotheses each theorem assumes, exactly as the baseline lists them.
+
+| theorem | file (under `SophieGermain/`) | assumes |
+|---|---|---|
+| `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` | `LowerBound/MoebiusProgressions.lean` | `theorem13_2_obligation`, `siegelWalfisz_obligation` |
+| `corollary13_4_of_theorem13_2` | `LowerBound/MoebiusProgressions.lean` | `theorem13_2_obligation`, `siegelWalfisz_obligation` |
+| `corollary13_4_of_theorem13_2_and_primeInput` | `LowerBound/MoebiusProgressions.lean` | `primeInputForThm13_2`, `theorem13_2_obligation` |
+| `primeInputForThm13_2_of_siegelWalfisz` | `LowerBound/MoebiusProgressions.lean` | `siegelWalfisz_obligation` |
+| `bombieriVinogradov_of_corollary13_4` | `LowerBound/SmallConductor.lean` | `corollary13_4_obligation` |
+| `smallConductorInput_of_corollary13_4` | `LowerBound/SmallConductor.lean` | `corollary13_4_obligation` |
+| `bombieriVinogradov_of_smallConductorInput` | `LowerBound/BVAssembly.lean` | `smallConductorInput_obligation` |
+| `eventually_NT_of_sgDyadic` | `ConditionalDensity.lean` | `SGDyadic` |
+| `exists_prime_almostPrime_two_mul_add_one_of_chenInput` | `LowerBound/ConditionalChen.lean` | `ChenWeightedSieveInput` |
+| `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap` | `LowerBound/ChenMap.lean` | `chenL3MissingSpan`, and the bundle `ChenDistributionInputs` (the four obligations `wellFactorableBV`, `almostPrimeDistribution`, `nonConcentration`, `typeII`) |
+| `chenWeightedSieveInput_of_sieveOutput` | `LowerBound/ChenSieveOutputChain.lean` | the bundle `ChenSieveOutputInput` (the four sieve-output estimates with parameters) |
+| `largeSieve_obligation_implies_uniform` | `LowerBound/LargeSieveBridge.lean` | `largeSieve_obligation` |
+| `typeIICharacterSum_obligation_implies_corrected` | `LowerBound/TypeIIBridge.lean` | `typeIICharacterSum_obligation` |
+
+The Bombieri–Vinogradov theorem for `Λ`, in the `Δ_Λ` form (26.5) of the book
+with the maximum over all `y ≤ x`, has three machine-checked forms. The first
+assumes `smallConductorInput_obligation` (Koukoulopoulos' Theorem 26.4). The
+second assumes `corollary13_4_obligation` (his Corollary 13.4). The third,
+the current one, assumes `theorem13_2_obligation` (his Theorem 13.2 at
+`k = 1`, `κ ∈ {0, −1}`) and `siegelWalfisz_obligation` (his Theorem 12.1).
+In the third, the audit finds `corollary13_4_obligation`,
+`smallConductorInput_obligation` and `primeInputForThm13_2` in the proof only
+as statements that are proved. Siegel–Walfisz is the only hypothesis that
+mentions primes. Theorem 13.2 is not elementary: its proof in the book uses
+complex analysis and the non-vanishing of `ζ` on `Re s = 1`.
+
+Two further theorems are conditional on statements that are not named
+hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
+`sgInfinite_of_NT_infinitely_often_mod_fifteen` (`SophieGermain/NTConnection.lean`)
+assume that infinitely many primes satisfy the condition NT in a residue
+class, which is open. `chenWeightedSum_gt_exceptions_at_witness`
+(`ChenDominance.lean`) assumes the analytic estimates of the Chen chain as
+explicit `∀ᶠ` inequalities.
+
+## 3. The named hypotheses
+
+Status is the audit's, which the "superseded" note supplements:
+
+- **proved**: some theorem with no named or propositional premise concludes
+  it;
+- **reduced**: theorems conclude it, but each has premises;
+- **open**: no theorem concludes it.
+
+The registering brief is the commit that introduced the definition.
+
+| hypothesis | file (under `SophieGermain/LowerBound/` unless shown) | brief | status | what it records |
+|---|---|---|---|---|
+| `siegelWalfisz_obligation` | `AnalyticObligations.lean` | 48 | open | Siegel–Walfisz, in a form Koukoulopoulos' Theorem 12.1 (p. 118) implies; ineffective |
+| `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | open | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}` |
+| `primeInputForThm13_2` | `MoebiusProgressions.lean` | 67 | reduced | the prime-sum input (13.1) for `f = 1_{(n,n₀)=1}μχ`; proved from Siegel–Walfisz; not an obligation |
+| `corollary13_4_obligation` | `SmallConductor.lean` | 66 | reduced | Koukoulopoulos' Corollary 13.4 (p. 135), Möbius sums in progressions |
+| `smallConductorInput_obligation` | `KFrameInterface.lean` | 60 | reduced | Koukoulopoulos' Theorem 26.4 (p. 281) at `Λ♭` |
+| `RestrictionAwareSmallConductorInput` | `KFrameInterface.lean` | 60 | open | the same quantifier shape as a predicate on any sequence |
+| `typeIICharacterSum_obligation` | `KFrameInterface.lean` | 60 | open, **superseded** | Theorem 26.6 with the bracket misread; very probably false; superseded by the corrected form (Brief 62) |
+| `typeIICharacterSumCorrected_obligation` | `TypeIIBridge.lean` | 62 | proved | Theorem 26.6 (p. 283) as printed |
+| `largeSieve_obligation` | `AnalyticObligations.lean` | 48 | open | the additive large sieve at the sharp constant |
+| `largeSieveUniform_obligation` | `LargeSieveBridge.lean` | 50 | proved | the same at the relaxed constant `πN + Q²` |
+| `characterLargeSieve_obligation` | `CharacterObligations.lean` | 51 | proved | the primitive-character large sieve (Jameson LS3.17 shape) |
+| `additiveToCharacterTransfer_obligation` | `CharacterObligations.lean` | 51 | proved | additive large sieve ⇒ character form |
+| `conductorReorganization_obligation` | `CharacterObligations.lean` | 51 | proved | regrouping characters by conductor |
+| `gaussSumNormPrimitive_obligation` | `CharacterObligations.lean` | 51 | open | `‖τ(χ)‖ = √q` for primitive `χ`; the transfer uses mathlib's theorem instead, so nothing needs this `Prop` |
+| `bilinearDistribution_obligation` | `CharacterObligations.lean` | 51 | open | Harper's Proposition 7.4 shape |
+| `coprimeVarianceLargeSieve_obligation` | `CoprimeVarianceObligation.lean` | 56 | proved | Harper's Theorem 7.2 part 1 |
+| `wellFactorableBV_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(1), well-factorable BV at level `x^{1/2−ε}` |
+| `almostPrimeDistribution_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(2) |
+| `nonConcentration_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(3) |
+| `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced* | the bilinear type-II distribution shape |
+| `typeI_obligation` | `AnalyticObligations.lean` | 48 | open | the one-sided type-I distribution shape |
+| `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
+| `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
+| `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
+| `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |
+| `SGInfinite` | `SophieGermain/Conjecture.lean` | 29 | reduced† | the Sophie Germain conjecture itself |
+| `AAIStatement` | `General/Statements.lean` | 17 | proved | Amiri–Jafarian Amiri–Isaacs, `ψ(H) ≤ ψ(C_{|H|})` |
+| `Lemma24Statement` | `General/Statements.lean` | 17 | proved | Herzog–Longobardi–Maj, Lemma 2.4 |
+| `Thm31Statement` | `General/Statements.lean` | 17 | proved | Herzog–Longobardi–Maj, Theorem 3.1 |
+| `Thm9Statement` | `General/Statements.lean` | 17 | open | Herzog–Longobardi–Maj, Theorem 9 (`ψ′(G) ≤ f(q)`); no headline theorem assumes it |
+| `ResidualQ2Statement` | `General/Statements.lean` | 17 | proved | the target proposition of the `ψ′` theorem, proved by `main` |
+
+\* Concluded only by the projections out of the bundle `ChenDistributionInputs`,
+whose fields are these four obligations themselves. In substance they are
+open: nothing in the library proves them.
+
+† Concluded only by the two `sgInfinite_of_NT_…` theorems of §2, from the
+open hypothesis that NT holds infinitely often. In substance the conjecture
+is open.
+
+## 4. The paper map
+
+The numbered results of `paper/Sophie Germain primes and the arithmetic input.md`
+(tag `brief-67`) with the declaration that backs each and the named
+hypotheses it assumes. Differences of substance between the paper's wording
+and the Lean statement are listed for the reviewer in §24.2 of
+`docs/sg_character_large_sieve.md`.
+
+| result | declaration | assumes |
+|---|---|---|
+| Theorem 1 | `sgInfinite_of_NT_infinitely_often_mod_fifteen` (and `…_in_class`) | none named; the paper's premise (NT infinitely often) is the theorem's hypothesis |
+| Theorem 2 | `eventually_NT_of_sgDyadic` | `SGDyadic` (the paper's (D)) |
+| Proposition 3 | `exists_admissible_residue_mod_prime`, `sgSingularProduct_pos` | none |
+| Proposition 4 | `piSG_le_truncated_optimal_crude_error` | none |
+| Lemma 5 | `truncatedSelbergDenominator_ge_log_sq` | none |
+| Theorem 6 | `piSG_le_20000_of_two_le`, `piSG_le_8000_of_two_pow99_le`, `piSG_isLittleO_primeCounting`, `summable_inv_sophieGermain` | none |
+| Proposition 7 | `survivor_almostPrime` | none |
+| Theorem 8 | `sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists` | none |
+| Theorem 9 | `primeCountingAP_le` | none |
+| Corollary 10 | `sgFactorIntervalCount_le`, `sgFactorIntervalCount_isBigO` | none |
+| Theorem 11 | `piSG_le_of_denominator_bound` and the threshold bounds (`piSG_le_28_of_two_pow99_le` etc.) | none |
+| Corollary 12 | `piSG_le_46_of_two_le` and the other all-range constants | none |
+| Theorem 13 | `omega_companion_le_of_rough`, `roughCompanionCount_le`, `P2CompanionCount_le` | none |
+| Lemma 14 | `sum_primesLE_reciprocal_le_log_log_add` | none |
+| Theorem 15 | `sg_brun_lower_bound_exp_two` | none |
+| Corollary 16 | `sg_brun_omega_corollary_exp_two`, `sg_brun_omega_unbounded_exp_two` | none |
+| Theorem 17 | `chenWeight2_pos_length_le_two` | none |
+| Theorem 18 | `chenExceptions_card_le` | none |
+| Theorem 19 | `chenWitness_numerology_pointwise`, `chen_exception_dominance_witnessed` | none |
+| conditional chain (§8) | `exists_prime_almostPrime_two_mul_add_one_of_chenInput`, `…_of_L4_and_gap` | `ChenWeightedSieveInput`; `chenL3MissingSpan` and `ChenDistributionInputs` |
+| Theorem 20 | `large_sieve_inequality`, `large_sieve_inequality_uniform` | none |
+| Theorem 21 | `characterLargeSieve_holds`, `characterLargeSieve_primary` | none |
+| Theorem 22 | `coprimeVarianceLargeSieve_holds` | none |
+| Lemma 23 | `perron_lemma`, `perronMean_one_sub_half` | none |
+| Theorem 24 | `typeIICharacterSum_holds_QsqrtM` | none |
+| Lemma 25 | `vaughan_identity` | none |
+| Theorem 26 | `corollary26_7_holds`, `corollary26_7_holds_windowed` | none |
+| Theorem 27 | `theorem26_2_holds`, `corollary26_3_holds`, `lambdaSharp_apDiscrepancy_le` | none |
+| Theorem 28 | `bombieriVinogradov_of_smallConductorInput` | `smallConductorInput_obligation` (Hypothesis (S)) |
+| Theorem 29 | `smallConductorInput_of_corollary13_4`, `bombieriVinogradov_of_corollary13_4` | `corollary13_4_obligation` (Hypothesis (M)) |
+| Theorem 30 | `corollary13_4_of_theorem13_2`, `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` | `theorem13_2_obligation` (Hypothesis (T)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
+
+## 5. What is not claimed
+
+- The Sophie Germain conjecture is open. Nothing here proves it, and nothing
+  here is evidence for it. Every `piSG` endpoint is an upper bound.
+- The Brun survivor count is not a lower bound for `piSG` and not a theorem
+  about bounded almost-primes.
+- The Chen chain is conditional throughout. No Chen-type theorem for `2p + 1`
+  is proved; its distribution inputs and the linear-sieve span are open named
+  hypotheses.
+- The Bombieri–Vinogradov theorem for `Λ` is proved only under Theorem 13.2
+  and Siegel–Walfisz, neither proved here. It is not a statement about Sophie
+  Germain primes and does not supply the weighted inputs a Chen-type theorem
+  would need.
+- No constant downstream of Siegel–Walfisz is effective: Siegel's theorem
+  gives no computable threshold.
+- Formalising proofs printed in textbooks and papers is not new mathematics,
+  and nothing here is described as new.

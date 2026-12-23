@@ -16,104 +16,47 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-Current frozen research tag: **`brief-50`**. Brief 37 proved the all-range
-upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
-`C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
-Brief 38 re-proved the large-range tail so that these all-range endpoints rest
-on a single elementary route: the clean positive-coefficient dyadic
-denominator bound `D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5`.
-Brief 39 sharpens the denominator input by keeping the exact local factors at
-`p = 2` and `p = 3` instead of the lossy `τ(n)/n` comparison. The refined
-dyadic bound, proved for every `k ≥ 2` when `2^k ≤ z`, is
+The latest frozen brief is **Brief 68**, a consolidation brief. Its local
+tag is `brief-68`; tags are pushed after independent review. The one-page
+summary of what is proved, what is conditional and on which named
+hypotheses, and which Lean declaration backs each numbered result of the
+Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
+hypotheses come from the machine-checked obligation audit
+(`lean/PsiQ2/OBLIGATIONS_baseline.txt`).
 
-```text
-D(z,2^k) ≥ (log 2^k)^2/3 + f1·(log 2^k) + f0 − 4/2^k
-```
+In brief:
 
-with explicit constants `f1 ≈ −0.215`, `f0 ≈ 2.84`: the leading coefficient
-rises from `1/4` to `1/3`, the exact factor at 3. The small coefficient-loss
-analysis is in `docs/sg_denominator_study.md`. Brief 40 sharpens the
-divisor-remainder input: the squarefree sum `S6(y) = Σ 6^{ω(d)}` over
-`d ≤ y` is bounded by `y·Q₆(log y)` for every `y ≥ 1`, where
-`Q₆(x) = x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1`, replacing the lossy
-`y(log y + 1)⁵`; the proof is a discrete weighted-harmonic telescoping
-induction on the number of convolution factors, with no integrals. The new
-endpoints are the all-range constant `64` (with round intermediates `70` and
-`80`), the large-range constant `30` already at `2^99`, and the refined
-`2^160` tail at `28`. Brief 41 re-optimises the cover cutover around the
-previously unused mod-210 small-range bound `piSG x ≤ x/14 + 79/14`: the
-small range moves up to `2^39`, where the sieve pieces are cheaper, and the
-all-range constant drops from `64` to `59` (with the round intermediate `60`)
-with no new mathematics. Its loss-ladder analysis of the denominator —
-exact tables, the missing-mass decomposition, and the capture arithmetic of
-the uniform closed form — is in `docs/sg_loss_ladder.md`. Brief 42 captures
-the nonsquarefree denominator mass directly: the family of integers
-`2^a 3^b m` with `m` coprime to 6 and `rad(m) ≤ R` has radical at most `R`,
-so its exact, fully factored `sgH`-sum lower-bounds the truncated Selberg
-denominator with no interval machinery. The resulting closed form
+- **Unconditional.** The sharp `ψ′` bounds for non-nilpotent groups of
+  odd order.
+  Explicit upper bounds for Sophie Germain primes, down to
+  `piSG x ≤ 46·x/(log x)²` for every `x ≥ 2`. Brun's lower bound for sieve
+  survivors (`sg_brun_lower_bound_exp_two`), which is not a `piSG` bound and
+  not a statement about bounded almost-primes. The additive, character and
+  coprime large sieves, Perron's lemma, the type-II estimate (Theorem 26.6),
+  Vaughan's identity with Corollary 26.7, and the type-I bounds (Theorem 26.2,
+  Corollary 26.3).
+- **Conditional.** The Bombieri–Vinogradov theorem for `Λ`, conditional on the
+  Siegel–Walfisz theorem and a mean-value theorem for multiplicative
+  functions (Koukoulopoulos' Theorem 13.2), neither proved here. The Chen
+  chain for `2p + 1`, conditional on named distribution inputs and the
+  missing linear-sieve span.
+- **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
+  is open, and nothing here is evidence for it.
 
-```text
-D(z,2^k) ≥ (log 2^k)^2/3 + c1·(log 2^k) + c0 − 28·2^(−k)·((k log 2)/9 + t1)
-```
-
-valid for `k ≥ 7` when `2^k ≤ z`, has a **positive** linear coefficient
-`c1 ≈ 1.1327` (against the negative one of Brief 39). The all-range constant
-drops from `59` to `46` (round intermediates `50`, `55`) at cutover `2^33`,
-the large-range constant at `2^99` drops from `30` to `28`, and the `2^160`
-tail is re-proved at `28` with the quadratic-only coefficient exactly `1/3`.
-These are upper bounds only. Brief 43 was a consolidation brief (documentation
-cleanup, the verified fact sheet, and the paper update) with no new
-mathematics. Brief 44 was a research and architecture brief, not a theorem
-brief: it mapped the shortest mathematically credible route from the existing
-infrastructure to a Chen-type almost-prime theorem (`docs/sg_lower_bound_route.md`),
-and machine-checked the finite combinatorial heart of Chen's weighting argument
-together with the conditional architecture that isolates exactly where the deep
-analytic inputs would enter. Brief 45 machine-checked Brun's pure lower-bound
-sieve in dimension 2 with no analytic input anywhere: unconditionally, the
-Sophie Germain sieve survivors up to `x` at the explicit level
-`z(x) = exp(log x/(320·log log x))` number at least
-`c·x·(log log x)^16/(log x)^16` for an explicit positive `c` and all large `x`
-(`sg_brun_lower_bound`), with the corollary that unboundedly many `n` have
-`Ω(n(2n+1)) ≤ 3840·log log n`. These are survivor counts, not `piSG` bounds and
-not bounded almost-primes; the exponent `16` is forced by the project's crude
-explicit prime-reciprocal input (`docs/sg_brun_sieve.md`). Every `piSG` endpoint
-in this project remains an upper bound. Brief 46 was a research and audit brief
-with no new mathematics: an assessment of the external LeanPool linear-sieve
-formalization — what it contains, what it depends on, whether it can be trusted,
-and what it changes for the tier-2 route (`docs/sg_extern_linear_sieve.md`).
-Brief 47 replaced the crude prime-reciprocal input with a self-contained
-explicit bound at leading constant exactly 1 (`Σ_{p≤n} 1/p ≤ log log n + C`,
-machine-checked by elementary algebra alone), recovering the classical Brun
-rate: unconditionally, the survivor count is at least
-`c·x·(log log x)^2/(log x)^2` — exponent exactly 2 — at the same explicit
-sieve level (`sg_brun_lower_bound_exp_two`), with the omega corollary
-re-derived from the exponent-2 endpoint alone. Brief 45's exponent-16
-theorems remain in place unchanged; the project carries both endpoints
-(`docs/sg_mertens_refinement.md`). Brief 48 turned the monolithic
-`ChenWeightedSieveInput` into a machine-checked map of the Chen bridge —
-every obligation named, the weighted-sum decomposition and the exception
-count machine-checked (the latter unconditionally), the missing linear-sieve
-span a typed named gap — conditional throughout, no Chen-type theorem claimed
-(`docs/sg_chen_bridge.md`). Brief 49 closed the exception-dominance blocker
-unconditionally — an asymptotic comparison theorem, not a sieve result — and
-specified the missing linear-sieve transformation without implementing any of
-it (`docs/sg_l3_transformation.md`); the chain remains exactly as conditional
-as before. Brief 50 machine-checked the additive large sieve inequality
-unconditionally, at the relaxed constant `πN + Q²` rather than the sharp one — an
-inequality about exponential sums, not a distribution estimate and not a Chen-type
-result (`docs/sg_large_sieve.md`). Brief 51 was an audit brief — no theorem
-proved — fixing the character-form transfer route, classifying the distribution
-chain's reach (within classical large-sieve territory, with Siegel–Walfisz's
-ineffectivity identified as the explicit-constants wall), and registering the
-exact interface as unproved obligations (`docs/sg_character_large_sieve.md`). Brief 52 turned three of those obligations into theorems: the character large sieve at the same relaxed constant, the additive-to-character transfer as an explicit implication, and the conductor-reorganization bookkeeping — all exact finite algebra about character sums, nothing distributional. Brief 53 machine-checked the coprime reduction — the variance identity in exact classical form and the imprimitive expansion with its divisor-weight inequality — while the coprime large sieve itself remains open at the arithmetic inputs, the documented fracture point. Brief 54 machine-checked all of those arithmetic inputs at exact strength (`Σ r/φ(r) ≤ eR`, `Σ 1/φ(r) ≤ e(1+log R)`, `Σ τ² ≤ N(1+log N)⁴`, and the rest of the consumption table, all elementary and explicit); the coprime large sieve itself remains open at the assembly step. Brief 55 attempted that assembly and closed in documented fracture: the investigation proved that any arrangement through per-level divisor expansions carries an intrinsic logarithm, while the theorem itself is numerically confirmed at the exact `Q(Q+N)` shape — so the correct classical arrangement must work differently, and the project now reads it from the literature rather than reconstructing further (`docs/sg_character_large_sieve.md` §12). Brief 56 performed that literature extraction and found why no classical sieve proof of the variance form exists in any accessible source: the statement is elementary, provable in five lines of Cauchy–Schwarz with constant 1 — the Brief-55 fracture was an artifact of the character/dilation proof path. The re-fixed `q`-weighted target was registered as a `Prop` obligation in Brief 56 and **discharged in Brief 57**: `coprimeVarianceLargeSieve_holds` is machine-checked — an elementary inequality (finite Cauchy–Schwarz and the coprime-class partition, no sieve input anywhere in its proof), not a distribution estimate and nothing about primes in arithmetic progressions (`docs/sg_character_large_sieve.md` §13, `lean/PsiQ2/SophieGermain/LowerBound/CoprimeVarianceProof.lean`). Brief 58 extracted the deep half of the track as pure literature audit — no proof attempted, nothing machine-checked: the classical proof of the equidistribution-conditional part 2 exists in no accessible source (the mechanism lives only inside primes-specific applications), exactly one step is missing and named, everything else is extracted line by line or already machine-checked, and the frozen bilinear obligation is faithful but not consumable through any written proof — the re-scoping decision is with the reviewer (`docs/sg_character_large_sieve.md` §14). Brief 59 made that decision on evidence — audit only, no Lean contact: **the K-frame is adopted** — Koukoulopoulos' bilinear type-II machinery (whose sole non-elementary input is the machine-checked character large sieve) with convolution factorization defusing the dilation obstruction exactly, input pinned in restriction-aware well-factorable form; the Harper reconstruction was found structurally obstructed and the additive route killed in bounded tests (`docs/sg_character_large_sieve.md` §15). Brief 60 typed that interface as a compile-only contract — no proofs: the prime-convolved weight class, the 26.6 type-II formalization target, and the restriction-aware small-conductor analytic obligation, with the dependency map, the exact assembly audit, and the costing naming `typeIICharacterSum_obligation` as the first theorem provable without new analytic input (`docs/sg_character_large_sieve.md` §16). Brief 61 machine-checked the proof of Koukoulopoulos' Theorem 26.6 — the type-II character-sum estimate — in the form the proof arrangement gives: `typeIICharacterSum_holds_QsqrtM`, bracket `√(MN) + Q√M + Q√N + Q²`, explicit constant 150, sole non-elementary input the machine-checked character large sieve; a general-sequence inequality with no prime content, not a distribution estimate. The frozen `typeIICharacterSum_obligation` is not discharged — its bracket misread the source's vinculum extents and is very probably false as written; the corrected form is what the brief proves (`docs/sg_character_large_sieve.md` §17, `lean/PsiQ2/SophieGermain/LowerBound/TypeII.lean`). Brief 62 corrected the registration following the large-sieve precedent: `typeIICharacterSumCorrected_obligation` registered alongside the frozen one in `TypeIIBridge.lean` and discharged at the same explicit constant 150, the frozen obligation superseded — not discharged, very probably false on the reviewer's numerical evidence, erratum in `docs/corrections.md` — and the consumption re-audit at the true bracket found every site surviving, the 26.4+26.6 supply side verbatim intact (`docs/sg_character_large_sieve.md` §18). Brief 63 machine-checked Vaughan's identity, the dyadic decomposition of `Λ♭` and Koukoulopoulos' Corollary 26.7 at the explicit constant 1800 — exact algebra plus the general-sequence type-II engine, not a distribution estimate, with nothing about the distribution of primes following from it (`docs/sg_character_large_sieve.md` §19, `lean/PsiQ2/SophieGermain/LowerBound/Vaughan.lean`). Brief 64 machine-checked the other half — Koukoulopoulos' Theorem 26.2 and Corollary 26.3 with the trivial bound for `Λ≤U`, bounding the short pieces of Vaughan's identity in arithmetic progressions with explicit constants: elementary, valid for any coefficients of the stated size, saying nothing about primes in progressions by itself (`docs/sg_character_large_sieve.md` §20, `lean/PsiQ2/SophieGermain/LowerBound/TypeI.lean`). Brief 65 assembled the Bombieri–Vinogradov theorem for `Λ`, in the `Δ_Λ` form, conditional on the small-conductor input `smallConductorInput_obligation`, which is not proved; it discharges no Sophie Germain obligation and is no evidence toward the conjecture (`docs/sg_character_large_sieve.md` §21, `lean/PsiQ2/SophieGermain/LowerBound/BVAssembly.lean`). Brief 66 reduced that input to Koukoulopoulos' Corollary 13.4, so the Bombieri–Vinogradov theorem for `Λ` is now conditional on Corollary 13.4 (Möbius sums in progressions), which is not proved; the small-conductor input is reduced, not discharged (`docs/sg_character_large_sieve.md` §22, `lean/PsiQ2/SophieGermain/LowerBound/SmallConductor.lean`). Brief 67 formalised the book's proof of Corollary 13.4, so the Bombieri–Vinogradov theorem for `Λ` is now conditional on the Siegel–Walfisz theorem and a mean-value theorem for multiplicative functions (Koukoulopoulos' Theorem 13.2), neither proved here (`docs/sg_character_large_sieve.md` §23, `lean/PsiQ2/SophieGermain/LowerBound/MoebiusProgressions.lean`).
+The per-brief account of how this state was reached, formerly kept in this
+section, is in [the status record](#status-record-briefs-3767) under "How
+the repository got here".
 
 ### Formal verification status
 
 - Lean toolchain: `leanprover/lean4:v4.36.0`
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
-  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, and
-  runs the axiom audit and the proof-term closure check.
+  `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, 44,
+  45, 47–54, 56, 57 and 60–68, runs the axiom audit and the proof-term
+  closure check, checks the documentation links
+  (`tools/check_doc_links.py`), and compares the obligation audit with its
+  baseline (`lean/PsiQ2/OBLIGATIONS_baseline.txt`).
 - The principal endpoints report only Lean's standard axioms:
   `propext`, `Classical.choice`, and `Quot.sound`.
 - `PsiQ2.Blueprint` is not imported by the rest of the library and currently
@@ -346,6 +289,105 @@ These briefs built and sharpened the analytic-number-theory track:
   degenerate-decomposition question in the well-factorable definition —
   verdict (A): the pointwise bound is automatic, machine-checked as the
   pinning theorem.
+
+
+### Status record, Briefs 37–67
+
+Until Brief 68 the "Current status" section above held a running account,
+one or two sentences per brief. Brief 68 moved it here unchanged. Its first
+sentence dates from Brief 50 and is no longer current; the current state is
+in `docs/STATUS.md`.
+
+Current frozen research tag: **`brief-50`**. Brief 37 proved the all-range
+upper bounds `piSG x ≤ C x/(log x)^2` for every `x ≥ 2` with constants
+`C = 200, 150, 110, 100`, superseding the older uniform constant `20000`.
+Brief 38 re-proved the large-range tail so that these all-range endpoints rest
+on a single elementary route: the clean positive-coefficient dyadic
+denominator bound `D(z,2^k) ≥ (log 2^k)^2/4 + (log 2^k)/2 + 2/5`.
+Brief 39 sharpens the denominator input by keeping the exact local factors at
+`p = 2` and `p = 3` instead of the lossy `τ(n)/n` comparison. The refined
+dyadic bound, proved for every `k ≥ 2` when `2^k ≤ z`, is
+
+```text
+D(z,2^k) ≥ (log 2^k)^2/3 + f1·(log 2^k) + f0 − 4/2^k
+```
+
+with explicit constants `f1 ≈ −0.215`, `f0 ≈ 2.84`: the leading coefficient
+rises from `1/4` to `1/3`, the exact factor at 3. The small coefficient-loss
+analysis is in `docs/sg_denominator_study.md`. Brief 40 sharpens the
+divisor-remainder input: the squarefree sum `S6(y) = Σ 6^{ω(d)}` over
+`d ≤ y` is bounded by `y·Q₆(log y)` for every `y ≥ 1`, where
+`Q₆(x) = x⁵/120 + 5x⁴/24 + 5x³/3 + 5x² + 5x + 1`, replacing the lossy
+`y(log y + 1)⁵`; the proof is a discrete weighted-harmonic telescoping
+induction on the number of convolution factors, with no integrals. The new
+endpoints are the all-range constant `64` (with round intermediates `70` and
+`80`), the large-range constant `30` already at `2^99`, and the refined
+`2^160` tail at `28`. Brief 41 re-optimises the cover cutover around the
+previously unused mod-210 small-range bound `piSG x ≤ x/14 + 79/14`: the
+small range moves up to `2^39`, where the sieve pieces are cheaper, and the
+all-range constant drops from `64` to `59` (with the round intermediate `60`)
+with no new mathematics. Its loss-ladder analysis of the denominator —
+exact tables, the missing-mass decomposition, and the capture arithmetic of
+the uniform closed form — is in `docs/sg_loss_ladder.md`. Brief 42 captures
+the nonsquarefree denominator mass directly: the family of integers
+`2^a 3^b m` with `m` coprime to 6 and `rad(m) ≤ R` has radical at most `R`,
+so its exact, fully factored `sgH`-sum lower-bounds the truncated Selberg
+denominator with no interval machinery. The resulting closed form
+
+```text
+D(z,2^k) ≥ (log 2^k)^2/3 + c1·(log 2^k) + c0 − 28·2^(−k)·((k log 2)/9 + t1)
+```
+
+valid for `k ≥ 7` when `2^k ≤ z`, has a **positive** linear coefficient
+`c1 ≈ 1.1327` (against the negative one of Brief 39). The all-range constant
+drops from `59` to `46` (round intermediates `50`, `55`) at cutover `2^33`,
+the large-range constant at `2^99` drops from `30` to `28`, and the `2^160`
+tail is re-proved at `28` with the quadratic-only coefficient exactly `1/3`.
+These are upper bounds only. Brief 43 was a consolidation brief (documentation
+cleanup, the verified fact sheet, and the paper update) with no new
+mathematics. Brief 44 was a research and architecture brief, not a theorem
+brief: it mapped the shortest mathematically credible route from the existing
+infrastructure to a Chen-type almost-prime theorem (`docs/sg_lower_bound_route.md`),
+and machine-checked the finite combinatorial heart of Chen's weighting argument
+together with the conditional architecture that isolates exactly where the deep
+analytic inputs would enter. Brief 45 machine-checked Brun's pure lower-bound
+sieve in dimension 2 with no analytic input anywhere: unconditionally, the
+Sophie Germain sieve survivors up to `x` at the explicit level
+`z(x) = exp(log x/(320·log log x))` number at least
+`c·x·(log log x)^16/(log x)^16` for an explicit positive `c` and all large `x`
+(`sg_brun_lower_bound`), with the corollary that unboundedly many `n` have
+`Ω(n(2n+1)) ≤ 3840·log log n`. These are survivor counts, not `piSG` bounds and
+not bounded almost-primes; the exponent `16` is forced by the project's crude
+explicit prime-reciprocal input (`docs/sg_brun_sieve.md`). Every `piSG` endpoint
+in this project remains an upper bound. Brief 46 was a research and audit brief
+with no new mathematics: an assessment of the external LeanPool linear-sieve
+formalization — what it contains, what it depends on, whether it can be trusted,
+and what it changes for the tier-2 route (`docs/sg_extern_linear_sieve.md`).
+Brief 47 replaced the crude prime-reciprocal input with a self-contained
+explicit bound at leading constant exactly 1 (`Σ_{p≤n} 1/p ≤ log log n + C`,
+machine-checked by elementary algebra alone), recovering the classical Brun
+rate: unconditionally, the survivor count is at least
+`c·x·(log log x)^2/(log x)^2` — exponent exactly 2 — at the same explicit
+sieve level (`sg_brun_lower_bound_exp_two`), with the omega corollary
+re-derived from the exponent-2 endpoint alone. Brief 45's exponent-16
+theorems remain in place unchanged; the project carries both endpoints
+(`docs/sg_mertens_refinement.md`). Brief 48 turned the monolithic
+`ChenWeightedSieveInput` into a machine-checked map of the Chen bridge —
+every obligation named, the weighted-sum decomposition and the exception
+count machine-checked (the latter unconditionally), the missing linear-sieve
+span a typed named gap — conditional throughout, no Chen-type theorem claimed
+(`docs/sg_chen_bridge.md`). Brief 49 closed the exception-dominance blocker
+unconditionally — an asymptotic comparison theorem, not a sieve result — and
+specified the missing linear-sieve transformation without implementing any of
+it (`docs/sg_l3_transformation.md`); the chain remains exactly as conditional
+as before. Brief 50 machine-checked the additive large sieve inequality
+unconditionally, at the relaxed constant `πN + Q²` rather than the sharp one — an
+inequality about exponential sums, not a distribution estimate and not a Chen-type
+result (`docs/sg_large_sieve.md`). Brief 51 was an audit brief — no theorem
+proved — fixing the character-form transfer route, classifying the distribution
+chain's reach (within classical large-sieve territory, with Siegel–Walfisz's
+ineffectivity identified as the explicit-constants wall), and registering the
+exact interface as unproved obligations (`docs/sg_character_large_sieve.md`). Brief 52 turned three of those obligations into theorems: the character large sieve at the same relaxed constant, the additive-to-character transfer as an explicit implication, and the conductor-reorganization bookkeeping — all exact finite algebra about character sums, nothing distributional. Brief 53 machine-checked the coprime reduction — the variance identity in exact classical form and the imprimitive expansion with its divisor-weight inequality — while the coprime large sieve itself remains open at the arithmetic inputs, the documented fracture point. Brief 54 machine-checked all of those arithmetic inputs at exact strength (`Σ r/φ(r) ≤ eR`, `Σ 1/φ(r) ≤ e(1+log R)`, `Σ τ² ≤ N(1+log N)⁴`, and the rest of the consumption table, all elementary and explicit); the coprime large sieve itself remains open at the assembly step. Brief 55 attempted that assembly and closed in documented fracture: the investigation proved that any arrangement through per-level divisor expansions carries an intrinsic logarithm, while the theorem itself is numerically confirmed at the exact `Q(Q+N)` shape — so the correct classical arrangement must work differently, and the project now reads it from the literature rather than reconstructing further (`docs/sg_character_large_sieve.md` §12). Brief 56 performed that literature extraction and found why no classical sieve proof of the variance form exists in any accessible source: the statement is elementary, provable in five lines of Cauchy–Schwarz with constant 1 — the Brief-55 fracture was an artifact of the character/dilation proof path. The re-fixed `q`-weighted target was registered as a `Prop` obligation in Brief 56 and **discharged in Brief 57**: `coprimeVarianceLargeSieve_holds` is machine-checked — an elementary inequality (finite Cauchy–Schwarz and the coprime-class partition, no sieve input anywhere in its proof), not a distribution estimate and nothing about primes in arithmetic progressions (`docs/sg_character_large_sieve.md` §13, `lean/PsiQ2/SophieGermain/LowerBound/CoprimeVarianceProof.lean`). Brief 58 extracted the deep half of the track as pure literature audit — no proof attempted, nothing machine-checked: the classical proof of the equidistribution-conditional part 2 exists in no accessible source (the mechanism lives only inside primes-specific applications), exactly one step is missing and named, everything else is extracted line by line or already machine-checked, and the frozen bilinear obligation is faithful but not consumable through any written proof — the re-scoping decision is with the reviewer (`docs/sg_character_large_sieve.md` §14). Brief 59 made that decision on evidence — audit only, no Lean contact: **the K-frame is adopted** — Koukoulopoulos' bilinear type-II machinery (whose sole non-elementary input is the machine-checked character large sieve) with convolution factorization defusing the dilation obstruction exactly, input pinned in restriction-aware well-factorable form; the Harper reconstruction was found structurally obstructed and the additive route killed in bounded tests (`docs/sg_character_large_sieve.md` §15). Brief 60 typed that interface as a compile-only contract — no proofs: the prime-convolved weight class, the 26.6 type-II formalization target, and the restriction-aware small-conductor analytic obligation, with the dependency map, the exact assembly audit, and the costing naming `typeIICharacterSum_obligation` as the first theorem provable without new analytic input (`docs/sg_character_large_sieve.md` §16). Brief 61 machine-checked the proof of Koukoulopoulos' Theorem 26.6 — the type-II character-sum estimate — in the form the proof arrangement gives: `typeIICharacterSum_holds_QsqrtM`, bracket `√(MN) + Q√M + Q√N + Q²`, explicit constant 150, sole non-elementary input the machine-checked character large sieve; a general-sequence inequality with no prime content, not a distribution estimate. The frozen `typeIICharacterSum_obligation` is not discharged — its bracket misread the source's vinculum extents and is very probably false as written; the corrected form is what the brief proves (`docs/sg_character_large_sieve.md` §17, `lean/PsiQ2/SophieGermain/LowerBound/TypeII.lean`). Brief 62 corrected the registration following the large-sieve precedent: `typeIICharacterSumCorrected_obligation` registered alongside the frozen one in `TypeIIBridge.lean` and discharged at the same explicit constant 150, the frozen obligation superseded — not discharged, very probably false on the reviewer's numerical evidence, erratum in `docs/corrections.md` — and the consumption re-audit at the true bracket found every site surviving, the 26.4+26.6 supply side verbatim intact (`docs/sg_character_large_sieve.md` §18). Brief 63 machine-checked Vaughan's identity, the dyadic decomposition of `Λ♭` and Koukoulopoulos' Corollary 26.7 at the explicit constant 1800 — exact algebra plus the general-sequence type-II engine, not a distribution estimate, with nothing about the distribution of primes following from it (`docs/sg_character_large_sieve.md` §19, `lean/PsiQ2/SophieGermain/LowerBound/Vaughan.lean`). Brief 64 machine-checked the other half — Koukoulopoulos' Theorem 26.2 and Corollary 26.3 with the trivial bound for `Λ≤U`, bounding the short pieces of Vaughan's identity in arithmetic progressions with explicit constants: elementary, valid for any coefficients of the stated size, saying nothing about primes in progressions by itself (`docs/sg_character_large_sieve.md` §20, `lean/PsiQ2/SophieGermain/LowerBound/TypeI.lean`). Brief 65 assembled the Bombieri–Vinogradov theorem for `Λ`, in the `Δ_Λ` form, conditional on the small-conductor input `smallConductorInput_obligation`, which is not proved; it discharges no Sophie Germain obligation and is no evidence toward the conjecture (`docs/sg_character_large_sieve.md` §21, `lean/PsiQ2/SophieGermain/LowerBound/BVAssembly.lean`). Brief 66 reduced that input to Koukoulopoulos' Corollary 13.4, so the Bombieri–Vinogradov theorem for `Λ` is now conditional on Corollary 13.4 (Möbius sums in progressions), which is not proved; the small-conductor input is reduced, not discharged (`docs/sg_character_large_sieve.md` §22, `lean/PsiQ2/SophieGermain/LowerBound/SmallConductor.lean`). Brief 67 formalised the book's proof of Corollary 13.4, so the Bombieri–Vinogradov theorem for `Λ` is now conditional on the Siegel–Walfisz theorem and a mean-value theorem for multiplicative functions (Koukoulopoulos' Theorem 13.2), neither proved here (`docs/sg_character_large_sieve.md` §23, `lean/PsiQ2/SophieGermain/LowerBound/MoebiusProgressions.lean`).
 
 See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,

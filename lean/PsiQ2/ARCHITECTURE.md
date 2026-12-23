@@ -520,3 +520,24 @@ dividing `n₀`).  The endpoints are `corollary13_4_of_theorem13_2` and
 `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`, **conditional** on
 `theorem13_2_obligation` and `siegelWalfisz_obligation`, neither proved;
 Corollary 13.4 is reduced, not discharged.
+
+## Audit (the obligation audit, Brief 68)
+
+`Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It
+imports the whole library, reads the environment, and proves nothing. It
+holds the explicit list of headline theorems: the declarations the paper's
+formal-verification section names, plus the endpoints of Briefs 61–67. For
+each headline theorem it prints:
+
+- the named hypotheses among its premises, and its other propositional
+  premises by head symbol;
+- its axioms;
+- the named hypotheses in its dependency closure, as assumed, proved, or only
+  inside another named hypothesis's definition.
+
+For each named hypothesis it prints the theorems that conclude it, and a
+status: proved, reduced or open. `scripts/obligation_audit.lean` runs the
+command. Its output is committed as `OBLIGATIONS_baseline.txt`, and
+`check.sh` fails if the output changes. Regenerate the baseline
+deliberately, as `AGENTS.md` says, whenever what a headline theorem assumes
+changes.

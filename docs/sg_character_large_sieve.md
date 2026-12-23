@@ -5683,3 +5683,191 @@ multiplicative functions in general, but its proof is analytic, and nothing
 here claims otherwise.
 
 No frozen statement was modified.
+
+## §24 Brief 68 — consolidation: the obligation audit, the status page, documentation hygiene
+
+Brief 68 is consolidation. Nothing in it changes what is proved: no
+obligation is discharged, no statement is strengthened or weakened, and no
+frozen statement or document is edited. Its machine-checked part is an
+audit of what the headline theorems assume (`#obligation_audit`,
+`lean/PsiQ2/Audit/ObligationAudit.lean`, run by
+`scripts/obligation_audit.lean`). Its sorted output is committed as
+`lean/PsiQ2/OBLIGATIONS_baseline.txt`, and `check.sh` now fails if the
+output ever differs from it. The summary page built from that baseline is
+`docs/STATUS.md`.
+
+**What the audit reads.** The inventory has 31 named hypotheses: the 19
+`_obligation` definitions, the other closed `Prop` definitions
+(`SGDyadic`, `SGInfinite`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
+`chen_exception_dominance_open_item`, `primeInputForThm13_2`, and the
+`ψ′`-track statements `AAIStatement`, `Lemma24Statement`, `Thm31Statement`,
+`Thm9Statement`), and the two parameterised predicates `ResidualQ2Statement`
+and `RestrictionAwareSmallConductorInput`. The headline list has 144
+theorems: the 142 declarations the paper's §10 names, every theorem the
+README's status text names (all already among them), and the endpoints of
+Briefs 61–67 (adding `primeInputForThm13_2_of_siegelWalfisz` and
+`corollary13_4_of_theorem13_2_and_primeInput`). For each headline theorem
+the audit prints its named premises, its other propositional premises by head
+symbol, its axioms, and the named hypotheses in its dependency closure
+(types and values, theorem bodies included), split into those assumed, those
+proved inside the closure, and those occurring only inside the definition of
+another named hypothesis. It reports any hypothesis that is in a closure
+without being assumed or proved. There are none.
+
+**What it found.** Every one of the 144 headline theorems depends only on
+`propext`, `Classical.choice` and `Quot.sound`. Exactly twelve assume a named
+hypothesis, and each assumes what its docstring and the documents say:
+
+| theorem | assumes |
+|---|---|
+| `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`, `corollary13_4_of_theorem13_2` | `theorem13_2_obligation`, `siegelWalfisz_obligation` |
+| `corollary13_4_of_theorem13_2_and_primeInput` | `primeInputForThm13_2`, `theorem13_2_obligation` |
+| `primeInputForThm13_2_of_siegelWalfisz` | `siegelWalfisz_obligation` |
+| `bombieriVinogradov_of_corollary13_4`, `smallConductorInput_of_corollary13_4` | `corollary13_4_obligation` |
+| `bombieriVinogradov_of_smallConductorInput` | `smallConductorInput_obligation` |
+| `eventually_NT_of_sgDyadic` | `SGDyadic` |
+| `exists_prime_almostPrime_two_mul_add_one_of_chenInput` | `ChenWeightedSieveInput` |
+| `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap` | `chenL3MissingSpan` and the bundle `ChenDistributionInputs` |
+| `largeSieve_obligation_implies_uniform` | `largeSieve_obligation` |
+| `typeIICharacterSum_obligation_implies_corrected` | `typeIICharacterSum_obligation` |
+
+`chenWeightedSieveInput_of_sieveOutput` assumes the bundle
+`ChenSieveOutputInput`, a structure, not a `Prop`. In the final
+Bombieri–Vinogradov endpoint, `corollary13_4_obligation`,
+`smallConductorInput_obligation` and `primeInputForThm13_2` occur only as
+proved statements.
+
+### §24.1 Reconciliation with the registers and the README
+
+The machine-derived status of every named hypothesis was compared with the
+registers of §15–§23 (latest, §23.3), with `sg_chen_bridge.md` and with the
+README. Each disagreement is listed below. None is a case of a theorem assuming
+something the documents say it does not.
+
+1. **The four Chen distribution obligations.** `wellFactorableBV_obligation`,
+   `almostPrimeDistribution_obligation`, `nonConcentration_obligation` and
+   `typeII_obligation` are "open" in the registers and "reduced" in the audit.
+   The only theorems concluding them are the structure projections
+   `ChenDistributionInputs.wfBV` and its siblings, whose premise is the bundle
+   whose fields are these four obligations. The audit's "reduced" is
+   correct as a machine fact and empty as mathematics. The registers' "open"
+   is the substantive status, and `docs/STATUS.md` shows both, with a
+   footnote.
+2. **`ChenWeightedSieveInput`.** §23.3 says "Open, unchanged"; the audit says
+   "reduced", by `chenWeightedSieveInput_of_sieveOutput` from the bundle
+   `ChenSieveOutputInput` (Brief 48). Both are right: it is reduced to the
+   four sieve-output estimates, none of which is proved. §23.3's shorthand
+   omits the reduction that `sg_chen_bridge.md` records.
+3. **`SGInfinite`.** The audit says "reduced": `sgInfinite_of_NT_…` conclude it
+   from the hypothesis that NT holds for infinitely many primes in a class.
+   That hypothesis is an unregistered open statement, not a named one. The
+   Sophie Germain conjecture is open; `docs/STATUS.md` says so.
+4. **`gaussSumNormPrimitive_obligation`.** §8.1 calls the interface
+   "discharged by mathlib" and the obligation "open as registered". The audit
+   says "open". These agree: no theorem concludes the registered `Prop`, and
+   the transfer consumes mathlib's `DirichletCharacter.norm_gaussSum_stdAddChar`
+   instead.
+5. **`Thm9Statement`.** It is open (it records Herzog–Longobardi–Maj's
+   Theorem 9 as a statement), and no headline theorem assumes it. No document
+   claims otherwise; it is recorded here because the registers of this file
+   do not cover the `ψ′` track.
+6. **README, "Current status".** It opened "Current frozen research tag:
+   **`brief-50`**", which has been stale since Brief 51. Brief 68 rewrites the
+   section as a short summary pointing to `docs/STATUS.md`, and moves the
+   per-brief text, unchanged, into the history section.
+7. **README, "Formal verification status".** It said `check.sh` checks frozen
+   fingerprints "for Briefs 21–42". It checks Briefs 21–42, 44, 45, 47–54,
+   56, 57 and 60–68 (Briefs 43, 46, 55, 58 and 59 have no
+   fingerprint file). Corrected in Brief 68.
+8. **`docs/INDEX.md`.** It described the notebook as "currently through
+   Brief 50" and this file as "Briefs 51–53"; both run through Brief 67 (now
+   68). Corrected in Brief 68.
+
+All the other statuses agree with the registers. These are
+`typeIICharacterSumCorrected`, `largeSieveUniform`, `characterLargeSieve`,
+`additiveToCharacterTransfer`, `conductorReorganization`,
+`coprimeVarianceLargeSieve` and `chen_exception_dominance_open_item` (all
+proved); `smallConductorInput`, `corollary13_4` and `primeInputForThm13_2`
+(reduced); and `siegelWalfisz`, `theorem13_2`, `typeI`,
+`bilinearDistribution`, the canonical `largeSieve`, `chenL3MissingSpan`,
+`SGDyadic` and `RestrictionAwareSmallConductorInput` (open).
+`typeIICharacterSum_obligation` is open and, as the registers say,
+superseded.
+
+### §24.2 Paper map: differences for the reviewer
+
+The paper (`paper/Sophie Germain primes and the arithmetic input.md`, at tag
+`brief-67`) was read against the Lean statements of the declarations its §10
+names. It was not edited. The paper map itself is in `docs/STATUS.md` §4.
+Differences of substance:
+
+1. **Theorem 28 states `B = A + 3`; the Lean statement says `∃ B`.** The paper
+   asserts the range `Q ≤ √x/(log x)^{A+3}`. `bombieriVinogradov_of_smallConductorInput`
+   (and both later forms) conclude `∀ A ≥ 1, ∃ B K, …`. The proof uses
+   `B = A + 3`, and its docstring says so, but the formal statement does not
+   pin it. As stated in Lean, the theorem is weaker than the paper's wording.
+   A frozen statement cannot change; a later brief could add a companion
+   endpoint with `B = A + 3` explicit.
+2. **Hypothesis (S) has a real window; the Lean predicate an integer one.**
+   The paper writes `max_{√x≤y≤x}` over real `y`, which includes the partial
+   sum to `⌊√x⌋`. `windowedMaxRestricted` ranges over integers `y ≥ √x`, which
+   omits that sum when `√x` is not an integer (§19.2 recorded the same point
+   for Corollary 26.7). The Lean hypothesis asserts slightly less, so
+   Theorem 28 in Lean assumes no more than the paper says.
+3. **Theorem 26 assumes `r ≥ 1`; the Lean theorems take any natural `r`.** The
+   Lean form is more general; for `r = 0` the restricted sum is empty past
+   `n = 1`.
+4. **Hypotheses (SW), (M) and (T): natural `x` (and natural `a` in (M)).** The
+   paper states them for real `x`. The Lean forms quantify over natural `x`,
+   which is weaker, as the paper's "in a form that his printed statement
+   implies" already says.
+5. **§10's folder sentence.** §10 opens "in the folder
+   lean/PsiQ2/SophieGermain", while Theorem 20 and Lemma 23 live in
+   `lean/PsiQ2/Analytic`, as the closing paragraph of §10 itself says. The
+   tag reference will be `brief-68` at the next paper update.
+
+§10's claim that "every listed declaration depends only on Lean's standard
+axioms" is confirmed by the audit for all 142 listed declarations.
+
+### §24.3 Documentation hygiene
+
+**Links and paths.** `tools/check_doc_links.py` (standard library only) checks
+every Markdown link and every backticked repository path in `README.md`,
+`docs/*.md` and `lean/PsiQ2/ARCHITECTURE.md`. A path is checked when its first
+component is a directory of the repository (at the root, under `lean/` or
+under `lean/PsiQ2/`); mathlib paths and an external project's paths are not
+checked. It runs in well under a second with no false positives, so
+`check.sh` runs it. Seven references that cannot resolve are listed, with
+reasons, in the script's `KNOWN` table:
+
+- four are mathlib's own documentation files undergrad.yaml and overview.yaml, cited
+  in `decisions.md` and `schema.md`;
+- two are paths inside the external LeanPool repository, cited in
+  `sg_extern_linear_sieve.md`;
+- one is a genuine error in a frozen document: `findings-10.md` cites a
+  test file named test_source_exclusion.py, which never existed. The tests are in
+  `tests/test_source_rules.py`, and `docs/corrections.md` records it.
+
+No broken link was found in a living document.
+
+**Citations.** Every page citation in `docs/` and `lean/` was checked against
+GSM 203. Besides the three Brief 66 found, three more are wrong, all in frozen
+files or closed sections:
+
+- Lemma 7.1, cited as p. 82 in `Perron.lean`, is on p. 71;
+- Theorem 26.6, cited as p. 294 in `KFrameInterface.lean`, is on p. 283;
+- Theorem 25.15, cited as p. 276 in §15.3 above, is on p. 270.
+
+The full table is in `docs/corrections.md`.
+
+**Dates.** The future dates the Briefs 38–60 recheck found are in the
+route-pointer notes of `docs/sg_lower_bound_route.md`, not in the notebook
+itself. Notes 4.5l–4.5p (Briefs 57–61) were headed 2026-12-23, but their
+commits are dated 2026-12-22. That file is not frozen, so the five headings
+were corrected in place, and the commit message says so. The notebook
+contains no dated entries.
+
+**Scoring coverage.** `review/independent_scoring/` has scoring files for
+Briefs 4–37 (with 16b and 16e) and 61–67, plus `briefs-38-60-recheck.md`, a
+single recheck covering 38–60. No brief from 38 to 60 has an individual
+scoring file. Briefs 1–3 have none either. No scoring file was written.
