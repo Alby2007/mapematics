@@ -845,4 +845,328 @@ theorem switchedMass_le (hSW : siegelWalfisz_obligation) (j : Fin 2) {η : ℝ} 
   · exact switchedMass_le_zero hSW hη
   · exact switchedMass_le_one hSW hη
 
+/-! ### A lower bound `W_j ≫ x/log x` (for the size transfer of WS3) -/
+
+/-- `θ(B) − θ(A) ⩽ #{A < p ⩽ B}·log B`. -/
+theorem theta_sub_le_card_mul_log (A B : ℕ) (hAB : A ≤ B) :
+    Chebyshev.theta B - Chebyshev.theta A ≤ (((Ioc A B).filter Nat.Prime).card : ℝ) * Real.log B := by
+  rw [theta_sub_theta A B hAB, ← nsmul_eq_mul]
+  refine Finset.sum_le_card_nsmul _ _ _ fun p hp => ?_
+  obtain ⟨hp1, hp2⟩ := Finset.mem_filter.mp hp
+  have := (Finset.mem_Ioc.mp hp1)
+  exact Real.log_le_log (by exact_mod_cast hp2.pos) (by exact_mod_cast this.2)
+
+/-- **The fibre count, lower bound**: eventually, for every `1 ⩽ q ⩽ x^{7/10}`, the fibre
+has at least `(x/q)/(2 log x)` primes. -/
+theorem fiberCount_ge (hSW : siegelWalfisz_obligation) :
+    ∀ᶠ x : ℕ in atTop, ∀ q : ℕ, 1 ≤ q → (q : ℝ) ≤ (x : ℝ) ^ ((7 : ℝ) / 10) →
+      (x : ℝ) / q / (2 * Real.log x) ≤ ((fiberPrimes x q).card : ℝ) := by
+  obtain ⟨C₀, hC₀⟩ := MoebiusPNT.theta_nat_bound hSW 1 one_pos
+  set C := |C₀| with hCdef
+  have hC : ∀ N : ℕ, 2 ≤ N → |Chebyshev.theta N - N| ≤ C * N / Real.log N := by
+    intro N hN
+    have h := hC₀ N hN
+    rw [Real.rpow_one] at h
+    refine h.trans (div_le_div_of_nonneg_right ?_ (Real.log_natCast_nonneg N))
+    exact mul_le_mul_of_nonneg_right (le_abs_self _) (Nat.cast_nonneg N)
+  have hpow : Tendsto (fun x : ℕ => (x : ℝ) ^ ((3 : ℝ) / 10)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop
+  have hlog : Tendsto (fun x : ℕ => Real.log x) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hpow.eventually_ge_atTop 4, hlog.eventually_ge_atTop (80 * C + 2 * Real.log 6 + 1),
+    eventually_ge_atTop 2] with x hxp hxl hx2 q hq hqx
+  have hx0 : (0 : ℝ) < x := by exact_mod_cast (by omega : 0 < x)
+  have hx1 : (1 : ℝ) ≤ x := by exact_mod_cast (by omega : 1 ≤ x)
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
+  have hxq := rpow_le_div_of_le hx0 hq0 hqx
+  have hC0 : 0 ≤ C := abs_nonneg _
+  set A := (2 * x + 2) / q with hAdef
+  set B := (4 * x + 2) / q with hBdef
+  have hAr : (2 * (x : ℝ) + 2) / q - 1 ≤ A := by
+    have h := Nat.lt_div_mul_add (a := 2 * x + 2) (b := q) hq
+    have h' : ((2 * x + 2 : ℕ) : ℝ) < (((2 * x + 2) / q * q + q : ℕ) : ℝ) := by exact_mod_cast h
+    push_cast at h'
+    rw [div_sub_one hq0.ne', div_le_iff₀ hq0]
+    linarith
+  have hAle : (A : ℝ) ≤ (2 * (x : ℝ) + 2) / q := by
+    have := Nat.cast_div_le (m := 2 * x + 2) (n := q) (α := ℝ); push_cast at this; exact this
+  have hBr : (4 * (x : ℝ) + 2) / q - 1 ≤ B := by
+    have h := Nat.lt_div_mul_add (a := 4 * x + 2) (b := q) hq
+    have h' : ((4 * x + 2 : ℕ) : ℝ) < (((4 * x + 2) / q * q + q : ℕ) : ℝ) := by exact_mod_cast h
+    push_cast at h'
+    rw [div_sub_one hq0.ne', div_le_iff₀ hq0]
+    linarith
+  have hBle : (B : ℝ) ≤ (4 * (x : ℝ) + 2) / q := by
+    have := Nat.cast_div_le (m := 4 * x + 2) (n := q) (α := ℝ); push_cast at this; exact this
+  have hxq4 : (4 : ℝ) ≤ x / q := hxp.trans hxq
+  have hAx : (x : ℝ) / q ≤ A := by
+    have : (x : ℝ) / q ≤ (2 * (x : ℝ) + 2) / q - 1 := by
+      have e : (2 * (x : ℝ) + 2) / q = 2 * (x / q) + 2 / q := by ring
+      have : 0 ≤ 2 / (q : ℝ) := by positivity
+      linarith
+    linarith
+  have hA2 : 2 ≤ A := by have : (2 : ℝ) ≤ A := by linarith
+                         exact_mod_cast this
+  have hAB : A ≤ B := Nat.div_le_div_right (by omega)
+  have hB2 : 2 ≤ B := hA2.trans hAB
+  have hB6 : (B : ℝ) ≤ 6 * (x / q) := by
+    refine hBle.trans ?_
+    have e : (4 * (x : ℝ) + 2) / q = 4 * (x / q) + 2 / q := by ring
+    have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
+    have : 2 / (q : ℝ) ≤ 2 := by rw [div_le_iff₀ hq0]; nlinarith
+    linarith
+  have hBA : 2 * ((x : ℝ) / q) - 1 ≤ (B : ℝ) - A := by
+    have e1 : (4 * (x : ℝ) + 2) / q - 1 - (2 * (x : ℝ) + 2) / q = 2 * (x / q) - 1 := by ring
+    linarith
+  -- logarithms
+  have hlx : 0 < Real.log x := by have := Real.log_nonneg (show (1:ℝ) ≤ 6 by norm_num); linarith
+  have hlA : (3 / 10) * Real.log x ≤ Real.log A := by
+    have h := Real.log_le_log (by positivity) (hxq.trans hAx)
+    rwa [Real.log_rpow hx0] at h
+  have hlA0 : 0 < Real.log A := by nlinarith
+  have hlB : Real.log B ≤ 2 * Real.log x := by
+    have h1 : Real.log B ≤ Real.log (6 * x) := by
+      refine Real.log_le_log (by positivity) (hB6.trans ?_)
+      have : (x : ℝ) / q ≤ x := div_le_self hx0.le (by exact_mod_cast hq)
+      linarith
+    rw [Real.log_mul (by norm_num) hx0.ne'] at h1
+    linarith
+  have hlB0 : 0 < Real.log B := Real.log_pos (by exact_mod_cast (by omega : 1 < B))
+  have hlAB : Real.log A ≤ Real.log B := Real.log_le_log (by positivity) (by exact_mod_cast hAB)
+  -- θ(B) − θ(A) ⩾ x/q
+  have hθ : (x : ℝ) / q ≤ Chebyshev.theta B - Chebyshev.theta A := by
+    have h1 := hC B hB2
+    have h2 := hC A hA2
+    rw [abs_le] at h1 h2
+    have e1 : C * B / Real.log B ≤ C * B / Real.log A :=
+      div_le_div_of_nonneg_left (by positivity) hlA0 hlAB
+    have e2 : C * A / Real.log A ≤ C * B / Real.log A :=
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (by exact_mod_cast hAB) hC0) hlA0.le
+    have e3 : 2 * (C * B / Real.log A) ≤ (x : ℝ) / q - 1 := by
+      have hxq0 : (0 : ℝ) ≤ x / q := by positivity
+      have hk : 80 * C ≤ Real.log x := by
+        have := Real.log_nonneg (show (1:ℝ) ≤ 6 by norm_num); linarith
+      have hLA24 : 24 * C ≤ Real.log A := by nlinarith
+      have h34 : 3 / 4 * ((x : ℝ) / q) ≤ x / q - 1 := by linarith
+      rw [← mul_div_assoc, div_le_iff₀ hlA0]
+      calc 2 * (C * B) ≤ 12 * C * (x / q) := by nlinarith
+        _ ≤ (3 / 4 * ((x : ℝ) / q)) * (24 * C) := by nlinarith
+        _ ≤ ((x : ℝ) / q - 1) * Real.log A :=
+            mul_le_mul h34 hLA24 (by positivity) (by linarith)
+    linarith
+  have hcard := theta_sub_le_card_mul_log A B hAB
+  have hfin : (x : ℝ) / q / (2 * Real.log x) ≤ (((Ioc A B).filter Nat.Prime).card : ℝ) := by
+    rw [div_le_iff₀ (by positivity)]
+    have hc0 : (0 : ℝ) ≤ (((Ioc A B).filter Nat.Prime).card : ℝ) := Nat.cast_nonneg _
+    nlinarith
+  exact hfin
+
+/-- On every piece, `Σ 1/p ⩾ (log(c(i+1)/c(i)) − η)/2`, eventually. -/
+theorem sum_piece_ge (c : ℕ → ℝ) (i : ℕ) (h0 : 0 < c i) (h1 : c i ≤ c (i + 1)) {η : ℝ}
+    (hη : 0 < η) :
+    ∀ᶠ x : ℕ in atTop, (Real.log (c (i + 1) / c i) - η) / 2 ≤ ∑ p ∈ piece c x i, (1 : ℝ) / p := by
+  filter_upwards [sum_primesRange_inv_pred_bounds h0 h1 hη] with x hx
+  unfold piece
+  calc (Real.log (c (i + 1) / c i) - η) / 2
+      ≤ 1 / 2 * ∑ q ∈ primesRange ((x : ℝ) ^ c i) ((x : ℝ) ^ c (i + 1)), 1 / ((q : ℝ) - 1) := by
+        linarith [hx.1]
+    _ = ∑ q ∈ primesRange ((x : ℝ) ^ c i) ((x : ℝ) ^ c (i + 1)), 1 / 2 * (1 / ((q : ℝ) - 1)) := by
+        rw [Finset.mul_sum]
+    _ ≤ _ := by
+        refine Finset.sum_le_sum fun p hp => ?_
+        have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_primesRange.mp hp).1.two_le
+        have hp1 : (0 : ℝ) < (p : ℝ) - 1 := by linarith
+        rw [show (1 : ℝ) / 2 * (1 / ((p : ℝ) - 1)) = 1 / (2 * ((p : ℝ) - 1)) by
+          field_simp]
+        exact one_div_le_one_div_of_le (by linarith) (by linarith)
+
+/-- **The box lower bound**: if one box `[x^a, x^{a'}) × [x^b, x^{b'})`, `b' + a' ⩽ 7/10`, lies
+in the triples of `T_j` with any `p₃` of the fibre, then `W_j ⩾ c·x/log x` eventually, for some
+`c > 0`. -/
+theorem switchedW_ge_of_box (hSW : siegelWalfisz_obligation) (j : Fin 2) (a b : ℕ → ℝ)
+    (ha0 : 0 < a 0) (ha : a 0 < a 1) (hb0 : 0 < b 0) (hb : b 0 < b 1) (hab : a 1 + b 1 ≤ 7 / 10)
+    (hmem : ∀ᶠ x : ℕ in atTop, ∀ p₁ ∈ piece a x 0, ∀ p₂ ∈ piece b x 0,
+      ∀ p₃ ∈ fiberPrimes x (p₁ * p₂), (p₁, p₂, p₃) ∈ switchedTriples j x (p₁ * p₂ * p₃)) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℕ in atTop, c * x / Real.log x ≤ (switchedW j x : ℝ) := by
+  set La := Real.log (a 1 / a 0) with hLa
+  set Lb := Real.log (b 1 / b 0) with hLb
+  have hLa0 : 0 < La := Real.log_pos (by rw [one_lt_div ha0]; exact ha)
+  have hLb0 : 0 < Lb := Real.log_pos (by rw [one_lt_div hb0]; exact hb)
+  refine ⟨La * Lb / 32, by positivity, ?_⟩
+  filter_upwards [hmem, fiberCount_ge hSW, sum_piece_ge a 0 ha0 ha.le (half_pos hLa0),
+    sum_piece_ge b 0 hb0 hb.le (half_pos hLb0), eventually_ge_atTop 2] with x hm hfib hsa hsb hx2
+  have hx1 : (1 : ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+  have hx0 : (0 : ℝ) < x := by linarith
+  have hlx : 0 < Real.log x := Real.log_pos hx1
+  -- the box triples
+  set Bx := (piece a x 0 ×ˢ piece b x 0).biUnion
+    (fun pr => (fiberPrimes x (pr.1 * pr.2)).image fun p₃ => (pr.1, pr.2, p₃)) with hBx
+  have hsub : Bx ⊆ tripleSet j x := by
+    intro t ht
+    simp only [hBx, Finset.mem_biUnion, Finset.mem_product, Finset.mem_image] at ht
+    obtain ⟨⟨p₁, p₂⟩, ⟨h1, h2⟩, p₃, h3, rfl⟩ := ht
+    have htm := hm p₁ h1 p₂ h2 p₃ h3
+    refine Finset.mem_biUnion.mpr ⟨p₁ * p₂ * p₃, ?_, htm⟩
+    have hq : 0 < p₁ * p₂ := Nat.mul_pos (mem_primesRange.mp h1).1.pos (mem_primesRange.mp h2).1.pos
+    obtain ⟨⟨hl, hu⟩, -⟩ := Finset.mem_filter.mp h3 |>.imp_left Finset.mem_Ioc.mp
+    rw [switchedValues, Finset.mem_Ico]
+    rw [Nat.div_lt_iff_lt_mul hq] at hl
+    rw [Nat.le_div_iff_mul_le hq] at hu
+    constructor <;> nlinarith
+  have hcardB : (Bx.card : ℝ) = ∑ p₁ ∈ piece a x 0, ∑ p₂ ∈ piece b x 0,
+      ((fiberPrimes x (p₁ * p₂)).card : ℝ) := by
+    rw [hBx, Finset.card_biUnion]
+    · push_cast
+      rw [Finset.sum_product]
+      refine Finset.sum_congr rfl fun p₁ _ => Finset.sum_congr rfl fun p₂ _ => ?_
+      rw [Finset.card_image_of_injective _ (fun u v h => by simpa using h)]
+    · intro pr _ pr' _ hne
+      simp only [Function.onFun]
+      rw [Finset.disjoint_left]
+      intro t ht ht'
+      obtain ⟨u, -, rfl⟩ := Finset.mem_image.mp ht
+      obtain ⟨v, -, hv⟩ := Finset.mem_image.mp ht'
+      apply hne
+      simp only [Prod.mk.injEq] at hv
+      exact Prod.ext hv.1.symm hv.2.1.symm
+  -- each fibre
+  have hfib' : ∀ p₁ ∈ piece a x 0, ∀ p₂ ∈ piece b x 0,
+      (x : ℝ) / (2 * Real.log x) * ((1 / (p₁ : ℝ)) * (1 / p₂)) ≤
+        ((fiberPrimes x (p₁ * p₂)).card : ℝ) := by
+    intro p₁ h1 p₂ h2
+    obtain ⟨hp1, -, hp1b⟩ := mem_primesRange.mp h1
+    obtain ⟨hp2, -, hp2b⟩ := mem_primesRange.mp h2
+    have hq : 1 ≤ p₁ * p₂ := Nat.mul_pos hp1.pos hp2.pos
+    have hqlt : ((p₁ * p₂ : ℕ) : ℝ) < (x : ℝ) ^ (a 1 + b 1) := by
+      push_cast; rw [Real.rpow_add hx0]
+      exact mul_lt_mul'' hp1b hp2b (by positivity) (by positivity)
+    have hqx : ((p₁ * p₂ : ℕ) : ℝ) ≤ (x : ℝ) ^ ((7 : ℝ) / 10) :=
+      hqlt.le.trans (Real.rpow_le_rpow_of_exponent_le hx1.le hab)
+    refine le_trans (le_of_eq ?_) (hfib (p₁ * p₂) hq hqx)
+    push_cast
+    have : (0 : ℝ) < p₁ := by exact_mod_cast hp1.pos
+    have : (0 : ℝ) < p₂ := by exact_mod_cast hp2.pos
+    field_simp
+  have hsum : (x : ℝ) / (2 * Real.log x) * ((La / 4) * (Lb / 4)) ≤ (switchedW j x : ℝ) := by
+    rw [switchedW_eq_card]
+    refine le_trans ?_ (Nat.cast_le.mpr (Finset.card_le_card hsub))
+    rw [hcardB]
+    have hA : La / 4 ≤ ∑ p₁ ∈ piece a x 0, (1 : ℝ) / p₁ := by linarith [hsa]
+    have hB : Lb / 4 ≤ ∑ p₂ ∈ piece b x 0, (1 : ℝ) / p₂ := by linarith [hsb]
+    calc (x : ℝ) / (2 * Real.log x) * ((La / 4) * (Lb / 4))
+        ≤ (x : ℝ) / (2 * Real.log x) * ((∑ p₁ ∈ piece a x 0, (1 : ℝ) / p₁) *
+            ∑ p₂ ∈ piece b x 0, (1 : ℝ) / p₂) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul hA hB (by positivity) (by linarith))
+            (by positivity)
+      _ = ∑ p₁ ∈ piece a x 0, ∑ p₂ ∈ piece b x 0,
+            (x : ℝ) / (2 * Real.log x) * ((1 / (p₁ : ℝ)) * (1 / p₂)) := by
+          rw [Finset.sum_mul_sum, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun p₁ _ => ?_
+          rw [Finset.mul_sum]
+      _ ≤ _ := Finset.sum_le_sum fun p₁ h1 => Finset.sum_le_sum fun p₂ h2 => hfib' p₁ h1 p₂ h2
+  refine le_trans (le_of_eq ?_) hsum
+  field_simp
+  ring
+
+/-- A prime of the fibre over `q ⩽ x^s` is at least `x^{1−s}`. -/
+theorem rpow_le_of_mem_fiber {x q p₃ : ℕ} {s : ℝ} (hx : 1 ≤ x) (hq : 1 ≤ q)
+    (hp : p₃ ∈ fiberPrimes x q) (hqs : (q : ℝ) ≤ (x : ℝ) ^ s) : (x : ℝ) ^ (1 - s) ≤ p₃ := by
+  have hx0 : (0 : ℝ) < x := by exact_mod_cast hx
+  obtain ⟨⟨hl, -⟩, -⟩ := (Finset.mem_filter.mp hp).imp_left Finset.mem_Ioc.mp
+  rw [Nat.div_lt_iff_lt_mul hq] at hl
+  have h1 : (x : ℝ) < (p₃ : ℝ) * q := by
+    have : ((2 * x + 2 : ℕ) : ℝ) < ((p₃ * q : ℕ) : ℝ) := by exact_mod_cast hl
+    push_cast at this; linarith
+  have h2 : (x : ℝ) < (p₃ : ℝ) * (x : ℝ) ^ s :=
+    h1.trans_le (mul_le_mul_of_nonneg_left hqs (Nat.cast_nonneg _))
+  have hs : (0 : ℝ) < (x : ℝ) ^ s := Real.rpow_pos_of_pos hx0 s
+  have e : (x : ℝ) = (x : ℝ) ^ (1 - s) * (x : ℝ) ^ s := by
+    rw [← Real.rpow_add hx0]; simp
+  have h3 : (x : ℝ) ^ (1 - s) * (x : ℝ) ^ s < (p₃ : ℝ) * (x : ℝ) ^ s := by
+    calc (x : ℝ) ^ (1 - s) * (x : ℝ) ^ s = x := e.symm
+      _ < _ := h2
+  exact (lt_of_mul_lt_mul_right h3 hs.le).le
+
+/-- The product bound on a box: `p₁ < x^α`, `p₂ < x^β` give `p₂²p₁ < x^{2β + α}`. -/
+theorem sq_mul_lt_rpow {x p₁ p₂ : ℕ} {α β : ℝ} (hx : 1 ≤ x) (h1 : (p₁ : ℝ) < (x : ℝ) ^ α)
+    (h2 : (p₂ : ℝ) < (x : ℝ) ^ β) : (p₂ : ℝ) ^ 2 * p₁ < (x : ℝ) ^ (2 * β + α) := by
+  have hx0 : (0 : ℝ) < x := by exact_mod_cast hx
+  rw [Real.rpow_add hx0, show 2 * β = β + β by ring, Real.rpow_add hx0, sq]
+  have := mul_lt_mul'' h2 h2 (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  exact mul_lt_mul'' this h1 (by positivity) (Nat.cast_nonneg _)
+
+/-- `x^{s} ⩽ 4x + 3` for `s ⩽ 1`. -/
+theorem rpow_le_four_mul_add_three {x : ℕ} {s : ℝ} (hx : 1 ≤ x) (hs : s ≤ 1) :
+    (x : ℝ) ^ s ≤ 4 * x + 3 := by
+  have h1 : (x : ℝ) ^ s ≤ (x : ℝ) ^ (1 : ℝ) := rpow_le_of_le_exp hx hs
+  rw [Real.rpow_one] at h1
+  have : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  linarith
+
+/-- The pairs of a box have `q = p₁p₂ ⩽ x^{a'+b'}`. -/
+theorem prod_le_rpow_of_piece {x p₁ p₂ : ℕ} {a b : ℕ → ℝ} (hx : 1 ≤ x)
+    (h1 : p₁ ∈ piece a x 0) (h2 : p₂ ∈ piece b x 0) :
+    ((p₁ * p₂ : ℕ) : ℝ) ≤ (x : ℝ) ^ (a 1 + b 1) := by
+  have hx0 : (0 : ℝ) < x := by exact_mod_cast hx
+  push_cast
+  rw [Real.rpow_add hx0]
+  exact (mul_lt_mul'' (mem_primesRange.mp h1).2.2 (mem_primesRange.mp h2).2.2
+    (Nat.cast_nonneg _) (Nat.cast_nonneg _)).le
+
+/-- The `T₁` box `[x^{1/5}, x^{1/4}) × [x^{17/50}, x^{9/25})`. -/
+noncomputable def box0a (i : ℕ) : ℝ := if i = 0 then 1 / 5 else 1 / 4
+noncomputable def box0b (i : ℕ) : ℝ := if i = 0 then 17 / 50 else 9 / 25
+
+/-- The `T₂` box `[x^{1995/6000}, x^{1996/6000}) × [x^{1997/6000}, x^{2002/6000})`. -/
+noncomputable def box1a (i : ℕ) : ℝ := if i = 0 then 1995 / 6000 else 1996 / 6000
+noncomputable def box1b (i : ℕ) : ℝ := if i = 0 then 1997 / 6000 else 2002 / 6000
+
+theorem box_mem_zero : ∀ᶠ x : ℕ in atTop, ∀ p₁ ∈ piece box0a x 0, ∀ p₂ ∈ piece box0b x 0,
+    ∀ p₃ ∈ fiberPrimes x (p₁ * p₂), (p₁, p₂, p₃) ∈ switchedTriples 0 x (p₁ * p₂ * p₃) := by
+  filter_upwards [eventually_ge_atTop 1] with x hx p₁ h1 p₂ h2 p₃ h3
+  obtain ⟨hp1, hl1, hu1⟩ := mem_primesRange.mp h1
+  obtain ⟨hp2, hl2, hu2⟩ := mem_primesRange.mp h2
+  simp only [box0a, box0b, ite_true] at hl1 hu1 hl2 hu2
+  have hq : 1 ≤ p₁ * p₂ := Nat.mul_pos hp1.pos hp2.pos
+  have hqs := prod_le_rpow_of_piece hx h1 h2
+  simp only [box0a, box0b, one_ne_zero, ite_false] at hqs
+  have hp3 := rpow_le_of_mem_fiber hx hq h3 hqs
+  rw [mem_switchedTriples_zero_real]
+  refine ⟨hp1, hp2, (Finset.mem_filter.mp h3).2, rfl,
+    (rpow_le_of_le_exp hx (by norm_num)).trans hl1,
+    hu1.trans_le (rpow_le_of_le_exp hx (by norm_num)),
+    (rpow_le_of_le_exp hx (by norm_num)).trans hl2, ?_,
+    (rpow_le_of_le_exp hx (by norm_num)).trans hp3⟩
+  exact (sq_mul_lt_rpow hx hu1 hu2).le.trans (rpow_le_four_mul_add_three hx (by norm_num))
+
+theorem box_mem_one : ∀ᶠ x : ℕ in atTop, ∀ p₁ ∈ piece box1a x 0, ∀ p₂ ∈ piece box1b x 0,
+    ∀ p₃ ∈ fiberPrimes x (p₁ * p₂), (p₁, p₂, p₃) ∈ switchedTriples 1 x (p₁ * p₂ * p₃) := by
+  filter_upwards [eventually_ge_atTop 1] with x hx p₁ h1 p₂ h2 p₃ h3
+  obtain ⟨hp1, hl1, hu1⟩ := mem_primesRange.mp h1
+  obtain ⟨hp2, hl2, hu2⟩ := mem_primesRange.mp h2
+  simp only [box1a, box1b, ite_true] at hl1 hu1 hl2 hu2
+  have hq : 1 ≤ p₁ * p₂ := Nat.mul_pos hp1.pos hp2.pos
+  have hqs := prod_le_rpow_of_piece hx h1 h2
+  simp only [box1a, box1b, one_ne_zero, ite_false] at hqs
+  have hp3 := rpow_le_of_mem_fiber hx hq h3 hqs
+  have h12 : (p₁ : ℝ) ≤ p₂ := hu1.le.trans ((rpow_le_of_le_exp hx (by norm_num)).trans hl2)
+  rw [mem_switchedTriples_one_real]
+  refine ⟨hp1, hp2, (Finset.mem_filter.mp h3).2, rfl,
+    (rpow_le_of_le_exp hx (by norm_num)).trans hl1, by exact_mod_cast h12, ?_,
+    (rpow_le_of_le_exp hx (by norm_num)).trans hp3⟩
+  exact (sq_mul_lt_rpow hx hu1 hu2).le.trans (rpow_le_four_mul_add_three hx (by norm_num))
+
+/-- **The lower bound** `W_j ⩾ c·x/log x` (both `j`), conditional on
+`siegelWalfisz_obligation`: one box inside each region, with the fibre count from below. Used
+only for the sizes in the linear-sieve hypotheses (WS3). -/
+theorem switchedW_ge (hSW : siegelWalfisz_obligation) (j : Fin 2) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℕ in atTop, c * x / Real.log x ≤ (switchedW j x : ℝ) := by
+  fin_cases j
+  · exact switchedW_ge_of_box hSW 0 box0a box0b (by norm_num [box0a])
+      (by norm_num [box0a]) (by norm_num [box0b]) (by norm_num [box0b])
+      (by norm_num [box0a, box0b]) box_mem_zero
+  · exact switchedW_ge_of_box hSW 1 box1a box1b (by norm_num [box1a])
+      (by norm_num [box1a]) (by norm_num [box1b]) (by norm_num [box1b])
+      (by norm_num [box1a, box1b]) box_mem_one
+
 end PsiQ2.SwitchedMass
