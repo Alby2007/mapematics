@@ -994,6 +994,298 @@ theorem corollary13_4_of_theorem13_2_and_primeInput
 
 end MoebiusSide
 
+section PartialSummation
+
+/-! ## WS3 From `π(N; q, b)` to `θ(N; q, b)` by partial summation
+
+Discrete partial summation, so that no integral of a step function is needed:
+`θ(N) = π(N) log N − Σ_{2⩽n<N} π(n) Δ_n` with `Δ_n = log(n+1) − log n`.
+The logarithmic integral enters only through `li(n+1) − li(n)`, which lies
+between `1/log(n+1)` and `1/log n`. -/
+
+/-- `θ(N; q, b) = Σ_{p⩽N, p≡b (q)} log p`. -/
+def thetaAP (N q b : ℕ) : ℝ :=
+  ∑ p ∈ (Finset.range (N + 1)).filter (fun p => p.Prime ∧ p ≡ b [MOD q]), Real.log p
+
+/-- `Δ_n = log(n+1) − log n`. -/
+def logStep (n : ℕ) : ℝ := Real.log ((n : ℝ) + 1) - Real.log n
+
+theorem primeCountAP_succ (N q b : ℕ) :
+    (primeCountAP (N + 1) q b : ℝ) = primeCountAP N q b +
+      (if (N + 1).Prime ∧ N + 1 ≡ b [MOD q] then 1 else 0) := by
+  unfold primeCountAP
+  rw [Finset.range_add_one (n := N + 1), Finset.filter_insert]
+  split_ifs with h
+  · rw [Finset.card_insert_of_notMem (by simp)]
+    push_cast
+    ring
+  · simp
+
+theorem thetaAP_succ (N q b : ℕ) :
+    thetaAP (N + 1) q b = thetaAP N q b +
+      (if (N + 1).Prime ∧ N + 1 ≡ b [MOD q] then Real.log ((N : ℝ) + 1) else 0) := by
+  unfold thetaAP
+  rw [Finset.range_add_one (n := N + 1), Finset.filter_insert]
+  split_ifs with h
+  · rw [Finset.sum_insert (by simp)]
+    push_cast
+    ring
+  · simp
+
+theorem primeCountAP_one (q b : ℕ) : primeCountAP 1 q b = 0 := by
+  unfold primeCountAP
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro p hp
+  have : p < 2 := Finset.mem_range.mp hp
+  exact fun h => absurd h.1.two_le (by omega)
+
+theorem thetaAP_one (q b : ℕ) : thetaAP 1 q b = 0 := by
+  unfold thetaAP
+  apply Finset.sum_eq_zero
+  intro p hp
+  have h := Finset.mem_filter.mp hp
+  have : p < 2 := Finset.mem_range.mp h.1
+  exact absurd h.2.1.two_le (by omega)
+
+/-- **Partial summation**, exact:
+`θ(N) = π(N) log N − Σ_{1⩽n<N} π(n) Δ_n` for `N ⩾ 1`. -/
+theorem thetaAP_eq_abel_Ico_one (q b N : ℕ) (hN : 1 ≤ N) :
+    thetaAP N q b = (primeCountAP N q b : ℝ) * Real.log N -
+      ∑ n ∈ Finset.Ico 1 N, (primeCountAP n q b : ℝ) * logStep n := by
+  induction N, hN using Nat.le_induction with
+  | base => simp [thetaAP_one]
+  | succ n hn ih =>
+    rw [thetaAP_succ, ih, Finset.sum_Ico_succ_top hn, primeCountAP_succ]
+    unfold logStep
+    push_cast
+    split_ifs <;> ring
+
+/-- **Partial summation** with the vanishing `n = 1` term dropped:
+`θ(N) = π(N) log N − Σ_{2⩽n<N} π(n) Δ_n`. -/
+theorem thetaAP_eq_abel (q b N : ℕ) (hN : 1 ≤ N) :
+    thetaAP N q b = (primeCountAP N q b : ℝ) * Real.log N -
+      ∑ n ∈ Finset.Ico 2 N, (primeCountAP n q b : ℝ) * logStep n := by
+  rw [thetaAP_eq_abel_Ico_one q b N hN]
+  rcases Nat.lt_or_ge 1 N with h | h
+  · rw [Finset.sum_eq_sum_Ico_succ_bot h, primeCountAP_one]
+    simp
+  · have : N = 1 := by omega
+    subst this
+    simp
+
+/-- `0 ⩽ Δ_n ⩽ 1/n` for `n ⩾ 1`. -/
+theorem logStep_bounds (n : ℕ) (hn : 1 ≤ n) : 0 ≤ logStep n ∧ logStep n ≤ 1 / n := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+  unfold logStep
+  constructor
+  · linarith [Real.log_le_log hn0 (by linarith : (n : ℝ) ≤ n + 1)]
+  · rw [← Real.log_div (by linarith) hn0.ne']
+    have h := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < ((n : ℝ) + 1) / n)
+    have h2 : ((n : ℝ) + 1) / n - 1 = 1 / n := by field_simp; ring
+    linarith
+
+/-- `(log t)⁻¹` is continuous on `[a, b]` for `1 < a`. -/
+theorem continuousOn_inv_log (a b : ℝ) (ha : 1 < a) :
+    ContinuousOn (fun t : ℝ => (Real.log t)⁻¹) (Set.uIcc a b ∩ Set.Ici a) := by
+  apply ContinuousOn.inv₀
+  · exact Real.continuousOn_log.mono (fun t ht => by
+      have := ht.2
+      simp only [Set.mem_Ici] at this
+      exact (by linarith : (0 : ℝ) < t).ne')
+  · intro t ht
+    have := ht.2
+    simp only [Set.mem_Ici] at this
+    exact (Real.log_pos (by linarith)).ne'
+
+/-- `(log t)⁻¹` is interval-integrable on `[a, b]` for `1 < a ⩽ b`. -/
+theorem intervalIntegrable_inv_log (a b : ℝ) (ha : 1 < a) (hab : a ≤ b) :
+    IntervalIntegrable (fun t : ℝ => (Real.log t)⁻¹) MeasureTheory.volume a b := by
+  apply ContinuousOn.intervalIntegrable
+  have h := continuousOn_inv_log a b ha
+  have hsub : Set.uIcc a b ⊆ Set.uIcc a b ∩ Set.Ici a := by
+    intro t ht
+    refine ⟨ht, ?_⟩
+    rw [Set.uIcc_of_le hab] at ht
+    exact ht.1
+  exact h.mono hsub
+
+/-- `li(n+1) − li(n) = ∫_n^{n+1} dt/log t` for `n ⩾ 2`. -/
+theorem logIntegral_succ_sub (n : ℕ) (hn : 2 ≤ n) :
+    logIntegral ((n : ℝ) + 1) - logIntegral n =
+      ∫ t in (n : ℝ)..((n : ℝ) + 1), (Real.log t)⁻¹ := by
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  unfold logIntegral
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (intervalIntegrable_inv_log 2 n (by norm_num) hn2)
+    (intervalIntegrable_inv_log n (n + 1) (by linarith) (by linarith))]
+  ring
+
+/-- `1/log(n+1) ⩽ li(n+1) − li(n) ⩽ 1/log n` for `n ⩾ 2`. -/
+theorem logIntegral_succ_sub_bounds (n : ℕ) (hn : 2 ≤ n) :
+    (Real.log ((n : ℝ) + 1))⁻¹ ≤ logIntegral ((n : ℝ) + 1) - logIntegral n ∧
+      logIntegral ((n : ℝ) + 1) - logIntegral n ≤ (Real.log n)⁻¹ := by
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  rw [logIntegral_succ_sub n hn]
+  have hint := intervalIntegrable_inv_log n (n + 1) (by linarith) (by linarith)
+  have hle : (n : ℝ) ≤ n + 1 := by linarith
+  constructor
+  · have h := intervalIntegral.integral_mono_on hle intervalIntegrable_const hint
+      (fun t ht => by
+        have hlogt : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
+        exact inv_anti₀ hlogt (Real.log_le_log (by linarith [ht.1]) ht.2))
+    rw [intervalIntegral.integral_const, smul_eq_mul] at h
+    linarith
+  · have h := intervalIntegral.integral_mono_on hle hint intervalIntegrable_const
+      (fun t ht => by
+        have hlogn : 0 < Real.log n := Real.log_pos (by linarith)
+        exact inv_anti₀ hlogn (Real.log_le_log (by linarith) ht.1))
+    rw [intervalIntegral.integral_const, smul_eq_mul] at h
+    linarith
+
+/-- `0 ⩽ li(n) ⩽ 2n` for `n ⩾ 2`. -/
+theorem logIntegral_bounds (n : ℕ) (hn : 2 ≤ n) :
+    0 ≤ logIntegral n ∧ logIntegral n ≤ 2 * n := by
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  unfold logIntegral
+  have hint := intervalIntegrable_inv_log 2 n (by norm_num) hn2
+  have hl2 : (1 / 2 : ℝ) < Real.log 2 := by linarith [Real.log_two_gt_d9]
+  constructor
+  · exact intervalIntegral.integral_nonneg hn2 (fun t ht =>
+      (inv_pos.mpr (Real.log_pos (by linarith [ht.1]))).le)
+  · have h := intervalIntegral.integral_mono_on hn2 hint intervalIntegrable_const
+      (fun t ht => inv_anti₀ (Real.log_pos (by norm_num))
+        (Real.log_le_log (by norm_num) ht.1))
+    rw [intervalIntegral.integral_const, smul_eq_mul] at h
+    have h2 : (Real.log 2)⁻¹ < 2 := by
+      rw [inv_lt_comm₀ (by linarith) (by norm_num)]
+      linarith
+    nlinarith
+
+/-- The main term of partial summation applied to `li`. -/
+def liAbel (N : ℕ) : ℝ :=
+  logIntegral N * Real.log N - ∑ n ∈ Finset.Ico 2 N, logIntegral n * logStep n
+
+/-- `liAbel N = Σ_{2⩽n<N} (li(n+1) − li(n)) log(n+1)`. -/
+theorem liAbel_eq (N : ℕ) (hN : 2 ≤ N) :
+    liAbel N = ∑ n ∈ Finset.Ico 2 N,
+      (logIntegral ((n : ℝ) + 1) - logIntegral n) * Real.log ((n : ℝ) + 1) := by
+  induction N, hN using Nat.le_induction with
+  | base =>
+    unfold liAbel logIntegral
+    simp
+  | succ n hn ih =>
+    unfold liAbel at ih ⊢
+    rw [Finset.sum_Ico_succ_top hn, Finset.sum_Ico_succ_top hn, ← ih]
+    unfold logStep
+    push_cast
+    ring
+
+/-- **The main term** — `|liAbel N − N| ⩽ 2 + 2 log N` for `N ⩾ 2`. -/
+theorem abs_liAbel_sub_le (N : ℕ) (hN : 2 ≤ N) :
+    |liAbel N - N| ≤ 2 + 2 * Real.log N := by
+  rw [liAbel_eq N hN]
+  have hterm : ∀ n ∈ Finset.Ico 2 N,
+      1 ≤ (logIntegral ((n : ℝ) + 1) - logIntegral n) * Real.log ((n : ℝ) + 1) ∧
+      (logIntegral ((n : ℝ) + 1) - logIntegral n) * Real.log ((n : ℝ) + 1) ≤
+        1 + 2 * (1 / (n : ℝ)) := by
+    intro n hn
+    have hn2 : 2 ≤ n := (Finset.mem_Ico.mp hn).1
+    have hn2' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
+    obtain ⟨hlo, hhi⟩ := logIntegral_succ_sub_bounds n hn2
+    have hl1 : 0 < Real.log ((n : ℝ) + 1) := Real.log_pos (by linarith)
+    have hln : 0 < Real.log n := Real.log_pos (by linarith)
+    have hl2 : (1 / 2 : ℝ) < Real.log 2 := by linarith [Real.log_two_gt_d9]
+    have hlnge : Real.log 2 ≤ Real.log n := Real.log_le_log (by norm_num) hn2'
+    obtain ⟨_, hstep⟩ := logStep_bounds n (by omega)
+    unfold logStep at hstep
+    constructor
+    · have := mul_le_mul_of_nonneg_right hlo hl1.le
+      rwa [inv_mul_cancel₀ hl1.ne'] at this
+    · have h1 := mul_le_mul_of_nonneg_right hhi hl1.le
+      have h2 : (Real.log n)⁻¹ * Real.log ((n : ℝ) + 1) =
+          1 + (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n := by
+        field_simp
+        ring
+      have h3 : (Real.log ((n : ℝ) + 1) - Real.log n) / Real.log n ≤ 2 * (1 / (n : ℝ)) := by
+        rw [div_le_iff₀ hln]
+        have h4 : 0 ≤ 1 / (n : ℝ) := by positivity
+        nlinarith
+      linarith
+  have hcard : ((Finset.Ico 2 N).card : ℝ) = N - 2 := by
+    rw [Nat.card_Ico]
+    push_cast [hN]
+    ring
+  have hlow : (N : ℝ) - 2 ≤ ∑ n ∈ Finset.Ico 2 N,
+      (logIntegral ((n : ℝ) + 1) - logIntegral n) * Real.log ((n : ℝ) + 1) := by
+    rw [← hcard, ← nsmul_one, ← Finset.sum_const]
+    exact Finset.sum_le_sum (fun n hn => (hterm n hn).1)
+  have hharm : ∑ n ∈ Finset.Ico 2 N, (1 / (n : ℝ)) ≤ 1 + Real.log N := by
+    refine le_trans ?_ (SmallConductor.sum_Icc_inv_le_one_add_log N N le_rfl)
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro n hn
+      have := Finset.mem_Ico.mp hn
+      exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    · intro n _ _
+      positivity
+  have hhigh : ∑ n ∈ Finset.Ico 2 N,
+      (logIntegral ((n : ℝ) + 1) - logIntegral n) * Real.log ((n : ℝ) + 1) ≤
+        (N : ℝ) - 2 + 2 * (1 + Real.log N) := by
+    calc _ ≤ ∑ n ∈ Finset.Ico 2 N, (1 + 2 * (1 / (n : ℝ))) :=
+          Finset.sum_le_sum (fun n hn => (hterm n hn).2)
+      _ = ((Finset.Ico 2 N).card : ℝ) + 2 * ∑ n ∈ Finset.Ico 2 N, (1 / (n : ℝ)) := by
+          rw [Finset.sum_add_distrib, Finset.mul_sum]
+          simp
+      _ ≤ (N : ℝ) - 2 + 2 * (1 + Real.log N) := by
+          rw [hcard]
+          linarith
+  rw [abs_le]
+  constructor <;> linarith [Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N) : (1 : ℝ) ≤ N)]
+
+/-- The Siegel–Walfisz error `E(n) = π(n; q, b) − li(n)/φ(q)`. -/
+def swError (n q b : ℕ) : ℝ := (primeCountAP n q b : ℝ) - logIntegral n / (Nat.totient q : ℝ)
+
+/-- **Partial summation, split.** `θ(N) = liAbel(N)/φ(q) + R(N)` with
+`R(N) = E(N) log N − Σ_{2⩽n<N} E(n) Δ_n`. -/
+theorem thetaAP_eq_main_add (q b N : ℕ) (hN : 1 ≤ N) :
+    thetaAP N q b = liAbel N / (Nat.totient q : ℝ) +
+      (swError N q b * Real.log N -
+        ∑ n ∈ Finset.Ico 2 N, swError n q b * logStep n) := by
+  rw [thetaAP_eq_abel q b N hN]
+  unfold liAbel swError
+  rw [sub_div, Finset.sum_div]
+  simp only [sub_mul, Finset.sum_sub_distrib]
+  rw [show ∑ n ∈ Finset.Ico 2 N, logIntegral n / (Nat.totient q : ℝ) * logStep n =
+      ∑ n ∈ Finset.Ico 2 N, logIntegral n * logStep n / (Nat.totient q : ℝ) from
+    Finset.sum_congr rfl (fun n _ => by ring)]
+  ring
+
+/-- `|E(n)| ⩽ 4n` for `n ⩾ 2`. -/
+theorem abs_swError_le (n q b : ℕ) (hn : 2 ≤ n) : |swError n q b| ≤ 4 * n := by
+  unfold swError
+  have hπ : (primeCountAP n q b : ℝ) ≤ n + 1 := by
+    have : primeCountAP n q b ≤ n + 1 :=
+      (Finset.card_filter_le _ _).trans (by simp)
+    exact_mod_cast this
+  obtain ⟨hli0, hli⟩ := logIntegral_bounds n hn
+  have hφ : (1 : ℝ) ≤ Nat.totient q ∨ Nat.totient q = 0 := by
+    rcases Nat.eq_zero_or_pos (Nat.totient q) with h | h
+    · exact Or.inr h
+    · left
+      exact_mod_cast h
+  have hdiv : 0 ≤ logIntegral n / (Nat.totient q : ℝ) ∧
+      logIntegral n / (Nat.totient q : ℝ) ≤ 2 * n := by
+    rcases hφ with h | h
+    · exact ⟨div_nonneg hli0 (by linarith), (div_le_self hli0 h).trans hli⟩
+    · rw [h]
+      simp only [Nat.cast_zero, div_zero, le_refl, true_and]
+      positivity
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  rw [abs_le]
+  constructor <;> nlinarith [Nat.cast_nonneg (α := ℝ) (primeCountAP n q b)]
+
+end PartialSummation
+
+
 
 
 
