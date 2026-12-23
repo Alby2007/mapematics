@@ -5871,3 +5871,279 @@ contains no dated entries.
 Briefs 4–37 (with 16b and 16e) and 61–67, plus `briefs-38-60-recheck.md`, a
 single recheck covering 38–60. No brief from 38 to 60 has an individual
 scoring file. Briefs 1–3 have none either. No scoring file was written.
+
+## §25 Brief 68 WS4 — Theorem 13.2: the proof at the page, the mathlib inventory, and routes
+
+Groundwork for the next arc, which would formalise
+`theorem13_2_obligation` (Koukoulopoulos' Theorem 13.2 at `k = 1`,
+`κ ∈ {0, −1}`). Nothing here is proved. The sources were read at the page
+image of the author's preliminary copy of GSM 203 (book page = zero-based PDF
+index − 10). Statements are given in full mathematical form, with every
+formula as printed. Connecting prose is paraphrased rather than copied, to
+keep quotation of the book short. The plan built on this extraction is
+`docs/theorem13_2_plan.md`.
+
+### §25.1 The setting and the statement
+
+- **Hypotheses** (book pp. 130–131, PDF 140–141; recorded in §23.1). (13.1):
+  for some `κ ∈ ℂ` and `Q ⩾ 2`, `Σ_{p⩽x} f(p) log p = κx + O_A(x/(log x)^A)`
+  for `x ⩾ Q`, for each fixed `A > 0`. (13.2): `|f| ⩽ τ_k` for a fixed
+  `k ∈ ℕ`. The book's examples: `f = μ` has `κ = −1`, `k = 1`, `Q = 2`;
+  `f = μχ` with `χ` non-principal has `κ = 0`, `k = 1` and `Q = exp(q^ε)`,
+  by Theorem 12.1.
+- **Coefficients** (book p. 133, PDF 143). (13.7):
+  `c_j = (1/j!) (d^j/ds^j)|_{s=1} (s−1)^κ F(s)` and
+  `c̃_j = (1/j!) (d^j/ds^j)|_{s=1} (s−1)^κ F(s)/s`, the Taylor coefficients at
+  `s = 1`. (13.8): `c̃_j = Σ_{a=0}^{j} (−1)^a c_{j−a}` and
+  `c_j = c̃_j + c̃_{j−1}`, with `c̃_{−1} = 0`. (13.9):
+  `c_0 = c̃_0 = Π_p (1 + f(p)/p + f(p²)/p² + ⋯)(1 − 1/p)^κ`. The book proves
+  `c_j, c̃_j ≪_{j,k} (log Q)^{j+2k}` in Lemma 13.5(a).
+- **Theorem 13.2** (book p. 134, PDF 144). Fix `ε > 0` and `J ∈ ℕ`. Then
+  for `x ⩾ e^{(log Q)^{1+ε}}`:
+  (13.10) `Σ_{n⩽x} f(n) = ∫_2^x Σ_{j=0}^{J−1} c_j (log y)^{κ−j−1}/Γ(κ−j) dy
+  + O(x (log Q)^{2k+J−1}/(log x)^{J+1−Re κ})`;
+  (13.11) `= x Σ_{j=0}^{J−1} c̃_j (log x)^{κ−j−1}/Γ(κ−j)` + the same error.
+  The implied constants depend on at most `k`, `J`, `ε` and the implied
+  constant in (13.1) for `A` large enough in terms of `k`, `J` and `ε`.
+- **Remark 13.3** (book p. 134). When `κ ∈ ℤ_{⩽0}` all the main terms
+  vanish, because `1/Γ` is zero at `0, −1, −2, …`. Hence (13.12):
+  `Σ_{n⩽x} f(n) ≪_{A,ε} x/(log x)^A` for `x ⩾ e^{(log Q)^{1+ε}}`.
+
+At `k = 1` the error is `x (log Q)^{J+1}/(log x)^{J+1−κ}`, the form the
+registered `theorem13_2_obligation` carries (§23.1).
+
+### §25.2 Lemma 13.1 (Hankel's formula), book p. 132, proof p. 133
+
+For `x > 1`, `α > 0` and `Re κ > 1`:
+`(1/2πi) ∫_{(α)} x^s/s^κ ds = (log x)^{κ−1}/Γ(κ)`. If also `α > 1`:
+`(1/2πi) ∫_{(α)} x^s/(s(s−1)^κ) ds = (1/Γ(κ)) ∫_1^x (log y)^{κ−1} dy`.
+
+*Proof as printed.*
+- The Mellin transform of `y ↦ 1_{y>1} (log y)^{κ−1}` is `s^{−κ}Γ(κ)`, since
+  `∫_1^∞ (log x)^{κ−1} x^{−s−1} dx = s^{−κ}Γ(κ)` for `Re s > 0`.
+- `1/s^κ` is absolutely integrable on every vertical line `Re s = α ≠ 0`.
+- Mellin inversion (Theorem B.4) then gives the first formula.
+- Integrating over `y ∈ [0, x]`, with `α + 1` in place of `α`, gives the
+  second.
+
+### §25.3 Lemma 13.5, book p. 136; proof pp. 138–140
+
+Let `f` and `c_j` be as in Theorem 13.2, and let `F` be the Dirichlet series
+of `f`. All implied constants may depend on `k` and on those in (13.1).
+
+- **(a)** `F(s)(s−1)^κ` has a `C^∞`-extension to the half-plane `Re s ⩾ 1`.
+- **(b)** `c_j ≪_j (log Q)^{j+2k}` for `j = 0, 1, 2, …`.
+- **(c)** For `m ∈ ℤ_{⩾0}` and `ε > 0`:
+  `F^{(m)}(s) ≪_{m,ε} |t|^ε + (log Q)^{m+3k}` for `σ ⩾ 1`, `|t| ⩾ 1/log Q`.
+- **(d)** For `m, J ∈ ℤ_{⩾0}` and `|s−1| ⩽ 2/log Q` with `σ ⩾ 1`:
+  `(−1)^m F^{(m)}(s) = Σ_{0⩽j<J} c_j Γ(κ−j+m)/Γ(κ−j) (s−1)^{j−m−κ}
+  + O_{m,J}((log Q)^{J+2k} |s−1|^{J−m−Re κ})`.
+
+*Proof, step by step.*
+- **(a)** `ζ(s)(s−1)` is analytic and non-zero near `Re s ⩾ 1`, so it
+  suffices to extend `Fζ^{−κ}`. Write `Fζ^{−κ} = GH`, where
+  `G(s) = Π_p (1 − 1/p^s)^{κ−f(p)}` and `H(s) = Π_p (1 + f(p)/p^s + ⋯)/(1 − 1/p^s)^{−f(p)}`.
+  - `H`'s factors are `1 + O(1/p^{2σ})`, by Taylor's theorem and (13.2), so
+    `H` is analytic for `σ > 1/2` with bounded derivatives on `σ ⩾ 1`.
+  - For `G`, (13.20):
+    `(log G)^{(m)}(s) = Σ_{p, a⩾1} (−a log p)^m (f(p) − κ)/(a p^{as})`.
+    This converges uniformly on compacta of `Re s ⩾ 1`, by (13.1) and
+    partial summation, as in the proof of Theorem 4.5.
+- **(b), (c)** Both follow from (13.21):
+  `G^{(m)}(s) ≪_m max{|t|^ε, log Q}^{m+2k}` for `σ ⩾ 1`.
+  - Part (c) uses `(ζ^κ)^{(m)} ≪_m (log Q)^{m+k}` when
+    `1/log Q ⩽ |t| ⩽ 1`, and `(ζ^κ)^{(m)} ≪_m |t|^ε` when `|t| ⩾ 1` (from
+    Exercise 8.4(c)).
+  - (13.21) reduces, through `G = e^L` and Faà di Bruno, to (13.22):
+    `|L(s)| ⩽ 2k log log N + O_ε(1)` and `L^{(m)}(s) ≪_{m,ε} (log N)^m`, for
+    `m ⩾ 1`, `σ ⩾ 1`, `|t| ⩾ 1` and `N = exp(max{|t|^ε, log Q})`.
+  - (13.22) is proved by adapting the proof of "Theorem 11.2". Fix
+    `A > max{m, ε^{−1}}`, and use partial summation with (13.1) for the
+    primes `p > N`. For `p ⩽ N` use the trivial bound
+    `|f(p) − κ| ⩽ 2k`. The prime powers `a ⩾ 2` contribute `O_m(1)`.
+  - **Citation note.** The numbered result on book p. 113 that this argument
+    adapts, a partial-summation bound for `L^{(j)}(s, χ)`, is printed as
+    **Lemma 11.2**. No result there is numbered Theorem 11.2.
+- **(d)** Taylor's theorem gives (13.23):
+  `F̃(s) := F(s)(s−1)^κ = Σ_{0⩽j<J} c_j (s−1)^j + E(s)`, with
+  `E(s) = ∫_1^s F̃^{(J)}(z)(s−z)^{J−1}/(J−1)! dz`.
+  - Dividing by `(s−1)^κ` and differentiating `m` times reduces (d) to
+    (13.24): `E^{(ℓ)}(s)(s−1)^{−κ−m+ℓ} ≪_m |s−1|^{−Re κ−m+J}(log Q)^{J+2k}`.
+  - (13.24) follows by induction on `ℓ`, using the bound
+    `F̃^{(n)} ≪_n (log Q)^{n+2k}` from (13.21).
+
+### §25.4 The proof of Theorem 13.2, book pp. 137–138
+
+Implied constants may depend on `k`, `J`, `ε`, and an integer `m` chosen in
+terms of them. Since (13.1) and (13.2) force `|κ| ⩽ k`, the dependence on `κ`
+is absorbed into `k`.
+
+1. **Weighted sum and smoothed Perron.** Work with `f(n)(log n)^m`. Set
+   (13.15) `T = (log x)^{2k+J+1}` and
+   `w(s) = T[(1 + 1/T)^{s+1} − 1]/(s+1)`. Then (7.3) gives (13.16):
+   `Σ_{n⩽x} f(n)(log n)^m = ((−1)^m/2πi) ∫_{Re s = 1+1/log x} F^{(m)}(s)w(s)x^s/s ds + R`,
+   with `|R| ⩽ Σ_{x<n⩽x+x/T} |f(n)|(log n)^m`.
+2. **The remainder** (13.17). Since `|f| ⩽ τ_k` and `T` is a power of
+   `log x`, Theorem 7.4 gives `|R| ≪ x(log x)^{m+k−1}/T ⩽ x(log x)^{m−k−1−J}`.
+3. **Split the line.** Write the integral as `I_1 + I_2 + I_3`, with
+   `|Im s| ⩽ 1/log Q`, then `1/log Q < |Im s| ⩽ T²`, then the rest.
+4. **`I_3`** (13.18). Use `|F^{(m)}(s)| ⩽ Σ|f(n)|(log n)^m/n^{1+1/log x}
+   ≪ (log x)^{m+k}`, by `|f| ⩽ τ_k`, Theorem 7.4 and partial summation, and
+   `|w(s)| ≪ T/|t|`. Hence `I_3 ≪ x(log x)^{m+k}/T = x(log x)^{m−J−k−1}`.
+5. **`I_2`** (13.19). For `1/log Q ⩽ |t| ⩽ T²` and `m` large,
+   `w(s) ≪ T`. Lemma 13.5(c), with `log x ⩾ (log Q)^{1+ε}`, gives
+   `F^{(m)}(s) ≪ |t|^{1/2} + (log Q)^{m+3k} ≪ (log x)^{m−J−k−1}/T³`. Hence
+   `I_2 ≪ x(log x)^{m−J−k}`.
+6. **`I_1`.** On the segment `L = [1+1/log x − i/log Q, 1+1/log x + i/log Q]`:
+   - Lemma 13.5(d) expands `F^{(m)}`; on `L`, `w(s) = 1 + O(1/T)` and
+     `(s−1)^{j−m−κ} ≪ (log x)^{m+Re κ−j}`.
+   - Hence
+     `I_1 = Σ_{j<J} Γ(κ−j+m)/Γ(κ−j) · (c_j/2πi) ∫_L x^s/(s(s−1)^{m+κ−j}) ds + O(E)`,
+     with `E = x(log x)^{m+Re κ−J}(log Q)^{J+2k−1}`.
+   - For `m ⩾ J + 2 + k`, the rest of the line `Re s = 1+1/log x`,
+     `|t| ⩾ 1/log Q`, contributes `≪ x(log Q)^{m+Re κ−j−1}`.
+   - So Lemma 13.1 evaluates each integral as
+     `∫_2^x (log y)^{m+κ−j−1}/Γ(m+κ−j) dy + O(x(log Q)^{m+Re κ−j−1})`.
+   - Therefore `I_1 = ∫_2^x P(log y)(log y)^m dy + O(E)`, with
+     `P(w) = Σ_{j<J} c_j w^{κ−j−1}/Γ(κ−j)`.
+7. **Assembly.** Combining with (13.16)–(13.19),
+   `Σ_{n⩽x} f(n)(log n)^m = ∫_2^x P(log y)(log y)^m dy + O(E)`. Partial
+   summation removes the weight `(log n)^m` and gives (13.10). Expanding
+   `∫_2^x (log y)^{β−1}/Γ(β) dy` by repeated integration by parts, as in
+   Example 1.6, gives (13.11).
+
+**At `κ ∈ {0, −1}`.** `P ≡ 0`, because every `1/Γ(κ−j)` vanishes. Step 6
+then gives `I_1 = O(E)` with no main term. Even so, the proof as printed
+still runs through Lemma 13.5(a)–(d), Lemma 13.1 and the `C^∞`-extension
+of `F(s)(s−1)^κ`. At `κ = −1`, `(s−1)^κ F(s) = F(s)/(s−1)`, and
+`ζ^{−κ} = ζ`. At `κ = 0` no power of `ζ` enters. So at these `κ` no
+non-integer power is needed.
+
+### §25.5 The results the proof cites
+
+- **(7.3)**, book p. 72 (PDF 82). Smoothed Perron, for `α > 1`:
+  `Σ_{n⩽x} f(n) = (1/2πi) ∫_{(α)} F(s)(x^s/s)·[(1+1/T)^{s+1}−1]/((s+1)/T) ds
+  + O(Σ_{x<n⩽x+x/T} |f(n)|)`.
+  It comes from the trapezoid weight `δ_T` and Mellin inversion
+  (Theorem B.4, with `α_1 = 1`, `α_2 = ∞`). The integral converges
+  absolutely.
+- **Theorem 7.4**, book p. 76 (PDF 86). Fix `k ∈ ℤ_{⩾2}` and `ε > 0`. There
+  is a polynomial `P_k` of degree `k − 1` and leading coefficient
+  `1/(k−1)!` with `Σ_{n⩽x} τ_k(n) = xP_k(log x) + O_{k,ε}(x^{k/(k+2)+ε})`
+  for `x ⩾ 1`. At `k = 1`, `τ_1 = 1` and the count is elementary.
+- **Exercise 8.4**, book pp. 92–93 (PDF 102–103). With `c_1` the constant of
+  Theorem 8.3 and `δ_t = c_1/log(|t|+2)`:
+  - (a) `(ζ′/ζ)(s) ≪ log²|t|` for `σ ⩾ 1 − 0.5δ_t`, `|t| ⩾ 3`;
+  - (b) the same bound improved to `log|t|`;
+  - (c) `|log ζ(s)| ⩽ log log|t| + O(1)` for `σ ⩾ 1 − 0.5δ_t`, `|t| ⩾ 3`;
+  - (d) `Σ_{n⩽x} μ(n) ≪ x e^{−c_2√log x}` for some `c_2 > 0`.
+
+  The hints use Lemma 8.5 and Theorem 7.2. It is an exercise: the book gives
+  hints, not a proof.
+- **Theorem 8.3**, book p. 86 (PDF 96). There is `c > 0` with `ζ(s) ≠ 0` for
+  `σ ⩾ 1 − c/log(|t|+2)`. This is the classical zero-free region.
+- **Lemma 8.5**, book p. 89 (PDF 99), a variation of Borel–Carathéodory.
+  Let `f(z) = Σ_{n⩾0} c_n z^n` be analytic on `|z| ⩽ R`, with `f(0) = 0` and
+  `Re f ⩽ M` on `|z| = R`. Then `|c_n| ⩽ 8M/R^n` for `n ⩾ 1`, and
+  `|f^{(k)}(z)| ⩽ 8k!M/(ε^{k+1}R^k)` for `|z| ⩽ (1−ε)R`.
+- **Lemma 11.2**, book p. 113 (PDF 123), cited as "Theorem 11.2". For
+  `χ` non-principal mod `q`, `j ⩾ 0` and `1/2 ⩽ σ ⩽ 2`:
+  `|L^{(j)}(s, χ)| ≪_j Q^{max{0,1−σ}}(log Q)^{j+1}`, with `Q = √q(|t|+2)`.
+  The proof is partial summation with Pólya–Vinogradov; Lemma 13.5 adapts the
+  splitting at `N`, not the character input.
+- **Theorem 4.5**, book p. 47 (PDF 57). A Dirichlet series converging at
+  `s_0` converges uniformly on compact subsets of `σ > σ_0` and is
+  holomorphic there; the proof is partial summation, (4.11).
+- **Example 1.6**, book p. 11 (PDF 21). The asymptotic expansion of
+  `li(x) = ∫_2^x dy/log y` by repeated integration by parts.
+- **Theorem B.4**, book p. 340 (PDF 350). Mellin inversion. Let `g` be
+  piecewise continuously differentiable, with `x ↦ |g(x)|x^{σ−1}` in
+  `L¹(ℝ_{>0})` for `σ ∈ (α_1, α_2)`. Then `G(s) = ∫_0^∞ g(x)x^{s−1}dx` is
+  holomorphic in that strip, and
+  `(g(x⁺)+g(x⁻))/2 = (1/2πi) lim_{T→∞} ∫_{Re s = α, |Im s| ⩽ T} G(s)x^{−s} ds`.
+  The proof is Fourier inversion (Theorem B.2), where the chain stops:
+  mathlib has Fourier inversion and Mellin inversion.
+
+**What the proof uses, in sum.** Three groups of tools:
+- complex analysis on vertical lines: Mellin inversion, smoothed Perron, and
+  Hankel's formula for the main terms;
+- the analytic continuation of `(s−1)ζ(s)` and its non-vanishing near
+  `Re s ⩾ 1`, quantitatively through Exercise 8.4(c), that is, the
+  zero-free region (Theorem 8.3) and Borel–Carathéodory (Lemma 8.5);
+- the divisor-sum asymptotic (Theorem 7.4), with Dirichlet-series
+  convergence (Theorem 4.5) and partial summation.
+
+At `k = 1` the divisor bound is trivial and `τ_1 = 1`.
+
+### §25.6 The mathlib inventory (pinned `fc4f59e5`)
+
+Each name was checked with `#check` in an uncommitted scratch file. Names are
+given as printed.
+
+| need | in mathlib | names |
+|---|---|---|
+| `ζ`, its meromorphic continuation, the pole at 1 and the residue | yes | `riemannZeta`, `differentiableAt_riemannZeta` (for `s ≠ 1`), `riemannZeta_residue_one`, `isBigO_riemannZeta_sub_one_div` |
+| `ζ(s) ≠ 0` for `Re s ⩾ 1` | yes | `riemannZeta_ne_zero_of_one_le_re`, `riemannZeta_ne_zero_of_one_lt_re`; for `L(s, χ)`: `DirichletCharacter.LFunction_ne_zero_of_one_le_re` |
+| analyticity of `(s−1)ζ(s)` near `Re s ⩾ 1` | in pieces | `differentiableAt_riemannZeta` and `riemannZeta_residue_one`; no packaged entire function `(s−1)ζ(s)` was found |
+| a quantitative zero-free region (Theorem 8.3) | **absent** | none found |
+| bounds for `ζ`, `ζ′/ζ` or `log ζ` near `Re s = 1` for large `|t|` (Exercise 8.4) | **absent** | only the local behaviour at `s = 1`: `DirichletCharacter.LFunctionTrivChar_isBigO_near_one_horizontal`, `DirichletCharacter.LFunction_isBigO_horizontal` |
+| Dirichlet series: convergence, derivatives, products | yes | `LSeries`, `LSeriesSummable`, `LSeries_deriv`, `LSeries_iteratedDeriv`, `LSeries_analyticOnNhd`, `LSeries_convolution`, `ArithmeticFunction.LSeries_mul`, `ArithmeticFunction.LSeries_zeta_eq_riemannZeta`, `ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`, `LSeries_eq_mul_integral` |
+| Euler products | yes, for `ζ` and `L(s, χ)` | `riemannZeta_eulerProduct_tprod`, `riemannZeta_eulerProduct_exp_log`, `DirichletCharacter.LSeries_eulerProduct_exp_log` |
+| complex powers `(s−1)^κ F(s)` | not needed | at `κ ∈ {0, −1}` these are `F(s)` and `F(s)/(s−1)`; `Complex.cpow_intCast` if wanted |
+| `Γ`, `1/Γ` and its zeros | yes | `Complex.Gamma`, `Complex.Gamma_eq_zero_iff` (with mathlib's convention `Γ(−m) = 0`), `Complex.differentiable_one_div_Gamma`, `Complex.Gamma_ne_zero_of_re_pos` |
+| Perron's formula | **absent** | the project has the truncated form, `perron_lemma` (`Analytic/Perron.lean`, Brief 61, constant 2) |
+| Mellin inversion and vertical-line integrals | yes, in part | `mellin`, `mellinInv`, `mellinInv_mellin_eq`; rectangles: `Complex.integral_boundary_rect_eq_zero_of_differentiableOn` |
+| Hankel's formula (Lemma 13.1) | **absent** | derivable from `mellinInv_mellin_eq` and the `Γ` integral |
+| Borel–Carathéodory (Lemma 8.5) | partly | `Complex.borelCaratheodory` bounds `‖f z‖`; the coefficient and derivative bounds of Lemma 8.5 are not there |
+| Abel summation | yes | `sum_mul_eq_sub_integral_mul` (used in Brief 67) |
+| Möbius and von Mangoldt identities | yes | `ArithmeticFunction.vonMangoldt_sum`, `ArithmeticFunction.vonMangoldt_mul_zeta`, `ArithmeticFunction.moebius_mul_coe_zeta`, `ArithmeticFunction.log_mul_moebius_eq_vonMangoldt` |
+| the Prime Number Theorem | yes, without error term | `Chebyshev.tendsto_psi_div_atTop`, `ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop`, via Wiener–Ikehara (`WienerIkehara.tendsto_sum_div`) |
+| PNT with an error term, or `Σ μ(n) ≪ x/(log x)^A` | **absent** | none found |
+
+**What the project already has.** `perron_lemma` with
+`perronMean_one_sub_half` and the deformation lemmas (Brief 61). Abel
+summation in use (Brief 67's `π → θ` step). Character orthogonality and
+reduction (`CoprimeReduction.lean`). The divisor-arithmetic bounds of Brief
+54. Brief 67's machinery for `f = 1_{(n,n₀)=1}μχ` (multiplicativity, prime
+values). The `Λ`-convolution identities of Briefs 63–64.
+
+### §25.7 Shorter routes for `k = 1`, `κ ∈ {0, −1}`
+
+Only opened sources are cited.
+
+- **Exercise 14.8**, book p. 155 (PDF 165), starred. Let `f` be multiplicative
+  with `|f| ⩽ τ_k`, and suppose `|Σ_{p⩽x} f(p) log p| ⩽ Mx/(log x)^A` for
+  `x ⩾ 2`, for some `M, A > 0`. Then there is `M′ = M′(k, A, M)` with
+  (14.31) `|Σ_{n⩽x} f(n)| ⩽ M′x/(log x)^{A−k+1}` for `x ⩾ 2`.
+  - The hint: reduce to `f = τ_f`; prove
+    `Σ_{n⩽x} f(n) log n = Σ_{ab⩽x, a⩽x^ε} Λ_f(a)f(b) + O_{ε,k,A,M}(x/(log x)^{A−k})`;
+    then induct on the dyadic interval `(2^{J−1}, 2^J]` containing `x`.
+  - Here `τ_f` is defined at (14.3), book p. 144:
+    `τ_f(p^m) = binom(f(p)+m−1, m)`.
+  - The identity `f log = Λ_f ∗ f` is (14.1), book p. 143.
+  - This is an **elementary** route to the `κ = 0` case: no contour
+    integration and no `ζ`.
+  - It covers `κ = 0` only: its hypothesis is that the prime sum is small.
+  - Its hypothesis is for every `x ⩾ 2`, whereas (13.1) starts at `x ⩾ Q`.
+    For `2 ⩽ x < Q` the trivial bound `|Σ_{p⩽x} f(p) log p| ⩽ θ(x) ≪ x`
+    supplies it with `M ≍ (log Q)^A` plus the (13.1) constant.
+  - It also depends on how `M′` depends on `M`, which the exercise does not
+    state. The plan (`docs/theorem13_2_plan.md`) treats both as risks to
+    settle first.
+- **Exercise 14.9**, book p. 155: for `f` satisfying (13.1) with a fixed
+  `A > 1` and (13.2), write `f = τ_κ ∗ g` and apply Exercise 14.8 to `g`.
+  - At `κ = −1`, `τ_{−1} = μ`. This route needs `Σ_{n⩽x} μ(n)` with a
+    log-power saving: the Prime Number Theorem with an error term.
+  - The book's proof of that is Exercise 8.4(d), through the zero-free region
+    (Theorem 8.3).
+  - mathlib has neither.
+- **Exercise 3.15** (Landau), book p. 43: the Prime Number Theorem is
+  elementarily equivalent to `Σ_{n⩽x} μ(n) = o(x)`. This gives no saving, so
+  it is not enough.
+- **Exercise 13.6**, book p. 141: the Selberg–Delange contour route
+  (Tenenbaum II.5) to Theorem 13.2 for `τ_κ`. It is a different contour
+  argument, not a shorter one.
+
+No opened source gives an elementary route to the `κ = −1` case with
+log-power savings. That case reduces, by Exercise 14.9, to the Möbius form of
+the Prime Number Theorem with error term `x/(log x)^A`.
