@@ -107,6 +107,11 @@ import PsiQ2.SophieGermain.LowerBound.MoebiusPNT
 import PsiQ2.Audit.ObligationAuditRun
 import PsiQ2.SophieGermain.LowerBound.ChenDistribution
 import PsiQ2.Audit.ObligationAuditBrief71
+import PsiQ2.SophieGermain.LowerBound.NonConcentration
+import PsiQ2.SophieGermain.LowerBound.MertensTwoSided
+import PsiQ2.SophieGermain.LowerBound.FundamentalLemma
+import PsiQ2.SophieGermain.LowerBound.ChenPositiveCount
+import PsiQ2.Audit.ObligationAuditBrief72
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2468,3 +2473,135 @@ beyond the project's universal baseline. -/
 
 -- Brief 71: the headline list (Audit/ObligationAuditBrief71.lean); a program, no theorems
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief71
+
+-- Brief 72: non-concentration proved, two-sided Mertens, the fundamental lemma (unconditional),
+-- and the positive count and Omega(2p+1) <= 7 conditional on Siegel–Walfisz
+#print axioms PsiQ2.ChenPositiveCount.V_ge
+#print axioms PsiQ2.ChenPositiveCount.chenType_positiveCount_of_siegelWalfisz
+#print axioms PsiQ2.ChenPositiveCount.count_eq
+#print axioms PsiQ2.ChenPositiveCount.count_ge_at
+#print axioms PsiQ2.ChenPositiveCount.delta_pos
+#print axioms PsiQ2.ChenPositiveCount.dimConst_ge_one
+#print axioms PsiQ2.ChenPositiveCount.exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz
+#print axioms PsiQ2.ChenPositiveCount.final_arith
+#print axioms PsiQ2.ChenPositiveCount.forall_dvd_iff_prod_dvd
+#print axioms PsiQ2.ChenPositiveCount.gInst
+#print axioms PsiQ2.ChenPositiveCount.logThreshold
+#print axioms PsiQ2.ChenPositiveCount.log_wFix
+#print axioms PsiQ2.ChenPositiveCount.mem_oddPrimesLE
+#print axioms PsiQ2.ChenPositiveCount.msLogWeightSum_ge
+#print axioms PsiQ2.ChenPositiveCount.oddPrimesLE
+#print axioms PsiQ2.ChenPositiveCount.primesIn
+#print axioms PsiQ2.ChenPositiveCount.remainder_sum_le
+#print axioms PsiQ2.ChenPositiveCount.setup_inst
+#print axioms PsiQ2.ChenPositiveCount.sifted_le_endpoint
+#print axioms PsiQ2.ChenPositiveCount.supp_le
+#print axioms PsiQ2.ChenPositiveCount.three_le_of_mem
+#print axioms PsiQ2.ChenPositiveCount.totient_prod_primes
+#print axioms PsiQ2.ChenPositiveCount.two_le_of_one_le_log
+#print axioms PsiQ2.ChenPositiveCount.two_le_wFix
+#print axioms PsiQ2.ChenPositiveCount.wFix
+#print axioms PsiQ2.ChenPositiveCount.zLevel
+#print axioms PsiQ2.ChenPositiveCount.zReal
+#print axioms PsiQ2.ChenPositiveCount.zReal_eq_exp
+#print axioms PsiQ2.ChenPositiveCount.zReal_nonneg
+#print axioms PsiQ2.FundamentalLemma.Adm
+#print axioms PsiQ2.FundamentalLemma.Allowed
+#print axioms PsiQ2.FundamentalLemma.Dset
+#print axioms PsiQ2.FundamentalLemma.Dset_log_le
+#print axioms PsiQ2.FundamentalLemma.E
+#print axioms PsiQ2.FundamentalLemma.E_le_Vthr
+#print axioms PsiQ2.FundamentalLemma.E_succ
+#print axioms PsiQ2.FundamentalLemma.E_zero
+#print axioms PsiQ2.FundamentalLemma.Fbd
+#print axioms PsiQ2.FundamentalLemma.Fbd_nonneg
+#print axioms PsiQ2.FundamentalLemma.Lbig
+#print axioms PsiQ2.FundamentalLemma.Lbig_le
+#print axioms PsiQ2.FundamentalLemma.Qset
+#print axioms PsiQ2.FundamentalLemma.Qset_card_le
+#print axioms PsiQ2.FundamentalLemma.Qset_eq_empty
+#print axioms PsiQ2.FundamentalLemma.SieveSetup
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.C_nonneg
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.C_small
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.casesOn
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.density
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.dimension
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.mk
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.mk._flat_ctor
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.prime_le
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.rec
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.recOn
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.two_le_w
+#print axioms PsiQ2.FundamentalLemma.SieveSetup.w_le_y
+#print axioms PsiQ2.FundamentalLemma.Vthr
+#print axioms PsiQ2.FundamentalLemma.Vthr_nonneg
+#print axioms PsiQ2.FundamentalLemma.W
+#print axioms PsiQ2.FundamentalLemma.W_succ
+#print axioms PsiQ2.FundamentalLemma.W_topLevel
+#print axioms PsiQ2.FundamentalLemma.W_zero
+#print axioms PsiQ2.FundamentalLemma.adm_insert
+#print axioms PsiQ2.FundamentalLemma.below
+#print axioms PsiQ2.FundamentalLemma.below_succ_of_mem
+#print axioms PsiQ2.FundamentalLemma.below_succ_of_notMem
+#print axioms PsiQ2.FundamentalLemma.below_topLevel
+#print axioms PsiQ2.FundamentalLemma.below_zero
+#print axioms PsiQ2.FundamentalLemma.chain_bound
+#print axioms PsiQ2.FundamentalLemma.defect_le
+#print axioms PsiQ2.FundamentalLemma.esym
+#print axioms PsiQ2.FundamentalLemma.esym_Qset_eq_ite
+#print axioms PsiQ2.FundamentalLemma.esym_Qset_succ
+#print axioms PsiQ2.FundamentalLemma.esym_empty_succ
+#print axioms PsiQ2.FundamentalLemma.esym_eq_zero_of_card_lt
+#print axioms PsiQ2.FundamentalLemma.esym_insert_succ
+#print axioms PsiQ2.FundamentalLemma.esym_nonneg
+#print axioms PsiQ2.FundamentalLemma.esym_zero
+#print axioms PsiQ2.FundamentalLemma.factorial_mul_esym_le
+#print axioms PsiQ2.FundamentalLemma.fundamental_lemma_lower
+#print axioms PsiQ2.FundamentalLemma.log_inv_alpha_le
+#print axioms PsiQ2.FundamentalLemma.lt_of_mem_below
+#print axioms PsiQ2.FundamentalLemma.main_term_ge
+#print axioms PsiQ2.FundamentalLemma.notMem_below
+#print axioms PsiQ2.FundamentalLemma.pos
+#print axioms PsiQ2.FundamentalLemma.pos_insert_of_mem
+#print axioms PsiQ2.FundamentalLemma.pos_insert_self
+#print axioms PsiQ2.FundamentalLemma.pow_succ_add_le
+#print axioms PsiQ2.FundamentalLemma.pow_succ_add_le._f
+#print axioms PsiQ2.FundamentalLemma.sieve_le_indicator
+#print axioms PsiQ2.FundamentalLemma.sieve_sign
+#print axioms PsiQ2.FundamentalLemma.term_bound
+#print axioms PsiQ2.FundamentalLemma.tfun
+#print axioms PsiQ2.FundamentalLemma.tfun_le_geom
+#print axioms PsiQ2.FundamentalLemma.tfun_nonneg
+#print axioms PsiQ2.FundamentalLemma.tfun_partial
+#print axioms PsiQ2.FundamentalLemma.tfun_sum_le
+#print axioms PsiQ2.FundamentalLemma.thrFL
+#print axioms PsiQ2.FundamentalLemma.topLevel
+#print axioms PsiQ2.MertensTwoSided.abel_real
+#print axioms PsiQ2.MertensTwoSided.abel_real._f
+#print axioms PsiQ2.MertensTwoSided.dimConst
+#print axioms PsiQ2.MertensTwoSided.dimConst_pos
+#print axioms PsiQ2.MertensTwoSided.exp_le_one_add_mul_exp
+#print axioms PsiQ2.MertensTwoSided.invLogN
+#print axioms PsiQ2.MertensTwoSided.invLogN_succ
+#print axioms PsiQ2.MertensTwoSided.inv_one_sub_inv_pred
+#print axioms PsiQ2.MertensTwoSided.log_div_mul_pred_le_diff
+#print axioms PsiQ2.MertensTwoSided.primeLogSum
+#print axioms PsiQ2.MertensTwoSided.primeLogSum_sub
+#print axioms PsiQ2.MertensTwoSided.prod_inv_one_sub_le
+#print axioms PsiQ2.MertensTwoSided.prod_inv_one_sub_le_of_two_le
+#print axioms PsiQ2.MertensTwoSided.prod_one_sub_ge
+#print axioms PsiQ2.MertensTwoSided.sum_log_div_mul_pred_le_two
+#print axioms PsiQ2.MertensTwoSided.sum_log_ge
+#print axioms PsiQ2.MertensTwoSided.sum_prime_inv_sub_two_le
+#print axioms PsiQ2.MertensTwoSided.sum_prime_reciprocal_Ioc_le
+#print axioms PsiQ2.MertensTwoSided.sum_primesLE_log_div_ge
+#print axioms PsiQ2.MertensTwoSided.sum_vonMangoldt_div_ge
+#print axioms PsiQ2.MertensTwoSided.sum_vonMangoldt_div_sub_primes_le
+#print axioms PsiQ2.MertensTwoSided.vConst
+#print axioms PsiQ2.MertensTwoSided.vConst_pos
+#print axioms PsiQ2.NonConcentration.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched
+#print axioms PsiQ2.NonConcentration.msBTotal_le_msBValueCount
+#print axioms PsiQ2.NonConcentration.nonConcentration_obligation_holds
+
+-- Brief 72: the headline list (Audit/ObligationAuditBrief72.lean); a program, no theorems
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief72
