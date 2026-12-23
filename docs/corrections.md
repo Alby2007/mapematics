@@ -282,3 +282,13 @@ Bordignon–Johnston–Starichkova, arXiv 2207.09452v6:
 - The project uses neither constant: its B4 uses `4e/3` on all of `[2, ∞)`, and
   its Stage D uses a single ratio, valid for `ε ⩽ 1/150`. Details: §35.1 of
   `docs/sg_character_large_sieve.md`.
+
+### 2026-12-23 — arXiv 2007.08774, Lemma 7: the hypothesis `Φ(w) ⩾ 0` (Brief 81)
+
+arXiv 2007.08774, Lemma 7 (PDF pp. 9–10), Nathanson's partial-summation
+inequality (Lemma 9.8), is printed without the hypothesis `Φ(w) ⩾ 0`. Without
+it the inequality fails: for `Φ ≡ −1` it reduces to `V(w) ⩾ K·(log z/log w)·V(z)`,
+which contradicts the dimension condition unless that condition is an equality.
+`LinearSieveMain.partial_summation` (Brief 81) assumes `Φ(w) ⩾ 0`, and the
+hypothesis holds in every use in the project (there `Φ ⩾ 0`). Details: §38.1
+item 3 of `docs/sg_character_large_sieve.md`.
