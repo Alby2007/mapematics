@@ -8170,9 +8170,10 @@ or opens a source that proves it. The adjoint-function argument for the constant
   on `[2, ∞)`, set to `0` on `(0, 2)`. These are absolutely convergent by B6, and
   continuous (uniform limits; mathlib `continuous_tsum`).
 - **C2** The system in integral form. `s𝔽(s) = A` on `[1, 3]` with
-  `A = 3 + 3Σ_{n odd ⩾3} f_n(3)`; `s𝔽(s) = 3A/3 + ∫_3^s 𝕗(t − 1) dt` for `s ⩾ 3`;
+  `A = 3 + 3Σ_{n odd ⩾3} f_n(3)`; `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt` for `s ⩾ 3`;
   `s𝕗(s) = 2𝕗(2) + ∫_2^s 𝔽(t − 1) dt` for `s ⩾ 2`. *Idea:* termwise from B2;
-  integration of a dominated series.
+  integration of a dominated series. *Corrected in Brief 79 (§36.1):* the middle
+  identity first read `3A/3` for `A`.
 - **C3** Limits: `|𝔽(s) − 1|, |𝕗(s) − 1| ⩽ Σ_{n⩾s−2} 2e²κ^{n−1}h(s) → 0`, faster than
   `s^{−2}` (B3, B6).
 - **C4** `B := 𝕗(2) = 0`. *Idea (derivation, the adjoint for the difference):* with
@@ -8675,3 +8676,67 @@ or `nlinarith` against exact rationals. Nothing is evaluated by the compiler.
   `P₂` endpoint for `2p + 1` is still conditional on both. This is the second
   stage (B1–B6) of the proof of the linear sieve. Stage C (`𝔽`, `𝕗` as series,
   and the constant `2e^γ`) is Briefs 79–80.
+
+## §36 Brief 79 — the linear sieve, part 3: 𝔽 and 𝕗 as series, the integral system, the limits, and 𝕗(2) = 0
+
+Stage C, nodes C1–C4, of the §34.2 blueprint. Everything is about explicit real
+functions. It is unconditional, and no obligation changes status.
+
+### §36.1 Sanity check and the form of the C4 proof (WS0)
+
+**The C2 typo.** In §34.2, the identity for `s ⩾ 3` read `s𝔽(s) = 3A/3 + …`. It
+is `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt`, and it is corrected there with a note.
+
+**Sanity computation** (`scripts/linear_sieve_fn_check.py`, extended; evidence
+only). The `f_n` for `n ⩽ 40` were computed by the trapezoid rule on a grid of
+step `1/2000`, with `𝕗 = 0` below `2`.
+
+| Check | Result |
+|---|---|
+| `A = 3 + 3Σ_{n odd ⩾ 3} f_n(3)` | `3.5621428`, against `2e^γ = 3.5621448` (difference `−2.07·10⁻⁶`) |
+| `𝕗(2) = 1 − Σ_{n even} f_n(2)` | `1.31·10⁻⁶` |
+| `s𝔽(s) − A` at `s = 2.5` | `4·10⁻¹⁶` |
+| `s𝔽(s) − A − ∫_3^s 𝕗(t − 1) dt` at `s = 3.5, 4.5, 6` | `4.9·10⁻⁷`, `9.1·10⁻⁷`, `1.04·10⁻⁶` |
+| `s𝕗(s) − 2𝕗(2) − ∫_2^s 𝔽(t − 1) dt` at `s = 2.5, 3.5, 4.5, 6` | `≈ 4·10⁻¹⁵` at each |
+| `𝔽(s) − 1` at `s = 4, 6, 8, 10` | `2.164·10⁻²`, `1.057·10⁻⁴`, `1.946·10⁻⁷`, `1.809·10⁻¹⁰` |
+| `1 − 𝕗(s)` at `s = 4, 6, 8, 10` | `2.165·10⁻²`, `1.049·10⁻⁴`, `1.948·10⁻⁷`, `1.811·10⁻¹⁰` |
+| `s²(𝔽 − 𝕗)(s)` at `s = 4, 6, 8, 10` | `0.693`, `7.6·10⁻³`, `2.5·10⁻⁵`, `3.6·10⁻⁸` |
+
+All residuals are at the level of the grid error (`~2·10⁻⁶`, the same as the
+discrepancy of Brief 78). The stop rule does not apply.
+
+**The C4 proof, in the form to be formalised.** Write `Q = 𝔽 − 𝕗` and
+`P(s) = sQ(s)`. The proof uses one derivative computation on the open ray
+`(3, ∞)`, where every function involved is continuous, and evaluates at `s = 3`
+instead of taking `s → 2⁺`.
+1. *Clamped versions.* `𝔽` is continuous on `[1, ∞)` and `𝕗` on `[2, ∞)`. So
+   `Pc(t) = P(max(t, 2))` is continuous on `ℝ`, and so is
+   `Λ(s) = (s − 1)Pc(s) − ∫_{s−1}^s Pc(t) dt`.
+   - For `s ⩾ 3` the integral only sees `t ⩾ 2`, so
+     `Λ(s) = (s − 1)P(s) − ∫_{s−1}^s P(t) dt`.
+2. *The derivative.* For `u ⩾ 3`, C2 gives
+   `P(u) = R(u) := A − 2𝕗(2) + ∫_3^u 𝕗(t − 1) dt − ∫_2^u 𝔽(t − 1) dt`.
+   - With the integrands clamped to be continuous, `R` is differentiable
+     everywhere, with `R′(u) = 𝕗(u − 1) − 𝔽(u − 1) = −Q(u − 1)` for `u > 3`.
+   - So `Pc` has derivative `−Q(s − 1)` at each `s > 3`, since `Pc = R` near `s`.
+   - The integral term has derivative `Pc(s) − Pc(s − 1)`.
+   - Hence `Λ′(s) = Pc(s) − (s − 1)Q(s − 1) − Pc(s) + Pc(s − 1) = 0`, because
+     `Pc(s − 1) = (s − 1)Q(s − 1)` for `s − 1 ⩾ 2`.
+3. *Constancy.* `Λ` is constant on the open, connected ray `(3, ∞)`, and by
+   continuity on `[3, ∞)`.
+4. *The constant is `0`.* For `t ⩾ 3`,
+   `|Q(t)| ⩽ |𝔽 − 1| + |1 − 𝕗| ⩽ 4e²h(t)/(1 − κ)` and `h(t) = 3e^{−t}/t`. So
+   `|P(t)| ⩽ Ke^{−t}` with `K = 12e²/(1 − κ)`. Then for `s ⩾ 4`,
+   `|Λ(s)| ⩽ (s − 1)Ke^{−s} + Ke^{−(s−1)} → 0`. So `Λ(3) = 0`.
+5. *The value at `3`.* On `[2, 3]`:
+   - `t𝔽(t) = A`, and `t𝕗(t) = 2𝕗(2) + ∫_2^t A/(u − 1) du = 2𝕗(2) + A·log(t − 1)`;
+   - so `P(t) = A − 2𝕗(2) − A·log(t − 1)`;
+   - hence `P(3) = A − 2𝕗(2) − A log 2`, and
+     `∫_2^3 P = A − 2𝕗(2) − A(2 log 2 − 1)`.
+   - So `Λ(3) = 2P(3) − ∫_2^3 P = −2𝕗(2)`.
+   - With step 4, `𝕗(2) = 0`.
+
+This is the reviewer's argument (via the blueprint's `Λ`), with two changes:
+the reference point is `3` instead of `2⁺`, and the limit at infinity uses the
+explicit `e^{−s}` bound. Neither changes the mathematics. It is the builder's
+own derivation (Brief 77), not a citation.

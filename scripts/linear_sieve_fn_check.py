@@ -15,6 +15,11 @@ It then compares the truncated series
     f(s) = 1 - sum_{n even <= 40} f_n(s) on [2, 6]
 with 2e^gamma * sieveF0 and 2e^gamma * sieveSmallF0 (ChenMargin.lean, Brief 73).
 
+Brief 79 adds (evidence only): A = 3 + 3 sum_{n odd >= 3} f_n(3) against 2e^gamma, the
+value f(2) (which should be 0), the residuals of the integral system
+    s F(s) = A + int_3^s f(t - 1) dt  (s >= 3),   s f(s) = 2 f(2) + int_2^s F(t - 1) dt  (s >= 2),
+with f = 0 below 2, at s = 2.5, 3.5, 4.5, 6, and the decay of F - 1 and f - 1 at s = 4, 6, 8, 10.
+
 Run:  python3 scripts/linear_sieve_fn_check.py
 """
 
@@ -135,7 +140,35 @@ def main():
     print(f"max |s F(s) - 2e^gamma| on [1, 3]          = {dF13:.2e}")
     print(f"max |f - 2e^gamma sieveSmallF0| on [2, 6] = {df:.2e}")
     i3 = int(round((3 - S0) * D))
-    print(f"A = 3 + 3 sum_(n odd >= 3) f_n(3) = {3 + 3 * sum(f[n][i3] for n in f if n % 2 and n >= 3):.7f}")
+    A = 3 + 3 * sum(f[n][i3] for n in f if n % 2 and n >= 3)
+    print(f"A = 3 + 3 sum_(n odd >= 3) f_n(3) = {A:.7f}  (A - 2e^gamma = {A - c2:.2e})")
+
+    # Brief 79: the integral system, f(2), and the decay
+    Fg = [1 + sum(f[n][i] for n in f if n % 2 == 1) for i in range(m + 1)]
+    fg = [(1 - sum(f[n][i] for n in f if n % 2 == 0)) if grid[i] >= 2 else 0.0
+          for i in range(m + 1)]
+    i2 = int(round((2 - S0) * D))
+    print(f"f(2) = 1 - sum_(n even) f_n(2) = {fg[i2]:.2e}")
+
+    def trap(vals, ia, ib):
+        return sum((vals[j] + vals[j + 1]) / (2 * D) for j in range(ia, ib))
+
+    for s in [2.5, 3.5, 4.5, 6.0]:
+        i = int(round((s - S0) * D))
+        sF = trap([Fg[j - D] if j >= D else 0.0 for j in range(m + 1)], i2, i)
+        rf = s * fg[i] - (2 * fg[i2] + sF)
+        if s >= 3:
+            fs1 = trap([fg[j - D] if j >= D else 0.0 for j in range(m + 1)], i3, i)
+            rFF = s * Fg[i] - (A + fs1)
+            print(f"C2 at s = {s}: s F(s) - A - int_3^s f(t-1) = {rFF:.2e};"
+                  f"  s f(s) - 2f(2) - int_2^s F(t-1) = {rf:.2e}")
+        else:
+            print(f"C2 at s = {s}: s F(s) - A = {s * Fg[i] - A:.2e};"
+                  f"  s f(s) - 2f(2) - int_2^s F(t-1) = {rf:.2e}")
+    for s in [4, 6, 8, 10]:
+        i = int(round((s - S0) * D))
+        print(f"C3 at s = {s}: F - 1 = {Fg[i] - 1:.3e}, 1 - f = {1 - fg[i]:.3e},"
+              f" s^2 (F - f) = {s * s * (Fg[i] - fg[i]):.3e}")
 
 
 if __name__ == "__main__":
