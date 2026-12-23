@@ -707,6 +707,45 @@ theorem smallConductorInput_of_corollary13_4 (h : corollary13_4_obligation) :
 
 end Endpoint
 
+section Composition
+
+open TypeI
+
+/-! ## WS3 Composition with Brief 65 -/
+
+/-- **Bombieri–Vinogradov for `Λ`, conditional on Corollary 13.4.**
+`bombieriVinogradov_of_smallConductorInput` (Brief 65) composed with
+`smallConductorInput_of_corollary13_4`.
+
+**Conditional.** The one hypothesis is `corollary13_4_obligation`: the
+book's Corollary 13.4 (book page 135), Möbius sums in arithmetic progressions
+with a coprimality condition at log-power moduli. The book proves it from
+Theorem 13.2 and the Siegel–Walfisz theorem (Theorem 12.1); the project has
+not proved it. Its constants are not effective, and nothing here asserts an
+effective constant. `smallConductorInput_obligation` occurs only as a
+statement that is proved, never as an assumption.
+
+**What this is and is not.**
+- Given the hypothesis, it is a statement about the distribution of primes
+  in progressions on average. Without it, nothing about primes in
+  progressions is proved.
+- It is not the Sophie Germain conjecture and not evidence for it.
+- It does not discharge `wellFactorableBV_obligation`, `typeI_obligation`,
+  `siegelWalfisz_obligation` or any Chen-chain input.
+- The Brun survivor lower bound remains the project's only unconditional
+  lower-bound result.
+- Writing out the step the textbook leaves as an exercise is not new
+  mathematics. -/
+theorem bombieriVinogradov_of_corollary13_4
+    (h : corollary13_4_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A :=
+  BVAssembly.bombieriVinogradov_of_smallConductorInput (smallConductorInput_of_corollary13_4 h)
+
+end Composition
+
 end SmallConductor
 
 end
