@@ -16,8 +16,10 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 68**, a consolidation brief. Its local
-tag is `brief-68`; tags are pushed after independent review. The one-page
+The latest frozen brief is **Brief 72**, the first positive count: the
+fundamental lemma, and infinitely many primes `p` with `Ω(2p + 1) ⩽ 7`,
+conditional on Siegel–Walfisz. Its local
+tag is `brief-72`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -59,7 +61,7 @@ the repository got here".
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
   `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, 44,
-  45, 47–54, 56, 57 and 60–68, runs the axiom audit and the proof-term
+  45, 47–54, 56, 57 and 60–72, runs the axiom audit and the proof-term
   closure check, checks the documentation links
   (`tools/check_doc_links.py`), and compares the obligation audit with its
   baseline (`lean/PsiQ2/OBLIGATIONS_baseline.txt`).

@@ -265,7 +265,7 @@ is open.
 ## 4. The paper map
 
 The numbered results of `paper/Sophie Germain primes and the arithmetic input.md`
-(tag `brief-67`) with the declaration that backs each and the named
+(tag `brief-71`) with the declaration that backs each and the named
 hypotheses it assumes. Differences of substance between the paper's wording
 and the Lean statement are listed for the reviewer in §24.2 of
 `docs/sg_character_large_sieve.md`.
@@ -304,6 +304,8 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 29 | `smallConductorInput_of_corollary13_4`, `bombieriVinogradov_of_corollary13_4` | `corollary13_4_obligation` (Hypothesis (M)) |
 | Theorem 30 | `corollary13_4_of_theorem13_2`, `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` | `theorem13_2_obligation` (Hypothesis (T)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 31 | `exercise14_8_linear`, `theorem13_2_kappa_zero` | none |
+| Theorem 32 | `pntLogPowerError_of_siegelWalfisz`, `moebius_sum_le_of_pnt`, `theorem13_2_case_neg_one_of_pnt`, with `theorem13_2_obligation_of_siegelWalfisz`, `corollary13_4_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
+| Theorem 33 | `chenRemainder_sum_le_of_siegelWalfisz`, `divisorWeighted_remainder_le_of_siegelWalfisz`, with `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz` and `typeII_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 
 ## 5. What is not claimed
 
@@ -311,13 +313,18 @@ and the Lean statement are listed for the reviewer in §24.2 of
   here is evidence for it. Every `piSG` endpoint is an upper bound.
 - The Brun survivor count is not a lower bound for `piSG` and not a theorem
   about bounded almost-primes.
-- The Chen chain is conditional throughout. No Chen-type theorem for `2p + 1`
-  is proved; its distribution inputs and the linear-sieve span are open named
-  hypotheses.
+- The Chen chain is conditional throughout. Even the weaker positive count
+  and the `Ω(2p + 1) ⩽ 7` infinitude of Brief 72 assume Siegel–Walfisz, which
+  is not proved here; they are far weaker than Chen's theorem. The chain to
+  the almost-prime (`P₂`) statement additionally assumes the switched-sums
+  distribution (`almostPrimeDistribution_obligation`) and the linear-sieve
+  span (`chenL3MissingSpan`), both open, and no positive Chen-weighted count
+  is proved.
 - The Bombieri–Vinogradov theorem for `Λ` is proved only under
   Siegel–Walfisz, which is not proved here. It is not a statement about Sophie
-  Germain primes and does not supply the weighted inputs a Chen-type theorem
-  would need.
+  Germain primes; through the Brief-71 reduction it yields the level
+  `x^{1/2−ε}` distribution inputs of the Chen chain, but not the switched-sums
+  distribution input, which remains open.
 - No constant downstream of Siegel–Walfisz is effective: Siegel's theorem
   gives no computable threshold.
 - Formalising proofs printed in textbooks and papers is not new mathematics,
