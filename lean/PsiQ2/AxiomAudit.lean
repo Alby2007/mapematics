@@ -100,6 +100,7 @@ import PsiQ2.SophieGermain.LowerBound.TypeI
 import PsiQ2.SophieGermain.LowerBound.BVAssembly
 import PsiQ2.SophieGermain.LowerBound.SmallConductor
 import PsiQ2.SophieGermain.LowerBound.MoebiusProgressions
+import PsiQ2.Audit.ObligationAudit
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2195,3 +2196,21 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.MoebiusProgressions.two_le_rpow_of_le
 #print axioms PsiQ2.MoebiusProgressions.two_mul_add_exp_le
 #print axioms PsiQ2.MoebiusProgressions.two_mul_le_exp_sqrt_of_le
+
+-- Brief 68: the obligation audit (Audit/ObligationAudit.lean); programs, no theorems
+#print axioms PsiQ2.ObligationAudit.binderTypes
+#print axioms PsiQ2.ObligationAudit.conclusionOf
+#print axioms PsiQ2.ObligationAudit.extraNamedHypotheses
+#print axioms PsiQ2.ObligationAudit.headConst?
+#print axioms PsiQ2.ObligationAudit.headlineTheorems
+#print axioms PsiQ2.ObligationAudit.hypKind
+#print axioms PsiQ2.ObligationAudit.inProject
+#print axioms PsiQ2.ObligationAudit.isProjectBundle
+#print axioms PsiQ2.ObligationAudit.namedHypotheses
+#print axioms PsiQ2.ObligationAudit.otherLabel
+#print axioms PsiQ2.ObligationAudit.otherPremisesOf
+#print axioms PsiQ2.ObligationAudit.premisesOf
+#print axioms PsiQ2.ObligationAudit.projectClosure
+#print axioms PsiQ2.ObligationAudit.showNames
+#print axioms PsiQ2.ObligationAudit.showStrs
+#print axioms PsiQ2.ObligationAudit.valueOf?
