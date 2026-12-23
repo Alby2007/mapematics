@@ -799,6 +799,26 @@ on `[2, ∞)`, `0` below) and `Aconst` (`A = 3𝔽(3)`):
   corollaries `mul_ff_eq_integral_of_two` and `ff_continuousOn_Ioi`.
 `Audit/ObligationAuditBrief79.lean` lists the headlines for the obligation audit.
 
+`LinearSieveConst.lean` (Brief 80, unconditional) is the fourth stage (C5–C6 of
+§34.2). It defines `einInt` (the difference slope of `1 − e^{−t}` at `0`), `Ein`,
+`phiE` (`φ = e^{−Ein}`) and `qfun` (`q(s) = ∫_{Ioi 0} e^{−sx}φ`), in five
+deliverables:
+- the improper integrals: `Ein_hasDerivAt`, `integrableOn_qInt`,
+  `integrableOn_qDerivInt`, `qfun_hasDerivAt` (under the integral), `qfun_le`,
+  `le_qfun`;
+- the boundary terms: `qfun_succ_eq` and `mul_deriv_qfun` (by parts on `Ioi 0`,
+  with `boundary_zero`, `boundary_atTop`), `tendsto_mul_phiE_qfun_one`, and
+  `Ein_sub_log_eq` (by parts on `[δ, x]`, with `boundary_log_zero`);
+- Euler's constant: `tendsto_Ein_sub_log`, `qfun_one_eq`;
+- `A = 2e^γ`: `Pfn` (`P = 𝔽 + 𝕗`), `mul_Pfn_eq_integral`, the adjoint `Adj` (through
+  the clamped `PPc`, `Gsum`, `adjInt`, `Psi`), `Adj_const`, `tendsto_Adj`,
+  `Adj_two_eq`, and `Aconst_eq_two_exp_eulerMascheroni`;
+- the closed forms: `FF_eq_sieveF0`, `ff_eq_sieveSmallF0`, through
+  `mul_sieveF0_eq_integral`, `mul_sieveSmallF0_eq_integral` and the four interval
+  steps.
+`Audit/ObligationAuditBrief80.lean` lists the headlines for the obligation audit, one
+list per deliverable.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

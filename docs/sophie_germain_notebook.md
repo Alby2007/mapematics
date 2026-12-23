@@ -3022,6 +3022,38 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 80 — the linear sieve, part 4: the constant `A = 2e^γ`, and the match with the registered closed forms
+
+**Unconditional: `A = 3𝔽(3) = 2e^γ`, and `𝔽 = 2e^γ·F₀` on `[1, 5]` and
+`𝕗 = 2e^γ·f₀` on `[2, 6]` for Brief 73's closed forms**
+(`Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0`, with
+`qfun_one_eq : q(1) = e^{−γ}`).
+
+The honesty frame, in full:
+- No obligation changes status. `linearSieve_obligation` stays open; this is
+  the fourth stage (C5–C6) of its proof.
+- These are statements about explicit real functions. They say nothing yet
+  about sifted sets. The main terms are Brief 81 and the assembly Brief 82.
+- The derivation of `A = 2e^γ` is the builder's (Brief 77, node C5), not a
+  citation; Lean checks it.
+- The `P₂` endpoint for `2p + 1` is still conditional on
+  `linearSieve_obligation` and `siegelWalfisz_obligation`, neither proved here.
+- Nothing here is new, nothing here is about Sophie Germain primes, and the
+  Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§37.1): the proof as fifteen passages J1–J15, each with the analytic
+  justification formalised; the sanity script finds `q(1) − e^{−γ} = −1.6·10⁻⁹`
+  and `⟨P, q⟩ = 2` to `2·10⁻⁷` at `s = 2, 2.5, 3, 5, 8`.
+- **WS1–WS5** (`LinearSieveConst.lean`, 894 lines, unconditional), five
+  deliverables: the improper integrals, the boundary terms, Euler's constant,
+  `A = 2e^γ`, and the match with the closed forms (§37.2). `s = 3` needs no case
+  split (§37.3).
+- The identification gap of Brief 74 (uniqueness of `F`, `f`) is closed for the
+  registered ranges; recorded only.
+- **Audit**: 44 headlines in `Audit/ObligationAuditBrief80.lean`, grouped by
+  deliverable, all with no premises. No status changed.
+
 ## Brief 79 — the linear sieve, part 3: `𝔽` and `𝕗` as series, the integral system, the limits, and `𝕗(2) = 0`
 
 **Unconditional: the series `𝔽 = 1 + Σ_{n odd} f_n` and `𝕗 = 1 − Σ_{n even} f_n`

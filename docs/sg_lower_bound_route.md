@@ -1139,6 +1139,19 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ah Bridge note (2026-12-23, Brief 80)
+
+Brief 80 is the fourth stage of the proof of the linear sieve. The constant of
+the integral system is machine-checked, unconditionally, to be `A = 2e^γ`,
+through the integral `q(s) = ∫_0^∞ e^{−sx}e^{−Ein(x)} dx`, its value
+`q(1) = e^{−γ}` (via mathlib's integral for `γ`) and an adjoint that is constant
+on `[2, ∞)` (`LinearSieveConst.lean`). With it, the series functions equal
+`2e^γ` times Brief 73's closed forms on `[1, 5]` and `[2, 6]`, which closes the
+Brief 74 identification gap for those ranges. No obligation changed status:
+`linearSieve_obligation` and `siegelWalfisz_obligation` stay open, and the `P₂`
+endpoint for `2p + 1` is still conditional on both. Nothing here is new, and
+nothing here is about Sophie Germain primes. Details: §37. Pointer note only.
+
 ### 4.5ag Bridge note (2026-12-23, Brief 79)
 
 Brief 79 is the third stage of the proof of the linear sieve. The series

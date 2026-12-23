@@ -8862,3 +8862,76 @@ rule, and `P` from the truncated series of Brief 79):
 | `A·q(1)` | `1.9999988` (with the truncated `A`) |
 | `s·q(s)` at `s = 10, 100, 1000` | `0.9126734`, `0.9901473`, `0.9990015` (in the substituted form of J8) |
 
+### §37.2 The endpoints, by deliverable (WS1–WS5)
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/LinearSieveConst.lean`, namespace
+`PsiQ2.LinearSieveConst`, unconditional, with no premises (the audit lists them in
+`Audit/ObligationAuditBrief80.lean`, one list per deliverable). Definitions:
+`einInt = dslope (t ↦ 1 − e^{−t}) 0`, `Ein x = ∫ t in 0..x, einInt t`,
+`phiE x = exp (−Ein x)`, `qfun s = ∫ x in Ioi 0, exp (−s·x)·phiE x`, `Pfn = FF + ff`.
+
+**Deliverable 1 (J1–J4, J6).** `Ein_hasDerivAt`, `Ein_continuous`; `Ein_nonneg`,
+`Ein_le` (`0 ⩽ Ein x ⩽ x` for `x ⩾ 0`); `phiE_le_one`, `exp_neg_le_phiE`, `phiE_zero`,
+`phiE_continuous`; `integrableOn_qInt`, `integrableOn_qDerivInt` (`s > 0`);
+`qfun_hasDerivAt : 0 < s → HasDerivAt qfun (∫ x in Ioi 0, −(x·e^{−sx}·φ x)) s`;
+`qfun_le : q(s) ⩽ 1/s`, `le_qfun : 1/(s + 1) ⩽ q(s)`, `qfun_pos`, `qfun_continuousOn`.
+
+**Deliverable 2 (J5, J12, J13).**
+- J5: `boundary_zero` (`e^{−sx}·xφ(x) → 0` as `x → 0⁺`), `boundary_atTop`
+  (`→ 0` as `x → ∞`, `s > 0`), `qfun_succ_eq : q(s + 1) = s·∫ x·e^{−sx}φ`,
+  `qfun_hasDerivAt_succ : HasDerivAt qfun (−q(s + 1)/s) s`, and
+  `mul_deriv_qfun : 0 < s → s * deriv qfun s = −qfun (s + 1)`.
+- J12: `integral_exp_neg_mul_phiE : ∫ x in 0..X, e^{−x}φ(x) = X·φ(X)` and
+  `tendsto_mul_phiE_qfun_one : Tendsto (X ↦ X·φ X) atTop (𝓝 (q 1))`.
+- J13: `integral_einInt_by_parts` (on `[δ, x]`), `boundary_log_zero`
+  (`(1 − e^{−δ}) log δ → 0` as `δ → 0⁺`), and `Ein_sub_log_eq : 0 < x →
+  Ein x − log x = −(e^{−x} log x) − ∫ t in 0..x, log t·e^{−t}`.
+
+**Deliverable 3 (J14, J15).** `integrableOn_log_mul_exp_neg` (on `Ioi 0`);
+`tendsto_Ein_sub_log : Tendsto (x ↦ Ein x − log x) atTop (𝓝 γ)`;
+`tendsto_mul_phiE_exp : Tendsto (X ↦ X·φ X) atTop (𝓝 (e^{−γ}))`;
+`qfun_one_eq : qfun 1 = exp (−γ)`.
+
+**Deliverable 4 (the system for `P`, J7–J11).**
+- `Pfn_eq_div : 1 ⩽ s → s ⩽ 2 → P(s) = A/s`;
+  `mul_Pfn_eq_integral : 2 ⩽ s → s·P(s) = A + ∫ t in 2..s, P(t − 1)`.
+- `Adj_eq : 2 ⩽ s → Adj s = s·P(s)·q(s) + ∫ t in (s − 1)..s, P(t)·q(t + 1)`;
+  `Adj_const : 2 ⩽ s → Adj s = Adj 2` (J7).
+- `tendsto_mul_qfun` (J8), `tendsto_Pfn` (J9), `tendsto_adj_integral` (J10),
+  `tendsto_Adj : Tendsto Adj atTop (𝓝 2)`; `Adj_two_eq : Adj 2 = A·q(1)` (J11).
+- `Aconst_eq_two_exp_eulerMascheroni : Aconst = 2 * Real.exp Real.eulerMascheroniConstant`.
+
+**Deliverable 5.** `FF_eq_on_one_three`, `ff_eq_on_two_four`, `FF_eq_on_three_five`,
+`ff_eq_on_four_six` (each `= Aconst·(closed form)`), from the FTC identities
+`mul_sieveSmallF0_eq_integral` (`sf₀(s) = ∫_2^s F₀(t − 1)` on `[2, 6]`) and
+`mul_sieveF0_eq_integral` (`sF₀(s) = 1 + ∫_3^s f₀(t − 1)` on `[3, 5]`); then
+- `FF_eq_sieveF0 : 1 ⩽ s → s ⩽ 5 → FF s = 2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 s`;
+- `ff_eq_sieveSmallF0 : 2 ⩽ s → s ⩽ 6 → ff s = 2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveSmallF0 s`.
+
+### §37.3 Differences from the expected shapes, the treatment of `s = 3`, and the register
+
+- **`s = 3` in J7.** No case split. Because `𝕗` is continuous on all of `ℝ`
+  (`ff_continuous`: Brief 79's continuity on `(0, ∞)` plus `𝕗 = 0` below `2`),
+  `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt` holds for every `s ⩾ 1`
+  (`mul_FF_eq_integral_of_one`), and `sP(s) = G(s) = A + ∫_2^s P(t − 1) dt` with a
+  continuous integrand, differentiable everywhere. The kink of `𝔽` at `3` never
+  appears.
+- **Clamped auxiliaries.** As in Brief 79, `G`, `Ψ` and the adjoint integrand use
+  integrands clamped to be continuous on `ℝ` (`PPc`, `adjInt`); `Adj_eq` recovers the
+  stated form for `s ⩾ 2`.
+- **The integrand of `Ein`** is the difference slope of `1 − e^{−t}` at `0`, which is
+  `(1 − e^{−t})/t` off `0` and `1` at `0` (`einInt_of_ne`, `einInt_zero`).
+- **J13** is proved by parts on `[δ, x]` and the limit `δ → 0⁺`, not by an improper
+  integration by parts; mathlib's integrand order `log t·e^{−t}` is used throughout.
+- **J6** is proved in the two-sided form `1/(s + 1) ⩽ q(s) ⩽ 1/s`.
+- **Step 4 of C6** is proved on `[4, 6]` by the same argument as step 2, using `𝔽` on
+  `[1, 5]`; `ff_eq_sieveSmallF0` combines steps 2 and 4.
+- **The identification gap of Brief 74 is closed for the registered ranges.** §31.1
+  item 6 recorded that the uniqueness of the solution of the delay-differential system
+  was not formalised. `FF_eq_sieveF0` and `ff_eq_sieveSmallF0` now prove that the
+  registered closed forms, times `2e^γ`, are equal to the series sieve functions on
+  `[1, 5]` and `[2, 6]`. This is recorded only; it is not an obligation status change.
+- **The register** is unchanged. `linearSieve_obligation` and
+  `siegelWalfisz_obligation` stay open, no obligation changes status, and the `P₂`
+  endpoint for `2p + 1` is still conditional on both. This is the fourth stage
+  (C5–C6) of the proof of the linear sieve; the main terms are Brief 81.

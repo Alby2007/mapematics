@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 79.
+Sophie Germain paper. It is a living document, current at Brief 80.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -183,6 +183,25 @@ about primes by itself.
   `𝕗(2) = 0`, so `s𝕗(s) = ∫_2^s 𝔽(t − 1)` and `𝕗` is continuous on `(0, ∞)`.
 - These are the third stage of the proof of `linearSieve_obligation`, which
   **stays open**. The constant `A = 2e^γ` is later work
+  (`docs/linear_sieve_plan.md`).
+
+**The constant `A = 2e^γ` and the closed forms (Brief 80).** Unconditional.
+
+- `qfun_one_eq` (`SophieGermain/LowerBound/LinearSieveConst.lean`): for
+  `Ein(x) = ∫_0^x (1 − e^{−t})/t`, `φ = e^{−Ein}` and `q(s) = ∫_0^∞ e^{−sx}φ(x) dx`,
+  `q(1) = e^{−γ}`, through mathlib's `γ = −∫_0^∞ log t·e^{−t} dt`. The convergence
+  and boundary passages are separate theorems (§37.2).
+- `Aconst_eq_two_exp_eulerMascheroni` (same file): `A = 3𝔽(3) = 2e^γ`, by the
+  adjoint `⟨P, q⟩` of `P = 𝔽 + 𝕗`, constant on `[2, ∞)`, equal to `A q(1)` at `2`
+  and to `2` at infinity.
+- `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` (same file): `𝔽 = 2e^γ·F₀` on `[1, 5]` and
+  `𝕗 = 2e^γ·f₀` on `[2, 6]`, closed intervals, for Brief 73's closed forms. This
+  closes, for these ranges, the identification gap recorded in Brief 74 (the
+  uniqueness of `F` and `f` was not formalised): the registered closed forms are now
+  proved equal to the series sieve functions there. It is not an obligation status
+  change.
+- These are the fourth stage of the proof of `linearSieve_obligation`, which
+  **stays open**. The main terms and the assembly are later work
   (`docs/linear_sieve_plan.md`).
 
 **The margin with explicit densities, the dyadic decomposition and the
@@ -456,6 +475,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
 | (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
 | (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
+| (Brief 80, not yet in the paper) | `qfun_one_eq`, `Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` | none |
 | (Brief 79, not yet in the paper) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
