@@ -13,6 +13,12 @@ only) for
   known file extension (or ``/``) must exist, resolved the same way, and
   also against ``lean/`` (Lean module paths are cited from there).
 
+Every reference is resolved against the files git tracks (``git ls-files``)
+and the folders that contain them, never against the working tree, so the
+result is the same on a fresh clone as on a working machine. A file that is
+created but not yet added to git therefore counts as missing until it is
+``git add``-ed.
+
 Backticked paths under ``tmp/``, ``.lake/``, ``data/`` or ``~`` are not
 checked: those are machine-local or large regenerable outputs mirrored
 outside git (see ``data/MANIFEST.md``). Tokens containing ``*``, ``<``,
@@ -29,7 +35,9 @@ is printed as ``file:line: target``.
 
 from __future__ import annotations
 
+import posixpath
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,13 +66,52 @@ KNOWN = {
     # Frozen document citing a test file that never existed; the test is
     # tests/test_source_rules.py. Recorded in docs/corrections.md (Brief 68).
     ("docs/findings-10.md", "tests/test_source_exclusion.py"): "frozen; corrections.md",
+    # Gitignored scratch files named in a frozen document as the place its
+    # facts were computed; they never were in git (Brief 69 WS0).
+    ("docs/sg_paper_facts.md", "lean/.lake/scratch/facts43.lean"):
+        "gitignored scratch file named in a frozen document",
+    ("docs/sg_paper_facts.md", "lean/.lake/scratch/foldercheck43.lean"):
+        "gitignored scratch file named in a frozen document",
 }
 
 
+def tracked() -> tuple[frozenset[str], frozenset[str]]:
+    """The files git tracks, as repository-relative POSIX paths, and every
+    folder that contains one."""
+    out = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"],
+        check=True, capture_output=True,
+    ).stdout.decode("utf-8")
+    files = frozenset(f for f in out.split("\0") if f)
+    dirs = {""}
+    for f in files:
+        parts = f.split("/")[:-1]
+        for i in range(1, len(parts) + 1):
+            dirs.add("/".join(parts[:i]))
+    return files, frozenset(dirs)
+
+
+FILES, DIRS = tracked()
+
+
+def exists(rel: str) -> bool:
+    """Whether a repository-relative path names a tracked file or folder."""
+    rel = posixpath.normpath(rel) if rel else ""
+    if rel == ".":
+        rel = ""
+    if rel.startswith("../") or rel == "..":
+        return False
+    return rel in FILES or rel in DIRS
+
+
+def rel_of(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
 def default_files() -> list[Path]:
-    files = [ROOT / "README.md", ROOT / "lean" / "PsiQ2" / "ARCHITECTURE.md"]
-    files += sorted((ROOT / "docs").glob("*.md"))
-    return [f for f in files if f.exists()]
+    names = ["README.md", "lean/PsiQ2/ARCHITECTURE.md"]
+    names += sorted(f for f in FILES if re.fullmatch(r"docs/[^/]+\.md", f))
+    return [ROOT / n for n in names if n in FILES]
 
 
 def strip_suffix(target: str) -> str:
@@ -73,12 +120,13 @@ def strip_suffix(target: str) -> str:
     return target
 
 
-def resolves(target: str, citing: Path, extra_bases: tuple[Path, ...] = ()) -> bool:
-    bases = (citing.parent, ROOT) + extra_bases
-    return any((base / target).exists() for base in bases)
+def resolves(target: str, citing: Path, extra_bases: tuple[str, ...] = ()) -> bool:
+    here = posixpath.dirname(rel_of(citing))
+    bases = (here, "") + extra_bases
+    return any(exists(posixpath.join(base, target) if base else target) for base in bases)
 
 
-IN_REPO_BASES = (ROOT, ROOT / "lean", ROOT / "lean" / "PsiQ2")
+IN_REPO_BASES = ("", "lean", "lean/PsiQ2")
 
 
 def claims_repo(tok: str) -> bool:
@@ -87,7 +135,9 @@ def claims_repo(tok: str) -> bool:
     repository; anything else (mathlib's ``Mathlib/...``, an external
     project's folders) is an external reference and is not checked."""
     first = tok.split("/", 1)[0]
-    return bool(first) and any((b / first).is_dir() for b in IN_REPO_BASES)
+    return bool(first) and any(
+        posixpath.join(b, first) in DIRS if b else first in DIRS for b in IN_REPO_BASES
+    )
 
 
 def is_path_token(tok: str) -> bool:
