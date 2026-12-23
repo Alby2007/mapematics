@@ -795,6 +795,654 @@ theorem partial_summation (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hw : 1 <
 
 end PartialSummation
 
+/-! ### D4: the constants `τ_n` -/
+
+/-- `τ₁ = 3`, `τ_{n+2} = ρ·τ_{n+1} + 10·κ^n`, with `ρ = 0.9913` and `κ = 0.9607`
+(§38.1 item 4). `τ₀ = 0` is not used. -/
+noncomputable def tauSeq : ℕ → ℝ
+  | 0 => 0
+  | 1 => 3
+  | n + 2 => 9913 / 10000 * tauSeq (n + 1) + 10 * (9607 / 10000) ^ n
+
+theorem tauSeq_succ_succ (n : ℕ) :
+    tauSeq (n + 2) = 9913 / 10000 * tauSeq (n + 1) + 10 * (9607 / 10000) ^ n := rfl
+
+theorem tauSeq_nonneg : ∀ n, 0 ≤ tauSeq n
+  | 0 => le_rfl
+  | 1 => by norm_num [tauSeq]
+  | n + 2 => by
+      rw [tauSeq_succ_succ]
+      have := tauSeq_nonneg (n + 1)
+      positivity
+
+theorem geom_kappa_le (N : ℕ) :
+    ∑ j ∈ range N, (9607 / 10000 : ℝ) ^ j ≤ 10000 / 393 := by
+  have h := geom_sum_mul (9607 / 10000 : ℝ) N
+  have hp : 0 ≤ (9607 / 10000 : ℝ) ^ N := by positivity
+  have hle : (9607 / 10000 : ℝ) ^ N ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  nlinarith
+
+/-- **The bound on `Σ τ_n`** (§38.1 item 4): every partial sum is at most `29600`. -/
+theorem sum_tauSeq_le (N : ℕ) : ∑ n ∈ range N, tauSeq n ≤ 29600 := by
+  have hmono : ∀ M, ∑ n ∈ range M, tauSeq n ≤ ∑ n ∈ range (M + 1), tauSeq n := fun M => by
+    rw [sum_range_succ]; linarith [tauSeq_nonneg M]
+  have key : ∀ M, ∑ n ∈ range (M + 2), tauSeq n =
+      3 + 9913 / 10000 * ∑ n ∈ range (M + 1), tauSeq n +
+        10 * ∑ j ∈ range M, (9607 / 10000 : ℝ) ^ j := by
+    intro M
+    rw [sum_range_succ', sum_range_succ']
+    have : ∑ j ∈ range M, tauSeq (j + 1 + 1) =
+        9913 / 10000 * ∑ j ∈ range M, tauSeq (j + 1) +
+          10 * ∑ j ∈ range M, (9607 / 10000 : ℝ) ^ j := by
+      rw [mul_sum, mul_sum, ← sum_add_distrib]
+      exact sum_congr rfl fun j _ => tauSeq_succ_succ j
+    rw [this, sum_range_succ' (fun n => tauSeq n) M]
+    simp only [tauSeq]
+    ring
+  have hbound : ∀ M, ∑ n ∈ range (M + 2), tauSeq n ≤ 29600 := by
+    intro M
+    have h1 := key M
+    have h2 := hmono (M + 1)
+    have h3 := geom_kappa_le M
+    nlinarith
+  rcases N with _ | _ | M
+  · simp
+  · simp [tauSeq]
+  · exact hbound M
+
+/-! ### D4: the function `φ` -/
+
+theorem hfn_antitone : Antitone hfn := by
+  intro a b hab
+  unfold hfn
+  have h1 : exp (-max b 2) ≤ exp (-max a 2) := exp_le_exp.mpr (by
+    have := max_le_max hab (le_refl (2 : ℝ)); linarith)
+  have h2 : 3 / max b 3 ≤ 3 / max a 3 :=
+    div_le_div_of_nonneg_left (by norm_num) (lt_of_lt_of_le (by norm_num) (le_max_right _ _))
+      (max_le_max hab le_rfl)
+  exact mul_le_mul h1 h2 (div_nonneg (by norm_num) (le_trans (by norm_num) (le_max_right _ _)))
+    (exp_pos _).le
+
+/-- `φ(t) = f_m(t − 1) + c·h(t − 1)`; with `c = ε·τ_m·e²` this is the bound for `T_m` at
+`s = t − 1` (§38.1 item 4). -/
+noncomputable def phiFn (m : ℕ) (c t : ℝ) : ℝ := fn m (t - 1) + c * hfn (t - 1)
+
+theorem phiFn_nonneg {m : ℕ} (hm : 1 ≤ m) {c t : ℝ} (hc : 0 ≤ c) (ht : 1 < t) :
+    0 ≤ phiFn m c t :=
+  add_nonneg (fn_nonneg hm (by linarith)) (mul_nonneg hc (hfn_nonneg _))
+
+theorem phiFn_antitoneOn {m : ℕ} (hm : 1 ≤ m) {c : ℝ} (hc : 0 ≤ c) :
+    AntitoneOn (phiFn m c) (Set.Ioi 1) := by
+  intro a ha b hb hab
+  unfold phiFn
+  have h1 : fn m (b - 1) ≤ fn m (a - 1) :=
+    fn_antitoneOn hm (show (0 : ℝ) < a - 1 by linarith [Set.mem_Ioi.mp ha])
+      (show (0 : ℝ) < b - 1 by linarith [Set.mem_Ioi.mp hb]) (show a - 1 ≤ b - 1 by linarith)
+  have h2 : hfn (b - 1) ≤ hfn (a - 1) := hfn_antitone (by linarith)
+  have := mul_le_mul_of_nonneg_left h2 hc
+  linarith
+
+theorem phiFn_intervalIntegrable {m : ℕ} (hm : 1 ≤ m) {c : ℝ} (hc : 0 ≤ c) {a b : ℝ}
+    (ha : 1 < a) (hab : a ≤ b) : IntervalIntegrable (phiFn m c) MeasureTheory.volume a b :=
+  ((phiFn_antitoneOn hm hc).mono fun x hx => by
+    rw [Set.uIcc_of_le hab] at hx; exact lt_of_lt_of_le ha hx.1).intervalIntegrable
+
+/-- `∫_a^b f_{n+1}(t − 1) dt ⩽ a·f_{n+2}(a)` for `c_{n+2} ⩽ a ⩽ b`. -/
+theorem integral_fn_sub_one_le (n : ℕ) {a b : ℝ} (ha : cLow (n + 2) ≤ a) (hab : a ≤ b) :
+    ∫ t in a..b, fn (n + 1) (t - 1) ≤ a * fn (n + 2) a := by
+  have h := fnGood (n + 1) (by omega)
+  have ha2 : 2 ≤ a := le_trans (two_le_cLow _) ha
+  have hcongr : ∫ t in a..b, fn (n + 1) (t - 1) = ∫ t in a..b, gClamp n t := by
+    refine intervalIntegral.integral_congr fun t ht => ?_
+    rw [Set.uIcc_of_le hab] at ht
+    simp only [gClamp, max_eq_left (le_trans ha2 ht.1)]
+  have hJ : a * fn (n + 2) a = Jfn n a := by
+    rw [fn_two_add_eq, max_eq_left ha]
+    field_simp
+  rw [hcongr, hJ, ← setIntegral_gClamp h, intervalIntegral.integral_of_le hab]
+  exact MeasureTheory.setIntegral_mono_set (gClamp_integrableOn h a)
+    (Filter.Eventually.of_forall fun t => gClamp_nonneg h t)
+    (Filter.Eventually.of_forall fun t (ht : t ∈ Set.Ioc a b) => Set.Ioc_subset_Ioi_self ht)
+
+/-- `∫_a^b h(t − 1) dt ⩽ H(a)`. -/
+theorem integral_hfn_sub_one_le {a b : ℝ} (hab : a ≤ b) :
+    ∫ t in a..b, hfn (t - 1) ≤ Hfn a := by
+  rw [intervalIntegral.integral_comp_sub_right (fun u => hfn u), Hfn,
+    intervalIntegral.integral_of_le (by linarith)]
+  exact MeasureTheory.setIntegral_mono_set (integrableOn_hfn _)
+    (Filter.Eventually.of_forall fun u => hfn_nonneg u)
+    (Filter.Eventually.of_forall fun u (hu : u ∈ Set.Ioc _ _) => Set.Ioc_subset_Ioi_self hu)
+
+/-- `∫_a^b φ ⩽ a·f_{n+2}(a) + c·H(a)` for `c_{n+2} ⩽ a ⩽ b` (the recursion of Brief 78 and the
+definition of `H`). -/
+theorem integral_phiFn_le (n : ℕ) {c : ℝ} (hc : 0 ≤ c) {a b : ℝ} (ha : cLow (n + 2) ≤ a)
+    (hab : a ≤ b) :
+    ∫ t in a..b, phiFn (n + 1) c t ≤ a * fn (n + 2) a + c * Hfn a := by
+  have ha1 : 1 < a := lt_of_lt_of_le (by norm_num) (le_trans (two_le_cLow _) ha)
+  have hi1 : IntervalIntegrable (fun t => fn (n + 1) (t - 1)) MeasureTheory.volume a b :=
+    AntitoneOn.intervalIntegrable fun x hx y hy hxy => by
+      rw [Set.uIcc_of_le hab] at hx hy
+      exact fn_antitoneOn (n := n + 1) (by omega) (show (0 : ℝ) < x - 1 by linarith [hx.1])
+        (show (0 : ℝ) < y - 1 by linarith [hy.1]) (show x - 1 ≤ y - 1 by linarith)
+  have hi2 : IntervalIntegrable (fun t => c * hfn (t - 1)) MeasureTheory.volume a b :=
+    (continuous_const.mul (hfn_continuous.comp (continuous_id.sub continuous_const))).intervalIntegrable _ _
+  have hsplit : ∫ t in a..b, phiFn (n + 1) c t =
+      (∫ t in a..b, fn (n + 1) (t - 1)) + c * ∫ t in a..b, hfn (t - 1) := by
+    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_add hi1 hi2]
+    rfl
+  rw [hsplit]
+  have h1 := integral_fn_sub_one_le n ha hab
+  have h2 := mul_le_mul_of_nonneg_left (integral_hfn_sub_one_le (a := a) hab) hc
+  linarith
+
+/-! ### D4: range checks and the recursion bound -/
+
+/-- `λ(u) = log D/log u` is nonincreasing on `(1, ∞)`. -/
+theorem ratio_antitone {D a b : ℝ} (hD : 1 < D) (ha : 1 < a) (hab : a ≤ b) :
+    Real.log D / Real.log b ≤ Real.log D / Real.log a :=
+  div_le_div_of_nonneg_left (Real.log_pos hD).le (Real.log_pos ha)
+    (Real.log_le_log (by linarith) hab)
+
+theorem log_div_ratio {D p : ℝ} (hD : 0 < D) (hp : 1 < p) :
+    Real.log (D / p) / Real.log p = Real.log D / Real.log p - 1 := by
+  have hl : Real.log p ≠ 0 := (Real.log_pos hp).ne'
+  rw [Real.log_div hD.ne' (by linarith)]
+  field_simp
+
+/-- The range check for even `n = m + 1` (`m` odd): `s_p ⩾ 1` when `p < z'` and
+`log D/log z' ⩾ 2`. -/
+theorem range_even {D z' : ℝ} (hD : 1 < D) {p : ℕ} (hp : 2 ≤ p) (hpz : (p : ℝ) < z')
+    (hs : 2 ≤ Real.log D / Real.log z') {m : ℕ} (hm : m % 2 = 1) :
+    thr m ≤ Real.log D / Real.log p - 1 := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast (by omega : 1 < p)
+  have h := ratio_antitone hD hp1 hpz.le
+  simp only [thr, hm, ite_true]
+  linarith
+
+/-- The range check for odd `n = m + 1` (`m` even): `s_p ⩾ 2` when `p³ < D`. -/
+theorem range_odd {D : ℝ} {p : ℕ} (hp : 2 ≤ p) (hp3 : ((p ^ 3 : ℕ) : ℝ) < D)
+    {m : ℕ} (hm : m % 2 = 0) :
+    thr m ≤ Real.log D / Real.log p - 1 := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast (by omega : 1 < p)
+  have hlp : 0 < Real.log p := Real.log_pos hp1
+  have h3 : 3 * Real.log p < Real.log D := by
+    have := Real.log_lt_log (by positivity) hp3
+    push_cast at this
+    rw [Real.log_pow] at this
+    push_cast at this
+    linarith
+  have : 3 ≤ Real.log D / Real.log p := by rw [le_div_iff₀ hlp]; linarith
+  simp only [thr, show m % 2 ≠ 1 by omega, ite_false]
+  linarith
+
+variable {P : Finset ℕ}
+
+/-- **The recursion bound**: with the induction hypothesis for `T_m` in the form
+`T_m(D, z) ⩽ V(z)(f_m(s) + c·h(s))`, D2 gives
+`T_{m+1}(D, z') ⩽ Σ_{p<z', [m+1 odd ⟹ p³<D]} δ(p)V(p)φ(log D/log p)`. -/
+theorem Tn_succ_le (hP : ∀ p ∈ P, p.Prime) (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {m : ℕ}
+    {c : ℝ}
+    (IH : ∀ D z : ℝ, 1 < D → 1 < z → thr m ≤ Real.log D / Real.log z →
+      Tn δ P m D z ≤ Vb P δ z * (fn m (Real.log D / Real.log z) +
+        c * hfn (Real.log D / Real.log z)))
+    (hm : 1 ≤ m) {D z' : ℝ} (hD : 1 < D)
+    (hrange : ∀ p ∈ P, (p : ℝ) < z' → ((m + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D) →
+      thr m ≤ Real.log D / Real.log p - 1) :
+    Tn δ P (m + 1) D z' ≤
+      ∑ p ∈ (P.filter (fun p : ℕ => (p : ℝ) < z')).filter
+          (fun p : ℕ => (m + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D),
+        δ p * Vb P δ p * phiFn m c (Real.log D / Real.log p) := by
+  rw [Tn_succ hP hm D z',
+    Finset.sum_filter (fun p : ℕ => (m + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D)]
+  apply Finset.sum_le_sum
+  intro p hp
+  have hpP := (mem_filter.mp hp).1
+  have hpz := (mem_filter.mp hp).2
+  by_cases hc : (m + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D
+  · rw [ite_eq_left hc, ite_eq_left hc]
+    have hp1 : (1 : ℝ) < p := by exact_mod_cast (hP p hpP).one_lt
+    have hr := hrange p hpP hpz hc
+    have hr2 : 2 ≤ Real.log D / Real.log p := by linarith [one_le_thr m]
+    have hDp : 1 < D / p := by
+      have hlp := Real.log_pos hp1
+      have : Real.log p < Real.log D := by
+        rw [le_div_iff₀ hlp] at hr2; linarith
+      rw [lt_div_iff₀ (by linarith)]
+      simpa using (Real.log_lt_log_iff (by linarith) (by linarith)).mp this
+    have hratio := log_div_ratio (by linarith : (0 : ℝ) < D) hp1
+    have hT := IH (D / p) p hDp hp1 (by rw [hratio]; exact hr)
+    rw [hratio] at hT
+    have hδp := (hδ p hpP).1
+    calc δ p * Tn δ P m (D / p) p
+        ≤ δ p * (Vb P δ p * (fn m (Real.log D / Real.log p - 1) +
+            c * hfn (Real.log D / Real.log p - 1))) := mul_le_mul_of_nonneg_left hT hδp
+      _ = δ p * Vb P δ p * phiFn m c (Real.log D / Real.log p) := by unfold phiFn; ring
+  · rw [ite_eq_right hc, ite_eq_right hc]
+
+/-! ### D4: the bound (★) -/
+
+/-- **(★)** (§38.1 item 4): at a scale `z'` with `s' = log D/log z' ⩾ c_{n+2}`,
+`Σ_{p<z'} δ(p)V(p)φ(log D/log p) ⩽ V(z')(ε·φ(s') + (1 + ε)(f_{n+2}(s') + c·H(s')/s'))`,
+by D3 with `w = 2` and `J(u) = (1/s')∫_{s'}^{log D/log u} φ`. -/
+theorem star_bound (hP : ∀ p ∈ P, p.Prime) (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ}
+    (hε0 : 0 ≤ ε)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v)
+    (n : ℕ) {c : ℝ} (hc : 0 ≤ c) {D z' : ℝ} (hD : 1 < D) (hz' : 1 < z')
+    (hs' : cLow (n + 2) ≤ Real.log D / Real.log z') :
+    ∑ p ∈ P.filter (fun p : ℕ => (p : ℝ) < z'),
+        δ p * Vb P δ p * phiFn (n + 1) c (Real.log D / Real.log p) ≤
+      Vb P δ z' * (ε * phiFn (n + 1) c (Real.log D / Real.log z') +
+        (1 + ε) * (fn (n + 2) (Real.log D / Real.log z') +
+          c * Hfn (Real.log D / Real.log z') / (Real.log D / Real.log z'))) := by
+  set s' := Real.log D / Real.log z' with hs'def
+  have hs2 : 2 ≤ s' := le_trans (two_le_cLow _) hs'
+  have hs0 : 0 < s' := by linarith
+  have hlD : 0 < Real.log D := Real.log_pos hD
+  have hlz : 0 < Real.log z' := Real.log_pos hz'
+  have hV0 := Vb_nonneg hδ z'
+  have hrhs : 0 ≤ ε * phiFn (n + 1) c s' + (1 + ε) * (fn (n + 2) s' + c * Hfn s' / s') := by
+    have h1 := phiFn_nonneg (m := n + 1) (by omega) hc (by linarith : (1 : ℝ) < s')
+    have h2 := fn_nonneg (n := n + 2) (by omega) hs0
+    have h3 : 0 ≤ c * Hfn s' / s' := div_nonneg (mul_nonneg hc (Hfn_nonneg _)) hs0.le
+    positivity
+  rcases le_or_gt z' 2 with hz2 | hz2
+  · have hemp : P.filter (fun p : ℕ => (p : ℝ) < z') = ∅ := by
+      refine filter_eq_empty_iff.mpr fun p hp h => ?_
+      have : (2 : ℝ) ≤ p := by exact_mod_cast (hP p hp).two_le
+      linarith
+    rw [hemp, sum_empty]
+    exact mul_nonneg hV0 hrhs
+  -- the filter is `[2, z')`
+  have hfil : P.filter (fun p : ℕ => (p : ℝ) < z') =
+      P.filter (fun p : ℕ => (2 : ℝ) ≤ (p : ℝ) ∧ (p : ℝ) < z') := by
+    refine filter_congr fun p hp => ?_
+    have : (2 : ℝ) ≤ p := by exact_mod_cast (hP p hp).two_le
+    tauto
+  rw [hfil]
+  set φ := phiFn (n + 1) c with hφ
+  have hanti := phiFn_antitoneOn (m := n + 1) (by omega) hc
+  have hlam : ∀ u, 2 ≤ u → u ≤ z' → s' ≤ Real.log D / Real.log u := fun u hu huz =>
+    ratio_antitone hD (by linarith) huz
+  have hdim' : ∀ u, 1 < u → u ≤ z' →
+      Vb P δ u ≤ (1 + ε) * (Real.log z' / Real.log u) * Vb P δ z' :=
+    fun u hu huz => hdim u z' hu huz
+  have hΦ : MonotoneOn (fun u => φ (Real.log D / Real.log u)) (Set.Icc 2 z') := by
+    intro a ha b hb hab
+    have hla := hlam a ha.1 ha.2
+    have hlb := hlam b hb.1 hb.2
+    exact hanti (show (1 : ℝ) < Real.log D / Real.log b by linarith)
+      (show (1 : ℝ) < Real.log D / Real.log a by linarith)
+      (ratio_antitone hD (by linarith [ha.1]) hab)
+  have hΦ2 : 0 ≤ φ (Real.log D / Real.log 2) :=
+    phiFn_nonneg (m := n + 1) (by omega) hc (by linarith [hlam 2 le_rfl hz2.le])
+  have hJ : ∀ a b, 2 ≤ a → a ≤ b → b ≤ z' →
+      φ (Real.log D / Real.log a) * (Real.log z' / Real.log a - Real.log z' / Real.log b) ≤
+        (1 / s') * (∫ t in s'..(Real.log D / Real.log a), φ t) -
+          (1 / s') * ∫ t in s'..(Real.log D / Real.log b), φ t := by
+    intro a b ha hab hb
+    have hla := hlam a ha (le_trans hab hb)
+    have hlb := hlam b (le_trans ha hab) hb
+    have hba : Real.log D / Real.log b ≤ Real.log D / Real.log a :=
+      ratio_antitone hD (by linarith) hab
+    have hla0 : 0 < Real.log a := Real.log_pos (by linarith)
+    have hlb0 : 0 < Real.log b := Real.log_pos (by linarith)
+    have hL : Real.log z' / Real.log a - Real.log z' / Real.log b =
+        (Real.log D / Real.log a - Real.log D / Real.log b) / s' := by
+      rw [hs'def]; field_simp
+    have hsub : (∫ t in s'..(Real.log D / Real.log a), φ t) -
+        ∫ t in s'..(Real.log D / Real.log b), φ t =
+        ∫ t in (Real.log D / Real.log b)..(Real.log D / Real.log a), φ t :=
+      intervalIntegral.integral_interval_sub_left
+        (phiFn_intervalIntegrable (by omega) hc (by linarith) hla)
+        (phiFn_intervalIntegrable (by omega) hc (by linarith) hlb)
+    have hmono : (Real.log D / Real.log a - Real.log D / Real.log b) *
+        φ (Real.log D / Real.log a) ≤
+        ∫ t in (Real.log D / Real.log b)..(Real.log D / Real.log a), φ t := by
+      have := intervalIntegral.integral_mono_on hba intervalIntegrable_const
+        (phiFn_intervalIntegrable (by omega) hc (by linarith) hba)
+        (fun t ht => hanti (show (1 : ℝ) < t by linarith [ht.1])
+          (show (1 : ℝ) < Real.log D / Real.log a by linarith) ht.2)
+      rwa [intervalIntegral.integral_const, smul_eq_mul] at this
+    rw [← mul_sub, hsub, hL]
+    calc φ (Real.log D / Real.log a) *
+          ((Real.log D / Real.log a - Real.log D / Real.log b) / s')
+        = (1 / s') * ((Real.log D / Real.log a - Real.log D / Real.log b) *
+            φ (Real.log D / Real.log a)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hmono (by positivity)
+  have h := partial_summation_core
+    (J := fun u => (1 / s') * ∫ t in s'..(Real.log D / Real.log u), φ t)
+    hδ (by norm_num : (1 : ℝ) < 2) hz2.le (by linarith : (1 : ℝ) ≤ 1 + ε) hdim' hΦ hΦ2 hJ
+  simp only [← hs'def, intervalIntegral.integral_same, mul_zero, sub_zero,
+    show 1 + ε - 1 = ε by ring] at h
+  have hint := integral_phiFn_le n hc hs' (hlam 2 le_rfl hz2.le)
+  have hJ2 : (1 / s') * ∫ t in s'..(Real.log D / Real.log 2), φ t ≤
+      fn (n + 2) s' + c * Hfn s' / s' := by
+    rw [one_div, inv_mul_le_iff₀ hs0]
+    have : s' * (fn (n + 2) s' + c * Hfn s' / s') = s' * fn (n + 2) s' + c * Hfn s' := by
+      field_simp
+    rw [this]; exact hint
+  have hfin := mul_le_mul_of_nonneg_left hJ2 (mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + ε) hV0)
+  nlinarith
+
+/-! ### D4: the two closing inequalities (real algebra) -/
+
+/-- **Case (a)** of §38.1 item 4, as an inequality between reals: with `k = κ^{m−1}`,
+`E = e²` and the four bounds B4–B6, the right side of (★) is at most
+`f_n(s) + ε(ρτ + 10k)e²h(s)`. -/
+theorem caseA_alg {ε τ k E h h1 H fm fs s : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hτ : 0 ≤ τ) (hk : 0 ≤ k) (hE : 0 ≤ E) (hh : 0 ≤ h) (hs : 0 < s)
+    (hfm : fm ≤ 2 * E * k * h1) (hh1 : h1 ≤ 4 * exp 1 / 3 * h)
+    (hH : H ≤ 9607 / 10000 * s * h) (hfs : fs ≤ 2 * E * (k * (9607 / 10000)) * h) :
+    ε * (fm + ε * τ * E * h1) + (1 + ε) * (fs + ε * τ * E * H / s) ≤
+      fs + ε * (9913 / 10000 * τ + 10 * k) * E * h := by
+  have e1 := Real.exp_one_lt_d9
+  have e0 := Real.exp_pos 1
+  set A := 4 * exp 1 / 3 with hAdef
+  have hA : A ≤ 4 * 2.7182818286 / 3 := by rw [hAdef]; linarith
+  have hA0 : 0 ≤ A := by positivity
+  have t1 : fm ≤ 2 * E * k * (A * h) :=
+    hfm.trans (mul_le_mul_of_nonneg_left hh1 (by positivity))
+  have t3 : H / s ≤ 9607 / 10000 * h := by rw [div_le_iff₀ hs]; linarith
+  rw [mul_div_assoc]
+  have b1 : ε * fm ≤ ε * (2 * E * k * (A * h)) := mul_le_mul_of_nonneg_left t1 hε0
+  have b2 : ε * (ε * τ * E * h1) ≤ ε * (ε * τ * E * (A * h)) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hh1 (by positivity)) hε0
+  have b3 : (1 + ε) * (ε * τ * E * (H / s)) ≤ (1 + ε) * (ε * τ * E * (9607 / 10000 * h)) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left t3 (by positivity)) (by linarith)
+  have b4 : ε * fs ≤ ε * (2 * E * (k * (9607 / 10000)) * h) := mul_le_mul_of_nonneg_left hfs hε0
+  have c1 : k * A ≤ k * (4 * 2.7182818286 / 3) := mul_le_mul_of_nonneg_left hA hk
+  have c2 : ε * (τ * (A + 9607 / 10000)) ≤ 1 / 150 * (τ * (A + 9607 / 10000)) :=
+    mul_le_mul_of_nonneg_right hε (by positivity)
+  have c3 : τ * A ≤ τ * (4 * 2.7182818286 / 3) := mul_le_mul_of_nonneg_left hA hτ
+  have hcoef : 2 * k * A + ε * τ * A + 2 * k * (9607 / 10000) + (1 + ε) * τ * (9607 / 10000) ≤
+      9913 / 10000 * τ + 10 * k := by nlinarith
+  have hX : 0 ≤ ε * E * h := by positivity
+  have hfin := mul_le_mul_of_nonneg_left hcoef hX
+  nlinarith
+
+/-- **Case (b)** of §38.1 item 4 (odd `n ⩾ 3`, `1 ⩽ s ⩽ 3`), as an inequality between reals:
+(★) at `z₃ = D^{1/3}` (where `s' = 3`), times the factor `(1 + ε)(3/s)` from the dimension
+condition, is at most `f_n(s) + ε(ρτ + 10k)e²h(s)`. -/
+theorem caseB_alg {ε τ k E h h2 H3 fm fn3 fs s : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hτ : 0 ≤ τ) (hk : 0 ≤ k) (hE : 0 ≤ E) (hh : 0 ≤ h) (hs1 : 1 ≤ s)
+    (hfm : fm ≤ 2 * E * k * h2) (hh2s : h2 ≤ s * h) (hH3 : H3 ≤ 9214 / 10000 * s * h)
+    (hfn3 : 3 * fn3 = s * fs) (hfs : fs ≤ 2 * E * (k * (9607 / 10000)) * h) :
+    (1 + ε) * (3 / s) * (ε * (fm + ε * τ * E * h2) + (1 + ε) * (fn3 + ε * τ * E * H3 / 3)) ≤
+      fs + ε * (9913 / 10000 * τ + 10 * k) * E * h := by
+  set u := 3 / s with hudef
+  have hs0 : 0 < s := by linarith
+  have hu0 : 0 ≤ u := by positivity
+  have hu : u * s = 3 := by rw [hudef]; field_simp
+  have key2 : u * h2 ≤ 3 * h := by
+    have h1 := mul_le_mul_of_nonneg_left hh2s hu0
+    have h2 : u * (s * h) = 3 * h := by rw [← mul_assoc, hu]
+    linarith
+  have key1 : u * fm ≤ 2 * E * k * (3 * h) := by
+    have h1 := mul_le_mul_of_nonneg_left hfm hu0
+    have h2 := mul_le_mul_of_nonneg_left key2 (by positivity : (0 : ℝ) ≤ 2 * E * k)
+    linarith
+  have key3 : u * H3 ≤ 3 * (9214 / 10000) * h := by
+    have h1 := mul_le_mul_of_nonneg_left hH3 hu0
+    have h2 : u * (9214 / 10000 * s * h) = 9214 / 10000 * (u * s) * h := by ring
+    rw [hu] at h2
+    linarith
+  have key4 : u * fn3 = fs := by
+    have h1 : u * (3 * fn3) = u * (s * fs) := by rw [hfn3]
+    have h2 : u * (s * fs) = 3 * fs := by rw [← mul_assoc, hu]
+    linarith
+  have hexp : (1 + ε) * u * (ε * (fm + ε * τ * E * h2) + (1 + ε) * (fn3 + ε * τ * E * H3 / 3)) =
+      (1 + ε) * ε * (u * fm) + (1 + ε) * (ε * ε * τ * E) * (u * h2) + (1 + ε) ^ 2 * (u * fn3) +
+        (1 + ε) ^ 2 * (ε * τ * E) * (u * H3) / 3 := by ring
+  rw [hexp, key4]
+  have b1 := mul_le_mul_of_nonneg_left key1 (by positivity : (0 : ℝ) ≤ (1 + ε) * ε)
+  have b2 := mul_le_mul_of_nonneg_left key2 (by positivity : (0 : ℝ) ≤ (1 + ε) * (ε * ε * τ * E))
+  have b3 := mul_le_mul_of_nonneg_left hfs (by positivity : (0 : ℝ) ≤ 2 * ε + ε ^ 2)
+  have b4 := mul_le_mul_of_nonneg_left key3 (by positivity : (0 : ℝ) ≤ (1 + ε) ^ 2 * (ε * τ * E))
+  have hε2 : ε * ε ≤ ε * (1 / 150) := mul_le_mul_of_nonneg_left hε hε0
+  have c1 : ε * k ≤ 1 / 150 * k := mul_le_mul_of_nonneg_right hε hk
+  have c2 : ε * τ ≤ 1 / 150 * τ := mul_le_mul_of_nonneg_right hε hτ
+  have c3 : ε * ε * τ ≤ ε * (1 / 150) * τ := mul_le_mul_of_nonneg_right hε2 hτ
+  have c4 : ε * k * (9607 / 10000) ≤ 1 / 150 * k * (9607 / 10000) :=
+    mul_le_mul_of_nonneg_right c1 (by norm_num)
+  have hcoef : 6 * (1 + ε) * k + 3 * (1 + ε) * ε * τ + 2 * (2 + ε) * k * (9607 / 10000) +
+      (1 + ε) ^ 2 * τ * (9214 / 10000) ≤ 9913 / 10000 * τ + 10 * k := by
+    have e : (1 + ε) ^ 2 * τ * (9214 / 10000) =
+        τ * (9214 / 10000) + 2 * (ε * τ) * (9214 / 10000) + (ε * ε * τ) * (9214 / 10000) := by
+      ring
+    rw [e]
+    linarith
+  have hX : 0 ≤ ε * E * h := by positivity
+  have hfin := mul_le_mul_of_nonneg_left hcoef hX
+  have e2 : (1 + ε) ^ 2 * fs = fs + (2 * ε + ε ^ 2) * fs := by ring
+  rw [e2]
+  linarith
+
+/-! ### D4: the case `n = 1` and the induction -/
+
+theorem one_lt_cbrt {D : ℝ} (hD : 1 < D) : 1 < D ^ ((3 : ℝ)⁻¹) :=
+  Real.one_lt_rpow hD (by norm_num)
+
+theorem log_cbrt {D : ℝ} (hD : 0 < D) : Real.log (D ^ ((3 : ℝ)⁻¹)) = Real.log D / 3 := by
+  rw [Real.log_rpow hD]; ring
+
+theorem ratio_cbrt {D : ℝ} (hD : 1 < D) : Real.log D / Real.log (D ^ ((3 : ℝ)⁻¹)) = 3 := by
+  rw [log_cbrt (by linarith)]
+  have := Real.log_pos hD
+  field_simp
+
+theorem ratio_z_cbrt {D z : ℝ} (hD : 1 < D) (hz : 1 < z) :
+    Real.log z / Real.log (D ^ ((3 : ℝ)⁻¹)) = 3 / (Real.log D / Real.log z) := by
+  rw [log_cbrt (by linarith)]
+  have := Real.log_pos hD
+  have := Real.log_pos hz
+  field_simp
+
+theorem inv_le_exp_two_mul_hfn {s : ℝ} (h1 : 1 ≤ s) (h3 : s ≤ 3) : 1 / s ≤ exp 2 * hfn s := by
+  have h := exp_neg_two_le_mul_hfn h1 h3
+  have he : exp 2 * exp (-2) = 1 := by rw [← Real.exp_add]; norm_num
+  rw [div_le_iff₀ (by linarith)]
+  have : 0 < exp 2 := Real.exp_pos 2
+  nlinarith
+
+theorem cube_lt_of_lt {D z : ℝ} (hD1 : 1 < D) (hz : 1 < z) (hs : 3 ≤ Real.log D / Real.log z)
+    {p : ℕ} (hp : 1 ≤ p) (hpz : (p : ℝ) < z) : ((p ^ 3 : ℕ) : ℝ) < D := by
+  have hlz := Real.log_pos hz
+  have hD : 3 * Real.log z ≤ Real.log D := by rw [le_div_iff₀ hlz] at hs; linarith
+  have hD0 : 0 < D := by linarith
+  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp
+  have h3 : (p : ℝ) ^ 3 < z ^ 3 := by
+    exact pow_lt_pow_left₀ hpz (by linarith) (by norm_num)
+  have hz3 : z ^ 3 ≤ D := by
+    rw [← Real.exp_log (by positivity : (0 : ℝ) < z ^ 3), ← Real.exp_log hD0, Real.log_pow]
+    exact Real.exp_le_exp.mpr (by push_cast; linarith)
+  push_cast
+  linarith
+
+/-- **D4, the case `n = 1`** ([BJS] p. 11): `T₁(D, z) ⩽ V(z)(f₁(s) + 3εe²h(s))` for `s ⩾ 1`. -/
+theorem Tn_one_le (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v)
+    {D z : ℝ} (hD : 1 < D) (hz : 1 < z) (hs : 1 ≤ Real.log D / Real.log z) :
+    Tn δ P 1 D z ≤ Vb P δ z * (fn 1 (Real.log D / Real.log z) +
+      ε * tauSeq 1 * exp 2 * hfn (Real.log D / Real.log z)) := by
+  set s := Real.log D / Real.log z with hsdef
+  have hV0 := Vb_nonneg hδ z
+  have hrhs : 0 ≤ fn 1 s + ε * tauSeq 1 * exp 2 * hfn s := by
+    have := fn_nonneg (n := 1) le_rfl (by linarith : (0 : ℝ) < s)
+    have : 0 ≤ tauSeq 1 := tauSeq_nonneg 1
+    have := hfn_nonneg s
+    positivity
+  rcases le_or_gt s 3 with hs3 | hs3
+  · rw [Tn_one_eq P hD hz hs3]
+    have hz3 := one_lt_cbrt hD
+    have hle : D ^ ((3 : ℝ)⁻¹) ≤ z := (cbrt_le_iff_ratio_le hD hz).mpr hs3
+    have hd := hdim _ z hz3 hle
+    rw [ratio_z_cbrt hD hz, ← hsdef] at hd
+    have hf1 : fn 1 s = (3 - s) / s := by
+      show max (3 - s) 0 / s = (3 - s) / s
+      rw [max_eq_left (by linarith)]
+    have hinv := inv_le_exp_two_mul_hfn hs hs3
+    rw [hf1, show tauSeq 1 = 3 by rfl]
+    have hs0 : 0 < s := by linarith
+    have key : (1 + ε) * (3 / s) * Vb P δ z - Vb P δ z =
+        Vb P δ z * ((3 - s) / s + 3 * ε * (1 / s)) := by field_simp; ring
+    have hb := mul_le_mul_of_nonneg_left hinv (by positivity : (0 : ℝ) ≤ Vb P δ z * (3 * ε))
+    linarith
+  · rw [Tn_one_eq_zero P hD hz hs3]
+    exact mul_nonneg hV0 hrhs
+
+theorem cLow_of_even {k : ℕ} (hk : k % 2 = 0) : cLow (k + 2) = 2 := by
+  unfold cLow; exact ite_eq_right (by omega)
+
+theorem cLow_of_odd {k : ℕ} (hk : k % 2 = 1) : cLow (k + 2) = 3 := by
+  unfold cLow; exact ite_eq_left (by omega)
+
+theorem thr_of_odd {m : ℕ} (hm : m % 2 = 1) : thr m = 1 := by
+  unfold thr; exact ite_eq_left hm
+
+theorem thr_of_even {m : ℕ} (hm : m % 2 = 0) : thr m = 2 := by
+  unfold thr; exact ite_eq_right (by omega)
+
+/-- The decay B6 in the form used by D4: `f_{k+1}(t) ⩽ 2e²κ^k h(t)` for `t ⩾ thr(k+1)`. -/
+theorem fn_succ_le {k : ℕ} {t : ℝ} (ht : thr (k + 1) ≤ t) :
+    fn (k + 1) t ≤ 2 * exp 2 * (9607 / 10000) ^ k * hfn t := by
+  have := fn_decay (k + 1) (by omega) t ht
+  simpa using this
+
+theorem fn_succ_succ_le {k : ℕ} {t : ℝ} (ht : thr (k + 2) ≤ t) :
+    fn (k + 2) t ≤ 2 * exp 2 * ((9607 / 10000) ^ k * (9607 / 10000)) * hfn t := by
+  have := fn_decay (k + 2) (by omega) t ht
+  rw [show k + 2 - 1 = k + 1 by omega, pow_succ] at this
+  exact this
+
+/-- **D4** (§38.1 item 4; the structure of [BJS] Lemma 11, with the single ratio
+`ρ = 0.9913`). Let `P` be a finite set of primes with `0 ⩽ δ < 1` on it, and let the
+`(1 + ε)` dimension condition `V(u) ⩽ (1 + ε)(log v/log u)V(v)` hold for all `1 < u ⩽ v`,
+with `0 ⩽ ε ⩽ 1/150`. Then for every `n ⩾ 1` and all `D, z > 1` with
+`s = log D/log z ⩾ thr(n)` (`1` for odd, `2` for even `n`),
+`T_n(D, z) ⩽ V(z)(f_n(s) + ε·τ_n·e²·h(s))`. -/
+theorem Tn_le (hP : ∀ p ∈ P, p.Prime) (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v) :
+    ∀ n : ℕ, 1 ≤ n → ∀ D z : ℝ, 1 < D → 1 < z → thr n ≤ Real.log D / Real.log z →
+      Tn δ P n D z ≤ Vb P δ z * (fn n (Real.log D / Real.log z) +
+        ε * tauSeq n * exp 2 * hfn (Real.log D / Real.log z)) := by
+  suffices H : ∀ k : ℕ, ∀ D z : ℝ, 1 < D → 1 < z → thr (k + 1) ≤ Real.log D / Real.log z →
+      Tn δ P (k + 1) D z ≤ Vb P δ z * (fn (k + 1) (Real.log D / Real.log z) +
+        ε * tauSeq (k + 1) * exp 2 * hfn (Real.log D / Real.log z)) by
+    intro n hn
+    obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+    exact H k
+  intro k
+  induction k with
+  | zero =>
+    intro D z hD hz hs
+    exact Tn_one_le hδ hε0 hdim hD hz (by simpa [thr] using hs)
+  | succ k ih =>
+    intro D z hD hz hs
+    set s := Real.log D / Real.log z with hsdef
+    set τ := tauSeq (k + 1) with hτdef
+    set c := ε * τ * exp 2 with hcdef
+    have hτ0 : 0 ≤ τ := tauSeq_nonneg _
+    have hc0 : 0 ≤ c := by positivity
+    have hE0 : 0 ≤ exp 2 := (Real.exp_pos 2).le
+    have hV0 := Vb_nonneg hδ z
+    have hk0 : (0 : ℝ) ≤ (9607 / 10000) ^ k := by positivity
+    have hgoal : fn (k + 2) s + ε * tauSeq (k + 1 + 1) * exp 2 * hfn s =
+        fn (k + 2) s + ε * (9913 / 10000 * τ + 10 * (9607 / 10000) ^ k) * exp 2 * hfn s := by
+      rw [tauSeq_succ_succ]
+    show Tn δ P (k + 1 + 1) D z ≤ Vb P δ z * (fn (k + 2) s + ε * tauSeq (k + 1 + 1) * exp 2 * hfn s)
+    rw [hgoal]
+    have hlz := Real.log_pos hz
+    have hP2 : ∀ p ∈ P, 2 ≤ p := fun p hp => (hP p hp).two_le
+    rcases Nat.mod_two_eq_zero_or_one k with hk | hk
+    · -- `n = k + 2` even: case (a) at `z`
+      have hs2 : 2 ≤ s := by rwa [thr_of_even (by omega : (k + 1 + 1) % 2 = 0)] at hs
+      have hR := Tn_succ_le hP hδ (m := k + 1) (c := c) ih (by omega) (z' := z) hD
+        (fun p hp hpz _ => range_even hD (hP2 p hp) hpz hs2 (by omega))
+      rw [filter_true_of_mem (fun p _ (h : (k + 1 + 1) % 2 = 1) => absurd h (by omega))] at hR
+      have hst := star_bound hP hδ hε0 hdim k hc0 hD hz (by rw [cLow_of_even hk]; exact hs2)
+      have halg := caseA_alg (τ := τ) (E := exp 2) (fm := fn (k + 1) (s - 1))
+        (h1 := hfn (s - 1)) (H := Hfn s) (fs := fn (k + 2) s) hε0 hε hτ0 hk0 hE0 (hfn_nonneg s)
+        (by linarith) (fn_succ_le (by rw [thr_of_odd (by omega)]; linarith))
+        (hfn_sub_one_le hs2) (Hfn_le hs2) (fn_succ_succ_le (by rw [thr_of_even (by omega)]; exact hs2))
+      have hle := mul_le_mul_of_nonneg_left halg hV0
+      unfold phiFn at hst
+      calc Tn δ P (k + 1 + 1) D z ≤ _ := hR
+        _ ≤ _ := hst
+        _ ≤ _ := by rw [hcdef]; exact hle
+    · -- `n = k + 2` odd
+      have hs1 : 1 ≤ s := by rwa [thr_of_odd (by omega : (k + 1 + 1) % 2 = 1)] at hs
+      have hrange : ∀ p ∈ P, (p : ℝ) < z → ((k + 1 + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D) →
+          thr (k + 1) ≤ Real.log D / Real.log p - 1 :=
+        fun p hp _ hc => range_odd (hP2 p hp) (hc (by omega)) (by omega)
+      have hR := Tn_succ_le hP hδ (m := k + 1) (c := c) ih (by omega) (z' := z) hD hrange
+      rcases le_or_gt 3 s with hs3 | hs3
+      · -- case (a) at `z`
+        rw [filter_true_of_mem (fun p hp _ => cube_lt_of_lt hD hz hs3
+          (by have := hP2 p (mem_filter.mp hp).1; omega) (mem_filter.mp hp).2)] at hR
+        have hst := star_bound hP hδ hε0 hdim k hc0 hD hz (by rw [cLow_of_odd hk]; exact hs3)
+        have hs2 : 2 ≤ s := by linarith
+        have halg := caseA_alg (τ := τ) (E := exp 2) (fm := fn (k + 1) (s - 1))
+          (h1 := hfn (s - 1)) (H := Hfn s) (fs := fn (k + 2) s) hε0 hε hτ0 hk0 hE0 (hfn_nonneg s)
+          (by linarith) (fn_succ_le (by rw [thr_of_even (by omega)]; linarith))
+          (hfn_sub_one_le hs2) (Hfn_le hs2)
+          (fn_succ_succ_le (by rw [thr_of_odd (by omega)]; exact hs1))
+        have hle := mul_le_mul_of_nonneg_left halg hV0
+        unfold phiFn at hst
+        calc Tn δ P (k + 1 + 1) D z ≤ _ := hR
+          _ ≤ _ := hst
+          _ ≤ _ := by rw [hcdef]; exact hle
+      · -- case (b): every prime of the recursion lies below `z₃ = D^{1/3}`
+        set z₃ := D ^ ((3 : ℝ)⁻¹) with hz₃def
+        have hz₃ : 1 < z₃ := one_lt_cbrt hD
+        have hz₃z : z₃ ≤ z := (cbrt_le_iff_ratio_le hD hz).mpr hs3.le
+        have hfil : (P.filter (fun p : ℕ => (p : ℝ) < z)).filter
+            (fun p : ℕ => (k + 1 + 1) % 2 = 1 → ((p ^ 3 : ℕ) : ℝ) < D) =
+            P.filter (fun p : ℕ => (p : ℝ) < z₃) := by
+          ext p
+          simp only [mem_filter]
+          have hc : ((p ^ 3 : ℕ) : ℝ) < D ↔ (p : ℝ) < z₃ := by
+            rw [← not_le, ← not_le, hz₃def]
+            push_cast
+            rw [cube_le_iff (by linarith) (Nat.cast_nonneg p)]
+          constructor
+          · rintro ⟨⟨hp, _⟩, h⟩; exact ⟨hp, hc.mp (h (by omega))⟩
+          · rintro ⟨hp, h⟩
+            exact ⟨⟨hp, lt_of_lt_of_le h hz₃z⟩, fun _ => hc.mpr h⟩
+        rw [hfil] at hR
+        have hst := star_bound hP hδ hε0 hdim k hc0 hD hz₃
+          (by rw [cLow_of_odd hk, ratio_cbrt hD])
+        rw [ratio_cbrt hD] at hst
+        unfold phiFn at hst
+        norm_num at hst
+        have hd := hdim z₃ z hz₃ hz₃z
+        rw [ratio_z_cbrt hD hz, ← hsdef] at hd
+        set B := ε * (fn (k + 1) 2 + c * hfn 2) + (1 + ε) * (fn (k + 2) 3 + c * Hfn 3 / 3)
+          with hBdef
+        have hB0 : 0 ≤ B := by
+          have := fn_nonneg (n := k + 1) (by omega) (by norm_num : (0 : ℝ) < 2)
+          have := fn_nonneg (n := k + 2) (by omega) (by norm_num : (0 : ℝ) < 3)
+          have := hfn_nonneg 2
+          have := Hfn_nonneg 3
+          positivity
+        have hfn3 : 3 * fn (k + 2) 3 = s * fn (k + 2) s := by
+          rw [fn_recursion k (by norm_num : (0 : ℝ) < 3), fn_recursion k (by linarith : (0 : ℝ) < s),
+            cLow_of_odd hk, max_eq_left le_rfl, max_eq_right hs3.le]
+        have hh2s : hfn 2 ≤ s * hfn s := by
+          rw [hfn_of_le_two le_rfl]; exact exp_neg_two_le_mul_hfn hs1 hs3.le
+        have halg := caseB_alg (τ := τ) (E := exp 2) (fm := fn (k + 1) 2) (h2 := hfn 2)
+          (H3 := Hfn 3) (fn3 := fn (k + 2) 3) (fs := fn (k + 2) s) hε0 hε hτ0 hk0 hE0
+          (hfn_nonneg s) hs1 (fn_succ_le (by rw [thr_of_even (by omega)]))
+          hh2s (Hfn_three_le hs1 hs3.le) hfn3
+          (fn_succ_succ_le (by rw [thr_of_odd (by omega)]; exact hs1))
+        have hVB := mul_le_mul_of_nonneg_right hd hB0
+        have hle := mul_le_mul_of_nonneg_left halg hV0
+        calc Tn δ P (k + 1 + 1) D z ≤ _ := hR
+          _ ≤ Vb P δ z₃ * B := hst
+          _ ≤ (1 + ε) * (3 / s) * Vb P δ z * B := hVB
+          _ = Vb P δ z * ((1 + ε) * (3 / s) * B) := by ring
+          _ ≤ _ := by rw [hBdef, hcdef]; exact hle
+
 end LinearSieveMain
 
 end PsiQ2
