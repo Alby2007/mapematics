@@ -593,6 +593,120 @@ theorem windowedMaxRestricted_le_of_forall (q x : ℕ) (c : ℕ → ℂ)
 
 end Assembly
 
+section Endpoint
+
+/-! ## WS2 First endpoint: Theorem 26.4 from Corollary 13.4 -/
+
+/-- **Theorem 26.4 from Corollary 13.4.** The frozen
+`smallConductorInput_obligation` (Koukoulopoulos' Theorem 26.4, book page
+281), proved as stated from `corollary13_4_obligation`. The constant is
+uniform over `U`, `V`, `q`, `χ` and `r`.
+
+**Conditional.** The hypothesis is Corollary 13.4, which the book proves from
+Theorem 13.2 and the Siegel–Walfisz theorem and which the project has not
+proved. Its constants are not effective, so neither is the constant here.
+`smallConductorInput_obligation` is reduced, not discharged.
+
+**Route.** The book's sketch, the modification of the second part of the
+proof of Theorem 24.3 (book page 254):
+- open `Λ♭ = (1 ∗ Λ_{>U}) ∗ μ_{>V}` with the Möbius variable innermost;
+- split the Möbius sum by the class `b (mod q)`, which `χ(kℓ) = χ(k)χ(ℓ)`
+  allows directly;
+- apply Corollary 13.4 at the scales `⌊y/k⌋` and `⌊V⌋₊`, with exponent
+  `2(A+C+2)`, modulus exponent `2C+1`, `ε = 1/2` and `m = r`;
+- sum over the `q ≤ (log x)^C` classes and over `k ≤ y` with
+  `|(1 ∗ Λ_{>U})(k)| ≤ log k`.
+
+The case `r = 0` is separate: the sum vanishes. Constant:
+`K = 4·K₁·2^{2(A+C+2)}`, with `K₁` from Corollary 13.4. Threshold:
+`log x ≥ 4W²`, with `W = max(4^C, 32⁴, x₁)`.
+
+Not the Sophie Germain conjecture and not evidence for it. -/
+theorem smallConductorInput_of_corollary13_4 (h : corollary13_4_obligation) :
+    smallConductorInput_obligation := by
+  intro A C hA hC
+  obtain ⟨K₁, hK₁, x₁, hx₁⟩ := h (2 * (A + C + 2)) (2 * C + 1) (1 / 2) (by linarith)
+    (by linarith) (by norm_num) le_rfl
+  obtain ⟨W, hWdef⟩ : ∃ W : ℝ, W = max (max ((4 : ℝ) ^ C) (32 ^ 4)) (x₁ : ℝ) := ⟨_, rfl⟩
+  have h2E : (0 : ℝ) < 2 ^ (2 * (A + C + 2)) := by positivity
+  refine ⟨4 * K₁ * 2 ^ (2 * (A + C + 2)), mul_pos (mul_pos (by norm_num) hK₁) h2E,
+    ⌈Real.exp (4 * W ^ 2)⌉₊, ?_⟩
+  intro x hx U V _hU _hUx hV _hVx q hq1 hqC χ r hrx
+  have hW32 : (32 : ℝ) ^ 4 ≤ W := by
+    rw [hWdef]
+    exact le_trans (le_max_right _ _) (le_max_left _ _)
+  have hW1 : 1 ≤ W := le_trans (by norm_num) hW32
+  have hxe : Real.exp (4 * W ^ 2) ≤ (x : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hx)
+  have hx0 : (0 : ℝ) < x := (Real.exp_pos _).trans_le hxe
+  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Real.log (x : ℝ) := ⟨_, rfl⟩
+  have hLW : 4 * W ^ 2 ≤ L := by
+    rw [hLdef]
+    exact (Real.le_log_iff_exp_le hx0).mpr hxe
+  have hL4 : 4 ≤ L := by nlinarith
+  have hL0 : 0 < L := by linarith
+  have hsqL : W ≤ Real.sqrt L / 2 := by
+    have h2W : 2 * W ≤ Real.sqrt L := by
+      have hs : Real.sqrt ((2 * W) ^ 2) = 2 * W := Real.sqrt_sq (by linarith)
+      rw [← hs]
+      exact Real.sqrt_le_sqrt (by nlinarith)
+    linarith
+  rw [← hLdef] at hV hqC
+  rw [← hLdef]
+  have hV0 : 0 ≤ V := (Real.exp_pos _).le.trans hV
+  have hLA : 0 < L ^ A := Real.rpow_pos_of_pos hL0 A
+  have hLC : 0 < L ^ C := Real.rpow_pos_of_pos hL0 C
+  have hBnn : 0 ≤ 4 * K₁ * 2 ^ (2 * (A + C + 2)) * x / L ^ A :=
+    div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hK₁.le) h2E.le) hx0.le)
+      hLA.le
+  apply windowedMaxRestricted_le_of_forall q x (lambdaFlat U V) χ r _ hBnn
+  intro y hyx
+  rcases Nat.eq_zero_or_pos r with hr0 | hr1
+  · subst hr0
+    rw [restrictedTwistedSum_lambdaFlat_zero, norm_zero]
+    exact hBnn
+  have : NeZero q := ⟨by omega⟩
+  have hrL : (ArithmeticFunction.cardDistinctFactors r : ℝ) ≤ 2 * L := by
+    rw [hLdef]
+    exact cardDistinctFactors_le_two_log r x hr1 hrx
+  have hpow : L ^ (A + C + 2) = L ^ A * L ^ C * L ^ 2 := by
+    rw [Real.rpow_add hL0, Real.rpow_add hL0, show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_natCast]
+  obtain ⟨D, hDdef⟩ : ∃ D : ℝ, D = K₁ * 2 ^ (2 * (A + C + 2)) / (L ^ A * L ^ C * L ^ 2) :=
+    ⟨_, rfl⟩
+  have hD0 : 0 ≤ D := by
+    rw [hDdef]
+    exact div_nonneg (mul_nonneg hK₁.le h2E.le)
+      (mul_nonneg (mul_nonneg hLA.le hLC.le) (pow_nonneg hL0.le 2))
+  have hS : ∀ b s : ℕ, ⌊V⌋₊ ≤ s → |moebiusClassSum q r b s| ≤ D * s := by
+    intro b s hs
+    have hes : Real.exp (Real.sqrt L / 2) ≤ s :=
+      (exp_half_le_floor L V hL4 hV).trans (by exact_mod_cast hs)
+    have hb := abs_moebiusClassSum_le L A C K₁ x₁ q r b s hx₁ hK₁ (by linarith) hC hL0
+      (by rw [← hWdef]; exact hsqL) hq1 hqC hr1 hrL hes
+    rw [hpow] at hb
+    calc |moebiusClassSum q r b s|
+        ≤ K₁ * 2 ^ (2 * (A + C + 2)) * s / (L ^ A * L ^ C * L ^ 2) := hb
+      _ = D * s := by
+          rw [hDdef]
+          ring
+  have hE0 : 0 ≤ 2 * L ^ C * D := mul_nonneg (mul_nonneg (by norm_num) hLC.le) hD0
+  have hM : ∀ t : ℕ, ‖moebiusPart q V χ r t‖ ≤ (2 * L ^ C * D) * t := fun t =>
+    norm_moebiusPart_le q V hV0 χ r (L ^ C) D hD0 hqC hS t
+  have hmain := norm_restrictedTwistedSum_lambdaFlat_le q y x U V χ r _ hE0 hyx hM
+  rw [← hLdef] at hmain
+  have hne1 : L ≠ 0 := hL0.ne'
+  have hne2 : L ^ A ≠ 0 := hLA.ne'
+  have hne3 : L ^ C ≠ 0 := hLC.ne'
+  have hfac : 0 ≤ 2 * L ^ C * D * L * x := mul_nonneg (mul_nonneg hE0 hL0.le) hx0.le
+  calc _ ≤ 2 * L ^ C * D * L * x * (1 + L) := hmain
+    _ ≤ 2 * L ^ C * D * L * x * (2 * L) := mul_le_mul_of_nonneg_left (by linarith) hfac
+    _ = 4 * K₁ * 2 ^ (2 * (A + C + 2)) * x / L ^ A := by
+        rw [hDdef]
+        field_simp
+        ring
+
+end Endpoint
+
 end SmallConductor
 
 end
