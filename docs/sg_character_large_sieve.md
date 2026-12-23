@@ -7650,3 +7650,142 @@ it is conditional on three named hypotheses, none proved in this project. It is
 not a statement about Sophie Germain primes, for which `2p + 1` must be prime,
 and not evidence for their infinitude. The Brun survivor bound remains the
 project's only unconditional lower-bound result.
+
+## §33 Brief 76 — the switched distribution from Siegel–Walfisz
+
+Brief 76 derives `switchedDistribution_obligation` (Brief 75) from
+`siegelWalfisz_obligation`, through the chapter-26 machinery already in the
+library: the character expansion and the primitive reduction of Brief 65, the
+regrouping `φ(dl) ⩾ φ(d)φ(l)`, and the corrected type-II estimate
+`typeIICharacterSumCorrected_holds` (Theorem 24 of the paper, Koukoulopoulos
+ch. 26 for the method). Composed with Brief 75's endpoint, Chen's argument for
+`2p + 1` then rests on two named hypotheses, `linearSieve_obligation` and
+`siegelWalfisz_obligation`.
+
+Everything stays **conditional**. Neither the linear sieve nor Siegel–Walfisz
+is proved here, and Siegel–Walfisz is ineffective (Siegel's theorem), so no
+constant downstream of it is effective. The analogue of Chen's theorem for
+`2p + 1` is known; this is the textbook argument formalised, not new, and it
+is not evidence about Sophie Germain primes. The Brun survivor bound remains
+the project's only unconditional lower bound.
+
+### §33.1 The paper proof (WS0)
+
+Notation: `x` large, `z = ⌈x^{1/10}⌉`, `y = ⌈x^{997/3000}⌉`, `N = 4x + 3`, the
+window `W = [2x + 3, 4x + 2]` (the library's `switchedValues x`), `Y = 4x + 2`,
+`D = x^{499/1000}`, `R = ⌊D⌋`, `Q = 2R`.
+
+**1. The factorisation.** For `m ∈ W`,
+`a_j(m) = Σ_{kn = m} α_j(k) β(n)` exactly, where
+- `α₀(k) = #{(p₁, p₂) primes : p₁p₂ = k, z ⩽ p₁ < y ⩽ p₂, p₁p₂² ⩽ N}`,
+- `α₁(k) = #{(p₁, p₂) primes : p₁p₂ = k, y ⩽ p₁ ⩽ p₂, p₁p₂² ⩽ N}`,
+- `β(n) = 1` if `n` is prime and `n ⩾ z`, else `0`.
+
+The map `(p₁, p₂, p₃) ↦ (k = p₁p₂, (p₁, p₂), p₃ = m/k)` is a bijection from the
+triples of `T_j` with product `m` onto the pairs `(k ∣ m, (p₁, p₂))` with
+`β(m/k) = 1`. The constraints `p_i ⩽ m` in `chenTriples*` are automatic, since
+every `p_i ⩾ 1`. There is no constraint linking `p₃` to `p₂`.
+
+`α_j(k) ⩽ 1`: both ranges force `p₁ ⩽ p₂`, so `p₁` is the least prime factor
+of `k` and `p₂ = k/p₁`. (So the bound `|α_j| ⩽ 2` asked for holds with room.)
+
+**Supports.** From `p₁ ⩽ p₂`, `k³ = p₁³p₂³ ⩽ p₁²p₂⁴ = (p₁p₂²)² ⩽ N²`, so
+`k ⩽ N^{2/3} = (4x + 3)^{2/3} ⩽ 4x^{2/3}` for both `j`. Below:
+- `j = 0`: `k ⩾ zy ⩾ x^{1/10 + 997/3000} = x^{1297/3000} ≈ x^{0.4323}`, so
+  `n = m/k ∈ [(2x + 3)/(4x + 3)^{2/3}, (4x + 2)/x^{0.4323}] ⊂ [0.54·x^{1/3}, 6x^{0.5677}]`.
+- `j = 1`: `k ⩾ y² ⩾ x^{1994/3000} ≈ x^{0.6647}`, so
+  `n ∈ [0.54·x^{1/3}, 6x^{0.3353}]`.
+
+So for both `j` the support of `α_j` lies in `[x^{2/5}, 4x^{2/3}]`, the uniform
+range used in the Lean proof, and on the window `n ⩾ 0.54·x^{1/3} > z`, so the
+condition `n ⩾ z` inside `β` is automatic there.
+
+**2. The expansion.** Every `m` with `a_j(m) ≠ 0` is a product of primes
+`⩾ z ⩾ 3`, hence odd, so `(m, r) = 1 ⟺ (m, 2r) = 1` on the support. With
+`q = 2r` and `F_j = a_j·1_W`,
+`switchedClass − switchedWCoprime/φ(2r) = Δ(F_j; Y, q, 1)`, the library's
+`apDiscrepancy` at the class `1`. The character expansion (Brief 65,
+`apDiscrepancy_eq_sum_nontrivial_characters`) gives exactly
+`Δ(q) = (1/φ(q)) Σ_{χ ≠ χ₀} χ̄(1) Σ_{m ⩽ Y} F_j(m)χ(m)`, with `χ̄(1) = 1`. The
+principal character drops out exactly; it is not bounded.
+
+**3. Primitive reduction and regrouping.** Each `χ (mod q)` is induced by a
+unique primitive `ξ (mod d)`, `d ∣ q` (Brief 54,
+`sum_characters_eq_primitive_sources`). With `l = q/d`,
+`χ(m) = ξ(m)·1_{(m, l) = 1}` (Brief 65, `restrictedTwistedSum_changeLevel`), and
+`χ = χ₀` exactly when `d = 1`. So, writing
+`P(d, l) = Σ*_{ξ (mod d)} |Σ_{m ⩽ Y, (m, l) = 1} F_j(m)ξ(m)|` for `d ⩾ 2` and
+`P(1, l) = 0`:
+- `|Δ(q)| ⩽ (1/φ(q)) Σ_{d ∣ q} P(d, q/d)`;
+- `Σ_{q ⩽ Q} |Δ(q)| ⩽ Σ_{l ⩽ Q} (1/φ(l)) Σ_{d ⩽ Q/l} P(d, l)/φ(d)`
+  (`φ(dl) ⩾ φ(d)φ(l)`, Brief 65 `sum_inv_totient_sum_divisors_le`);
+- `Σ_{l ⩽ Q} 1/φ(l) ⩽ e(1 + log Q)` (Brief 54).
+
+Since `r ↦ q = 2r` maps the squarefree `r ⩽ R` injectively into `q ⩽ Q` and the
+terms are nonnegative, `switchedRemSum j x ⩽ Σ_{q ⩽ Q} |Δ(q)|`.
+
+**4. Small conductors, `2 ⩽ d ⩽ L = (log x)^B`.** Here `ξ ≠ χ₀`. Since
+`(m, l) = 1 ⟺ (k, l) = 1 ∧ (n, l) = 1` for `m = kn` and `ξ(kn) = ξ(k)ξ(n)`,
+`Σ_{m ∈ W, (m,l)=1} a_j(m)ξ(m) = Σ_{(k,l)=1} α_j(k)ξ(k) Σ_{kn ∈ W, (n,l)=1} β(n)ξ(n)`.
+For `k` in the support the inner sum runs over primes `p ∈ ((2x + 2)/k, (4x + 2)/k]`
+with `p ∤ l`. Write `πξ(T) = Σ_{p ⩽ T} ξ(p)`. Since `Σ_{a (mod d)} ξ(a) = 0`,
+`πξ(T) = Σ_{a ∈ (ℤ/d)^×} ξ(a)(π(T; d, a) − li(T)/φ(d))`, so by Siegel–Walfisz
+`|πξ(T)| ⩽ φ(d)·C·T·exp(−c√(log T))` for `T ⩾ T₀`, `d ⩽ (log T)^{B+1}`.
+- Both endpoints satisfy `T ⩾ (2x + 2)/(4x^{2/3}) ⩾ x^{1/4}`, so
+  `log T ⩾ (log x)/4`, and `(log x)^B ⩽ ((log x)/4)^{B+1}` once
+  `log x ⩾ 4^{B+1}`. The modulus cap holds at both endpoints, which are
+  `⩾ T₀` for large `x`.
+- The primes dividing `l` number at most `ω(l) ⩽ log₂ l ⩽ log₂ x`
+  (`2^{ω(l)} ⩽ l`, Brief 66).
+
+So `|inner| ⩽ 2L·C·(Y/k)·exp(−(c/2)√(log x)) + 2 log₂ x`. Summing over
+`k ⩽ 4x^{2/3}` with `|α_j| ⩽ 1` and `Σ_{k ⩽ K} 1/k ⩽ 1 + log K`, then over the
+`φ(d)` primitive characters (absorbed by `1/φ(d)`) and the `⩽ L` conductors,
+the small-conductor part of `Σ_{d ⩽ Q/l} P(d, l)/φ(d)` is at most
+`L(2LC·Y(1 + log 4x^{2/3})·exp(−(c/2)√(log x)) + 8x^{2/3} log₂ x)`, which is
+`O_A(x/(log x)^{A+2})`, since `exp(−(c/2)√(log x))` beats every power of `log x`.
+
+**5. Large conductors, `d > L`.** Split `d` into shells `(2^{i−1}, 2^i]` and
+`k` into dyadic blocks `(2^b, 2^{b+1}]` (block index `b + 1 = ⌈log₂ k⌉`, at most
+`⌈log₂ Y⌉ ⩽ 3 log Y` blocks). On block `b` put `f_b = α_j·1_{block}·1_{(·,l)=1}`,
+supported in `[1, M]`, `M = 2^{b+1}`, and `g_b = β·1_{(·,l)=1}·1_{· ⩽ N_b}`,
+supported in `[1, N_b]`, `N_b = ⌊Y/2^b⌋`. For `m = kn ⩽ Y` with `k > 2^b`,
+`n ⩽ N_b` automatically, so on `[1, Y]`
+`F_j(m)1_{(m,l)=1} = 1_W(m)·Σ_b (f_b ∗ g_b)(m)`. The window is a difference of
+two truncations, `Σ_{m ∈ W} = Σ_{m ⩽ Y} − Σ_{m ⩽ 2x+2}`, so each block costs at
+most twice the maximal truncated sum. Theorem 24 at level `2^i` gives, per block,
+`150(√(MN_b) + 2^i√M + 2^i√N_b + 4^i)·log Y·‖f_b‖₂‖g_b‖₂`, with
+- `‖f_b‖₂² ⩽ 2^b` (and `0` unless the block meets the support), `‖g_b‖₂² ⩽ N_b`,
+  `2^b N_b ⩽ Y`, so `‖f_b‖₂‖g_b‖₂ ⩽ √Y` and `√(MN_b) ⩽ √(2Y)`;
+- on a block meeting the support, `2^b < 4x^{2/3}` and `2^{b+1} ⩾ x^{2/5}`, so
+  `√M ⩽ √(8x^{2/3})` and `√N_b ⩽ √(2Y/x^{2/5})`.
+
+With `1/φ(d) ⩽ (d/φ(d))/2^{i−1}` on the shell, the shell contributes at most
+`600·⌈log₂ Y⌉·log Y·(2Y/L + 2√(4x^{2/3}Y) + 2Y/x^{1/5} + 2^i√Y)`. Against `x`:
+- `Y/2^i < Y/L ⩽ 6x/(log x)^B` (as `2^i ⩾ d > L`);
+- `√(x^{2/3}·Y) ⩽ 3x^{5/6}` (the spec's `x^{0.84}`);
+- `Y/x^{1/5} ⩽ 6x^{4/5}` (the spec's `x^{0.79}` is the `j = 0` value with
+  `k ⩾ x^{0.4323}`; the uniform `k ⩾ x^{2/5}` gives `x^{0.8}`, still a power
+  saving);
+- `2^i√Y ⩽ 2Q√Y ⩽ 4x^{499/1000}·√(6x) ⩽ 10x^{999/1000}`.
+
+There are at most `3 log Y` shells (since `Q ⩽ Y`), and `Σ_i 2^i ⩽ 4Q`. So the
+large-conductor part of `Σ_{d ⩽ Q/l} P(d, l)/φ(d)` is
+`≪ (log x)^3(x/(log x)^B + x^{999/1000})`, uniformly in `l`.
+
+**6. Assembly.** Multiplying by `e(1 + log Q) ⩽ 2e log x`,
+`switchedRemSum j x ≪_B x/(log x)^{B−4} + (log x)^4 x^{999/1000} + (small)`.
+Take `B = A + 5`. The first term is `⩽ x/(3(log x)^A)` once `log x` beats the
+constant, the second is `⩽ x/(3(log x)^A)` eventually, and the third likewise.
+So `switchedRemSum j x ⩽ x/(log x)^A` eventually, for each `j` and every `A > 0`,
+which is `switchedDistribution_obligation` as registered, with nothing weakened.
+Every step closes; nothing here needs an input beyond `siegelWalfisz_obligation`
+and the library.
+
+**Lean shape (WS1).** The large- and small-conductor steps are proved once, for
+a general window convolution `c = 1_{[Y₁, Y]}·(α ∗ β)` with `|α|, |β| ⩽ 1`,
+`α` supported in `[K₀, K₁]` (with `k ⩾ 2`), and a small-conductor hypothesis on
+`β` stated as a hypothesis, not a new obligation:
+`|Σ_{Y₁ ⩽ kn ⩽ Y, (n,l)=1} β(n)ξ(n)| ⩽ κY/k + λ` for `2 ⩽ d ⩽ L`, `ξ ≠ χ₀`,
+`l ⩽ Q` and `k` in the support of `α`. WS2 supplies that hypothesis for primes
+from Siegel–Walfisz; WS3 supplies the factorisation and the supports.
