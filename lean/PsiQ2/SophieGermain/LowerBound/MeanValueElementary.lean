@@ -1851,6 +1851,172 @@ theorem exercise14_8_linear (k : ℕ) (hk : k = 1 ∨ k = 2) (A : ℝ) (hA : (k 
 
 end Endpoint
 
+
+section KappaZero
+
+/-! ## The case `κ = 0` of `theorem13_2_obligation`
+
+`theorem13_2_obligation` (Brief 67, frozen) quantifies over `κ` with the side condition
+`κ = 0 ∨ κ = −1`. `theorem13_2_case κ` is its body at one value of `κ`, and
+`theorem13_2_obligation_iff` shows the obligation is exactly the conjunction of the two
+cases. `theorem13_2_kappa_zero` proves the case `κ = 0` with no hypothesis; the obligation
+itself stays open until the case `κ = −1` is proved. -/
+
+/-- The body of `theorem13_2_obligation` at a fixed `κ`. -/
+def theorem13_2_case (κ : ℤ) : Prop :=
+  ∀ (ε : ℝ) (J : ℕ) (C : ℝ → ℝ), 0 < ε → 1 ≤ J →
+    ∃ K : ℝ, ∀ (f : ArithmeticFunction ℂ) (Q : ℝ), f.IsMultiplicative → 2 ≤ Q →
+      (∀ n : ℕ, ‖f n‖ ≤ 1) →
+      (∀ A : ℝ, 0 < A → ∀ x : ℝ, Q ≤ x →
+        ‖∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ) -
+            (κ : ℂ) * (x : ℂ)‖ ≤ C A * x / Real.log x ^ A) →
+      ∀ x : ℕ, Real.exp (Real.log Q ^ (1 + ε)) ≤ x →
+        ‖∑ n ∈ Finset.Icc 1 x, f n‖ ≤
+          K * x * Real.log Q ^ (J + 1) / Real.log x ^ ((J : ℝ) + 1 - κ)
+
+/-- **The instance lemma**: the frozen obligation is exactly its two cases `κ = 0` and
+`κ = −1`. -/
+theorem theorem13_2_obligation_iff :
+    MoebiusProgressions.theorem13_2_obligation ↔
+      theorem13_2_case 0 ∧ theorem13_2_case (-1) := by
+  unfold MoebiusProgressions.theorem13_2_obligation theorem13_2_case
+  constructor
+  · intro h
+    exact ⟨fun ε J C hε hJ => h ε J 0 C hε hJ (Or.inl rfl),
+      fun ε J C hε hJ => h ε J (-1) C hε hJ (Or.inr rfl)⟩
+  · rintro ⟨h0, h1⟩ ε J κ C hε hJ hκ
+    rcases hκ with rfl | rfl
+    · exact h0 ε J C hε hJ
+    · exact h1 ε J C hε hJ
+
+/-- The prime sum below `Q`: `|Σ_{p⩽x} f(p) log p| ⩽ θ(x) ⩽ (log 4) x` when `|f| ⩽ 1`. -/
+theorem norm_prime_sum_le_log4 (f : ArithmeticFunction ℂ) (hf1 : ∀ n : ℕ, ‖f n‖ ≤ 1)
+    (x : ℝ) (hx : 0 ≤ x) :
+    ‖∑ p ∈ (Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ ≤ Real.log 4 * x := by
+  have hset : (Icc 1 ⌊x⌋₊).filter Nat.Prime = (Icc 0 ⌊x⌋₊).filter Nat.Prime := by
+    ext p
+    simp only [mem_filter, mem_Icc]
+    constructor
+    · rintro ⟨⟨-, h⟩, hp⟩
+      exact ⟨⟨Nat.zero_le _, h⟩, hp⟩
+    · rintro ⟨⟨-, h⟩, hp⟩
+      exact ⟨⟨hp.one_lt.le, h⟩, hp⟩
+  refine (norm_sum_le _ _).trans ?_
+  calc ∑ p ∈ (Icc 1 ⌊x⌋₊).filter Nat.Prime, ‖f p * (Real.log p : ℂ)‖
+      ≤ ∑ p ∈ (Icc 1 ⌊x⌋₊).filter Nat.Prime, Real.log p := by
+        refine sum_le_sum fun p _ => ?_
+        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.log_natCast_nonneg p)]
+        exact mul_le_of_le_one_left (Real.log_natCast_nonneg p) (hf1 p)
+    _ = Chebyshev.theta x := by rw [Chebyshev.theta_eq_sum_Icc, hset]
+    _ ≤ Real.log 4 * x := Chebyshev.theta_le_log4_mul_x hx
+
+/-- **The case `κ = 0` of Theorem 13.2** (Koukoulopoulos, GSM 203, Theorem 13.2 at `k = 1`,
+`κ = 0`), proved with no hypothesis. This is the body of `theorem13_2_obligation` with `κ`
+instantiated to `0`; `theorem13_2_case_zero` restates it as `theorem13_2_case 0`.
+
+The proof: below `Q` the prime sum is at most `θ(x) ⩽ (log 4)x`, so Exercise 14.8 (`k = 1`,
+`A = J + 1`) applies with `M = |C(J+1)| + (log 4)(log Q)^{J+1}`; its constant is linear in
+`M`, and `(log Q)^{J+1} ⩾ (log 2)^{J+1}` absorbs the part not proportional to
+`(log Q)^{J+1}`. `K` depends only on `J` and `C`. The conclusion holds for every `x ⩾ 2`,
+which covers the obligation's range `x ⩾ exp((log Q)^{1+ε})`.
+
+Unconditional and elementary. It says nothing about the distribution of primes: its
+hypothesis is that the prime sum is small. `theorem13_2_obligation` stays open; its case
+`κ = −1` is not proved here. -/
+theorem theorem13_2_kappa_zero :
+    ∀ (ε : ℝ) (J : ℕ) (C : ℝ → ℝ), 0 < ε → 1 ≤ J →
+      ∃ K : ℝ, ∀ (f : ArithmeticFunction ℂ) (Q : ℝ), f.IsMultiplicative → 2 ≤ Q →
+        (∀ n : ℕ, ‖f n‖ ≤ 1) →
+        (∀ A : ℝ, 0 < A → ∀ x : ℝ, Q ≤ x →
+          ‖∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ) -
+              ((0 : ℤ) : ℂ) * (x : ℂ)‖ ≤ C A * x / Real.log x ^ A) →
+        ∀ x : ℕ, Real.exp (Real.log Q ^ (1 + ε)) ≤ x →
+          ‖∑ n ∈ Finset.Icc 1 x, f n‖ ≤
+            K * x * Real.log Q ^ (J + 1) / Real.log x ^ ((J : ℝ) + 1 - ((0 : ℤ) : ℝ)) := by
+  intro ε J C hε hJ
+  have hJ0 : (0 : ℝ) ≤ J := Nat.cast_nonneg J
+  obtain ⟨c₁, c₂, hc₁, hc₂, hex⟩ :=
+    exercise14_8_linear 1 (Or.inl rfl) ((J : ℝ) + 1) (by push_cast; linarith)
+  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hl₀ : 0 < Real.log 2 ^ (J + 1) := pow_pos hl2 _
+  refine ⟨c₁ * Real.log 4 + (c₁ * |C ((J : ℝ) + 1)| + c₂) / Real.log 2 ^ (J + 1), ?_⟩
+  intro f Q hf hQ hf1 hpr x hx
+  have hlQ2 : Real.log 2 ≤ Real.log Q := Real.log_le_log two_pos hQ
+  have hlQ : 0 < Real.log Q := hl2.trans_le hlQ2
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  have hLA : Real.log Q ^ ((J : ℝ) + 1) = Real.log Q ^ (J + 1) := by
+    exact_mod_cast Real.rpow_natCast (Real.log Q) (J + 1)
+  -- the size of the prime sum for every x ≥ 2
+  have hM : 0 ≤ |C ((J : ℝ) + 1)| + Real.log 4 * Real.log Q ^ ((J : ℝ) + 1) :=
+    add_nonneg (abs_nonneg _) (mul_nonneg hlog4 (Real.rpow_nonneg hlQ.le _))
+  have hτ : ∀ n, ‖f n‖ ≤ (tauK 1 n : ℝ) := by
+    intro n
+    rcases Nat.eq_zero_or_pos n with (rfl | hn)
+    · rw [ArithmeticFunction.map_zero, norm_zero]
+      exact tauK_nonneg 1 0
+    · rw [tauK_one_apply hn.ne']
+      exact hf1 n
+  have hprime : ∀ y : ℝ, 2 ≤ y →
+      ‖∑ p ∈ (Finset.Icc 1 ⌊y⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ ≤
+        (|C ((J : ℝ) + 1)| + Real.log 4 * Real.log Q ^ ((J : ℝ) + 1)) * y /
+          Real.log y ^ ((J : ℝ) + 1) := by
+    intro y hy
+    have hly : 0 < Real.log y := Real.log_pos (by linarith)
+    have hPy := Real.rpow_pos_of_pos hly ((J : ℝ) + 1)
+    by_cases hyQ : Q ≤ y
+    · have h := hpr ((J : ℝ) + 1) (by linarith) y hyQ
+      rw [Int.cast_zero, zero_mul, sub_zero] at h
+      refine h.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by linarith))
+        hPy.le)
+      have := le_abs_self (C ((J : ℝ) + 1))
+      have := mul_nonneg hlog4 (Real.rpow_nonneg hlQ.le ((J : ℝ) + 1))
+      linarith
+    · rw [not_le] at hyQ
+      rw [le_div_iff₀ hPy]
+      have hθ := norm_prime_sum_le_log4 f hf1 y (by linarith)
+      have hyy : Real.log y ^ ((J : ℝ) + 1) ≤ Real.log Q ^ ((J : ℝ) + 1) :=
+        Real.rpow_le_rpow hly.le (Real.log_le_log (by linarith) hyQ.le) (by linarith)
+      have hy0 : 0 ≤ y := by linarith
+      calc ‖∑ p ∈ (Finset.Icc 1 ⌊y⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ *
+            Real.log y ^ ((J : ℝ) + 1)
+          ≤ (Real.log 4 * y) * Real.log Q ^ ((J : ℝ) + 1) :=
+            mul_le_mul hθ hyy hPy.le (mul_nonneg hlog4 hy0)
+        _ ≤ (|C ((J : ℝ) + 1)| + Real.log 4 * Real.log Q ^ ((J : ℝ) + 1)) * y := by
+            have := mul_nonneg (abs_nonneg (C ((J : ℝ) + 1))) hy0
+            nlinarith
+  -- x ≥ 2
+  have hx2 : 2 ≤ x := by
+    have hpos : 0 < Real.log Q ^ (1 + ε) := Real.rpow_pos_of_pos hlQ _
+    have h1 : (1 : ℝ) < x := lt_of_lt_of_le (Real.one_lt_exp_iff.mpr hpos) hx
+    have : 1 < x := by exact_mod_cast h1
+    omega
+  have h := hex f _ hf hM hτ hprime x hx2
+  have hx0 : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  have hlx : 0 < Real.log x := Real.log_pos (by exact_mod_cast (by omega : 1 < x))
+  rw [show ((J : ℝ) + 1 - ((1 : ℕ) : ℝ) + 1) = (J : ℝ) + 1 by push_cast; ring] at h
+  rw [show ((J : ℝ) + 1 - ((0 : ℤ) : ℝ)) = (J : ℝ) + 1 by push_cast; ring]
+  have hPx := Real.rpow_pos_of_pos hlx ((J : ℝ) + 1)
+  refine h.trans ?_
+  rw [div_le_div_iff_of_pos_right hPx]
+  have hLp : Real.log 2 ^ (J + 1) ≤ Real.log Q ^ (J + 1) := pow_le_pow_left₀ hl2.le hlQ2 _
+  have hX0 : 0 ≤ c₁ * |C ((J : ℝ) + 1)| + c₂ := add_nonneg (mul_nonneg hc₁ (abs_nonneg _)) hc₂
+  have habs : c₁ * |C ((J : ℝ) + 1)| + c₂ ≤
+      (c₁ * |C ((J : ℝ) + 1)| + c₂) / Real.log 2 ^ (J + 1) * Real.log Q ^ (J + 1) := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hl₀]
+    exact mul_le_mul_of_nonneg_left hLp hX0
+  have hK : c₁ * (|C ((J : ℝ) + 1)| + Real.log 4 * Real.log Q ^ ((J : ℝ) + 1)) + c₂ ≤
+      (c₁ * Real.log 4 + (c₁ * |C ((J : ℝ) + 1)| + c₂) / Real.log 2 ^ (J + 1)) *
+        Real.log Q ^ (J + 1) := by
+    rw [hLA]
+    nlinarith
+  have := mul_le_mul_of_nonneg_right hK hx0
+  nlinarith
+
+/-- `theorem13_2_kappa_zero` is `theorem13_2_case 0`: the two statements are the same term. -/
+theorem theorem13_2_case_zero : theorem13_2_case 0 := theorem13_2_kappa_zero
+
+end KappaZero
+
 end MeanValueElementary
 
 end
