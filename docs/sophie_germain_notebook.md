@@ -3022,6 +3022,43 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 78 — the linear sieve, part 2: the functions `f_n`, their support and their decay
+
+**Unconditional: for `h` and `H` of Bordignon–Johnston–Starichkova,
+`H(s) ⩽ 0.9607·s·h(s)` for `s ⩾ 2`, and the functions `f_n` vanish on
+`[n + 2, ∞)` and satisfy `f_n ⩽ 2e²·0.9607^{n−1}·h`** (`Hfn_le`, `Hfn_three_le`,
+`hfn_sub_one_le`, `fn_eq_zero`, `fn_recursion`, `fn_le_of_odd`,
+`fn_le_of_even`, `fn_summable_and_tsum_le`).
+
+The honesty frame, in full:
+- No obligation changes status. `linearSieve_obligation` stays open; this is
+  the second stage (B1–B6) of its proof.
+- These are statements about explicit real functions. They say nothing yet
+  about sifted sets. The functions `𝔽` and `𝕗` and the constant `2e^γ` are
+  Briefs 79–80.
+- The `P₂` endpoint for `2p + 1` is still conditional on
+  `linearSieve_obligation` and `siegelWalfisz_obligation`, neither proved here.
+- Nothing here is new, nothing here is about Sophie Germain primes, and the
+  Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§35.1): B1–B6 checked against [BJS] (7), (15)–(18) and Lemmas 8–10,
+  with what [BJS] proves and what it cites, and the cited proofs written out.
+  - The single Stage-D ratio `κ + (4e/3 + κ)ε` exceeds `1` at `ε = 1/100`
+    (`1.00655`), as the reviewer found. §34.2 and the plan now use
+    `ε ⩽ 1/150`.
+  - Two source notes on [BJS] Lemmas 9 and 12 are in `docs/corrections.md`.
+  - The sanity script `scripts/linear_sieve_fn_check.py` (evidence only) finds
+    the series within `2.1·10⁻⁶` of the registered closed forms.
+- **WS1–WS2** (`LinearSieveFn.lean`, unconditional): `h`, `H`, `E₁(3)`, B4, B5
+  and (26); the `f_n`, one induction for their support, nonnegativity,
+  continuity and monotonicity; the recursion; the decay; and the summability.
+  - The tight case of B5 is `s = 2`, with slack `4.6·10⁻⁶`. It is closed by a
+    degree-8 Taylor bound for `E₁(3)` and a monomial-wise polynomial
+    inequality in `e^{−1}` (§35.2).
+- **Audit**: eight headlines in `Audit/ObligationAuditBrief78.lean`, all with no
+  premises. No status changed.
+
 ## Brief 77 — the linear sieve, part 1: the source, the blueprint, and Rosser's weights
 
 **Unconditional: Rosser's weights at `β = 2` satisfy the sandwich

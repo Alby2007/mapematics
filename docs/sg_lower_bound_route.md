@@ -1139,6 +1139,20 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5af Bridge note (2026-12-23, Brief 78)
+
+Brief 78 is the second stage of the proof of the linear sieve. For `h` and `H`
+of Bordignon–Johnston–Starichkova, the bounds `h(s − 1) ⩽ (4e/3)h(s)` and
+`H(s) ⩽ 0.9607·s·h(s)` are machine-checked, unconditionally, by exact rational
+enclosures (`LinearSieveFn.lean`). So are the support, the recursion and the
+geometric decay `f_n ⩽ 2e²·0.9607^{n−1}·h` of the functions `f_n`. The
+blueprint check found that the single Stage-D ratio needs `ε ⩽ 1/150`, not
+`1/100`; §34.2 and `docs/linear_sieve_plan.md` are corrected. No obligation
+changed status: `linearSieve_obligation` and `siegelWalfisz_obligation` stay
+open, and the `P₂` endpoint for `2p + 1` is still conditional on both. Nothing
+here is new, and nothing here is about Sophie Germain primes. Details: §35.
+Pointer note only.
+
 ### 4.5ae Bridge note (2026-12-23, Brief 77)
 
 Brief 77 began the proof of the linear sieve. The named source (Motohashi's

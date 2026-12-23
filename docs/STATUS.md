@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 77.
+Sophie Germain paper. It is a living document, current at Brief 78.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -149,6 +149,22 @@ about primes by itself.
   `X·G⁻ − R ⩽ S(a, P) ⩽ X·G⁺ + R`, with `R` the remainder sum over `d < D`.
 - These are the first stage of the proof of `linearSieve_obligation`, which
   **stays open**. The analytic part, the size of `G±`, is later work
+  (`docs/linear_sieve_plan.md`).
+
+**The functions `f_n` and their decay (Brief 78).** Unconditional.
+
+- `hfn_sub_one_le`, `Hfn_le`, `Hfn_three_le`
+  (`SophieGermain/LowerBound/LinearSieveFn.lean`): for `h` of [BJS] (7) and
+  `H(s) = ∫_s^∞ h(t − 1) dt`, `h(s − 1) ⩽ (4e/3)h(s)` and
+  `H(s) ⩽ 0.9607·s·h(s)` for `s ⩾ 2`, and `H(3) ⩽ 0.9214·s·h(s)` on `[1, 3]`.
+  These are proved by exact rational enclosures, including a bound for
+  `E₁(3) = ∫_3^∞ e^{−u}/u du`.
+- `fn_eq_zero`, `fn_recursion`, `fn_le_of_odd`, `fn_le_of_even`,
+  `fn_summable_and_tsum_le` (same file): the functions `f_n` of [BJS]
+  (15)–(17) vanish on `[n + 2, ∞)`, satisfy the recursion with `∫^∞`, and decay
+  like `f_n ⩽ 2e²·0.9607^{n−1}·h`, so `Σ f_n` converges.
+- These are the second stage of the proof of `linearSieve_obligation`, which
+  **stays open**. The functions `𝔽`, `𝕗` and the constant `2e^γ` are later work
   (`docs/linear_sieve_plan.md`).
 
 **The margin with explicit densities, the dyadic decomposition and the
@@ -421,6 +437,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 37 | `chenMain_lower`, `chenSmall_upper`, `chenMainSmall_combined`, with `two_chenMargin_eq` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
 | (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
+| (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
 ## 5. What is not claimed

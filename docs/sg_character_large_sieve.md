@@ -8590,3 +8590,88 @@ reaches the registered closed forms. Neither stop rule applies.
 - Each `∫_0^1 u^k e^{−u} du` is evaluated exactly as `k!(1 − e^{−1}Σ_{j⩽k} 1/j!)`.
 - On `[11, ∞)`, `1/t ⩽ 1/11`.
 - `e^{−1}` is enclosed by mathlib's nine-digit bounds for `e`.
+
+### §35.2 The endpoints (WS1–WS2)
+
+`lean/PsiQ2/SophieGermain/LowerBound/LinearSieveFn.lean`, namespace
+`PsiQ2.LinearSieveFn`. It is unconditional: no declaration assumes a named
+hypothesis. `κ = 9607/10000` and `κ̃ = 9214/10000` are exact rationals.
+
+**WS1: `h`, `H` and B4–B5.**
+- `hfn s = e^{−max(s,2)}·3/max(s,3)` is `h` of [BJS] (7). `hfn_of_le_two`,
+  `hfn_of_mem` and `hfn_of_ge` give its three pieces. `hfn_continuous`,
+  `hfn_pos` and `hfn_le_exp_neg` give continuity, positivity and `h(s) ⩽ e^{−s}`.
+- `Hfn s = ∫_{s−1}^∞ h(u) du`, which is `∫_s^∞ h(t − 1) dt` after the
+  substitution `u = t − 1`. `Etail = ∫_3^∞ e^{−u}/u du`.
+- `Hfn_eq_of_le_three`: `H(s) = (3 − s)e^{−2} + (e^{−2} − e^{−3}) + 3E` for
+  `s ⩽ 3`.
+- **B4** `hfn_sub_one_le`: `h(s − 1) ⩽ (4e/3)·h(s)` for `s ⩾ 2`.
+- **B5** `Hfn_le`: `H(s) ⩽ κ·s·h(s)` for `s ⩾ 2`.
+- **(26)** `Hfn_three_le`: `H(3) ⩽ κ̃·s·h(s)` for `1 ⩽ s ⩽ 3`.
+
+**The enclosures.** Everything numerical is closed by `norm_num`, `linarith`
+or `nlinarith` against exact rationals. Nothing is evaluated by the compiler.
+- `e`: mathlib's `Real.exp_one_gt_d9` and `Real.exp_one_lt_d9`
+  (`2.7182818283 < e < 2.7182818286`). `exp_neg_one_mem` derives
+  `0.36787944 ⩽ e^{−1} ⩽ 0.36787945` from them.
+- `E₁(3)`: `three_Etail_le`, `3E ⩽ e^{−3} − 2(1 − κ)e^{−2}`.
+  - `Etail_le_sum` splits `[3, ∞)` into eight unit intervals and the tail
+    `[11, ∞)` (`tail_le`, `∫_{11}^∞ e^{−u}/u ⩽ e^{−11}/11`).
+  - On each unit interval, `1/u ⩽ taylorInv a u`, the alternating Taylor
+    polynomial of degree 8 at `a` (`inv_le_taylorInv`, from
+    `taylorInv a u·u = 1 + ((u − a)/a)^9`, giving `piece_le`).
+  - The moments `mom k = ∫_0^1 x^k e^{−x} dx` are exact: `mom_zero`, and
+    `mom_succ` by integration by parts. `momPoly` writes them as polynomials in
+    `e^{−1}`, and `mom_eq_momPoly` connects the two.
+  - `Etail_poly_le` is the resulting inequality, a polynomial of degree 11 in
+    `t = e^{−1}`. It is proved on `[0.36787944, 0.36787945]` by bounding each
+    monomial `t^d` between the endpoint powers. The margin is `4.1·10⁻⁶`,
+    against a total slack of `4.57·10⁻⁶`.
+- The remaining enclosures: `e ⩽ 3κ = 2.8821` (`exp_one_le_kappa_mul_three`,
+  used for `s ⩾ 3`) and the tangent bound `(4 − s)e^{−2} ⩽ se^{−s}` on `[2, 3]`
+  (`tangent_le`, from `Real.exp_bound'` at `n = 3`).
+
+**WS2: the `f_n`.**
+- `fn n` is `f_n`:
+  - `fn 0 = 0`;
+  - `fn 1 s = max(3 − s, 0)/s`;
+  - `fn (n+2) s = s⁻¹∫_{max(s, c_{n+2})}^{n+4} f_{n+1}(t − 1) dt`, with
+    `cLow n = 3` for odd `n` and `2` for even `n`.
+- `FnGood n` packages four properties, and `fnGood` proves them for all `n ⩾ 1` by
+  one induction. The step goes through the clamped integrand
+  `gClamp n t = f_{n+1}(max(t, 2) − 1)`, which is continuous on all of `ℝ`, and
+  its primitive `Jfn`.
+  - **B3** `fn_eq_zero`: `f_n(s) = 0` for `s ⩾ n + 2`.
+  - `fn_nonneg`, `fn_continuousOn` and `fn_antitoneOn` give nonnegativity,
+    continuity and antitonicity on `(0, ∞)`.
+- `fn_recursion`: `s·f_{n+2}(s) = ∫_{max(s, c_{n+2})}^∞ f_{n+1}(t − 1) dt` for
+  `s > 0`. This is [BJS] (16)–(17); for odd `n` and `s ⩽ 3` the lower limit is
+  `3`.
+- **B6** `fn_le_of_odd`: `f_n(s) ⩽ 2e²κ^{n−1}h(s)` for odd `n` and `s ⩾ 1`.
+  `fn_le_of_even` gives the same for even `n ⩾ 2` and `s ⩾ 2`. Both come from
+  `fn_decay`, an induction through B5 (`Hfn_max_le`, `integral_fn_le`).
+- **The corollaries.** `fn_summable_and_tsum_le`: for `s ⩾ 2`, `Σ_{n⩾1} f_n(s)`
+  converges, with sum at most `2e²h(s)/(1 − κ)`. `fn_odd_summable_and_tsum_le`:
+  the same for `Σ_{n⩾0} f_{2n+1}(s)` at `s ⩾ 1`.
+
+### §35.3 Differences from the expected shapes, and the register
+
+- **`H` is written after the substitution `u = t − 1`**, as `∫_{s−1}^∞ h(u)`.
+  The two are equal. The substituted form puts the improper integral directly
+  on `h`, and the decay step shifts back with `integral_comp_sub_right`.
+- **`h` is defined on all of `ℝ`**, as `e^{−2}` for `s ⩽ 2`. [BJS] defines it for
+  `s ⩾ 1`; on `[1, ∞)` the two agree.
+- **`f_n` for even `n` on `(0, 2)`** is given by the same formula,
+  `2f_n(2)/s`. [BJS] leaves it undefined, and B6 makes no claim there.
+- **The upper limit `n + 2`** replaces `∞` in the definition. `fn_recursion`
+  recovers the form with `∫^∞`.
+- **B5 for `s ⩾ 3`** follows from `h(u) ⩽ e^{−u}` and `e ⩽ 3κ` alone. [BJS] proves
+  the sharper `κ₃ = 0.8349`, which the project does not need.
+- **(26) follows from (25) at `s = 2`**: `κ̃ = 2κ − 1`, exactly [BJS]'s
+  derivation.
+- **κ is not loosened.** B5 and B6 hold with [BJS]'s `κ = 0.9607`.
+- **The register** is unchanged. `linearSieve_obligation` and
+  `siegelWalfisz_obligation` stay open, no obligation changes status, and the
+  `P₂` endpoint for `2p + 1` is still conditional on both. This is the second
+  stage (B1–B6) of the proof of the linear sieve. Stage C (`𝔽`, `𝕗` as series,
+  and the constant `2e^γ`) is Briefs 79–80.
