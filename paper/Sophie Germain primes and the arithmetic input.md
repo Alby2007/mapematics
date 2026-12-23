@@ -499,6 +499,8 @@ The switched hypothesis is not an additional assumption.
 
 So the formal development reaches the analogue of Chen's theorem for 2p + 1 from two inputs it does not prove: the linear sieve, which is elementary but long, and the Siegel–Walfisz theorem, which rests on Siegel's theorem and makes every constant ineffective. The result is known, and the argument is the textbook one.
 
+A proof of Hypothesis (LS) itself has begun. Its combinatorial core is machine-checked, unconditionally. For a finite set P of primes and a level D, Rosser's weights at β = 2 are λ<sup>±</sup>(d) = μ(d) for d = p<sub>1</sub> ⋯ p<sub>r</sub> with p<sub>1</sub> > ⋯ > p<sub>r</sub> in P such that p<sub>1</sub> ⋯ p<sub>m−1</sub>p<sub>m</sub><sup>3</sup> < D for every odd m (for λ<sup>+</sup>) or every even m (for λ<sup>−</sup>), and 0 otherwise \[14, §4.2\]. They satisfy Σ<sub>d∣n</sub> λ<sup>−</sup>(d) ≤ 1<sub>(n,P)=1</sub> ≤ Σ<sub>d∣n</sub> λ<sup>+</sup>(d) for every n, and |λ<sup>±</sup>| ≤ 1. Consequently XG<sup>−</sup> − R ≤ S ≤ XG<sup>+</sup> + R, where G<sup>±</sup> is the sum of λ<sup>±</sup>(d) ∏<sub>p∣d</sub> δ(p) and R is the sum of |r<sub>d</sub>| over d < D; for the lower bound every prime of P is below D, since λ<sup>−</sup>(p) = −1 for every prime. What remains is the analysis of the main terms: G<sup>+</sup> ≤ V(F(s) + o(1)) and G<sup>−</sup> ≥ V(f(s) − o(1)), with s = log D/log y.
+
 ## 9. Computations
 
 Nothing in this section is used in any proof. The numbers are checks on the statements above, and the comparisons with limiting shapes are heuristic.
@@ -518,7 +520,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folders lean/PsiQ2/SophieGermain and lean/PsiQ2/Analytic of github.com/Alby2007/mapematics, tag brief-76. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folders lean/PsiQ2/SophieGermain and lean/PsiQ2/Analytic of github.com/Alby2007/mapematics, tag brief-77. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -563,6 +565,7 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folders
 - linearSieve_obligation (Hypothesis (LS)), with linearSieveHyp_nonvacuous (its hypotheses are satisfiable), and chenMain_lower, chenSmall_upper and chenMainSmall_combined (Theorem 37), whose two hypotheses are linearSieve_obligation and siegelWalfisz_obligation, with two_chenMargin_eq (the comparison with Theorem 36).
 - switchedDistribution_obligation (Hypothesis (SD)); switchedMass_le (the densities, under siegelWalfisz_obligation), switched_upper_normalised, chenMarginD_ge (the margin with D<sub>1</sub>, D<sub>2</sub>, with no hypothesis) and exists_prime_almostPrime_two_mul_add_one_of_linearSieve (Theorem 38), whose three hypotheses are linearSieve_obligation, siegelWalfisz_obligation and switchedDistribution_obligation.
 - sum_norm_apDiscrepancy_windowConv_le (the convolution Bombieri–Vinogradov inequality, with no hypothesis), primeCharSum_small_of_siegelWalfisz, switchedDistribution_of_siegelWalfisz and exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz (Theorem 39), whose two hypotheses are linearSieve_obligation and siegelWalfisz_obligation.
+- rosserLower_sandwich, rosserUpper_sandwich, abs_rosserLam_le, siftedSum_le_rosser and siftedSum_ge_rosser (Rosser's weights and the reduction to G<sup>±</sup>), with no hypothesis.
 
 The large-sieve development of Theorem 20 and the Perron lemma of Lemma 23 live in the track-independent folder lean/PsiQ2/Analytic; the transfer of Theorem 21 lives in lean/PsiQ2/SophieGermain/LowerBound. The lower-bound development lives in the subfolder lean/PsiQ2/SophieGermain/LowerBound. It reuses the sieve setup and elementary local data of the upper-bound track (the congruence sieve, its arithmetic-progression restriction, admissibility, almost-prime structure) but none of the Selberg weight machinery: Brun's pure sieve needs no weights at all, only the truncation combinatorics, exact finite algebra, and the explicit prime-reciprocal input.
 
