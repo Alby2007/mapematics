@@ -6306,3 +6306,45 @@ The Bombieri–Vinogradov theorem for `Λ` is still conditional on
 proves is unconditional and elementary. It proves nothing about the
 distribution of primes: the hypothesis of Exercise 14.8 is that the prime sum
 is already small.
+
+## §27 Brief 70 — Theorem 13.2, part 2: the case `κ = −1` from Siegel–Walfisz
+
+Lean module: `lean/PsiQ2/SophieGermain/LowerBound/MoebiusPNT.lean`. The
+sources were read at the page image of the author's preliminary copy of
+GSM 203 (book page = zero-based PDF index − 10). Formulas are given as
+printed. The connecting prose is paraphrased, with short quotations only.
+
+### §27.1 Sources, for the record
+
+These entries are for the record only. Brief 70 follows the reviewer's
+derivation (appendix A2 of the Brief 69 spec), and it is not presented as a
+citation of the book.
+
+- **Exercise 14.9**, book p. 155 (PDF 165), starred. Let `f` be a
+  multiplicative function satisfying (13.1) for some fixed `A > 1` and
+  `κ ∈ ℂ`, and assume (13.2). The exercise asks to estimate the partial sums
+  of `f`. The hint: write `f = τ_κ ∗ g` and use Exercise 14.8 on `g`. The
+  exercise states no target bound.
+- **`τ_κ`**, book p. 131 (PDF 141), under "Generalized divisor functions".
+  `τ_κ` is the arithmetic function whose Dirichlet series is `ζ(s)^κ`, and
+  (13.3) gives `τ_κ(p^a) = binom(κ + a − 1, a)`. At `κ = −1` this is
+  `binom(a − 2, a)`, which is `1, −1, 0, 0, …` for `a = 0, 1, 2, 3, …`, so
+  `τ_{−1} = μ`. In Brief 69's notation this is `tauF` of the constant `−1`
+  (Brief 69's (14.3)); Brief 70 uses mathlib's `μ` directly.
+- **Page 131 also says** that `f = μ` satisfies (13.1) with `κ = −1`, `k = 1`
+  and `Q = 2`. That is the statement `Σ_{p⩽x} μ(p) log p = −θ(x)`, so it is
+  the Prime Number Theorem with log-power error for `θ`. It is not a bound for
+  `Σ μ(n)`.
+- **Exercise 3.15** (Landau), book p. 43 (PDF 53), starred. It proves that
+  the Prime Number Theorem is equivalent to `Σ_{n⩽x} μ(n) = o(x)`, through
+  `−μ log = μ ∗ (Λ − 1) + δ` (part (a)(i)). It is the `o(x)` form and gives
+  no saving.
+- **Chapter 13 introduction**, book p. 130 (PDF 140). Landau's elementary
+  equivalence is recalled as `Σ_{n⩽x} μ(n) = o(x)` (citing Exercise 3.15), and
+  the Riemann Hypothesis as `|Σ_{n⩽x} μ(n)| ⩽ x^{1/2+o(1)}` (citing
+  Exercise 8.6).
+
+On these pages I found no statement that derives
+`Σ_{n⩽x} μ(n) ≪ x/(log x)^A` from the Prime Number Theorem with an error
+term. The identity of Exercise 3.15(a)(i) is the one the reviewer's induction
+starts from.
