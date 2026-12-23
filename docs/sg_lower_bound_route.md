@@ -1139,6 +1139,19 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5aj Bridge note (2026-12-23, Brief 82)
+
+Brief 82 is the assembly of the linear sieve. `linearSieve_obligation` is
+machine-checked as registered, with no premises (`linearSieve_proved`,
+`LinearSieveProof.lean`): the small primes are removed so that Axiom 2 gives the
+`(1 + ε)` dimension condition, Brief 77's reduction and Brief 81's main terms bound
+the sifted sum at the level `y^u/4^{⌊w⌋₊}`, and Brief 80's identification gives the
+constants `2e^γ·sieveF0`, `2e^γ·sieveSmallF0`. With it,
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` makes Chen's argument for
+`2p + 1` conditional on the Siegel–Walfisz theorem alone, which is not proved here and
+is ineffective. The result is known; this is a formalisation. Nothing here is about
+Sophie Germain primes. Details: §39. Pointer note only.
+
 ### 4.5ai Bridge note (2026-12-23, Brief 81)
 
 Brief 81 is the fifth stage of the proof of the linear sieve. The main terms of

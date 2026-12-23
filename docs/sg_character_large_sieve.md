@@ -9459,3 +9459,81 @@ anything but the family, `u`, `C` and `η`. This is `LinearSieveConcl`.
 `[siegelWalfisz_obligation]`.
 
 Every step closes on paper; the stop rule does not apply.
+
+### §39.2 The endpoints, by step (WS1–WS4)
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/LinearSieveProof.lean` (1033 lines). The
+steps E1–E5 are in the namespace `PsiQ2.LinearSieveProof` and are unconditional; the
+audit lists them in `Audit/ObligationAuditBrief82.lean`, one list per step.
+
+**E1 (removing the small primes).** `smallSeq a Q₀` is `a'`.
+- `siftedSum_smallSeq : siftedSum (smallSeq a Q₀) N P₁ = siftedSum a N (Q₀ ∪ P₁)`;
+- `siftedSum_anti : (∀ n ∈ Icc 1 N, 0 ≤ a n) → P₁ ⊆ P₂ → siftedSum a N P₂ ≤ siftedSum a N P₁`;
+- `sieveRemainder_smallSeq` (the Axiom 1 identity): for `Q₀`, `T₀` sets of primes with
+  `T₀` disjoint from `Q₀`,
+  `sieveRemainder (smallSeq a Q₀) N (X * sieveV δ Q₀) δ T₀ = Σ_{T ⊆ Q₀} (−1)^{|T|} · sieveRemainder a N X δ (T₀ ∪ T)`;
+- `sieveV_filter_mul : sieveV δ (P ∩ [1, w)) * sieveV δ (P ∩ [w, ∞)) = sieveV δ P`;
+- `rosserRem_smallSeq_le`: for `P` primes, `Q₀ ⊆ P`, `P₁ ⊆ P` disjoint from `Q₀` and
+  `D·∏Q₀ ⩽ E`, `rosserRem (smallSeq a Q₀) N (X * sieveV δ Q₀) δ P₁ D ⩽ Σ_{S ⊆ P, ∏S ⩽ E} |sieveRemainder a N X δ S|`.
+
+**E2 (the dimension condition).**
+- `slack_le`: for `0 ⩽ C`, `0 < ε ⩽ 1`, `log w = 1 + 6C/ε`, `0 < w ⩽ u ⩽ v`:
+  `3/2 ⩽ u^θ`, `u^θ < u` and `(1 + C/log u^θ)·(log v/log u^θ) ⩽ (1 + ε)·(log v/log u)`,
+  with `θ = 1/(1 + ε/3)`;
+- `hdim_of_axiom2`: for `0 ⩽ δ < 1` on `P`, Axiom 2 for `P` with constant `C`, and
+  `P₁ ⊆ P` with every prime `⩾ w`:
+  `∀ u v, 1 < u → u ≤ v → Vb P₁ δ u ≤ (1 + ε) * (log v / log u) * Vb P₁ δ v`
+  (with `hdim_big`, the case `u ⩾ w`, and `Vb_eq_one_of_le`).
+
+**E3–E4 (the level and the remainder).**
+- `tendsto_levelRatio : 0 < M → Tendsto (t ↦ log (t^u/M) / log (2t)) atTop (𝓝 u)`;
+- `sieveV_inv_le : (sieveV δ P)⁻¹ ⩽ (1 + C/log(3/2))/log(3/2) · log y` for `P` primes
+  `⩽ y`, Axiom 2, `y ⩾ 3/2`;
+- `rem_le_of_bounds : R ⩽ (η/3)·(X·V)` from `R ⩽ X/(log X)²`, `V⁻¹ ⩽ K log y`,
+  `log y ⩽ log X`, `log X ⩾ 3K/η`;
+- `eventually_rem_le`: for a family with `LinearSieveHyp` and `u ⩾ 1`, eventually
+  `1 < X` and the Axiom 3 sum at level `y^u` is at most `(η/3)·X·V`.
+
+**E3–E5 (the cases).** The per-`x` cores, under `CoreHyp` (one `x` of the family after
+E0), with `z = 2y`, `D' = y^u/4^{⌊w⌋₊}`, `s' = log D'/log z` and `R` the Axiom 3 sum:
+- `upper_core`: `1 < D'`, `1 < z`, `1 ⩽ s'` give `S ⩽ X·V·(𝔽(s') + 29600ε) + R`;
+- `lower_core`: `1 < D'`, `y < D'`, `1 < z`, `2 ⩽ s'` give
+  `X·V·(𝕗(s') − 29600ε) − R ⩽ S`;
+- `upper_core_one`: `1 < D' ⩽ z` gives
+  `S ⩽ (1 + ε)(log z/log D')·X·V·(𝔽(1) + 29600ε) + R`.
+
+The four cases, for a family with `LinearSieveHyp N a P δ X y u C` and `η > 0`, each
+concluding the corresponding half of `LinearSieveConcl` eventually in `x`:
+`eventually_upper` (`1 < u ⩽ 5`), `eventually_upper_one` (`u = 1`, with
+`one_case_alg`), `eventually_lower` (`2 < u ⩽ 6`), `eventually_lower_two` (`u = 2`).
+
+**The theorem and the corollary** (namespace `PsiQ2`, beside the obligation):
+- `linearSieve_proved : linearSieve_obligation`, with no premises;
+- `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz (hSW : siegelWalfisz_obligation) : ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1)`,
+  which is Brief 76's endpoint applied to `linearSieve_proved`.
+
+### §39.3 Differences from the outline, and the register
+
+- **`z = 2y`** instead of `y + 1/2`, and **`y₁ = u^θ`** instead of `y₁ ∈ (u − 1, u)`
+  (§39.1 items 2 and 5). Both make the Lean simpler; neither changes the argument.
+- **`M = 4^{⌊w⌋₊}`**, a natural power, so that `primorial_le_four_pow` applies directly.
+- **`K₀ = 100000`.** The largest error coefficient is `30204ε`, at `u = 1`.
+- **The `u = 1` case** uses `𝔽(1) = A ⩽ 4` (`FF_one_le_four`, from
+  `γ < 2/3 < log 2`).
+- **`linearSieve_obligation` is proved exactly as registered in Brief 74.** It was not
+  edited, weakened or re-registered. Its fidelity reading (§31.2) is unchanged; in
+  particular the `o(1)` is in the family form, for one family at a time.
+- **Size.** `LinearSieveProof.lean` is 1033 lines, below the estimate of 1500–2500.
+- **The register.** `linearSieve_obligation` is **proved** (`linearSieve_proved`, no
+  premises). The `P₂` endpoint for `2p + 1` now assumes `siegelWalfisz_obligation`
+  alone: Chen's argument for `2p + 1` is machine-checked conditional on the
+  Siegel–Walfisz theorem alone, which is not proved here and is ineffective.
+  `siegelWalfisz_obligation` stays open. The earlier endpoints that take
+  `linearSieve_obligation` as a premise (Briefs 74–76) are frozen and unchanged, and
+  the audit still lists it as their premise; composed with `linearSieve_proved` they
+  hold without it.
+- **The honesty frame.** The result is known: Iwaniec's linear sieve, and Chen's
+  theorem for `2p + 1`. This is a formalisation, not a new theorem. It is not about
+  Sophie Germain primes, and Brun's survivor bound remains the only unconditional
+  lower-bound result. This completes the linear-sieve programme of
+  `docs/linear_sieve_plan.md`.

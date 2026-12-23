@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 81.
+Sophie Germain paper. It is a living document, current at Brief 82.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -10,15 +10,15 @@ produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
 extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
-`Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and
-`Audit/ObligationAuditBrief77.lean`) and
+`Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and the
+files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief82.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-193 headline theorems.
+312 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -148,8 +148,7 @@ about primes by itself.
 - `siftedSum_le_rosser`, `siftedSum_ge_rosser` (same file): the reduction
   `X·G⁻ − R ⩽ S(a, P) ⩽ X·G⁺ + R`, with `R` the remainder sum over `d < D`.
 - These are the first stage of the proof of `linearSieve_obligation`, which
-  **stays open**. The analytic part, the size of `G±`, is later work
-  (`docs/linear_sieve_plan.md`).
+  is proved in Brief 82 (below).
 
 **The functions `f_n` and their decay (Brief 78).** Unconditional.
 
@@ -164,8 +163,7 @@ about primes by itself.
   (15)–(17) vanish on `[n + 2, ∞)`, satisfy the recursion with `∫^∞`, and decay
   like `f_n ⩽ 2e²·0.9607^{n−1}·h`, so `Σ f_n` converges.
 - These are the second stage of the proof of `linearSieve_obligation`, which
-  **stays open**. The functions `𝔽`, `𝕗` and the constant `2e^γ` are later work
-  (`docs/linear_sieve_plan.md`).
+  is proved in Brief 82 (below).
 
 **The functions `𝔽` and `𝕗` (Brief 79).** Unconditional.
 
@@ -182,8 +180,7 @@ about primes by itself.
 - `ff_two_eq_zero`, `mul_ff_eq_integral_of_two`, `ff_continuousOn_Ioi`:
   `𝕗(2) = 0`, so `s𝕗(s) = ∫_2^s 𝔽(t − 1)` and `𝕗` is continuous on `(0, ∞)`.
 - These are the third stage of the proof of `linearSieve_obligation`, which
-  **stays open**. The constant `A = 2e^γ` is later work
-  (`docs/linear_sieve_plan.md`).
+  is proved in Brief 82 (below).
 
 **The constant `A = 2e^γ` and the closed forms (Brief 80).** Unconditional.
 
@@ -201,8 +198,7 @@ about primes by itself.
   proved equal to the series sieve functions there. It is not an obligation status
   change.
 - These are the fourth stage of the proof of `linearSieve_obligation`, which
-  **stays open**. The main terms and the assembly are later work
-  (`docs/linear_sieve_plan.md`).
+  is proved in Brief 82 (below).
 
 **The main terms `G±` (Brief 81).** Unconditional: sieve inequalities for any finite
 set `P` of primes and any density `0 ⩽ δ < 1` satisfying an explicit `(1 + ε)`
@@ -219,7 +215,19 @@ dimension condition, which appears as a hypothesis, as in a textbook lemma.
 - `rosserG_upper_le`, `rosserG_lower_ge` (same file): `G⁺ ⩽ V(z)(𝔽(s) + 29600ε)` for
   `s ⩾ 1` and `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)` for `s ⩾ 2`.
 - These are the fifth stage of the proof of `linearSieve_obligation`, which
-  **stays open**. The assembly is Brief 82 (`docs/linear_sieve_plan.md`).
+  is proved in Brief 82 (below).
+
+**The linear sieve, proved (Brief 82).** Unconditional.
+
+- `linearSieve_proved : linearSieve_obligation` (`SophieGermain/LowerBound/LinearSieveProof.lean`),
+  with no premises: the linear sieve (GSM 203 p. 202, Iwaniec's beta sieve at `κ = 1`),
+  exactly as registered in Brief 74, in its family form.
+- It assembles Brief 77's reduction, Brief 81's main terms (`C = 29600`) and Brief 80's
+  identification, after removing the primes below `w = exp(1 + 6C/ε)` so that Axiom 2
+  gives the `(1 + ε)` dimension condition (`hdim_of_axiom2`), with the level
+  `D' = y^u/4^{⌊w⌋₊}`, `z = 2y`, and the four cases `1 < u ⩽ 5`, `u = 1`, `2 < u ⩽ 6`,
+  `u = 2` (§39).
+- The result is known; this is a formalisation of it, not a new theorem.
 
 **The margin with explicit densities, the dyadic decomposition and the
 exceptions (Brief 75).** Unconditional.
@@ -373,6 +381,15 @@ switched distribution appears in its closure only as a proved statement.
 Siegel–Walfisz is ineffective, so no threshold is effective. This is a known
 result formalised, not a new one, and it is not about Sophie Germain primes.
 
+**Chen's argument for `2p + 1` on Siegel–Walfisz alone (Brief 82).**
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` is Brief 76's endpoint with
+`linearSieve_proved`: infinitely many primes `p` have `2p + 1` a `P₂`. **Chen's argument
+for `2p + 1` is machine-checked conditional on the Siegel–Walfisz theorem alone, which
+is not proved here and is ineffective.** The audit lists exactly
+`siegelWalfisz_obligation` as its premise; `linearSieve_obligation` and
+`switchedDistribution_obligation` appear in its closure only as proved statements. This
+is a known result formalised, not a new one, and it is not about Sophie Germain primes.
+
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
 `sgInfinite_of_NT_infinitely_often_mod_fifteen` (`SophieGermain/NTConnection.lean`)
@@ -417,7 +434,7 @@ The registering brief is the commit that introduced the definition.
 | `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced | the bilinear type-II distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
-| `linearSieve_obligation` | `LinearSieve.lean` | 74 | open | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md`; its proof has begun (Brief 77: Rosser's weights and the reduction to `G±`, `RosserWeights.lean`), the plan is `docs/linear_sieve_plan.md` |
+| `linearSieve_obligation` | `LinearSieve.lean` | 74 | proved | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md`; proved as registered by `linearSieve_proved` (Brief 82, `LinearSieveProof.lean`, no premises), through Briefs 77–82 (`docs/linear_sieve_plan.md`) |
 | `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | reduced | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76); implied by `siegelWalfisz_obligation` (`switchedDistribution_of_siegelWalfisz`, Brief 76) |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
@@ -494,6 +511,8 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
 | (Brief 80, not yet in the paper) | `qfun_one_eq`, `Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` | none |
 | (Brief 81, not yet in the paper) | `rosserG_upper_eq`, `rosserG_lower_eq`, `Tn_succ`, `Tn_one_eq`, `partial_summation`, `sum_tauSeq_le`, `Tn_le`, `rosserG_upper_le`, `rosserG_lower_ge` | none |
+| (Brief 82, not yet in the paper) | `linearSieve_proved`, with `hdim_of_axiom2`, `rosserRem_smallSeq_le` and the four cases `eventually_upper`, `eventually_upper_one`, `eventually_lower`, `eventually_lower_two` | none |
+| (Brief 82, not yet in the paper) | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | (Brief 79, not yet in the paper) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
@@ -510,20 +529,23 @@ and the Lean statement are listed for the reviewer in §24.2 of
   distribution (`almostPrimeDistribution_obligation`) and the linear-sieve
   span (`chenL3MissingSpan`), both open, and no positive Chen-weighted count
   is proved.
-- The main- and small-term bounds of Brief 74 assume the linear sieve
-  (`linearSieve_obligation`), which is not proved here, as well as
-  Siegel–Walfisz. They are not a positive Chen-weighted count.
+- The main- and small-term bounds of Brief 74 take the linear sieve
+  (`linearSieve_obligation`) as a premise, as well as Siegel–Walfisz. Since
+  Brief 82 the linear sieve is proved (`linearSieve_proved`), so they hold on
+  Siegel–Walfisz alone, which is not proved here. They are not a positive
+  Chen-weighted count.
 - The `P₂` endpoint of Brief 75 for `2p + 1` assumes the linear sieve,
   Siegel–Walfisz and the switched distribution
   (`switchedDistribution_obligation`), none of which is proved here. It is the
   analogue of Chen's theorem for `2p + 1`, a known result formalised; it says
   nothing about whether `2p + 1` is prime, so it is not about Sophie Germain
   primes.
-- Brief 76 derives the switched distribution from Siegel–Walfisz, so the `P₂`
-  endpoint for `2p + 1` now assumes two classical theorems, the linear sieve
-  and Siegel–Walfisz, neither proved here. That is all it reduces to; it is
-  still conditional, still ineffective, and still not about Sophie Germain
-  primes.
+- Brief 76 derives the switched distribution from Siegel–Walfisz, and Brief 82
+  proves the linear sieve, so the `P₂` endpoint for `2p + 1`
+  (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`) assumes the
+  Siegel–Walfisz theorem alone, which is not proved here. It is still
+  conditional, still ineffective, and still not about Sophie Germain primes. It
+  is Chen's theorem for `2p + 1`, a known result formalised, not a new one.
 - The Bombieri–Vinogradov theorem for `Λ` is proved only under
   Siegel–Walfisz, which is not proved here. It is not a statement about Sophie
   Germain primes; through the Brief-71 reduction it yields the level

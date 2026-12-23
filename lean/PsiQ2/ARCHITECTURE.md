@@ -833,6 +833,22 @@ and `phiFn`:
 `Audit/ObligationAuditBrief81.lean` lists the headlines for the obligation audit, one
 list per deliverable.
 
+`LinearSieveProof.lean` (Brief 82, unconditional) is the assembly (Stage E of §34.2):
+- E1, removing the small primes: `smallSeq`, `siftedSum_smallSeq`, `siftedSum_anti`,
+  `divSum_smallSeq`, `sieveRemainder_smallSeq` (the Axiom 1 identity),
+  `sieveV_filter_mul`, `rosserRem_smallSeq_le`;
+- E2, the dimension condition: `slack_le`, `hdim_big`, `hdim_of_axiom2`;
+- E3–E4, the level and the remainder: `tendsto_levelRatio`, `prod_small_le`,
+  `sieveV_inv_le`, `rem_le_of_bounds`, `eventually_rem_le`;
+- E3–E5, the cases: `CoreHyp`, `upper_core`, `lower_core`, `upper_core_one`,
+  `eventually_upper`, `eventually_upper_one`, `eventually_lower`,
+  `eventually_lower_two`;
+- in the namespace `PsiQ2`: `linearSieve_proved : linearSieve_obligation` and
+  `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (premise
+  `siegelWalfisz_obligation` only).
+`Audit/ObligationAuditBrief82.lean` lists the headlines for the obligation audit, one
+list per step.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

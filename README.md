@@ -16,13 +16,10 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 81**, the linear sieve, part 5: the main
-terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`. The proof of the
-linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
-(Brief 78), the functions `𝔽`, `𝕗` (Brief 79), the constant `2e^γ` with the
-closed forms (Brief 80) and the main terms with `C = 29600` (Brief 81) are
-machine-checked, unconditionally, and `linearSieve_obligation` remains open.
-Its local tag is `brief-81`; tags are
+The latest frozen brief is **Brief 82**, the linear sieve, part 6: the
+assembly. The linear sieve is proved in the library: `linearSieve_proved :
+linearSieve_obligation` (Briefs 77–82), with no premises. Its local tag is
+`brief-82`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -54,13 +51,12 @@ In brief:
   primes rather than sieve survivors. Chen's constant comparison is
   machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, but by itself
   it does not prove the weighted sum positive, since the linear sieve and the
-  switched sums are still needed. The linear sieve is registered as a single named
-  obligation faithful to GSM 203 p. 202 (not proved); with it and
-  Siegel–Walfisz, the main and small terms of Chen's sum are bounded with
-  the constants of that margin. Chen's argument for `2p + 1` is
-  machine-checked end to end conditional on two classical theorems, the linear
-  sieve and Siegel–Walfisz, neither proved here; it is a known result
-  formalised, not a new one.
+  switched sums are still needed. The linear sieve, registered as a single named
+  obligation faithful to GSM 203 p. 202, is now proved in the library
+  (`linearSieve_proved`). Chen's argument for `2p + 1` is machine-checked
+  conditional on the Siegel–Walfisz theorem alone, which is not proved here
+  and is ineffective; the result is known, and this is a formalisation, not a
+  new theorem.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 

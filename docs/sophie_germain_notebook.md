@@ -3022,6 +3022,33 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 82 — the linear sieve, part 6: the assembly, `linearSieve_proved`, and Chen's argument for `2p + 1` on Siegel–Walfisz alone
+
+**Unconditional: `linearSieve_proved : linearSieve_obligation`.** **Conditional on
+`siegelWalfisz_obligation` alone: `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`,
+infinitely many primes `p` with `2p + 1` a `P₂`.**
+
+The honesty frame, in full:
+- `linearSieve_obligation` is **proved**, exactly as registered in Brief 74: the
+  linear sieve of GSM 203 p. 202, in the family form of §31.2.
+- Chen's argument for `2p + 1` is machine-checked conditional on the
+  Siegel–Walfisz theorem alone, which is not proved here and is ineffective.
+- The result is known: Iwaniec's linear sieve, and Chen's theorem for `2p + 1`.
+  This is a formalisation, not a new theorem.
+- It is not about Sophie Germain primes, nothing here is evidence toward the
+  Sophie Germain conjecture, and the Brun survivor bound remains the only
+  unconditional lower-bound result.
+
+Files:
+- **WS0** (§39.1): the paper proof E0–E5, with `K₀ = 100000`,
+  `ε = min(1/150, η/K₀)`, `w = exp(1 + 6C/ε)`, `M = 4^{⌊w⌋₊}`, `z = 2y`, `D' = y^u/M`, and
+  the eventual thresholds.
+- **WS1–WS4** (`LinearSieveProof.lean`, 1033 lines): removing the small primes (E1),
+  the dimension condition from Axiom 2 (E2), the level and the remainder (E3–E4), the
+  four cases (E3–E5), then `linearSieve_proved` and the corollary (§39.2).
+- **Audit**: 20 headlines in `Audit/ObligationAuditBrief82.lean`. The only change to an
+  existing baseline line is `linearSieve_obligation`: open → proved.
+
 ## Brief 81 — the linear sieve, part 5: the main terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`
 
 **Unconditional: for a finite set `P` of primes below `z`, a density `0 ⩽ δ < 1` with

@@ -25,6 +25,15 @@ the level is adjusted, and (Ax3) controls the remainder.
   function and mathlib's integral formula for γ. This is a derivation on paper
   (§34.2, node C5), not a citation.
 
+## Status: complete (Brief 82)
+
+The programme is complete. `linearSieve_obligation` is proved as registered
+(`linearSieve_proved`, `LinearSieveProof.lean`, no premises), and the `P₂` endpoint for
+`2p + 1` assumes `siegelWalfisz_obligation` alone
+(`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`). Siegel–Walfisz is not
+proved here and is ineffective. The result is known; this is a formalisation. Details:
+§39 of `docs/sg_character_large_sieve.md`.
+
 ## Brief sequence
 
 | Brief | Deliverable (endpoint) | Blueprint nodes | Size (lines) | Main risk |
@@ -34,7 +43,7 @@ the level is adjusted, and (Ax3) controls the remainder.
 | 79 | `𝔽`, `𝕗` as series; continuity; the integral system; the limits; `𝕗(2) = 0` | C1–C4 | 1500–2500 | termwise integration of the series (C2) — **done in Brief 79** (`LinearSieveFF.lean`, 631 lines; §36) |
 | 80 | `A = 2e^γ`; `𝔽 = 2e^γ·sieveF0` on `[1, 5]` and `𝕗 = 2e^γ·sieveSmallF0` on `[2, 6]` | C5–C6 | 2000–3000 | the parametric improper integral `q` (C5) — **done in Brief 80** (`LinearSieveConst.lean`, 894 lines; §37) |
 | 81 | The main-term identity; `T_1`; partial summation (N Lemma 9.8); the `T_n` induction for `ε ⩽ 1/150`; `G⁺ ⩽ V(𝔽 + Cε)` and `G⁻ ⩾ V(𝕗 − Cε)` | D1–D5 | 2000–3000 | the Stieltjes step (D3); the case analysis (D4) — **done in Brief 81** (`LinearSieveMain.lean`, 1542 lines; §38), with the explicit constant **`C = 29600`** for Brief 82 (`rosserG_upper_le`, `rosserG_lower_ge`: valid for `0 ⩽ ε ⩽ 1/150` under the dimension condition `V(u) ⩽ (1 + ε)(log v/log u)V(v)` for all `1 < u ⩽ v`, with `V(u) = ∏_{p<u}`) |
-| 82 | Removing the small primes; the level; the endpoints; **`linearSieve_proved : linearSieve_obligation`** | E1–E4 | 1500–2500 | the `x`-family bookkeeping at the endpoints `u = 1, 2` (E3) |
+| 82 | Removing the small primes; the level; the endpoints; **`linearSieve_proved : linearSieve_obligation`** | E1–E4 | 1500–2500 | the `x`-family bookkeeping at the endpoints `u = 1, 2` (E3) — **done in Brief 82** (`LinearSieveProof.lean`, 1033 lines; §39) |
 
 Briefs 78–80 (the analysis) and Brief 81 (the combinatorics and partial
 summation) are independent of each other. They meet only in Brief 82. If one
@@ -55,8 +64,8 @@ misstated `2e²/(1 − κ)` as below `51`; it is `376.0…`. Details: §35.1 of
 - **78–81** prove unconditional statements: properties of explicit functions,
   and sieve inequalities under explicitly stated hypotheses on `δ`. No
   obligation changes status.
-- **82** would mark `linearSieve_obligation` **proved**. The Chen endpoint would
-  then assume `siegelWalfisz_obligation` alone, which is not proved here and is
+- **82** marks `linearSieve_obligation` **proved** (done). The Chen endpoint now
+  assumes `siegelWalfisz_obligation` alone, which is not proved here and is
   ineffective.
 - Any step that Brief 82 cannot close is recorded as an exact remaining gap. A
   new hypothesis is never added to a headline theorem.

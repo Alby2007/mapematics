@@ -362,3 +362,15 @@ Siegel–Walfisz theorem (`siegelWalfisz_obligation`). Neither is proved here,
 and Siegel–Walfisz is ineffective. This is the analogue of Chen's theorem for
 `2p + 1`, a known result formalised, not a new one; it is not about Sophie
 Germain primes.
+
+## Final status (Brief 82)
+
+The linear sieve is proved: `linearSieve_proved : linearSieve_obligation`
+(`LinearSieveProof.lean`, Briefs 77–82, no premises). With it,
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` gives infinitely many primes
+`p` with `2p + 1` a `P₂`, and its only premise is `siegelWalfisz_obligation`. **Chen's
+argument for `2p + 1` is machine-checked conditional on the Siegel–Walfisz theorem
+alone, which is not proved here and is ineffective.** What remains of this plan is
+Siegel–Walfisz itself. This is the analogue of Chen's theorem for `2p + 1`, a known
+result formalised, not a new one; it is not about Sophie Germain primes, and Brun's
+survivor bound remains the only unconditional lower-bound result.
