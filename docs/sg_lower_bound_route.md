@@ -991,3 +991,22 @@ reduced, not discharged. `wellFactorableBV_obligation`, `typeI_obligation`,
 here is evidence toward the Sophie Germain conjecture. The Brun survivor
 lower bound remains the only unconditional lower-bound result. Details:
 `docs/sg_character_large_sieve.md` §22. Pointer note only.
+
+### 4.5v Bridge note (2026-12-23, Brief 67)
+
+Brief 67 formalised the book's proof of Corollary 13.4 (book page 135) from
+Theorem 13.2 (book page 134) and Siegel–Walfisz (Theorem 12.1, book page
+118). Theorem 13.2 is registered, at `κ ∈ {0, −1}` and `k = 1`, as
+`theorem13_2_obligation`; Siegel–Walfisz is the existing
+`siegelWalfisz_obligation`, which the printed Theorem 12.1 implies.
+`corollary13_4_of_theorem13_2` proves the frozen `corollary13_4_obligation`
+from the two, and `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` makes
+the Bombieri–Vinogradov theorem for `Λ` conditional on them alone. Neither
+is proved. Siegel–Walfisz is ineffective, and it is the only hypothesis
+about primes; Theorem 13.2's proof in the book is analytic.
+`corollary13_4_obligation` and `smallConductorInput_obligation` are reduced,
+not discharged. `wellFactorableBV_obligation`, `typeI_obligation` and the
+Chen-chain input are unchanged. Nothing here is evidence toward the Sophie
+Germain conjecture. The Brun survivor lower bound remains the only
+unconditional lower-bound result. Details:
+`docs/sg_character_large_sieve.md` §23. Pointer note only.

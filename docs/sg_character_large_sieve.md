@@ -5500,3 +5500,186 @@ Clause by clause:
 The printed theorem therefore implies the registered obligation. This brief
 uses `siegelWalfisz_obligation` as its prime input and registers no
 `theorem12_1_obligation`.
+
+### §23.2 WS1–WS3 — what is machine-checked
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/MoebiusProgressions.lean`, namespace
+`PsiQ2.MoebiusProgressions`.
+
+**The registered obligation (WS1, frozen at this brief).**
+
+```lean
+def theorem13_2_obligation : Prop :=
+  ∀ (ε : ℝ) (J : ℕ) (κ : ℤ) (C : ℝ → ℝ), 0 < ε → 1 ≤ J → (κ = 0 ∨ κ = -1) →
+    ∃ K : ℝ, ∀ (f : ArithmeticFunction ℂ) (Q : ℝ), f.IsMultiplicative → 2 ≤ Q →
+      (∀ n : ℕ, ‖f n‖ ≤ 1) →
+      (∀ A : ℝ, 0 < A → ∀ x : ℝ, Q ≤ x →
+        ‖∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ) -
+            (κ : ℂ) * (x : ℂ)‖ ≤ C A * x / Real.log x ^ A) →
+      ∀ x : ℕ, Real.exp (Real.log Q ^ (1 + ε)) ≤ x →
+        ‖∑ n ∈ Finset.Icc 1 x, f n‖ ≤
+          K * x * Real.log Q ^ (J + 1) / Real.log x ^ ((J : ℝ) + 1 - κ)
+```
+
+*Why the printed Theorem 13.2 implies it.* It is a specialisation:
+- **Fixed parameters:** κ ∈ {0, −1} and k = 1, the values Corollary 13.4's
+  proof uses (§23.1). With k = 1, (13.2) is |f| ⩽ τ₁ = 1. ε > 0 and J ⩾ 1
+  stay free.
+- **The main terms vanish.** Each main term of (13.11) is
+  x c̃_j (log x)^{κ−j−1}/Γ(κ − j) for 0 ⩽ j ⩽ J − 1. For κ ∈ {0, −1} and
+  j ⩾ 0, κ − j is a non-positive integer, a pole of Γ, so 1/Γ(κ − j) = 0,
+  and c̃_j is finite (Lemma 13.5(b)). Remark 13.3 (book page 134) says the
+  same. No c̃_j term survives; what is left is the error term
+  O(x (log Q)^{2k+J−1}/(log x)^{J+1−Re κ}), with 2k + J − 1 = J + 1 at k = 1.
+- **Hypotheses as printed:** f multiplicative, Q ⩾ 2 real, (13.1) for every
+  A > 0 and every real x ⩾ Q with constant C(A), and (13.2).
+- **Range and constant as printed:** x ⩾ e^{(log Q)^{1+ε}}. K is chosen
+  after (ε, J, κ, C) and is uniform in f, Q and x. The book's constant
+  depends on k, J, ε and one (13.1) constant; letting K depend on all of C
+  and on κ is weaker.
+- **Weaker in one recorded way:** natural x in the conclusion.
+
+It is not more general than the book anywhere: κ only in {0, −1}, k = 1,
+J ⩾ 1.
+
+**The prime input (WS2, a named `Prop`, not an obligation).**
+
+```lean
+def primeInputForThm13_2 : Prop :=
+  ∀ M δ A : ℝ, 0 < M → 0 < δ → 0 < A → ∃ C w₀ : ℝ,
+    ∀ w : ℝ, w₀ ≤ w → ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ),
+      1 ≤ q → 1 ≤ n₀ → (q : ℝ) ≤ Real.log w ^ M →
+      (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) ≤ Real.exp (Real.log w ^ (1 - δ)) →
+      ‖∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+          χ p * (Real.log p : ℂ) - (if χ = 1 then (w : ℂ) else 0)‖ ≤
+        C * w / Real.log w ^ A
+```
+
+It is the first display of the book's proof of Corollary 13.4, with the error
+w e^{−c√log w} + ω(dm) log w already turned into w/(log w)^A.
+
+**The endpoints.**
+
+```lean
+theorem corollary13_4_of_theorem13_2_and_primeInput
+    (h₁ : theorem13_2_obligation) (h₂ : primeInputForThm13_2) :
+    SmallConductor.corollary13_4_obligation
+
+theorem primeInputForThm13_2_of_siegelWalfisz
+    (h : siegelWalfisz_obligation) : primeInputForThm13_2
+
+theorem corollary13_4_of_theorem13_2
+    (h₁ : theorem13_2_obligation) (h₂ : siegelWalfisz_obligation) :
+    SmallConductor.corollary13_4_obligation
+
+theorem bombieriVinogradov_of_theorem13_2_and_siegelWalfisz
+    (h₁ : theorem13_2_obligation) (h₂ : siegelWalfisz_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A
+```
+
+Both WS2 and WS3 closed. The frozen `corollary13_4_obligation` is proved as
+stated. The Bombieri–Vinogradov endpoint is the composition with Brief 66's
+`bombieriVinogradov_of_corollary13_4`, so B = A + 3, as there.
+
+**WS2, the Möbius side: the book's proof** (book page 135).
+1. *Reduction through d = (a, q)* (`moebiusAP_eq`, `abs_moebiusAP_le`). The
+   sum is μ(d) times the sum over r ⩽ x/d, (r, dm) = 1, r ≡ a/d (mod q/d),
+   and it is empty unless (d, m) = 1. ω(dm) ⩽ ω(d) + ω(m)
+   (`cardDistinctFactors_mul_le`).
+2. *The character expansion (13.13)* (`norm_sum_class_le`), by orthogonality
+   mod q/d at the unit a/d.
+3. *f = 1_{(n,dm)=1} μ χ* (`twistedMoebius`): multiplicative, |f| ⩽ 1, and
+   Σ_{p⩽w} f(p) log p = −Σ_{p⩽w, (p,dm)=1} χ(p) log p
+   (`sum_prime_twistedMoebius`). So κ = −1 for χ principal and κ = 0
+   otherwise (`kappaOf`, `hyp131_eq`).
+4. *(13.1) at every scale w ⩾ Q* (`primeInput_all_scales`): the prime input
+   above its threshold, and the trivial bound ‖dev‖ ⩽ w log w + w below it.
+5. *Theorem 13.2 applied* (`twistedMoebius_sum_le`), then summed over the
+   characters and divided by φ(q/d) (`reduced_le`).
+
+Parameters, for the target A, C ⩾ 1 and 0 < ε ⩽ 1/2:
+- log Q = (log x)^{1−ε/4};
+- the prime input at M = 2C and δ = ε/4;
+- Theorem 13.2 at ε′ = ε/8 and J = ⌈4A/ε⌉.
+
+They differ from the book's (it takes log Q from q and ω(m) directly). With
+this choice every range check is a monotone inequality in log x, each its
+own lemma (`range_ok`, `modulus_ok`, `omega_ok`, `sizes_ok`). The book checks
+the range at x but applies Theorem 13.2 at x/d; the formal proof checks
+log⌊x/d⌋ ⩾ (log x)/2 (`half_log_le_log_div`). Constant: 2^{J+1}K + 1, with K
+from Theorem 13.2. Threshold: log x ⩾ max(512, (8C)², 2^{8/ε}, 2^{4/ε}).
+
+**WS3, the prime side from Siegel–Walfisz.** The book does not write this
+step out (§23.1); the formal route is discrete partial summation, so no
+integral of a step function is needed.
+1. *Partial summation* (`thetaAP_eq_abel`):
+   θ(N; q, b) = π(N; q, b) log N − Σ_{2⩽n<N} π(n; q, b)(log(n+1) − log n).
+2. *The logarithmic integral* (`logIntegral_succ_sub_bounds`,
+   `abs_liAbel_sub_le`): 1/log(n+1) ⩽ li(n+1) − li(n) ⩽ 1/log n, so the
+   same partial summation applied to li gives N + O(log N).
+3. *The error* (`abs_remainder_le`, `swError_large`, `theta_bound`).
+   Siegel–Walfisz at exponent M + 1 covers every n ∈ [√N, N], where
+   q ⩽ (log N)^M ⩽ (log n)^{M+1} once log N ⩾ 2^{M+1}. Below √N the trivial
+   bound |E(n)| ⩽ 4n is used. The saving e^{−(c/2)√log N} beats every power
+   of log N once c² log N ⩾ (8(B+1))⁴ (`rpow_le_exp_mul_sqrt`). Result:
+   |θ(N; q, b) − liAbel(N)/φ(q)| ⩽ K N/(log N)^B for (b, q) = 1.
+4. *Characters* (`primeCharSum_eq_sum_classes`, `sum_range_char`,
+   `primeCharSum_bound`): Σ_{p⩽N} χ(p) log p = Σ_{b<q} χ(b) θ(N; q, b),
+   with main term 1_{χ=χ₀} N by orthogonality. The classes with (b, q) > 1
+   carry χ(b) = 0, and the q ⩽ (log N)^M classes cost M powers of log N.
+5. *The primes dividing n₀* (`sum_coprime_primes_eq`, `norm_removed_le`,
+   `omega_term_le`): at most ω(n₀) of them, each of weight at most log w.
+   The condition ω(n₀) ⩽ exp((log w)^{1−δ}) makes their total at most
+   w/(log w)^A once log w ⩾ max((4(A+1))², 2^{1/δ}).
+6. *Real w* (`floor_facts`, `modulus_at_floor`): N = ⌊w⌋₊ has |N − w| ⩽ 1
+   and log N ⩾ (log w)/2.
+
+Constant of `primeInputForThm13_2_of_siegelWalfisz`: max(K, 0)·2^A + 2,
+with K from step 4.
+
+**Closure check.** I walked the dependency closures of
+`corollary13_4_of_theorem13_2`,
+`bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` and
+`primeInputForThm13_2_of_siegelWalfisz`.
+- The statements of the two final endpoints assume exactly
+  `theorem13_2_obligation` and `siegelWalfisz_obligation`, and no other
+  obligation.
+- `corollary13_4_obligation` appears only as a proved statement: the
+  conclusion of the first endpoint, and an intermediate step in the second.
+  `smallConductorInput_obligation` appears only as an intermediate proved
+  statement in the second.
+- The closures also contain the auto-generated numeral-instance proofs
+  `theorem13_2_obligation._proof_1` and `corollary13_4_obligation._proof_1`
+  inside the definitions. They are not obligations.
+- `primeInputForThm13_2_of_siegelWalfisz` has only
+  `siegelWalfisz_obligation` in its closure.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+**Costing.** `MoebiusProgressions.lean` is about 2040 lines, docstrings
+included, against a 1500–3000 estimate.
+
+### §23.3 Obligation register — the §22.3 successor
+
+| Item | Status after Brief 67 |
+|---|---|
+| `corollary13_4_obligation` (frozen, Brief 66) | **Reduced, not discharged** — implied by `theorem13_2_obligation` and `siegelWalfisz_obligation` (`corollary13_4_of_theorem13_2`, machine-checked). Still registered and frozen. |
+| `theorem13_2_obligation` (frozen, Brief 67) | **Open** — Koukoulopoulos' Theorem 13.2 (book page 134), a mean-value theorem for multiplicative functions, registered as the specialisation κ ∈ {0, −1}, k = 1, with the derivation in §23.2. The book's proof (pages 136–140) uses a smoothed Perron inversion, Theorem 7.4, Lemma 13.1 and Lemma 13.5, whose proof uses that ζ(s)(s − 1) is analytic and non-zero near Re s ⩾ 1. It is not elementary. Not proved here. |
+| `siegelWalfisz_obligation` (frozen) | **Open** — now the only prime-distribution input behind the Bombieri–Vinogradov theorem. Theorem 12.1 as printed implies it (§23.1, item 4: equal clause by clause, except that the registered c may depend on A and x is natural, both weaker). Rests on Siegel's theorem; ineffective. |
+| `smallConductorInput_obligation` (frozen, Brief 60) | **Reduced, not discharged** — unchanged since Brief 66; still registered and frozen. |
+| The Bombieri–Vinogradov theorem for Λ, Δ_Λ form | **Conditional on `theorem13_2_obligation` and `siegelWalfisz_obligation`** — `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`. |
+| `wellFactorableBV_obligation` | **Open, unchanged.** |
+| `typeI_obligation` | **Open, unchanged.** |
+| Chen-chain input `ChenWeightedSieveInput` | **Open, unchanged.** |
+| `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | Superseded, not discharged; unchanged. |
+
+"Siegel–Walfisz is the only prime input" describes the hypotheses: it is the
+only one that is a statement about primes. Theorem 13.2 is about
+multiplicative functions in general, but its proof is analytic, and nothing
+here claims otherwise.
+
+No frozen statement was modified.

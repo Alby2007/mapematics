@@ -506,3 +506,17 @@ sum.  It composes this with Brief 65 into
 `bombieriVinogradov_of_corollary13_4`.  It is **conditional** on Corollary
 13.4, which is not proved; the small-conductor input is reduced, not
 discharged.
+
+`MoebiusProgressions.lean` (Brief 67) registers Koukoulopoulos' Theorem 13.2,
+in the case `κ ∈ {0, −1}`, `k = 1`, as `theorem13_2_obligation` (a mean-value
+theorem for multiplicative functions).  It proves the frozen
+`corollary13_4_obligation` in two halves: the Möbius side
+(`corollary13_4_of_theorem13_2_and_primeInput`: the reduction through
+`d = (a, q)`, the character expansion, Theorem 13.2 applied to
+`1_{(n,dm)=1} μ χ`), and the prime side
+(`primeInputForThm13_2_of_siegelWalfisz`: discrete partial summation from
+`π(N; q, b)` to `θ(N; q, b)`, Siegel–Walfisz, orthogonality, the primes
+dividing `n₀`).  The endpoints are `corollary13_4_of_theorem13_2` and
+`bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`, **conditional** on
+`theorem13_2_obligation` and `siegelWalfisz_obligation`, neither proved;
+Corollary 13.4 is reduced, not discharged.

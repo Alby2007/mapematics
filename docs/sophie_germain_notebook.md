@@ -2606,3 +2606,65 @@ All declarations are in
   as a proved statement. The axioms are the standard three.
 - **Costing.** `SmallConductor.lean` is about 750 lines against a 500–1200
   estimate.
+
+## Brief 67 — Corollary 13.4 from Theorem 13.2 and Siegel–Walfisz
+
+**The statement is conditional.**
+`bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` says: *if*
+`theorem13_2_obligation` and `siegelWalfisz_obligation` hold, then the
+Bombieri–Vinogradov bound of Brief 65 holds, in the same form (`Δ_Λ`,
+`B = A + 3`). `theorem13_2_obligation` is Koukoulopoulos' Theorem 13.2 (book
+page 134) at `κ ∈ {0, −1}`, `k = 1`: a mean-value theorem for multiplicative
+functions. `siegelWalfisz_obligation` is the Siegel–Walfisz theorem. Neither
+is proved here.
+
+The honesty frame, in full:
+
+- Everything remains conditional, now on two named inputs that the project
+  has not proved. Siegel–Walfisz rests on Siegel's theorem, so no constant
+  is effective, and nothing here asserts an effective constant.
+- "Siegel–Walfisz is the only prime input" is a statement about the
+  hypotheses. It is not a claim that Theorem 13.2 is elementary or free of
+  analytic input: the book's proof of it uses Perron inversion and the
+  non-vanishing of `ζ` on `Re s = 1`.
+- `corollary13_4_obligation` is reduced, not discharged
+  (`corollary13_4_of_theorem13_2`). It stays registered and frozen, as does
+  `smallConductorInput_obligation`.
+- This is not the Sophie Germain conjecture and not evidence for it. It
+  discharges none of `wellFactorableBV_obligation`, `typeI_obligation` or
+  the Chen-chain input.
+- Formalising a proof printed in a textbook is not new mathematics.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/MoebiusProgressions.lean`, namespace
+`PsiQ2.MoebiusProgressions`.
+
+- **Source first.** Recorded in `docs/sg_character_large_sieve.md` §23.1
+  before any Lean: Theorem 13.2's setting (13.1), (13.2), the coefficients
+  and the conclusion (pages 130–134); what its proof uses (pages 136–140);
+  the proof of Corollary 13.4 step by step (page 135); and Theorem 12.1
+  (page 118) against `siegelWalfisz_obligation`, clause by clause. The
+  printed Theorem 12.1 implies the registered obligation, so that obligation
+  is the prime input and no new one was registered.
+- **Fidelity.** `theorem13_2_obligation` is the specialisation `κ ∈ {0, −1}`,
+  `k = 1` of the printed theorem. Every main term carries `1/Γ(κ − j) = 0`,
+  so only the error term remains. It keeps (13.1), (13.2), the range
+  `x ⩾ e^{(log Q)^{1+ε}}` and the dependence of the constant as printed; it
+  is weaker only in letting `K` depend on all of the (13.1) constants and on
+  `κ`, and in natural `x`.
+- **The Möbius side (WS2).** The book's proof: the reduction through
+  `d = (a, q)`, the character expansion (13.13), and Theorem 13.2 applied to
+  `f = 1_{(n,dm)=1} μ χ`, with (13.1) fed by the named hypothesis
+  `primeInputForThm13_2`. Intermediate endpoint:
+  `corollary13_4_of_theorem13_2_and_primeInput`.
+- **The prime side (WS3).** `primeInputForThm13_2_of_siegelWalfisz`:
+  discrete partial summation from `π(N; q, b)` to `θ(N; q, b)`,
+  Siegel–Walfisz at a raised exponent on `[√N, N]` and the trivial bound
+  below, orthogonality over the classes, and the at most `ω(n₀)` primes
+  dividing `n₀`.
+- **Closure check.** Both final endpoints assume only
+  `theorem13_2_obligation` and `siegelWalfisz_obligation`.
+  `corollary13_4_obligation` and `smallConductorInput_obligation` appear only
+  as proved statements. The axioms are the standard three.
+- **Costing.** `MoebiusProgressions.lean` is about 2040 lines against a
+  1500–3000 estimate.
