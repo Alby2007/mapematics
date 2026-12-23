@@ -2,6 +2,13 @@ HEADLINE PsiQ2.BVAssembly.bombieriVinogradov_of_smallConductorInput | premises=[
 HEADLINE PsiQ2.BVAssembly.large_conductor_sum_le | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.BVAssembly.small_conductor_sum_le | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.chenDistributionInputs_of_siegelWalfisz | premises=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.nonConcentration_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.chenRemainder_sum_le_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.divisorWeighted_remainder_le_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap | premises=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.chenL3MissingSpan, PsiQ2.nonConcentration_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.typeII_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.exercise14_8_linear | premises=[] | other=[LE.le, Or] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
@@ -154,6 +161,13 @@ HEADLINE_CLOSURE PsiQ2.BVAssembly.bombieriVinogradov_of_smallConductorInput | as
 HEADLINE_CLOSURE PsiQ2.BVAssembly.large_conductor_sum_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.BVAssembly.small_conductor_sum_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.chenDistributionInputs_of_siegelWalfisz | assumed=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.nonConcentration_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeII_obligation, PsiQ2.wellFactorableBV_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.chenRemainder_sum_le_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.divisorWeighted_remainder_le_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap | assumed=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.chenL3MissingSpan, PsiQ2.nonConcentration_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.ChenWeightedSieveInput, PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeII_obligation, PsiQ2.wellFactorableBV_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.typeII_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeII_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeI_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.wellFactorableBV_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.exercise14_8_linear | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
@@ -332,7 +346,7 @@ HYP PsiQ2.smallConductorInput_obligation | kind=obligation | status=reduced
 HYP PsiQ2.typeIICharacterSumCorrected_obligation | kind=obligation | status=proved
 HYP PsiQ2.typeIICharacterSum_obligation | kind=obligation | status=open
 HYP PsiQ2.typeII_obligation | kind=obligation | status=reduced
-HYP PsiQ2.typeI_obligation | kind=obligation | status=open
+HYP PsiQ2.typeI_obligation | kind=obligation | status=reduced
 HYP PsiQ2.wellFactorableBV_obligation | kind=obligation | status=reduced
 HYP_CONCLUDED_BY PsiQ2.AAIStatement | PsiQ2.aaiStatement_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ChenWeightedSieveInput | PsiQ2.chenWeightedSieveInput_of_sieveOutput | premises=[] | other=[bundle:PsiQ2.ChenSieveOutputInput]
@@ -367,5 +381,8 @@ HYP_CONCLUDED_BY PsiQ2.nonConcentration_obligation | PsiQ2.ChenDistributionInput
 HYP_CONCLUDED_BY PsiQ2.smallConductorInput_obligation | PsiQ2.SmallConductor.smallConductorInput_of_corollary13_4 | premises=[PsiQ2.SmallConductor.corollary13_4_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.typeIICharacterSumCorrected_obligation | PsiQ2.typeIICharacterSumCorrected_holds | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.typeIICharacterSumCorrected_obligation | PsiQ2.typeIICharacterSum_obligation_implies_corrected | premises=[PsiQ2.typeIICharacterSum_obligation] | other=[]
+HYP_CONCLUDED_BY PsiQ2.typeII_obligation | PsiQ2.ChenDistribution.typeII_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.typeII_obligation | PsiQ2.ChenDistributionInputs.typeII | premises=[] | other=[bundle:PsiQ2.ChenDistributionInputs]
+HYP_CONCLUDED_BY PsiQ2.typeI_obligation | PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
+HYP_CONCLUDED_BY PsiQ2.wellFactorableBV_obligation | PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.wellFactorableBV_obligation | PsiQ2.ChenDistributionInputs.wfBV | premises=[] | other=[bundle:PsiQ2.ChenDistributionInputs]
