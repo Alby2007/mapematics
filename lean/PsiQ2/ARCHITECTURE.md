@@ -484,3 +484,15 @@ type-I estimate for `f ∗ log^v` with arbitrary coefficients,
 `3·UV·log x`, and the summed forms give (26.7) and (26.9).  Elementary and
 unconditional; no prime-distribution content.  It does not discharge
 `typeI_obligation`, which is a statement about primes.
+
+`BVAssembly.lean` (Brief 65) assembles Bombieri–Vinogradov for `Λ` from the
+two halves.  It splits `Λ = Λ≤U + Λ♯ + Λ♭` (Brief 64 bounds the first two),
+expands `Δ_{Λ♭}` in characters, reduces to primitive inducers with the
+coprimality restriction `r = q/d` inside the sum, regroups by conductor, and
+splits at `L`.  Small conductors use a hypothesis on the windowed maximum;
+large conductors use dyadic shells and `corollary26_7_holds_windowed`.
+`sum_maxDiscrepancy_mangoldtSeq_le` is the explicit, unconditional
+reduction.  `bombieriVinogradov_of_smallConductorInput` is the endpoint,
+**conditional** on `smallConductorInput_obligation` alone.  It discharges
+none of `wellFactorableBV_obligation`, `typeI_obligation` or the Chen-chain
+input.

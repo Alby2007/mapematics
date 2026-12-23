@@ -4928,3 +4928,139 @@ for Λ. The range y ⩽ √x is handled only in Lemma 26.1, for 1_P.
   character of modulus q ⩽ (log x)^C, the windowed maximum is
   ⩽ K·x/(log x)^A with K = K(A, C). Its window is the book's [√x, x], and it
   is applied at primitive ξ (mod d) with r = q/d.
+
+### §21.2 WS1–WS3 — what is machine-checked
+
+All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/BVAssembly.lean`,
+namespace `PsiQ2.BVAssembly`.
+
+**The endpoint.**
+
+```lean
+theorem bombieriVinogradov_of_smallConductorInput
+    (h : smallConductorInput_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A
+```
+
+It is **conditional**: its one hypothesis is `smallConductorInput_obligation`,
+which is not proved. The proof takes `B = A + 3`, the book's exponent, and
+`x₀ = max(x₁, ⌈exp((8(A+5))⁴)⌉)`, where `x₁` comes from the obligation. The
+constant is `K = 2(log 4 + 4) + 3 + 2e(K₀ + 32400) + 43200e`, where `K₀` is the
+obligation's constant at exponents `(A + C + 1, C)` with `C = A + 5`. The
+closure check finds no obligation `Prop` in the proof other than
+`smallConductorInput_obligation`, and that one appears only as `h`. The axioms
+are `propext`, `Classical.choice` and `Quot.sound`.
+
+**The unconditional reduction.** `sum_maxDiscrepancy_mangoldtSeq_le` is an
+explicit inequality, valid for every `x ≥ 2`, `Q ≤ x`, `U, V ∈ [1, x]` and
+`L ≥ 1`. The small-conductor input enters it only as a hypothesis on a number
+`κ`, the bound on the windowed maximum at conductors `d ≤ L`:
+
+`Σ_{q≤Q} max_{y≤x} max_{(a,q)=1} |Δ_Λ(y; q, a)|`
+`  ≤ Q((log 4 + 4)√x + (log 4 + 4)U + 3UV log x)`
+`  + e(1 + log Q)(Lκ + 5400(log x)⁴(2x/L + 2x/√U + 2x/√V))`
+`  + 1800(log x)³ · 8√x · 3eQ`.
+
+**The steps, in the book's order.**
+
+1. *Linearity.* `mangoldtSeq_eq_pieces` and
+   `norm_apDiscrepancy_mangoldtSeq_le` give Λ = Λ≤U + Λ♯ + Λ♭ on n ≥ 1 and the
+   three-piece triangle inequality. Here Λ♯ is the book's `lambdaSharpBook`.
+   The Λ≤U and Λ♯ pieces use Brief 64's bounds.
+2. *The character expansion (26.3).* `apDiscrepancy_eq_sum_nontrivial_characters`
+   writes Δ_f(y; q, a) = (1/φ(q)) Σ_{χ≠χ₀} χ̄(a) Σ_{n≤y} f(n)χ(n), and
+   `norm_apDiscrepancy_le_sum_characters` bounds it by the sum over **all**
+   characters. Keeping the principal character costs nothing at this
+   precision. It goes with the small conductors, since the obligation covers
+   every character.
+3. *Primitive reduction.* `restrictedTwistedSum_changeLevel` sets
+   Σ_{n≤y} f(n)χ(n), with χ induced from ξ (mod d), equal to
+   Σ_{n≤y, (n, q/d)=1} f(n)ξ(n). **The form used:** the coprimality
+   restriction is placed inside the sum with r = q/d, rather than the book's
+   (n, q) = 1. The two agree, because ξ(n) = 0 when (n, d) > 1. This is
+   exactly the shape of the frozen obligation and of
+   `corollary26_7_holds_windowed`. `sum_windowedMax_all_characters_eq` is the
+   resulting identity Σ_χ S₁ = Σ_{d∣q} Σ*_{ξ (mod d)} S_{q/d}.
+4. *Regrouping (26.11).* `sum_inv_totient_sum_divisors_le` uses
+   φ(dm) ≥ φ(d)φ(m) and re-indexes q = dm.
+5. *Small conductors.* `small_conductor_sum_le` uses that there are at most
+   φ(d) primitive characters mod d (`card_primitive_le_totient`). With
+   κ = K₀x/(log x)^{A'} from the obligation, the part d ≤ L is ≤ Lκ.
+6. *Large conductors (26.13).* `shell_sum_le` and `large_conductor_sum_le`
+   bound each dyadic shell (2^{j−1}, 2^j] by `corollary26_7_holds_windowed` at
+   level 2^j, after 1/φ(d) ≤ (d/φ(d))/2^{j−1}. The shell count is at most
+   3 log x.
+7. *The cofactor sum.* Σ_m 1/φ(m) ≤ e(1 + log Q) is Brief 54's bound.
+   Σ_m 1/(mφ(m)) ≤ 3e is `sum_inv_mul_totient_le`, proved from Brief 54's
+   Σ_{m≤k} m/φ(m) ≤ ek by partial summation. The book uses its convergence
+   without comment in the last step of (26.13).
+8. *Small y.* For y < √x, Δ_Λ(y) = Δ_{Λ≤√x}(y), bounded by Chebyshev:
+   (log 4 + 4)√x.
+9. *The parameters and eventual inequalities.* These are separate lemmas,
+   each with its threshold:
+   - `exp_sqrt_log_mul_self_le_sqrt`: UV ≤ √x for U = V = e^{√log x}, once
+     x ≥ e^{16};
+   - `rpow_le_exp_sqrt_half` with `le_sqrt_sqrt_of_pow_four_le`:
+     (log x)^{A+5} ≤ e^{√log x / 2}, once log x ≥ (8(A+5))⁴.
+
+**Where the parameters differ from the book's, and why.** The book's choices
+are stated on page 286.
+
+- *C = A + 5, against the book's A + 4.* `shell_sum_le` bounds each shell's
+  2x/2^j by 2x/L, rather than summing 2^{−j} geometrically. Over the ≤ 3 log x
+  shells this costs one factor of log x, which C absorbs.
+- *A' = A + C + 1, against the book's A + 2C + 1.* The book counts the pairs
+  with conductor ≤ (log x)^C crudely, ≤ (log x)^{2C}. Here the weight
+  1/φ(d) absorbs the φ(d) primitive characters, and the m-sum contributes
+  e(1 + log Q). One fewer power is needed. Both choices are legitimate inputs
+  to the obligation, which is quantified over all A, C ≥ 1.
+- *B = A + 3, the book's.*
+- *The maximum over y* is over all y ≤ x (see §21.1), and the bound is at
+  exponent A in the Δ_Λ form (26.5), as WS0 fixed. The book's form, with
+  π − li/φ at exponent A + 1, is not formalised. It would need the Prime
+  Number Theorem with error term, which the project does not have and does
+  not assume.
+
+**Costing.** `BVAssembly.lean` is about 1230 lines, docstrings included,
+against a 1000–2000 estimate. The parts: linearity, the expansion and the
+primitive reduction about 370; the counts, the per-modulus bound and the
+regrouping about 210; the conductor sums about 360; the eventual inequalities
+and the endpoint about 290.
+
+### §21.3 Obligation register — the §20.3 successor
+
+| Item | Status after Brief 65 |
+|---|---|
+| The Bombieri–Vinogradov assembly for Λ, in the Δ_Λ form | **Done, conditional on `smallConductorInput_obligation`** — `bombieriVinogradov_of_smallConductorInput`, with the unconditional reduction `sum_maxDiscrepancy_mangoldtSeq_le`. |
+| `smallConductorInput_obligation` (frozen, Brief 60) | **Open, NOT discharged** — used only as the hypothesis `h`. It is Theorem 26.4, a consequence of Siegel–Walfisz, which the project has not proved. |
+| `wellFactorableBV_obligation` | **Open, unchanged** — not discharged. |
+| `typeI_obligation` (`AnalyticObligations.lean`) | **Open, unchanged** — not discharged. |
+| Chen-chain input `ChenWeightedSieveInput` (`ConditionalChen.lean`) | **Open, unchanged** — not discharged. |
+| `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | Superseded, not discharged; unchanged. |
+
+**Why the conditional theorem does not reach the other obligations.** Each
+differs from it in sequence, weights or level:
+
+- *`wellFactorableBV_obligation`* concerns a **different sequence**: the
+  Sophie Germain instance remainders `msRemainder x r`, which count primes
+  through the divisibility r ∣ 2p + 1, not Λ(n) in progressions n ≡ a (mod q).
+  It has **different weights**: well-factorable λ_r and their convolution
+  forms with a prime-range indicator, with the absolute value of the whole
+  weighted sum, where the theorem here uses absolute values per modulus with
+  no weights. And it sits at a **different level**, x^{1/2−ε} with its
+  convolution ranges, at the fixed scale (log x)⁻¹⁰.
+- *`typeI_obligation`* is a bilinear sum `msBilinearRemSum` over moduli m·n
+  with MN ≤ x^{1/2−ε}, of the same Sophie Germain remainders. Its sequence is
+  the instance sequence, not Λ, and its weights are a 1-bounded coefficient
+  system α.
+- *`ChenWeightedSieveInput`* is a positivity statement: Chen's weighted
+  sifted sum over the values 2p + 1 exceeds the squarefull-exception count.
+  In the literature it is the conclusion of the linear sieve with
+  distribution input **for the instance sequence**, plus the switching
+  argument. A level-√x theorem for Λ is not that input.
+
+No frozen statement was modified.

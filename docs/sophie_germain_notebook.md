@@ -2501,3 +2501,57 @@ All declarations are in
 - **What remains.** The Bombieri–Vinogradov assembly (character expansion for
   `Λ♭`, conductor split, combination with Corollary 26.7), which needs the
   small-conductor analytic input. That input is open.
+
+## Brief 65 — Bombieri–Vinogradov for `Λ`, conditional on the small-conductor input
+
+**The statement is conditional.** `bombieriVinogradov_of_smallConductorInput`
+says: *if* `smallConductorInput_obligation` holds (Koukoulopoulos' Theorem
+26.4, a consequence of Siegel–Walfisz, which the project has not proved and
+does not claim), then for every `A ≥ 1` there are `K > 0` and `x₀` such that,
+for `x ≥ x₀` and `Q ≤ √x/(log x)^{A+3}`,
+
+`Σ_{q≤Q} max_{y≤x} max_{(a,q)=1} |Δ_Λ(y; q, a)| ≤ K·x/(log x)^A`.
+
+The honesty frame, in full:
+
+- It is a distribution statement about primes *given* that hypothesis.
+  Without the hypothesis, nothing about primes in progressions is proved.
+- It is not the Sophie Germain conjecture and not evidence for it.
+- It discharges none of `wellFactorableBV_obligation`, `typeI_obligation` or
+  `ChenWeightedSieveInput`. Those concern the Sophie Germain instance
+  sequence, with other weights and levels.
+- The Brun survivor lower bound remains the project's only unconditional
+  lower-bound result.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/BVAssembly.lean`, namespace
+`PsiQ2.BVAssembly`.
+
+- **Source first.** Theorem 18.9, (26.1), (26.5), Lemma 26.1, Theorem 26.4
+  and the reduction (26.10)–(26.13) with the parameter choices were read at
+  the pages (189, 277–286) and recorded in
+  `docs/sg_character_large_sieve.md` §21.1 before any Lean.
+- **The form proved.** The Δ_Λ form (26.5), at exponent `A`, with the book's
+  `B = A + 3` and the maximum over all `y ≤ x`. The book's π − li/φ form at
+  exponent `A + 1` needs the Prime Number Theorem with error term. It is not
+  formalised, and no hypothesis for it is added.
+- **Endpoints.**
+  - `bombieriVinogradov_of_smallConductorInput`, the conditional theorem.
+  - `sum_maxDiscrepancy_mangoldtSeq_le`, the explicit, unconditional
+    reduction. The small-conductor input enters it only as a hypothesis on a
+    number `κ`.
+  - `maxDiscrepancy_mangoldtSeq_le`, the bound for one modulus.
+  - `small_conductor_sum_le`, `large_conductor_sum_le`, `shell_sum_le`, the
+    two conductor ranges.
+  - `sum_inv_mul_totient_le`: `Σ 1/(mφ(m)) ≤ 3e`.
+- **Closure check.** No obligation `Prop` other than
+  `smallConductorInput_obligation` occurs in the proof, and that one only as
+  the hypothesis. The axioms are the standard three.
+- **Where the parameters differ from the book's.**
+  - `C = A + 5` against `A + 4`: one log factor is lost to counting the
+    shells crudely, not geometrically.
+  - `A' = A + C + 1` against `A + 2C + 1`: the weight `1/φ(d)` absorbs the
+    primitive characters.
+  - Details in §21.2.
+- **Costing.** `BVAssembly.lean` is about 1230 lines against a 1000–2000
+  estimate.

@@ -962,3 +962,17 @@ is a different object and stays open. The assembly of Bombieri–Vinogradov and
 the small-conductor input remain open. Nothing distributional is proved; the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §20. Pointer note only.
+
+### 4.5t Bridge note (2026-12-23, Brief 65)
+
+Brief 65 assembled Bombieri–Vinogradov for `Λ`, in the `Δ_Λ` form with
+`B = A + 3`, **conditional on the small-conductor input**:
+`bombieriVinogradov_of_smallConductorInput` assumes exactly
+`smallConductorInput_obligation` (Theorem 26.4), which is not discharged. The
+explicit reduction `sum_maxDiscrepancy_mangoldtSeq_le` is unconditional.
+`wellFactorableBV_obligation`, `typeI_obligation` and the Chen-chain input
+are unchanged: they concern the Sophie Germain instance sequence, with other
+weights and levels. Nothing here is evidence toward the Sophie Germain
+conjecture. The Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §21. Pointer
+note only.
