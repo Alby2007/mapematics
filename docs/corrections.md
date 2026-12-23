@@ -115,3 +115,24 @@ bit-identical; the corrected registration
 consumption re-audit is `docs/sg_character_large_sieve.md` §18: every use
 survives, the supply side verbatim intact. Frozen material untouched; this
 entry is the correction.
+
+## 2026-12-23 — page references for Theorem 26.4, Corollary 13.4 and Theorem 12.1 (Brief 66)
+
+Re-reading the sources at the page in Brief 66 WS0
+(`docs/sg_character_large_sieve.md` §22.1) found three page citations that do
+not give the book page. The pages, for GSM 203's preliminary copy, use the
+convention book page = zero-based PDF index − 10.
+
+- **Theorem 26.4** is on book page **281** (zero-based PDF index 291,
+  one-based PDF page 292). `lean/PsiQ2/SophieGermain/LowerBound/KFrameInterface.lean`
+  (frozen at Brief 60) cites "p. 292" in its module and declaration
+  docstrings. That is the one-based PDF page number, not the book page.
+  §15.2 of the large-sieve notes cites p. 281 correctly.
+- **Corollary 13.4** is on book page **135** (PDF index 145). §15.2 cites
+  "p. 153".
+- **Theorem 12.1** (Siegel–Walfisz) is on book page **118** (PDF index 128).
+  §15.2 cites "p. 131".
+
+The statements recorded there are unaffected; only the page numbers are
+wrong. The frozen Lean file and the earlier sections stay unedited; this
+entry is the correction.

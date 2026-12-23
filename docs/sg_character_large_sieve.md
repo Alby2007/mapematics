@@ -5064,3 +5064,126 @@ differs from it in sequence, weights or level:
   argument. A level-√x theorem for Λ is not that input.
 
 No frozen statement was modified.
+
+## §22 Brief 66 — Theorem 26.4 from Corollary 13.4: the small-conductor input reduced to Möbius sums in progressions
+
+Brief 66 writes out the exercise the book leaves for Theorem 26.4: it derives
+the small-conductor input `smallConductorInput_obligation` from Corollary
+13.4, which is registered as the named obligation `corollary13_4_obligation`.
+Everything stays **conditional**. Corollary 13.4 is a genuine analytic
+statement the project has not proved. The book proves it through Theorem 13.2
+and the Siegel–Walfisz theorem, so its constants are not effective, and
+nothing here asserts an effective constant. `smallConductorInput_obligation`
+is reduced, not discharged. None of this is the Sophie Germain conjecture or
+evidence for it, and none of `wellFactorableBV_obligation`,
+`typeI_obligation`, `siegelWalfisz_obligation` or the Chen-chain inputs is
+discharged. Writing out a step a textbook leaves as an exercise is not new
+mathematics.
+
+### §22.1 WS0 — the source extraction, verbatim with page references
+
+Read at the page images of the preliminary GSM 203 copy. As in §19.1–§21.1,
+PDF page indices are zero-based: **PDF index = book page + 10**, and the
+one-based PDF page number is the index plus one.
+
+**Item 1 — Corollary 13.4** [book page 135, PDF index 145; not page 153 as
+§15.2 records, see `docs/corrections.md`]. As printed:
+
+> **Corollary 13.4.** Fix A, C ⩾ 1 and ε ∈ (0, 1/2]. Let x ⩾ 2 and
+> q, m ∈ ℕ with q ⩽ (log x)^C and ω(m) ⩽ exp{(log x)^{1−ε}}. Then
+> Σ_{n⩽x, (n,m)=1, n≡a (mod q)} μ(n) ≪_{ε,A,C} x/(log x)^A.
+
+- *Fixed parameters:* A ⩾ 1, C ⩾ 1 and ε ∈ (0, 1/2]. The implied constant
+  depends on **ε, A and C only**: it is uniform in x, q, a and m.
+- *Range of x:* every x ⩾ 2 (real).
+- *Conditions on q, a, m:* q, m ∈ ℕ, so q ⩾ 1 and m ⩾ 1. The cap is
+  q ⩽ (log x)^C, and ω(m) ⩽ exp{(log x)^{1−ε}}, with ω the number of
+  distinct prime factors. **No condition on a.** The statement does not
+  require (a, q) = 1. The proof's first line sets d = (a, q) and reduces the
+  general class to a reduced one, noting that the sum is empty unless
+  (d, m) = 1.
+- *Summation range:* the integers n with n ⩽ x, (n, m) = 1 and
+  n ≡ a (mod q), so n ⩾ 1.
+- *Proof* [same page]: with d = (a, q), a = da₁ and q = dq₁, the sum equals
+  μ(d) Σ_{r⩽x/d, (r,dm)=1, r≡a₁ (mod q₁)} μ(r). This is expanded in
+  characters mod q₁ as (13.13), and Theorem 13.2 is applied to
+  f(n) = 1_{(n,dm)=1} μ(n) χ(n), its hypothesis (13.1) verified through
+  Theorem 12.1. All main terms vanish because κ ∈ {0, −1} and Γ(κ − j) = ∞.
+
+**Differences from the expected shape in the brief.** The book has
+A, C ⩾ 1 and ε ∈ (0, 1/2]. The brief's expected shape had A, C > 0 and
+ε ∈ (0, 1), which would be **stronger** than the printed statement. The
+registration follows the book. The book also needs no coprimality of a and
+q, so the registration needs none.
+
+**Item 2 — Theorem 26.4, re-confirmed** [book page 281, PDF index 291,
+one-based PDF page 292]:
+
+> **Theorem 26.4.** Fix A, C ⩾ 1. If x ⩾ 3, U ∈ [1, x],
+> V ∈ [e^{√log x}, x], r ∈ ℕ_{⩽x} and χ is a character of modulus
+> q ⩽ (log x)^C, then max_{√x⩽y⩽x} |Σ_{n⩽y} Λ♭(n)χ(n)1_{(n,r)=1}|
+> ≪_{A,C} x/(log x)^A.
+
+The book page is **281**. `KFrameInterface.lean`'s citations of "p. 292"
+give the one-based PDF page number of the same page; §15.2's "p. 281" is the
+book page. The frozen file is not edited. The correction is recorded in
+`docs/corrections.md`.
+
+Note: the book writes r ∈ ℕ_{⩽x}, so r ⩾ 1. The frozen obligation quantifies
+over all natural r ⩽ x, including r = 0. That case is outside Corollary
+13.4's range (m ⩾ 1) and is handled separately: `Nat.Coprime n 0` holds only
+for n = 1, and Λ♭(1) = 0.
+
+**Item 3 — the proof sketch, and what it modifies.**
+
+- *Theorem 26.4's proof* [book page 281], verbatim: "The result is proven by
+  a modification of the second part of the proof of Theorem 24.3. First, we
+  open the convolution Λ♭(n) = Σ_{kℓ=n}(1 ∗ Λ_{>U})(k)μ_{>V}(ℓ). Then, we
+  fix the congruence class of ℓ (mod q) and use Corollary 13.4. We leave the
+  details as an exercise."
+- *Theorem 24.3* [book page 253, PDF index 263]: for x, y, D ⩾ 2 satisfying
+  (23.18) and fixed A ⩾ 1, Σ_{n⩽x} Λ♭_sieve(n)e(αn) ≪ x/(log x)^A for every
+  real α. Its proof splits by the denominator q of a rational approximation
+  a/q of α, at q = (log x)^{2A+5}.
+- *The second part* [book page 254, PDF index 264], the case
+  q ⩽ (log x)^{2A+5}:
+  - It first takes α = a/q. For w ∈ [√x, x] it expands the additive
+    character by classes b ∈ ℤ/qℤ and opens Λ♭_sieve = f̃ ∗ g̃. Here f̃ is
+    the Möbius part, f̃(k) = 1_{k>D, P⁻(k)>y} μ(k), and g̃(ℓ) = 1_{ℓ>y, P⁻(ℓ)>y} log ℓ.
+    This is (24.7): the sum over b of e(ba/q), times the sum over ℓ of
+    log ℓ, times the sum over D < k ⩽ w/ℓ with P⁻(k) > y and kℓ ≡ b (mod q)
+    of μ(k).
+  - It fixes ℓ and b. With d = (ℓ, q), the congruence kℓ ≡ b (mod q)
+    becomes d | b and k ≡ ℓ′b/d (mod q/d).
+  - Since w/ℓ ⩾ D, "Corollary 13.4 applied with m = Π_{p⩽y} p" bounds the
+    innermost sum by (w/ℓ)/(log x)^{5A+12}. Summing over b and ℓ gives
+    ≪ w/(log x)^{3A+5}.
+  - Partial summation in β = α − a/q finishes. The range n ⩽ √x is bounded
+    trivially, using |Λ♭_sieve| ⩽ log.
+- *What it opens, splits, and uses.*
+  - It opens the convolution, putting the **Möbius variable innermost**, over
+    a long range.
+  - It splits the outer sum by **residue class b (mod q)**.
+  - Its inputs are Corollary 13.4 for the innermost Möbius sum (a
+    coprimality condition (k, m) = 1, a log-power modulus) and the
+    elementary bound Σ log ℓ/ℓ.
+  - The class condition on k is solved by dividing out d = (ℓ, q). In the
+    Theorem 26.4 setting a character χ (mod q) replaces e(·a/q), and
+    χ(kℓ) = χ(k)χ(ℓ), so the class of ℓ can be fixed directly, with no
+    division by d.
+
+**Item 4 — the chain, for the register only.** Neither is formalised here.
+
+- *Theorem 13.2* [book page 134, PDF index 144]: "Fix ε > 0 and J ∈ ℕ. If f,
+  c_j and c̃_j are as above", the mean value Σ_{n⩽x} f(n) has the asymptotic
+  expansion (13.10)/(13.11), for x ⩾ e^{(log Q)^{1+ε}}. This is a mean-value
+  theorem for multiplicative functions f satisfying (13.1)–(13.2), with
+  main terms carrying 1/Γ(κ − j).
+- *Theorem 12.1 (Siegel–Walfisz)* [book page 118, PDF index 128; not page
+  131 as §15.2 records]: "Let A > 0. There exists an absolute constant
+  c > 0 such that if 1 ⩽ q ⩽ (log x)^A and a ∈ (ℤ/qℤ)*, then
+  π(x; q, a) = li(x)/φ(q) + O_A(x e^{−c√log x})."
+- *The chain:* Theorem 12.1 gives (13.1) for f = 1_{(n,dm)=1}μχ, Theorem 13.2
+  gives the character-twisted Möbius bound, and (13.13) gives Corollary
+  13.4. The O_A in Theorem 12.1 is not effective (Siegel's theorem), so
+  neither are Corollary 13.4's constants.
