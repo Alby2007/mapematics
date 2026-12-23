@@ -581,6 +581,233 @@ theorem sum_inv_totient_sum_divisors_le (Q : ℕ) (P : ℕ → ℕ → ℝ) (hP 
 
 end PerModulus
 
+section Conductors
+
+/-! ## WS2 Small and large conductors -/
+
+/-- **Small conductors** — if every windowed maximum at modulus `d ≤ L` with
+restriction `m` is at most `κ`, then
+`Σ_{d ≤ N, d ≤ L} (1/φ(d)) Σ*_{ξ (mod d)} S_m(x, ξ) ≤ L·κ`. There are at most
+`φ(d)` primitive characters mod `d`, which the weight `1/φ(d)` absorbs. -/
+theorem small_conductor_sum_le (x N m : ℕ) (U V L κ : ℝ) (hL : 0 ≤ L) (hκ : 0 ≤ κ)
+    (hsmall : ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ L → ∀ ξ : DirichletCharacter ℂ d,
+      windowedMaxRestricted d x (lambdaFlat U V) ξ m ≤ κ) :
+    ∑ d ∈ (Finset.Icc 1 N).filter (fun d : ℕ => (d : ℝ) ≤ L),
+      (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤ L * κ := by
+  have hterm : ∀ d ∈ (Finset.Icc 1 N).filter (fun d : ℕ => (d : ℝ) ≤ L),
+      (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤ κ := by
+    intro d hd
+    obtain ⟨hdI, hdL⟩ := Finset.mem_filter.mp hd
+    have hd1 : 1 ≤ d := (Finset.mem_Icc.mp hdI).1
+    have : NeZero d := ⟨by omega⟩
+    have hφ : (0 : ℝ) < Nat.totient d := by exact_mod_cast Nat.totient_pos.mpr hd1
+    have hP : primWindowedSum x U V d m ≤
+        (((Finset.univ : Finset (DirichletCharacter ℂ d)).filter
+          (fun ξ => ξ.IsPrimitive)).card : ℝ) * κ := by
+      unfold primWindowedSum
+      have h := Finset.sum_le_card_nsmul
+        ((Finset.univ : Finset (DirichletCharacter ℂ d)).filter (fun ξ => ξ.IsPrimitive))
+        (fun ξ => windowedMaxRestricted d x (lambdaFlat U V) ξ m) κ
+        (fun ξ _ => hsmall d hd1 hdL ξ)
+      rwa [nsmul_eq_mul] at h
+    have hP2 : primWindowedSum x U V d m ≤ Nat.totient d * κ :=
+      hP.trans (mul_le_mul_of_nonneg_right (card_primitive_le_totient d) hκ)
+    rw [inv_mul_le_iff₀ hφ]
+    exact hP2
+  refine (Finset.sum_le_card_nsmul _ _ κ hterm).trans ?_
+  rw [nsmul_eq_mul]
+  apply mul_le_mul_of_nonneg_right _ hκ
+  have hsub : (Finset.Icc 1 N).filter (fun d : ℕ => (d : ℝ) ≤ L) ⊆ Finset.Icc 1 ⌊L⌋₊ := by
+    intro d hd
+    obtain ⟨hdI, hdL⟩ := Finset.mem_filter.mp hd
+    exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hdI).1, Nat.le_floor hdL⟩
+  have hc := Finset.card_le_card hsub
+  rw [Nat.card_Icc, Nat.add_sub_cancel] at hc
+  exact (Nat.cast_le.mpr hc).trans (Nat.floor_le hL)
+
+/-- **One dyadic shell** — for `j ≥ 1` and conductors `d ∈ (2^{j−1}, 2^j]` with
+`d > L`: `1/φ(d) ≤ (d/φ(d))/2^{j−1}`, and Corollary 26.7 at level `2^j` gives
+`Σ (1/φ(d)) Σ*_ξ S_m(x, ξ) ≤ 1800(2x/L + 2x/√U + 2x/√V + 2·2^j√x)(log x)³`. -/
+theorem shell_sum_le (x m j : ℕ) (U V L : ℝ) (hx : 2 ≤ x) (hU : 1 ≤ U) (hUx : U ≤ (x : ℝ))
+    (hV : 1 ≤ V) (hVx : V ≤ (x : ℝ)) (hL : 0 < L) (hj : 1 ≤ j) (T : Finset ℕ)
+    (hT : ∀ d ∈ T, 2 ^ (j - 1) < d ∧ d ≤ 2 ^ j ∧ L < (d : ℝ)) :
+    ∑ d ∈ T, (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      1800 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+        2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 := by
+  have hlog : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have hrhs : 0 ≤ 1800 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+      2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 := by
+    apply mul_nonneg _ (pow_nonneg hlog 3)
+    apply mul_nonneg (by norm_num)
+    have h1 : 0 ≤ 2 * (x : ℝ) / L := div_nonneg (by positivity) hL.le
+    have h2 : 0 ≤ 2 * (x : ℝ) / Real.sqrt U := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    have h3 : 0 ≤ 2 * (x : ℝ) / Real.sqrt V := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    have h4 : 0 ≤ 2 * (2 : ℝ) ^ j * Real.sqrt x := by positivity
+    linarith
+  rcases T.eq_empty_or_nonempty with hT0 | ⟨d₀, hd₀⟩
+  · rw [hT0, Finset.sum_empty]
+    exact hrhs
+  set s : ℝ := (2 : ℝ) ^ (j - 1) with hs
+  have hs0 : 0 < s := by positivity
+  have h2j : (2 : ℝ) ^ j = 2 * s := by
+    rw [hs, ← pow_succ']
+    congr 1
+    omega
+  have hLs : L ≤ 2 * s := by
+    rw [← h2j]
+    exact ((hT d₀ hd₀).2.2.trans_le (by exact_mod_cast (hT d₀ hd₀).2.1)).le
+  -- step 1: 1/φ(d) ≤ (d/φ(d))/2^{j−1}
+  have hstep1 : ∑ d ∈ T, (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      s⁻¹ * ∑ d ∈ Finset.Icc 1 (2 ^ j : ℕ),
+        ((d : ℝ) / (Nat.totient d : ℝ)) * primWindowedSum x U V d m := by
+    rw [Finset.mul_sum]
+    refine le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg (s := T) ?_ ?_)
+    · apply Finset.sum_le_sum
+      intro d hd
+      obtain ⟨hlow, _, _⟩ := hT d hd
+      have hsd : s < (d : ℝ) := by rw [hs]; exact_mod_cast hlow
+      have hd0 : (0 : ℝ) < d := hs0.trans hsd
+      have hφ : (0 : ℝ) < Nat.totient d := by
+        exact_mod_cast Nat.totient_pos.mpr (by exact_mod_cast hd0)
+      have hP := primWindowedSum_nonneg x U V d m
+      have heq : (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m =
+          (d : ℝ)⁻¹ * (((d : ℝ) / (Nat.totient d : ℝ)) * primWindowedSum x U V d m) := by
+        field_simp
+      rw [heq]
+      apply mul_le_mul_of_nonneg_right (inv_anti₀ hs0 hsd.le)
+      exact mul_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) hP
+    · intro d hd
+      obtain ⟨hlow, hup, _⟩ := hT d hd
+      exact Finset.mem_Icc.mpr ⟨lt_of_le_of_lt (Nat.zero_le _) hlow, hup⟩
+    · intro d _ _
+      exact mul_nonneg (inv_nonneg.mpr hs0.le)
+        (mul_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+          (primWindowedSum_nonneg x U V d m))
+  -- step 2: Corollary 26.7 at level 2^j
+  have hQ : 2 ≤ 2 ^ j := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) hj
+  have hcor := corollary26_7_holds_windowed x (2 ^ j) m U V hx hQ hU hUx hV hVx
+  push_cast at hcor
+  have hstep2 : s⁻¹ * ∑ d ∈ Finset.Icc 1 (2 ^ j : ℕ),
+        ((d : ℝ) / (Nat.totient d : ℝ)) * primWindowedSum x U V d m ≤
+      s⁻¹ * (1800 * ((x : ℝ) + (2 : ℝ) ^ j * x / Real.sqrt U +
+        (2 : ℝ) ^ j * x / Real.sqrt V + ((2 : ℝ) ^ j) ^ 2 * Real.sqrt x) * (Real.log x) ^ 3) :=
+    mul_le_mul_of_nonneg_left hcor (inv_nonneg.mpr hs0.le)
+  -- step 3: the arithmetic of the shell
+  have hstep3 : s⁻¹ * (1800 * ((x : ℝ) + (2 : ℝ) ^ j * x / Real.sqrt U +
+        (2 : ℝ) ^ j * x / Real.sqrt V + ((2 : ℝ) ^ j) ^ 2 * Real.sqrt x) * (Real.log x) ^ 3) =
+      1800 * (2 * x / (2 * s) + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+        2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 := by
+    rw [h2j]
+    field_simp
+  have hxL : 2 * (x : ℝ) / (2 * s) ≤ 2 * x / L :=
+    div_le_div_of_nonneg_left (by positivity) hL hLs
+  have hstep4 : 1800 * (2 * x / (2 * s) + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+        2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 ≤
+      1800 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+        2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 := by
+    apply mul_le_mul_of_nonneg_right _ (pow_nonneg hlog 3)
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    linarith
+  calc _ ≤ _ := hstep1
+    _ ≤ _ := hstep2
+    _ = _ := hstep3
+    _ ≤ _ := hstep4
+
+/-- `Σ_{1≤j≤J} 2^j ≤ 2^{J+1}`. -/
+theorem sum_Icc_two_pow_le (J : ℕ) : ∑ j ∈ Finset.Icc 1 J, (2 : ℝ) ^ j ≤ 2 ^ (J + 1) := by
+  induction J with
+  | zero => simp
+  | succ J ih =>
+    rw [Finset.sum_Icc_succ_top (by omega), pow_succ (2 : ℝ) (J + 1)]
+    linarith
+
+/-- **Large conductors** — for `L ≥ 1` and `N ≥ 0`, cutting `d ∈ (L, N]` into
+dyadic shells `(2^{j−1}, 2^j]`, `1 ≤ j ≤ ⌊log₂ N⌋ + 1`, and applying
+`shell_sum_le` to each:
+`Σ_{L<d≤N} (1/φ(d)) Σ*_ξ S_m(x, ξ) ≤ 1800(log x)³((⌊log₂ N⌋+1)(2x/L + 2x/√U + 2x/√V) + 8N√x)`.
+The source sums `2^{−j}` geometrically (book page 285); here each shell's
+`2x/2^j` is bounded by `2x/L`, which costs one factor `log x`. -/
+theorem large_conductor_sum_le (x N m : ℕ) (U V L : ℝ) (hx : 2 ≤ x) (hU : 1 ≤ U)
+    (hUx : U ≤ (x : ℝ)) (hV : 1 ≤ V) (hVx : V ≤ (x : ℝ)) (hL : 1 ≤ L) :
+    ∑ d ∈ (Finset.Icc 1 N).filter (fun d : ℕ => L < (d : ℝ)),
+        (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      1800 * (Real.log x) ^ 3 * (((Nat.log 2 N + 1 : ℕ) : ℝ) *
+        (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) + 8 * N * Real.sqrt x) := by
+  have hlog : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have hX : 0 ≤ 2 * (x : ℝ) / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V := by
+    have h1 : 0 ≤ 2 * (x : ℝ) / L := div_nonneg (by positivity) (by linarith)
+    have h2 : 0 ≤ 2 * (x : ℝ) / Real.sqrt U := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    have h3 : 0 ≤ 2 * (x : ℝ) / Real.sqrt V := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    linarith
+  rcases Nat.eq_zero_or_pos N with hN0 | hN
+  · rw [hN0, Finset.Icc_eq_empty (by omega), Finset.filter_empty, Finset.sum_empty]
+    apply mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hlog 3))
+    have := Real.sqrt_nonneg x
+    positivity
+  set J := Nat.log 2 N + 1 with hJ
+  have hmaps : ∀ d ∈ (Finset.Icc 1 N).filter (fun d : ℕ => L < (d : ℝ)),
+      Nat.clog 2 d ∈ Finset.Icc 1 J := by
+    intro d hd
+    obtain ⟨hdI, hdL⟩ := Finset.mem_filter.mp hd
+    have hd2 : 1 < d := by exact_mod_cast (hL.trans_lt hdL)
+    refine Finset.mem_Icc.mpr ⟨Nat.clog_pos (by norm_num) hd2, ?_⟩
+    rw [Nat.clog_le_iff_le_pow (by norm_num)]
+    exact ((Finset.mem_Icc.mp hdI).2.trans_lt (Nat.lt_pow_succ_log_self (by norm_num) N)).le
+  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+  have hshell : ∀ j ∈ Finset.Icc 1 J,
+      ∑ d ∈ ((Finset.Icc 1 N).filter (fun d : ℕ => L < (d : ℝ))).filter
+          (fun d => Nat.clog 2 d = j),
+        (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      1800 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+        2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 := by
+    intro j hj
+    apply shell_sum_le x m j U V L hx hU hUx hV hVx (by linarith) (Finset.mem_Icc.mp hj).1
+    intro d hd
+    obtain ⟨hd', hdj⟩ := Finset.mem_filter.mp hd
+    obtain ⟨_, hdL⟩ := Finset.mem_filter.mp hd'
+    have hd2 : 1 < d := by exact_mod_cast (hL.trans_lt hdL)
+    refine ⟨?_, ?_, hdL⟩
+    · have h := Nat.pow_pred_clog_lt_self 2 hd2
+      rw [hdj, Nat.pred_eq_sub_one] at h
+      exact h
+    · have h := Nat.le_pow_clog (by norm_num : 1 < 2) d
+      rw [hdj] at h
+      exact h
+  refine (Finset.sum_le_sum hshell).trans ?_
+  have hsplit : ∀ j : ℕ, 1800 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V +
+      2 * (2 : ℝ) ^ j * Real.sqrt x) * (Real.log x) ^ 3 =
+        1800 * (Real.log x) ^ 3 * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) +
+          (1800 * (Real.log x) ^ 3 * 2 * Real.sqrt x) * (2 : ℝ) ^ j := by
+    intro j
+    ring
+  simp_rw [hsplit]
+  rw [Finset.sum_add_distrib, Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul,
+    ← Finset.mul_sum]
+  have hgeom := sum_Icc_two_pow_le J
+  have hpow : (2 : ℝ) ^ (J + 1) ≤ 4 * N := by
+    have h := Nat.pow_log_le_self 2 hN.ne'
+    have h' : (2 : ℝ) ^ (Nat.log 2 N) ≤ N := by exact_mod_cast h
+    rw [hJ, pow_succ, pow_succ]
+    linarith
+  have hc : 0 ≤ 1800 * (Real.log x) ^ 3 * 2 * Real.sqrt x := by
+    have := Real.sqrt_nonneg x
+    have := pow_nonneg hlog 3
+    positivity
+  have hfin := mul_le_mul_of_nonneg_left (hgeom.trans hpow) hc
+  have heq : 1800 * (Real.log x) ^ 3 * (((Nat.log 2 N + 1 : ℕ) : ℝ) *
+      (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) + 8 * N * Real.sqrt x) =
+        (J : ℝ) * (1800 * (Real.log x) ^ 3 *
+          (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V)) +
+          1800 * (Real.log x) ^ 3 * 2 * Real.sqrt x * (4 * N) := by
+    rw [hJ]
+    ring
+  rw [heq]
+  linarith
+
+end Conductors
+
 end BVAssembly
 
 end
