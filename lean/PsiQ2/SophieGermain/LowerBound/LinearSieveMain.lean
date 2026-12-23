@@ -1443,6 +1443,100 @@ theorem Tn_le (hP : ∀ p ∈ P, p.Prime) (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ 
           _ = Vb P δ z * ((1 + ε) * (3 / s) * B) := by ring
           _ ≤ _ := by rw [hBdef, hcdef]; exact hle
 
+/-! ### D5: the main terms against `𝔽` and `𝕗` -/
+
+theorem sum_tauSeq_comp_le (g : ℕ → ℕ) (hg : Function.Injective g) (N M : ℕ)
+    (hgM : ∀ m < N, g m < M) : ∑ m ∈ range N, tauSeq (g m) ≤ 29600 := by
+  rw [← sum_image (fun a _ b _ h => hg h)]
+  refine le_trans (sum_le_sum_of_subset_of_nonneg (t := range M) ?_ fun i _ _ => tauSeq_nonneg i)
+    (sum_tauSeq_le M)
+  intro x hx
+  obtain ⟨m, hm, rfl⟩ := mem_image.mp hx
+  exact mem_range.mpr (hgM m (mem_range.mp hm))
+
+theorem exp_two_mul_hfn_le (s : ℝ) : exp 2 * hfn s ≤ 1 := by
+  have := mul_le_mul_of_nonneg_left (hfn_le_exp_neg_two s) (Real.exp_pos 2).le
+  rwa [exp_two_mul_exp_neg_two] at this
+
+/-- The error term: `ε·e²h(s)·Σ τ ⩽ 29600·ε` for a partial sum `S ⩽ 29600` of the `τ_n`. -/
+theorem error_le {ε S s : ℝ} (hε0 : 0 ≤ ε) (hS0 : 0 ≤ S) (hS : S ≤ 29600) :
+    ε * exp 2 * hfn s * S ≤ 29600 * ε := by
+  have h1 := exp_two_mul_hfn_le s
+  have h0 : 0 ≤ exp 2 * hfn s := mul_nonneg (Real.exp_pos 2).le (hfn_nonneg s)
+  have h2 : exp 2 * hfn s * S ≤ 1 * 29600 := mul_le_mul h1 hS hS0 (by norm_num)
+  have := mul_le_mul_of_nonneg_left h2 hε0
+  linarith
+
+variable {P : Finset ℕ}
+
+/-- The sum of the D4 bounds over a range of indices. -/
+theorem sum_Tn_le (hP : ∀ p ∈ P, p.Prime) (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v)
+    {D z : ℝ} (hD : 1 < D) (hz : 1 < z) (g : ℕ → ℕ) (N : ℕ) (hg1 : ∀ m, 1 ≤ g m)
+    (hthr : ∀ m, thr (g m) ≤ Real.log D / Real.log z) :
+    ∑ m ∈ range N, Tn δ P (g m) D z ≤
+      Vb P δ z * (∑ m ∈ range N, fn (g m) (Real.log D / Real.log z) +
+        ε * exp 2 * hfn (Real.log D / Real.log z) * ∑ m ∈ range N, tauSeq (g m)) := by
+  have e : Vb P δ z * (∑ m ∈ range N, fn (g m) (Real.log D / Real.log z) +
+        ε * exp 2 * hfn (Real.log D / Real.log z) * ∑ m ∈ range N, tauSeq (g m)) =
+      ∑ m ∈ range N, Vb P δ z * (fn (g m) (Real.log D / Real.log z) +
+        ε * exp 2 * hfn (Real.log D / Real.log z) * tauSeq (g m)) := by
+    rw [← mul_sum, sum_add_distrib, ← mul_sum]
+  rw [e]
+  refine Finset.sum_le_sum fun m _ => ?_
+  have := Tn_le hP hδ hε0 hε hdim (g m) (hg1 m) D z hD hz (hthr m)
+  calc Tn δ P (g m) D z ≤ _ := this
+    _ = _ := by ring
+
+/-- **D5, the upper main term** ([BJS] Prop. 13, with the project's constants; §38.1
+item 5). Let `P` be a finite set of primes below `z`, with `0 ⩽ δ < 1` on `P`, and let
+the `(1 + ε)` dimension condition `V(u) ⩽ (1 + ε)(log v/log u)V(v)` hold for all
+`1 < u ⩽ v`, with `0 ⩽ ε ⩽ 1/150`. Then for `1 < D`, `1 < z` and `s = log D/log z ⩾ 1`,
+`G⁺ ⩽ V(z)(𝔽(s) + 29600ε)`. Unconditional: no obligation is a premise. -/
+theorem rosserG_upper_le (hP : ∀ p ∈ P, p.Prime) {z : ℝ} (hPz : ∀ p ∈ P, (p : ℝ) < z)
+    (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v)
+    {D : ℝ} (hD : 1 < D) (hz : 1 < z) (hs : 1 ≤ Real.log D / Real.log z) :
+    rosserG D 1 δ P ≤ Vb P δ z * (FF (Real.log D / Real.log z) + 29600 * ε) := by
+  set s := Real.log D / Real.log z with hsdef
+  rw [rosserG_upper_eq hP hPz D]
+  have hsum := sum_Tn_le hP hδ hε0 hε hdim hD hz (fun m => 2 * m + 1) P.card
+    (fun m => by omega) (fun m => by rw [thr_of_odd (by omega)]; exact hs)
+  have hA : ∑ m ∈ range P.card, fn (2 * m + 1) s ≤ FF s - 1 := by
+    unfold FF
+    have := (summable_fn_odd hs).sum_le_tsum (range P.card) (fun i _ => fn_odd_nonneg i hs)
+    linarith
+  have hS := sum_tauSeq_comp_le (fun m => 2 * m + 1) (fun a b h => by simp at h; omega)
+    P.card (2 * P.card) (fun m hm => by omega)
+  have hS0 : 0 ≤ ∑ m ∈ range P.card, tauSeq (2 * m + 1) := sum_nonneg fun i _ => tauSeq_nonneg _
+  have herr := error_le (s := s) hε0 hS0 hS
+  have hV0 := Vb_nonneg hδ z
+  have h1 := mul_le_mul_of_nonneg_left (add_le_add hA herr) hV0
+  linarith
+
+/-- **D5, the lower main term** ([BJS] Prop. 13, with the project's constants; §38.1
+item 5). Under the hypotheses of `rosserG_upper_le`, for `s = log D/log z ⩾ 2`,
+`G⁻ ⩾ V(z)(𝕗(s) − 29600ε)`. Unconditional: no obligation is a premise. -/
+theorem rosserG_lower_ge (hP : ∀ p ∈ P, p.Prime) {z : ℝ} (hPz : ∀ p ∈ P, (p : ℝ) < z)
+    (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 150)
+    (hdim : ∀ u v, 1 < u → u ≤ v → Vb P δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P δ v)
+    {D : ℝ} (hD : 1 < D) (hz : 1 < z) (hs : 2 ≤ Real.log D / Real.log z) :
+    Vb P δ z * (ff (Real.log D / Real.log z) - 29600 * ε) ≤ rosserG D 0 δ P := by
+  set s := Real.log D / Real.log z with hsdef
+  rw [rosserG_lower_eq hP hPz D, ff_of_ge hs]
+  have hsum := sum_Tn_le hP hδ hε0 hε hdim hD hz (fun m => 2 * m + 2) P.card
+    (fun m => by omega) (fun m => by rw [thr_of_even (by omega)]; exact hs)
+  have hA : ∑ m ∈ range P.card, fn (2 * m + 2) s ≤ ∑' n : ℕ, fn (2 * n + 2) s :=
+    (summable_fn_even hs).sum_le_tsum (range P.card) (fun i _ => fn_even_nonneg i hs)
+  have hS := sum_tauSeq_comp_le (fun m => 2 * m + 2) (fun a b h => by simp at h; omega)
+    P.card (2 * P.card + 1) (fun m hm => by omega)
+  have hS0 : 0 ≤ ∑ m ∈ range P.card, tauSeq (2 * m + 2) := sum_nonneg fun i _ => tauSeq_nonneg _
+  have herr := error_le (s := s) hε0 hS0 hS
+  have hV0 := Vb_nonneg hδ z
+  have h1 := mul_le_mul_of_nonneg_left (add_le_add hA herr) hV0
+  linarith
+
 end LinearSieveMain
 
 end PsiQ2
