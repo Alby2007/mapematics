@@ -2349,4 +2349,63 @@ theorem chenD1_integral_le :
   rw [show (997 / 3000 : ℝ) = 59820 / 180000 by norm_num]
   exact chenD1_int_le_tab_60
 
+/-! ### The margin theorem (WS4) -/
+
+/-- `M(1/1000)` in terms of the normalised integrands. -/
+theorem chenMargin_eq :
+    chenMargin (1 / 1000) = sieveSmallF0 (499 / 100)
+      - 1 / 2 * ((∫ t in (1 / 10 : ℝ)..(1 / 5), chenG t) + Real.log (298103 / 100000) / (499 / 100))
+      - 3 / 5 * (1 / (2994 / 1000)) *
+        (1 / 2 * (∫ α in (1 / 10 : ℝ)..(997 / 3000), chenD1 α) + chenDelta2 (1 / 1000)) := by
+  have hsplit : ∫ t in (1 / 10 : ℝ)..(997 / 3000), chenG t =
+      (∫ t in (1 / 10 : ℝ)..(1 / 5), chenG t) + ∫ t in (1 / 5 : ℝ)..(997 / 3000), chenG t :=
+    (integral_add_adjacent_intervals
+      (chenG_intervalIntegrable (by norm_num) (by norm_num) (by norm_num))
+      (chenG_intervalIntegrable (by norm_num) (by norm_num) (by norm_num))).symm
+  have hδ1 : chenDelta1 (1 / 1000) = ∫ α in (1 / 10 : ℝ)..(997 / 3000), chenD1 α := by
+    rw [chenDelta1_eq (by norm_num) (by norm_num), show (1 / 3 : ℝ) - 1 / 1000 = 997 / 3000 by norm_num,
+      show (2 / 3 : ℝ) + 1 / 1000 = 2003 / 3000 by norm_num]
+    rfl
+  have hF : sieveF0 (3 - 6 * (1 / 1000)) = 1 / (2994 / 1000) := by
+    rw [sieveF0_of_le (by norm_num)]; norm_num
+  unfold chenMargin
+  rw [hF, ← hδ1, ← chenG_integral_upper, ← hsplit,
+    show (5 : ℝ) - 10 * (1 / 1000) = 499 / 100 by norm_num,
+    show (1 / 3 : ℝ) - 1 / 1000 = 997 / 3000 by norm_num]
+  rfl
+
+/-- **Chen's constant comparison at `ε = 1/1000`**: `M(1/1000) ⩾ 1/100`.
+
+Unconditional: a numerical inequality about the explicit functions `F₀`, `f₀`, `δ₁`,
+`δ₂`, proved by rigorous rational enclosures (`chenG_integral_lower_le`,
+`chenG_integral_upper`, `chenD1_integral_le`, `chenDelta2_le`, `sieveSmallF0_ge`). The
+bound reached is `M(1/1000) ⩾ 0.01184`. **By itself this does not make Chen's weighted
+sum positive**: that still needs the linear sieve, which gives the sieve-output
+estimates with these constants, and the switched-sums distribution. The positivity of
+Chen's constant is classical ([MS2017] cites Halberstam–Richert, ch. 11); nothing here
+is new. -/
+theorem chenMargin_ge : (1 : ℝ) / 100 ≤ chenMargin (1 / 1000) := by
+  rw [chenMargin_eq]
+  have hJ1 := chenG_integral_lower_le
+  have hJ2 : Real.log (298103 / 100000) ≤ (109226889 / 100000000 : ℝ) :=
+    log_le_of_le_expPoly (by norm_num) (by norm_num) (by norm_num [expPoly])
+  have hD1 := chenD1_integral_le
+  have hD2 := chenDelta2_le
+  have hf := sieveSmallF0_ge
+  have hl : 2 * (69189560 / 100000000 : ℝ) ≤ Real.log (399 / 100) :=
+    two_mul_le_log_of (by norm_num) (by norm_num) (by norm_num [expPoly])
+  have hf' : 2 * (69189560 / 100000000 : ℝ) / (499 / 100) ≤ sieveSmallF0 (499 / 100) :=
+    le_trans (div_le_div_of_nonneg_right hl (by norm_num)) hf
+  linarith
+
+/-- `M(1/1000) > 0`. -/
+theorem chenMargin_pos : 0 < chenMargin (1 / 1000) :=
+  lt_of_lt_of_le (by norm_num) chenMargin_ge
+
+/-- The un-normalised form: with the factor `2e^γ` of [MS2017]'s `F` and `f` restored,
+the comparison is still positive. The sign does not depend on `γ`. -/
+theorem chenMargin_unnormalised_pos :
+    0 < 2 * Real.exp Real.eulerMascheroniConstant * chenMargin (1 / 1000) :=
+  mul_pos (mul_pos (by norm_num) (Real.exp_pos _)) chenMargin_pos
+
 end PsiQ2.ChenMargin
