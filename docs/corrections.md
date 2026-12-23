@@ -263,3 +263,22 @@ prime is below the level. `RosserWeights.rosserLower_support` (Brief 77)
 carries the hypothesis that every prime of `P` is below the level;
 `rosserUpper_support` needs none. Details: §34.1 item 1 of
 `docs/sg_character_large_sieve.md`.
+
+### 2026-12-23 — Bordignon–Johnston–Starichkova, Lemmas 9 and 12 (Brief 78)
+
+Bordignon–Johnston–Starichkova, arXiv 2207.09452v6:
+- **Lemma 9 (PDF p. 8)** sets `γ_{s₀} = e^{s₀−2}` for `2 ⩽ s₀ ⩽ 2.8` and states
+  `h(s − 1) ⩽ γ_{s₀}h(s)` for `2 ⩽ s ⩽ s₀ + 0.2`. On `[2, 3]`,
+  `h(s − 1)/h(s) = e^{s−2}`, which exceeds `e^{s₀−2}` on `(s₀, s₀ + 0.2]`. For
+  example, at `s₀ = 2` and `s = 2.2` the ratio is `e^{0.2} = 1.2214 > γ₂ = 1`.
+  The value that works is `e^{s₀−1.8}`. The `γ₃ = 4e/3` part (`s ⩾ 3`) is
+  correct.
+- **Lemma 12 (PDF p. 13)** compares `κ̃ + (5 + 4ε)ε ⩽ κ₂ + (γ₂ + κ₂)ε` "provided
+  `ε ⩽ 1/74`". With the printed `γ₂ = 1` this fails at `1/74`
+  (`0.98970 > 0.98720`) and holds for `ε ⩽ 1/78.6`. With `γ₂ = e^{0.2}` it holds
+  at `1/74`.
+- In both cases the multipliers stay below `1`, so the paper's qualitative
+  conclusion stands; only the printed constants `C₁`, `C₂` are affected.
+- The project uses neither constant: its B4 uses `4e/3` on all of `[2, ∞)`, and
+  its Stage D uses a single ratio, valid for `ε ⩽ 1/150`. Details: §35.1 of
+  `docs/sg_character_large_sieve.md`.

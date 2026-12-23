@@ -8220,7 +8220,10 @@ or opens a source that proves it. The adjoint-function argument for the constant
   (`n` even). *Simplification for the project:* since only `ε → 0` matters, use one
   ratio for all `s`: `τ_n = τ_{n−1}(κ + (4e/3 + κ)ε) + c·κ^{n−2}`. This gives
   `Σ τ_n ⩽ C` uniformly for `ε ⩽ ε₀`, as long as `κ + (4e/3 + κ)ε₀ < 1`, so
-  `ε₀ = 1/100`. The six `s₀`-ranges of [BJS] are needed only for sharp constants.
+  `ε₀ = 1/150` (ratio `0.99127`). *Corrected in Brief 78 (§35.1 item 2):* this
+  line first read `ε₀ = 1/100`, where the ratio is `1.00655 > 1`; the ratio is
+  below `1` exactly for `ε < 0.0393/4.58507 = 1/116.67`. The six `s₀`-ranges of
+  [BJS] are needed only for sharp constants.
   The range checks: for `n` even, `z ⩽ D^{1/2}` makes `log(D/p)/log p ⩾ 1`; for `n`
   odd, `p³ < D` makes it `⩾ 2`.
 - **D5** `G⁺ ⩽ V(𝔽(s) + Cε)` for `s ⩾ 1`, and `G⁻ ⩾ V(𝕗(s) − Cε)` for `s ⩾ 2`, with
@@ -8283,9 +8286,11 @@ or opens a source that proves it. The adjoint-function argument for the constant
   infinity. Truncation is not needed either: the tail of the series is bounded
   explicitly by B6.
 - **Convergence.** All geometric decay comes from B5:
-  - `f_n ⩽ 2e²κ^{n−1}h` with `κ = 0.9607` (B6), so `Σ_n f_n(s) ⩽ 2e²h(s)/(1 − κ) < 51h(s)`;
+  - `f_n ⩽ 2e²κ^{n−1}h` with `κ = 0.9607` (B6), so `Σ_n f_n(s) ⩽ 2e²h(s)/(1 − κ) < 377h(s)`;
   - `τ_n` decays like `n(κ + (4e/3 + κ)ε)^n` (D4), so `Σ τ_n` is bounded uniformly
-    for `ε ⩽ 1/100`;
+    for `ε ⩽ 1/150`.
+  - *Corrected in Brief 78 (§35.1 item 2):* these two lines first read `< 51h(s)`
+    (but `2e²/(1 − κ) = 376.0…`) and `ε ⩽ 1/100` (where the ratio exceeds `1`).
   - the only improper integrals are `∫_3^∞ e^{−t}/t dt` (B1) and those defining `q`
     (C5).
 
@@ -8425,3 +8430,162 @@ the sifted sum to `G±` are classical and elementary. They say nothing yet about
 the size of `G±`, which is where the analytic content of the linear sieve lies.
 Nothing here is new, and nothing here is about Sophie Germain primes. The Brun
 survivor bound remains the project's only unconditional lower-bound result.
+
+## §35 Brief 78 — the linear sieve, part 2: the functions `f_n`, their support and their geometric decay
+
+Stage B of the §34.2 blueprint: `h`, `H`, the functions `f_n`, and the bounds
+B4–B6. Everything is about explicit real functions. It is unconditional, and
+no obligation changes status. The linear sieve is not yet proved.
+
+### §35.1 Blueprint check (WS0)
+
+Source: [BJS], arXiv 2207.09452v6, read in the PDF and the LaTeX source.
+Pages are PDF pages. Formulas are transcribed exactly; prose is paraphrased.
+
+**1. B1–B6 against [BJS].**
+- **`h`, (7), p. 5** (inside Theorem 6). `h(s) = e^{−2}` for `1 ⩽ s ⩽ 2`,
+  `e^{−s}` for `2 ⩽ s ⩽ 3`, and `3s^{−1}e^{−s}` for `s ⩾ 3`. A definition. It is
+  continuous (the pieces agree at `2` and `3`) and positive. The Lean file
+  uses the closed form `h(s) = e^{−max(s,2)}·3/max(s,3)`, which agrees on
+  `[1, ∞)` and is `e^{−2}` on `(−∞, 1]`.
+- **The `f_n`, (15)–(17), p. 6.** `sf_1(s) = 3 − s` for `1 ⩽ s ⩽ 3` and `0` for
+  `s > 3` (15). If `n ⩾ 2` is even and `s ⩾ 2`, or `n ⩾ 3` is odd and `s ⩾ 3`,
+  then `sf_n(s) = ∫_s^∞ f_{n−1}(t − 1) dt` (16). If `n` is odd and `1 ⩽ s ⩽ 3`,
+  then `sf_n(s) = 3f_n(3) = ∫_3^∞ f_{n−1}(t − 1) dt` (17).
+  - So the lower limits are `c_n = 2` for even `n` and `c_n = 3` for odd `n ⩾ 3`,
+    with `sf_n(s) = ∫_{max(s, c_n)}^∞ f_{n−1}(t − 1) dt`, exactly B2.
+  - The recursion is a definition. The statement that (13)–(14) define the
+    same `F`, `f` as the system (8) is cited to Nathanson Theorem 9.4 (not
+    opened). That is Briefs 79–80's business, not this brief's.
+  - [BJS] does not define `f_n` for even `n` on `[1, 2)`. The Lean file uses the
+    same formula there (`2f_n(2)/s`) and makes no claim about it.
+- **The support** (B3), p. 8. Stated in passing ("`f_n(t) = 0` for `t ⩾ n + 2`"),
+  with no proof. *Proof:* induction. `f_1` vanishes on `[3, ∞)`. If `f_{n−1}`
+  vanishes on `[n + 1, ∞)`, then for `t ⩾ n + 2` the integrand `f_{n−1}(u − 1)`
+  vanishes on `[t, ∞)`.
+- **Monotonicity**, p. 8. Also stated in passing ("`f_n(s)` is decreasing in
+  `s`"). *Proof:* `f_n(s) = s^{−1}·I(s)`, where `I(s) = ∫_{max(s,c_n)}^∞` of a
+  nonnegative integrand is nonnegative and nonincreasing. So `f_n` is a
+  product of two nonnegative nonincreasing functions on `(0, ∞)`.
+- **(18), p. 6:** `f_n(s) ⩽ 2e²(c_n)^{n−1}h(s)` for `n` odd and `s ⩾ 1`, or `n` even
+  and `s ⩾ 2`, with `c_1 = 1`.
+- **Lemma 8, p. 7:** (18) holds with `c_n = 0.9607` for all `n ⩾ 2`. Cited to
+  Nathanson Lemma 9.7. The remark after Lemma 10 (p. 9) says Nathanson's proof
+  uses `H(s) ⩽ α·s·h(s)`. *Proof* (B6), by induction on `n`, with `κ = 0.9607`:
+  - `n = 1`: `f_1(s) = (3 − s)/s ⩽ 2 = 2e²h(s)` on `[1, 2]`. On `[2, 3]`,
+    `f_1(s) ⩽ 1/2 ⩽ 2e^{−1} ⩽ 2e^{2−s}` (`e ⩽ 4`). It is `0` beyond `3`.
+  - Even `n`, `s ⩾ 2`: `sf_n(s) = ∫_s^∞ f_{n−1}(t − 1) ⩽ 2e²κ^{n−2}∫_s^∞ h(t − 1)`
+    `= 2e²κ^{n−2}H(s) ⩽ 2e²κ^{n−1}s·h(s)`. The induction hypothesis applies
+    since `t − 1 ⩾ 1` and `n − 1` is odd; the last step is B5.
+  - Odd `n ⩾ 3`, `s ⩾ 3`: the same, with `t − 1 ⩾ 2` and `n − 1` even.
+  - Odd `n ⩾ 3`, `1 ⩽ s ⩽ 3`: `sf_n(s) = ∫_3^∞ f_{n−1}(t − 1) ⩽ 2e²κ^{n−2}H(3)`
+    `⩽ 2e²κ^{n−2}κ̃·s·h(s)`, by (26). Then `κ̃ ⩽ κ`.
+- **Lemma 9, p. 8:** `γ₃ = 4e/3` and, for `2 ⩽ s₀ ⩽ 2.8`, `γ_{s₀} = e^{s₀−2}`.
+  Then `h(s − 1) ⩽ γ_{s₀}h(s)` if `2 ⩽ s ⩽ s₀ + 0.2`, and `h(s − 1) ⩽ γ₃h(s)` if
+  `s ⩾ 3` (24). Also `(3/s)h(2) ⩽ 3h(s)` for `1 ⩽ s ⩽ 3`. [BJS] says it "readily
+  follows from the definition".
+  - **The `γ₃` part is correct**, and it is B4 with `4e/3`. On `[3, 4]`,
+    `h(s − 1)/h(s) = es/3 ⩽ 4e/3`. On `[4, ∞)`, it is `es/(s − 1) ⩽ 4e/3`. On
+    `[2, 3]`, it is `e^{s−2} ⩽ e ⩽ 4e/3`, so B4 holds on all of `[2, ∞)`.
+  - **The `γ_{s₀}` part fails as printed.** On `[2, 3]`,
+    `h(s − 1)/h(s) = e^{s−2}`, which exceeds `e^{s₀−2}` on `(s₀, s₀ + 0.2]`. For
+    example, `s₀ = 2` and `s = 2.2` give `e^{0.2} = 1.2214 > 1 = γ₂`. The value
+    that works is `e^{s₀−1.8}`. This affects only [BJS]'s sharp constants
+    `C₁`, `C₂`, and the project does not use them. The project's B4 uses the
+    single constant `4e/3`. Recorded in `docs/corrections.md` (source notes).
+- **Lemma 10, pp. 8–9:** `H(s) = ∫_s^∞ h(t − 1) dt` and `α = e²H(2)/2 = 0.96068…`
+  (p. 8). With `κ₂ = 0.9607` and `κ₃ = 0.8349`, `H(s) ⩽ κ_{s₀}·s·h(s)` for `s ⩾ s₀`
+  (25). With `κ̃ = 0.9214`, `H(3) ⩽ κ̃·s·h(s)` for `1 ⩽ s ⩽ 3` (26). **Proved in
+  [BJS]**, with three steps sketched:
+  - `s ⩾ 4`: by integration by parts, `H(s) ⩽ 0.81·s·h(s)`.
+  - `3 ⩽ s ⩽ 4`: from `∫_3^∞ e^{−t}/t dt ⩽ 0.01305`, the function is maximised
+    at `3`.
+  - `2 ⩽ s ⩽ 3`: by "standard calculus arguments", `e^s H(s)/s` is decreasing.
+
+  The project's proofs (B5):
+  - `s ⩾ 4`: `H(s) = 3E₁(s − 1) ⩽ 3e^{1−s}/(s − 1) ⩽ e·e^{−s} ⩽ 3κe^{−s} = κ·s·h(s)`,
+    since `e ⩽ 3κ = 2.8821`. No integration by parts is needed.
+  - `3 ⩽ s ⩽ 4`: `H(s) = e^{1−s} − e^{−3} + 3E` with `E = E₁(3)`. This is
+    `⩽ 3κe^{−s}` iff `e + e^s(3E − e^{−3}) ⩽ 3κ`. That holds since
+    `3E < e^{−3}`, `e^s ⩾ e³`, and `e − 1 + 3Ee³ ⩽ 2.51`.
+  - `2 ⩽ s ⩽ 3`: `H(s) = c − s·e^{−2}` with `c = 4e^{−2} − e^{−3} + 3E`, and
+    `s·h(s) = se^{−s} ⩾ e^{−2}(4 − s)`, the tangent line at `2` of a convex
+    function. Then `c − se^{−2} ⩽ κe^{−2}(4 − s)` reduces, since its right side
+    minus its left side is increasing in `s`, to the case `s = 2`:
+    `2e^{−2} − e^{−3} + 3E ⩽ 2κe^{−2}`. This is the tight step, with slack
+    `4.57·10⁻⁶`.
+  - The tangent inequality is `(2 − u)e^u ⩽ 2 + u` on `[0, 1]`, with `u = s − 2`.
+    It follows from `e^u ⩽ 1 + u + u²/2 + (2/9)u³` (mathlib `Real.exp_bound`, at
+    `n = 3`), since `(2 − u)(1 + u + u²/2 + 2u³/9) = 2 + u − u³/18 − 2u⁴/9`.
+  - (26): `H(3) = H(2) − e^{−2} ⩽ (2κ − 1)e^{−2} = 0.9214·e^{−2} = κ̃e^{−2}`. On
+    `[1, 2]`, `s·h(s) = se^{−2} ⩾ e^{−2}`. On `[2, 3]`, `s·h(s) = se^{−s} ⩾ 3e^{−3}`
+    (`se^{−s}` decreases for `s ⩾ 1`), and `3e^{−3} ⩾ e^{−2}` since `e ⩽ 3`. So
+    `κ̃ = 2κ − 1` exactly, and (26) follows from (25) at `s = 2`.
+
+**2. The Stage-D ratio.**
+- **[BJS]'s recursion** ((31), Lemma 11, pp. 10–11):
+  - `τ_1 = 3`;
+  - `τ_n = τ_{n−1}·max{ξ₂, ξ_{2.2}, …, ξ_{2.8}, ξ₃}` for even `n`, and
+    `τ_n = τ_{n−1}·max{ξ₃, ξ̃}` for odd `n`;
+  - here `ξ_{s₀} = κ_{s₀} + (γ_{s₀} + κ_{s₀})ε + 2γ_{s₀}c_{n−1}^{n−2}/τ_{n−1} + 2c_n^{n−1}/τ_{n−1}`
+    and `ξ̃ = κ̃ + (5 + 4ε)ε + 6(1 + ε)c_{n−1}^{n−2}/τ_{n−1} + 2(2 + ε)c_n^{n−1}/τ_{n−1}`.
+- So `τ_n = r·τ_{n−1} + b_n`, an affine recursion, with `b_n ≪ c^{n}` geometric.
+  `Σ τ_n` converges iff the multiplicative part `r < 1`, and then
+  `Σ τ_n ⩽ (τ_1 + Σ b_n)/(1 − r)`.
+- **The §34.2 simplification** uses `γ_{s₀} ⩽ γ₃ = 4e/3` and `κ_{s₀} ⩽ κ₂ = κ`
+  uniformly, so `r = κ + (4e/3 + κ)ε = 0.9607 + 4.58507ε`.
+  - At `ε = 1/100`, `r = 1.00655 > 1`. **The reviewer's arithmetic is
+    confirmed.** The blueprint's `ε₀ = 1/100` was wrong.
+  - `r < 1` iff `ε < 0.0393/4.58507 = 0.0085713 = 1/116.67`.
+  - At `ε = 1/150`, `r = 0.99127`. The odd-case multiplier there is
+    `κ̃ + (5 + 4ε)ε = 0.95495`, also below `1`.
+  - So the admissible range is **`ε ⩽ 1/150`**. §34.2 and
+    `docs/linear_sieve_plan.md` are corrected accordingly. Stage E reaches any
+    fixed `ε` by removing more small primes.
+- **[BJS]'s own range `ε ⩽ 1/74`** (Lemma 12, p. 13) uses `γ₂ = 1`, giving
+  `r = κ₂ + (γ₂ + κ₂)ε = 0.9607 + 1.9607ε`, which is `0.98720` at `1/74`.
+  Two points:
+  - With the corrected `γ₂ = e^{0.2}` (item 1), `r = 0.9607 + 2.1821ε`, which is
+    `0.99019 < 1` at `1/74`. So convergence survives, with somewhat larger
+    `C₁`, `C₂`.
+  - Lemma 12 also uses `κ̃ + (5 + 4ε)ε ⩽ κ₂ + (γ₂ + κ₂)ε` "provided `ε ⩽ 1/74`".
+    As printed, with `γ₂ = 1`, this fails at `1/74` (`0.98970 > 0.98720`). It
+    holds for `ε ⩽ 1/78.6`. With `γ₂ = e^{0.2}` it holds at `1/74`
+    (`0.98970 ⩽ 0.99019`). Either way both multipliers are below `1`, so [BJS]'s
+    qualitative conclusion stands; only the printed constants are affected.
+  - Neither point affects the project, whose Stage D uses its own single ratio
+    with `4e/3`.
+- **A second slip in §34.2**, also corrected: `Σ_n f_n ⩽ 2e²h/(1 − κ)` was
+  written `< 51h(s)`. In fact `2e²/(1 − κ) = 376.0…`.
+
+**3. Sanity computation** (`scripts/linear_sieve_fn_check.py`; evidence only).
+The `f_n` for `n ⩽ 40` were computed by the trapezoid rule on a grid of step
+`1/2000` over `[1, 43]`.
+
+| Check | Result |
+|---|---|
+| B3 support (`f_n(t) = 0` for `t ⩾ n + 2`) | 0 violations |
+| B5 `H(s)/(s·h(s))` at `s = 2, 2.5, 3, 4, 6, 10` | `0.96068311`, `0.93737469`, `0.83484435`, `0.71241747`, `0.46325550`, `0.27417122` |
+| `E₁(3)`, `H(2)`, `2κh(2)` | `0.0130483811`, `0.2600286414`, `0.2600332132` |
+| B6 `max f_n/(2e²κ^{n−1}h)` | `1.000000` (equality at `n = 1`, `s = 1`); `0.337212` over `2 ⩽ n ⩽ 40` |
+| `max |𝔽 − 2e^γ·sieveF0|` on `[1, 5]` | `2.07·10⁻⁶` |
+| `max |s𝔽(s) − 2e^γ|` on `[1, 3]` | `2.07·10⁻⁶` |
+| `max |𝕗 − 2e^γ·sieveSmallF0|` on `[2, 6]` | `1.31·10⁻⁶` |
+| `A = 3 + 3Σ_{n odd ⩾ 3} f_n(3)` | `3.5621428`, against `2e^γ = 3.5621448` |
+
+The discrepancies are at the level of the grid error, so the series route
+reaches the registered closed forms. Neither stop rule applies.
+
+**The precision plan for B5 at `s = 2`.** The inequality is
+`3E ⩽ e^{−3} − (2 − 2κ)e^{−2} = e^{−3} − 0.0786e^{−2} = 0.03914970…`, against
+`3E = 0.03914514…`. It needs `E ⩽ 0.0130499`, which leaves `6.2·10⁻⁷` of slack
+above `E₁(3) = 0.01304838`.
+- The asymptotic series for `E₁` at `3` cannot reach this precision.
+- Instead, `E` is bounded by splitting `[3, ∞)` into `[3, 4]`, `[4, 5]`, the unit
+  intervals up to `11`, and `[11, ∞)`.
+- On `[a, a + 1]`, `1/t` is bounded above by its alternating Taylor polynomial
+  at `a` of even degree `m`. The exact identity is
+  `Σ_{k⩽m} (−1)^k(t − a)^k/a^{k+1} = (1 − r^{m+1})/t` with `r = −(t − a)/a`.
+- Each `∫_0^1 u^k e^{−u} du` is evaluated exactly as `k!(1 − e^{−1}Σ_{j⩽k} 1/j!)`.
+- On `[11, ∞)`, `1/t ⩽ 1/11`.
+- `e^{−1}` is enclosed by mathlib's nine-digit bounds for `e`.

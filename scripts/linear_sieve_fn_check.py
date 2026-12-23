@@ -1,0 +1,142 @@
+"""Brief 78 sanity check (evidence only, not a proof): the functions f_n of the linear sieve.
+
+Following [BJS] (13)-(17) (Bordignon-Johnston-Starichkova, arXiv 2207.09452, p. 6):
+    f_1(s) = (3 - s)/s on [1, 3], 0 for s > 3;
+    f_n(s) = s^{-1} * int_{max(s, c_n)}^{inf} f_{n-1}(t - 1) dt,
+             with c_n = 3 for odd n and c_n = 2 for even n.
+h is [BJS] (7), and H(s) = int_s^inf h(t - 1) dt.
+
+The script computes f_n for n <= 40 on a grid of step 1/D (trapezoid rule) and checks:
+  B3   the support: f_n(t) = 0 for t >= n + 2;
+  B5   the ratio H(s)/(s h(s)) at s = 2, 2.5, 3, 4, 6, 10;
+  B6   the maximum over the grid of f_n / (2 e^2 kappa^{n-1} h), with kappa = 0.9607.
+It then compares the truncated series
+    F(s) = 1 + sum_{n odd <= 39} f_n(s) on [1, 5],
+    f(s) = 1 - sum_{n even <= 40} f_n(s) on [2, 6]
+with 2e^gamma * sieveF0 and 2e^gamma * sieveSmallF0 (ChenMargin.lean, Brief 73).
+
+Run:  python3 scripts/linear_sieve_fn_check.py
+"""
+
+from math import exp, log
+
+GAMMA = 0.57721566490153286
+KAPPA = 0.9607
+D = 2000          # grid points per unit
+S0, S1 = 1.0, 43.0
+NMAX = 40
+
+
+def h(s):
+    if s <= 2:
+        return exp(-2)
+    if s <= 3:
+        return exp(-s)
+    return 3 * exp(-s) / s
+
+
+def E1(x):
+    """E_1(x) = -gamma - log x - sum_{k>=1} (-x)^k/(k k!)."""
+    total, term = 0.0, 1.0
+    for k in range(1, 200):
+        term *= -x / k
+        total += term / k
+    return -GAMMA - log(x) - total
+
+
+def H(s):
+    """int_{s-1}^inf h(u) du, in closed form (u = t - 1)."""
+    a = s - 1
+    val = 0.0
+    if a < 2:
+        val += (2 - a) * exp(-2)
+        a = 2
+    if a < 3:
+        val += exp(-a) - exp(-3)
+        a = 3
+    return val + 3 * E1(a)
+
+
+def simpson(f, a, b, n=2000):
+    if b <= a:
+        return 0.0
+    w = (b - a) / n
+    acc = f(a) + f(b)
+    for i in range(1, n):
+        acc += (4 if i % 2 else 2) * f(a + i * w)
+    return acc * w / 3
+
+
+def sieveI(s):
+    return simpson(lambda u: log(u - 1) / u, 2.0, s - 1)
+
+
+def sieveF0(s):
+    return (1 + sieveI(max(s, 3))) / s
+
+
+def sieveSmallF0(s):
+    return (log(max(s, 2) - 1) + simpson(lambda t: sieveI(t) / t, 3.0, max(s, 4) - 1, 200)) / s
+
+
+def main():
+    m = int(round((S1 - S0) * D))
+    grid = [S0 + i / D for i in range(m + 1)]
+    f = {1: [max(3 - s, 0) / s for s in grid]}
+    for n in range(2, NMAX + 1):
+        prev = f[n - 1]
+        g = [prev[i - D] if i >= D else 0.0 for i in range(m + 1)]   # f_{n-1}(t - 1)
+        cum = [0.0] * (m + 1)                                         # int_{t_i}^{S1} g
+        for i in range(m - 1, -1, -1):
+            cum[i] = cum[i + 1] + (g[i] + g[i + 1]) / (2 * D)
+        c = 3.0 if n % 2 else 2.0
+        ic = int(round((c - S0) * D))
+        f[n] = [cum[max(i, ic)] / grid[i] for i in range(m + 1)]
+
+    # B3
+    supp_bad = sum(1 for n in f for i, s in enumerate(grid) if s >= n + 2 and f[n][i] != 0.0)
+    print(f"B3 support: violations = {supp_bad}")
+
+    # B5
+    for s in [2, 2.5, 3, 4, 6, 10]:
+        print(f"B5 H({s})/(s h({s})) = {H(s) / (s * h(s)):.8f}")
+    print(f"   E1(3) = {E1(3):.10f},  H(2) = {H(2):.10f},  2 kappa h(2) = {2 * KAPPA * h(2):.10f}")
+
+    # B6
+    worst, worst2 = 0.0, 0.0
+    for n in f:
+        lo = 1.0 if n % 2 else 2.0
+        for i, s in enumerate(grid):
+            if s >= lo:
+                r = f[n][i] / (2 * exp(2) * KAPPA ** (n - 1) * h(s))
+                worst = max(worst, r)
+                if n >= 2:
+                    worst2 = max(worst2, r)
+    print(f"B6 max f_n/(2e^2 kappa^(n-1) h) over the grid, n <= {NMAX}: {worst:.6f}"
+          f" (attained by n = 1 at s = 1); over 2 <= n <= {NMAX}: {worst2:.6f}")
+
+    # series against the closed forms
+    c2 = 2 * exp(GAMMA)
+    dF = dF13 = df = 0.0
+    for k in range(0, 4 * 50 + 1):
+        s = 1 + k / 50
+        i = int(round((s - S0) * D))
+        Fs = 1 + sum(f[n][i] for n in f if n % 2 == 1)
+        dF = max(dF, abs(Fs - c2 * sieveF0(s)))
+        if s <= 3:
+            dF13 = max(dF13, abs(s * Fs - c2))
+    for k in range(0, 4 * 50 + 1):
+        s = 2 + k / 50
+        i = int(round((s - S0) * D))
+        fs = 1 - sum(f[n][i] for n in f if n % 2 == 0)
+        df = max(df, abs(fs - c2 * sieveSmallF0(s)))
+    print(f"2e^gamma = {c2:.7f}")
+    print(f"max |F - 2e^gamma sieveF0| on [1, 5]      = {dF:.2e}")
+    print(f"max |s F(s) - 2e^gamma| on [1, 3]          = {dF13:.2e}")
+    print(f"max |f - 2e^gamma sieveSmallF0| on [2, 6] = {df:.2e}")
+    i3 = int(round((3 - S0) * D))
+    print(f"A = 3 + 3 sum_(n odd >= 3) f_n(3) = {3 + 3 * sum(f[n][i3] for n in f if n % 2 and n >= 3):.7f}")
+
+
+if __name__ == "__main__":
+    main()

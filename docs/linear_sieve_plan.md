@@ -33,12 +33,22 @@ the level is adjusted, and (Ax3) controls the remainder.
 | 78 | `h`, `H`; the `f_n` with support and continuity; `H(s) ⩽ 0.9607·s·h(s)`; `f_n ⩽ 2e²κ^{n−1}h` | B1–B6 | 1500–2500 | the numerics of B5; the recursive definition (B2) |
 | 79 | `𝔽`, `𝕗` as series; continuity; the integral system; the limits; `𝕗(2) = 0` | C1–C4 | 1500–2500 | termwise integration of the series (C2) |
 | 80 | `A = 2e^γ`; `𝔽 = 2e^γ·sieveF0` on `[1, 5]` and `𝕗 = 2e^γ·sieveSmallF0` on `[2, 6]` | C5–C6 | 2000–3000 | the parametric improper integral `q` (C5) |
-| 81 | The main-term identity; `T_1`; partial summation (N Lemma 9.8); the `T_n` induction; `G⁺ ⩽ V(𝔽 + Cε)` and `G⁻ ⩾ V(𝕗 − Cε)` | D1–D5 | 2000–3000 | the Stieltjes step (D3); the case analysis (D4) |
+| 81 | The main-term identity; `T_1`; partial summation (N Lemma 9.8); the `T_n` induction for `ε ⩽ 1/150`; `G⁺ ⩽ V(𝔽 + Cε)` and `G⁻ ⩾ V(𝕗 − Cε)` | D1–D5 | 2000–3000 | the Stieltjes step (D3); the case analysis (D4) |
 | 82 | Removing the small primes; the level; the endpoints; **`linearSieve_proved : linearSieve_obligation`** | E1–E4 | 1500–2500 | the `x`-family bookkeeping at the endpoints `u = 1, 2` (E3) |
 
 Briefs 78–80 (the analysis) and Brief 81 (the combinatorics and partial
 summation) are independent of each other. They meet only in Brief 82. If one
 stalls, the others can still be frozen as unconditional intermediate results.
+
+## Correction (Brief 78)
+
+The single-ratio simplification of D4 needs `κ + (4e/3 + κ)ε < 1` with
+`κ = 0.9607`, that is `ε < 1/116.67`. The plan first said `ε ⩽ 1/100`, where the
+ratio is `1.00655` and `Σ τ_n` diverges. The admissible range is now
+`ε ⩽ 1/150` (ratio `0.99127`). Stage E removes enough small primes to reach any
+fixed `ε > 0`, so nothing else changes. The same paragraph of §34.2 also
+misstated `2e²/(1 − κ)` as below `51`; it is `376.0…`. Details: §35.1 of
+`docs/sg_character_large_sieve.md`.
 
 ## Honesty frame for each brief
 
