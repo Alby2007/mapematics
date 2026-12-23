@@ -103,6 +103,8 @@ import PsiQ2.SophieGermain.LowerBound.MoebiusProgressions
 import PsiQ2.Audit.ObligationAudit
 import PsiQ2.SophieGermain.LowerBound.MeanValueElementary
 import PsiQ2.Audit.ObligationAuditLater
+import PsiQ2.SophieGermain.LowerBound.MoebiusPNT
+import PsiQ2.Audit.ObligationAuditRun
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -2342,3 +2344,60 @@ beyond the project's universal baseline. -/
 
 -- Brief 69: the headline list past Brief 68 (Audit/ObligationAuditLater.lean); a program, no theorems
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsLater
+
+-- Brief 70: the Prime Number Theorem with log-power error from Siegel–Walfisz, the Möbius sum,
+-- the case κ = −1 of Theorem 13.2, and the endpoints conditional on Siegel–Walfisz alone
+#print axioms PsiQ2.MoebiusPNT.GoodScaleM
+#print axioms PsiQ2.MoebiusPNT.abs_psi_sub_theta_le
+#print axioms PsiQ2.MoebiusPNT.absorb_small
+#print axioms PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz
+#print axioms PsiQ2.MoebiusPNT.cM
+#print axioms PsiQ2.MoebiusPNT.cM_mul
+#print axioms PsiQ2.MoebiusPNT.cM_nonneg
+#print axioms PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz
+#print axioms PsiQ2.MoebiusPNT.epsM
+#print axioms PsiQ2.MoebiusPNT.epsM_le
+#print axioms PsiQ2.MoebiusPNT.epsM_mul
+#print axioms PsiQ2.MoebiusPNT.epsM_pos
+#print axioms PsiQ2.MoebiusPNT.eventually_goodScaleM
+#print axioms PsiQ2.MoebiusPNT.first_sum_mu_le
+#print axioms PsiQ2.MoebiusPNT.gF
+#print axioms PsiQ2.MoebiusPNT.gF_apply
+#print axioms PsiQ2.MoebiusPNT.gF_isMultiplicative
+#print axioms PsiQ2.MoebiusPNT.gF_prime
+#print axioms PsiQ2.MoebiusPNT.gL
+#print axioms PsiQ2.MoebiusPNT.gL_one
+#print axioms PsiQ2.MoebiusPNT.logQ_trade
+#print axioms PsiQ2.MoebiusPNT.log_le_div_log_rpow
+#print axioms PsiQ2.MoebiusPNT.moebius_mul_gF
+#print axioms PsiQ2.MoebiusPNT.moebius_mul_log_eq
+#print axioms PsiQ2.MoebiusPNT.moebius_sum_le_of_pnt
+#print axioms PsiQ2.MoebiusPNT.muC
+#print axioms PsiQ2.MoebiusPNT.muC_sum_bound
+#print axioms PsiQ2.MoebiusPNT.norm_gF_le
+#print axioms PsiQ2.MoebiusPNT.norm_gL_le
+#print axioms PsiQ2.MoebiusPNT.norm_muC_le
+#print axioms PsiQ2.MoebiusPNT.one_le_div_log_rpow
+#print axioms PsiQ2.MoebiusPNT.pntLogPowerError
+#print axioms PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz
+#print axioms PsiQ2.MoebiusPNT.prime_sum_gF_eq
+#print axioms PsiQ2.MoebiusPNT.prime_sum_gF_le
+#print axioms PsiQ2.MoebiusPNT.psum_muC_eq
+#print axioms PsiQ2.MoebiusPNT.sqrt_mul_log_le
+#print axioms PsiQ2.MoebiusPNT.step_mu
+#print axioms PsiQ2.MoebiusPNT.sum_f_eq_conv
+#print axioms PsiQ2.MoebiusPNT.sum_f_hyperbola_le
+#print axioms PsiQ2.MoebiusPNT.sum_gL_eq
+#print axioms PsiQ2.MoebiusPNT.sum_moebius_mul_log_eq_real
+#print axioms PsiQ2.MoebiusPNT.sum_moebius_partial_eq_one
+#print axioms PsiQ2.MoebiusPNT.sum_muC_mul_log_eq
+#print axioms PsiQ2.MoebiusPNT.theorem13_2_case_neg_one_of_pnt
+#print axioms PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz
+#print axioms PsiQ2.MoebiusPNT.thetaAP_one_zero
+#print axioms PsiQ2.MoebiusPNT.theta_eq_sum_Icc_one
+#print axioms PsiQ2.MoebiusPNT.theta_form_of_pnt
+#print axioms PsiQ2.MoebiusPNT.theta_nat_bound
+
+-- Brief 70: the reusable audit runner and its headline list (Audit/ObligationAuditRun.lean); programs, no theorems
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief70
+#print axioms PsiQ2.ObligationAudit.runObligationAudit
