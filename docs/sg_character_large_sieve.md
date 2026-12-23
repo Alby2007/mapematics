@@ -8337,3 +8337,91 @@ is possible, but every induction constant would then depend on the scale.
 7. **E3's endpoints and the `x`-family bookkeeping.** *Split:* first a
    fixed-parameter theorem (finite `P`, explicit `D`, `ε`, `w`), then the `∀ η,
    eventually` family form as a separate lemma.
+
+### §34.3 What is proved (WS2)
+
+`lean/PsiQ2/SophieGermain/LowerBound/RosserWeights.lean` (namespace
+`PsiQ2.RosserWeights`) formalises blueprint nodes A1–A6. Everything here is
+unconditional, with no named hypothesis.
+
+**The weights.**
+- `rosserAdm D k m S` is admissibility at offset `k` with scale `m`: every `q ∈ S`
+  whose position (from the top, `FundamentalLemma.pos`) makes `k + pos S q` even
+  satisfies `m·(∏_{r∈S, r>q} r)·q³ < D`.
+- `rosserLam D k S = (−1)^{|S|}` on admissible `S` (at `m = 1`), and `0` otherwise.
+- `rosserLower = rosserLam D 0` is `λ⁻`, and `rosserUpper = rosserLam D 1` is `λ⁺`,
+  exactly [KT] (4.17)–(4.18).
+- Subsets of `P` stand for `d = ∏S`, as in `divSum` and `sieveRemainder`.
+  `rosserWeight D k P d` is the same weight as a function of `d`, and
+  `rosserWeight_prod` identifies the two views on sets of primes.
+- The scale `m` replaces a division by `p` in the insertion rule
+  `rosserAdm_insert`: putting `p` on top multiplies every running product by `p`.
+
+**The recursion and the sign induction.**
+- `rosserW_succ` is the recursion
+  `W(t + 1, k, m) = W(t, k, m) − 1_{t∈P, allowed} h(t)·W(t, k + 1, m t)`.
+- `rosserW_sign` is the sign pattern: for `0 ⩽ h ⩽ 1` on `P`, `W ⩽ E` at even offsets
+  and `W ⩾ E` at odd offsets, for every level and scale. This is [L] Lemma 4.3,
+  organised as `FundamentalLemma.sieve_sign`, whose position bookkeeping
+  (`pos_insert_self`, `pos_insert_of_mem`, `below`, `E`) it reuses.
+
+**Headline statements.** `P` is any finite set of primes, and `D` any real.
+- `rosserLower_sandwich`: `Σ_{S∈P.powerset, ∏S ∣ n} λ⁻(S) ⩽ 1_{∀p∈P, p∤n}` for every
+  `n`.
+- `rosserUpper_sandwich`: `1_{∀p∈P, p∤n} ⩽ Σ_{S∈P.powerset, ∏S ∣ n} λ⁺(S)` for every
+  `n`.
+- `abs_rosserLam_le`: `|λ±(S)| ⩽ 1`.
+- `rosserUpper_support`: if `1 < D` and `λ⁺(S) ≠ 0`, then `∏S < D`.
+- `rosserLower_support`: if `1 < D`, every `p ∈ P` is `< D`, `S ⊆ P` and
+  `λ⁻(S) ≠ 0`, then `∏S < D`.
+  - Both rest on `rosserAdm_prod_lt`: the last tested position bounds the whole
+    product.
+- `siftedSum_le_rosser`: for `a ⩾ 0` on `[1, N]`, any `X` and `δ`, and `1 < D`,
+  `siftedSum a N P ⩽ X·G⁺ + Σ_{S⊆P, ∏S<D} |sieveRemainder a N X δ S|`. Here
+  `G± = rosserG D k δ P = Σ_{S⊆P} λ±(S)∏_{p∈S}δ(p)`.
+- `siftedSum_ge_rosser`: the same hypotheses, with every `p ∈ P` below `D`, give
+  `X·G⁻ − Σ_{S⊆P, ∏S<D} |sieveRemainder a N X δ S| ⩽ siftedSum a N P`.
+- `rosserRem_le_axiom3`: the remainder sum at level `D` is at most the registered
+  Axiom 3 sum (subsets with `∏S ⩽ E`) whenever `D ⩽ E`.
+- `rosserUpper_trivial`, `rosserLower_trivial`, `rosserG_upper_trivial`: the trivial
+  case. If `D ⩽ p` for every `p ∈ P`, then `λ⁺` lives on `S = ∅` and `G⁺ = 1`,
+  while `λ⁻` lives on `|S| ⩽ 1`, that is on `d = 1` and the single primes.
+
+**Differences from the spec's expected shapes** (the source governs):
+- The support of `λ⁻` needs every prime of `P` to be `< D`, because `λ⁻(p) = −1` for
+  every prime (§34.1 item 1). The lower reduction carries this hypothesis. In the
+  linear sieve `P ⊆ [1, y]` and `D = y^u` with `u ⩾ 2` for the lower bound, so it
+  holds.
+- The trivial case leaves `d = 1` alone for `λ⁺`. For `λ⁻` it also leaves the single
+  primes, for the same reason.
+- The sandwich is stated over subsets `S ⊆ P` with `∏S ∣ n`, which is the
+  `d ∣ (n, ∏P)` of the spec in the subset view.
+
+**The sanity script** (evidence only, not a proof).
+`scripts/rosser_sandwich_check.py` computes `λ±` independently, from the sorted
+list of primes, for `P` the primes below 30 and every `n ⩽ 10⁴`:
+
+| `D` | `|supp λ⁺|` | `|supp λ⁻|` | violations | upper exact at | lower exact at |
+|---|---|---|---|---|---|
+| 50 | 4 | 13 | 0 | 8241 | 6610 |
+| 200 | 8 | 23 | 0 | 8908 | 8838 |
+| 1000 | 16 | 40 | 0 | 9289 | 9589 |
+
+The support (`λ± ≠ 0 ⇒ ∏S < D`) also holds on every subset.
+
+### §34.4 The register (the §33.4 successor)
+
+No obligation changes status in Brief 77.
+
+- **`linearSieve_obligation`: open.** Its proof has begun. Stage A of the §34.2
+  blueprint is machine-checked (the weights, the sandwich, the reduction to
+  `G±`); stages B–E (Briefs 78–82, `docs/linear_sieve_plan.md`) remain.
+- **`siegelWalfisz_obligation`: open,** unchanged. It is ineffective.
+- Every other entry of §33.4 is unchanged. The `P₂` endpoint for `2p + 1` is still
+  conditional on `linearSieve_obligation` and `siegelWalfisz_obligation`.
+
+**Honesty frame.** The sandwich property of Rosser's weights and the reduction of
+the sifted sum to `G±` are classical and elementary. They say nothing yet about
+the size of `G±`, which is where the analytic content of the linear sieve lies.
+Nothing here is new, and nothing here is about Sophie Germain primes. The Brun
+survivor bound remains the project's only unconditional lower-bound result.
