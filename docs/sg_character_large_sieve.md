@@ -8578,8 +8578,9 @@ reaches the registered closed forms. Neither stop rule applies.
 
 **The precision plan for B5 at `s = 2`.** The inequality is
 `3E ⩽ e^{−3} − (2 − 2κ)e^{−2} = e^{−3} − 0.0786e^{−2} = 0.03914970…`, against
-`3E = 0.03914514…`. It needs `E ⩽ 0.0130499`, which leaves `6.2·10⁻⁷` of slack
-above `E₁(3) = 0.01304838`.
+`3E = 0.03914514…`. It needs `E ⩽ 0.0130499`, which is `1.52·10⁻⁶` above
+`E₁(3) = 0.01304838`. (The spec's suggested `E ⩽ 0.013049` would leave only
+`6.2·10⁻⁷`.)
 - The asymptotic series for `E₁` at `3` cannot reach this precision.
 - Instead, `E` is bounded by splitting `[3, ∞)` into `[3, 4]`, `[4, 5]`, the unit
   intervals up to `11`, and `[11, ∞)`.
