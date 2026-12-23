@@ -399,6 +399,179 @@ theorem sum_twistedMoebius (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ X : �
 
 end TwistedMoebius
 
+section Hypothesis131
+
+/-! ## WS2 Feeding the hypothesis (13.1) -/
+
+/-- The coprime prime sum of `χ` minus its main term. -/
+def primeSumDev (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) (w : ℝ) : ℂ :=
+  ∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+      χ p * (Real.log p : ℂ) - (if χ = 1 then (w : ℂ) else 0)
+
+/-- The trivial bound `‖Σ_{p⩽w} χ(p) log p − 1_{χ=χ₀}w‖ ⩽ w log w + w`. -/
+theorem norm_primeSumDev_le (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) (w : ℝ)
+    (hw : 1 ≤ w) : ‖primeSumDev q χ n₀ w‖ ≤ w * Real.log w + w := by
+  unfold primeSumDev
+  have hlw : 0 ≤ Real.log w := Real.log_nonneg hw
+  have hfl : (⌊w⌋₊ : ℝ) ≤ w := Nat.floor_le (by linarith)
+  have hsum : ‖∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+      χ p * (Real.log p : ℂ)‖ ≤ w * Real.log w := by
+    refine (norm_sum_le _ _).trans ?_
+    have hterm : ∀ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+        ‖χ p * (Real.log p : ℂ)‖ ≤ Real.log w := by
+      intro p hp
+      have hp1 := (Finset.mem_Icc.mp (Finset.mem_filter.mp hp).1)
+      have hpw : (p : ℝ) ≤ w := (Nat.cast_le.mpr hp1.2).trans hfl
+      have hp0 : (0 : ℝ) < p := by exact_mod_cast hp1.1
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg
+        (by exact_mod_cast hp1.1))]
+      exact (mul_le_of_le_one_left (Real.log_nonneg (by exact_mod_cast hp1.1))
+        (DirichletCharacter.norm_le_one χ _)).trans (Real.log_le_log hp0 hpw)
+    refine (Finset.sum_le_card_nsmul _ _ _ hterm).trans ?_
+    rw [nsmul_eq_mul]
+    have hcard : ((Finset.Icc 1 ⌊w⌋₊).filter
+        (fun p => p.Prime ∧ Nat.Coprime p n₀)).card ≤ ⌊w⌋₊ :=
+      (Finset.card_filter_le _ _).trans (by simp)
+    have hc : (((Finset.Icc 1 ⌊w⌋₊).filter
+        (fun p => p.Prime ∧ Nat.Coprime p n₀)).card : ℝ) ≤ w :=
+      (Nat.cast_le.mpr hcard).trans hfl
+    exact mul_le_mul_of_nonneg_right hc hlw
+  have hmain : ‖(if χ = 1 then (w : ℂ) else 0)‖ ≤ w := by
+    split_ifs
+    · rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+    · simp
+      linarith
+  exact (norm_sub_le _ _).trans (add_le_add hsum hmain)
+
+/-- **The prime input at every scale** — the threshold `w₀` of
+`primeInputForThm13_2` removed by the trivial bound: for each `M, δ > 0`
+there is a function `A ↦ C(A)` such that the (13.1)-type bound holds for every
+real `w ⩾ 2` meeting the conditions on `q` and `n₀`. -/
+theorem primeInput_all_scales (h : primeInputForThm13_2) (M δ : ℝ) (hM : 0 < M)
+    (hδ : 0 < δ) :
+    ∃ Cf : ℝ → ℝ, ∀ A : ℝ, 0 < A → ∀ w : ℝ, 2 ≤ w →
+      ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ),
+        1 ≤ q → 1 ≤ n₀ → (q : ℝ) ≤ Real.log w ^ M →
+        (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) ≤ Real.exp (Real.log w ^ (1 - δ)) →
+        ‖primeSumDev q χ n₀ w‖ ≤ Cf A * w / Real.log w ^ A := by
+  have h' : ∀ A : ℝ, 0 < A → ∃ C w₀ : ℝ, ∀ w : ℝ, w₀ ≤ w →
+      ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ),
+        1 ≤ q → 1 ≤ n₀ → (q : ℝ) ≤ Real.log w ^ M →
+        (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) ≤ Real.exp (Real.log w ^ (1 - δ)) →
+        ‖primeSumDev q χ n₀ w‖ ≤ C * w / Real.log w ^ A := fun A hA => h M δ A hM hδ hA
+  choose C w₀ hC using h'
+  refine ⟨fun A => if hA : 0 < A then
+      max (C A hA) ((Real.log (max (w₀ A hA) 2) + 1) ^ (A + 1)) else 0, ?_⟩
+  intro A hA w hw q χ n₀ hq hn₀ hqw hω
+  simp only [hA, ↓reduceDIte]
+  have hlw : 0 < Real.log w := Real.log_pos (by linarith)
+  have hLA : 0 < Real.log w ^ A := Real.rpow_pos_of_pos hlw A
+  have hw0 : 0 < w := by linarith
+  by_cases hww : w₀ A hA ≤ w
+  · refine (hC A hA w hww q χ n₀ hq hn₀ hqw hω).trans ?_
+    apply div_le_div_of_nonneg_right _ hLA.le
+    exact mul_le_mul_of_nonneg_right (le_max_left _ _) hw0.le
+  · have hW : w ≤ max (w₀ A hA) 2 := (le_of_lt (not_le.mp hww)).trans (le_max_left _ _)
+    set lW := Real.log (max (w₀ A hA) 2)
+    have hlwW : Real.log w ≤ lW := Real.log_le_log hw0 hW
+    have hpow : (Real.log w + 1) * Real.log w ^ A ≤ (lW + 1) ^ (A + 1) := by
+      have h1 : Real.log w ^ A ≤ (lW + 1) ^ A :=
+        Real.rpow_le_rpow hlw.le (by linarith) hA.le
+      have h2 : (lW + 1) ^ (A + 1) = (lW + 1) * (lW + 1) ^ A := by
+        rw [Real.rpow_add (by linarith), Real.rpow_one, mul_comm]
+      rw [h2]
+      exact mul_le_mul (by linarith) h1 hLA.le (by linarith)
+    refine (norm_primeSumDev_le q χ n₀ w (by linarith)).trans ?_
+    rw [le_div_iff₀ hLA]
+    calc (w * Real.log w + w) * Real.log w ^ A = w * ((Real.log w + 1) * Real.log w ^ A) := by
+          ring
+      _ ≤ w * (lW + 1) ^ (A + 1) := mul_le_mul_of_nonneg_left hpow hw0.le
+      _ ≤ max (C A hA) ((lW + 1) ^ (A + 1)) * w := by
+          rw [mul_comm]
+          exact mul_le_mul_of_nonneg_right (le_max_right _ _) hw0.le
+
+/-- `κ = −1_{χ=χ₀}`: the mean of `f(p)` for `f = 1_{(n,n₀)=1} μ χ`. -/
+def kappaOf (q : ℕ) (χ : DirichletCharacter ℂ q) : ℤ := if χ = 1 then -1 else 0
+
+/-- The (13.1) deviation of `f = 1_{(n,n₀)=1} μ χ` is minus `primeSumDev`. -/
+theorem hyp131_eq (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) (w : ℝ) :
+    ‖∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter Nat.Prime, twistedMoebius q χ n₀ p * (Real.log p : ℂ) -
+        ((kappaOf q χ : ℤ) : ℂ) * (w : ℂ)‖ = ‖primeSumDev q χ n₀ w‖ := by
+  rw [sum_prime_twistedMoebius, primeSumDev, ← norm_neg]
+  congr 1
+  unfold kappaOf
+  split_ifs <;> push_cast <;> ring
+
+end Hypothesis131
+
+section ApplyTheorem132
+
+/-! ## WS2 Applying Theorem 13.2 -/
+
+/-- **Theorem 13.2 applied to `f = 1_{(n,n₀)=1} μ χ`.** For fixed `ε′`, `J`
+and (13.1)-constants `Cf`, there is one `K ⩾ 0` such that, whenever the
+prime-sum bound holds at every `w ⩾ Q` (`Q ⩾ 2`), the twisted Möbius sum up to
+`X ⩾ e^{(log Q)^{1+ε′}}` (with `log X ⩾ 1`) is at most
+`K X (log Q)^{J+1}/(log X)^{J+1}`. Both `κ = 0` and `κ = −1` are covered,
+and the exponent `J + 1 − κ` is replaced by the smaller `J + 1`. -/
+theorem twistedMoebius_sum_le (h₁ : theorem13_2_obligation) (ε' : ℝ) (J : ℕ)
+    (Cf : ℝ → ℝ) (hε' : 0 < ε') (hJ : 1 ≤ J) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (n₀ : ℕ) (Q : ℝ), 2 ≤ Q →
+      (∀ A : ℝ, 0 < A → ∀ w : ℝ, Q ≤ w →
+        ‖primeSumDev q χ n₀ w‖ ≤ Cf A * w / Real.log w ^ A) →
+      ∀ X : ℕ, Real.exp (Real.log Q ^ (1 + ε')) ≤ X → 1 ≤ Real.log X →
+        ‖∑ n ∈ Finset.Icc 1 X, twistedMoebius q χ n₀ n‖ ≤
+          K * X * Real.log Q ^ (J + 1) / Real.log X ^ (J + 1) := by
+  obtain ⟨K₀, hK₀⟩ := h₁ ε' J 0 Cf hε' hJ (Or.inl rfl)
+  obtain ⟨K₁, hK₁⟩ := h₁ ε' J (-1) Cf hε' hJ (Or.inr rfl)
+  refine ⟨max (max K₀ K₁) 0, le_max_right _ _, ?_⟩
+  intro q χ n₀ Q hQ hdev X hX hlX
+  have hlQ : 0 ≤ Real.log Q := Real.log_nonneg (by linarith)
+  have hlX0 : 0 < Real.log X := by linarith
+  have hX0 : (0 : ℝ) ≤ X := Nat.cast_nonneg X
+  have h131 : ∀ A : ℝ, 0 < A → ∀ w : ℝ, Q ≤ w →
+      ‖∑ p ∈ (Finset.Icc 1 ⌊w⌋₊).filter Nat.Prime, twistedMoebius q χ n₀ p * (Real.log p : ℂ) -
+        ((kappaOf q χ : ℤ) : ℂ) * (w : ℂ)‖ ≤ Cf A * w / Real.log w ^ A := by
+    intro A hA w hw
+    rw [hyp131_eq]
+    exact hdev A hA w hw
+  have hmult := twistedMoebius_isMultiplicative q χ n₀
+  have hbd := norm_twistedMoebius_le q χ n₀
+  -- the common comparison
+  have hcmp : ∀ (κ : ℤ) (Kκ : ℝ), κ ≤ 0 → Kκ ≤ max (max K₀ K₁) 0 →
+      Kκ * X * Real.log Q ^ (J + 1) / Real.log X ^ ((J : ℝ) + 1 - κ) ≤
+        max (max K₀ K₁) 0 * X * Real.log Q ^ (J + 1) / Real.log X ^ (J + 1) := by
+    intro κ Kκ hκ hKκ
+    have hpos : 0 < Real.log X ^ ((J : ℝ) + 1 - κ) := Real.rpow_pos_of_pos hlX0 _
+    have hpos' : 0 < Real.log X ^ (J + 1) := pow_pos hlX0 _
+    have hexp : Real.log X ^ (J + 1) ≤ Real.log X ^ ((J : ℝ) + 1 - κ) := by
+      rw [← Real.rpow_natCast]
+      apply Real.rpow_le_rpow_of_exponent_le hlX
+      have : (κ : ℝ) ≤ 0 := by exact_mod_cast hκ
+      push_cast
+      linarith
+    have ht : 0 ≤ X * Real.log Q ^ (J + 1) := mul_nonneg hX0 (pow_nonneg hlQ _)
+    calc Kκ * X * Real.log Q ^ (J + 1) / Real.log X ^ ((J : ℝ) + 1 - κ)
+        ≤ max (max K₀ K₁) 0 * X * Real.log Q ^ (J + 1) / Real.log X ^ ((J : ℝ) + 1 - κ) := by
+          apply div_le_div_of_nonneg_right _ hpos.le
+          rw [mul_assoc, mul_assoc]
+          exact mul_le_mul_of_nonneg_right hKκ ht
+      _ ≤ max (max K₀ K₁) 0 * X * Real.log Q ^ (J + 1) / Real.log X ^ (J + 1) := by
+          apply div_le_div_of_nonneg_left _ hpos' hexp
+          exact mul_nonneg (mul_nonneg (le_max_right _ _) hX0) (pow_nonneg hlQ _)
+  by_cases hχ : χ = 1
+  · have hk : kappaOf q χ = -1 := by simp [kappaOf, hχ]
+    rw [hk] at h131
+    refine (hK₁ _ Q hmult hQ hbd h131 X hX).trans ?_
+    exact hcmp (-1) K₁ (by norm_num) ((le_max_right K₀ K₁).trans (le_max_left _ _))
+  · have hk : kappaOf q χ = 0 := by simp [kappaOf, hχ]
+    rw [hk] at h131
+    refine (hK₀ _ Q hmult hQ hbd h131 X hX).trans ?_
+    exact hcmp 0 K₀ le_rfl ((le_max_left K₀ K₁).trans (le_max_left _ _))
+
+end ApplyTheorem132
+
+
 
 end MoebiusProgressions
 
