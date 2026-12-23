@@ -607,7 +607,7 @@ theorem two_le_rpow_of_le (L t : ℝ) (ht : 0 < t) (hL : (2 : ℝ) ^ (1 / t) ≤
     _ ≤ L ^ t := Real.rpow_le_rpow (by positivity) hL ht.le
 
 /-- **Threshold `L ⩾ 512`** — `2L ⩽ e^{√L}`. -/
-theorem two_mul_le_exp_sqrt' (L : ℝ) (hL : 512 ≤ L) : 2 * L ≤ Real.exp (Real.sqrt L) := by
+theorem two_mul_le_exp_sqrt_of_le (L : ℝ) (hL : 512 ≤ L) : 2 * L ≤ Real.exp (Real.sqrt L) := by
   have hL0 : 0 < L := by linarith
   set t := Real.sqrt L / 4 with ht
   have ht0 : 0 ≤ t := by positivity
@@ -638,7 +638,7 @@ theorem two_mul_add_exp_le (L ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (h5
     rw [Real.sqrt_eq_rpow]
     exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
   have h2L : 2 * L ≤ Real.exp (L ^ (1 - ε)) :=
-    (two_mul_le_exp_sqrt' L h512).trans (Real.exp_le_exp.mpr ha)
+    (two_mul_le_exp_sqrt_of_le L h512).trans (Real.exp_le_exp.mpr ha)
   have ha1 : 1 ≤ L ^ (1 - ε) := Real.one_le_rpow hL1 (by linarith)
   have hsplit : L ^ (1 - ε / 2) = L ^ (1 - ε) * L ^ (ε / 2) := by
     rw [← Real.rpow_add hL0]
