@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 76.
+Sophie Germain paper. It is a living document, current at Brief 77.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -10,7 +10,8 @@ produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
 extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
-`Audit/ObligationAuditBrief75.lean` and `Audit/ObligationAuditBrief76.lean`) and
+`Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and
+`Audit/ObligationAuditBrief77.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
@@ -135,6 +136,20 @@ about primes by itself.
 - `linearSieveHyp_nonvacuous` (`SophieGermain/LowerBound/LinearSieve.lean`):
   one family satisfies every hypothesis of `linearSieve_obligation`; this
   proves no case of the obligation.
+
+**Rosser's weights and the sandwich property (Brief 77).** Unconditional.
+
+- `rosserLower_sandwich`, `rosserUpper_sandwich`, `abs_rosserLam_le`,
+  `rosserUpper_support`, `rosserLower_support`
+  (`SophieGermain/LowerBound/RosserWeights.lean`): Rosser's weights `λ±` at
+  `β = 2` (Kumchev–Tolev (4.17)–(4.18)) satisfy
+  `Σ_{d ∣ n} λ⁻(d) ⩽ 1_{(n, P) = 1} ⩽ Σ_{d ∣ n} λ⁺(d)` for every `n`, have
+  `|λ±| ⩽ 1`, and are supported on `d < D`.
+- `siftedSum_le_rosser`, `siftedSum_ge_rosser` (same file): the reduction
+  `X·G⁻ − R ⩽ S(a, P) ⩽ X·G⁺ + R`, with `R` the remainder sum over `d < D`.
+- These are the first stage of the proof of `linearSieve_obligation`, which
+  **stays open**. The analytic part, the size of `G±`, is later work
+  (`docs/linear_sieve_plan.md`).
 
 **The margin with explicit densities, the dyadic decomposition and the
 exceptions (Brief 75).** Unconditional.
@@ -332,7 +347,7 @@ The registering brief is the commit that introduced the definition.
 | `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced | the bilinear type-II distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
-| `linearSieve_obligation` | `LinearSieve.lean` | 74 | open | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md` |
+| `linearSieve_obligation` | `LinearSieve.lean` | 74 | open | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md`; its proof has begun (Brief 77: Rosser's weights and the reduction to `G±`, `RosserWeights.lean`), the plan is `docs/linear_sieve_plan.md` |
 | `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | reduced | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76); implied by `siegelWalfisz_obligation` (`switchedDistribution_of_siegelWalfisz`, Brief 76) |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
@@ -405,6 +420,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 36 | `chenMargin_ge`, `chenMargin_pos`, with `chenDelta1_eq` and `chenDelta2_eq` | none |
 | Theorem 37 | `chenMain_lower`, `chenSmall_upper`, `chenMainSmall_combined`, with `two_chenMargin_eq` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
+| (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
 ## 5. What is not claimed

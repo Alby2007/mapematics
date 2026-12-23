@@ -1138,3 +1138,18 @@ Siegel–Walfisz is ineffective. This is the analogue of Chen's theorem for
 primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
+
+### 4.5ae Bridge note (2026-12-23, Brief 77)
+
+Brief 77 began the proof of the linear sieve. The named source (Motohashi's
+TIFR lectures) could not be downloaded, so the sources are arXiv papers:
+Kumchev–Tolev §4.2, Lichtman Lemma 4.3, and the explicit linear sieve of
+Bordignon–Johnston–Starichkova. Rosser's weights at `β = 2`, their sandwich
+property and the reduction of the sifted sum to the weighted main terms `G±`
+are machine-checked, unconditionally (`RosserWeights.lean`). The blueprint for
+the rest is §34.2 of `docs/sg_character_large_sieve.md`, and the brief sequence
+is `docs/linear_sieve_plan.md`. No obligation changed status:
+`linearSieve_obligation` and `siegelWalfisz_obligation` stay open, and the
+`P₂` endpoint for `2p + 1` is still conditional on both. Nothing here is new,
+and nothing here is about Sophie Germain primes. Details: §34. Pointer note
+only.

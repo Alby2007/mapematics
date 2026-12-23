@@ -3021,3 +3021,40 @@ Files:
   - The endpoint's premises are exactly `[linearSieve_obligation,
     siegelWalfisz_obligation]`.
   - No other status changed.
+
+## Brief 77 — the linear sieve, part 1: the source, the blueprint, and Rosser's weights
+
+**Unconditional: Rosser's weights at `β = 2` satisfy the sandwich
+`Σ_{d ∣ n} λ⁻(d) ⩽ 1_{(n, P) = 1} ⩽ Σ_{d ∣ n} λ⁺(d)`, and the sifted sum lies
+between `X·G⁻ − R` and `X·G⁺ + R`** (`rosserLower_sandwich`,
+`rosserUpper_sandwich`, `siftedSum_ge_rosser`, `siftedSum_le_rosser`).
+
+The honesty frame, in full:
+- No obligation changes status. `linearSieve_obligation` stays open. Its proof
+  has begun, and this is its first stage.
+- The sandwich and the reduction to `G±` are classical and elementary. They
+  say nothing yet about the size of `G±`, which is where the analytic content
+  of the linear sieve lies (Briefs 78–82, `docs/linear_sieve_plan.md`).
+- The `P₂` endpoint for `2p + 1` is still conditional on
+  `linearSieve_obligation` and `siegelWalfisz_obligation`, neither proved here.
+- Nothing here is new, nothing here is about Sophie Germain primes, and the
+  Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§34.1): the sources. Motohashi's TIFR lectures were unavailable
+  (HTTP 404), so by the user's decision the permitted arXiv sources were used:
+  Kumchev–Tolev math/0412220 §4.2, Lichtman 2109.02851 Lemma 4.3,
+  Bordignon–Johnston–Starichkova 2207.09452 §2, and Bordignon 2007.08774. The
+  implication of the stated linear sieve to the registration is recorded with
+  its reductions.
+- **WS1** (§34.2, `docs/linear_sieve_plan.md`): the blueprint, stages A–E. The
+  analytic heart is resolved on paper: `F` and `f` are built as series of the
+  compactly supported `f_n`, the constant `2e^γ` comes from adjoint functions
+  and mathlib's integral formula for `γ`, and the dimension condition enters as
+  `(1 + ε)` after removing the small primes.
+- **WS2** (`RosserWeights.lean`, unconditional): the weights, the insertion rule,
+  the sign induction, the sandwich, `|λ±| ⩽ 1`, the supports, the trivial case,
+  and the reduction pair. The sanity script `scripts/rosser_sandwich_check.py`
+  found no violation for `n ⩽ 10⁴` (§34.3).
+- **Audit**: seven headlines in `Audit/ObligationAuditBrief77.lean`, all with no
+  premises. No status changed.

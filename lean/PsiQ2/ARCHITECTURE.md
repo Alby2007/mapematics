@@ -751,6 +751,21 @@ and its arithmetic pieces), and the endpoints
 `Audit/ObligationAuditBrief76.lean` lists the headlines for the obligation
 audit.
 
+`RosserWeights.lean` (Brief 77, unconditional) is the first stage of the proof
+of `linearSieve_obligation` (blueprint §34.2 of `sg_character_large_sieve.md`).
+It defines Rosser's weights at `β = 2` on subsets of the sifting set:
+`rosserAdm` (admissibility at an offset, with a running-product scale),
+`rosserLam`, `rosserLower` (`λ⁻`), `rosserUpper` (`λ⁺`) and the `d`-view
+`rosserWeight`. It proves the insertion rule `rosserAdm_insert`, the recursion
+`rosserW_succ` and the sign induction `rosserW_sign`, reusing
+`FundamentalLemma`'s position bookkeeping. On these rest the sandwich pair
+(`rosserLower_sandwich`, `rosserUpper_sandwich`), the size `abs_rosserLam_le`,
+the supports (`rosserUpper_support`, `rosserLower_support`, via
+`rosserAdm_prod_lt`), the trivial case, and the reduction pair
+(`siftedSum_le_rosser`, `siftedSum_ge_rosser`, with `rosserG`, `rosserRem` and
+`rosserRem_le_axiom3`). `Audit/ObligationAuditBrief77.lean` lists the headlines
+for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

@@ -16,9 +16,11 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 76**, the switched distribution from
-Siegel–Walfisz: Chen's argument for `2p + 1` on two named hypotheses. Its local
-tag is `brief-76`; tags are pushed after independent review. The one-page
+The latest frozen brief is **Brief 77**, the linear sieve, part 1: the source,
+the blueprint, and Rosser's weights. The proof of the linear sieve has begun:
+Rosser's weights and their sandwich property are machine-checked,
+unconditionally, and `linearSieve_obligation` remains open. Its local tag is
+`brief-77`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
