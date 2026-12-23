@@ -2,15 +2,15 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 75.
+Sophie Germain paper. It is a living document, current at Brief 76.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
 produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
 extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
-`Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean` and
-`Audit/ObligationAuditBrief75.lean`) and
+`Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
+`Audit/ObligationAuditBrief75.lean` and `Audit/ObligationAuditBrief76.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
@@ -187,6 +187,8 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 | `chenSmall_upper`, `chenMainSmall_combined` | `LowerBound/ChenSmallTerm.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation` |
 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, `dyadic_positive` | `LowerBound/ChenDyadic.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation`, `switchedDistribution_obligation` |
 | `switched_upper`, `switched_upper_normalised` | `LowerBound/SwitchedSieve.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation`, `switchedDistribution_obligation` |
+| `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz` | `LowerBound/SwitchedBV.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation` |
+| `switchedDistribution_of_siegelWalfisz`, `primeCharSum_small_of_siegelWalfisz` | `LowerBound/SwitchedBV.lean` | `siegelWalfisz_obligation` |
 | `switchedMass_le`, `switchedW_ge` | `LowerBound/SwitchedMass.lean` | `siegelWalfisz_obligation` |
 | `chenType_positiveCount_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
 | `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
@@ -268,6 +270,24 @@ here. This is the analogue of Chen's theorem for `2p + 1`, a known result,
 formalised along the textbook argument; it is not about Sophie Germain primes.
 The older `P₂` chains of §2 (through `chenL3MissingSpan`) are unchanged.
 
+**Chen's argument for `2p + 1` on two named hypotheses (Brief 76).**
+`switchedDistribution_of_siegelWalfisz` derives the switched distribution from
+Siegel–Walfisz: the switched weights factor exactly as a convolution `α ∗ β`
+(`α` bounded, supported in `[x^{2/5}, 7x^{2/3}]`; `β` the primes `⩾ x^{1/10}`),
+and a Bombieri–Vinogradov bound for such window convolutions
+(`sum_norm_apDiscrepancy_windowConv_le`, `ConvolutionBV.lean`, unconditional,
+its small-conductor input an ordinary hypothesis) takes its small conductors
+from Siegel–Walfisz (`primeCharSum_small_of_siegelWalfisz`) and its large
+conductors from Theorem 24. Composing with Brief 75,
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`
+gives infinitely many primes `p` with `2p + 1` a `P₂`. **Chen's argument for
+`2p + 1` is machine-checked end to end conditional on two classical theorems,
+the linear sieve and Siegel–Walfisz, neither proved here.** The audit lists
+exactly `linearSieve_obligation` and `siegelWalfisz_obligation` for it; the
+switched distribution appears in its closure only as a proved statement.
+Siegel–Walfisz is ineffective, so no threshold is effective. This is a known
+result formalised, not a new one, and it is not about Sophie Germain primes.
+
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
 `sgInfinite_of_NT_infinitely_often_mod_fifteen` (`SophieGermain/NTConnection.lean`)
@@ -313,7 +333,7 @@ The registering brief is the commit that introduced the definition.
 | `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
 | `linearSieve_obligation` | `LinearSieve.lean` | 74 | open | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md` |
-| `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | open | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76) |
+| `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | reduced | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76); implied by `siegelWalfisz_obligation` (`switchedDistribution_of_siegelWalfisz`, Brief 76) |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
 | `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |
@@ -384,7 +404,8 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 35 | `chenType_positiveCount_of_siegelWalfisz`, `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 36 | `chenMargin_ge`, `chenMargin_pos`, with `chenDelta1_eq` and `chenDelta2_eq` | none |
 | Theorem 37 | `chenMain_lower`, `chenSmall_upper`, `chenMainSmall_combined`, with `two_chenMargin_eq` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
-| (Brief 75, not yet in the paper) | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation`, `siegelWalfisz_obligation`, `switchedDistribution_obligation` |
+| Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
+| (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
 ## 5. What is not claimed
 
@@ -408,11 +429,18 @@ and the Lean statement are listed for the reviewer in §24.2 of
   analogue of Chen's theorem for `2p + 1`, a known result formalised; it says
   nothing about whether `2p + 1` is prime, so it is not about Sophie Germain
   primes.
+- Brief 76 derives the switched distribution from Siegel–Walfisz, so the `P₂`
+  endpoint for `2p + 1` now assumes two classical theorems, the linear sieve
+  and Siegel–Walfisz, neither proved here. That is all it reduces to; it is
+  still conditional, still ineffective, and still not about Sophie Germain
+  primes.
 - The Bombieri–Vinogradov theorem for `Λ` is proved only under
   Siegel–Walfisz, which is not proved here. It is not a statement about Sophie
   Germain primes; through the Brief-71 reduction it yields the level
-  `x^{1/2−ε}` distribution inputs of the Chen chain, but not the switched-sums
-  distribution input, which remains open.
+  `x^{1/2−ε}` distribution inputs of the Chen chain. The switched-sums input
+  in the form [MS2017] prints it (`almostPrimeDistribution_obligation`) remains
+  open; the form the switched sieve consumes (`switchedDistribution_obligation`)
+  follows from Siegel–Walfisz (Brief 76).
 - No constant downstream of Siegel–Walfisz is effective: Siegel's theorem
   gives no computable threshold.
 - Formalising proofs printed in textbooks and papers is not new mathematics,

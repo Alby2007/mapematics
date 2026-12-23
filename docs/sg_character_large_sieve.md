@@ -7789,3 +7789,114 @@ a general window convolution `c = 1_{[Y₁, Y]}·(α ∗ β)` with `|α|, |β| �
 `|Σ_{Y₁ ⩽ kn ⩽ Y, (n,l)=1} β(n)ξ(n)| ⩽ κY/k + λ` for `2 ⩽ d ⩽ L`, `ξ ≠ χ₀`,
 `l ⩽ Q` and `k` in the support of `α`. WS2 supplies that hypothesis for primes
 from Siegel–Walfisz; WS3 supplies the factorisation and the supports.
+
+### §33.2 What is proved (WS1–WS3)
+
+**WS1, unconditional** (`ConvolutionBV.lean`).
+`sum_norm_apDiscrepancy_windowConv_le`: for `c = windowConv α β Y₁ Y`
+(`= 1_{[Y₁, Y]}·(α ∗ β)`), `|α|, |β| ⩽ 1`, `β(0) = 0`, `α` supported in
+`[max(2, K₀), K₁]`, `2 ⩽ Y`, `1 ⩽ Y₁ ⩽ Y`, `Q ⩽ Y`, `L ⩾ 1`, and the hypothesis
+that every inner window sum `|Σ_{Y₁ ⩽ kn ⩽ Y, (n,l)=1} β(n)ξ(n)|` at
+`2 ⩽ d ⩽ L`, `ξ ≠ 1`, `1 ⩽ l ⩽ Q` and `k` in the support of `α` is at most
+`κY/k + ν`,
+
+`Σ_{q ⩽ Q} |Δ(c; Y, q, 1)| ⩽ e(1 + log Q)·(L(κY(1 + log K₁) + νK₁)`
+`  + 5400(log Y)³(2Y/L + 2√(K₁Y) + 2Y/√K₀) + 7200(log Y)²Q√Y)`.
+
+The pieces:
+- the class-1 discrepancy through the characters with the principal character
+  removed exactly, then the primitive reduction
+  (`norm_apDiscrepancy_one_le`);
+- the regrouping `φ(dl) ⩾ φ(d)φ(l)` (Brief 65's
+  `sum_inv_totient_sum_divisors_le`);
+- small conductors `d ⩽ L` (`small_le`, through
+  `norm_restrictedTwistedSum_windowConv_le_of_beta`);
+- large conductors in the shells `(2^{j−1}, 2^j]` (`large_le`, `shell_le`),
+  each through the dyadic blocks of `α` (`conv_coprimeInd_eq_sum_blocks`,
+  `fBlock`, `gBlock`) and Theorem 24 (`typeIICharacterSum_holds_QsqrtM`) on
+  each block (`block_typeII_le`).
+
+**WS2, from Siegel–Walfisz** (`SwitchedBV.lean`, first part).
+`primeCharSum_small_of_siegelWalfisz`: for every `B > 0` there are `C, c > 0`
+and `T₀` such that for `T ⩾ T₀`, `1 ⩽ d ⩽ (log T)^B` and `ξ ≠ 1 (mod d)`,
+`|Σ_{p ⩽ T} ξ(p)| ⩽ d·C·T·exp(−c√(log T))`. Orthogonality (`Σ_a ξ(a) = 0`)
+removes the main term `li(T)/φ(d)` exactly, Siegel–Walfisz bounds each reduced
+class, and the non-reduced classes carry `ξ(a) = 0`. The restriction to
+`(p, l) = 1` costs at most `ω(l) ⩽ 2 log l`
+(`norm_primeCharSum_coprime_sub_le`, `cardDistinctFactors_le_two_log`).
+
+**WS3, from Siegel–Walfisz** (`SwitchedBV.lean`).
+- `switchedA_eq_conv`: `a_j(x, m) = (α_j ∗ β)(m)` for `m ⩾ 1`, where `α_j(k)`
+  counts the admissible pairs `(p₁, p₂)` with `p₁p₂ = k` and `β = 1_{p prime,
+  p ⩾ z}`. `norm_switchedAlpha_le`: `|α_j| ⩽ 1` (an ordered pair of primes is
+  determined by its product). `switchedAlpha_support`: `2 ⩽ k`,
+  `x^{2/5} ⩽ k ⩽ 7x^{2/3}` (from `k³ ⩽ (p₁p₂²)² ⩽ (4x + 3)²`).
+- `switchedA_eq_zero_of_even` (`z ⩾ 3`), so coprimality to `2r` and to `r`
+  agree on the weighted values; `switched_term_eq` and `switchedRemSum_le`: the
+  remainder sum is at most `Σ_{q ⩽ 2⌊x^{499/1000}⌋} |Δ(c; 4x + 2, q, 1)|`.
+- `switched_small`: the window hypothesis for `β` at the instance, with
+  `κ = 2LC·exp(−c√(log(z − 1)))` and `ν = 4 log Q`.
+- `switched_rhs_le`, with the arithmetic split into `bracket_le`,
+  `expanded_le` and the three pieces `piece_exp_le`, `piece_main_le`,
+  `piece_power_le`: the right side is `⩽ x/(log x)^n` at every `x` satisfying
+  the eventual conditions.
+- **`switchedDistribution_of_siegelWalfisz : siegelWalfisz_obligation →
+  switchedDistribution_obligation`**, the frozen Brief 75 statement proved as
+  registered.
+- **`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz
+  (hLS : linearSieve_obligation) (hSW : siegelWalfisz_obligation) : ∀ P₀, ∃ p,
+  P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1)`**, Brief 75's endpoint with
+  its third hypothesis discharged.
+
+### §33.3 Differences from §33.1 and from the spec
+
+- **The upper support** is `k ⩽ 7x^{2/3}` instead of §33.1's `4x^{2/3}`
+  (`(4x + 3)² ⩽ 49x²` and `(7x^{2/3})³ = 343x²` keep the proof in polynomial
+  arithmetic). The resulting power saving is `√(K₁Y) ⩽ 7x^{5/6}`.
+- **The lower endpoint of the inner prime sums** is bounded below by
+  `z − 1 ⩾ x^{1/25}` (`zN_facts`), which `β`'s support provides directly,
+  instead of by `Y₁/K₁ ≍ x^{1/3}`. This avoids a cube-root lower bound; the
+  cost is `log T_min ⩾ (log x)/25` in place of `(log x)/3`, absorbed by the
+  exponential saving.
+- **The exponents.** The target uses `n = ⌈A⌉` and `(log x)^n ⩾ (log x)^A`;
+  `L = (log x)^{n+5}`; Siegel–Walfisz is applied at exponent `n + 6`, which
+  covers `d ⩽ L` once `log x ⩾ 25^{n+6}` (`logL_le`). §33.1 used `B = A + 5`
+  with real exponents; the natural exponent keeps the power algebra in `ring`.
+- **WS2's factor** is `d` (all classes), not `φ(d)`; it is all the
+  application needs.
+- **One uniform power** `x^{999/1000}` bounds every power-saving term
+  (`x^{2/3}`, `x^{5/6}`, `x^{4/5}`, `Q√Y`), with one eventual inequality
+  `(log x)^{2n+7}x^{999/1000} ⩽ εx`.
+- **The constants** are explicit (`5400`, `7200`, `108e`, `1555200e`,
+  `3888168e`); none is optimised.
+- **Line count.** `ConvolutionBV.lean` 1032 lines, `SwitchedBV.lean` 1315
+  lines, 2347 together, inside the spec's estimate of 2000–3500.
+
+### §33.4 The register (the §32.5 successor)
+
+- `switchedDistribution_obligation`: audit status **open → reduced**, concluded
+  by `switchedDistribution_of_siegelWalfisz` from `[siegelWalfisz_obligation]`.
+  It stays registered and frozen; it is reduced, not proved outright.
+- `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz` has
+  premises exactly `[linearSieve_obligation, siegelWalfisz_obligation]`. In its
+  closure `switchedDistribution_obligation`, `pntLogPowerError`,
+  `primeInputForThm13_2`, `theorem13_2_obligation`, `corollary13_4_obligation`
+  and `smallConductorInput_obligation` appear only as proved statements, and
+  nothing is unjustified.
+- `switchedDistribution_of_siegelWalfisz` and
+  `primeCharSum_small_of_siegelWalfisz` have premises exactly
+  `[siegelWalfisz_obligation]`; `sum_norm_apDiscrepancy_windowConv_le` and
+  `switchedA_eq_conv` have none.
+- No other status changes. `linearSieve_obligation` and
+  `siegelWalfisz_obligation` stay open; `almostPrimeDistribution_obligation`
+  (Hypothesis 6.3(2) as printed, odd moduli) and `chenL3MissingSpan` are
+  unchanged.
+
+**What this is and is not.** Chen's argument for `2p + 1` is now machine-checked
+end to end conditional on two classical theorems, the linear sieve and the
+Siegel–Walfisz theorem, neither proved in this project; Siegel–Walfisz is
+ineffective, so no threshold is effective. The result (infinitely many primes
+`p` with `2p + 1` a `P₂`) is known; this is the textbook argument formalised,
+not a new result. It is not a statement about Sophie Germain primes and not
+evidence for their infinitude. The Brun survivor bound remains the project's
+only unconditional lower-bound result.

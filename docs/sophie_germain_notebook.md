@@ -2984,3 +2984,40 @@ Files:
   - The endpoint's premises are exactly the three hypotheses.
   - No existing status changed.
 
+## Brief 76 — the switched distribution from Siegel–Walfisz: Chen's argument for `2p + 1` on two named hypotheses
+
+**Conditional on `linearSieve_obligation` and `siegelWalfisz_obligation`, there
+are infinitely many primes `p` with `2p + 1` a product of at most two primes**
+(`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`).
+
+The honesty frame, in full:
+- Everything is conditional on two classical theorems, neither proved here:
+  - `linearSieve_obligation` (the linear sieve, GSM 203 p. 202);
+  - `siegelWalfisz_obligation` (ineffective: no threshold is computable).
+- `switchedDistribution_obligation` is now derived from Siegel–Walfisz
+  (`switchedDistribution_of_siegelWalfisz`); it is reduced, and stays
+  registered and frozen.
+- The analogue of Chen's theorem for `2p + 1` is known. This is the textbook
+  argument formalised, not new mathematics.
+- It is not a statement about Sophie Germain primes (`2p + 1` prime) and not
+  evidence for their infinitude.
+- The Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§33.1): the paper proof, every step closing with the library's
+  chapter-26 machinery.
+- **WS1** (`ConvolutionBV.lean`, unconditional):
+  `sum_norm_apDiscrepancy_windowConv_le`, a Bombieri–Vinogradov bound for window
+  convolutions `1_{[Y₁, Y]}·(α ∗ β)`, its small-conductor input an ordinary
+  hypothesis on `β`.
+- **WS2** (`SwitchedBV.lean`, Siegel–Walfisz only):
+  `primeCharSum_small_of_siegelWalfisz`, prime character sums at small
+  conductors by orthogonality.
+- **WS3** (`SwitchedBV.lean`): the exact factorisation `switchedA_eq_conv`, the
+  supports, the expansion `switchedRemSum_le`, the instance bounds, and the two
+  endpoints.
+- **Audit**: five headlines in `Audit/ObligationAuditBrief76.lean`.
+  - `switchedDistribution_obligation`: open → reduced.
+  - The endpoint's premises are exactly `[linearSieve_obligation,
+    siegelWalfisz_obligation]`.
+  - No other status changed.

@@ -1121,3 +1121,20 @@ conjecture, and the Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §32. Pointer
 note only.
 
+### 4.5ad Bridge note (2026-12-23, Brief 76)
+
+Brief 76 derived the switched distribution from Siegel–Walfisz
+(`switchedDistribution_of_siegelWalfisz`): the switched weights factor exactly
+as a bilinear convolution of a bounded sequence on `p₁p₂ ∈ [x^{2/5}, 7x^{2/3}]`
+with the primes `p₃`, and a Bombieri–Vinogradov bound for such window
+convolutions (unconditional, `ConvolutionBV.lean`) takes its small conductors
+from Siegel–Walfisz and its large conductors from the corrected type-II
+estimate. So Chen's argument for `2p + 1` is machine-checked end to end
+conditional on two classical theorems, the linear sieve and Siegel–Walfisz,
+neither proved here
+(`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`).
+Siegel–Walfisz is ineffective. This is the analogue of Chen's theorem for
+`2p + 1`, a known result formalised, not new. It is not about Sophie Germain
+primes, nothing here is evidence toward the Sophie Germain conjecture, and the
+Brun survivor lower bound remains the only unconditional lower-bound result.
+Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.

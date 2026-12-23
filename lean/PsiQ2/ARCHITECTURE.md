@@ -731,6 +731,26 @@ exceptions `card_dyadicExc_le`, `dyadic_positive`, and the endpoint
 `Audit/ObligationAuditBrief75.lean` lists the headlines for the obligation
 audit.
 
+`ConvolutionBV.lean` (Brief 76, unconditional) proves a Bombieri–Vinogradov
+bound for window convolutions, `sum_norm_apDiscrepancy_windowConv_le`: for
+`windowConv α β Y₁ Y = 1_{[Y₁, Y]}·(α ∗ β)` with `|α|, |β| ⩽ 1` and `α` supported
+in `[K₀, K₁]`, it bounds `Σ_{q ⩽ Q} |Δ(c; Y, q, 1)|`. Its pieces: the inner window
+sums `betaWindowSum`, the dyadic blocks `fBlock`/`gBlock` with Theorem 24 on each
+(`block_typeII_le`), the shells (`shell_le`, `large_le`), the small conductors
+(`small_le`, from a hypothesis on `β`), and the per-modulus expansion with the
+principal character removed (`norm_apDiscrepancy_one_le`, `primSum`).
+`SwitchedBV.lean` (Brief 76, conditional file) proves
+`primeCharSum_small_of_siegelWalfisz` (prime character sums at small conductors
+from Siegel–Walfisz), the factorisation `switchedA_eq_conv` with
+`switchedAlpha`/`switchedBeta` and their supports, the expansion
+`switchedRemSum_le`, the instance bounds (`switched_small`, `switched_rhs_le`
+and its arithmetic pieces), and the endpoints
+`switchedDistribution_of_siegelWalfisz` (assuming `siegelWalfisz_obligation`) and
+`exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`
+(assuming `linearSieve_obligation` and `siegelWalfisz_obligation`).
+`Audit/ObligationAuditBrief76.lean` lists the headlines for the obligation
+audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

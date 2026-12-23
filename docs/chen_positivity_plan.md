@@ -334,3 +334,31 @@ machinery of Briefs 62–65 with the even moduli `2r` included. After Brief 76
 the `P₂` endpoint for `2p + 1` would rest on `linearSieve_obligation` and
 `siegelWalfisz_obligation` only.
 
+## Status after Brief 76
+
+Brief 76 carried out Brief 76's task above.
+- **A Bombieri–Vinogradov bound for window convolutions** is proved
+  unconditionally (`sum_norm_apDiscrepancy_windowConv_le`,
+  `ConvolutionBV.lean`): for `c = 1_{[Y₁, Y]}·(α ∗ β)` with `|α|, |β| ⩽ 1` and
+  `α` supported in `[K₀, K₁]`, the sum over `q ⩽ Q` of the discrepancies at the
+  class `1` is bounded through the character expansion, the primitive
+  reduction, a small-conductor hypothesis on `β` (an ordinary hypothesis, not
+  an obligation) and Theorem 24 on dyadic blocks.
+- **The small-conductor input for primes** comes from Siegel–Walfisz by
+  orthogonality (`primeCharSum_small_of_siegelWalfisz`).
+- **The switched weights factor exactly** as `a_j = α_j ∗ β`
+  (`switchedA_eq_conv`), `α_j` bounded by `1` and supported in
+  `[x^{2/5}, 7x^{2/3}]`, `β` the primes `⩾ x^{1/10}`; the remainder sum is a sum
+  of discrepancies at the moduli `2r` (`switchedRemSum_le`).
+- **`switchedDistribution_obligation` follows from Siegel–Walfisz**
+  (`switchedDistribution_of_siegelWalfisz`), and with Brief 75,
+  `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`
+  gives infinitely many primes `p` with `2p + 1` a `P₂`, assuming
+  `linearSieve_obligation` and `siegelWalfisz_obligation` only.
+
+**What remains** is the two classical theorems themselves: the linear sieve
+(the Jurkat–Richert theorem, registered as `linearSieve_obligation`) and the
+Siegel–Walfisz theorem (`siegelWalfisz_obligation`). Neither is proved here,
+and Siegel–Walfisz is ineffective. This is the analogue of Chen's theorem for
+`2p + 1`, a known result formalised, not a new one; it is not about Sophie
+Germain primes.
