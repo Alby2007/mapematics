@@ -48,6 +48,13 @@ bash PsiQ2/check.sh
   full library build, frozen-statement fingerprint comparison for the frozen
   briefs, axiom audit, proof-term closure check. Run it before considering
   any Lean change done. A full build is slow; budget for it.
+- `PsiQ2/OBLIGATIONS_baseline.txt` records what every headline theorem
+  assumes (`lean/PsiQ2/Audit/ObligationAudit.lean`, run by
+  `scripts/obligation_audit.lean`); whenever a brief changes what a headline
+  theorem assumes, or adds one, regenerate it deliberately with
+  `lake env lean ../scripts/obligation_audit.lean > PsiQ2/OBLIGATIONS_baseline.txt`
+  from `lean/` and say why in the commit message, since `check.sh` fails on
+  any difference.
 - Use `python3` on PATH; on Windows run shell scripts from Git Bash or an
   equivalent POSIX shell.
 - Python pipeline tests: `pytest` (markers in `pytest.ini`; `slow` tests
