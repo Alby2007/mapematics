@@ -245,6 +245,164 @@ theorem qfun_pos {s : ℝ} (hs : 0 < s) : 0 < qfun s :=
 theorem qfun_continuousOn : ContinuousOn qfun (Ioi 0) :=
   fun _ hs => (qfun_hasDerivAt hs).continuousAt.continuousWithinAt
 
+/-! ### Deliverable 2. J5: `s q′(s) = −q(s + 1)` -/
+
+/-- **J5**, the boundary at `0`: `e^{−sx}·xφ(x) → 0` as `x → 0⁺`. -/
+theorem boundary_zero (s : ℝ) :
+    Tendsto (fun x => exp (-s * x) * (x * phiE x)) (𝓝[>] 0) (𝓝 0) := by
+  have h : Continuous fun x => exp (-s * x) * (x * phiE x) :=
+    (by fun_prop : Continuous fun x : ℝ => exp (-s * x)).mul (continuous_id.mul phiE_continuous)
+  have := (h.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+  simpa using this
+
+/-- `x e^{−sx} → 0` as `x → ∞`, for `s > 0`. -/
+theorem tendsto_mul_exp_neg_mul_atTop {s : ℝ} (hs : 0 < s) :
+    Tendsto (fun x => x * exp (-s * x)) atTop (𝓝 0) := by
+  have h := ((tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp
+    (tendsto_id.const_mul_atTop hs)).div_const s
+  rw [zero_div] at h
+  refine h.congr fun x => ?_
+  simp only [Function.comp, id, pow_one]
+  rw [neg_mul]
+  field_simp
+
+/-- **J5**, the boundary at infinity: `e^{−sx}·xφ(x) → 0` as `x → ∞`, for `s > 0`. -/
+theorem boundary_atTop {s : ℝ} (hs : 0 < s) :
+    Tendsto (fun x => exp (-s * x) * (x * phiE x)) atTop (𝓝 0) := by
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    (tendsto_mul_exp_neg_mul_atTop hs) ?_ ?_
+  · filter_upwards [eventually_ge_atTop 0] with x hx
+    exact mul_nonneg (exp_pos _).le (mul_nonneg hx (phiE_pos x).le)
+  · filter_upwards [eventually_ge_atTop 0] with x hx
+    calc exp (-s * x) * (x * phiE x) = x * exp (-s * x) * phiE x := by ring
+      _ ≤ x * exp (-s * x) :=
+          mul_le_of_le_one_right (mul_nonneg hx (exp_pos _).le) (phiE_le_one hx)
+
+/-- Integration by parts on `(0, ∞)`: `q(s + 1) = s ∫_0^∞ x e^{−sx}φ(x) dx`. -/
+theorem qfun_succ_eq {s : ℝ} (hs : 0 < s) :
+    qfun (s + 1) = s * ∫ x in Ioi 0, x * exp (-s * x) * phiE x := by
+  have hu : ∀ x ∈ Ioi (0 : ℝ), HasDerivAt (fun x => exp (-s * x)) (-s * exp (-s * x)) x :=
+    fun x _ => by
+      have := ((hasDerivAt_id' x).const_mul (-s)).exp
+      convert this using 1; ring
+  have hv : ∀ x ∈ Ioi (0 : ℝ), HasDerivAt (fun x => x * phiE x) (exp (-x) * phiE x) x :=
+    fun x _ => hasDerivAt_mul_phiE x
+  have huv : IntegrableOn ((fun x => exp (-s * x)) * fun x => exp (-x) * phiE x) (Ioi 0) :=
+    (integrableOn_qInt (by linarith : 0 < s + 1)).congr_fun (fun x _ => by
+      simp only [Pi.mul_apply]
+      rw [← mul_assoc, ← exp_add]; ring_nf) measurableSet_Ioi
+  have hu'v : IntegrableOn ((fun x => -s * exp (-s * x)) * fun x => x * phiE x) (Ioi 0) :=
+    IntegrableOn.congr_fun (Integrable.const_mul (integrableOn_qDerivInt hs) (-s)) (fun x _ => by
+      simp only [Pi.mul_apply]; ring) measurableSet_Ioi
+  have h := integral_Ioi_mul_deriv_eq_deriv_mul hu hv huv hu'v (boundary_zero s)
+    (boundary_atTop hs)
+  have e1 : ∫ x in Ioi 0, exp (-s * x) * (exp (-x) * phiE x) = qfun (s + 1) := by
+    unfold qfun
+    congr 1; ext x
+    rw [← mul_assoc, ← exp_add]; ring_nf
+  have e2 : ∫ x in Ioi 0, -s * exp (-s * x) * (x * phiE x) =
+      -s * ∫ x in Ioi 0, x * exp (-s * x) * phiE x := by
+    rw [← MeasureTheory.integral_const_mul]
+    congr 1; ext x; ring
+  rw [e1, e2] at h
+  linarith
+
+/-- **J5**, the derivative in closed form: `q′(s) = −q(s + 1)/s`. -/
+theorem qfun_hasDerivAt_succ {s : ℝ} (hs : 0 < s) :
+    HasDerivAt qfun (-qfun (s + 1) / s) s := by
+  have h := qfun_hasDerivAt hs
+  rw [MeasureTheory.integral_neg] at h
+  convert h using 1
+  rw [qfun_succ_eq hs]; field_simp
+
+/-- **J5**: `s q′(s) = −q(s + 1)` for `s > 0`. -/
+theorem mul_deriv_qfun {s : ℝ} (hs : 0 < s) : s * deriv qfun s = -qfun (s + 1) := by
+  rw [(qfun_hasDerivAt_succ hs).deriv]; field_simp
+
+/-! ### Deliverable 2. J12: `q(1) = lim X φ(X)` -/
+
+/-- **J12**, the FTC on `[0, X]`: `∫_0^X e^{−x}φ(x) dx = Xφ(X)`. -/
+theorem integral_exp_neg_mul_phiE (X : ℝ) :
+    ∫ x in (0 : ℝ)..X, exp (-x) * phiE x = X * phiE X := by
+  rw [integral_eq_sub_of_hasDerivAt (fun x _ => hasDerivAt_mul_phiE x)
+    (((by fun_prop : Continuous fun x : ℝ => exp (-x)).mul phiE_continuous).intervalIntegrable _ _)]
+  simp
+
+/-- **J12**, the passage `X → ∞`: `Xφ(X) → q(1)`. -/
+theorem tendsto_mul_phiE_qfun_one :
+    Tendsto (fun X => X * phiE X) atTop (𝓝 (qfun 1)) := by
+  have h := intervalIntegral_tendsto_integral_Ioi 0 (integrableOn_qInt one_pos) tendsto_id
+  refine h.congr fun X => ?_
+  simp only [id, neg_mul, one_mul]
+  exact integral_exp_neg_mul_phiE X
+
+/-! ### Deliverable 2. J13: `Ein(x) − log x` by parts -/
+
+/-- Integration by parts on `[δ, x]`, `0 < δ ⩽ x`. -/
+theorem integral_einInt_by_parts {δ x : ℝ} (hδ : 0 < δ) (hx : δ ≤ x) :
+    ∫ t in δ..x, einInt t =
+      (1 - exp (-x)) * log x - (1 - exp (-δ)) * log δ - ∫ t in δ..x, log t * exp (-t) := by
+  have hpos : ∀ t ∈ uIcc δ x, 0 < t := fun t ht => by
+    rw [uIcc_of_le hx] at ht; linarith [ht.1]
+  have h := intervalIntegral.integral_mul_deriv_eq_deriv_mul (a := δ) (b := x)
+    (u := fun t => 1 - exp (-t)) (u' := fun t => exp (-t)) (v := log) (v' := fun t => t⁻¹)
+    (fun t _ => hasDerivAt_one_sub_exp_neg t)
+    (fun t ht => hasDerivAt_log (hpos t ht).ne')
+    ((by fun_prop : Continuous fun t : ℝ => exp (-t)).intervalIntegrable _ _)
+    (ContinuousOn.intervalIntegrable (continuousOn_inv₀.mono fun t ht => (hpos t ht).ne'))
+  have e1 : ∫ t in δ..x, einInt t = ∫ t in δ..x, (1 - exp (-t)) * t⁻¹ :=
+    intervalIntegral.integral_congr fun t ht => by
+      rw [einInt_of_ne (hpos t ht).ne', div_eq_mul_inv]
+  have e2 : ∫ t in δ..x, exp (-t) * log t = ∫ t in δ..x, log t * exp (-t) :=
+    intervalIntegral.integral_congr fun t _ => mul_comm _ _
+  rw [e1, h, e2]
+
+/-- **J13**, the boundary at `0⁺`: `(1 − e^{−δ}) log δ → 0`. -/
+theorem boundary_log_zero :
+    Tendsto (fun δ => (1 - exp (-δ)) * log δ) (𝓝[>] 0) (𝓝 0) := by
+  have hm : Tendsto (fun δ : ℝ => |δ * log δ|) (𝓝[>] 0) (𝓝 0) := by
+    have := ((continuous_mul_log.tendsto 0).abs).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+    simpa using this
+  refine squeeze_zero_norm' ?_ hm
+  filter_upwards [self_mem_nhdsWithin] with δ (hδ : 0 < δ)
+  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg (one_sub_exp_neg_nonneg hδ.le),
+    abs_of_pos hδ]
+  exact mul_le_mul_of_nonneg_right (one_sub_exp_neg_le δ) (abs_nonneg _)
+
+theorem intervalIntegrable_log_mul_exp_neg (a b : ℝ) :
+    IntervalIntegrable (fun t => log t * exp (-t)) volume a b :=
+  intervalIntegrable_log'.mul_continuousOn (by fun_prop)
+
+/-- **J13**: `Ein(x) − log x = −e^{−x} log x − ∫_0^x log t·e^{−t} dt` for `x > 0`. -/
+theorem Ein_sub_log_eq {x : ℝ} (hx : 0 < x) :
+    Ein x - log x = -(exp (-x) * log x) - ∫ t in (0 : ℝ)..x, log t * exp (-t) := by
+  have hcont := intervalIntegral.continuous_primitive intervalIntegrable_log_mul_exp_neg 0
+  -- the left side as a function of `δ`
+  have hL : Tendsto (fun δ => ∫ t in δ..x, einInt t) (𝓝[>] 0) (𝓝 (Ein x)) := by
+    have : Tendsto (fun δ => Ein x - Ein δ) (𝓝[>] 0) (𝓝 (Ein x - Ein 0)) :=
+      ((tendsto_const_nhds.sub (Ein_continuous.tendsto 0))).mono_left nhdsWithin_le_nhds
+    rw [Ein_zero, sub_zero] at this
+    refine this.congr fun δ => ?_
+    exact (intervalIntegral.integral_interval_sub_left (einInt_continuous.intervalIntegrable 0 x)
+      (einInt_continuous.intervalIntegrable 0 δ))
+  -- the right side as a function of `δ`
+  have hR : Tendsto (fun δ => (1 - exp (-x)) * log x - (1 - exp (-δ)) * log δ -
+      ∫ t in δ..x, log t * exp (-t)) (𝓝[>] 0)
+      (𝓝 ((1 - exp (-x)) * log x - 0 - ((∫ t in (0 : ℝ)..x, log t * exp (-t)) - 0))) := by
+    refine (tendsto_const_nhds.sub boundary_log_zero).sub ?_
+    have h0 : Tendsto (fun δ => ∫ t in (0 : ℝ)..δ, log t * exp (-t)) (𝓝[>] 0) (𝓝 0) := by
+      have := (hcont.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+      simpa using this
+    refine (tendsto_const_nhds.sub h0).congr fun δ => ?_
+    exact intervalIntegral.integral_interval_sub_left (intervalIntegrable_log_mul_exp_neg 0 x)
+      (intervalIntegrable_log_mul_exp_neg 0 δ)
+  have hEq : (fun δ => ∫ t in δ..x, einInt t) =ᶠ[𝓝[>] 0] fun δ =>
+      (1 - exp (-x)) * log x - (1 - exp (-δ)) * log δ - ∫ t in δ..x, log t * exp (-t) := by
+    filter_upwards [Ioo_mem_nhdsGT hx] with δ hδ
+    exact integral_einInt_by_parts hδ.1 hδ.2.le
+  have := tendsto_nhds_unique (hL.congr' hEq) hR
+  rw [this]; ring
+
 end LinearSieveConst
 
 end PsiQ2
