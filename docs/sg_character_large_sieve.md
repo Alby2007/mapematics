@@ -6427,3 +6427,90 @@ about primes; they are not unconditional. This is not the Sophie Germain
 conjecture and not evidence for it. The Bombieri–Vinogradov theorem for `Λ`
 is not the weighted, well-factorable input a Chen-type theorem for `2p + 1`
 needs.
+
+## §28 Brief 71 — the Chen boundary, part 1: the distribution layer from Siegel–Walfisz
+
+Lean module: `lean/PsiQ2/SophieGermain/LowerBound/ChenDistribution.lean`.
+This section is written here, not in `docs/sg_chen_bridge.md`, because this
+file has carried the obligation register since §21 (the §27.3 successor is
+§28.3). `docs/sg_chen_bridge.md` §2 and §7 remain the reference for how the
+Chen obligations were registered (Brief 48).
+
+Sources were read at the page image. [MS2017] is K. Matomäki and X. Shao,
+*Vinogradov's three primes theorem with almost twin primes*,
+arXiv:1512.03213v2 (6 Jan 2017); pages are those of that PDF. GSM 203 pages
+are book pages (PDF index = book page + 10).
+
+### §28.1 Hypothesis 6.3, the level-1/2 remark, and the observation check
+
+**Hypothesis 6.3** ([MS2017] p. 15). Fix `ε ∈ (0, 0.1)`, non-negative weights
+`(ωₙ)`, an admissible pair `L₁(n) = u₁n + v₁`, `L₂(n) = u₂n + v₂`, and real
+`x ⩾ 2`. As printed:
+
+1. Primes represented by `L₁` are well distributed in progressions:
+   `Σ_{r, (r, u₂(u₂v₁−u₁v₂))=1} μ(r)²λ_r ( Σ_{x⩽n<2x, r|L₂(n), L₁(n)∈ℙ} ωₙ
+   − (u₁/φ(ru₁)) Σ_{x⩽n<2x} ωₙ/log L₁(n) ) ⩽ Σ_{x⩽n<2x} ωₙ/(log x)^{10}`,
+   whenever `λ` is well-factorable of level `x^{1/2−ε}`, or
+   `λ = 1_{p∈[P,P′)} ∗ λ′` with `λ′` well-factorable of level `x^{1/2−ε}/P`
+   and `2P ⩾ P′ ⩾ P ∈ [x^{1/10}, x^{1/3−ε}]`.
+2. Almost-primes represented by `L₂` are well distributed: for `j = 1, 2`,
+   `Σ_{r, (r, u₁(u₁v₂−u₂v₁))=1} μ(r)²λ_r ( Σ_{x⩽n<2x, r|L₁(n), L₂(n)∈B_j} ωₙ
+   − (1/φ_{L₂}(r)) Σ_{x⩽n<2x, L₂(n)∈B_j} ωₙ ) ⩽ Σ ωₙ/(log x)^{10}`
+   for `λ` well-factorable of level `x^{1/2−ε}`, with `B₁`, `B₂` as in (6.2).
+3. `(ωₙ)` is not concentrated in `B_j`:
+   `Σ_{x⩽n<2x, L₂(n)∈B_j} ωₙ ⩽ (1 + o(1)) (|B_j ∩ [L₂(x), L₂(2x))|/φ(u₂))
+   · (1/x) Σ_{x⩽n<2x} ωₙ`.
+
+The well-factorable definition is on the same page, just before the
+hypothesis (recorded verbatim in `docs/sg_chen_bridge.md` §8.1).
+
+**The registered instances match.** At `L₁(n) = n + 1`, `L₂(n) = 2n + 3`,
+`ωₙ = 1`:
+- `u₂(u₂v₁ − u₁v₂) = 2·(2 − 3) = −2`, so the coprimality is `r` odd;
+- `r | L₂(n)` with `p = n + 1` is `r | 2p + 1`, with `p ∈ [x + 1, 2x + 1)`
+  (`msPrimeAPCount`);
+- the main term is `(1/φ(r)) Σ_{x⩽n<2x} 1/log(n + 1)` (`msRemainder`, with
+  `u₁ = 1`);
+- the level is `x^{1/2−ε}`, and `ε < 1/10` matches `ε ∈ (0, 0.1)`;
+- `Σ ωₙ = x`, so the bound is `x/(log x)^{10}`.
+
+One difference in form. The printed (1) and (2) bound the signed sum from
+above, with no absolute value. The registered obligations bound its absolute
+value. These are equivalent: `−λ` is well-factorable whenever `λ` is (negate
+one factor), so the one-sided statement for all `λ` gives the two-sided one.
+
+**The level-1/2 remark** ([MS2017] p. 35, Appendix B.1, proof of Lemma 8.1).
+In the major-arc case `q | Q`, the authors bound the sum over
+`r ⩽ x^{1/2−ε}` of the maximum over classes of the absolute remainder, pass to
+moduli `d ⩽ x^{1/2−ε/2}`, and conclude that the claim follows from the
+Bombieri–Vinogradov prime number theorem. That is a sum of absolute remainders
+at level `x^{1/2−ε}`, bounded by Bombieri–Vinogradov. The proof of Lemma 8.2,
+on the same page, reduces the type-II case in the same way to "type II
+information used in the proof of the Bombieri–Vinogradov prime number
+theorem" (citing Iwaniec–Kowalski Theorem 17.4). The paper has no general
+sentence saying that Hypothesis 6.3(1) at level `1/2` follows from
+Bombieri–Vinogradov; page 35 is where it uses that fact.
+
+**The observation, checked against the definitions** (`AnalyticObligations.lean`,
+`WellFactorable.lean`) before any Lean:
+
+- `wellFactorableBV_obligation`, part (1): the sum is
+  `Σ_{r⩽⌊x^{1/2−ε}⌋, r odd squarefree} λ(r) msRemainder x r`, and
+  `MSWellFactorable λ R` includes `|λ(d)| ⩽ 1` for every `d ⩽ R`. So the
+  coefficient is bounded by 1 on the whole range.
+- Part (2): the sum runs to `⌊2x^{1/2−ε}⌋` with coefficient
+  `(1_{p∈[P,P′)} ∗ λ′)(r) = Σ_{m|r} 1_{p∈[P,P′)}(m) λ′(r/m)`. Here
+  `|λ′(k)| ⩽ 1` for `k ⩽ x^{1/2−ε}/P`, and `λ′(k) = 0` for larger `k ⩾ 1` by
+  the support lemma (`wellFactorable_support`, applicable since
+  `x^{1/2−ε}/P ⩾ x^{1/6} ⩾ 1`). So the coefficient is at most the number of
+  divisors of `r`, that is `τ(r)`.
+- `typeI_obligation`, `typeII_obligation`: `msBilinearRemSum` is
+  `Σ_{m⩽M, n⩽N, mn odd squarefree} α(m)β(n) msRemainder x (mn)` with
+  `|α|, |β| ⩽ 1` and `MN ⩽ x^{1/2−ε}`. Grouping by `d = mn` gives coefficients
+  bounded by `τ(d)` on odd squarefree `d ⩽ x^{1/2−ε}` (terms with `m = 0` or
+  `n = 0` vanish, since `0` is not odd).
+- All three weight the same `msRemainder x r`. No level exceeds
+  `2x^{1/2−ε}`, and no coefficient is unbounded.
+
+The observation is correct for all three obligations, and WS2 proceeds for
+each.
