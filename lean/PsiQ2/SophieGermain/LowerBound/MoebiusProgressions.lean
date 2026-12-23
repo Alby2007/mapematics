@@ -1743,6 +1743,289 @@ theorem primeCharSum_bound (h : siegelWalfisz_obligation) (M A : ℝ) (hM : 0 < 
 
 end CharacterPrimeSum
 
+section PrimeInputProof
+
+/-! ## WS3 `primeInputForThm13_2` from Siegel–Walfisz -/
+
+/-- Removing the primes dividing `n₀`: the sum over primes `p ⩽ N` coprime to
+`n₀` is `Σ_{p⩽N} χ(p) log p` minus the sum over primes `p ⩽ N` dividing it. -/
+theorem sum_coprime_primes_eq (q : ℕ) (χ : DirichletCharacter ℂ q) (N n₀ : ℕ) :
+    ∑ p ∈ (Finset.Icc 1 N).filter (fun p => p.Prime ∧ Nat.Coprime p n₀),
+        χ p * (Real.log p : ℂ) =
+      primeCharSum q χ N - ∑ p ∈ ((Finset.range (N + 1)).filter Nat.Prime).filter
+        (fun p => ¬ Nat.Coprime p n₀), χ p * (Real.log p : ℂ) := by
+  unfold primeCharSum
+  rw [← Finset.sum_filter_add_sum_filter_not ((Finset.range (N + 1)).filter Nat.Prime)
+    (fun p => Nat.Coprime p n₀), add_sub_cancel_right]
+  apply Finset.sum_congr _ (fun _ _ => rfl)
+  ext p
+  simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_range]
+  constructor
+  · rintro ⟨⟨_, h2⟩, hp, hc⟩
+    exact ⟨⟨by omega, hp⟩, hc⟩
+  · rintro ⟨⟨h1, hp⟩, hc⟩
+    exact ⟨⟨hp.one_lt.le, by omega⟩, hp, hc⟩
+
+/-- The removed primes contribute at most `ω(n₀) log N`. -/
+theorem norm_removed_le (q : ℕ) (χ : DirichletCharacter ℂ q) (N n₀ : ℕ) (hn₀ : 1 ≤ n₀) :
+    ‖∑ p ∈ ((Finset.range (N + 1)).filter Nat.Prime).filter (fun p => ¬ Nat.Coprime p n₀),
+        χ p * (Real.log p : ℂ)‖ ≤
+      (ArithmeticFunction.cardDistinctFactors n₀ : ℝ) * Real.log N := by
+  rw [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors]
+  have hsub : ((Finset.range (N + 1)).filter Nat.Prime).filter (fun p => ¬ Nat.Coprime p n₀) ⊆
+      n₀.primeFactors := by
+    intro p hp
+    simp only [Finset.mem_filter] at hp
+    rw [Nat.mem_primeFactors]
+    exact ⟨hp.1.2, (Nat.Prime.dvd_iff_not_coprime hp.1.2).mpr hp.2, by omega⟩
+  have hterm : ∀ p ∈ ((Finset.range (N + 1)).filter Nat.Prime).filter
+      (fun p => ¬ Nat.Coprime p n₀), ‖χ p * (Real.log p : ℂ)‖ ≤ Real.log N := by
+    intro p hp
+    simp only [Finset.mem_filter, Finset.mem_range] at hp
+    have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.1.2.one_lt.le
+    have hpN : (p : ℝ) ≤ N := by exact_mod_cast (by omega : p ≤ N)
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg hp1)]
+    calc ‖χ p‖ * Real.log p ≤ 1 * Real.log p :=
+          mul_le_mul_of_nonneg_right (DirichletCharacter.norm_le_one χ _) (Real.log_nonneg hp1)
+      _ ≤ Real.log N := by rw [one_mul]; exact Real.log_le_log (by linarith) hpN
+  refine (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _ hterm).trans ?_)
+  rw [nsmul_eq_mul]
+  have hN : 0 ≤ Real.log N := Real.log_natCast_nonneg N
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Finset.card_le_card hsub) hN
+
+/-- **Eventual inequality** (threshold `L ⩾ max((4(A+1))², 2^{1/δ})`) —
+`e^{L^{1−δ}} L ⩽ e^L / L^A`. -/
+theorem omega_term_le (L A δ : ℝ) (hA : 0 ≤ A) (hδ : 0 < δ) (hL0 : 0 < L)
+    (hLA : (4 * (A + 1)) ^ 2 ≤ L) (hLδ : (2 : ℝ) ^ (1 / δ) ≤ L) :
+    Real.exp (L ^ (1 - δ)) * L ≤ Real.exp L / L ^ A := by
+  have h2 := two_le_rpow_of_le L δ hδ hLδ
+  have hδpos : 0 < L ^ δ := Real.rpow_pos_of_pos hL0 δ
+  have hsplit : L ^ (1 - δ) = L / L ^ δ := by
+    rw [Real.rpow_sub hL0, Real.rpow_one]
+  have hhalf : L ^ (1 - δ) ≤ L / 2 := by
+    rw [hsplit]
+    exact div_le_div_of_nonneg_left hL0.le (by norm_num) h2
+  have hpow := rpow_le_exp_half L (A + 1) (by linarith) hLA hL0
+  have hLA1 : L ^ (A + 1) = L ^ A * L := by rw [Real.rpow_add hL0, Real.rpow_one]
+  have hLApos : 0 < L ^ A := Real.rpow_pos_of_pos hL0 A
+  rw [le_div_iff₀ hLApos]
+  have e1 : Real.exp (L ^ (1 - δ)) ≤ Real.exp (L / 2) := Real.exp_le_exp.mpr hhalf
+  have e2 : Real.exp L = Real.exp (L / 2) * Real.exp (L / 2) := by
+    rw [← Real.exp_add, add_halves]
+  rw [e2]
+  calc Real.exp (L ^ (1 - δ)) * L * L ^ A = Real.exp (L ^ (1 - δ)) * L ^ (A + 1) := by
+        rw [hLA1]; ring
+    _ ≤ Real.exp (L / 2) * Real.exp (L / 2) :=
+        mul_le_mul e1 hpow (Real.rpow_nonneg hL0.le _) (Real.exp_pos _).le
+
+/-- `N/(log N)^A ⩽ 2^A w/(log w)^A` when `N ⩽ w` and `log N ⩾ (log w)/2 > 0`. -/
+theorem floor_ratio_le (N w L A : ℝ) (hA : 0 ≤ A) (hN0 : 0 ≤ N) (hNw : N ≤ w) (hL0 : 0 < L)
+    (hlogN : L / 2 ≤ Real.log N) :
+    N / Real.log N ^ A ≤ 2 ^ A * w / L ^ A := by
+  have hhalf : 0 < L / 2 := by linarith
+  have h1 : (L / 2) ^ A ≤ Real.log N ^ A := Real.rpow_le_rpow hhalf.le hlogN hA
+  have h2 : (L / 2) ^ A = L ^ A / 2 ^ A := Real.div_rpow hL0.le (by norm_num) A
+  have hpos : 0 < (L / 2) ^ A := Real.rpow_pos_of_pos hhalf A
+  have h2A : 0 < (2 : ℝ) ^ A := Real.rpow_pos_of_pos (by norm_num) A
+  calc N / Real.log N ^ A ≤ N / (L / 2) ^ A := div_le_div_of_nonneg_left hN0 hpos h1
+    _ ≤ w / (L / 2) ^ A := div_le_div_of_nonneg_right hNw hpos.le
+    _ = 2 ^ A * w / L ^ A := by
+        rw [h2]
+        field_simp
+
+/-- **From `w` to `N = ⌊w⌋₊`.** If `w = e^L` with `L ⩾ 2`, then `4 ⩽ w`,
+`N ⩽ w < N + 1` and `log N ⩾ L/2`. -/
+theorem floor_facts (w L : ℝ) (hwL : w = Real.exp L) (hL2 : 2 ≤ L) :
+    4 ≤ w ∧ (⌊w⌋₊ : ℝ) ≤ w ∧ w < ⌊w⌋₊ + 1 ∧ L / 2 ≤ Real.log ⌊w⌋₊ := by
+  have hw0 : 0 < w := by rw [hwL]; exact Real.exp_pos L
+  have hw4 : 4 ≤ w := by
+    rw [hwL]
+    have e : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
+    have h7 : (7 : ℝ) ≤ Real.exp 2 := by nlinarith [Real.exp_one_gt_d9]
+    linarith [Real.exp_le_exp.mpr hL2]
+  have hNw : (⌊w⌋₊ : ℝ) ≤ w := Nat.floor_le hw0.le
+  have hwN : w < ⌊w⌋₊ + 1 := Nat.lt_floor_add_one w
+  refine ⟨hw4, hNw, hwN, ?_⟩
+  have h1 : w / 2 ≤ ⌊w⌋₊ := by linarith
+  have h2 : Real.log (w / 2) ≤ Real.log ⌊w⌋₊ := Real.log_le_log (by linarith) h1
+  have hlw : Real.log w = L := by rw [hwL, Real.log_exp]
+  rw [Real.log_div hw0.ne' (by norm_num), hlw] at h2
+  have h3 : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
+  linarith
+
+/-- **The modulus at the floor.** If `q ⩽ L^M`, `ℓ ⩾ L/2` and
+`L ⩾ 2^{M+1}`, then `q ⩽ ℓ^{M+1}`. -/
+theorem modulus_at_floor (q M L l : ℝ) (hM : 0 < M) (hL : L / 2 ≤ l)
+    (hLM : (2 : ℝ) ^ (M + 1) ≤ L) (hqM : q ≤ L ^ M) : q ≤ l ^ (M + 1) := by
+  have h2M : (2 : ℝ) ^ M ≤ 2 ^ (M + 1) / 2 := by
+    rw [Real.rpow_add (by norm_num), Real.rpow_one]
+    linarith [Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) M]
+  have h2M0 : (0 : ℝ) < 2 ^ M := Real.rpow_pos_of_pos (by norm_num) M
+  have hL0 : 0 < L := by linarith
+  have hl0 : 0 < l := by linarith
+  have h1 : L ^ M ≤ (2 * l) ^ M := Real.rpow_le_rpow hL0.le (by linarith) hM.le
+  have h2 : (2 * l) ^ M = 2 ^ M * l ^ M := Real.mul_rpow (by norm_num) hl0.le
+  have h3 : (2 : ℝ) ^ M ≤ l := by linarith
+  have h4 : l ^ (M + 1) = l * l ^ M := by rw [Real.rpow_add hl0, Real.rpow_one, mul_comm]
+  have h5 : 2 ^ M * l ^ M ≤ l * l ^ M := mul_le_mul_of_nonneg_right h3 (Real.rpow_nonneg hl0.le _)
+  rw [h4]
+  linarith
+
+/-- **Assembly of norms.** `‖P − R − F_w‖ ⩽ a + b + 1` from `‖P − F_N‖ ⩽ a`,
+`‖R‖ ⩽ b` and `‖F_N − F_w‖ ⩽ 1`. -/
+theorem norm_three_le (P R FN Fw : ℂ) (a b : ℝ) (h1 : ‖P - FN‖ ≤ a) (h2 : ‖R‖ ≤ b)
+    (h3 : ‖FN - Fw‖ ≤ 1) : ‖P - R - Fw‖ ≤ a + b + 1 := by
+  have e : P - R - Fw = (P - FN) - R + (FN - Fw) := by ring
+  rw [e]
+  calc ‖(P - FN) - R + (FN - Fw)‖ ≤ ‖(P - FN) - R‖ + ‖FN - Fw‖ := norm_add_le _ _
+    _ ≤ (‖P - FN‖ + ‖R‖) + ‖FN - Fw‖ := by gcongr; exact norm_sub_le _ _
+    _ ≤ a + b + 1 := by linarith
+
+/-- The `1_{χ=χ₀}` terms at `N` and at `w` differ by at most `|N − w|`. -/
+theorem norm_ite_sub_le (P : Prop) {i₁ : Decidable P} {i₂ : Decidable P} (N w : ℝ)
+    (h : |N - w| ≤ 1) :
+    ‖@ite ℂ P i₁ (N : ℂ) 0 - @ite ℂ P i₂ (w : ℂ) 0‖ ≤ 1 := by
+  split_ifs
+  · rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    exact h
+  · simp
+
+/-- The main term at `N` in the units of `w`:
+`K N/(log N)^A ⩽ max(K,0) 2^A w/L^A`. -/
+theorem main_rhs_le (K N w L A : ℝ) (hA : 0 ≤ A) (hN0 : 0 < N) (hNw : N ≤ w) (hL0 : 0 < L)
+    (hlogN : L / 2 ≤ Real.log N) :
+    K * N / Real.log N ^ A ≤ max K 0 * 2 ^ A * w / L ^ A := by
+  have hlogN0 : 0 < Real.log N := by linarith
+  have hr := floor_ratio_le N w L A hA hN0.le hNw hL0 hlogN
+  have hr0 : 0 ≤ N / Real.log N ^ A := div_nonneg hN0.le (Real.rpow_nonneg hlogN0.le _)
+  calc K * N / Real.log N ^ A = K * (N / Real.log N ^ A) := by ring
+    _ ≤ max K 0 * (N / Real.log N ^ A) := mul_le_mul_of_nonneg_right (le_max_left _ _) hr0
+    _ ≤ max K 0 * (2 ^ A * w / L ^ A) := mul_le_mul_of_nonneg_left hr (le_max_right _ _)
+    _ = max K 0 * 2 ^ A * w / L ^ A := by ring
+
+/-- `1 ⩽ e^L/L^A` once `L ⩾ (4(A+1))²`. -/
+theorem one_le_exp_div (L A : ℝ) (hA : 0 ≤ A) (hL0 : 0 < L) (hLA : (4 * (A + 1)) ^ 2 ≤ L) :
+    1 ≤ Real.exp L / L ^ A := by
+  have hLApos : 0 < L ^ A := Real.rpow_pos_of_pos hL0 A
+  rw [le_div_iff₀ hLApos, one_mul]
+  have h16 : (4 * A) ^ 2 ≤ L := le_trans (by nlinarith) hLA
+  exact (rpow_le_exp_half L A hA h16 hL0).trans (Real.exp_le_exp.mpr (by linarith))
+
+/-- **WS3 closing: the prime input from Siegel–Walfisz.**
+
+`siegelWalfisz_obligation → primeInputForThm13_2`: for every `M, δ, A > 0`,
+`Σ_{p⩽w, (p,n₀)=1} χ(p) log p = 1_{χ=χ₀} w + O(w/(log w)^A)` uniformly in
+`1 ⩽ q ⩽ (log w)^M`, `χ` mod `q` and `n₀ ⩾ 1` with
+`ω(n₀) ⩽ exp((log w)^{1−δ})`.
+
+The route is `theta_bound` (partial summation and Siegel–Walfisz at exponent
+`M + 1` on `[√N, N]`), `primeCharSum_bound` (the classes `b mod q` and
+orthogonality), then three elementary steps: `w → N = ⌊w⌋₊`
+(`log N ⩾ (log w)/2`, `|N − w| ⩽ 1`), the modulus `q ⩽ (log N)^{M+1}`, and
+removing the at most `ω(n₀)` primes dividing `n₀`, each of weight at most
+`log w`; the condition on `ω(n₀)` makes that `O(w/(log w)^A)`.
+
+**Conditional** on `siegelWalfisz_obligation`, which is not proved here. -/
+theorem primeInputForThm13_2_of_siegelWalfisz (h : siegelWalfisz_obligation) :
+    primeInputForThm13_2 := by
+  intro M δ A hM hδ hA
+  obtain ⟨K, N₁, hK⟩ := primeCharSum_bound h (M + 1) A (by linarith) hA
+  obtain ⟨Lth, hLth⟩ : ∃ Lth : ℝ, Lth = max (max 2 ((2 : ℝ) ^ (M + 1)))
+      (max (Real.log ((N₁ : ℝ) + 1)) (max ((4 * (A + 1)) ^ 2) ((2 : ℝ) ^ (1 / δ)))) :=
+    ⟨_, rfl⟩
+  refine ⟨max K 0 * 2 ^ A + 2, Real.exp Lth, ?_⟩
+  intro w hw q χ n₀ hq hn₀ hqM hω
+  have hw0 : 0 < w := (Real.exp_pos _).trans_le hw
+  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Real.log w := ⟨_, rfl⟩
+  have hLL : Lth ≤ L := by rw [hLdef]; exact (Real.le_log_iff_exp_le hw0).mpr hw
+  rw [hLth] at hLL
+  have hL2 : 2 ≤ L := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hLL
+  have hLM : (2 : ℝ) ^ (M + 1) ≤ L := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hLL
+  have hLN : Real.log ((N₁ : ℝ) + 1) ≤ L :=
+    le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hLL
+  have hLA : (4 * (A + 1)) ^ 2 ≤ L :=
+    le_trans (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) hLL
+  have hLδ : (2 : ℝ) ^ (1 / δ) ≤ L :=
+    le_trans (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) hLL
+  have hL0 : 0 < L := by linarith
+  rw [← hLdef] at hqM hω ⊢
+  have hwL : w = Real.exp L := by rw [hLdef, Real.exp_log hw0]
+  obtain ⟨hw4, hNw, hwN, hlogN⟩ := floor_facts w L hwL hL2
+  have hN0 : (0 : ℝ) < ⌊w⌋₊ := by linarith
+  have hlogN0 : 0 < Real.log ⌊w⌋₊ := by linarith
+  have hN₁ : N₁ ≤ ⌊w⌋₊ := by
+    have h1 : (N₁ : ℝ) + 1 ≤ w := by
+      rw [hwL]
+      calc (N₁ : ℝ) + 1 = Real.exp (Real.log ((N₁ : ℝ) + 1)) :=
+            (Real.exp_log (by positivity)).symm
+        _ ≤ Real.exp L := Real.exp_le_exp.mpr hLN
+    apply Nat.le_floor
+    linarith
+  have hqN : (q : ℝ) ≤ Real.log ⌊w⌋₊ ^ (M + 1) := modulus_at_floor q M L _ hM hlogN hLM hqM
+  have hmain := (hK ⌊w⌋₊ hN₁ q χ hq hqN).trans
+    (main_rhs_le K ⌊w⌋₊ w L A hA.le hN0 hNw hL0 hlogN)
+  have hremoved := (norm_removed_le q χ ⌊w⌋₊ n₀ hn₀).trans
+    ((mul_le_mul hω (by rw [hLdef]; exact Real.log_le_log hN0 hNw) hlogN0.le
+      (Real.exp_pos _).le).trans (omega_term_le L A δ hA.le hδ hL0 hLA hLδ))
+  rw [sum_coprime_primes_eq q χ ⌊w⌋₊ n₀]
+  refine (norm_three_le _ _ _ _ _ _ hmain hremoved
+    (norm_ite_sub_le _ _ _ (by rw [abs_le]; constructor <;> linarith))).trans ?_
+  have hone := one_le_exp_div L A hA.le hL0 hLA
+  rw [← hwL] at hremoved hone ⊢
+  have htot : max K 0 * 2 ^ A * w / L ^ A + w / L ^ A + w / L ^ A =
+      (max K 0 * 2 ^ A + 2) * w / L ^ A := by ring
+  linarith
+
+/-- **Final endpoint (Corollary 13.4).** Koukoulopoulos' Corollary 13.4
+(GSM 203, book p. 135), the frozen Brief 66 statement
+`corollary13_4_obligation`, proved from Theorem 13.2 (in the registered case
+κ ∈ {0, −1}) and Siegel–Walfisz, following the book's proof.
+
+**Conditional** on two named inputs, neither proved here:
+`theorem13_2_obligation` (a mean-value theorem for multiplicative functions,
+whose proof in the book uses Perron's formula and the analytic behaviour of
+`ζ(s)` near `Re s = 1`) and `siegelWalfisz_obligation` (which rests on
+Siegel's theorem, so no constant here is effective). Among the hypotheses,
+Siegel–Walfisz is the only statement about the distribution of primes; this
+is a statement about the hypotheses, not a claim that Theorem 13.2 is
+elementary. `corollary13_4_obligation` is reduced, not discharged: it stays
+registered and frozen. This is not the Sophie Germain conjecture and not
+evidence for it; formalising a proof printed in a textbook is not new
+mathematics. -/
+theorem corollary13_4_of_theorem13_2 (h₁ : theorem13_2_obligation)
+    (h₂ : siegelWalfisz_obligation) : SmallConductor.corollary13_4_obligation :=
+  corollary13_4_of_theorem13_2_and_primeInput h₁ (primeInputForThm13_2_of_siegelWalfisz h₂)
+
+open TypeI Vaughan in
+/-- **Final endpoint (Bombieri–Vinogradov for Λ).** For every `A ⩾ 1` there
+are `B`, `K > 0` and `x₀` with
+`Σ_{q⩽Q} max_{y⩽x} max_{(a,q)=1} |Δ_Λ(y; q, a)| ⩽ K x/(log x)^A` for
+`x ⩾ x₀` and `Q ⩽ √x/(log x)^B` — the composition of
+`corollary13_4_of_theorem13_2` with Brief 66's
+`bombieriVinogradov_of_corollary13_4` (so `B = A + 3`, as there).
+
+**Conditional** on `theorem13_2_obligation` and `siegelWalfisz_obligation`,
+neither proved here. Siegel–Walfisz rests on Siegel's theorem, so no
+constant is effective. Siegel–Walfisz is the only hypothesis about the
+distribution of primes; Theorem 13.2 is a mean-value theorem for
+multiplicative functions whose proof in the book is analytic, and nothing
+here claims otherwise. `corollary13_4_obligation` and
+`smallConductorInput_obligation` are reduced, not discharged, and stay
+frozen. This does not discharge `wellFactorableBV_obligation`,
+`typeI_obligation` or any Chen-chain input; it is not the Sophie Germain
+conjecture and not evidence for it; formalising a textbook proof is not new
+mathematics. -/
+theorem bombieriVinogradov_of_theorem13_2_and_siegelWalfisz
+    (h₁ : theorem13_2_obligation) (h₂ : siegelWalfisz_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A :=
+  SmallConductor.bombieriVinogradov_of_corollary13_4 (corollary13_4_of_theorem13_2 h₁ h₂)
+
+end PrimeInputProof
+
+
 
 
 
