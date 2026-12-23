@@ -7335,6 +7335,18 @@ does not.
 This shows only that the hypotheses are consistent; it proves no case of the
 obligation.
 
+**The reviewer's fidelity audit (added in Brief 77).**
+`review/independent_scoring/hypothesis-fidelity-audit.md` compared
+`linearSieve_obligation` with Iwaniec's linear sieve as stated by Kumchev and
+Tolev (*An invitation to additive prime number theory*, Serdica Math. J. 31
+(2005), §4.2; arXiv math/0412220) and with Lemma 14 of arXiv 1811.03008, and
+found the registration implied. Reductions 3–5 of that audit's §1 (removing
+primes with `δ(p) = 0`, sifting to `z = y + ½`, and bounding the remainder over
+`d < y^u` by Axiom 3) are paper arguments, not formalised. The same audit
+compared `siegelWalfisz_obligation` with Montgomery–Vaughan, Corollary 11.21,
+and found it implied. The audit's sources are secondary statements of those
+theorems, as it records.
+
 ### §31.3 What is proved, and the register (the §30.2 successor)
 
 **WS2, `MertensPowerRange.lean`, unconditional:**
