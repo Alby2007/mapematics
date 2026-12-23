@@ -24,7 +24,7 @@ A refinement of the argument in \[6\] lowers the threshold to about 2/q<sup>2</s
 
 The main explicit results are of two kinds. The first is valid on the whole natural range: π<sub>SG</sub>(x) ≤ 46 x/(log x)<sup>2</sup> for every x ≥ 2 (Corollary 12). The second is valid from a threshold, with smaller constants: for example π<sub>SG</sub>(x) ≤ 28 x/(log x)<sup>2</sup> for x ≥ 2<sup>99</sup> and π<sub>SG</sub>(x) ≤ 20 x/(log x)<sup>2</sup> for x ≥ 2<sup>1024</sup> (Theorem 11). Both are upper bounds of the order predicted by Hardy and Littlewood, with constants larger than the predicted one. They say nothing about whether there are infinitely many Sophie Germain primes.
 
-Section 8 is in the other direction. Brun's pure sieve lower-bounds the survivors of the sieving process itself, and its formalisation needs no analytic input at all: the survivors up to x at an explicit slowly growing level number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> (Theorem 15). The survivors are not Sophie Germain primes — the sieve cannot detect primality — but the lower bound is unconditional, and it is the classical Brun rate rather than a weakening of it. The same section machine-checks the finite combinatorial core of Chen's weighting device and isolates, as named hypotheses, exactly the analytic inputs a Chen-type theorem for 2p + 1 would require. It also machine-checks unconditional inequalities of classical analysis that those inputs would consume: three forms of the large sieve, Perron's truncated inversion formula, a type-II character-sum estimate, Vaughan's identity, and the bilinear half of the Bombieri–Vinogradov argument for the primes (Theorems 20–26). They are inequalities about arbitrary finite sequences and prove nothing about primes by themselves.
+Section 8 is in the other direction. Brun's pure sieve lower-bounds the survivors of the sieving process itself, and its formalisation needs no analytic input at all: the survivors up to x at an explicit slowly growing level number at least c x (log log x)<sup>2</sup>/(log x)<sup>2</sup> (Theorem 15). The survivors are not Sophie Germain primes — the sieve cannot detect primality — but the lower bound is unconditional, and it is the classical Brun rate rather than a weakening of it. The same section machine-checks the finite combinatorial core of Chen's weighting device and isolates, as named hypotheses, exactly the analytic inputs a Chen-type theorem for 2p + 1 would require. It also machine-checks unconditional inequalities of classical analysis that those inputs would consume: three forms of the large sieve, Perron's truncated inversion formula, a type-II character-sum estimate, Vaughan's identity, and both the bilinear and the short-piece halves of the Bombieri–Vinogradov argument for the primes (Theorems 20–27). They are inequalities about arbitrary finite sequences and prove nothing about primes by themselves.
 
 Every numbered result is formalised in Lean 4 (Section 10). The computations in Section 9 are supporting evidence and are not used in any proof.
 
@@ -335,7 +335,23 @@ For n ≤ x and r ≥ 1, cutting the first factor of Λ<sup>♭</sup> into dyadi
 
 *Proof sketch.* This is Koukoulopoulos's Corollary 26.7 \[13\]. A block with 2<sup>j</sup> ≤ U, or with x/2<sup>j−1</sup> ≤ V, vanishes identically. For any other block, Theorem 24 with M = 2<sup>j</sup> and N = ⌊x/2<sup>j−1</sup>⌋ applies, together with |α<sub>j</sub>| ≤ log and |β<sub>j</sub>| ≤ 1. Each block is then at most 600(x + Qx/√U + Qx/√V + Q<sup>2</sup>√x)(log x)<sup>2</sup>, and there are at most 3 log x blocks. ∎
 
-Theorem 26 is the type-II half of the Bombieri–Vinogradov theorem for the primes, with an explicit constant. It is not a distribution estimate. What it leaves open is the other half: the short pieces Λ − Λ<sup>♭</sup>, handled by type-I estimates, and the small-conductor characters, where the Siegel–Walfisz theorem enters and explicit constants end. None of that is proved here.
+Theorem 26 is the type-II half of the Bombieri–Vinogradov theorem for the primes, with an explicit constant. It is not a distribution estimate. What it leaves open is the short pieces Λ − Λ<sup>♭</sup> and the small-conductor characters. The short pieces need no analytic input at all.
+
+Write Δ<sub>f</sub>(y; q, a) = Σ<sub>n≤y, n≡a (q)</sub> f(n) − (1/φ(q)) Σ<sub>n≤y, (n,q)=1</sub> f(n) for the discrepancy of a sequence f in a progression.
+
+**Theorem 27.** *Let v ≥ 0, let f be supported on [1, D], and let x ≥ 2, q ≥ 1 and (a, q) = 1. Then*
+
+*|Δ<sub>g</sub>(x; q, a)| ≤ 2 (log x)<sup>v</sup> Σ<sub>k≤D</sub> |f(k)|  for g = f ∗ (log)<sup>v</sup>.*
+
+*Consequently, writing Λ<sup>♯</sup> = μ<sub>≤V</sub> ∗ log − Λ<sub>≤U</sub> ∗ μ<sub>≤V</sub> ∗ 1, for U, V ≥ 1 and x ≥ 2,*
+
+*max<sub>y≤x</sub> max<sub>(a,q)=1</sub> |Δ<sub>g</sub>(y; q, a)| ≤ 3 UV log x  for g = Λ<sup>♯</sup>,*
+
+*and the same maximum is at most (log 4 + 4) U for g = Λ<sub>≤U</sub>.*
+
+*Proof sketch.* Expanding the convolution gives Σ<sub>d</sub> f(d) times a weighted count of m ≤ y/d in one residue class. If (d, q) > 1 the count is empty, because (a, q) = 1. If (d, q) = 1, the class and the average over the φ(q) coprime classes differ by at most (log y)<sup>v</sup>, since the elements of two residue classes interleave and the weight is increasing. For Λ<sup>♯</sup>, the coefficients μ<sub>≤V</sub> are bounded by 1 and supported on [1, V], and Λ<sub>≤U</sub> ∗ μ<sub>≤V</sub> is bounded by log and supported on [1, UV]. The bound for Λ<sub>≤U</sub> is Chebyshev's. ∎
+
+This is Koukoulopoulos's Theorem 26.2 and Corollary 26.3 \[13\]. Summed over q ≤ Q, it gives the contributions 3Q·UV log x and (log 4 + 4)Q√x (for U ≤ √x) that enter his proof of the Bombieri–Vinogradov theorem. Together with Theorem 26, both the bilinear and the short pieces of that proof are now machine-checked with explicit constants. What remains is the small-conductor characters, where the Siegel–Walfisz theorem enters and explicit constants end, and the assembly of the pieces. Neither is proved here.
 
 ## 9. Computations
 
@@ -356,7 +372,7 @@ Most of the difference from the limiting shape comes from companions 2n + 1 much
 
 ## 10. Formal verification
 
-Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-63. The main declarations are:
+Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder lean/PsiQ2/SophieGermain of github.com/Alby2007/mapematics, tag brief-64. The main declarations are:
 
 - sgInfinite_of_NT_infinitely_often_in_class and sgInfinite_of_NT_infinitely_often_mod_fifteen (Theorem 1);
 - eventually_NT_of_sgDyadic (Theorem 2), with (D) stated as the named hypothesis SGDyadic and used only in a file marked as conditional;
@@ -387,6 +403,7 @@ Every numbered result is formalised in Lean 4 with mathlib \[7\], in the folder 
 - typeIICharacterSum_holds_QsqrtM (Theorem 24), with maxTruncated_le_uniform, mainTerm_eq_integral, twisted_first_moment_le and integral_inv_max_le (the Perron expansion, the sieve step for each t, and the t-integral). The obligation in the form the source prints, typeIICharacterSumCorrected_obligation, is discharged by typeIICharacterSumCorrected_holds. The earlier registration typeIICharacterSum_obligation, whose bracket misread the source, is not discharged; typeIICharacterSum_obligation_implies_corrected records that it would imply the corrected form.
 - vaughan_identity (Lemma 25), with lambdaFlat_mul_coprime_indicator and lambdaFlat_dyadic_decomposition (the coprimality factorization and the exact dyadic decomposition);
 - corollary26_7_holds and corollary26_7_holds_windowed (Theorem 26), with vaughanAlpha_sum_norm_sq_le and vaughanBeta_sum_norm_sq_le (the ℓ<sup>2</sup> bounds of the blocks).
+- theorem26_2_holds, corollary26_3_holds and lambdaSharp_apDiscrepancy_le (Theorem 27), with apDiscrepancy_conv_one_le, apDiscrepancy_conv_log_le, sum_maxDiscrepancy_lambdaSharpBook_le and sum_maxDiscrepancy_truncMangoldtBelow_le_sqrt (the type-I bounds and their sums over moduli).
 
 The large-sieve development of Theorem 20 and the Perron lemma of Lemma 23 live in the track-independent folder lean/PsiQ2/Analytic; the transfer of Theorem 21 lives in lean/PsiQ2/SophieGermain/LowerBound. The lower-bound development lives in the subfolder lean/PsiQ2/SophieGermain/LowerBound. It reuses the sieve setup and elementary local data of the upper-bound track — the congruence sieve, its arithmetic-progression restriction, admissibility, almost-prime structure — but none of the Selberg weight machinery: Brun's pure sieve needs no weights at all, only the truncation combinatorics, exact finite algebra, and the explicit prime-reciprocal input.
 
