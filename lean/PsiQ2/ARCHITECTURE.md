@@ -474,3 +474,13 @@ character sum of the maximal twisted sums of `Λ♭` is at most
 `1800·(x + Qx/√U + Qx/√V + Q²√x)·(log x)³`.  Exact algebra and a
 general-sequence inequality; not a distribution estimate, and nothing about
 the distribution of primes follows.
+
+`TypeI.lean` (Brief 64) is the other half of Vaughan's identity: the short
+pieces in arithmetic progressions.  `apDiscrepancy` is the source's
+`Δ_f(y; q, a)` (class sum minus coprime mean); the single counting input is the
+interleaving inequality `abs_classSum_sub_le`.  `theorem26_2_holds` is the
+type-I estimate for `f ∗ log^v` with arbitrary coefficients,
+`corollary26_3_holds` bounds the maximal discrepancy of the source's `Λ♯` by
+`3·UV·log x`, and the summed forms give (26.7) and (26.9).  Elementary and
+unconditional; no prime-distribution content.  It does not discharge
+`typeI_obligation`, which is a statement about primes.

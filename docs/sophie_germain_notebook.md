@@ -2468,3 +2468,36 @@ All declarations are in
   roots and using `2^{j−1}·⌊x/2^{j−1}⌋ ≤ x`.
 - **What remains.** The type-I estimates for the short pieces, and the
   small-conductor analytic input, which is open and untouched.
+
+## Brief 64 — the type-I half: the short pieces of Vaughan's identity in progressions
+
+Brief 64 was a proof brief, elementary throughout. The honesty frame is
+unchanged and bears repeating in full: **these are bounds for the discrepancy
+of short convolutions in progressions. They hold for any coefficients of the
+stated size, contain no prime-distribution content, and say nothing about
+primes in progressions by themselves.** Nothing about Sophie Germain pairs is
+advanced, and the Brun survivor lower bound remains the project's only
+unconditional lower-bound result.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/TypeI.lean`, namespace `PsiQ2.TypeI`.
+
+- **Source first.** The definition of `Δ_f`, Theorem 26.2, Corollary 26.3 and
+  (26.7)/(26.9) were read at the pages (278–281) and recorded in
+  `docs/sg_character_large_sieve.md` §20.1 before any Lean.
+- **Endpoints.** `theorem26_2_holds` (any coefficients, any `v ≥ 0`),
+  `corollary26_3_holds` (the book's `Λ♯`, `3 UV log x`),
+  `lambdaSharp_apDiscrepancy_le` (`Λ − Λ♭`, `5 UV log x`), and the summed
+  forms of (26.7) and (26.9).
+- **Where the book differed from the plan, and won.** Theorem 26.2 covers every
+  real `v ≥ 0`; Corollary 26.3 needs no `UV ≤ x`; the trivial bound is `≪ U`
+  through Chebyshev, stated alongside the elementary `U log U` form.
+- **One arrangement difference.** The book proves (26.8) for `v > 0` by partial
+  summation. Pairing the elements of two residue classes does it in one step
+  for any nondecreasing weight, with constant 1.
+- **Costing, honestly itemized.** `TypeI.lean` is about 970 lines against a
+  400–800 estimate, docstrings included: the counting and estimate parts are
+  about 540, the pieces, maxima and summed forms about 430.
+- **What remains.** The Bombieri–Vinogradov assembly (character expansion for
+  `Λ♭`, conductor split, combination with Corollary 26.7), which needs the
+  small-conductor analytic input. That input is open.

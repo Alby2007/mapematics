@@ -4754,6 +4754,57 @@ consequence,"
 - `x` is real in the book and natural here. `Δ_f(x)` depends only on `⌊x⌋`
   and every bound is nondecreasing in `x`, so nothing is lost.
 
+### §20.2 WS1–WS3 — what is machine-checked
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/TypeI.lean`, namespace
+`PsiQ2.TypeI`. Elementary throughout; unconditional; no prime-distribution
+content.
+
+- **The discrepancy** — `apDiscrepancy f y q a`, the book's `Δ_f(y; q, a)`.
+- **Counting** — `abs_classSum_sub_le` (the interleaving inequality: for a
+  nonnegative nondecreasing weight, two class sums differ by at most the top
+  weight), `abs_card_class_sub_le` (`|#class − Y/q| ≤ 1`) and
+  `abs_card_coprime_sub_le` (`|#coprime − φ(q)Y/q| ≤ φ(q)`). No Möbius
+  inversion.
+- **The type-I estimate** — `theorem26_2_holds`: for `v ≥ 0`, `f` supported on
+  `[1, D]`, `x ≥ 2`, `q ≥ 1`, `(a, q) = 1`,
+  `|Δ_{f∗log^v}(x; q, a)| ≤ 2 (log x)^v Σ_{k≤D} |f(k)|`; sharper,
+  `apDiscrepancy_conv_logPow_le` with constant 1. Also
+  `apDiscrepancy_conv_one_le` (constant 2) and `apDiscrepancy_conv_log_le`
+  (`Σ|α| · log y`).
+- **The coefficients** — `β = Λ≤U ∗ μ≤V` has `‖β(d)‖ ≤ log d` and support
+  `[1, ⌊UV⌋]`; `Σ_{n≤U} Λ(n)` is at most `U log U` and at most
+  `(log 4 + 4)·U`.
+- **The pieces**, for `y ≤ x`: `Λ≤U` at most `2U log x`
+  (`apDiscrepancy_truncMangoldtBelow_le`) and `(log 4 + 4)U`
+  (`apDiscrepancy_truncMangoldtBelow_le_mul`, the book's `≪ U`);
+  `μ≤V ∗ log` at most `V log x`; `(Λ≤U ∗ μ≤V) ∗ 1` at most `2UV log x`.
+- **Corollary 26.3** — `corollary26_3_holds`: for `U, V ≥ 1`, `x ≥ 2`,
+  `q ≥ 1`,
+  `max_{y≤x} max_{(a,q)=1} |Δ_{Λ♯}(y; q, a)| ≤ 3 UV log x`, with `Λ♯` the
+  book's (`lambdaSharpBook`). For the project's `lambdaSharp = Λ♯ + Λ≤U`
+  (`lambdaSharp_eq_book_add`), `lambdaSharp_apDiscrepancy_le` gives
+  `5 UV log x`.
+- **Summed over `q ≤ Q`** — (26.9) `sum_maxDiscrepancy_lambdaSharpBook_le`
+  (`3Q·UV log x`) and `sum_maxDiscrepancy_lambdaSharp_le` (`5Q·UV log x`);
+  (26.7) `sum_maxDiscrepancy_truncMangoldtBelow_le` (`2Q·U log x`), `…_le_mul`
+  (`(log 4 + 4) Q U`) and `…_le_sqrt` (`(log 4 + 4) Q √x` for `U ≤ √x`).
+
+**Differences from the book's page.**
+
+- *(26.8) by interleaving.* The book proves `v > 0` by partial summation and
+  gets constant 2. Pairing the classes directly gives constant 1 for every
+  `v ≥ 0`.
+- *Constants.* The named bounds for the pieces use the brief's constants
+  (2, 1, 2, and 5 for `lambdaSharp`). The same proofs give 1 for `Λ≤U` and for
+  the triple convolution; those sharper forms are not stated separately.
+- *The maximum.* `maxDiscrepancy` runs over integers `y ≤ x` and over
+  representatives of the reduced classes;
+  `norm_apDiscrepancy_le_maxDiscrepancy` shows it covers every `a` coprime to
+  `q`.
+- *Hypotheses.* `x ≥ 2` in `theorem26_2_holds` and `corollary26_3_holds` is
+  the source's and is not used. No `UV ≤ x` anywhere.
+
 ### §20.3 Obligation register — the §19.3 successor
 
 | Item | Status after Brief 64 |

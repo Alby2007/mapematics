@@ -950,3 +950,15 @@ estimate. The type-I estimates for the short pieces and the small-conductor
 input remain open. Nothing distributional is proved; the Brun survivor lower
 bound remains the only unconditional lower-bound result. Details:
 `docs/sg_character_large_sieve.md` §19. Pointer note only.
+
+### 4.5s Bridge note (2026-12-23, Brief 64)
+
+Brief 64 machine-checked the type-I half of the K-frame: Koukoulopoulos'
+Theorem 26.2 and Corollary 26.3 and the trivial bound for `Λ≤U`, with explicit
+constants, giving the discrepancy of the short pieces of Vaughan's identity
+in progressions. Elementary and unconditional, for any coefficients of the
+stated size; no prime-distribution content. The registered `typeI_obligation`
+is a different object and stays open. The assembly of Bombieri–Vinogradov and
+the small-conductor input remain open. Nothing distributional is proved; the
+Brun survivor lower bound remains the only unconditional lower-bound result.
+Details: `docs/sg_character_large_sieve.md` §20. Pointer note only.
