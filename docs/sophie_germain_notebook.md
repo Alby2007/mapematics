@@ -2854,3 +2854,38 @@ The honesty frame, in full:
 - **Audit**: six headlines in `Audit/ObligationAuditBrief72.lean`;
   `nonConcentration_obligation` moved from reduced to proved; the two endpoints
   have premises exactly `[siegelWalfisz_obligation]`.
+
+## Brief 73 — the Chen margin, rigorously
+
+**Chen's constant comparison is machine-checked: `M(1/1000) ⩾ 1/100`**
+(`chenMargin_ge`), where
+`M(ε) = f₀(5 − 10ε) − ½∫_{1/10}^{1/3−ε} F₀(5 − 10ε − 10t) dt/t − (3/5)F₀(3 − 6ε)(½δ₁(ε) + δ₂(ε))`
+is the quantity of [MS2017] Appendix A, normalised by `2e^γ`.
+
+The honesty frame, in full:
+
+- The result is unconditional: a numerical inequality about explicit real
+  functions.
+- By itself it does not make Chen's weighted sum positive. That still needs
+  the linear sieve, which gives the sieve-output estimates with these
+  constants, and the switched-sums distribution.
+- `f₀` and `F₀` are identified with the sieve functions only through the
+  closed forms, which WS3 checks against the delay-differential system.
+- The positivity of Chen's constant is classical ([MS2017] cites
+  Halberstam–Richert ch. 11). Nothing is new, and nothing here is evidence
+  about Sophie Germain primes.
+
+All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/ChenMargin.lean`.
+
+- **WS0** (§30.1): [MS2017] pp. 16, 30–33 at the page. The printed final
+  inequality is at `ε = 0`; at `ε > 0` the printed bounds give coefficient 1
+  on `δ(B₂)`, so `M(ε)` is exactly the paper's quantity.
+- **WS1**: the definitions, the piecewise forms, `chenDelta1_eq`,
+  `chenDelta2_eq`, and the enclosure tools.
+- **WS2**: generated rational enclosures (99 + 100 + 60 steps, one theorem
+  each).
+- **WS3**: all four system identities and continuity at the joins.
+- **WS4**: `chenMargin_ge` (`M(1/1000) ⩾ 0.011846`), `chenMargin_pos`,
+  `chenMargin_unnormalised_pos`.
+- **Audit**: nine headlines in `Audit/ObligationAuditBrief73.lean`, all with
+  no premises; no status changed.

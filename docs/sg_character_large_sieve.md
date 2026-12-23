@@ -7031,3 +7031,62 @@ divided by `2e^γ`. No term, range or normalisation differs.
 `I(s) = ∫_2^{s−1} log(u − 1)/u du`; `f₀(s) = log(s − 1)/s` on `[2, 4]`,
 `(log(s − 1) + ∫_3^{s−1} I(t)/t dt)/s` on `[4, 6]`. They are checked against
 the system in Lean (WS3).
+
+### §30.2 What is proved, and the register (the §29.2 successor)
+
+All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/ChenMargin.lean`,
+namespace `PsiQ2.ChenMargin`, and all are unconditional.
+
+**Definitions** (WS1). `sieveI`, `sieveF0`, `sieveSmallF0`, `chenDelta1`,
+`chenDelta2`, `chenMargin`, exactly as in the brief. `max s 3` (and `max s 2`,
+`max s 4`) let one formula cover every range; the piecewise forms are lemmas
+(`sieveF0_of_le`, `sieveF0_of_ge`, `sieveSmallF0_of_le_two`,
+`sieveSmallF0_of_mem`, `sieveSmallF0_of_ge`).
+
+**Single-integral reductions** (WS1). `chenDelta1_eq`:
+`δ₁(ε) = ∫_{1/10}^{1/3−ε} log((2/3 + ε − α)/(1/3 − ε))/(α(1 − α)) dα` for
+`0 ⩽ ε ⩽ 7/30`; `chenDelta2_eq`:
+`δ₂(ε) = ∫_{1/3−ε}^{1/3} log((1 − 2α)/α)/(α(1 − α)) dα` for `0 ⩽ ε < 1/3`; both
+from `inner_integral_eq` (FTC for `log(x/(c − x))`). The `S₂` integral is split
+at `t = 1/5`; on `[1/5, 1/3 − ε]` it is `log(2.98103)/4.99` in closed form
+(`chenG_integral_upper`).
+
+**Enclosures** (WS2). Monotonicity is used factor by factor (each factor of
+each integrand is monotone on its piece), so no derivative bounds are needed.
+Log values are bounded by rationals `r` with `y ⩽ expPoly r` (degree-13 Taylor
+polynomial), and one lower bound by `Real.exp_bound`.
+
+| quantity | bound | subintervals |
+|---|---|---|
+| `f₀(4.99)` | `⩾ log(3.99)/4.99 ⩾ 0.277312` (the term `∫_3^{3.99} I(t)/t dt ⩾ 0` is dropped) | — |
+| `I(2 + j/100)`, `j ⩽ 99` | the table `U_j` (right endpoints) | 99 |
+| `∫_{1/10}^{1/5} F₀(4.99 − 10t) dt/t` | `⩽ 0.209762984` | 100 |
+| `∫_{1/5}^{997/3000} F₀(4.99 − 10t) dt/t` | `= log(2.98103)/4.99 ⩽ 0.218891` | closed form |
+| `F₀(2.994)` | `= 1/2.994` exactly | — |
+| `δ₁(1/1000)` | `⩽ 0.510283157` | 60 |
+| `δ₂(1/1000)` | `⩽ 4.0806·10⁻⁵` (pointwise bound) | — |
+
+**The margin** (WS4). `chenMargin_ge : 1/100 ⩽ chenMargin (1/1000)`; the
+bound reached is `M(1/1000) ⩾ 0.011846`, against the floating-point value
+`0.016613`. Also `chenMargin_pos` and `chenMargin_unnormalised_pos`
+(`0 < 2e^γ·M(1/1000)`; `γ` plays no role in the sign).
+
+**Consistency** (WS3), all closed: `mul_sieveF0_of_mem` (`sF₀ = 1` on `[1, 3]`),
+`mul_sieveSmallF0_of_mem` (`sf₀ = 0` on `[1, 2]`), `hasDerivAt_mul_sieveF0`
+(`(sF₀)′ = f₀(s − 1)` on `(3, 5)`), `hasDerivAt_mul_sieveSmallF0`
+(`(sf₀)′ = F₀(s − 1)` on `(2, 6)`, the join `s = 4` included), and continuity of
+`F₀` and `f₀` on `(0, ∞)`.
+
+**A definition error caught during the brief.** As first committed (WS1,
+`10ace42`), `chenMargin` left the `S₂` integral unparenthesised, so the
+integral binder absorbed the `T` term. `chenMargin_eq` exposed it, and the
+definition was corrected in the WS2 commit before anything else used it.
+
+**Register.** No obligation changes status. The audit lists the nine new
+headlines, each with no premises. The Chen chain still assumes
+`siegelWalfisz_obligation`, `almostPrimeDistribution_obligation` and
+`chenL3MissingSpan`; this brief supplies the numerical margin that a faithful
+linear-sieve registration and the assembly will need, with `0.01` available
+to absorb their `O(ε)` and `o(1)` losses. By itself it does not make Chen's
+weighted sum positive. The positivity of Chen's constant is classical
+([MS2017] cites Halberstam–Richert ch. 11); nothing here is new.

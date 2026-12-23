@@ -568,6 +568,16 @@ applies it to `2p + 1` with Brief 71's remainder bound:
 `siegelWalfisz_obligation` only. `Audit/ObligationAuditBrief72.lean` lists the
 headlines for the obligation audit.
 
+`ChenMargin.lean` (Brief 73) defines the normalised linear-sieve functions
+`sieveF0`, `sieveSmallF0` by their closed forms, the densities `chenDelta1`,
+`chenDelta2` of [MS2017] (6.3) and Chen's constant comparison `chenMargin`. It
+reduces the densities to single integrals, checks the closed forms against the
+delay-differential system, and proves `chenMargin_ge : 1/100 ⩽ chenMargin (1/1000)`
+by generated rational enclosures (`Iu_le_tab_*`, `chenG_int_le_tab_*`,
+`chenD1_int_le_tab_*`). Unconditional; by itself it does not make Chen's
+weighted sum positive. `Audit/ObligationAuditBrief73.lean` lists the headlines
+for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

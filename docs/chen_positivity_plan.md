@@ -246,3 +246,13 @@ The Chen chain now assumes `siegelWalfisz_obligation`,
 `almostPrimeDistribution_obligation` and `chenL3MissingSpan`. What remains of
 the plan is unchanged in substance: the rigorous margin (plan Brief 74), a
 faithful linear sieve (plan Brief 75) and the switched sums (plan Brief 76).
+
+## Status after Brief 73
+
+Plan Brief 74 (the rigorous margin) is done, as Brief 73: `chenMargin_ge`
+proves `M(1/1000) ⩾ 1/100` unconditionally (bound reached `0.011846`). The
+margin available to the assembly brief is therefore an explicit `1/100` at
+`ε = 1/1000`, against which its `O(ε)` and `o(1)` losses must be absorbed.
+What remains: a faithful linear-sieve registration and the assembly into
+`ChenSieveOutputInput` (plan Brief 75), and the switched sums (plan
+Brief 76).

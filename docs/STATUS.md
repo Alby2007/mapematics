@@ -2,20 +2,21 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 72.
+Sophie Germain paper. It is a living document, current at Brief 73.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
 produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
 extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
-`Audit/ObligationAuditBrief71.lean` and `Audit/ObligationAuditBrief72.lean`) and
+`Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean` and
+`Audit/ObligationAuditBrief73.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-165 headline theorems.
+174 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -109,6 +110,16 @@ about primes by itself.
 - `theorem13_2_kappa_zero` (same file): the case `κ = 0` of
   `theorem13_2_obligation`, proved. Its case `κ = −1` is proved only from
   Siegel–Walfisz (Brief 70, §2), so the obligation is reduced, not proved.
+
+**Chen's constant comparison (Brief 73).** Unconditional, a numerical result.
+
+- `chenMargin_ge` (`SophieGermain/LowerBound/ChenMargin.lean`):
+  `M(1/1000) ⩾ 1/100`, where `M(ε)` is the combination of linear-sieve function
+  values of [MS2017] Appendix A, normalised by `2e^γ`. By itself it does **not**
+  prove Chen's weighted sum positive: the linear sieve and the switched sums are
+  still needed. With it: `chenDelta1_eq`, `chenDelta2_eq` (the densities as
+  single integrals) and the four identities checking the closed forms against
+  the sieve-function system.
 
 **The fundamental lemma and Mertens (Brief 72).** Unconditional.
 

@@ -16,10 +16,9 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 72**, the first positive count: the
-fundamental lemma, and infinitely many primes `p` with `Ω(2p + 1) ⩽ 7`,
-conditional on Siegel–Walfisz. Its local
-tag is `brief-72`; tags are pushed after independent review. The one-page
+The latest frozen brief is **Brief 73**, the Chen margin: Chen's constant
+comparison machine-checked as `M(1/1000) ⩾ 1/100`, unconditionally. Its local
+tag is `brief-73`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -47,7 +46,10 @@ In brief:
   its instance being degenerate). Conditional on Siegel–Walfisz,
   infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`: a known result, far
   weaker than Chen's theorem, and the project's first lower bound for
-  primes rather than sieve survivors.
+  primes rather than sieve survivors. Chen's constant comparison is
+  machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, but by itself
+  it does not prove the weighted sum positive, since the linear sieve and the
+  switched sums are still needed.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 
@@ -61,7 +63,7 @@ the repository got here".
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
   `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, 44,
-  45, 47–54, 56, 57 and 60–72, runs the axiom audit and the proof-term
+  45, 47–54, 56, 57 and 60–73, runs the axiom audit and the proof-term
   closure check, checks the documentation links
   (`tools/check_doc_links.py`), and compares the obligation audit with its
   baseline (`lean/PsiQ2/OBLIGATIONS_baseline.txt`).

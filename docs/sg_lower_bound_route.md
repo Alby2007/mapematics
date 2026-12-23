@@ -1072,3 +1072,16 @@ is proved outright (the registered instance is degenerate). Siegel–Walfisz is
 not proved and is ineffective. The Brun survivor lower bound remains the only
 unconditional lower-bound result. Details: `docs/sg_character_large_sieve.md`
 §29. Pointer note only.
+
+### 4.5aa Bridge note (2026-12-23, Brief 73)
+
+Brief 73 machine-checked Chen's constant comparison for `2p + 1` at
+`ε = 1/1000`: `M(1/1000) ⩾ 1/100`, where `M` is the combination of linear-sieve
+function values of [MS2017] Appendix A (normalised by `2e^γ`), with the
+sieve functions given by closed forms checked against their delay-differential
+system. It is unconditional, but by itself it does not make Chen's weighted
+sum positive: the linear sieve and the switched sums are still needed. No
+obligation changes status. Nothing here is evidence toward the Sophie Germain
+conjecture, and the Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §30. Pointer
+note only.
