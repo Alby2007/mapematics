@@ -131,6 +131,8 @@ import PsiQ2.SophieGermain.LowerBound.RosserWeights
 import PsiQ2.Audit.ObligationAuditBrief77
 import PsiQ2.SophieGermain.LowerBound.LinearSieveFn
 import PsiQ2.Audit.ObligationAuditBrief78
+import PsiQ2.SophieGermain.LowerBound.LinearSieveFF
+import PsiQ2.Audit.ObligationAuditBrief79
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3480,3 +3482,87 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.LinearSieveFn.three_Etail_le
 #print axioms PsiQ2.LinearSieveFn.two_le_cLow
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief78
+
+-- Brief 79
+#print axioms PsiQ2.LinearSieveFF.hfn_le_exp_neg_two
+#print axioms PsiQ2.LinearSieveFF.summable_geom_two
+#print axioms PsiQ2.LinearSieveFF.exp_two_mul_exp_neg_two
+#print axioms PsiQ2.LinearSieveFF.fn_odd_le_geom
+#print axioms PsiQ2.LinearSieveFF.fn_even_le_geom
+#print axioms PsiQ2.LinearSieveFF.fn_odd_nonneg
+#print axioms PsiQ2.LinearSieveFF.fn_even_nonneg
+#print axioms PsiQ2.LinearSieveFF.summable_fn_odd
+#print axioms PsiQ2.LinearSieveFF.summable_fn_even
+#print axioms PsiQ2.LinearSieveFF.FF
+#print axioms PsiQ2.LinearSieveFF.ff
+#print axioms PsiQ2.LinearSieveFF.ff_of_ge
+#print axioms PsiQ2.LinearSieveFF.ff_of_lt
+#print axioms PsiQ2.LinearSieveFF.continuousOn_tsum_odd
+#print axioms PsiQ2.LinearSieveFF.continuousOn_tsum_even
+#print axioms PsiQ2.LinearSieveFF.FF_continuousOn
+#print axioms PsiQ2.LinearSieveFF.ff_continuousOn
+#print axioms PsiQ2.LinearSieveFF.one_le_FF
+#print axioms PsiQ2.LinearSieveFF.ff_le_one
+#print axioms PsiQ2.LinearSieveFF.FF_sub_one_le
+#print axioms PsiQ2.LinearSieveFF.tsum_fn_even_le
+#print axioms PsiQ2.LinearSieveFF.one_sub_ff_le
+#print axioms PsiQ2.LinearSieveFF.abs_FF_sub_one_le
+#print axioms PsiQ2.LinearSieveFF.abs_ff_sub_one_le
+#print axioms PsiQ2.LinearSieveFF.fn_comp_sub_continuousOn
+#print axioms PsiQ2.LinearSieveFF.hasSum_integral_geom
+#print axioms PsiQ2.LinearSieveFF.cLow_odd
+#print axioms PsiQ2.LinearSieveFF.cLow_even
+#print axioms PsiQ2.LinearSieveFF.mul_fn_odd_succ
+#print axioms PsiQ2.LinearSieveFF.mul_fn_even
+#print axioms PsiQ2.LinearSieveFF.Jfn_sub
+#print axioms PsiQ2.LinearSieveFF.summable_fn_odd_shift
+#print axioms PsiQ2.LinearSieveFF.FF_eq_shift
+#print axioms PsiQ2.LinearSieveFF.mul_FF_eq_aux
+#print axioms PsiQ2.LinearSieveFF.Aconst
+#print axioms PsiQ2.LinearSieveFF.Aconst_eq
+#print axioms PsiQ2.LinearSieveFF.mul_FF_eq_Aconst
+#print axioms PsiQ2.LinearSieveFF.summable_Jfn_odd
+#print axioms PsiQ2.LinearSieveFF.summable_Jfn_even
+#print axioms PsiQ2.LinearSieveFF.mul_FF_eq_integral
+#print axioms PsiQ2.LinearSieveFF.mul_ff_eq_integral
+#print axioms PsiQ2.LinearSieveFF.cDecay
+#print axioms PsiQ2.LinearSieveFF.cDecay_pos
+#print axioms PsiQ2.LinearSieveFF.decay_bound_eq
+#print axioms PsiQ2.LinearSieveFF.abs_FF_sub_one_le_exp
+#print axioms PsiQ2.LinearSieveFF.abs_ff_sub_one_le_exp
+#print axioms PsiQ2.LinearSieveFF.sq_mul_le
+#print axioms PsiQ2.LinearSieveFF.tendsto_decay
+#print axioms PsiQ2.LinearSieveFF.tendsto_sq_mul_FF_sub_one
+#print axioms PsiQ2.LinearSieveFF.tendsto_sq_mul_ff_sub_one
+#print axioms PsiQ2.LinearSieveFF.tendsto_sq_mul_FF_sub_ff
+#print axioms PsiQ2.LinearSieveFF.Pfun
+#print axioms PsiQ2.LinearSieveFF.Pc
+#print axioms PsiQ2.LinearSieveFF.FFc
+#print axioms PsiQ2.LinearSieveFF.ffc
+#print axioms PsiQ2.LinearSieveFF.FFc_continuous
+#print axioms PsiQ2.LinearSieveFF.ffc_continuous
+#print axioms PsiQ2.LinearSieveFF.Pfun_continuousOn
+#print axioms PsiQ2.LinearSieveFF.Pc_continuous
+#print axioms PsiQ2.LinearSieveFF.Pc_of_ge
+#print axioms PsiQ2.LinearSieveFF.Phi
+#print axioms PsiQ2.LinearSieveFF.Phi_sub
+#print axioms PsiQ2.LinearSieveFF.Phi_hasDerivAt
+#print axioms PsiQ2.LinearSieveFF.Lam
+#print axioms PsiQ2.LinearSieveFF.Lam_continuous
+#print axioms PsiQ2.LinearSieveFF.Rfun
+#print axioms PsiQ2.LinearSieveFF.Pc_eq_Rfun
+#print axioms PsiQ2.LinearSieveFF.Rfun_hasDerivAt
+#print axioms PsiQ2.LinearSieveFF.Pc_hasDerivAt
+#print axioms PsiQ2.LinearSieveFF.Lam_hasDerivAt
+#print axioms PsiQ2.LinearSieveFF.Lam_const_Ioi
+#print axioms PsiQ2.LinearSieveFF.Lam_const
+#print axioms PsiQ2.LinearSieveFF.abs_Pc_le
+#print axioms PsiQ2.LinearSieveFF.abs_Lam_le
+#print axioms PsiQ2.LinearSieveFF.Lam_three_eq_zero
+#print axioms PsiQ2.LinearSieveFF.FF_sub_one_eq
+#print axioms PsiQ2.LinearSieveFF.Pc_on_two_three
+#print axioms PsiQ2.LinearSieveFF.Lam_three_eq
+#print axioms PsiQ2.LinearSieveFF.ff_two_eq_zero
+#print axioms PsiQ2.LinearSieveFF.mul_ff_eq_integral_of_two
+#print axioms PsiQ2.LinearSieveFF.ff_continuousOn_Ioi
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief79
