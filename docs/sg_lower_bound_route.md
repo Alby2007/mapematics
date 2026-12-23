@@ -840,7 +840,7 @@ bound remains the project's only unconditional lower-bound result. Pointer
 note only.
 
 
-### 4.5l Bridge note (2026-12-23, Brief 57)
+### 4.5l Bridge note (2026-12-22, Brief 57)
 
 Brief 57 discharged the frozen `coprimeVarianceLargeSieve_obligation`:
 `coprimeVarianceLargeSieve_holds` is machine-checked in
@@ -858,7 +858,7 @@ lives) and the type-II estimate remain open; Siegel–Walfisz untouched; the
 Brun survivor lower bound remains the project's only unconditional
 lower-bound result. Pointer note only.
 
-### 4.5m Bridge note (2026-12-23, Brief 58)
+### 4.5m Bridge note (2026-12-22, Brief 58)
 
 Brief 58 extracted the deep half of the coprime sieve track — Harper's
 Theorem 7.2 part 2 and Proposition 7.4 — as literature audit only: **no
@@ -878,7 +878,7 @@ re-scoping options are with the reviewer (§14.11.3). The Brun survivor
 lower bound remains the project's only unconditional lower-bound result.
 Pointer note only.
 
-### 4.5n Bridge note (2026-12-23, Brief 59)
+### 4.5n Bridge note (2026-12-22, Brief 59)
 
 Brief 59 made the frame decision for the type-II distribution input — audit
 only, no Lean file touched. **Decision: adopt the K-frame** — Koukoulopoulos'
@@ -893,7 +893,7 @@ killed in bounded attempt. Nothing distributional is proved; the Brun
 survivor lower bound remains the project's only unconditional lower-bound
 result. Details: `docs/sg_character_large_sieve.md` §15. Pointer note only.
 
-### 4.5o Bridge note (2026-12-23, Brief 60)
+### 4.5o Bridge note (2026-12-22, Brief 60)
 
 Brief 60 typed the K-frame interface — compile-only, no proofs: the
 prime-convolved weight class, the 26.6 type-II target, and the
@@ -907,7 +907,7 @@ the Brun survivor lower bound remains the only unconditional lower-bound
 result. Details: `docs/sg_character_large_sieve.md` §16. Pointer note only.
 
 
-### 4.5p Bridge note (2026-12-23, Brief 61)
+### 4.5p Bridge note (2026-12-22, Brief 61)
 
 Brief 61 machine-checked the Theorem 26.6 proof: the type-II
 character-sum estimate in the form the arrangement gives,

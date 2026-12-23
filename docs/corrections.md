@@ -136,3 +136,40 @@ convention book page = zero-based PDF index − 10.
 The statements recorded there are unaffected; only the page numbers are
 wrong. The frozen Lean file and the earlier sections stay unedited; this
 entry is the correction.
+
+## 2026-12-23 — GSM 203 page citations, the full table (Brief 68)
+
+Brief 68 searched every page citation in `docs/` and `lean/PsiQ2/`
+(`grep -rn "p\. [0-9]"`, and the "book page" and "PDF index" forms) and
+checked each GSM 203 citation against the page of the author's preliminary
+copy, at the image where the text extraction left any doubt. The convention
+throughout: **book page = zero-based PDF index − 10**, so the one-based PDF
+page is the book page + 11. Every wrong citation found is in a frozen file or
+in an earlier, closed section of the large-sieve notes; none is edited.
+
+| where | result | cited | book page | zero-based PDF index | how the wrong number arose |
+|---|---|---|---|---|---|
+| `lean/PsiQ2/Analytic/Perron.lean`, module docstring (Brief 61) | Lemma 7.1 | p. 82 | **71** | 81 | one-based PDF page |
+| `lean/PsiQ2/SophieGermain/LowerBound/KFrameInterface.lean`, module docstring and the `typeIICharacterSum_obligation` docstring (Brief 60) | Theorem 26.6 | p. 294 | **283** | 293 | one-based PDF page |
+| `KFrameInterface.lean`, module docstring, the `oneConvTruncMangoldtAbove` docstring, and the `RestrictionAwareSmallConductorInput` docstring (Brief 60) | Theorem 26.4 | p. 292 | **281** | 291 | one-based PDF page (already recorded, for this file's module and declaration docstrings in general, in the Brief 66 entry above) |
+| `docs/sg_character_large_sieve.md` §15.2 | Corollary 13.4 | p. 153 | **135** | 145 | recorded in the Brief 66 entry above |
+| `docs/sg_character_large_sieve.md` §15.2 | Theorem 12.1 | p. 131 | **118** | 128 | recorded in the Brief 66 entry above |
+| `docs/sg_character_large_sieve.md` §15.3 | Theorem 25.15 | p. 276 | **270** | 280 | not a PDF-offset error; p. 276 (index 286) carries Exercise 25.4 |
+
+Checked and correct: Theorem 26.2 (p. 280), Corollary 26.3, Theorem 26.4 and
+Remark 26.5 (p. 281), Theorem 26.6 (p. 283, proof to p. 284), Corollary 26.7
+(p. 285), the parameter choice (p. 286), Lemma 23.1 (p. 237), Theorem 24.3
+(pp. 253–254), Theorem 18.9 (p. 189), Theorem 13.2 (p. 134), Corollary 13.4
+(p. 135, in the Brief 66 and 67 material), Theorem 12.1 (p. 118, same), and
+the "repetition problem" discussion of chapter 25 (pp. 259–260). The
+Montgomery–Vaughan Vol. 2 citations of §13.2 of the large-sieve notes are to
+a different book and were not part of this check.
+
+## 2026-12-23 — a test file cited by findings-10 (Brief 68)
+
+`docs/findings-10.md` (frozen) says the source-exclusion rule is tested in
+a file named test_source_exclusion.py under `tests/`. No file of that name has ever existed in
+the repository's history. The tests it describes are in
+`tests/test_source_rules.py` (`test_exclusion_rule_catches_compiler_names`
+and its neighbours). Found by `tools/check_doc_links.py`, which lists this
+reference among its documented known exceptions.

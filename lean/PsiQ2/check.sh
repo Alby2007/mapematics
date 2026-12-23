@@ -142,6 +142,9 @@ if ! grep -q "CLOSURE_RESULT PsiQ2.piSG_le_28_of_two_pow160_le_family OK" .lake/
   exit 1
 fi
 
+echo "== checking documentation links =="
+python3 ../tools/check_doc_links.py
+
 echo "== checking the obligation audit against its baseline =="
 "$LAKE" env lean ../scripts/obligation_audit.lean > .lake/psiq2-obligations-current.txt
 if ! diff -u --strip-trailing-cr PsiQ2/OBLIGATIONS_baseline.txt .lake/psiq2-obligations-current.txt; then
