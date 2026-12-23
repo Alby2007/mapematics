@@ -6702,3 +6702,51 @@ in an uncommitted scratch file).
     cut-off. [MS2017] does this through its own type-II lemmas (§10.2,
     p. 29; Lemma 8.2, reduced to Iwaniec–Kowalski Theorem 17.4 on p. 35).
   - It is multi-brief, but uses only machinery the project has.
+
+### §28.3 What is proved, and the obligation register (the §27.3 successor)
+
+All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/ChenDistribution.lean`,
+namespace `PsiQ2.ChenDistribution`, conditional on `siegelWalfisz_obligation`,
+which is not proved and is ineffective.
+
+- `chenRemainder_sum_le_of_siegelWalfisz` (WS1): for every `A, ε > 0`,
+  eventually `Σ_{r ⩽ 2x^{1/2−ε}, r odd} |msRemainder x r| ⩽ x/(log x)^A`.
+- `divisorWeighted_remainder_le_of_siegelWalfisz` (WS2): the same with any
+  coefficients `|c_r| ⩽ τ(r)` on any subset of those moduli.
+- `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz`,
+  `typeII_of_siegelWalfisz` (WS2): the three frozen obligations, each as
+  stated.
+- `chenDistributionInputs_of_siegelWalfisz` and
+  `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` (WS3):
+  the Chen chain re-anchored, with exactly the four hypotheses
+  `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`,
+  `nonConcentration_obligation` and `chenL3MissingSpan`.
+
+The statuses are the machine audit's (`OBLIGATIONS_baseline.txt`).
+
+| hypothesis | status after Brief 71 | note |
+|---|---|---|
+| `siegelWalfisz_obligation` | **open** | Not proved; ineffective. It now also supplies three of the Chen chain's distribution obligations. |
+| `wellFactorableBV_obligation` | **reduced**, frozen | Implied by `siegelWalfisz_obligation` (`wellFactorableBV_of_siegelWalfisz`). Before Brief 71 the audit already read "reduced" only through the `ChenDistributionInputs.wfBV` projection; it is now reduced in substance. |
+| `typeI_obligation` | **reduced**, frozen | Implied by `siegelWalfisz_obligation` (`typeI_of_siegelWalfisz`). The audit moved it from open to reduced. |
+| `typeII_obligation` | **reduced**, frozen | Implied by `siegelWalfisz_obligation` (`typeII_of_siegelWalfisz`); as for `wellFactorableBV`, reduced in substance now, not only through a projection. |
+| `almostPrimeDistribution_obligation` | reduced\* (open in substance), frozen | Not touched. [MS2017] Hypothesis 6.3(2); a bilinear Bombieri–Vinogradov for `p₁p₂p₃ ∈ B_j` (§28.2 item 4). |
+| `nonConcentration_obligation` | reduced\* (open in substance), frozen | Not touched. §28.2 item 4 records, from a check on paper, that at this instance its two counts are equal; not yet proved. |
+| `chenL3MissingSpan` | **open** | The linear sieve with its constants; the whole positivity lives here. |
+
+\* Concluded only by the projections out of the bundle `ChenDistributionInputs`.
+
+**Closure check.** The audit reports
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` with
+premises exactly `[almostPrimeDistribution_obligation, chenL3MissingSpan,
+nonConcentration_obligation, siegelWalfisz_obligation]`. In its closure
+`wellFactorableBV_obligation`, `typeII_obligation`, `theorem13_2_obligation`,
+`corollary13_4_obligation`, `smallConductorInput_obligation`,
+`primeInputForThm13_2` and `pntLogPowerError` appear only as statements that
+are proved; nothing is unjustified. Axioms: `propext`, `Classical.choice`,
+`Quot.sound`.
+
+No positive Chen-weighted count is proved. Chen's theorem is known; nothing
+here is new, and nothing here is evidence about Sophie Germain primes. The
+derivation of the three obligations is a standard use of Bombieri–Vinogradov,
+written out, not a citation.

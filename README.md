@@ -38,9 +38,10 @@ In brief:
   his Exercise 14.8.
 - **Conditional.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which is not proved here
-  and is ineffective. The Chen
-  chain for `2p + 1`, conditional on named distribution inputs and the
-  missing linear-sieve span.
+  and is ineffective. Three of the
+  Chen chain's distribution obligations for `2p + 1` now follow from
+  Siegel–Walfisz; the chain still assumes the linear sieve (the missing
+  span), the switched-sums distribution and non-concentration.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 

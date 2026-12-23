@@ -2761,3 +2761,56 @@ namespace `PsiQ2.MoebiusPNT`.
 - **Audit**: the six headlines are listed in `Audit/ObligationAuditRun.lean`.
   `theorem13_2_obligation` moved from open to reduced; `pntLogPowerError` is
   reduced; `siegelWalfisz_obligation` is open.
+
+## Brief 71 — the Chen boundary, part 1: the distribution layer from Siegel–Walfisz
+
+**Three of the Chen chain's distribution obligations now follow from
+Siegel–Walfisz, and the chain is re-anchored there**
+(`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap`). The
+audit reports its premises as exactly `[siegelWalfisz_obligation,
+almostPrimeDistribution_obligation, nonConcentration_obligation,
+chenL3MissingSpan]`.
+
+The honesty frame, in full:
+
+- Everything proved is conditional on `siegelWalfisz_obligation`, which is
+  not proved here and is ineffective.
+- `wellFactorableBV_obligation`, `typeI_obligation` and `typeII_obligation`
+  become reduced, not proved, and stay frozen.
+- The Chen chain stays conditional on `chenL3MissingSpan`,
+  `almostPrimeDistribution_obligation` and `nonConcentration_obligation`. No
+  positive Chen-weighted count is proved.
+- Chen's theorem is known; nothing is new; nothing is evidence about Sophie
+  Germain primes. The derivation is a standard use of Bombieri–Vinogradov,
+  written out from the reviewer's observation, not a citation. The Brun
+  survivor lower bound remains the only unconditional lower-bound result.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/ChenDistribution.lean`, namespace
+`PsiQ2.ChenDistribution`.
+
+- **WS0** (§28.1): [MS2017] Hypothesis 6.3 (arXiv:1512.03213v2, p. 15)
+  checked against the registered instances; the page-35 use of
+  Bombieri–Vinogradov at level `x^{1/2−ε}`; the observation that all three
+  obligations weight `msRemainder` with coefficients bounded by 1 or `τ`.
+- **`chenRemainder_sum_le_of_siegelWalfisz`**: for odd `r ⩽ x`,
+  `r | 2p + 1 ⟺ p ≡ r/2 (mod r)`, so `msRemainder` splits into a prime
+  discrepancy in one reduced class and a prime-count error; Abel summation
+  bounds both by the `Λ`-discrepancy of `bombieriVinogradov_of_siegelWalfisz`
+  and the Prime Number Theorem with log-power error.
+- **`divisorWeighted_remainder_le_of_siegelWalfisz`**: Cauchy–Schwarz, the
+  trivial bound `|msRemainder| ⩽ 6x/φ(r)` and `Σ τ²/φ ⩽ e(1 + log X)^7`.
+- **The three reductions**: `wellFactorableBV_of_siegelWalfisz`,
+  `typeI_of_siegelWalfisz`, `typeII_of_siegelWalfisz`. `docs/corrections.md`
+  records where the frozen docstrings overstate their difficulty.
+- **The Chen endpoint**: `chenDistributionInputs_of_siegelWalfisz` and
+  `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap`.
+- **WS4** (§28.2, extraction only): the linear sieve at the page ([MS2017]
+  Lemma A.1, p. 30; GSM 203 pp. 185–202), the assembly with every input at
+  level `x^{1/2−ε}`, the margin `≈ 0.0614` in floating point (not rigorous),
+  the inventory, the finding that the registered `nonConcentration_obligation`
+  compares two counts that are equal at this instance (paper check, not
+  proved), and the plan `docs/chen_positivity_plan.md`.
+- **Audit**: the seven headlines are listed in
+  `Audit/ObligationAuditBrief71.lean`. `typeI_obligation` moved from open to
+  reduced; `siegelWalfisz_obligation` is open.

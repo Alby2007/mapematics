@@ -540,6 +540,20 @@ Exercise 14.8 at `k = 2`. Its endpoints `theorem13_2_obligation_of_siegelWalfisz
 assume `siegelWalfisz_obligation` alone, which is not proved; the
 obligations they conclude are reduced, not proved.
 
+`ChenDistribution.lean` (Brief 71) proves Bombieri–Vinogradov for the Chen
+sequence (`chenRemainder_sum_le_of_siegelWalfisz`: the absolute remainder sum
+of `msRemainder` over odd moduli up to `2x^{1/2−ε}`) from
+`siegelWalfisz_obligation`, through Abel summation against the
+`Λ`-discrepancy of `MoebiusPNT.lean`, and its divisor-weighted form
+(`divisorWeighted_remainder_le_of_siegelWalfisz`). From these it proves the
+frozen `wellFactorableBV_obligation`, `typeI_obligation` and
+`typeII_obligation` (reduced, not proved), and re-anchors the Chen chain of
+`ChenMap.lean` at Siegel–Walfisz
+(`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap`, still
+assuming `almostPrimeDistribution_obligation`, `nonConcentration_obligation`
+and `chenL3MissingSpan`). `Audit/ObligationAuditBrief71.lean` lists its
+headlines for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

@@ -1042,3 +1042,18 @@ not the weighted, well-factorable input a Chen-type theorem for `2p + 1`
 needs. Nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §27. Pointer note only.
+
+### 4.5y Bridge note (2026-12-23, Brief 71)
+
+Brief 71 proved Bombieri–Vinogradov for the Chen sequence `2p + 1` at level
+`x^{1/2−ε}` from `siegelWalfisz_obligation`, its divisor-weighted form, and
+from it `wellFactorableBV_obligation`, `typeI_obligation` and
+`typeII_obligation`. These are reduced, not proved, and stay frozen. The Chen
+chain is re-anchored at Siegel–Walfisz: its endpoint assumes
+`siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`,
+`nonConcentration_obligation` and `chenL3MissingSpan`. No positive
+Chen-weighted count is proved; the positivity lives inside
+`chenL3MissingSpan`. The plan toward it is `docs/chen_positivity_plan.md`.
+Nothing here is evidence toward the Sophie Germain conjecture, and the Brun
+survivor lower bound remains the only unconditional lower-bound result.
+Details: `docs/sg_character_large_sieve.md` §28. Pointer note only.

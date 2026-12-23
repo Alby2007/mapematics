@@ -2,19 +2,20 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 70.
+Sophie Germain paper. It is a living document, current at Brief 71.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
 produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
-extended by `Audit/ObligationAuditLater.lean` and `Audit/ObligationAuditRun.lean`) and
+extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean` and
+`Audit/ObligationAuditBrief71.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-152 headline theorems.
+159 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -129,6 +130,10 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 | `smallConductorInput_of_corollary13_4` | `LowerBound/SmallConductor.lean` | `corollary13_4_obligation` |
 | `bombieriVinogradov_of_smallConductorInput` | `LowerBound/BVAssembly.lean` | `smallConductorInput_obligation` |
 | `eventually_NT_of_sgDyadic` | `ConditionalDensity.lean` | `SGDyadic` |
+| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation`, `chenL3MissingSpan` |
+| `chenDistributionInputs_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation` |
+| `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz`, `typeII_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation` |
+| `chenRemainder_sum_le_of_siegelWalfisz`, `divisorWeighted_remainder_le_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation` |
 | `exists_prime_almostPrime_two_mul_add_one_of_chenInput` | `LowerBound/ConditionalChen.lean` | `ChenWeightedSieveInput` |
 | `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap` | `LowerBound/ChenMap.lean` | `chenL3MissingSpan`, and the bundle `ChenDistributionInputs` (the four obligations `wellFactorableBV`, `almostPrimeDistribution`, `nonConcentration`, `typeII`) |
 | `chenWeightedSieveInput_of_sieveOutput` | `LowerBound/ChenSieveOutputChain.lean` | the bundle `ChenSieveOutputInput` (the four sieve-output estimates with parameters) |
@@ -151,6 +156,15 @@ case `κ = −1` is proved from the Prime Number Theorem with log-power error,
 itself the case `q = 1` of Siegel–Walfisz, by an elementary induction for
 `Σ μ(n)` (Brief 70). That route avoids the book's complex analysis but not a
 hypothesis about primes.
+
+The Chen chain for `2p + 1` is re-anchored at Siegel–Walfisz (Brief 71):
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` assumes
+`siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`,
+`nonConcentration_obligation` and `chenL3MissingSpan`, and the audit lists
+exactly these. `wellFactorableBV_obligation`, `typeI_obligation` and
+`typeII_obligation` follow from Siegel–Walfisz at level `x^{1/2−ε}`. No
+positive Chen-weighted count is proved: the positivity lives inside
+`chenL3MissingSpan`. The plan from here is `docs/chen_positivity_plan.md`.
 
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
@@ -190,11 +204,11 @@ The registering brief is the commit that introduced the definition.
 | `gaussSumNormPrimitive_obligation` | `CharacterObligations.lean` | 51 | open | `‖τ(χ)‖ = √q` for primitive `χ`; the transfer uses mathlib's theorem instead, so nothing needs this `Prop` |
 | `bilinearDistribution_obligation` | `CharacterObligations.lean` | 51 | open | Harper's Proposition 7.4 shape |
 | `coprimeVarianceLargeSieve_obligation` | `CoprimeVarianceObligation.lean` | 56 | proved | Harper's Theorem 7.2 part 1 |
-| `wellFactorableBV_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(1), well-factorable BV at level `x^{1/2−ε}` |
+| `wellFactorableBV_obligation` | `AnalyticObligations.lean` | 48 | reduced | [MS2017] Hypothesis 6.3(1), well-factorable BV at level `x^{1/2−ε}`; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `almostPrimeDistribution_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(2) |
 | `nonConcentration_obligation` | `AnalyticObligations.lean` | 48 | reduced* | [MS2017] Hypothesis 6.3(3) |
-| `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced* | the bilinear type-II distribution shape |
-| `typeI_obligation` | `AnalyticObligations.lean` | 48 | open | the one-sided type-I distribution shape |
+| `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced | the bilinear type-II distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
+| `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
@@ -207,8 +221,11 @@ The registering brief is the commit that introduced the definition.
 | `ResidualQ2Statement` | `General/Statements.lean` | 17 | proved | the target proposition of the `ψ′` theorem, proved by `main` |
 
 \* Concluded only by the projections out of the bundle `ChenDistributionInputs`,
-whose fields are these four obligations themselves. In substance they are
-open: nothing in the library proves them.
+whose fields are the four Chen distribution obligations themselves. In
+substance these two are open: nothing in the library proves them. Since
+Brief 71 this footnote no longer applies to `wellFactorableBV_obligation`,
+`typeI_obligation` and `typeII_obligation`, which follow from
+`siegelWalfisz_obligation` (`LowerBound/ChenDistribution.lean`).
 
 † Concluded only by the two `sgInfinite_of_NT_…` theorems of §2, from the
 open hypothesis that NT holds infinitely often. In substance the conjecture
