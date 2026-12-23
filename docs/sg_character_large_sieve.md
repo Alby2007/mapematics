@@ -6348,3 +6348,82 @@ On these pages I found no statement that derives
 `Σ_{n⩽x} μ(n) ≪ x/(log x)^A` from the Prime Number Theorem with an error
 term. The identity of Exercise 3.15(a)(i) is the one the reviewer's induction
 starts from.
+
+### §27.2 What is proved
+
+All in `MoebiusPNT.lean`, namespace `PsiQ2.MoebiusPNT`.
+
+- **The Prime Number Theorem with log-power error.** `pntLogPowerError` is a
+  named `Prop` (not an obligation): for every `A > 0` there is `C` with
+  `|ψ(y) − y| ⩽ C y/(log y)^A` for every real `y ⩾ 2`, where `ψ` is mathlib's
+  `Chebyshev.psi`. `pntLogPowerError_of_siegelWalfisz` proves it from
+  `siegelWalfisz_obligation`. The proof takes `θ` at `q = 1` through Brief 67's
+  `theta_bound`, uses `|liAbel N − N| ⩽ 2 + 2 log N`, and bounds
+  `ψ − θ ⩽ 2√y log y` (mathlib's `Chebyshev.psi_sub_theta_le`). Arguments
+  below Siegel–Walfisz's threshold are absorbed through `(log y₀)^A`.
+  `theta_form_of_pnt` is the θ form used in the κ = −1 case.
+- **The Möbius sum.** `moebius_sum_le_of_pnt` proves that
+  `|Σ_{n⩽x} μ(n)| ⩽ B x/(log x)^A` for every natural `x ⩾ 2`, given
+  `pntLogPowerError`. The proof is the reviewer's induction (Brief 69 spec,
+  appendix A2):
+  - `μ log = −Λ ∗ μ` (`moebius_mul_log_eq`), hence
+    `Σ μ(n) log n = −Σ_a (Λ(a) − 1) M(N/a) − 1`, using `Σ_a M(N/a) = 1`;
+  - the `a = 1` term moved to the left;
+  - the split at `a ⩽ N^ε` with `ε = 1/(32·2^A)`, reusing Brief 69's
+    `sum_split_swap`, `second_sum_le` and `integral_term_le`;
+  - strong induction above an explicit threshold (`eventually_goodScaleM`),
+    with the trivial bound below it.
+  There is no loss of exponent.
+- **The case `κ = −1`.** `theorem13_2_case_neg_one_of_pnt` proves it from
+  `pntLogPowerError`. The steps:
+  - Put `g = f ∗ 1` (`gF`). It is multiplicative, `|g| ⩽ τ₂`,
+    `g(p) = f(p) + 1` and `μ ∗ g = f`.
+  - So `Σ_{p⩽x} g(p) log p = Σ f(p) log p + θ(x)`, which is at most
+    `(|C(A)| + C_θ + 2(log 4)(log Q)^A) x/(log x)^A` for every `x ⩾ 2`
+    (`prime_sum_gF_le`).
+  - Exercise 14.8 at `k = 2` (`exercise14_8_linear`) bounds the partial sums
+    of `g` with exponent `A − 1`.
+  - The split of `Σ_{n⩽N} f(n) = Σ_a μ(a) Σ_{b⩽N/a} g(b)` at
+    `a ⩽ N^{1/4}` (`sum_f_hyperbola_le`) gives
+    `(2^A C_g + 8·8^A B_μ + (log 256)^{A−2}) N/(log N)^{A−2}`.
+  - With `A = J + 4 + 3/ε` and `(log Q)^{1+ε} ⩽ log x`, the factor
+    `(log Q)^A/(log x)^{A−2}` is at most
+    `(log Q)^{J+1}/(log x)^{J+2}` (`logQ_trade`). The part not proportional
+    to `(log Q)^A` is absorbed by `(log Q)^{J+1} ⩾ (log 2)^{J+1}`, and
+    `x` with `log x < 1` (that is, `x = 2`) by the trivial bound.
+  - `K` depends only on `ε`, `J` and `C` (given the hypothesis), uniformly in
+    `f` and `Q`.
+- **Endpoints.**
+  - `theorem13_2_obligation_of_siegelWalfisz` goes through
+    `theorem13_2_obligation_iff`, `theorem13_2_case_zero` (Brief 69) and the
+    κ = −1 case.
+  - `corollary13_4_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz`
+    are compositions with Brief 67's `corollary13_4_of_theorem13_2` and
+    `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`.
+
+### §27.3 The obligation register (the §26.3 successor)
+
+The statuses are the machine audit's (`OBLIGATIONS_baseline.txt`).
+
+| hypothesis | status after Brief 70 | note |
+|---|---|---|
+| `siegelWalfisz_obligation` | **open** | Not proved here. It is ineffective (Siegel's theorem). It is now the only named hypothesis behind the Bombieri–Vinogradov theorem for `Λ`. |
+| `theorem13_2_obligation` | **reduced**, frozen | Implied by `siegelWalfisz_obligation` (`theorem13_2_obligation_of_siegelWalfisz`). Not proved. |
+| `pntLogPowerError` | **reduced** | Implied by `siegelWalfisz_obligation`. A named `Prop`, not an obligation. |
+| `corollary13_4_obligation`, `smallConductorInput_obligation`, `primeInputForThm13_2` | reduced, frozen | Unchanged in status. `corollary13_4_obligation` now also follows from Siegel–Walfisz alone. |
+| `wellFactorableBV_obligation`, `typeI_obligation`, Chen-chain inputs | unchanged | Not touched. |
+
+**Closure check.** The audit reports `bombieriVinogradov_of_siegelWalfisz`
+with premises exactly `[siegelWalfisz_obligation]`. In its dependency closure
+`theorem13_2_obligation`, `corollary13_4_obligation`,
+`smallConductorInput_obligation`, `primeInputForThm13_2` and
+`pntLogPowerError` appear only as statements that are proved. Nothing is
+inside or unjustified. Its axioms are `propext`, `Classical.choice` and
+`Quot.sound`.
+
+The Bombieri–Vinogradov theorem for `Λ` is now conditional on Siegel–Walfisz
+alone. The Möbius bound and the κ = −1 case are proved from a hypothesis
+about primes; they are not unconditional. This is not the Sophie Germain
+conjecture and not evidence for it. The Bombieri–Vinogradov theorem for `Λ`
+is not the weighted, well-factorable input a Chen-type theorem for `2p + 1`
+needs.

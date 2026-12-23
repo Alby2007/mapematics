@@ -2,18 +2,19 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 69.
+Sophie Germain paper. It is a living document, current at Brief 70.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
-produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`) and
+produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
+extended by `Audit/ObligationAuditLater.lean` and `Audit/ObligationAuditRun.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-146 headline theorems.
+152 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -93,7 +94,7 @@ sums; none is a distribution estimate.
   small-conductor sums by a number `κ`, so by itself it says nothing about
   primes.
 
-**Mean values of multiplicative functions (Brief 69).** Elementary; the
+**Mean values of multiplicative functions (Briefs 69–70).** Elementary; the
 hypothesis of each is that a prime sum is small, so neither says anything
 about primes by itself.
 
@@ -105,8 +106,8 @@ about primes by itself.
   Here `k ∈ {1, 2}`, `A ⩾ k`, and `c₁`, `c₂` depend only on `k` and `A`.
   `exercise14_8_linear_of_le` is the same for every `k ⩾ 1`.
 - `theorem13_2_kappa_zero` (same file): the case `κ = 0` of
-  `theorem13_2_obligation`, proved. The obligation itself stays open: its case
-  `κ = −1` is not proved.
+  `theorem13_2_obligation`, proved. Its case `κ = −1` is proved only from
+  Siegel–Walfisz (Brief 70, §2), so the obligation is reduced, not proved.
 
 ## 2. Conditional results
 
@@ -114,6 +115,12 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 
 | theorem | file (under `SophieGermain/`) | assumes |
 |---|---|---|
+| `bombieriVinogradov_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
+| `corollary13_4_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
+| `theorem13_2_obligation_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
+| `pntLogPowerError_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
+| `moebius_sum_le_of_pnt` | `LowerBound/MoebiusPNT.lean` | `pntLogPowerError` |
+| `theorem13_2_case_neg_one_of_pnt` | `LowerBound/MoebiusPNT.lean` | `pntLogPowerError` |
 | `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` | `LowerBound/MoebiusProgressions.lean` | `theorem13_2_obligation`, `siegelWalfisz_obligation` |
 | `corollary13_4_of_theorem13_2` | `LowerBound/MoebiusProgressions.lean` | `theorem13_2_obligation`, `siegelWalfisz_obligation` |
 | `corollary13_4_of_theorem13_2_and_primeInput` | `LowerBound/MoebiusProgressions.lean` | `primeInputForThm13_2`, `theorem13_2_obligation` |
@@ -129,17 +136,21 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 | `typeIICharacterSum_obligation_implies_corrected` | `LowerBound/TypeIIBridge.lean` | `typeIICharacterSum_obligation` |
 
 The Bombieri–Vinogradov theorem for `Λ`, in the `Δ_Λ` form (26.5) of the book
-with the maximum over all `y ≤ x`, has three machine-checked forms. The first
+with the maximum over all `y ≤ x`, has four machine-checked forms. The first
 assumes `smallConductorInput_obligation` (Koukoulopoulos' Theorem 26.4). The
-second assumes `corollary13_4_obligation` (his Corollary 13.4). The third,
-the current one, assumes `theorem13_2_obligation` (his Theorem 13.2 at
-`k = 1`, `κ ∈ {0, −1}`) and `siegelWalfisz_obligation` (his Theorem 12.1).
-In the third, the audit finds `corollary13_4_obligation`,
-`smallConductorInput_obligation` and `primeInputForThm13_2` in the proof only
-as statements that are proved. Siegel–Walfisz is the only hypothesis that
-mentions primes. The book's proof of Theorem 13.2 uses complex analysis and
-the non-vanishing of `ζ` on `Re s = 1`. Brief 69 proved the case `κ = 0`
-elementarily, from Exercise 14.8; the case `κ = −1` is open.
+second assumes `corollary13_4_obligation` (his Corollary 13.4). The third
+assumes `theorem13_2_obligation` (his Theorem 13.2 at `k = 1`,
+`κ ∈ {0, −1}`) and `siegelWalfisz_obligation` (his Theorem 12.1). The fourth,
+the current one (`bombieriVinogradov_of_siegelWalfisz`, Brief 70), assumes
+`siegelWalfisz_obligation` alone, which is not proved here and is
+ineffective. In the fourth, the audit finds `theorem13_2_obligation`,
+`corollary13_4_obligation`, `smallConductorInput_obligation`,
+`primeInputForThm13_2` and `pntLogPowerError` in the proof only as statements
+that are proved. Theorem 13.2's case `κ = 0` is elementary (Brief 69); its
+case `κ = −1` is proved from the Prime Number Theorem with log-power error,
+itself the case `q = 1` of Siegel–Walfisz, by an elementary induction for
+`Σ μ(n)` (Brief 70). That route avoids the book's complex analysis but not a
+hypothesis about primes.
 
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
@@ -163,7 +174,8 @@ The registering brief is the commit that introduced the definition.
 | hypothesis | file (under `SophieGermain/LowerBound/` unless shown) | brief | status | what it records |
 |---|---|---|---|---|
 | `siegelWalfisz_obligation` | `AnalyticObligations.lean` | 48 | open | Siegel–Walfisz, in a form Koukoulopoulos' Theorem 12.1 (p. 118) implies; ineffective |
-| `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | open | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}`; its case `κ = 0` is proved (`theorem13_2_kappa_zero`, Brief 69), its case `κ = −1` is not |
+| `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | reduced | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}`; its case `κ = 0` is proved (`theorem13_2_kappa_zero`, Brief 69), its case `κ = −1` from Siegel–Walfisz (Brief 70) |
+| `pntLogPowerError` | `MoebiusPNT.lean` | 70 | reduced | the Prime Number Theorem with log-power error for `ψ`, every `y ⩾ 2`; proved from Siegel–Walfisz; not an obligation |
 | `primeInputForThm13_2` | `MoebiusProgressions.lean` | 67 | reduced | the prime-sum input (13.1) for `f = 1_{(n,n₀)=1}μχ`; proved from Siegel–Walfisz; not an obligation |
 | `corollary13_4_obligation` | `SmallConductor.lean` | 66 | reduced | Koukoulopoulos' Corollary 13.4 (p. 135), Möbius sums in progressions |
 | `smallConductorInput_obligation` | `KFrameInterface.lean` | 60 | reduced | Koukoulopoulos' Theorem 26.4 (p. 281) at `Λ♭` |
@@ -243,6 +255,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 28 | `bombieriVinogradov_of_smallConductorInput` | `smallConductorInput_obligation` (Hypothesis (S)) |
 | Theorem 29 | `smallConductorInput_of_corollary13_4`, `bombieriVinogradov_of_corollary13_4` | `corollary13_4_obligation` (Hypothesis (M)) |
 | Theorem 30 | `corollary13_4_of_theorem13_2`, `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz` | `theorem13_2_obligation` (Hypothesis (T)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
+| Theorem 31 | `exercise14_8_linear`, `theorem13_2_kappa_zero` | none |
 
 ## 5. What is not claimed
 
@@ -253,8 +266,8 @@ and the Lean statement are listed for the reviewer in §24.2 of
 - The Chen chain is conditional throughout. No Chen-type theorem for `2p + 1`
   is proved; its distribution inputs and the linear-sieve span are open named
   hypotheses.
-- The Bombieri–Vinogradov theorem for `Λ` is proved only under Theorem 13.2
-  and Siegel–Walfisz, neither proved here. It is not a statement about Sophie
+- The Bombieri–Vinogradov theorem for `Λ` is proved only under
+  Siegel–Walfisz, which is not proved here. It is not a statement about Sophie
   Germain primes and does not supply the weighted inputs a Chen-type theorem
   would need.
 - No constant downstream of Siegel–Walfisz is effective: Siegel's theorem

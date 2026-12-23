@@ -5,6 +5,18 @@ A proposal for the reviewer, written in Brief 68 from the extraction in
 pages are those of Koukoulopoulos, GSM 203; the zero-based PDF index is the
 book page + 10.
 
+## Status after Brief 70: complete
+
+The arc is complete. Brief 70 proved the case `κ = −1` from
+`pntLogPowerError`, itself proved from `siegelWalfisz_obligation`, through
+the elementary Möbius induction and Exercise 14.9's `f = μ ∗ g`.
+`theorem13_2_obligation_of_siegelWalfisz` reduces the registered obligation
+to Siegel–Walfisz, and `bombieriVinogradov_of_siegelWalfisz` makes the
+Bombieri–Vinogradov theorem for `Λ` conditional on Siegel–Walfisz alone.
+`theorem13_2_obligation` is reduced, not proved. The plan's Briefs D and E
+(zero-free region, Perron) were not needed and were not built. Details:
+`docs/sg_character_large_sieve.md` §27.
+
 ## Status after Brief 69
 
 The reviewer changed the arc after Brief 68 (spec of Brief 69):

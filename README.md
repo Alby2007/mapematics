@@ -35,11 +35,10 @@ In brief:
   coprime large sieves, Perron's lemma, the type-II estimate (Theorem 26.6),
   Vaughan's identity with Corollary 26.7, and the type-I bounds (Theorem 26.2,
   Corollary 26.3). The case `κ = 0` of Koukoulopoulos' Theorem 13.2, through
-  his Exercise 14.8; the theorem as registered (`theorem13_2_obligation`,
-  which needs `κ = −1` as well) is still open.
-- **Conditional.** The Bombieri–Vinogradov theorem for `Λ`, conditional on the
-  Siegel–Walfisz theorem and a mean-value theorem for multiplicative
-  functions (Koukoulopoulos' Theorem 13.2), neither proved here. The Chen
+  his Exercise 14.8.
+- **Conditional.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
+  conditional on the Siegel–Walfisz theorem alone, which is not proved here
+  and is ineffective. The Chen
   chain for `2p + 1`, conditional on named distribution inputs and the
   missing linear-sieve span.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture

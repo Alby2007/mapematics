@@ -1026,3 +1026,19 @@ are unchanged. Nothing here is evidence toward the Sophie Germain
 conjecture, and the Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §26.
 Pointer note only.
+
+### 4.5x Bridge note (2026-12-23, Brief 70)
+
+Brief 70 proved the Prime Number Theorem with log-power error
+(`pntLogPowerError`) from `siegelWalfisz_obligation`, the Möbius bound
+`Σ_{n⩽x} μ(n) ≪ x/(log x)^A` from it by an elementary induction, and the case
+`κ = −1` of `theorem13_2_obligation` through Exercise 14.9's `f = μ ∗ g`.
+So `theorem13_2_obligation` is reduced to Siegel–Walfisz, not proved, and the
+Bombieri–Vinogradov theorem for `Λ` is machine-checked conditional on
+`siegelWalfisz_obligation` alone, which is not proved here and is
+ineffective. `wellFactorableBV_obligation`, `typeI_obligation` and the
+Chen-chain input are unchanged; the Bombieri–Vinogradov theorem for `Λ` is
+not the weighted, well-factorable input a Chen-type theorem for `2p + 1`
+needs. Nothing here is evidence toward the Sophie Germain conjecture, and the
+Brun survivor lower bound remains the only unconditional lower-bound result.
+Details: `docs/sg_character_large_sieve.md` §27. Pointer note only.

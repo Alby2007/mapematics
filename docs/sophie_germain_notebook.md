@@ -2716,3 +2716,48 @@ All declarations are in
   `Audit/ObligationAuditLater.lean` because Brief 68's list is
   fingerprint-pinned. Both have no named premises and only the three standard
   axioms. `theorem13_2_obligation` is still reported open.
+
+## Brief 70 — the case `κ = −1` of Theorem 13.2 from Siegel–Walfisz
+
+**The Bombieri–Vinogradov theorem for `Λ` is now machine-checked conditional
+on Siegel–Walfisz alone** (`bombieriVinogradov_of_siegelWalfisz`). The audit
+reports its premises as exactly `[siegelWalfisz_obligation]`.
+
+The honesty frame, in full:
+
+- The result is still conditional, on one named input:
+  `siegelWalfisz_obligation` (Koukoulopoulos' Theorem 12.1, in a form his
+  printed statement implies). It is not proved here. Its proof in the
+  literature rests on Siegel's theorem, so no constant downstream of it is
+  effective.
+- `theorem13_2_obligation` is reduced (implied by Siegel–Walfisz), not
+  proved. So are `corollary13_4_obligation` and
+  `smallConductorInput_obligation`. All stay registered and frozen.
+- The Möbius bound and the case `κ = −1` are proved from a hypothesis about
+  primes (the Prime Number Theorem with log-power error). They are not
+  unconditional.
+- This is not the Sophie Germain conjecture and not evidence for it. It does
+  not discharge `wellFactorableBV_obligation`, `typeI_obligation` or any
+  Chen-chain input; the Bombieri–Vinogradov theorem for `Λ` is not the
+  weighted, well-factorable input a Chen-type theorem for `2p + 1` needs. The
+  Brun survivor lower bound remains the only unconditional lower-bound result.
+- Nothing is new. The Möbius route is the reviewer's derivation, a standard
+  kind of elementary argument; Exercise 14.9 is a textbook exercise.
+
+All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/MoebiusPNT.lean`,
+namespace `PsiQ2.MoebiusPNT`.
+
+- **Sources** (for the record, §27.1): Exercise 14.9 (book p. 155), `τ_{−1} = μ`
+  ((13.3), p. 131), Exercise 3.15 (p. 43, the `o(x)` form, no saving).
+- **`pntLogPowerError`** and `pntLogPowerError_of_siegelWalfisz`:
+  `|ψ(y) − y| ⩽ C y/(log y)^A` for every real `y ⩾ 2`, from Siegel–Walfisz at
+  `q = 1` (mathlib's `Chebyshev.psi`).
+- **`moebius_sum_le_of_pnt`**: `|Σ_{n⩽x} μ(n)| ⩽ B x/(log x)^A` for every
+  natural `x ⩾ 2`, by strong induction from `μ log = −Λ ∗ μ`.
+- **`theorem13_2_case_neg_one_of_pnt`**: `g = f ∗ 1`, Exercise 14.8 at `k = 2`
+  for `g`, the split at `a ⩽ x^{1/4}`, and `A = J + 4 + 3/ε`.
+- **Endpoints**: `theorem13_2_obligation_of_siegelWalfisz`,
+  `corollary13_4_of_siegelWalfisz`, `bombieriVinogradov_of_siegelWalfisz`.
+- **Audit**: the six headlines are listed in `Audit/ObligationAuditRun.lean`.
+  `theorem13_2_obligation` moved from open to reduced; `pntLogPowerError` is
+  reduced; `siegelWalfisz_obligation` is open.

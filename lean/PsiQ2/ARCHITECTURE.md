@@ -530,6 +530,16 @@ for every `k ⩾ 1`) by strong induction for `τ_f` and the transfer through
 (`theorem13_2_kappa_zero`), with `theorem13_2_obligation_iff` splitting the
 obligation into its cases `κ = 0` and `κ = −1`. The obligation stays open.
 
+`MoebiusPNT.lean` (Brief 70) proves `pntLogPowerError` (the Prime Number
+Theorem with log-power error for mathlib's `Chebyshev.psi`) from
+`siegelWalfisz_obligation`, the Möbius bound `moebius_sum_le_of_pnt` from it
+by strong induction, and the case `κ = −1` of `theorem13_2_obligation`
+(`theorem13_2_case_neg_one_of_pnt`) through `f = μ ∗ g`, `g = f ∗ 1`, and
+Exercise 14.8 at `k = 2`. Its endpoints `theorem13_2_obligation_of_siegelWalfisz`,
+`corollary13_4_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz`
+assume `siegelWalfisz_obligation` alone, which is not proved; the
+obligations they conclude are reduced, not proved.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It
@@ -554,4 +564,7 @@ changes.
 Brief 68's headline list is pinned by its fingerprint. So
 `Audit/ObligationAuditLater.lean` (Brief 69) lists later headline theorems in
 `headlineTheoremsLater` and defines `#obligation_audit_all`, the same audit
-over both lists. `scripts/obligation_audit.lean` runs that command.
+over both lists. `Audit/ObligationAuditRun.lean` (Brief 70) makes the audit
+reusable: `runObligationAudit` takes any list of headlines, Brief 70's are in
+`headlineTheoremsBrief70`, and `#obligation_audit_through70` audits all three
+lists. `scripts/obligation_audit.lean` runs that command.
