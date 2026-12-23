@@ -96,6 +96,7 @@ import PsiQ2.Analytic.Perron
 import PsiQ2.SophieGermain.LowerBound.TypeII
 import PsiQ2.SophieGermain.LowerBound.TypeIIBridge
 import PsiQ2.SophieGermain.LowerBound.Vaughan
+import PsiQ2.SophieGermain.LowerBound.TypeI
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -1972,3 +1973,61 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.Vaughan.zeroNorm
 #print axioms PsiQ2.Vaughan.zeroNorm_apply_of_ne_zero
 #print axioms PsiQ2.Vaughan.zeroNorm_zero
+#print axioms PsiQ2.TypeI.abs_card_class_sub_le
+#print axioms PsiQ2.TypeI.abs_card_coprime_sub_le
+#print axioms PsiQ2.TypeI.abs_classSum_sub_le
+#print axioms PsiQ2.TypeI.apDiscrepancy
+#print axioms PsiQ2.TypeI.apDiscrepancy_add
+#print axioms PsiQ2.TypeI.apDiscrepancy_congr
+#print axioms PsiQ2.TypeI.apDiscrepancy_conv_logPow_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_conv_log_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_conv_one_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_dirichletConvC
+#print axioms PsiQ2.TypeI.apDiscrepancy_mod
+#print axioms PsiQ2.TypeI.apDiscrepancy_moebiusBelow_log_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_shortTriple_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_sub
+#print axioms PsiQ2.TypeI.apDiscrepancy_truncMangoldtBelow_le
+#print axioms PsiQ2.TypeI.apDiscrepancy_truncMangoldtBelow_le_mul
+#print axioms PsiQ2.TypeI.card_coprimeReps
+#print axioms PsiQ2.TypeI.classSum
+#print axioms PsiQ2.TypeI.classSum_le_classSum_add
+#print axioms PsiQ2.TypeI.cofactorClass
+#print axioms PsiQ2.TypeI.coprimeReps
+#print axioms PsiQ2.TypeI.coprimeResidues
+#print axioms PsiQ2.TypeI.coprime_of_mem_coprimeResidues
+#print axioms PsiQ2.TypeI.coprime_of_modEq_mul
+#print axioms PsiQ2.TypeI.corollary26_3_holds
+#print axioms PsiQ2.TypeI.lambdaSharpBook
+#print axioms PsiQ2.TypeI.lambdaSharp_apDiscrepancy_le
+#print axioms PsiQ2.TypeI.lambdaSharp_eq_book_add
+#print axioms PsiQ2.TypeI.logPowSeq
+#print axioms PsiQ2.TypeI.log_natCast_le_log_natCast
+#print axioms PsiQ2.TypeI.mangoldtBelow_conv_moebiusBelow_eq_zero_of_not_mem
+#print axioms PsiQ2.TypeI.maxDiscrepancy
+#print axioms PsiQ2.TypeI.maxDiscrepancy_le
+#print axioms PsiQ2.TypeI.modEq_add_shift
+#print axioms PsiQ2.TypeI.modEq_mul_iff_cofactorClass
+#print axioms PsiQ2.TypeI.norm_apDiscrepancy_conv_le_of_monotone
+#print axioms PsiQ2.TypeI.norm_apDiscrepancy_lambdaSharpBook_le
+#print axioms PsiQ2.TypeI.norm_apDiscrepancy_le_maxDiscrepancy
+#print axioms PsiQ2.TypeI.norm_apDiscrepancy_le_of_monotone
+#print axioms PsiQ2.TypeI.norm_apDiscrepancy_truncMangoldtBelow_le_sum
+#print axioms PsiQ2.TypeI.norm_mangoldtBelow_conv_moebiusBelow_le_log
+#print axioms PsiQ2.TypeI.norm_truncMangoldtBelow_le
+#print axioms PsiQ2.TypeI.norm_truncMoebiusBelow_le_one
+#print axioms PsiQ2.TypeI.sum_Icc_le_natCast_mul
+#print axioms PsiQ2.TypeI.sum_classSum_coprimeReps
+#print axioms PsiQ2.TypeI.sum_classSum_range
+#print axioms PsiQ2.TypeI.sum_filter_dirichletConvC
+#print axioms PsiQ2.TypeI.sum_mangoldt_le_chebyshev
+#print axioms PsiQ2.TypeI.sum_mangoldt_le_mul_log
+#print axioms PsiQ2.TypeI.sum_maxDiscrepancy_lambdaSharpBook_le
+#print axioms PsiQ2.TypeI.sum_maxDiscrepancy_lambdaSharp_le
+#print axioms PsiQ2.TypeI.sum_maxDiscrepancy_truncMangoldtBelow_le
+#print axioms PsiQ2.TypeI.sum_maxDiscrepancy_truncMangoldtBelow_le_mul
+#print axioms PsiQ2.TypeI.sum_maxDiscrepancy_truncMangoldtBelow_le_sqrt
+#print axioms PsiQ2.TypeI.sum_norm_Icc_le_mul
+#print axioms PsiQ2.TypeI.sum_norm_Icc_le_of_support
+#print axioms PsiQ2.TypeI.theorem26_2_holds
+#print axioms PsiQ2.TypeI.truncMoebiusBelow_eq_zero_of_not_mem
