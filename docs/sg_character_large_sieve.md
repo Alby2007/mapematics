@@ -8740,3 +8740,65 @@ This is the reviewer's argument (via the blueprint's `Λ`), with two changes:
 the reference point is `3` instead of `2⁺`, and the limit at infinity uses the
 explicit `e^{−s}` bound. Neither changes the mathematics. It is the builder's
 own derivation (Brief 77), not a citation.
+
+### §36.2 The endpoints (WS1–WS3)
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/LinearSieveFF.lean`, namespace
+`PsiQ2.LinearSieveFF`, unconditional. `κ = 0.9607`, `h = hfn`, `f_n = fn` as in
+Brief 78.
+
+**C1.**
+- `FF s = 1 + ∑' n, fn (2n+1) s`; `ff s = 1 − ∑' n, fn (2n+2) s` for `s ⩾ 2`, and
+  `ff s = 0` for `s < 2` (`ff_of_ge`, `ff_of_lt`).
+- Domination: `fn_odd_le_geom` (`f_{2n+1}(s) ⩽ 2κⁿ` for `s ⩾ 1`) and
+  `fn_even_le_geom` (`f_{2n+2}(s) ⩽ 2κⁿ` for `s ⩾ 2`), from B6 and
+  `h ⩽ e^{−2}` (`hfn_le_exp_neg_two`).
+- `summable_fn_odd`, `summable_fn_even`; `FF_continuousOn : ContinuousOn FF (Ici 1)`,
+  `ff_continuousOn : ContinuousOn ff (Ici 2)` (`continuousOn_tsum`, uniform in `s`).
+- Bounds: `one_le_FF`, `ff_le_one`, and `abs_FF_sub_one_le` (`s ⩾ 1`),
+  `abs_ff_sub_one_le` (`s ⩾ 2`): `|𝔽 − 1|, |𝕗 − 1| ⩽ 2e²h(s)/(1 − κ)`.
+
+**C2.** `Aconst = 3·FF 3`, and `Aconst_eq : A = 3 + 3Σ_{n} f_{2n+3}(3)`.
+- `mul_FF_eq_Aconst : 1 ⩽ s → s ⩽ 3 → s·FF s = A`.
+- `mul_FF_eq_integral : 3 ⩽ s → s·FF s = A + ∫ t in 3..s, ff (t − 1)`.
+- `mul_ff_eq_integral : 2 ⩽ s → s·ff s = 2·ff 2 + ∫ t in 2..s, FF (t − 1)`.
+- The route: `s·f_{n+2}(s) = J_n(max(s, c_{n+2}))` (`mul_fn_odd_succ`,
+  `mul_fn_even`), `J(x) = J(y) + ∫_x^y f_{n+1}(t − 1)` (`Jfn_sub`), and termwise
+  integration (`hasSum_integral_geom`: dominated convergence with the bound
+  `2κⁿ` on a compact interval).
+
+**C3.** With `cDecay = 2e²/(1 − κ)`:
+- `abs_FF_sub_one_le_exp`, `abs_ff_sub_one_le_exp`: for `s ⩾ 3`,
+  `|𝔽(s) − 1|, |𝕗(s) − 1| ⩽ 3·cDecay·e^{−s}/s` (from `h(s) = 3e^{−s}/s`).
+- `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`,
+  `tendsto_sq_mul_FF_sub_ff`: `s²(𝔽 − 1)`, `s²(𝕗 − 1)`, `s²(𝔽 − 𝕗) → 0`.
+
+**C4.** `ff_two_eq_zero : ff 2 = 0`, by §36.1:
+- `Pc`, `FFc`, `ffc` are `P = s(𝔽 − 𝕗)`, `𝔽`, `𝕗` clamped to `[2, ∞)`, `[1, ∞)`,
+  `[2, ∞)`, continuous on `ℝ`; `Phi` is a primitive of `Pc`, and
+  `Lam s = (s − 1)·Pc s − (Phi s − Phi (s − 1))`.
+- `Pc_eq_Rfun`: on `[3, ∞)`, `Pc` is the C2 expression `Rfun`, whose derivative is
+  `𝕗(s − 1) − 𝔽(s − 1)`; so `Lam_hasDerivAt` (derivative `0` on `(3, ∞)`),
+  `Lam_const` (constant on `[3, ∞)`, by continuity at `3`).
+- `abs_Pc_le : |P(t)| ⩽ 6·cDecay·e^{−t}` for `t ⩾ 3`, so `abs_Lam_le` and
+  `Lam_three_eq_zero`.
+- `Pc_on_two_three : P(t) = A − 2𝕗(2) − A·log(t − 1)` on `[2, 3]`, so
+  `Lam_three_eq : Λ(3) = −2𝕗(2)`.
+- Corollaries: `mul_ff_eq_integral_of_two : 2 ⩽ s → s·ff s = ∫ t in 2..s, FF (t − 1)`,
+  and `ff_continuousOn_Ioi : ContinuousOn ff (Ioi 0)`.
+
+### §36.3 Differences from the expected shapes, and the register
+
+- **The domination is uniform, `2κⁿ`,** not `2e²κ^{n−1}h(s)`: for continuity and
+  termwise integration only a summable bound independent of `s` is needed, and
+  `h ⩽ e^{−2}` gives one.
+- **C3 is proved through `h(s) = 3e^{−s}/s`** for `s ⩾ 3`: `s²·|𝔽 − 1| ⩽ 3c·s·e^{−s}`.
+  The sharper `κ^s`-type decay is not needed and is not proved.
+- **`A` is defined as `3𝔽(3)`** and shown equal to `3 + 3Σ_{n odd ⩾ 3} f_n(3)`
+  (`Aconst_eq`); `A = 2e^γ` is Brief 80 and is not claimed here.
+- **`𝕗` is `0` on all of `(−∞, 2)`**, not only on `(0, 2)`; the clamped
+  functions of C4 are auxiliary and do not enter the C1–C3 statements.
+- **The register** is unchanged. `linearSieve_obligation` and
+  `siegelWalfisz_obligation` stay open, no obligation changes status, and the
+  `P₂` endpoint for `2p + 1` is still conditional on both. This is the third
+  stage (C1–C4) of the proof of the linear sieve; the constant `2e^γ` is next.

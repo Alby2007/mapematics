@@ -16,11 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 77**, the linear sieve, part 1: the source,
-the blueprint, and Rosser's weights. The proof of the linear sieve has begun:
-Rosser's weights and their sandwich property are machine-checked,
+The latest frozen brief is **Brief 79**, the linear sieve, part 3: `𝔽` and `𝕗`
+as series, the integral system, the limits, and `𝕗(2) = 0`. The proof of the
+linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
+(Brief 78) and the functions `𝔽`, `𝕗` (Brief 79) are machine-checked,
 unconditionally, and `linearSieve_obligation` remains open. Its local tag is
-`brief-77`; tags are pushed after independent review. The one-page
+`brief-79`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of

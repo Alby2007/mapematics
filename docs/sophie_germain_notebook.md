@@ -3022,6 +3022,36 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 79 — the linear sieve, part 3: `𝔽` and `𝕗` as series, the integral system, the limits, and `𝕗(2) = 0`
+
+**Unconditional: the series `𝔽 = 1 + Σ_{n odd} f_n` and `𝕗 = 1 − Σ_{n even} f_n`
+converge and are continuous, satisfy the integral system `s𝔽(s) = A` on `[1, 3]`,
+`s𝔽(s) = A + ∫_3^s 𝕗(t − 1)`, `s𝕗(s) = 2𝕗(2) + ∫_2^s 𝔽(t − 1)`, tend to `1` faster
+than `s^{−2}`, and `𝕗(2) = 0`** (`FF_continuousOn`, `ff_continuousOn`,
+`mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`,
+`tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero`).
+
+The honesty frame, in full:
+- No obligation changes status. `linearSieve_obligation` stays open; this is
+  the third stage (C1–C4) of its proof.
+- These are statements about explicit real functions. They say nothing yet
+  about sifted sets. The constant `A = 2e^γ` is Brief 80.
+- The `P₂` endpoint for `2p + 1` is still conditional on
+  `linearSieve_obligation` and `siegelWalfisz_obligation`, neither proved here.
+- Nothing here is new, nothing here is about Sophie Germain primes, and the
+  Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§36.1): the sanity script finds `A` within `2.1·10⁻⁶` of `2e^γ` and
+  `𝕗(2) ≈ 1.3·10⁻⁶`, and the C2 residuals below `1.1·10⁻⁶`; the §34.2 typo
+  `3A/3` is corrected; the C4 proof is fixed as the adjoint `Λ` on `[3, ∞)`.
+- **WS1–WS3** (`LinearSieveFF.lean`, 631 lines, unconditional): domination by
+  `2κⁿ`, continuity by `continuousOn_tsum`, the integral system by termwise
+  integration, the limits through `h = 3e^{−s}/s`, and `𝕗(2) = 0` through
+  `Λ(3) = −2𝕗(2)` and `Λ(∞) = 0` (§36.2).
+- **Audit**: fourteen headlines in `Audit/ObligationAuditBrief79.lean`, all with
+  no premises. No status changed.
+
 ## Brief 78 — the linear sieve, part 2: the functions `f_n`, their support and their decay
 
 **Unconditional: for `h` and `H` of Bordignon–Johnston–Starichkova,

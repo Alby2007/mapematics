@@ -785,6 +785,20 @@ summability corollaries `fn_summable_and_tsum_le` and
 `fn_odd_summable_and_tsum_le`. `Audit/ObligationAuditBrief78.lean` lists the
 headlines for the obligation audit.
 
+`LinearSieveFF.lean` (Brief 79, unconditional) is the third stage (C1–C4 of
+§34.2). It defines `FF` (`𝔽 = 1 + Σ_{n odd} f_n`), `ff` (`𝕗 = 1 − Σ_{n even} f_n`
+on `[2, ∞)`, `0` below) and `Aconst` (`A = 3𝔽(3)`):
+- C1: domination by `2κⁿ` (`fn_odd_le_geom`, `fn_even_le_geom`), summability,
+  continuity (`FF_continuousOn`, `ff_continuousOn`) and the bounds
+  `abs_FF_sub_one_le`, `abs_ff_sub_one_le`;
+- C2: `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, by
+  termwise integration (`hasSum_integral_geom`) of the differences `Jfn_sub`;
+- C3: `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`;
+- C4: `ff_two_eq_zero`, through the clamped `Pc`, its primitive `Phi` and the
+  adjoint `Lam` (`Lam_const`, `Lam_three_eq_zero`, `Lam_three_eq`), with the
+  corollaries `mul_ff_eq_integral_of_two` and `ff_continuousOn_Ioi`.
+`Audit/ObligationAuditBrief79.lean` lists the headlines for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

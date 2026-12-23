@@ -31,7 +31,7 @@ the level is adjusted, and (Ax3) controls the remainder.
 |---|---|---|---|---|
 | 77 (done) | Rosser's weights; the sandwich; `|λ±| ⩽ 1`; the support; the reduction to `G±` | A1–A6 | ~900 | none left |
 | 78 | `h`, `H`; the `f_n` with support and continuity; `H(s) ⩽ 0.9607·s·h(s)`; `f_n ⩽ 2e²κ^{n−1}h` | B1–B6 | 1500–2500 | the numerics of B5; the recursive definition (B2) |
-| 79 | `𝔽`, `𝕗` as series; continuity; the integral system; the limits; `𝕗(2) = 0` | C1–C4 | 1500–2500 | termwise integration of the series (C2) |
+| 79 | `𝔽`, `𝕗` as series; continuity; the integral system; the limits; `𝕗(2) = 0` | C1–C4 | 1500–2500 | termwise integration of the series (C2) — **done in Brief 79** (`LinearSieveFF.lean`, 631 lines; §36) |
 | 80 | `A = 2e^γ`; `𝔽 = 2e^γ·sieveF0` on `[1, 5]` and `𝕗 = 2e^γ·sieveSmallF0` on `[2, 6]` | C5–C6 | 2000–3000 | the parametric improper integral `q` (C5) |
 | 81 | The main-term identity; `T_1`; partial summation (N Lemma 9.8); the `T_n` induction for `ε ⩽ 1/150`; `G⁺ ⩽ V(𝔽 + Cε)` and `G⁻ ⩾ V(𝕗 − Cε)` | D1–D5 | 2000–3000 | the Stieltjes step (D3); the case analysis (D4) |
 | 82 | Removing the small primes; the level; the endpoints; **`linearSieve_proved : linearSieve_obligation`** | E1–E4 | 1500–2500 | the `x`-family bookkeeping at the endpoints `u = 1, 2` (E3) |

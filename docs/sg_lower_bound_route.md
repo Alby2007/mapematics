@@ -1139,6 +1139,18 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ag Bridge note (2026-12-23, Brief 79)
+
+Brief 79 is the third stage of the proof of the linear sieve. The series
+`𝔽 = 1 + Σ_{n odd} f_n` and `𝕗 = 1 − Σ_{n even} f_n` of Bordignon–Johnston–
+Starichkova are machine-checked, unconditionally, to converge, to be
+continuous, to satisfy the integral system with `A = 3𝔽(3)`, to tend to `1`
+faster than `s^{−2}`, and to have `𝕗(2) = 0` (`LinearSieveFF.lean`). No
+obligation changed status: `linearSieve_obligation` and
+`siegelWalfisz_obligation` stay open, and the `P₂` endpoint for `2p + 1` is
+still conditional on both. Nothing here is new, and nothing here is about
+Sophie Germain primes. Details: §36. Pointer note only.
+
 ### 4.5af Bridge note (2026-12-23, Brief 78)
 
 Brief 78 is the second stage of the proof of the linear sieve. For `h` and `H`

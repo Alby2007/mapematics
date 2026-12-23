@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 78.
+Sophie Germain paper. It is a living document, current at Brief 79.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -165,6 +165,24 @@ about primes by itself.
   like `f_n ⩽ 2e²·0.9607^{n−1}·h`, so `Σ f_n` converges.
 - These are the second stage of the proof of `linearSieve_obligation`, which
   **stays open**. The functions `𝔽`, `𝕗` and the constant `2e^γ` are later work
+  (`docs/linear_sieve_plan.md`).
+
+**The functions `𝔽` and `𝕗` (Brief 79).** Unconditional.
+
+- `summable_fn_odd`, `summable_fn_even`, `FF_continuousOn`, `ff_continuousOn`,
+  `abs_FF_sub_one_le`, `abs_ff_sub_one_le`
+  (`SophieGermain/LowerBound/LinearSieveFF.lean`): `𝔽 = 1 + Σ_{n odd} f_n` and
+  `𝕗 = 1 − Σ_{n even} f_n` converge, are continuous on `[1, ∞)` and `[2, ∞)`, and
+  satisfy `|𝔽 − 1|, |𝕗 − 1| ⩽ 2e²h/(1 − κ)`.
+- `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral` (same file): the
+  integral system, `s𝔽(s) = A` on `[1, 3]`, `s𝔽(s) = A + ∫_3^s 𝕗(t − 1)` for
+  `s ⩾ 3` and `s𝕗(s) = 2𝕗(2) + ∫_2^s 𝔽(t − 1)` for `s ⩾ 2`, with `A = 3𝔽(3)`.
+- `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`: `s²(𝔽 − 1)` and
+  `s²(𝕗 − 1)` tend to `0`.
+- `ff_two_eq_zero`, `mul_ff_eq_integral_of_two`, `ff_continuousOn_Ioi`:
+  `𝕗(2) = 0`, so `s𝕗(s) = ∫_2^s 𝔽(t − 1)` and `𝕗` is continuous on `(0, ∞)`.
+- These are the third stage of the proof of `linearSieve_obligation`, which
+  **stays open**. The constant `A = 2e^γ` is later work
   (`docs/linear_sieve_plan.md`).
 
 **The margin with explicit densities, the dyadic decomposition and the
@@ -438,6 +456,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
 | (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
 | (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
+| (Brief 79, not yet in the paper) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 
 ## 5. What is not claimed
