@@ -7397,3 +7397,93 @@ primes `x^{1/10} ⩽ q < x^{997/3000}`, the `S₁`-survivors `p` with `q | 2p + 
   WS0(d) records that the registered switched-sums obligation (odd moduli
   only) is faithful but does not suffice; Brief 75 must register the
   even-moduli form or the mod-`4r` form.
+
+## §32 Brief 75 — the switched sums, and the dyadic Chen chain
+
+Brief 75 registers the switched distribution in the form the switched sieve
+consumes, `switchedDistribution_obligation`, and builds the rest of Chen's
+argument for `2p + 1` on top of it:
+- the density of the switched sequence (6.3), as an upper bound;
+- the switched sieve;
+- the normalisation against `X₁V₁`;
+- the dyadic chain to a `P₂` endpoint.
+
+Everything is **conditional** on `linearSieve_obligation`,
+`siegelWalfisz_obligation` and `switchedDistribution_obligation`, none of
+which is proved here. The analogue of Chen's theorem for `2p + 1` is known;
+this is the textbook argument formalised, it is not new, and it is not evidence
+about Sophie Germain primes.
+
+### §32.1 Extraction at the page (WS0; [MS2017], arXiv:1512.03213v2, pages of that PDF)
+
+The instance is `L₁(n) = n + 1`, `L₂(n) = 2n + 3`, `n ∈ [x, 2x)`, `ωₙ = 1`, so
+`(u₁, v₁, u₂, v₂) = (1, 1, 2, 3)` and `u₁(u₂v₁ − u₁v₂) = −1`. With `p = n + 1`,
+the window is `x < p ⩽ 2x`, the library's `primesIn x`, and the values are
+`m = 2p + 1 ∈ [2x + 3, 4x + 1]`.
+
+**1. Multiplicity.**
+- **Triples in the definition.** Chen's weighted sum (p. 30, A.2) subtracts
+  `½Σ_{m=p₁p₂p₃} 1` and `Σ_{m=p₁p₂p₃} 1` over the prime triples in the two
+  ranges. On p. 31 these become
+  `T₁ = Σ_{p₁,p₂,p₃} a_{p₁p₂p₃}` and `T₂ = Σ_{p₁,p₂,p₃} a_{p₁p₂p₃}`, sums over
+  triples. So `T_j` is **weighted by representations**:
+  `a_j(m) = #{(p₁, p₂, p₃) in the range : p₁p₂p₃ = m}`. The library's
+  `chenTriplesSmall` and `chenTriplesLarge` count triples in the same way.
+- **The indicator in the switched sieve.** In A.4 (p. 32) the switched
+  sequence is written with the indicator, `b_m^{(j)} = ωₙ·1_{L₂(n)∈B_j}` for
+  `m = L₁(n)`, and the print states `T_j = Σ_{m∈ℙ} b_m^{(j)}`.
+- **Where the two weightings differ.** They differ only at values `m` with more
+  than one representation in the range of `T_j`. In `B₁` this needs
+  `p₃ < x^{1/3−ε}`. Together with `p₁p₂² ⩽ 4x + 3` and
+  `m ⩾ 2x + 3`, which give `p₃ ⩾ p₂·(2x + 3)/(4x + 3)`, it forces
+  `p₂ < 2x^{1/3−ε}`. That is a strip of logarithmic width `log 2/log x` in
+  `α₂`, so its contribution is `o(x/log x)`. The printed identity
+  `T_j = Σ b_m^{(j)}` therefore holds up to `o(x/log x)`, which is harmless at
+  the print's level of precision.
+- **The formalisation's choice.** It uses the triple weighting `a_j`
+  throughout. Then `T_j = Σ_p a_j(2p + 1)` exactly, and no multiplicity
+  argument is needed.
+- **The density (6.3).** (6.3) (p. 16) is stated for `|B_j ∩ [L₂(x), L₂(2x))|`,
+  the indicator count. Since the two weightings differ by `o(x/log x)`,
+  `δ(B_j)` is also the density for the triple weighting. Concretely,
+  `Σ_{p₁,p₂} #{p₃ : 2x + 3 ⩽ p₁p₂p₃ < 4x + 3} ~ (2x/log x)·∫∫ dα₁dα₂/(α₁α₂(1 − α₁ − α₂))`
+  over the same region, with `2x/log x = u₂x/log x`.
+
+**2. The switched sieve** (p. 32, A.4, and p. 33).
+- **The sequence.** `B^{(j)}` lives on `k = L₁(n) = n + 1 ∈ [x + 1, 2x]`, with
+  weight `a_j(L₂(n)) = a_j(2k + 1)` (triple weighting, item 1).
+- **The sifting range.** `T_j ⩽ S(B^{(j)}, x^{1/6})` (p. 32), with `P(z)` the
+  product of **all** primes below `z = x^{1/6}`, **2 included**.
+- **The density.**
+  - The print has `g₂(d) = dφ(u₂)/φ(u₂d)` when `(d, u₁(u₂v₁ − u₁v₂)) = 1`,
+    which always holds here, so `g₂(d)/d = φ(2)/φ(2d) = 1/φ(2d)`.
+  - At the primes this is `δ(2) = g₂(2)/2 = 1/φ(4) = 1/2` and
+    `δ(p) = 1/φ(2p) = 1/(p − 1)` for odd `p`.
+  - For squarefree `d`, `Π_{p|d} δ(p) = 1/φ(2d)`.
+- **The level and `s`.** Hypothesis 6.3(2) is applied at level
+  `D = x^{1/2−ε}` (p. 33), and Lemma A.1 at `z = x^{1/6}`, so
+  `s = log D/log z = 3 − 6ε`. At `ε = 1/1000`, `s = 2.994`.
+- **The output** (p. 33): `T_j ⩽ X_jV₂(x^{1/6})(F(3 − 6ε) + o(1)) + O(…)`.
+  - Here `X_j = Σ_{x⩽n<2x, L₂(n)∈B_j} ωₙ` and
+    `V₂(z) = Π_{p⩽z, p|u₂, p∤u₁}(1 − 1/p)·Π_{p⩽z, p∤u₁u₂(u₁v₂−u₂v₁)}(1 − 1/(p − 1))
+    = ½·Π_{2<p⩽z}(1 − 1/(p − 1))`.
+  - The paper then uses `V(z) = V₂(z)·u₂/φ(u₂) = 2V₂(z)`.
+
+**3. The normalisation closes.** On paper:
+- **The main term.** `X₁ = msLogWeightSum x ~ x/log x`, since `u₁/φ(u₁) = 1`
+  and `log L₁(n) ~ log x`.
+- **The switched mass.** `X_j = W_j ~ δ_j·2x/log x` (item 1, with
+  `u₂/φ(u₂) = 2`).
+- **The product `V₂`.** With `V₁(z) = Π_{2<q<z}(1 − 1/(q − 1))` (Brief 74),
+  `V₂(x^{1/6}) = ½V₁(x^{1/6})`. Brief 74 gives
+  `V₁(x^{1/6})/V₁(x^{1/10}) → 3/5` (`V1_ratio_tendsto_chen`), so
+  `V₂(x^{1/6}) ~ ½·(3/5)·V₁(x^{1/10})`.
+- **The product.** `X_jV₂(x^{1/6}) ~ δ_j·(2x/log x)·½·(3/5)·V₁(x^{1/10})
+  ~ δ_j·(3/5)·X₁V₁(x^{1/10})`. The factor 2 of `X_j` cancels the factor ½ of
+  `V₂` at the prime 2.
+- **Against the margin.** The weighted sum is `S₁ − ½S₂ − ½T₁ − T₂` (p. 31).
+  Normalised by `X₁V₁(x^{1/10})·2e^γ`, the `T`-terms contribute
+  `(3/5)F₀(3 − 6ε)(½δ₁ + δ₂)`, which is the `T`-part of `chenMargin`
+  (Brief 73), with `F = 2e^γF₀`.
+
+**The normalisation closes; the stop rule does not trigger.**
