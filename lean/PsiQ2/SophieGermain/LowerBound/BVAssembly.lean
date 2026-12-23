@@ -808,6 +808,136 @@ theorem large_conductor_sum_le (x N m : ℕ) (U V L : ℝ) (hx : 2 ≤ x) (hU : 
 
 end Conductors
 
+section ExplicitAssembly
+
+/-! ## WS2 The assembled explicit bound -/
+
+/-- **The inner sum for one cofactor `m`** — splitting `d ≤ Q/m` at `L`:
+at most `L·κ` from small conductors and
+`1800(log x)³(3 log x·(2x/L + 2x/√U + 2x/√V) + 8(Q/m)√x)` from large ones. -/
+theorem inner_conductor_sum_le (x Q m : ℕ) (U V L κ : ℝ) (hx : 2 ≤ x) (hQx : Q ≤ x)
+    (hU : 1 ≤ U) (hUx : U ≤ (x : ℝ)) (hV : 1 ≤ V) (hVx : V ≤ (x : ℝ)) (hL : 1 ≤ L)
+    (hκ : 0 ≤ κ)
+    (hsmall : ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ L → ∀ ξ : DirichletCharacter ℂ d,
+      windowedMaxRestricted d x (lambdaFlat U V) ξ m ≤ κ) :
+    ∑ d ∈ Finset.Icc 1 (Q / m), (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      L * κ + 1800 * (Real.log x) ^ 3 * (3 * Real.log x *
+        (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) +
+          8 * ((Q : ℝ) / m) * Real.sqrt x) := by
+  have hlog : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have hX : 0 ≤ 2 * (x : ℝ) / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V := by
+    have h1 : 0 ≤ 2 * (x : ℝ) / L := div_nonneg (by positivity) (by linarith)
+    have h2 : 0 ≤ 2 * (x : ℝ) / Real.sqrt U := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    have h3 : 0 ≤ 2 * (x : ℝ) / Real.sqrt V := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    linarith
+  rw [← Finset.sum_filter_add_sum_filter_not (Finset.Icc 1 (Q / m))
+    (fun d : ℕ => (d : ℝ) ≤ L)]
+  have hcongr : (Finset.Icc 1 (Q / m)).filter (fun d : ℕ => ¬ (d : ℝ) ≤ L) =
+      (Finset.Icc 1 (Q / m)).filter (fun d : ℕ => L < (d : ℝ)) :=
+    Finset.filter_congr fun d _ => not_le
+  rw [hcongr]
+  have hs := small_conductor_sum_le x (Q / m) m U V L κ (by linarith) hκ hsmall
+  have hl := large_conductor_sum_le x (Q / m) m U V L hx hU hUx hV hVx hL
+  have hJ : (((Nat.log 2 (Q / m) + 1 : ℕ)) : ℝ) ≤ 3 * Real.log x := by
+    have hle : Nat.log 2 (Q / m) ≤ Nat.log 2 x :=
+      Nat.log_mono_right ((Nat.div_le_self Q m).trans hQx)
+    have h1 : (((Nat.log 2 (Q / m) + 1 : ℕ)) : ℝ) ≤ ((Nat.log 2 x + 1 : ℕ) : ℝ) := by
+      exact_mod_cast Nat.succ_le_succ hle
+    exact h1.trans (block_count_le_three_log x hx)
+  have hN : ((Q / m : ℕ) : ℝ) ≤ (Q : ℝ) / m := Nat.cast_div_le
+  have hbr : ((Nat.log 2 (Q / m) + 1 : ℕ) : ℝ) *
+        (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) +
+        8 * ((Q / m : ℕ) : ℝ) * Real.sqrt x ≤
+      3 * Real.log x * (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V) +
+        8 * ((Q : ℝ) / m) * Real.sqrt x := by
+    have h1 := mul_le_mul_of_nonneg_right hJ hX
+    have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hN (by norm_num : (0:ℝ) ≤ 8))
+      (Real.sqrt_nonneg x)
+    linarith
+  have hl' := hl.trans (mul_le_mul_of_nonneg_left hbr
+    (mul_nonneg (by norm_num) (pow_nonneg hlog 3)))
+  linarith
+
+/-- **The assembled explicit bound** — for `x ≥ 2`, `Q ≤ x`, `U, V ∈ [1, x]`,
+`L ≥ 1`, and `κ ≥ 0` bounding every windowed maximum of `Λ♭` at conductor
+`d ≤ L` with restriction `m ≤ Q`:
+
+`Σ_{q≤Q} max_{y≤x} max_{(a,q)=1} |Δ_Λ(y; q, a)|`
+`  ≤ Q((log 4 + 4)√x + (log 4 + 4)U + 3UV log x)`
+`  + e(1 + log Q)(Lκ + 5400(log x)⁴(2x/L + 2x/√U + 2x/√V))`
+`  + 1800(log x)³·8√x·3eQ`.
+
+Unconditional: the small-conductor input appears only as the hypothesis
+`hsmall` on the number `κ`. -/
+theorem sum_maxDiscrepancy_mangoldtSeq_le (x Q : ℕ) (U V L κ : ℝ) (hx : 2 ≤ x) (hQx : Q ≤ x)
+    (hU : 1 ≤ U) (hUx : U ≤ (x : ℝ)) (hV : 1 ≤ V) (hVx : V ≤ (x : ℝ)) (hL : 1 ≤ L)
+    (hκ : 0 ≤ κ)
+    (hsmall : ∀ d m : ℕ, 1 ≤ d → (d : ℝ) ≤ L → m ≤ Q → ∀ ξ : DirichletCharacter ℂ d,
+      windowedMaxRestricted d x (lambdaFlat U V) ξ m ≤ κ) :
+    ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+      Q * ((Real.log 4 + 4) * Real.sqrt x + ((Real.log 4 + 4) * U + 3 * (U * V) * Real.log x)) +
+        Real.exp 1 * (1 + Real.log Q) * (L * κ + 1800 * (Real.log x) ^ 3 * (3 * Real.log x) *
+          (2 * x / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V)) +
+        1800 * (Real.log x) ^ 3 * (8 * Real.sqrt x) * (3 * Real.exp 1 * Q) := by
+  set E := (Real.log 4 + 4) * Real.sqrt x + ((Real.log 4 + 4) * U + 3 * (U * V) * Real.log x)
+    with hE
+  set X := 2 * (x : ℝ) / L + 2 * x / Real.sqrt U + 2 * x / Real.sqrt V with hXdef
+  have hlog : 0 ≤ Real.log x := Real.log_natCast_nonneg x
+  have hX : 0 ≤ X := by
+    have h1 : 0 ≤ 2 * (x : ℝ) / L := div_nonneg (by positivity) (by linarith)
+    have h2 : 0 ≤ 2 * (x : ℝ) / Real.sqrt U := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    have h3 : 0 ≤ 2 * (x : ℝ) / Real.sqrt V := div_nonneg (by positivity) (Real.sqrt_nonneg _)
+    linarith
+  -- step A: one modulus at a time
+  have hA : ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+      Q * E + ∑ q ∈ Finset.Icc 1 Q, (Nat.totient q : ℝ)⁻¹ *
+        ∑ d ∈ q.divisors, primWindowedSum x U V d (q / d) := by
+    have h := Finset.sum_le_sum (s := Finset.Icc 1 Q) fun q hq =>
+      maxDiscrepancy_mangoldtSeq_le U V hU hV x q (Finset.mem_Icc.mp hq).1
+    refine h.trans (le_of_eq ?_)
+    rw [Finset.sum_add_distrib, Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul]
+  -- step B: regroup
+  have hB := sum_inv_totient_sum_divisors_le Q (fun d m => primWindowedSum x U V d m)
+    (fun d m => primWindowedSum_nonneg x U V d m)
+  -- step C: the inner sums
+  set K1 := L * κ + 1800 * (Real.log x) ^ 3 * (3 * Real.log x) * X with hK1
+  set K2 := 1800 * (Real.log x) ^ 3 * (8 * Real.sqrt x) * Q with hK2
+  have hC : ∀ m ∈ Finset.Icc 1 Q, (Nat.totient m : ℝ)⁻¹ *
+        ∑ d ∈ Finset.Icc 1 (Q / m), (Nat.totient d : ℝ)⁻¹ * primWindowedSum x U V d m ≤
+      K1 * (1 / (Nat.totient m : ℝ)) + K2 * (1 / ((m : ℝ) * (Nat.totient m : ℝ))) := by
+    intro m hm
+    have hm1 : 1 ≤ m := (Finset.mem_Icc.mp hm).1
+    have hmQ : m ≤ Q := (Finset.mem_Icc.mp hm).2
+    have hφ : (0 : ℝ) < Nat.totient m := by exact_mod_cast Nat.totient_pos.mpr hm1
+    have hm0 : (0 : ℝ) < m := by exact_mod_cast hm1
+    have hin := inner_conductor_sum_le x Q m U V L κ hx hQx hU hUx hV hVx hL hκ
+      (fun d hd hdL ξ => hsmall d m hd hdL hmQ ξ)
+    refine (mul_le_mul_of_nonneg_left hin (inv_nonneg.mpr hφ.le)).trans (le_of_eq ?_)
+    rw [hK1, hK2, hXdef]
+    field_simp
+    ring
+  have hK1n : 0 ≤ K1 := by
+    have := mul_nonneg (by linarith : (0:ℝ) ≤ L) hκ
+    have := pow_nonneg hlog 3
+    positivity
+  have hK2n : 0 ≤ K2 := by
+    have := Real.sqrt_nonneg x
+    have := pow_nonneg hlog 3
+    positivity
+  have hD : ∑ m ∈ Finset.Icc 1 Q, (K1 * (1 / (Nat.totient m : ℝ)) +
+        K2 * (1 / ((m : ℝ) * (Nat.totient m : ℝ)))) ≤
+      K1 * (Real.exp 1 * (1 + Real.log Q)) + K2 * (3 * Real.exp 1) := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+    have h1 := mul_le_mul_of_nonneg_left (sum_inv_totient_le_exp_mul_one_add_log Q) hK1n
+    have h2 := mul_le_mul_of_nonneg_left (sum_inv_mul_totient_le Q) hK2n
+    linarith
+  have hfinal := hA.trans (add_le_add_right (hB.trans ((Finset.sum_le_sum hC).trans hD)) _)
+  refine hfinal.trans (le_of_eq ?_)
+  rw [hK1, hK2]
+  ring
+
+end ExplicitAssembly
+
 end BVAssembly
 
 end
