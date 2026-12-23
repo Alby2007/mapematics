@@ -578,4 +578,52 @@ theorem chenSmall_upper (hLS : linearSieve_obligation) (hSW : siegelWalfisz_obli
         mul_le_mul_of_nonneg_left hkey (mul_nonneg hX0 hV0)
     _ = _ := rfl
 
+/-! ### WS5: the main and small terms together -/
+
+/-- `2·M(1/1000)` split into the part bounded here and the switched part:
+`2M = 2f₀(4.99) − ∫_{1/10}^{997/3000} F₀(4.99 − 10t)/t dt − (6/5)F₀(2.994)(δ(B₁)/2 + δ(B₂))`.
+Unconditional (definitional). -/
+theorem two_chenMargin_eq :
+    2 * ChenMargin.chenMargin (1 / 1000) =
+      2 * ChenMargin.sieveSmallF0 (499 / 100) -
+        (∫ t in (1 / 10 : ℝ)..(997 / 3000), ChenMargin.sieveF0 (499 / 100 - 10 * t) / t) -
+        6 / 5 * ChenMargin.sieveF0 (2994 / 1000) *
+          (1 / 2 * ChenMargin.chenDelta1 (1 / 1000) + ChenMargin.chenDelta2 (1 / 1000)) := by
+  unfold ChenMargin.chenMargin
+  rw [show (1 : ℝ) / 3 - 1 / 1000 = 997 / 3000 by norm_num,
+    show (5 : ℝ) - 10 * (1 / 1000) = 499 / 100 by norm_num,
+    show (3 : ℝ) - 6 * (1 / 1000) = 2994 / 1000 by norm_num]
+  ring
+
+/-- **The main and small terms of Chen's sum together**, conditional on
+`linearSieve_obligation` and `siegelWalfisz_obligation`. For every `η > 0`, eventually
+`X₁·V₁(x^{1/10})·2e^γ·(2f₀(4.99) − ∫_{1/10}^{997/3000} F₀(4.99 − 10t)/t dt − η) ⩽ 2S₁ − S₂`.
+
+This is the part of `2·M(1/1000)` (`two_chenMargin_eq`, Brief 73's `chenMargin`) without
+the switched terms `(6/5)F₀(2.994)(δ(B₁)/2 + δ(B₂))`: those come from `S₃`, `S₄`, which
+are not treated here. So this is **not** a positive Chen-weighted count, not Chen's
+theorem, and says nothing about Sophie Germain primes. -/
+theorem chenMainSmall_combined (hLS : linearSieve_obligation)
+    (hSW : siegelWalfisz_obligation) :
+    ∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in atTop,
+      msLogWeightSum x * V1 (zChen x) * (2 * Real.exp Real.eulerMascheroniConstant) *
+        (2 * ChenMargin.sieveSmallF0 (499 / 100) -
+          (∫ t in (1 / 10 : ℝ)..(997 / 3000), ChenMargin.sieveF0 (499 / 100 - 10 * t) / t) -
+          η) ≤
+      2 * (S1 x : ℝ) - (S2 x : ℝ) := by
+  intro η hη
+  set E := 2 * Real.exp Real.eulerMascheroniConstant
+  have hE : 0 < E := by positivity
+  have hη' : 0 < E * η / 3 := by positivity
+  filter_upwards [chenMain_lower hLS hSW _ hη', chenSmall_upper hLS hSW _ hη',
+    eventually_ge_atTop 2] with x h1 h2 hx2
+  have hxr : (2 : ℝ) ≤ x := by exact_mod_cast hx2
+  have hX0 : 0 ≤ msLogWeightSum x :=
+    le_trans (by have : 0 < Real.log x := Real.log_pos (by linarith)
+                 positivity) (msLogWeightSum_ge_half x hx2)
+  have hXV : 0 ≤ msLogWeightSum x * V1 (zChen x) := mul_nonneg hX0 (V1_pos _).le
+  set I := ∫ t in (1 / 10 : ℝ)..(997 / 3000), ChenMargin.sieveF0 (499 / 100 - 10 * t) / t
+  set XV := msLogWeightSum x * V1 (zChen x)
+  nlinarith [h1, h2, mul_nonneg hXV hη'.le]
+
 end PsiQ2.ChenSmallTerm
