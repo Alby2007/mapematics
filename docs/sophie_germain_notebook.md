@@ -2668,3 +2668,51 @@ All declarations are in
   as proved statements. The axioms are the standard three.
 - **Costing.** `MoebiusProgressions.lean` is about 2040 lines against a
   1500–3000 estimate.
+
+## Brief 69 — Exercise 14.8 and the case `κ = 0` of Theorem 13.2, unconditionally
+
+**What is proved is unconditional and elementary.** `exercise14_8_linear`:
+for `f` multiplicative with `|f| ⩽ τ_k` and
+`|Σ_{p⩽x} f(p) log p| ⩽ Mx/(log x)^A`, we get
+`|Σ_{n⩽x} f(n)| ⩽ (c₁M + c₂)x/(log x)^{A−k+1}` for every natural `x ⩾ 2`.
+`c₁` and `c₂` depend only on `k` and `A`. `theorem13_2_kappa_zero` is the
+case `κ = 0` of `theorem13_2_obligation`.
+
+The honesty frame, in full:
+
+- Everything in this brief is unconditional and elementary: algebra of
+  multiplicative functions, and a mean-value theorem whose hypothesis is that
+  the prime sum is small.
+- It proves nothing about the distribution of primes by itself.
+- `theorem13_2_obligation` stays open and frozen. Only its case `κ = 0` is
+  proved, as a separate theorem. The Bombieri–Vinogradov theorem for `Λ`
+  remains conditional on `theorem13_2_obligation` and
+  `siegelWalfisz_obligation`.
+- Exercise 14.8 is a textbook exercise; writing it out is formalisation, not
+  new mathematics. This is not evidence toward the Sophie Germain conjecture,
+  and the Brun survivor lower bound remains the only unconditional
+  lower-bound result.
+
+All declarations are in
+`lean/PsiQ2/SophieGermain/LowerBound/MeanValueElementary.lean`, namespace
+`PsiQ2.MeanValueElementary`.
+
+- **Source first.** Book §14.1 (pages 143–145) and Exercise 14.8 (page 155)
+  are recorded in `docs/sg_character_large_sieve.md` §26.1–§26.2.
+- **§14.1.** `lamF` (`Λ_f`, by recursion from `f log = Λ_f ∗ f`), `tauF`
+  (`τ_f`), `tauK` (`τ_k`) and `remF` (`r_f = f ∗ τ_{−f}`), with (14.1),
+  `τ_f ∗ τ_{−f} = 1`, `f = τ_f ∗ r_f`, `r_f(p) = 0`, `|τ_f| ⩽ τ_k`,
+  `|Λ_{τ_f}| ⩽ kΛ`, and the uniform bound `Σ|r_f(n)|n^{−3/4} ⩽ W(k)`.
+- **Exercise 14.8.** Strong induction for `τ_f` (`step_bound`,
+  `tau_sum_bound`), then the transfer to `f` through `f = τ_f ∗ r_f`
+  (`transfer_bound`). `M` enters only through the range `a > N^ε` of the
+  split identity, and it enters linearly. The book allows any `A > 0`; the
+  theorem assumes `A ⩾ k`, which costs nothing (§26.2).
+- **The case `κ = 0`.** Below `Q` the prime sum is at most `θ(x) ⩽ (log 4)x`.
+  So Exercise 14.8 applies with `M = |C(J+1)| + (log 4)(log Q)^{J+1}`, and
+  linearity in `M` gives the factor `(log Q)^{J+1}`.
+  `theorem13_2_obligation_iff` splits the obligation into its two cases.
+- **Audit.** The two endpoints are headline theorems, listed in
+  `Audit/ObligationAuditLater.lean` because Brief 68's list is
+  fingerprint-pinned. Both have no named premises and only the three standard
+  axioms. `theorem13_2_obligation` is still reported open.

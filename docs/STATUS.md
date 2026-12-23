@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 68.
+Sophie Germain paper. It is a living document, current at Brief 69.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -13,7 +13,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-144 headline theorems.
+146 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -93,6 +93,21 @@ sums; none is a distribution estimate.
   small-conductor sums by a number `κ`, so by itself it says nothing about
   primes.
 
+**Mean values of multiplicative functions (Brief 69).** Elementary; the
+hypothesis of each is that a prime sum is small, so neither says anything
+about primes by itself.
+
+- `exercise14_8_linear` (`SophieGermain/LowerBound/MeanValueElementary.lean`):
+  Koukoulopoulos' Exercise 14.8 (book p. 155) with the constant linear in `M`.
+  If `f` is multiplicative, `|f| ⩽ τ_k` and
+  `|Σ_{p⩽x} f(p) log p| ⩽ Mx/(log x)^A`, then
+  `|Σ_{n⩽x} f(n)| ⩽ (c₁M + c₂)x/(log x)^{A−k+1}` for every natural `x ⩾ 2`.
+  Here `k ∈ {1, 2}`, `A ⩾ k`, and `c₁`, `c₂` depend only on `k` and `A`.
+  `exercise14_8_linear_of_le` is the same for every `k ⩾ 1`.
+- `theorem13_2_kappa_zero` (same file): the case `κ = 0` of
+  `theorem13_2_obligation`, proved. The obligation itself stays open: its case
+  `κ = −1` is not proved.
+
 ## 2. Conditional results
 
 The named hypotheses each theorem assumes, exactly as the baseline lists them.
@@ -122,8 +137,9 @@ the current one, assumes `theorem13_2_obligation` (his Theorem 13.2 at
 In the third, the audit finds `corollary13_4_obligation`,
 `smallConductorInput_obligation` and `primeInputForThm13_2` in the proof only
 as statements that are proved. Siegel–Walfisz is the only hypothesis that
-mentions primes. Theorem 13.2 is not elementary: its proof in the book uses
-complex analysis and the non-vanishing of `ζ` on `Re s = 1`.
+mentions primes. The book's proof of Theorem 13.2 uses complex analysis and
+the non-vanishing of `ζ` on `Re s = 1`. Brief 69 proved the case `κ = 0`
+elementarily, from Exercise 14.8; the case `κ = −1` is open.
 
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
@@ -147,7 +163,7 @@ The registering brief is the commit that introduced the definition.
 | hypothesis | file (under `SophieGermain/LowerBound/` unless shown) | brief | status | what it records |
 |---|---|---|---|---|
 | `siegelWalfisz_obligation` | `AnalyticObligations.lean` | 48 | open | Siegel–Walfisz, in a form Koukoulopoulos' Theorem 12.1 (p. 118) implies; ineffective |
-| `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | open | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}` |
+| `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | open | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}`; its case `κ = 0` is proved (`theorem13_2_kappa_zero`, Brief 69), its case `κ = −1` is not |
 | `primeInputForThm13_2` | `MoebiusProgressions.lean` | 67 | reduced | the prime-sum input (13.1) for `f = 1_{(n,n₀)=1}μχ`; proved from Siegel–Walfisz; not an obligation |
 | `corollary13_4_obligation` | `SmallConductor.lean` | 66 | reduced | Koukoulopoulos' Corollary 13.4 (p. 135), Möbius sums in progressions |
 | `smallConductorInput_obligation` | `KFrameInterface.lean` | 60 | reduced | Koukoulopoulos' Theorem 26.4 (p. 281) at `Λ♭` |

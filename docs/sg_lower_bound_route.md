@@ -1010,3 +1010,19 @@ Chen-chain input are unchanged. Nothing here is evidence toward the Sophie
 Germain conjecture. The Brun survivor lower bound remains the only
 unconditional lower-bound result. Details:
 `docs/sg_character_large_sieve.md` §23. Pointer note only.
+
+### 4.5w Bridge note (2026-12-23, Brief 69)
+
+Brief 69 machine-checked Koukoulopoulos' §14.1 (`Λ_f`, `τ_f` and their
+identities) and Exercise 14.8 (book page 155) with the constant linear in
+`M`. From these it proved the case `κ = 0` of `theorem13_2_obligation` with no
+hypothesis (`theorem13_2_kappa_zero`). All of it is unconditional and
+elementary, and none of it says anything about the distribution of primes by
+itself. `theorem13_2_obligation` stays open: its case `κ = −1` is Brief 70's
+work. The Bombieri–Vinogradov theorem for `Λ` is still conditional on
+`theorem13_2_obligation` and `siegelWalfisz_obligation`.
+`wellFactorableBV_obligation`, `typeI_obligation` and the Chen-chain input
+are unchanged. Nothing here is evidence toward the Sophie Germain
+conjecture, and the Brun survivor lower bound remains the only unconditional
+lower-bound result. Details: `docs/sg_character_large_sieve.md` §26.
+Pointer note only.

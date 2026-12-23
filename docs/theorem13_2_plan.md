@@ -5,6 +5,28 @@ A proposal for the reviewer, written in Brief 68 from the extraction in
 pages are those of Koukoulopoulos, GSM 203; the zero-based PDF index is the
 book page + 10.
 
+## Status after Brief 69
+
+The reviewer changed the arc after Brief 68 (spec of Brief 69):
+
+- **Brief A** is done. `Λ_f`, `τ_f`, `τ_k`, `r_f` and the identities of
+  §14.1 are machine-checked in `MeanValueElementary.lean` (§26.1).
+- **Brief B** is done, with one change: Exercise 14.8 is proved with the
+  constant linear in `M` (`exercise14_8_linear`, §26.2). The case `κ = 0` of
+  `theorem13_2_obligation` is proved as `theorem13_2_kappa_zero` (§26.3).
+  `theorem13_2_obligation` stays open.
+- **Briefs C, D and E are replaced.** No `moebiusPNT_obligation` is
+  registered. Brief 70 proves `Σ_{n⩽x} μ(n) ≪ x/(log x)^A` from the case
+  `q = 1` of `siegelWalfisz_obligation`, by the same elementary induction
+  (appendix A2 of the Brief 69 spec). It then proves the case `κ = −1`
+  through `f = μ ∗ g` with `g = f ∗ 1`, by Exercise 14.8 at `k = 2` applied to
+  `g`, and discharges `theorem13_2_obligation` from `siegelWalfisz_obligation`.
+  The zero-free region and Perron steps (D, E) are not needed.
+
+After Brief 70, if it succeeds, the Bombieri–Vinogradov theorem for `Λ` would
+be conditional on `siegelWalfisz_obligation` alone. That is a plan, not a
+result.
+
 ## The target
 
 `theorem13_2_obligation` (`lean/PsiQ2/SophieGermain/LowerBound/MoebiusProgressions.lean`,

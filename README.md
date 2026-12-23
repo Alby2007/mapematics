@@ -34,7 +34,9 @@ In brief:
   not a statement about bounded almost-primes. The additive, character and
   coprime large sieves, Perron's lemma, the type-II estimate (Theorem 26.6),
   Vaughan's identity with Corollary 26.7, and the type-I bounds (Theorem 26.2,
-  Corollary 26.3).
+  Corollary 26.3). The case `κ = 0` of Koukoulopoulos' Theorem 13.2, through
+  his Exercise 14.8; the theorem as registered (`theorem13_2_obligation`,
+  which needs `κ = −1` as well) is still open.
 - **Conditional.** The Bombieri–Vinogradov theorem for `Λ`, conditional on the
   Siegel–Walfisz theorem and a mean-value theorem for multiplicative
   functions (Koukoulopoulos' Theorem 13.2), neither proved here. The Chen

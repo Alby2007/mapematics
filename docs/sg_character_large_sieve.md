@@ -6271,3 +6271,38 @@ The exercise does not say how `M′` depends on `M`.
 - The linearity in `M` is the point the brief required. The constant is
   `B = 2·cSec(k, A)·(M + c_P) + 2 + B₀`, and `B₀` (the trivial bound below the
   threshold) does not depend on `M`.
+
+### §26.3 The case `κ = 0`, and the obligation register (the §23.3 successor)
+
+**What is proved** (`MeanValueElementary.lean`, section `KappaZero`).
+
+- `theorem13_2_kappa_zero` is the body of the frozen `theorem13_2_obligation`
+  with `κ` set to `0`. It is proved with no hypothesis.
+- `theorem13_2_case κ` is that body at a fixed `κ`.
+  `theorem13_2_case_zero : theorem13_2_case 0` is the same proof term, so the
+  literal statement is the instance and not a reformulation.
+- `theorem13_2_obligation_iff` shows that `theorem13_2_obligation` is exactly
+  `theorem13_2_case 0 ∧ theorem13_2_case (-1)`.
+
+The proof feeds Exercise 14.8 (`k = 1`, `A = J + 1`) the bound below `Q`:
+`|Σ_{p⩽x} f(p) log p| ⩽ θ(x) ⩽ (log 4)x` (`Chebyshev.theta_le_log4_mul_x`).
+That gives `M = |C(J+1)| + (log 4)(log Q)^{J+1}`. Exercise 14.8's constant is
+linear in `M`, and `(log Q)^{J+1} ⩾ (log 2)^{J+1}` absorbs the term not
+proportional to `(log Q)^{J+1}`. `K` depends only on `J` and `C`. The bound
+holds for every `x ⩾ 2`, so the obligation's range
+`x ⩾ exp((log Q)^{1+ε})` is not needed at `κ = 0`.
+
+**Register.**
+
+| hypothesis | status after Brief 69 | note |
+|---|---|---|
+| `theorem13_2_obligation` | **open**, frozen | Its case `κ = 0` is proved as a separate theorem. The case `κ = −1` (Exercise 14.9 route, spec appendix A2) is Brief 70's work. The audit still reports it open: no theorem concludes it. |
+| `siegelWalfisz_obligation` | open | Unchanged. It is the only prime-distribution input behind the Bombieri–Vinogradov theorem. |
+| `corollary13_4_obligation`, `smallConductorInput_obligation`, `primeInputForThm13_2` | reduced | Unchanged. |
+| `wellFactorableBV_obligation`, `typeI_obligation`, Chen-chain inputs | unchanged | Not touched. |
+
+The Bombieri–Vinogradov theorem for `Λ` is still conditional on
+`theorem13_2_obligation` and `siegelWalfisz_obligation`. Everything Brief 69
+proves is unconditional and elementary. It proves nothing about the
+distribution of primes: the hypothesis of Exercise 14.8 is that the prime sum
+is already small.

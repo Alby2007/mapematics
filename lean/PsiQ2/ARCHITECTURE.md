@@ -521,6 +521,15 @@ dividing `n₀`).  The endpoints are `corollary13_4_of_theorem13_2` and
 `theorem13_2_obligation` and `siegelWalfisz_obligation`, neither proved;
 Corollary 13.4 is reduced, not discharged.
 
+`MeanValueElementary.lean` (Brief 69) is elementary and unconditional. It
+defines `Λ_f` (`lamF`), `τ_f` (`tauF`), `τ_k` (`tauK`) and `r_f` (`remF`) with
+the identities of Koukoulopoulos' §14.1. It proves Exercise 14.8 with the
+constant linear in `M` (`exercise14_8_linear`, and `exercise14_8_linear_of_le`
+for every `k ⩾ 1`) by strong induction for `τ_f` and the transfer through
+`f = τ_f ∗ r_f`. It proves the case `κ = 0` of `theorem13_2_obligation`
+(`theorem13_2_kappa_zero`), with `theorem13_2_obligation_iff` splitting the
+obligation into its cases `κ = 0` and `κ = −1`. The obligation stays open.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It
@@ -541,3 +550,8 @@ command. Its output is committed as `OBLIGATIONS_baseline.txt`, and
 `check.sh` fails if the output changes. Regenerate the baseline
 deliberately, as `AGENTS.md` says, whenever what a headline theorem assumes
 changes.
+
+Brief 68's headline list is pinned by its fingerprint. So
+`Audit/ObligationAuditLater.lean` (Brief 69) lists later headline theorems in
+`headlineTheoremsLater` and defines `#obligation_audit_all`, the same audit
+over both lists. `scripts/obligation_audit.lean` runs that command.
