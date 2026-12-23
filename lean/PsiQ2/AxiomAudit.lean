@@ -137,6 +137,8 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveConst
 import PsiQ2.Audit.ObligationAuditBrief80
 import PsiQ2.SophieGermain.LowerBound.LinearSieveMain
 import PsiQ2.Audit.ObligationAuditBrief81
+import PsiQ2.SophieGermain.LowerBound.LinearSieveProof
+import PsiQ2.Audit.ObligationAuditBrief82
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3775,3 +3777,63 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D4
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D5
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81
+
+-- Brief 82
+#print axioms PsiQ2.LinearSieveProof.smallSeq
+#print axioms PsiQ2.LinearSieveProof.smallSeq_nonneg
+#print axioms PsiQ2.LinearSieveProof.siftedSum_smallSeq
+#print axioms PsiQ2.LinearSieveProof.siftedSum_anti
+#print axioms PsiQ2.LinearSieveProof.ind_eq_sum_powerset
+#print axioms PsiQ2.LinearSieveProof.divSum_smallSeq
+#print axioms PsiQ2.LinearSieveProof.sieveV_eq_sum_powerset
+#print axioms PsiQ2.LinearSieveProof.sieveRemainder_smallSeq
+#print axioms PsiQ2.LinearSieveProof.sieveV_filter_mul
+#print axioms PsiQ2.LinearSieveProof.union_injOn
+#print axioms PsiQ2.LinearSieveProof.rosserRem_smallSeq_le
+#print axioms PsiQ2.LinearSieveProof.slack_le
+#print axioms PsiQ2.LinearSieveProof.Vb_eq_one_of_le
+#print axioms PsiQ2.LinearSieveProof.hdim_big
+#print axioms PsiQ2.LinearSieveProof.hdim_of_axiom2
+#print axioms PsiQ2.LinearSieveProof.filter_lt_union_filter_le
+#print axioms PsiQ2.LinearSieveProof.disjoint_filter_le_lt
+#print axioms PsiQ2.LinearSieveProof.prod_small_le
+#print axioms PsiQ2.LinearSieveProof.sieveV_pos
+#print axioms PsiQ2.LinearSieveProof.sieveV_inv_le
+#print axioms PsiQ2.LinearSieveProof.rem_le_of_bounds
+#print axioms PsiQ2.LinearSieveProof.FF_one_eq
+#print axioms PsiQ2.LinearSieveProof.FF_one_pos
+#print axioms PsiQ2.LinearSieveProof.FF_one_le_four
+#print axioms PsiQ2.LinearSieveProof.CoreHyp
+#print axioms PsiQ2.LinearSieveProof.CoreHyp.hdim
+#print axioms PsiQ2.LinearSieveProof.CoreHyp.level_le
+#print axioms PsiQ2.LinearSieveProof.sieveV_main
+#print axioms PsiQ2.LinearSieveProof.upper_core
+#print axioms PsiQ2.LinearSieveProof.lower_core
+#print axioms PsiQ2.LinearSieveProof.upper_core_one
+#print axioms PsiQ2.LinearSieveProof.epsOf
+#print axioms PsiQ2.LinearSieveProof.wOf
+#print axioms PsiQ2.LinearSieveProof.epsOf_pos
+#print axioms PsiQ2.LinearSieveProof.epsOf_le
+#print axioms PsiQ2.LinearSieveProof.epsOf_le_eta
+#print axioms PsiQ2.LinearSieveProof.log_wOf
+#print axioms PsiQ2.LinearSieveProof.wOf_pos
+#print axioms PsiQ2.LinearSieveProof.tendsto_ratio
+#print axioms PsiQ2.LinearSieveProof.tendsto_levelRatio
+#print axioms PsiQ2.LinearSieveProof.eventually_lt_level
+#print axioms PsiQ2.LinearSieveProof.eventually_one_lt_level
+#print axioms PsiQ2.LinearSieveProof.coreHyp_of
+#print axioms PsiQ2.LinearSieveProof.eventually_rem_le
+#print axioms PsiQ2.LinearSieveProof.eps_bound
+#print axioms PsiQ2.LinearSieveProof.eventually_upper
+#print axioms PsiQ2.LinearSieveProof.one_case_alg
+#print axioms PsiQ2.LinearSieveProof.eventually_upper_one
+#print axioms PsiQ2.LinearSieveProof.eventually_lower
+#print axioms PsiQ2.LinearSieveProof.eventually_lower_two
+#print axioms PsiQ2.linearSieve_proved
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82E1
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82E2
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82E34
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82Cases
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82Final
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82
