@@ -724,6 +724,261 @@ theorem upper_core_one (H : CoreHyp a P δ yv C ε w) (hX : 0 ≤ X)
 
 end Cores
 
+/-! ### E0. The choices independent of `x` (§39.1 item 1) -/
+
+/-- `ε = min(1/150, η/K₀)` with `K₀ = 100000`. -/
+noncomputable def epsOf (η : ℝ) : ℝ := min (1 / 150) (η / 100000)
+
+/-- `w = exp(1 + 6C/ε)`. -/
+noncomputable def wOf (C η : ℝ) : ℝ := Real.exp (1 + 6 * C / epsOf η)
+
+theorem epsOf_pos {η : ℝ} (hη : 0 < η) : 0 < epsOf η :=
+  lt_min (by norm_num) (by positivity)
+
+theorem epsOf_le (η : ℝ) : epsOf η ≤ 1 / 150 := min_le_left _ _
+
+theorem epsOf_le_eta (η : ℝ) : epsOf η ≤ η / 100000 := min_le_right _ _
+
+theorem log_wOf (C η : ℝ) : Real.log (wOf C η) = 1 + 6 * C / epsOf η := Real.log_exp _
+
+theorem wOf_pos (C η : ℝ) : 0 < wOf C η := Real.exp_pos _
+
+/-! ### E3. The level ratio `s' → u` (§39.1 item 5) -/
+
+/-- `(uL − m)/(L + l) → u` as `L → ∞`. -/
+theorem tendsto_ratio (u m l : ℝ) :
+    Tendsto (fun L : ℝ => (u * L - m) / (L + l)) atTop (nhds u) := by
+  have h1 : Tendsto (fun L : ℝ => (m + u * l) / (L + l)) atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ l tendsto_id)
+  have h2 : Tendsto (fun L : ℝ => u - (m + u * l) / (L + l)) atTop (nhds u) := by
+    simpa using (tendsto_const_nhds (x := u)).sub h1
+  refine h2.congr' ?_
+  filter_upwards [eventually_gt_atTop (-l)] with L hL
+  have : L + l ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- **E3, the level**: `s' = log(t^u/M)/log(2t) → u` as `t → ∞`. -/
+theorem tendsto_levelRatio (u M : ℝ) (hM : 0 < M) :
+    Tendsto (fun t : ℝ => Real.log (t ^ u / M) / Real.log (2 * t)) atTop (nhds u) := by
+  refine ((tendsto_ratio u (Real.log M) (Real.log 2)).comp Real.tendsto_log_atTop).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  simp only [Function.comp]
+  rw [Real.log_div (Real.rpow_pos_of_pos ht u).ne' hM.ne', Real.log_rpow ht,
+    Real.log_mul (by norm_num) ht.ne']
+  ring
+
+/-- Eventually `t < t^u/M`, for `u > 1`. -/
+theorem eventually_lt_level {u M : ℝ} (hu : 1 < u) (hM : 0 < M) :
+    ∀ᶠ t : ℝ in atTop, t < t ^ u / M := by
+  filter_upwards [(tendsto_rpow_atTop (show 0 < u - 1 by linarith)).eventually_gt_atTop M,
+    eventually_gt_atTop 0] with t ht ht0
+  rw [lt_div_iff₀ hM]
+  have e : t ^ (u - 1) * t = t ^ u := by rw [← Real.rpow_add_one ht0.ne', sub_add_cancel]
+  rw [← e]
+  nlinarith
+
+/-- Eventually `1 < t^u/M`, for `u > 0`. -/
+theorem eventually_one_lt_level {u M : ℝ} (hu : 0 < u) (hM : 0 < M) :
+    ∀ᶠ t : ℝ in atTop, 1 < t ^ u / M :=
+  ((tendsto_rpow_atTop hu).atTop_div_const hM).eventually_gt_atTop 1
+
+/-! ### E3–E5. The four cases, eventually in `x` (§39.1 items 6–8) -/
+
+section Family
+
+variable {N : ℕ → ℕ} {a : ℕ → ℕ → ℝ} {P : ℕ → Finset ℕ} {δ : ℕ → ℝ} {X y : ℕ → ℝ} {u C : ℝ}
+
+theorem coreHyp_of (h : LinearSieve.LinearSieveHyp N a P δ X y u C) {η : ℝ} (hη : 0 < η)
+    (x : ℕ) : CoreHyp (a x) (P x) δ (y x) C (epsOf η) (wOf C η) :=
+  ⟨h.1 x, h.2.1 x, h.2.2.1 x, h.2.2.2.1, h.2.2.2.2.1 x, epsOf_pos hη, epsOf_le η,
+    log_wOf C η, wOf_pos C η⟩
+
+/-- **E4, the remainder**: for `u ⩾ 1`, eventually `X > 1` and
+`R ⩽ (η/3)·X·V`, with `R` the Axiom 3 sum at level `y^u`. -/
+theorem eventually_rem_le (h : LinearSieve.LinearSieveHyp N a P δ X y u C) (hu : 1 ≤ u)
+    {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ x in atTop, 1 < X x ∧
+      ∑ S ∈ (P x).powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ y x ^ u),
+          |LinearSieve.sieveRemainder (a x) (N x) (X x) δ S| ≤
+        η / 3 * (X x * LinearSieve.sieveV δ (P x)) := by
+  obtain ⟨-, hP, hδ, hC, hax2, hy, hX, hyX, hax3⟩ := h
+  have hl : 0 < Real.log (3 / 2 : ℝ) := Real.log_pos (by norm_num)
+  have hK : 0 < (1 + C / Real.log (3 / 2)) / Real.log (3 / 2) :=
+    div_pos (by have := div_nonneg hC hl.le; linarith) hl
+  have hLX := (Real.tendsto_log_atTop.comp hX).eventually_ge_atTop
+    (3 * ((1 + C / Real.log (3 / 2)) / Real.log (3 / 2)) / η)
+  filter_upwards [hX.eventually_gt_atTop 1, hy.eventually_ge_atTop (3 / 2), hyX,
+    hax3 2 two_pos, hLX] with x hX1 hy1 hyX1 hR hLX1
+  refine ⟨hX1, ?_⟩
+  have hy0 : 0 < y x := by linarith
+  have hly : Real.log (y x) ≤ Real.log (X x) := by
+    have h1 : Real.log (y x ^ u) ≤ Real.log (X x) :=
+      Real.log_le_log (Real.rpow_pos_of_pos hy0 u) hyX1
+    rw [Real.log_rpow hy0] at h1
+    have : 0 ≤ Real.log (y x) := Real.log_nonneg (by linarith)
+    nlinarith
+  exact rem_le_of_bounds hη hX1 (sieveV_pos (hδ x)) hK hR (sieveV_inv_le (hP x) (hax2 x) hy1)
+    hly hLX1
+
+theorem eps_bound {η : ℝ} (hη : 0 < η) : 29600 * epsOf η ≤ η / 3 := by
+  have := epsOf_le_eta η
+  linarith
+
+/-- **The upper bound for `1 < u ⩽ 5`** (§39.1 item 7, first case). -/
+theorem eventually_upper (h : LinearSieve.LinearSieveHyp N a P δ X y u C) (hu1 : 1 < u)
+    (hu5 : u ≤ 5) {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ x in atTop, LinearSieve.siftedSum (a x) (N x) (P x) ≤
+      X x * LinearSieve.sieveV δ (P x) *
+        (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 u + η) := by
+  have hM0 : (0 : ℝ) < (4 : ℝ) ^ ⌊wOf C η⌋₊ := by positivity
+  have hs := tendsto_levelRatio u _ hM0
+  have e2 : ∀ᶠ t : ℝ in atTop,
+      1 ≤ Real.log (t ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t) :=
+    hs.eventually_const_le hu1
+  have e3 : ∀ᶠ t : ℝ in atTop,
+      FF (Real.log (t ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t)) < FF u + η / 3 := by
+    have hc : ContinuousWithinAt FF (Set.Ici 1) u := LinearSieveFF.FF_continuousOn u hu1.le
+    have ht : Tendsto (fun t : ℝ => Real.log (t ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t))
+        atTop (nhdsWithin u (Set.Ici 1)) := tendsto_nhdsWithin_iff.mpr ⟨hs, e2⟩
+    exact (hc.tendsto.comp ht).eventually_lt_const (by linarith)
+  have e4 : ∀ᶠ t : ℝ in atTop, 1 < 2 * t :=
+    (eventually_gt_atTop 1).mono fun t ht => by linarith
+  filter_upwards [h.2.2.2.2.2.1.eventually
+      ((eventually_one_lt_level (u := u) (by linarith) hM0).and (e2.and (e3.and e4))),
+    eventually_rem_le h hu1.le hη] with x ⟨h1, h2, h3, h4⟩ ⟨hX1, hR⟩
+  have core := upper_core (N := N x) (X := X x) (coreHyp_of h hη x) (by linarith) h1 h4 h2
+  have hXV : 0 ≤ X x * LinearSieve.sieveV δ (P x) :=
+    mul_nonneg (by linarith) (sieveV_pos (h.2.2.1 x)).le
+  have hε := eps_bound hη
+  rw [← LinearSieveConst.FF_eq_sieveF0 hu1.le hu5]
+  calc _ ≤ _ := core
+    _ ≤ X x * LinearSieve.sieveV δ (P x) * (FF u + η / 3 + η / 3) +
+        η / 3 * (X x * LinearSieve.sieveV δ (P x)) :=
+        add_le_add (mul_le_mul_of_nonneg_left (by linarith) hXV) hR
+    _ = X x * LinearSieve.sieveV δ (P x) * (FF u + η) := by ring
+
+/-- `(1 + ε)²(𝔽(1) + 29600ε) ⩽ 𝔽(1) + η/3` for `ε = epsOf η`. -/
+theorem one_case_alg {η : ℝ} (hη : 0 < η) :
+    (1 + epsOf η) * (1 + epsOf η) * (FF 1 + 29600 * epsOf η) ≤ FF 1 + η / 3 := by
+  have hε0 := epsOf_pos hη
+  have hε1 := epsOf_le η
+  have hεη := epsOf_le_eta η
+  have hF0 := FF_one_pos
+  have hF4 := FF_one_le_four
+  set ε := epsOf η
+  have hsq : (1 + ε) * (1 + ε) ≤ 1 + 3 * ε := by nlinarith
+  have hF : 0 ≤ FF 1 + 29600 * ε := by linarith
+  have h1 : (1 + ε) * (1 + ε) * (FF 1 + 29600 * ε) ≤ (1 + 3 * ε) * (FF 1 + 29600 * ε) :=
+    mul_le_mul_of_nonneg_right hsq hF
+  have h2 : 3 * ε * FF 1 ≤ 12 * ε := by nlinarith
+  have h3 : 88800 * (ε * ε) ≤ 592 * ε := by nlinarith
+  have h4 : (1 + 3 * ε) * (FF 1 + 29600 * ε) =
+      FF 1 + 29600 * ε + 3 * ε * FF 1 + 88800 * (ε * ε) := by ring
+  linarith
+
+/-- **The upper bound at `u = 1`** (§39.1 item 7, second case). -/
+theorem eventually_upper_one (h : LinearSieve.LinearSieveHyp N a P δ X y 1 C) {η : ℝ}
+    (hη : 0 < η) :
+    ∀ᶠ x in atTop, LinearSieve.siftedSum (a x) (N x) (P x) ≤
+      X x * LinearSieve.sieveV δ (P x) *
+        (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 1 + η) := by
+  have hM0 : (0 : ℝ) < (4 : ℝ) ^ ⌊wOf C η⌋₊ := by positivity
+  have hM1 : (1 : ℝ) ≤ (4 : ℝ) ^ ⌊wOf C η⌋₊ := one_le_pow₀ (by norm_num)
+  have hs := tendsto_levelRatio 1 _ hM0
+  have hinv : Tendsto (fun t : ℝ =>
+      (Real.log (t ^ (1 : ℝ) / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t))⁻¹) atTop (nhds 1) := by
+    simpa using hs.inv₀ one_ne_zero
+  have e5 : ∀ᶠ t : ℝ in atTop,
+      Real.log (2 * t) / Real.log (t ^ (1 : ℝ) / (4 : ℝ) ^ ⌊wOf C η⌋₊) < 1 + epsOf η := by
+    filter_upwards [hinv.eventually_lt_const (show (1 : ℝ) < 1 + epsOf η by
+      linarith [epsOf_pos hη])] with t ht
+    rwa [inv_div] at ht
+  have e6 : ∀ᶠ t : ℝ in atTop, t ^ (1 : ℝ) / (4 : ℝ) ^ ⌊wOf C η⌋₊ ≤ 2 * t := by
+    filter_upwards [eventually_gt_atTop 0] with t ht
+    rw [Real.rpow_one, div_le_iff₀ hM0]
+    nlinarith
+  filter_upwards [h.2.2.2.2.2.1.eventually
+      ((eventually_one_lt_level one_pos hM0).and (e5.and e6)),
+    eventually_rem_le h le_rfl hη] with x ⟨h1, h5, h6⟩ ⟨hX1, hR⟩
+  have core := upper_core_one (N := N x) (X := X x) (coreHyp_of h hη x) (by linarith) h1 h6
+  have hXV : 0 ≤ X x * LinearSieve.sieveV δ (P x) :=
+    mul_nonneg (by linarith) (sieveV_pos (h.2.2.1 x)).le
+  have hF : 0 ≤ FF 1 + 29600 * epsOf η := by linarith [FF_one_pos, epsOf_pos hη]
+  have hε0 := epsOf_pos hη
+  have hA := one_case_alg hη
+  rw [← LinearSieveConst.FF_eq_sieveF0 le_rfl (by norm_num)]
+  set L := Real.log (2 * y x) / Real.log (y x ^ (1 : ℝ) / (4 : ℝ) ^ ⌊wOf C η⌋₊)
+  have hstep : (1 + epsOf η) * L * (X x * LinearSieve.sieveV δ (P x)) *
+        (FF 1 + 29600 * epsOf η) ≤
+      X x * LinearSieve.sieveV δ (P x) *
+        ((1 + epsOf η) * (1 + epsOf η) * (FF 1 + 29600 * epsOf η)) := by
+    have e : (1 + epsOf η) * L * (X x * LinearSieve.sieveV δ (P x)) *
+        (FF 1 + 29600 * epsOf η) =
+        L * ((1 + epsOf η) * (X x * LinearSieve.sieveV δ (P x)) * (FF 1 + 29600 * epsOf η)) := by
+      ring
+    have e' : X x * LinearSieve.sieveV δ (P x) *
+        ((1 + epsOf η) * (1 + epsOf η) * (FF 1 + 29600 * epsOf η)) =
+        (1 + epsOf η) * ((1 + epsOf η) * (X x * LinearSieve.sieveV δ (P x)) *
+          (FF 1 + 29600 * epsOf η)) := by ring
+    rw [e, e']
+    exact mul_le_mul_of_nonneg_right h5.le (by positivity)
+  calc _ ≤ _ := core
+    _ ≤ X x * LinearSieve.sieveV δ (P x) * (FF 1 + η / 3) +
+        η / 3 * (X x * LinearSieve.sieveV δ (P x)) :=
+        add_le_add (hstep.trans (mul_le_mul_of_nonneg_left hA hXV)) hR
+    _ ≤ X x * LinearSieve.sieveV δ (P x) * (FF 1 + η) := by nlinarith
+
+/-- **The lower bound for `2 < u ⩽ 6`** (§39.1 item 7, third case). -/
+theorem eventually_lower (h : LinearSieve.LinearSieveHyp N a P δ X y u C) (hu2 : 2 < u)
+    (hu6 : u ≤ 6) {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ x in atTop, X x * LinearSieve.sieveV δ (P x) *
+        (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveSmallF0 u - η) ≤
+      LinearSieve.siftedSum (a x) (N x) (P x) := by
+  have hM0 : (0 : ℝ) < (4 : ℝ) ^ ⌊wOf C η⌋₊ := by positivity
+  have hs := tendsto_levelRatio u _ hM0
+  have e2 : ∀ᶠ t : ℝ in atTop,
+      2 ≤ Real.log (t ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t) :=
+    hs.eventually_const_le hu2
+  have e3 : ∀ᶠ t : ℝ in atTop,
+      ff u - η / 3 < ff (Real.log (t ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * t)) :=
+    ((LinearSieveConst.ff_continuous.tendsto u).comp hs).eventually_const_lt (by linarith)
+  have e4 : ∀ᶠ t : ℝ in atTop, 1 < 2 * t :=
+    (eventually_gt_atTop 1).mono fun t ht => by linarith
+  filter_upwards [h.2.2.2.2.2.1.eventually
+      ((eventually_one_lt_level (u := u) (by linarith) hM0).and
+        ((eventually_lt_level (u := u) (by linarith) hM0).and (e2.and (e3.and e4)))),
+    eventually_rem_le h (by linarith) hη] with x ⟨h1, h5, h2, h3, h4⟩ ⟨hX1, hR⟩
+  have core := lower_core (N := N x) (X := X x) (coreHyp_of h hη x) (by linarith) h1 h5 h4 h2
+  have hXV : 0 ≤ X x * LinearSieve.sieveV δ (P x) :=
+    mul_nonneg (by linarith) (sieveV_pos (h.2.2.1 x)).le
+  have hε := eps_bound hη
+  rw [← LinearSieveConst.ff_eq_sieveSmallF0 hu2.le hu6]
+  refine le_trans ?_ core
+  have hm : X x * LinearSieve.sieveV δ (P x) * (ff u - η / 3 - η / 3) ≤
+      X x * LinearSieve.sieveV δ (P x) *
+        (ff (Real.log (y x ^ u / (4 : ℝ) ^ ⌊wOf C η⌋₊) / Real.log (2 * y x)) -
+          29600 * epsOf η) :=
+    mul_le_mul_of_nonneg_left (by linarith) hXV
+  nlinarith
+
+/-- **The lower bound at `u = 2`** (§39.1 item 7, fourth case): `2e^γ·sieveSmallF0(2) = 0`,
+so the bound is `X·V·(−η) ⩽ S`, which holds since `S ⩾ 0` and `X·V ⩾ 0`. -/
+theorem eventually_lower_two (h : LinearSieve.LinearSieveHyp N a P δ X y 2 C) {η : ℝ}
+    (hη : 0 < η) :
+    ∀ᶠ x in atTop, X x * LinearSieve.sieveV δ (P x) *
+        (2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveSmallF0 2 - η) ≤
+      LinearSieve.siftedSum (a x) (N x) (P x) := by
+  filter_upwards [h.2.2.2.2.2.2.1.eventually_gt_atTop 0] with x hX
+  rw [← LinearSieveConst.ff_eq_sieveSmallF0 le_rfl (by norm_num), LinearSieveFF.ff_two_eq_zero]
+  have hXV : 0 ≤ X x * LinearSieve.sieveV δ (P x) :=
+    mul_nonneg hX.le (sieveV_pos (h.2.2.1 x)).le
+  have hS : 0 ≤ LinearSieve.siftedSum (a x) (N x) (P x) :=
+    Finset.sum_nonneg fun n _ => h.1 x n
+  nlinarith
+
+end Family
+
 end LinearSieveProof
 
 end PsiQ2
