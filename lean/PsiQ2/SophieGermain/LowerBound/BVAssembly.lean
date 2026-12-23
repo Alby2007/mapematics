@@ -938,6 +938,288 @@ theorem sum_maxDiscrepancy_mangoldtSeq_le (x Q : ℕ) (U V L κ : ℝ) (hx : 2 �
 
 end ExplicitAssembly
 
+section Eventual
+
+/-! ## WS3 Eventual inequalities, each with an explicit threshold -/
+
+/-- `√(e^a) = e^{a/2}`. -/
+theorem sqrt_exp_eq (a : ℝ) : Real.sqrt (Real.exp a) = Real.exp (a / 2) := by
+  have h : Real.exp a = (Real.exp (a / 2)) ^ 2 := by
+    rw [sq, ← Real.exp_add, add_halves]
+  rw [h, Real.sqrt_sq (Real.exp_pos _).le]
+
+/-- **Eventual inequality 1** (threshold `x ≥ e^{16}`) — for
+`U = V = e^{√(log x)}`, the source's parameter choice (book page 286),
+`U·V ≤ √x`. -/
+theorem exp_sqrt_log_mul_self_le_sqrt (x : ℝ) (hx : Real.exp 16 ≤ x) :
+    Real.exp (Real.sqrt (Real.log x)) * Real.exp (Real.sqrt (Real.log x)) ≤ Real.sqrt x := by
+  have hx0 : 0 < x := (Real.exp_pos 16).trans_le hx
+  have hl : 16 ≤ Real.log x := (Real.le_log_iff_exp_le hx0).mpr hx
+  have hs := Real.sqrt_nonneg (Real.log x)
+  have hss : Real.sqrt (Real.log x) * Real.sqrt (Real.log x) = Real.log x :=
+    Real.mul_self_sqrt (by linarith)
+  have h4 : 4 ≤ Real.sqrt (Real.log x) := by nlinarith
+  rw [← Real.exp_add]
+  conv_rhs => rw [← Real.exp_log hx0, sqrt_exp_eq]
+  apply Real.exp_le_exp.mpr
+  nlinarith
+
+/-- **Eventual inequality 2** — `t^n ≤ e^{√t/2}` once `8n ≤ t^{1/4}`. With
+`t = log x` this is the threshold `log x ≥ (8n)⁴` (see
+`le_sqrt_sqrt_of_pow_four_le`), used to absorb the factor
+`x/√U = x·e^{−√(log x)/2}`. -/
+theorem rpow_le_exp_sqrt_half (n t : ℝ) (hn : 0 ≤ n) (ht : 0 < t)
+    (h8 : 8 * n ≤ Real.sqrt (Real.sqrt t)) : t ^ n ≤ Real.exp (Real.sqrt t / 2) := by
+  have hs0 : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht
+  have hr0 : 0 < Real.sqrt (Real.sqrt t) := Real.sqrt_pos.mpr hs0
+  have hrr : Real.sqrt (Real.sqrt t) * Real.sqrt (Real.sqrt t) = Real.sqrt t :=
+    Real.mul_self_sqrt hs0.le
+  have hst : Real.sqrt t * Real.sqrt t = t := Real.mul_self_sqrt ht.le
+  have hlogr : Real.log (Real.sqrt (Real.sqrt t)) ≤ Real.sqrt (Real.sqrt t) - 1 :=
+    Real.log_le_sub_one_of_pos hr0
+  have hlogs : Real.log (Real.sqrt t) = 2 * Real.log (Real.sqrt (Real.sqrt t)) := by
+    conv_lhs => rw [← hrr]
+    rw [Real.log_mul hr0.ne' hr0.ne']
+    ring
+  have hlogt : Real.log t = 2 * Real.log (Real.sqrt t) := by
+    conv_lhs => rw [← hst]
+    rw [Real.log_mul hs0.ne' hs0.ne']
+    ring
+  rw [Real.rpow_def_of_pos ht]
+  apply Real.exp_le_exp.mpr
+  rw [hlogt, hlogs]
+  have h2 : n * Real.log (Real.sqrt (Real.sqrt t)) ≤ n * Real.sqrt (Real.sqrt t) :=
+    mul_le_mul_of_nonneg_left (by linarith) hn
+  have h3 : 8 * n * Real.sqrt (Real.sqrt t) ≤
+      Real.sqrt (Real.sqrt t) * Real.sqrt (Real.sqrt t) :=
+    mul_le_mul_of_nonneg_right h8 hr0.le
+  nlinarith
+
+/-- `(8n)⁴ ≤ t` gives `8n ≤ t^{1/4}`. -/
+theorem le_sqrt_sqrt_of_pow_four_le (n t : ℝ) (hn : 0 ≤ n) (h : (8 * n) ^ 4 ≤ t) :
+    8 * n ≤ Real.sqrt (Real.sqrt t) := by
+  have h1 : Real.sqrt ((8 * n) ^ 4) = (8 * n) ^ 2 := by
+    rw [show (8 * n) ^ 4 = ((8 * n) ^ 2) ^ 2 by ring]
+    exact Real.sqrt_sq (by positivity)
+  have h2 : Real.sqrt ((8 * n) ^ 2) = 8 * n := Real.sqrt_sq (by linarith)
+  calc 8 * n = Real.sqrt (Real.sqrt ((8 * n) ^ 4)) := by rw [h1, h2]
+    _ ≤ Real.sqrt (Real.sqrt t) := Real.sqrt_le_sqrt (Real.sqrt_le_sqrt h)
+
+/-- `1 + log Q ≤ 2 log x` for `Q ≤ x` and `log x ≥ 1`. -/
+theorem one_add_log_le_two_log (x Q : ℕ) (hQx : Q ≤ x) (hl : 1 ≤ Real.log x) :
+    1 + Real.log (Q : ℝ) ≤ 2 * Real.log x := by
+  have := log_natCast_le_log_natCast hQx
+  linarith
+
+end Eventual
+
+section Endpoint
+
+/-! ## WS3 The conditional Bombieri–Vinogradov theorem -/
+
+/-- **Bombieri–Vinogradov for `Λ`, conditional on the small-conductor input.**
+
+**Conditional.** The one hypothesis is `smallConductorInput_obligation`
+(`KFrameInterface.lean`, frozen at Brief 60): the bound
+`S_r(x, χ) ≪_{A,C} x/(log x)^A` for moduli `q ≤ (log x)^C`, every character
+and every `r ≤ x`, which in the source (Koukoulopoulos, Theorem 26.4, book
+page 281) is a consequence of the Siegel–Walfisz theorem. The project has not
+proved it and does not claim it; it is used only as the hypothesis `h`.
+
+**Statement.** For every `A ≥ 1` there are `B, K > 0` and `x₀` such that for
+`x ≥ x₀` and `Q ≤ √x/(log x)^B`,
+`Σ_{q≤Q} max_{y≤x} max_{(a,q)=1} |Δ_Λ(y; q, a)| ≤ K·x/(log x)^A`,
+with `Δ_Λ(y; q, a) = Σ_{n≤y, n≡a (q)} Λ(n) − (1/φ(q)) Σ_{n≤y, (n,q)=1} Λ(n)`,
+the source's form (26.5) (book page 279); `B = A + 3`, the source's
+exponent. The maximum runs over all `y ≤ x`; `y < √x` is bounded by
+Chebyshev's estimate.
+
+**What this is and is not.** It is a statement about the distribution of
+primes in progressions on average, *given* the hypothesis; without it nothing
+about primes in progressions is proved here. It is not the Sophie Germain
+conjecture and not evidence for it. It does not discharge
+`wellFactorableBV_obligation`, `typeI_obligation` or any Chen-chain input.
+The Brun survivor lower bound remains the project's only unconditional
+lower-bound result. -/
+theorem bombieriVinogradov_of_smallConductorInput
+    (h : smallConductorInput_obligation) :
+    ∀ A : ℝ, 1 ≤ A → ∃ B K : ℝ, 0 < K ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ Q : ℕ, (Q : ℝ) ≤ Real.sqrt x / (Real.log x) ^ B →
+        ∑ q ∈ Finset.Icc 1 Q, maxDiscrepancy mangoldtSeq x q ≤
+          K * x / (Real.log x) ^ A := by
+  intro A hA
+  obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = A + 5 := ⟨_, rfl⟩
+  obtain ⟨A', hA'def⟩ : ∃ A' : ℝ, A' = A + C + 1 := ⟨_, rfl⟩
+  obtain ⟨K₀, hK₀, x₁, hx₁⟩ := h A' C (by linarith) (by linarith)
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  have he : 0 < Real.exp 1 := Real.exp_pos 1
+  refine ⟨A + 3, 2 * (Real.log 4 + 4) + 3 + 2 * Real.exp 1 * (K₀ + 32400) +
+    43200 * Real.exp 1, by nlinarith, max x₁ ⌈Real.exp ((8 * C) ^ 4)⌉₊, ?_⟩
+  intro x hx Q hQ
+  -- the threshold
+  have hx1 : x₁ ≤ x := le_of_max_le_left hx
+  have hxe : Real.exp ((8 * C) ^ 4) ≤ (x : ℝ) :=
+    (Nat.le_ceil _).trans (by exact_mod_cast le_of_max_le_right hx)
+  have hx0 : (0 : ℝ) < x := (Real.exp_pos _).trans_le hxe
+  obtain ⟨ℓ, hℓdef⟩ : ∃ ℓ : ℝ, ℓ = Real.log (x : ℝ) := ⟨_, rfl⟩
+  have hℓC : (8 * C) ^ 4 ≤ ℓ := by rw [hℓdef]; exact (Real.le_log_iff_exp_le hx0).mpr hxe
+  have h16 : (16 : ℝ) ≤ (8 * C) ^ 4 := by
+    calc (16 : ℝ) = 2 ^ 4 := by norm_num
+      _ ≤ (8 * C) ^ 4 := pow_le_pow_left₀ (by norm_num) (by linarith) 4
+  have hℓ16 : 16 ≤ ℓ := h16.trans hℓC
+  have hℓ1 : 1 ≤ ℓ := by linarith
+  have hℓ0 : 0 < ℓ := by linarith
+  have hxe16 : Real.exp 16 ≤ (x : ℝ) := (Real.exp_le_exp.mpr h16).trans hxe
+  have hx2 : 2 ≤ x := by
+    have : (2 : ℝ) ≤ x := by
+      have := Real.add_one_le_exp 16
+      linarith
+    exact_mod_cast this
+  have hsqx : Real.sqrt x ≤ (x : ℝ) := by
+    have hx1r : (1 : ℝ) ≤ x := by
+      have : (2 : ℝ) ≤ x := by exact_mod_cast hx2
+      linarith
+    calc Real.sqrt x ≤ Real.sqrt ((x : ℝ) * x) := Real.sqrt_le_sqrt (by nlinarith)
+      _ = x := Real.sqrt_mul_self hx0.le
+  rw [← hℓdef] at hQ
+  rw [← hℓdef]
+  -- the parameters U = V = u = e^{√log x}, L = (log x)^C, κ
+  obtain ⟨u, hudef⟩ : ∃ u : ℝ, u = Real.exp (Real.sqrt ℓ) := ⟨_, rfl⟩
+  have hu1 : 1 ≤ u := by rw [hudef]; exact Real.one_le_exp (Real.sqrt_nonneg _)
+  have huu : u * u ≤ Real.sqrt x := by
+    rw [hudef, hℓdef]; exact exp_sqrt_log_mul_self_le_sqrt x hxe16
+  have husx : u ≤ Real.sqrt x := (le_mul_of_one_le_right (by linarith) hu1).trans huu
+  have hux : u ≤ (x : ℝ) := husx.trans hsqx
+  have hLp : 0 < ℓ ^ C := Real.rpow_pos_of_pos hℓ0 C
+  have hL1 : 1 ≤ ℓ ^ C := Real.one_le_rpow hℓ1 (by linarith)
+  have hAp : 0 < ℓ ^ A := Real.rpow_pos_of_pos hℓ0 A
+  have hA'p : 0 < ℓ ^ A' := Real.rpow_pos_of_pos hℓ0 A'
+  have hκ0 : 0 ≤ K₀ * x / ℓ ^ A' := div_nonneg (mul_nonneg hK₀.le hx0.le) hA'p.le
+  -- Q ≤ x
+  have hB1 : 1 ≤ ℓ ^ (A + 3) := Real.one_le_rpow hℓ1 (by linarith)
+  have hQs : (Q : ℝ) ≤ Real.sqrt x := hQ.trans (div_le_self (Real.sqrt_nonneg _) hB1)
+  have hQx : Q ≤ x := by exact_mod_cast hQs.trans hsqx
+  -- the small-conductor input
+  have hsmall : ∀ d m : ℕ, 1 ≤ d → (d : ℝ) ≤ ℓ ^ C → m ≤ Q →
+      ∀ ξ : DirichletCharacter ℂ d,
+        windowedMaxRestricted d x (lambdaFlat u u) ξ m ≤ K₀ * x / ℓ ^ A' := by
+    intro d m hd hdL hmQ ξ
+    have hV : Real.exp (Real.sqrt (Real.log x)) ≤ u := by rw [hudef, hℓdef]
+    have hdL' : (d : ℝ) ≤ Real.log x ^ C := by rw [← hℓdef]; exact hdL
+    have hb := hx₁ x hx1 u u hu1 hux hV hux d hd hdL' ξ m (hmQ.trans hQx)
+    rw [← hℓdef] at hb
+    exact hb
+  have hmain := sum_maxDiscrepancy_mangoldtSeq_le x Q u u (ℓ ^ C) (K₀ * x / ℓ ^ A') hx2 hQx
+    hu1 hux hu1 hux hL1 hκ0 hsmall
+  rw [← hℓdef] at hmain
+  -- powers of ℓ
+  have hpow3 : ℓ ^ (A + 3) = ℓ ^ A * ℓ ^ 3 := by
+    rw [Real.rpow_add hℓ0, show ((3 : ℝ)) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  have hpowC : ℓ ^ C = ℓ ^ A * ℓ ^ 5 := by
+    rw [hCdef, Real.rpow_add hℓ0, show ((5 : ℝ)) = ((5 : ℕ) : ℝ) by norm_num,
+      Real.rpow_natCast]
+  have hpowA' : ℓ ^ A' = ℓ ^ A * ℓ ^ C * ℓ := by
+    rw [hA'def, Real.rpow_add hℓ0, Real.rpow_add hℓ0, Real.rpow_one]
+  -- the facts in terms of W = x/(log x)^A
+  have hsq : Real.sqrt x * Real.sqrt x = (x : ℝ) := Real.mul_self_sqrt hx0.le
+  have hF1 : (Q : ℝ) * Real.sqrt x * ℓ ^ 3 ≤ (x : ℝ) / ℓ ^ A := by
+    have hpos : 0 < ℓ ^ A * ℓ ^ 3 := mul_pos hAp (pow_pos hℓ0 3)
+    have hQ' : (Q : ℝ) ≤ Real.sqrt x / (ℓ ^ A * ℓ ^ 3) := by rw [← hpow3]; exact hQ
+    have h1 := (le_div_iff₀ hpos).mp hQ'
+    rw [le_div_iff₀ hAp]
+    calc (Q : ℝ) * Real.sqrt x * ℓ ^ 3 * ℓ ^ A = (Q * (ℓ ^ A * ℓ ^ 3)) * Real.sqrt x := by ring
+      _ ≤ Real.sqrt x * Real.sqrt x := mul_le_mul_of_nonneg_right h1 (Real.sqrt_nonneg _)
+      _ = x := hsq
+  have hQsx0 : 0 ≤ (Q : ℝ) * Real.sqrt x := mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
+  have hℓ3 : 1 ≤ ℓ ^ 3 := one_le_pow₀ hℓ1
+  have hℓℓ3 : ℓ ≤ ℓ ^ 3 := by
+    have h1 : ℓ ≤ ℓ * ℓ := le_mul_of_one_le_right hℓ0.le hℓ1
+    have h2 : ℓ * ℓ ≤ ℓ * ℓ * ℓ := le_mul_of_one_le_right (mul_pos hℓ0 hℓ0).le hℓ1
+    calc ℓ ≤ ℓ * ℓ * ℓ := h1.trans h2
+      _ = ℓ ^ 3 := by ring
+  have hF1a : (Q : ℝ) * Real.sqrt x ≤ (x : ℝ) / ℓ ^ A := by
+    have := mul_le_mul_of_nonneg_left hℓ3 hQsx0
+    linarith
+  have hF1b : (Q : ℝ) * Real.sqrt x * ℓ ≤ (x : ℝ) / ℓ ^ A := by
+    have := mul_le_mul_of_nonneg_left hℓℓ3 hQsx0
+    linarith
+  have hF2 : ℓ ^ 5 * x / ℓ ^ C = (x : ℝ) / ℓ ^ A := by
+    rw [hpowC, div_eq_div_iff (mul_pos hAp (pow_pos hℓ0 5)).ne' hAp.ne']
+    ring
+  have hsu : Real.sqrt u = Real.exp (Real.sqrt ℓ / 2) := by rw [hudef]; exact sqrt_exp_eq _
+  have hE2 : ℓ ^ C ≤ Real.exp (Real.sqrt ℓ / 2) :=
+    rpow_le_exp_sqrt_half C ℓ (by linarith) hℓ0
+      (le_sqrt_sqrt_of_pow_four_le C ℓ (by linarith) hℓC)
+  have hF3 : ℓ ^ 5 * x / Real.sqrt u ≤ (x : ℝ) / ℓ ^ A := by
+    rw [hsu, ← hF2]
+    exact div_le_div_of_nonneg_left (mul_nonneg (pow_nonneg hℓ0.le 5) hx0.le) hLp hE2
+  have hF4 : ℓ * ℓ ^ C * (K₀ * x / ℓ ^ A') = K₀ * ((x : ℝ) / ℓ ^ A) := by
+    have hne1 : ℓ ≠ 0 := hℓ0.ne'
+    have hne2 : ℓ ^ A ≠ 0 := hAp.ne'
+    have hne3 : ℓ ^ C ≠ 0 := hLp.ne'
+    rw [hpowA']
+    field_simp
+  -- the three groups of terms
+  have hc4 : 0 ≤ Real.log 4 + 4 := by linarith
+  have hP1 : (Q : ℝ) * ((Real.log 4 + 4) * Real.sqrt x +
+      ((Real.log 4 + 4) * u + 3 * (u * u) * ℓ)) ≤
+        (2 * (Real.log 4 + 4) + 3) * ((x : ℝ) / ℓ ^ A) := by
+    have h1 : (Real.log 4 + 4) * u ≤ (Real.log 4 + 4) * Real.sqrt x :=
+      mul_le_mul_of_nonneg_left husx hc4
+    have h2 : 3 * (u * u) * ℓ ≤ 3 * Real.sqrt x * ℓ :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left huu (by norm_num)) hℓ0.le
+    have hin : (Real.log 4 + 4) * Real.sqrt x + ((Real.log 4 + 4) * u + 3 * (u * u) * ℓ) ≤
+        2 * (Real.log 4 + 4) * Real.sqrt x + 3 * Real.sqrt x * ℓ := by linarith
+    have h3 := mul_le_mul_of_nonneg_left hin (Nat.cast_nonneg Q : (0 : ℝ) ≤ Q)
+    have h4 := mul_le_mul_of_nonneg_left hF1a (by linarith : 0 ≤ 2 * (Real.log 4 + 4))
+    have h5 := mul_le_mul_of_nonneg_left hF1b (by norm_num : (0 : ℝ) ≤ 3)
+    have e : (Q : ℝ) * (2 * (Real.log 4 + 4) * Real.sqrt x + 3 * Real.sqrt x * ℓ) =
+        2 * (Real.log 4 + 4) * ((Q : ℝ) * Real.sqrt x) + 3 * ((Q : ℝ) * Real.sqrt x * ℓ) := by
+      ring
+    have e2 : (2 * (Real.log 4 + 4) + 3) * ((x : ℝ) / ℓ ^ A) =
+        2 * (Real.log 4 + 4) * ((x : ℝ) / ℓ ^ A) + 3 * ((x : ℝ) / ℓ ^ A) := by ring
+    rw [e2]
+    rw [e] at h3
+    exact h3.trans (add_le_add h4 h5)
+  have hsu0 : 0 ≤ Real.sqrt u := Real.sqrt_nonneg _
+  have t1 : 0 ≤ ℓ ^ C * (K₀ * x / ℓ ^ A') := mul_nonneg hLp.le hκ0
+  have t2 : 0 ≤ 2 * (x : ℝ) / ℓ ^ C := div_nonneg (by positivity) hLp.le
+  have t3 : 0 ≤ 2 * (x : ℝ) / Real.sqrt u := div_nonneg (by positivity) hsu0
+  have t4 : 0 ≤ 1800 * ℓ ^ 3 * (3 * ℓ) :=
+    mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hℓ0.le 3)) (by linarith)
+  set G := ℓ ^ C * (K₀ * x / ℓ ^ A') + 1800 * ℓ ^ 3 * (3 * ℓ) *
+    (2 * x / ℓ ^ C + 2 * x / Real.sqrt u + 2 * x / Real.sqrt u) with hGdef
+  have hG0 : 0 ≤ G := add_nonneg t1 (mul_nonneg t4 (add_nonneg (add_nonneg t2 t3) t3))
+  have hG : ℓ * G ≤ K₀ * ((x : ℝ) / ℓ ^ A) + 32400 * ((x : ℝ) / ℓ ^ A) := by
+    have e : ℓ * G = ℓ * ℓ ^ C * (K₀ * x / ℓ ^ A') + 10800 * (ℓ ^ 5 * x / ℓ ^ C) +
+        21600 * (ℓ ^ 5 * x / Real.sqrt u) := by
+      rw [hGdef]; ring
+    rw [e, hF4, hF2]
+    linarith
+  have hlogQ : 1 + Real.log (Q : ℝ) ≤ 2 * ℓ := by
+    rw [hℓdef]; exact one_add_log_le_two_log x Q hQx (by rw [← hℓdef]; exact hℓ1)
+  have hP2 : Real.exp 1 * (1 + Real.log (Q : ℝ)) * G ≤
+      2 * Real.exp 1 * (K₀ + 32400) * ((x : ℝ) / ℓ ^ A) := by
+    calc Real.exp 1 * (1 + Real.log (Q : ℝ)) * G ≤ Real.exp 1 * (2 * ℓ) * G :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hlogQ he.le) hG0
+      _ = 2 * Real.exp 1 * (ℓ * G) := by ring
+      _ ≤ 2 * Real.exp 1 * (K₀ * ((x : ℝ) / ℓ ^ A) + 32400 * ((x : ℝ) / ℓ ^ A)) :=
+          mul_le_mul_of_nonneg_left hG (by positivity)
+      _ = _ := by ring
+  have hP3 : 1800 * ℓ ^ 3 * (8 * Real.sqrt x) * (3 * Real.exp 1 * Q) ≤
+      43200 * Real.exp 1 * ((x : ℝ) / ℓ ^ A) := by
+    have e : 1800 * ℓ ^ 3 * (8 * Real.sqrt x) * (3 * Real.exp 1 * Q) =
+        43200 * Real.exp 1 * ((Q : ℝ) * Real.sqrt x * ℓ ^ 3) := by ring
+    rw [e]
+    exact mul_le_mul_of_nonneg_left hF1 (by positivity)
+  calc _ ≤ _ := hmain
+    _ ≤ (2 * (Real.log 4 + 4) + 3) * ((x : ℝ) / ℓ ^ A) +
+          2 * Real.exp 1 * (K₀ + 32400) * ((x : ℝ) / ℓ ^ A) +
+          43200 * Real.exp 1 * ((x : ℝ) / ℓ ^ A) := add_le_add (add_le_add hP1 hP2) hP3
+    _ = _ := by ring
+
+end Endpoint
+
 end BVAssembly
 
 end
