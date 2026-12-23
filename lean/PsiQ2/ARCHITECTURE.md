@@ -819,6 +819,20 @@ deliverables:
 `Audit/ObligationAuditBrief80.lean` lists the headlines for the obligation audit, one
 list per deliverable.
 
+`LinearSieveMain.lean` (Brief 81, unconditional) is the fifth stage (D1–D5 of §34.2).
+It defines `Vb` (`V(u) = ∏_{p<u}(1 − δ(p))`), the weighted sum `Psi`, `Tn`, `tauSeq`
+and `phiFn`:
+- D1: `rosserAdm_scale`, `rosserG_insert`, `Psi_insert`, `sum_delta_Vb`,
+  `rosserG_eq_sub_Psi`, `rosserG_upper_eq`, `rosserG_lower_eq`;
+- D2: `Tn_succ`, `Tn_one`, `Tn_one_eq`, `Tn_one_eq_zero`;
+- D3: `partial_summation_claim` (the induction on the number of primes in `[t, z)`),
+  `partial_summation_core`, `integral_density`, `integral_J_step`, `partial_summation`;
+- D4: `sum_tauSeq_le`, `hfn_antitone`, `integral_phiFn_le`, `range_even`, `range_odd`,
+  `Tn_succ_le`, `star_bound`, `caseA_alg`, `caseB_alg`, `Tn_one_le`, `Tn_le`;
+- D5: `rosserG_upper_le`, `rosserG_lower_ge`, with `C = 29600`.
+`Audit/ObligationAuditBrief81.lean` lists the headlines for the obligation audit, one
+list per deliverable.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

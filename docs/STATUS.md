@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 80.
+Sophie Germain paper. It is a living document, current at Brief 81.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -203,6 +203,23 @@ about primes by itself.
 - These are the fourth stage of the proof of `linearSieve_obligation`, which
   **stays open**. The main terms and the assembly are later work
   (`docs/linear_sieve_plan.md`).
+
+**The main terms `G±` (Brief 81).** Unconditional: sieve inequalities for any finite
+set `P` of primes and any density `0 ⩽ δ < 1` satisfying an explicit `(1 + ε)`
+dimension condition, which appears as a hypothesis, as in a textbook lemma.
+
+- `rosserG_upper_eq`, `rosserG_lower_eq`
+  (`SophieGermain/LowerBound/LinearSieveMain.lean`): `G⁺ = V(z) + Σ_{n odd} T_n` and
+  `G⁻ = V(z) − Σ_{n even} T_n`, finite sums; `Tn_succ`, `Tn_one_eq`: the recursion and
+  `T₁ = V(D^{1/3}) − V(z)` for `s ⩽ 3`.
+- `partial_summation` (same file): Nathanson's Lemma 9.8, with the hypothesis
+  `Φ(w) ⩾ 0` that [B20] omits.
+- `Tn_le` (same file): `T_n ⩽ V(z)(f_n(s) + ε·τ_n·e²h(s))` for both parities, for
+  `0 ⩽ ε ⩽ 1/150`, with `Σ τ_n ⩽ 29600` (`sum_tauSeq_le`).
+- `rosserG_upper_le`, `rosserG_lower_ge` (same file): `G⁺ ⩽ V(z)(𝔽(s) + 29600ε)` for
+  `s ⩾ 1` and `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)` for `s ⩾ 2`.
+- These are the fifth stage of the proof of `linearSieve_obligation`, which
+  **stays open**. The assembly is Brief 82 (`docs/linear_sieve_plan.md`).
 
 **The margin with explicit densities, the dyadic decomposition and the
 exceptions (Brief 75).** Unconditional.
@@ -476,6 +493,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
 | (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
 | (Brief 80, not yet in the paper) | `qfun_one_eq`, `Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` | none |
+| (Brief 81, not yet in the paper) | `rosserG_upper_eq`, `rosserG_lower_eq`, `Tn_succ`, `Tn_one_eq`, `partial_summation`, `sum_tauSeq_le`, `Tn_le`, `rosserG_upper_le`, `rosserG_lower_ge` | none |
 | (Brief 79, not yet in the paper) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` | none |
 | (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
 

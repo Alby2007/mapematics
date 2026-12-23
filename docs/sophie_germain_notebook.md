@@ -3022,6 +3022,38 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 81 — the linear sieve, part 5: the main terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`
+
+**Unconditional: for a finite set `P` of primes below `z`, a density `0 ⩽ δ < 1` with
+the `(1 + ε)` dimension condition and `0 ⩽ ε ⩽ 1/150`,
+`G⁺ ⩽ V(z)(𝔽(s) + 29600ε)` for `s ⩾ 1` and `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)` for `s ⩾ 2`**
+(`rosserG_upper_le`, `rosserG_lower_ge`, from `rosserG_upper_eq`, `rosserG_lower_eq`,
+`Tn_succ`, `Tn_one_eq`, `partial_summation` and `Tn_le`).
+
+The honesty frame, in full:
+- No obligation changes status. `linearSieve_obligation` stays open; this is
+  the fifth stage (D1–D5) of its proof.
+- These are sieve inequalities under explicit hypotheses on `δ` (the dimension
+  condition is a hypothesis of each theorem, not an obligation). They say nothing
+  yet about sifted sets of integers; the assembly is Brief 82.
+- The derivations of D1–D5 are the builder's (§38.1), following [L] (4.3)–(4.4),
+  [BJS] (28) and Lemma 11, and [B20] Lemma 7 at the page; Lean checks them.
+- The `P₂` endpoint for `2p + 1` is still conditional on
+  `linearSieve_obligation` and `siegelWalfisz_obligation`, neither proved here.
+- Nothing here is new, nothing here is about Sophie Germain primes, and the
+  Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§38.1): the paper derivations of D1–D5; exact rational checks of D1 and D2
+  in 12 cases and a numerical check of D3 (`scripts/linear_sieve_main_check.py`,
+  evidence only).
+- **WS1–WS4** (`LinearSieveMain.lean`, 1542 lines, unconditional): D1 and D2, D3, the
+  `τ_n` and D4, D5 (§38.2). The recursion removes the largest prime, and D3 needs
+  `Φ(w) ⩾ 0` (§38.3).
+- **The constant for Brief 82** is `C = 29600`.
+- **Audit**: 21 headlines in `Audit/ObligationAuditBrief81.lean`, grouped by
+  deliverable, all with no premises. No status changed.
+
 ## Brief 80 — the linear sieve, part 4: the constant `A = 2e^γ`, and the match with the registered closed forms
 
 **Unconditional: `A = 3𝔽(3) = 2e^γ`, and `𝔽 = 2e^γ·F₀` on `[1, 5]` and

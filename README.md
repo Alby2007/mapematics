@@ -16,12 +16,13 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 80**, the linear sieve, part 4: the constant
-`A = 2e^γ`, and the match with the registered closed forms. The proof of the
+The latest frozen brief is **Brief 81**, the linear sieve, part 5: the main
+terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`. The proof of the
 linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
-(Brief 78), the functions `𝔽`, `𝕗` (Brief 79) and the constant `2e^γ` with the
-closed forms (Brief 80) are machine-checked, unconditionally, and
-`linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
+(Brief 78), the functions `𝔽`, `𝕗` (Brief 79), the constant `2e^γ` with the
+closed forms (Brief 80) and the main terms with `C = 29600` (Brief 81) are
+machine-checked, unconditionally, and `linearSieve_obligation` remains open.
+Its local tag is `brief-81`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the

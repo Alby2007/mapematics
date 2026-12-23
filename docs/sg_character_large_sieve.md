@@ -9263,3 +9263,75 @@ values:
 
 Neither stop rule applies: D1 and D2 hold exactly, and D4 closes for both parities
 with the stated ranges.
+
+### §38.2 The endpoints, by deliverable (WS1–WS4)
+
+All in `lean/PsiQ2/SophieGermain/LowerBound/LinearSieveMain.lean`, namespace
+`PsiQ2.LinearSieveMain`, unconditional, with no premises (the audit lists them in
+`Audit/ObligationAuditBrief81.lean`, one list per deliverable). Definitions:
+`Vb P δ u = ∏_{p∈P, p<u}(1 − δ(p))` (strict inequality), the weighted sum `Psi` of
+§38.1 item 1, `Tn δ P n D z` (the sum over the sets that fail first at position `n`),
+`tauSeq` (`τ₁ = 3`, `τ_{n+2} = 0.9913·τ_{n+1} + 10·0.9607^n`) and
+`phiFn m c t = f_m(t − 1) + c·h(t − 1)`.
+
+**D1.** `rosserG_insert` (G), `Psi_insert` (Ψ), `sum_delta_Vb` (the telescoping
+`Σ_{p∈P, a⩽p<b} δ(p)V(p) = V(a) − V(b)`), `rosserG_eq_sub_Psi`
+(`G_k^D(Q) = ∏_Q(1 − δ) − Ψ_Q(Q, D, k, w_k)`, by induction on the largest element), and,
+for a finite set `P` of primes below `z`:
+- `rosserG_upper_eq : rosserG D 1 δ P = Vb P δ z + Σ_{m < |P|} Tn δ P (2m+1) D z`;
+- `rosserG_lower_eq : rosserG D 0 δ P = Vb P δ z − Σ_{m < |P|} Tn δ P (2m+2) D z`.
+
+**D2.** `Tn_succ : 1 ⩽ n → Tn δ P (n+1) D z = Σ_{p∈P, p<z} [(n+1 odd ⟹ p³ < D)]·δ(p)·Tn δ P n (D/p) p`;
+`Tn_one` (only `B = ∅`); `Tn_one_eq : 1 < D → 1 < z → log D/log z ⩽ 3 →
+Tn δ P 1 D z = Vb P δ (D^{1/3}) − Vb P δ z`; `Tn_one_eq_zero` (`= 0` for
+`log D/log z > 3`).
+
+**D3.** `partial_summation_core`, for any `J` with
+`Φ(a)(log z/log a − log z/log b) ⩽ J(a) − J(b)` on `w ⩽ a ⩽ b ⩽ z`; and
+`partial_summation`: for `0 ⩽ δ < 1` on `P`, `1 < w ⩽ z`, `K ⩾ 1`, the dimension
+condition `V(u) ⩽ K(log z/log u)V(z)` for `1 < u < z`, and `Φ` monotone on `[w, z]`
+with `Φ(w) ⩾ 0`,
+`Σ_{p∈P, w⩽p<z} δ(p)V(p)Φ(p) ⩽ (K − 1)V(z)Φ(z) + K·V(z)·∫_w^z Φ(u)·log z/(u (log u)²) du`.
+
+**The bound on `Σ τ_n`.** `sum_tauSeq_le : ∑ n ∈ range N, tauSeq n ⩽ 29600` for every `N`.
+
+**D4.** `Tn_one_le` (the case `n = 1`, `τ₁ = 3`); `Tn_succ_le` (the recursion with the
+induction hypothesis); `star_bound` ((★), from D3 with `w = 2` and
+`J(u) = (1/s')∫_{s'}^{log D/log u} φ`); `caseA_alg`, `caseB_alg` (the two closing
+inequalities, as statements about reals); and
+- `Tn_le`: for `P` a finite set of primes, `0 ⩽ δ < 1` on `P`, `0 ⩽ ε ⩽ 1/150` and the
+  dimension condition `V(u) ⩽ (1 + ε)(log v/log u)V(v)` for all `1 < u ⩽ v`: for every
+  `n ⩾ 1` and `D, z > 1` with `s = log D/log z ⩾ thr(n)`,
+  `Tn δ P n D z ⩽ V(z)·(f_n(s) + ε·τ_n·e²·h(s))`.
+
+**D5.** With `P` a finite set of primes below `z`, the same `δ`, `ε` and dimension
+condition, and `1 < D`, `1 < z`:
+- `rosserG_upper_le : 1 ⩽ s → rosserG D 1 δ P ⩽ Vb P δ z * (FF s + 29600 * ε)`;
+- `rosserG_lower_ge : 2 ⩽ s → Vb P δ z * (ff s − 29600 * ε) ⩽ rosserG D 0 δ P`.
+
+The constant is the explicit numeral `C = 29600`.
+
+### §38.3 Differences from the expected shapes, and the register
+
+- **The recursion removes the largest prime** of the set, not the smallest (§38.1
+  item 2): the smallest carries the failing condition.
+- **`Φ(w) ⩾ 0` is a hypothesis of D3.** [B20] Lemma 7 omits it, and it is needed
+  (§38.1 item 3). Continuity of `Φ` is not assumed. The dimension condition of the
+  integral form is for `1 < u < z`, as in [B20]; the core takes `u ⩽ z`, and the
+  case `u = z` is automatic for `K ⩾ 1`.
+- **The Stieltjes integral** is the Lebesgue integral with the explicit density
+  `log z/(u (log u)²)`, and the change of variables `t = log D/log u` of D4 is avoided
+  by defining `J` in the variable `t` (§38.1 item 3).
+- **D4 and D5 assume the dimension condition for all pairs `1 < u ⩽ v`**, since the
+  induction uses it with `v` a prime below `z` (and, in case (b), with `v = z`,
+  `u = D^{1/3}`).
+- **Case (b)** is proved by identifying the primes of the recursion at `z`
+  (`p < z`, `p³ < D`) with the primes below `D^{1/3}`, then (★) at `D^{1/3}`, where
+  `s' = 3`.
+- **D4's error term** carries the factor `e²h(s)`; D5 uses only `e²h ⩽ 1`, so the bound
+  of D4 is sharper than what D5 needs.
+- **Size.** `LinearSieveMain.lean` is 1542 lines, below the estimate of 2000–3000.
+- **The register** is unchanged. `linearSieve_obligation` and
+  `siegelWalfisz_obligation` stay open, no obligation changes status, and the `P₂`
+  endpoint for `2p + 1` is still conditional on both. This is the fifth stage
+  (D1–D5) of the proof of the linear sieve; the assembly is Brief 82.

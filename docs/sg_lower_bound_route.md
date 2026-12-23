@@ -1139,6 +1139,19 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ai Bridge note (2026-12-23, Brief 81)
+
+Brief 81 is the fifth stage of the proof of the linear sieve. The main terms of
+Rosser's sieve are machine-checked, unconditionally (`LinearSieveMain.lean`):
+`G⁺ = V(z) + Σ_{n odd} T_n` and `G⁻ = V(z) − Σ_{n even} T_n`, the recursion for
+`T_n`, partial summation (Nathanson's Lemma 9.8, with the hypothesis `Φ(w) ⩾ 0`),
+the induction `T_n ⩽ V(z)(f_n(s) + ετ_n e²h(s))` for `ε ⩽ 1/150`, and
+`G⁺ ⩽ V(z)(𝔽(s) + 29600ε)`, `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)`. The dimension condition is a
+hypothesis of each theorem. No obligation changed status:
+`linearSieve_obligation` and `siegelWalfisz_obligation` stay open, and the `P₂`
+endpoint for `2p + 1` is still conditional on both. Nothing here is new, and
+nothing here is about Sophie Germain primes. Details: §38. Pointer note only.
+
 ### 4.5ah Bridge note (2026-12-23, Brief 80)
 
 Brief 80 is the fourth stage of the proof of the linear sieve. The constant of
