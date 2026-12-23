@@ -899,6 +899,958 @@ theorem rem_sum_le (f : ArithmeticFunction ℂ) (W : ℝ)
 
 end Remainder
 
+section Induction
+
+/-! ## Exercise 14.8 for `F = τ_f`: the induction
+
+`F`, `G` stand for `τ_f` and `Λ_{τ_f}`. The hypotheses used are `|F| ⩽ τ_k`,
+`|G| ⩽ kΛ`, the identity (14.2) for the pair, and the bound
+`|Σ_{a⩽t} G(a)| ⩽ M′ t/(log t)^A` for `t ⩾ 2`. -/
+
+variable {F G : ℕ → ℂ} {k : ℕ}
+
+/-- The exponent `A′ = A − k + 1` of (14.31). -/
+def aExp (k : ℕ) (A : ℝ) : ℝ := A - k + 1
+
+/-- The split parameter `ε = 1/(8(k+1)2^{A′})`. -/
+def epsK (k : ℕ) (A : ℝ) : ℝ := 1 / (8 * ((k : ℝ) + 1) * (2 : ℝ) ^ aExp k A)
+
+/-- The constant of the range `a > N^ε`, where the hypothesis on `G` enters. -/
+def cSec (k : ℕ) (A : ℝ) : ℝ := 2 ^ (k + 1) * (2 / epsK k A) ^ A
+
+/-- The conditions on `N` under which the inductive step closes. -/
+def GoodScale (k : ℕ) (A : ℝ) (N : ℕ) : Prop :=
+  4 ≤ (N : ℝ) ^ epsK k A ∧ 8 * ((7 * (k : ℝ) + 1) * (2 : ℝ) ^ aExp k A) ≤ Real.log N ∧
+    8 * Real.log N ^ aExp k A ≤ Real.log 2 ^ aExp k A * Real.sqrt N ∧
+    Real.log N ^ aExp k A ≤ N
+
+theorem aExp_ge_one (k : ℕ) (A : ℝ) (hA : (k : ℝ) ≤ A) : 1 ≤ aExp k A := by
+  unfold aExp; linarith
+
+theorem epsK_pos (k : ℕ) (A : ℝ) : 0 < epsK k A := by
+  unfold epsK; positivity
+
+theorem epsK_le (k : ℕ) (A : ℝ) (hA : (k : ℝ) ≤ A) : epsK k A ≤ 1 / 8 := by
+  unfold epsK
+  have h2 : (1 : ℝ) ≤ 2 ^ aExp k A :=
+    Real.one_le_rpow (by norm_num) (by linarith [aExp_ge_one k A hA])
+  have hk : (1 : ℝ) ≤ (k : ℝ) + 1 := by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+  rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+  nlinarith
+
+theorem epsK_mul (k : ℕ) (A : ℝ) : (k : ℝ) * epsK k A * 2 ^ aExp k A ≤ 1 / 8 := by
+  unfold epsK
+  have hT : (0 : ℝ) < 2 ^ aExp k A := by positivity
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have heq : (k : ℝ) * (1 / (8 * ((k : ℝ) + 1) * 2 ^ aExp k A)) * 2 ^ aExp k A =
+      k / (8 * ((k : ℝ) + 1)) := by
+    field_simp
+  rw [heq, div_le_div_iff₀ (by positivity) (by norm_num)]
+  linarith
+
+theorem cSec_mul (k : ℕ) (A : ℝ) : cSec k A * (epsK k A / 2) ^ A = 2 ^ (k + 1) := by
+  have hε := epsK_pos k A
+  unfold cSec
+  rw [mul_assoc, ← Real.mul_rpow (by positivity) (by positivity),
+    show 2 / epsK k A * (epsK k A / 2) = (1 : ℝ) by field_simp, Real.one_rpow, mul_one]
+
+theorem cSec_nonneg (k : ℕ) (A : ℝ) : 0 ≤ cSec k A := by
+  have hε := epsK_pos k A
+  unfold cSec; positivity
+
+/-- The trivial bound `|S(N)| ⩽ N(1 + log N)^{k−1}`. -/
+theorem norm_psum_le_trivial (hF : ∀ n, ‖F n‖ ≤ tauK k n) (hk : 1 ≤ k) (N : ℕ) :
+    ‖psum F N‖ ≤ N * (1 + Real.log N) ^ (k - 1) :=
+  (norm_sum_le _ _).trans ((sum_le_sum fun n _ => hF n).trans (sum_tauK_le k hk N))
+
+theorem norm_psum_one_le (hF : ∀ n, ‖F n‖ ≤ tauK k n) : ‖psum F 1‖ ≤ 1 := by
+  rw [psum_one]
+  exact (hF 1).trans (le_of_eq (tauK_isMultiplicative k).map_one)
+
+/-- `t/(log t)^A` decreases when the base of the logarithm is replaced by a smaller one. -/
+theorem div_log_rpow_le {Y t : ℝ} (A : ℝ) (hA : 0 ≤ A) (hY : 1 < Y) (hYt : Y ≤ t) :
+    t / Real.log t ^ A ≤ t / Real.log Y ^ A := by
+  have hlY : 0 < Real.log Y := Real.log_pos hY
+  exact div_le_div_of_nonneg_left (by linarith) (Real.rpow_pos_of_pos hlY A)
+    (Real.rpow_le_rpow hlY.le (Real.log_le_log (by linarith) hYt) hA)
+
+/-- **One inner sum**: `|Σ_{Y<a⩽N/b} G(a)| ⩽ 2M′(N/b)/(log Y)^A`. -/
+theorem norm_sum_Ioc_le (M' A : ℝ) (hM : 0 ≤ M') (hA : 0 ≤ A)
+    (hP : ∀ t : ℕ, 2 ≤ t → ‖∑ a ∈ Ioc 0 t, G a‖ ≤ M' * t / Real.log t ^ A)
+    (N b Y : ℕ) (hY : 2 ≤ Y) :
+    ‖∑ a ∈ Ioc Y (N / b), G a‖ ≤ 2 * M' * ((N : ℝ) / b) / Real.log Y ^ A := by
+  have hY1 : (1 : ℝ) < Y := by exact_mod_cast (by omega : 1 < Y)
+  have hlY : 0 < Real.log Y ^ A := Real.rpow_pos_of_pos (Real.log_pos hY1) A
+  have hNb0 : (0 : ℝ) ≤ (N : ℝ) / b := by positivity
+  rcases le_or_gt (N / b) Y with (h | h)
+  · rw [Ioc_eq_empty (by omega), sum_empty, norm_zero]
+    exact div_nonneg (mul_nonneg (mul_nonneg zero_le_two hM) hNb0) hlY.le
+  have hNb : (Y : ℝ) ≤ ((N / b : ℕ) : ℝ) := by exact_mod_cast h.le
+  have hcast : ((N / b : ℕ) : ℝ) ≤ (N : ℝ) / b := Nat.cast_div_le
+  have heq : ∑ a ∈ Ioc Y (N / b), G a = ∑ a ∈ Ioc 0 (N / b), G a - ∑ a ∈ Ioc 0 Y, G a := by
+    rw [← sum_Ioc_consecutive G (Nat.zero_le Y) h.le, add_sub_cancel_left]
+  rw [heq]
+  refine (norm_sub_le _ _).trans ?_
+  have h1 : ‖∑ a ∈ Ioc 0 (N / b), G a‖ ≤ M' * ((N : ℝ) / b) / Real.log Y ^ A := by
+    refine (hP _ (by omega)).trans ?_
+    rw [mul_div_assoc, mul_div_assoc]
+    exact mul_le_mul_of_nonneg_left ((div_log_rpow_le A hA hY1 hNb).trans
+      (div_le_div_of_nonneg_right hcast hlY.le)) hM
+  have h2 : ‖∑ a ∈ Ioc 0 Y, G a‖ ≤ M' * ((N : ℝ) / b) / Real.log Y ^ A := by
+    refine (hP _ hY).trans ?_
+    rw [mul_div_assoc, mul_div_assoc]
+    exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (hNb.trans hcast) hlY.le) hM
+  have e : 2 * M' * ((N : ℝ) / b) / Real.log Y ^ A =
+      M' * ((N : ℝ) / b) / Real.log Y ^ A + M' * ((N : ℝ) / b) / Real.log Y ^ A := by ring
+  rw [e]
+  exact add_le_add h1 h2
+
+/-- **The range `a > Y`**: `|Σ_{b⩽N} F(b) Σ_{Y<a⩽N/b} G(a)| ⩽ 2M′N(1 + log N)^k/(log Y)^A`.
+This is the only place where `M′` enters, linearly. -/
+theorem second_sum_le (hF : ∀ n, ‖F n‖ ≤ tauK k n) (hk : 1 ≤ k) (M' A : ℝ) (hM : 0 ≤ M')
+    (hA : 0 ≤ A) (hP : ∀ t : ℕ, 2 ≤ t → ‖∑ a ∈ Ioc 0 t, G a‖ ≤ M' * t / Real.log t ^ A)
+    (N Y : ℕ) (hY : 2 ≤ Y) :
+    ‖∑ b ∈ Ioc 0 N, F b * ∑ a ∈ Ioc Y (N / b), G a‖ ≤
+      2 * M' * N * (1 + Real.log N) ^ k / Real.log Y ^ A := by
+  have hY1 : (1 : ℝ) < Y := by exact_mod_cast (by omega : 1 < Y)
+  have hlY : 0 < Real.log Y ^ A := Real.rpow_pos_of_pos (Real.log_pos hY1) A
+  have hc : 0 ≤ 2 * M' * N / Real.log Y ^ A :=
+    div_nonneg (mul_nonneg (mul_nonneg zero_le_two hM) (Nat.cast_nonneg N)) hlY.le
+  refine (norm_sum_le _ _).trans ?_
+  calc ∑ b ∈ Ioc 0 N, ‖F b * ∑ a ∈ Ioc Y (N / b), G a‖
+      ≤ ∑ b ∈ Ioc 0 N, tauK k b * (2 * M' * ((N : ℝ) / b) / Real.log Y ^ A) := by
+        refine sum_le_sum fun b _ => ?_
+        rw [norm_mul]
+        exact mul_le_mul (hF b) (norm_sum_Ioc_le M' A hM hA hP N b Y hY) (norm_nonneg _)
+          (tauK_nonneg k b)
+    _ = 2 * M' * N / Real.log Y ^ A * ∑ b ∈ Ioc 0 N, tauK k b / b := by
+        rw [mul_sum]
+        exact sum_congr rfl fun b _ => by ring
+    _ ≤ 2 * M' * N / Real.log Y ^ A * (1 + Real.log N) ^ k :=
+        mul_le_mul_of_nonneg_left (sum_tauK_div_le k hk N) hc
+    _ = 2 * M' * N * (1 + Real.log N) ^ k / Real.log Y ^ A := by ring
+
+/-- **The range `a ⩽ Y`**, by the inductive hypothesis at `N/a`. -/
+theorem first_sum_le (hG : ∀ n, ‖G n‖ ≤ k * Λ n) (A' B L : ℝ) (hA' : 0 ≤ A') (hB : 0 ≤ B)
+    (hL : 0 < L) (N Y : ℕ) (hY : 1 ≤ Y)
+    (hlow : ∀ a ∈ Ioc 0 Y, 2 ≤ a → 2 ≤ N / a ∧ N / a < N ∧ L ≤ Real.log ((N / a : ℕ) : ℝ))
+    (IH : ∀ m, 2 ≤ m → m < N → ‖psum F m‖ ≤ B * m / Real.log m ^ A') :
+    ‖∑ a ∈ Ioc 0 Y, G a * psum F (N / a)‖ ≤
+      k * B * N * (Real.log Y + (Real.log 4 + 4)) / L ^ A' := by
+  have hLA : 0 < L ^ A' := Real.rpow_pos_of_pos hL A'
+  have hc : 0 ≤ k * B * N / L ^ A' :=
+    div_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg k) hB) (Nat.cast_nonneg N)) hLA.le
+  have hterm : ∀ a ∈ Ioc 0 Y, ‖G a * psum F (N / a)‖ ≤ k * B * N / L ^ A' * (Λ a / a) := by
+    intro a ha
+    rw [norm_mul]
+    rcases Nat.lt_or_ge a 2 with (h1 | h2)
+    · have : a = 1 := by have := (mem_Ioc.mp ha).1; omega
+      subst this
+      have hG1 : ‖G 1‖ = 0 := le_antisymm (by simpa using hG 1) (norm_nonneg _)
+      simp [hG1]
+    obtain ⟨hNa2, hNaN, hLa⟩ := hlow a ha h2
+    have hlogpos : 0 < Real.log ((N / a : ℕ) : ℝ) := hL.trans_le hLa
+    have hden : L ^ A' ≤ Real.log ((N / a : ℕ) : ℝ) ^ A' := Real.rpow_le_rpow hL.le hLa hA'
+    have hcast : ((N / a : ℕ) : ℝ) ≤ (N : ℝ) / a := Nat.cast_div_le
+    have hS : ‖psum F (N / a)‖ ≤ B * ((N : ℝ) / a) / L ^ A' := by
+      refine (IH _ hNa2 hNaN).trans ?_
+      calc B * ((N / a : ℕ) : ℝ) / Real.log ((N / a : ℕ) : ℝ) ^ A'
+          ≤ B * ((N : ℝ) / a) / Real.log ((N / a : ℕ) : ℝ) ^ A' :=
+            div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hcast hB)
+              (Real.rpow_pos_of_pos hlogpos _).le
+        _ ≤ B * ((N : ℝ) / a) / L ^ A' :=
+            div_le_div_of_nonneg_left (mul_nonneg hB (by positivity)) hLA hden
+    calc ‖G a‖ * ‖psum F (N / a)‖ ≤ (k * Λ a) * (B * ((N : ℝ) / a) / L ^ A') :=
+          mul_le_mul (hG a) hS (norm_nonneg _)
+            (mul_nonneg (Nat.cast_nonneg k) vonMangoldt_nonneg)
+      _ = k * B * N / L ^ A' * (Λ a / a) := by ring
+  refine (norm_sum_le _ _).trans ((sum_le_sum hterm).trans ?_)
+  rw [← mul_sum]
+  calc k * B * N / L ^ A' * ∑ a ∈ Ioc 0 Y, Λ a / a
+      ≤ k * B * N / L ^ A' * (Real.log Y + (Real.log 4 + 4)) :=
+        mul_le_mul_of_nonneg_left (sum_vonMangoldt_div_le Y hY) hc
+    _ = k * B * N * (Real.log Y + (Real.log 4 + 4)) / L ^ A' := by ring
+
+/-- **The log weight**: `S(N) log N = Σ_{n⩽N} F(n) log n + Σ_{1⩽m<N} S(m)(log(m+1) − log m)`,
+the discrete form of `S(x) log x = Σ F(n) log n + ∫_1^x S(t)/t dt`. -/
+theorem psum_mul_log_eq (F : ℕ → ℂ) (N : ℕ) :
+    psum F N * (Real.log N : ℂ) = ∑ n ∈ Ioc 0 N, F n * (Real.log n : ℂ) +
+      ∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m) := by
+  have h := sum_mul_sub_eq F (fun n => Real.log n) N
+  rw [← h, psum, sum_mul, ← sum_add_distrib]
+  exact sum_congr rfl fun n _ => by ring
+
+/-- **The splitting of (14.2) at `Y`**, for an abstract pair `F`, `G`. -/
+theorem sum_split_swap (F G : ℕ → ℂ) (N Y : ℕ) (hY : Y ≤ N) :
+    ∑ a ∈ Ioc 0 N, G a * psum F (N / a) =
+      ∑ a ∈ Ioc 0 Y, G a * psum F (N / a) +
+        ∑ b ∈ Ioc 0 N, F b * ∑ a ∈ Ioc Y (N / b), G a := by
+  rw [← sum_Ioc_consecutive _ (Nat.zero_le Y) hY]
+  congr 1
+  simp only [psum, mul_sum]
+  rw [sum_Ioc_swap N Y (fun a b => G a * F b)]
+  exact sum_congr rfl fun b _ => sum_congr rfl fun a _ => by ring
+
+theorem norm_log_succ_sub_le (m : ℕ) (hm : 1 ≤ m) :
+    ‖((Real.log ((m + 1 : ℕ) : ℝ) : ℂ) - (Real.log (m : ℝ) : ℂ))‖ ≤ 1 / m := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
+  have hm1 : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_of_nonneg
+    (sub_nonneg.mpr (Real.log_le_log hm0 (by push_cast; linarith)))]
+  rw [← Real.log_div hm1.ne' hm0.ne']
+  refine (Real.log_le_sub_one_of_pos (div_pos hm1 hm0)).trans (le_of_eq ?_)
+  rw [Nat.cast_succ, add_div, div_self hm0.ne', add_sub_cancel_left]
+
+/-- **The integral term**: `|Σ_{1⩽m<N} S(m)(log(m+1) − log m)| ⩽ 1 + B Σ_{2⩽m<N} (log m)^{−A′}`. -/
+theorem integral_term_le (hF1 : ‖psum F 1‖ ≤ 1) (A' B : ℝ) (hB : 0 ≤ B) (N : ℕ)
+    (IH : ∀ m, 2 ≤ m → m < N → ‖psum F m‖ ≤ B * m / Real.log m ^ A') :
+    ‖∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m)‖ ≤
+      1 + B * ∑ m ∈ Ico 2 N, 1 / Real.log m ^ A' := by
+  rcases Nat.lt_or_ge N 2 with (hN | hN)
+  · rw [Finset.Ico_eq_empty_of_le (by omega), Finset.Ico_eq_empty_of_le (by omega)]
+    simp
+  rw [sum_eq_sum_Ico_succ_bot (by omega : 1 < N)]
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · rw [norm_mul]
+    have h1 := norm_log_succ_sub_le 1 le_rfl
+    rw [Nat.cast_one, div_one] at h1
+    calc ‖psum F 1‖ * _ ≤ 1 * 1 := mul_le_mul hF1 h1 (norm_nonneg _) zero_le_one
+      _ = 1 := one_mul 1
+  · rw [mul_sum]
+    refine (norm_sum_le _ _).trans (sum_le_sum fun m hm => ?_)
+    obtain ⟨hm2, hmN⟩ := mem_Ico.mp hm
+    rw [norm_mul]
+    have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+    have hlm : 0 ≤ Real.log m ^ A' :=
+      Real.rpow_nonneg (Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ m))) _
+    calc ‖psum F m‖ * ‖((Real.log ((m + 1 : ℕ) : ℝ) : ℂ) - (Real.log (m : ℝ) : ℂ))‖
+        ≤ (B * m / Real.log m ^ A') * (1 / m) :=
+          mul_le_mul (IH m (by omega) hmN) (norm_log_succ_sub_le m (by omega)) (norm_nonneg _)
+            (div_nonneg (mul_nonneg hB hm0.le) hlm)
+      _ = B * (1 / Real.log m ^ A') := by field_simp
+
+/-- `Σ_{2⩽m<N} (log m)^{−A′} ⩽ √N/(log 2)^{A′} + 2^{A′}N/(log N)^{A′}`, by splitting at `m² ⩽ N`. -/
+theorem sum_inv_log_rpow_le (A' : ℝ) (hA' : 0 ≤ A') (N : ℕ) (hN : 2 ≤ N) :
+    ∑ m ∈ Ico 2 N, 1 / Real.log m ^ A' ≤
+      Real.sqrt N / Real.log 2 ^ A' + 2 ^ A' * N / Real.log N ^ A' := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hlN : 0 < Real.log N := Real.log_pos (by exact_mod_cast (by omega : 1 < N))
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hterm : ∀ m ∈ Ico 2 N, 1 / Real.log m ^ A' ≤
+      (if m * m ≤ N then 1 / Real.log 2 ^ A' else 0) + 2 ^ A' / Real.log N ^ A' := by
+    intro m hm
+    obtain ⟨hm2, -⟩ := mem_Ico.mp hm
+    have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+    have hlm2 : Real.log 2 ≤ Real.log m := Real.log_le_log two_pos (by exact_mod_cast hm2)
+    have hq : 0 ≤ 2 ^ A' / Real.log N ^ A' :=
+      div_nonneg (Real.rpow_nonneg zero_le_two _) (Real.rpow_nonneg hlN.le _)
+    split_ifs with h
+    · have : 1 / Real.log m ^ A' ≤ 1 / Real.log 2 ^ A' :=
+        one_div_le_one_div_of_le (Real.rpow_pos_of_pos hl2 _)
+          (Real.rpow_le_rpow hl2.le hlm2 hA')
+      linarith
+    · have hlt : (N : ℝ) ≤ (m : ℝ) * m := by exact_mod_cast (not_le.mp h).le
+      have hlog : Real.log N / 2 ≤ Real.log m := by
+        have := Real.log_le_log hNpos hlt
+        rw [Real.log_mul hm0.ne' hm0.ne'] at this
+        linarith
+      have hpos : 0 < Real.log N / 2 := by linarith
+      calc 1 / Real.log m ^ A' ≤ 1 / (Real.log N / 2) ^ A' :=
+            one_div_le_one_div_of_le (Real.rpow_pos_of_pos hpos _)
+              (Real.rpow_le_rpow hpos.le hlog hA')
+        _ = 2 ^ A' / Real.log N ^ A' := by
+            rw [Real.div_rpow hlN.le zero_le_two, one_div_div]
+        _ ≤ 0 + 2 ^ A' / Real.log N ^ A' := by rw [zero_add]
+  refine (sum_le_sum hterm).trans ?_
+  rw [sum_add_distrib, sum_ite, sum_const_zero, add_zero, sum_const, sum_const, nsmul_eq_mul,
+    nsmul_eq_mul, Nat.card_Ico]
+  have hsub : (Ico 2 N).filter (fun m => m * m ≤ N) ⊆ Icc 1 (Nat.sqrt N) := by
+    intro m hm
+    rw [mem_filter, mem_Ico] at hm
+    rw [mem_Icc]
+    exact ⟨by omega, Nat.le_sqrt.mpr hm.2⟩
+  have hcard : (((Ico 2 N).filter (fun m => m * m ≤ N)).card : ℝ) ≤ Real.sqrt N := by
+    have h := card_le_card hsub
+    rw [Nat.card_Icc, Nat.add_sub_cancel] at h
+    exact (by exact_mod_cast h : (((Ico 2 N).filter (fun m => m * m ≤ N)).card : ℝ) ≤
+      Nat.sqrt N).trans Real.nat_sqrt_le_real_sqrt
+  have hNsub : ((N - 2 : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.sub_le N 2
+  have hc1 : 0 ≤ 1 / Real.log 2 ^ A' := one_div_nonneg.mpr (Real.rpow_nonneg hl2.le _)
+  have hc2 : 0 ≤ 2 ^ A' / Real.log N ^ A' :=
+    div_nonneg (Real.rpow_nonneg zero_le_two _) (Real.rpow_nonneg hlN.le _)
+  calc _ ≤ Real.sqrt N * (1 / Real.log 2 ^ A') + (N : ℝ) * (2 ^ A' / Real.log N ^ A') :=
+        add_le_add (mul_le_mul_of_nonneg_right hcard hc1) (mul_le_mul_of_nonneg_right hNsub hc2)
+    _ = _ := by ring
+
+/-- **The scale `Y = ⌊N^ε⌋`**: the facts the inductive step uses, all from `N^ε ⩾ 4`. -/
+theorem floor_rpow_facts (ε : ℝ) (hε : 0 < ε) (hε4 : ε ≤ 1 / 4) (N : ℕ)
+    (hN : 4 ≤ (N : ℝ) ^ ε) :
+    2 ≤ ⌊(N : ℝ) ^ ε⌋₊ ∧ ⌊(N : ℝ) ^ ε⌋₊ ≤ N ∧
+      Real.log (⌊(N : ℝ) ^ ε⌋₊ : ℝ) ≤ ε * Real.log N ∧
+      ε / 2 * Real.log N ≤ Real.log (⌊(N : ℝ) ^ ε⌋₊ : ℝ) ∧ 1 < Real.log N ∧
+      ∀ a ∈ Ioc 0 ⌊(N : ℝ) ^ ε⌋₊, 2 ≤ N / a ∧
+        (1 - 2 * ε) * Real.log N ≤ Real.log ((N / a : ℕ) : ℝ) := by
+  have hN0 : (N : ℝ) ≠ 0 := by
+    intro h
+    rw [h, Real.zero_rpow hε.ne'] at hN
+    norm_num at hN
+  have hNpos : (0 : ℝ) < N := lt_of_le_of_ne (Nat.cast_nonneg N) (Ne.symm hN0)
+  have hN1 : (1 : ℝ) ≤ N := by
+    have : 0 < N := by exact_mod_cast hNpos
+    exact_mod_cast this
+  have hNeN : (N : ℝ) ^ ε ≤ N := by
+    simpa using Real.rpow_le_rpow_of_exponent_le hN1 (by linarith : ε ≤ 1)
+  have hlogNε : Real.log ((N : ℝ) ^ ε) = ε * Real.log N := Real.log_rpow hNpos ε
+  have hlog4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have hεlog : 2 * Real.log 2 ≤ ε * Real.log N := by
+    rw [← hlog4, ← hlogNε]
+    exact Real.log_le_log (by norm_num) hN
+  have hlogN1 : 1 < Real.log N := by
+    have h4 : 1 < Real.log 4 := by
+      rw [Real.lt_log_iff_exp_lt (by norm_num)]
+      linarith [Real.exp_one_lt_d9]
+    exact h4.trans_le (Real.log_le_log (by norm_num) (by linarith))
+  have hYle : ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ) ≤ (N : ℝ) ^ ε :=
+    Nat.floor_le (Real.rpow_nonneg hNpos.le ε)
+  have hYgt : (N : ℝ) ^ ε - 1 < ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ) := Nat.sub_one_lt_floor _
+  have hY2 : 2 ≤ ⌊(N : ℝ) ^ ε⌋₊ := by
+    have h : (1 : ℝ) < ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ) := by linarith
+    have : 1 < ⌊(N : ℝ) ^ ε⌋₊ := by exact_mod_cast h
+    omega
+  have hYpos : (0 : ℝ) < ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < ⌊(N : ℝ) ^ ε⌋₊)
+  refine ⟨hY2, ?_, ?_, ?_, hlogN1, ?_⟩
+  · exact_mod_cast hYle.trans hNeN
+  · rw [← hlogNε]
+    exact Real.log_le_log hYpos hYle
+  · have hpos : (0 : ℝ) < (N : ℝ) ^ ε / 2 := by linarith
+    have h' := Real.log_le_log hpos (by linarith : (N : ℝ) ^ ε / 2 ≤ ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ))
+    rw [Real.log_div (show (0 : ℝ) < (N : ℝ) ^ ε by linarith).ne' (by norm_num), hlogNε] at h'
+    linarith
+  · intro a ha
+    obtain ⟨ha0, haY⟩ := mem_Ioc.mp ha
+    have ha1 : (0 : ℝ) < a := by exact_mod_cast ha0
+    have haε : (a : ℝ) ≤ (N : ℝ) ^ ε :=
+      (by exact_mod_cast haY : (a : ℝ) ≤ ((⌊(N : ℝ) ^ ε⌋₊ : ℕ) : ℝ)).trans hYle
+    have hrest : (N : ℝ) ^ (1 - ε) = N / (N : ℝ) ^ ε := by
+      rw [Real.rpow_sub hNpos, Real.rpow_one]
+    have h1ε : (N : ℝ) ^ ε ≤ (N : ℝ) ^ (1 - ε) :=
+      Real.rpow_le_rpow_of_exponent_le hN1 (by linarith)
+    have hdiv : (N : ℝ) ^ (1 - ε) ≤ (N : ℝ) / a := by
+      rw [hrest]
+      exact div_le_div_of_nonneg_left hNpos.le ha1 haε
+    have hfl := Nat.sub_one_lt_floor ((N : ℝ) / a)
+    rw [Nat.floor_div_eq_div] at hfl
+    have hNa : (N : ℝ) ^ (1 - ε) / 2 ≤ ((N / a : ℕ) : ℝ) := by linarith
+    refine ⟨?_, ?_⟩
+    · have h : (1 : ℝ) < ((N / a : ℕ) : ℝ) := by linarith
+      have : 1 < N / a := by exact_mod_cast h
+      omega
+    · have hpos : (0 : ℝ) < (N : ℝ) ^ (1 - ε) / 2 := by linarith
+      have h' := Real.log_le_log hpos hNa
+      rw [Real.log_div (show (0 : ℝ) < (N : ℝ) ^ (1 - ε) by linarith).ne' (by norm_num),
+        Real.log_rpow hNpos] at h'
+      have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+      nlinarith
+
+/-- **The inductive step.** -/
+theorem step_bound (hk : 1 ≤ k) (A : ℝ) (hA : (k : ℝ) ≤ A) (M' : ℝ) (hM : 0 ≤ M')
+    (hF : ∀ n, ‖F n‖ ≤ tauK k n) (hG : ∀ n, ‖G n‖ ≤ k * Λ n)
+    (hlog : ∀ N, ∑ n ∈ Ioc 0 N, F n * (Real.log n : ℂ) = ∑ a ∈ Ioc 0 N, G a * psum F (N / a))
+    (hP : ∀ t : ℕ, 2 ≤ t → ‖∑ a ∈ Ioc 0 t, G a‖ ≤ M' * t / Real.log t ^ A)
+    (N : ℕ) (hgood : GoodScale k A N) (B : ℝ) (hB : 2 * (cSec k A * M' + 1) ≤ B)
+    (IH : ∀ m, 2 ≤ m → m < N → ‖psum F m‖ ≤ B * m / Real.log m ^ aExp k A) :
+    ‖psum F N‖ ≤ B * N / Real.log N ^ aExp k A := by
+  obtain ⟨hN4, hG1, hG2, hG3⟩ := hgood
+  have hε := epsK_pos k A
+  have hε8 := epsK_le k A hA
+  have ha1 := aExp_ge_one k A hA
+  have hA0 : 0 ≤ A := le_trans (Nat.cast_nonneg k) hA
+  obtain ⟨hY2, hYN, hlogY, hlogY', hℓ1, hlow⟩ := floor_rpow_facts (epsK k A) hε (by linarith) N hN4
+  generalize hYdef : ⌊(N : ℝ) ^ epsK k A⌋₊ = Y at hY2 hYN hlogY hlogY' hlow
+  have hℓ : 0 < Real.log N := by linarith
+  have hN2 : 2 ≤ N := hY2.trans hYN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hB0 : 0 ≤ B := by
+    have : 0 ≤ cSec k A * M' := mul_nonneg (cSec_nonneg k A) hM
+    linarith
+  have hT : (0 : ℝ) < 2 ^ aExp k A := by positivity
+  have hPa : 0 < Real.log N ^ aExp k A := Real.rpow_pos_of_pos hℓ _
+  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hL2 : 0 < Real.log 2 ^ aExp k A := Real.rpow_pos_of_pos hl2 _
+  -- the identity and the triangle inequality
+  have hid : psum F N * (Real.log N : ℂ) =
+      (∑ a ∈ Ioc 0 Y, G a * psum F (N / a) + ∑ b ∈ Ioc 0 N, F b * ∑ a ∈ Ioc Y (N / b), G a) +
+      ∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m) := by
+    rw [psum_mul_log_eq, hlog, sum_split_swap F G N Y hYN]
+  have hnorm : ‖psum F N‖ * Real.log N ≤
+      ‖∑ a ∈ Ioc 0 Y, G a * psum F (N / a)‖ +
+      ‖∑ b ∈ Ioc 0 N, F b * ∑ a ∈ Ioc Y (N / b), G a‖ +
+      ‖∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m)‖ := by
+    have h := congrArg norm hid
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hℓ.le] at h
+    rw [h]
+    exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+  -- the range a ≤ Y
+  have hLpos : 0 < (1 - 2 * epsK k A) * Real.log N := by nlinarith
+  have hfirst := first_sum_le (F := F) hG (aExp k A) B ((1 - 2 * epsK k A) * Real.log N)
+    (by linarith) hB0 hLpos N Y (by omega)
+    (fun a ha h2 => ⟨(hlow a ha).1, Nat.div_lt_self (by omega) (by omega), (hlow a ha).2⟩) IH
+  have hLa : Real.log N ^ aExp k A ≤ 2 ^ aExp k A * ((1 - 2 * epsK k A) * Real.log N) ^ aExp k A := by
+    have h := Real.rpow_le_rpow (by linarith) (by nlinarith :
+      Real.log N / 2 ≤ (1 - 2 * epsK k A) * Real.log N) (by linarith : 0 ≤ aExp k A)
+    rw [Real.div_rpow hℓ.le zero_le_two, div_le_iff₀ hT] at h
+    linarith
+  have hLApos := Real.rpow_pos_of_pos hLpos (aExp k A)
+  have hlog4 : Real.log 4 ≤ 3 := by
+    have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
+    linarith
+  have hlogY0 : 0 ≤ Real.log (Y : ℝ) := Real.log_natCast_nonneg Y
+  have hA1 : ‖∑ a ∈ Ioc 0 Y, G a * psum F (N / a)‖ * Real.log N ^ aExp k A ≤
+      B * N * (Real.log N / 8) + B * N * (7 * k * 2 ^ aExp k A) := by
+    have hkBN : 0 ≤ k * B * N := mul_nonneg (mul_nonneg (Nat.cast_nonneg k) hB0) hNpos.le
+    calc ‖∑ a ∈ Ioc 0 Y, G a * psum F (N / a)‖ * Real.log N ^ aExp k A
+        ≤ (k * B * N * (Real.log Y + (Real.log 4 + 4)) /
+            ((1 - 2 * epsK k A) * Real.log N) ^ aExp k A) *
+          (2 ^ aExp k A * ((1 - 2 * epsK k A) * Real.log N) ^ aExp k A) :=
+          mul_le_mul hfirst hLa hPa.le (div_nonneg (mul_nonneg hkBN (by
+            have := Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4); linarith)) hLApos.le)
+      _ = k * B * N * (Real.log Y + (Real.log 4 + 4)) * 2 ^ aExp k A := by
+          field_simp
+      _ ≤ k * B * N * (epsK k A * Real.log N + 7) * 2 ^ aExp k A := by
+          gcongr
+          linarith
+      _ ≤ B * N * (Real.log N / 8) + B * N * (7 * k * 2 ^ aExp k A) := by
+          have h := mul_le_mul_of_nonneg_left (epsK_mul k A)
+            (mul_nonneg (mul_nonneg hB0 hNpos.le) hℓ.le)
+          nlinarith
+  -- the range a > Y
+  have hsecond := second_sum_le (G := G) hF hk M' A hM hA0 hP N Y hY2
+  have hA2 : ‖∑ b ∈ Ioc 0 N, F b * ∑ a ∈ Ioc Y (N / b), G a‖ * Real.log N ^ aExp k A ≤
+      cSec k A * M' * N * Real.log N := by
+    have hY1 : (1 : ℝ) < Y := by exact_mod_cast (by omega : 1 < Y)
+    have hlY : 0 < Real.log (Y : ℝ) ^ A := Real.rpow_pos_of_pos (Real.log_pos hY1) A
+    have hYA : (epsK k A / 2) ^ A * Real.log N ^ A ≤ Real.log (Y : ℝ) ^ A := by
+      rw [← Real.mul_rpow (by positivity) hℓ.le]
+      exact Real.rpow_le_rpow (by positivity) (by linarith) hA0
+    have hpow : Real.log N ^ k * Real.log N ^ aExp k A = Real.log N ^ A * Real.log N := by
+      rw [← Real.rpow_natCast, ← Real.rpow_add hℓ, ← Real.rpow_add_one hℓ.ne']
+      congr 1
+      unfold aExp
+      ring
+    have hc := cSec_mul k A
+    have h1l : (1 + Real.log N) ^ k ≤ 2 ^ k * Real.log N ^ k := by
+      rw [← mul_pow]
+      exact pow_le_pow_left₀ (by linarith) (by linarith) k
+    have hc0 : 0 ≤ cSec k A * M' * N * Real.log N :=
+      mul_nonneg (mul_nonneg (mul_nonneg (cSec_nonneg k A) hM) hNpos.le) hℓ.le
+    refine (mul_le_mul_of_nonneg_right hsecond hPa.le).trans ?_
+    rw [div_mul_eq_mul_div, div_le_iff₀ hlY]
+    calc 2 * M' * N * (1 + Real.log N) ^ k * Real.log N ^ aExp k A
+        ≤ 2 * M' * N * (2 ^ k * Real.log N ^ k) * Real.log N ^ aExp k A := by
+          gcongr
+      _ = 2 ^ (k + 1) * M' * N * Real.log N * Real.log N ^ A := by
+          linear_combination (2 * M' * N * 2 ^ k) * hpow
+      _ = cSec k A * M' * N * Real.log N * ((epsK k A / 2) ^ A * Real.log N ^ A) := by
+          linear_combination (-(M' * N * Real.log N * Real.log N ^ A)) * hc
+      _ ≤ cSec k A * M' * N * Real.log N * Real.log (Y : ℝ) ^ A :=
+          mul_le_mul_of_nonneg_left hYA hc0
+  -- the integral term
+  have hint := integral_term_le (norm_psum_one_le hF) (aExp k A) B hB0 N IH
+  have hsum := sum_inv_log_rpow_le (aExp k A) (by linarith) N hN2
+  have hA3 : ‖∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m)‖ *
+      Real.log N ^ aExp k A ≤ N + B * (N / 8) + B * (2 ^ aExp k A * N) := by
+    have hint' : ‖∑ m ∈ Ico 1 N, psum F m * ((Real.log (m + 1 : ℕ) : ℂ) - Real.log m)‖ ≤
+        1 + B * (Real.sqrt N / Real.log 2 ^ aExp k A +
+          2 ^ aExp k A * N / Real.log N ^ aExp k A) :=
+      hint.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hsum hB0))
+    have heq : (1 + B * (Real.sqrt N / Real.log 2 ^ aExp k A +
+          2 ^ aExp k A * N / Real.log N ^ aExp k A)) * Real.log N ^ aExp k A =
+        Real.log N ^ aExp k A +
+          B * (Real.sqrt N * Real.log N ^ aExp k A / Real.log 2 ^ aExp k A) +
+          B * (2 ^ aExp k A * N) := by
+      field_simp
+      ring
+    have hq : Real.sqrt N * Real.log N ^ aExp k A / Real.log 2 ^ aExp k A ≤ N / 8 := by
+      rw [div_le_iff₀ hL2]
+      have hs := Real.mul_self_sqrt hNpos.le
+      have h := mul_le_mul_of_nonneg_left hG2 (Real.sqrt_nonneg (N : ℝ))
+      nlinarith
+    have hBq := mul_le_mul_of_nonneg_left hq hB0
+    calc _ ≤ (1 + B * (Real.sqrt N / Real.log 2 ^ aExp k A +
+          2 ^ aExp k A * N / Real.log N ^ aExp k A)) * Real.log N ^ aExp k A :=
+          mul_le_mul_of_nonneg_right hint' hPa.le
+      _ ≤ N + B * (N / 8) + B * (2 ^ aExp k A * N) := by
+          rw [heq]
+          linarith
+  -- assembly
+  have hX := mul_le_mul_of_nonneg_right hnorm hPa.le
+  rw [add_mul, add_mul] at hX
+  have hm1 := mul_le_mul_of_nonneg_left hG1 (mul_nonneg hB0 hNpos.le)
+  have hm2 : B * N ≤ B * N * Real.log N := by
+    have := mul_le_mul_of_nonneg_left hℓ1.le (mul_nonneg hB0 hNpos.le)
+    linarith
+  have hm3 : (N : ℝ) ≤ N * Real.log N := by
+    have := mul_le_mul_of_nonneg_left hℓ1.le hNpos.le
+    linarith
+  have hm4 := mul_le_mul_of_nonneg_right hB (mul_nonneg hNpos.le hℓ.le)
+  have hBNl : 0 ≤ B * N * Real.log N := mul_nonneg (mul_nonneg hB0 hNpos.le) hℓ.le
+  have hfin : ‖psum F N‖ * Real.log N ^ aExp k A * Real.log N ≤ B * N * Real.log N := by
+    linarith
+  rw [le_div_iff₀ hPa]
+  exact le_of_mul_le_mul_right hfin hℓ
+
+
+/-- **The threshold**: every condition of `GoodScale` holds for all large `N`. -/
+theorem eventually_goodScale (k : ℕ) (A : ℝ) (hA : (k : ℝ) ≤ A) :
+    ∀ᶠ N : ℕ in Filter.atTop, GoodScale k A N := by
+  have hε := epsK_pos k A
+  have ha := aExp_ge_one k A hA
+  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hc : 0 < Real.log 2 ^ aExp k A / 8 := by positivity
+  have h1 : ∀ᶠ x : ℝ in Filter.atTop, 4 ≤ x ^ epsK k A :=
+    (tendsto_rpow_atTop hε).eventually_ge_atTop 4
+  have h2 : ∀ᶠ x : ℝ in Filter.atTop, 8 * ((7 * (k : ℝ) + 1) * 2 ^ aExp k A) ≤ Real.log x :=
+    Real.tendsto_log_atTop.eventually_ge_atTop _
+  have h3 := (isLittleO_log_rpow_rpow_atTop (aExp k A) (by norm_num : (0 : ℝ) < 1 / 2)).bound hc
+  have h4 := (isLittleO_log_rpow_rpow_atTop (aExp k A) zero_lt_one).bound zero_lt_one
+  have h5 : ∀ᶠ x : ℝ in Filter.atTop, 1 ≤ x := Filter.eventually_ge_atTop 1
+  have hall : ∀ᶠ x : ℝ in Filter.atTop, 4 ≤ x ^ epsK k A ∧
+      8 * ((7 * (k : ℝ) + 1) * 2 ^ aExp k A) ≤ Real.log x ∧
+      8 * Real.log x ^ aExp k A ≤ Real.log 2 ^ aExp k A * Real.sqrt x ∧
+      Real.log x ^ aExp k A ≤ x := by
+    filter_upwards [h1, h2, h3, h4, h5] with x hx1 hx2 hx3 hx4 hx5
+    have hlx : 0 ≤ Real.log x := Real.log_nonneg hx5
+    have hx0 : 0 ≤ x := by linarith
+    rw [Real.norm_of_nonneg (Real.rpow_nonneg hlx _),
+      Real.norm_of_nonneg (Real.rpow_nonneg hx0 _)] at hx3
+    rw [Real.norm_of_nonneg (Real.rpow_nonneg hlx _),
+      Real.norm_of_nonneg (Real.rpow_nonneg hx0 _)] at hx4
+    refine ⟨hx1, hx2, ?_, ?_⟩
+    · rw [Real.sqrt_eq_rpow]
+      linarith
+    · simpa using hx4
+  exact (tendsto_natCast_atTop_atTop.eventually hall).mono fun N hN => hN
+
+/-- **Exercise 14.8 for `F = τ_f`**: the bound `|S(N)| ⩽ (c₁M′ + c₂) N/(log N)^{A−k+1}` for
+every `N ⩾ 2`, with `c₁`, `c₂` depending only on `k` and `A`. The base case uses the trivial
+bound below the threshold of `eventually_goodScale`; the step is `step_bound`. -/
+theorem tau_sum_bound (k : ℕ) (hk : 1 ≤ k) (A : ℝ) (hA : (k : ℝ) ≤ A) :
+    ∃ c₁ c₂ : ℝ, 0 ≤ c₁ ∧ 0 ≤ c₂ ∧ ∀ (F G : ℕ → ℂ) (M' : ℝ), 0 ≤ M' →
+      (∀ n, ‖F n‖ ≤ tauK k n) → (∀ n, ‖G n‖ ≤ k * Λ n) →
+      (∀ N, ∑ n ∈ Ioc 0 N, F n * (Real.log n : ℂ) = ∑ a ∈ Ioc 0 N, G a * psum F (N / a)) →
+      (∀ t : ℕ, 2 ≤ t → ‖∑ a ∈ Ioc 0 t, G a‖ ≤ M' * t / Real.log t ^ A) →
+      ∀ N : ℕ, 2 ≤ N → ‖psum F N‖ ≤ (c₁ * M' + c₂) * N / Real.log N ^ aExp k A := by
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp (eventually_goodScale k A hA)
+  have ha := aExp_ge_one k A hA
+  have hl1 : 0 < Real.log (max N₀ 2 : ℕ) :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < max N₀ 2))
+  have hB₀ : 0 ≤ (1 + Real.log (max N₀ 2 : ℕ)) ^ (k - 1) * Real.log (max N₀ 2 : ℕ) ^ aExp k A :=
+    mul_nonneg (pow_nonneg (by linarith) _) (Real.rpow_nonneg hl1.le _)
+  refine ⟨2 * cSec k A, 2 + (1 + Real.log (max N₀ 2 : ℕ)) ^ (k - 1) *
+    Real.log (max N₀ 2 : ℕ) ^ aExp k A, mul_nonneg zero_le_two (cSec_nonneg k A),
+    by linarith, ?_⟩
+  intro F G M' hM hF hG hlog hP N hN
+  have hcM := mul_nonneg (mul_nonneg zero_le_two (cSec_nonneg k A)) hM
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+  by_cases hNN : N < max N₀ 2
+  · have hℓ : 0 < Real.log N := Real.log_pos (by exact_mod_cast (by omega : 1 < N))
+    have hℓ₁ : Real.log N ≤ Real.log (max N₀ 2 : ℕ) :=
+      Real.log_le_log (by exact_mod_cast (by omega : 0 < N)) (by exact_mod_cast hNN.le)
+    have hPa := Real.rpow_pos_of_pos hℓ (aExp k A)
+    rw [le_div_iff₀ hPa]
+    calc ‖psum F N‖ * Real.log N ^ aExp k A
+        ≤ (N * (1 + Real.log N) ^ (k - 1)) * Real.log N ^ aExp k A :=
+          mul_le_mul_of_nonneg_right (norm_psum_le_trivial hF hk N) hPa.le
+      _ = N * ((1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A) := by ring
+      _ ≤ N * ((1 + Real.log (max N₀ 2 : ℕ)) ^ (k - 1) *
+            Real.log (max N₀ 2 : ℕ) ^ aExp k A) := by
+          refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg N)
+          exact mul_le_mul (pow_le_pow_left₀ (by linarith) (by linarith) _)
+            (Real.rpow_le_rpow hℓ.le hℓ₁ (by linarith)) hPa.le (pow_nonneg (by linarith) _)
+      _ ≤ (2 * cSec k A * M' + (2 + (1 + Real.log (max N₀ 2 : ℕ)) ^ (k - 1) *
+            Real.log (max N₀ 2 : ℕ) ^ aExp k A)) * N := by
+          have h0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+          nlinarith
+  · rw [not_lt] at hNN
+    refine step_bound hk A hA M' hM hF hG hlog hP N (hN₀ N (le_trans (le_max_left _ _) hNN))
+      _ ?_ fun m hm2 hmN => ih m hmN hm2
+    linarith
+
+theorem one_le_two_mul_log_two : 1 ≤ 2 * Real.log 2 := by
+  have h4 : 1 < Real.log 4 := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    linarith [Real.exp_one_lt_d9]
+  rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at h4
+  push_cast at h4
+  linarith
+
+end Induction
+
+section Endpoint
+
+/-! ## From the prime sum to `Λ_{τ_f}`, from `τ_f` back to `f`, and Exercise 14.8 -/
+
+/-- **The partial sums of `Λ_{τ_f}`**: the prime sum, plus the prime powers `p^m`, `m ⩾ 2`,
+which contribute at most `k(ψ − θ)(t) ⩽ 2k√t log t`. -/
+theorem lamTau_partial_sum_le (k : ℕ) (A : ℝ) (hA : 0 < A) :
+    ∃ cP : ℝ, 0 ≤ cP ∧ ∀ (f : ArithmeticFunction ℂ) (M : ℝ), (∀ p, p.Prime → ‖f p‖ ≤ k) →
+      (∀ x : ℝ, 2 ≤ x →
+        ‖∑ p ∈ (Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ ≤
+          M * x / Real.log x ^ A) →
+      ∀ t : ℕ, 2 ≤ t → ‖∑ a ∈ Ioc 0 t, lamTau f a‖ ≤ (M + cP) * t / Real.log t ^ A := by
+  refine ⟨2 * k * (2 * (A + 1)) ^ (A + 1), by positivity, fun f M hfk hpr t ht => ?_⟩
+  have ht0 : (0 : ℝ) < t := by exact_mod_cast (by omega : 0 < t)
+  have hℓ : 0 < Real.log t := Real.log_pos (by exact_mod_cast (by omega : 1 < t))
+  have hPa := Real.rpow_pos_of_pos hℓ A
+  rw [← sum_filter_add_sum_filter_not (Ioc 0 t) Nat.Prime]
+  have hprime : ∑ a ∈ (Ioc 0 t).filter Nat.Prime, lamTau f a =
+      ∑ p ∈ (Icc 1 ⌊(t : ℝ)⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ) := by
+    rw [Nat.floor_natCast, ← Ioc_zero_eq_Icc]
+    refine sum_congr rfl fun p hp => ?_
+    simpa using lamTau_prime_pow f (mem_filter.mp hp).2 one_ne_zero
+  have hnot : ‖∑ a ∈ (Ioc 0 t).filter (fun a => ¬ a.Prime), lamTau f a‖ ≤
+      k * (2 * Real.sqrt t * Real.log t) := by
+    refine (norm_sum_le _ _).trans ?_
+    calc ∑ a ∈ (Ioc 0 t).filter (fun a => ¬ a.Prime), ‖lamTau f a‖
+        ≤ ∑ a ∈ (Ioc 0 t).filter (fun a => ¬ a.Prime), k * Λ a :=
+          sum_le_sum fun a _ => norm_lamTau_le f k hfk a
+      _ = k * (Chebyshev.psi t - Chebyshev.theta t) := by
+          rw [Chebyshev.psi_sub_theta_eq_sum_not_prime, Nat.floor_natCast, mul_sum]
+      _ ≤ k * (2 * Real.sqrt t * Real.log t) :=
+          mul_le_mul_of_nonneg_left
+            (Chebyshev.psi_sub_theta_le (by exact_mod_cast (by omega : 1 ≤ t)))
+            (Nat.cast_nonneg k)
+  have hsmall : (k : ℝ) * (2 * Real.sqrt t * Real.log t) ≤
+      2 * k * (2 * (A + 1)) ^ (A + 1) * t / Real.log t ^ A := by
+    rw [le_div_iff₀ hPa]
+    have hlr := log_rpow_le t (A + 1) (1 / 2) (by exact_mod_cast (by omega : 1 ≤ t))
+      (by linarith) (by norm_num)
+    rw [show (A + 1) / (1 / 2 : ℝ) = 2 * (A + 1) by ring, ← Real.sqrt_eq_rpow] at hlr
+    have hsplit : Real.log t ^ (A + 1) = Real.log t ^ A * Real.log t :=
+      Real.rpow_add_one hℓ.ne' A
+    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    have hsq0 := Real.sqrt_nonneg (t : ℝ)
+    have h := mul_le_mul_of_nonneg_left hlr (mul_nonneg (mul_nonneg zero_le_two hk0) hsq0)
+    rw [hsplit] at h
+    have he : 2 * (k : ℝ) * Real.sqrt t * ((2 * (A + 1)) ^ (A + 1) * Real.sqrt t) =
+        2 * k * (2 * (A + 1)) ^ (A + 1) * t := by
+      calc 2 * (k : ℝ) * Real.sqrt t * ((2 * (A + 1)) ^ (A + 1) * Real.sqrt t)
+          = 2 * k * (2 * (A + 1)) ^ (A + 1) * (Real.sqrt t * Real.sqrt t) := by ring
+        _ = 2 * k * (2 * (A + 1)) ^ (A + 1) * t := by rw [Real.mul_self_sqrt ht0.le]
+    linarith
+  rw [hprime, add_mul, add_div]
+  exact (norm_add_le _ _).trans (add_le_add (hpr t (by exact_mod_cast ht)) (hnot.trans hsmall))
+
+/-- `|S(m)| ⩽ (2^{A′}B + 1) m/(log(m+1))^{A′}` for every `m ⩾ 1`. -/
+theorem psum_bound_succ (F : ℕ → ℂ) (A' B : ℝ) (hA' : 0 ≤ A') (hB : 0 ≤ B)
+    (h1 : ‖psum F 1‖ ≤ 1) (h : ∀ m : ℕ, 2 ≤ m → ‖psum F m‖ ≤ B * m / Real.log m ^ A')
+    (m : ℕ) (hm : 1 ≤ m) :
+    ‖psum F m‖ ≤ (2 ^ A' * B + 1) * m / Real.log ((m + 1 : ℕ) : ℝ) ^ A' := by
+  have hm1 : (0 : ℝ) < Real.log ((m + 1 : ℕ) : ℝ) :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < m + 1))
+  have hP1 := Real.rpow_pos_of_pos hm1 A'
+  have hT : (0 : ℝ) ≤ 2 ^ A' * B := mul_nonneg (Real.rpow_nonneg zero_le_two _) hB
+  rw [le_div_iff₀ hP1]
+  rcases Nat.lt_or_ge m 2 with (h2 | h2)
+  · obtain rfl : m = 1 := by omega
+    have hl : Real.log ((1 + 1 : ℕ) : ℝ) ^ A' ≤ 1 := by
+      refine Real.rpow_le_one hm1.le ?_ hA'
+      rw [show ((1 + 1 : ℕ) : ℝ) = 2 by norm_num]
+      have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+      linarith
+    calc ‖psum F 1‖ * Real.log ((1 + 1 : ℕ) : ℝ) ^ A' ≤ 1 * 1 :=
+          mul_le_mul h1 hl hP1.le zero_le_one
+      _ ≤ (2 ^ A' * B + 1) * ((1 : ℕ) : ℝ) := by push_cast; linarith
+  · have hlm : 0 < Real.log m := Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+    have hPm := Real.rpow_pos_of_pos hlm A'
+    have hm0' : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hle : Real.log ((m + 1 : ℕ) : ℝ) ≤ 2 * Real.log m := by
+      have hmm : ((m + 1 : ℕ) : ℝ) ≤ (m : ℝ) * m := by
+        exact_mod_cast (by nlinarith : m + 1 ≤ m * m)
+      have := Real.log_le_log (by positivity) hmm
+      rw [Real.log_mul hm0' hm0'] at this
+      linarith
+    have hpow : Real.log ((m + 1 : ℕ) : ℝ) ^ A' ≤ 2 ^ A' * Real.log m ^ A' := by
+      rw [← Real.mul_rpow zero_le_two hlm.le]
+      exact Real.rpow_le_rpow hm1.le hle hA'
+    have hb := h m h2
+    rw [le_div_iff₀ hPm] at hb
+    have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    calc ‖psum F m‖ * Real.log ((m + 1 : ℕ) : ℝ) ^ A'
+        ≤ ‖psum F m‖ * (2 ^ A' * Real.log m ^ A') :=
+          mul_le_mul_of_nonneg_left hpow (norm_nonneg _)
+      _ = 2 ^ A' * (‖psum F m‖ * Real.log m ^ A') := by ring
+      _ ≤ 2 ^ A' * (B * m) := mul_le_mul_of_nonneg_left hb (Real.rpow_nonneg zero_le_two _)
+      _ ≤ (2 ^ A' * B + 1) * m := by nlinarith
+
+theorem norm_div_le_remWeight (f : ArithmeticFunction ℂ) (r : ℕ) (hr : 1 ≤ r) :
+    ‖remF f r‖ / r ≤ remWeight f r := by
+  have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  rw [remWeight, div_eq_mul_inv, ← Real.rpow_neg_one]
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_le hr1 (by norm_num)) (norm_nonneg _)
+
+/-- **The tail factor**: `(1 + log N)^{k−1} (log N)^{A′} ⌊√N⌋^{−1/4} ⩽ 2·3^{k−1}(8A)^A`. -/
+theorem tail_factor_le (k : ℕ) (hk : 1 ≤ k) (A : ℝ) (hA : (k : ℝ) ≤ A) (N : ℕ) (hN : 2 ≤ N) :
+    (1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A *
+        ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ)) ≤ 2 * 3 ^ (k - 1) * (8 * A) ^ A := by
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hℓ : 0 < Real.log N := Real.log_pos (by exact_mod_cast (by omega : 1 < N))
+  have hl2 : Real.log 2 ≤ Real.log N := Real.log_le_log two_pos (by exact_mod_cast hN)
+  have h2l := one_le_two_mul_log_two
+  have hA0 : 0 < A := lt_of_lt_of_le (by exact_mod_cast hk) hA
+  have hs1 : 1 ≤ Nat.sqrt N := Nat.sqrt_pos.mpr (by omega)
+  have hs0 : (0 : ℝ) < Nat.sqrt N := by exact_mod_cast hs1
+  have h1 : (1 + Real.log N) ^ (k - 1) ≤ 3 ^ (k - 1) * Real.log N ^ (k - 1) := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (by linarith) (by linarith) _
+  have h2 : Real.log N ^ (k - 1) * Real.log N ^ aExp k A = Real.log N ^ A := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add hℓ]
+    congr 1
+    unfold aExp
+    rw [Nat.cast_sub hk]
+    push_cast
+    ring
+  have h3 := log_rpow_le N A (1 / 8) (by exact_mod_cast (by omega : 1 ≤ N)) hA0 (by norm_num)
+  rw [show A / (1 / 8 : ℝ) = 8 * A by ring] at h3
+  have h4 : (N : ℝ) ^ (1 / 8 : ℝ) ≤ 2 * ((Nat.sqrt N : ℕ) : ℝ) ^ (1 / 4 : ℝ) := by
+    have hlt : Real.sqrt N ≤ 2 * (Nat.sqrt N : ℝ) := by
+      have := Real.real_sqrt_lt_nat_sqrt_succ (a := N)
+      have : (1 : ℝ) ≤ Nat.sqrt N := by exact_mod_cast hs1
+      linarith
+    have he : (N : ℝ) ^ (1 / 8 : ℝ) = Real.sqrt N ^ (1 / 4 : ℝ) := by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hNpos.le]
+      norm_num
+    rw [he]
+    calc Real.sqrt N ^ (1 / 4 : ℝ) ≤ (2 * (Nat.sqrt N : ℝ)) ^ (1 / 4 : ℝ) :=
+          Real.rpow_le_rpow (Real.sqrt_nonneg _) hlt (by norm_num)
+      _ = 2 ^ (1 / 4 : ℝ) * (Nat.sqrt N : ℝ) ^ (1 / 4 : ℝ) := Real.mul_rpow zero_le_two hs0.le
+      _ ≤ 2 * (Nat.sqrt N : ℝ) ^ (1 / 4 : ℝ) := by
+          refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hs0.le _)
+          calc (2 : ℝ) ^ (1 / 4 : ℝ) ≤ 2 ^ (1 : ℝ) :=
+                Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+            _ = 2 := Real.rpow_one 2
+  have hinv : ((Nat.sqrt N : ℕ) : ℝ) ^ (1 / 4 : ℝ) * ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ)) = 1 := by
+    rw [← Real.rpow_add hs0]
+    norm_num
+  have hpos := Real.rpow_pos_of_pos hs0 (-(1 / 4 : ℝ))
+  have hPa := Real.rpow_pos_of_pos hℓ (aExp k A)
+  have h8A : 0 ≤ (8 * A) ^ A := Real.rpow_nonneg (by linarith) _
+  have h3k : (0 : ℝ) ≤ 3 ^ (k - 1) := by positivity
+  calc (1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A * ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ))
+      ≤ (3 ^ (k - 1) * Real.log N ^ (k - 1)) * Real.log N ^ aExp k A *
+          ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ)) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hPa.le) hpos.le
+    _ = 3 ^ (k - 1) * Real.log N ^ A * ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ)) := by
+        rw [← h2]
+        ring
+    _ ≤ 3 ^ (k - 1) * ((8 * A) ^ A * (2 * ((Nat.sqrt N : ℕ) : ℝ) ^ (1 / 4 : ℝ))) *
+          ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ)) := by
+        refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ h3k) hpos.le
+        exact h3.trans (mul_le_mul_of_nonneg_left h4 h8A)
+    _ = 2 * 3 ^ (k - 1) * (8 * A) ^ A *
+          (((Nat.sqrt N : ℕ) : ℝ) ^ (1 / 4 : ℝ) * ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ))) := by
+        ring
+    _ = 2 * 3 ^ (k - 1) * (8 * A) ^ A := by rw [hinv, mul_one]
+
+/-- **From `τ_f` back to `f`**, through `f = τ_f ∗ r_f` split at `r ⩽ √N`. Linear in `B`. -/
+theorem transfer_bound (k : ℕ) (hk : 1 ≤ k) (A : ℝ) (hA : (k : ℝ) ≤ A) (W : ℝ) (hW0 : 0 ≤ W) :
+    ∃ d₁ d₂ : ℝ, 0 ≤ d₁ ∧ 0 ≤ d₂ ∧ ∀ (f : ArithmeticFunction ℂ) (B : ℝ), 0 ≤ B →
+      (∀ n, ‖f n‖ ≤ tauK k n) → (∀ N, ∑ n ∈ Ioc 0 N, remWeight f n ≤ W) →
+      (∀ m : ℕ, 2 ≤ m → ‖psum (tauF f) m‖ ≤ B * m / Real.log m ^ aExp k A) →
+      ∀ N : ℕ, 2 ≤ N → ‖∑ n ∈ Ioc 0 N, f n‖ ≤ (d₁ * B + d₂) * N / Real.log N ^ aExp k A := by
+  have ha := aExp_ge_one k A hA
+  have hA0 : 0 < A := lt_of_lt_of_le (by exact_mod_cast hk) hA
+  have hT : (0 : ℝ) < 2 ^ aExp k A := by positivity
+  have hct : (0 : ℝ) ≤ 2 * 3 ^ (k - 1) * (8 * A) ^ A :=
+    mul_nonneg (by positivity) (Real.rpow_nonneg (by linarith) _)
+  refine ⟨2 ^ aExp k A * 2 ^ aExp k A * W,
+    2 ^ aExp k A * W + 2 * 3 ^ (k - 1) * (8 * A) ^ A * W, by positivity, by positivity, ?_⟩
+  intro f B hB hfk hW hS N hN
+  have hfp : ∀ p, p.Prime → ‖f p‖ ≤ k := fun p hp => (hfk p).trans (le_of_eq (tauK_prime k hp))
+  have hF : ∀ n, ‖tauF f n‖ ≤ tauK k n := norm_tauF_le f k hfp
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hℓ : 0 < Real.log N := Real.log_pos (by exact_mod_cast (by omega : 1 < N))
+  have hPa := Real.rpow_pos_of_pos hℓ (aExp k A)
+  have hs1 : 1 ≤ Nat.sqrt N := Nat.sqrt_pos.mpr (by omega)
+  have hsN : Nat.sqrt N ≤ N := Nat.sqrt_le_self N
+  have hdec : ∑ n ∈ Ioc 0 N, f n = ∑ r ∈ Ioc 0 N, remF f r * psum (tauF f) (N / r) := by
+    have h := sum_Ioc_mul_eq_sum_sum (remF f) (tauF f) N
+    rw [mul_comm (remF f) (tauF f), tauF_mul_remF] at h
+    exact h
+  rw [hdec, ← sum_Ioc_consecutive _ (Nat.zero_le _) hsN, le_div_iff₀ hPa, add_mul]
+  -- small r
+  have hsmall : ‖∑ r ∈ Ioc 0 (Nat.sqrt N), remF f r * psum (tauF f) (N / r)‖ *
+      Real.log N ^ aExp k A ≤ (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * W := by
+    have hterm : ∀ r ∈ Ioc 0 (Nat.sqrt N), ‖remF f r * psum (tauF f) (N / r)‖ *
+        Real.log N ^ aExp k A ≤ (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * remWeight f r := by
+      intro r hr
+      obtain ⟨hr0, hrs⟩ := mem_Ioc.mp hr
+      have hr0' : (0 : ℝ) < r := by exact_mod_cast hr0
+      have hNr1 : 1 ≤ N / r := (Nat.le_div_iff_mul_le hr0).mpr (by omega)
+      have hb := psum_bound_succ (tauF f) (aExp k A) B (by linarith) hB
+        (norm_psum_one_le hF) hS (N / r) hNr1
+      have hrs' : (r : ℝ) ≤ Real.sqrt N :=
+        (by exact_mod_cast hrs : (r : ℝ) ≤ Nat.sqrt N).trans Real.nat_sqrt_le_real_sqrt
+      have hsqpos : 0 < Real.sqrt N := Real.sqrt_pos.mpr hNpos
+      have hge : Real.sqrt N ≤ ((N / r + 1 : ℕ) : ℝ) := by
+        have h1 : Real.sqrt N ≤ (N : ℝ) / r := by
+          rw [le_div_iff₀ hr0']
+          calc Real.sqrt N * r ≤ Real.sqrt N * Real.sqrt N :=
+                mul_le_mul_of_nonneg_left hrs' hsqpos.le
+            _ = N := Real.mul_self_sqrt hNpos.le
+        have h2 := Nat.lt_div_mul_add (a := N) hr0
+        have h3 : (N : ℝ) / r < ((N / r : ℕ) : ℝ) + 1 := by
+          rw [div_lt_iff₀ hr0']
+          have : (N : ℝ) < ((N / r : ℕ) : ℝ) * r + r := by exact_mod_cast h2
+          linarith
+        push_cast
+        linarith
+      have hlog : Real.log N / 2 ≤ Real.log ((N / r + 1 : ℕ) : ℝ) := by
+        rw [← Real.log_sqrt hNpos.le]
+        exact Real.log_le_log hsqpos hge
+      have hl2 : 0 < Real.log N / 2 := by linarith
+      have hLL : 0 < Real.log ((N / r + 1 : ℕ) : ℝ) := hl2.trans_le hlog
+      have hLLa := Real.rpow_pos_of_pos hLL (aExp k A)
+      have hden : Real.log N ^ aExp k A ≤
+          2 ^ aExp k A * Real.log ((N / r + 1 : ℕ) : ℝ) ^ aExp k A := by
+        have := Real.rpow_le_rpow hl2.le hlog (by linarith : 0 ≤ aExp k A)
+        rw [Real.div_rpow hℓ.le zero_le_two, div_le_iff₀ hT] at this
+        linarith
+      have hSP : ‖psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A ≤
+          (2 ^ aExp k A * B + 1) * ((N / r : ℕ) : ℝ) * 2 ^ aExp k A := by
+        calc ‖psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A
+            ≤ ((2 ^ aExp k A * B + 1) * ((N / r : ℕ) : ℝ) /
+                Real.log ((N / r + 1 : ℕ) : ℝ) ^ aExp k A) *
+              (2 ^ aExp k A * Real.log ((N / r + 1 : ℕ) : ℝ) ^ aExp k A) :=
+              mul_le_mul hb hden hPa.le (div_nonneg (by positivity) hLLa.le)
+          _ = (2 ^ aExp k A * B + 1) * ((N / r : ℕ) : ℝ) * 2 ^ aExp k A := by
+              field_simp
+      have hcast : ((N / r : ℕ) : ℝ) ≤ (N : ℝ) / r := Nat.cast_div_le
+      have hw := norm_div_le_remWeight f r hr0
+      have hc0 : 0 ≤ (2 ^ aExp k A * B + 1) * 2 ^ aExp k A := by positivity
+      calc ‖remF f r * psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A
+          = ‖remF f r‖ * (‖psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A) := by
+            rw [norm_mul, mul_assoc]
+        _ ≤ ‖remF f r‖ * ((2 ^ aExp k A * B + 1) * ((N / r : ℕ) : ℝ) * 2 ^ aExp k A) :=
+            mul_le_mul_of_nonneg_left hSP (norm_nonneg _)
+        _ ≤ ‖remF f r‖ * ((2 ^ aExp k A * B + 1) * ((N : ℝ) / r) * 2 ^ aExp k A) := by
+            gcongr
+        _ = (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * (‖remF f r‖ / r) := by ring
+        _ ≤ (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * remWeight f r :=
+            mul_le_mul_of_nonneg_left hw (mul_nonneg hc0 hNpos.le)
+    have hsumW : ∑ r ∈ Ioc 0 (Nat.sqrt N), remWeight f r ≤ W := hW _
+    calc ‖∑ r ∈ Ioc 0 (Nat.sqrt N), remF f r * psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A
+        ≤ (∑ r ∈ Ioc 0 (Nat.sqrt N), ‖remF f r * psum (tauF f) (N / r)‖) *
+            Real.log N ^ aExp k A :=
+          mul_le_mul_of_nonneg_right (norm_sum_le _ _) hPa.le
+      _ = ∑ r ∈ Ioc 0 (Nat.sqrt N), ‖remF f r * psum (tauF f) (N / r)‖ *
+            Real.log N ^ aExp k A := by rw [sum_mul]
+      _ ≤ ∑ r ∈ Ioc 0 (Nat.sqrt N),
+            (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * remWeight f r := sum_le_sum hterm
+      _ = (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N *
+            ∑ r ∈ Ioc 0 (Nat.sqrt N), remWeight f r := by rw [mul_sum]
+      _ ≤ (2 ^ aExp k A * B + 1) * 2 ^ aExp k A * N * W :=
+          mul_le_mul_of_nonneg_left hsumW (by positivity)
+  -- large r
+  have hlarge : ‖∑ r ∈ Ioc (Nat.sqrt N) N, remF f r * psum (tauF f) (N / r)‖ *
+      Real.log N ^ aExp k A ≤ 2 * 3 ^ (k - 1) * (8 * A) ^ A * W * N := by
+    have hterm : ∀ r ∈ Ioc (Nat.sqrt N) N, ‖remF f r * psum (tauF f) (N / r)‖ ≤
+        N * (1 + Real.log N) ^ (k - 1) * (‖remF f r‖ / r) := by
+      intro r hr
+      have hr0 : 0 < r := lt_of_le_of_lt (Nat.zero_le _) (mem_Ioc.mp hr).1
+      have hr0' : (0 : ℝ) < r := by exact_mod_cast hr0
+      rw [norm_mul]
+      have ht := norm_psum_le_trivial hF hk (N / r)
+      have hl0 := Real.log_natCast_nonneg (N / r)
+      have h1 : ((N / r : ℕ) : ℝ) * (1 + Real.log ((N / r : ℕ) : ℝ)) ^ (k - 1) ≤
+          ((N : ℝ) / r) * (1 + Real.log N) ^ (k - 1) :=
+        mul_le_mul Nat.cast_div_le
+          (pow_le_pow_left₀ (by linarith) (by linarith [log_natDiv_le N r]) _)
+          (pow_nonneg (by linarith) _) (by positivity)
+      calc ‖remF f r‖ * ‖psum (tauF f) (N / r)‖
+          ≤ ‖remF f r‖ * (((N : ℝ) / r) * (1 + Real.log N) ^ (k - 1)) :=
+            mul_le_mul_of_nonneg_left (ht.trans h1) (norm_nonneg _)
+        _ = N * (1 + Real.log N) ^ (k - 1) * (‖remF f r‖ / r) := by ring
+    have hsum := rem_sum_div_le f W hW (Nat.sqrt N) N hs1
+    have hfac := tail_factor_le k hk A hA N hN
+    have hc0 : 0 ≤ (N : ℝ) * (1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A :=
+      mul_nonneg (mul_nonneg hNpos.le (pow_nonneg (by linarith) _)) hPa.le
+    calc ‖∑ r ∈ Ioc (Nat.sqrt N) N, remF f r * psum (tauF f) (N / r)‖ * Real.log N ^ aExp k A
+        ≤ (∑ r ∈ Ioc (Nat.sqrt N) N, N * (1 + Real.log N) ^ (k - 1) * (‖remF f r‖ / r)) *
+            Real.log N ^ aExp k A :=
+          mul_le_mul_of_nonneg_right ((norm_sum_le _ _).trans (sum_le_sum hterm)) hPa.le
+      _ = (N * (1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A) *
+            ∑ r ∈ Ioc (Nat.sqrt N) N, ‖remF f r‖ / r := by
+          rw [← mul_sum]
+          ring
+      _ ≤ (N * (1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A) *
+            (W * ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ))) :=
+          mul_le_mul_of_nonneg_left hsum hc0
+      _ = N * W * ((1 + Real.log N) ^ (k - 1) * Real.log N ^ aExp k A *
+            ((Nat.sqrt N : ℕ) : ℝ) ^ (-(1 / 4 : ℝ))) := by ring
+      _ ≤ N * W * (2 * 3 ^ (k - 1) * (8 * A) ^ A) :=
+          mul_le_mul_of_nonneg_left hfac (mul_nonneg hNpos.le hW0)
+      _ = 2 * 3 ^ (k - 1) * (8 * A) ^ A * W * N := by ring
+  have hX := (norm_add_le _ _).trans (le_refl (‖∑ r ∈ Ioc 0 (Nat.sqrt N),
+    remF f r * psum (tauF f) (N / r)‖ + ‖∑ r ∈ Ioc (Nat.sqrt N) N,
+    remF f r * psum (tauF f) (N / r)‖))
+  have hX' := mul_le_mul_of_nonneg_right hX hPa.le
+  rw [add_mul] at hX'
+  nlinarith
+
+/-- **Exercise 14.8 with the constant linear in `M`** (book p. 155), for every `k ⩾ 1` and
+`A ⩾ k`: if `f` is multiplicative, `|f| ⩽ τ_k`, and `|Σ_{p⩽x} f(p) log p| ⩽ Mx/(log x)^A` for
+`x ⩾ 2`, then `|Σ_{n⩽x} f(n)| ⩽ (c₁M + c₂) x/(log x)^{A−k+1}` for every natural `x ⩾ 2`, with
+`c₁`, `c₂` depending only on `k` and `A`. Unconditional and elementary. -/
+theorem exercise14_8_linear_of_le (k : ℕ) (hk : 1 ≤ k) (A : ℝ) (hA : (k : ℝ) ≤ A) :
+    ∃ c₁ c₂ : ℝ, 0 ≤ c₁ ∧ 0 ≤ c₂ ∧
+      ∀ (f : ArithmeticFunction ℂ) (M : ℝ), f.IsMultiplicative → 0 ≤ M →
+        (∀ n, ‖f n‖ ≤ (tauK k n : ℝ)) →
+        (∀ x : ℝ, 2 ≤ x →
+          ‖∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ ≤
+            M * x / Real.log x ^ A) →
+        ∀ x : ℕ, 2 ≤ x →
+          ‖∑ n ∈ Finset.Icc 1 x, f n‖ ≤ (c₁ * M + c₂) * x / Real.log x ^ (A - k + 1) := by
+  have hA0 : 0 < A := lt_of_lt_of_le (by exact_mod_cast hk) hA
+  obtain ⟨W, hW0, hW⟩ := remWeight_sum_le k
+  obtain ⟨cP, hcP, hPb⟩ := lamTau_partial_sum_le k A hA0
+  obtain ⟨c₁, c₂, hc₁, hc₂, hτ⟩ := tau_sum_bound k hk A hA
+  obtain ⟨d₁, d₂, hd₁, hd₂, htr⟩ := transfer_bound k hk A hA W hW0
+  refine ⟨d₁ * c₁, d₁ * (c₁ * cP + c₂) + d₂, mul_nonneg hd₁ hc₁, by positivity, ?_⟩
+  intro f M hf hM hfk hpr x hx
+  have hfp : ∀ p, p.Prime → ‖f p‖ ≤ k := fun p hp => (hfk p).trans (le_of_eq (tauK_prime k hp))
+  have hF : ∀ n, ‖tauF f n‖ ≤ tauK k n := norm_tauF_le f k hfp
+  have hG : ∀ n, ‖lamTau f n‖ ≤ k * Λ n := norm_lamTau_le f k hfp
+  have hlog : ∀ N, ∑ n ∈ Ioc 0 N, tauF f n * (Real.log n : ℂ) =
+      ∑ a ∈ Ioc 0 N, lamTau f a * psum (tauF f) (N / a) := by
+    intro N
+    rw [sum_mul_log_eq (tauF f) (tauF_isMultiplicative f).map_one N]
+    exact sum_congr rfl fun a ha => by rw [lamF_tauF_eq f (mem_Ioc.mp ha).1]
+  have hS := hτ (tauF f) (lamTau f) (M + cP) (by linarith) hF hG hlog (hPb f M hfp hpr)
+  have h := htr f (c₁ * (M + cP) + c₂) (by positivity) hfk (hW f hf hfk) hS x hx
+  rw [← Ioc_zero_eq_Icc]
+  refine h.trans (le_of_eq ?_)
+  unfold aExp
+  ring
+
+/-- **Exercise 14.8 in the shape of the brief**: `k ∈ {1, 2}`. -/
+theorem exercise14_8_linear (k : ℕ) (hk : k = 1 ∨ k = 2) (A : ℝ) (hA : (k : ℝ) ≤ A) :
+    ∃ c₁ c₂ : ℝ, 0 ≤ c₁ ∧ 0 ≤ c₂ ∧
+      ∀ (f : ArithmeticFunction ℂ) (M : ℝ), f.IsMultiplicative → 0 ≤ M →
+        (∀ n, ‖f n‖ ≤ (tauK k n : ℝ)) →
+        (∀ x : ℝ, 2 ≤ x →
+          ‖∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, f p * (Real.log p : ℂ)‖ ≤
+            M * x / Real.log x ^ A) →
+        ∀ x : ℕ, 2 ≤ x →
+          ‖∑ n ∈ Finset.Icc 1 x, f n‖ ≤ (c₁ * M + c₂) * x / Real.log x ^ (A - k + 1) :=
+  exercise14_8_linear_of_le k (by rcases hk with rfl | rfl <;> norm_num) A hA
+
+end Endpoint
+
 end MeanValueElementary
 
 end

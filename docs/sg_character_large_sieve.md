@@ -6219,3 +6219,55 @@ printed. The connecting prose is paraphrased, with short quotations only.
 **Differences from the expected shapes.** The brief asked for `k ∈ {1, 2}`;
 every WS1 statement holds for all `k`, at no extra cost. Λ_f is defined for
 every `f` with `f(1) = 1`, not prime power by prime power.
+
+### §26.2 Exercise 14.8, book p. 155 (PDF 165)
+
+**As printed** (read at the page image; quoted formulas, paraphrased prose).
+Exercise 14.8 is starred. Let `f : ℕ → ℂ` be multiplicative with `|f| ⩽ τ_k`
+for some `k ∈ ℕ`, and assume
+
+    |Σ_{p⩽x} f(p) log p| ⩽ Mx/(log x)^A      (x ⩾ 2)
+
+for some `M, A > 0`. The exercise asks to show that there is `M′ = M′(k, A, M)`
+with
+
+    (14.31)   |Σ_{n⩽x} f(n)| ⩽ M′x/(log x)^{A−k+1}      (x ⩾ 2).
+
+The printed hint has three steps:
+
+1. Reduce to the case `f = τ_f`.
+2. Prove that
+   `Σ_{n⩽x} f(n) log n = Σ_{ab⩽x, a⩽x^ε} Λ_f(a)f(b) + O_{ε,k,A,M}(x/(log x)^{A−k})`
+   for all `x ⩾ 2` and each fixed `ε ∈ (0, 1)`.
+3. Induct on the dyadic interval `(2^{j−1}, 2^j]` containing `x`.
+
+The exercise does not say how `M′` depends on `M`.
+
+**What Brief 69 proves** (`exercise14_8_linear_of_le`, and
+`exercise14_8_linear` for `k ∈ {1, 2}`): (14.31) with `M′ = c₁M + c₂`, where
+`c₁` and `c₂` depend only on `k` and `A`, for every natural `x ⩾ 2`.
+
+| route step | Lean |
+|---|---|
+| the prime sum gives the partial sums of `Λ_{τ_f}`: the prime powers `p^m`, `m ⩾ 2`, add at most `k(ψ − θ)(t) ⩽ 2k√t log t` | `lamTau_partial_sum_le` |
+| the log weight `S(N) log N = Σ_{n⩽N} F(n) log n + Σ_{1⩽m<N} S(m)(log(m+1) − log m)` (discrete form of the integral) | `psum_mul_log_eq`, `sum_mul_sub_eq` |
+| (14.2) split at `Y = ⌊N^ε⌋` | `sum_split_swap` |
+| range `a ⩽ Y`, by the inductive hypothesis at `N/a` | `first_sum_le` |
+| range `a > Y`: the only place `M` enters, and it enters linearly | `norm_sum_Ioc_le`, `second_sum_le` |
+| the log-weight term | `integral_term_le`, `sum_inv_log_rpow_le` |
+| the step, for `N` above an explicit set of conditions | `step_bound`, `GoodScale`, `eventually_goodScale` |
+| strong induction; below the threshold the trivial bound `N(1 + log N)^{k−1}` | `tau_sum_bound` |
+| back from `τ_f` to `f` through `f = τ_f ∗ r_f`, split at `r ⩽ ⌊√N⌋` | `transfer_bound`, `psum_bound_succ`, `tail_factor_le` |
+
+**Differences from the printed exercise.**
+
+- `A ⩾ k` is assumed, where the book allows any `A > 0`. Then `A − k + 1 ⩾ 1`.
+  For `A < k − 1` the printed bound grows faster than the trivial one, so this
+  costs nothing.
+- The induction is strong induction on `N`, not the book's dyadic induction.
+  The parameter is `ε = 1/(8(k+1)2^{A−k+1})`, a function of `k` and `A` only.
+- `x` is a natural number. The hypothesis on the prime sum is used only at
+  natural `x`.
+- The linearity in `M` is the point the brief required. The constant is
+  `B = 2·cSec(k, A)·(M + c_P) + 2 + B₀`, and `B₀` (the trivial bound below the
+  threshold) does not depend on `M`.
