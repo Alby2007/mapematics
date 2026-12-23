@@ -4,6 +4,12 @@ HEADLINE PsiQ2.BVAssembly.small_conductor_sum_le | premises=[] | other=[<forall>
 HEADLINE PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.exercise14_8_linear | premises=[] | other=[LE.le, Or] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.moebius_sum_le_of_pnt | premises=[PsiQ2.MoebiusPNT.pntLogPowerError] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.theorem13_2_case_neg_one_of_pnt | premises=[PsiQ2.MoebiusPNT.pntLogPowerError] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusProgressions.bombieriVinogradov_of_theorem13_2_and_siegelWalfisz | premises=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2 | premises=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2_and_primeInput | premises=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -150,6 +156,12 @@ HEADLINE_CLOSURE PsiQ2.BVAssembly.small_conductor_sum_le | assumed=[] | proved=[
 HEADLINE_CLOSURE PsiQ2.BVAssembly.sum_maxDiscrepancy_mangoldtSeq_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.exercise14_8_linear | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MeanValueElementary.theorem13_2_kappa_zero | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.moebius_sum_le_of_pnt | assumed=[PsiQ2.MoebiusPNT.pntLogPowerError] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.theorem13_2_case_neg_one_of_pnt | assumed=[PsiQ2.MoebiusPNT.pntLogPowerError] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.theorem13_2_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusProgressions.bombieriVinogradov_of_theorem13_2_and_siegelWalfisz | assumed=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2 | assumed=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.SmallConductor.corollary13_4_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2_and_primeInput | assumed=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation] | proved=[PsiQ2.SmallConductor.corollary13_4_obligation] | inside=[] | unjustified=[]
@@ -293,8 +305,9 @@ HEADLINE_CLOSURE PsiQ2.weightedRemainder_le_of_bilinear_control | assumed=[] | p
 HYP PsiQ2.AAIStatement | kind=statement | status=proved
 HYP PsiQ2.ChenWeightedSieveInput | kind=statement | status=reduced
 HYP PsiQ2.Lemma24Statement | kind=statement | status=proved
+HYP PsiQ2.MoebiusPNT.pntLogPowerError | kind=statement | status=reduced
 HYP PsiQ2.MoebiusProgressions.primeInputForThm13_2 | kind=statement | status=reduced
-HYP PsiQ2.MoebiusProgressions.theorem13_2_obligation | kind=obligation | status=open
+HYP PsiQ2.MoebiusProgressions.theorem13_2_obligation | kind=obligation | status=reduced
 HYP PsiQ2.ResidualQ2Statement | kind=parameterised | status=proved
 HYP PsiQ2.RestrictionAwareSmallConductorInput | kind=parameterised | status=open
 HYP PsiQ2.SGDyadic | kind=statement | status=open
@@ -324,7 +337,9 @@ HYP PsiQ2.wellFactorableBV_obligation | kind=obligation | status=reduced
 HYP_CONCLUDED_BY PsiQ2.AAIStatement | PsiQ2.aaiStatement_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ChenWeightedSieveInput | PsiQ2.chenWeightedSieveInput_of_sieveOutput | premises=[] | other=[bundle:PsiQ2.ChenSieveOutputInput]
 HYP_CONCLUDED_BY PsiQ2.Lemma24Statement | PsiQ2.lemma24Statement_proved | premises=[] | other=[]
+HYP_CONCLUDED_BY PsiQ2.MoebiusPNT.pntLogPowerError | PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.MoebiusProgressions.primeInputForThm13_2 | PsiQ2.MoebiusProgressions.primeInputForThm13_2_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
+HYP_CONCLUDED_BY PsiQ2.MoebiusProgressions.theorem13_2_obligation | PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main_conditional | premises=[PsiQ2.AAIStatement, PsiQ2.Thm31Statement, PsiQ2.Thm9Statement] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main_conditional_v2 | premises=[PsiQ2.AAIStatement, PsiQ2.Thm31Statement] | other=[]
@@ -334,6 +349,7 @@ HYP_CONCLUDED_BY PsiQ2.SGInfinite | PsiQ2.sgInfinite_of_NT_infinitely_often_in_c
 HYP_CONCLUDED_BY PsiQ2.SGInfinite | PsiQ2.sgInfinite_of_NT_infinitely_often_mod_fifteen | premises=[] | other=[Set.Infinite]
 HYP_CONCLUDED_BY PsiQ2.SGInfinite | PsiQ2.sgInfinite_of_NT_infinitely_often_mod_three_mul | premises=[] | other=[Dvd.dvd, LE.le, Set.Infinite]
 HYP_CONCLUDED_BY PsiQ2.SGInfinite | PsiQ2.sgInfinite_of_forall_NT | premises=[] | other=[<forall>]
+HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusPNT.corollary13_4_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2 | premises=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2_and_primeInput | premises=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.Thm31Statement | PsiQ2.thm31Statement_proved | premises=[] | other=[]
