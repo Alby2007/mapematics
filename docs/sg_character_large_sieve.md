@@ -7912,3 +7912,189 @@ ineffective, so no threshold is effective. The result (infinitely many primes
 not a new result. It is not a statement about Sophie Germain primes and not
 evidence for their infinitude. The Brun survivor bound remains the project's
 only unconditional lower-bound result.
+
+## §34 Brief 77 — the linear sieve, part 1: the source, the blueprint, and Rosser's weights
+
+Brief 77 begins the proof of `linearSieve_obligation` (Brief 74). That proof is
+elementary: there are no L-functions, only combinatorics, Mertens-type estimates
+and real analysis of the sieve functions. This brief fixes the sources (§34.1),
+writes the blueprint (§34.2), and formalises the first stage, Rosser's weights and
+their sandwich property (§34.3). **No obligation changes status in this brief.**
+
+### §34.1 The sources (WS0)
+
+**The named source could not be opened.** The brief names Motohashi, *Lectures on
+Sieve Methods and Prime Number Theory* (TIFR Lectures 72, 1983), at
+`https://mathweb.tifr.res.in/sites/default/files/publications/ln/tifr72.pdf`. On
+2026-12-23 that address returned HTTP 404 (nginx), for plain requests, a browser
+user agent and the in-app browser alike. The same path pattern for Richert's TIFR
+notes (`tifr55.pdf`) also returned 404, and the older `www.math.tifr.res.in/~publ/ln/`
+addresses did not respond. Under the brief's hard stop rule nothing was taken from
+memory. With the user's decision, WS0 uses instead the arXiv sources the brief
+lists as permitted supplementary sources, all downloaded and read at the page
+(PDF and LaTeX source, kept outside the repository):
+
+- **[KT]** A. V. Kumchev and D. I. Tolev, *An invitation to additive prime number
+  theory*, arXiv math/0412220v1 (Serdica Math. J. 31 (2005)), §4.2, PDF pp. 31–33.
+- **[BJS]** M. Bordignon, D. R. Johnston and V. Starichkova, *An explicit version of
+  Chen's theorem and the linear sieve*, arXiv 2207.09452v6, §2, PDF pp. 4–16.
+- **[B20]** M. Bordignon, *Approximated solution of a differential-difference
+  equation arising in number theory and applications to the linear sieve*, arXiv
+  2007.08774v2, §§2–3, PDF pp. 3–12.
+- **[L]** J. D. Lichtman, *A modification of the linear sieve, and the count of twin
+  primes*, arXiv 2109.02851v2, §2.2 (PDF pp. 7–8), §3 (p. 9), §4 (pp. 15–18).
+
+[BJS] and [B20] follow Nathanson, *Additive Number Theory: The Classical Bases*,
+ch. 9, and cite it for several steps; Nathanson was **not opened**, so each such
+step is marked below. Formulas are transcribed exactly; the surrounding prose is
+paraphrased.
+
+**1. Rosser's weights at β = 2** ([KT] (4.17)–(4.18), PDF p. 32). Put
+`λ±(1) = 1` and `λ±(d) = 0` for `d` not squarefree. For squarefree `d > 1` with
+`d = p₁ ⋯ p_r`, `p₁ > p₂ > ⋯ > p_r`:
+
+- `λ⁺(d) = (−1)^r` if `p₁ ⋯ p_{2l} p_{2l+1}³ < y` whenever `0 ⩽ l ⩽ (r − 1)/2`,
+  and `0` otherwise;
+- `λ⁻(d) = (−1)^r` if `p₁ ⋯ p_{2l−1} p_{2l}³ < y` whenever `1 ⩽ l ⩽ r/2`, and `0`
+  otherwise.
+
+Here `y` is the level (the project's `D`). So `λ⁺` tests the primes at the **odd**
+positions `m = 2l + 1` and `λ⁻` those at the **even** positions `m = 2l`, each by
+`p₁ ⋯ p_{m−1} p_m³ < y`, with the positions counted from the largest prime. The
+same support sets appear in [L] (3.1) (PDF p. 9) as `𝒟^±`, with `⩽ D` in place of
+`< y` and the extra condition `p₁ ⩽ D^{1/2}`; in [BJS] (28) and [B20] p. 9 the
+condition is written `p_m < y_m = (D/(p₁⋯p_m))^{1/2}`, which is the same
+inequality. The formalisation follows [KT] (strict `< D`, no condition on `p₁`).
+
+[KT] states (4.11): `|λ±(d)| ⩽ 1` and `λ±(d) = 0` for `d ⩾ y`. Read literally, the
+second fails for `λ⁻` at `r = 1`: `λ⁻(p) = −1` for every prime `p`, since no
+condition applies. In [KT] the weights are used only on `d ∣ P(z)` with `z ⩽ y`,
+where it holds. The formalisation records this exactly: `λ⁺` is supported below
+`D` unconditionally, `λ⁻` below `D` on sets of primes `< D`.
+
+**2. The sandwich property and its proof.** [KT] (4.12) states
+`Σ_{d∣n} λ⁻(d) ⩽ Σ_{d∣n} μ(d) ⩽ Σ_{d∣n} λ⁺(d)` for all `n ⩾ 1` and refers to
+Greaves and to Iwaniec for the proof. The proof is in [L], Lemma 4.3 and the
+paragraph before it (PDF p. 15), for the modified support `𝒟^*`; it applies
+verbatim to `𝒟^+`. For `p₁ ⩾ ⋯ ⩾ p_n` with `p₁⋯p_n ∉ 𝒟⁺` there is a **minimal
+index** `l ⩽ n` with `p₁⋯p_l ∉ 𝒟⁺`, and it is odd (the conditions of `𝒟⁺` are at
+odd positions). Then, for multiplicative `h` with `0 ⩽ h(p) ⩽ 1`,
+
+`Σ_{d∣n} λ⁺(d)h(d) − ∏_{p∣n}(1 − h(p)) = −Σ_{d∣n, d∉𝒟⁺} μ(d)h(d)`
+`  = Σ_{odd l} Σ_{p_l<⋯<p₁<z, p₁⋯p_{l−1}∈𝒟⁺, p₁⋯p_l∉𝒟⁺} h(p₁⋯p_l) Σ_{p₁⋯p_l b ∣ n, b ∣ P(p_l)} μ(b)h(b) ⩾ 0,`
+
+since the inner sum is `∏_{p∣(P(p_l), n)}(1 − h(p)) ⩾ 0`. At `h = 1` this is the
+upper half of the sandwich, `1_{n=1} ⩽ Σ_{d∣n} λ⁺(d)` ([L] (4.2)). For `λ⁻` the
+minimal failing index is even, `μ(p₁⋯p_l) = +1`, and the same decomposition gives
+the lower half with the opposite sign. With `h = g` the same identity is the
+main-term identity ([L] (4.4)–(4.5)):
+`V⁺(D, z) = V(z) + Σ_{odd n} V_n(D, z)`, where
+`V_n = Σ_{p_n<⋯<p₁<z, p₁⋯p_{n−1}∈𝒟⁺, p₁⋯p_n∉𝒟⁺} g(p₁⋯p_n)V(p_n)`.
+
+**The reduction to `G±`** ([KT] (4.13)–(4.14), PDF p. 31). From the sandwich,
+`|λ±| ⩽ 1`, the support, and `|𝒜_d| = Xω(d)/d + r(X, d)`:
+`X𝓜⁻ − ℛ ⩽ S(𝒜, 𝔓, z) ⩽ X𝓜⁺ + ℛ`, with `𝓜± = Σ_{d∣P(z)} λ±(d)ω(d)/d` and
+`ℛ = Σ_{d∣P(z), d<y} |r(X, d)|`. `X` is arbitrary here, as in the registration.
+
+**3. The linear sieve theorem.**
+- [KT] (4.19)–(4.23), PDF pp. 32–33, **stated without proof**, the authors referring
+  to Greaves and Iwaniec. Under (4.15) at `κ = 1`,
+  `∏_{w₁⩽p<w₂}(1 − ω(p)/p)^{−1} ⩽ (log w₂/log w₁)(1 + K/log w₁)` for
+  `2 ⩽ w₁ < w₂`, and (4.16), `0 < ω(p) < p` on `𝔓` and `ω(p) = 0` off it:
+  `V(z) ⩽ 𝓜⁺ ⩽ V(z)(F(s) + O(e^{−s}(log y)^{−1/3}))` for `s ⩾ 1`, and
+  `V(z) ⩾ 𝓜⁻ ⩾ V(z)(f(s) + O(e^{−s}(log y)^{−1/3}))` for `s ⩾ 2`, with
+  `s = log y/log z`. Hence (4.22)–(4.23),
+  `S(𝒜, 𝔓, z) ⩽ XV(z)(F(s) + O((log y)^{−1/3})) + ℛ` for `s ⩾ 1` and
+  `S(𝒜, 𝔓, z) ⩾ XV(z)(f(s) + O((log y)^{−1/3})) − ℛ` for `s ⩾ 2`. This is the form
+  the reviewer's audit compared with the registration (§31.2).
+- [BJS] Theorem 6, PDF pp. 4–5, **proved** in [BJS] §2 (with the Nathanson steps
+  marked in item 4). Let `a(n) ⩾ 0` with `|A| = Σ a(n) < ∞`, `ℙ` a set of primes,
+  `P(z) = ∏_{p∈ℙ, p<z} p`, `S(A, ℙ, z) = Σ_{(n,P(z))=1} a(n)`. For each `n` let
+  `g_n` be multiplicative with `0 ⩽ g_n(p) < 1` on `ℙ`, and define `r(d)` by
+  `|A_d| = Σ a(n)g_n(d) + r(d)` (3). Let `ℚ ⊆ ℙ` with `Q = ∏ℚ`, and suppose (4):
+  for some `0 < ε ⩽ 1/74`, `∏_{p∈ℙ∖ℚ, u⩽p<z}(1 − g_n(p))^{−1} < (1 + ε) log z/log u`
+  for all `n` and `1 < u < z`. Then, with `s = log D/log z`, for `D ⩾ z`
+  `S(A, ℙ, z) < (F(s) + εC₁(ε)e²h(s))X_A + R` (5), and for `D ⩾ z²`
+  `S(A, ℙ, z) > (f(s) − εC₂(ε)e²h(s))X_A − R` (6). Here `h(s) = e^{−2}` on `[1, 2]`,
+  `e^{−s}` on `[2, 3]`, `3s^{−1}e^{−s}` for `s ⩾ 3` (7); `F(s) = 2e^γ/s`, `f(s) = 0`
+  for `0 < s ⩽ 2`, `(sF(s))′ = f(s − 1)`, `(sf(s))′ = F(s − 1)` for `s ⩾ 2` (8);
+  `X_A = |A|∏_{p∣P(z)}(1 − g_n(p))` (9), which is `V(z)|A|` when `g_n = g` (11); and
+  `R = Σ_{d∣P(z), d<QD} |r(d)|` (10). `C₁, C₂` are tabulated for `1/ε` from 74 to
+  `10⁵` (Table 1, e.g. `C₁(1/74) = 631`, `C₁(1/200) = 153`), and are defined in
+  Lemma 14 as `C₁(ε) = Σ_{n⩾1} τ_{2n−1}`, `C₂(ε) = Σ_{n⩾1} τ_{2n}`, for every
+  `ε ∈ (0, 1/74]`; [BJS] states that they decrease as `1/ε` grows.
+
+**Does it imply `linearSieve_obligation`?** Yes, through these reductions (the
+audit's numbering, §31.2 and the audit file, where it applies):
+- **(a) The dimension condition, by excluded primes** (not in the audit, needed for
+  [BJS]). Given (Ax2) with constant `C` and `ε > 0`, take `w = w(C, ε)` with
+  `(1 + C/log(w − 1/2))·log w/log(w − 1/2) ⩽ 1 + ε`, and `ℚ = P ∩ [1, w)`, so
+  `Q ⩽ 4^w` is fixed. For `u ⩾ w`, (Ax2) at `y₁ = u − 1/2`, `y₂ = z` gives (4); for
+  `u < w`, the product over `ℙ∖ℚ` runs over `[w, z)` and the bound at `u = w`
+  suffices since `log u < log w`.
+- **(b) The level.** Take `D = y^u/Q`, so `R` runs over `d < y^u`, inside the (Ax3)
+  sum. With `z = y + 1/2` (the audit's reduction 4), `s = (u log y − log Q)/log z → u`
+  from below; continuity of `F`, `f` absorbs the change, and the endpoints `u = 1`
+  and `u = 2` are handled as in the audit's reduction 4.
+- **(c) The error term.** `ε·C₁(ε)·e²·h(s) ⩽ 631·ε` for every `ε ⩽ 1/74`, by the
+  stated monotonicity, so choosing `ε` small makes it `⩽ η/2`. [BJS]'s printed
+  table stops at `1/ε = 10⁵`, where `εC₁e²h ⩽ 10⁻³`; the reading for all
+  `ε ⩽ 1/74` is that of Lemma 14, which defines `C₁(ε)` for every such `ε`.
+- **(d) The main term.** [BJS] takes `X = |A|`; the registration allows any `X`.
+  The difference `|A| − X = r_1` is the `S = ∅` term of the (Ax3) sum, so
+  `|A| = X(1 + O((log X)^{−A}))`, and replacing `r(d)` by `r(d) + (X − |A|)g(d)`
+  adds at most `|r_1|·∏_{p∈P}(1 + δ(p)) ⩽ |r_1|/V ≪ X(log X)^{1−A}` to `R`. Both
+  are `o(XV)` since `V ≫ 1/log y` (the audit's reduction 5).
+- **(e) Primes with `δ(p) = 0`** are allowed by [BJS] (`0 ⩽ g_n(p)`), so the audit's
+  reduction 3 is not needed for this source.
+- **(f) `F` and `f`** of [BJS] (8) agree with `2e^γ·sieveF0` and
+  `2e^γ·sieveSmallF0` on `[1, 5]` and `[2, 6]` by stepping (the audit's reduction 6).
+
+These are paper reductions, not formalised here; the formal proof planned in
+§34.2 proves the registration directly and does not pass through [BJS]'s printed
+statement.
+
+**4. The structure of the proof** ([BJS] §2, [B20] §3; Nathanson ch. 9 not opened):
+- **Main-term identity.** `G(z, λ⁺) = V(z) + Σ_{n odd} T_n(D, z)` and
+  `G(z, λ⁻) = V(z) − Σ_{n even} T_n(D, z)` ([BJS] proof of Proposition 13, p. 14,
+  citing Nathanson Lemma 9.3; derived in [L] (4.4)–(4.5) from the minimal index),
+  where (28) `T_n(D, z) = Σ g(p₁⋯p_n)V(p_n)` over `p_n < ⋯ < p₁ < z` in `ℙ` with
+  `y_n ⩽ p_n` and `p_m < y_m` for all `m < n`, `m ≡ n (mod 2)`,
+  `y_m = (D/(p₁⋯p_m))^{1/2}`. So `T_n` collects the `d` whose minimal failing index
+  is `n`.
+- **The first term.** `T₁(D, z) = 0` for `s > 3`, and `T₁(D, z) = V(D^{1/3}) − V(z)`
+  for `1 ⩽ s ⩽ 3` ([BJS] p. 11, citing Nathanson (9.13)); a telescoping sum.
+- **Primes to integrals.** Nathanson Lemma 9.8, stated in [B20] p. 9 (proof not
+  opened): for `1 < w < z`, `0 ⩽ g(p) < 1`, `V(u)/V(z) ⩽ K log z/log u` (`K > 1`,
+  `1 < u < z`) and `Φ` continuous and increasing on `[w, z]`,
+  `Σ_{w⩽p<z} g(p)V(p)Φ(p) ⩽ (K − 1)V(z)Φ(z) − KV(z)∫_w^z Φ(u) d(log z/log u)`.
+- **The inductive bound** ([BJS] Lemma 11, pp. 10–13). Under (29) with `1 < K < 1 + ε`:
+  `T_n(D, z) < V(z)(f_n(s) + ετ_n e²h(s))` for `s ⩾ 1` (`n` odd) and `s ⩾ 2`
+  (`n` even), with `τ₁ = 3` and `τ_n = τ_{n−1}ξ` (31). The step uses Lemma 9.8 and
+  the induction hypothesis "as done in Nathanson Theorem 9.5" (34), with separate
+  cases `s ⩾ 3`, `s ∈ [s₀, s₀ + 0.2]` for `n` even, and `n` odd with `1 ⩽ s ⩽ 3`
+  (where [BJS] corrects an error of Nathanson's, footnote p. 12).
+- **The functions** ([BJS] (13)–(17), p. 6, citing Nathanson Theorem 9.4):
+  `F(s) = 1 + Σ_{n odd} f_n(s)` for `s ⩾ 1` and `f(s) = 1 − Σ_{n even} f_n(s)` for
+  `s ⩾ 2`, with `sf₁(s) = 3 − s` on `[1, 3]` and `0` for `s > 3`;
+  `sf_n(s) = ∫_s^∞ f_{n−1}(t − 1) dt` for `n ⩾ 2` even and `s ⩾ 2`, or `n ⩾ 3` odd and
+  `s ⩾ 3`; and `sf_n(s) = 3f_n(3)` for `n` odd and `1 ⩽ s ⩽ 3`. (The LaTeX source
+  of (14) reads "n odd" under the sum for `f` as well; from (28) and Proposition 13
+  it must be "n even", and §34.2 reads it so.) The equivalence with the system (8),
+  including the constant `2e^γ`, is Nathanson Theorem 9.4, not opened.
+- **Decay.** `f_n(s) ⩽ 2e²(c_n)^{n−1}h(s)` (18) for `n` odd and `s ⩾ 1`, or `n` even
+  and `s ⩾ 2`, with `c_n = 0.9607` for all `n ⩾ 2` (Lemma 8, citing Nathanson
+  Lemma 9.7) and computed values `c_n ⩽ 0.73` for `n ⩽ 500` (Lemma 7). The input is
+  `H(s) = ∫_s^∞ h(t − 1) dt ⩽ κ_{s₀}·s·h(s)` for `s ⩾ s₀` (Lemma 10, `κ₂ = 0.9607`,
+  `κ₃ = 0.8349`), and `h(s − 1) ⩽ γ_{s₀}h(s)` (Lemma 9, `γ₃ = 4e/3`). Also
+  `f_n(t) = 0` for `t ⩾ n + 2` ([BJS] p. 7).
+- **Convergence.** [BJS] Lemma 12 (`τ_n ⩽ τ′_n` for `ε ⩽ 1/74`) and Lemma 14
+  (`Σ τ_{2n−1}`, `Σ τ_{2n}` bounded by a finite sum plus a geometric tail with ratio
+  `J(k) < 1`, using `κ₂ + (γ₂ + κ₂)ε < 1`).
+- **Assembly.** Proposition 13 (`G(z, λ⁺) < V(z)(F(s) + εe²h(s)Σ τ_{2n−1})`,
+  `G(z, λ⁻) > V(z)(f(s) − εe²h(s)Σ τ_{2n})`), then Theorem 6 "as in Nathanson
+  Theorem 9.7" (p. 16): the passage from `G±` to `S`, including the removal of
+  `ℚ` with the level `QD`, is in Nathanson and not reproduced in the opened sources.
+- **The fundamental lemma plays no role in this route.** Convergence comes from the
+  geometric decay of `f_n` and `τ_n`; the primes where the density condition is
+  weak are removed by `ℚ` at the cost of the level `QD`.
