@@ -4825,3 +4825,106 @@ coefficients of the stated size. "Type-I" refers to a trivial second factor of
 the **modulus** there, and of the **sequence** here.
 
 No frozen statement was modified.
+
+## §21 Brief 65 — the Bombieri–Vinogradov assembly, conditional on the small-conductor input
+
+Brief 65 is an assembly brief. It combines the machine-checked halves of
+Koukoulopoulos' proof (Corollary 26.7, §19; Theorem 26.2 and Corollary 26.3,
+§20) with the small-conductor input, Theorem 26.4, which stays the named,
+unproved obligation `smallConductorInput_obligation`. The result is
+**conditional** on that one hypothesis. It is a distribution statement about
+primes *given* that hypothesis; without it nothing about primes in
+progressions is proved. It is not the Sophie Germain conjecture and not
+evidence for it, and it discharges none of `wellFactorableBV_obligation`,
+`typeI_obligation` or the Chen-chain inputs. The Brun survivor lower bound
+remains the project's only unconditional lower-bound result.
+
+### §21.1 WS0 — the source extraction, verbatim with page references
+
+Read at the page images of the preliminary GSM 203 copy. PDF page indices are
+zero-based (PDF index = book page + 10), as in §19.1 and §20.1.
+
+**Item 1 — the theorem as the book states it.**
+
+- *Theorem 18.9 (The Bombieri–Vinogradov theorem)* [book page 189, PDF index
+  199]: "Fix A ⩾ 0. For x ⩾ 2 and 1 ⩽ Q ⩽ x^{1/2}/(log x)^{A+3}, we have
+  (18.11) Σ_{q⩽Q} max_{y⩽x} max_{(a,q)=1} |π(y; q, a) − li(y)/φ(q)|
+  ≪_A x/(log x)^{A+1}." It is restated as (26.1) [book page 277, PDF index
+  287], with the maximum over a ∈ (ℤ/qℤ)*.
+- So the book states the theorem with **π(y; q, a) − li(y)/φ(q)**, not with
+  Δ_Λ. The maximum is over all y ⩽ x. The range is Q ⩽ √x/(log x)^{A+3}.
+- *Passage to Δ_Λ* [book pages 278–279, PDF indices 288–289]: li(y) is first
+  replaced by Σ_{p⩽y, p∤q} 1 using the Prime Number Theorem (Theorem 8.1),
+  which turns the statement into one about Δ_{1_P} at the same Q range and
+  exponent A + 1. Lemma 26.1 then gives, for x ⩾ 2,
+  max_{y⩽x} |Δ_{1_P}(y; q, a)| ≪ (1/log x)(max_{√x⩽y⩽x} |Δ_Λ(y; q, a)| + √x),
+  by Chebyshev's estimate (26.4) and partial summation.
+- *The Δ_Λ form (26.5)* [book page 279, PDF index 289]:
+  Σ_{q⩽Q} max_{√x⩽y⩽x} max_{a∈(ℤ/qℤ)*} |Δ_Λ(y; q, a)| ≪_A x/(log x)^A,
+  "uniformly for x ⩾ 2 and 1 ⩽ Q ⩽ √x/(log x)^{A+3}". So in the Δ_Λ form
+  **B = A + 3**, and the maximum is over the window √x ⩽ y ⩽ x.
+
+**Item 2 — the reduction.**
+
+- *Character expansion (26.3)* [book page 278, PDF index 288]:
+  Δ_f(y; q, a) = (1/φ(q)) Σ_{χ (mod q), χ≠χ₀} χ̄(a) Σ_{n⩽y} f(n)χ(n).
+- *Vaughan's identity* [book page 279]: Λ = Λ♯ + Λ♭ + Λ_{⩽U} for U, V ∈ [1, x],
+  with Λ♯ = μ_{⩽V} ∗ log − (Λ_{⩽U} ∗ μ_{⩽V}) ∗ 1 and
+  Λ♭ = (Λ_{>U} ∗ 1) ∗ μ_{>V}. The parameters must satisfy
+  (26.6) UV ⩽ √x and U, V ⩾ e^{√log x}.
+- *The short pieces* [book pages 279 and 281]: (26.7) for Λ_{⩽U} and (26.9)
+  for Λ♯, both with the maximum over all y ⩽ x, each ⩽ x/(log x)^{A+2} in the
+  Q range. This reduces the theorem to (26.10):
+  Σ_{q⩽Q} max_{√x⩽y⩽x} max_a |Δ_{Λ♭}(y; q, a)| ≪ x/(log x)^A.
+- *Reduction to character sums* [book page 282, PDF index 292]:
+  S_r(x, χ) = max_{√x⩽y⩽x} |Σ_{n⩽y} Λ♭(n)χ(n)1_{(n,r)=1}|. By (26.3) and the
+  triangle inequality, max_{√x⩽y⩽x} max_a |Δ_{Λ♭}| ⩽ (1/φ(q)) Σ_{χ≠χ₀} S_1(x, χ).
+  (The page prints Δ_{Λ♭}(x; q, a) inside the maximum over y; it means y.)
+- *Primitive inducers* [book page 282]: with ξ (mod d) the primitive character
+  inducing χ, "d | q and χ(n) = 1_{(n,q)=1}ξ(n) = 1_{(n,q/d)=1}ξ(n), where the
+  second equality follows by noticing that the coprimality of n and d is
+  encoded in the definition of ξ(n)". Hence the bound
+  (1/φ(q)) Σ_{d|q, d>1} Σ*_{ξ (mod d)} S_{q/d}(x, ξ). The principal character
+  is the only one with d = 1.
+- *Small conductors* [book page 282]: "Fix C ⩾ 0 to be chosen later. When
+  d ⩽ (log x)^C, we use Theorem 26.4 with A + 2C + 1 in place of A … There are
+  ⩽ (log x)^{2C} pairs (d, ξ) with d ⩽ (log x)^C." This leaves
+  O(x/(φ(q)(log x)^{A+1})) per modulus.
+- *Large conductors, regrouped* [book page 283, PDF index 293]: "Since
+  φ(q) ⩾ φ(d)φ(r) when q = dr", (26.11)
+  Σ_{q⩽Q} max_{√x⩽y⩽x} max_a |Δ_{Λ♭}| ⩽ Σ_{r⩽Q} T_r(x, Q)/φ(r) + O(x/(log x)^A),
+  with T_r(x, Q) := Σ_{(log x)^C<d⩽Q/r} (1/φ(d)) Σ*_{ξ (mod d)} S_r(x, ξ).
+  The O-term implicitly uses Σ_{q⩽Q} 1/φ(q) ≪ log x.
+- *Dyadic shells and (26.13)* [book page 285, PDF index 295]:
+  T_r ⩽ Σ_{(log x)^C<2^j⩽2Q/r} 2^{1−j} Σ_{2^{j−1}<d⩽2^j} (d/φ(d)) Σ* S_r(x, ξ),
+  and Corollary 26.7 gives (26.13)
+  T_r ≪ x/(log x)^{C−3} + x(log x)^4/√U + x(log x)^4/√V + Q√x(log x)^3/r,
+  using Σ_{2^j>(log x)^C} 2^{−j} ≪ (log x)^{−C}, Σ 1 ≪ log x and
+  Σ 2^j ≪ Q/r. Summing over r:
+  Σ_{q⩽Q} max_{√x⩽y⩽x} max_a |Δ_{Λ♭}| ≪ x/(log x)^{C−4}
+  + x(log x)^5/√min{U, V} + Q√x(log x)^3. The last term uses
+  Σ_r 1/(rφ(r)) ≪ 1, which the page does not state.
+
+**Item 3 — the parameter choice** [book page 286, PDF index 296]: "We take
+C = A + 4 and U = V = e^{√log x} (which satisfy (26.6), at least when x is large
+enough)." With B = A + 3, every term is ≪ x/(log x)^A.
+
+**Item 4 — the window for Λ♭.** The book's maximum for Λ♭ is over
+√x ⩽ y ⩽ x throughout (S_r, (26.10), (26.11)); it never treats y < √x for Λ♭ or
+for Λ. The range y ⩽ √x is handled only in Lemma 26.1, for 1_P.
+
+**Where the project's formalisation differs, and why.**
+
+- *The Δ_Λ form.* Passing from Δ_Λ to π(y; q, a) − li(y)/φ(q) needs the Prime
+  Number Theorem with an error term, and partial summation. The project has
+  neither, and adds no hypothesis for them. Brief 65 proves the Δ_Λ form at
+  exponent A, the counterpart of (26.5).
+- *The maximum over y.* The project's maximum is over all y ⩽ x, which is
+  stronger than (26.5)'s window. For y < √x it uses Chebyshev's bound
+  Σ_{n⩽√x} Λ(n) ⩽ (log 4 + 4)√x, the same input as (26.7).
+- *The small-conductor input* is the frozen `smallConductorInput_obligation`,
+  whose statement is Theorem 26.4 as printed [book page 281, PDF index 291]:
+  for A, C ⩾ 1, x large, U ∈ [1, x], V ∈ [e^{√log x}, x], r ⩽ x and any
+  character of modulus q ⩽ (log x)^C, the windowed maximum is
+  ⩽ K·x/(log x)^A with K = K(A, C). Its window is the book's [√x, x], and it
+  is applied at primitive ξ (mod d) with r = q/d.
