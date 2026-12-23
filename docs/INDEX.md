@@ -16,6 +16,7 @@ Updated as the project moves; they track the current state.
 | `sophie_germain_notebook.md` | The reading guide and endpoint inventory for the Sophie Germain track: every public `piSG` endpoint, the Brun lower-bound endpoints, conditional statements, and honesty framing. Currently through Brief 70. |
 | `STATUS.md` | The one-page status summary (Brief 68, current at Brief 70): the unconditional results, the conditional results with exactly the named hypotheses each assumes (copied from the machine-checked obligation baseline), the table of named hypotheses with their statuses, the paper map, and what is not claimed. |
 | `theorem13_2_plan.md` | Brief 68 — the proposed brief-by-brief plan for formalising Koukoulopoulos' Theorem 13.2 in the case the project uses, with the mathlib inventory it rests on; Brief 69 added the status after Briefs A and B and the reviewer's replacement of C–E; Brief 70 marked it complete, with D–E not needed. A plan, not a result. |
+| `chen_positivity_plan.md` | Brief 71 — the proposed brief-by-brief plan from the Siegel–Walfisz distribution layer to a Chen-type endpoint for `2p + 1` (the elementary layer, the fundamental lemma and a first positive count, the rigorous margin, the linear sieve as a named textbook theorem, the switched sums). A plan, not a result; the source extraction is §28.2 of `sg_character_large_sieve.md`. |
 | `corrections.md` | The append-only corrections register for frozen documents. Brief 68 added the full GSM 203 page-citation table. |
 
 ## Topic documents — the current reference for their subject

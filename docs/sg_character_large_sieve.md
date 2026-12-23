@@ -6514,3 +6514,191 @@ Bombieri–Vinogradov; page 35 is where it uses that fact.
 
 The observation is correct for all three obligations, and WS2 proceeds for
 each.
+
+### §28.2 Groundwork for the positive count (WS4; extraction and planning only)
+
+No Lean was written toward this. The plan built from it is
+`docs/chen_positivity_plan.md`.
+
+**1. The linear sieve, at the page.**
+
+- [MS2017] Lemma A.1 (p. 30) is the linear sieve with a well-factorable
+  error term, attributed to Iwaniec [12], with the statement taken from
+  [3, Theorems 12.19 and 12.20] (Friedlander–Iwaniec, *Opera de Cribro*).
+  Its hypotheses:
+  - `2 ⩽ z ⩽ D^{1/2}` and `s = log D/log z`;
+  - `ε` small, and `L(ε) = e^{1/ε³}` coefficient systems;
+  - the dimension-one condition: the product of `(1 − g(p)/p)^{−1}` over
+    `z₁ ⩽ p < z₂` is at most `K log z₂/log z₁`.
+
+  Its conclusion: `S(A, z) ⩽ XV(z)(F(s) + O_K(ε)) + Σ_{l<L(ε)} Σ_{d|P(z)}
+  λ_l^+(d) r(A, d)`, and the matching lower bound with `f(s) − O_K(ε)` and
+  `λ_l^−`, where each `λ_l^±` is well-factorable of level `D`. The sieve
+  functions are the continuous solutions of:
+  - `sF(s) = 2e^γ` for `1 ⩽ s ⩽ 3`;
+  - `sf(s) = 0` for `1 ⩽ s ⩽ 2`;
+  - `(sF(s))′ = f(s − 1)` for `s > 3`;
+  - `(sf(s))′ = F(s − 1)` for `s > 2`.
+
+  The setting (p. 29): `|A_d| = g(d)X/d + r(A, d)` for squarefree `d`, with
+  `g` multiplicative, and `V(z) = Π_{p|P(z)}(1 − g(p)/p)`.
+- GSM 203 sets up sieve theory through three axioms:
+  - Axiom 1 (p. 185): `A_d = ν(d)X/d + r_d` for `d | P`, with
+    `ν(p) < p`;
+  - Axiom 2 (p. 187): the Iwaniec condition with dimension `κ`;
+  - Axiom 3 (p. 188): `Σ_{d⩽D, d|P} τ_m(d)|r_d| ⩽ X/(log X)^A`. `D` is the
+    level of distribution; ch. 19 uses `m = 1`.
+
+  Further results:
+  - Theorem 18.11 (p. 190), the Fundamental Lemma: under Axioms 1–2,
+    `S(A, P) = (1 + O(u^{−u/2}))X Π(1 − ν(p)/p) + O(Σ_{d⩽y^u, d|P} |r_d|)`.
+    Part (b), with Axiom 3 and `D ⩾ y^{u_κ}`, gives
+    `X/100 · Π ⩽ S(A, P) ⩽ 5X · Π`.
+  - Theorem 19.1 (p. 195) is the weight-level form: `|λ^±| ⩽ 1`, support
+    in `d | P`, `d ⩽ D`.
+  - Buchstab's identity is (19.1) on p. 192.
+  - The beta sieve (pp. 200–202): Iwaniec's inequalities
+    `f(u) + o(1) ⩽ S(A, P)/Π(1 − ν(p)/p) ⩽ F(u) + o(1)` under Axioms 1–3,
+    with `u = log D/log y`, and the delay-differential system
+    `u^κF = A` (`u ⩽ β + 1`), `u^κf = B` (`u ⩽ β`), with the derivative
+    equations above. At `κ = 1`, `A = 2e^γ`, `B = 0`, `β = 2` (p. 202).
+    The book states this without proof and points to Friedlander–Iwaniec
+    ch. 11.
+
+  So Koukoulopoulos gives the classical linear sieve in remainder-sum form
+  (Axiom 3, `m = 1`), but only as a cited statement. The fundamental lemma
+  is proved in full.
+- Not opened, and not cited here as read: Friedlander–Iwaniec ch. 11–12,
+  Halberstam–Richert ch. 8 and 11, and Halberstam 1975. The classical
+  Jurkat–Richert theorem is therefore recorded only in the GSM 203 form
+  above.
+- Closed forms derived from the system (derivations, not printed text):
+  - `F(s) = 2e^γ/s` for `s ⩽ 3`;
+  - `f(s) = 2e^γ log(s − 1)/s` for `2 ⩽ s ⩽ 4`;
+  - `F(s) = (2e^γ/s)(1 + ∫_2^{s−1} log(t − 1)/t dt)` for `3 ⩽ s ⩽ 5`;
+  - `f(s) = (2e^γ/s)(log(s − 1) + ∫_3^{s−1} (dt/t) ∫_2^{t−1} log(u − 1)/u du)`
+    for `4 ⩽ s ⩽ 6`.
+- With classical level-1/2 input, the remainder-sum form is enough. In the
+  project's instance the remainder sums are exactly the ones WS2 bounds:
+  `msRemainder` against `τ`-bounded weights at level `2x^{1/2−ε}`.
+
+**2. The Chen assembly, at the page ([MS2017] §A.2–A.5, pp. 30–33).** The
+weighted sum is `S = S₁ − ½S₂ − ½T₁ − T₂` (p. 31).
+
+| term | sieve, `z`, level | `s` | distribution input | constant it contributes |
+|---|---|---|---|---|
+| `S₁ = S(A, x^{1/10})` | lower bound, `z = x^{1/10}`, `D = x^{1/2−ε}` | `5 − 10ε` | Hypothesis 6.3(1), part 1 (`wellFactorableBV_obligation`, first conjunct) | `XV₁(x^{1/10}) f(5 − 10ε)` |
+| `S₂ = Σ_{x^{1/10}⩽p<x^{1/3−ε}} S(A_p, x^{1/10})` | upper bound, `z = x^{1/10}`, level `x^{1/2−ε}/p` | `5 − 10ε − 10 log p/log x` | Hypothesis 6.3(1), part 2 (the convolution form) | `Σ_p (g₁(p)/p) XV₁ F(s_p)`, which becomes `∫_{1/10}^{1/3−ε} F(5 − 10ε − 10t) dt/t` |
+| `T₁`, `T₂` (switched) | upper bound on `S(B^{(j)}, x^{1/6})`, `z = x^{1/6}`, `D = x^{1/2−ε}` | `3 − 6ε` | Hypothesis 6.3(2) (`almostPrimeDistribution_obligation`) for the remainder; Hypothesis 6.3(3) with (6.3) for `X_j` | `X_j V₂(x^{1/6}) F(3 − 6ε)`, with `X_j ⩽ (δ(B_j) + o(1))(u₂/φ(u₂))/log x · Σω` |
+
+The normalisations: `X = (u₁/φ(u₁)) Σ ω_n/log L₁(n)`, and
+`V(x^{1/6}) = (3/5 + o(1))V(x^{1/10})` with `V(x^{1/10}) ≫ 𝔖(L)/log x`
+(p. 33). The densities (6.3) (p. 16) are double integrals of
+`1/(α₁α₂(1 − α₁ − α₂))`:
+- `δ(B₁)`: `α₁` over `[1/10, 1/3 − ε]` and `α₂` over `[1/3 − ε, (1 − α₁)/2]`;
+- `δ(B₂)`: `α₁` over `[1/3 − ε, 1/3]` and `α₂` over `[α₁, (1 − α₁)/2]`.
+
+The paper calls (6.3) straightforward; it is not part of Hypothesis 6.3. The
+sifting level `x^{1/6}` of the switched sums is the `z` of the sieve; their
+level of distribution is still `x^{1/2−ε}` (p. 33). This sharpens the
+wording of `docs/sg_chen_bridge.md` O3.
+
+**The numerical margin.** As `ε → 0`, the quantity to be shown positive (p. 33) is
+`f(5) − ½∫_{1/10}^{1/3} F(5 − 10t) dt/t − ½·(3/5)·F(3)·δ(B₁)|_{ε=0}`,
+since `δ(B₂) → 0`. The paper refers to Halberstam–Richert ch. 11 for its
+positivity (not opened). Floating-point values (mpmath at 30 digits; not a
+rigorous computation, not checked by Lean):
+
+| quantity | value |
+|---|---|
+| `2e^γ` | 3.562144836 |
+| `f(5)` | 0.9982417245 |
+| `∫_{1/10}^{1/3} F(5 − 10t) dt/t` | 1.523876243 |
+| `F(3) = 2e^γ/3` | 1.187381612 |
+| `δ(B₁)` at `ε = 0` | 0.490995201 |
+| margin | **0.0614040013** (about `0.0172·2e^γ`) |
+
+The margin is positive with level-1/2 input alone: every input is at level
+`x^{1/2−ε}`. It is small, about 6% of `f(5)`, so a machine-checked version
+needs rigorous enclosures of the three integrals to roughly two significant
+digits each. The `O_K(ε)` and `o(1)` losses vanish only in the limit, so the
+formal statement must fix one `ε` with the margin still positive.
+
+**3. Inventory** (mathlib at the pinned version, names checked with `#check`
+in an uncommitted scratch file).
+- Euler–Mascheroni: `Real.eulerMascheroniConstant`, with
+  `Real.one_half_lt_eulerMascheroniConstant` and
+  `Real.eulerMascheroniConstant_lt_two_thirds`. Present.
+- Mertens' third theorem `Π_{p⩽z}(1 − 1/p) ∼ e^{−γ}/log z`: **absent** from
+  mathlib. The project has Mertens-type upper bounds only:
+  `sum_primesLE_reciprocal_le_log_log_add` and
+  `sum_primesLE_log_div_le_log_add_log4` (`BrunMertensRefined.lean`), with
+  no `e^{−γ}`. The Chen margin needs the exact constant only through ratios
+  (`V(x^{1/6})/V(x^{1/10}) → 3/5` and `F`, `f` against `V`), so
+  `V(z) = c/log z · (1 + o(1))` with any `c` suffices, plus the `2e^γ` that
+  the sieve functions carry. That pairing (`2e^γ` against `e^{−γ}`) is what
+  Mertens' constant supplies, so both are needed unless the sieve is
+  normalised differently.
+- `V(z)` asymptotics for `ω(p) = 1` on odd `p` (`g₁(p) = p/(p − 1)` in the
+  instance): absent.
+- The fundamental lemma: absent from mathlib. GSM 203 proves it in full
+  (Theorem 19.1, pp. 195–199) by Brun-type truncation. The project's Brun
+  machinery (`BrunSieve.lean`, `BrunTruncation.lean`, `BrunEndpoint.lean`,
+  ending in `sgSurvivorCount_ge_quarter_eulerProduct`) is a pure Brun sieve
+  of the same family and is the natural base.
+- Selberg's upper sieve: `Mathlib/NumberTheory/SelbergSieve.lean` provides
+  the `BoundingSieve` and `SelbergSieve` structures and
+  `BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius` (an upper
+  Möbius function bounds the sifted sum by main sum plus error sum), with
+  the `Λ²` construction. The Selberg main-term asymptotic is not there.
+- Buchstab's identity: absent from mathlib.
+- Rigorous numerics: mathlib has decimal bounds for constants
+  (`Real.exp_one_lt_d9`, `Real.log_two_gt_d9`, the Euler–Mascheroni bounds
+  above) and monotonicity of interval integrals
+  (`intervalIntegral.integral_mono_on`). There is no interval-arithmetic or
+  verified-quadrature tactic. Enclosures of `∫ log(t − 1)/t` would have to
+  be built by hand from monotone Riemann sums (the integrands are monotone
+  on the relevant ranges), or by series bounds.
+
+**4. The two remaining distribution obligations.**
+- `nonConcentration_obligation` **is elementary at this instance, and looks
+  provable without any analytic input.** It compares
+  `msBTotal x B = #{n ∈ [x, 2x) : 2n + 3 ∈ B}` with
+  `msBValueCount x B = #{m ∈ [2x + 3, 4x + 3) : m ∈ B}`. Every element of
+  `B₁` or `B₂` is a product of three primes each at least `x^{1/10}`, hence
+  odd once `x^{1/10} > 2`. The map `n ↦ 2n + 3` is a bijection from
+  `[x, 2x)` onto the odd numbers of `[2x + 3, 4x + 3)`. So the two counts are
+  equal for `x > 2^{10}`, and the obligation holds with `c` arbitrary.
+  This is a finding about the registered statement. [MS2017]'s Hypothesis
+  6.3(3) (p. 15) is about the concentration of general weights `ω_n`, and at
+  `ω ≡ 1` and `u₂ = 2` it degenerates to this identity. The
+  prime-number-theorem-scale content that `sg_chen_bridge.md` O3 and the
+  frozen docstring attribute to it is the density asymptotic (6.3)
+  (p. 16), which is not part of the registered obligation. (6.3) is still
+  needed by the assembly, inside `chenL3MissingSpan`. It follows from the
+  Prime Number Theorem with an error term (available from Siegel–Walfisz,
+  `pntLogPowerError_of_siegelWalfisz`) by partial summation over `p₁, p₂`.
+  This check is on paper only; proving it is the first step of the plan.
+- `almostPrimeDistribution_obligation` is not stronger than the literature
+  supports. Its weights are 1-bounded on odd squarefree `r ⩽ x^{1/2−ε}`, so
+  it reduces to the absolute remainder sum of the switched count.
+  - For odd `r`, `r | n + 1 ⟺ 2n + 3 ≡ 1 (mod r)`, so the switched count is
+    the number of `b ∈ B_j` in `[2x + 3, 4x + 3)` with `b ≡ 1 (mod r)`.
+  - The main term is `1/φ(2r) = 1/φ(r)` times the total. The `b` sharing a
+    prime factor `p ⩾ x^{1/10}` with `r` cost `O(x^{9/10}(log x)²)` in
+    total.
+  - What it needs is Bombieri–Vinogradov at level `1/2` for the
+    products `p₁p₂p₃` in the ranges `B_j` in the single class `1 (mod r)`. This is a
+    bilinear Bombieri–Vinogradov theorem for `α ∗ β` with one factor a prime
+    in a long range.
+  - In the project's terms, the route is Koukoulopoulos' ch. 26 frame
+    already built: the large-sieve type-II bound (Theorem 26.6, Brief 62)
+    for 1-bounded `α, β` with both supports at least a power of `x`, plus
+    Siegel–Walfisz at small conductors for the prime factor. This is the
+    same split as Briefs 61–65, with `Λ` replaced by the `B_j` indicator.
+  - The technical obstacle is that `B_j`'s upper bound
+    `p₂ ⩽ (L₂(2x)/p₁)^{1/2}` couples the variables, so they must be
+    separated first, by dyadic decomposition with a smooth or Perron-type
+    cut-off. [MS2017] does this through its own type-II lemmas (§10.2,
+    p. 29; Lemma 8.2, reduced to Iwaniec–Kowalski Theorem 17.4 on p. 35).
+  - It is multi-brief, but uses only machinery the project has.
