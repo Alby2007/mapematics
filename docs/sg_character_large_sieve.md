@@ -8098,3 +8098,242 @@ statement.
 - **The fundamental lemma plays no role in this route.** Convergence comes from the
   geometric decay of `f_n` and `τ_n`; the primes where the density condition is
   weak are removed by `ℚ` at the cost of the level `QD`.
+
+### §34.2 The blueprint (WS1)
+
+The full plan from Rosser's weights to `linearSieve_obligation`, in the project's
+notation. The brief sequence, with sizes and risks, is also kept in
+`docs/linear_sieve_plan.md`.
+
+**Notation.**
+- `P` is a finite set of primes; subsets `S ⊆ P` stand for the squarefree
+  `d = ∏S`, as in `divSum` and `sieveRemainder`.
+- `δ : ℕ → ℝ` with `0 ⩽ δ(p) < 1` on `P` is the density (the sources' `g`, `ω(p)/p`).
+- `V(t) = ∏_{p∈P, p<t}(1 − δ(p))`, so `V(∞) = sieveV δ P`.
+- `D` is the level; in the registration `D = y^u`, and `P ⊆ [1, y]`.
+- `s = log D/log z` for the sifting limit `z` (`z` just above `y`).
+- `X` is any real, with `r_S = sieveRemainder a N X δ S`.
+
+**Derivations, not citations.** Where the opened sources cite Nathanson's ch. 9
+without reproducing the proof (marked "N" below), the proof idea given is derived
+here on paper. The brief that formalises the step re-derives it in its own WS0,
+or opens a source that proves it. The adjoint-function argument for the constant
+`2e^γ` (node C5) is likewise a derivation; no opened source proves it.
+
+#### Stage A — Rosser's weights and the reduction (Brief 77, this brief)
+
+- **A1** `rosserAdm D k S`: every `q ∈ S` at position `m = pos S q` (counted from
+  the top) with `k + m` even satisfies `(∏_{r∈S, r>q} r)·q³ < D`. Then `λ⁻ = λ` at
+  offset `k = 0` and `λ⁺` at `k = 1`, with `λ(S) = (−1)^{|S|}` on admissible `S` and
+  `0` otherwise. This is [KT] (4.17)–(4.18). *Idea:* positions as in
+  `FundamentalLemma.pos`.
+- **A2** The insertion rule: for `p` above every element of `S`,
+  `rosserAdm D k (insert p S) ↔ (k + 1 odd ∨ p³ < D) ∧ rosserAdm (D/p) (k + 1) S`.
+  *Idea:* positions shift by one, and the product of the larger elements gains `p`.
+- **A3** The recursion and the sign induction ([L] Lemma 4.3, PDF p. 15).
+  `W(t + 1, k, D) = W(t, k, D) − 1_{t∈P, allowed} h(t)·W(t, k + 1, D/t)`, and for
+  `0 ⩽ h ⩽ 1` on `P`: `W ⩽ E` at even `k`, `W ⩾ E` at odd `k`. *Idea:* the
+  existing `FundamentalLemma.sieve_sign` induction, with the level carried along.
+- **A4** The sandwich: `Σ_{S⊆P, ∏S∣n} λ⁻(S) ⩽ 1_{∀p∈P, p∤n} ⩽ Σ λ⁺(S)` for `n ⩾ 1`.
+  *Idea:* A3 at `h = 1_{q∣n}`.
+- **A5** `|λ±| ⩽ 1`. The support: `λ⁺(S) ≠ 0 ⇒ ∏S < D`, and `λ⁻(S) ≠ 0 ⇒ ∏S < D`
+  when every prime of `P` is `< D` ([KT] (4.11)). *Idea:* the last tested position
+  bounds the whole product.
+- **A6** The reduction ([KT] (4.13)–(4.14)):
+  `X·G⁻ − Σ_{S⊆P, ∏S<D}|r_S| ⩽ siftedSum a N P ⩽ X·G⁺ + Σ_{S⊆P, ∏S<D}|r_S|`,
+  with `G± = Σ_S λ±(S)∏_{p∈S} δ(p)` and `a ⩾ 0`. *Idea:* sum A4 against `a`, swap
+  the sums, use A5.
+
+#### Stage B — the functions `f_n` (Brief 78)
+
+- **B1** `h(s)` as in [BJS] (7), and `H(s) = ∫_s^∞ h(t − 1) dt`. *Lean:* finite
+  integrals plus one tail `∫_3^∞ e^{−t}/t dt`, bounded by integration by parts.
+- **B2** `f_n` by recursion on `n` ([BJS] (15)–(17), N Theorem 9.4):
+  `f_1(s) = (3 − s)/s` on `[1, 3]` and `0` beyond; for `n ⩾ 2`,
+  `f_n(s) = s^{−1}∫_{max(s, c_n)}^{n+2} f_{n−1}(t − 1) dt` with `c_n = 3` for odd and
+  `c_n = 2` for even `n`. The upper limit `n + 2` is exact by B3, so every integral
+  is over a bounded interval. Each `f_n` is continuous, nonnegative and
+  nonincreasing on `[c_n − 2 + 1, ∞)`, proved in the same induction.
+- **B3** Support: `f_n(t) = 0` for `t ⩾ n + 2` ([BJS] p. 7). *Idea:* induction; the
+  integrand vanishes past `n + 1`.
+- **B4** `h(s − 1) ⩽ (4e/3)h(s)` for `s ⩾ 2` ([BJS] Lemma 9, the worst `γ`).
+- **B5** `H(s) ⩽ κ·s·h(s)` for `s ⩾ 2` with `κ = 0.9607` ([BJS] Lemma 10 at
+  `s₀ = 2`, N Lemma 9.6), and the odd-case companion `H(3) ⩽ κ̃·s·h(s)` on `[1, 3]`
+  with `κ̃ = 0.9214` ((26)). *Idea:* `α = e²H(2)/2 = 0.96068…` is the value at
+  `s = 2`; split `s` into `[2, 3]`, `[3, 4]`, `[4, ∞)`.
+- **B6** Decay: `f_n(s) ⩽ 2e²κ^{n−1}h(s)` (`n` odd, `s ⩾ 1`; `n` even, `s ⩾ 2`)
+  ([BJS] Lemma 8, N Lemma 9.7). *Idea:* induction with B2 and B5.
+
+#### Stage C — `F`, `f` and the constant (Briefs 79–80)
+
+- **C1** `𝔽(s) = 1 + Σ_{n odd} f_n(s)` on `[1, ∞)` and `𝕗(s) = 1 − Σ_{n even} f_n(s)`
+  on `[2, ∞)`, set to `0` on `(0, 2)`. These are absolutely convergent by B6, and
+  continuous (uniform limits; mathlib `continuous_tsum`).
+- **C2** The system in integral form. `s𝔽(s) = A` on `[1, 3]` with
+  `A = 3 + 3Σ_{n odd ⩾3} f_n(3)`; `s𝔽(s) = 3A/3 + ∫_3^s 𝕗(t − 1) dt` for `s ⩾ 3`;
+  `s𝕗(s) = 2𝕗(2) + ∫_2^s 𝔽(t − 1) dt` for `s ⩾ 2`. *Idea:* termwise from B2;
+  integration of a dominated series.
+- **C3** Limits: `|𝔽(s) − 1|, |𝕗(s) − 1| ⩽ Σ_{n⩾s−2} 2e²κ^{n−1}h(s) → 0`, faster than
+  `s^{−2}` (B3, B6).
+- **C4** `B := 𝕗(2) = 0`. *Idea (derivation, the adjoint for the difference):* with
+  `Q = 𝔽 − 𝕗`, the system gives `(sQ(s))′ = −Q(s − 1)` for `s > 2`. So
+  `Λ(s) = s(s − 1)Q(s) − ∫_{s−1}^s tQ(t) dt` has derivative
+  `Q(s)(s·1 − (s + 1 − 1)) = 0`, and is constant on `(2, ∞)`. By C3,
+  `s²Q(s) → 0`, so the constant is `0`. At `s = 2⁺`, `Q = A/t` on `[1, 2)` and
+  `Q(2⁺) = A/2 − B`, so `0 = 2(A/2 − B) − ∫_1^2 t·(A/t) dt = −2B`. Elementary: FTC
+  only.
+- **C5** `A = 2e^γ`. *Idea (derivation, the adjoint for the sum):* `P = 𝔽 + 𝕗`
+  satisfies `(sP(s))′ = P(s − 1)` for `s > 2` and `sP(s) = A` on `[1, 2)` (by C4).
+  Put `φ(x) = exp(−Ein(x))` with `Ein(x) = ∫_0^x (1 − e^{−t})/t dt`, and
+  `q(s) = ∫_0^∞ e^{−sx}φ(x) dx`. Then `(xφ)′ = e^{−x}φ`, which gives
+  `sq′(s) = −q(s + 1)`. So `⟨P, q⟩(s) = sP(s)q(s) + ∫_{s−1}^s P(t)q(t + 1) dt` is
+  constant for `s > 2`. As `s → ∞`, `sq(s) → φ(0) = 1` and `P → 2` (C3), so the
+  constant is `2`. At `s = 2`, using `q(t + 1) = −tq′(t)`, the constant is
+  `A·q(2) + A∫_1^2 q(t + 1)/t dt = A·q(1)`. Finally
+  `q(1) = ∫_0^∞ e^{−x}φ = lim_{x→∞} xφ(x) = exp(−lim(Ein(x) − log x))`, and
+  integrating by parts, `Ein(x) − log x = −e^{−x}log x − ∫_0^x e^{−t}log t dt → γ`
+  by mathlib's `Real.eulerMascheroniConstant_eq_neg_integral_log`. So
+  `A·e^{−γ} = 2`.
+- **C6** Identification: `𝔽 = 2e^γ·sieveF0` on `[1, 5]` and `𝕗 = 2e^γ·sieveSmallF0`
+  on `[2, 6]`. *Idea:* both satisfy the system with the same data (`A = 2e^γ`,
+  `B = 0`; for the closed forms, `mul_sieveF0_of_mem`, `mul_sieveSmallF0_of_mem`,
+  `hasDerivAt_mul_sieveF0`, `hasDerivAt_mul_sieveSmallF0`, Brief 73). The solution
+  is determined by stepping: on `[2, 4]` from `[1, 3]`, then `[3, 5]`, `[4, 6]`. This
+  also closes the uniqueness gap recorded in Brief 74 for these ranges.
+
+#### Stage D — the main terms (Brief 81)
+
+- **D1** The main-term identity ([L] (4.4)–(4.5); [BJS] Prop. 13, N Lemma 9.3):
+  `G⁺ = V + Σ_{n odd} T_n` and `G⁻ = V − Σ_{n even} T_n`, with `T_n` the sum over
+  the sets whose minimal failing index is `n`, as in [BJS] (28). *Idea:* A3's
+  decomposition by the minimal failing index, at `h = δ`. These are finite sums.
+- **D2** The recursion `T_n(D, z) = Σ_{p∈P, p<z, [n odd ⇒ p³<D]} δ(p)·T_{n−1}(D/p, p)`,
+  and `T_1(D, z) = V(D^{1/3}) − V(z)` for `1 ⩽ s ⩽ 3`, `0` for `s > 3`
+  (N (9.13); a telescoping sum, `δ(p)V(p) = V(p) − V(p⁺)`).
+- **D3** Partial summation (N Lemma 9.8, stated in [B20] p. 9):
+  `Σ_{w⩽p<z} δ(p)V(p)Φ(p) ⩽ (K − 1)V(z)Φ(z) − KV(z)∫_w^z Φ(u) d(log z/log u)` for
+  `Φ` increasing, under `V(u)/V(z) ⩽ K log z/log u`. *Idea (derivation):* Abel
+  summation against the telescoping `δ(p)V(p) = V(p) − V(p⁺)`, then the density
+  bound on each partial product.
+- **D4** The induction ([BJS] Lemma 11, with N Theorem 9.5): for `1 < K < 1 + ε`,
+  `T_n(D, z) ⩽ V(z)(f_n(s) + ετ_n e²h(s))` for `s ⩾ 1` (`n` odd) and `s ⩾ 2`
+  (`n` even). *Simplification for the project:* since only `ε → 0` matters, use one
+  ratio for all `s`: `τ_n = τ_{n−1}(κ + (4e/3 + κ)ε) + c·κ^{n−2}`. This gives
+  `Σ τ_n ⩽ C` uniformly for `ε ⩽ ε₀`, as long as `κ + (4e/3 + κ)ε₀ < 1`, so
+  `ε₀ = 1/100`. The six `s₀`-ranges of [BJS] are needed only for sharp constants.
+  The range checks: for `n` even, `z ⩽ D^{1/2}` makes `log(D/p)/log p ⩾ 1`; for `n`
+  odd, `p³ < D` makes it `⩾ 2`.
+- **D5** `G⁺ ⩽ V(𝔽(s) + Cε)` for `s ⩾ 1`, and `G⁻ ⩾ V(𝕗(s) − Cε)` for `s ⩾ 2`, with
+  `C` absolute ([BJS] Prop. 13). *Idea:* D1, then D4 term by term.
+
+#### Stage E — the assembly (Brief 82)
+
+- **E1** Removing the small primes. For `Q₀ ⊆ P`, sift `a′(n) = a(n)·1_{(n, ∏Q₀) = 1}`
+  by `P ∖ Q₀`. Then `siftedSum a N P = siftedSum a′ N (P ∖ Q₀)`,
+  `r′_S = Σ_{T⊆Q₀}(−1)^{|T|} r_{S∪T}`, and
+  `Σ_{∏S<D/∏Q₀}|r′_S| ⩽ Σ_{∏S′<D}|r_{S′}|` (the map `(S, T) ↦ S ∪ T` is injective).
+  Also `X′V′ = X·V` with `X′ = X·∏_{Q₀}(1 − δ)`. *Idea:* inclusion–exclusion over
+  `Q₀`; elementary.
+- **E2** The dimension condition: with `Q₀ = P ∩ [1, w)`, `w = w(C, ε)`, (Ax2) gives
+  `V(u)/V(z) ⩽ (1 + ε)log z/log u` on `P ∖ Q₀` for all `1 < u < z`. And
+  `∏Q₀ ⩽ 4^w` (mathlib `primorial_le_4_pow`).
+- **E3** The level: `D = y^u/∏Q₀`, `s_x = log D/log z → u`. Continuity of `𝔽`, `𝕗`
+  (C1), the endpoint cases `u = 1` (sift only to `D`) and `u = 2` (`f(2) = 0`), and
+  the remainder (Ax3) at any `A ⩾ 2` with `V ≫ 1/log y` (the audit's reductions 4–5).
+- **E4** **`linearSieve_proved : linearSieve_obligation`**. After this the obligation
+  is **proved**, and Chen's argument for `2p + 1` rests on `siegelWalfisz_obligation`
+  alone.
+
+#### The dependency graph
+
+`A1 → A2 → A3 → A4 → A6 ← A5`; `A3 → D1`;
+`B1 → B4, B5`; `B2 → B3 → B6 ← B5`; `B6 → C1 → C2 → C3`; `C2, C3 → C4 → C5`;
+`C2, C4, C5 + ChenMargin → C6`;
+`D1, D2, D3, B6 → D4 → D5`; `A6, D5, C6, E1, E2 → E3 → E4`.
+
+**Nodes already in the library:**
+- `FundamentalLemma.pos`, `adm_insert`, `W_succ`, `sieve_sign`: the template for
+  A2–A3, with a fixed per-position threshold instead of Rosser's running product.
+- `ChenMargin.sieveF0`, `sieveSmallF0`, `mul_sieveF0_of_mem`,
+  `mul_sieveSmallF0_of_mem`, `hasDerivAt_mul_sieveF0` (`3 < s < 5`),
+  `hasDerivAt_mul_sieveSmallF0` (`2 < s < 6`), `sieveF0_continuousOn`,
+  `sieveSmallF0_continuousOn`: the target side of C6.
+- `LinearSieve.siftedSum`, `divSum`, `sieveRemainder`, `sieveV`,
+  `LinearSieveHyp`: A6 and E1–E4.
+- `MertensTwoSided.prod_inv_one_sub_le`: used for the non-vacuity witness; not on
+  the path.
+- mathlib: `Real.eulerMascheroniConstant_eq_neg_integral_log` (C5),
+  `primorial_le_4_pow` (E2), `Nat.primeFactors_prod`, `continuous_tsum`,
+  `intervalIntegral.integral_hasDerivAt_right`.
+- `FundamentalLemma` itself (Brief 72) is **not** on this path; see §34.1 item 4.
+
+#### The analytic heart, resolved
+
+- **The ranges.** The registration needs `F` only on `[1, 5]` and `f` on `[2, 6]`.
+  The proof needs more:
+  - the induction D4 uses `f_{n−1}` on `[s − 1, n + 1]` for every `n`, which is
+    unbounded in `n`;
+  - the constants `A` and `B` are fixed only by the behaviour at `s → ∞` (C4, C5).
+- **The resolution: the second option, through the series.** The general solution
+  on `[1, ∞)` is built as the series C1 of the compactly supported `f_n`. Each
+  `f_n` lives on `[1, n + 2]` (B3), so no improper integral occurs before C5.
+  Monotonicity and the limits come from the series (C3). On the registered ranges
+  the series is matched to Brief 73's closed forms by stepping (C6). Closed forms
+  on bounded ranges alone cannot work, because C4 and C5 need the limit at
+  infinity. Truncation is not needed either: the tail of the series is bounded
+  explicitly by B6.
+- **Convergence.** All geometric decay comes from B5:
+  - `f_n ⩽ 2e²κ^{n−1}h` with `κ = 0.9607` (B6), so `Σ_n f_n(s) ⩽ 2e²h(s)/(1 − κ) < 51h(s)`;
+  - `τ_n` decays like `n(κ + (4e/3 + κ)ε)^n` (D4), so `Σ τ_n` is bounded uniformly
+    for `ε ⩽ 1/100`;
+  - the only improper integrals are `∫_3^∞ e^{−t}/t dt` (B1) and those defining `q`
+    (C5).
+
+#### The dimension condition
+
+The registered form `(1 + C/log y₁)·log y₂/log y₁` enters **through a `(1 + ε)`
+form with excluded small primes**, as in [BJS] (4), not directly as in [KT]
+(4.15):
+- the primes of `P` below `w(C, ε)` are removed by E1, at the cost of the level
+  `D/∏Q₀`;
+- on the rest, (Ax2) gives the `(1 + ε)` condition (E2), which D3–D4 use with
+  `K = 1 + ε`;
+- since `∏Q₀ ⩽ 4^w` is fixed while `D → ∞`, the change of level costs only
+  `s_x → u` (E3).
+
+The direct form would need D4 with `K` depending on the scale, `1 + C/log p`. That
+is possible, but every induction constant would then depend on the scale.
+
+#### Risks (the steps most likely to stall in Lean, and how to split them)
+
+1. **B5's numerics.** `H(s) ⩽ 0.9607·s·h(s)` needs `∫_3^∞ e^{−t}/t dt ⩽ 0.01306`
+   and the monotonicity of an explicit function on `[2, 3]`. *Split:* one lemma per
+   range `[2, 3]`, `[3, 4]`, `[4, ∞)`. Bound the tail by two integrations by parts,
+   and check the monotonicity by the sign of the derivative.
+2. **B2's recursive definition.** Integrability of `f_{n−1}` is needed to define
+   `f_n`. *Split:* define with `intervalIntegral` (total, junk value if not
+   integrable). Then prove continuity on the relevant ray, nonnegativity and
+   monotonicity in one induction, and state the recursion as a theorem.
+3. **C2's termwise integration of a series.** *Split:* uniform summability from B6
+   first (Weierstrass M-test, `tendstoUniformly_tsum`), then
+   `intervalIntegral.hasSum_integral_of_dominated_convergence`.
+4. **C5's parametric improper integral `q`.** *Split:*
+   - `φ` and `Ein`, and `xφ(x) → e^{−γ}`;
+   - `q(1) = lim xφ`, with no parameter;
+   - `sq(s) → 1`, by dominated convergence;
+   - the constancy of `⟨P, q⟩` in integrated form, through Fubini rather than
+     `q′`. That gives `⟨P, q⟩(s₂) − ⟨P, q⟩(s₁)` as a double integral that vanishes
+     by `(xφ)′ = e^{−x}φ`.
+
+   If this stalls, C5 can be proved by Laplace transforms instead, or deferred.
+   The deliverable of Brief 80 would then be `A·e^{−γ} = 2` stated as a frozen
+   intermediate, which needs no new hypothesis.
+5. **D3 (Lemma 9.8).** The Stieltjes integral `d(log z/log u)`. *Split:* a discrete
+   Abel summation over the primes of `P ∩ [w, z)`, then a separate comparison of
+   the resulting sum with the integral by monotonicity of `Φ`.
+6. **D4's case analysis.** The single-ratio simplification removes most cases. Keep
+   `n` odd with `1 ⩽ s ⩽ 3` as its own lemma ([BJS] corrects Nathanson exactly
+   there).
+7. **E3's endpoints and the `x`-family bookkeeping.** *Split:* first a
+   fixed-parameter theorem (finite `P`, explicit `D`, `ε`, `w`), then the `∀ η,
+   eventually` family form as a separate lemma.
