@@ -6977,3 +6977,57 @@ sieve survivors. It is of a known type (GSM 203 Corollary 18.13 states the
 analogue for `p + 2`), far weaker than Chen's theorem (`Ω ⩽ 2`), and it is not
 about Sophie Germain primes. Nothing here is new. The Brun survivor lower bound
 remains the only unconditional lower-bound result.
+
+## §30 Brief 73 — the Chen margin, rigorously: Chen's constant comparison at ε = 1/1000
+
+The aim is a machine-checked positive lower bound for the explicit combination
+of linear-sieve function values whose positivity makes Chen's weighted sum
+positive, at the fixed `ε = 1/1000`. It is unconditional, a numerical
+inequality about explicit real functions. By itself it does not make Chen's
+weighted sum positive: that still needs the linear sieve and the switched-sums
+distribution. The positivity of Chen's constant is classical ([MS2017] cites
+Halberstam–Richert ch. 11); nothing here is new.
+
+### §30.1 Extraction at the page ([MS2017], arXiv:1512.03213v2; pages of that PDF)
+
+Read at the page images (pp. 16, 30–33).
+
+- **Lemma A.1 (p. 30).** The linear sieve with well-factorable remainder, for
+  `s = log D/log z`, with `F, f : [1, ∞) → ℝ_{⩾0}` the continuous solutions of
+  `sF(s) = 2e^γ` (`1 ⩽ s ⩽ 3`), `sf(s) = 0` (`1 ⩽ s ⩽ 2`),
+  `(sF(s))′ = f(s − 1)` (`s > 3`), `(sf(s))′ = F(s − 1)` (`s > 2`).
+- **The weighted sum (p. 31).** With `z = x^{1/10}` and `A` the sequence of
+  `L₂(n)` weighted by `ω_n 1_{L₁(n) ∈ ℙ}`:
+  `S = S(A, x^{1/10}) − ½ Σ_{x^{1/10} ⩽ p < x^{1/3−ε}} S(A_p, x^{1/10}) − ½ Σ_{(T₁)} a_{p₁p₂p₃} − Σ_{(T₂)} a_{p₁p₂p₃} = S₁ − ½S₂ − ½T₁ − T₂`,
+  where `T₁` has `x^{1/10} ⩽ p₁ < x^{1/3−ε} ⩽ p₂ ⩽ (L₂(2x)/p₁)^{1/2}`, `p₃ ⩾ x^{1/10}`,
+  and `T₂` has `x^{1/3−ε} ⩽ p₁ ⩽ p₂ ⩽ (L₂(2x)/p₁)^{1/2}`, `p₃ ⩾ x^{1/10}`.
+  The coefficient of `T₂` is 1.
+- **`S₁` and `S₂` (pp. 31–32).** `S₁ ⩾ XV₁(x^{1/10})(f(5 − 10ε) − o(1)) − …`;
+  `S₂` is bounded by Lemma A.1 at `s = 5 − 10ε − 10 log p/log x`; together
+  `S₁ − ½S₂ ⩾ (V(x^{1/10})/log x)(f(5 − 10ε) − ½∫_{1/10}^{1/3−ε} F(5 − 10ε − 10t) dt/t)(1 − o(1)) Σω_n`.
+- **`T₁` and `T₂` (p. 33).** Lemma A.1 with `z = x^{1/6}` and level
+  `x^{1/2−ε}`, so `s = 3 − 6ε`:
+  `T_j ⩽ (V(x^{1/6})/log x) F(3 − 6ε) δ(B_j)(1 + o(1)) Σω_n`.
+- **The ratio (p. 33).** `V(x^{1/6}) = (3/5 + o(1)) V(x^{1/10})`.
+- **The final inequality (p. 33).** The paper states it at `ε = 0` only, where
+  the `δ(B₂)` integral vanishes:
+  `f(5) − ½∫_{1/10}^{1/3} F(5 − 10t) dt/t − ½·(3/5) F(3) ∫_{1/10}^{1/3}∫_{1/3}^{(1−α₁)/2} dα₂dα₁/(α₁α₂(1 − α₁ − α₂)) > 0`,
+  and argues that all bounds are continuous in `ε` and `δ(B₂) → 0`.
+- **The densities (6.3) (p. 16).**
+  `δ(B₁) = ∫_{1/10}^{1/3−ε}∫_{1/3−ε}^{(1−α₁)/2} dα₂dα₁/(α₁α₂(1 − α₁ − α₂))`,
+  `δ(B₂) = ∫_{1/3−ε}^{1/3}∫_{α₁}^{(1−α₁)/2} dα₂dα₁/(α₁α₂(1 − α₁ − α₂))`.
+
+**Confirmation.** Combining the printed bounds for `S₁ − ½S₂`, `T₁` and `T₂`
+with the weights of p. 31 and the ratio 3/5 gives, at `ε > 0`,
+`S ⩾ (V(x^{1/10})/log x)·[f(5 − 10ε) − ½∫ F(5 − 10ε − 10t) dt/t − (3/5)F(3 − 6ε)(½δ(B₁) + δ(B₂))]·(1 − o(1)) Σω_n`.
+After division by `2e^γ` this is exactly the brief's `M(ε)`. The coefficient
+on the `δ(B₂)` term is **1** (from the coefficient 1 of `T₂`); it does not
+appear in print, because the printed final inequality is at `ε = 0`, where
+that term is absent. At `ε = 0` the brief's `M(0)` is the printed expression
+divided by `2e^γ`. No term, range or normalisation differs.
+
+**The closed forms** (the brief's derivation from the system, not printed):
+`F₀(s) = 1/s` on `[1, 3]`, `(1 + I(s))/s` on `[3, 5]` with
+`I(s) = ∫_2^{s−1} log(u − 1)/u du`; `f₀(s) = log(s − 1)/s` on `[2, 4]`,
+`(log(s − 1) + ∫_3^{s−1} I(t)/t dt)/s` on `[4, 6]`. They are checked against
+the system in Lean (WS3).
