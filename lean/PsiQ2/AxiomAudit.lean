@@ -135,6 +135,8 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveFF
 import PsiQ2.Audit.ObligationAuditBrief79
 import PsiQ2.SophieGermain.LowerBound.LinearSieveConst
 import PsiQ2.Audit.ObligationAuditBrief80
+import PsiQ2.SophieGermain.LowerBound.LinearSieveMain
+import PsiQ2.Audit.ObligationAuditBrief81
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3676,3 +3678,100 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80D4
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80D5
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80
+
+-- Brief 81
+#print axioms PsiQ2.LinearSieveMain.Vb
+#print axioms PsiQ2.LinearSieveMain.Psi
+#print axioms PsiQ2.LinearSieveMain.Tn
+#print axioms PsiQ2.LinearSieveMain.Tn_eq_Psi
+#print axioms PsiQ2.LinearSieveMain.rosserAdm_scale
+#print axioms PsiQ2.LinearSieveMain.rosserAdm_mod_two
+#print axioms PsiQ2.LinearSieveMain.rosserAdm_insert_div
+#print axioms PsiQ2.LinearSieveMain.Vb_nonneg
+#print axioms PsiQ2.LinearSieveMain.Vb_pos
+#print axioms PsiQ2.LinearSieveMain.Vb_split
+#print axioms PsiQ2.LinearSieveMain.Vb_antitone
+#print axioms PsiQ2.LinearSieveMain.sum_delta_Vb
+#print axioms PsiQ2.LinearSieveMain.Vb_insert_of_lt
+#print axioms PsiQ2.LinearSieveMain.Vb_insert_self
+#print axioms PsiQ2.LinearSieveMain.rosserG_insert
+#print axioms PsiQ2.LinearSieveMain.Psi_insert
+#print axioms PsiQ2.LinearSieveMain.Psi_congr_R
+#print axioms PsiQ2.LinearSieveMain.card_lt_of_mem_powerset_filter
+#print axioms PsiQ2.LinearSieveMain.Psi_congr_w
+#print axioms PsiQ2.LinearSieveMain.Psi_smul
+#print axioms PsiQ2.LinearSieveMain.Psi_sum
+#print axioms PsiQ2.LinearSieveMain.Psi_mod_two
+#print axioms PsiQ2.LinearSieveMain.wSign
+#print axioms PsiQ2.LinearSieveMain.wSign_succ
+#print axioms PsiQ2.LinearSieveMain.rosserG_eq_sub_Psi
+#print axioms PsiQ2.LinearSieveMain.Vb_eq_prod
+#print axioms PsiQ2.LinearSieveMain.filter_lt_eq_self
+#print axioms PsiQ2.LinearSieveMain.sum_ite_two_mul_add_one
+#print axioms PsiQ2.LinearSieveMain.sum_ite_two_mul_add_two
+#print axioms PsiQ2.LinearSieveMain.rosserG_upper_eq
+#print axioms PsiQ2.LinearSieveMain.rosserG_lower_eq
+#print axioms PsiQ2.LinearSieveMain.Psi_succ_eq_sum
+#print axioms PsiQ2.LinearSieveMain.Tn_succ
+#print axioms PsiQ2.LinearSieveMain.Tn_one
+#print axioms PsiQ2.LinearSieveMain.cube_le_iff
+#print axioms PsiQ2.LinearSieveMain.cbrt_le_iff_ratio_le
+#print axioms PsiQ2.LinearSieveMain.Tn_one_eq
+#print axioms PsiQ2.LinearSieveMain.Tn_one_eq_zero
+#print axioms PsiQ2.LinearSieveMain.partial_summation_claim
+#print axioms PsiQ2.LinearSieveMain.partial_summation_core
+#print axioms PsiQ2.LinearSieveMain.continuousOn_density
+#print axioms PsiQ2.LinearSieveMain.uIcc_one_lt
+#print axioms PsiQ2.LinearSieveMain.integral_density
+#print axioms PsiQ2.LinearSieveMain.intervalIntegrable_mul_density
+#print axioms PsiQ2.LinearSieveMain.integral_J_step
+#print axioms PsiQ2.LinearSieveMain.dim_le_of_lt
+#print axioms PsiQ2.LinearSieveMain.partial_summation
+#print axioms PsiQ2.LinearSieveMain.tauSeq
+#print axioms PsiQ2.LinearSieveMain.tauSeq_succ_succ
+#print axioms PsiQ2.LinearSieveMain.tauSeq_nonneg
+#print axioms PsiQ2.LinearSieveMain.geom_kappa_le
+#print axioms PsiQ2.LinearSieveMain.sum_tauSeq_le
+#print axioms PsiQ2.LinearSieveMain.hfn_antitone
+#print axioms PsiQ2.LinearSieveMain.phiFn
+#print axioms PsiQ2.LinearSieveMain.phiFn_nonneg
+#print axioms PsiQ2.LinearSieveMain.phiFn_antitoneOn
+#print axioms PsiQ2.LinearSieveMain.phiFn_intervalIntegrable
+#print axioms PsiQ2.LinearSieveMain.integral_fn_sub_one_le
+#print axioms PsiQ2.LinearSieveMain.integral_hfn_sub_one_le
+#print axioms PsiQ2.LinearSieveMain.integral_phiFn_le
+#print axioms PsiQ2.LinearSieveMain.ratio_antitone
+#print axioms PsiQ2.LinearSieveMain.log_div_ratio
+#print axioms PsiQ2.LinearSieveMain.range_even
+#print axioms PsiQ2.LinearSieveMain.range_odd
+#print axioms PsiQ2.LinearSieveMain.Tn_succ_le
+#print axioms PsiQ2.LinearSieveMain.star_bound
+#print axioms PsiQ2.LinearSieveMain.caseA_alg
+#print axioms PsiQ2.LinearSieveMain.caseB_alg
+#print axioms PsiQ2.LinearSieveMain.one_lt_cbrt
+#print axioms PsiQ2.LinearSieveMain.log_cbrt
+#print axioms PsiQ2.LinearSieveMain.ratio_cbrt
+#print axioms PsiQ2.LinearSieveMain.ratio_z_cbrt
+#print axioms PsiQ2.LinearSieveMain.inv_le_exp_two_mul_hfn
+#print axioms PsiQ2.LinearSieveMain.cube_lt_of_lt
+#print axioms PsiQ2.LinearSieveMain.Tn_one_le
+#print axioms PsiQ2.LinearSieveMain.cLow_of_even
+#print axioms PsiQ2.LinearSieveMain.cLow_of_odd
+#print axioms PsiQ2.LinearSieveMain.thr_of_odd
+#print axioms PsiQ2.LinearSieveMain.thr_of_even
+#print axioms PsiQ2.LinearSieveMain.fn_succ_le
+#print axioms PsiQ2.LinearSieveMain.fn_succ_succ_le
+#print axioms PsiQ2.LinearSieveMain.Tn_le
+#print axioms PsiQ2.LinearSieveMain.sum_tauSeq_comp_le
+#print axioms PsiQ2.LinearSieveMain.exp_two_mul_hfn_le
+#print axioms PsiQ2.LinearSieveMain.error_le
+#print axioms PsiQ2.LinearSieveMain.sum_Tn_le
+#print axioms PsiQ2.LinearSieveMain.rosserG_upper_le
+#print axioms PsiQ2.LinearSieveMain.rosserG_lower_ge
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D1
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D2
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D3
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81Tau
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D4
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81D5
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief81
