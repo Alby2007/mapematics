@@ -5315,3 +5315,188 @@ derived from Theorem 12.1 through Theorem 13.2, and that derivation is not
 formalised.
 
 No frozen statement was modified.
+
+## §23 Brief 67 — Corollary 13.4 from Theorem 13.2 and Siegel–Walfisz
+
+Brief 66 left the Bombieri–Vinogradov theorem for Λ conditional on one
+obligation, `corollary13_4_obligation` (Koukoulopoulos' Corollary 13.4). The
+book proves Corollary 13.4 on the same page from Theorem 13.2 and Theorem 12.1
+(Siegel–Walfisz). This brief formalises that proof. The result stays
+conditional, now on two named inputs: `theorem13_2_obligation`, a mean-value
+theorem for multiplicative functions, and `siegelWalfisz_obligation`. Neither
+is proved here.
+
+### §23.1 WS0 — the source extraction, verbatim with page references
+
+Source: Koukoulopoulos, *The Distribution of Prime Numbers*, GSM 203,
+author's preliminary version, `tmp/koukoulopoulos.pdf`. Every page was
+rendered and read at the image. For arabic page numbers, PDF index =
+zero-based index = book page + 10.
+
+**1. The setting of Theorem 13.2: everything "as above".**
+
+- *Hypothesis (13.1)*, book page 130 (PDF index 140): "we assume that there
+  is some κ ∈ ℂ and some parameter Q ⩾ 2 such that
+
+  (13.1)  Σ_{p⩽x} f(p) log p = κx + O_A(x/(log x)^A)   (x ⩾ Q)
+
+  for each fixed A > 0. We think of κ as being fixed and Q as varying."
+
+  So κ is complex, and Q ⩾ 2 is real. The hypothesis is a sum over primes
+  only, assumed for every real x ⩾ Q and every A > 0. Its implied constant
+  depends on A.
+- *Hypothesis (13.2)*, book page 131 (PDF index 141): "assume that there is a
+  fixed k ∈ ℕ such that (13.2) |f| ⩽ τ_k. We call such a function
+  divisor-bounded." τ_k is the k-fold divisor function, so τ_1 = 1 on n ⩾ 1.
+  f is a multiplicative function (page 130).
+- *The worked examples*, page 131: "if f = μ, then (13.1) and (13.2) hold with
+  κ = −1, k = 1 and Q = 2, whereas when f = μχ for a non-principal character
+  χ (mod q), then κ = 0, k = 1 and Q = exp{q^ε} by the Siegel–Walfisz theorem
+  (Theorem 12.1)."
+- *The coefficients*, page 133 (PDF index 143), (13.7):
+  c_j = (d^j/j!ds^j)|_{s=1} (s−1)^κ F(s) and
+  c̃_j = (d^j/j!ds^j)|_{s=1} (s−1)^κ F(s)/s, "the Taylor coefficients about 1
+  of the functions (s−1)^κ F(s) and (s−1)^κ F(s)/s", where F is the
+  Dirichlet series of f. (13.8) links them: c̃_j = Σ_{a=0}^j (−1)^a c_{j−a}.
+  (13.9) gives c_0 = c̃_0 as an Euler product. "We will prove in Lemma
+  13.5(a) that c_j, c̃_j ≪_{j,k} (log Q)^{j+2k}." That (s−1)^κ F(s) extends to
+  Re s ⩾ 1 is Lemma 13.5(a).
+- *Theorem 13.2*, book page 134 (PDF index 144), verbatim:
+
+  "**Theorem 13.2.** Fix ε > 0 and J ∈ ℕ. If f, c_j and c̃_j are as above,
+  then
+
+  (13.10) Σ_{n⩽x} f(n) = ∫_2^x Σ_{j=0}^{J−1} c_j (log y)^{κ−j−1}/Γ(κ−j) dy
+          + O( x(log Q)^{2k+J−1} / (log x)^{J+1−Re(κ)} )
+
+  (13.11) = x Σ_{j=0}^{J−1} c̃_j (log x)^{κ−j−1}/Γ(κ−j)
+          + O( x(log Q)^{2k+J−1} / (log x)^{J+1−Re(κ)} )
+
+  for x ⩾ e^{(log Q)^{1+ε}}. The implied constants depend at most on k, J, ε
+  and the implied constant in (13.1) for A large enough in terms of k, J and
+  ε."
+
+  - Every main term carries the factor 1/Γ(κ−j), j = 0, …, J−1.
+  - The error term is explicit in Q and x.
+  - The range is real x ⩾ e^{(log Q)^{1+ε}}.
+  - The implied constant is uniform in f, Q and x. It depends on k, J, ε and
+    the (13.1) constant at one A = A(k, J, ε).
+- *Remark 13.3*, page 134: "Note that when κ ∈ ℤ_{⩽0}, then all the main terms
+  in (13.10) vanish because of the poles of the Gamma function at 0, −1, −2,
+  …. Hence, for each fixed ε > 0 and A > 0, we infer that
+  (13.12) Σ_{n⩽x} f(n) ≪_{A,ε} x/(log x)^A (x ⩾ e^{(log Q)^{1+ε}})."
+- *|κ| ⩽ k*, page 137, in the proof: "note that for (13.1) and (13.2) both to
+  hold, we must have |κ| ⩽ k."
+
+**2. What the book's proof of Theorem 13.2 uses** (pages 136–140; PDF
+indices 146–150), for the register.
+
+The proof works with f(n)(log n)^m for a large fixed m.
+- It applies a smoothed Perron inversion ((7.3), giving (13.16)) along
+  Re s = 1 + 1/log x, with T = (log x)^{2k+J+1} (13.15).
+- It bounds the short-interval remainder and the large-|t| range with
+  Theorem 7.4 (mean values of τ_k).
+- It evaluates the range |t| ⩽ 1/log Q with Lemma 13.5(d), a Taylor expansion
+  of F^{(m)} at s = 1, and Lemma 13.1, a Mellin-inversion formula
+  (page 132–133).
+- It removes (log n)^m by partial summation, and expands as in Example 1.6.
+
+Lemma 13.5 (page 136, proved on pages 138–140) is the analytic core:
+- (a) (s−1)^κ F(s) has a C^∞ extension to Re s ⩾ 1;
+- (b) the bounds on c_j;
+- (c) F^{(m)}(s) ≪ |t|^ε + (log Q)^{m+3k} on σ ⩾ 1, |t| ⩾ 1/log Q;
+- (d) the Taylor expansion.
+
+Its proof uses:
+- "The function ζ(s)(s−1) is analytic and non-zero in an open neighborhood of
+  the half-plane Re(s) ⩾ 1", the non-vanishing of ζ on the line Re s = 1;
+- the bound (ζ^κ)^{(m)}(s) ≪_m |t|^ε of Exercise 8.4(c);
+- an adaptation of the proof of Theorem 11.2 and of Theorem 4.5 (partial
+  summation against (13.1)).
+
+So Theorem 13.2 needs complex analysis and ζ's non-vanishing on Re s = 1.
+Its only arithmetic information about f is (13.1) and (13.2). The prime
+number theorem with an error term, and any zero-free region to the left of
+Re s = 1, enter only through the hypothesis (13.1). Theorem 13.2 is not
+elementary, and it is not proved here.
+
+**3. The proof of Corollary 13.4**, book page 135 (PDF index 145), step by
+step. The statement is recorded in §22.1:
+- A, C ⩾ 1 and ε ∈ (0, 1/2]; x ⩾ 2; q, m ∈ ℕ with q ⩽ (log x)^C and
+  ω(m) ⩽ exp{(log x)^{1−ε}};
+- Σ_{n⩽x, (n,m)=1, n≡a (mod q)} μ(n) ≪_{ε,A,C} x/(log x)^A.
+
+The proof:
+1. *Reduction through d.* "Let d = (a, q) and write a = da₁ and q = dq₁. If
+   n ≡ a (mod q), then d|n. Hence, for the sum in the statement of the
+   corollary to have any terms, we must have (d, m) = 1. In this case, we
+   write n = dr, so that
+   Σ_{n⩽x, (n,m)=1, n≡a (mod q)} μ(n) = Σ_{r⩽x/d, (r,m)=1, r≡a₁ (mod q₁)} μ(dr)
+   = μ(d) Σ_{r⩽x/d, (r,dm)=1, r≡a₁ (mod q₁)} μ(r)."
+2. *The character expansion (13.13).* "Since (a₁, q₁) = 1, we may expand the
+   condition r ≡ a₁ (mod q₁) using Dirichlet characters":
+   (13.13) Σ μ(n) = (μ(d)/φ(q₁)) Σ_{χ (mod q₁)} χ̄(a₁) Σ_{r⩽x/d, (r,dm)=1} μ(r)χ(r).
+3. *The choice of f and κ.* "Fix χ (mod q₁) and note that
+   x/d ⩾ x/q ⩾ x/(log x)^C. We shall apply Theorem 13.2 with
+   f(n) = 1_{(n,dm)=1} μ(n) χ(n)." So κ = −1_{χ=χ₀}: κ = −1 for the principal
+   character and κ = 0 otherwise.
+4. *Verifying (13.1) through Theorem 12.1.* "For this function, Theorem 12.1
+   implies that
+   Σ_{p⩽w} f(p) log p = −Σ_{p⩽w} χ(p) log p + O(ω(dm) log w)
+   = −1_{χ=χ₀} w + O_M(w e^{−c√log w} + ω(dm) log w)
+   for all w ⩾ exp(q₁^{1/M}), where M > 0 is arbitrarily large but fixed, and
+   c is an absolute positive constant."
+   - Theorem 12.1 enters through Σ_{p⩽w} χ(p) log p, by partial summation
+     from π(w; q₁, b) and orthogonality. The book does not write this step
+     out.
+   - The term ω(dm) log w accounts for the primes dividing dm.
+5. *The parameters.* "Note that ω(d) ≪ log q for d|q. Hence, taking
+   M = (1 + ε)C yields (13.1) with parameters κ = −1_{χ=χ₀} and
+   log Q = max{q^{1/((1+ε)C)}, (log ω(m))^{1/(1−ε²)}}. Moreover, (13.2)
+   clearly holds with k = 1."
+   - *This is where the ω(m) condition is used*: it makes the error
+     ω(dm) log w at most w/(log w)^A for every w ⩾ Q.
+6. *Applying Theorem 13.2.* "Notice that our assumptions on x, m and q imply
+   that log x ⩾ max{q^{1/C}, (log ω(m))^{1/(1−ε)}} = (log Q)^{1+ε}.
+   Consequently, Theorem 13.2 implies that
+   Σ_{r⩽x/d, (r,dm)=1} μ(r)χ(r) ≪ (x/d)/(log(x/d))^A ≪ x/(log x)^A
+   (all the main terms vanish because either κ = 0 or κ = −1 here, whence
+   Γ(κ − j) = ∞ for all j ∈ ℤ_{⩾0}). Inserting the above estimate into (13.13)
+   completes the proof."
+
+The proof cites no other numbered result. Remark 13.3 (above) is the
+vanishing of the main terms. The book applies Theorem 13.2 at x/d while
+checking the range at x, and takes the J needed for the saving (log x)^{−A}
+implicitly. The formal proof checks both explicitly (§23.2).
+
+**4. Theorem 12.1 against `siegelWalfisz_obligation`.**
+
+Theorem 12.1, book page 118 (PDF index 128), verbatim: "**Theorem 12.1**
+(Siegel–Walfisz). Let A > 0. There exists an absolute constant c > 0 such
+that if 1 ⩽ q ⩽ (log x)^A and a ∈ (ℤ/qℤ)*, then
+π(x; q, a) = li(x)/φ(q) + O_A(x e^{−c√log x})."
+
+The notation page (book page xii, PDF index 10): "We also let
+li(x) = ∫_2^x dt/log t denote the logarithmic integral."
+
+The registered `siegelWalfisz_obligation` (`AnalyticObligations.lean`,
+frozen) says, for every A > 0: there are C, c > 0 and x₀ such that for natural
+x ⩾ x₀, 1 ⩽ q ⩽ (log x)^A and (a, q) = 1,
+|π(x; q, a) − logIntegral(x)/φ(q)| ⩽ C·x·e^{−c√log x}.
+
+Clause by clause:
+
+| Clause | Theorem 12.1 | `siegelWalfisz_obligation` | Direction |
+|---|---|---|---|
+| A | every A > 0 | every A > 0 | equal |
+| c | absolute, independent of A | may depend on A | registered is weaker |
+| Implied constant | depends on A | C depends on A | equal |
+| Range of q | 1 ⩽ q ⩽ (log x)^A | 1 ⩽ q ⩽ (log x)^A | equal |
+| Class a | a ∈ (ℤ/qℤ)* | natural a with (a, q) = 1 | equal |
+| π(x; q, a) | primes p ⩽ x, p ≡ a (mod q) | `primeCountAP`: primes in `range (x+1)` with p ≡ a [MOD q] | equal at natural x |
+| li(x) | ∫_2^x dt/log t | `logIntegral x = ∫ t in 2..x, (log t)⁻¹` | equal |
+| Range of x | every x where the hypotheses hold | natural x ⩾ x₀ | registered is weaker |
+
+The printed theorem therefore implies the registered obligation. This brief
+uses `siegelWalfisz_obligation` as its prime input and registers no
+`theorem12_1_obligation`.
