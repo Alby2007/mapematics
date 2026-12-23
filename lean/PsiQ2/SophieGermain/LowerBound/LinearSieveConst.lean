@@ -785,6 +785,110 @@ theorem Aconst_eq_two_exp_eulerMascheroni :
   field_simp at h
   linarith
 
+/-! ### Deliverable 5. The match with the registered closed forms -/
+
+open ChenMargin in
+/-- `sf₀(s) = ∫_2^s F₀(t − 1) dt` on `[2, 6]`, by the FTC with Brief 73's
+`hasDerivAt_mul_sieveSmallF0` on the open interval and continuity on the closed one. -/
+theorem mul_sieveSmallF0_eq_integral {s : ℝ} (h2 : 2 ≤ s) (h6 : s ≤ 6) :
+    s * sieveSmallF0 s = ∫ t in (2 : ℝ)..s, sieveF0 (t - 1) := by
+  have hcont : ContinuousOn (fun s => s * sieveSmallF0 s) (Icc 2 s) :=
+    continuousOn_id.mul (sieveSmallF0_continuousOn.mono fun t ht =>
+      show (0 : ℝ) < t by linarith [ht.1])
+  have hint : IntervalIntegrable (fun t => sieveF0 (t - 1)) volume 2 s := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [uIcc_of_le h2]
+    exact sieveF0_continuousOn.comp (continuousOn_id.sub continuousOn_const) fun t ht =>
+      show (0 : ℝ) < t - 1 by linarith [ht.1]
+  rw [integral_eq_sub_of_hasDeriv_right_of_le h2 hcont (fun x hx =>
+    (hasDerivAt_mul_sieveSmallF0 hx.1 (by linarith [hx.2])).hasDerivWithinAt) hint,
+    mul_sieveSmallF0_of_mem (by norm_num) le_rfl, sub_zero]
+
+open ChenMargin in
+/-- `sF₀(s) = 1 + ∫_3^s f₀(t − 1) dt` on `[3, 5]`, by the FTC with Brief 73's
+`hasDerivAt_mul_sieveF0`. -/
+theorem mul_sieveF0_eq_integral {s : ℝ} (h3 : 3 ≤ s) (h5 : s ≤ 5) :
+    s * sieveF0 s = 1 + ∫ t in (3 : ℝ)..s, sieveSmallF0 (t - 1) := by
+  have hcont : ContinuousOn (fun s => s * sieveF0 s) (Icc 3 s) :=
+    continuousOn_id.mul (sieveF0_continuousOn.mono fun t ht =>
+      show (0 : ℝ) < t by linarith [ht.1])
+  have hint : IntervalIntegrable (fun t => sieveSmallF0 (t - 1)) volume 3 s := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [uIcc_of_le h3]
+    exact sieveSmallF0_continuousOn.comp (continuousOn_id.sub continuousOn_const) fun t ht =>
+      show (0 : ℝ) < t - 1 by linarith [ht.1]
+  rw [integral_eq_sub_of_hasDeriv_right_of_le h3 hcont (fun x hx =>
+    (hasDerivAt_mul_sieveF0 hx.1 (by linarith [hx.2])).hasDerivWithinAt) hint,
+    mul_sieveF0_of_mem (by norm_num) le_rfl]
+  ring
+
+open ChenMargin in
+/-- **Step 1**: `𝔽 = A·F₀` on `[1, 3]`. -/
+theorem FF_eq_on_one_three {s : ℝ} (h1 : 1 ≤ s) (h3 : s ≤ 3) : FF s = Aconst * sieveF0 s := by
+  have hs0 : s ≠ 0 := by linarith
+  rw [sieveF0_of_le h3, eq_comm, ← div_eq_mul_one_div, div_eq_iff hs0, mul_comm]
+  exact (mul_FF_eq_Aconst h1 h3).symm
+
+open ChenMargin in
+/-- **Step 2**: `𝕗 = A·f₀` on `[2, 4]`, from `s𝕗(s) = ∫_2^s 𝔽(t − 1) dt` and step 1. -/
+theorem ff_eq_on_two_four {s : ℝ} (h2 : 2 ≤ s) (h4 : s ≤ 4) :
+    ff s = Aconst * sieveSmallF0 s := by
+  have hs0 : s ≠ 0 := by linarith
+  refine mul_left_cancel₀ hs0 ?_
+  rw [mul_ff_eq_integral_of_two h2, mul_left_comm, mul_sieveSmallF0_eq_integral h2 (by linarith),
+    ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [uIcc_of_le h2] at ht
+  exact FF_eq_on_one_three (by linarith [ht.1]) (by linarith [ht.2])
+
+open ChenMargin in
+/-- **Step 3**: `𝔽 = A·F₀` on `[3, 5]`, from `s𝔽(s) = A + ∫_3^s 𝕗(t − 1) dt`, step 2 and
+`sF₀(s) = 1 + ∫_3^s f₀(t − 1) dt`. -/
+theorem FF_eq_on_three_five {s : ℝ} (h3 : 3 ≤ s) (h5 : s ≤ 5) :
+    FF s = Aconst * sieveF0 s := by
+  have hs0 : s ≠ 0 := by linarith
+  refine mul_left_cancel₀ hs0 ?_
+  rw [mul_FF_eq_integral h3, mul_left_comm, mul_sieveF0_eq_integral h3 h5, mul_add, mul_one,
+    ← intervalIntegral.integral_const_mul]
+  congr 1
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [uIcc_of_le h3] at ht
+  exact ff_eq_on_two_four (by linarith [ht.1]) (by linarith [ht.2])
+
+theorem FF_eq_on_one_five {s : ℝ} (h1 : 1 ≤ s) (h5 : s ≤ 5) :
+    FF s = Aconst * ChenMargin.sieveF0 s := by
+  rcases le_total s 3 with h | h
+  · exact FF_eq_on_one_three h1 h
+  · exact FF_eq_on_three_five h h5
+
+open ChenMargin in
+/-- **Step 4**: `𝕗 = A·f₀` on `[4, 6]`, from `s𝕗(s) = ∫_2^s 𝔽(t − 1) dt` and steps 1 and 3
+(`𝔽 = A·F₀` on `[1, 5]`). -/
+theorem ff_eq_on_four_six {s : ℝ} (h4 : 4 ≤ s) (h6 : s ≤ 6) :
+    ff s = Aconst * sieveSmallF0 s := by
+  have h2 : (2 : ℝ) ≤ s := by linarith
+  have hs0 : s ≠ 0 := by linarith
+  refine mul_left_cancel₀ hs0 ?_
+  rw [mul_ff_eq_integral_of_two h2, mul_left_comm, mul_sieveSmallF0_eq_integral h2 h6,
+    ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [uIcc_of_le h2] at ht
+  exact FF_eq_on_one_five (by linarith [ht.1]) (by linarith [ht.2])
+
+/-- **C6**: `𝔽 = 2e^γ·F₀` on the closed interval `[1, 5]`. -/
+theorem FF_eq_sieveF0 {s : ℝ} (h1 : 1 ≤ s) (h5 : s ≤ 5) :
+    FF s = 2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveF0 s := by
+  rw [← Aconst_eq_two_exp_eulerMascheroni]
+  exact FF_eq_on_one_five h1 h5
+
+/-- **C6**: `𝕗 = 2e^γ·f₀` on the closed interval `[2, 6]`. -/
+theorem ff_eq_sieveSmallF0 {s : ℝ} (h2 : 2 ≤ s) (h6 : s ≤ 6) :
+    ff s = 2 * Real.exp Real.eulerMascheroniConstant * ChenMargin.sieveSmallF0 s := by
+  rw [← Aconst_eq_two_exp_eulerMascheroni]
+  rcases le_total s 4 with h | h
+  · exact ff_eq_on_two_four h2 h
+  · exact ff_eq_on_four_six h h6
+
 end LinearSieveConst
 
 end PsiQ2
