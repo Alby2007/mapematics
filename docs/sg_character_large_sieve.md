@@ -7090,3 +7090,191 @@ linear-sieve registration and the assembly will need, with `0.01` available
 to absorb their `O(ε)` and `o(1)` losses. By itself it does not make Chen's
 weighted sum positive. The positivity of Chen's constant is classical
 ([MS2017] cites Halberstam–Richert ch. 11); nothing here is new.
+
+## §31 Brief 74 — the linear sieve as one named textbook theorem, and the main and small terms of Chen's sum
+
+Brief 74 registers the linear sieve as one obligation faithful to GSM 203
+p. 202, applies it to the two terms of Chen's sum that need only level-1/2
+prime input (the main term `S₁` and the small-prime correction `S₂`), and
+settles by extraction the questions that decide Brief 75: the window, and the
+prime 2 in the switched sums. Everything proved is **conditional on
+`linearSieve_obligation` and `siegelWalfisz_obligation`**. No positive
+Chen-weighted count is proved, the linear sieve is not proved, and nothing is
+new.
+
+### §31.1 Extraction at the page (WS0)
+
+Sources opened for this brief: GSM 203 (book page = zero-based PDF index −
+10), pp. 185–188 and 199–202; [MS2017] (arXiv:1512.03213v2, pages of that
+PDF), pp. 13–16 and 29–33. **Not available, not opened, not cited as read:**
+Friedlander–Iwaniec, *Opera de Cribro*, ch. 11 (Theorems 11.12–11.13) and
+12; Halberstam–Richert, *Sieve Methods*, ch. 8 and 11. The linear sieve is
+therefore recorded only in the GSM 203 form below. Mathematical statements are
+recorded exactly; the surrounding prose is paraphrased.
+
+**(a) The linear sieve as printed.**
+
+- *Axioms 1–3* (pp. 185–188) were re-read for this brief and are as recorded
+  verbatim in §29.1 item 1:
+  - Axiom 1: `A_d = (ν(d)/d)·X + r_d` for `d | P`, `ν` multiplicative,
+    `ν(p) < p` on `P`;
+  - Axiom 2: `Π_{p∈P∩(y₁,y₂]} (1 − ν(p)/p)^{−1} ⩽ (1 + C/log y₁)(log y₂/log y₁)^κ`
+    uniformly for `3/2 ⩽ y₁ ⩽ y₂ ⩽ max P`;
+  - Axiom 3: `Σ_{d⩽D, d|P} τ_m(d)|r_d| ⩽ X/(log X)^A`, with "there are
+    `A > 0`, `m ∈ ℕ` and `D ⩾ 1`".
+- *The beta sieve* (pp. 200–202).
+  - p. 200, (19.21): the beta sieve takes `Π_j` to be the decreasing
+    `j`-tuples of primes of `P` with `p₁⋯p_j < D/p_j^β`.
+  - p. 201: `β_κ` is defined as the infimum of the `β` for which
+    `S(A, P) ≫ X Π_{p∈P}(1 − ν(p)/p)` whenever `(A, P)` satisfies Axioms 1–3
+    with dimension `κ` and level `D ⩾ (max P)^β` ((19.22)). This is a
+    heuristic motivation, not a theorem.
+  - p. 202, the statement: Iwaniec proved that the choice (19.21), for an
+    appropriate `β`, gives
+    `f(u) + o(1) ⩽ S(A, P)/Π_{p∈P}(1 − ν(p)/p) ⩽ F(u) + o(1)` with
+    `(D, X → ∞)`, **under Axioms 1–3, where `P ⊆ [1, y]`,
+    `u = log D/log y`**, and `f`, `F` solve the system
+    `u^κF(u) = A` (`u ⩽ β + 1`), `u^κf(u) = B` (`u ⩽ β`),
+    `(u^κF(u))′ = κu^{κ−1}f(u − 1)` (`u > β + 1`),
+    `(u^κf(u))′ = κu^{κ−1}F(u − 1)` (`u > β`). At `κ = 1`: `A = 2e^γ`,
+    `B = 0`, `β = 2`. The book points to Friedlander–Iwaniec ch. 11 for
+    the proof and gives none.
+- *What the print says and does not say*, item by item:
+  - **Hypotheses:** Axioms 1–3 (all three), `P ⊆ [1, y]`, `u = log D/log y`.
+    Nothing else is stated.
+  - **The normalisation:** the displayed quotient divides `S(A, P)` by
+    `Π(1 − ν(p)/p)` with no factor `X`. This can only be a misprint for
+    `X·Π(1 − ν(p)/p)`: the quotient must be homogeneous of degree 0 in the
+    sequence, Theorem 18.11 (p. 190) and (19.22) (p. 201) both carry the
+    `X`, and without it the inequality fails for `A` replaced by `2A`. The
+    registration carries the `X`; the misprint is recorded in
+    `docs/corrections.md` (the book is not a project document; the entry
+    records the reading).
+  - **Range of `u`:** none is stated, for either bound. At `κ = 1` the
+    system gives `f(u) = 0` for `u ⩽ 2`, so the lower bound has content
+    only for `u > 2`. [MS2017] Lemma A.1 (p. 30), from
+    Friedlander–Iwaniec Theorems 12.19–12.20, assumes `2 ⩽ z ⩽ D^{1/2}`,
+    that is `s ⩾ 2`, for both bounds.
+  - **What tends to infinity:** `D` and `X`. With `P ⊆ [1, y]` and `u` fixed,
+    `D → ∞` is `y → ∞`.
+  - **Uniformity:** not stated. The `o(1)` is not said to be uniform in the
+    sequence given the axiom constants, nor uniform in `u`.
+  - **How `A` of Axiom 3 enters:** not stated. Read literally with an
+    arbitrary `A > 0`, the statement is false: with `A` small and `D` a
+    power of `X`, the remainder allowance `X/(log X)^A` is not `o(XV)`,
+    since `V ≫ 1/log y`. So `A` must be large enough for the remainders to
+    be `o(X·V)`; the print leaves this implicit.
+  - **`P`:** any set of primes contained in `[1, y]` (primes up to `y`
+    allowed); `V = Π_{p∈P}(1 − ν(p)/p)`.
+
+**(b) The main and small terms at the instance** ([MS2017] §A.1–A.3,
+pp. 29–32). The instance is `L₁(n) = n + 1`, `L₂(n) = 2n + 3`, `n ∈ [x, 2x)`,
+`ω ≡ 1`, so `(u₁, v₁, u₂, v₂) = (1, 1, 2, 3)` and `u₂v₁ − u₁v₂ = −1`.
+- *The sieve sequence* (p. 30): `a_m = 1` when `m = L₂(n)` with `L₁(n)`
+  prime, so `m = 2p + 1` with `p = n + 1 ∈ [x + 1, 2x + 1)`, that is
+  `p ∈ (x, 2x]`. `S(A, z)` sifts by the primes `p < z` (`P(z) = Π_{p<z} p`,
+  p. 29).
+- *`X` and `g`* (p. 31): `X = (u₁/φ(u₁)) Σ_{x⩽n<2x} ω_n/log L₁(n)
+  = Σ_{x⩽n<2x} 1/log(n + 1)`, which is `msLogWeightSum x`.
+  `g₁(d) = 0` if `(d, u₂(u₂v₁ − u₁v₂)) = (d, 2) > 1`, else
+  `dφ(u₁)/φ(u₁d) = d/φ(d)`. So `g₁(p)/p = 1/(p − 1)` on odd primes and
+  `g₁(2) = 0` (2 never divides `2p + 1`).
+- *`V`* (p. 31): `V₁(z) = Π_{p<z, p|u₁, p∤u₂}(1 − 1/p) ·
+  Π_{p<z, p∤u₁u₂(u₁v₂−u₂v₁)}(1 − 1/(p − 1)) = Π_{2<p<z}(1 − 1/(p − 1))`.
+- *`S₁`* (p. 31): Lemma A.1 at `z = x^{1/10}`, `D = x^{1/2−ε}`,
+  `s = 5 − 10ε`: `S₁ ⩾ XV₁(x^{1/10})(f(5 − 10ε) − o(1)) − O((log x)^{−9}Σω)`.
+- *`S₂`* (p. 32): for dyadic blocks `P ⩽ p < P′ ⩽ 2P` in
+  `[x^{1/10}, x^{1/3−ε}]`, the sequences `A_{pd}` have main term
+  `(g₁(d)/d)(g₁(p)/p)X` (exact, since `(p, d) = 1` for `d | P(x^{1/10})`),
+  sieved at level `x^{1/2−ε}/P`, so
+  `s = 5 − 10ε − 10 log P/log x`, giving
+  `S₂ ⩽ Σ_{x^{1/10}⩽p<x^{1/3−ε}} (g₁(p)/p) XV₁(x^{1/10})(F(5 − 10ε − 10 log p/log x) + o(1))`.
+  The passage from `Σ_p (g₁(p)/p)F(s_p)` to `∫_{1/10}^{1/3−ε} F(5 − 10ε − 10t) dt/t`
+  is not written out; it is the prime number theorem in the form
+  `Σ_{x^a⩽p<x^b} 1/p → log(b/a)` with continuity of `F`.
+- *Note on the range.* At `p` near `x^{1/3−ε}`, `s` falls to
+  `5 − 10/3 = 1.67 < 2`, outside Lemma A.1's stated `s ⩾ 2`. The paper does
+  not comment. With the GSM 203 print, which states no range, the upper
+  bound at `u ∈ [1, 2)` is within the statement.
+- *Confirmation.* With the common normalisation `XV₁(x^{1/10})`, `S₁`
+  contributes `f(5 − 10ε)` and `S₂` contributes
+  `∫_{1/10}^{1/3−ε} F(5 − 10ε − 10t) dt/t`, which enters `S` with the
+  factor `½` (p. 31). Dividing by `2e^γ` these are `sieveSmallF0 (5 − 10ε)`
+  and the `S₂` integral of `chenMargin`, with the same normalisation. The
+  paper then converts `X` to `(1 + o(1))Σω/log x` (p. 32); the project keeps
+  every bound relative to `X·V₁`, which is conservative (no asymptotic for
+  `X` is used). **No stop condition.**
+
+**(c) The window.**
+- The frozen chain (`ChenDecomposition.lean`) works on `chenSiftedSupport x z
+  = {2p + 1 : p ⩽ x prime}` sifted by `sieveProduct z` (all primes `< z`,
+  2 included, harmlessly), with the triple constraints at `N = 2x + 1`.
+- The registered distribution obligations (`msPrimeAPCount`, `msRemainder`,
+  `msInB1`, `msInB2` at `L₂(2x) = 4x + 3`) and Theorem 33 use
+  `p ∈ (x, 2x]`, the [MS2017] window.
+- The reviewer's recommendation, which this brief adopts: Brief 75 builds a
+  **dyadic Chen chain** on `{2p + 1 : p ∈ (x, 2x]}` and leaves the `p ⩽ x`
+  chain and `chenL3MissingSpan` as they are. Checked:
+  - `chenWeight2_pos_isAlmostPrime` (`ChenWeight.lean`) is stated for one
+    `m` with `m ⩽ N`, `m ≠ 0`, all prime factors `⩾ z` and squarefree in
+    `[z, y)`. It does not mention any support, so it applies verbatim.
+  - `two_mul_chenWeightedSum_eq` is per-element algebra over the support
+    (`chenWeight2_cast`, then three fiberwise switches,
+    `sum_smallCount_eq_smallPrimeCorrection`,
+    `sum_triplesSmall_eq_correction`, `sum_triplesLarge_eq_correction`),
+    none of which uses the shape of `sgChenValues`. It carries over to any
+    finite support; Brief 75 restates it with the dyadic support. The
+    exception bound `chenExceptions_card_le_sum_div` counts values `⩽ 2x + 1`
+    with `q² | m`; on the dyadic support the values are `⩽ 4x + 1`, and the
+    same proof gives `(4x + 1)/q²` per `q`.
+  - Numerology: `m = 2p + 1 ⩽ 4x + 1 ⩽ N := 4x + 3`. With `z = x^{1/10}`
+    and `y = x^{1/3−ε}`, `zy³ = x^{1/10 + 1 − 3ε} = x^{1.097}` at
+    `ε = 1/1000`, so `N < zy³` for large `x`. The triple bound
+    `p₁p₂² ⩽ N = 4x + 3` matches `msInB1`, `msInB2` (`p₂²p₁ ⩽ 4x + 3`).
+  - This brief's `S₁` and `S₂` are defined on the dyadic window, consistent
+    with Brief 72's `primesIn` and `count_eq`.
+
+**(d) The prime 2 in the switched sums** ([MS2017] §A.4, pp. 32–33;
+Hypothesis 6.3, p. 15; `φ_L`, p. 13). A finding for Brief 75.
+- `φ_L(q) = φ(|l₁|q)/φ(|l₁|)` (p. 13), so `φ_{L₂}(r) = φ(2r)`; at `r = 2`
+  it is `φ(4) = 2`.
+- `g₂(d) = 0` if `(d, u₁(u₂v₁ − u₁v₂)) > 1`, else `dφ(u₂)/φ(u₂d)` (p. 32).
+  Here `u₁(u₂v₁ − u₁v₂) = −1`, so no `d` is excluded, and
+  `g₂(d) = d/φ(2d)·φ(2)`: `g₂(d)/d = 1/φ(d)` for odd `d` and
+  `g₂(2)/2 = 1/2`. **The prime 2 is sifted in the switched sequence**, at
+  density `1/2`.
+- `V₂(z) = Π_{p⩽z, p|u₂, p∤u₁}(1 − 1/p) · Π_{p⩽z, p∤u₁u₂(u₁v₂−u₂v₁)}(1 − 1/(p − 1))
+  = (1 − 1/2)·Π_{2<p⩽z}(1 − 1/(p − 1))` (p. 33), and the paper uses
+  `V(z) = V₂(z)·u₂/φ(u₂) = 2V₂(z)`.
+- `X_j ⩽ (u₂/φ(u₂))·(δ(B_j) + o(1))/log x · Σω = 2δ(B_j)x/log x` (p. 33,
+  from Hypothesis 6.3(3) and (6.3)), consistent with
+  `msBTotal ≈ δ(B_j)·2x/log x ≈ 2δ(B_j)X₁`. The factor 2 is cancelled
+  exactly by the factor `1/2` of `V₂` at the prime 2:
+  `X_jV₂(x^{1/6}) ≈ δ(B_j)·X₁·V(x^{1/6})`, which is the `δ(B_j)` term of
+  the margin. The paper uses no W-trick, and `ω ≡ 1`.
+- So the switched sieve, as [MS2017] runs it, needs Axiom 1 remainders at
+  **even** squarefree `d | P(x^{1/6})`: Hypothesis 6.3(2) at this instance
+  sums over squarefree `r` with `(r, u₁(u₁v₂ − u₂v₁)) = (r, 1) = 1`, that
+  is **all** squarefree `r`, even ones included.
+- **The registered `almostPrimeDistribution_obligation` sums over odd `r`
+  only** (`msSwitchedWeightedRemSum`, filter `Odd r ∧ Squarefree r`). Its
+  docstring carries over part (1)'s coprimality `(r, 2) = 1`; part (2)'s
+  condition at this instance is vacuous. The print implies the registered
+  form (apply the print to `λ·1_{odd}`, which is well-factorable when `λ`
+  is), so the registration is faithful. **But it does not supply what the
+  switched sieve needs.** Sifting by odd primes only, with the registered
+  obligation, gives `T_j ⩽ X_j·2V₂(x^{1/6})(F + o(1))`, twice the margin's
+  term, and the margin (`0.0166` normalised) does not survive a doubled
+  `T`-term.
+- What statement would supply it (recorded, not registered):
+  - either Hypothesis 6.3(2) at this instance **without the oddness
+    filter**: the same weighted remainder sum over all squarefree `r`, with
+    main term `1/φ(2r)`;
+  - or the switched remainder for **even `n` only** (`n + 1` odd; `L₁(n)`
+    prime forces this for `n + 1 > 2`), over odd squarefree `r`: the count
+    of `n ∈ [x, 2x)`, `n` even, `r | n + 1`, `2n + 3 ∈ B_j`, against
+    `(1/φ(r))·#{n even : 2n + 3 ∈ B_j}`. Since `n` even is `2n + 3 ≡ 3
+    (mod 4)`, this is the distribution of `B_j` in classes mod `4r`.
+  - Either is of the same depth as the registered obligation (a bilinear
+    Bombieri–Vinogradov theorem for `B_j`). Brief 75 must choose one, and
+    Brief 76 (the switched sums from Siegel–Walfisz) must prove that one.

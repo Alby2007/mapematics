@@ -222,3 +222,27 @@ The density asymptotic (6.3), `|B_j ∩ [L₂(x), L₂(2x))| = (δ(B_j) + o(1))u
 ([MS2017] p. 16), is a separate statement. It is not part of the registered
 obligation. When the Chen assembly needs it, it must be stated and proved on its
 own. The frozen file is not edited.
+
+## 2026-12-23 — the odd-moduli filter of `almostPrimeDistribution_obligation`, and a reading of GSM 203 p. 202 (Brief 74)
+
+**The odd-moduli filter.** `AnalyticObligations.lean` (frozen, Brief 48)
+registers `almostPrimeDistribution_obligation` as [MS2017] Hypothesis 6.3(2)
+at the instance `L₁(n) = n + 1`, `L₂(n) = 2n + 3`, and its weighted remainder
+sum `msSwitchedWeightedRemSum` runs over odd squarefree `r`. The docstring
+calls the oddness "the instance's coprimality condition", which is part (1)'s
+`(r, u₂(u₂v₁ − u₁v₂)) = (r, 2) = 1`. Part (2)'s condition is
+`(r, u₁(u₁v₂ − u₂v₁)) = (r, 1) = 1` ([MS2017] p. 15), which excludes no `r`.
+- The registered statement is still implied by the printed one (apply the
+  print to `λ·1_{odd}`, well-factorable whenever `λ` is), so it is faithful.
+- It is not what the switched sieve of [MS2017] §A.4 consumes: that sieve
+  sifts the prime 2 at density `g₂(2)/2 = 1/2` (p. 32) and needs remainders
+  at even `r`. Details and the statement that would serve: §31.1(d) of
+  `docs/sg_character_large_sieve.md`. The frozen file is not edited, and
+  nothing new is registered for it in Brief 74.
+
+**A reading of GSM 203 p. 202.** The displayed inequality of the linear sieve
+divides `S(A, P)` by `Π_{p∈P}(1 − ν(p)/p)` with no factor `X`. Read with the
+factor `X` (as in Theorem 18.11, p. 190, and (19.22), p. 201), which is the
+only homogeneous reading. `linearSieve_obligation` (Brief 74) carries the
+`X`. The book is not a project document; this entry records the reading so
+that the registration can be checked against it (§31.1(a), §31.2).
