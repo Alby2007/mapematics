@@ -4753,3 +4753,24 @@ consequence,"
   mathlib's `Chebyshev.psi_le_const_mul_self`.
 - `x` is real in the book and natural here. `Δ_f(x)` depends only on `⌊x⌋`
   and every bound is nondecreasing in `x`, so nothing is lost.
+
+### §20.3 Obligation register — the §19.3 successor
+
+| Item | Status after Brief 64 |
+|---|---|
+| The K-frame type-I limb (short pieces of Vaughan's identity in progressions, §19.3 "Type-I estimates") | **Discharged** — `corollary26_3_holds` for the book's `Λ♯`, with `apDiscrepancy_truncMangoldtBelow_le_mul` for `Λ≤U` (the trivial bound). |
+| `typeI_obligation` (`AnalyticObligations.lean`) | **Open, unchanged** — not discharged by anything here. |
+| `smallConductorInput_obligation` | **Open** — untouched; the genuine analytic input of the K-frame. |
+| The Bombieri–Vinogradov assembly (character expansion for `Λ♭`, conductor split, combination with Corollary 26.7) | **Open** — not attempted. |
+| `typeIICharacterSum_obligation` (frozen, Brief 60) | Superseded, not discharged; unchanged. |
+| `bilinearDistribution_obligation`, canonical `largeSieve_obligation` | **Open** — untouched. |
+
+**Why `typeI_obligation` is a different object.** It bounds, at the
+`(log x)⁻¹⁰` scale, a sum over moduli `m·n` of the Sophie Germain instance's
+remainders `msRemainder` (primes `p ∈ (x, 2x]` with `m·n ∣ 2p+1` against their
+expected count), which is a distribution statement about primes; the results
+of this brief bound the discrepancy of short convolution pieces of `Λ` for any
+coefficients of the stated size. "Type-I" refers to a trivial second factor of
+the **modulus** there, and of the **sequence** here.
+
+No frozen statement was modified.
