@@ -1088,3 +1088,18 @@ obligation changes status. Nothing here is evidence toward the Sophie Germain
 conjecture, and the Brun survivor lower bound remains the only unconditional
 lower-bound result. Details: `docs/sg_character_large_sieve.md` §30. Pointer
 note only.
+
+### 4.5ab Bridge note (2026-12-23, Brief 74)
+
+Brief 74 registered the linear sieve as one named obligation,
+`linearSieve_obligation`, faithful to GSM 203 p. 202, and did not prove it.
+With it and `siegelWalfisz_obligation`, the main term `S₁` and the
+small-prime correction `S₂` of Chen's sum for `2p + 1` are bounded with the
+constants of Brief 73's margin (`chenMain_lower`, `chenSmall_upper`,
+`chenMainSmall_combined`). No positive Chen-weighted count is proved; the
+switched sums and the assembly remain. The extraction shows that the
+registered switched-sums obligation (odd moduli) does not suffice, because the
+prime 2 is sifted in the switched sequence; Brief 75 must register a form that
+does. Nothing here is evidence toward the Sophie Germain conjecture, and the
+Brun survivor lower bound remains the only unconditional lower-bound result.
+Details: `docs/sg_character_large_sieve.md` §31. Pointer note only.

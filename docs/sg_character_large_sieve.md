@@ -7278,3 +7278,122 @@ Hypothesis 6.3, p. 15; `φ_L`, p. 13). A finding for Brief 75.
   - Either is of the same depth as the registered obligation (a bilinear
     Bombieri–Vinogradov theorem for `B_j`). Brief 75 must choose one, and
     Brief 76 (the switched sums from Siegel–Walfisz) must prove that one.
+
+### §31.2 The registration and its fidelity reading (WS1)
+
+`linearSieve_obligation` (`lean/PsiQ2/SophieGermain/LowerBound/LinearSieve.lean`)
+says: for every family `x ↦ (a x, N x, P x, δ, X x, y x)` with `u` and `C`
+fixed that satisfies `LinearSieveHyp`, the conclusion `LinearSieveConcl` holds.
+- `LinearSieveHyp`:
+  - nonnegative weights on `[1, N]`;
+  - `P x` a set of primes in `[1, y x]`;
+  - `0 ⩽ δ(p) < 1`;
+  - Axiom 2 at `κ = 1` with one constant `C` for the whole family, for all
+    `3/2 ⩽ y₁ ⩽ y₂`;
+  - `y → ∞`, `X → ∞`, `y^u ⩽ X` eventually;
+  - Axiom 3 at `m = 1` and level `D = y^u` for **every** `A > 0`:
+    `Σ_{d | P, d ⩽ D} |r_d| ⩽ X/(log X)^A` eventually.
+- Axiom 1 is the definition of `r_d` (`sieveRemainder`: `A_d − X·Π_{p|d} δ(p)`
+  at squarefree `d = ∏S`).
+- `LinearSieveConcl`: for every `η > 0`, eventually
+  `X·V·(2e^γ f₀(u) − η) ⩽ S(A, P)` when `2 ⩽ u ⩽ 6`, and
+  `S(A, P) ⩽ X·V·(2e^γ F₀(u) + η)` when `1 ⩽ u ⩽ 5`, with `f₀`, `F₀` Brief 73's
+  `sieveSmallF0`, `sieveF0` and `V = Π_{p∈P}(1 − δ(p))`.
+
+The printed theorem (§31.1(a), GSM 203 p. 202) implies this, read as follows.
+Every deviation is in the direction the fidelity rule allows.
+1. **The factor `X` is restored** in the printed quotient `S(A, P)/Π(1 − ν(p)/p)`;
+   without it the statement is dimensionally wrong (a misprint, recorded in
+   `docs/corrections.md`).
+2. **Hypotheses added.**
+   - Axiom 3 is required for every `A > 0`. The print leaves `A` unspecified,
+     and read literally with a small `A` the statement is false, so the
+     strongest form of the hypothesis is the weakest reading of the theorem.
+   - `D ⩽ X`, harmless in every application.
+3. **Ranges restricted.** Only the bounded ranges used are registered, `u ∈ [2, 6]`
+   for the lower bound and `u ∈ [1, 5]` for the upper; the print has `u ⩾ 1`
+   without bound.
+4. **The `o(1)` read in its weakest form.** One family at a time, with `u` and
+   `C` fixed, as `∀ η > 0, eventually`. No uniformity across families or in
+   `u` is registered.
+5. **`ν` (here `δ`) does not depend on `x`**, as in every application here.
+6. **`F` and `f`** are Brief 73's closed forms, checked there against the
+   delay-differential system (existence). **Uniqueness of the solution is not
+   formalised**; this is a recorded gap, not a hypothesis. The registration
+   names the closed forms, so nothing downstream depends on uniqueness.
+
+[MS2017] Lemma A.1 is stated for `s ⩾ 2`; the `S₂` pieces use
+`u_i ∈ [1.66, 3.99]`, which the GSM print covers (`u ⩾ 1`) but MS Lemma A.1
+does not.
+
+**Non-vacuity** (`linearSieveHyp_nonvacuous`, no premises). The integers of `[1, x]`
+(`a = 1`, `N = x`, `X = x`), sifted by the odd primes up to `log x` with
+`δ(p) = 1/p`, `y = log x`, `u = 2` and `C = 22e^{32}`, satisfy every hypothesis:
+- Axiom 2 from `prod_inv_one_sub_le`, since `(1 − 1/p)⁻¹ ⩽ (1 − 1/(p − 1))⁻¹`;
+- each `|r_d| ⩽ 1`, and there are at most `(log x)²` moduli.
+
+This shows only that the hypotheses are consistent; it proves no case of the
+obligation.
+
+### §31.3 What is proved, and the register (the §30.2 successor)
+
+**WS2, `MertensPowerRange.lean`, unconditional:**
+- `sum_prime_reciprocal_Ioc_ge`: `Σ_{Y<p⩽N} 1/p ⩾ log log N − log log Y − 8/log Y`
+  for `2 ⩽ Y ⩽ N`. This is Brief 72's Abel summation, run against the lower
+  half of Mertens' first theorem.
+- `sum_primesRange_inv_pred_bounds`: `Σ_{x^a⩽q<x^b} 1/(q − 1) = log(b/a) + o(1)`.
+- `V1_ratio_bounds`, `V1_ratio_tendsto`: `V₁(x^b)/V₁(x^a) → a/b`, with
+  `V₁(z) = Π_{2<q<z}(1 − 1/(q − 1))`.
+- `V1_ratio_tendsto_chen`: in particular `V₁(x^{1/6})/V₁(x^{1/10}) → 3/5`.
+
+**WS3, `ChenMainTerms.lean`, conditional on `linearSieve_obligation` and
+`siegelWalfisz_obligation`.** The instance:
+- `a_m = #{x < p ⩽ 2x : 2p + 1 = m}` on `[1, 4x + 1]`;
+- `P = {odd q < x^{1/10}}`, `δ = 1/(q − 1)`;
+- `X₁ = msLogWeightSum`, with Axiom 1 remainders exactly `msRemainder`.
+
+What is proved:
+- `linearSieveHyp_S1`: the family satisfies the hypotheses at `u = 4.99`
+  (level `x^{0.499}`).
+  - Axiom 3 uses `chenRemainder_sum_le_of_siegelWalfisz` at exponent `A + 2`.
+  - `size_transfer` turns `x/(2 log x) ⩽ X₁ ⩽ x` into `D ⩽ X` and
+    `x/(log x)^{A+2} ⩽ X/(log X)^A`.
+- `chenMain_lower`: for every `η > 0`, eventually
+  `X₁·V₁(x^{1/10})·(2e^γ f₀(4.99) − η) ⩽ S₁(x)`.
+
+**WS4, `ChenSmallTerm.lean`, conditional on the same two.** `S₂(x)` sums, over
+primes `x^{1/10} ⩽ q < x^{997/3000}`, the `S₁`-survivors `p` with `q | 2p + 1`.
+- The `q`-range is cut into `J` power ranges `[x^{t_i}, x^{t_{i+1}})`.
+- Each piece is one weighted sequence:
+  - weights `Σ_q 1_{q|m} a_m`, main term `X₁ Σ_q 1/(q − 1)`;
+  - remainders `Σ_q r_{qd}`, at `u_i = 4.99 − 10 t_{i+1} ∈ [1.66, 3.99]`.
+- Axiom 3 for a piece (`remainder_piece_le`): the pairs `(d, q)` give distinct
+  odd squarefree moduli `qd < x^{0.499}`, since `q` is the largest prime factor.
+  So Brief 71's remainder sum applies, with no divisor weights.
+- `riemann_upper` (no premises): `Σ_i log(t_{i+1}/t_i)·F₀(u_i) ⩽ ∫ F₀(4.99 − 10t)/t dt + ε`
+  for a suitable `J`, by uniform continuity of `F₀` on a compact interval.
+- `chenSmall_upper`: for every `η > 0`, eventually
+  `S₂(x) ⩽ X₁·V₁(x^{1/10})·(2e^γ ∫_{1/10}^{997/3000} F₀(4.99 − 10t)/t dt + η)`.
+
+**WS5.**
+- `two_chenMargin_eq` (definitional):
+  `2M(1/1000) = 2f₀(4.99) − ∫ … − (6/5)F₀(2.994)(δ₁/2 + δ₂)`.
+- `chenMainSmall_combined`: for every `η > 0`, eventually
+  `X₁V₁(x^{1/10})·2e^γ·(2f₀(4.99) − ∫ … − η) ⩽ 2S₁ − S₂`.
+  This is the part of `2M(1/1000)` without the switched terms. **It is not a
+  positive Chen-weighted count**: the switched terms `S₃`, `S₄` and the
+  assembly remain.
+
+**Register.**
+- `linearSieve_obligation` is registered, with audit status **open**.
+- The three conditional headlines have premises exactly
+  `[linearSieve_obligation, siegelWalfisz_obligation]`. In their closures,
+  `pntLogPowerError`, `primeInputForThm13_2`, `theorem13_2_obligation`,
+  `corollary13_4_obligation` and `smallConductorInput_obligation` appear only
+  as proved statements.
+- The witness and the unconditional lemmas have no premises.
+- No existing obligation changes status.
+- `chenL3MissingSpan` and `almostPrimeDistribution_obligation` are unchanged.
+  WS0(d) records that the registered switched-sums obligation (odd moduli
+  only) is faithful but does not suffice; Brief 75 must register the
+  even-moduli form or the mod-`4r` form.

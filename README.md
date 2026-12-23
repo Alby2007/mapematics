@@ -16,9 +16,9 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 73**, the Chen margin: Chen's constant
-comparison machine-checked as `M(1/1000) ⩾ 1/100`, unconditionally. Its local
-tag is `brief-73`; tags are pushed after independent review. The one-page
+The latest frozen brief is **Brief 74**, the linear sieve as one named
+textbook theorem and the main and small terms of Chen's sum. Its local tag is
+`brief-74`; tags are pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -49,7 +49,11 @@ In brief:
   primes rather than sieve survivors. Chen's constant comparison is
   machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, but by itself
   it does not prove the weighted sum positive, since the linear sieve and the
-  switched sums are still needed.
+  switched sums are still needed. The linear sieve is registered as a single named
+  obligation faithful to GSM 203 p. 202 (not proved); with it and
+  Siegel–Walfisz, the main and small terms of Chen's sum are bounded with
+  the constants of that margin, and the switched terms and the assembly
+  remain.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.
 
@@ -63,7 +67,7 @@ the repository got here".
 - mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - `lean/PsiQ2/check.sh` scans for forbidden proof artifacts, builds the full
   `PsiQ2` library, checks frozen statement fingerprints for Briefs 21–42, 44,
-  45, 47–54, 56, 57 and 60–73, runs the axiom audit and the proof-term
+  45, 47–54, 56, 57 and 60–74, runs the axiom audit and the proof-term
   closure check, checks the documentation links
   (`tools/check_doc_links.py`), and compares the obligation audit with its
   baseline (`lean/PsiQ2/OBLIGATIONS_baseline.txt`).

@@ -256,3 +256,46 @@ margin available to the assembly brief is therefore an explicit `1/100` at
 What remains: a faithful linear-sieve registration and the assembly into
 `ChenSieveOutputInput` (plan Brief 75), and the switched sums (plan
 Brief 76).
+
+## Status after Brief 74
+
+Brief 74 did the first half of plan Brief 75.
+- **The linear sieve is registered** as `linearSieve_obligation`, faithful to
+  GSM 203 p. 202 (fidelity reading: §31.2 of `sg_character_large_sieve.md`),
+  together with a non-vacuity witness.
+- **The main term `S₁` and the small-prime correction `S₂`** are bounded with
+  the constants of Brief 73's margin (`chenMain_lower`, `chenSmall_upper`,
+  `chenMainSmall_combined`). They assume `linearSieve_obligation` and
+  `siegelWalfisz_obligation` only.
+- No positive Chen-weighted count is proved.
+
+Two extraction findings (§31.1) change the rest of the plan.
+- **The window (WS0(c)).** The dyadic window `x < p ⩽ 2x` of Briefs 71–72 is
+  kept. The weight lemma and the weighted-sum decomposition of the frozen chain
+  are support-agnostic, and the exception bound is `(4x + 1)/q²`; nothing in
+  the frozen chain forces the window `p ⩽ x`.
+- **The prime 2 in the switched sums (WS0(d)).** [MS2017] sifts the switched
+  sequence by the prime 2 at density `1/2`, so the switched sieve needs Axiom 1
+  remainders at even moduli. The registered `almostPrimeDistribution_obligation`
+  sums over odd moduli only. It is faithful, but with it the `T`-term doubles
+  and the margin does not survive.
+
+**Revised plan for Brief 75** (the switched terms and the assembly):
+1. Register the switched-sums input in a form that suffices, alongside (not
+   replacing) the frozen `almostPrimeDistribution_obligation`. Either:
+   - Hypothesis 6.3(2) at this instance over all squarefree `r`, with main
+     term `1/φ(2r)`; or
+   - the switched remainder for even `n` over odd squarefree `r`, that is,
+     `B_j` in classes mod `4r`.
+
+   Check fidelity against [MS2017] p. 32 as in Briefs 66–74.
+2. Bound `S₃ = Σ_j T_j` above by the upper linear sieve on the switched
+   sequence at `x^{1/6}`, using the `V₁` ratio `3/5` (`V1_ratio_tendsto_chen`,
+   Brief 74) and the density (6.3).
+3. Assemble `2S₁ − S₂ − S₃ ⩾ c·X₁V₁(x^{1/10})` with `c = 2e^γ·(2M(1/1000) − η)`
+   (`two_chenMargin_eq`), then the weighted sum and the exceptions, into
+   `ChenSieveOutputInput` or directly into an almost-prime endpoint.
+
+Plan Brief 76, the switched sums from Siegel–Walfisz, must then prove the form
+Brief 75 registers. After Brief 76, the Chen-type endpoint would rest on
+`siegelWalfisz_obligation` and `linearSieve_obligation` only.

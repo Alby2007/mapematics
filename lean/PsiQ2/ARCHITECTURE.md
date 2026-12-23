@@ -698,6 +698,21 @@ by generated rational enclosures (`Iu_le_tab_*`, `chenG_int_le_tab_*`,
 weighted sum positive. `Audit/ObligationAuditBrief73.lean` lists the headlines
 for the obligation audit.
 
+`LinearSieve.lean` (Brief 74, conditional file) registers the linear sieve,
+GSM 203 p. 202, as `linearSieve_obligation`: a family-form statement over
+`LinearSieveHyp` (Axioms 1–3 at `κ = 1`, level `y^u`) with conclusion
+`LinearSieveConcl` (the bounds `f(u)`, `F(u)` of `ChenMargin`). It also
+proves the non-vacuity witness `linearSieveHyp_nonvacuous`.
+`MertensPowerRange.lean` (unconditional) adds the Mertens lower half,
+`primesRange`, and the limit of `V1`. `ChenMainTerms.lean` builds the Chen
+instance (`seqA`, `P1`, `S1`) and proves `chenMain_lower`.
+`ChenSmallTerm.lean` cuts the `q`-range into power ranges (`Rp`, `seqB`,
+`XB`), proves the Riemann sum `riemann_upper`, and proves `chenSmall_upper`
+and `chenMainSmall_combined`. Both assume `linearSieve_obligation` and
+`siegelWalfisz_obligation`, and neither is a positive Chen-weighted count.
+`Audit/ObligationAuditBrief74.lean` lists the headlines for the obligation
+audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

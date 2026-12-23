@@ -2903,3 +2903,42 @@ All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/ChenMargin.lean`.
   `chenMargin_unnormalised_pos`.
 - **Audit**: nine headlines in `Audit/ObligationAuditBrief73.lean`, all with
   no premises; no status changed.
+
+## Brief 74 — the linear sieve as one named textbook theorem, and the main and small terms of Chen's sum
+
+**Conditional on `linearSieve_obligation` and `siegelWalfisz_obligation`, the
+main term and the small-prime correction of Chen's sum for `2p + 1` are
+bounded with the constants of Brief 73's margin:**
+
+`X₁V₁(x^{1/10})·2e^γ·(2f₀(4.99) − ∫_{1/10}^{997/3000} F₀(4.99 − 10t)/t dt − η) ⩽ 2S₁ − S₂`
+eventually (`chenMainSmall_combined`).
+
+The honesty frame, in full:
+- Everything is conditional on `linearSieve_obligation` (GSM 203 p. 202, not
+  proved here) and `siegelWalfisz_obligation` (not proved here; ineffective).
+- The `S₁` and `S₂` bounds are standard textbook steps ([MS2017] p. 31).
+- **No positive Chen-weighted count is proved**: the switched terms `S₃`,
+  `S₄` and the assembly remain.
+- The linear sieve is not proved here. Nothing is new, and nothing here is
+  evidence about Sophie Germain primes.
+- The Brun survivor bound remains the only unconditional lower-bound result.
+
+Files:
+- **WS0** (§31.1): GSM 203 p. 202 and pp. 185–188, [MS2017] pp. 13–16 and
+  29–33 at the page. The window `x < p ⩽ 2x` is kept. The prime 2 is sifted
+  in the switched sequence, so the registered switched obligation (odd moduli)
+  does not suffice; this is recorded for Brief 75, and nothing is registered
+  for it.
+- **WS1** (`LinearSieve.lean`): `linearSieve_obligation`, with the fidelity
+  reading in §31.2, and `linearSieveHyp_nonvacuous`. Uniqueness of `F`, `f`
+  is not formalised.
+- **WS2** (`MertensPowerRange.lean`, unconditional): the Mertens lower half,
+  the power-range sums and `V₁(x^b)/V₁(x^a) → a/b`.
+- **WS3** (`ChenMainTerms.lean`): `chenMain_lower` at `u = 4.99`.
+- **WS4** (`ChenSmallTerm.lean`): `chenSmall_upper`, with `J` power ranges
+  of `q` and the Riemann sum `riemann_upper`.
+- **WS5**: `two_chenMargin_eq` and `chenMainSmall_combined`.
+- **Audit**: ten headlines in `Audit/ObligationAuditBrief74.lean`.
+  - `linearSieve_obligation` is registered, with status open.
+  - The three conditional headlines assume exactly the two obligations.
+  - No status changed.

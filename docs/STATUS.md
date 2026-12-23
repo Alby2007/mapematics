@@ -2,21 +2,21 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 73.
+Sophie Germain paper. It is a living document, current at Brief 74.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
 produced by `#obligation_audit` (`lean/PsiQ2/Audit/ObligationAudit.lean`;
 extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
-`Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean` and
-`Audit/ObligationAuditBrief73.lean`) and
+`Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
+`Audit/ObligationAuditBrief73.lean` and `Audit/ObligationAuditBrief74.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-174 headline theorems.
+184 headline theorems.
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -121,6 +121,20 @@ about primes by itself.
   single integrals) and the four identities checking the closed forms against
   the sieve-function system.
 
+**Mertens over power ranges, the Riemann sum, and the linear-sieve witness
+(Brief 74).** Unconditional.
+
+- `sum_prime_reciprocal_Ioc_ge`, `sum_primesRange_inv_pred_bounds`,
+  `V1_ratio_tendsto` (`SophieGermain/LowerBound/MertensPowerRange.lean`): the
+  lower half of Mertens' second theorem on an interval, the sums
+  `Σ_{x^a⩽q<x^b} 1/(q − 1) → log(b/a)`, and `V₁(x^b)/V₁(x^a) → a/b`.
+- `riemann_upper`, `two_chenMargin_eq` (`SophieGermain/LowerBound/ChenSmallTerm.lean`):
+  the Riemann sum for the `S₂` integral, and the split of `2M(1/1000)` into
+  its main/small part and its switched part.
+- `linearSieveHyp_nonvacuous` (`SophieGermain/LowerBound/LinearSieve.lean`):
+  one family satisfies every hypothesis of `linearSieve_obligation`; this
+  proves no case of the obligation.
+
 **The fundamental lemma and Mertens (Brief 72).** Unconditional.
 
 - `fundamental_lemma_lower` (`SophieGermain/LowerBound/FundamentalLemma.lean`):
@@ -158,6 +172,8 @@ The named hypotheses each theorem assumes, exactly as the baseline lists them.
 | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_gap` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation`, `chenL3MissingSpan` |
 | `chenDistributionInputs_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `nonConcentration_obligation` |
 | `wellFactorableBV_of_siegelWalfisz`, `typeI_of_siegelWalfisz`, `typeII_of_siegelWalfisz` | `LowerBound/ChenDistribution.lean` | `siegelWalfisz_obligation` |
+| `chenMain_lower` | `LowerBound/ChenMainTerms.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation` |
+| `chenSmall_upper`, `chenMainSmall_combined` | `LowerBound/ChenSmallTerm.lean` | `linearSieve_obligation`, `siegelWalfisz_obligation` |
 | `chenType_positiveCount_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
 | `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `LowerBound/ChenPositiveCount.lean` | `siegelWalfisz_obligation` |
 | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched` | `LowerBound/NonConcentration.lean` | `siegelWalfisz_obligation`, `almostPrimeDistribution_obligation`, `chenL3MissingSpan` |
@@ -207,6 +223,20 @@ chain also has a three-hypothesis form
 (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched`), as
 `nonConcentration_obligation` is proved.
 
+**The main and small terms of Chen's sum (Brief 74).** The linear sieve is
+registered as one named obligation, `linearSieve_obligation`, faithful to
+GSM 203 p. 202; it is not proved. With it and Siegel–Walfisz:
+- `chenMain_lower` bounds the main term `S₁` below by
+  `X₁V₁(x^{1/10})(2e^γ f₀(4.99) − η)`;
+- `chenSmall_upper` bounds the small-prime correction `S₂` above by
+  `X₁V₁(x^{1/10})(2e^γ ∫ F₀(4.99 − 10t)/t dt + η)`;
+- `chenMainSmall_combined` puts the two together; these are the constants of
+  Brief 73's margin.
+
+The audit lists exactly these two hypotheses for all three. These are
+standard textbook steps, and **no positive Chen-weighted count is proved**:
+the switched sums `S₃`, `S₄` and the assembly remain.
+
 Two further theorems are conditional on statements that are not named
 hypotheses. `sgInfinite_of_NT_infinitely_often_in_class` and
 `sgInfinite_of_NT_infinitely_often_mod_fifteen` (`SophieGermain/NTConnection.lean`)
@@ -251,6 +281,7 @@ The registering brief is the commit that introduced the definition.
 | `typeII_obligation` | `AnalyticObligations.lean` | 48 | reduced | the bilinear type-II distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `typeI_obligation` | `AnalyticObligations.lean` | 48 | reduced | the one-sided type-I distribution shape; implied by `siegelWalfisz_obligation` (Brief 71) |
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
+| `linearSieve_obligation` | `LinearSieve.lean` | 74 | open | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md` |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
 | `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |
@@ -333,6 +364,9 @@ and the Lean statement are listed for the reviewer in §24.2 of
   distribution (`almostPrimeDistribution_obligation`) and the linear-sieve
   span (`chenL3MissingSpan`), both open, and no positive Chen-weighted count
   is proved.
+- The main- and small-term bounds of Brief 74 assume the linear sieve
+  (`linearSieve_obligation`), which is not proved here, as well as
+  Siegel–Walfisz. They are not a positive Chen-weighted count.
 - The Bombieri–Vinogradov theorem for `Λ` is proved only under
   Siegel–Walfisz, which is not proved here. It is not a statement about Sophie
   Germain primes; through the Brief-71 reduction it yields the level
