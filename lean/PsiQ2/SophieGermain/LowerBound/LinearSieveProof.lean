@@ -411,6 +411,319 @@ theorem hdim_of_axiom2 {P P₁ : Finset ℕ} {δ : ℕ → ℝ} {C ε w : ℝ}
         _ ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hdiv (by linarith)) hV0
 
+/-! ### E3–E4. The level and the remainder, at one `x` (§39.1 items 5–7) -/
+
+open LinearSieveMain (rosserG_upper_le rosserG_lower_ge)
+open LinearSieveFF (FF ff)
+
+/-- `P ∩ [1, w) ∪ P ∩ [w, ∞) = P`. -/
+theorem filter_lt_union_filter_le (P : Finset ℕ) (w : ℝ) :
+    P.filter (fun p : ℕ => (p : ℝ) < w) ∪ P.filter (fun p : ℕ => w ≤ (p : ℝ)) = P := by
+  ext p
+  simp only [mem_union, mem_filter]
+  constructor
+  · rintro (h | h)
+    exacts [h.1, h.1]
+  · intro hp
+    rcases lt_or_ge (p : ℝ) w with h | h
+    exacts [Or.inl ⟨hp, h⟩, Or.inr ⟨hp, h⟩]
+
+theorem disjoint_filter_le_lt (P : Finset ℕ) (w : ℝ) :
+    Disjoint (P.filter (fun p : ℕ => w ≤ (p : ℝ))) (P.filter (fun p : ℕ => (p : ℝ) < w)) := by
+  rw [Finset.disjoint_filter]
+  intro p _ h1 h2
+  linarith
+
+/-- The product of the primes of `P` below `w` is at most `4^{⌊w⌋₊}`
+(`primorial_le_four_pow`). -/
+theorem prod_small_le (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime) (w : ℝ) :
+    ((∏ p ∈ P.filter (fun p : ℕ => (p : ℝ) < w), p : ℕ) : ℝ) ≤ (4 : ℝ) ^ ⌊w⌋₊ := by
+  have h1 : (∏ p ∈ P.filter (fun p : ℕ => (p : ℝ) < w), p) ≤ primorial ⌊w⌋₊ := by
+    unfold primorial
+    apply Finset.prod_le_prod_of_subset_of_one_le
+    · intro p hp
+      obtain ⟨hp1, hp2⟩ := mem_filter.mp hp
+      rw [mem_filter, mem_range]
+      exact ⟨Nat.lt_succ_of_le (Nat.le_floor hp2.le), hP p hp1⟩
+    · intro p hp _
+      exact (mem_filter.mp hp).2.one_lt.le
+  have h2 := primorial_le_four_pow ⌊w⌋₊
+  exact_mod_cast h1.trans h2
+
+/-- `V(P) > 0` for `0 ⩽ δ < 1`. -/
+theorem sieveV_pos {P : Finset ℕ} {δ : ℕ → ℝ} (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) :
+    0 < LinearSieve.sieveV δ P :=
+  prod_pos fun p hp => by linarith [(hδ p hp).2]
+
+/-- **E4, the lower bound on `V`**: Axiom 2 from `3/2` to `y` gives
+`V⁻¹ ⩽ K_C·log y`, with `K_C = (1 + C/log(3/2))/log(3/2)`. -/
+theorem sieveV_inv_le {P : Finset ℕ} {δ : ℕ → ℝ} {C yv : ℝ}
+    (hP : ∀ p ∈ P, p.Prime ∧ (p : ℝ) ≤ yv)
+    (hax2 : ∀ y₁ y₂ : ℝ, 3 / 2 ≤ y₁ → y₁ ≤ y₂ →
+      ∏ p ∈ P.filter (fun p : ℕ => y₁ < (p : ℝ) ∧ (p : ℝ) ≤ y₂), (1 - δ p)⁻¹ ≤
+        (1 + C / Real.log y₁) * (Real.log y₂ / Real.log y₁))
+    (hy : 3 / 2 ≤ yv) :
+    (LinearSieve.sieveV δ P)⁻¹ ≤
+      (1 + C / Real.log (3 / 2)) / Real.log (3 / 2) * Real.log yv := by
+  have hfilt : P.filter (fun p : ℕ => (3 / 2 : ℝ) < (p : ℝ) ∧ (p : ℝ) ≤ yv) = P := by
+    apply Finset.filter_true_of_mem
+    intro p hp
+    have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (hP p hp).1.two_le
+    exact ⟨by linarith, (hP p hp).2⟩
+  have h := hax2 (3 / 2) yv le_rfl hy
+  rw [hfilt, Finset.prod_inv_distrib] at h
+  unfold LinearSieve.sieveV
+  calc (∏ p ∈ P, (1 - δ p))⁻¹ ≤ (1 + C / Real.log (3 / 2)) * (Real.log yv / Real.log (3 / 2)) := h
+    _ = (1 + C / Real.log (3 / 2)) / Real.log (3 / 2) * Real.log yv := by ring
+
+/-- **E4, the remainder against `X·V`**: from `R ⩽ X/(log X)²`, `V⁻¹ ⩽ K·log y`,
+`log y ⩽ log X` and `log X ⩾ 3K/η`, `R ⩽ (η/3)·X·V`. -/
+theorem rem_le_of_bounds {R X V K yv η : ℝ} (hη : 0 < η) (hX : 1 < X) (hV : 0 < V)
+    (hK : 0 < K) (hR : R ≤ X / Real.log X ^ (2 : ℝ)) (hVinv : V⁻¹ ≤ K * Real.log yv)
+    (hly : Real.log yv ≤ Real.log X) (hLX : 3 * K / η ≤ Real.log X) :
+    R ≤ η / 3 * (X * V) := by
+  set L := Real.log X with hL
+  have hL0 : 0 < L := Real.log_pos hX
+  have hX0 : 0 < X := by linarith
+  have h1 : 1 ≤ V * (K * L) := by
+    have : V⁻¹ ≤ K * L := hVinv.trans (mul_le_mul_of_nonneg_left hly hK.le)
+    calc (1 : ℝ) = V * V⁻¹ := (mul_inv_cancel₀ hV.ne').symm
+      _ ≤ V * (K * L) := mul_le_mul_of_nonneg_left this hV.le
+  have h2 : 3 * K ≤ η * L := by
+    rw [div_le_iff₀ hη] at hLX
+    linarith
+  have h3 : 3 ≤ η * V * L ^ 2 := by
+    calc (3 : ℝ) ≤ 3 * (V * (K * L)) := by linarith
+      _ = V * L * (3 * K) := by ring
+      _ ≤ V * L * (η * L) := mul_le_mul_of_nonneg_left h2 (by positivity)
+      _ = η * V * L ^ 2 := by ring
+  refine hR.trans ?_
+  rw [Real.rpow_two, div_le_iff₀ (by positivity)]
+  calc X = X / 3 * 3 := by ring
+    _ ≤ X / 3 * (η * V * L ^ 2) := mul_le_mul_of_nonneg_left h3 (by positivity)
+    _ = η / 3 * (X * V) * L ^ 2 := by ring
+
+/-- `𝔽(1) = A = 2e^γ`, and `0 < 𝔽(1) ⩽ 4` since `γ < 2/3 < log 2`. -/
+theorem FF_one_eq : FF 1 = 2 * Real.exp Real.eulerMascheroniConstant := by
+  have h := LinearSieveFF.mul_FF_eq_Aconst (s := 1) le_rfl (by norm_num)
+  rw [one_mul] at h
+  rw [h, LinearSieveConst.Aconst_eq_two_exp_eulerMascheroni]
+
+theorem FF_one_pos : 0 < FF 1 := by rw [FF_one_eq]; positivity
+
+theorem FF_one_le_four : FF 1 ≤ 4 := by
+  rw [FF_one_eq]
+  have h1 : Real.eulerMascheroniConstant < Real.log 2 := by
+    have := Real.eulerMascheroniConstant_lt_two_thirds
+    have := Real.log_two_gt_d9
+    linarith
+  have h2 : Real.exp Real.eulerMascheroniConstant < 2 := by
+    calc Real.exp Real.eulerMascheroniConstant < Real.exp (Real.log 2) := Real.exp_lt_exp.mpr h1
+      _ = 2 := Real.exp_log (by norm_num)
+  linarith
+
+/-- The hypotheses shared by the three cores: one `x` of the family, after E0. -/
+structure CoreHyp (a : ℕ → ℝ) (P : Finset ℕ) (δ : ℕ → ℝ) (yv C ε w : ℝ) : Prop where
+  ha : ∀ n, 0 ≤ a n
+  hP : ∀ p ∈ P, p.Prime ∧ (p : ℝ) ≤ yv
+  hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1
+  hC : 0 ≤ C
+  hax2 : ∀ y₁ y₂ : ℝ, 3 / 2 ≤ y₁ → y₁ ≤ y₂ →
+    ∏ p ∈ P.filter (fun p : ℕ => y₁ < (p : ℝ) ∧ (p : ℝ) ≤ y₂), (1 - δ p)⁻¹ ≤
+      (1 + C / Real.log y₁) * (Real.log y₂ / Real.log y₁)
+  hε0 : 0 < ε
+  hε : ε ≤ 1 / 150
+  hw : Real.log w = 1 + 6 * C / ε
+  hw0 : 0 < w
+
+section Cores
+
+variable {a : ℕ → ℝ} {N : ℕ} {P : Finset ℕ} {δ : ℕ → ℝ} {X yv u C ε w : ℝ}
+
+/-- The large primes `P' = P ∩ [w, ∞)` satisfy the dimension condition. -/
+theorem CoreHyp.hdim (H : CoreHyp a P δ yv C ε w) {P₁ : Finset ℕ}
+    (hP₁ : P₁ ⊆ P.filter (fun p : ℕ => w ≤ (p : ℝ))) :
+    ∀ u v, 1 < u → u ≤ v → Vb P₁ δ u ≤ (1 + ε) * (Real.log v / Real.log u) * Vb P₁ δ v :=
+  hdim_of_axiom2 H.hδ H.hC H.hε0 (by linarith [H.hε]) H.hw H.hw0 H.hax2
+    (hP₁.trans (filter_subset _ _)) (fun p hp => (mem_filter.mp (hP₁ hp)).2)
+
+/-- The level: `D'·∏Q₀ ⩽ y^u` for `D' = y^u/4^{⌊w⌋₊}`. -/
+theorem CoreHyp.level_le (H : CoreHyp a P δ yv C ε w) (hD : 0 ≤ yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) :
+    yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ *
+        ((∏ p ∈ P.filter (fun p : ℕ => (p : ℝ) < w), p : ℕ) : ℝ) ≤ yv ^ u := by
+  have hM0 : (0 : ℝ) < (4 : ℝ) ^ ⌊w⌋₊ := by positivity
+  calc yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ * ((∏ p ∈ P.filter (fun p : ℕ => (p : ℝ) < w), p : ℕ) : ℝ)
+      ≤ yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ * (4 : ℝ) ^ ⌊w⌋₊ :=
+        mul_le_mul_of_nonneg_left (prod_small_le P (fun p hp => (H.hP p hp).1) w) hD
+    _ = yv ^ u := by field_simp
+
+/-- The main factor: `X'·V(P') = X·V(P)` for `X' = X·V(Q₀)`. -/
+theorem sieveV_main (δ : ℕ → ℝ) (P : Finset ℕ) (X w : ℝ) :
+    X * LinearSieve.sieveV δ (P.filter (fun p : ℕ => (p : ℝ) < w)) *
+        LinearSieve.sieveV δ (P.filter (fun p : ℕ => w ≤ (p : ℝ))) =
+      X * LinearSieve.sieveV δ P := by
+  rw [mul_assoc, sieveV_filter_mul]
+
+/-- **The upper core** (§39.1 item 7, first case, at one `x`): with `z = 2y`,
+`D' = y^u/4^{⌊w⌋₊}` and `s' = log D'/log z ⩾ 1`,
+`S ⩽ X·V·(𝔽(s') + 29600ε) + R`, with `R` the Axiom 3 sum at level `y^u`. -/
+theorem upper_core (H : CoreHyp a P δ yv C ε w) (hX : 0 ≤ X)
+    (hD : 1 < yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) (hz : 1 < 2 * yv)
+    (hs : 1 ≤ Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) :
+    LinearSieve.siftedSum a N P ≤
+      X * LinearSieve.sieveV δ P *
+          (FF (Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) + 29600 * ε) +
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| := by
+  set Q₀ := P.filter (fun p : ℕ => (p : ℝ) < w)
+  set P' := P.filter (fun p : ℕ => w ≤ (p : ℝ))
+  have hPp : ∀ p ∈ P, p.Prime := fun p hp => (H.hP p hp).1
+  have hP'sub : P' ⊆ P := filter_subset _ _
+  have hQsub : Q₀ ⊆ P := filter_subset _ _
+  have hP'p : ∀ p ∈ P', p.Prime := fun p hp => hPp p (hP'sub hp)
+  have hδ' : ∀ p ∈ P', 0 ≤ δ p ∧ δ p < 1 := fun p hp => H.hδ p (hP'sub hp)
+  have hP'z : ∀ p ∈ P', (p : ℝ) < 2 * yv := fun p hp => by
+    have := (H.hP p (hP'sub hp)).2
+    have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (hP'p p hp).two_le
+    linarith
+  have hS : LinearSieve.siftedSum a N P = LinearSieve.siftedSum (smallSeq a Q₀) N P' := by
+    rw [siftedSum_smallSeq, filter_lt_union_filter_le]
+  have h1 := siftedSum_le_rosser (smallSeq a Q₀) N (X * LinearSieve.sieveV δ Q₀) δ hP'p
+    (smallSeq_nonneg (N := N) (fun n _ => H.ha n) Q₀) hD
+  have h2 := rosserG_upper_le hP'p hP'z hδ' H.hε0.le H.hε (H.hdim le_rfl) hD hz hs
+  have hX' : 0 ≤ X * LinearSieve.sieveV δ Q₀ :=
+    mul_nonneg hX (sieveV_pos fun p hp => H.hδ p (hQsub hp)).le
+  have hR := rosserRem_smallSeq_le a N X δ hPp hQsub hP'sub (disjoint_filter_le_lt P w)
+    (H.level_le (zero_lt_one.trans hD).le)
+  rw [hS]
+  calc _ ≤ _ := h1
+    _ ≤ X * LinearSieve.sieveV δ Q₀ * (Vb P' δ (2 * yv) *
+          (FF (Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) + 29600 * ε)) +
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| :=
+        add_le_add (mul_le_mul_of_nonneg_left h2 hX') hR
+    _ = _ := by
+        rw [Vb_eq_prod hP'z, ← sieveV_main δ P X w]
+        unfold LinearSieve.sieveV
+        ring
+
+/-- **The lower core** (§39.1 item 7, third case, at one `x`): if moreover `y < D'` and
+`s' ⩾ 2`, then `X·V·(𝕗(s') − 29600ε) − R ⩽ S`. -/
+theorem lower_core (H : CoreHyp a P δ yv C ε w) (hX : 0 ≤ X)
+    (hD : 1 < yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) (hyD : yv < yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) (hz : 1 < 2 * yv)
+    (hs : 2 ≤ Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) :
+    X * LinearSieve.sieveV δ P *
+          (ff (Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) - 29600 * ε) -
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| ≤
+      LinearSieve.siftedSum a N P := by
+  set Q₀ := P.filter (fun p : ℕ => (p : ℝ) < w)
+  set P' := P.filter (fun p : ℕ => w ≤ (p : ℝ))
+  have hPp : ∀ p ∈ P, p.Prime := fun p hp => (H.hP p hp).1
+  have hP'sub : P' ⊆ P := filter_subset _ _
+  have hQsub : Q₀ ⊆ P := filter_subset _ _
+  have hP'p : ∀ p ∈ P', p.Prime := fun p hp => hPp p (hP'sub hp)
+  have hδ' : ∀ p ∈ P', 0 ≤ δ p ∧ δ p < 1 := fun p hp => H.hδ p (hP'sub hp)
+  have hP'z : ∀ p ∈ P', (p : ℝ) < 2 * yv := fun p hp => by
+    have := (H.hP p (hP'sub hp)).2
+    have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (hP'p p hp).two_le
+    linarith
+  have hP'D : ∀ p ∈ P', (p : ℝ) < yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ := fun p hp =>
+    (H.hP p (hP'sub hp)).2.trans_lt hyD
+  have hS : LinearSieve.siftedSum a N P = LinearSieve.siftedSum (smallSeq a Q₀) N P' := by
+    rw [siftedSum_smallSeq, filter_lt_union_filter_le]
+  have h1 := siftedSum_ge_rosser (smallSeq a Q₀) N (X * LinearSieve.sieveV δ Q₀) δ hP'p
+    (smallSeq_nonneg (N := N) (fun n _ => H.ha n) Q₀) hD hP'D
+  have h2 := rosserG_lower_ge hP'p hP'z hδ' H.hε0.le H.hε (H.hdim le_rfl) hD hz hs
+  have hX' : 0 ≤ X * LinearSieve.sieveV δ Q₀ :=
+    mul_nonneg hX (sieveV_pos fun p hp => H.hδ p (hQsub hp)).le
+  have hR := rosserRem_smallSeq_le a N X δ hPp hQsub hP'sub (disjoint_filter_le_lt P w)
+    (H.level_le (zero_lt_one.trans hD).le)
+  rw [hS]
+  have e : X * LinearSieve.sieveV δ P *
+        (ff (Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) - 29600 * ε) =
+      X * LinearSieve.sieveV δ Q₀ * (Vb P' δ (2 * yv) *
+        (ff (Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) / Real.log (2 * yv)) - 29600 * ε)) := by
+    rw [Vb_eq_prod hP'z, ← sieveV_main δ P X w]
+    unfold LinearSieve.sieveV
+    ring
+  rw [e]
+  have h3 := mul_le_mul_of_nonneg_left h2 hX'
+  exact (sub_le_sub h3 hR).trans h1
+
+/-- **The upper core at `u = 1`** (§39.1 item 7, second case, at one `x`): sifting only
+the primes of `P'` below `D'`, `S ⩽ (1 + ε)(log z/log D')·X·V·(𝔽(1) + 29600ε) + R`. -/
+theorem upper_core_one (H : CoreHyp a P δ yv C ε w) (hX : 0 ≤ X)
+    (hD : 1 < yv ^ u / (4 : ℝ) ^ ⌊w⌋₊) (hDz : yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ ≤ 2 * yv) :
+    LinearSieve.siftedSum a N P ≤
+      (1 + ε) * (Real.log (2 * yv) / Real.log (yv ^ u / (4 : ℝ) ^ ⌊w⌋₊)) *
+          (X * LinearSieve.sieveV δ P) * (FF 1 + 29600 * ε) +
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| := by
+  set D := yv ^ u / (4 : ℝ) ^ ⌊w⌋₊ with hDdef
+  set Q₀ := P.filter (fun p : ℕ => (p : ℝ) < w)
+  set P' := P.filter (fun p : ℕ => w ≤ (p : ℝ))
+  set P'' := P'.filter (fun p : ℕ => (p : ℝ) < D)
+  have hPp : ∀ p ∈ P, p.Prime := fun p hp => (H.hP p hp).1
+  have hP'sub : P' ⊆ P := filter_subset _ _
+  have hP''sub : P'' ⊆ P' := filter_subset _ _
+  have hQsub : Q₀ ⊆ P := filter_subset _ _
+  have hP'p : ∀ p ∈ P', p.Prime := fun p hp => hPp p (hP'sub hp)
+  have hP''p : ∀ p ∈ P'', p.Prime := fun p hp => hP'p p (hP''sub hp)
+  have hδ'' : ∀ p ∈ P'', 0 ≤ δ p ∧ δ p < 1 := fun p hp => H.hδ p (hP'sub (hP''sub hp))
+  have hP''D : ∀ p ∈ P'', (p : ℝ) < D := fun p hp => (mem_filter.mp hp).2
+  have hP'z : ∀ p ∈ P', (p : ℝ) < 2 * yv := fun p hp => by
+    have := (H.hP p (hP'sub hp)).2
+    have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (hP'p p hp).two_le
+    linarith
+  have hlD : 0 < Real.log D := Real.log_pos hD
+  have hs : 1 ≤ Real.log D / Real.log D := by rw [div_self hlD.ne']
+  have hS : LinearSieve.siftedSum a N P = LinearSieve.siftedSum (smallSeq a Q₀) N P' := by
+    rw [siftedSum_smallSeq, filter_lt_union_filter_le]
+  have ha' := smallSeq_nonneg (N := N) (fun n _ => H.ha n) Q₀
+  have hanti := siftedSum_anti ha' hP''sub
+  have h1 := siftedSum_le_rosser (smallSeq a Q₀) N (X * LinearSieve.sieveV δ Q₀) δ hP''p ha' hD
+  have h2 := rosserG_upper_le hP''p hP''D hδ'' H.hε0.le H.hε (H.hdim hP''sub) hD hD hs
+  rw [div_self hlD.ne'] at h2
+  have hX' : 0 ≤ X * LinearSieve.sieveV δ Q₀ :=
+    mul_nonneg hX (sieveV_pos fun p hp => H.hδ p (hQsub hp)).le
+  have hR := rosserRem_smallSeq_le a N X δ hPp hQsub (hP''sub.trans hP'sub)
+    (Finset.disjoint_of_subset_left hP''sub (disjoint_filter_le_lt P w))
+    (H.level_le (zero_lt_one.trans hD).le)
+  have hVeq : Vb P'' δ D = Vb P' δ D := by
+    unfold Vb
+    rw [Finset.filter_filter]
+    apply Finset.prod_congr _ (fun _ _ => rfl)
+    apply Finset.filter_congr
+    intro p _
+    exact and_self_iff
+  have hdimz := H.hdim le_rfl D (2 * yv) hD hDz
+  rw [Vb_eq_prod hP'z] at hdimz
+  have hF : 0 ≤ FF 1 + 29600 * ε := by linarith [FF_one_pos, H.hε0]
+  have hV' : 0 ≤ X * LinearSieve.sieveV δ Q₀ * (Vb P' δ D * (FF 1 + 29600 * ε)) := by
+    have := Vb_nonneg (fun p hp => H.hδ p (hP'sub hp)) (P := P') (δ := δ) D
+    positivity
+  rw [hS]
+  calc _ ≤ LinearSieve.siftedSum (smallSeq a Q₀) N P'' := hanti
+    _ ≤ _ := h1
+    _ ≤ X * LinearSieve.sieveV δ Q₀ * (Vb P'' δ D * (FF 1 + 29600 * ε)) +
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| :=
+        add_le_add (mul_le_mul_of_nonneg_left h2 hX') hR
+    _ ≤ X * LinearSieve.sieveV δ Q₀ * ((1 + ε) * (Real.log (2 * yv) / Real.log D) *
+          (∏ p ∈ P', (1 - δ p)) * (FF 1 + 29600 * ε)) +
+        ∑ S ∈ P.powerset.filter (fun S => ((∏ p ∈ S, p : ℕ) : ℝ) ≤ yv ^ u),
+          |LinearSieve.sieveRemainder a N X δ S| := by
+        rw [hVeq]
+        refine add_le_add_left (mul_le_mul_of_nonneg_left ?_ hX') _
+        exact mul_le_mul_of_nonneg_right hdimz hF
+    _ = _ := by
+        rw [← sieveV_main δ P X w]
+        unfold LinearSieve.sieveV
+        ring
+
+end Cores
+
 end LinearSieveProof
 
 end PsiQ2
