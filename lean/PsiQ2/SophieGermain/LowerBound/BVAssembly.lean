@@ -364,6 +364,223 @@ theorem sum_Icc_sum_divisors_eq (Q : ℕ) (g : ℕ → ℕ → ℝ) :
 
 end Regrouping
 
+section Counting
+
+/-! ## WS2 inputs: elementary counts -/
+
+/-- **A partial-summation bound** — if the partial sums of a nonnegative
+sequence satisfy `Σ_{m≤k} a(m) ≤ c·k` for every `k`, then
+`Σ_{m≤R} a(m)/m² ≤ 3c`. Proved by induction on `R` with the invariant
+`Σ_{m≤R} a(m)/m² ≤ 2c(1 − 1/(R+1)) + A(R)/(R+1)²`. -/
+theorem sum_div_sq_le_of_partial_le (a : ℕ → ℝ) (c : ℝ) (ha : ∀ m, 0 ≤ a m)
+    (hA : ∀ k : ℕ, ∑ m ∈ Finset.Icc 1 k, a m ≤ c * k) (R : ℕ) :
+    ∑ m ∈ Finset.Icc 1 R, a m / (m : ℝ) ^ 2 ≤ 3 * c := by
+  have hc : 0 ≤ c := by
+    have h1 := hA 1
+    simp only [Finset.Icc_self, Finset.sum_singleton, Nat.cast_one, mul_one] at h1
+    exact (ha 1).trans h1
+  have hinv : ∀ R : ℕ, ∑ m ∈ Finset.Icc 1 R, a m / (m : ℝ) ^ 2 ≤
+      2 * c * (1 - 1 / ((R : ℝ) + 1)) +
+        (∑ m ∈ Finset.Icc 1 R, a m) / ((R : ℝ) + 1) ^ 2 := by
+    intro R
+    induction R with
+    | zero => simp
+    | succ R ih =>
+      rw [Finset.sum_Icc_succ_top (by omega), Finset.sum_Icc_succ_top (by omega)]
+      have hA' := hA (R + 1)
+      rw [Finset.sum_Icc_succ_top (by omega)] at hA'
+      set S := ∑ m ∈ Finset.Icc 1 R, a m / (m : ℝ) ^ 2
+      set A := ∑ m ∈ Finset.Icc 1 R, a m
+      have hA0 : 0 ≤ A := Finset.sum_nonneg fun m _ => ha m
+      set r : ℝ := (R : ℝ) + 1 with hr
+      have hr0 : 0 < r := by positivity
+      have hcast : ((R + 1 : ℕ) : ℝ) = r := by push_cast; ring
+      rw [hcast] at hA' ⊢
+      set A' := A + a (R + 1) with hA'def
+      have hA'0 : 0 ≤ A' := add_nonneg hA0 (ha _)
+      have key : A' / r ^ 2 - A' / (r + 1) ^ 2 ≤ 2 * c * (1 / r - 1 / (r + 1)) := by
+        have e1 : A' / r ^ 2 - A' / (r + 1) ^ 2 = A' * (2 * r + 1) / (r ^ 2 * (r + 1) ^ 2) := by
+          field_simp
+          ring
+        have e2 : 2 * c * (1 / r - 1 / (r + 1)) =
+            2 * c * r * (r + 1) / (r ^ 2 * (r + 1) ^ 2) := by
+          field_simp
+          ring
+        rw [e1, e2]
+        apply (div_le_div_iff_of_pos_right (by positivity)).mpr
+        have hm := mul_le_mul_of_nonneg_right hA' (by linarith : (0 : ℝ) ≤ 2 * r + 1)
+        nlinarith [mul_nonneg hc hr0.le]
+      have hsplit : (A + a (R + 1)) / r ^ 2 = A / r ^ 2 + a (R + 1) / r ^ 2 := add_div _ _ _
+      have e3 : 2 * c * (1 - 1 / (r + 1)) = 2 * c * (1 - 1 / r) + 2 * c * (1 / r - 1 / (r + 1)) := by
+        ring
+      rw [e3]
+      linarith
+  have h := hinv R
+  have hAR := hA R
+  have hR0 : (0 : ℝ) < (R : ℝ) + 1 := by positivity
+  have hfrac : (∑ m ∈ Finset.Icc 1 R, a m) / ((R : ℝ) + 1) ^ 2 ≤ c := by
+    rw [div_le_iff₀ (by positivity)]
+    have hRsq : (R : ℝ) ≤ ((R : ℝ) + 1) ^ 2 := by nlinarith [(Nat.cast_nonneg R : (0 : ℝ) ≤ R)]
+    have := mul_le_mul_of_nonneg_left hRsq hc
+    linarith
+  have hone : 2 * c * (1 - 1 / ((R : ℝ) + 1)) ≤ 2 * c := by
+    have : 0 ≤ 1 / ((R : ℝ) + 1) := by positivity
+    nlinarith
+  linarith
+
+/-- **`Σ_{m≤R} 1/(m·φ(m)) ≤ 3e`** — from `Σ_{m≤k} m/φ(m) ≤ e·k`
+(`sum_div_totient_le_exp_mul`, Brief 54) by the partial-summation bound. The
+source uses the convergence of this sum, unstated, in the last step of
+(26.13). -/
+theorem sum_inv_mul_totient_le (R : ℕ) :
+    ∑ m ∈ Finset.Icc 1 R, 1 / ((m : ℝ) * (Nat.totient m : ℝ)) ≤ 3 * Real.exp 1 := by
+  have h := sum_div_sq_le_of_partial_le (fun m => (m : ℝ) / (Nat.totient m : ℝ)) (Real.exp 1)
+    (fun m => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+    (fun k => sum_div_totient_le_exp_mul k) R
+  refine le_trans (le_of_eq ?_) h
+  apply Finset.sum_congr rfl
+  intro m hm
+  have hm1 : 1 ≤ m := (Finset.mem_Icc.mp hm).1
+  have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
+  have hφ : (Nat.totient m : ℝ) ≠ 0 := by exact_mod_cast (Nat.totient_pos.mpr (by omega)).ne'
+  field_simp
+
+/-- There are at most `φ(d)` primitive characters mod `d`. -/
+theorem card_primitive_le_totient (d : ℕ) [NeZero d] :
+    (((Finset.univ : Finset (DirichletCharacter ℂ d)).filter
+      (fun ξ => ξ.IsPrimitive)).card : ℝ) ≤ Nat.totient d := by
+  have h := DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ d
+  rw [Nat.card_eq_fintype_card] at h
+  exact_mod_cast (Finset.card_filter_le _ _).trans (by rw [Finset.card_univ, h])
+
+end Counting
+
+section PerModulus
+
+/-! ## WS2 The bound for one modulus -/
+
+/-- **The primitive windowed sum** `Σ*_{ξ (mod d)} S_m(x, ξ)` of the source
+(book pages 282–283), with `S_m(x, ξ)` the windowed maximum of
+`Σ_{n≤y} Λ♭(n)ξ(n)1_{(n,m)=1}` over `√x ≤ y ≤ x`. -/
+def primWindowedSum (x : ℕ) (U V : ℝ) (d m : ℕ) : ℝ :=
+  ∑ ξ ∈ (Finset.univ : Finset (DirichletCharacter ℂ d)).filter (fun ξ => ξ.IsPrimitive),
+    windowedMaxRestricted d x (lambdaFlat U V) ξ m
+
+theorem primWindowedSum_nonneg (x : ℕ) (U V : ℝ) (d m : ℕ) :
+    0 ≤ primWindowedSum x U V d m :=
+  Finset.sum_nonneg fun _ _ => NNReal.coe_nonneg _
+
+/-- **`Λ♭` in the window, by primitive inducers** — for `√x ≤ y ≤ x` and `a`
+coprime to `q`,
+`|Δ_{Λ♭}(y; q, a)| ≤ (1/φ(q)) Σ_{d ∣ q} Σ*_{ξ (mod d)} S_{q/d}(x, ξ)`.
+The source's bound (book page 282), with the principal character included. -/
+theorem norm_apDiscrepancy_lambdaFlat_le (U V : ℝ) (x y q a : ℕ) [NeZero q]
+    (ha : Nat.Coprime a q) (hyx : y ≤ x) (hy : Real.sqrt x ≤ y) :
+    ‖apDiscrepancy (lambdaFlat U V) y q a‖ ≤
+      (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, primWindowedSum x U V d (q / d) := by
+  refine (norm_apDiscrepancy_le_sum_characters _ y q a ha).trans ?_
+  apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr (Nat.cast_nonneg _))
+  unfold primWindowedSum
+  rw [← sum_windowedMax_all_characters_eq q x (lambdaFlat U V)]
+  apply Finset.sum_le_sum
+  intro χ _
+  rw [sum_lambdaFlat_eq_restrictedTwistedSum_one]
+  exact norm_restrictedTwistedSum_le_windowedMax q x y _ χ 1 hyx hy
+
+/-- **One modulus, one point** — for `y ≤ x` and `a` coprime to `q`,
+`|Δ_Λ(y; q, a)|` is at most `(log 4 + 4)√x` (the range `y < √x`, by Chebyshev)
+plus `(log 4 + 4)U + 3UV·log x` (the short pieces, Brief 64) plus the
+primitive-inducer bound for `Λ♭`. -/
+theorem norm_apDiscrepancy_mangoldtSeq_le_split (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V)
+    (x y q a : ℕ) [NeZero q] (ha : Nat.Coprime a q) (hyx : y ≤ x) :
+    ‖apDiscrepancy mangoldtSeq y q a‖ ≤
+      (Real.log 4 + 4) * Real.sqrt x + ((Real.log 4 + 4) * U + 3 * (U * V) * Real.log x) +
+        (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, primWindowedSum x U V d (q / d) := by
+  have hc4 : 0 ≤ Real.log 4 + 4 := add_nonneg (Real.log_nonneg (by norm_num)) (by norm_num)
+  have hH : 0 ≤ (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, primWindowedSum x U V d (q / d) :=
+    mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _))
+      (Finset.sum_nonneg fun d _ => primWindowedSum_nonneg x U V d _)
+  have hUV : 0 ≤ (Real.log 4 + 4) * U + 3 * (U * V) * Real.log x := by
+    have := Real.log_natCast_nonneg x
+    have : 0 ≤ U * V := mul_nonneg (by linarith) (by linarith)
+    positivity
+  have hs : 0 ≤ (Real.log 4 + 4) * Real.sqrt x := mul_nonneg hc4 (Real.sqrt_nonneg _)
+  have hq1 : 1 ≤ q := Nat.pos_of_ne_zero (NeZero.ne q)
+  by_cases hy : (y : ℝ) < Real.sqrt x
+  · have heq : apDiscrepancy mangoldtSeq y q a =
+        apDiscrepancy (truncMangoldtBelow (Real.sqrt x)) y q a := by
+      apply apDiscrepancy_congr_of_le
+      intro n _ hn
+      have hnx : (n : ℝ) ≤ Real.sqrt x := le_trans (by exact_mod_cast hn) hy.le
+      unfold truncMangoldtBelow mangoldtSeq
+      rw [ite_eq_left hnx]
+    rw [heq]
+    have h := apDiscrepancy_truncMangoldtBelow_le_mul (Real.sqrt x) (Real.sqrt_nonneg _) y q a
+    linarith
+  · have hy' : Real.sqrt x ≤ y := not_lt.mp hy
+    have h1 := apDiscrepancy_truncMangoldtBelow_le_mul U (by linarith) y q a
+    have h2 := norm_apDiscrepancy_lambdaSharpBook_le U V hU hV x y q a hyx hq1 ha
+    have h3 := norm_apDiscrepancy_lambdaFlat_le U V x y q a ha hyx hy'
+    have h0 := norm_apDiscrepancy_mangoldtSeq_le U V y q a
+    linarith
+
+/-- **One modulus** — the maximal discrepancy of `Λ` modulo `q`, over `y ≤ x`
+and the reduced classes, by the same bound. -/
+theorem maxDiscrepancy_mangoldtSeq_le (U V : ℝ) (hU : 1 ≤ U) (hV : 1 ≤ V) (x q : ℕ)
+    (hq : 1 ≤ q) :
+    maxDiscrepancy mangoldtSeq x q ≤
+      (Real.log 4 + 4) * Real.sqrt x + ((Real.log 4 + 4) * U + 3 * (U * V) * Real.log x) +
+        (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, primWindowedSum x U V d (q / d) := by
+  have : NeZero q := ⟨by omega⟩
+  exact maxDiscrepancy_le _ _ _ _ fun y hy a ha =>
+    norm_apDiscrepancy_mangoldtSeq_le_split U V hU hV x y q a ha hy
+
+/-- **Regrouping with `φ(dm) ≥ φ(d)φ(m)`** — the source's (26.11) step
+(book page 283): a sum over `q ≤ Q` of `(1/φ(q)) Σ_{d ∣ q} P(d, q/d)` is at
+most `Σ_{m ≤ Q} (1/φ(m)) Σ_{d ≤ Q/m} P(d, m)/φ(d)`, for nonnegative `P`. -/
+theorem sum_inv_totient_sum_divisors_le (Q : ℕ) (P : ℕ → ℕ → ℝ) (hP : ∀ d m, 0 ≤ P d m) :
+    ∑ q ∈ Finset.Icc 1 Q, (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, P d (q / d) ≤
+      ∑ m ∈ Finset.Icc 1 Q, (Nat.totient m : ℝ)⁻¹ *
+        ∑ d ∈ Finset.Icc 1 (Q / m), (Nat.totient d : ℝ)⁻¹ * P d m := by
+  calc ∑ q ∈ Finset.Icc 1 Q, (Nat.totient q : ℝ)⁻¹ * ∑ d ∈ q.divisors, P d (q / d)
+      ≤ ∑ q ∈ Finset.Icc 1 Q, ∑ d ∈ q.divisors,
+          (Nat.totient (q / d) : ℝ)⁻¹ * ((Nat.totient d : ℝ)⁻¹ * P d (q / d)) := by
+        apply Finset.sum_le_sum
+        intro q _
+        rw [Finset.mul_sum]
+        apply Finset.sum_le_sum
+        intro d hd
+        have hdq : d ∣ q := Nat.dvd_of_mem_divisors hd
+        have hq0 : q ≠ 0 := (Nat.mem_divisors.mp hd).2
+        have hd1 : 0 < d := Nat.pos_of_dvd_of_pos hdq (Nat.pos_of_ne_zero hq0)
+        have hm1 : 0 < q / d := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hq0) hdq) hd1
+        have hφd : (0 : ℝ) < Nat.totient d := by exact_mod_cast Nat.totient_pos.mpr hd1
+        have hφm : (0 : ℝ) < Nat.totient (q / d) := by exact_mod_cast Nat.totient_pos.mpr hm1
+        have hsup : (Nat.totient (q / d) : ℝ) * Nat.totient d ≤ Nat.totient q := by
+          have h := Nat.totient_super_multiplicative d (q / d)
+          rw [Nat.mul_div_cancel' hdq] at h
+          rw [mul_comm]
+          exact_mod_cast h
+        have hinv : (Nat.totient q : ℝ)⁻¹ ≤
+            (Nat.totient (q / d) : ℝ)⁻¹ * (Nat.totient d : ℝ)⁻¹ := by
+          rw [← mul_inv]
+          exact inv_anti₀ (mul_pos hφm hφd) hsup
+        calc (Nat.totient q : ℝ)⁻¹ * P d (q / d)
+            ≤ ((Nat.totient (q / d) : ℝ)⁻¹ * (Nat.totient d : ℝ)⁻¹) * P d (q / d) :=
+              mul_le_mul_of_nonneg_right hinv (hP _ _)
+          _ = (Nat.totient (q / d) : ℝ)⁻¹ * ((Nat.totient d : ℝ)⁻¹ * P d (q / d)) := by ring
+    _ = ∑ m ∈ Finset.Icc 1 Q, ∑ d ∈ Finset.Icc 1 (Q / m),
+          (Nat.totient m : ℝ)⁻¹ * ((Nat.totient d : ℝ)⁻¹ * P d m) :=
+        sum_Icc_sum_divisors_eq Q
+          (fun d m => (Nat.totient m : ℝ)⁻¹ * ((Nat.totient d : ℝ)⁻¹ * P d m))
+    _ = ∑ m ∈ Finset.Icc 1 Q, (Nat.totient m : ℝ)⁻¹ *
+          ∑ d ∈ Finset.Icc 1 (Q / m), (Nat.totient d : ℝ)⁻¹ * P d m := by
+        apply Finset.sum_congr rfl
+        intro m _
+        rw [Finset.mul_sum]
+
+end PerModulus
+
 end BVAssembly
 
 end
