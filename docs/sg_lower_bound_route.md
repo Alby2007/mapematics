@@ -1,7 +1,10 @@
 # The lower-bound route: from sieve survivors to almost-primes
 
-Status: **draft in progress** — written incrementally across Brief 44 workstreams.
-This document answers one question: *what is the shortest mathematically credible
+Status: **rolling register** — the route analysis of sections 1–5 is the
+Brief 44 document, written incrementally across its workstreams; the bridge
+notes 4.5a onwards are appended at each subsequent brief and track what later
+briefs changed. This document answers one question: *what is the shortest
+mathematically credible
 route from the existing Sophie Germain upper-bound infrastructure to a Chen-type
 almost-prime theorem?* No lower-bound theorem is proved here or in the brief that
 produces this document.

@@ -2,8 +2,13 @@
 
 The reusable development is split into four layers. `General` depends only on
 mathlib and other `General` modules; `Parametric` depends on `General`; `Q3`
-instantiates the parametric layer at `q = 3`; `GeneralQ` is reserved for the
-general-`q` interface. The dependency graph is acyclic. The files that existed
+instantiates the parametric layer at `q = 3`; `GeneralQ` is the general-`q`
+programme: the sharp bound and equality classification assembled from explicit
+numerical inputs, certified in finite ranges. The dependency graph is acyclic.
+The Sophie Germain sieve track (`SophieGermain/`, including `LowerBound/`),
+the track-independent analytic infrastructure (`Analytic/`) and the audit
+tooling (`Audit/`) sit outside these layers and have their own sections below.
+The files that existed
 before this refactor (`Defs.lean`, `Cyclic.lean`, `Semidirect.lean`,
 `Structure.lean`, `Main.lean`, `Assembly.lean`, `Lemma24.lean`, `Thm9.lean`,
 `AAI.lean`, `Thm31.lean`, `Extremal.lean`, and `Equality.lean`) are thin
@@ -71,6 +76,26 @@ standard finite cyclic model `cyclicZMod n` used by both the extremal
 construction and those uniqueness results. It depends on the general
 arithmetic and coprime-action layers, but on nothing in `Parametric` or `Q3`.
 
+`General/CyclicPrimeDrop.lean` isolates the arithmetic input used when a
+specified prime divides the quotient `s / d`: the cyclic ratio
+`psiC d / psiC s` is bounded by the one-step drop at that prime.
+
+`General/NonNormalSylow.lean` develops the coprime primary decomposition of
+elements, the transfer machinery behind the Burnside complement in the
+non-normal cyclic Sylow case, and the weighted-divisor arithmetic of its
+estimate (`psiRatio_le_of_card_sylow_eq_two_mul_add_one`).
+
+`General/NonNormalSylowGeneral.lean` sharpens that estimate by separating
+elements which generate a Sylow subgroup from the lower-order elements; the
+resulting arithmetic ceiling is `tau q`, the input the v4 framework consumes.
+
+`General/SylowIndexFour.lean` is the scaled form of the Step 1 averaging
+estimate for a small-index cyclic subgroup, with numerical coefficient `K`
+(instantiated at `4` in the v3 applications).
+
+`General/SylowIndexQ.lean` is Step 1″, the widened form of Step 1′ treating
+cyclic subgroups of index below `q r`, used by the v4 hypothesis framework.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
@@ -121,6 +146,34 @@ endpoints are `sophieGermain_sharp`, `sophieGermain_attained`, and
 `sgBound_three`. It depends on `Parametric/Classification` and the definitions
 in `GeneralQ/Main`.
 
+The v3/v4 framework (Briefs 23–28) weakens the numerical inputs further.
+`Parametric/HypothesesV4.lean` replaces the index-`4r` Step 1′ input by the
+weaker threshold implied by `tau q < c` and bounds the exceptional non-normal
+Sylow branch uniformly by `tau q`. `Parametric/BoundsV4.lean` is the index-`qr`
+assembly: only the Step 1 call and the exceptional non-normal Sylow estimate
+differ from the earlier assembly. `Parametric/ClassificationV3.lean` and
+`Parametric/ClassificationV4.lean` are the corresponding equality layers; their
+Step 4 equality arguments are unchanged from the v2 layer, the difference being
+the trichotomy feeding them, which also treats the exceptional non-normal
+Sylow configuration.
+
+The prime-prime half of the extremal classification lives in three modules.
+`Parametric/PrimePrimeExtremal.lean` constructs the faithful configurations
+`C_p ⋊ C_ℓ` in which a generator of `C_ℓ` acts by an automorphism of order
+exactly `ℓ`, with the exact `psiRatio` formula.
+`Parametric/PrimePrimeArithmetic.lean` characterises equality in the specified
+cyclic prime drops. `Parametric/PrimePrimeClassification.lean` transports the
+abstract cyclic-complement structure of Step 4 into the canonical faithful
+prime-prime extremal configuration.
+
+The small exceptional cases instantiate the v3 framework:
+`Parametric/Q7.lean` at `q = 7`, `p = 29`; `Parametric/Q13.lean` at
+`q = 13`, `p = 53`, with the exceptional Step 4b primes `17`, `19` and `23`
+treated separately; `Parametric/Q17.lean` at the switched constant
+`25945/1096641` (the standard cyclic prime-power configuration is not the
+maximiser at `q = 17`), with the equality classification in
+`Parametric/Q17Equality.lean`.
+
 ## Q3
 
 `Q3/Main.lean` discharges the numerical bundle `q3_hypotheses` at
@@ -153,15 +206,82 @@ Sophie Germain case. It depends on `Q3/Equality` and
 
 ## GeneralQ
 
-`GeneralQ/Main.lean` contains definitions-only placeholders for the
-general-`q` conjectural interface: the two restricted configuration-value
-formulae `sgConfigValue` and `qConfigValue`, the scope predicate, and the
-unproved `GeneralQConjecture` statement. It depends only on the arithmetic
-part of `General`.
+`GeneralQ/Main.lean` is intentionally definitions-only: it records the two
+restricted configuration-value formulae `sgConfigValue` and `qConfigValue`,
+the scope predicate, and the unproved `GeneralQConjecture` statement. It
+depends only on the arithmetic part of `General`. No `General` module may
+depend on `GeneralQ`. The programme built on these definitions (Briefs 22–28)
+falls into the following groups.
 
-`GeneralQ/Equality.lean` is presently an interface placeholder for the future
-equality half of that programme. It introduces no theorems or proofs. No
-`General` module may depend on `GeneralQ`.
+**The conditional theorem and its hypothesis bundles.**
+`GeneralQ/SGCondition.lean` isolates the arithmetic input `SGCondition` — the
+prime condition behind the general-`q` theorem — and proves the uniform
+Step 1 threshold inequality from it; no general proof of the condition is
+claimed. `GeneralQ/SGDifficulty.lean` records that a universal proof of
+`SGCondition` would also prove the infinitude of Sophie Germain primes.
+`GeneralQ/MaximalHypotheses.lean` and `GeneralQ/MaximalHypothesesV4.lean`
+discharge all numerical hypotheses of the v3 (resp. v4) parametric framework
+from a maximal configuration value, the v4 form needing only the additional
+input `tau q < c`. `GeneralQ/Conditional.lean` is the conditional general-`q`
+theorem: apart from the explicitly isolated `SGCondition`, the complete sharp
+bound and equality classification for `11 ≤ q`.
+
+**The equality layer.** `GeneralQ/Equality.lean` is the unified equality
+classification for general `q`: it routes equality at a maximal configuration
+value to whichever of the two configuration shapes is responsible for the
+certified cyclic drop, so ties between configurations are handled without
+choosing a unique maximiser in advance. `GeneralQ/EqualityV4.lean` is the v4
+form; only the widened Step 1″ trichotomy and the `tau` non-normal estimate
+differ from the v3 equality proof. `GeneralQ/Explicit.lean` combines the
+numerical uniqueness theorem with the group-theoretic equality classification
+into explicit extremal shapes under the strict Sophie Germain condition,
+including the forced divisibility of the complementary cyclic factor.
+`GeneralQ/SmallCases.lean` gives the unified two-shape conclusion in the small
+cases `q = 5` and `q = 7` from the previously proved sharp classifications.
+
+**The configuration maximum and the numerical frontier.**
+`GeneralQ/ConfigMax.lean` proves that the two explicit families of
+configuration values have a largest element.
+`GeneralQ/Candidates.lean` indexes the least family-A prime and reduces the
+maximum to that candidate or the least shape-B candidate at one of finitely
+many smaller progression indices. `GeneralQ/Frontier.lean` separates the
+group-theoretic part of the sharp theorem from the single numerical input
+`T(q) < c(q)` and proves the exact configuration-level criterion for it, as
+shifted polynomial certificates. `GeneralQ/FrontierV4.lean` assembles the v4
+sharp theorem, whose only numerical input is `tau q < c` with `c` the maximal
+configuration value; `GeneralQ/TauArithmetic.lean` is its arithmetic
+certificate machinery, in nested Horner form.
+
+**Transitions and ties.** `GeneralQ/Transition.lean` is the index-two
+extremal-family transition, `GeneralQ/TransitionAllK.lean` the transition at
+arbitrary index, and `GeneralQ/GeneralIndex.lean` the `j = 1` sufficient
+transition for indices two through six — all explicit shifted-polynomial
+certificates. `GeneralQ/JOne.lean` proves the strict Sophie Germain condition
+and the domination of higher-progression family-B configurations by the
+Sophie Germain pair value. `GeneralQ/Ties.lean` records the same-family
+non-tie monotonicity; `GeneralQ/TiesV4.lean` the three-adic cross-family tie
+constraints (family-A configurations in the congruence class `q ≡ p ≡ 2 mod 3`
+cannot tie); `GeneralQ/TiesComplete.lean` the exact fractions, modular
+valuations and non-equality results of the Sophie Germain configuration
+family. `GeneralQ/Consistency.lean` records the numerical consistency values
+the finite-`q` sharp theorems force on the configuration maximum at `q = 13`
+and `q = 17`.
+
+**Certificates and the unconditional finite-range theorems.**
+`GeneralQ/SGCertificates.lean`, `GeneralQ/SGStrictCertificates.lean` and
+`GeneralQ/ICCertificates.lean` are generated finite certificates (by
+`scripts/brief25_generate_sg_certificates.py`,
+`scripts/brief27_generate_sgstrict_certificates.py` and
+`scripts/brief28_generate_ic_certificates.py` respectively), each branch an
+explicit witness with `norm_num` arithmetic side goals.
+`GeneralQ/Unconditional.lean` discharges `SGCondition` by the generated
+certificates for primes up to `1000`, an unconditional sharp theorem in that
+finite range. `GeneralQ/UnconditionalV4.lean` is the v4 form: the generated
+`IC` certificates discharge the numerical hypothesis `tau q < c` for every
+prime `5 ≤ q ≤ 10000`, giving `generalQ_sharp_of_le_N` and
+`generalQ_sharp_of_le_10000` (see `docs/frontiers_v4.md` for the frontier
+status). External computation extends the `IC` check through `q ≤ 10^8`;
+whether it holds for every prime `q ≥ 5` is open.
 
 ## SophieGermain (the sieve track)
 
@@ -605,4 +725,15 @@ Brief 68's headline list is pinned by its fingerprint. So
 over both lists. `Audit/ObligationAuditRun.lean` (Brief 70) makes the audit
 reusable: `runObligationAudit` takes any list of headlines, Brief 70's are in
 `headlineTheoremsBrief70`, and `#obligation_audit_through70` audits all three
-lists. `scripts/obligation_audit.lean` runs that command.
+lists. Later briefs extend the chain in the same pattern, each adding a
+`headlineTheoremsBrief<N>` list and a `#obligation_audit_through<N>` command:
+`Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean` and
+`Audit/ObligationAuditBrief73.lean` so far.
+`scripts/obligation_audit.lean` runs the current command,
+`#obligation_audit_through73`.
+
+Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
+the axiom audit `check.sh` runs: a long series of `#print axioms` commands
+over the public endpoints, proving nothing. `Blueprint.lean` is the
+deliberately unimported blueprint scaffold; it is exempt from the
+forbidden-artifact scan and no other module may import it.

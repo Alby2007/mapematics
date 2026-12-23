@@ -1,9 +1,12 @@
 # The additive large sieve: audit, decisions, and the construction record
 
-**Status**: living document, begun 2026-12-21. Brief 50. Sections 1–4 are the
+**Status**: the Brief 50 construction record, fixed to that brief's era.
+Sections 1–4 are the
 pre-proof audit fixed in Workstream 1: proof-strategy costing, the constant
-decision, dependency positioning, and the exact statement shapes. Later
-sections are appended as the brief completes workstreams, per track practice.
+decision, dependency positioning, and the exact statement shapes. The later
+sections were appended as the brief completed its workstreams. The character
+form this document positions for was machine-checked in Brief 52; the rolling
+record of that continuation is `sg_character_large_sieve.md`.
 
 **The frame, once, for the whole document**: the large sieve is an
 unconditional inequality about exponential sums — finite algebra plus

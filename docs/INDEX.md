@@ -39,7 +39,7 @@ fixed to that brief's era but remains the correct reference for its topic.
 | `sg_family_bound.md` | Brief 42 — the `2^a 3^b m` family capture of nonsquarefree denominator mass. |
 | `sg_remainder_study.md` | Brief 40 — the divisor-remainder study behind the `S6(y) ≤ y·Q₆(log y)` input. |
 | `sg_dependency_closure.md` | Brief 38 — the proof-term dependency closure tooling for the all-range endpoints. |
-| `mathlib_readiness.md` | Assessment of which sieve infrastructure is generic enough for mathlib preparation. |
+| `mathlib_readiness.md` | Brief-43-era assessment of which upper-bound sieve infrastructure is generic enough for mathlib preparation; predates the analytic track of Briefs 50 onwards. |
 | `frontiers_v4.md` | Status of the arithmetic frontier of the general-`q` theorem: the index condition `IC(q)`, certified to `q ≤ 10^8` externally, open in general. |
 | `aai_proof_map.md` | Maps the AAI paper proof (via the Marques dissertation reproduction) to the Lean development. |
 | `thm31_proof_map.md` / `thm31_source.md` | Maps the HLM Theorem 3.1 proof to `lean/PsiQ2/Thm31.lean`, with source provenance. |

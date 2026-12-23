@@ -4,6 +4,14 @@ This note inventories which parts of the Sophie Germain sieve development are
 already formulated generically, and which are intrinsically specific to this
 repository.  It is only an assessment.  No mathlib pull request has been opened.
 
+*Era note: written at Brief 43, this inventory covers the upper-bound sieve
+infrastructure only. It predates the track-independent analytic development
+of Briefs 50 onwards — the additive large sieve, Perron's lemma, Vaughan's
+identity and the type-I/type-II estimates in `lean/PsiQ2/Analytic/` and
+`SophieGermain/LowerBound/` — much of which is the most generic, least
+project-specific material in the repository. Those modules are mapped in
+`lean/PsiQ2/ARCHITECTURE.md`.*
+
 ## Generic, or nearly generic, material
 
 ### Truncated optimal Selberg weights

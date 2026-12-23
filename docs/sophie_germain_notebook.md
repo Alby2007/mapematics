@@ -1366,9 +1366,10 @@ counting bounds used by the routes above:
 | `piSG_le_half_add` | `1/2` (+2) | all `x` | primes are `2` or odd |
 | `piSG_le_sixth_add` | `1/6` (+3) | all `x` | residues mod 6 |
 | `piSG_le_tenth_add` | `1/10` (+6) | all `x` | residues mod 30 |
-| `piSG_le_fourteenth_add` | `1/14` (+79/14) | all `x` | residues mod 210, exact-count constant (Brief 40, not used in any cover) |
+| `piSG_le_fourteenth_add` | `1/14` (+79/14) | all `x` | residues mod 210, exact-count constant (Brief 40; unused at Brief 40, the small-range input of the Brief 41/42 covers below `2^39`/`2^33`) |
 | `piSG_le_add_one` | — | all `x` | trivial counting `piSG x ≤ x + 1` |
 | `piSG_le_card_add` | — | all `x` | residue-class card bound packaging |
+| `piSG_le_card_add_two_ten` | — | all `x` | the same with the refined mod-210 count, exact complete-period counting; the input behind `piSG_le_fourteenth_add` |
 | `piSG_le_of_small_range`(`_half`/`_sixth`/`_tenth`) | — | `2 ≤ x < 2^a` | counting + `(log x)^2 ≤ x` + `log x < a log 2` |
 | `piSG_le_of_interval_numeric` | — | `2^a ≤ x < 2^b` | fixed interval with nine-digit `log 2` bounds |
 | `piSG_le_of_fixed_dyadic_interval`(`_clean`) | — | `2^a ≤ x < 2^b` | fixed-`k` interval packaging |
@@ -1382,6 +1383,10 @@ counting bounds used by the routes above:
 | `piSG_le_of_denominator_bound_refined` | — | parametric | dyadic-cutoff packaging with refined error |
 | `piSG_le_of_fixed_dyadic_interval_40` | — | `2^a ≤ x < 2^b` | fixed-`k` packaging with `Ecand_k` |
 | `piSG_le_of_interval_numeric_40` | — | `2^a ≤ x < 2^b` | fixed interval, nine-digit `log 2` bounds |
+| `piSG_le_of_fixed_dyadic_interval_refined` | — | `2^a ≤ x < 2^b` | fixed-`k` packaging with the refined denominator bound |
+| `piSG_le_of_interval_numeric_refined` | — | `2^a ≤ x < 2^b` | fixed interval, refined constant, nine-digit `log 2` bounds |
+| `piSG_le_of_fixed_dyadic_interval_42` | — | `2^a ≤ x < 2^b` | fixed-`k` packaging with the family closed-form denominator, `k ≥ 7` (the Brief 42 cover) |
+| `piSG_le_of_interval_numeric_42` | — | `2^a ≤ x < 2^b` | fixed interval, family-denominator constant, nine-digit `log 2` bounds (the Brief 42 cover) |
 | `piSG_le_add_one_add_siftedSum` | — | parametric | support split below the sieve height |
 
 ### Brief 44: the lower-bound route map (research and architecture, no theorem)
@@ -1477,6 +1482,15 @@ for this tier and its "multi-month expert effort" for the linear sieve — are i
 `docs/sg_brun_sieve.md` §§6–8.
 
 ## 9. Classification summary
+
+*This section is the Brief-45-era classification, written when Briefs 44–45
+were the newest work and preserved unchanged for provenance. It predates the
+entire lower-bound and analytic development of Briefs 46 onwards — the
+exponent-2 Brun endpoint, the Chen-bridge decomposition, the large sieves,
+the Bombieri–Vinogradov chain and the positive count — so its lists are not
+the current classification. For the current unconditional/conditional
+inventory use `docs/STATUS.md`; the brief-by-brief sections after this one
+are the notebook's own record.*
 
 ### Unconditional Lean
 
