@@ -572,6 +572,229 @@ theorem Tn_one_eq_zero (P : Finset ℕ) {D z : ℝ} (hD : 1 < D) (hz : 1 < z)
   have h2 := (cbrt_le_iff_ratio_le hD hz).mp (le_trans h1 hqz.le)
   linarith
 
+/-! ### D3: partial summation -/
+
+section PartialSummation
+
+variable {P : Finset ℕ} {w z K : ℝ} {Φ J : ℝ → ℝ}
+
+/-- The one-step claim of §38.1 item 3, for `t` with `n` primes of `P` in `[t, z)`. -/
+theorem partial_summation_claim (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hw : 1 < w)
+    (hK : 1 ≤ K)
+    (hdim : ∀ u, 1 < u → u ≤ z → Vb P δ u ≤ K * (Real.log z / Real.log u) * Vb P δ z)
+    (hΦ : MonotoneOn Φ (Set.Icc w z))
+    (hJ : ∀ a b, w ≤ a → a ≤ b → b ≤ z →
+      Φ a * (Real.log z / Real.log a - Real.log z / Real.log b) ≤ J a - J b) (n : ℕ) :
+    ∀ t, w ≤ t → t ≤ z → (P.filter (fun p : ℕ => t ≤ (p : ℝ) ∧ (p : ℝ) < z)).card = n →
+      ∑ p ∈ P.filter (fun p : ℕ => t ≤ (p : ℝ) ∧ (p : ℝ) < z), δ p * Vb P δ p * Φ p ≤
+        Vb P δ t * Φ t - K * Vb P δ z * (Real.log z / Real.log t) * Φ t +
+          (K - 1) * Vb P δ z * Φ z + K * Vb P δ z * (J t - J z) := by
+  have hz1 : ∀ t, w ≤ t → 1 < t := fun t ht => lt_of_lt_of_le hw ht
+  have hV0 : 0 ≤ Vb P δ z := Vb_nonneg hδ z
+  induction n with
+  | zero =>
+    intro t hwt htz hc
+    have hF : P.filter (fun p : ℕ => t ≤ (p : ℝ) ∧ (p : ℝ) < z) = ∅ := card_eq_zero.mp hc
+    have hVt : Vb P δ z = Vb P δ t := by rw [Vb_split P δ htz, hF, prod_empty, mul_one]
+    rw [hF, sum_empty]
+    have hlz : Real.log z ≠ 0 := (Real.log_pos (lt_of_lt_of_le (hz1 t hwt) htz)).ne'
+    have hJt := hJ t z hwt htz le_rfl
+    rw [div_self hlz] at hJt
+    have hmono : Φ t ≤ Φ z := hΦ ⟨hwt, htz⟩ ⟨le_trans hwt htz, le_rfl⟩ htz
+    have h1 : 0 ≤ (K - 1) * Vb P δ z * (Φ z - Φ t) :=
+      mul_nonneg (mul_nonneg (by linarith) hV0) (by linarith)
+    have h2 : K * Vb P δ z * (Φ t * (Real.log z / Real.log t - 1)) ≤
+        K * Vb P δ z * (J t - J z) :=
+      mul_le_mul_of_nonneg_left hJt (mul_nonneg (by linarith) hV0)
+    rw [← hVt]
+    nlinarith
+  | succ n ih =>
+    intro t hwt htz hc
+    set F := P.filter (fun p : ℕ => t ≤ (p : ℝ) ∧ (p : ℝ) < z) with hFdef
+    have hne : F.Nonempty := card_pos.mp (by omega)
+    set q := F.min' hne with hqdef
+    have hqF : q ∈ F := min'_mem F hne
+    have hqP : q ∈ P := (mem_filter.mp hqF).1
+    have htq : t ≤ (q : ℝ) := (mem_filter.mp hqF).2.1
+    have hqz : (q : ℝ) < z := (mem_filter.mp hqF).2.2
+    have hqmin : ∀ p ∈ F, q ≤ p := fun p hp => min'_le F p hp
+    set t' := min ((q : ℝ) + 1) z with ht'def
+    have ht'z : t' ≤ z := min_le_right _ _
+    have hqt' : (q : ℝ) < t' := lt_min (by linarith) hqz
+    have hwq : w ≤ (q : ℝ) := le_trans hwt htq
+    have hwt' : w ≤ t' := le_trans hwq hqt'.le
+    -- the primes in `[t', z)` are those in `[t, z)` other than `q`
+    have hF' : P.filter (fun p : ℕ => t' ≤ (p : ℝ) ∧ (p : ℝ) < z) = F.erase q := by
+      ext p
+      simp only [mem_erase, hFdef, mem_filter]
+      constructor
+      · rintro ⟨hp, h1, h2⟩
+        refine ⟨fun h => ?_, hp, by linarith, h2⟩
+        rw [h] at h1
+        linarith
+      · rintro ⟨hpq, hp, h1, h2⟩
+        have hle : q ≤ p := hqmin p (mem_filter.mpr ⟨hp, h1, h2⟩)
+        have hlt : q + 1 ≤ p := by omega
+        have : (q : ℝ) + 1 ≤ p := by exact_mod_cast hlt
+        exact ⟨hp, le_trans (min_le_left _ _) this, h2⟩
+    have hc' : (P.filter (fun p : ℕ => t' ≤ (p : ℝ) ∧ (p : ℝ) < z)).card = n := by
+      rw [hF', card_erase_of_mem hqF]; omega
+    have IH := ih t' hwt' ht'z hc'
+    -- the sum splits off `q`
+    have hS : ∑ p ∈ F, δ p * Vb P δ p * Φ p = δ q * Vb P δ q * Φ q +
+        ∑ p ∈ P.filter (fun p : ℕ => t' ≤ (p : ℝ) ∧ (p : ℝ) < z), δ p * Vb P δ p * Φ p := by
+      rw [hF']
+      exact (add_sum_erase F (fun p => δ p * Vb P δ p * Φ p) hqF).symm
+    -- `V(t) = V(q)` and `V(t') = (1 − δ q) V(q)`
+    have hVt : Vb P δ q = Vb P δ t := by
+      rw [Vb_split P δ htq]
+      have : P.filter (fun p : ℕ => t ≤ (p : ℝ) ∧ (p : ℝ) < q) = ∅ := by
+        refine filter_eq_empty_iff.mpr fun p hp h => ?_
+        have hle := hqmin p (mem_filter.mpr ⟨hp, h.1, lt_trans h.2 hqz⟩)
+        have : (q : ℝ) ≤ p := by exact_mod_cast hle
+        linarith [h.2]
+      rw [this, prod_empty, mul_one]
+    have hVt' : Vb P δ t' = (1 - δ q) * Vb P δ q := by
+      rw [Vb_split P δ hqt'.le]
+      have : P.filter (fun p : ℕ => (q : ℝ) ≤ (p : ℝ) ∧ (p : ℝ) < t') = {q} := by
+        ext p
+        simp only [mem_filter, mem_singleton]
+        constructor
+        · rintro ⟨_, h1, h2⟩
+          have h3 : (p : ℝ) < q + 1 := lt_of_lt_of_le h2 (min_le_left _ _)
+          have h4 : p < q + 1 := by exact_mod_cast h3
+          have h5 : q ≤ p := by exact_mod_cast h1
+          omega
+        · rintro rfl; exact ⟨hqP, le_rfl, hqt'⟩
+      rw [this, prod_singleton, mul_comm]
+    -- the two applications of (J) and the dimension condition
+    have hJ1 := hJ t q hwt htq hqz.le
+    have hJ2 := hJ q t' hwq hqt'.le ht'z
+    have hKV : 0 ≤ K * Vb P δ z := mul_nonneg (by linarith) hV0
+    have hJ1' := mul_le_mul_of_nonneg_left hJ1 hKV
+    have hJ2' := mul_le_mul_of_nonneg_left hJ2 hKV
+    have hdq := hdim q (hz1 q hwq) hqz.le
+    have hdt' := hdim t' (hz1 t' hwt') ht'z
+    have hm1 : Φ t ≤ Φ q := hΦ ⟨hwt, htz⟩ ⟨hwq, hqz.le⟩ htq
+    have hm2 : Φ q ≤ Φ t' := hΦ ⟨hwq, hqz.le⟩ ⟨hwt', ht'z⟩ hqt'.le
+    have hp1 : 0 ≤ (K * (Real.log z / Real.log q) * Vb P δ z - Vb P δ q) * (Φ q - Φ t) :=
+      mul_nonneg (by linarith) (by linarith)
+    have hp2 : 0 ≤ (K * (Real.log z / Real.log t') * Vb P δ z - Vb P δ t') * (Φ t' - Φ q) :=
+      mul_nonneg (by linarith) (by linarith)
+    rw [hS, ← hVt]
+    rw [hVt'] at IH hp2
+    nlinarith
+
+/-- **The core of D3**, for any `J` with the one-step inequality (J) of §38.1 item 3. -/
+theorem partial_summation_core (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hw : 1 < w) (hwz : w ≤ z)
+    (hK : 1 ≤ K)
+    (hdim : ∀ u, 1 < u → u ≤ z → Vb P δ u ≤ K * (Real.log z / Real.log u) * Vb P δ z)
+    (hΦ : MonotoneOn Φ (Set.Icc w z)) (hΦw : 0 ≤ Φ w)
+    (hJ : ∀ a b, w ≤ a → a ≤ b → b ≤ z →
+      Φ a * (Real.log z / Real.log a - Real.log z / Real.log b) ≤ J a - J b) :
+    ∑ p ∈ P.filter (fun p : ℕ => w ≤ (p : ℝ) ∧ (p : ℝ) < z), δ p * Vb P δ p * Φ p ≤
+      (K - 1) * Vb P δ z * Φ z + K * Vb P δ z * (J w - J z) := by
+  have h := partial_summation_claim hδ hw hK hdim hΦ hJ _ w le_rfl hwz rfl
+  have hd := hdim w hw hwz
+  have : Φ w * (Vb P δ w - K * (Real.log z / Real.log w) * Vb P δ z) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hΦw (by linarith)
+  nlinarith
+
+theorem continuousOn_density (z : ℝ) {a b : ℝ} (hpos : ∀ x ∈ Set.uIcc a b, 1 < x) :
+    ContinuousOn (fun u => Real.log z / (u * Real.log u ^ 2)) (Set.uIcc a b) := by
+  refine ContinuousOn.div continuousOn_const ?_ fun x hx => ?_
+  · exact continuousOn_id.mul ((Real.continuousOn_log.mono fun x hx =>
+      (by linarith [hpos x hx] : x ≠ 0)).pow 2)
+  · exact mul_ne_zero (by linarith [hpos x hx]) (pow_ne_zero 2 (Real.log_pos (hpos x hx)).ne')
+
+theorem uIcc_one_lt {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) : ∀ x ∈ Set.uIcc a b, 1 < x :=
+  fun x hx => by rw [Set.uIcc_of_le hab] at hx; exact lt_of_lt_of_le ha hx.1
+
+/-- The density `log z/(u (log u)²)` integrates to `log z/log a − log z/log b`. -/
+theorem integral_density (z : ℝ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
+    ∫ u in a..b, Real.log z / (u * Real.log u ^ 2) =
+      Real.log z / Real.log a - Real.log z / Real.log b := by
+  have hpos := uIcc_one_lt ha hab
+  have hd : ∀ x ∈ Set.uIcc a b, HasDerivAt (fun v => -Real.log z * (Real.log v)⁻¹)
+      (Real.log z / (x * Real.log x ^ 2)) x := by
+    intro x hx
+    have hx1 := hpos x hx
+    have hl : Real.log x ≠ 0 := (Real.log_pos hx1).ne'
+    have h := ((Real.hasDerivAt_log (by linarith : x ≠ 0)).inv hl).const_mul (-Real.log z)
+    convert h using 1
+    field_simp
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((continuousOn_density z hpos).intervalIntegrable)]
+  ring
+
+theorem intervalIntegrable_mul_density (hw : 1 < w) (hΦ : MonotoneOn Φ (Set.Icc w z))
+    {a b : ℝ} (ha : w ≤ a) (hab : a ≤ b) (hb : b ≤ z) :
+    IntervalIntegrable (fun u => Φ u * (Real.log z / (u * Real.log u ^ 2)))
+      MeasureTheory.volume a b := by
+  have hΦi : IntervalIntegrable Φ MeasureTheory.volume a b :=
+    (hΦ.mono (by rw [Set.uIcc_of_le hab]; exact Set.Icc_subset_Icc ha hb)).intervalIntegrable
+  exact hΦi.mul_continuousOn (continuousOn_density z (uIcc_one_lt (lt_of_lt_of_le hw ha) hab))
+
+/-- The inequality (J) for `J(u) = ∫_u^z Φ(v)·log z/(v (log v)²) dv`. -/
+theorem integral_J_step (hw : 1 < w) (hz : 1 < z) (hΦ : MonotoneOn Φ (Set.Icc w z))
+    {a b : ℝ} (ha : w ≤ a) (hab : a ≤ b) (hb : b ≤ z) :
+    Φ a * (Real.log z / Real.log a - Real.log z / Real.log b) ≤
+      (∫ v in a..z, Φ v * (Real.log z / (v * Real.log v ^ 2))) -
+        ∫ v in b..z, Φ v * (Real.log z / (v * Real.log v ^ 2)) := by
+  have ha1 : 1 < a := lt_of_lt_of_le hw ha
+  set g : ℝ → ℝ := fun v => Φ v * (Real.log z / (v * Real.log v ^ 2)) with hg
+  set d : ℝ → ℝ := fun v => Φ a * (Real.log z / (v * Real.log v ^ 2)) with hd
+  have hsplit : (∫ v in a..b, g v) + (∫ v in b..z, g v) = ∫ v in a..z, g v :=
+    intervalIntegral.integral_add_adjacent_intervals
+      (intervalIntegrable_mul_density hw hΦ ha hab hb)
+      (intervalIntegrable_mul_density hw hΦ (le_trans ha hab) hb le_rfl)
+  have hdi : ∫ v in a..b, d v =
+      Φ a * (Real.log z / Real.log a - Real.log z / Real.log b) := by
+    rw [hd, intervalIntegral.integral_const_mul, integral_density z ha1 hab]
+  have hdint : IntervalIntegrable d MeasureTheory.volume a b :=
+    (continuousOn_const.mul (continuousOn_density z (uIcc_one_lt ha1 hab))).intervalIntegrable
+  have hmono : ∫ v in a..b, d v ≤ ∫ v in a..b, g v := by
+    refine intervalIntegral.integral_mono_on hab hdint
+      (intervalIntegrable_mul_density hw hΦ ha hab hb) fun x hx => ?_
+    simp only [hd, hg]
+    have hx1 : 1 < x := lt_of_lt_of_le ha1 hx.1
+    have hg0 : 0 ≤ Real.log z / (x * Real.log x ^ 2) :=
+      div_nonneg (Real.log_pos hz).le (mul_nonneg (by linarith) (sq_nonneg _))
+    have hm : Φ a ≤ Φ x := hΦ ⟨ha, le_trans hab hb⟩ ⟨le_trans ha hx.1, le_trans hx.2 hb⟩ hx.1
+    exact mul_le_mul_of_nonneg_right hm hg0
+  linarith
+
+theorem dim_le_of_lt (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hz : 1 < z) (hK : 1 ≤ K)
+    (hdim : ∀ u, 1 < u → u < z → Vb P δ u ≤ K * (Real.log z / Real.log u) * Vb P δ z) :
+    ∀ u, 1 < u → u ≤ z → Vb P δ u ≤ K * (Real.log z / Real.log u) * Vb P δ z := by
+  intro u hu huz
+  rcases huz.lt_or_eq with h | rfl
+  · exact hdim u hu h
+  · rw [div_self (Real.log_pos hz).ne', mul_one]
+    nlinarith [Vb_nonneg hδ u]
+
+/-- **D3, partial summation** (Nathanson's Lemma 9.8; [B20] Lemma 7, stated there without
+proof; proof in §38.1 item 3). Let `P` be a finite set with `0 ⩽ δ < 1` on it, `1 < w ⩽ z`,
+`K ⩾ 1`, and let the dimension condition `V(u) ⩽ K(log z/log u)V(z)` hold for
+`1 < u < z`. For `Φ` nondecreasing on `[w, z]` with `Φ(w) ⩾ 0`,
+`Σ_{p∈P, w⩽p<z} δ(p)V(p)Φ(p) ⩽ (K − 1)V(z)Φ(z) + K·V(z)·∫_w^z Φ(u)·log z/(u (log u)²) du`.
+The hypothesis `Φ(w) ⩾ 0` is not in [B20]; it is needed (§38.1 item 3). -/
+theorem partial_summation (hδ : ∀ p ∈ P, 0 ≤ δ p ∧ δ p < 1) (hw : 1 < w) (hwz : w ≤ z)
+    (hK : 1 ≤ K)
+    (hdim : ∀ u, 1 < u → u < z → Vb P δ u ≤ K * (Real.log z / Real.log u) * Vb P δ z)
+    (hΦ : MonotoneOn Φ (Set.Icc w z)) (hΦw : 0 ≤ Φ w) :
+    ∑ p ∈ P.filter (fun p : ℕ => w ≤ (p : ℝ) ∧ (p : ℝ) < z), δ p * Vb P δ p * Φ p ≤
+      (K - 1) * Vb P δ z * Φ z +
+        K * Vb P δ z * ∫ u in w..z, Φ u * (Real.log z / (u * Real.log u ^ 2)) := by
+  have hz : 1 < z := lt_of_lt_of_le hw hwz
+  have h := partial_summation_core
+    (J := fun u => ∫ v in u..z, Φ v * (Real.log z / (v * Real.log v ^ 2)))
+    hδ hw hwz hK (dim_le_of_lt hδ hz hK hdim) hΦ hΦw
+    (fun a b ha hab hb => integral_J_step hw hz hΦ ha hab hb)
+  simpa only [intervalIntegral.integral_same, sub_zero] using h
+
+end PartialSummation
+
 end LinearSieveMain
 
 end PsiQ2
