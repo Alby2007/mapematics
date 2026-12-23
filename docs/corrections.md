@@ -246,3 +246,20 @@ factor `X` (as in Theorem 18.11, p. 190, and (19.22), p. 201), which is the
 only homogeneous reading. `linearSieve_obligation` (Brief 74) carries the
 `X`. The book is not a project document; this entry records the reading so
 that the registration can be checked against it (§31.1(a), §31.2).
+
+## Source notes
+
+Points about the *sources* (not about project documents) that a reader
+checking a registration or a proof against them should know.
+
+### 2026-12-23 — Kumchev–Tolev (4.11) at single primes (Brief 77)
+
+Kumchev–Tolev, arXiv math/0412220, (4.11) (PDF p. 31) states that Rosser's
+weights satisfy `λ±(d) = 0` for `d ⩾ y` (the level). For `λ⁻` this fails at
+a single prime: by (4.18) no condition applies when `r = 1`, so
+`λ⁻(p) = −1` for every prime `p`, including `p ⩾ y`. It is harmless where the
+source applies the weights, on `d ∣ P(z)` with `z ⩽ y`, since then every
+prime is below the level. `RosserWeights.rosserLower_support` (Brief 77)
+carries the hypothesis that every prime of `P` is below the level;
+`rosserUpper_support` needs none. Details: §34.1 item 1 of
+`docs/sg_character_large_sieve.md`.
