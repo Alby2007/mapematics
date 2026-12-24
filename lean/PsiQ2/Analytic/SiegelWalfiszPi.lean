@@ -482,4 +482,69 @@ theorem primeCountAP_sub_li_le {A K c L₀ : ℝ} (hA : 0 < A) (hK : 0 < K) (hc 
     _ ≤ (B + 2 * B) + 3 := by gcongr
     _ = 3 * B + 3 := by ring
 
+/-! ### WS3: the registered obligation, and the endpoint for `2p + 1` -/
+
+/-- From the bound of `primeCountAP_sub_li_le` to the registered shape, at
+`√log N ⩾ c + 5`: `3(K N e + 2√N(log N + 1)) + 3 ⩽ (3K + 3) N e`, with `e = e^{−(c/2)√log N}`. -/
+theorem sw_error_absorb {K c : ℝ} (hc : 0 < c) {N : ℕ}
+    (hN : (c + 5) ^ 2 ≤ Real.log N) (hN1 : (1 : ℝ) ≤ N) :
+    3 * (K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) +
+        2 * Real.sqrt N * (Real.log N + 1)) + 3 ≤
+      (3 * K + 3) * N * Real.exp (-(c / 2) * Real.sqrt (Real.log N)) := by
+  have hev := sqrt_mul_log_le_exp (c := c / 2) (by linarith) hN1 (by
+    have : (2 * (c / 2) + 5) = c + 5 := by ring
+    rw [this]; exact hN)
+  have hs1 : 1 ≤ Real.sqrt (N : ℝ) := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hN1
+  have hneg : -(c / 2) * Real.sqrt (Real.log N) = -(c / 2 * Real.sqrt (Real.log N)) := by ring
+  rw [hneg]
+  have h3 : 3 * (2 * Real.sqrt N * (Real.log N + 1)) + 3 ≤ 3 * (2 * Real.sqrt N * (Real.log N + 2)) := by
+    nlinarith
+  nlinarith
+
+/-- **WS3: the Siegel–Walfisz theorem in the registered form, proved.** The frozen
+`siegelWalfisz_obligation` (Brief 49), the statement imported, not restated: for every `A > 0`
+there are `C, c > 0` and `x₀` with `|π(x; q, a) − li(x)/φ(q)| ⩽ C x e^{−c√log x}` for `x ⩾ x₀`,
+`1 ⩽ q ⩽ (log x)^A` and `(a, q) = 1`. Unconditional. `C` and `c` depend on `A`; `c` is
+**ineffective**, since the proof goes through Siegel's theorem (Brief 89). -/
+theorem siegelWalfisz_proved : siegelWalfisz_obligation := by
+  intro A hA
+  obtain ⟨K, c, L₀, hK, hc, hθ⟩ := siegelWalfisz_theta (2 * A) (by linarith)
+  set T := max (max (2 * L₀) 4) ((c + 5) ^ 2) with hT
+  refine ⟨3 * K + 3, c / 2, by linarith, by linarith, ⌈Real.exp T⌉₊,
+    fun x hx q a hq hqA ha => ?_⟩
+  have hxe : Real.exp T ≤ x := (Nat.ceil_le).mp hx
+  have hx0 : (0 : ℝ) < x := lt_of_lt_of_le (Real.exp_pos T) hxe
+  have hlog : T ≤ Real.log x := by
+    rw [← Real.log_exp T]; exact Real.log_le_log (Real.exp_pos T) hxe
+  have hT1 : max (2 * L₀) 4 ≤ Real.log x := (le_max_left _ _).trans hlog
+  have hT2 : (c + 5) ^ 2 ≤ Real.log x := (le_max_right _ _).trans hlog
+  have hx1 : (1 : ℝ) ≤ x := by
+    by_contra h
+    have : Real.log x < 0 := Real.log_neg hx0 (by linarith)
+    have : (4 : ℝ) ≤ Real.log x := (le_max_right _ _).trans hT1
+    linarith
+  exact (primeCountAP_sub_li_le (A := A) hA hK hc hθ hT1 hq hqA ha).trans
+    (sw_error_absorb (K := K) hc hT2 hx1)
+
+/-- **The endpoint for `2p + 1`, with no premises.** There are infinitely many primes `p` with
+`2p + 1` having at most two prime factors counted with multiplicity: for every `P₀` there is a
+prime `p > P₀` with `IsAlmostPrime 2 (2p + 1)`. The Chen-type theorem for the linear form
+`2p + 1`, a formalisation of known mathematics, by Brief 82's
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` and `siegelWalfisz_proved`.
+Unconditional; its implicit constants are ineffective (Siegel's theorem), and it is an existence
+statement that gives no explicit `p`. It does not show that infinitely many Sophie Germain primes
+exist: the Sophie Germain conjecture remains open, and the parity barrier is untouched. -/
+theorem exists_prime_almostPrime_two_mul_add_one :
+    ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) :=
+  exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz siegelWalfisz_proved
+
+/-- The same, as a set: `{p | p prime, 2p + 1 has at most two prime factors}` is infinite.
+Unconditional, ineffective; not a statement about Sophie Germain primes. -/
+theorem infinite_prime_almostPrime_two_mul_add_one :
+    Set.Infinite {p : ℕ | p.Prime ∧ IsAlmostPrime 2 (2 * p + 1)} := by
+  refine Set.infinite_of_not_bddAbove fun ⟨B, hB⟩ => ?_
+  obtain ⟨p, hp, hpr, hap⟩ := exists_prime_almostPrime_two_mul_add_one B
+  exact absurd (hB ⟨hpr, hap⟩) (not_le.mpr hp)
+
 end PsiQ2
