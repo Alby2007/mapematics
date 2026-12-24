@@ -10444,3 +10444,109 @@ Germain primes.
 ### §45.6 Size
 
 `Analytic/PerronShift.lean`: 1754 lines (estimate 2000–3000), 116 declarations.
+
+## §46 Brief 89: Siegel's theorem by Goldfeld's argument (Stage S)
+
+### §46.0 The route, on paper (WS0)
+
+**Source, read at the page** (GSM 203, author's preliminary version, `tmp/koukoulopoulos.pdf`;
+book page = one-based PDF page − 11 in this extraction): (12.11), (12.12) and Theorem 12.8 with
+its proof (pp. 124–125), Theorem 12.9 and Goldfeld's proof (pp. 125–127), Theorem 12.10 and its
+proof (p. 127). What the book does, in brief:
+- (12.11), p. 124: for real non-principal `χ` with `L(β, χ) = 0`, `β ⩽ 1`,
+  `L(1, χ) = ∫_β^1 L′(σ, χ) dσ ≪ (1 − β) q^{(1−β)/2} log² q` "by Lemma 11.2", whence (12.12)
+  `1 − β ≫ L(1, χ)/log² q` when `β ⩾ 1 − 1/log q`.
+- Theorem 12.8, pp. 124–125: `L(1, χ) ≫ 1/(√q log² q)`; its proof is the only place the
+  Pólya–Vinogradov inequality is used ("Using the Pólya–Vinogradov inequality and partial
+  summation", p. 125).
+- Theorem 12.9, p. 125, and Goldfeld's proof, pp. 126–127: `f = 1 ∗ χ ∗ χ₁ ∗ χχ₁ ⩾ 0`,
+  `F(s) = ζ(s)L(s, χ₁)L(s, χ)L(s, χχ₁)`, `S = Σ f(n) n^{−β₁} φ(n/x) ⩾ 1`, Mellin inversion,
+  "the only pole of the integrand is at `s = 1 − β₁`, which is a positive number by
+  Theorem 12.8", the shift to `Re s = −1`, `|F(s + β₁)| ≪ max{q, |t|}^{c₁}` "by Exercise 11.1",
+  `x = c₂ q^{c₁}`, then `L(1, χχ₁) ≪ log q` "by Lemma 11.2", `Φ(1 − β₁) ⩽ 2/(1 − β₁)`,
+  `L(1, χ₁) ≪ (1 − β₁) q₁^{(1−β₁)/2} log² q₁` by (12.11), giving
+  `L(1, χ) ≫ q^{−(c₁ + 1/2)(1 − β₁)}/log³ q`, then (12.11) again and `ε ↦ ε/(c₁ + 1)`.
+- Theorem 12.10, p. 127: the ineffective constant, since nothing is known about `χ₁`; the
+  non-primitive characters "via formula (11.2)".
+
+**The four changes** (derivations, not the book's choices):
+1. **Weight `(1 − u)₊^k` with `k = 5`.** Its Mellin transform is
+   `Φ₅(s) = ∫₀¹ u^{s−1}(1 − u)⁵ du = Σ_{j=0}^{5} C(5, j)(−1)^j/(s + j) = 120/(s(s + 1)⋯(s + 5))`
+   (binomial expansion, then partial fractions), `|Φ₅(c + it)| ≪_c (|t| + 1)^{−6}`. On the left
+   line `F(s + β₁)` grows like `(|t| + 3)⁴` (item (ii) below: three `L`-factors of degree 1 and
+   `(s − 1)ζ(s)` of degree 2 divided by `|s + β₁ − 1| ≍ |t|`), so the integrand is
+   `≪ (|t| + 3)^{−2}`, integrable; `k + 1 > 5` is what is needed. The plan's `k = 1` gives
+   `(|t| + 3)^{4−2}`, not integrable: the plan is corrected. Mathlib's Mellin inversion
+   (`mellinInv_mellin_eq`) applies, since `u ↦ (1 − u)₊⁵` is continuous on `(0, ∞)`.
+2. **The shift stops at `Re s = −1/2`.** For `ε ⩽ 1/2` the zero `β₁ ∈ [1 − ε/2, 1)` has
+   `β₁ ⩾ 3/4`, so `Re(s + β₁) ⩾ 1/4` on the left line, where Brief 85's bounds hold at
+   `σ₀ = 1/4` (`LFunction_norm_le_nonprincipal`, `sub_one_mul_riemannZeta_norm_le`); no
+   functional equation is needed. (The brief states `β₁ ∈ [1/2, 1)`; at `β₁ < 3/4` the left
+   line would reach `Re = 0`, outside Brief 85's range, so the Lean statements take
+   `β₁ ∈ [3/4, 1)`, which is all WS4 uses.) The poles of `Φ₅` at `−1, …, −5` lie left of
+   `−1/2` and are not crossed; the pole at `0` is cancelled by `F(β₁) = 0`.
+3. **Theorem 12.8 is not needed** (checked against p. 126): Goldfeld's proof uses it only to
+   know that `1 − β₁ > 0`, and that follows from `L(s, χ₁) ≠ 0` on `Re s ⩾ 1`
+   (`LFunction_ne_zero_of_one_le_re`). **Pólya–Vinogradov is not needed**: in the book it
+   enters only the proof of Theorem 12.8 (p. 125); the proof of Theorem 12.9 uses Lemma 11.2
+   for `L(1, χχ₁) ≪ log q` and for (12.11), and the trivial bound `|Σ_{n⩽y} χ(n)| ⩽ q` suffices
+   for both (items (v)–(vi) below).
+4. **Crude bounds suffice, except at two places.** `χ₁` and `q₁` depend on `ε` only, so every
+   bound in `q₁` may be polynomial, and so may every bound in `q` whose power is absorbed by
+   `x`. The two exceptions:
+   - `|L(1, ψ)| ≪ log(q + 1)` for non-principal `ψ` mod `q` (used for `χχ₁`, mod `qq₁`);
+   - `|L′(σ, ψ)| ≪ log²(q + 1)` for `1 − 1/(4 log(q + 1)) ⩽ σ ⩽ 1` (the (12.11) step for `χ`).
+     The brief's range `1 − 1/log(q + 1)` is narrowed to `1 − 1/(4 log(q + 1))` so that the
+     Cauchy disc of radius `1/(4 log(q + 1))` stays in `Re s ⩾ 1 − 1/(2 log(q + 1)) > 1/2`
+     for every `q ⩾ 2`; the conversion below is adjusted accordingly.
+   For `χ₁` the crude `|L′(σ, χ₁)| ⩽ 48 q₁` on `[3/4, 1]` (Cauchy, radius `1/4`, Brief 85 at
+   `σ₀ = 1/2`) replaces (12.11).
+
+**The bounds** (`ψ := χχ₁`, the product of the lifts of `χ` and `χ₁` to modulus `qq₁`;
+non-principal when `χ ≠ χ₁` as primitive characters, as in Brief 87's Page theorem):
+- (i) `Re w ⩾ 1/4`, `w ≠ 1`: `|F(w)| ⩽ 750 q² q₁² (|w| + 2)⁵/|w − 1|`, from
+  `|(w − 1)ζ(w)| ⩽ 6(|w| + 2)²` and `|L(w, ·)| ⩽ 5·mod·(|w| + 2)` (Brief 85 at `σ₀ = 1/4`;
+  the moduli are `q`, `q₁`, `qq₁`). Exponents: `q²q₁²` in the moduli, `5` in `|w|`.
+- (ii) Left line `s = −1/2 + it`, `w = s + β₁`, `β₁ ∈ [3/4, 1)`: `|w − 1| ⩾ (|t| + 3)/7` and
+  `|w| + 2 ⩽ |t| + 3`, so `|F(w)| ⩽ 5250 q²q₁² (|t| + 3)⁴`; `|j − 1/2 + it| ⩾ (|t| + 3)/7`
+  for `j = 0, …, 5`, so `|Φ₅(s)| ⩽ 120·7⁶ (|t| + 3)^{−6}`; `|x^s| = x^{−1/2}`.
+- (iii) Horizontal sides `s = σ ± iT`, `−1/2 ⩽ σ ⩽ 2`, `T ⩾ 1`:
+  `|integrand| ⩽ 750·120 q²q₁² (T + 5)⁵ x² T^{−7} → 0`.
+- (iv) Right line `Re s = 2`: `F(s + β₁) = Σ f(n) n^{−s−β₁}` absolutely, `|Φ₅(2 + it)| ⩽
+  120·2⁶(|t| + 2)^{−6}`, so sum and integral interchange.
+- (v) `|L(1, ψ)| ⩽ K₂ log(q + 1)`: Abel summation to `n ⩽ q`, tail with `|S_ψ| ⩽ q`.
+- (vi) `|L′(σ, ψ)| ⩽ K₃ log²(q + 1)` on `[1 − 1/(4 log(q + 1)), 1]`: Cauchy's estimate on the
+  disc of radius `1/(4 log(q + 1))`, where `|L| ⩽ K log(q + 1)` by the argument of (v).
+
+**The chain.** Fix `ε ∈ (0, 1/2]`. Suppose some real primitive non-principal character has a
+zero in `[1 − ε/2, 1)`; let `q₁` be the least conductor of one, `χ₁` one with that conductor,
+and `β₁` its rightmost zero in `[1 − ε/2, 1)` (the zero set in `[1 − ε/2, 1]` is closed and
+bounded, and `L(1, χ₁) ≠ 0`, so the maximum exists and is `< 1`). Let `χ` mod `q ⩾ q₁` be
+real, primitive, non-principal and `χ ≠ χ₁`. With `f ⩾ 0`, `f(1) = 1`, `x ⩾ 2`:
+1. `S := Σ_n f(n) n^{−β₁}(1 − n/x)₊⁵ ⩾ (1 − 1/x)⁵ ⩾ 1/32`.
+2. `S = (2π)⁻¹∫ F(β₁ + 2 + it) x^{2+it} Φ₅(2 + it) dt` (Mellin inversion at `y = x/n`, then
+   (iv)).
+3. The shift to `Re s = −1/2` (residue lemma on `[−1/2, 2] × [−T, T]`, `T → ∞`, (iii)):
+   `S = R + I`, `R = L(1, χ)L(1, χ₁)L(1, ψ)·x^{1−β₁}·Φ₅(1 − β₁)` (the residue of
+   `ζ(s + β₁)` at `s = 1 − β₁` is `1`), `|I| ⩽ K₁ q²q₁² x^{−1/2}` by (ii), with
+   `K₁ = 5250·120·7⁶·(2/3)/(2π)` (`∫(|t| + 3)^{−2} dt = 2/3`).
+4. `x := (64K₁)² q⁸` (`q₁ ⩽ q`, so `K₁ q²q₁² x^{−1/2} ⩽ 1/64`): `|R| ⩾ 1/64`.
+5. `Φ₅(1 − β₁) = 120/((1 − β₁)(2 − β₁)⋯(6 − β₁)) ⩽ 1/(1 − β₁)`;
+   `|L(1, χ₁)| ⩽ 48 q₁ (1 − β₁)` (mean value theorem on `[β₁, 1]`, crude bound);
+   `|L(1, ψ)| ⩽ K₂ log(qq₁ + 1) ⩽ 2K₂ log(q + 1)`; `x^{1−β₁} ⩽ x^{ε/2} = ((64K₁)²q⁸)^{ε/2}`.
+6. Hence `|L(1, χ)| ⩾ c₁(ε) q^{−4ε}/log(q + 1) ⩾ c₂(ε) q^{−5ε}`, with
+   `c₁(ε) = 1/(64·48 q₁·2K₂·(64K₁)^{ε})` and `log(q + 1) ⩽ C_ε q^{ε}`.
+7. **Conversion.** Let `L(β, χ) = 0`, `β ∈ (0, 1)`. If `β ⩽ 1 − 1/(4 log(q + 1))` then
+   `1 − β ⩾ 1/(4 log(q + 1)) ⩾ c q^{−ε}`. Otherwise (vi) and the mean value theorem give
+   `|L(1, χ)| ⩽ (1 − β) K₃ log²(q + 1)`, so `1 − β ⩾ c₃(ε) q^{−7ε}`.
+8. The cases left: `q < q₁` (minimality: no zero in `[1 − ε/2, 1)`, so `1 − β > ε/2`); `χ = χ₁`
+   (its zeros in `[1 − ε/2, 1)` are `⩽ β₁ < 1`, so `1 − β ⩾ (1 − β₁) q₁^{ε} q^{−ε}` for `q = q₁`);
+   no exceptional character at all (`c = ε/2`). **The case `χ = χ₁` is the ineffective step**: the
+   constant involves `1 − β₁` and `q₁`, about which nothing is known.
+9. **Rescaling.** Steps 1–8 give, for every `ε ∈ (0, 1/2]`, a `c(ε) > 0` with
+   `L(σ, χ) ≠ 0` for `σ > 1 − c(ε) q^{−7ε}`; replacing `ε` by `ε/7` gives Theorem 12.9 in the
+   form used, and Theorem 12.10 follows through `primitiveCharacter` (the conductor `q* ⩽ q`,
+   and `L(σ, χ) = L(σ, χ*)·∏_{p ∣ q}(1 − χ*(p)p^{−σ})` with non-zero factors for real `σ > 0`).
+
+**The paper chain closes.** The changes 1–4 are the builder's derivations, recorded here, not
+citations.
