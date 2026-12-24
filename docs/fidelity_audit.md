@@ -69,18 +69,25 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Hypothesis (LS) | exact | source implies paper | KT reductions on paper only (as the paper says) |
 | Theorem 37 | exact | — | |
 | Hypothesis (SD) | exact | — | |
-| Theorem 38 | exact | related only | "known [1, 9]": see §3.1 |
+| Theorem 38 | exact | source implies paper (P₂ proviso) | [3, Thm 25.11] as reproduced by GLSU 2020, Thm 6; was related only until Brief 92 (§3.1.1) |
 | Theorem 39 | exact | — | |
 | Theorem 40 | exact | — | |
-| Theorem 41 | exact | source implies paper (SW); related only (endpoint) | see §3.1 |
+| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1) |
 
 **Counts, Lean against paper (47 items).** exact 41; Lean stronger 1; Lean
 weaker 5; different 0; unmapped 0.
 
 **Counts, paper against source (19 attributed items).** paper = source 1; source
-implies paper 7; paper implies source 6; related only 5; source not found 0.
+implies paper 8; paper implies source 6; related only 4; source not found 0.
 Theorem 41 is counted once, under source implies paper, for its (SW) half; its
 endpoint half has the status of Theorem 38.
+
+*Amended 2026-12-24, Brief 92.* The Brief 91 counts were source implies paper 7
+and related only 5. Theorem 38 moved from related only to source implies paper:
+Friedlander–Iwaniec, *Opera de Cribro* Theorem 25.11, as reproduced by
+Garcia–Luca–Shi–Udell (2020), Theorem 6, specialises at (a, b, c) = (2, 1, 1) to
+the endpoint, provided "at most two prime factors" counts with multiplicity
+(§3.1.1). The primary source was not opened.
 
 **Junk values and vacuity.** No headline relies on a junk value. No headline is
 vacuous. One registered item, `chen_exception_dominance_open_item` (Theorem 19),
@@ -133,7 +140,7 @@ zero-based PDF index − 10, the convention of `docs/corrections.md` (Brief 68).
   weights. The project proves the parts of Hypothesis 6.3 its route uses
   (Theorems 33 and 39, with S6), but that is the project's proof, not the
   source's.
-- **Plain statement.** No opened published source states "infinitely many
+- **Plain statement (Brief 91; superseded by Brief 92, §3.1.1).** No opened published source states "infinitely many
   primes p with Ω(2p + 1) ≤ 2" as a proved theorem. GGPY attributes it to
   Chen's method. Matomäki–Shao prove a general form conditional on a
   distribution hypothesis that they do not verify for (n, 2n + 1). "The result

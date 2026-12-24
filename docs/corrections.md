@@ -433,6 +433,21 @@ the entries of Brief 66 and Brief 68 above, which this section does not repeat.
   STATUS and ENDPOINTS sentences are qualified (entry below). Details: §3.1 of
   `docs/fidelity_audit.md`.
 - **Found in.** Brief 91 (WS3).
+- **Amended 2026-12-24 (Brief 92).** A reproduction of the general theorem has
+  been found and opened: Garcia–Luca–Shi–Udell, J. Number Theory 208 (2020),
+  Theorem 6, pp. 408–409, attributed there to Friedlander–Iwaniec, *Opera de
+  Cribro*, Theorem 25.11 ([3] of the paper). For pairwise coprime a, c ≥ 1 and
+  b ≠ 0 with 2 ∣ abc, it bounds below the number of primes p ≤ t with
+  ap + b = cs, where s has at most two prime factors, each larger than t^{3/11}.
+  The case (a, b, c) = (2, 1, 1) satisfies every hypothesis and implies the
+  endpoint, provided "at most two prime factors" counts with multiplicity (P₂,
+  the standard sense for Chen-type theorems). The 2020 paper does not settle
+  that, so it is to be confirmed in *Opera de Cribro*, which has not been opened
+  on the project; the statement is taken from the 2020 reproduction. The
+  endpoint is therefore a known theorem, with a citable statement, under that
+  proviso. The Lean endpoint states infinitude only, not the lower bound and not
+  the size condition. The first paragraph of S8 stands as a record of Brief 91.
+  Details: §3.1.1 of `docs/fidelity_audit.md`.
 
 S1–S7 were re-read against the sources in Brief 91 and stand as recorded. No
 further misprint was found in the sources opened for the audit.
@@ -474,3 +489,34 @@ builder.
 The brief cites the reviewer's audit without its `independent_scoring/` folder.
 The file is at `review/independent_scoring/hypothesis-fidelity-audit.md`, and it
 is not edited.
+
+## 2026-12-24 — Brief 92: the endpoint's citation
+
+Source note S8 is amended (above): Friedlander–Iwaniec, *Opera de Cribro*
+Theorem 25.11, as reproduced by Garcia–Luca–Shi–Udell (2020), Theorem 6,
+specialises at (a, b, c) = (2, 1, 1) to the endpoint, provided "at most two prime
+factors" counts with multiplicity. Living documents corrected:
+- **`README.md` "Current status", `docs/STATUS.md` §1 and
+  `tools/gen_endpoints.py` (hence `docs/ENDPOINTS.md`).** "Known as a consequence
+  of Chen's method; no opened source states it as a separate theorem" (Brief 91)
+  is replaced by the citation, with the multiplicity proviso, the statement that
+  the primary source has not been opened, and the statement that the
+  formalisation proves the infinitude only, not the lower bound or the size
+  condition on the prime factors.
+- **`docs/fidelity_audit.md`.** §3.1.1 records the source at the page. Theorem
+  38's relation, and that of Theorem 41's endpoint half, change from related only
+  to source implies paper, with the proviso. The Brief 91 text is kept and marked
+  as superseded.
+
+Points about the paper, for the reviewer (paper v48 is not edited by the
+builder):
+- **Theorem 38's remark.** "Known as a consequence of Chen's method [9] rather
+  than stated as a separate theorem in the sources we opened" can now cite
+  [3, Theorem 25.11] via the 2020 reproduction, with the proviso.
+- **Theorem 41's closing paragraph.** "No source we opened states it for 2p + 1
+  as a separate theorem" is no longer accurate: Theorem 6 of the 2020 paper
+  states the general linear-form theorem, of which 2p + 1 is the case (2, 1, 1).
+  Its remark on Halberstam's account [11] still stands.
+- **References.** The 2020 paper (S. R. Garcia, F. Luca, K. Shi and G. Udell,
+  J. Number Theory 208 (2020), 400–417) is not yet in the list. [3] is already
+  *Opera de Cribro*.

@@ -61,9 +61,13 @@ In brief:
 - **Unconditional since Brief 90, Siegel–Walfisz and the `P₂` endpoint.** The
   Siegel–Walfisz theorem in the registered `π(x; q, a)` form (`siegelWalfisz_proved`,
   ineffective), and the Chen-type theorem for `2p + 1`
-  (`exists_prime_almostPrime_two_mul_add_one`, no premises); known as a consequence
-  of Chen's method (no opened source states it as a separate theorem; see
-  `docs/fidelity_audit.md` §3.1), formalised, and not about Sophie Germain primes.
+  (`exists_prime_almostPrime_two_mul_add_one`, no premises). The endpoint is a known
+  theorem: the case (a, b, c) = (2, 1, 1) of Friedlander–Iwaniec's linear-form Chen
+  theorem [*Opera de Cribro*, Theorem 25.11], as reproduced by Garcia–Luca–Shi–Udell
+  (2020, Theorem 6), provided its "at most two prime factors" counts with multiplicity
+  (the primary source has not been opened; see `docs/fidelity_audit.md` §3.1.1). The
+  formalisation proves the infinitude only, not that theorem's lower bound or its size
+  condition on the prime factors, and it is not about Sophie Germain primes.
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

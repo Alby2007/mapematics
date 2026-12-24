@@ -164,9 +164,13 @@ sums; none is a distribution estimate.
   Composed with Brief 82's `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`, it gives
   **`exists_prime_almostPrime_two_mul_add_one`**: for every `P₀` there is a prime `p > P₀` with
   `2p + 1` having at most two prime factors counted with multiplicity, with no premises. This is
-  a Chen-type theorem for the linear form `2p + 1`, a formalisation of known mathematics (known as a
-  consequence of Chen's method; no opened source states the `2p + 1` form as a separate theorem,
-  see `docs/fidelity_audit.md` §3.1). It
+  a Chen-type theorem for the linear form `2p + 1`, a formalisation of known mathematics: a known
+  theorem, the case (a, b, c) = (2, 1, 1) of Friedlander–Iwaniec's linear-form Chen theorem
+  [*Opera de Cribro*, Theorem 25.11], as reproduced by Garcia–Luca–Shi–Udell (2020, Theorem 6),
+  provided its "at most two prime factors" counts with multiplicity (the primary source has not
+  been opened; see `docs/fidelity_audit.md` §3.1.1). The formalisation proves the infinitude only,
+  not that theorem's lower bound `≫ t/(log t)²` or its condition that the prime factors exceed
+  `t^{3/11}`. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
   statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain
   primes exist (the conjecture remains open; the parity barrier is untouched).
