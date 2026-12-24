@@ -22,7 +22,7 @@ turns it into a count:
   infinitude endpoint.
 
 **The constant is explicit; the threshold is not.** `K = vConst·2e^γ/1600`, a closed form
-(numerically about `9 × 10⁻⁷`, tiny). The threshold `X₀` comes through Siegel–Walfisz
+(numerically about `3.6 × 10⁻⁸`, tiny). The threshold `X₀` comes through Siegel–Walfisz
 (Siegel's theorem) and is **ineffective**. The size condition proved is `X^{1/10}`, weaker
 than the `t^{3/11}` of the source.
 
@@ -222,5 +222,135 @@ theorem dyadicWeighted_sub_exc_le {x : ℕ} (hx : 2 ≤ x) (hN : NS x < zN x * y
     unfold chenCountRough
     exact_mod_cast card_le_card (goodPos_subset hx hN)
   linarith
+
+/-! ### The headline and its corollaries -/
+
+/-- The constant of the headline is a quarter of the positivity constant. -/
+theorem headline_const_eq (X L : ℝ) :
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * X / L ^ 2 =
+      (vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 400 * X / L ^ 2 -
+        vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 400 / 2 * X / L ^ 2) / 2 := by
+  ring
+
+/-- **The quantitative Chen endpoint for `2p + 1`, with no premises.** For all large `X`, at
+least `K·X/(log X)²` primes `p ∈ (X, 2X]` have `2p + 1` a product of at most two primes
+(counted with multiplicity), each of them at least `X^{1/10}`, where
+`K = vConst·2e^γ/1600` and `vConst = exp(−(6/log 2 + 2 − log log 2))`.
+
+**`K` is explicit** (a closed form, numerically about `3.6 × 10⁻⁸`; it is tiny, not good).
+**`X₀` is ineffective**: it comes through Siegel–Walfisz, hence Siegel's theorem. The size
+condition `X^{1/10}` is weaker than the `t^{3/11}` of the published theorem.
+
+A formalisation of a known theorem: the case `(2, 1, 1)` of Friedlander–Iwaniec, *Opera de
+Cribro* Theorem 25.11, as reproduced by Garcia–Luca–Shi–Udell (2020), Theorem 6, under the
+multiplicity reading of `docs/fidelity_audit.md` §3.1.1; not new. It says nothing about
+primes `p` with `2p + 1` prime; the Sophie Germain conjecture remains open. -/
+theorem chenCount_lower : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCountRough X := by
+  have hK1 : 0 < vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 400 := by
+    have := vConst_pos; positivity
+  obtain ⟨X₀, hX₀⟩ := eventually_atTop.mp (dyadicWeighted_ge_quant_proved.and
+    ((exc_small (half_pos hK1)).and (NS_lt_zN_mul_yN_cube.and (eventually_ge_atTop 2))))
+  refine ⟨X₀, fun X hX => ?_⟩
+  obtain ⟨hW, hE, hN, hX2⟩ := hX₀ X hX
+  have hc := dyadicWeighted_sub_exc_le hX2 hN
+  have hexc : 2 * ((dyadicExc X).card : ℝ) ≤ 2 * (4 * (X : ℝ) + 1) / ((zN X : ℝ) - 1) := by
+    have := card_dyadicExc_le hX2
+    rw [mul_div_assoc]
+    linarith
+  rw [headline_const_eq]
+  linarith
+
+/-- **The same for `chenCount`**, without the size condition: for all large `X`, at least
+`vConst·2e^γ/1600 · X/(log X)²` primes `p ∈ (X, 2X]` have `Ω(2p + 1) ⩽ 2`. No premises;
+explicit constant, ineffective threshold. -/
+theorem chenCount_lower_plain : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCount X := by
+  obtain ⟨X₀, h⟩ := chenCount_lower
+  exact ⟨X₀, fun X hX => le_trans (h X hX) (by exact_mod_cast chenCountRough_le_chenCount X)⟩
+
+/-- The primes `p ⩽ X` with `Ω(2p + 1) ⩽ 2`. -/
+noncomputable def chenCountUpTo (X : ℕ) : ℕ :=
+  ((Finset.Iic X).filter fun p => p.Prime ∧ IsAlmostPrime 2 (2 * p + 1)).card
+
+/-- The dyadic count at `⌊X/2⌋` is at most the cumulative count at `X`. -/
+theorem chenCount_half_le_upTo (X : ℕ) : chenCount (X / 2) ≤ chenCountUpTo X := by
+  unfold chenCount chenCountUpTo
+  apply card_le_card
+  intro p hp
+  simp only [mem_filter, mem_Ioc, mem_Iic] at hp ⊢
+  exact ⟨by omega, hp.2⟩
+
+/-- `X/4 ⩽ ⌊X/2⌋` for `X ⩾ 2`. -/
+theorem quarter_le_half_floor {X : ℕ} (hX : 2 ≤ X) : (X : ℝ) / 4 ≤ ((X / 2 : ℕ) : ℝ) := by
+  have h : X ≤ 4 * (X / 2) := by omega
+  have h' : (X : ℝ) ≤ 4 * ((X / 2 : ℕ) : ℝ) := by exact_mod_cast h
+  linarith
+
+/-- For `4 ⩽ X`, `(X/4)/(log X)² ⩽ ⌊X/2⌋/(log ⌊X/2⌋)²`. -/
+theorem quarter_div_log_sq_le {X : ℕ} (hX : 4 ≤ X) :
+    (X : ℝ) / 4 / Real.log X ^ 2 ≤ ((X / 2 : ℕ) : ℝ) / Real.log ((X / 2 : ℕ) : ℝ) ^ 2 := by
+  have hY2 : (2 : ℝ) ≤ ((X / 2 : ℕ) : ℝ) := by
+    have : 2 ≤ X / 2 := by omega
+    exact_mod_cast this
+  have hYX : ((X / 2 : ℕ) : ℝ) ≤ X := by exact_mod_cast Nat.div_le_self X 2
+  have hLY : 0 < Real.log ((X / 2 : ℕ) : ℝ) := Real.log_pos (by linarith)
+  have hLYX : Real.log ((X / 2 : ℕ) : ℝ) ≤ Real.log X := Real.log_le_log (by linarith) hYX
+  have hsq : Real.log ((X / 2 : ℕ) : ℝ) ^ 2 ≤ Real.log X ^ 2 :=
+    pow_le_pow_left₀ hLY.le hLYX 2
+  exact div_le_div₀ (Nat.cast_nonneg _) (quarter_le_half_floor (by omega)) (by positivity) hsq
+
+/-- **The cumulative form, with no premises**: for all large `X`, at least
+`vConst·2e^γ/6400 · X/(log X)²` primes `p ⩽ X` have `Ω(2p + 1) ⩽ 2`. Explicit constant,
+ineffective threshold. -/
+theorem chenCountUpTo_lower : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 6400 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCountUpTo X := by
+  obtain ⟨X₀, h⟩ := chenCount_lower_plain
+  refine ⟨max (2 * X₀) 4, fun X hX => ?_⟩
+  have hX4 : 4 ≤ X := le_trans (le_max_right _ _) hX
+  have hY : X₀ ≤ X / 2 := by have := le_trans (le_max_left _ _) hX; omega
+  set K := vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 with hKdef
+  have hK : 0 ≤ K := by have := vConst_pos; positivity
+  have hq := mul_le_mul_of_nonneg_left (quarter_div_log_sq_le hX4) hK
+  have hb := h (X / 2) hY
+  have hc : (chenCount (X / 2) : ℝ) ≤ chenCountUpTo X := by
+    exact_mod_cast chenCount_half_le_upTo X
+  have he : vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 6400 * (X : ℝ) /
+      Real.log X ^ 2 = K * ((X : ℝ) / 4 / Real.log X ^ 2) := by
+    rw [hKdef]; ring
+  have he2 : K * ((X / 2 : ℕ) : ℝ) / Real.log ((X / 2 : ℕ) : ℝ) ^ 2 =
+      K * (((X / 2 : ℕ) : ℝ) / Real.log ((X / 2 : ℕ) : ℝ) ^ 2) := by ring
+  rw [he]
+  linarith
+
+/-- The cumulative form with an existential constant, as the brief states it. -/
+theorem chenCountUpTo_lower_exists : ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    c * (X : ℝ) / Real.log X ^ 2 ≤ chenCountUpTo X :=
+  ⟨_, by have := vConst_pos; positivity, chenCountUpTo_lower⟩
+
+/-- **Consistency**: the quantitative endpoint implies the infinitude endpoint
+`exists_prime_almostPrime_two_mul_add_one` (Brief 90), which is kept unchanged. -/
+theorem exists_prime_almostPrime_two_mul_add_one_of_chenCount :
+    ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) := by
+  intro P₀
+  obtain ⟨X₀, h⟩ := chenCount_lower_plain
+  set X := max X₀ (P₀ + 2) with hXdef
+  have hb := h X (le_max_left _ _)
+  have hX2 : (2 : ℝ) ≤ X := by
+    have : 2 ≤ X := le_trans (by omega) (le_max_right _ _)
+    exact_mod_cast this
+  have hL : 0 < Real.log X := Real.log_pos (by linarith)
+  have hpos : 0 < vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) /
+      Real.log X ^ 2 := by
+    have := vConst_pos
+    exact div_pos (by positivity) (pow_pos hL 2)
+  have hc : 0 < chenCount X := by exact_mod_cast lt_of_lt_of_le hpos hb
+  unfold chenCount at hc
+  obtain ⟨p, hp⟩ := card_pos.mp hc
+  simp only [mem_filter, mem_Ioc] at hp
+  exact ⟨p, by omega, hp.2.1, hp.2.2⟩
 
 end PsiQ2.ChenCount
