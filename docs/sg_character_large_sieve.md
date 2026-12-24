@@ -10826,3 +10826,39 @@ The honesty frame: a formalisation of a known quantitative theorem, not new. `K`
 explicit and `X₀` is ineffective. The size condition is `X^{1/10}`, not the source's
 `t^{3/11}`. Nothing here is about `2p + 1` prime, and the Sophie Germain conjecture remains
 open.
+
+## §49 Brief 94: the factor-size exponent
+
+### §49.0 Where the exponents enter (WS0)
+
+Write `z = x^α` and `y = x^β`. In the formalisation `α = 1/10` and `β = 997/3000 =
+1/3 − 1/1000`, and the sieve level is `x^θ` with `θ = 0.499 = 1/2 − 1/1000`. Below,
+"upper limit" means the inequality there forbids a larger `α` (or `β`), "lower limit" a
+smaller one. The trace runs from `chenCount_lower` back to the definitions; every file
+named is in `SophieGermain/LowerBound/` unless stated.
+
+| Place | Declaration | Role of `z` (and `y`) | Kind of limit |
+|---|---|---|---|
+| The count | `ChenCount.chenCountRough`, `rpow_le_of_dvd_support` | the size condition `r ⩾ X^{1/10}` is read off the sifting: every prime factor of `2p + 1` in the support is `⩾ z`. Nothing larger is known about them, because the weight does not exclude a factor just above `z`. | none: it *is* `α` |
+| The support | `ChenDyadic.dyadicSupport`, `ChenMainTerms.P1`, `zChen = x^{1/10}` | `2p + 1` has no odd prime factor `< z` | none (definition) |
+| The integer parameters | `SwitchedDistribution.zN = ⌈x^{1/10}⌉`, `yN = ⌈x^{997/3000}⌉`, `NS = 4x + 3` | the weight's ranges `[z, y)` | none (definition) |
+| The weight | `ChenWeight.chenWeight2 z y N m = 2 − #{q ∣ m : z ⩽ q < y} − #small triples − 2·#large triples` | small primes are those in `[z, y)`; triples have `z ⩽ p₁ < y ⩽ p₂` (or `y ⩽ p₁ ⩽ p₂`), `p₁p₂² ⩽ N`, `p₃ ⩾ z` | none (definition) |
+| Positivity ⇒ `P₂` | `ChenWeight.chenWeight2_pos_isAlmostPrime` (hypothesis `N < z·y³`), `ChenDyadic.NS_lt_zN_mul_yN_cube` | the numerology `z·y³ > N`, i.e. `α + 3β > 1` | lower limit on `α + 3β` |
+| The main term `S₁` | `ChenMainTerms.chenMain_lower`, `linearSieveHyp_S1` | lower linear sieve, sifting at `z`, level `x^θ`, so `s = θ/α = 4.99`; `LinearSieveConcl` asks `2 ⩽ s ⩽ 6` | upper limit `α ⩽ θ/2` (`f(s) = 0` for `s ⩽ 2`); the bound `s ⩽ 6`, i.e. `α ⩾ θ/6`, is only the obligation's stated range |
+| The density at `z` | `ChenDyadic.V1_zChen_ge`, `MertensPowerRange.V1_ratio_tendsto_chen` | `V₁(z) ⩾ vConst/log x`; every term is normalised by `X₁V₁(z)` | none (sets the units, and `vConst` depends on `α`) |
+| The small-prime term `S₂` | `ChenSmallTerm.S2`, `uJ`, `uJ_mem`, `chenSmall_upper` | `q` runs over `[z, y)`; each piece is an upper linear sieve sifting at `z` with level `x^θ/q`, so `u = (θ − t)/α ∈ [1.66, 3.99]`; `LinearSieveConcl` asks `1 ⩽ u ⩽ 5` | `u ⩾ 1` gives `α + β ⩽ θ`; `u ⩽ 5` gives `α ⩾ θ/6`; both are the obligation's stated range (the upper sieve is valid with `F(s) = 2e^γ/s` below `s = 1` too, by sifting only to the level) |
+| The switched sums `T₀`, `T₁` | `SwitchedSieve.ySw = x^{1/6}`, `switchedLevel = x^{0.499}`, `linearSieveHyp_switched` (`u = 2.994`), `switched_upper_normalised` | sifting at `x^{1/6}`, independent of `α`; renormalising to `V₁(z)` costs `V₁(x^{1/6})/V₁(x^{1/10}) → 3/5`, in general `6α` | none structural; the factor `6α` grows with `α` |
+| The switched masses | `SwitchedMass.switchedDensityBound` (`23/40`, `7/5000`), `switchedW_le_grid` | grid bounds on the densities of the triple ranges, which start at `z` and `y` | none structural |
+| The switched distribution | `SwitchedBV.rpow_two_fifths_le_zN_mul_yN`, `switchedDistribution_of_siegelWalfisz` | the bilinear factor `α_j` is placed in `[x^{2/5}, 4x^{2/3}]`, using `α + β ⩾ 2/5` | lower limit on `α + β` (`1297/3000 ⩾ 2/5`) |
+| The exceptions | `ChenDyadic.dyadicExc`, `card_dyadicExc_le` (`#exc ⩽ (4x + 1)/(z − 1)`), `exc_small` | squares `q² ∣ 2p + 1` with `q ∈ [z, y)`; the bound is `O(x^{1−α})` | none: `x^{1−α} = o(x/(log x)²)` for every `α > 0` |
+| The constant comparison | `ChenDyadic.chenMarginD_ge`, `ChenMargin.chenMargin`, `chenMargin_ge` | `2f₀(θ/α) − ∫_α^β F₀((θ − t)/α)/t dt − (6/5)F₀(2.994)(D₀/2 + D₁) ⩾ 1/100` at `α = 1/10` | the binding upper limit (§49.1–49.2) |
+
+**The second exponent `β`.** It enters in four places:
+- the weight's ranges `[z, y)` and the triple shapes;
+- the numerology `α + 3β > 1`, a lower limit on `β` that ties it to `α`;
+- the upper end of `S₂`'s range, where a larger `β` subtracts more;
+- the switched densities `δ(B₁)`, `δ(B₂)`, which start at `y`.
+
+The upper-sieve range `α + β ⩽ θ` is an upper limit on `β`, but only as the obligation's
+stated range. `β ⩽ 1/3` is the shape of the weight (the large triples need
+`p₁ ⩽ (N/p₁)^{1/2}`).
