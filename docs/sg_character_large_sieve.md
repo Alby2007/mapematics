@@ -10862,3 +10862,61 @@ named is in `SophieGermain/LowerBound/` unless stated.
 The upper-sieve range `α + β ⩽ θ` is an upper limit on `β`, but only as the obligation's
 stated range. `β ⩽ 1/3` is the shape of the weight (the large triples need
 `p₁ ⩽ (N/p₁)^{1/2}`).
+
+### §49.1 The constraints in `(α, β)` (WS1)
+
+The argument has four parameters:
+- `z = x^α`;
+- `y = x^β`;
+- the sieve level `x^θ`, with `θ < 1/2` (Bombieri–Vinogradov);
+- the switched sifting level `x^σ`, with `σ = 1/6` in the formalisation.
+
+For it to go through, all of the following must hold.
+
+1. **Numerology** (strict): `α + 3β > 1`. Source: the hypothesis `N < z·y³` of
+   `chenWeight2_pos_isAlmostPrime`, proved as `NS_lt_zN_mul_yN_cube`; [MS2017] (6.2) uses
+   `x^{1/10}` and `x^{1/3−ε}` (book p. 29 of the arXiv text, the definitions of `B₁` and
+   `B₂`).
+2. **The shape of the weight**: `β ⩽ 1/3`. The large triples `y ⩽ p₁ ⩽ p₂ ⩽ (N/p₁)^{1/2}`
+   need `p₁ ⩽ N^{1/3}`.
+3. **Lower sieve for `S₁`** (strict): `s₁ = θ/α > 2`, i.e. `α < θ/2`. The lower sieve
+   function `f` vanishes on `(0, 2]` (`ChenMargin.sieveSmallF0`, Iwaniec's `f` at `κ = 1`,
+   GSM 203 p. 202). The formal statement (`LinearSieveConcl`) also asks `s₁ ⩽ 6`, i.e.
+   `α ⩾ θ/6`. That is a range of the obligation as stated, not a limit of the method.
+4. **Upper sieve for the pieces of `S₂`**: `u = (θ − t)/α` for `t ∈ [α, β]`.
+   `LinearSieveConcl` asks `1 ⩽ u ⩽ 5`, i.e. `α + β ⩽ θ` and `α ⩾ θ/6` (`uJ_mem`). Both
+   are ranges of the obligation as stated. Below `u = 1` the bound
+   `F₀(u) = 1/u` still holds, by sifting only up to the level.
+5. **Switched sums**: sifting at `x^σ` with level `x^θ` gives `u = θ/σ`. The
+   normalisation costs `V₁(x^σ)/V₁(x^α) → α/σ`. The coefficient of `δ` is
+   `(α/σ)F₀(θ/σ)`. Since `sF₀(s) ⩾ 1`, with equality for `s ⩽ 3`, it is at least `α/θ`,
+   with equality for every `σ ⩾ θ/3`. The formalisation's `σ = 1/6`, `θ/σ = 2.994`,
+   attains it: `(3/5)F₀(2.994) = 0.1/0.499`. So `σ` is not a binding choice.
+   - The switched distribution (`SwitchedBV`) places the bilinear factor in
+     `[x^{2/5}, 4x^{2/3}]` using `α + β ⩾ 2/5`.
+   - Under constraint 1, `α + β > (1 + 2α)/3 ⩾ 2/5` for every `α ⩾ 1/10`, so this never
+     binds.
+6. **Exceptions**: `#exc ≪ x^{1−α}` must be `o(x/(log x)²)`. This holds for every
+   `α > 0` (`card_dyadicExc_le`, `exc_small`).
+7. **The constant comparison** (strict): `M(α, β, θ) > 0`, where in the units of the
+   weight `w = chenWeight2/2`
+   `M(α, β, θ) = f₀(θ/α) − ½∫_α^β F₀((θ − t)/α) dt/t − (α/θ)(½δ₁(α, β) + δ₂(β))`.
+   Its pieces:
+   - `δ₁(α, β) = ∫_α^β ∫_β^{(1−a₁)/2} da₂ da₁/(a₁a₂(1 − a₁ − a₂))`;
+   - `δ₂(β) = ∫_β^{1/3} ∫_{a₁}^{(1−a₁)/2} (same)`;
+   - `f₀` and `F₀` are `f` and `F` divided by `2e^γ`.
+
+   At `(α, β, θ) = (1/10, 1/3 − ε, 1/2 − ε)` this is `ChenMargin.chenMargin ε`, Paper
+   Theorem 36. `chenMarginD_ge` is the same comparison at `ε = 1/1000`, in the units of
+   `2w`, with `δ₁`, `δ₂` replaced by the grid bounds `23/40` and `7/5000`.
+
+**Which binds first.**
+- Constraints 1 and 4 together give `(1 − α)/3 < β ⩽ θ − α`, so `α < (3θ − 1)/2`.
+- Constraint 3 gives `α < θ/2`.
+- Both tend to `1/4` as `θ → 1/2`. At `θ = 0.499` they are `0.2485` and `0.2495`.
+- Constraint 7 binds much earlier. With `β` chosen optimally, `M` turns negative between
+  `α = 0.15` and `α = 0.16` (§49.2, rigorous by interval computation). So the constant
+  comparison is the binding constraint, as the reviewer expected, at about `α ≈ 0.15`.
+- The scan of §49.2 shows the best `β` is at the lower end `β ↓ (1 − α)/3` of the
+  numerology. Lowering `β` shortens `S₂`'s range by more than it costs in the switched
+  densities.
