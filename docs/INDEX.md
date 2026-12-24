@@ -76,6 +76,7 @@ not updated when later briefs sharpen the picture.
 
 | file | contents |
 |---|---|
+| `RELEASE_CANDIDATE.md` | Brief 92 — the release-candidate record for the tag `brief-92`: the commit, the pinned Lean and mathlib, the endpoint and its axioms verbatim, the gate results, the paper version (v48) and the pending v49 points, the limitations in plain words, and reproduction steps with the measured build time. Nothing in it is posted. |
 | `brief24_survey.md` | Brief 24 exact-rational survey data. |
 | `brief25_sg_survey.md` | Brief 25 `SGCondition` survey over primes to `10^6`. |
 | `brief26_transition.md` | Brief 26 extremal-family transition data. |
