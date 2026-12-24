@@ -11010,3 +11010,72 @@ subintervals:
   It is not a statement about the theorem itself.
 - **Status:** none of this is a Lean theorem. The formal exponent remains `1/10` unless
   WS4 says otherwise.
+
+### §49.3 `3/11`, and the subtraction route (WS3)
+
+**1. Raising `z` to `x^{3/11}` fails, by hand and rigorously.** Two reasons, each enough
+on its own.
+- **(a) The main term vanishes.** At `α = 3/11`, for every `θ < 1/2`,
+  `s₁ = θ/α = 11θ/3 < 11/6 < 2`. Since `f(s) = 0` for `s ⩽ 2`, `f₀(s₁) = 0`. Then
+  `M = −½∫(…) − (α/θ)(½δ₁ + δ₂) < 0`, because both subtracted terms are positive.
+- **(b) The ranges are inconsistent.** The numerology needs `β > (1 − 3/11)/3 = 8/33 ≈
+  0.2424`. The formal upper-sieve range needs `β ⩽ θ − 3/11 < 1/2 − 3/11 = 5/22 ≈ 0.2273`.
+  `3/11` also exceeds both structural ceilings of §49.2, since `3/11 > 1/4`.
+
+**2. Subtracting small factors, keeping `α = 1/10`.**
+- **The set `B`:** the support primes `p` (counted in `dyadicSupport`) for which some
+  prime `q ∈ [x^{1/10}, x^γ)` divides `2p + 1`.
+- **Their weight:** such `q` lies in `[z, y)`, so `chenWeight2(2p + 1) ⩽ 1`. That is,
+  `w ⩽ ½`.
+- **The count:** `#{p counted with all factors ⩾ x^γ} ⩾ (Σ w₂ − #B − 2·#exc)/2`, writing
+  `w₂ = chenWeight2`.
+- **The bound on `#B`:** the `S₂`-type upper sieve, restricted to `q < x^γ`, gives
+  `#B ⩽ X₁V₁(z)·2e^γ·(∫_{1/10}^{γ} F₀(4.99 − 10t) dt/t + o(1))`.
+- **The test:** the route succeeds exactly when this integral, in units of `2w`, is
+  below the margin `m_D` of `chenMarginD_ge`. It is the same comparison as §49.1
+  constraint 7, with `B` given weight `0` instead of `½`.
+
+The values:
+- **At `γ = 3/11`:** the integral is `≈ 0.326` (evidence), about 19 times the actual
+  margin `m_D ≈ 0.0174`. The route fails, as the reviewer expected: the count is a
+  constant fraction of the main term.
+- **Largest `γ`, evidence**, from `tools/chen_exponent/subtraction_evidence.py`:
+  - against the actual `m_D ≈ 0.01740`: `γ ≈ 0.1062`;
+  - against the proved `m_D ⩾ 1/100`: `γ ≈ 0.10354`.
+- **Largest `γ`, rigorous:** using `F₀(u) ⩽ 1/3` for `u ⩾ 3` (`F₀` is `1/u` at 3 and
+  decreasing), the integral is at most `(1/3)·log(10γ)`. That is `< 1/100` exactly when
+  `γ < e^{0.03}/10 ≈ 0.10304`.
+- **Lean target, `γ = 51/500 = 0.102`:**
+  - `(1/3)·log(1.02) ⩽ (1/3)·(1/50) < 1/100`, with room `1/300` for the `η` losses.
+  - The pieces `[t_i, t_{i+1})`, `i < 6`, of `ChenSmallTerm` at `J = 697` cover exactly
+    `[1/10, 51/500)`, since `t_i = 1/10 + i/3000`.
+  - Every such piece has `u_i ⩾ 3.97 ⩾ 3`.
+  - So the existing per-piece machinery (`linearSieveHyp_piece`,
+    `sum_primesRange_inv_pred_bounds`) and the proved `chenMarginD_ge` suffice. No new
+    constant comparison of the size of `ChenMargin.lean` is needed.
+  - This is a genuine improvement over `1/10` within the existing machinery, so WS4
+    runs.
+- **A sharper bound on `#B`:** sifting `(2p + 1)/q` up to its level rather than at `z`
+  would replace `F₀((θ − t)/α)` by `α/(θ − t)`. The gain is small (evidence), and it is
+  not used.
+
+**3. Where `3/11` comes from.** Not found in any source opened.
+- **[17, Theorem 6]** (GLSU 2020, pp. 408–409, read in Brief 92) states the size
+  condition `t^{3/11}` as a reproduction of [3, Theorem 25.11]. It gives no derivation.
+- **[3]** (*Opera de Cribro*) was not available and was not opened.
+- **[MS2017] §6** and its appendix A.2 use `z = x^{1/10}` and `y = x^{1/3−ε}`
+  ((6.2), and "Lemma A.1 with z = x^{1/10}").
+- **Halberstam [11]**, re-opened for this brief from the Numdam scan:
+  - p. 281 states Chen's theorem with no size condition, and with `P_k` "having at most
+    k prime divisors, equal or distinct", so with multiplicity;
+  - p. 282 uses the weight `1 − ½Σ_{x^{1/10} ⩽ p₁ < x^{1/3}} − ½Σ Σ` with sifting
+    `(ap + h, P(x^{1/10})) = 1`.
+
+  Neither shows `3/11`. Which weighting or parameters give `3/11` is therefore not
+  established here, and the builder does not reconstruct [3] from memory. What can be
+  said is only what §49.1–49.2 imply:
+  - with Chen's weight and this term-by-term analysis, no `α ⩾ 4/25` is reachable;
+  - so the size condition `t^{3/11}` cannot come from sifting at `x^{3/11}` with this
+    weight;
+  - it must come from a different device, for example a different weight, or a count
+    of the small factors that does better than the linear sieve.
