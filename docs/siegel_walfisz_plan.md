@@ -80,6 +80,15 @@ Constants are written `∃ K, …` before the variables they are uniform in.
 
 **Stage E — Perron shifted into the zero-free region (SW4).**
 
+*Source (Brief 85, WS4).* No opened source proves E3 by this route: GSM 203 (Theorems 8.1
+and 12.4) and Davenport (ch. 20, pp. 121–122) use explicit formulas, and GSM 203 Exercise
+8.4(d) (p. 93) has the shift structure for `Σμ(n)` only. The route is therefore the paper
+derivation in §42.4 of `sg_character_large_sieve.md` (assumptions Z1 and B4′, the two-edge
+choice for `β₁`, the residues at `1` and `β₁`, and `T = e^{√log x}`), and **Brief 88 will
+formalise that derivation.** It also shows that E1 is not needed on this route: the
+rectangle lies inside the zero-free region, so B4 with Z1 bounds `L′/L` on the horizontal
+sides at every height.
+
 - E1: for `T ⩾ 2` there is `T' ∈ [T, T + 1]` with `|T' − γ| ⩾ c/log(qT)` for every zero
   `ρ` within `1/5` of `1 + η + iT'` (pigeonhole from B3, as on p. 86).
 - E2: on `Re s = σ₁ := 1 − c₁/(2 log(qT))`, `|t| ⩽ T'`, and on the horizontal sides

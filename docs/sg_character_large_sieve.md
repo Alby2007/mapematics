@@ -9869,3 +9869,105 @@ is a formalisation of textbook material and not new, and nothing here is about S
 Germain primes. `gen_endpoints` gets no new row: it maps endpoints of the Chen and
 Bombieri–Vinogradov chains, and these are analytic lemmas on the way to one.
 
+## §42 Brief 85 — Siegel–Walfisz, part 2: `L(s, χ)` on `Re s > 0`, uniform bounds, the half-plane `Re s > 1`
+
+### §42.4 Stage E: the source search and a paper derivation of E3 (WS4)
+
+**The search, option (a).** I looked for an opened source that estimates `ψ(x, χ)` or
+`ψ(x; q, a)` with error `x e^{−c√log x}`, uniformly in `q`, by shifting a truncated Perron
+integral into a zero-free region (rather than through an explicit formula), with the
+exceptional zero treated as a residue. I found none.
+- GSM 203, Theorem 8.1 (p. 84): its proof (pp. 84–91) goes through the explicit formula (5.11)
+  and bounds the sum over zeros with Theorem 8.3. Theorem 12.4 (p. 121) goes through (11.5)
+  in the same way (§41.1).
+- GSM 203, Exercise 8.4(d) (p. 93): prove `Σ_{n⩽x} μ(n) ≪ x e^{−c₂√log x}`, with the hint to
+  start from Theorem 7.2 at `α = 1 + 1/log x` and move the contour into the zero-free region,
+  using the bounds of parts (a)–(c) for `ζ′/ζ` and `log ζ` there. This is the Stage E
+  structure, but for `ζ` only: no character, no uniformity in `q`, no exceptional zero.
+- Davenport, *Multiplicative Number Theory*, ch. 20 (pp. 121–122): `ψ(x, χ)` is estimated from
+  the truncated explicit formula of ch. 19, `ψ(x, χ) = −x^{β₁}/β₁ − Σ_{|γ|<T} x^ρ/ρ + R(x, T)`,
+  with the zeros bounded by the zero-free region. A sum over zeros, not a shift.
+- A web search for openly available lecture notes returned tables of contents only
+  (MIT 18.785 lecture 18; Maga, CEU; UBC Math 539; UCLA 205A; Leiden, ch. 7, which refers to
+  Davenport). I did not open them, so they are recorded as unchecked, not as sources.
+
+**So option (b): a paper derivation of E3**, to the level of detail of a textbook proof.
+Brief 88 will formalise it. Everything here is a derivation, not a citation.
+
+*Notation.* `q ⩾ 1`, `χ` mod `q`, `x ⩾ 3`, `2 ⩽ T ⩽ x`, `L := log(q(T + 2))`,
+`α := 1 + 1/log x`. `δ_χ = 1` if `χ = χ₀` and `0` otherwise, `ε_χ = 1` if `χ = χ₁`
+(the exceptional character, if there is one) and `0` otherwise.
+
+*Assumptions, from Stages B and Z (Briefs 86–87).*
+- **(Z1)** There is an absolute `c₁ ∈ (0, 1/10]` such that every zero `ρ = β + iγ` of
+  `L(s, χ)` with `|γ| ⩽ T + 1` satisfies `β < 1 − c₁/L`, except possibly one real simple zero
+  `β₁` of one real non-principal `χ₁`.
+- **(B4′)** There is an absolute `K` such that for every `s = σ + it` with
+  `1 − c₁/(2L) ⩽ σ ⩽ α` and `|t| ⩽ T`:
+  `|−(L′/L)(s, χ) − δ_χ/(s − 1) + ε_χ/(s − β₁)| ⩽ K L²`.
+
+  (B4′) is what B3–B4 and Z1 give. By B4, `−L′/L(s, χ)` differs by `O(L)` from
+  `δ_χ/(s−1) − Σ_ρ 1/(s − ρ)`, the sum over the `O(L)` zeros (B3) within `2/5` of
+  `1 + η + it`. Every zero except `β₁` has `β < 1 − c₁/L`, so `|s − ρ| ⩾ c₁/(2L)` when
+  `σ ⩾ 1 − c₁/(2L)`, and each of those terms is at most `2L/c₁`. This works at **every**
+  height `t`, so the plan's E1 (choosing `T′ ∈ [T, T + 1]` away from the ordinates of zeros)
+  is not needed on this route: the whole rectangle lies inside the zero-free region. E1 is
+  needed only when the contour crosses zeros, as in the explicit-formula proofs.
+
+*Step 1, Perron (P6, built).* `perronPsiChi` gives
+`ψ(x, χ) = (1/2πi) ∫_{α−iT}^{α+iT} F(s) ds + O(x log²x/T + log x)`, with
+`F(s) = −(L′/L)(s, χ) x^s/s`.
+
+*Step 2, the left edge, including the case `β₁` close to it.* Put `a = 1 − c₁/(2L)` and
+`b = 1 − c₁/(3L)`. If `χ = χ₁` and `|β₁ − a| < c₁/(12L)`, take `σ₁ := b`; otherwise take
+`σ₁ := a`. In either case `σ₁ ⩾ 1 − c₁/(2L)`, so (B4′) holds on `[σ₁, α] × [−T, T]`, and if
+`χ = χ₁` then `|σ₁ − β₁| ⩾ c₁/(12L)`. (If `|β₁ − a| < c₁/(12L)` then
+`β₁ < a + c₁/(12L) = 1 − 5c₁/(12L)`, so `|b − β₁| > c₁/(12L)`.) In particular this covers
+`β₁` within `1/log x` of the first choice of edge, however small `1/log x` is: the switch
+keeps `β₁` at distance `⩾ c₁/(12L)` from the edge actually used. Also `σ₁ ⩾ 1/2`, since
+`c₁/(2L) ⩽ 1/2`.
+
+*Step 3, the rectangle and the residues (P4–P5, built).* On the rectangle
+`R = [σ₁, α] × [−T, T]`, `F` is meromorphic. Its only possible poles are:
+- `s = 1` when `χ = χ₀`, with principal part `x/(s − 1)` (residue `x`);
+- `s = β₁` when `χ = χ₁` and `β₁ > σ₁`, with principal part `−(x^{β₁}/β₁)/(s − β₁)`;
+- not `s = 0`, since `σ₁ ⩾ 1/2`.
+
+Any other pole would be a zero of `L(s, χ)` in `R`, which (Z1) excludes. Both poles are
+simple, so `h := F − δ_χ x/(s − 1) + ε_χ 1_{β₁>σ₁}(x^{β₁}/β₁)/(s − β₁)` has removable
+singularities and is holomorphic on a neighbourhood of `R`. This is exactly the
+representation `principalPart P 1 c + h` that `rectBoundary_residue` takes, with
+`P ⊆ {1, β₁}` and `c(1, 1) = x`, `c(β₁, 1) = −x^{β₁}/β₁`. `rectBoundary_shift` then gives
+`(1/2πi)∫_{α−iT}^{α+iT} F = δ_χ x − ε_χ 1_{β₁>σ₁} x^{β₁}/β₁ + (1/2πi)∫_{σ₁−iT}^{σ₁+iT} F + H`,
+where `H` is the pair of horizontal integrals.
+
+*Step 4, the horizontal sides.* For `|t| = T` and `σ₁ ⩽ σ ⩽ α`, (B4′) and `T ⩾ 2` give
+`|L′/L(s, χ)| ⩽ K L² + 1/|s − 1| + 1/|s − β₁| ⩽ K L² + 2`. Also `|x^s/s| ⩽ x^α/T = e x/T`.
+The length is `α − σ₁ ⩽ 1`. Hence `|H| ⩽ (1/π)(K L² + 2) e x/T ≪ L² x/T`.
+
+*Step 5, the left side.* On `s = σ₁ + it`, `|t| ⩽ T`:
+- `|L′/L| ⩽ K L² + δ_χ/|s − 1| + ε_χ/|s − β₁| ⩽ K L² + 2L/c₁ + 12L/c₁ ≪ L²`, since
+  `|s − 1| ⩾ 1 − σ₁ ⩾ c₁/(3L)` and `|s − β₁| ⩾ |σ₁ − β₁| ⩾ c₁/(12L)`;
+- `|x^s| = x^{σ₁}`;
+- `∫_{−T}^{T} dt/|σ₁ + it| ⩽ 2 + 2 log T`.
+
+Hence the left integral is `≪ x^{σ₁} L² log T`, where `x^{σ₁} ⩽ x·exp(−c₁ log x/(3L))`.
+
+*Step 6, E3 and the choice of `T`.* If `χ = χ₁` and `β₁ ⩽ σ₁`, the term `x^{β₁}/β₁` is not a
+residue, but it is at most `2x^{σ₁}`, inside the Step 5 error. So in every case
+`ψ(x, χ) = δ_χ x − ε_χ x^{β₁}/β₁ + O(L² x/T + x log²x/T + x^{σ₁} L² log T + log x)`,
+which is the plan's E3. Now take `T = exp(√log x)` and `q ⩽ exp(√log x)`, so that
+`L ⩽ 2√log x + 1 ⩽ 3√log x`. Then:
+- `x^{σ₁} ⩽ x·exp(−(c₁/9)√log x)`;
+- `L² log T ⩽ 9(log x)^{3/2}`;
+- `L² x/T` and `x log²x/T` are both `⩽ 9 x (log x)² e^{−√log x}`.
+
+Since `(log x)^{2} e^{−u√log x} ≪_u e^{−(u/2)√log x}`, this gives
+`|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K′ x exp(−c₃√log x)` with `c₃ = c₁/18`,
+uniformly for `q ⩽ exp(√log x)` and every `χ` mod `q`. `K′` depends only on `c₁` and `K`, so it
+is absolute.
+
+*What this needs that is not yet built:* (Z1) (Brief 87) and (B4′), that is B3–B4 with Z1
+(Briefs 86–87). P1, P4–P6 are built (Brief 84). E4 then follows by orthogonality as in the
+plan, with the trivial bound when `q > e^{√log x}`.
+
