@@ -16,11 +16,13 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 93**, the quantitative Chen endpoint: `chenCount_lower`
+The latest frozen brief is **Brief 94**, the factor-size exponent. Notes §49 trace why the
+size condition is `X^{1/10}`. They show by interval computation that this weighting cannot
+reach `3/11`. `chenCountExp_lower` (no premises) raises the condition to `X^{51/500}`. Its
+local tag is `brief-94`. Brief 93 is the quantitative Chen endpoint: `chenCount_lower`
 (no premises) gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
 `Ω(2p + 1) ⩽ 2` and prime factors `⩾ X^{1/10}` (explicit `K = vConst·2e^γ/1600`, tiny;
-ineffective `X₀`; `X^{1/10}` rather than the source's `t^{3/11}`); its local tag is
-`brief-93`. Brief 92 is source verification and the release candidate:
+ineffective `X₀`; `X^{1/10}` rather than the source's `t^{3/11}`). Brief 92 is source verification and the release candidate:
 the endpoint cited to Friedlander–Iwaniec, *Opera de Cribro* Theorem 25.11, as reproduced by
 Garcia–Luca–Shi–Udell (2020, Theorem 6), with the multiplicity proviso of
 `docs/fidelity_audit.md` §3.1.1; the fidelity catalogue brought to paper v48; and the record
