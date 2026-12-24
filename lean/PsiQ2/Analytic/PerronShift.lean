@@ -2,6 +2,7 @@ import PsiQ2.Analytic.ZeroFreeRegion
 import PsiQ2.Analytic.PerronPsiChi
 import PsiQ2.Analytic.RectangleResidue
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 /-!
 # Stage E: the contour shift, `ψ(x, χ)` and Theorem 12.4 (Brief 88)
@@ -31,6 +32,7 @@ derived route; they are not new.
 -/
 
 open Complex Metric Set Filter Topology MeromorphicOn DirichletCharacter ArithmeticFunction
+open scoped Interval
 
 namespace PsiQ2
 
@@ -578,5 +580,443 @@ theorem logDeriv_rect_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
   refine ⟨K, hK, fun q _ χ x T hx hT s hσ hσ2 him hex => h q χ T hT s hσ ?_ him hex⟩
   have : 1 / Real.log x ≤ 1 / 5 := one_div_le_one_div_of_le (by norm_num) hx
   linarith
+
+/-! ### WS3 E3: the contour shift
+
+Notation: `L = log(q(T + 2))`, `a = 1 − zfC1/(2L)`, `b = 1 − zfC1/(3L)`; the left edge `σ₁` is `b`
+if `χ` is exceptional with `|β₁ − a| < zfC1/(12L)`, and `a` otherwise (§42.4 Step 2). The pole
+at `β₁` is crossed iff `χ` is exceptional and `σ₁ < β₁`. -/
+
+/-- `x^s/s`. -/
+noncomputable def xsDiv (x : ℝ) (s : ℂ) : ℂ := (x : ℂ) ^ s / s
+
+theorem xsDiv_differentiableAt {x : ℝ} (hx : 0 < x) {s : ℂ} (hs : s ≠ 0) :
+    DifferentiableAt ℂ (xsDiv x) s := by
+  have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
+  exact (differentiableAt_id.const_cpow (Or.inl hx0)).div differentiableAt_id hs
+
+theorem xsDiv_differentiableOn {x : ℝ} (hx : 0 < x) :
+    DifferentiableOn ℂ (xsDiv x) {s : ℂ | 1 / 4 < s.re} := by
+  intro s hs
+  have : s ≠ 0 := by
+    intro h; rw [h] at hs; norm_num at hs
+  exact (xsDiv_differentiableAt hx this).differentiableWithinAt
+
+theorem ps_quarter_open : IsOpen {s : ℂ | 1 / 4 < s.re} :=
+  isOpen_lt continuous_const Complex.continuous_re
+
+/-- `dslope (x^s/s) p` is differentiable on `Re s > 1/4`, for `Re p > 1/4`. -/
+theorem dslope_xsDiv_differentiableAt {x : ℝ} (hx : 0 < x) {p s : ℂ} (hp : 1 / 4 < p.re)
+    (hs : 1 / 4 < s.re) : DifferentiableAt ℂ (dslope (xsDiv x) p) s := by
+  have hU := ps_quarter_open
+  have hd := (Complex.differentiableOn_dslope (hU.mem_nhds (show p ∈ {s : ℂ | 1 / 4 < s.re} from hp))).mpr
+    (xsDiv_differentiableOn hx)
+  exact hd.differentiableAt (hU.mem_nhds hs)
+
+/-- `φ(s)/(s − p) = φ(p)/(s − p) + dslope φ p s` for `s ≠ p`. -/
+theorem ps_dslope_expand (φ : ℂ → ℂ) {p s : ℂ} (hs : s ≠ p) :
+    φ s / (s - p) = φ p / (s - p) + dslope φ p s := by
+  rw [dslope_of_ne _ hs, slope_def_field]
+  have : s - p ≠ 0 := sub_ne_zero.mpr hs
+  field_simp
+  ring
+
+/-- A zero of order one has non-zero derivative. -/
+theorem ps_deriv_ne_zero_of_order_one {f : ℂ → ℂ} {z : ℂ} (hf : AnalyticAt ℂ f z)
+    (h : analyticOrderAt f z = 1) : deriv f z ≠ 0 := by
+  obtain ⟨k, hk, hkz, hev⟩ := (hf.analyticOrderAt_eq_natCast (n := 1)).mp (by simpa using h)
+  have hev' : f =ᶠ[𝓝 z] fun w => (w - z) * k w := by
+    filter_upwards [hev] with w hw; rw [hw, pow_one, smul_eq_mul]
+  have hd : HasDerivAt (fun w => (w - z) * k w) (1 * k z + (z - z) * deriv k z) z :=
+    ((hasDerivAt_id z).sub_const z).mul hk.differentiableAt.hasDerivAt
+  rw [hev'.deriv_eq, hd.deriv]
+  simpa using hkz
+
+/-- The logarithmic derivative of `g = (s − B) k`, `k = dslope g B`, when `g(B) = 0`. -/
+theorem ps_logDeriv_dslope {g : ℂ → ℂ} (hg : Differentiable ℂ g) {B s : ℂ} (hB : g B = 0)
+    (hs : s ≠ B) (hk : dslope g B s ≠ 0) :
+    deriv g s / g s = 1 / (s - B) + deriv (dslope g B) s / dslope g B s := by
+  have hkd : Differentiable ℂ (dslope g B) :=
+    differentiableOn_univ.mp ((Complex.differentiableOn_dslope Filter.univ_mem).mpr
+      hg.differentiableOn)
+  have geq : g = fun w => (w - B) * dslope g B w := by
+    funext w
+    have := sub_smul_dslope g B w
+    rw [hB, sub_zero, smul_eq_mul] at this
+    exact this.symm
+  have hd : HasDerivAt (fun w => (w - B) * dslope g B w)
+      (1 * dslope g B s + (s - B) * deriv (dslope g B) s) s :=
+    ((hasDerivAt_id s).sub_const B).mul (hkd s).hasDerivAt
+  have hsB : s - B ≠ 0 := sub_ne_zero.mpr hs
+  have hderiv : deriv g s = 1 * dslope g B s + (s - B) * deriv (dslope g B) s := by
+    rw [show deriv g s = deriv (fun w => (w - B) * dslope g B w) s by rw [← geq] ]
+    exact hd.deriv
+  have hval : g s = (s - B) * dslope g B s := congrFun geq s
+  rw [hderiv, hval]
+  field_simp
+
+/-- The left edge `σ₁` (§42.4 Step 2). -/
+noncomputable def sigmaOne (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) : ℝ :=
+  open Classical in
+  if IsExc q χ ∧ |exBeta q - (1 - zfC1 / (2 * Real.log (q * (T + 2))))|
+      < zfC1 / (12 * Real.log (q * (T + 2)))
+  then 1 - zfC1 / (3 * Real.log (q * (T + 2))) else 1 - zfC1 / (2 * Real.log (q * (T + 2)))
+
+/-- The properties of `σ₁`: `a ⩽ σ₁ ⩽ b`, and `|σ₁ − β₁| ⩾ zfC1/(12L)` for exceptional `χ`. -/
+theorem sigmaOne_props (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ}
+    (hL : 0 < Real.log (q * (T + 2))) :
+    1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ sigmaOne q χ T ∧
+      sigmaOne q χ T ≤ 1 - zfC1 / (3 * Real.log (q * (T + 2))) ∧
+      (IsExc q χ → zfC1 / (12 * Real.log (q * (T + 2))) ≤ |sigmaOne q χ T - exBeta q|) := by
+  set L := Real.log (q * (T + 2)) with hLdef
+  have hc := zfC1_pos
+  have e2 : zfC1 / (2 * L) = 6 * (zfC1 / (12 * L)) := by field_simp; ring
+  have e3 : zfC1 / (3 * L) = 4 * (zfC1 / (12 * L)) := by field_simp; ring
+  have h12 : 0 < zfC1 / (12 * L) := by positivity
+  unfold sigmaOne
+  rw [← hLdef]
+  split_ifs with h
+  · refine ⟨by linarith, le_rfl, fun _ => ?_⟩
+    have h1 := h.2
+    rw [abs_lt] at h1
+    rw [le_abs]; left; linarith
+  · refine ⟨le_rfl, by linarith, fun hE => ?_⟩
+    have : ¬ (|exBeta q - (1 - zfC1 / (2 * L))| < zfC1 / (12 * L)) := fun h' => h ⟨hE, h'⟩
+    rw [not_lt] at this
+    rwa [abs_sub_comm]
+
+/-- The pole at `β₁` is crossed: `χ` is exceptional and `σ₁ < β₁`. -/
+def poleP (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) : Prop :=
+  IsExc q χ ∧ sigmaOne q χ T < exBeta q
+
+/-- `lzeroFn χ` has no zero on the strip `Re s ⩾ 1 − zfC1/(2L)`, `|Im s| ⩽ T + 1`, other than the
+exceptional zero. -/
+theorem ps_lzeroFn_ne_zero (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ}
+    (hT : 0 ≤ T) {s : ℂ} (hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re)
+    (him : |s.im| ≤ T + 1) (hex : ¬ (IsExc q χ ∧ s = exBeta q)) : lzeroFn χ s ≠ 0 := by
+  by_cases hs1 : s = 1
+  · rw [hs1]; exact lzeroFn_at_one_ne_zero χ
+  · rw [Ne, lzeroFn_eq_zero_iff χ hs1]
+    exact rect_LFunction_ne_zero q χ hT hσ him hs1 hex
+
+/-- On the closed rectangle, a point equal to `β₁` for exceptional `χ` is the crossed pole. -/
+theorem ps_exc_in_rect_pole (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ}
+    (hL : 0 < Real.log (q * (T + 2))) {s : ℂ} (hre : sigmaOne q χ T ≤ s.re)
+    (h : IsExc q χ ∧ s = exBeta q) : poleP q χ T := by
+  refine ⟨h.1, ?_⟩
+  have hsre : s.re = exBeta q := by rw [h.2]; simp
+  have hne := (sigmaOne_props q χ hL).2.2 h.1
+  have h12 : 0 < zfC1 / (12 * Real.log (q * (T + 2))) := div_pos zfC1_pos (by linarith)
+  rcases lt_or_eq_of_le (hsre ▸ hre) with h' | h'
+  · exact h'
+  · rw [h', sub_self, abs_zero] at hne; linarith
+
+/-- The exceptional zero is a zero of `lzeroFn χ`, with non-zero derivative. -/
+theorem ps_exc_lzeroFn {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hE : IsExc q χ) :
+    lzeroFn χ (exBeta q) = 0 ∧ deriv (lzeroFn χ) (exBeta q) ≠ 0 := by
+  obtain ⟨-, -, -, -, hlt, hz, hsimp, -⟩ := isExc_props hE
+  have hB1 : (exBeta q : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  refine ⟨(lzeroFn_eq_zero_iff χ hB1).mpr hz, ?_⟩
+  apply ps_deriv_ne_zero_of_order_one ((lzeroFn_differentiable χ).analyticAt _)
+  rw [lzeroFn_analyticOrderAt_eq χ hB1, hsimp]
+
+open Classical in
+/-- `G`: `lzeroFn χ` with the crossed exceptional zero divided out. -/
+noncomputable def shiftG (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) : ℂ → ℂ :=
+  if poleP q χ T then dslope (lzeroFn χ) (exBeta q) else lzeroFn χ
+
+theorem shiftG_differentiable (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) :
+    Differentiable ℂ (shiftG q χ T) := by
+  unfold shiftG
+  split_ifs
+  · exact differentiableOn_univ.mp ((Complex.differentiableOn_dslope Filter.univ_mem).mpr
+      (lzeroFn_differentiable χ).differentiableOn)
+  · exact lzeroFn_differentiable χ
+
+/-- `G` has no zero on the closed rectangle `[σ₁, ·] × [−T, T]`. -/
+theorem shiftG_ne_zero (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ} (hT : 2 ≤ T)
+    {s : ℂ} (hre : sigmaOne q χ T ≤ s.re) (him : |s.im| ≤ T) : shiftG q χ T s ≠ 0 := by
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  have hL : 0 < Real.log (q * (T + 2)) := by linarith
+  have hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re :=
+    (sigmaOne_props q χ hL).1.trans hre
+  have him1 : |s.im| ≤ T + 1 := by linarith
+  unfold shiftG
+  split_ifs with hp
+  · obtain ⟨hz, hd⟩ := ps_exc_lzeroFn hp.1
+    by_cases hsB : s = exBeta q
+    · rw [hsB, dslope_same]; exact hd
+    · rw [dslope_of_ne _ hsB, slope_def_field, hz, sub_zero]
+      exact div_ne_zero (ps_lzeroFn_ne_zero q χ (by linarith) hσ him1 (fun h => hsB h.2))
+        (sub_ne_zero.mpr hsB)
+  · exact ps_lzeroFn_ne_zero q χ (by linarith) hσ him1
+      (fun h => hp (ps_exc_in_rect_pole q χ hL hre h))
+
+open Classical in
+/-- `h = F − (principal parts)`, written so that it is holomorphic on the rectangle:
+`−(G′/G)(s)·x^s/s + δ_χ·dslope(x^s/s, 1) − 1_{pole}·dslope(x^s/s, β₁)`. -/
+noncomputable def shiftH (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (x T : ℝ)
+    (s : ℂ) : ℂ :=
+  -(deriv (shiftG q χ T) s / shiftG q χ T s) * xsDiv x s
+    + (if χ = 1 then dslope (xsDiv x) 1 s else 0)
+    - (if poleP q χ T then dslope (xsDiv x) (exBeta q) s else 0)
+
+open Classical in
+/-- `h` is complex differentiable at every point of the closed rectangle. -/
+theorem shiftH_differentiableAt (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hx : 0 < x) (hT : 2 ≤ T) {s : ℂ} (hre : sigmaOne q χ T ≤ s.re) (him : |s.im| ≤ T) :
+    DifferentiableAt ℂ (shiftH q χ x T) s := by
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  have hσ9 : 9 / 10 ≤ s.re := (ps_edge_ge hL1).trans ((sigmaOne_props q χ (by linarith)).1.trans hre)
+  have hs4 : 1 / 4 < s.re := by linarith
+  have hs0 : s ≠ 0 := by intro h; rw [h] at hσ9; norm_num at hσ9
+  have hG := shiftG_differentiable q χ T
+  have hGd : DifferentiableAt ℂ (deriv (shiftG q χ T)) s := hG.deriv s
+  have hGne := shiftG_ne_zero q χ hT hre him
+  have h1 : DifferentiableAt ℂ (fun s => -(deriv (shiftG q χ T) s / shiftG q χ T s) * xsDiv x s) s :=
+    ((hGd.div (hG s) hGne).neg).mul (xsDiv_differentiableAt hx hs0)
+  have h2 : DifferentiableAt ℂ (fun s => if χ = 1 then dslope (xsDiv x) 1 s else 0) s := by
+    split_ifs
+    · exact dslope_xsDiv_differentiableAt hx (by norm_num) hs4
+    · exact differentiableAt_const _
+  have h3 : DifferentiableAt ℂ
+      (fun s => if poleP q χ T then dslope (xsDiv x) (exBeta q) s else 0) s := by
+    split_ifs with hp
+    · have := exBeta_ge_half hp.1
+      exact dslope_xsDiv_differentiableAt hx (by simp; linarith) hs4
+    · exact differentiableAt_const _
+  exact (h1.add h2).sub h3
+
+open Classical in
+/-- The poles inside the rectangle: `{1}` for `χ = 1`, `{β₁}` if the pole at `β₁` is crossed. -/
+noncomputable def shiftP (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) : Finset ℂ :=
+  if χ = 1 then {1} else if poleP q χ T then {(exBeta q : ℂ)} else ∅
+
+open Classical in
+/-- The residues: `x` at `s = 1`, `−x^{β₁}/β₁` at `β₁`. -/
+noncomputable def shiftC (x B : ℝ) : ℂ → ℕ → ℂ :=
+  fun p _ => if p = 1 then (x : ℂ) else -xsDiv x B
+
+open Classical in
+/-- The sum of the residues, `δ_χ x − 1_{pole} x^{β₁}/β₁`. -/
+noncomputable def shiftRes (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (x T : ℝ) : ℂ :=
+  (if χ = 1 then (x : ℂ) else 0) - (if poleP q χ T then xsDiv x (exBeta q) else 0)
+
+theorem poleP_ne_one {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {T : ℝ}
+    (hp : poleP q χ T) : χ ≠ 1 := (isExc_props hp.1).2.1
+
+theorem exBeta_ne_one_of_isExc {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
+    (hE : IsExc q χ) : (exBeta q : ℂ) ≠ 1 := by
+  have := (isExc_props hE).2.2.2.2.1
+  intro h; have h' := congrArg Complex.re h; simp at h'; linarith
+
+theorem xsDiv_one (x : ℝ) : xsDiv x 1 = x := by simp [xsDiv]
+
+/-- `psiIntegrand = −(L′/L)(s)·(x^s/s)`. -/
+theorem psiIntegrand_eq {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (x : ℝ) (s : ℂ) :
+    psiIntegrand χ x s = -(deriv (LFunction χ) s / LFunction χ s) * xsDiv x s := by
+  simp only [psiIntegrand, xsDiv]; ring
+
+open Classical in
+/-- **The decomposition** `F = (principal parts) + h` at every point of the closed rectangle other
+than the poles. -/
+theorem shift_identity_pt (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hT : 2 ≤ T) {s : ℂ} (hre : sigmaOne q χ T ≤ s.re) (him : |s.im| ≤ T) (hs1 : s ≠ 1)
+    (hsB : ¬ (poleP q χ T ∧ s = exBeta q)) :
+    psiIntegrand χ x s = principalPart (shiftP q χ T) 1 (shiftC x (exBeta q)) s +
+      shiftH q χ x T s := by
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  have hL : 0 < Real.log (q * (T + 2)) := by linarith
+  have hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re :=
+    (sigmaOne_props q χ hL).1.trans hre
+  have hex : ¬ (IsExc q χ ∧ s = exBeta q) := fun h =>
+    hsB ⟨ps_exc_in_rect_pole q χ hL hre h, h.2⟩
+  have hLne : LFunction χ s ≠ 0 := rect_LFunction_ne_zero q χ (by linarith) hσ (by linarith) hs1 hex
+  have hGne := shiftG_ne_zero q χ hT hre him
+  rw [psiIntegrand_eq]
+  by_cases hχ : χ = 1
+  · subst hχ
+    have hp : ¬ poleP q (1 : DirichletCharacter ℂ q) T := fun hp => poleP_ne_one hp rfl
+    have hP : shiftP q (1 : DirichletCharacter ℂ q) T = {1} := by simp [shiftP]
+    have hG : shiftG q (1 : DirichletCharacter ℂ q) T = lzeroFn (1 : DirichletCharacter ℂ q) := by
+      simp [shiftG, hp]
+    have hgl := lzeroFn_logDeriv_eq (1 : DirichletCharacter ℂ q) hs1 hLne
+    simp only [↓reduceIte] at hgl
+    rw [hP]
+    simp only [principalPart, Finset.sum_singleton, Finset.Icc_self, shiftC, shiftH, hG,
+      hp, ↓reduceIte, pow_one]
+    rw [hgl]
+    have hexp := ps_dslope_expand (xsDiv x) hs1
+    rw [xsDiv_one] at hexp
+    linear_combination hexp
+  · rw [← lzeroFn_of_ne_one hχ]
+    by_cases hp : poleP q χ T
+    · have hP : shiftP q χ T = {(exBeta q : ℂ)} := by simp [shiftP, hχ, hp]
+      have hG : shiftG q χ T = dslope (lzeroFn χ) (exBeta q) := by simp [shiftG, hp]
+      have hsB' : s ≠ exBeta q := fun h => hsB ⟨hp, h⟩
+      obtain ⟨hz, -⟩ := ps_exc_lzeroFn hp.1
+      have hk : dslope (lzeroFn χ) (exBeta q) s ≠ 0 := by rw [← hG]; exact hGne
+      have hgl := ps_logDeriv_dslope (lzeroFn_differentiable χ) hz hsB' hk
+      have hB1 := exBeta_ne_one_of_isExc hp.1
+      rw [hP]
+      simp only [principalPart, Finset.sum_singleton, Finset.Icc_self, shiftC, shiftH, hG, hgl,
+        hχ, hp, hB1, ↓reduceIte, pow_one]
+      have hexp := ps_dslope_expand (xsDiv x) hsB'
+      linear_combination (-1 : ℂ) * hexp
+    · have hP : shiftP q χ T = ∅ := by simp [shiftP, hχ, hp]
+      have hG : shiftG q χ T = lzeroFn χ := by simp [shiftG, hp]
+      rw [hP]
+      simp only [principalPart, Finset.sum_empty, shiftH, hG, hχ, hp, ↓reduceIte]
+      ring
+
+/-- The sum of the residues is `shiftRes`. -/
+theorem shift_residue_sum (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (x T : ℝ) :
+    ∑ p ∈ shiftP q χ T, shiftC x (exBeta q) p 1 = shiftRes q χ x T := by
+  classical
+  by_cases hχ : χ = 1
+  · subst hχ
+    have hp : ¬ poleP q (1 : DirichletCharacter ℂ q) T := fun hp => poleP_ne_one hp rfl
+    simp [shiftP, shiftC, shiftRes, hp]
+  · by_cases hp : poleP q χ T
+    · have hB1 := exBeta_ne_one_of_isExc hp.1
+      simp [shiftP, shiftC, shiftRes, hχ, hp, hB1]
+    · simp [shiftP, shiftRes, hχ, hp]
+
+/-- `α = 1 + 1/log x ∈ (1, 6/5]` for `log x ⩾ 5`. -/
+theorem ps_alpha_bounds {x : ℝ} (hx : 5 ≤ Real.log x) :
+    1 < 1 + 1 / Real.log x ∧ 1 + 1 / Real.log x ≤ 6 / 5 := by
+  have h0 : 0 < 1 / Real.log x := by apply div_pos one_pos; linarith
+  have h1 : 1 / Real.log x ≤ 1 / 5 := one_div_le_one_div_of_le (by norm_num) hx
+  constructor <;> linarith
+
+/-- `σ₁ < 1` and `σ₁ ⩾ 9/10`. -/
+theorem sigmaOne_bounds (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ} (hT : 2 ≤ T) :
+    9 / 10 ≤ sigmaOne q χ T ∧ sigmaOne q χ T < 1 := by
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  obtain ⟨h1, h2, -⟩ := sigmaOne_props q χ (by linarith : 0 < Real.log (q * (T + 2)))
+  have : 0 < zfC1 / (3 * Real.log (q * (T + 2))) := div_pos zfC1_pos (by linarith)
+  exact ⟨(ps_edge_ge hL1).trans h1, by linarith⟩
+
+/-- The poles lie strictly inside the rectangle `[σ₁, α] × [−T, T]`. -/
+theorem shiftP_inOpenRect (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hx : 5 ≤ Real.log x) (hT : 2 ≤ T) :
+    ∀ p ∈ shiftP q χ T, InOpenRect ((sigmaOne q χ T : ℂ) - T * I)
+      ((1 + 1 / Real.log x : ℝ) + T * I) p := by
+  classical
+  obtain ⟨hσ9, hσ1⟩ := sigmaOne_bounds q χ hT
+  obtain ⟨hα1, -⟩ := ps_alpha_bounds hx
+  intro p hp
+  unfold shiftP at hp
+  split_ifs at hp with hχ hpole
+  · rw [Finset.mem_singleton] at hp; subst hp
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> linarith
+  · rw [Finset.mem_singleton] at hp; subst hp
+    have hlt := (isExc_props hpole.1).2.2.2.2.1
+    have hinv : 0 < (Real.log x)⁻¹ := by apply inv_pos.mpr; linarith
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
+    · exact hpole.2
+    · linarith
+    · linarith
+    · linarith
+  · simp at hp
+
+theorem ps_re_add (u v : ℝ) : ((u : ℂ) + v * I).re = u := by simp
+
+theorem ps_im_add (u v : ℝ) : ((u : ℂ) + v * I).im = v := by simp
+
+/-- The boundary integral depends only on the values on the four edges. -/
+theorem rectBoundary_congr_edges {f g : ℂ → ℂ} {z w : ℂ}
+    (hh : ∀ u ∈ [[z.re, w.re]], f (u + z.im * I) = g (u + z.im * I) ∧
+      f (u + w.im * I) = g (u + w.im * I))
+    (hv : ∀ y ∈ [[z.im, w.im]], f (w.re + y * I) = g (w.re + y * I) ∧
+      f (z.re + y * I) = g (z.re + y * I)) :
+    rectBoundary f z w = rectBoundary g z w := by
+  unfold rectBoundary
+  rw [intervalIntegral.integral_congr (fun u hu => (hh u hu).1),
+    intervalIntegral.integral_congr (fun u hu => (hh u hu).2),
+    intervalIntegral.integral_congr (fun y hy => (hv y hy).1),
+    intervalIntegral.integral_congr (fun y hy => (hv y hy).2)]
+
+/-- A point of an edge of the rectangle is neither `1` nor the crossed pole. -/
+theorem shift_edge_avoid (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hx : 5 ≤ Real.log x) (hT : 2 ≤ T) {s : ℂ}
+    (he : s.re = sigmaOne q χ T ∨ s.re = 1 + 1 / Real.log x ∨ |s.im| = T) :
+    s ≠ 1 ∧ ¬ (poleP q χ T ∧ s = exBeta q) := by
+  obtain ⟨hσ9, hσ1⟩ := sigmaOne_bounds q χ hT
+  obtain ⟨hα1, -⟩ := ps_alpha_bounds hx
+  constructor
+  · rintro rfl
+    rw [Complex.one_re, Complex.one_im, abs_zero] at he
+    rcases he with h | h | h <;> linarith
+  · rintro ⟨hp, rfl⟩
+    have hlt := (isExc_props hp.1).2.2.2.2.1
+    rw [Complex.ofReal_re, Complex.ofReal_im, abs_zero] at he
+    rcases he with h | h | h
+    · linarith [hp.2]
+    · linarith
+    · linarith
+
+open Classical in
+/-- **The residue step.** The boundary integral of `F` over `[σ₁, α] × [−T, T]` is
+`2πi (δ_χ x − 1_{pole} x^{β₁}/β₁)`, through `rectBoundary_residue` applied to the filled-in `h`
+(`shiftH`, holomorphic on the closed rectangle), never to `F` minus its principal parts. -/
+theorem shift_rectBoundary (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hxpos : 0 < x) (hx : 5 ≤ Real.log x) (hT : 2 ≤ T) :
+    rectBoundary (psiIntegrand χ x) ((sigmaOne q χ T : ℂ) - T * I)
+      ((1 + 1 / Real.log x : ℝ) + T * I) = 2 * Real.pi * I * shiftRes q χ x T := by
+  set σ₁ := sigmaOne q χ T with hσdef
+  set α := 1 + 1 / Real.log x with hαdef
+  obtain ⟨hσ9, hσ1⟩ := sigmaOne_bounds q χ hT
+  obtain ⟨hα1, hα6⟩ := ps_alpha_bounds hx
+  have hσα : σ₁ ≤ α := by linarith
+  have hT0 : 0 ≤ T := by linarith
+  have ez1 : ((σ₁ : ℂ) - T * I).re = σ₁ := by simp
+  have ez2 : ((σ₁ : ℂ) - T * I).im = -T := by simp
+  have ew1 : ((α : ℂ) + T * I).re = α := by simp
+  have ew2 : ((α : ℂ) + T * I).im = T := by simp
+  have hpt : ∀ s : ℂ, σ₁ ≤ s.re → s.re ≤ α → |s.im| ≤ T →
+      (s.re = σ₁ ∨ s.re = α ∨ |s.im| = T) →
+      psiIntegrand χ x s = principalPart (shiftP q χ T) 1 (shiftC x (exBeta q)) s +
+        shiftH q χ x T s := by
+    intro s h1 _ h3 he
+    obtain ⟨hs1, hsB⟩ := shift_edge_avoid q χ hx hT he
+    exact shift_identity_pt q χ hT h1 h3 hs1 hsB
+  rw [rectBoundary_congr_edges (g := fun s => principalPart (shiftP q χ T) 1 (shiftC x (exBeta q)) s +
+      shiftH q χ x T s)]
+  · rw [rectBoundary_residue _ _ (shiftP q χ T) (shiftP_inOpenRect q χ hx hT) 1 le_rfl _
+      (shiftH q χ x T) ∅ Set.countable_empty, shift_residue_sum]
+    · intro s hs
+      rw [ez1, ez2, ew1, ew2, mem_reProdIm, Set.uIcc_of_le hσα, Set.uIcc_of_le (by linarith)] at hs
+      obtain ⟨⟨h1, _⟩, h3, h4⟩ := hs
+      exact (shiftH_differentiableAt q χ hxpos hT h1 (abs_le.mpr ⟨h3, h4⟩)).continuousAt.continuousWithinAt
+    · intro s hs
+      rw [ez1, ez2, ew1, ew2, min_eq_left hσα, max_eq_right hσα, min_eq_left (by linarith),
+        max_eq_right (by linarith), Set.sdiff_empty, mem_reProdIm] at hs
+      obtain ⟨⟨h1, _⟩, h3, h4⟩ := hs
+      exact shiftH_differentiableAt q χ hxpos hT h1.le (abs_le.mpr ⟨h3.le, h4.le⟩)
+  · intro u hu
+    rw [ez1, ew1, Set.uIcc_of_le hσα] at hu
+    rw [ez2, ew2]
+    have hTa : |(-T : ℝ)| = T := by rw [abs_neg, abs_of_nonneg hT0]
+    have hTb : |T| = T := abs_of_nonneg hT0
+    constructor
+    · exact hpt _ (by rw [ps_re_add]; exact hu.1) (by rw [ps_re_add]; exact hu.2)
+        (by rw [ps_im_add]; exact hTa.le) (Or.inr (Or.inr (by rw [ps_im_add]; exact hTa)))
+    · exact hpt _ (by rw [ps_re_add]; exact hu.1) (by rw [ps_re_add]; exact hu.2)
+        (by rw [ps_im_add]; exact hTb.le) (Or.inr (Or.inr (by rw [ps_im_add]; exact hTb)))
+  · intro y hy
+    rw [ez2, ew2, Set.uIcc_of_le (by linarith)] at hy
+    rw [ez1, ew1]
+    have hy' : |y| ≤ T := abs_le.mpr hy
+    constructor
+    · exact hpt _ (by rw [ps_re_add]; exact hσα) (by rw [ps_re_add])
+        (by rw [ps_im_add]; exact hy') (Or.inr (Or.inl (ps_re_add _ _)))
+    · exact hpt _ (by rw [ps_re_add]) (by rw [ps_re_add]; exact hσα)
+        (by rw [ps_im_add]; exact hy') (Or.inl (ps_re_add _ _))
 
 end PsiQ2
