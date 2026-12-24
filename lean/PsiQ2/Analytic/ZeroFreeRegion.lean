@@ -1130,4 +1130,91 @@ theorem principal_zeroFreeRegion : ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero 
   have hR : InZeroRegion zfC1 (1 : DirichletCharacter ℂ q) ρ := ⟨h1, not_lt.mp hc, hz⟩
   exact zf_shape_ne_one _ h1 hz (zf_region_core hq hR) rfl
 
+/-! ### WS3: Z1, Theorem 12.3 -/
+
+theorem zf_region_shape {q : ℕ} [NeZero q] (hq : 3 ≤ q) {χ : DirichletCharacter ℂ q} {ρ : ℂ}
+    (h : InZeroRegion zfC1 χ ρ) :
+    χ ≠ 1 ∧ χ ^ 2 = 1 ∧ ρ.im = 0 ∧ analyticOrderAt (LFunction χ) ρ = 1 :=
+  zf_core_shape χ h.1 h.2.2 (zf_region_core hq h)
+
+theorem zf_eq_ofReal_re {ρ : ℂ} (h : ρ.im = 0) : ρ = (ρ.re : ℂ) :=
+  Complex.ext (by simp) (by simp [h])
+
+theorem zf_region_unique {q : ℕ} [NeZero q] (hq : 3 ≤ q) {χ χ' : DirichletCharacter ℂ q}
+    {ρ ρ' : ℂ} (h : InZeroRegion zfC1 χ ρ) (h' : InZeroRegion zfC1 χ' ρ') :
+    χ = χ' ∧ ρ = ρ' := by
+  have him := (zf_region_shape hq h).2.2.1
+  have him' := (zf_region_shape hq h').2.2.1
+  have hρ := zf_eq_ofReal_re him
+  have hρ' := zf_eq_ofReal_re him'
+  have hb := zf_region_core hq h
+  have hb' := zf_region_core hq h'
+  rw [him, abs_zero, zero_add] at hb
+  rw [him', abs_zero, zero_add] at hb'
+  have hz : LFunction χ (ρ.re : ℂ) = 0 := by rw [← hρ]; exact h.2.2
+  have hz' : LFunction χ' (ρ'.re : ℂ) = 0 := by rw [← hρ']; exact h'.2.2
+  have h1 : (ρ.re : ℂ) ≠ 1 := by rw [← hρ]; exact h.1
+  have h1' : (ρ'.re : ℂ) ≠ 1 := by rw [← hρ']; exact h'.1
+  obtain ⟨hχ, hβ⟩ := zf_core_unique h1 h1' hz hz' hb hb'
+  exact ⟨hχ, by rw [hρ, hρ', hβ]⟩
+
+/-- **Theorem 12.3 (Z1).** There is an absolute `c₁ > 0` such that, for every `q ⩾ 3`:
+every zero `(χ, ρ)` in `ℛ_q` (with `ρ ≠ 1`) has `χ` real and non-principal and `ρ` real and
+simple; and any two zeros in `ℛ_q`, over all characters mod `q`, are the same zero of the same
+character. Unconditional. -/
+theorem theorem12_3 : ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ (q : ℕ) [NeZero q], 3 ≤ q →
+    (∀ (χ : DirichletCharacter ℂ q) (ρ : ℂ), InZeroRegion c₁ χ ρ →
+      χ ≠ 1 ∧ χ ^ 2 = 1 ∧ ρ.im = 0 ∧ analyticOrderAt (LFunction χ) ρ = 1) ∧
+    (∀ (χ χ' : DirichletCharacter ℂ q) (ρ ρ' : ℂ), InZeroRegion c₁ χ ρ →
+      InZeroRegion c₁ χ' ρ' → χ = χ' ∧ ρ = ρ') :=
+  ⟨zfC1, zfC1_pos, fun _ _ hq =>
+    ⟨fun _ _ h => zf_region_shape hq h, fun _ _ _ _ h h' => zf_region_unique hq h h'⟩⟩
+
+/-- The data of a possible exceptional zero mod `q`: a real non-principal `χ₁` and a real
+simple zero `β₁ ∈ (0, 1)` with `β₁ ⩾ 1 - c / log q`. -/
+structure ExceptionalData (c : ℝ) (q : ℕ) [NeZero q] where
+  χ : DirichletCharacter ℂ q
+  β : ℝ
+  sq_eq_one : χ ^ 2 = 1
+  ne_one : χ ≠ 1
+  pos : 0 < β
+  lt_one : β < 1
+  isZero : LFunction χ β = 0
+  simple : analyticOrderAt (LFunction χ) β = 1
+  near : 1 - c / Real.log q ≤ β
+
+/-- **Z1, packaged.** For each `q ⩾ 3` there is an `Option (ExceptionalData c₁ q)` such that every
+zero `ρ ≠ 1` of every `L(s, χ)` mod `q` either has `Re ρ < 1 - c₁ / log(q max{1, |Im ρ|})` or is the
+recorded exceptional zero. The exceptional zero is not excluded. -/
+theorem exceptionalZero_option : ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ (q : ℕ) [NeZero q], 3 ≤ q →
+    ∃ E : Option (ExceptionalData c₁ q), ∀ (χ : DirichletCharacter ℂ q) (ρ : ℂ), ρ ≠ 1 →
+      LFunction χ ρ = 0 →
+        ρ.re < 1 - c₁ / Real.log (q * max 1 |ρ.im|) ∨ ∃ e ∈ E, χ = e.χ ∧ ρ = e.β := by
+  refine ⟨zfC1, zfC1_pos, fun q _ hq => ?_⟩
+  by_cases hex : ∃ (χ : DirichletCharacter ℂ q) (ρ : ℂ), InZeroRegion zfC1 χ ρ
+  · obtain ⟨χ, ρ, hR⟩ := hex
+    obtain ⟨hn, hsq, him, hsimp⟩ := zf_region_shape hq hR
+    have hρ := zf_eq_ofReal_re him
+    have hq' : (3 : ℝ) ≤ q := by exact_mod_cast hq
+    have hlogq : Real.log 2 ≤ Real.log q := Real.log_le_log (by norm_num) (by linarith)
+    have hlog2 := Real.log_two_gt_d9
+    have hnear : 1 - zfC1 / Real.log q ≤ ρ.re := by
+      have := hR.2.1
+      rwa [him, abs_zero, max_eq_left zero_le_one, mul_one] at this
+    have hsmall : zfC1 / Real.log q < 1 := by
+      rw [div_lt_one (by linarith)]; linarith [zfC1_le]
+    have hz : LFunction χ (ρ.re : ℂ) = 0 := by rw [← hρ]; exact hR.2.2
+    have hs : analyticOrderAt (LFunction χ) (ρ.re : ℂ) = 1 := by rw [← hρ]; exact hsimp
+    have hlt : ρ.re < 1 := lzeroFn_zero_re_lt_one χ ((lzeroFn_eq_zero_iff χ hR.1).mpr hR.2.2)
+    refine ⟨some ⟨χ, ρ.re, hsq, hn, by linarith, hlt, hz, hs, hnear⟩, fun χ' ρ' h1 hz' => ?_⟩
+    by_cases hR' : InZeroRegion zfC1 χ' ρ'
+    · obtain ⟨hχ, hρρ⟩ := zf_region_unique hq hR' hR
+      exact Or.inr ⟨_, rfl, hχ, by rw [hρρ]; exact hρ⟩
+    · left
+      by_contra hc
+      exact hR' ⟨h1, not_lt.mp hc, hz'⟩
+  · refine ⟨none, fun χ ρ h1 hz => Or.inl ?_⟩
+    by_contra hc
+    exact hex ⟨χ, ρ, h1, not_lt.mp hc, hz⟩
+
 end PsiQ2
