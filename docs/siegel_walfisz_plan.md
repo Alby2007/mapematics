@@ -1,12 +1,14 @@
 # Siegel–Walfisz: the blueprint (Brief 84)
 
-**Status (Brief 84):** `siegelWalfisz_obligation` is **open**. It is the only named
+**Status (Brief 85):** `siegelWalfisz_obligation` is **open**. It is the only named
 hypothesis of the current Chen endpoint for `2p + 1` and of the Bombieri–Vinogradov
 theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 built Stage P below, machine-checked and
 unconditional: P1–P5 as `perronDirichlet` (`Analytic/PerronDirichlet.lean`) and the
 rectangle residue lemma (`Analytic/RectangleResidue.lean`), and the stretch P6 as
 `perronPsiChi` (`Analytic/PerronPsiChi.lean`); see §41.2–§41.4 of
-`sg_character_large_sieve.md`. Nothing in it is about primes. Brief 85 starts Stage B.
+`sg_character_large_sieve.md`. Nothing in it is about primes. Brief 85 built B1 and B2
+of Stage B and the facts on `Re s > 1` (§42.1–§42.3), and replaced E1–E3's source with a
+paper derivation (§42.4); Brief 86 continues with B3–B5.
 
 This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
 (Koukoulopoulos), with the source extracted at the page in §41.1 of
@@ -56,8 +58,13 @@ Constants are written `∃ K, …` before the variables they are uniform in.
   non-principal `χ` mod `q` and `σ ⩾ σ₀ > 0`, `‖L χ s‖ ⩽ K(σ₀)·q·(‖s‖ + 2)`; partial
   summation from `‖Σ_{n⩽y} χ n‖ ⩽ q`, with `L χ` identified with the partial-summation
   continuation on `Re s > 0` (uniqueness of analytic continuation; `LFunction` is
-  entire for `χ ≠ 1`). Same for `(s − 1)·ζ(s)`.
-- B2 (`σ > 1`): `‖L χ s‖ ⩾ ζ(2σ)/ζ(σ) ⩾ (σ − 1)/(2σ)`, from the Euler product.
+  entire for `χ ≠ 1`). Same for `(s − 1)·ζ(s)`. **Built (Brief 85):** `LFunction_eq_Lps`,
+  `LFunction_norm_le_nonprincipal` (`K = 1 + 1/σ₀`), `sub_one_mul_riemannZeta_norm_le` and
+  `sub_one_mul_LFunction_one_norm_le` (`Analytic/LFunctionBounds.lean`).
+- B2 (`σ > 1`): `‖L χ s‖ ⩾ ζ(2σ)/ζ(σ) ⩾ (σ − 1)/(2σ)`, from the Euler product. **Built
+  (Brief 85)** in the stronger form `(σ − 1)/σ` as `LFunction_norm_ge_right`, with
+  `LFunction_norm_le_right`, `logDeriv_LFunction_norm_le`, `vmSum_eq` and `vmSum_le_pole`
+  (`Analytic/LFunctionRightHalf.lean`).
 - B3 (Lemma 8.6(b), mathlib `AnalyticOnNhd.sum_divisor_le`): centre `w₀ = 1 + η + it`,
   `η = 1/log(q(|t| + 2))`, radius `1/5`:
   `Σᶠ u, divisor (L χ) (closedBall w₀ (1/5)) u ⩽ K log(q(|t| + 2))`.

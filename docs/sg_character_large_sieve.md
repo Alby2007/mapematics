@@ -9871,6 +9871,69 @@ Bombieri–Vinogradov chains, and these are analytic lemmas on the way to one.
 
 ## §42 Brief 85 — Siegel–Walfisz, part 2: `L(s, χ)` on `Re s > 0`, uniform bounds, the half-plane `Re s > 1`
 
+### §42.1 The continuation by partial summation (WS1)
+
+`lean/PsiQ2/Analytic/LFunctionBounds.lean`. With `S_χ(m) = Σ_{1⩽n⩽m} χ(n)` (`charSum`):
+- `charSum_norm_le`: for non-principal `χ` mod `q ⩾ 1`, `‖S_χ(m)‖ ⩽ q` for every `m` (and
+  `charSum_real_norm_le` at a real length `⌊y⌋₊`). The constant is `q`, not `φ(q)`: the sum
+  over any `q` consecutive integers is the sum over `ZMod q`, which vanishes
+  (`MulChar.sum_eq_zero_of_ne_one`), and the remainder has at most `q − 1` terms.
+- `Lps χ s = Σ_{m⩾0} S_χ(m + 1)((m + 1)^{−s} − (m + 2)^{−s})`, the **discrete Abel form**
+  (option (a)). I chose it because it needs only the termwise bound
+  `‖n^{−s} − (n + 1)^{−s}‖ ⩽ ‖s‖ n^{−σ−1}` (mean value theorem, `lb_cpow_step_le`) and the
+  locally uniform limit theorem (`differentiableOn_tsum_of_summable_norm`), with no
+  differentiation under an integral sign. `differentiableOn_Lps`: complex-differentiable on
+  `Re s > 0`.
+- **The identification**, as built:
+  ```
+  theorem LFunction_eq_Lps {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
+      {s : ℂ} (hs : 0 < s.re) : DirichletCharacter.LFunction χ s = Lps χ s
+  ```
+  On `Re s > 1` both sides equal `LSeries ↗χ s` (`LFunction_eq_LSeries`, and Abel summation
+  of the partial sums with the boundary term `S_χ(N)(N + 1)^{−s} → 0`, `LSeries_eq_Lps`);
+  both are differentiable on the connected open half-plane; uniqueness of analytic
+  continuation (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, base point `2`)
+  finishes it. It did not need splitting.
+
+### §42.2 Upper bounds on `Re s ⩾ σ₀`, uniform in the modulus (WS2)
+
+Each constant is chosen before `q`, `χ` and `s` and depends only on `σ₀`:
+- `LFunction_norm_le_nonprincipal` (**B1**): `‖L(s, χ)‖ ⩽ K q (‖s‖ + 2)` for every `q ⩾ 1`,
+  non-principal `χ` mod `q`, `Re s ⩾ σ₀`; `K = 1 + 1/σ₀`, from
+  `‖Lps‖ ⩽ q‖s‖ Σ n^{−σ₀−1} ⩽ q‖s‖(1 + 1/σ₀)`.
+- `sub_one_mul_riemannZeta_norm_le`: `‖(s − 1)ζ(s)‖ ⩽ K (‖s‖ + 2)²` for `s ≠ 1`,
+  `Re s ⩾ σ₀`; `K = 2 + 1/σ₀`. The discrete analogue with `⌊y⌋` in place of `S_χ`: the
+  series `zetaReg s = Σ_m [(s − 1)(m+1)^{−s} − ((m+1)^{1−s} − (m+2)^{1−s})]` has terms of norm
+  at most `‖s − 1‖‖s‖(m+1)^{−σ−1}` (a second-order mean value bound, `zetaRegTerm_norm_le`).
+  On `Re s > 1` the bracket telescopes to `1`, so `1 + zetaReg = (s − 1)ζ(s)`; on `Re s > 0`
+  the identity holds with mathlib's entire `LFunctionTrivChar₁ 1` by uniqueness of
+  continuation on the (unpunctured) half-plane, which avoids the removable singularity at 1.
+- `sub_one_mul_LFunction_one_norm_le`: `‖(s − 1)L(s, χ₀)‖ ⩽ K q (‖s‖ + 2)²` with the same
+  `K`, from `LFunctionTrivChar_eq_mul_riemannZeta` and
+  `‖∏_{p∣q}(1 − p^{−s})‖ ⩽ ∏_{p∣q} p ⩽ q` (`lb_euler_factor_norm_le`).
+
+The exponents are the plan's. No statement here mentions `LSeries` on `Re s ⩽ 1`.
+
+### §42.3 The half-plane `Re s > 1` (WS3)
+
+`lean/PsiQ2/Analytic/LFunctionRightHalf.lean`; every modulus `q ⩾ 1` and every `χ`, principal
+included. `zetaSumReal σ = Σ n^{−σ}`, with `zetaSumReal σ ⩽ σ/(σ − 1)` and
+`(zetaSumReal σ : ℂ) = ζ(σ)`.
+- `LFunction_norm_ge_right` (**B2**): `‖L(s, χ)‖ ⩾ (σ − 1)/σ`. The constant is
+  `(σ − 1)/σ`, twice the plan's `(σ − 1)/(2σ)`. The proof is not the Euler product but
+  mathlib's `L(s, χ)·Σ μ(n)χ(n)n^{−s} = 1` (`LSeries.mul_mu_eq_one`), with the second factor
+  of norm at most `Σ n^{−σ}`.
+- `LFunction_norm_le_right`: `‖L(s, χ)‖ ⩽ Σ n^{−σ} ⩽ σ/(σ − 1)`.
+- `logDeriv_LFunction_norm_le`: `‖L′(s, χ)/L(s, χ)‖ ⩽ Σ Λ(n)n^{−σ}` (`vmSum`), stated for
+  `LFunction` and identified with the `LSeries` forms on a neighbourhood of `s`; and
+  `vmSum_eq`: `Σ Λ(n)n^{−σ} = −ζ′(σ)/ζ(σ)`.
+- `vmSum_le_pole` (and `neg_logDeriv_riemannZeta_le`, the same in the `ζ` form): there is an
+  absolute `K` with `Σ Λ(n)n^{−σ} ⩽ 1/(σ − 1) + K` for `1 < σ ⩽ 2`. With `h(s) = (s − 1)ζ(s)`
+  (mathlib's entire `LFunctionTrivChar₁ 1`), `−ζ′/ζ(σ) = 1/(σ − 1) − h′(σ)/h(σ)`, and `h′/h`
+  is continuous on `[1, 2]` because `h(1) ≠ 0` (`LFunctionTrivChar₁_apply_one_ne_zero`) and
+  `ζ(σ) ≠ 0` for `σ > 1`; a continuous function on a compact interval is bounded. `K` is not
+  explicit.
+
 ### §42.4 Stage E: the source search and a paper derivation of E3 (WS4)
 
 **The search, option (a).** I looked for an opened source that estimates `ψ(x, χ)` or
@@ -9970,4 +10033,17 @@ is absolute.
 *What this needs that is not yet built:* (Z1) (Brief 87) and (B4′), that is B3–B4 with Z1
 (Briefs 86–87). P1, P4–P6 are built (Brief 84). E4 then follows by orthogonality as in the
 plan, with the trivial bound when `q > e^{√log x}`.
+
+### §42.5 Audit and what is not claimed
+
+`Audit/ObligationAuditBrief85.lean` lists twelve headlines: `charSum_norm_le`,
+`differentiableOn_Lps`, `LFunction_eq_Lps`, `LFunction_norm_le_nonprincipal`,
+`sub_one_mul_riemannZeta_norm_le`, `sub_one_mul_LFunction_one_norm_le`,
+`LFunction_norm_ge_right`, `LFunction_norm_le_right`, `logDeriv_LFunction_norm_le`,
+`vmSum_eq`, `vmSum_le_pole` and `neg_logDeriv_riemannZeta_le`, each with no premises; no
+existing baseline line changes, and `siegelWalfisz_obligation` stays **open**. These are
+classical facts about `L`-functions, proved unconditionally; nothing about the distribution
+of primes follows from them by themselves, they are a formalisation and not new, and nothing
+here is about Sophie Germain primes. `gen_endpoints` gets no new row (analytic lemmas, not
+endpoints).
 

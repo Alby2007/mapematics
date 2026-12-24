@@ -16,13 +16,13 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 84**: the proof of Siegel–Walfisz has
-begun. Perron's formula for Dirichlet series and the residue lemma for
-rectangles are machine-checked, unconditionally; `siegelWalfisz_obligation`
-remains open (blueprint:
+The latest frozen brief is **Brief 85**, the second step of the proof of
+Siegel–Walfisz: `L(s, χ)` on `Re s > 0` by partial summation, with bounds
+uniform in the modulus, and the half-plane `Re s > 1`, machine-checked and
+unconditional; `siegelWalfisz_obligation` remains open (blueprint:
 [`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)). The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
-tag is `brief-84`; tags are
+tag is `brief-85`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the

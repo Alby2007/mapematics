@@ -563,6 +563,17 @@ and proves the simple-pole value `2πi`, the vanishing for poles of order
 `Mathlib.NumberTheory.LSeries.Dirichlet`. `Audit/ObligationAuditBrief84.lean`
 lists the seven headlines for the obligation audit.
 
+Brief 85 adds two more, again unconditional. `LFunctionBounds.lean` proves the
+character-sum bound `charSum_norm_le`, defines the discrete Abel form `Lps`
+and proves it differentiable on `Re s > 0` and equal to mathlib's `LFunction`
+there (`LFunction_eq_Lps`, uniqueness of analytic continuation), then the
+uniform bounds `LFunction_norm_le_nonprincipal`,
+`sub_one_mul_riemannZeta_norm_le` (through the regularised series `zetaReg`)
+and `sub_one_mul_LFunction_one_norm_le`. `LFunctionRightHalf.lean` covers
+`Re s > 1`: `LFunction_norm_le_right`, `LFunction_norm_ge_right`,
+`logDeriv_LFunction_norm_le`, `vmSum_eq` and `vmSum_le_pole`.
+`Audit/ObligationAuditBrief85.lean` lists the twelve headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

@@ -1145,6 +1145,15 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5am Bridge note (2026-12-24, Brief 85)
+
+Brief 85 continues the proof of `siegelWalfisz_obligation` with the first half of Stage B
+(`docs/siegel_walfisz_plan.md`): `L(s, χ)` identified with its partial-summation continuation
+on `Re s > 0`, polynomial bounds uniform in the modulus, and the lower bound and
+log-derivative bounds on `Re s > 1` (§42 of `docs/sg_character_large_sieve.md`). It also
+records a paper derivation for Stage E. All unconditional; the obligation stays open.
+Pointer note only.
+
 ### 4.5al Bridge note (2026-12-24, Brief 84)
 
 Brief 84 begins the proof of `siegelWalfisz_obligation`, the only open input of the Chen

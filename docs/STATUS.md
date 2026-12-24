@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 84.
+Sophie Germain paper. It is a living document, current at Brief 85.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -11,14 +11,14 @@ extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
 `Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and the
-files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief84.lean`) and
+files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief85.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-320 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+332 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -96,6 +96,16 @@ sums; none is a distribution estimate.
   lemma for rectangles, with explicit principal parts. These are the first
   steps of the proof of Siegel–Walfisz (`docs/siegel_walfisz_plan.md`);
   `siegelWalfisz_obligation` remains open.
+- `LFunction_eq_Lps`, `LFunction_norm_le_nonprincipal`,
+  `sub_one_mul_riemannZeta_norm_le`, `sub_one_mul_LFunction_one_norm_le`
+  (`Analytic/LFunctionBounds.lean`, Brief 85): mathlib's `L(s, χ)` equals the
+  partial-summation continuation on `Re s > 0` for non-principal `χ`, and
+  polynomial bounds for `L(s, χ)`, `(s − 1)ζ(s)` and `(s − 1)L(s, χ₀)` on
+  `Re s ⩾ σ₀ > 0`, uniform in the modulus; `LFunction_norm_ge_right`,
+  `logDeriv_LFunction_norm_le`, `vmSum_le_pole`
+  (`Analytic/LFunctionRightHalf.lean`): `‖L(s, χ)‖ ⩾ (σ − 1)/σ`,
+  `‖L′/L(s, χ)‖ ⩽ −ζ′(σ)/ζ(σ) ⩽ 1/(σ − 1) + K` on `Re s > 1`. Stage B of the
+  Siegel–Walfisz blueprint, first half; the obligation remains open.
 - `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
   Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
   `gaussSumNormPrimitive_obligation`, from mathlib's

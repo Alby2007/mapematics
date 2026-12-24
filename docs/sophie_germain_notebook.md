@@ -3028,6 +3028,24 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 85 — Siegel–Walfisz, part 2: `L(s, χ)` on `Re s > 0`, uniform bounds, and `Re s > 1`
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** The first half of Stage B of
+the blueprint is machine-checked, without the functional equation:
+- `LFunction_eq_Lps` (`Analytic/LFunctionBounds.lean`): for non-principal `χ` mod `q`,
+  mathlib's `L(s, χ)` equals the partial-summation continuation on `Re s > 0`;
+- the uniform upper bounds on `Re s ⩾ σ₀ > 0`: `‖L(s, χ)‖ ⩽ (1 + 1/σ₀) q (‖s‖ + 2)`, and
+  `(2 + 1/σ₀)(‖s‖ + 2)²` for `(s − 1)ζ(s)` (times `q` for the principal character);
+- on `Re s > 1` (`Analytic/LFunctionRightHalf.lean`): `‖L(s, χ)‖ ⩾ (σ − 1)/σ`,
+  `‖L(s, χ)‖ ⩽ σ/(σ − 1)`, `‖L′/L(s, χ)‖ ⩽ −ζ′(σ)/ζ(σ) ⩽ 1/(σ − 1) + K` on `(1, 2]`.
+
+Also: no opened source proves the Stage E estimate by a shift into the zero-free region, so
+§42.4 of `sg_character_large_sieve.md` gives a paper derivation, which Brief 88 will
+formalise. The honesty frame: these are classical facts about `L`-functions, and nothing
+about the distribution of primes follows from them by themselves. They are a formalisation,
+not new. Nothing here is about Sophie Germain primes, and the Brun survivor bound remains the
+only unconditional lower-bound result.
+
 ## Brief 84 — Siegel–Walfisz, part 1: Perron's formula for Dirichlet series and the residue lemma
 
 **Unconditional, and `siegelWalfisz_obligation` stays open.** The proof of the
