@@ -9554,3 +9554,231 @@ narrow rule for an open obligation provable in under about 150 lines:
   about dependencies, and mathlib's route needs no hypothesis. The registered statement
   is unchanged. The audit's only change to an existing baseline line is this
   obligation's status, open → proved. No other obligation changes status.
+
+## §41 Brief 84 — Siegel–Walfisz, part 1: the source, the blueprint, Perron for Dirichlet series, residues on rectangles
+
+### §41.1 The source at the page (WS0)
+
+GSM 203 (Koukoulopoulos, author's preliminary version, `tmp/koukoulopoulos.pdf`); book
+pages, zero-based PDF index = book page + 10. Every statement below was read at the page
+in this brief and is transcribed from the printed text (the PDF's mathematical symbols
+are partly lost in text extraction; the transcription restores them from the layout and
+the surrounding text, without paraphrasing the content). Nothing here is cited from
+memory.
+
+**1. Lemma 7.1, Theorem 7.2, (7.2) (p. 71) and the proof of Theorem 7.2 (pp. 78–80).**
+
+- *Lemma 7.1.* Uniformly for `y > 0`, `α > 0` and `T ⩾ 1`,
+  `(1/2πi)∫_{Re s = α, |Im s| ⩽ T} y^{-s}/s ds` equals
+  `1_{0<y<1} + O(y^{-α}/max{1, T|log y|})` if `y ≠ 1`, and `1/2 + O(α/T)` if `y = 1`.
+  (In the project: `perron_lemma`, constant 2, and `perronMean_one_sub_half`,
+  `‖perronMean 1 α T − 1/2‖ ⩽ α/(πT)`, Brief 61.)
+- *(7.2).* If `Σ_{n⩾1} |f(n)|/n^α` converges for some `α > 0`, then
+  `Σ_{n<x} f(n) + ½·1_{x∈ℕ} f(x) = (1/2πi)∫_{Re s=α, |Im s|⩽T} F(s) x^s/s ds + O(x^α·R)`,
+  `R = Σ_{n⩾1} |f(n)|/(n^α max{1, T|log(x/n)|})`.
+- *Theorem 7.2.* Let `f` have Dirichlet series `F(s) = Σ f(n)/n^s`. Assume there are
+  constants `A, C ⩾ 0` and `θ ⩾ −1` with `|f(n)| ⩽ C n^θ (1 + log n)^A` (`n ∈ ℕ`). For
+  `x, T ⩾ 2` and `α ⩾ θ + 1 + 1/log x`,
+  `Σ_{n⩽x} f(n) = (1/2πi)∫_{Re s=α, |Im s|⩽T} F(s) x^s/s ds + O(x^α (log x)^{A+1}/T + x^{α−1}(log x)^A)`;
+  the implied constant depends at most on `A`, `C` and `θ`.
+- *The proof (pp. 79–80).* From the growth bound and (7.2),
+  `Σ_{n⩽x} f(n) = (1/2πi)∫ F(s)x^s/s ds + O(x^α E + x^θ (log x)^A)` — the last term is the
+  half term `½ f(x)` — with
+  `E = Σ_n n^θ(1+log n)^A/(n^α max{1, T|log(x/n)|}) ⩽ Σ_{n⩾1} (1+log n)^A/(n^{1+1/log x} max{1, T|log(x/n)|})`.
+  **This is the only place `α ⩾ θ + 1 + 1/log x` is used** (`n^{θ−α} ⩽ n^{−1−1/log x}`);
+  `θ ⩾ −1` is used only so that `x^θ ⩽ x^{α−1}` absorbs the half term. The split:
+  `E₁`: `|x − n| ⩽ 1`, `E₁ ≪ (log x)^A/x`; `E₂`: `1 < |x − n| ⩽ x/T` (nonempty only
+  for `x ⩾ T`), `E₂ ≪ (x/T)·(log x)^A/x`; `E₃`: `max{1, x/T} < |x − n| ⩽ x/2`, with
+  `|log(x/n)| ≍ |n − x|/x` (Taylor), and a dyadic count `2^j ⩽ |x − n| < 2^{j+1}` giving
+  `E₃ ≪ (log x)^{A+1}/T`; `E₄`: `|x − n| > x/2`, where `|log(x/n)| ≫ 1`, so
+  `E₄ ≪ T^{-1} Σ_{n⩾1} (1+log n)^A/n^{1+1/log x} ≪_A (log x)^{A+1}/T` (Euler–Maclaurin,
+  or the blocks `n ∈ [x^j, x^{j+1})`). Total: `E ≪ (log x)^{A+1}/T + (log x)^A/x`.
+- **Hypotheses.** The statement of Theorem 7.2 lists every hypothesis its proof uses; the
+  brief's draft headline (`0 ⩽ A`, `0 ⩽ C`, `−1 ⩽ θ`, the growth bound for `n ⩾ 1`,
+  `2 ⩽ x`, `2 ⩽ T`, `θ + 1 + 1/log x ⩽ α`) is the book's statement exactly, with the
+  constant chosen before `f`, `x`, `T` and `α`. The book's sum `Σ_{n⩽x}` includes `n = x`
+  for integer `x`; the half term is the difference from (7.2). No hypothesis is missing,
+  so the WS2 stop rule does not trigger.
+
+**2. The contour shifts.**
+
+- *Chapter 5 (pp. 57–59), (5.12)–(5.14):* the segment `C₁ = [α − iT, α + iT]` is deformed
+  to `C₂ + C₃ + C₄` with `C₂ = [α − iT, β − iT]`, `C₃ = [β − iT, β + iT]`,
+  `C₄ = [β + iT, α + iT]`, `β < α`, `T` chosen so that `F` has no singularity on
+  `Im s = ±T` nor on `Re s = β`; Cauchy's residue theorem gives
+  `(1/2πi)∫_{C₁} = Σ_{2⩽j⩽4}(1/2πi)∫_{C_j} + Σ_w res_{s=w} F(s)x^s/s` over the poles
+  in the open rectangle. Remark 5.3 (p. 60) records poles of any order `m` of `F(s)/s` and
+  the residue `x^w(c_{w,m−1}(log x)^{m−1} + … + c_{w,0})`.
+- *Proof of Theorem 5.1 (p. 85), the rigorous version for `ζ`:* (8.1) is Theorem 7.2 at
+  `α = 1 + 1/log x`; the rectangle has corners `1 + 1/log x ± iT` and `−2N − 1 ± iT`,
+  `N` a large integer. Poles crossed: `s = 1` (residue `x`); each nontrivial zero `ρ` of
+  multiplicity `m` (residue `−m x^ρ/ρ`); `s = 0` (residue `−log 2π`, a simple pole since
+  `ζ(0) ≠ 0`); the trivial zeros `s = −2n`, `n ⩽ N` (residue `x^{−2n}/(2n)`, simple).
+  `T` is first assumed to satisfy `|T − γ| ⩾ 1/log T` for all zeros, then the general `T`
+  follows by pigeonhole (`≪ log T` zeros with `T ⩽ γ ⩽ T + 1`, so some
+  `T' ∈ [T, T + 1]` is `1/log T`-far from all `γ`) and Lemma 8.2(b). The horizontal
+  sides `L_{±1}` are bounded through Lemma 8.2: `(ζ'/ζ)(s) ≪ log² T` for `σ ⩾ −1`, and
+  `≪ log T` for `σ ⩽ −1`; the far-left side `L₀` (at `σ = −2N − 1`) is `o_N(1)` as
+  `N → ∞`, using `(ζ'/ζ)(s) ≪ log|s|` there.
+- *Proof of Theorem 11.3 (pp. 114–115):* reduce to primitive `χ` by (11.6)–(11.7) at a
+  cost `O((log q)(log x))`; reduce to `|T − γ| ⩾ 1/log x` "as in the proof of (5.11)";
+  apply Theorem 7.2 at `α = 1 + 1/log x`; **then replace `x^s/s` by `(x^s − 1)/s`**, at a
+  cost `O(1/(Tn log n))` per `n ⩾ 2` by Lemma 7.1, "due to the potential presence of zeroes
+  of `L(s, χ)` at or close to `s = 0`"; move the contour to `Re s = −N − 1/2`, picking up
+  the zeros of `L(s, χ)` (and `s = 1` if `χ = 1`), with Lemma 11.4 (`χ ≠ 1`) or Lemma 8.2
+  (`χ = 1`) on the new contour; "We leave the details as an exercise."
+- **Poles of order two or more.** None occurs in the book's shifts. `−L′/L` has only
+  simple poles (residue minus the multiplicity at a zero, plus one at `s = 1` for
+  `χ = 1`); after the replacement `(x^s − 1)/s` the second factor is entire, so every pole
+  of the integrand is simple. The replacement exists precisely to avoid the double pole
+  at `s = 0` that `x^s/s` would create when `L(0, χ) = 0` (the even characters,
+  `a = 0`). For `ζ`, `ζ(0) ≠ 0` and the pole at `0` is simple. A higher-order residue
+  lemma is therefore not needed by the book's route; WS3 proves it anyway (it is a
+  telescoping primitive and costs little), so later briefs are free to keep `x^s/s`.
+
+**3. The statements on the route, with quantifiers.**
+
+- *Theorem 11.1 (p. 111).* `χ` primitive, non-principal: `L(s, χ)` and `ξ(s, χ)`
+  continue to entire functions, and `ξ(s, χ) = ε(χ)·ξ(1 − s, \bar χ)` for all `s ∈ ℂ`,
+  with the root number `ε(χ) = G(χ)/(i^a √q)`, `|ε(χ)| = 1`.
+- *Lemma 11.2 (p. 113).* `χ` non-principal mod `q`, `j ∈ ℤ_{⩾0}`, `s = σ + it` with
+  `1/2 ⩽ σ ⩽ 2`: `|L^{(j)}(s, χ)| ≪_j Q^{max{0, 1−σ}}(log Q)^{j+1}`, `Q = q(|t| + 2)`.
+  Proof: trivial bound for `n ⩽ N`, partial summation with Pólya–Vinogradov for `n > N`,
+  `N = 1 + |s|√q log q`.
+- *Lemma 11.4 (p. 114).* `χ` primitive non-principal mod `q ⩾ 3`, `a` as in (11.3); all
+  implied constants absolute; zeros with multiplicity. (a) `≪ log q(|t| + 1)` nontrivial
+  zeros with `|γ − t| ⩽ 1`. (b) If `|s − z| ⩾ 1/2` for all trivial zeros `z`, then
+  `(L′/L)(s, χ) = Σ_{|γ−t|⩽1} 1/(s − ρ) + O(log q(|s| + 1))`.
+- *Theorem 11.3 (p. 114).* For `x ⩾ T ⩾ 2` and `χ` mod `q`:
+  `ψ(x, χ) = 1_{χ=χ₀} x − Σ_{|γ|⩽T} (x^ρ − 1)/ρ + O(x log²(xq)/T)` (11.5).
+- *Lemma 8.2 (p. 84).* `s = σ + it`. (a) `≪ log(|t| + 2)` nontrivial zeros of `ζ` with
+  `|γ − t| ⩽ 1`. (b) If `|s + 2n| ⩾ 1/2` for all `n ∈ ℕ`:
+  `(ζ′/ζ)(s) = −1/(s − 1) + Σ_{|γ−t|⩽1} 1/(s − ρ) + O(log(|s| + 2))`.
+- *Lemma 8.5 (p. 89, Borel–Carathéodory).* `f(z) = Σ c_n z^n` analytic in `|z| ⩽ R`,
+  `f(0) = 0`, `Re f(z) ⩽ M` on `|z| = R`: `|c_n| ⩽ 8M/R^n` (`n ⩾ 1`), and
+  `|f^{(k)}(z)| ⩽ 8k!M/(δ^{k+1}R^k)` for `|z| ⩽ (1 − δ)R`.
+- *Lemma 8.6 (p. 90).* `g` analytic in `|z| ⩽ 4R`, `g(0) ≠ 0`, `z₁, …, z_k` its zeros in
+  `|z| ⩽ 2R` with multiplicity. (a) If `|g(z)| ⩽ e^M|g(0)|` on `|z| = 4R`, then
+  `|g′/g(z) − Σ_{ℓ⩽k} 1/(z − z_ℓ)| ⩽ 16M/R` for `|z| ⩽ R`. (b) If `|g(z)| ⩽ e^M|g(0)|` on
+  `|z| = 2R`, then `#{ℓ : |z_ℓ| ⩽ R} ⩽ 2M` (8.8). (Part (b) via a Blaschke-type product,
+  following [146, Lemma 6.1]; Jensen's formula is named as an alternative.)
+- *Lemma 12.2 (p. 119).* `χ` mod `q`, `s = σ + it`, `σ ∈ (1, 2]`, `Z` a sublist (with
+  repetition) of the nontrivial zeros with `|γ − t| ⩽ 1`:
+  `−Re (L′/L)(s, χ) ⩽ Re(1_{χ=χ₀}/(s − 1)) − Σ_{ρ∈Z} Re(1/(s − ρ)) + O(log(q|t| + 2q))`.
+  Proof: (12.1) passes to the primitive character at cost `O(log q)`, then Lemma 8.2(b)
+  or 11.4(b), dropping zeros since `Re(1/(s − ρ)) ⩾ 0` for `σ > 1`.
+- *Theorem 12.3 (p. 119).* `q ⩾ 3`, `Z_q(s) = ∏_{χ mod q} L(s, χ)`. An absolute
+  `c₁ > 0` exists such that the region `σ ⩾ 1 − c₁/log(qτ)`, `τ = max{1, |t|}` (12.2),
+  contains at most one zero of `Z_q`; if it exists it is a real simple zero
+  `β₁ ∈ [1 − c₁/log q, 1]` of `L(s, χ₁)` for a real non-principal `χ₁` mod `q`.
+- *Theorem 12.4 (p. 121).* An absolute `c₂ > 0` exists with
+  `ψ(x; q, a) = x/φ(q) − χ₁(a)x^{β₁}/φ(q) + O(x e^{−c₂√log x})`, uniformly for
+  `x ⩾ q ⩾ 3` and `(a, q) = 1`; the `β₁` term is present only if the exceptional zero
+  of Theorem 12.3 exists. Proof (pp. 121–122): orthogonality (10.5), (11.5), and
+  Theorem 12.3; `q ⩽ e^{√log x}` may be assumed (else the trivial bound).
+- *Theorem 12.5 (Landau, p. 123).* `χ₁` mod `q₁`, `χ₂` mod `q₂` real non-principal, not
+  induced by the same primitive character, with real zeros `β₁`, `β₂`: an absolute `c > 0`
+  with `min{β₁, β₂} ⩽ 1 − c/log(q₁q₂)`. Proof: "a simple modification of the last part of
+  the proof of Theorem 12.3 … left as an exercise".
+- *Corollary 12.6 (p. 123).* For primitive `χ_j` mod `q_j` of strictly increasing moduli
+  with `L(β_j, χ_j) = 0`, `β_j > 1 − c/log q_j`: if `c` is small enough,
+  `q_{j+1} > q_j^{100}`.
+- *Corollary 12.7 (Page, p. 124).* An absolute `c > 0`: among all real primitive
+  characters of conductor `⩽ Q` at most one has a real zero `β > 1 − c/log Q`.
+- *Theorem 12.8 (p. 124).* `χ` non-principal real mod `q`: `L(1, χ) ≫ 1/(√q log² q)`;
+  in particular an absolute `c > 0` with `L(σ, χ) ≠ 0` for `σ > 1 − c/(q^{1/2} log⁴ q)`.
+  Effective. Proof: `(1 ∗ χ)(n) ⩾ 0`, `(1 ∗ χ)(n²) ⩾ 1`, the smoothed sum
+  `Σ (1∗χ)(n)(1 − n/x)`, Pólya–Vinogradov, `x = c q (log q)^4`.
+- *Theorem 12.9 (Siegel, p. 125).* For `ε > 0` there is `c(ε) > 0` with `L(σ, χ) ≠ 0`
+  for `σ > 1 − c(ε)q^{−ε}`, for all real primitive non-principal `χ` mod `q`, with the
+  possible exception of one character `χ₁` mod `q₁`.
+- *Theorem 12.10 (Siegel, p. 127).* For `ε > 0` there is `c(ε) > 0`, "that cannot be
+  computed effectively", with `L(σ, χ) ≠ 0` for `σ > 1 − c(ε)q^{−ε}`, for all real
+  non-principal `χ` mod `q` (imprimitive ones through (11.2)).
+- *Theorem 12.1 (p. 118).* For `A > 0` there is an absolute `c > 0` such that for
+  `1 ⩽ q ⩽ (log x)^A` and `a ∈ (ℤ/qℤ)^*`, `π(x; q, a) = li(x)/φ(q) + O_A(x e^{−c√log x})`.
+  Proof (p. 127): "Combining Siegel's theorem with Theorem 12.4"; "Theorems 12.4 and 12.8
+  establish Theorem 12.1 uniformly for all moduli `q ⩽ (log x)(log log x)^{−8}`."
+
+**4. The Gamma factor.** Where it enters:
+- Lemma 11.4's proof (p. 114): "By the functional equation of `L(s, χ)` and
+  Exercise 1.12(a), this 'polynomial growth' of `L(s, χ)` in `q(|s| + 1)` can be extended
+  to the half-plane `Re(s) ⩾ −10`", needed because Lemma 8.6 is applied on disks of radius
+  `4R = 12` around `2 + it`; and for `σ ⩽ −10`, `(L′/L)(s, χ) = −(L′/L)(1 − s, \bar χ) + O(log(q(|s| + 1)))`.
+- Lemma 8.2's proof (p. 91), (8.9): `(ζ′/ζ)(s) = −(ζ′/ζ)(1 − s) − log|1 − s| + O(1)` for
+  `σ ⩽ −1`, by the functional equation and Exercise 1.12(b).
+- Exercise 1.12 (p. 24, Stirling): for fixed `δ > 0`, `|s| ⩾ 1`, `|arg s| ⩽ π − δ`:
+  (a) `|Γ(s)| ≍_δ |s|^{σ−1/2} e^{−σ−|t arg(s)|}`; (b) `(Γ′/Γ)(s) = log s − 1/(2s) + O_δ(1/|s|²)`.
+- Exercise 11.1 (p. 115, the convexity bound for `L` in `σ ⩾ −C`), used by Goldfeld's
+  argument (item 5) and itself resting on Theorem 6.2 and Stirling.
+
+What the pinned mathlib has for complex `Γ` (checked by reading the files):
+`Mathlib/Analysis/SpecialFunctions/Stirling.lean` is Stirling's formula **for `n!` only**
+(`Stirling.stirlingSeq`, `tendsto_stirlingSeq_sqrt_pi`, `le_factorial_stirling`);
+`Gamma/Basic.lean` and `Gamma/Beta.lean` give `Complex.Gamma`, the recurrence, the
+reflection formula, the Euler limit `GammaSeq`, and
+`Complex.norm_Gamma_le_norm_Gamma_add_one`, `Complex.norm_Gamma_le_norm_Gamma_add_of_one_le_re`;
+`Gamma/Digamma.lean` defines `Complex.digamma = logDeriv Gamma` with the recurrence
+(`Complex.digamma_apply_add_nat`) and reflection (`Complex.digamma_one_sub`) but **no asymptotic**;
+`Gamma/Deligne.lean` gives `Complex.Gammaℝ`, `Complex.Gammaℂ`, `Complex.Gammaℝ_div_Gammaℝ_one_sub`
+(`Gammaℝ s/Gammaℝ (1 − s) = Gammaℂ s · cos(πs/2)`) and `inv_Gammaℝ_one_sub`. **Complex
+Stirling — `|Γ(σ + it)|` in `|t|`, or `Γ′/Γ(s) = log s + O(1/|s|)` — is absent.**
+
+*Resolution on paper.* The Gamma factor is needed only to the left of `Re s = 0`, and
+the route can be arranged never to go there (this is a derivation, not a citation):
+
+1. *Zero counting and the partial-fraction formula near `Re s = 1`.* Apply Lemma 8.6 to
+   `g(z) = L(w₀ + z, χ)` with centre `w₀ = 1 + η + it`, `η = 1/log(q(|t| + 2))`, and a
+   fixed radius `R = 1/5`, so `4R = 4/5` and the disk `|z| ⩽ 4R` lies in
+   `σ ⩾ 1/5 + η > 0`. There `|L(s, χ)| ≪ q(|s| + 2)` by partial summation (non-principal
+   `χ`; `(s − 1)ζ(s)` similarly), with no functional equation, and
+   `|L(w₀, χ)| ⩾ ζ(2(1 + η))/ζ(1 + η) ≫ η`. So `M = O(log q(|t| + 2))`, and Lemma 8.6
+   gives `≪ log q(|t| + 2)` zeros within `1/5` of `w₀` and
+   `(L′/L)(s, χ) = Σ_{|ρ−w₀|⩽2/5} 1/(s − ρ) + O(log q(|t| + 2))` for `|s − w₀| ⩽ 1/5`.
+   This covers Lemma 12.2 (`σ ∈ (1, 2]`), hence Theorem 12.3 and Landau's Theorem 12.5,
+   whose proofs use only `σ > 1`.
+2. *A partial shift instead of the full explicit formula.* For Theorem 12.4, shift the
+   Perron contour only to `σ₁ = 1 − c₁/(2 log(qT))`, inside the zero-free region (12.2):
+   the only poles crossed are `s = 1` (for `χ₀`) and the exceptional `β₁`. On
+   `Re s = σ₁` and on the horizontal sides, item 1 with the zero-free region gives
+   `(L′/L)(s, χ) ≪ log²(qT)` once `T` avoids the ordinates of zeros by `≫ 1/log(qT)`
+   (pigeonhole as on p. 86, using the zero count of item 1). With `T = e^{√log x}` and
+   `q ⩽ e^{√log x}` this gives Theorem 12.4's error `x e^{−c√log x}`. This is the same
+   method as the book's, stopped at `σ₁` instead of `−N − 1/2`.
+3. *Goldfeld's argument with a shorter shift.* Shift to `Re s = −1/2` instead of `−1`, so
+   `F(s + 1)` is needed only at `Re = 1/2`, where `|F| ≪ (q|t|)^{O(1)}` by partial
+   summation; the price is `x^{−1/2}` instead of `x^{−1}`, absorbed by taking
+   `x = c₂ q^{2c₁}`.
+
+So the Gamma factor, the survey's named hardest step, is not needed at all on this route,
+and no complex Stirling is formalised. The book's full explicit formula (Theorem 11.3)
+is then not on the critical path; WS4's first line of it is still built, since
+Theorem 12.4 starts from the same Perron step.
+
+**5. Goldfeld's argument for Theorem 12.9 (pp. 125–126).** It uses
+`F(s) = ζ(s)L(s, χ₁)L(s, χ)L(s, χχ₁)`, the Dedekind zeta function of the biquadratic
+field `ℚ(√(ε q), √(ε₁ q₁))` (footnote 2, p. 126), with coefficients
+`f = 1 ∗ χ ∗ χ₁ ∗ χχ₁ ⩾ 0` ("the easiest way to see this is by examining the logarithm of
+its Dirichlet series"), a smooth `Φ` with `1_{[0,1]} ⩽ Φ ⩽ 1_{[0,2]}`, the sum
+`S = Σ f(n)Φ(n/x)/n^{β₁}` with `S ⩾ 1`, Mellin inversion (Exercise 7.2(d)), the single
+pole at `s = 1 − β₁` (since `F(β₁) = 0`), a shift to `Re s = −1` with Exercise 11.1 and
+`|Φ̂(−1 + it)| ≪ (1 + |t|)^{−c₁−2}` (Exercise 7.2(c)), Lemma 11.2 for `L(1, χ₁)`,
+and (12.11) `L(1, χ₁) ⩽ L′(σ, χ₁)(1 − β₁)`, `L′(σ, χ₁) ≪ log² q₁` for
+`σ ⩾ 1 − 1/log q₁`.
+What mathlib offers: `NumberField.dedekindZeta` (`NumberTheory/NumberField/DedekindZeta.lean`)
+with its residue at `s = 1`, but no identification with a product of Dirichlet
+`L`-functions; `quadraticChar`, `jacobiSym`, `ZMod.χ₄`, `ZMod.χ₈`, but no general
+Kronecker symbol as a `DirichletCharacter`; `ArithmeticFunction.LSeries_mul` / `LSeries_convolution`
+(`LSeries/Convolution.lean`) for products of `L`-series. **The positivity must be proved by
+hand from multiplicativity**: at a prime `p` the local factor is
+`∏_{ε∈{1, a, b, ab}} (1 − εX)^{−1}` with `a = χ(p)`, `b = χ₁(p) ∈ {0, ±1}`, and the four
+cases (`a = b = 1`: `(1 − X)^{−4}`; `{a, b} = {1, −1}` or `a = b = −1`: `(1 − X²)^{−2}`;
+`a = 0` or `b = 0`: `(1 − X)^{−1}(1 − cX)^{−1}` with `c ∈ {0, ±1}`) all have nonnegative
+coefficients. The routes need only real characters as `DirichletCharacter`s with values
+in `{0, ±1}`, not their identification with Kronecker symbols.
+
+**Inputs not listed in the survey.** Two were found: the Pólya–Vinogradov inequality
+(Lemma 11.2 and Theorem 12.8; the project does not have it, and the trivial bound
+`|Σ_{n⩽y} χ(n)| ⩽ q` suffices for item 4's route at the cost of `q` in place of
+`√q log q`, harmless for `q ⩽ (log x)^A`), and the smooth Mellin pair of Exercise 7.2
+(Goldfeld). Both are recorded in the blueprint.
