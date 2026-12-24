@@ -73,7 +73,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 38 | exact | source implies paper (P₂ proviso) | [3, Thm 25.11] as reproduced by GLSU 2020, Thm 6; was related only until Brief 92 (§3.1.1) |
 | Theorem 39 | exact | — | |
 | Theorem 40 | exact | — | |
-| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1) |
+| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` mapped as a consequence since Brief 93 |
 
 **Counts, Lean against paper (47 items).** exact 46; Lean stronger 1; Lean
 weaker 0; different 0; unmapped 0.
@@ -219,11 +219,29 @@ paper.
   provided "at most two prime factors" means P₂, counted with multiplicity, the
   standard sense for Chen-type theorems. This is to be confirmed in the primary
   source, [3] *Opera de Cribro*, Theorem 25.11.
-- **The converse fails.** The Lean endpoint proves infinitude only. It does
+- **The converse fails (Brief 92; superseded in part by Brief 93, below).** The Lean endpoint proves infinitude only. It does
   not prove the count (B/31) t/(log t)², and it does not prove that the prime
   factors of 2p + 1 exceed t^{3/11}.
 - **Primary source.** *Opera de Cribro* was not available to the builder and
   was not opened. Theorem 25.11 is known here only as GLSU reproduce it.
+- **Brief 93: the count is formalised.** `PsiQ2.ChenCount.chenCount_lower`
+  (no premises) proves, for all large X, that at least
+  K·X/(log X)² primes p ∈ (X, 2X] have Ω(2p + 1) ≤ 2, with every prime factor of
+  2p + 1 at least X^{1/10}. The constant K = vConst·2e^γ/1600 is an explicit closed
+  form (about 3.6 × 10⁻⁸, tiny). The threshold X₀ is ineffective (Siegel–Walfisz).
+  `chenCount_lower_plain` drops the size condition, and `chenCountUpTo_lower`
+  gives the cumulative form, vConst·2e^γ/6400 · X/(log X)² primes p ≤ X. So the
+  Lean statement now matches the source's conclusion in kind: a lower bound of
+  order t/(log t)² for the count. It differs in three ways:
+  - the window is dyadic, (X, 2X], not p ≤ t (the cumulative corollary covers
+    p ≤ X);
+  - the constant is smaller than (B/31)·W(2), and no attempt is made to match it;
+  - the size condition is X^{1/10}, weaker than the source's t^{3/11}, which is
+    not formalised.
+
+  The relation (source implies the Lean statements, with the multiplicity
+  proviso) is unchanged. The "infinitude only" statements above, and in
+  `docs/corrections.md` (Brief 92), are superseded by Brief 93 to this extent.
 
 ### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
 

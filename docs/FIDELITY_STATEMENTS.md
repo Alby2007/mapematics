@@ -1584,6 +1584,53 @@ theorem PsiQ2.infinite_prime_almostPrime_two_mul_add_one :
   {p | Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)}.Infinite
 ```
 
+Lean, consequence: `PsiQ2.ChenCount.chenCount_lower`
+
+```lean
+theorem PsiQ2.ChenCount.chenCount_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑(PsiQ2.ChenCount.chenCountRough X)
+```
+
+Lean, consequence: `PsiQ2.ChenCount.chenCount_lower_plain`
+
+```lean
+theorem PsiQ2.ChenCount.chenCount_lower_plain :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑(PsiQ2.ChenCount.chenCount X)
+```
+
+Lean, consequence: `PsiQ2.ChenCount.chenCountUpTo_lower`
+
+```lean
+theorem PsiQ2.ChenCount.chenCountUpTo_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 6400 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑(PsiQ2.ChenCount.chenCountUpTo X)
+```
+
+Lean, consequence: `PsiQ2.ChenCount.chenCountUpTo_lower_exists`
+
+```lean
+theorem PsiQ2.ChenCount.chenCountUpTo_lower_exists :
+  ∃ c, 0 < c ∧ ∃ X₀, ∀ X ≥ X₀, c * ↑X / Real.log ↑X ^ 2 ≤ ↑(PsiQ2.ChenCount.chenCountUpTo X)
+```
+
+Lean, consequence: `PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount`
+
+```lean
+theorem PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount :
+  ∀ (P₀ : ℕ), ∃ p, P₀ < p ∧ Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)
+```
+
 ## Chain: GSM 203 Theorem 7.2 (Perron)
 
 Not a numbered item: a declaration of the analytic chain that paper section 10
@@ -1941,6 +1988,42 @@ theorem PsiQ2.primeCountAP_sub_li_le :
 ```
 
 ## Project definitions used by the statements
+
+### `PsiQ2.ChenCount.chenCount`
+
+```lean
+def PsiQ2.ChenCount.chenCount :
+  ℕ → ℕ :=
+  fun X => {p ∈ Finset.Ioc X (2 * X) | Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)}.card
+```
+
+### `PsiQ2.ChenCount.chenCountRough`
+
+```lean
+def PsiQ2.ChenCount.chenCountRough :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (1 / 10) ≤ ↑r}.card
+```
+
+### `PsiQ2.ChenCount.chenCountUpTo`
+
+```lean
+def PsiQ2.ChenCount.chenCountUpTo :
+  ℕ → ℕ :=
+  fun X => {p ∈ Finset.Iic X | Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)}.card
+```
+
+### `PsiQ2.ChenCount.decidableIsAlmostPrime`
+
+```lean
+def PsiQ2.ChenCount.decidableIsAlmostPrime :
+  (k : ℕ) → DecidablePred (PsiQ2.IsAlmostPrime k) :=
+  fun k n => id inferInstance
+```
 
 ### `PsiQ2.ChenMainTerms.P1`
 
@@ -2345,6 +2428,14 @@ def PsiQ2.MertensPowerRange.oddPrimesBelow :
 def PsiQ2.MertensPowerRange.primesRange :
   ℝ → ℝ → Finset ℕ :=
   fun a b => {q ∈ Finset.range ⌈b⌉₊ | Nat.Prime q ∧ a ≤ ↑q}
+```
+
+### `PsiQ2.MertensTwoSided.vConst`
+
+```lean
+def PsiQ2.MertensTwoSided.vConst :
+  ℝ :=
+  Real.exp (-(6 / Real.log 2 + 2 - Real.log (Real.log 2)))
 ```
 
 ### `PsiQ2.MoebiusPNT.pntLogPowerError`
