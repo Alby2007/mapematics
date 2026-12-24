@@ -159,6 +159,8 @@ fi
 
 echo "== checking documentation links =="
 python3 ../tools/check_doc_links.py
+echo "== checking the endpoint map against the baseline =="
+python3 ../tools/gen_endpoints.py --check
 
 echo "== checking the obligation audit against its baseline =="
 "$LAKE" env lean ../scripts/obligation_audit.lean > .lake/psiq2-obligations-current.txt
