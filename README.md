@@ -16,8 +16,10 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 90**, which closes the proof of Siegel–Walfisz
-(below); its local tag is `brief-90`. Brief 89, the sixth step: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
+The latest frozen brief is **Brief 91**, the statement-fidelity audit
+(`docs/fidelity_audit.md`): every numbered paper item checked, Lean against paper and
+paper against the published source, with no change to what is proved; its local tag is
+`brief-91`. Brief 90 closes the proof of Siegel–Walfisz (below). Brief 89, the sixth step: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
 by Goldfeld's argument), with an ineffective constant, is machine-checked
 and unconditional, together with the Siegel–Walfisz theorem for `ψ`. The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
