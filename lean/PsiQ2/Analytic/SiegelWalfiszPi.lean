@@ -165,4 +165,321 @@ theorem siegelWalfisz_theta (A : ℝ) (hA : 0 < A) : ∃ K c L₀ : ℝ, 0 < K �
         rw [abs_of_nonneg h0]; exact add_le_add hpsi hd2
     _ = (K + 1) * N * Real.exp (-(c * Real.sqrt (Real.log N))) := by ring
 
+/-! ### WS2: `θ` to `π` -/
+
+/-- `w_n = 1/log n − 1/log(n + 1)`. -/
+noncomputable def invLogStep (n : ℕ) : ℝ := 1 / Real.log n - 1 / Real.log ((n : ℝ) + 1)
+
+theorem invLogStep_nonneg {n : ℕ} (hn : 2 ≤ n) : 0 ≤ invLogStep n := by
+  unfold invLogStep
+  have h1 : 0 < Real.log n := Real.log_pos (by exact_mod_cast (by omega : 1 < n))
+  have h2 : Real.log n ≤ Real.log ((n : ℝ) + 1) := Real.log_le_log (by positivity) (by linarith)
+  have := one_div_le_one_div_of_le h1 h2
+  linarith
+
+/-- `Σ_{2⩽n<N} w_n = 1/log 2 − 1/log N` (telescoping). -/
+theorem sum_invLogStep (N : ℕ) (hN : 2 ≤ N) :
+    ∑ n ∈ Ico 2 N, invLogStep n = 1 / Real.log 2 - 1 / Real.log N := by
+  induction N, hN using Nat.le_induction with
+  | base => simp
+  | succ n hn ih =>
+    rw [sum_Ico_succ_top hn, ih]; unfold invLogStep; push_cast; ring
+
+/-- `Σ_{2⩽n<N} w_n ⩽ 2`. -/
+theorem sum_invLogStep_le (N : ℕ) (hN : 2 ≤ N) : ∑ n ∈ Ico 2 N, invLogStep n ≤ 2 := by
+  rw [sum_invLogStep N hN]
+  have hl2 := Real.log_two_gt_d9
+  have h0 : 0 ≤ 1 / Real.log N := by
+    have : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N))
+    positivity
+  have h1 : 1 / Real.log 2 ≤ 2 := by
+    rw [div_le_iff₀ (by linarith)]; linarith
+  linarith
+
+/-- **WS2 item 1: the inverted Abel identity.** For `N ⩾ 2`,
+`π(N; q, a) = θ(N; q, a)/log N + Σ_{2⩽n<N} θ(n; q, a)(1/log n − 1/log(n + 1))`. By induction on
+`N` (summation by parts on the prime indicator), not through `thetaAP_eq_abel`. -/
+theorem primeCountAP_eq_inv_abel (q a N : ℕ) (hN : 2 ≤ N) :
+    (primeCountAP N q a : ℝ) = thetaAP N q a / Real.log N +
+      ∑ n ∈ Ico 2 N, thetaAP n q a * invLogStep n := by
+  induction N, hN using Nat.le_induction with
+  | base =>
+    have h1 := primeCountAP_succ 1 q a
+    have h2 := thetaAP_succ 1 q a
+    rw [primeCountAP_one, Nat.cast_zero, zero_add] at h1
+    rw [thetaAP_one, zero_add] at h2
+    have e : (1 : ℕ) + 1 = 2 := rfl
+    rw [e] at h1 h2
+    rw [h1, h2, Finset.Ico_self, Finset.sum_empty, add_zero]
+    have hl : Real.log (((1 : ℕ) : ℝ) + 1) = Real.log ((2 : ℕ) : ℝ) := by norm_num
+    have hpos : 0 < Real.log ((2 : ℕ) : ℝ) := Real.log_pos (by norm_num)
+    rw [hl]
+    split_ifs
+    · rw [div_self hpos.ne']
+    · rw [zero_div]
+  | succ n hn ih =>
+    rw [primeCountAP_succ, thetaAP_succ, sum_Ico_succ_top hn, ih]
+    have hlog : Real.log (((n + 1 : ℕ) : ℝ)) = Real.log ((n : ℝ) + 1) := by push_cast; rfl
+    have hpos : 0 < Real.log ((n : ℝ) + 1) := Real.log_pos (by
+      have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+      linarith)
+    have hpos' : 0 < Real.log n := Real.log_pos (by exact_mod_cast (by omega : 1 < n))
+    rw [hlog]
+    unfold invLogStep
+    split_ifs
+    · field_simp; ring
+    · field_simp; ring
+
+/-- The same transform of `n ↦ n` (the main term, times `φ(q)`):
+`M(N) = N/log N + Σ_{2⩽n<N} n(1/log n − 1/log(n + 1))`. -/
+noncomputable def liMain (N : ℕ) : ℝ := N / Real.log N + ∑ n ∈ Ico 2 N, (n : ℝ) * invLogStep n
+
+/-- `1/log t` is integrable on `[a, b]` for `a, b ⩾ 2`. -/
+theorem inv_log_intervalIntegrable {a b : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
+    IntervalIntegrable (fun t => (Real.log t)⁻¹) MeasureTheory.volume a b := by
+  refine ContinuousOn.intervalIntegrable ?_
+  refine ContinuousOn.inv₀ (Real.continuousOn_log.mono ?_) ?_
+  · intro t ht
+    rw [Set.mem_uIcc] at ht
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+    rcases ht with h | h <;> intro h0 <;> linarith
+  · intro t ht
+    rw [Set.mem_uIcc] at ht
+    exact (Real.log_pos (by rcases ht with h | h <;> linarith)).ne'
+
+/-- `1/log(n + 1) ⩽ li(n + 1) − li(n) ⩽ 1/log n` for `n ⩾ 2`. -/
+theorem logIntegral_succ_sub_bounds (n : ℕ) (hn : 2 ≤ n) :
+    1 / Real.log ((n : ℝ) + 1) ≤ logIntegral ((n : ℝ) + 1) - logIntegral n ∧
+      logIntegral ((n : ℝ) + 1) - logIntegral n ≤ 1 / Real.log n := by
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hdiff : logIntegral ((n : ℝ) + 1) - logIntegral n =
+      ∫ t in (n : ℝ)..((n : ℝ) + 1), (Real.log t)⁻¹ := by
+    unfold logIntegral
+    exact intervalIntegral.integral_interval_sub_left
+      (inv_log_intervalIntegrable le_rfl (by linarith)) (inv_log_intervalIntegrable le_rfl hn2)
+  have hI := inv_log_intervalIntegrable (a := (n : ℝ)) (b := (n : ℝ) + 1) hn2 (by linarith)
+  have hlogn : 0 < Real.log n := Real.log_pos (by linarith)
+  rw [hdiff]
+  constructor
+  · have := intervalIntegral.integral_mono_on (a := (n : ℝ)) (b := (n : ℝ) + 1)
+      (f := fun _ => 1 / Real.log ((n : ℝ) + 1)) (g := fun t => (Real.log t)⁻¹) (by linarith)
+      intervalIntegrable_const hI (fun t ht => by
+        have h1 : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
+        have h2 : Real.log t ≤ Real.log ((n : ℝ) + 1) := Real.log_le_log (by linarith [ht.1]) ht.2
+        rw [one_div]; exact inv_anti₀ h1 h2)
+    simpa using this
+  · have := intervalIntegral.integral_mono_on (a := (n : ℝ)) (b := (n : ℝ) + 1)
+      (f := fun t => (Real.log t)⁻¹) (g := fun _ => 1 / Real.log n) (by linarith)
+      hI intervalIntegrable_const (fun t ht => by
+        have h2 : Real.log n ≤ Real.log t := Real.log_le_log (by linarith) ht.1
+        rw [one_div]; exact inv_anti₀ hlogn h2)
+    simpa using this
+
+/-- **WS2 item 2: the main term against `li`, to `O(1)`.** For `N ⩾ 2`,
+`1/log 2 + 1/log N ⩽ M(N) − li(N) ⩽ 2/log 2`; in particular `|M(N) − li(N)| ⩽ 3`, with an absolute
+constant. By telescoping: `D(N + 1) − D(N) = 1/log(N + 1) − ∫_N^{N+1} dt/log t ∈ [−w_N, 0]`. -/
+theorem liMain_sub_logIntegral_bounds (N : ℕ) (hN : 2 ≤ N) :
+    1 / Real.log 2 + 1 / Real.log N ≤ liMain N - logIntegral N ∧
+      liMain N - logIntegral N ≤ 2 / Real.log 2 := by
+  induction N, hN using Nat.le_induction with
+  | base =>
+    have h0 : logIntegral ((2 : ℕ) : ℝ) = 0 := by
+      unfold logIntegral; norm_num
+    have e : liMain 2 - logIntegral ((2 : ℕ) : ℝ) = 2 / Real.log 2 := by
+      unfold liMain; rw [h0, Finset.Ico_self, Finset.sum_empty]; push_cast; ring
+    rw [e]
+    exact ⟨le_of_eq (by push_cast; ring), le_rfl⟩
+  | succ n hn ih =>
+    obtain ⟨hlo, hhi⟩ := logIntegral_succ_sub_bounds n hn
+    have hcast : logIntegral (((n + 1 : ℕ) : ℝ)) = logIntegral ((n : ℝ) + 1) := by push_cast; rfl
+    have hlog : Real.log (((n + 1 : ℕ) : ℝ)) = Real.log ((n : ℝ) + 1) := by push_cast; rfl
+    have hpos : 0 < Real.log ((n : ℝ) + 1) := Real.log_pos (by
+      have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+      linarith)
+    have hstep : liMain (n + 1) - logIntegral (((n + 1 : ℕ) : ℝ)) =
+        (liMain n - logIntegral n) + 1 / Real.log ((n : ℝ) + 1) -
+          (logIntegral ((n : ℝ) + 1) - logIntegral n) := by
+      unfold liMain
+      rw [sum_Ico_succ_top hn, hcast, hlog]
+      unfold invLogStep
+      push_cast
+      ring
+    rw [hstep, hlog]
+    obtain ⟨ih1, ih2⟩ := ih
+    constructor <;> linarith
+
+/-- `0 ⩽ θ(n; q, a) ⩽ (n + 1) log n` (`n ⩾ 1`). -/
+theorem thetaAP_bounds (n q a : ℕ) (hn : 1 ≤ n) :
+    0 ≤ thetaAP n q a ∧ thetaAP n q a ≤ ((n : ℝ) + 1) * Real.log n := by
+  unfold thetaAP
+  have hlog0 : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn)
+  constructor
+  · exact sum_nonneg fun p hp =>
+      Real.log_nonneg (by exact_mod_cast (mem_filter.mp hp).2.1.one_lt.le)
+  · have hle : ∀ p ∈ (range (n + 1)).filter (fun p => p.Prime ∧ p ≡ a [MOD q]),
+        Real.log p ≤ Real.log n := by
+      intro p hp
+      have hp' := mem_filter.mp hp
+      have h1 : (0 : ℝ) < p := by exact_mod_cast hp'.2.1.pos
+      have h2 : (p : ℝ) ≤ n := by exact_mod_cast Nat.lt_succ_iff.mp (mem_range.mp hp'.1)
+      exact Real.log_le_log h1 h2
+    calc _ ≤ ((range (n + 1)).filter (fun p => p.Prime ∧ p ≡ a [MOD q])).card • Real.log n :=
+          sum_le_card_nsmul _ _ _ hle
+      _ ≤ (n + 1 : ℕ) • Real.log n := by
+          refine nsmul_le_nsmul_left hlog0 ?_
+          exact (card_filter_le _ _).trans (card_range _).le
+      _ = ((n : ℝ) + 1) * Real.log n := by rw [nsmul_eq_mul]; push_cast; ring
+
+/-- **WS2 item 3, the error transform (exact).** For `N ⩾ 2`, with `E(n) = θ(n; q, a) − n/φ(q)`:
+`π(N; q, a) − li(N)/φ(q) = E(N)/log N + Σ_{2⩽n<N} E(n) w_n + (M(N) − li(N))/φ(q)`. -/
+theorem primeCountAP_sub_li_eq (q a N : ℕ) (hN : 2 ≤ N) :
+    (primeCountAP N q a : ℝ) - logIntegral N / q.totient =
+      (thetaAP N q a - N / q.totient) / Real.log N +
+        ∑ n ∈ Ico 2 N, (thetaAP n q a - n / q.totient) * invLogStep n +
+        (liMain N - logIntegral N) / q.totient := by
+  rw [primeCountAP_eq_inv_abel q a N hN]
+  have h1 : ∑ n ∈ Ico 2 N, (thetaAP n q a - n / q.totient) * invLogStep n =
+      ∑ n ∈ Ico 2 N, thetaAP n q a * invLogStep n -
+        (∑ n ∈ Ico 2 N, (n : ℝ) * invLogStep n) / q.totient := by
+    rw [Finset.sum_div, ← Finset.sum_sub_distrib]
+    exact sum_congr rfl fun n _ => by ring
+  rw [h1]
+  unfold liMain
+  ring
+
+/-- **The per-term bound, uniform in `q`** (§47.0 item 5). Suppose the Siegel–Walfisz bound for
+`θ` holds at level `2A` with `K, c, L₀`. If `log N ⩾ max(2L₀, 4)`, `1 ⩽ q ⩽ (log N)^A` and
+`(a, q) = 1`, then for every `2 ⩽ n ⩽ N`,
+`|θ(n; q, a) − n/φ(q)| ⩽ K N e^{−(c/2)√log N} + 2√N (log N + 1)`: by the hypothesis for `n > √N`
+(where `(log n)^{2A} ⩾ (log N)^A ⩾ q`) and trivially for `n ⩽ √N`. -/
+theorem abs_thetaAP_sub_le {A K c L₀ : ℝ} (hA : 0 < A) (hK : 0 < K) (hc : 0 < c)
+    (hθ : ∀ N : ℕ, L₀ ≤ Real.log N → ∀ q a : ℕ, 1 ≤ q → (q : ℝ) ≤ Real.log N ^ (2 * A) →
+      Nat.Coprime a q →
+        |thetaAP N q a - N / q.totient| ≤ K * N * Real.exp (-(c * Real.sqrt (Real.log N))))
+    {N : ℕ} (hN : max (2 * L₀) 4 ≤ Real.log N) {q a : ℕ} (hq : 1 ≤ q)
+    (hqA : (q : ℝ) ≤ Real.log N ^ A) (ha : Nat.Coprime a q) {n : ℕ} (hn2 : 2 ≤ n)
+    (hnN : n ≤ N) :
+    |thetaAP n q a - n / q.totient| ≤
+      K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) + 2 * Real.sqrt N * (Real.log N + 1) := by
+  have h4 : 4 ≤ Real.log N := (le_max_right _ _).trans hN
+  have hL0 : 2 * L₀ ≤ Real.log N := (le_max_left _ _).trans hN
+  have hn2' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
+  have hnN' : (n : ℝ) ≤ N := by exact_mod_cast hnN
+  have hN0 : (0 : ℝ) < N := by linarith
+  have hphi : (1 : ℝ) ≤ q.totient := by exact_mod_cast Nat.totient_pos.mpr (by omega)
+  have hsN : 1 ≤ Real.sqrt N := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt (by linarith)
+  have hlogN : 0 ≤ Real.log N := by linarith
+  have hlogn : 0 < Real.log n := Real.log_pos (by linarith)
+  have hlognN : Real.log n ≤ Real.log N := Real.log_le_log (by linarith) hnN'
+  have hexp0 : 0 ≤ K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) := by positivity
+  have hsq0 : 0 ≤ 2 * Real.sqrt N * (Real.log N + 1) := by positivity
+  obtain ⟨hθ0, hθle⟩ := thetaAP_bounds n q a (by omega)
+  have hnφ0 : 0 ≤ (n : ℝ) / q.totient := by positivity
+  have hnφ : (n : ℝ) / q.totient ≤ n := div_le_self (by linarith) hphi
+  by_cases hsmall : (n : ℝ) ≤ Real.sqrt N
+  · -- the trivial bound
+    have habs : |thetaAP n q a - n / q.totient| ≤ thetaAP n q a + n / q.totient :=
+      abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+    have h1 : ((n : ℝ) + 1) * Real.log n ≤ 2 * Real.sqrt N * Real.log N := by
+      have : (n : ℝ) + 1 ≤ 2 * Real.sqrt N := by linarith
+      calc ((n : ℝ) + 1) * Real.log n ≤ (2 * Real.sqrt N) * Real.log N :=
+            mul_le_mul this hlognN hlogn.le (by positivity)
+        _ = _ := by ring
+    have : thetaAP n q a + n / q.totient ≤ 2 * Real.sqrt N * (Real.log N + 1) := by nlinarith
+    linarith
+  · -- the Siegel–Walfisz bound at level `2A`
+    have hlt : Real.sqrt N < n := not_le.mp hsmall
+    have hsq : (N : ℝ) < (n : ℝ) ^ 2 := by
+      have := Real.sq_sqrt hN0.le
+      nlinarith [Real.sqrt_nonneg (N : ℝ)]
+    have hhalf : Real.log N / 2 ≤ Real.log n := by
+      have := Real.log_lt_log hN0 hsq
+      rw [Real.log_pow] at this
+      push_cast at this
+      linarith
+    have hLn : L₀ ≤ Real.log n := by linarith
+    have hqn : (q : ℝ) ≤ Real.log n ^ (2 * A) := by
+      have hb : 0 ≤ Real.log N / 2 := by linarith
+      calc (q : ℝ) ≤ Real.log N ^ A := hqA
+        _ ≤ ((Real.log N / 2) ^ 2) ^ A :=
+            Real.rpow_le_rpow hlogN (by nlinarith) hA.le
+        _ = (Real.log N / 2) ^ (2 * A) := by
+            rw [Real.rpow_mul hb, Real.rpow_two]
+        _ ≤ Real.log n ^ (2 * A) := Real.rpow_le_rpow hb hhalf (by linarith)
+    have hb := hθ n hLn q a hq hqn ha
+    have hsqrt : Real.sqrt (Real.log N) / 2 ≤ Real.sqrt (Real.log n) := by
+      apply Real.le_sqrt_of_sq_le
+      have := Real.sq_sqrt hlogN
+      nlinarith
+    have hexp : Real.exp (-(c * Real.sqrt (Real.log n))) ≤
+        Real.exp (-(c / 2 * Real.sqrt (Real.log N))) :=
+      Real.exp_le_exp.mpr (by nlinarith)
+    have : K * n * Real.exp (-(c * Real.sqrt (Real.log n))) ≤
+        K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hnN' hK.le) hexp (Real.exp_pos _).le (by positivity)
+    linarith
+
+/-- **WS2 item 3, the bound.** Under the hypotheses of `abs_thetaAP_sub_le`,
+`|π(N; q, a) − li(N)/φ(q)| ⩽ 3(K N e^{−(c/2)√log N} + 2√N (log N + 1)) + 3`, uniformly in `q`
+and `a`. -/
+theorem primeCountAP_sub_li_le {A K c L₀ : ℝ} (hA : 0 < A) (hK : 0 < K) (hc : 0 < c)
+    (hθ : ∀ N : ℕ, L₀ ≤ Real.log N → ∀ q a : ℕ, 1 ≤ q → (q : ℝ) ≤ Real.log N ^ (2 * A) →
+      Nat.Coprime a q →
+        |thetaAP N q a - N / q.totient| ≤ K * N * Real.exp (-(c * Real.sqrt (Real.log N))))
+    {N : ℕ} (hN : max (2 * L₀) 4 ≤ Real.log N) {q a : ℕ} (hq : 1 ≤ q)
+    (hqA : (q : ℝ) ≤ Real.log N ^ A) (ha : Nat.Coprime a q) :
+    |(primeCountAP N q a : ℝ) - logIntegral N / q.totient| ≤
+      3 * (K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) +
+        2 * Real.sqrt N * (Real.log N + 1)) + 3 := by
+  have h4 : 4 ≤ Real.log N := (le_max_right _ _).trans hN
+  have hN2r : (2 : ℝ) ≤ N := by
+    by_contra hlt
+    have : Real.log N < Real.log 2 := by
+      rcases eq_or_lt_of_le (Nat.cast_nonneg N : (0 : ℝ) ≤ N) with h0 | h0
+      · rw [← h0, Real.log_zero]; exact Real.log_pos (by norm_num)
+      · exact Real.log_lt_log h0 (by linarith)
+    have := Real.log_two_lt_d9; linarith
+  have hN2 : 2 ≤ N := by exact_mod_cast hN2r
+  have hphi : (1 : ℝ) ≤ q.totient := by exact_mod_cast Nat.totient_pos.mpr (by omega)
+  set B := K * N * Real.exp (-(c / 2 * Real.sqrt (Real.log N))) +
+    2 * Real.sqrt N * (Real.log N + 1) with hB
+  have hE : ∀ n ∈ Icc 2 N, |thetaAP n q a - n / q.totient| ≤ B := fun n hn =>
+    abs_thetaAP_sub_le hA hK hc hθ hN hq hqA ha (mem_Icc.mp hn).1 (mem_Icc.mp hn).2
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hE N (mem_Icc.mpr ⟨hN2, le_rfl⟩))
+  rw [primeCountAP_sub_li_eq q a N hN2]
+  -- the three pieces
+  have hp1 : |(thetaAP N q a - N / q.totient) / Real.log N| ≤ B := by
+    rw [abs_div, abs_of_pos (by linarith : 0 < Real.log N)]
+    exact (div_le_self (abs_nonneg _) (by linarith)).trans (hE N (mem_Icc.mpr ⟨hN2, le_rfl⟩))
+  have hp2 : |∑ n ∈ Ico 2 N, (thetaAP n q a - n / q.totient) * invLogStep n| ≤ 2 * B := by
+    refine (abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ n ∈ Ico 2 N, |(thetaAP n q a - n / q.totient) * invLogStep n|
+        ≤ ∑ n ∈ Ico 2 N, B * invLogStep n := by
+          refine sum_le_sum fun n hn => ?_
+          have hn' := mem_Ico.mp hn
+          rw [abs_mul, abs_of_nonneg (invLogStep_nonneg hn'.1)]
+          exact mul_le_mul_of_nonneg_right (hE n (mem_Icc.mpr ⟨hn'.1, hn'.2.le⟩))
+            (invLogStep_nonneg hn'.1)
+      _ = B * ∑ n ∈ Ico 2 N, invLogStep n := by rw [Finset.mul_sum]
+      _ ≤ B * 2 := mul_le_mul_of_nonneg_left (sum_invLogStep_le N hN2) hB0
+      _ = 2 * B := by ring
+  have hp3 : |(liMain N - logIntegral N) / q.totient| ≤ 3 := by
+    obtain ⟨h1, h2⟩ := liMain_sub_logIntegral_bounds N hN2
+    have hl2 := Real.log_two_gt_d9
+    have hpos : 0 < 1 / Real.log 2 + 1 / Real.log N := by
+      have : 0 < Real.log N := by linarith
+      positivity
+    have h3 : 2 / Real.log 2 ≤ 3 := by rw [div_le_iff₀ (by linarith)]; linarith
+    rw [abs_div, abs_of_nonneg (by linarith), abs_of_pos (by linarith)]
+    exact (div_le_self (by linarith) hphi).trans (by linarith)
+  calc _ ≤ |(thetaAP N q a - N / q.totient) / Real.log N +
+          ∑ n ∈ Ico 2 N, (thetaAP n q a - n / q.totient) * invLogStep n| +
+        |(liMain N - logIntegral N) / q.totient| := abs_add_le _ _
+    _ ≤ (|(thetaAP N q a - N / q.totient) / Real.log N| +
+          |∑ n ∈ Ico 2 N, (thetaAP n q a - n / q.totient) * invLogStep n|) + 3 := by
+        gcongr; exact abs_add_le _ _
+    _ ≤ (B + 2 * B) + 3 := by gcongr
+    _ = 3 * B + 3 := by ring
+
 end PsiQ2
