@@ -16,14 +16,15 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 86**, the third step of the proof of
-Siegel–Walfisz: Landau's lemma, and for every Dirichlet `L`-function the
-count of its zeros near `Re s = 1`, the formula for `L′/L` as a sum over
-them, and Lemma 12.2, machine-checked and unconditional;
+The latest frozen brief is **Brief 87**, the fourth step of the proof of
+Siegel–Walfisz: the zero-free region for Dirichlet `L`-functions with at
+most one exceptional zero (Theorem 12.3), Landau's theorem and Page's
+corollary, machine-checked and unconditional, the exceptional zero not
+excluded;
 `siegelWalfisz_obligation` remains open (blueprint:
 [`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)). The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
-tag is `brief-86`; tags are
+tag is `brief-87`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
