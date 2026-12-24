@@ -303,4 +303,280 @@ theorem psiAP_orthogonality (q : ℕ) [NeZero q] (a : ℕ) (ha : Nat.Coprime a q
   · field_simp
   · simp
 
+/-! ### WS2 (B4′): `L′/L` on the rectangle -/
+
+/-- `L = log(q(T + 2)) ⩾ 1` for `q ⩾ 1`, `T ⩾ 2`. -/
+theorem ps_L_ge_one {q : ℕ} (hq : 1 ≤ q) {T : ℝ} (hT : 2 ≤ T) :
+    1 ≤ Real.log (q * (T + 2)) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have h4 : (4 : ℝ) ≤ q * (T + 2) := by nlinarith
+  have h1 : (1 : ℝ) ≤ Real.log 4 := by
+    rw [Real.le_log_iff_exp_le (by norm_num)]; have := Real.exp_one_lt_d9; linarith
+  exact h1.trans (Real.log_le_log (by norm_num) h4)
+
+/-- `1 − zfC1/(2L) ⩾ 9/10` for `L ⩾ 1`. -/
+theorem ps_edge_ge {L : ℝ} (hL : 1 ≤ L) : 9 / 10 ≤ 1 - zfC1 / (2 * L) := by
+  have : zfC1 / (2 * L) ≤ 1 / 10 := by
+    rw [div_le_iff₀ (by linarith)]; nlinarith [zfC1_le, zfC1_pos]
+  linarith
+
+/-- A point of `closedBall (11/10 + it) (2/5)` with `|t| ⩽ T` has `|Im| ⩽ T + 1`. -/
+theorem ps_mem_ball_im {u : ℂ} {t T : ℝ} (ht : |t| ≤ T)
+    (hu : u ∈ closedBall (11 / 10 + t * I : ℂ) (2 / 5)) : |u.im| ≤ T + 1 := by
+  rw [mem_closedBall, dist_eq_norm] at hu
+  have h := Complex.abs_im_le_norm (u - (11 / 10 + t * I))
+  have him : (u - (11 / 10 + t * I)).im = u.im - t := by simp
+  rw [him] at h
+  have h2 : |u.im| ≤ |t| + |u.im - t| := by
+    have := abs_add_le t (u.im - t); rwa [add_sub_cancel] at this
+  linarith
+
+/-- **(B4′), the zero-free part.** On `Re s ⩾ 1 − zfC1/(2L)`, `|Im s| ⩽ T + 1`, `L(s, χ)` has no
+zero other than `1` and the exceptional zero. -/
+theorem rect_LFunction_ne_zero (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T : ℝ}
+    (hT : 0 ≤ T) {s : ℂ} (hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re)
+    (him : |s.im| ≤ T + 1) (hs1 : s ≠ 1) (hex : ¬ (IsExc q χ ∧ s = exBeta q)) :
+    LFunction χ s ≠ 0 := by
+  intro hz
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL : 0 < Real.log (q * (T + 2)) := Real.log_pos (by nlinarith)
+  rcases zero_alt q χ s T hT hs1 hz him with h | h
+  · have : zfC1 / (2 * Real.log (q * (T + 2))) < zfC1 / Real.log (q * (T + 2)) :=
+      div_lt_div_of_pos_left zfC1_pos hL (by linarith)
+    linarith
+  · exact hex h
+
+/-- The term of one zero `u` of the sum in B4, other than the exceptional zero: at most
+`m(u)·2L/zfC1`. -/
+theorem ps_zero_term_le (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T t : ℝ}
+    (hT : 0 ≤ T) (ht : |t| ≤ T) {s u : ℂ}
+    (hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re)
+    (hD : divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) u ≠ 0)
+    (hne : ¬ (IsExc q χ ∧ u = exBeta q)) :
+    ‖((divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) u : ℤ) : ℂ) / (s - u)‖ ≤
+      (divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) u : ℝ) *
+        (2 * Real.log (q * (T + 2)) / zfC1) := by
+  set V := closedBall (11 / 10 + t * I : ℂ) (2 / 5) with hV
+  set L := Real.log (q * (T + 2)) with hLdef
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL : 0 < L := Real.log_pos (by nlinarith)
+  have hz : lzeroFn χ u = 0 := eq_zero_of_divisor_ne_zero (lzeroFn_analyticOnNhd χ V) hD
+  have hu1 : u ≠ 1 := fun h => lzeroFn_at_one_ne_zero χ (h ▸ hz)
+  have hLz : LFunction χ u = 0 := (lzeroFn_eq_zero_iff χ hu1).mp hz
+  have hmem : u ∈ V := by
+    by_contra hu; exact hD ((divisor (lzeroFn χ) V).apply_eq_zero_of_notMem hu)
+  have him := ps_mem_ball_im ht hmem
+  have hre : u.re < 1 - zfC1 / L := (zero_alt q χ u T hT hu1 hLz him).resolve_right hne
+  have hc : 0 < zfC1 / (2 * L) := div_pos zfC1_pos (by linarith)
+  have hcc : zfC1 / L = 2 * (zfC1 / (2 * L)) := by field_simp
+  have hd : zfC1 / (2 * L) ≤ ‖s - u‖ := by
+    have h1 := Complex.re_le_norm (s - u)
+    have h2 : (s - u).re = s.re - u.re := by simp
+    linarith
+  have hDnn : 0 ≤ divisor (lzeroFn χ) V u := (lzeroFn_analyticOnNhd χ V).divisor_nonneg u
+  have hDn : ‖((divisor (lzeroFn χ) V u : ℤ) : ℂ)‖ = (divisor (lzeroFn χ) V u : ℝ) := by
+    rw [Complex.norm_intCast, abs_of_nonneg (by exact_mod_cast hDnn)]
+  rw [norm_div, hDn, div_eq_mul_inv]
+  apply mul_le_mul_of_nonneg_left _ (by exact_mod_cast hDnn)
+  have hpos : 0 < ‖s - u‖ := lt_of_lt_of_le hc hd
+  rw [inv_eq_one_div, div_le_iff₀ hpos]
+  have hc0 := zfC1_pos.ne'
+  have : 2 * L / zfC1 * (zfC1 / (2 * L)) = 1 := by field_simp
+  nlinarith [this, mul_le_mul_of_nonneg_left hd (div_pos (by linarith : (0:ℝ) < 2 * L) zfC1_pos).le]
+
+/-- The exceptional zero, if it lies in `V`, has divisor `1` there (it is simple). -/
+theorem ps_divisor_exc (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (hE : IsExc q χ)
+    {V : Set ℂ} (hB : (exBeta q : ℂ) ∈ V) : divisor (lzeroFn χ) V (exBeta q) = 1 := by
+  obtain ⟨-, -, -, -, hlt, -, hsimp, -⟩ := isExc_props hE
+  have hB1 : (exBeta q : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  rw [AnalyticOnNhd.divisor_apply (lzeroFn_analyticOnNhd χ V) hB,
+    lzeroFn_analyticOrderAt_eq χ hB1, hsimp]
+  rfl
+
+/-- **The sum over zeros in B4, against the exceptional term.**
+`‖Σ m(ρ)/(s − ρ) − ε_χ/(s − β₁)‖ ⩽ (2L/zfC1)·Σ m(ρ) + 5`. -/
+theorem ps_zeros_sum_le (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {T t : ℝ}
+    (hT : 0 ≤ T) (ht : |t| ≤ T) {s : ℂ} (hs : ‖s - (11 / 10 + t * I)‖ ≤ 1 / 5)
+    (hσ : 1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re) :
+    ‖(∑ᶠ ρ, (divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ : ℂ) / (s - ρ))
+        - exEps q χ / (s - exBeta q)‖ ≤
+      (2 * Real.log (q * (T + 2)) / zfC1) *
+        ((∑ᶠ ρ, divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ : ℤ) : ℝ)
+        + 5 := by
+  set V := closedBall (11 / 10 + t * I : ℂ) (2 / 5) with hV
+  set D := divisor (lzeroFn χ) V with hDdef
+  set L := Real.log (q * (T + 2)) with hLdef
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL : 0 < L := Real.log_pos (by nlinarith)
+  set A := 2 * L / zfC1 with hA
+  have hApos : 0 < A := div_pos (by linarith) zfC1_pos
+  have hfin : D.support.Finite := D.finiteSupport (isCompact_closedBall _ _)
+  set S := hfin.toFinset with hS
+  have hmemS : ∀ u, u ∈ S ↔ D u ≠ 0 := by intro u; simp [S]
+  have hsum1 : ∑ᶠ ρ, (D ρ : ℂ) / (s - ρ) = ∑ u ∈ S, (D u : ℂ) / (s - u) := by
+    apply finsum_eq_sum_of_support_subset
+    intro u hu
+    rw [Function.mem_support] at hu
+    rw [hS, Set.Finite.coe_toFinset, Function.mem_support]
+    intro h0; apply hu; rw [h0]; simp
+  have hsum2 : ((∑ᶠ ρ, D ρ : ℤ) : ℝ) = ∑ u ∈ S, (D u : ℝ) := by
+    rw [finsum_eq_sum_of_support_subset (s := S) _ (by
+      intro u hu; rw [hS, Set.Finite.coe_toFinset]; exact hu)]
+    push_cast; rfl
+  have hDnn : ∀ u, 0 ≤ D u := fun u => (lzeroFn_analyticOnNhd χ V).divisor_nonneg u
+  have hgood : ∀ S' ⊆ S, (∀ u ∈ S', ¬ (IsExc q χ ∧ u = exBeta q)) →
+      ‖∑ u ∈ S', (D u : ℂ) / (s - u)‖ ≤ A * ∑ u ∈ S, (D u : ℝ) := by
+    intro S' hS' hne
+    calc ‖∑ u ∈ S', (D u : ℂ) / (s - u)‖ ≤ ∑ u ∈ S', ‖(D u : ℂ) / (s - u)‖ := norm_sum_le _ _
+      _ ≤ ∑ u ∈ S', (D u : ℝ) * A := Finset.sum_le_sum fun u hu =>
+          ps_zero_term_le q χ hT ht hσ ((hmemS u).mp (hS' hu)) (hne u hu)
+      _ ≤ ∑ u ∈ S, (D u : ℝ) * A := Finset.sum_le_sum_of_subset_of_nonneg hS'
+          (fun u _ _ => mul_nonneg (by exact_mod_cast hDnn u) hApos.le)
+      _ = A * ∑ u ∈ S, (D u : ℝ) := by
+          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun u _ => mul_comm _ _
+  have hSum0 : 0 ≤ ∑ u ∈ S, (D u : ℝ) := Finset.sum_nonneg fun u _ => by exact_mod_cast hDnn u
+  rw [hsum1, hsum2]
+  by_cases hE : IsExc q χ
+  · rw [exEps_of_isExc hE]
+    set B : ℂ := (exBeta q : ℂ) with hBdef
+    have hsplit : ∑ u ∈ S, (D u : ℂ) / (s - u) =
+        (if B ∈ S then (D B : ℂ) / (s - B) else 0) + ∑ u ∈ S.erase B, (D u : ℂ) / (s - u) := by
+      split_ifs with hB
+      · rw [← Finset.add_sum_erase _ _ hB]
+      · rw [Finset.erase_eq_of_notMem hB, zero_add]
+    have hrest := hgood (S.erase B) (Finset.erase_subset _ _)
+      (fun u hu h => (Finset.ne_of_mem_erase hu) h.2)
+    by_cases hB : B ∈ S
+    · have hBV : B ∈ V := by
+        by_contra hBV
+        exact (hmemS B).mp hB (D.apply_eq_zero_of_notMem hBV)
+      have hDB : D B = 1 := ps_divisor_exc q χ hE hBV
+      rw [hsplit]; simp only [hB, ↓reduceIte]; rw [hDB]
+      have : ((1 : ℤ) : ℂ) / (s - B) + ∑ u ∈ S.erase B, (D u : ℂ) / (s - u) - 1 / (s - B) =
+          ∑ u ∈ S.erase B, (D u : ℂ) / (s - u) := by push_cast; ring
+      rw [this]
+      linarith
+    · rw [hsplit]; simp only [hB, ↓reduceIte, zero_add]
+      have hBV : B ∉ V := by
+        intro hBV
+        have := ps_divisor_exc q χ hE hBV
+        exact ((hmemS B).not.mp hB) (by rw [this]; norm_num) |>.elim
+      have hfar : 2 / 5 < ‖B - (11 / 10 + t * I)‖ := by
+        rw [hV, mem_closedBall, dist_eq_norm, not_le] at hBV; exact hBV
+      have hdist : 1 / 5 < ‖s - B‖ := by
+        have := norm_add_le (B - s) (s - (11 / 10 + t * I))
+        have he : B - s + (s - (11 / 10 + t * I)) = B - (11 / 10 + t * I) := by ring
+        rw [he, norm_sub_rev B s] at this
+        linarith
+      have hinv : ‖(1 : ℂ) / (s - B)‖ ≤ 5 := by
+        rw [norm_div, norm_one, div_le_iff₀ (by linarith)]; linarith
+      calc ‖∑ u ∈ S.erase B, (D u : ℂ) / (s - u) - 1 / (s - B)‖
+          ≤ ‖∑ u ∈ S.erase B, (D u : ℂ) / (s - u)‖ + ‖(1 : ℂ) / (s - B)‖ := norm_sub_le _ _
+        _ ≤ A * ∑ u ∈ S, (D u : ℝ) + 5 := add_le_add hrest hinv
+  · rw [exEps_of_not_isExc hE, zero_div, sub_zero]
+    have := hgood S subset_rfl (fun u _ h => hE h.1)
+    linarith
+
+/-- `log(q(|t| + 2)) ⩽ log(q(T + 2))` for `|t| ⩽ T`. -/
+theorem ps_log_height_le {q : ℕ} (hq : 1 ≤ q) {t T : ℝ} (ht : |t| ≤ T) :
+    Real.log (q * (|t| + 2)) ≤ Real.log (q * (T + 2)) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  apply Real.log_le_log (by nlinarith [abs_nonneg t])
+  exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+
+/-- The arithmetic of (B4′): `K₁L + (2L/c)K₂(L + log 10) + 5 ⩽ K L²` for `L ⩾ 1`. -/
+theorem ps_b4_arith {K₁ K₂ L N E₁ E₂ : ℝ} (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hL : 1 ≤ L)
+    (hN : N ≤ K₂ * (L + Real.log 10)) (hE₁ : E₁ ≤ K₁ * L)
+    (hE₂ : E₂ ≤ 2 * L / zfC1 * N + 5) :
+    E₁ + E₂ ≤ (K₁ + 2 * K₂ * (1 + Real.log 10) / zfC1 + 5) * L ^ 2 := by
+  have hc := zfC1_pos
+  have hl10 : 0 ≤ Real.log 10 := Real.log_nonneg (by norm_num)
+  have hA : 0 ≤ 2 * L / zfC1 := by positivity
+  have h1 : 2 * L / zfC1 * N ≤ 2 * L / zfC1 * (K₂ * (L + Real.log 10)) :=
+    mul_le_mul_of_nonneg_left hN hA
+  have h2 : 2 * L / zfC1 * (K₂ * (L + Real.log 10)) ≤ 2 * K₂ * (1 + Real.log 10) / zfC1 * L ^ 2 := by
+    have : 2 * L / zfC1 * (K₂ * (L + Real.log 10)) =
+        2 * K₂ / zfC1 * (L ^ 2 + Real.log 10 * L) := by ring
+    rw [this, show 2 * K₂ * (1 + Real.log 10) / zfC1 * L ^ 2 =
+        2 * K₂ / zfC1 * (L ^ 2 + Real.log 10 * L ^ 2) by ring]
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    have : Real.log 10 * L ≤ Real.log 10 * L ^ 2 :=
+      mul_le_mul_of_nonneg_left (by nlinarith) hl10
+    linarith
+  have h3 : K₁ * L ≤ K₁ * L ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) hK₁.le
+  nlinarith
+
+open Classical in
+/-- **(B4′) on the strip** `1 − zfC1/(2L) ⩽ Re s ⩽ 13/10`, `|Im s| ⩽ T`, with
+`L = log(q(T + 2))`: an absolute `K` such that, for every `q ⩾ 1` and `χ` mod `q`, `T ⩾ 2`,
+and every such `s` other than the exceptional zero,
+* `L(s, χ) ≠ 0` (when `χ ≠ 1` or `s ≠ 1`), and
+* for `s ≠ 1`, `‖L′/L(s, χ) + δ_χ/(s − 1) − ε_χ/(s − β₁)‖ ⩽ K L²`.
+Here `δ_χ/(s − 1)` is `(if χ = 1 then 1/(s − 1) else 0)` and `ε_χ/(s − β₁)` is
+`exEps q χ / (s − exBeta q)`. Sign convention: this is the `L′/L` form of §42.4's (B4′),
+which is written for `−L′/L`. Unconditional; the exceptional zero is not excluded. -/
+theorem logDeriv_strip_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (T : ℝ), 2 ≤ T → ∀ s : ℂ,
+      1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re → s.re ≤ 13 / 10 → |s.im| ≤ T →
+      ¬ (IsExc q χ ∧ s = exBeta q) →
+      ((χ ≠ 1 ∨ s ≠ 1) → LFunction χ s ≠ 0) ∧
+      (s ≠ 1 → ‖deriv (LFunction χ) s / LFunction χ s + (if χ = 1 then 1 / (s - 1) else 0)
+          - exEps q χ / (s - exBeta q)‖ ≤ K * Real.log (q * (T + 2)) ^ 2) := by
+  obtain ⟨K₁, hK₁, hB4⟩ := lzero_logDeriv_tenth
+  obtain ⟨K₂, hK₂, hB3⟩ := lzero_count
+  refine ⟨K₁ + 2 * K₂ * (1 + Real.log 10) / zfC1 + 5, by
+    have := zfC1_pos; have : 0 ≤ Real.log 10 := Real.log_nonneg (by norm_num); positivity,
+    fun q _ χ T hT s hσ hσ2 him hex => ?_⟩
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  have hσ9 : 9 / 10 ≤ s.re := (ps_edge_ge hL1).trans hσ
+  have hne : (χ ≠ 1 ∨ s ≠ 1) → LFunction χ s ≠ 0 := by
+    intro h
+    by_cases hs1 : s = 1
+    · have hχ : χ ≠ 1 := h.resolve_right (not_not.mpr hs1)
+      rw [hs1]; exact LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) (by simp)
+    · exact rect_LFunction_ne_zero q χ (by linarith) hσ (by linarith) hs1 hex
+  refine ⟨hne, fun hs1 => ?_⟩
+  set t := s.im with htdef
+  have hs_eq : s = (s.re : ℂ) + t * I := (Complex.re_add_im s).symm
+  have hdisc : ‖s - (11 / 10 + t * I)‖ ≤ 1 / 5 := by
+    rw [hs_eq]; exact strip_mem_tenth_disc hσ9 hσ2
+  have hLne := hne (Or.inr hs1)
+  have h1 := hB4 q χ t s hdisc hs1 hLne
+  have h2 := ps_zeros_sum_le q χ (by linarith) him hdisc hσ
+  have h3 := hB3 q χ (1 / 10) t (by norm_num) le_rfl
+  have hc : (1 + ((1 / 10 : ℝ) : ℂ) + t * I) = 11 / 10 + t * I := by push_cast; ring
+  rw [hc, show Real.log (1 / (1 / 10 : ℝ)) = Real.log 10 by norm_num] at h3
+  have hlt := ps_log_height_le hq1 him
+  set L := Real.log (q * (T + 2)) with hLdef
+  set Z₀ := ∑ᶠ ρ, (divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ : ℂ) / (s - ρ)
+  set X := deriv (LFunction χ) s / LFunction χ s + (if χ = 1 then 1 / (s - 1) else 0)
+  have hsplit : X - exEps q χ / (s - exBeta q) = (X - Z₀) + (Z₀ - exEps q χ / (s - exBeta q)) := by
+    ring
+  rw [hsplit]
+  refine (norm_add_le _ _).trans ?_
+  have hN : ((∑ᶠ ρ, divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ : ℤ) : ℝ)
+      ≤ K₂ * (L + Real.log 10) := h3.trans (by nlinarith)
+  exact ps_b4_arith hK₁ hK₂ hL1 hN (h1.trans (by nlinarith)) h2
+
+open Classical in
+/-- **(B4′)** (WS2), on the rectangle `[1 − zfC1/(2L), α] × [−T, T]`, `α = 1 + 1/log x`,
+`L = log(q(T + 2))`: an absolute `K` such that for all `q ⩾ 1`, `χ` mod `q`, `x` with
+`log x ⩾ 5`, `T ⩾ 2`, and `s` in the rectangle other than the exceptional zero,
+`L(s, χ) ≠ 0` (when `χ ≠ 1` or `s ≠ 1`), and for `s ≠ 1`,
+`‖L′/L(s, χ) + δ_χ/(s − 1) − ε_χ/(s − β₁)‖ ⩽ K L²`. Unconditional; the exceptional zero is
+carried explicitly, not excluded. -/
+theorem logDeriv_rect_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x T : ℝ), 5 ≤ Real.log x → 2 ≤ T → ∀ s : ℂ,
+      1 - zfC1 / (2 * Real.log (q * (T + 2))) ≤ s.re → s.re ≤ 1 + 1 / Real.log x →
+      |s.im| ≤ T → ¬ (IsExc q χ ∧ s = exBeta q) →
+      ((χ ≠ 1 ∨ s ≠ 1) → LFunction χ s ≠ 0) ∧
+      (s ≠ 1 → ‖deriv (LFunction χ) s / LFunction χ s + (if χ = 1 then 1 / (s - 1) else 0)
+          - exEps q χ / (s - exBeta q)‖ ≤ K * Real.log (q * (T + 2)) ^ 2) := by
+  obtain ⟨K, hK, h⟩ := logDeriv_strip_bound
+  refine ⟨K, hK, fun q _ χ x T hx hT s hσ hσ2 him hex => h q χ T hT s hσ ?_ him hex⟩
+  have : 1 / Real.log x ≤ 1 / 5 := one_div_le_one_div_of_le (by norm_num) hx
+  linarith
+
 end PsiQ2
