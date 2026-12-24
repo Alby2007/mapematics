@@ -10648,3 +10648,53 @@ appears). The plan's weight is corrected to `k = 5`. Audit: 14 headlines
 (`Audit/ObligationAuditBrief89.lean`), all with no premises; `siegelWalfisz_obligation` stays
 open. `Siegel.lean` is 2021 lines (estimate 2000–3000). Nothing here concerns Sophie Germain
 primes or is evidence toward the Sophie Germain conjecture; the results are classical, formalised.
+
+## §47 Brief 90: from ψ to π, `siegelWalfisz_obligation` proved, and the endpoint for `2p + 1` (Stage A)
+
+### §47.0 The reduction on paper (WS0)
+
+Notation: `q ⩾ 1`, `(a, q) = 1`, `φ = φ(q) ⩾ 1`; `π(n) = primeCountAP n q a`,
+`θ(n) = thetaAP n q a` (both count `p ⩽ n`); `E(n) = θ(n) − n/φ`;
+`w_n = 1/log n − 1/log(n + 1)` for `n ⩾ 2`, so `w_n ⩾ 0` and
+`Σ_{2⩽n<N} w_n = 1/log 2 − 1/log N ⩽ 1/log 2 ⩽ 2` (telescoping). `li = logIntegral`.
+
+1. **ψ to θ.** `psiAP N q a − θ(N) = Σ_{n⩽N, n≡a, n not prime} Λ(n) ∈ [0, ψ(N) − θ(N)]`, and
+   mathlib's `Chebyshev.psi_sub_theta_le` gives `ψ(N) − θ(N) ⩽ 2√N log N` (`N ⩾ 1`). With
+   Brief 89's `siegelWalfisz_psi` at level `A′`: `|θ(N) − N/φ| ⩽ (K₀ + 1) N e^{−c₀√log N}` for
+   `q ⩽ (log N)^{A′}` and `log N ⩾ L₀(A′) := max(5, ((⌈2A′⌉₊ + 1)!)², (2c₀ + 5)²)`, by the
+   eventual inequality `2√x (log x + 2) ⩽ x e^{−c√log x}` for `√log x ⩾ 2c + 5` (with
+   `u = √log x`: `2(u² + 2) ⩽ 8eᵘ` and `8 e^{(1+c)u} ⩽ e^{u²/2} = √x`, since `e^{3u/2} ⩾ 8` for
+   `u ⩾ 5`).
+2. **The inverted Abel identity**, for `N ⩾ 2`, by induction on `N` (summation by parts on the
+   prime indicator, not through `thetaAP_eq_abel`):
+   `π(N) = θ(N)/log N + Σ_{2⩽n<N} θ(n) w_n`. Base `N = 2`: both sides are `1_{2≡a}` (the sum is
+   empty, `θ(2) = 1_{2≡a} log 2`). Step: the right side grows by
+   `θ(N+1)/log(N+1) − θ(N)/log N + θ(N) w_N = (θ(N+1) − θ(N))/log(N+1)`, the indicator of
+   `N + 1` prime and `≡ a`. The terms `n = 0, 1` never enter (no primes below `2`).
+3. **(a) The main term against li, to `O(1)`.** `M(N) := N/log N + Σ_{2⩽n<N} n w_n` (so the
+   brief's `φ·M(N)`), `D(N) := M(N) − li(N)`. Then `D(2) = 2/log 2` (`li(2) = 0`) and
+   `D(N + 1) − D(N) = (N+1)/log(N+1) − N/log N + N w_N − ∫_N^{N+1} dt/log t
+   = 1/log(N + 1) − ∫_N^{N+1} dt/log t ∈ [−w_N, 0]`,
+   since `1/log(N + 1) ⩽ 1/log t ⩽ 1/log N` on `[N, N + 1]`. By induction
+   `1/log 2 + 1/log N ⩽ D(N) ⩽ 2/log 2`, so **`0 ⩽ M(N) − li(N) ⩽ 2/log 2 < 3`** for every
+   `N ⩾ 2`, with an absolute constant. (This telescoping replaces the brief's route through
+   integration by parts and `∫ (1 − n/t)/log² t`; it uses no bound not proved here, and neither
+   `liAbel` nor `abs_liAbel_sub_le`.)
+4. **The error transform.** By 2 and the definition of `M`,
+   `π(N) − li(N)/φ = E(N)/log N + Σ_{2⩽n<N} E(n) w_n + (M(N) − li(N))/φ` (exact).
+5. **(b) Uniformity in `q`, by a per-term bound.** Let `K, c, L₀` be those of item 1 at level
+   `A′ = 2A`, `c′ = c/2`, and `log N ⩾ max(2L₀, 4)`, `q ⩽ (log N)^A`. For every `2 ⩽ n ⩽ N`:
+   - if `n > √N`: `log n ⩾ (log N)/2 ⩾ L₀`, and
+     `(log n)^{2A} ⩾ ((log N)²/4)^A ⩾ (log N)^A ⩾ q` because `log N ⩾ 4`; so item 1 applies at
+     level `2A` and `|E(n)| ⩽ K n e^{−c√log n} ⩽ K N e^{−c′√log N}` (`√log n ⩾ √log N/√2 ⩾ √log N/2`);
+   - if `n ⩽ √N`: trivially `|E(n)| ⩽ θ(n) + n ⩽ (n + 1) log n + n ⩽ 2√N (log N + 1)`.
+   So `|E(n)| ⩽ B := K N e^{−c′√log N} + 2√N(log N + 1)` for all `2 ⩽ n ⩽ N`, with constants
+   independent of `q`, `a` and `n`; no splitting of the sum is needed, since `Σ w_n ⩽ 2`. This
+   checks and uses the brief's split in per-term form.
+6. **Assembly.** With `log N ⩾ 1`: `|π(N) − li(N)/φ| ⩽ B + 2B + 3 ⩽ (3K + 3) N e^{−c′√log N}`,
+   once also `√log N ⩾ 2c′ + 5` (the eventual inequality absorbs `6√N(log N + 1) + 3 ⩽
+   3·2√N(log N + 2)`). Take `x₀ = ⌈exp(max(2L₀, 4, (2c′ + 5)²))⌉₊`; then `x ⩾ x₀` gives every
+   threshold, and the registered statement holds with `C = 3K + 3`, `c = c′`. `C` and `c`
+   depend on `A`; `c` is ineffective (through Siegel's theorem).
+
+Both points close on paper. This reduction is the builder's derivation, not a citation.
