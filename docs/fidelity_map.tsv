@@ -1,0 +1,68 @@
+# Brief 91 statement-fidelity map: one row per numbered item of the paper (v47).
+# Maintained by hand. Columns (tab-separated):
+#   item          the paper's label, exactly as it is printed in bold
+#   paras         how many paragraphs, from the label on, make up the printed statement
+#   declarations  the Lean declarations that formalise it, as listed in paper section 10
+#                 (full names, comma-separated)
+#   roles         one role per declaration, comma-separated, in the same order:
+#                 statement | consequence | hypothesis registration
+# Rows whose item starts with "Chain:" have paras 0: they are not numbered items but the
+# declarations of the analytic chain that section 10 lists under Theorem 41, mapped for
+# the comparison with GSM 203 (Brief 91, WS3 item 5); their role is "statement".
+# Ingredient lemmas that section 10 lists alongside an item are not mapped here;
+# tools/gen_fidelity.py checks separately that every name in section 10 exists.
+item	paras	declarations	roles
+Theorem 1	1	PsiQ2.sgInfinite_of_NT_infinitely_often_in_class,PsiQ2.sgInfinite_of_NT_infinitely_often_mod_fifteen	statement,consequence
+Theorem 2	1	PsiQ2.eventually_NT_of_sgDyadic,PsiQ2.SGDyadic	statement,hypothesis registration
+Proposition 3	1	PsiQ2.exists_admissible_residue_mod_prime,PsiQ2.sgSingularProduct_pos	statement,statement
+Proposition 4	2	PsiQ2.piSG_le_truncated_optimal_crude_error	statement
+Lemma 5	1	PsiQ2.truncatedSelbergDenominator_ge_log_sq	statement
+Theorem 6	4	PsiQ2.piSG_le_20000_of_two_le,PsiQ2.piSG_le_8000_of_two_pow99_le,PsiQ2.piSG_isLittleO_primeCounting,PsiQ2.summable_inv_sophieGermain	statement,statement,consequence,consequence
+Proposition 7	1	PsiQ2.survivor_almostPrime	statement
+Theorem 8	2	PsiQ2.sgSurvivorFactorIntervalCount_le_width_sieve_bound_exists	statement
+Theorem 9	1	PsiQ2.primeCountingAP_le	statement
+Corollary 10	2	PsiQ2.sgFactorIntervalCount_le,PsiQ2.sgFactorIntervalCount_isBigO	statement,consequence
+Theorem 11	3	PsiQ2.truncatedSelbergDenominator_ge_log_sq_div_four,PsiQ2.truncatedSelbergDenominator_ge_refined,PsiQ2.truncatedSelbergDenominator_ge_family_closed,PsiQ2.piSG_le_28_of_two_pow99_le,PsiQ2.piSG_le_28_of_two_pow160_le,PsiQ2.piSG_le_24_of_two_pow512_le,PsiQ2.piSG_le_20_of_two_pow1024_le,PsiQ2.piSG_le_48_of_two_pow99_le,PsiQ2.piSG_le_40_of_two_pow128_le,PsiQ2.piSG_le_30_of_two_pow256_le	statement,statement,statement,consequence,consequence,consequence,consequence,consequence,consequence,consequence
+Corollary 12	3	PsiQ2.piSG_le_46_of_two_le,PsiQ2.piSG_le_200_of_two_le,PsiQ2.piSG_le_150_of_two_le,PsiQ2.piSG_le_110_of_two_le,PsiQ2.piSG_le_100_of_two_le,PsiQ2.piSG_le_55_of_two_le,PsiQ2.piSG_le_50_of_two_le	statement,consequence,consequence,consequence,consequence,consequence,consequence
+Theorem 13	3	PsiQ2.roughCompanionCount_le,PsiQ2.P2CompanionCount_le	statement,statement
+Lemma 14	3	PsiQ2.sum_primesLE_reciprocal_le_log_log_add	statement
+Theorem 15	2	PsiQ2.sg_brun_lower_bound_exp_two,PsiQ2.sgBrunSieveLevel	statement,statement
+Corollary 16	2	PsiQ2.sg_brun_omega_unbounded_exp_two,PsiQ2.sg_brun_omega_corollary_exp_two	statement,statement
+Theorem 17	3	PsiQ2.chenWeight2_pos_length_le_two	statement
+Theorem 18	1	PsiQ2.chenExceptions_card_le	statement
+Theorem 19	1	PsiQ2.chenWitness_numerology_pointwise,PsiQ2.chen_exception_dominance_witnessed	statement,statement
+Theorem 20	3	PsiQ2.large_sieve_inequality,PsiQ2.large_sieve_inequality_uniform	statement,statement
+Theorem 21	3	PsiQ2.characterLargeSieve_holds,PsiQ2.characterLargeSieve_primary	statement,statement
+Theorem 22	3	PsiQ2.coprimeVarianceLargeSieve_holds,PsiQ2.coprimeVarianceLargeSieve_obligation	statement,hypothesis registration
+Lemma 23	3	PsiQ2.perron_lemma,PsiQ2.perronMean_one_sub_half	statement,statement
+Theorem 24	2	PsiQ2.typeIICharacterSum_holds_QsqrtM	statement
+Lemma 25	3	PsiQ2.Vaughan.vaughan_identity	statement
+Theorem 26	2	PsiQ2.Vaughan.corollary26_7_holds,PsiQ2.Vaughan.corollary26_7_holds_windowed	statement,statement
+Theorem 27	5	PsiQ2.TypeI.theorem26_2_holds,PsiQ2.TypeI.corollary26_3_holds,PsiQ2.TypeI.lambdaSharp_apDiscrepancy_le	statement,consequence,consequence
+Hypothesis (S)	2	PsiQ2.smallConductorInput_obligation	hypothesis registration
+Theorem 28	2	PsiQ2.BVAssembly.bombieriVinogradov_of_smallConductorInput,PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz	statement,consequence
+Hypothesis (M)	2	PsiQ2.SmallConductor.corollary13_4_obligation	hypothesis registration
+Theorem 29	1	PsiQ2.SmallConductor.smallConductorInput_of_corollary13_4,PsiQ2.SmallConductor.bombieriVinogradov_of_corollary13_4	statement,consequence
+Hypothesis (SW)	2	PsiQ2.siegelWalfisz_obligation	hypothesis registration
+Hypothesis (T)	3	PsiQ2.MoebiusProgressions.theorem13_2_obligation	hypothesis registration
+Theorem 30	1	PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2,PsiQ2.MoebiusProgressions.bombieriVinogradov_of_theorem13_2_and_siegelWalfisz	statement,consequence
+Theorem 31	1	PsiQ2.MeanValueElementary.exercise14_8_linear,PsiQ2.MeanValueElementary.theorem13_2_kappa_zero	statement,consequence
+Theorem 32	1	PsiQ2.MoebiusPNT.moebius_sum_le_of_pnt,PsiQ2.MoebiusPNT.theorem13_2_case_neg_one_of_pnt,PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz,PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz,PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz	statement,statement,statement,consequence,consequence
+Theorem 33	3	PsiQ2.ChenDistribution.chenRemainder_sum_le_of_siegelWalfisz,PsiQ2.ChenDistribution.divisorWeighted_remainder_le_of_siegelWalfisz,PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz,PsiQ2.ChenDistribution.typeI_of_siegelWalfisz,PsiQ2.ChenDistribution.typeII_of_siegelWalfisz	statement,statement,consequence,consequence,consequence
+Theorem 34	4	PsiQ2.FundamentalLemma.fundamental_lemma_lower	statement
+Theorem 35	1	PsiQ2.ChenPositiveCount.chenType_positiveCount_of_siegelWalfisz,PsiQ2.ChenPositiveCount.exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz	statement,consequence
+Theorem 36	3	PsiQ2.ChenMargin.chenMargin_ge,PsiQ2.ChenMargin.chenMargin_pos	statement,consequence
+Hypothesis (LS)	1	PsiQ2.linearSieve_obligation	hypothesis registration
+Theorem 37	2	PsiQ2.ChenSmallTerm.chenMainSmall_combined,PsiQ2.ChenMainTerms.chenMain_lower,PsiQ2.ChenSmallTerm.chenSmall_upper	statement,statement,statement
+Hypothesis (SD)	3	PsiQ2.switchedDistribution_obligation	hypothesis registration
+Theorem 38	1	PsiQ2.ChenDyadic.exists_prime_almostPrime_two_mul_add_one_of_linearSieve	statement
+Theorem 39	1	PsiQ2.switchedDistribution_of_siegelWalfisz,PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz	statement,consequence
+Theorem 40	1	PsiQ2.linearSieve_proved,PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz	statement,consequence
+Theorem 41	1	PsiQ2.siegelWalfisz_proved,PsiQ2.exists_prime_almostPrime_two_mul_add_one,PsiQ2.infinite_prime_almostPrime_two_mul_add_one	statement,consequence,consequence
+Chain: GSM 203 Theorem 7.2 (Perron)	0	PsiQ2.perronDirichlet	statement
+Chain: GSM 203 Lemma 8.6 (Landau)	0	PsiQ2.landau_lemma,PsiQ2.lzero_logDeriv,PsiQ2.lemma12_2	statement,statement,statement
+Chain: GSM 203 Theorem 12.3 (zero-free region)	0	PsiQ2.theorem12_3,PsiQ2.exceptionalZero_option	statement,statement
+Chain: GSM 203 Theorems 12.5 and 12.7 (Landau, Page)	0	PsiQ2.landau_theorem12_5,PsiQ2.page_corollary12_7	statement,statement
+Chain: GSM 203 Theorem 12.4 (PNT in progressions)	0	PsiQ2.psiChi_estimate_sqrt,PsiQ2.theorem12_4	statement,statement
+Chain: GSM 203 Theorems 12.9 and 12.10 (Goldfeld, Siegel)	0	PsiQ2.goldF_nonneg,PsiQ2.goldfeld_inequality,PsiQ2.siegel_theorem12_10,PsiQ2.siegel_exData	statement,statement,statement,statement
+Chain: Siegel-Walfisz for psi and theta	0	PsiQ2.siegelWalfisz_psi,PsiQ2.siegelWalfisz_theta,PsiQ2.primeCountAP_sub_li_le	statement,statement,statement

@@ -171,6 +171,8 @@ echo "== checking the records against the baseline =="
 python3 ../tools/check_records.py
 echo "== checking the endpoint map against the baseline =="
 python3 ../tools/gen_endpoints.py --check
+echo "== checking the fidelity statements against the library (runs Lean) =="
+python3 ../tools/gen_fidelity.py --check
 
 echo "== checking the obligation audit against its baseline =="
 "$LAKE" env lean ../scripts/obligation_audit.lean > .lake/psiq2-obligations-current.txt
