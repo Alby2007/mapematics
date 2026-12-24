@@ -16,10 +16,14 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 91**, the statement-fidelity audit
+The latest frozen brief is **Brief 92**, source verification and the release candidate:
+the endpoint cited to Friedlander–Iwaniec, *Opera de Cribro* Theorem 25.11, as reproduced by
+Garcia–Luca–Shi–Udell (2020, Theorem 6), with the multiplicity proviso of
+`docs/fidelity_audit.md` §3.1.1; the fidelity catalogue brought to paper v48; and the record
+`docs/RELEASE_CANDIDATE.md`. No change to what is proved; its local tag is `brief-92`.
+Brief 91 is the statement-fidelity audit
 (`docs/fidelity_audit.md`): every numbered paper item checked, Lean against paper and
-paper against the published source, with no change to what is proved; its local tag is
-`brief-91`. Brief 90 closes the proof of Siegel–Walfisz (below). Brief 89, the sixth step: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
+paper against the published source. Brief 90 closes the proof of Siegel–Walfisz (below). Brief 89, the sixth step: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
 by Goldfeld's argument), with an ineffective constant, is machine-checked
 and unconditional, together with the Siegel–Walfisz theorem for `ψ`. The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
