@@ -295,4 +295,354 @@ theorem LSeriesSummable_goldF {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : Diri
     (LSeriesSummable_charAF χ hs)) (LSeriesSummable_charAF χ₁ hs))
     (LSeriesSummable_charAF _ hs)
 
+/-! ### WS2: the bounds `L(1, ψ) ≪ log q` and `L′ ≪ log² q`, the conversion, realness -/
+
+/-- The continuation split at `N`: head, boundary term and tail. -/
+theorem Lps_split {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) {s : ℂ}
+    (hs : 0 < s.re) (N : ℕ) :
+    Lps χ s = (∑ m ∈ range N, χ ((m + 1 : ℕ) : ZMod q) * ((m : ℂ) + 1) ^ (-s))
+      - charSum χ N * ((N : ℂ) + 1) ^ (-s) + ∑' m, LpsTerm χ (m + N) s := by
+  rw [Lps, ← (Lps_summable hχ hs).sum_add_tsum_nat_add N, ← sub_eq_iff_eq_add'.mpr
+    (lb_abel_partial χ s N)]
+
+theorem sg_norm_natCpow (m : ℕ) (s : ℂ) :
+    ‖((m : ℂ) + 1) ^ (-s)‖ = ((m : ℝ) + 1) ^ (-s.re) := by
+  have e : (m : ℂ) + 1 = (((m : ℝ) + 1 : ℝ) : ℂ) := by push_cast; rfl
+  rw [e, norm_cpow_eq_rpow_re_of_pos (by positivity), neg_re]
+
+/-- The tail term, with the saving `N^{−σ/2}`. -/
+theorem LpsTerm_tail_le {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) {s : ℂ}
+    (hs : 0 < s.re) {N : ℕ} (hN : 1 ≤ N) (m : ℕ) :
+    ‖LpsTerm χ (m + N) s‖ ≤
+      q * ‖s‖ * ((N : ℝ) ^ (-s.re / 2) * ((m : ℝ) + 1) ^ (-(s.re / 2) - 1)) := by
+  refine (LpsTerm_norm_le hχ (m + N) s (by linarith)).trans ?_
+  have hN' : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hpos : (0 : ℝ) < (((m + N : ℕ) : ℝ) + 1) := by positivity
+  have hsplit : (((m + N : ℕ) : ℝ) + 1) ^ (-s.re - 1) =
+      (((m + N : ℕ) : ℝ) + 1) ^ (-s.re / 2) * (((m + N : ℕ) : ℝ) + 1) ^ (-(s.re / 2) - 1) := by
+    rw [← Real.rpow_add hpos]; ring_nf
+  rw [hsplit]
+  have hq : (0 : ℝ) ≤ q * ‖s‖ := by positivity
+  refine mul_le_mul_of_nonneg_left (mul_le_mul ?_ ?_ (by positivity) (by positivity)) hq
+  · exact Real.rpow_le_rpow_of_nonpos (by linarith) (by push_cast; linarith [(Nat.cast_nonneg m :
+      (0:ℝ) ≤ m)]) (by linarith)
+  · exact Real.rpow_le_rpow_of_nonpos (by positivity) (by push_cast; linarith) (by linarith)
+
+/-- **The split bound.** For non-principal `χ`, `Re s = σ > 0` and `N ⩾ 1`,
+`‖L(s, χ)‖ ⩽ Σ_{n ⩽ N} n^{−σ} + q (N + 1)^{−σ} + q ‖s‖ N^{−σ/2} (1 + 2/σ)`. -/
+theorem Lps_norm_le_split {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) {s : ℂ}
+    (hs : 0 < s.re) {N : ℕ} (hN : 1 ≤ N) :
+    ‖Lps χ s‖ ≤ (∑ m ∈ range N, ((m : ℝ) + 1) ^ (-s.re)) + q * ((N : ℝ) + 1) ^ (-s.re)
+      + q * ‖s‖ * ((N : ℝ) ^ (-s.re / 2) * (1 + 2 / s.re)) := by
+  rw [Lps_split hχ hs N]
+  have hσ2 : 0 < s.re / 2 := by linarith
+  have hsum := (lb_summable_rpow (s.re / 2) hσ2).mul_left
+    ((q : ℝ) * ‖s‖ * (N : ℝ) ^ (-s.re / 2))
+  have htail : ‖∑' m, LpsTerm χ (m + N) s‖ ≤ q * ‖s‖ * ((N : ℝ) ^ (-s.re / 2) * (1 + 2 / s.re)) := by
+    refine (tsum_of_norm_bounded hsum.hasSum fun m => ?_).trans ?_
+    · have := LpsTerm_tail_le hχ hs hN m; rw [← mul_assoc] at this; exact this
+    · rw [tsum_mul_left, mul_assoc]
+      refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity))
+        (by positivity)
+      have := lb_tsum_rpow_le (s.re / 2) hσ2
+      have e : 1 / (s.re / 2) = 2 / s.re := by field_simp
+      linarith
+  have hhead : ‖∑ m ∈ range N, χ ((m + 1 : ℕ) : ZMod q) * ((m : ℂ) + 1) ^ (-s)‖ ≤
+      ∑ m ∈ range N, ((m : ℝ) + 1) ^ (-s.re) := by
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m _ => ?_)
+    rw [norm_mul, sg_norm_natCpow]
+    exact mul_le_of_le_one_left (by positivity) (DirichletCharacter.norm_le_one χ _)
+  have hbd : ‖charSum χ N * ((N : ℂ) + 1) ^ (-s)‖ ≤ q * ((N : ℝ) + 1) ^ (-s.re) := by
+    rw [norm_mul, sg_norm_natCpow]
+    exact mul_le_mul_of_nonneg_right (charSum_norm_le hχ N) (by positivity)
+  calc _ ≤ ‖(∑ m ∈ range N, χ ((m + 1 : ℕ) : ZMod q) * ((m : ℂ) + 1) ^ (-s))
+          - charSum χ N * ((N : ℂ) + 1) ^ (-s)‖ + ‖∑' m, LpsTerm χ (m + N) s‖ := norm_add_le _ _
+    _ ≤ _ := by linarith [norm_sub_le (∑ m ∈ range N, χ ((m + 1 : ℕ) : ZMod q) *
+          ((m : ℂ) + 1) ^ (-s)) (charSum χ N * ((N : ℂ) + 1) ^ (-s))]
+
+/-- `log(q + 1) ⩾ 1` for `q ⩾ 2`. -/
+theorem sg_log_ge_one {q : ℕ} (hq : 2 ≤ q) : 1 ≤ Real.log ((q : ℝ) + 1) := by
+  rw [Real.le_log_iff_exp_le (by positivity)]
+  have h2 : (2 : ℝ) ≤ q := by exact_mod_cast hq
+  linarith [Real.exp_one_lt_d9]
+
+/-- `x^{−σ} = x⁻¹ e^{(1−σ) log x}`. -/
+theorem sg_rpow_neg_eq {x σ : ℝ} (hx : 0 < x) :
+    x ^ (-σ) = x⁻¹ * Real.exp ((1 - σ) * Real.log x) := by
+  rw [Real.rpow_def_of_pos hx, show x⁻¹ = Real.exp (-Real.log x) by
+    rw [Real.exp_neg, Real.exp_log hx], ← Real.exp_add]
+  ring_nf
+
+/-- The head at `N = q²`: `Σ_{n ⩽ q²} n^{−σ} ⩽ e (1 + 2 log(q + 1))`. -/
+theorem sg_head_le {q : ℕ} (hq2 : 2 ≤ q) {σ : ℝ}
+    (hσ : 1 - 1 / (2 * Real.log ((q : ℝ) + 1)) ≤ σ) :
+    ∑ m ∈ range (q ^ 2), ((m : ℝ) + 1) ^ (-σ) ≤
+      Real.exp 1 * (1 + 2 * Real.log ((q : ℝ) + 1)) := by
+  have hq : (2 : ℝ) ≤ q := by exact_mod_cast hq2
+  set Lg := Real.log ((q : ℝ) + 1) with hLdef
+  have hL1 : 1 ≤ Lg := sg_log_ge_one hq2
+  have hlogq : Real.log q ≤ Lg := Real.log_le_log (by linarith) (by linarith)
+  have hterm : ∀ m ∈ range (q ^ 2), ((m : ℝ) + 1) ^ (-σ) ≤ Real.exp 1 * ((m : ℝ) + 1)⁻¹ := by
+    intro m hm
+    have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+    have hmq : (m : ℝ) + 1 ≤ (q : ℝ) ^ 2 := by
+      have : m + 1 ≤ q ^ 2 := Finset.mem_range.mp hm
+      exact_mod_cast this
+    have hlogm : Real.log ((m : ℝ) + 1) ≤ 2 * Lg := by
+      calc Real.log ((m : ℝ) + 1) ≤ Real.log ((q : ℝ) ^ 2) := Real.log_le_log hm1 hmq
+        _ = 2 * Real.log q := by rw [Real.log_pow]; norm_num
+        _ ≤ 2 * Lg := by linarith
+    have h2 : 1 - 1 / (2 * Lg) ≤ σ := hσ
+    have hkey : (1 - σ) * Real.log ((m : ℝ) + 1) ≤ 1 := by
+      have hlm0 : 0 ≤ Real.log ((m : ℝ) + 1) := Real.log_nonneg (by linarith)
+      rcases le_or_gt (1 - σ) 0 with h | h
+      · nlinarith
+      · have h1 : 1 - σ ≤ 1 / (2 * Lg) := by linarith
+        calc (1 - σ) * Real.log ((m : ℝ) + 1) ≤ 1 / (2 * Lg) * (2 * Lg) :=
+              mul_le_mul h1 hlogm hlm0 (by positivity)
+          _ = 1 := by field_simp
+    rw [sg_rpow_neg_eq hm1, mul_comm]
+    exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hkey) (by positivity)
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [← Finset.mul_sum]
+  refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos 1).le
+  have hh := harmonic_le_one_add_log (q ^ 2)
+  have e : ((harmonic (q ^ 2) : ℚ) : ℝ) = ∑ m ∈ range (q ^ 2), ((m : ℝ) + 1)⁻¹ := by
+    rw [harmonic]; push_cast; rfl
+  rw [← e]
+  have : Real.log ((q ^ 2 : ℕ) : ℝ) ≤ 2 * Lg := by
+    push_cast; rw [Real.log_pow]; push_cast; linarith
+  linarith
+
+/-- The boundary term at `N = q²`: `q (q² + 1)^{−σ} ⩽ 1` for `σ ⩾ 1/2`. -/
+theorem sg_boundary_le {q : ℕ} (hq2 : 2 ≤ q) {σ : ℝ} (hσ : 1 / 2 ≤ σ) :
+    (q : ℝ) * (((q ^ 2 : ℕ) : ℝ) + 1) ^ (-σ) ≤ 1 := by
+  have hq : (2 : ℝ) ≤ q := by exact_mod_cast hq2
+  have hq0 : (0 : ℝ) < q := by linarith
+  push_cast
+  have h1 : ((q : ℝ) ^ 2 + 1) ^ (-σ) ≤ ((q : ℝ) ^ 2 + 1) ^ (-(1 / 2 : ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_le (by nlinarith) (by linarith)
+  have h2 : ((q : ℝ) ^ 2 + 1) ^ (-(1 / 2 : ℝ)) ≤ ((q : ℝ) ^ 2) ^ (-(1 / 2 : ℝ)) :=
+    Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by norm_num)
+  have h3 : ((q : ℝ) ^ 2) ^ (-(1 / 2 : ℝ)) = (q : ℝ)⁻¹ := by
+    rw [show ((q : ℝ) ^ 2) = (q : ℝ) ^ (2 : ℝ) by norm_cast, ← Real.rpow_mul hq0.le]
+    norm_num [Real.rpow_neg_one]
+  calc (q : ℝ) * ((q : ℝ) ^ 2 + 1) ^ (-σ) ≤ q * (q : ℝ)⁻¹ :=
+        mul_le_mul_of_nonneg_left (h3 ▸ h1.trans h2) hq0.le
+    _ = 1 := by field_simp
+
+/-- The tail factor at `N = q²`: `q · (q²)^{−σ/2} ⩽ e^{1/2}`. -/
+theorem sg_tail_le {q : ℕ} (hq2 : 2 ≤ q) {σ : ℝ}
+    (hσ : 1 - 1 / (2 * Real.log ((q : ℝ) + 1)) ≤ σ) :
+    (q : ℝ) * ((q ^ 2 : ℕ) : ℝ) ^ (-σ / 2) ≤ Real.exp (1 / 2) := by
+  have hq : (2 : ℝ) ≤ q := by exact_mod_cast hq2
+  have hq0 : (0 : ℝ) < q := by linarith
+  set Lg := Real.log ((q : ℝ) + 1)
+  have hL1 : 1 ≤ Lg := sg_log_ge_one hq2
+  have hlogq : Real.log q ≤ Lg := Real.log_le_log (by linarith) (by linarith)
+  have hlogq0 : 0 ≤ Real.log q := Real.log_nonneg (by linarith)
+  have e1 : ((q ^ 2 : ℕ) : ℝ) ^ (-σ / 2) = (q : ℝ) ^ (-σ) := by
+    push_cast
+    rw [show ((q : ℝ) ^ 2) = (q : ℝ) ^ (2 : ℝ) by norm_cast, ← Real.rpow_mul hq0.le]
+    ring_nf
+  rw [e1, sg_rpow_neg_eq hq0, ← mul_assoc, mul_inv_cancel₀ hq0.ne', one_mul]
+  refine Real.exp_le_exp.mpr ?_
+  rcases le_or_gt (1 - σ) 0 with h | h
+  · nlinarith
+  · have h1 : 1 - σ ≤ 1 / (2 * Lg) := by linarith
+    calc (1 - σ) * Real.log q ≤ 1 / (2 * Lg) * Lg := mul_le_mul h1 hlogq hlogq0 (by positivity)
+      _ = 1 / 2 := by field_simp
+
+/-- **The log bound near `Re s = 1`.** For non-principal `χ` mod `q`, every `s` with
+`1/2 ⩽ Re s`, `1 − 1/(2 log(q + 1)) ⩽ Re s` and `‖s‖ ⩽ 3` has
+`‖L(s, χ)‖ ⩽ (3e + 1 + 15 e^{1/2}) log(q + 1)` (the split at `N = q²`). -/
+theorem LFunction_norm_le_log {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
+    {s : ℂ} (hhalf : 1 / 2 ≤ s.re) (hσ : 1 - 1 / (2 * Real.log ((q : ℝ) + 1)) ≤ s.re)
+    (hs3 : ‖s‖ ≤ 3) :
+    ‖LFunction χ s‖ ≤ (3 * Real.exp 1 + 1 + 15 * Real.exp (1 / 2)) * Real.log ((q : ℝ) + 1) := by
+  have hq2 : 2 ≤ q := zf_level_ge_two hχ
+  have hL1 := sg_log_ge_one hq2
+  have hσpos : 0 < s.re := by linarith
+  rw [LFunction_eq_Lps hχ hσpos]
+  have hN : 1 ≤ q ^ 2 := Nat.one_le_pow _ _ (by omega)
+  refine (Lps_norm_le_split hχ hσpos hN).trans ?_
+  have hh := sg_head_le hq2 hσ
+  have hb := sg_boundary_le hq2 hhalf
+  have ht := sg_tail_le hq2 hσ
+  have hfac : 1 + 2 / s.re ≤ 5 := by
+    have : 2 / s.re ≤ 4 := by rw [div_le_iff₀ hσpos]; linarith
+    linarith
+  have htail : (q : ℝ) * ‖s‖ * (((q ^ 2 : ℕ) : ℝ) ^ (-s.re / 2) * (1 + 2 / s.re)) ≤
+      15 * Real.exp (1 / 2) := by
+    have e : (q : ℝ) * ‖s‖ * (((q ^ 2 : ℕ) : ℝ) ^ (-s.re / 2) * (1 + 2 / s.re)) =
+        ((q : ℝ) * ((q ^ 2 : ℕ) : ℝ) ^ (-s.re / 2)) * (‖s‖ * (1 + 2 / s.re)) := by ring
+    rw [e]
+    have h0 : 0 ≤ (q : ℝ) * ((q ^ 2 : ℕ) : ℝ) ^ (-s.re / 2) := by positivity
+    have h5 : ‖s‖ * (1 + 2 / s.re) ≤ 15 := by
+      have : 0 ≤ 1 + 2 / s.re := by positivity
+      nlinarith [norm_nonneg s]
+    calc _ ≤ Real.exp (1 / 2) * 15 :=
+          mul_le_mul ht h5 (by positivity) (Real.exp_pos _).le
+      _ = 15 * Real.exp (1 / 2) := by ring
+  have he := Real.exp_pos 1
+  have he2 := Real.exp_pos (1 / 2)
+  nlinarith
+
+/-- The constant of the log bound, `3e + 1 + 15 e^{1/2}`. -/
+noncomputable def sgK0 : ℝ := 3 * Real.exp 1 + 1 + 15 * Real.exp (1 / 2)
+
+theorem sgK0_pos : 0 < sgK0 := by unfold sgK0; positivity
+
+/-- **WS2 item 1.** `‖L(1, ψ)‖ ⩽ K log(q + 1)` for every non-principal `ψ` mod `q`, with
+`K = sgK0 = 3e + 1 + 15 e^{1/2}`. Unconditional. -/
+theorem LFunction_one_norm_le_log {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ≠ 1) :
+    ‖LFunction ψ 1‖ ≤ sgK0 * Real.log ((q : ℝ) + 1) := by
+  have hL1 := sg_log_ge_one (zf_level_ge_two hψ)
+  refine LFunction_norm_le_log hψ (by simp; norm_num) ?_ (by simp)
+  simp only [one_re]
+  have : 0 < 1 / (2 * Real.log ((q : ℝ) + 1)) := by positivity
+  linarith
+
+/-- **WS2 item 2.** For non-principal `ψ` mod `q` and every `z` with
+`1 − 1/(4 log(q + 1)) ⩽ Re z` and `‖z‖ ⩽ 2`, `‖L′(z, ψ)‖ ⩽ 4K log²(q + 1)` (`K = sgK0`), by
+Cauchy's estimate on the circle of radius `1/(4 log(q + 1))`. In particular on the real segment
+`[1 − 1/(4 log(q + 1)), 1]`. Unconditional. -/
+theorem deriv_LFunction_norm_le_log {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ≠ 1)
+    {z : ℂ} (hz : 1 - 1 / (4 * Real.log ((q : ℝ) + 1)) ≤ z.re) (hz2 : ‖z‖ ≤ 2) :
+    ‖deriv (LFunction ψ) z‖ ≤ 4 * sgK0 * Real.log ((q : ℝ) + 1) ^ 2 := by
+  have hL1 := sg_log_ge_one (zf_level_ge_two hψ)
+  set Lg := Real.log ((q : ℝ) + 1)
+  have hLpos : 0 < Lg := by linarith
+  set r := 1 / (4 * Lg) with hr
+  have hr0 : 0 < r := by positivity
+  have hr4 : r ≤ 1 / 4 := by
+    rw [hr, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
+  have hbound : ∀ w ∈ Metric.sphere z r, ‖LFunction ψ w‖ ≤ sgK0 * Lg := by
+    intro w hw
+    rw [mem_sphere_iff_norm] at hw
+    have hre : |w.re - z.re| ≤ r := by
+      have := abs_re_le_norm (w - z); rw [sub_re] at this; linarith
+    have hwre : z.re - r ≤ w.re := by linarith [(abs_le.mp hre).1]
+    have h2r : 1 / (2 * Lg) = 2 * r := by rw [hr]; field_simp; ring
+    refine LFunction_norm_le_log hψ ?_ ?_ ?_
+    · have : 1 / (2 * Lg) ≤ 1 / 2 := by
+        rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
+      linarith
+    · linarith
+    · have := norm_le_norm_add_norm_sub' w z
+      linarith [norm_sub_rev w z]
+  have hc := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hr0
+    ((differentiable_LFunction hψ).diffContOnCl) hbound
+  calc ‖deriv (LFunction ψ) z‖ ≤ sgK0 * Lg / r := hc
+    _ = 4 * sgK0 * Lg ^ 2 := by rw [hr]; field_simp
+
+/-- **WS2 item 3 (the (12.11) conversion).** For a non-principal `ψ` mod `q` and a zero `β` of
+`L(s, ψ)` with `1 − 1/(4 log(q + 1)) ⩽ β < 1`, `‖L(1, ψ)‖ ⩽ (1 − β) · 4K log²(q + 1)`.
+The brief's range `1 − 1/log(q + 1)` is narrowed by the factor `4` (§46.0, change 4). -/
+theorem LFunction_one_norm_le_of_zero {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q}
+    (hψ : ψ ≠ 1) {β : ℝ} (hβ : 1 - 1 / (4 * Real.log ((q : ℝ) + 1)) ≤ β) (hβ1 : β < 1)
+    (hz : LFunction ψ β = 0) :
+    ‖LFunction ψ 1‖ ≤ (1 - β) * (4 * sgK0 * Real.log ((q : ℝ) + 1) ^ 2) := by
+  have hL1 := sg_log_ge_one (zf_level_ge_two hψ)
+  have hβ0 : 0 ≤ β := by
+    have : 1 / (4 * Real.log ((q : ℝ) + 1)) ≤ 1 / 4 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
+    linarith
+  set S : Set ℂ := {c : ℂ | β ≤ c.re} ∩ Metric.closedBall 0 1
+  have hS : Convex ℝ S := (convex_halfSpace_re_ge (r := β)).inter (convex_closedBall 0 1)
+  have hβS : (β : ℂ) ∈ S := ⟨by simp, by
+    rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg hβ0]; linarith⟩
+  have h1S : (1 : ℂ) ∈ S := ⟨by simp; linarith, by simp⟩
+  have hmv := hS.norm_image_sub_le_of_norm_deriv_le
+    (fun x _ => (differentiable_LFunction hψ) x)
+    (fun x (hx : x ∈ S) => deriv_LFunction_norm_le_log hψ (le_trans hβ hx.1)
+      (by have := hx.2; rw [Metric.mem_closedBall, dist_zero_right] at this; linarith)) hβS h1S
+  rw [hz, sub_zero] at hmv
+  have e : ‖(1 : ℂ) - β‖ = 1 - β := by
+    rw [show (1 : ℂ) - β = ((1 - β : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+  rw [e] at hmv
+  linarith
+
+/-- **WS2, the crude conversion for `χ₁`.** For non-principal `ψ` mod `q` and a zero `β` with
+`3/4 ⩽ β < 1`, `‖L(1, ψ)‖ ⩽ 40 q (1 − β)` (Cauchy at radius `1/4` with Brief 85's bound at
+`σ₀ = 1/2`). Used only for the exceptional character, whose modulus depends on `ε` alone. -/
+theorem LFunction_one_norm_le_of_zero_crude {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q}
+    (hψ : ψ ≠ 1) {β : ℝ} (hβ : 3 / 4 ≤ β) (hβ1 : β < 1) (hz : LFunction ψ β = 0) :
+    ‖LFunction ψ 1‖ ≤ 40 * q * (1 - β) := by
+  have hq0 : (0 : ℝ) ≤ q := Nat.cast_nonneg q
+  have hderiv : ∀ z : ℂ, 3 / 4 ≤ z.re → ‖z‖ ≤ 1 → ‖deriv (LFunction ψ) z‖ ≤ 40 * q := by
+    intro z hz hz1
+    have hbound : ∀ w ∈ Metric.sphere z (1 / 4), ‖LFunction ψ w‖ ≤ 10 * q := by
+      intro w hw
+      rw [mem_sphere_iff_norm] at hw
+      have hre : |w.re - z.re| ≤ 1 / 4 := by
+        have := abs_re_le_norm (w - z); rw [sub_re] at this; linarith
+      have hwre : 1 / 2 ≤ w.re := by linarith [(abs_le.mp hre).1]
+      have hw2 : ‖w‖ ≤ 5 / 4 := by
+        have := norm_le_norm_add_norm_sub' w z
+        linarith [norm_sub_rev w z]
+      rw [LFunction_eq_Lps hψ (by linarith)]
+      refine (Lps_norm_le hψ (by norm_num : (0 : ℝ) < 1 / 2) hwre).trans ?_
+      have : (q : ℝ) * ‖w‖ ≤ q * (5 / 4) := mul_le_mul_of_nonneg_left hw2 hq0
+      nlinarith
+    have hc := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le (by norm_num : (0 : ℝ) < 1 / 4)
+      ((differentiable_LFunction hψ).diffContOnCl) hbound
+    linarith
+  set S : Set ℂ := {c : ℂ | β ≤ c.re} ∩ Metric.closedBall 0 1
+  have hS : Convex ℝ S := (convex_halfSpace_re_ge (r := β)).inter (convex_closedBall 0 1)
+  have hβS : (β : ℂ) ∈ S := ⟨by simp, by
+    rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (by linarith)]; linarith⟩
+  have h1S : (1 : ℂ) ∈ S := ⟨by simp; linarith, by simp⟩
+  have hmv := hS.norm_image_sub_le_of_norm_deriv_le
+    (fun x _ => (differentiable_LFunction hψ) x)
+    (fun x (hx : x ∈ S) => hderiv x (le_trans hβ hx.1)
+      (by have := hx.2; rwa [Metric.mem_closedBall, dist_zero_right] at this)) hβS h1S
+  rw [hz, sub_zero] at hmv
+  have e : ‖(1 : ℂ) - β‖ = 1 - β := by
+    rw [show (1 : ℂ) - β = ((1 - β : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+  rw [e] at hmv
+  linarith
+
+/-- **WS2 item 5 (realness).** For a real non-principal `ψ` and real `σ`, `L(σ, ψ)` is real. -/
+theorem LFunction_real_im_eq_zero {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q}
+    (hψ2 : ψ ^ 2 = 1) (hψ : ψ ≠ 1) (σ : ℝ) : (LFunction ψ σ).im = 0 := by
+  have h := zf_LFunction_conj hψ2 hψ σ
+  rw [Complex.conj_ofReal] at h
+  exact Complex.conj_eq_iff_im.mp h.symm
+
+/-- Goldfeld's `F(w) = ζ(w) L(w, χ) L(w, χ₁) L(w, χχ₁)`. -/
+noncomputable def goldFL {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁)
+    (w : ℂ) : ℂ :=
+  riemannZeta w * LFunction χ w * LFunction χ₁ w * LFunction (liftMul χ χ₁) w
+
+/-- **WS2 item 4 (the growth of `F`).** There is an absolute `K` with
+`‖F(w)‖ ‖w − 1‖ ⩽ K q² q₁² (‖w‖ + 2)⁵` for `Re w ⩾ 1/4`, `w ≠ 1`, whenever `χ`, `χ₁` and
+`χχ₁` are non-principal. Exponents: `2` in `q` and in `q₁` (the moduli `q`, `q₁`, `q q₁`), `5`
+in `‖w‖` (`2` from `(w − 1)ζ(w)`, `1` from each `L`). On the line `Re w = β₁ − 1/2`,
+`‖w − 1‖ ⩾ (|t| + 3)/7`, so `‖F‖ ≪ q² q₁² (|t| + 3)⁴`. Unconditional (Brief 85 at `σ₀ = 1/4`). -/
+theorem goldFL_norm_le : ∃ K : ℝ, 0 ≤ K ∧ ∀ (q q₁ : ℕ) [NeZero q] [NeZero q₁]
+    (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁), χ ≠ 1 → χ₁ ≠ 1 →
+    liftMul χ χ₁ ≠ 1 → ∀ w : ℂ, w ≠ 1 → 1 / 4 ≤ w.re →
+      ‖goldFL χ χ₁ w‖ * ‖w - 1‖ ≤ K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (‖w‖ + 2) ^ 5 := by
+  obtain ⟨Kz, hKz, hz⟩ := sub_one_mul_riemannZeta_norm_le (1 / 4) (by norm_num)
+  obtain ⟨KL, hKL, hL⟩ := LFunction_norm_le_nonprincipal (1 / 4) (by norm_num)
+  refine ⟨Kz * KL ^ 3, by positivity, fun q q₁ _ _ χ χ₁ hχ hχ₁ hψ w hw1 hre => ?_⟩
+  have h0 := hz w hw1 hre
+  have h1 := hL q χ hχ w hre
+  have h2 := hL q₁ χ₁ hχ₁ w hre
+  have h3 := hL (q * q₁) (liftMul χ χ₁) hψ w hre
+  push_cast at h3
+  have e : ‖goldFL χ χ₁ w‖ * ‖w - 1‖ = ‖(w - 1) * riemannZeta w‖ * ‖LFunction χ w‖ *
+      ‖LFunction χ₁ w‖ * ‖LFunction (liftMul χ χ₁) w‖ := by
+    rw [goldFL]; simp only [norm_mul]; ring
+  rw [e]
+  have hw : 0 ≤ ‖w‖ + 2 := by positivity
+  calc _ ≤ (Kz * (‖w‖ + 2) ^ 2) * (KL * q * (‖w‖ + 2)) * (KL * q₁ * (‖w‖ + 2)) *
+        (KL * (q * q₁) * (‖w‖ + 2)) := by gcongr
+    _ = Kz * KL ^ 3 * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (‖w‖ + 2) ^ 5 := by ring
+
 end PsiQ2
