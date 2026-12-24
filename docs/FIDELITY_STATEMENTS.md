@@ -1561,7 +1561,7 @@ theorem PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz :
 
 Paper:
 
-> **Theorem 41.** *Hypothesis (SW) holds. Consequently there are infinitely many primes p with Ω(2p + 1) ≤ 2, with no hypothesis.*
+> **Theorem 41.** *Hypothesis (SW) holds. Consequently, with no hypothesis, there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> at least K X/(log X)<sup>2</sup> primes p ∈ (X, 2X] have 2p + 1 with at most two prime factors, counted with multiplicity, each at least X<sup>1/10</sup>. Here K = 2e<sup>γ</sup>c<sub>0</sub>/1600 with c<sub>0</sub> = exp(−(6/log 2 + 2 − log log 2)), and X<sub>0</sub> is not effective. In particular there are infinitely many primes p with Ω(2p + 1) ≤ 2.*
 
 Lean, statement: `PsiQ2.siegelWalfisz_proved`
 
@@ -1584,7 +1584,7 @@ theorem PsiQ2.infinite_prime_almostPrime_two_mul_add_one :
   {p | Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)}.Infinite
 ```
 
-Lean, consequence: `PsiQ2.ChenCount.chenCount_lower`
+Lean, statement: `PsiQ2.ChenCount.chenCount_lower`
 
 ```lean
 theorem PsiQ2.ChenCount.chenCount_lower :
@@ -1595,7 +1595,7 @@ theorem PsiQ2.ChenCount.chenCount_lower :
         ↑(PsiQ2.ChenCount.chenCountRough X)
 ```
 
-Lean, consequence: `PsiQ2.ChenCount.chenCount_lower_plain`
+Lean, statement: `PsiQ2.ChenCount.chenCount_lower_plain`
 
 ```lean
 theorem PsiQ2.ChenCount.chenCount_lower_plain :
@@ -1606,7 +1606,7 @@ theorem PsiQ2.ChenCount.chenCount_lower_plain :
         ↑(PsiQ2.ChenCount.chenCount X)
 ```
 
-Lean, consequence: `PsiQ2.ChenCount.chenCountUpTo_lower`
+Lean, statement: `PsiQ2.ChenCount.chenCountUpTo_lower`
 
 ```lean
 theorem PsiQ2.ChenCount.chenCountUpTo_lower :

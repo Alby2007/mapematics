@@ -73,7 +73,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 38 | exact | source implies paper (P₂ proviso) | [3, Thm 25.11] as reproduced by GLSU 2020, Thm 6; was related only until Brief 92 (§3.1.1) |
 | Theorem 39 | exact | — | |
 | Theorem 40 | exact | — | |
-| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` mapped as a consequence since Brief 93 |
+| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` stated in v50 and mapped as a statement since Brief 94 (exact, §3.1.1) |
 
 **Counts, Lean against paper (47 items).** exact 46; Lean stronger 1; Lean
 weaker 0; different 0; unmapped 0.
@@ -242,6 +242,30 @@ paper.
   The relation (source implies the Lean statements, with the multiplicity
   proviso) is unchanged. The "infinitude only" statements above, and in
   `docs/corrections.md` (Brief 92), are superseded by Brief 93 to this extent.
+- **Brief 94: Theorem 41 against paper v50.** v50's Theorem 41 states the count.
+  Re-checked clause by clause against `chenCount_lower` and `siegelWalfisz_proved`:
+  - "Hypothesis (SW) holds" is `siegelWalfisz_proved`.
+  - "there is X₀ such that for every integer X ≥ X₀" is `∃ X₀ : ℕ, ∀ X ≥ X₀`.
+  - "at least K X/(log X)² primes p ∈ (X, 2X]" is the lower bound on
+    `chenCountRough X`, a filter of `Finset.Ioc X (2X)` by `p.Prime`.
+  - "2p + 1 with at most two prime factors, counted with multiplicity" is
+    `IsAlmostPrime 2 (2p + 1)`, i.e. Ω ≤ 2.
+  - "each at least X^{1/10}" is `∀ r, r.Prime → r ∣ 2p + 1 → X^{1/10} ≤ r`.
+  - "K = 2e^γc₀/1600 with c₀ = exp(−(6/log 2 + 2 − log log 2))" is
+    `vConst * (2 * exp γ) / 1600`, with `vConst` defined
+    (`MertensTwoSided.vConst`) as exactly that exponential.
+  - "X₀ is not effective" is a remark, true of the proof (Siegel–Walfisz).
+  - "In particular … infinitely many" is
+    `exists_prime_almostPrime_two_mul_add_one(_of_chenCount)`.
+
+  **Verdict: exact.** In `fidelity_map.tsv`, `chenCount_lower`,
+  `chenCount_lower_plain` and `chenCountUpTo_lower` now have the role
+  *statement*. `FIDELITY_STATEMENTS.md` is regenerated against v50.
+
+  Brief 94 also proves `ChenCountExponent.chenCountExp_lower` (no premises): the
+  same count with size condition X^{51/500} and the smaller explicit constant
+  vConst·2e^γ/3200. It is a further consequence, not part of v50's statement.
+  It is still far from the source's t^{3/11}; see notes §49.
 
 ### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
 
