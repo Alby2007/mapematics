@@ -163,6 +163,8 @@ import PsiQ2.Sanity
 import PsiQ2.Audit.ObligationAuditBrief91
 import PsiQ2.SanityChen
 import PsiQ2.Audit.ObligationAuditBrief93
+import PsiQ2.SanityChenExp
+import PsiQ2.Audit.ObligationAuditBrief94
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4495,3 +4497,29 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenCount.sanity_rpow_tenth_10_le_two
 #print axioms PsiQ2.ChenCount.sanity_chenCountRough_10
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief93
+-- Brief 94
+#print axioms PsiQ2.ChenCountExponent.phiC_le_third
+#print axioms PsiQ2.ChenCountExponent.Iu_le
+#print axioms PsiQ2.ChenCountExponent.sieveF0_le_third
+#print axioms PsiQ2.ChenCountExponent.tJ_697
+#print axioms PsiQ2.ChenCountExponent.tJ_697_six
+#print axioms PsiQ2.ChenCountExponent.uJ_697_mem
+#print axioms PsiQ2.ChenCountExponent.log_ratio_697_le
+#print axioms PsiQ2.ChenCountExponent.smallFactorSet
+#print axioms PsiQ2.ChenCountExponent.exists_piece_six
+#print axioms PsiQ2.ChenCountExponent.card_smallFactorSet_le
+#print axioms PsiQ2.ChenCountExponent.card_smallFactorSet_upper
+#print axioms PsiQ2.ChenCountExponent.dyadicWeighted_ge_XV
+#print axioms PsiQ2.ChenCountExponent.chenCountExp
+#print axioms PsiQ2.ChenCountExponent.chenCountExp_le_chenCountRough
+#print axioms PsiQ2.ChenCountExponent.weight_le_one_of_small
+#print axioms PsiQ2.ChenCountExponent.goodPosExp
+#print axioms PsiQ2.ChenCountExponent.dyadicWeighted_le_good
+#print axioms PsiQ2.ChenCountExponent.goodPosExp_subset
+#print axioms PsiQ2.ChenCountExponent.dyadicWeighted_sub_le_exp
+#print axioms PsiQ2.ChenCountExponent.chenCountExp_lower_of
+#print axioms PsiQ2.ChenCountExponent.chenCountExp_lower
+#print axioms PsiQ2.ChenCountExponent.chenCountRough_lower_of_exp
+#print axioms PsiQ2.ChenCountExponent.sanity_rpow_exp_10_le_two
+#print axioms PsiQ2.ChenCountExponent.sanity_chenCountExp_10
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief94
