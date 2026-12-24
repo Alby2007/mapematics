@@ -1217,4 +1217,129 @@ theorem exceptionalZero_option : ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ (q : ℕ) [NeZ
     by_contra hc
     exact hex ⟨χ, ρ, h1, not_lt.mp hc, hz⟩
 
+/-! ### WS4: Landau's Theorem 12.5 and Page's Corollary 12.7 -/
+
+theorem zf_log_double_le {X : ℝ} (hX : 2 ≤ X) : Real.log (X * 2) ≤ 2 * Real.log X := by
+  rw [← Real.log_rpow (by linarith) 2]
+  apply Real.log_le_log (by positivity)
+  rw [Real.rpow_two]; nlinarith
+
+theorem zf_c1_le {X : ℝ} (hX : 2 ≤ X) :
+    zfC1 / Real.log X ≤ 1 / (zfM ^ 2 * Real.log (X * 2)) := by
+  have hA : 0 < Real.log X := Real.log_pos (by linarith)
+  have hB : 0 < Real.log (X * 2) := Real.log_pos (by linarith)
+  have hM := zfM_pos
+  unfold zfC1
+  rw [div_div, one_div_le_one_div (by positivity) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left (zf_log_double_le hX) (sq_nonneg zfM)]
+
+theorem zf_level_ge_two {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (h : χ ≠ 1) : 2 ≤ q := by
+  by_contra hq
+  have h0 := NeZero.ne q
+  exact h (DirichletCharacter.level_one' χ (by omega))
+
+/-- Landau's theorem with the explicit constant `c₁`. -/
+theorem zf_landau {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {χ₁ : DirichletCharacter ℂ q₁}
+    {χ₂ : DirichletCharacter ℂ q₂} (h₁ : χ₁ ^ 2 = 1) (h₂ : χ₂ ^ 2 = 1) (hn₁ : χ₁ ≠ 1)
+    (hn₂ : χ₂ ≠ 1)
+    (h₁₂ : changeLevel (dvd_mul_right q₁ q₂) χ₁ * changeLevel (dvd_mul_left q₂ q₁) χ₂ ≠ 1)
+    {β₁ β₂ : ℝ} (hz₁ : LFunction χ₁ β₁ = 0) (hz₂ : LFunction χ₂ β₂ = 0) :
+    min β₁ β₂ ≤ 1 - zfC1 / Real.log (q₁ * q₂) := by
+  by_contra hc
+  have hc' := not_le.mp hc
+  have hb₁ := lt_of_lt_of_le hc' (min_le_left _ _)
+  have hb₂ := lt_of_lt_of_le hc' (min_le_right _ _)
+  have hq₁ : (2 : ℝ) ≤ q₁ := by exact_mod_cast zf_level_ge_two hn₁
+  have hq₂ : (2 : ℝ) ≤ q₂ := by exact_mod_cast zf_level_ge_two hn₂
+  have hQ : (2 : ℝ) ≤ q₁ * q₂ := by nlinarith
+  have hc1 := zf_c1_le hQ
+  have hb₁' : 1 - β₁ ≤ 1 / (zfM ^ 2 * Real.log (((q₁ * q₂ : ℕ) : ℝ) * 2)) := by
+    push_cast; linarith
+  have hb₂' : 1 - β₂ ≤ 1 / (zfM ^ 2 * Real.log (((q₁ * q₂ : ℕ) : ℝ) * 2)) := by
+    push_cast; linarith
+  refine zf_case_pair (ψ₁ := changeLevel (dvd_mul_right q₁ q₂) χ₁)
+    (ψ₂ := changeLevel (dvd_mul_left q₂ q₁) χ₂) (by rw [← map_pow, h₁, map_one])
+    (by rw [← map_pow, h₂, map_one]) (fun h => hn₁ ((changeLevel_eq_one_iff _).mp h))
+    (fun h => hn₂ ((changeLevel_eq_one_iff _).mp h)) h₁₂ ?_ ?_ hb₁' hb₂'
+  · rw [LFunction_changeLevel _ χ₁ (Or.inl hn₁), hz₁, zero_mul]
+  · rw [LFunction_changeLevel _ χ₂ (Or.inl hn₂), hz₂, zero_mul]
+
+/-- **Landau's Theorem 12.5 (Z2).** There is an absolute `c > 0` such that for real non-principal
+`χ₁` mod `q₁` and `χ₂` mod `q₂` whose lifts to modulus `q₁q₂` have non-principal product (the form
+used here of "not induced by the same primitive character"), and real zeros `β₁, β₂` of their
+`L`-functions, `min{β₁, β₂} ⩽ 1 - c / log(q₁q₂)`. Unconditional. -/
+theorem landau_theorem12_5 : ∃ c : ℝ, 0 < c ∧ ∀ (q₁ q₂ : ℕ) [NeZero q₁] [NeZero q₂]
+    (χ₁ : DirichletCharacter ℂ q₁) (χ₂ : DirichletCharacter ℂ q₂), χ₁ ^ 2 = 1 → χ₂ ^ 2 = 1 →
+    χ₁ ≠ 1 → χ₂ ≠ 1 →
+    changeLevel (dvd_mul_right q₁ q₂) χ₁ * changeLevel (dvd_mul_left q₂ q₁) χ₂ ≠ 1 →
+    ∀ β₁ β₂ : ℝ, LFunction χ₁ β₁ = 0 → LFunction χ₂ β₂ = 0 →
+      min β₁ β₂ ≤ 1 - c / Real.log (q₁ * q₂) :=
+  ⟨zfC1, zfC1_pos, fun _ _ _ _ _ _ h₁ h₂ hn₁ hn₂ h₁₂ _ _ hz₁ hz₂ =>
+    zf_landau h₁ h₂ hn₁ hn₂ h₁₂ hz₁ hz₂⟩
+
+theorem zf_log_mul_le {a b Q : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) (haQ : a ≤ Q) (hbQ : b ≤ Q) :
+    Real.log (a * b) ≤ 2 * Real.log Q := by
+  rw [← Real.log_rpow (by linarith) 2]
+  apply Real.log_le_log (by positivity)
+  rw [Real.rpow_two]; nlinarith
+
+/-- **Page's Corollary 12.7 (Z3).** There is an absolute `c > 0` such that, for `Q ⩾ 3`, two real
+primitive characters of conductors at most `Q`, each of whose `L`-functions has a real zero
+`β < 1` with `β > 1 - c / log Q`, are the same character: their moduli are equal, and they are
+equal after transport along that equality (`HEq`). Unconditional. -/
+theorem page_corollary12_7 : ∃ c : ℝ, 0 < c ∧ ∀ Q : ℕ, 3 ≤ Q → ∀ (q₁ q₂ : ℕ) [NeZero q₁]
+    [NeZero q₂] (χ₁ : DirichletCharacter ℂ q₁) (χ₂ : DirichletCharacter ℂ q₂),
+    χ₁.IsPrimitive → χ₂.IsPrimitive → χ₁ ^ 2 = 1 → χ₂ ^ 2 = 1 → q₁ ≤ Q → q₂ ≤ Q →
+    ∀ β₁ β₂ : ℝ, β₁ < 1 → β₂ < 1 → LFunction χ₁ β₁ = 0 → LFunction χ₂ β₂ = 0 →
+      1 - c / Real.log Q < β₁ → 1 - c / Real.log Q < β₂ → q₁ = q₂ ∧ HEq χ₁ χ₂ := by
+  refine ⟨zfC1 / 2, by have := zfC1_pos; positivity, ?_⟩
+  intro Q hQ q₁ q₂ _ _ χ₁ χ₂ hp₁ hp₂ h₁ h₂ hq₁ hq₂ β₁ β₂ hl₁ hl₂ hz₁ hz₂ hb₁ hb₂
+  have hQ' : (3 : ℝ) ≤ Q := by exact_mod_cast hQ
+  have hlogQ : 0 < Real.log Q := Real.log_pos (by linarith)
+  have hq₁' : (1 : ℝ) ≤ q₁ := zf_q_ge_one q₁
+  have hq₂' : (1 : ℝ) ≤ q₂ := zf_q_ge_one q₂
+  have hq₁Q : (q₁ : ℝ) ≤ Q := by exact_mod_cast hq₁
+  have hq₂Q : (q₂ : ℝ) ≤ Q := by exact_mod_cast hq₂
+  have hc1 := zfC1_pos
+  -- `c / log Q ⩽ 1 / (M² log(2 q))`, so each character is non-principal
+  have hcore : ∀ (q : ℕ) [NeZero q], (q : ℝ) ≤ Q →
+      zfC1 / 2 / Real.log Q ≤ 1 / (zfM ^ 2 * Real.log (q * 2)) := by
+    intro q _ hqQ
+    have hq1 := zf_q_ge_one q
+    have h2Q : Real.log (q * 2) ≤ 2 * Real.log Q :=
+      zf_log_mul_le hq1 (by norm_num) hqQ (by linarith)
+    have hlq : 0 < Real.log (q * 2) := Real.log_pos (by linarith)
+    have hM := zfM_pos
+    unfold zfC1
+    rw [div_div, div_div, one_div_le_one_div (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left h2Q (sq_nonneg zfM)]
+  have hne : ∀ β : ℝ, β < 1 → (β : ℂ) ≠ 1 := by
+    intro β hβ h; have := congrArg Complex.re h; simp at this; linarith
+  have hn₁ : χ₁ ≠ 1 := zf_shape_ne_one χ₁ (hne β₁ hl₁) hz₁
+    (by simp only [ofReal_re, ofReal_im, abs_zero, zero_add]; linarith [hcore q₁ hq₁Q])
+  have hn₂ : χ₂ ≠ 1 := zf_shape_ne_one χ₂ (hne β₂ hl₂) hz₂
+    (by simp only [ofReal_re, ofReal_im, abs_zero, zero_add]; linarith [hcore q₂ hq₂Q])
+  -- the lifts have principal product, by Landau
+  have hprod : changeLevel (dvd_mul_right q₁ q₂) χ₁ * changeLevel (dvd_mul_left q₂ q₁) χ₂ = 1 := by
+    by_contra h₁₂
+    have hL := zf_landau h₁ h₂ hn₁ hn₂ h₁₂ hz₁ hz₂
+    have hlog12 := zf_log_mul_le hq₁' hq₂' hq₁Q hq₂Q
+    have hl12 : 0 < Real.log (q₁ * q₂) := Real.log_pos (by
+      have := zf_level_ge_two hn₁; have : (2 : ℝ) ≤ q₁ := by exact_mod_cast this
+      nlinarith)
+    have hcmp : zfC1 / 2 / Real.log Q ≤ zfC1 / Real.log (q₁ * q₂) := by
+      rw [div_div, div_le_div_iff₀ (by positivity) hl12]; nlinarith
+    have := min_le_iff.mp hL
+    rcases this with h | h <;> linarith
+  -- so the lifts are equal, hence so are the conductors and the characters
+  have hψ : changeLevel (dvd_mul_right q₁ q₂) χ₁ = changeLevel (dvd_mul_left q₂ q₁) χ₂ := by
+    have hr : (changeLevel (dvd_mul_right q₁ q₂) χ₁) ^ 2 = 1 := by rw [← map_pow, h₁, map_one]
+    rw [← zf_real_inv_self hr]
+    exact inv_eq_of_mul_eq_one_right hprod
+  have hcond := congrArg DirichletCharacter.conductor hψ
+  rw [conductor_changeLevel, conductor_changeLevel, (isPrimitive_def χ₁).mp hp₁,
+    (isPrimitive_def χ₂).mp hp₂] at hcond
+  subst hcond
+  exact ⟨rfl, heq_of_eq (changeLevel_injective _ hψ)⟩
+
 end PsiQ2
