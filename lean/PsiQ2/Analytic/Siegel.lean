@@ -1903,4 +1903,119 @@ theorem siegel_exData : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ (q :
   fun ε hε => (siegel_theorem12_10 ε hε).imp fun _ ⟨hc, h⟩ =>
     ⟨hc, fun q _ e _ => h q e.χ e.sq_eq_one e.ne_one e.β e.isZero⟩
 
+/-! ### WS5: the Siegel–Walfisz theorem for `ψ(x; q, a)` -/
+
+/-- `x^β ⩽ x e^{−c√log x}` when `β − 1 ⩽ −c/Y` and `0 < Y ⩽ √log x` (`x > 1`, `c ⩾ 0`). -/
+theorem sg_rpow_le_exp {x β c Y : ℝ} (hx : 1 < x) (hc : 0 ≤ c) (hY : 0 < Y)
+    (hYs : Y ≤ Real.sqrt (Real.log x)) (hβ : β - 1 ≤ -c * Y⁻¹) :
+    x ^ β ≤ x * Real.exp (-(c * Real.sqrt (Real.log x))) := by
+  have hL : 0 < Real.log x := Real.log_pos hx
+  have hx0 : 0 < x := by linarith
+  set s := Real.sqrt (Real.log x) with hs
+  have hs0 : 0 < s := Real.sqrt_pos.mpr hL
+  have hss : s * s = Real.log x := Real.mul_self_sqrt hL.le
+  have hinv : s⁻¹ ≤ Y⁻¹ := inv_anti₀ hY hYs
+  have hsL : s = s⁻¹ * Real.log x := by
+    rw [← hss, ← mul_assoc, inv_mul_cancel₀ hs0.ne', one_mul]
+  have hexp : (β - 1) * Real.log x ≤ -(c * s) := by
+    have h1 : (β - 1) * Real.log x ≤ -c * Y⁻¹ * Real.log x :=
+      mul_le_mul_of_nonneg_right hβ hL.le
+    have h2 : c * s ≤ c * (Y⁻¹ * Real.log x) := by
+      calc c * s = c * (s⁻¹ * Real.log x) := by rw [← hsL]
+        _ ≤ c * (Y⁻¹ * Real.log x) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hinv hL.le) hc
+    linarith
+  calc x ^ β = Real.exp (Real.log x * β) := Real.rpow_def_of_pos hx0 β
+    _ = Real.exp (Real.log x) * Real.exp ((β - 1) * Real.log x) := by
+        rw [← Real.exp_add]; congr 1; ring
+    _ ≤ x * Real.exp (-(c * s)) := by
+        rw [Real.exp_log hx0]
+        exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp) hx0.le
+
+/-- The exceptional term of Theorem 12.4 is `⩽ 2x e^{−c√log x}` at `q ⩽ (log x)^A`, with `c` the
+constant of `siegel_exData` at `ε = 1/(2A)` (ineffective). -/
+theorem exceptional_term_le {A c : ℝ} (hA : 0 < A) (hc : 0 < c)
+    (hS : ∀ (q : ℕ) [NeZero q], ∀ e ∈ exData q, e.β ≤ 1 - c * (q : ℝ) ^ (-(1 / (2 * A))))
+    (q : ℕ) [NeZero q] (a : ℕ) {x : ℝ} (hx : 1 < x) (hq : (q : ℝ) ≤ Real.log x ^ A) :
+    ‖exChar q a * ((x ^ exBeta q / exBeta q : ℝ) : ℂ) / (q.totient : ℂ)‖ ≤
+      2 * x * Real.exp (-(c * Real.sqrt (Real.log x))) := by
+  have hL : 0 < Real.log x := Real.log_pos hx
+  have hx0 : 0 < x := by linarith
+  have hphi : (1 : ℝ) ≤ q.totient := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  rcases hex : exData q with _ | e
+  · have h0 : exChar q a = 0 := by simp [exChar, hex]
+    rw [h0, zero_mul, zero_div, norm_zero]
+    exact mul_nonneg (by linarith) (Real.exp_pos _).le
+  · have he : e ∈ exData q := Option.mem_def.mpr hex
+    have hχa : exChar q a = e.χ a := by simp [exChar, hex]
+    have hβ := exBeta_of_mem he
+    have hhalf : 1 / 2 ≤ e.β := hβ ▸ exBeta_ge_half (χ := e.χ) ⟨e, he, rfl⟩
+    have hq0 : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
+    have hqe : (q : ℝ) ^ (1 / (2 * A)) ≤ Real.sqrt (Real.log x) := by
+      calc (q : ℝ) ^ (1 / (2 * A)) ≤ (Real.log x ^ A) ^ (1 / (2 * A)) :=
+            Real.rpow_le_rpow hq0.le hq (by positivity)
+        _ = Real.log x ^ (A * (1 / (2 * A))) := (Real.rpow_mul hL.le _ _).symm
+        _ = Real.sqrt (Real.log x) := by
+            rw [Real.sqrt_eq_rpow]; congr 1; field_simp
+    have hb := hS q e he
+    rw [Real.rpow_neg hq0.le] at hb
+    have hβ' : e.β - 1 ≤ -c * ((q : ℝ) ^ (1 / (2 * A)))⁻¹ := by linarith
+    have hxb := sg_rpow_le_exp hx hc.le (Real.rpow_pos_of_pos hq0 _) hqe hβ'
+    have hxp : 0 < x ^ e.β := Real.rpow_pos_of_pos hx0 _
+    have hpos : 0 < x ^ e.β / e.β := div_pos hxp (by linarith)
+    rw [hχa, hβ, norm_div, norm_mul, Complex.norm_real, Complex.norm_natCast,
+      Real.norm_of_nonneg hpos.le]
+    have hχ1 : ‖e.χ a‖ ≤ 1 := DirichletCharacter.norm_le_one _ _
+    have h2 : x ^ e.β / e.β ≤ 2 * x ^ e.β := by
+      rw [div_le_iff₀ (by linarith)]; nlinarith
+    calc ‖e.χ a‖ * (x ^ e.β / e.β) / q.totient ≤ ‖e.χ a‖ * (x ^ e.β / e.β) :=
+          div_le_self (mul_nonneg (norm_nonneg _) hpos.le) hphi
+      _ ≤ 1 * (x ^ e.β / e.β) := mul_le_mul_of_nonneg_right hχ1 hpos.le
+      _ ≤ 2 * x ^ e.β := by rw [one_mul]; exact h2
+      _ ≤ 2 * (x * Real.exp (-(c * Real.sqrt (Real.log x)))) := by linarith
+      _ = _ := by ring
+
+/-- **The Siegel–Walfisz theorem for `ψ`** (the `ψ` form of Koukoulopoulos' Theorem 12.1, book
+p. 118, which is stated there for `π(x; q, a)`; the plan's A1). For
+every `A > 0` there are `K, c > 0` such that for `(a, q) = 1`, `q ⩽ (log x)^A` and `x` above the
+explicit threshold of `theorem12_4_logPower`,
+`|ψ(x; q, a) − x/φ(q)| ⩽ K x e^{−c√log x}`.
+Theorem 12.4 with Siegel's bound for the exceptional zero at `ε = 1/(2A)`. Unconditional; `K` and
+`c` depend on `A`, and `c` is **ineffective** (through `siegel_exData`). This is the `ψ` form; the
+`π(x; q, a)` form of `siegelWalfisz_obligation` is not derived here. -/
+theorem siegelWalfisz_psi (A : ℝ) (hA : 0 < A) : ∃ K c : ℝ, 0 < K ∧ 0 < c ∧
+    ∀ (q : ℕ) [NeZero q] (a : ℕ), Nat.Coprime a q → ∀ x : ℝ, 2 ≤ x → 5 ≤ Real.log x →
+      ((Nat.factorial (⌈2 * A⌉₊ + 1) : ℕ) : ℝ) ^ 2 ≤ Real.log x →
+      (q : ℝ) ≤ Real.log x ^ A →
+      |psiAP x q a - x / q.totient| ≤ K * x * Real.exp (-(c * Real.sqrt (Real.log x))) := by
+  obtain ⟨K, hK, h12⟩ := theorem12_4_logPower A
+  obtain ⟨c, hc, hS⟩ := siegel_exData (1 / (2 * A)) (by positivity)
+  have hc1 := zfC1_pos
+  refine ⟨K + 2, min (zfC1 / 18) c, by linarith, lt_min (by positivity) hc,
+    fun q _ a ha x hx2 hlx hfx hq => ?_⟩
+  have hx1 : 1 < x := by linarith
+  have hs0 : 0 ≤ Real.sqrt (Real.log x) := Real.sqrt_nonneg _
+  have hmain := h12 q a ha x hx2 hlx hfx hq
+  have hEb := exceptional_term_le hA hc hS q a hx1 hq
+  set s := Real.sqrt (Real.log x)
+  set E := exChar q a * ((x ^ exBeta q / exBeta q : ℝ) : ℂ) / (q.totient : ℂ)
+  set Ψ : ℂ := (psiAP x q a : ℂ) - x / (q.totient : ℂ) with hΨ
+  have habs : |psiAP x q a - x / q.totient| = ‖Ψ‖ := by
+    rw [hΨ, ← Real.norm_eq_abs, ← Complex.norm_real]; push_cast; rfl
+  have he1 : Real.exp (-(zfC1 / 18 * s)) ≤ Real.exp (-(min (zfC1 / 18) c * s)) :=
+    Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right (min_le_left _ _) hs0))
+  have he2 : Real.exp (-(c * s)) ≤ Real.exp (-(min (zfC1 / 18) c * s)) :=
+    Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right (min_le_right _ _) hs0))
+  have hx0 : 0 ≤ x := by linarith
+  rw [habs]
+  calc ‖Ψ‖ = ‖(Ψ + E) - E‖ := by rw [add_sub_cancel_right]
+    _ ≤ ‖Ψ + E‖ + ‖E‖ := norm_sub_le _ _
+    _ ≤ K * x * Real.exp (-(zfC1 / 18 * s)) + 2 * x * Real.exp (-(c * s)) := add_le_add hmain hEb
+    _ ≤ K * x * Real.exp (-(min (zfC1 / 18) c * s)) +
+        2 * x * Real.exp (-(min (zfC1 / 18) c * s)) :=
+        add_le_add (mul_le_mul_of_nonneg_left he1 (mul_nonneg hK.le hx0))
+          (mul_le_mul_of_nonneg_left he2 (by linarith))
+    _ = (K + 2) * x * Real.exp (-(min (zfC1 / 18) c * s)) := by ring
+
 end PsiQ2
