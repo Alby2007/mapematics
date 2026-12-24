@@ -11185,3 +11185,72 @@ is the constant:
 - the slack is `10⁻⁴` against Brief 94's `1/400`;
 - the explicit constant becomes `vConst·2e^γ/80000`, against Brief 94's `/3200`;
 - that is 25 times smaller.
+
+### §50.1 Part A in Lean (WS1)
+
+`SophieGermain/LowerBound/ChenCountExponent2.lean` (447 lines; `ChenCountExponent.lean` is
+not edited) runs §50.0 at `γ₁ = 103/1000`.
+- **The pieces:**
+  - `exists_piece_nine` places every prime of `[x^{1/10}, x^{103/1000})` in the first nine
+    `J = 697` pieces;
+  - `log_ratio_697_le_inv` gives the per-piece bound `1/(300 + i)`;
+  - `nine_piece_cost_le` checks the exact rational inequality of §50.0 by `norm_num`.
+- **The bounds:**
+  - `card_smallFactorSet2_upper` (conditional on the linear sieve and Siegel–Walfisz)
+    bounds `#B`;
+  - `dyadicWeighted_ge_XV2` gives the positivity with the `η` budget `1/100000 + 3/300000`,
+    in the units `X₁V₁·2e^γ`: `499/50000`.
+- **The count:** `chenCountExp2` with factors `⩾ X^{103/1000}`.
+  `chenCountExp2_le_chenCountExp` (`X ⩾ 1`) relates it to Brief 94's count.
+- **The headline:** **`chenCountExp2_lower`**, with no premises:
+
+      vConst·(2e^γ)/80000 · X/(log X)² ⩽ chenCountExp2 X   for all X ⩾ X₀.
+
+  **`K` is 25 times smaller than Brief 94's** (`/80000` against `/3200`), because the slack
+  is `10⁻⁴` against `1/400`. `X₀` is ineffective.
+- **Sanity anchors:** `SanityChenExp2.lean` checks:
+  - `chenCountExp2 10 = 3`;
+  - `sanity_uniform_bound_too_weak`, which shows Brief 94's uniform bound `1/300` would not
+    fit.
+
+### §50.2 Where 3/11 comes from (WS2)
+
+Sources opened, with what each contains:
+
+1. **Green–Tao**, "Restriction theory of the Selberg sieve, with applications",
+   arXiv:math/0405581v2 (10 May 2005). Read in the arXiv HTML rendering, which has no
+   printed page numbers; the PDF has 36 pages.
+   - **What it says:** §6, "Arithmetic progressions of Chen primes", says Chen proved the
+     smallest prime factor of `p + 2` can be taken `⩾ p^{1/10}`. It then says that in
+     Iwaniec's unpublished notes \[22\] "one may find a proof of Chen's theorem which leads
+     to the value γ = 3/11".
+   - **How it uses 3/11:** for that section a Chen prime is a `p` with `p + 2` prime or
+     `p₁p₂` with `p₁, p₂ > p^{3/11}`. **Theorem 6.1**, quoted "from \[22\]", gives at least
+     `c₁N/log²N` Chen primes in `(N/2, N]`.
+   - **Footnote 3:** \[22\] counts in `[0, N]`, not `(N/2, N]`, and the proof adapts.
+   - **Reference \[22\]:** H. Iwaniec, *Sieve methods*, Graduate course, Rutgers 1996. The
+     entry itself does not say "unpublished"; the body text does.
+   - **The method:** not described: no weights, no level of distribution, no switching.
+   - **Correction to the reviewer's reading:** the attribution is as the reviewer saw it.
+     But the statement concerns **`p + 2`** (Chen's twin form), not `2p + 1`, and the
+     exponent bounds the two factors of `p + 2` by `p^{3/11}`.
+2. **Cui–Li–Xue**, "On sums of subsets of Chen primes", arXiv:1206.2471v1 (2012), §1. It
+   uses the same definition (`p₁, p₂ > p^{3/11}`), credits "Chen \[1\] and Iwaniec \[8\]",
+   and cites \[8\] = Iwaniec, *Sieve methods*, Rutgers 1996. No derivation.
+3. **Yamada**, "Explicit Chen's theorem", arXiv:1511.03409v2, §1. It says Nathanson's
+   *Additive Number Theory* Chapter 10 gives a proof of Chen's theorem "based on Iwaniec's
+   unpublished lecture note", using the Rosser–Iwaniec linear sieve. Yamada itself never
+   mentions `3/11` or a factor-size exponent.
+4. **Already extracted:**
+   - Garcia–Luca–Shi–Udell (2020), Theorem 6, pp. 408–409 (Brief 92): states `t^{3/11}` for
+     linear forms, citing *Opera de Cribro* Theorem 25.11, with no derivation;
+   - Matomäki–Shao §6 (Brief 94): uses `x^{1/10}` and `x^{1/3−ε}`;
+   - Halberstam pp. 281–282 (Brief 94): uses `x^{1/10}` and `x^{1/3}`.
+5. **Not opened:** Iwaniec's 1996 Rutgers notes (no accessible copy found); Nathanson's
+   book, Chapter 10; Friedlander–Iwaniec, *Opera de Cribro*, Chapter 25.
+
+**Conclusion of WS2.** The attribution of 3/11 to Iwaniec's 1996 Rutgers course is
+confirmed in two opened sources. Green–Tao states it for `p + 2`; GLSU states it for linear
+forms, via *Opera de Cribro* Theorem 25.11. **No opened source contains the derivation or
+describes the method.** Nothing below is presented as Iwaniec's or Friedlander–Iwaniec's
+argument.
