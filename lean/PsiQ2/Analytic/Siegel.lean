@@ -1,4 +1,5 @@
 import PsiQ2.Analytic.PerronShift
+import Mathlib.Analysis.MellinInversion
 
 /-!
 # Siegel's theorem by Goldfeld's argument (Brief 89, Stage S)
@@ -644,5 +645,190 @@ theorem goldFL_norm_le : ∃ K : ℝ, 0 ≤ K ∧ ∀ (q q₁ : ℕ) [NeZero q] 
   calc _ ≤ (Kz * (‖w‖ + 2) ^ 2) * (KL * q * (‖w‖ + 2)) * (KL * q₁ * (‖w‖ + 2)) *
         (KL * (q * q₁) * (‖w‖ + 2)) := by gcongr
     _ = Kz * KL ^ 3 * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (‖w‖ + 2) ^ 5 := by ring
+
+/-! ### WS3 item 1: the Riesz–Mellin identity for the weight `(1 − u)₊⁵` -/
+
+/-- The weight `(1 − u)₊⁵`, as a complex-valued function of a real variable. -/
+noncomputable def rieszW (u : ℝ) : ℂ := if u ≤ 1 then (((1 - u : ℝ) : ℂ)) ^ 5 else 0
+
+/-- Its Mellin transform `Φ₅(s) = 120/(s(s + 1)(s + 2)(s + 3)(s + 4)(s + 5))`. -/
+noncomputable def phi5 (s : ℂ) : ℂ := 120 / (s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5))
+
+theorem rieszW_continuous : Continuous rieszW := by
+  unfold rieszW
+  refine Continuous.if_le (by fun_prop) continuous_const continuous_id continuous_const ?_
+  intro x hx; rw [hx]; simp
+
+theorem rieszW_of_le {u : ℝ} (hu : u ≤ 1) : rieszW u = (((1 - u : ℝ) : ℂ)) ^ 5 := by
+  simp [rieszW, hu]
+
+theorem rieszW_of_gt {u : ℝ} (hu : 1 < u) : rieszW u = 0 := by
+  simp [rieszW, not_le.mpr hu]
+
+theorem sg_add_nat_ne_zero {s : ℂ} (hs : 0 < s.re) (k : ℕ) : s + k ≠ 0 := by
+  intro h; have := congrArg Complex.re h; simp at this; linarith [(Nat.cast_nonneg k : (0:ℝ) ≤ k)]
+
+/-- `Γ(s + 6) = s(s + 1)⋯(s + 5) Γ(s)`. -/
+theorem sg_Gamma_add_six {s : ℂ} (hs : 0 < s.re) :
+    Complex.Gamma (s + 6) =
+      s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5) * Complex.Gamma s := by
+  have h : ∀ k : ℕ, Complex.Gamma (s + k + 1) = (s + k) * Complex.Gamma (s + k) :=
+    fun k => Complex.Gamma_add_one _ (sg_add_nat_ne_zero hs k)
+  have h0 := h 0; have h1 := h 1; have h2 := h 2; have h3 := h 3; have h4 := h 4; have h5 := h 5
+  push_cast at h0 h1 h2 h3 h4 h5
+  simp only [add_zero] at h0
+  rw [show s + 6 = s + 5 + 1 by ring, h5, show s + 5 = s + 4 + 1 by ring, h4,
+    show s + 4 = s + 3 + 1 by ring, h3, show s + 3 = s + 2 + 1 by ring, h2,
+    show s + 2 = s + 1 + 1 by ring, h1, h0]
+  ring
+
+/-- `B(s, 6) = Φ₅(s)` for `Re s > 0`. -/
+theorem betaIntegral_six {s : ℂ} (hs : 0 < s.re) : Complex.betaIntegral s 6 = phi5 s := by
+  have h := Complex.Gamma_mul_Gamma_eq_betaIntegral hs (by norm_num : (0 : ℝ) < (6 : ℂ).re)
+  have h6 : Complex.Gamma 6 = 120 := by
+    have := Complex.Gamma_nat_eq_factorial 5
+    rw [show ((5 : ℕ) : ℂ) + 1 = 6 by norm_num] at this
+    rw [this]; norm_num [Nat.factorial]
+  rw [h6, sg_Gamma_add_six hs] at h
+  have hG := Complex.Gamma_ne_zero_of_re_pos hs
+  have hp : s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5) ≠ 0 := by
+    have := sg_add_nat_ne_zero hs
+    have h0 : s ≠ 0 := by simpa using this 0
+    have h1 := this 1; have h2 := this 2; have h3 := this 3; have h4 := this 4; have h5 := this 5
+    push_cast at h1 h2 h3 h4 h5
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero h0 h1) h2) h3) h4) h5
+  rw [phi5, eq_div_iff hp]
+  have : Complex.Gamma s * (Complex.betaIntegral s 6 *
+      (s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5))) = Complex.Gamma s * 120 := by
+    rw [h]; ring
+  exact mul_left_cancel₀ hG this
+
+/-- **The Mellin transform of the weight.** `∫₀^∞ u^{s−1} (1 − u)₊⁵ du = Φ₅(s)` for `Re s > 0`. -/
+theorem mellin_rieszW {s : ℂ} (hs : 0 < s.re) : mellin rieszW s = phi5 s := by
+  rw [← betaIntegral_six hs, mellin, Complex.betaIntegral]
+  rw [MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
+    Set.Ioc_subset_Ioi_self (fun t ht => by
+      rw [rieszW_of_gt (by
+        have := ht.2; simp only [Set.mem_Ioc, not_and, not_le] at this; exact this ht.1), smul_zero])]
+  rw [intervalIntegral.integral_of_le zero_le_one]
+  refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
+  rw [rieszW_of_le ht.2, smul_eq_mul, show (6 : ℂ) - 1 = ((5 : ℕ) : ℂ) by norm_num,
+    Complex.cpow_natCast]
+  push_cast; ring
+
+/-- `‖Φ₅(c + iy)‖ ⩽ 3840/(c (1 + |y|)⁵)` for `c > 0`. -/
+theorem phi5_norm_le {c : ℝ} (hc : 0 < c) (y : ℝ) :
+    ‖phi5 (c + y * I)‖ ≤ 3840 / c * (1 + ‖y‖) ^ (-(5 : ℝ)) := by
+  set s : ℂ := c + y * I
+  have hre : s.re = c := by simp [s]
+  have him : s.im = y := by simp [s]
+  have hj : ∀ j : ℕ, 1 ≤ j → (1 + ‖y‖) / 2 ≤ ‖s + j‖ := by
+    intro j hj
+    have h1 : |y| ≤ ‖s + j‖ := by
+      have := abs_im_le_norm (s + j); simp [him] at this; exact this
+    have h2 : 1 ≤ ‖s + j‖ := by
+      have := abs_re_le_norm (s + j)
+      have hj' : (1 : ℝ) ≤ j := by exact_mod_cast hj
+      simp [hre] at this
+      rw [abs_of_pos (by linarith)] at this; linarith
+    rw [Real.norm_eq_abs]; linarith
+  have h0 : c ≤ ‖s‖ := by
+    have := abs_re_le_norm s; rw [hre, abs_of_pos hc] at this; exact this
+  have hy : 0 < 1 + ‖y‖ := by positivity
+  have hprod : c * ((1 + ‖y‖) / 2) ^ 5 ≤ ‖s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5)‖ := by
+    have e : ‖s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5)‖ =
+        ‖s‖ * ‖s + (1 : ℕ)‖ * ‖s + (2 : ℕ)‖ * ‖s + (3 : ℕ)‖ * ‖s + (4 : ℕ)‖ * ‖s + (5 : ℕ)‖ := by
+      simp only [norm_mul]; push_cast; ring
+    rw [e]
+    have a1 := hj 1 le_rfl; have a2 := hj 2 (by norm_num); have a3 := hj 3 (by norm_num)
+    have a4 := hj 4 (by norm_num); have a5 := hj 5 (by norm_num)
+    have hb : 0 ≤ (1 + ‖y‖) / 2 := by positivity
+    calc c * ((1 + ‖y‖) / 2) ^ 5 = c * ((1 + ‖y‖) / 2) * ((1 + ‖y‖) / 2) * ((1 + ‖y‖) / 2) *
+          ((1 + ‖y‖) / 2) * ((1 + ‖y‖) / 2) := by ring
+      _ ≤ _ := by gcongr
+  have hpos : 0 < c * ((1 + ‖y‖) / 2) ^ 5 := by positivity
+  rw [phi5, norm_div, show ‖(120 : ℂ)‖ = 120 by norm_num, div_le_iff₀ (lt_of_lt_of_le hpos hprod)]
+  have e2 : (1 + ‖y‖) ^ (-(5 : ℝ)) = ((1 + ‖y‖) ^ 5)⁻¹ := by
+    rw [Real.rpow_neg hy.le]; norm_cast
+  rw [e2]
+  have : 3840 / c * ((1 + ‖y‖) ^ 5)⁻¹ * (c * ((1 + ‖y‖) / 2) ^ 5) = 120 := by
+    field_simp; ring
+  calc (120 : ℝ) = 3840 / c * ((1 + ‖y‖) ^ 5)⁻¹ * (c * ((1 + ‖y‖) / 2) ^ 5) := this.symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left hprod (by positivity)
+
+/-- The denominator of `Φ₅` does not vanish when `s + k ≠ 0` for `k = 0, …, 5`. -/
+theorem phi5_denom_ne_zero {s : ℂ} (h : ∀ k : ℕ, k ≤ 5 → s + k ≠ 0) :
+    s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5) ≠ 0 := by
+  have h0 : s ≠ 0 := by simpa using h 0 (by norm_num)
+  have h1 := h 1 (by norm_num); have h2 := h 2 (by norm_num); have h3 := h 3 (by norm_num)
+  have h4 := h 4 (by norm_num); have h5 := h 5 (by norm_num)
+  push_cast at h1 h2 h3 h4 h5
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero h0 h1) h2) h3) h4) h5
+
+theorem phi5_differentiableAt {s : ℂ} (h : ∀ k : ℕ, k ≤ 5 → s + k ≠ 0) :
+    DifferentiableAt ℂ phi5 s := by
+  have hp : DifferentiableAt ℂ (fun s : ℂ => s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5)) s :=
+    by fun_prop
+  exact (differentiableAt_const (120 : ℂ)).div hp (phi5_denom_ne_zero h)
+
+theorem phi5_continuousOn_line {c : ℝ} (hc : 0 < c) :
+    Continuous fun y : ℝ => phi5 (c + y * I) := by
+  have hl : Continuous fun y : ℝ => (c : ℂ) + y * I :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  refine continuous_iff_continuousAt.mpr fun y => ?_
+  have hd := phi5_differentiableAt (s := c + y * I) fun k _ =>
+    sg_add_nat_ne_zero (by simpa using hc) k
+  exact ContinuousAt.comp (g := phi5) (f := fun y : ℝ => (c : ℂ) + y * I) hd.continuousAt
+    hl.continuousAt
+
+/-- `Φ₅` is integrable on every vertical line `Re s = c > 0`. -/
+theorem phi5_integrable {c : ℝ} (hc : 0 < c) :
+    MeasureTheory.Integrable fun y : ℝ => phi5 (c + y * I) := by
+  have hint : MeasureTheory.Integrable fun y : ℝ => 3840 / c * (1 + ‖y‖) ^ (-(5 : ℝ)) :=
+    (integrable_one_add_norm (by norm_num)).const_mul _
+  refine hint.mono' (phi5_continuousOn_line hc).aestronglyMeasurable ?_
+  exact Filter.Eventually.of_forall fun y => phi5_norm_le hc y
+
+theorem rieszW_mellinConvergent {c : ℝ} (hc : 0 < c) : MellinConvergent rieszW c := by
+  refine mellinConvergent_of_isBigO_rpow (a := c + 1) (b := 0)
+    (rieszW_continuous.continuousOn.locallyIntegrableOn measurableSet_Ioi) ?_ (by simp) ?_
+    (by simpa using hc)
+  · refine Asymptotics.IsBigO.congr' (Asymptotics.isBigO_zero _ _) ?_ Filter.EventuallyEq.rfl
+    filter_upwards [Filter.eventually_gt_atTop 1] with u hu
+    rw [rieszW_of_gt hu]
+  · have : (fun x : ℝ => x ^ (-(0 : ℝ))) = fun _ => (1 : ℝ) := by
+      funext x; simp
+    rw [this]
+    exact (rieszW_continuous.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).isBigO_one ℝ
+
+/-- **WS3 item 1: the Riesz–Mellin identity.** For `c > 0` and `y > 0`,
+`(2π)⁻¹ ∫ y^{c + it} Φ₅(c + it) dt = (1 − 1/y)⁵` if `y ⩾ 1`, and `0` otherwise. Route: mathlib's
+Mellin inversion theorem (`mellinInv_mellin_eq`) for the continuous function `(1 − u)₊⁵`, whose
+Mellin transform is the Beta integral `B(s, 6) = Γ(s)Γ(6)/Γ(s + 6) = Φ₅(s)`. Unconditional. -/
+theorem rieszMellin {c : ℝ} (hc : 0 < c) {y : ℝ} (hy : 0 < y) :
+    (1 / (2 * Real.pi)) • ∫ t : ℝ, (y : ℂ) ^ ((c : ℂ) + t * I) * phi5 (c + t * I) =
+      rieszW (1 / y) := by
+  have hx : 0 < 1 / y := by positivity
+  have hc' : 0 < ((c : ℂ) + 0 * I).re := by simpa using hc
+  have hline : ∀ t : ℝ, mellin rieszW ((c : ℂ) + t * I) = phi5 ((c : ℂ) + t * I) :=
+    fun t => mellin_rieszW (by simpa using hc)
+  have hV : Complex.VerticalIntegrable (mellin rieszW) c := by
+    unfold Complex.VerticalIntegrable
+    simp only [hline]
+    exact phi5_integrable hc
+  have hinv := mellinInv_mellin_eq c rieszW hx (rieszW_mellinConvergent hc) hV
+    rieszW_continuous.continuousAt
+  have harg : ((y : ℝ) : ℂ).arg ≠ Real.pi := by
+    rw [Complex.arg_ofReal_of_nonneg hy.le]; exact Real.pi_ne_zero.symm
+  have hpt : ∀ t : ℝ, (y : ℂ) ^ ((c : ℂ) + t * I) * phi5 (c + t * I) =
+      (((1 / y : ℝ) : ℂ)) ^ (-((c : ℂ) + t * I)) • mellin rieszW ((c : ℂ) + t * I) := by
+    intro t
+    rw [hline, smul_eq_mul, one_div, Complex.ofReal_inv, Complex.inv_cpow _ _ harg,
+      Complex.cpow_neg, inv_inv]
+  have key : (∫ t : ℝ, (y : ℂ) ^ ((c : ℂ) + t * I) * phi5 (c + t * I)) =
+      ∫ t : ℝ, (((1 / y : ℝ) : ℂ)) ^ (-((c : ℂ) + t * I)) • mellin rieszW ((c : ℂ) + t * I) :=
+    MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)
+  rw [key]
+  exact hinv
 
 end PsiQ2
