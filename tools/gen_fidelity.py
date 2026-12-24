@@ -44,7 +44,7 @@ PAPER = os.path.join(ROOT, "paper", "Sophie Germain primes and the arithmetic in
 SCRATCH_DIR = os.path.join(ROOT, "tmp", "fidelity")
 SCRATCH = os.path.join(SCRATCH_DIR, "Fidelity.lean")
 
-ROLES = {"statement", "consequence", "hypothesis registration"}
+ROLES = {"statement", "consequence", "hypothesis registration", "supporting"}
 
 
 def read_map():

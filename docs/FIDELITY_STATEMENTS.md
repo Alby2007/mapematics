@@ -1631,6 +1631,28 @@ theorem PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount :
   ∀ (P₀ : ℕ), ∃ p, P₀ < p ∧ Nat.Prime p ∧ PsiQ2.IsAlmostPrime 2 (2 * p + 1)
 ```
 
+Lean, supporting: `PsiQ2.ChenCountExponent.chenCountExp_lower`
+
+```lean
+theorem PsiQ2.ChenCountExponent.chenCountExp_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 3200 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑(PsiQ2.ChenCountExponent.chenCountExp X)
+```
+
+Lean, supporting: `PsiQ2.ChenCountExponent2.chenCountExp2_lower`
+
+```lean
+theorem PsiQ2.ChenCountExponent2.chenCountExp2_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 80000 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑(PsiQ2.ChenCountExponent2.chenCountExp2 X)
+```
+
 ## Chain: GSM 203 Theorem 7.2 (Perron)
 
 Not a numbered item: a declaration of the analytic chain that paper section 10
@@ -2023,6 +2045,30 @@ def PsiQ2.ChenCount.chenCountUpTo :
 def PsiQ2.ChenCount.decidableIsAlmostPrime :
   (k : ℕ) → DecidablePred (PsiQ2.IsAlmostPrime k) :=
   fun k n => id inferInstance
+```
+
+### `PsiQ2.ChenCountExponent.chenCountExp`
+
+```lean
+def PsiQ2.ChenCountExponent.chenCountExp :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (51 / 500) ≤ ↑r}.card
+```
+
+### `PsiQ2.ChenCountExponent2.chenCountExp2`
+
+```lean
+def PsiQ2.ChenCountExponent2.chenCountExp2 :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (103 / 1000) ≤ ↑r}.card
 ```
 
 ### `PsiQ2.ChenMainTerms.P1`

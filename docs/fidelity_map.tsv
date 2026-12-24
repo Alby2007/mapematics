@@ -2,14 +2,18 @@
 # to v48 in Brief 92: Proposition 3, Theorem 19 and Theorem 34 follow the new section 10 lists;
 # Brief 93 adds the quantitative Chen endpoint to Theorem 41 as consequences, ahead of section 10;
 # Brief 94 brings Theorem 41 to paper v50, which states the count: chenCount_lower,
-# chenCount_lower_plain and chenCountUpTo_lower become statement declarations).
+# chenCount_lower_plain and chenCountUpTo_lower become statement declarations;
+# Brief 95 adds chenCountExp_lower (named in v51's section 10) and chenCountExp2_lower to
+# Theorem 41 as supporting: the paper does not state their exponents).
 # Maintained by hand. Columns (tab-separated):
 #   item          the paper's label, exactly as it is printed in bold
 #   paras         how many paragraphs, from the label on, make up the printed statement
 #   declarations  the Lean declarations that formalise it, as listed in paper section 10
 #                 (full names, comma-separated)
 #   roles         one role per declaration, comma-separated, in the same order:
-#                 statement | consequence | hypothesis registration
+#                 statement | consequence | hypothesis registration | supporting
+#                 (supporting, from Brief 95: a declaration the paper names or that
+#                 strengthens an item, but whose statement the paper does not state)
 # Rows whose item starts with "Chain:" have paras 0: they are not numbered items but the
 # declarations of the analytic chain that section 10 lists under Theorem 41, mapped for
 # the comparison with GSM 203 (Brief 91, WS3 item 5); their role is "statement".
@@ -62,7 +66,7 @@ Hypothesis (SD)	3	PsiQ2.switchedDistribution_obligation	hypothesis registration
 Theorem 38	1	PsiQ2.ChenDyadic.exists_prime_almostPrime_two_mul_add_one_of_linearSieve	statement
 Theorem 39	1	PsiQ2.switchedDistribution_of_siegelWalfisz,PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz	statement,consequence
 Theorem 40	1	PsiQ2.linearSieve_proved,PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz	statement,consequence
-Theorem 41	1	PsiQ2.siegelWalfisz_proved,PsiQ2.exists_prime_almostPrime_two_mul_add_one,PsiQ2.infinite_prime_almostPrime_two_mul_add_one,PsiQ2.ChenCount.chenCount_lower,PsiQ2.ChenCount.chenCount_lower_plain,PsiQ2.ChenCount.chenCountUpTo_lower,PsiQ2.ChenCount.chenCountUpTo_lower_exists,PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount	statement,consequence,consequence,statement,statement,statement,consequence,consequence
+Theorem 41	1	PsiQ2.siegelWalfisz_proved,PsiQ2.exists_prime_almostPrime_two_mul_add_one,PsiQ2.infinite_prime_almostPrime_two_mul_add_one,PsiQ2.ChenCount.chenCount_lower,PsiQ2.ChenCount.chenCount_lower_plain,PsiQ2.ChenCount.chenCountUpTo_lower,PsiQ2.ChenCount.chenCountUpTo_lower_exists,PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount,PsiQ2.ChenCountExponent.chenCountExp_lower,PsiQ2.ChenCountExponent2.chenCountExp2_lower	statement,consequence,consequence,statement,statement,statement,consequence,consequence,supporting,supporting
 Chain: GSM 203 Theorem 7.2 (Perron)	0	PsiQ2.perronDirichlet	statement
 Chain: GSM 203 Lemma 8.6 (Landau)	0	PsiQ2.landau_lemma,PsiQ2.lzero_logDeriv,PsiQ2.lemma12_2	statement,statement,statement
 Chain: GSM 203 Theorem 12.3 (zero-free region)	0	PsiQ2.theorem12_3,PsiQ2.exceptionalZero_option	statement,statement
