@@ -1145,6 +1145,15 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5aq Bridge note (2026-12-24, Brief 89)
+
+Brief 89 builds Stage S of the proof of `siegelWalfisz_obligation`
+(`docs/siegel_walfisz_plan.md`): Goldfeld's inequality and Siegel's theorem
+(`siegel_theorem12_9`, `siegel_theorem12_10`, `siegel_exData`), with an ineffective constant,
+and the plan's A1, the Siegel–Walfisz theorem for `ψ` (`siegelWalfisz_psi`) (§46 of
+`docs/sg_character_large_sieve.md`). All unconditional; the obligation, in its `π(x; q, a)`
+form, stays open. Pointer note only.
+
 ### 4.5ap Bridge note (2026-12-24, Brief 88)
 
 Brief 88 builds Stage E of the proof of `siegelWalfisz_obligation`

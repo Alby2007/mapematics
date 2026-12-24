@@ -150,17 +150,23 @@ sides at every height. **E1 is removed from the plan** (Brief 88).
 
 **Stage S — Siegel (SW5).**
 
-- S1 (p. 124, Theorem 12.8, effective): `L(1, χ) ≫ 1/(q log² q)` with the trivial
+- S1 (p. 124, Theorem 12.8, effective): **not needed** (Brief 89, notes §46.0 item 3: Goldfeld's
+  proof uses it only for `1 − β₁ > 0`, which `LFunction_ne_zero_of_one_le_re` gives).
+  As planned: `L(1, χ) ≫ 1/(q log² q)` with the trivial
   character-sum bound (`√q log q` with Pólya–Vinogradov, which the project lacks; the
   weaker form suffices here); positivity of `1 ∗ χ`.
-- S2: `f = 1 ∗ χ ∗ χ₁ ∗ χχ₁ ⩾ 0` by the four-case local factor (§41.1 item 5).
+- S2: `f = 1 ∗ χ ∗ χ₁ ∗ χχ₁ ⩾ 0` by the four-case local factor (§41.1 item 5). **Built**
+  (Brief 89): `goldF_nonneg`, `LSeries_goldF`.
 - S3 (pp. 125–127, Theorems 12.9–12.10): for `ε > 0` there is `c(ε) > 0` with
   `L(σ, χ) ≠ 0` for `σ > 1 − c(ε)q^{−ε}`, all real non-principal `χ`. The smooth weight
   `Φ` of p. 126 and its Mellin transform (Exercise 7.2) are replaced by the Riesz weight
-  `(1 − y)₊` (Exercise 7.1, transform `1/(s(s + 1))`), which needs only the residue lemma
-  P4 and decays like `|t|^{−2}`; the shift goes to `Re s = −1/2` (§41.1 item 4.3), where
+  `(1 − y)₊⁵`, transform `120/(s(s + 1)⋯(s + 5))`, decaying like `|t|^{−6}` (**corrected in
+  Brief 89**: the weight `(1 − y)₊` with transform `1/(s(s + 1))` planned here leaves the
+  left-line integrand growing like `|t|²`, not integrable; notes §46.0 item 1); the shift goes to `Re s = −1/2` (§41.1 item 4.3), where
   B1 bounds `F(s + 1)` polynomially. The exponent bookkeeping follows p. 126 with `c₁`
-  replaced by the exponent of B1. (Derivation, not the book's choice of weight.)
+  replaced by the exponent of B1. (Derivation, not the book's choice of weight.) **Built**
+  (Brief 89): `goldfeld_inequality`, `siegel_theorem12_9`, `siegel_theorem12_10`,
+  `siegel_exData` (ineffective constant; notes §46.3–§46.4).
 
 **Stage A — assembly (SW6).**
 
@@ -174,7 +180,8 @@ sides at every height. **E1 is removed from the plan** (Brief 88).
   `q ⩽ (log x)^A` and `ε = 1/(4A)`, `q^{−ε} ⩾ (log x)^{−1/4}`, so
   `x^{β₁−1} = e^{−(1−β₁)log x} ⩽ exp(−c(ε)(log x)^{3/4}) ⩽ exp(−c(ε)√log x)` for `log x ⩾ 1`;
   A1 follows with `c = min(c₂, c(ε))`. (`ε = 1/(2A)`, as on p. 127, also suffices; `1/(4A)`
-  leaves room in the exponent.)
+  leaves room in the exponent.) **Built** (Brief 89): `siegelWalfisz_psi`, at `ε = 1/(2A)`
+  (notes §46.5); `K`, `c` depend on `A`, `c` ineffective.
 - A2: `|ψAP − thetaAP| ⩽ K√x log² x` (prime powers; Brief 70's `abs_psi_sub_theta_le` is
   the `q = 1` case and the proof is the same).
 - A3 `siegelWalfisz_proved : siegelWalfisz_obligation`: Abel summation from `thetaAP` to

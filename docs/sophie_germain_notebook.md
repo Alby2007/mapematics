@@ -3028,6 +3028,37 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 89 — Siegel–Walfisz, part 6: Siegel's theorem by Goldfeld's argument
+
+**Unconditional, with an ineffective constant, and `siegelWalfisz_obligation` stays open.**
+Stage S of the blueprint and its A1 are machine-checked (`Analytic/Siegel.lean`):
+- Goldfeld's coefficients `goldF = ζ ∗ χ ∗ χ₁ ∗ χχ₁` are non-negative for real `χ, χ₁`
+  (`goldF_nonneg`), with Dirichlet series `ζ(s)L(s, χ)L(s, χ₁)L(s, χχ₁)` (`LSeries_goldF`),
+  `χχ₁` taken mod `q q₁`;
+- the bounds `‖L(1, ψ)‖ ⩽ K₀ log(q + 1)`, `‖L′‖ ⩽ 4K₀ log²(q + 1)` near `1`, `‖L(1, ψ)‖` at a
+  real zero, the growth of Goldfeld's `F`, and realness;
+- the Riesz–Mellin identity for `(1 − u)₊⁵` (`rieszMellin`, from mathlib's Mellin inversion
+  and Beta integral) and **Goldfeld's inequality** (`goldfeld_inequality`):
+  `(1 − 1/X)⁵ ⩽ X^{1−β} ‖L(1,χ)L(1,χ₁)L(1,χχ₁)‖ ‖Φ₅(1 − β)‖ + K q² q₁² X^{−1/2}` for a zero
+  `β ∈ [3/4, 1)` of `L(s, χ₁)`, by the shift to `Re s = −1/2` with the pole at `0` filled;
+- **Siegel's theorem** (`siegel_theorem12_10`, `siegel_theorem12_9`, and the exceptional-data
+  form `siegel_exData`): for every `ε > 0` there is `c(ε) > 0` with `L(β, χ) ≠ 0` for real
+  `β > 1 − c(ε)q^{−ε}`, every real non-principal `χ` mod `q`;
+- the Siegel–Walfisz theorem for `ψ` (`siegelWalfisz_psi`):
+  `|ψ(x; q, a) − x/φ(q)| ⩽ K x e^{−c√log x}` for `q ⩽ (log x)^A`, `(a, q) = 1`, `x` above an
+  explicit threshold.
+
+Theorem 12.8 and the Pólya–Vinogradov inequality are not needed, and no primitive reduction is
+made (§46 of `sg_character_large_sieve.md`). The honesty frame: the constant of Siegel's
+theorem, and so `c` in `siegelWalfisz_psi`, is **ineffective**: it depends on the least modulus
+with a real zero near `1` and on that zero, which the argument does not compute. The registered
+`siegelWalfisz_obligation` is the `π(x; q, a)` form and remains open until Brief 90. These are
+classical theorems formalised, not new. Nothing here is about Sophie Germain primes, and the
+Brun survivor bound remains the only unconditional lower-bound result.
+
+Audit: fourteen headlines in `Audit/ObligationAuditBrief89.lean`, no premises, no existing
+baseline line changed.
+
 ## Brief 88 — Siegel–Walfisz, part 5: the contour shift, `ψ(x, χ)` and Theorem 12.4
 
 **Unconditional, and `siegelWalfisz_obligation` stays open.** Stage E of the blueprint is

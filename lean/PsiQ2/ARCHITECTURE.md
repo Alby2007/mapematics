@@ -605,6 +605,21 @@ E3 (`psiChi_estimate`, `psiChi_estimate_sqrt`); and E4 (`exChar`, `exChar_inv`,
 `theorem12_4`, `log_pow_le_exp_sqrt_log`, `theorem12_4_logPower`).
 `Audit/ObligationAuditBrief88.lean` lists the eleven headlines.
 
+Brief 89 adds `Siegel.lean`, unconditional (the constant of Siegel's theorem is ineffective).
+WS1: Goldfeld's coefficients `goldF = ζ ∗ χ ∗ χ₁ ∗ χχ₁` (`charAF`, `liftMul` for the product of
+the lifts to modulus `q q₁`), `goldF_nonneg`, `LSeries_goldF`. WS2: `sgK0`,
+`LFunction_norm_le_log`, `LFunction_one_norm_le_log`, `deriv_LFunction_norm_le_log`,
+`LFunction_one_norm_le_of_zero`, `LFunction_one_norm_le_of_zero_crude`, `goldFL`,
+`goldFL_norm_le`, `LFunction_real_im_eq_zero`. WS3: the weight `rieszW`, its transform `phi5`
+(`mellin_rieszW`, `rieszMellin`), `goldIntegrand`, `goldSum`, `goldSum_eq_integral`, the
+filled function (`goldP`, `goldQ := dslope goldP 0`, `goldH`), `goldIntegrand_rectBoundary`,
+`goldIntegrand_shift`, the edge bounds, `goldSum_ge` and `goldfeld_inequality`. WS4:
+`LFunction_changeLevel_eq_zero_iff`, `LFunction_eq_zero_of_liftMul_eq_one`, `goldfeld_lower`,
+`zero_gap_of_lower`, `sgNearZero`, `siegel_case_none`, `sg_zero_gap_exists`,
+`siegel_case_exceptional`, `siegel_theorem12_10`, `siegel_theorem12_9`, `siegel_exData`.
+WS5: `sg_rpow_le_exp`, `exceptional_term_le`, `siegelWalfisz_psi`.
+`Audit/ObligationAuditBrief89.lean` lists the fourteen headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

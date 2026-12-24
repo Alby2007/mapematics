@@ -10550,3 +10550,101 @@ real, primitive, non-principal and `χ ≠ χ₁`. With `f ⩾ 0`, `f(1) = 1`, `
 
 **The paper chain closes.** The changes 1–4 are the builder's derivations, recorded here, not
 citations.
+
+### §46.1 WS1 as built: Goldfeld's coefficients
+
+`lean/PsiQ2/Analytic/Siegel.lean`. `goldF χ χ₁ = ζ ∗ χ ∗ χ₁ ∗ (χ·χ₁)` as an
+`ArithmeticFunction ℂ` (`charAF`, the product `pmul` for the pointwise product), multiplicative
+(`goldF_isMultiplicative`), `goldF_one`. Non-negativity `goldF_nonneg` (`χ² = 1`, `χ₁² = 1`):
+at a prime power the local value is built from the geometric sums `geomR` of `ζ ∗ χ` and
+`ζ ∗ χ₁` at `p`, and the four cases `χ(p), χ₁(p) ∈ {0, ±1}` give a non-negative real
+(`local_value_eq`, `goldF_prime_pow_nonneg`).
+The Dirichlet series, `LSeries_goldF` (`Re s > 1`):
+`L(goldF, s) = ζ(s) L(s, χ) L(s, χ₁) L(s, liftMul χ χ₁)`, where
+`liftMul χ χ₁ = changeLevel χ · changeLevel χ₁` is the product of the lifts to modulus `q q₁`
+(**how `χχ₁`'s modulus is chosen**: `q q₁`, so no common level or primitivity is needed).
+
+### §46.2 WS2 as built: the bounds
+
+`sgK0 = 3e + 1 + 15e^{1/2}`, all for non-principal `ψ` mod `q`:
+- `LFunction_norm_le_log`: `‖L(s, ψ)‖ ⩽ sgK0 · log(q + 1)` for `Re s ⩾ 1/2`,
+  `Re s ⩾ 1 − 1/(2 log(q + 1))`, `‖s‖ ⩽ 3` (head `n ⩽ q`, boundary, tail by Abel summation with
+  `|Σ ψ| ⩽ q`); `LFunction_one_norm_le_log`: `‖L(1, ψ)‖ ⩽ sgK0 log(q + 1)`. Exponent: `log¹`.
+- `deriv_LFunction_norm_le_log`: `‖L′(z, ψ)‖ ⩽ 4 sgK0 log²(q + 1)` for
+  `Re z ⩾ 1 − 1/(4 log(q + 1))`, `‖z‖ ⩽ 2` (Cauchy, radius `1/(4 log(q + 1))`). Exponent: `log²`.
+- `LFunction_one_norm_le_of_zero`: a zero `β ∈ [1 − 1/(4 log(q + 1)), 1)` gives
+  `‖L(1, ψ)‖ ⩽ (1 − β)·4 sgK0 log²(q + 1)` (the (12.11) step, mean value inequality).
+- `LFunction_one_norm_le_of_zero_crude`: a zero `β ∈ [3/4, 1)` gives `‖L(1, ψ)‖ ⩽ 40 q (1 − β)`
+  (§46.0 wrote `48 q`; Cauchy at radius `1/4` from `‖L‖ ⩽ 10 q` gives `40 q`).
+- `goldFL_norm_le`: `∃ K ⩾ 0`, for `χ, χ₁, χχ₁` non-principal, `w ≠ 1`, `Re w ⩾ 1/4`:
+  `‖F(w)‖ ‖w − 1‖ ⩽ K q² q₁² (‖w‖ + 2)⁵`. Exponents `q² q₁²`, `(‖w‖ + 2)⁵`.
+- `LFunction_real_im_eq_zero`: `L(σ, χ)` is real for real `χ`, real `σ`.
+
+### §46.3 WS3 as built: the Mellin route and Goldfeld's inequality
+
+- **The Mellin route.** `rieszW u = (1 − u)⁵` on `u ⩽ 1`, `0` after; `phi5 s = 120/(s(s+1)⋯(s+5))`.
+  `mellin_rieszW` computes the transform through mathlib's Beta integral (`betaIntegral_six`,
+  `Γ(6) = 120`), and `rieszMellin` is mathlib's `mellinInv_mellin_eq` at `y`:
+  `(2π)⁻¹ ∫ y^{c+it} Φ₅(c + it) dt = rieszW(1/y)` for `c, y > 0`.
+- `goldSum_eq_integral`: `S = Σ f(n) n^{−β} rieszW(n/X)` equals the integral on `Re s = c` with
+  `β + c > 1` (sum and integral interchanged, absolute convergence).
+- **The pole at `0`.** The integrand `G(s) = F(β + s) X^s Φ₅(s)` has the pole of `Φ₅` at `0`
+  cancelled by `L(β, χ₁) = 0`: with `P(s) = (β + s − 1)ζ(β + s)·L·L·L` (entire) and
+  `P(0) = 0`, `Q = dslope P 0` is entire and `G = H/(s − (1 − β))` with
+  `H = Q X^s 120/((s+1)⋯(s+5))` (`goldIntegrand_eq_H`). The residue lemma is applied to the
+  filled function `H`'s `dslope`, never to `G` (`goldIntegrand_rectBoundary`); the only pole
+  crossed is `1 − β`, with residue `H(1 − β) = L(1,χ)L(1,χ₁)L(1,χχ₁) X^{1−β} Φ₅(1 − β)`
+  (`goldH_residue`). `goldIntegrand_shift` is the shift to `Re s = −1/2`.
+- Edges: `goldIntegrand_left_le` (`‖G(−1/2 + it)‖ ⩽ K q²q₁² X^{−1/2}(1 + t²)^{−1}`, integral
+  `⩽ πK q²q₁² X^{−1/2}`), `goldIntegrand_horiz_le` (`⩽ K q²q₁² X² T^{−2}`),
+  `goldIntegrand_right_integrable`, `goldSum_ge` (`S ⩾ (1 − 1/X)⁵`: finite support, non-negative
+  terms, `n = 1`).
+- **`goldfeld_inequality`**: there is an absolute `K > 0` such that for real non-principal
+  `χ` mod `q`, `χ₁` mod `q₁` with `χχ₁` non-principal, a zero `β ∈ [3/4, 1)` of `L(s, χ₁)` and
+  `X ⩾ 2`, `(1 − 1/X)⁵ ⩽ X^{1−β} ‖L(1,χ)L(1,χ₁)L(1,χχ₁)‖ ‖Φ₅(1 − β)‖ + K q² q₁² X^{−1/2}`
+  (`T → ∞` in the shifted identity). Unconditional.
+
+### §46.4 WS4 as built: Siegel's theorem, and where the ineffectivity enters
+
+- `goldfeld_lower`: an absolute `C > 0` with `C ⩽ q₁ ‖L(1, χ)‖ log(q + 1) q^{8δ}` whenever
+  `χ₁` mod `q₁ ⩽ q` has a zero in `[1 − δ, 1)`, `0 < δ ⩽ 1/4`, `χχ₁` non-principal
+  (`X = (64K + 2)² q⁸`, steps 1–6 of §46.0 with `Φ₅(1 − β) ⩽ 1/(1 − β)`).
+- `zero_gap_of_lower`: the conversion (step 7) with `log(q + 1) ⩽ 2q^δ/δ`:
+  `(1 − β) q^{11δ} ⩾ min(Cδ³/(32 q₁ K₀), δ/8)`.
+- **`siegel_theorem12_10`** (Theorem 12.10, p. 127, for real zeros): for every `ε > 0` there is
+  `c(ε) > 0` with `β ⩽ 1 − c(ε) q^{−ε}` for every real zero `β` of `L(s, χ)`, every real
+  non-principal `χ` mod `q`. **`siegel_theorem12_9`** is the primitive case;
+  **`siegel_exData`** is the headline Stage A needs:
+  `∀ ε > 0, ∃ c > 0, ∀ q ⩾ 1, ∀ e ∈ exData q, e.β ⩽ 1 − c q^{−ε}`.
+- **Differences from §46.0** (derivations): `δ = min(ε, 1)/44` and the exponent `11δ ⩽ ε`
+  replace `ε/2` and the rescaling `ε/7`; `β₁` is any zero in `[1 − δ, 1)`, not the rightmost
+  one; **no primitive reduction**: when `χχ₁` is principal the two characters induce the same
+  character mod `q q₁`, and the Euler factors `1 − χ(p)p^{−β}` are non-zero for real `β > 0`
+  (`LFunction_changeLevel_eq_zero_iff`), so a zero of `L(s, χ)` in `(0, 1)` is a zero of
+  `L(s, χ₁)` (`LFunction_eq_zero_of_liftMul_eq_one`); the levels are all `q`, not conductors,
+  and the minimal level is taken over all real non-principal characters (`sgNearZero`).
+- **Where the ineffectivity enters** (code comments and docstrings say so): in
+  `siegel_theorem12_10` the case split on `∃ n, sgNearZero δ n` and `Nat.find` (the least level
+  `q₁` with a zero in `[1 − δ, 1)`), and in `siegel_case_exceptional`, whose constant depends on
+  `q₁`, on the zero `β₁` and on the distance `η` from `1` to the real zeros of `L(s, χ₁)`
+  (`sg_zero_gap_exists`, from continuity at `1` and `L(1, χ₁) ≠ 0`); none of them is computed.
+  The theorems are unconditional; the constant is ineffective.
+
+### §46.5 WS5 as built: Siegel–Walfisz for `ψ` (the plan's A1)
+
+`siegelWalfisz_psi A`: for `A > 0` there are `K, c > 0` with
+`|ψ(x; q, a) − x/φ(q)| ⩽ K x exp(−c √log x)` for `(a, q) = 1`, `q ⩽ (log x)^A`, `x ⩾ 2`,
+`log x ⩾ 5`, `log x ⩾ ((⌈2A⌉₊ + 1)!)²` (the explicit threshold of `theorem12_4_logPower`).
+`theorem12_4_logPower` with `siegel_exData` at `ε = 1/(2A)` (the plan's alternative; `1/(4A)`
+was its default): `q^{ε} ⩽ √log x`, so `x^{β₁} ⩽ x e^{−c√log x}` (`sg_rpow_le_exp`), and the
+exceptional term is `⩽ 2x e^{−c√log x}` (`exceptional_term_le`, with `β₁ ⩾ 1/2`). `K` and `c`
+depend on `A`; `c` is **ineffective**. The `π(x; q, a)` form, `siegelWalfisz_obligation`, is not
+derived (Brief 90).
+
+### §46.6 Records
+
+Theorem 12.8 and Pólya–Vinogradov are not needed (§46.0 item 3; confirmed by the build: neither
+appears). The plan's weight is corrected to `k = 5`. Audit: 14 headlines
+(`Audit/ObligationAuditBrief89.lean`), all with no premises; `siegelWalfisz_obligation` stays
+open. `Siegel.lean` is 2021 lines (estimate 2000–3000). Nothing here concerns Sophie Germain
+primes or is evidence toward the Sophie Germain conjecture; the results are classical, formalised.

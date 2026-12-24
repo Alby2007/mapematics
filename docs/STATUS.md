@@ -134,6 +134,19 @@ sums; none is a distribution estimate.
   `1 ⩽ q ⩽ e^{√log x}`, `(a, q) = 1`, `log x ⩾ 5`, with `ε(a) = χ₁(a)` or `0` (the exceptional
   term in the form §45.0 establishes; source note S7). Stage E of the blueprint; the
   exceptional zero is kept, Siegel's theorem is not used, and the obligation remains open.
+- `goldF_nonneg`, `LSeries_goldF`, `LFunction_one_norm_le_log`, `deriv_LFunction_norm_le_log`,
+  `LFunction_one_norm_le_of_zero`, `LFunction_one_norm_le_of_zero_crude`, `goldFL_norm_le`,
+  `LFunction_real_im_eq_zero`, `rieszMellin`, `goldfeld_inequality`, `siegel_theorem12_9`,
+  `siegel_theorem12_10`, `siegel_exData`, `siegelWalfisz_psi` (`Analytic/Siegel.lean`,
+  Brief 89): Goldfeld's coefficients and their Dirichlet series, the bounds for `L(1, ψ)` and
+  `L′`, the Riesz–Mellin identity for `(1 − u)₊⁵`, Goldfeld's inequality, and **Siegel's
+  theorem** (Koukoulopoulos' Theorems 12.9 and 12.10: for every `ε > 0` there is `c(ε) > 0`
+  with `L(β, χ) ≠ 0` for real `β > 1 − c(ε)q^{−ε}`, every real non-principal `χ` mod `q`; and
+  `e.β ⩽ 1 − c(ε)q^{−ε}` for the exceptional data), with an **ineffective** constant; then the
+  Siegel–Walfisz theorem for `ψ`, `|ψ(x; q, a) − x/φ(q)| ⩽ K x e^{−c√log x}` for
+  `q ⩽ (log x)^A`, `(a, q) = 1`, `x` above an explicit threshold, `c` ineffective. Stage S and
+  A1 of the blueprint; unconditional. The `π(x; q, a)` form, `siegelWalfisz_obligation`,
+  remains open (Brief 90).
 - `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
   Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
   `gaussSumNormPrimitive_obligation`, from mathlib's
