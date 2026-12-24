@@ -106,6 +106,7 @@ python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief86.txt .lake/psiq2-fin
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief87.txt .lake/psiq2-fingerprint-current.txt --extended
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief88.txt .lake/psiq2-fingerprint-current.txt --extended
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief89.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief90.txt .lake/psiq2-fingerprint-current.txt --extended
 
 echo "== running axiom audit =="
 "$LAKE" env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out
