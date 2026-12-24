@@ -145,6 +145,9 @@ import PsiQ2.Analytic.PerronDirichlet
 import PsiQ2.Analytic.RectangleResidue
 import PsiQ2.Analytic.PerronPsiChi
 import PsiQ2.Audit.ObligationAuditBrief84
+import PsiQ2.Analytic.LFunctionBounds
+import PsiQ2.Analytic.LFunctionRightHalf
+import PsiQ2.Audit.ObligationAuditBrief85
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3929,3 +3932,76 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.pc_coef_le
 #print axioms PsiQ2.perronPsiChi
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief84
+-- Brief 85
+#print axioms PsiQ2.charSum
+#print axioms PsiQ2.charSum_zero
+#print axioms PsiQ2.charSum_succ
+#print axioms PsiQ2.lb_sum_range_consecutive
+#print axioms PsiQ2.charSum_add_modulus
+#print axioms PsiQ2.charSum_norm_le
+#print axioms PsiQ2.charSum_real_norm_le
+#print axioms PsiQ2.lb_hasDerivAt_cpow
+#print axioms PsiQ2.lb_cpow_neg_sub_le
+#print axioms PsiQ2.lb_cpow_step_le
+#print axioms PsiQ2.lb_sum_range_shift
+#print axioms PsiQ2.lb_summable_rpow
+#print axioms PsiQ2.lb_tsum_rpow_le
+#print axioms PsiQ2.lb_rpow_mono
+#print axioms PsiQ2.LpsTerm
+#print axioms PsiQ2.Lps
+#print axioms PsiQ2.LpsTerm_norm_le
+#print axioms PsiQ2.LpsTerm_norm_le_of
+#print axioms PsiQ2.LpsTerm_differentiable
+#print axioms PsiQ2.Lps_summable
+#print axioms PsiQ2.differentiableOn_Lps
+#print axioms PsiQ2.lb_cast_succ_add_one
+#print axioms PsiQ2.lb_abel_partial
+#print axioms PsiQ2.lb_tendsto_rpow_succ
+#print axioms PsiQ2.lb_boundary_tendsto
+#print axioms PsiQ2.lb_LSeries_partial_tendsto
+#print axioms PsiQ2.LSeries_eq_Lps
+#print axioms PsiQ2.LFunction_eq_Lps
+#print axioms PsiQ2.Lps_norm_le
+#print axioms PsiQ2.LFunction_norm_le_nonprincipal
+#print axioms PsiQ2.zetaRegTerm
+#print axioms PsiQ2.zetaReg
+#print axioms PsiQ2.zetaRegTerm_norm_le
+#print axioms PsiQ2.zetaRegTerm_differentiable
+#print axioms PsiQ2.zetaRegTerm_norm_le_of
+#print axioms PsiQ2.zetaReg_summable
+#print axioms PsiQ2.differentiableOn_zetaReg
+#print axioms PsiQ2.lb_zeta_partial
+#print axioms PsiQ2.lb_cpow_succ_norm
+#print axioms PsiQ2.lb_zeta_tendsto
+#print axioms PsiQ2.lb_cpow_one_sub_tendsto
+#print axioms PsiQ2.zetaReg_eq_of_one_lt_re
+#print axioms PsiQ2.lb_trivChar₁_one_eq
+#print axioms PsiQ2.one_add_zetaReg_eq
+#print axioms PsiQ2.sub_one_mul_riemannZeta_eq
+#print axioms PsiQ2.zetaReg_norm_le
+#print axioms PsiQ2.sub_one_mul_riemannZeta_norm_le
+#print axioms PsiQ2.lb_euler_factor_norm_le
+#print axioms PsiQ2.sub_one_mul_LFunction_one_norm_le
+#print axioms PsiQ2.zetaSumReal
+#print axioms PsiQ2.lr_exp_eq
+#print axioms PsiQ2.zetaSumReal_summable
+#print axioms PsiQ2.zetaSumReal_le
+#print axioms PsiQ2.zetaSumReal_pos
+#print axioms PsiQ2.zetaSumReal_eq
+#print axioms PsiQ2.lr_term_succ_norm_le
+#print axioms PsiQ2.LSeries_norm_le_zetaSumReal
+#print axioms PsiQ2.LFunction_norm_le_right
+#print axioms PsiQ2.LFunction_norm_ge_right
+#print axioms PsiQ2.vmSum
+#print axioms PsiQ2.lr_vm_term_eq
+#print axioms PsiQ2.vmSum_hasSum
+#print axioms PsiQ2.vmSum_eq
+#print axioms PsiQ2.lr_deriv_LFunction_eq
+#print axioms PsiQ2.logDeriv_LFunction_norm_le
+#print axioms PsiQ2.zetaOne
+#print axioms PsiQ2.zetaOne_ne_zero
+#print axioms PsiQ2.lr_neg_logDeriv_zeta_eq
+#print axioms PsiQ2.lr_logDeriv_zetaOne_bounded
+#print axioms PsiQ2.vmSum_le_pole
+#print axioms PsiQ2.neg_logDeriv_riemannZeta_le
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief85
