@@ -18,7 +18,7 @@ character, about which nothing is known). Everything in this file is uncondition
 -/
 
 open Complex ArithmeticFunction DirichletCharacter Finset
-open scoped ComplexOrder LSeries.notation ArithmeticFunction.zeta
+open scoped ComplexOrder LSeries.notation ArithmeticFunction.zeta Interval
 
 namespace PsiQ2
 
@@ -935,5 +935,245 @@ theorem goldSum_eq_integral {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : Dirich
   rw [goldSum, ← tsum_congr hI, hfin]
   congr 1
   exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)
+
+/-! ### WS3 item 3: the shift to `Re s = −1/2` -/
+
+/-- `(w − 1)ζ(w)`, continued to `w = 1` with value `1` (mathlib's `LFunctionTrivChar₁ 1`). -/
+theorem zeta1_eq {w : ℂ} (hw : w ≠ 1) :
+    LFunctionTrivChar₁ 1 w = (w - 1) * riemannZeta w := by
+  rw [LFunctionTrivChar₁, Function.update_of_ne hw, LFunctionTrivChar, LFunction_modOne_eq]
+
+theorem zeta1_one : LFunctionTrivChar₁ 1 1 = 1 := by
+  rw [LFunctionTrivChar₁, Function.update_self]; simp
+
+/-- The entire function `P(s) = (s + β − 1)ζ(s + β) L(s + β, χ) L(s + β, χ₁) L(s + β, χχ₁)`. -/
+noncomputable def goldP {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) (β : ℝ) (s : ℂ) : ℂ :=
+  LFunctionTrivChar₁ 1 ((β : ℂ) + s) * LFunction χ ((β : ℂ) + s) * LFunction χ₁ ((β : ℂ) + s) *
+    LFunction (liftMul χ χ₁) ((β : ℂ) + s)
+
+theorem goldP_differentiable {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1) (hψ : liftMul χ χ₁ ≠ 1) (β : ℝ) :
+    Differentiable ℂ (goldP χ χ₁ β) := by
+  have hs : Differentiable ℂ fun s : ℂ => (β : ℂ) + s := (differentiable_const _).add differentiable_id
+  unfold goldP
+  exact (((differentiable_LFunctionTrivChar₁ 1).comp hs).mul
+    ((differentiable_LFunction hχ).comp hs)).mul ((differentiable_LFunction hχ₁).comp hs) |>.mul
+    ((differentiable_LFunction hψ).comp hs)
+
+theorem goldP_zero {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} {β : ℝ} (hz : LFunction χ₁ β = 0) : goldP χ χ₁ β 0 = 0 := by
+  simp [goldP, hz]
+
+/-- `F(β + s)(s − (1 − β)) = P(s)` when `β + s ≠ 1`. -/
+theorem goldFL_mul_eq {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) (β : ℝ) {s : ℂ} (hs : (β : ℂ) + s ≠ 1) :
+    goldFL χ χ₁ ((β : ℂ) + s) * (s - (1 - β)) = goldP χ χ₁ β s := by
+  rw [goldP, zeta1_eq hs, goldFL]; ring
+
+/-- `Q = dslope P 0`, entire, with `s Q(s) = P(s)` when `P(0) = 0`. -/
+noncomputable def goldQ {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) (β : ℝ) : ℂ → ℂ :=
+  dslope (goldP χ χ₁ β) 0
+
+theorem goldQ_mul {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} {β : ℝ} (hz : LFunction χ₁ β = 0) (s : ℂ) :
+    s * goldQ χ χ₁ β s = goldP χ χ₁ β s := by
+  have := sub_smul_dslope (goldP χ χ₁ β) 0 s
+  rw [goldP_zero hz, sub_zero, sub_zero, smul_eq_mul] at this
+  exact this
+
+theorem goldQ_differentiable {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1) (hψ : liftMul χ χ₁ ≠ 1) (β : ℝ) :
+    Differentiable ℂ (goldQ χ χ₁ β) := by
+  rw [← differentiableOn_univ]
+  exact (differentiableOn_dslope Filter.univ_mem).mpr
+    (goldP_differentiable hχ hχ₁ hψ β).differentiableOn
+
+/-- `R(s) = (s + 1)(s + 2)(s + 3)(s + 4)(s + 5)`, so that `Φ₅(s) = 120/(s R(s))`. -/
+noncomputable def phiR (s : ℂ) : ℂ := (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5)
+
+theorem phiR_ne_zero {s : ℂ} (hs : -1 < s.re) : phiR s ≠ 0 := by
+  have h : ∀ k : ℕ, 1 ≤ k → s + k ≠ 0 := by
+    intro k hk h; have := congrArg Complex.re h
+    have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    simp at this; linarith
+  have h1 := h 1 le_rfl; have h2 := h 2 (by norm_num); have h3 := h 3 (by norm_num)
+  have h4 := h 4 (by norm_num); have h5 := h 5 (by norm_num)
+  push_cast at h1 h2 h3 h4 h5
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero h1 h2) h3) h4) h5
+
+theorem phi5_eq_phiR (s : ℂ) : phi5 s = 120 / (s * phiR s) := by
+  rw [phi5, phiR]; ring_nf
+
+/-- The holomorphic part `H(s) = Q(s) X^s · 120/R(s)` (holomorphic on `Re s > −1`). -/
+noncomputable def goldH {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) (β X : ℝ) (s : ℂ) : ℂ :=
+  goldQ χ χ₁ β s * (X : ℂ) ^ s * (120 / phiR s)
+
+theorem goldH_differentiableAt {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1) (hψ : liftMul χ χ₁ ≠ 1)
+    (β : ℝ) {X : ℝ} (hX : 0 < X) {s : ℂ} (hs : -1 < s.re) :
+    DifferentiableAt ℂ (goldH χ χ₁ β X) s := by
+  have hl : ∀ k : ℂ, DifferentiableAt ℂ (fun s : ℂ => s + k) s :=
+    fun k => differentiableAt_id.add (differentiableAt_const k)
+  have hR : DifferentiableAt ℂ phiR s :=
+    ((((hl 1).mul (hl 2)).mul (hl 3)).mul (hl 4)).mul (hl 5)
+  have hXs : DifferentiableAt ℂ (fun s : ℂ => (X : ℂ) ^ s) s :=
+    (differentiableAt_id).const_cpow (Or.inl (by exact_mod_cast hX.ne'))
+  have hQ : DifferentiableAt ℂ (goldQ χ χ₁ β) s := (goldQ_differentiable hχ hχ₁ hψ β) s
+  have h120 : DifferentiableAt ℂ (fun s : ℂ => 120 / phiR s) s :=
+    (differentiableAt_const (c := (120 : ℂ))).div hR (phiR_ne_zero hs)
+  have e : goldH χ χ₁ β X = fun s => goldQ χ χ₁ β s * (X : ℂ) ^ s * (120 / phiR s) := rfl
+  rw [e]
+  exact (hQ.mul hXs).mul h120
+
+/-- **The integrand off its two singular points.** `G(s) = H(s)/(s − (1 − β))` for
+`s ∉ {0, 1 − β}` with `Re s > −1`. -/
+theorem goldIntegrand_eq_H {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} {β : ℝ} (hz : LFunction χ₁ β = 0) (X : ℝ) {s : ℂ}
+    (hs : -1 < s.re) (hs0 : s ≠ 0) (hs1 : s ≠ 1 - β) :
+    goldIntegrand χ χ₁ β X s = goldH χ χ₁ β X s / (s - (1 - β)) := by
+  have hb : (β : ℂ) + s ≠ 1 := fun h => hs1 (by rw [← h]; ring)
+  have hd : s - (1 - β) ≠ 0 := sub_ne_zero.mpr hs1
+  have hR := phiR_ne_zero hs
+  have h1 := goldFL_mul_eq χ χ₁ β hb
+  have h2 := goldQ_mul (χ := χ) hz s
+  have hF : goldFL χ χ₁ ((β : ℂ) + s) = s * goldQ χ χ₁ β s / (s - (1 - β)) := by
+    rw [h2, ← h1]; field_simp
+  rw [goldIntegrand, hF, goldH, phi5_eq_phiR]
+  field_simp
+
+/-- **The residue.** `H(1 − β) = L(1, χ) L(1, χ₁) L(1, χχ₁) X^{1−β} Φ₅(1 − β)` for `β < 1`. -/
+theorem goldH_residue {q q₁ : ℕ} [NeZero q] [NeZero q₁] {χ : DirichletCharacter ℂ q}
+    {χ₁ : DirichletCharacter ℂ q₁} {β : ℝ} (hz : LFunction χ₁ β = 0) (hβ1 : β < 1) (X : ℝ) :
+    goldH χ χ₁ β X (1 - β) = LFunction χ 1 * LFunction χ₁ 1 * LFunction (liftMul χ χ₁) 1 *
+      (X : ℂ) ^ ((1 : ℂ) - β) * phi5 (1 - β) := by
+  have hs0 : (1 : ℂ) - β ≠ 0 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  have hre : -1 < ((1 : ℂ) - β).re := by simp; linarith
+  have hR := phiR_ne_zero hre
+  have h2 := goldQ_mul (χ := χ) hz (1 - β)
+  have hP : goldP χ χ₁ β (1 - β) = LFunction χ 1 * LFunction χ₁ 1 * LFunction (liftMul χ χ₁) 1 := by
+    rw [goldP, show (β : ℂ) + (1 - β) = 1 by ring, zeta1_one]; ring
+  have hQ : goldQ χ χ₁ β (1 - β) = goldP χ χ₁ β (1 - β) / (1 - β) := by
+    rw [← h2]; field_simp
+  rw [goldH, hQ, hP, phi5_eq_phiR]
+  field_simp
+
+theorem sg_isOpen_re_gt : IsOpen {s : ℂ | -1 < s.re} :=
+  isOpen_lt continuous_const Complex.continuous_re
+
+/-- The filled function `dslope H (1 − β)` is holomorphic on `Re s > −1`. -/
+theorem goldH_dslope_differentiableOn {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1)
+    (hψ : liftMul χ χ₁ ≠ 1) {β X : ℝ} (hβ1 : β < 1) (hX : 0 < X) :
+    DifferentiableOn ℂ (dslope (goldH χ χ₁ β X) (1 - β)) {s : ℂ | -1 < s.re} := by
+  have hmem : {s : ℂ | -1 < s.re} ∈ nhds ((1 : ℂ) - β) :=
+    sg_isOpen_re_gt.mem_nhds (by simp; linarith)
+  exact (differentiableOn_dslope hmem).mpr fun s hs =>
+    (goldH_differentiableAt hχ hχ₁ hψ β hX hs).differentiableWithinAt
+
+/-- **The rectangle.** For `T ⩾ 1` the boundary integral of `G` over `[−1/2, 2] × [−T, T]` is
+`2πi H(1 − β)`: `rectBoundary_residue` is applied to the principal part at `1 − β` plus the filled
+function `dslope H (1 − β)`, holomorphic on the closed rectangle; the removable point `s = 0` is
+absorbed into `H` (through `Q = dslope P 0`), never passed to the residue lemma unfilled. -/
+theorem goldIntegrand_rectBoundary {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1)
+    (hψ : liftMul χ χ₁ ≠ 1) {β X : ℝ} (hβ : 3 / 4 ≤ β) (hβ1 : β < 1) (hz : LFunction χ₁ β = 0)
+    (hX : 0 < X) {T : ℝ} (hT : 1 ≤ T) :
+    rectBoundary (goldIntegrand χ χ₁ β X) (((-1 / 2 : ℝ) : ℂ) - T * I) (((2 : ℝ) : ℂ) + T * I) =
+      2 * Real.pi * I * goldH χ χ₁ β X (1 - β) := by
+  set s₀ : ℂ := 1 - β with hs₀
+  set H := goldH χ χ₁ β X
+  have hT0 : 0 ≤ T := by linarith
+  have ez1 : (((-1 / 2 : ℝ) : ℂ) - T * I).re = -1 / 2 := by simp
+  have ez2 : (((-1 / 2 : ℝ) : ℂ) - T * I).im = -T := by simp
+  have ew1 : (((2 : ℝ) : ℂ) + T * I).re = 2 := by simp
+  have ew2 : (((2 : ℝ) : ℂ) + T * I).im = T := by simp
+  have hs₀re : s₀.re = 1 - β := by simp [hs₀]
+  have hs₀im : s₀.im = 0 := by simp [hs₀]
+  have hpp : ∀ s : ℂ, principalPart {s₀} 1 (fun _ _ => H s₀) s = H s₀ / (s - s₀) := by
+    intro s; simp [principalPart, div_eq_mul_inv]
+  have hpt : ∀ s : ℂ, -1 / 2 ≤ s.re → s.re ≤ 2 → |s.im| ≤ T →
+      (s.re = -1 / 2 ∨ s.re = 2 ∨ |s.im| = T) →
+      goldIntegrand χ χ₁ β X s = principalPart {s₀} 1 (fun _ _ => H s₀) s + dslope H s₀ s := by
+    intro s h1 _ _ he
+    have hs0 : s ≠ 0 := by
+      rintro rfl; simp at he; rcases he with h | h | h <;> linarith
+    have hs1 : s ≠ s₀ := by
+      rintro rfl; rw [hs₀re, hs₀im, abs_zero] at he
+      rcases he with h | h | h <;> linarith
+    rw [hpp, goldIntegrand_eq_H hz X (by linarith) hs0 hs1, ps_dslope_expand H hs1]
+  have hU : ([[(-1 / 2 : ℝ), 2]] ×ℂ [[-T, T]]) ⊆ {s : ℂ | -1 < s.re} := by
+    intro s hs
+    rw [mem_reProdIm, Set.uIcc_of_le (by norm_num)] at hs
+    show -1 < s.re; linarith [hs.1.1]
+  have hD := goldH_dslope_differentiableOn hχ hχ₁ hψ hβ1 hX
+  have hP : ∀ p ∈ ({s₀} : Finset ℂ),
+      InOpenRect (((-1 / 2 : ℝ) : ℂ) - T * I) (((2 : ℝ) : ℂ) + T * I) p := by
+    intro p hp
+    rw [Finset.mem_singleton] at hp
+    subst hp
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · rw [ez1, hs₀re]; linarith
+    · rw [ew1, hs₀re]; linarith
+    · rw [ez2, hs₀im]; linarith
+    · rw [ew2, hs₀im]; linarith
+  have hc : ContinuousOn (dslope H s₀)
+      ([[(((-1 / 2 : ℝ) : ℂ) - T * I).re, (((2 : ℝ) : ℂ) + T * I).re]] ×ℂ
+        [[(((-1 / 2 : ℝ) : ℂ) - T * I).im, (((2 : ℝ) : ℂ) + T * I).im]]) := by
+    rw [ez1, ez2, ew1, ew2]
+    exact (hD.mono hU).continuousOn
+  have hd : ∀ x ∈ Set.Ioo (min (((-1 / 2 : ℝ) : ℂ) - T * I).re (((2 : ℝ) : ℂ) + T * I).re)
+      (max (((-1 / 2 : ℝ) : ℂ) - T * I).re (((2 : ℝ) : ℂ) + T * I).re) ×ℂ
+      Set.Ioo (min (((-1 / 2 : ℝ) : ℂ) - T * I).im (((2 : ℝ) : ℂ) + T * I).im)
+      (max (((-1 / 2 : ℝ) : ℂ) - T * I).im (((2 : ℝ) : ℂ) + T * I).im) \ (∅ : Set ℂ),
+      DifferentiableAt ℂ (dslope H s₀) x := by
+    intro s hs
+    rw [ez1, ez2, ew1, ew2, Set.sdiff_empty, mem_reProdIm] at hs
+    have h1 : -1 < s.re := by
+      have := hs.1.1; rw [min_eq_left (by norm_num)] at this; linarith
+    exact hD.differentiableAt (sg_isOpen_re_gt.mem_nhds h1)
+  rw [rectBoundary_congr_edges (g := fun s => principalPart {s₀} 1 (fun _ _ => H s₀) s +
+      dslope H s₀ s)]
+  · rw [rectBoundary_residue _ _ {s₀} hP 1 le_rfl _ (dslope H s₀) ∅ Set.countable_empty hc hd]
+    simp
+  · intro u hu
+    rw [ez1, ew1, Set.uIcc_of_le (by norm_num)] at hu
+    rw [ez2, ew2]
+    have hTa : |(-T : ℝ)| = T := by rw [abs_neg, abs_of_nonneg hT0]
+    have hTb : |T| = T := abs_of_nonneg hT0
+    constructor
+    · exact hpt _ (by rw [ps_re_add]; exact hu.1) (by rw [ps_re_add]; exact hu.2)
+        (by rw [ps_im_add]; exact hTa.le) (Or.inr (Or.inr (by rw [ps_im_add]; exact hTa)))
+    · exact hpt _ (by rw [ps_re_add]; exact hu.1) (by rw [ps_re_add]; exact hu.2)
+        (by rw [ps_im_add]; exact hTb.le) (Or.inr (Or.inr (by rw [ps_im_add]; exact hTb)))
+  · intro y hy
+    rw [ez2, ew2, Set.uIcc_of_le (by linarith)] at hy
+    rw [ez1, ew1]
+    have hy' : |y| ≤ T := abs_le.mpr hy
+    constructor
+    · exact hpt _ (by rw [ps_re_add]; norm_num) (by rw [ps_re_add])
+        (by rw [ps_im_add]; exact hy') (Or.inr (Or.inl (ps_re_add _ _)))
+    · exact hpt _ (by rw [ps_re_add]) (by rw [ps_re_add]; norm_num)
+        (by rw [ps_im_add]; exact hy') (Or.inl (ps_re_add _ _))
+
+/-- **WS3 item 3: the shift.** For `T ⩾ 1`,
+`(2π)⁻¹ ∫_{−T}^{T} G(2 + it) dt = (2π)⁻¹ ∫_{−T}^{T} G(−1/2 + it) dt + H(1 − β) + (horizontal sides)`,
+where `H(1 − β) = L(1, χ)L(1, χ₁)L(1, χχ₁) X^{1−β} Φ₅(1 − β)` (`goldH_residue`). Only the pole at
+`s = 1 − β` is crossed; `s = 0` is removable since `F(β) = 0`; the poles of `Φ₅` at
+`−1, …, −5` lie to the left of `Re s = −1/2`. Unconditional. -/
+theorem goldIntegrand_shift {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1)
+    (hψ : liftMul χ χ₁ ≠ 1) {β X : ℝ} (hβ : 3 / 4 ≤ β) (hβ1 : β < 1) (hz : LFunction χ₁ β = 0)
+    (hX : 0 < X) {T : ℝ} (hT : 1 ≤ T) :
+    (∫ t in (-T)..T, goldIntegrand χ χ₁ β X (((2 : ℝ) : ℂ) + t * I)) / (2 * Real.pi) =
+      (∫ t in (-T)..T, goldIntegrand χ χ₁ β X (((-1 / 2 : ℝ) : ℂ) + t * I)) / (2 * Real.pi) +
+        goldH χ χ₁ β X (1 - β) +
+        ((∫ x in (-1 / 2 : ℝ)..2, goldIntegrand χ χ₁ β X ((x : ℂ) + T * I)) -
+          (∫ x in (-1 / 2 : ℝ)..2, goldIntegrand χ χ₁ β X ((x : ℂ) - T * I))) /
+          (2 * Real.pi * I) :=
+  rectBoundary_shift _ _ _ T _ (goldIntegrand_rectBoundary hχ hχ₁ hψ hβ hβ1 hz hX hT)
 
 end PsiQ2
