@@ -11254,3 +11254,65 @@ confirmed in two opened sources. Green–Tao states it for `p + 2`; GLSU states 
 forms, via *Opera de Cribro* Theorem 25.11. **No opened source contains the derivation or
 describes the method.** Nothing below is presented as Iwaniec's or Friedlander–Iwaniec's
 argument.
+
+### §50.B What a 3/11 weighting would need (WS3: a feasibility map)
+
+No opened source describes the method (§50.2). Everything in this section is therefore
+**our analysis, not from a source**, unless a source is named.
+
+**1. Why the project's weights cannot reach it** (from Briefs 94–95).
+- **Raising the sifting level:** with Chen's weight the size condition is the sifting
+  level `z = x^α`. The lower linear sieve at level `x^θ` is positive only for
+  `s = θ/α > 2`. With `θ ⩽ 1/2` (Bombieri–Vinogradov-type input) that means `α < 1/4 <
+  3/11`. Well before that, the constant comparison is negative from `α = 4/25`, by interval
+  computation (§49.2).
+- **Subtracting the small factors** `[x^{1/10}, x^γ)` with the upper linear sieve: the
+  cost is about `0.326` at `γ = 3/11`, against a margin of about `0.017`. Against the
+  proved margin the route stops at `γ ≈ 0.103` (§50.0, Lean at `103/1000`).
+
+**2. What has to change: candidate ingredients.** The sources do not show which of these
+is used.
+- **(a) A level of distribution above `x^{1/2}`.**
+  - **What it gives:** a lower sieve with sifting level `x^{3/11}` needs `θ > 6/11 ≈
+    0.545`, since `f(s) = 0` for `s ⩽ 2`. This is an exact consequence of the linear sieve's
+    `f`.
+  - **What it needs:** level `θ > 6/11` for the remainders of the linear sieve on
+    `{2p + 1 : p ⩽ x}`, i.e. for primes in residue classes `p ≡ −1/2 (mod d)`, with
+    well-factorable weights. The class is fixed by `2p + 1`, so a statement uniform in a
+    fixed class `a` would apply.
+  - **Not checked here:** results of Bombieri–Friedlander–Iwaniec type give a level beyond
+    `1/2` for well-factorable weights and a fixed class. **We did not open such a source in
+    this brief**, so we name no theorem and no exponent. Whether it is used for 3/11 is not
+    known from opened sources.
+  - **With it:** the Chen weight with `z = x^{3/11}` and a suitable `y` would have to be
+    re-optimised. The S₂ and switched terms would change too, and their positivity is not
+    checked here.
+- **(b) A switching device for the small-factor range.** Instead of bounding
+  `Σ_{x^{1/10} ⩽ q < x^{3/11}} S(A_q, q)` above by the upper linear sieve (our cost 0.326),
+  treat it like Chen's large-factor term: write `2p + 1 = q·m` and swap the roles of `p`
+  and the factorisation. This needs a remainder estimate for a bilinear sum of the shape
+  the project's `SwitchedDistribution` handles, over new ranges. Whether the resulting
+  constant beats 0.326 is not computed here.
+- **(c) A different weight.** A Richert-type logarithmic weight, or Chen's weight with a
+  different `y` and more terms, could change the constant comparison. Brief 94's region
+  analysis covers only the present weight family. Other families are not analysed.
+- **(d) The sources name nothing else** (§50.2).
+
+**3. The project's distance to each.**
+
+| ingredient | already in Lean | missing | rough size |
+|---|---|---|---|
+| (a) level `> 6/11` | the linear sieve `linearSieve_proved` at level `x^{1/2}`; Bombieri–Vinogradov for `Λ` from `siegelWalfisz_proved`; `wellFactorableBV_obligation` reduced, at level `x^{1/2−ε}` only | a distribution theorem beyond `x^{1/2}` for primes in a fixed class with well-factorable weights. In the literature such results use the dispersion method and bounds for sums of Kloosterman sums; none of that is in the project or, as far as we know, in mathlib | very large: larger than the whole Bombieri–Vinogradov arc (Briefs 61–70) and the Siegel arc (84–90) together; not estimated more precisely |
+| (b) switching for small factors | `SwitchedSieve`, `SwitchedMass`, `SwitchedDistribution` (the switched sums at sifting `x^{1/6}`), and the Brief 94–95 subtraction | the switched sum over new ranges, its density integral, a new constant comparison, and an analysis of whether it fits | about the size of the switched-sum arc, several briefs, *if* the constant works; unknown whether it does |
+| (c) another weight | the margin machinery (`ChenMargin`, interval tools in `tools/chen_exponent/`) | a weight family and its region analysis; then a new margin proof of `ChenMargin.lean`'s size | one brief of analysis; a Lean margin proof is of `ChenMargin.lean`'s size if it works |
+
+**4. Recommendation: not determinable from opened sources.**
+- **Unknown:** which device gives 3/11 cannot be determined without Iwaniec's notes or
+  *Opera de Cribro* Chapter 25.
+- **Our analysis:** a plain linear-sieve route needs level `> 6/11`, i.e. a new
+  distribution theorem, large. A switching route (b) might avoid that, at an unknown
+  constant.
+- **The cheapest next step, if any:** obtain and open *Opera de Cribro* Chapter 25 (or
+  Nathanson, Chapter 10). Failing that, run a records-only evidence computation of route
+  (b)'s constant before any Lean.
+- **The decision to start is Alby's.**
