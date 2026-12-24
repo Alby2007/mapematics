@@ -3028,6 +3028,26 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 86 — Siegel–Walfisz, part 3: Landau's lemma, zeros near `Re s = 1`, and Lemma 12.2
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** Stage B of the blueprint is
+complete and machine-checked:
+- `landau_lemma` and `landau_zero_count` (`Analytic/LandauLemma.lean`): Landau's lemma
+  (Koukoulopoulos, Lemma 8.6) with constant 12 and the zero count `M / log 2`, from the
+  derivative form of Borel–Carathéodory (`borelCaratheodory_deriv`, constant 24), mathlib's
+  `extract_zeros_poles`, the maximum principle and Jensen's inequality; pure complex analysis;
+- B3 and B4 (`Analytic/LFunctionZeros.lean`): for every character of every modulus, at most
+  `K(log(q(|t| + 2)) + log(1/η))` zeros of `L(s, χ)` in `closedBall (1 + η + it) (2/5)`, and
+  `L′/L + 1_{χ=1}/(s − 1)` equal to the sum over them up to the same error on the disc of
+  radius `1/5`; at `η = 1/10` the error is `K log(q(|t| + 2))`;
+- `lemma12_2`: Lemma 12.2 for `1 < σ ⩽ 6/5`, with no primitive reduction.
+
+Also: §42.4 corrected after the Brief 85 scoring (`3L/c₁`, and (B4′) restated in the form
+proved). The honesty frame: these are classical facts of complex analysis and about
+`L`-functions, and nothing about the distribution of primes follows from them by themselves.
+They are a formalisation, not new. Nothing here is about Sophie Germain primes, and the Brun
+survivor bound remains the only unconditional lower-bound result.
+
 ## Brief 85 — Siegel–Walfisz, part 2: `L(s, χ)` on `Re s > 0`, uniform bounds, and `Re s > 1`
 
 **Unconditional, and `siegelWalfisz_obligation` stays open.** The first half of Stage B of

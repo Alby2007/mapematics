@@ -574,6 +574,16 @@ and `sub_one_mul_LFunction_one_norm_le`. `LFunctionRightHalf.lean` covers
 `logDeriv_LFunction_norm_le`, `vmSum_eq` and `vmSum_le_pole`.
 `Audit/ObligationAuditBrief85.lean` lists the twelve headlines.
 
+Brief 86 adds two more, unconditional. `LandauLemma.lean` is pure complex
+analysis: `borelCaratheodory_deriv` (mathlib's `borelCaratheodory_zero` plus
+Cauchy's estimate), `landau_divide` (dividing out the zeros in a disc through
+`MeromorphicOn.extract_zeros_poles`), `landau_lemma` and `landau_zero_count`.
+`LFunctionZeros.lean` defines `lzeroFn χ` (`L(s, χ)`, or `LFunctionTrivChar₁`
+for `χ = 1`), proves it has the zeros of `L(s, χ)`, and applies Landau:
+`lzero_count` (B3), `lzero_logDeriv` (B4), `lzero_logDeriv_tenth` and
+`lemma12_2` (B5). `Audit/ObligationAuditBrief86.lean` lists the seven
+headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

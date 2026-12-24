@@ -10057,3 +10057,103 @@ of primes follows from them by themselves, they are a formalisation and not new,
 here is about Sophie Germain primes. `gen_endpoints` gets no new row (analytic lemmas, not
 endpoints).
 
+## §43 Brief 86: Landau's lemma, zeros near `Re s = 1`, and Lemma 12.2
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** Brief 86 builds B3–B5 of Stage B
+of `docs/siegel_walfisz_plan.md`. Everything is machine-checked, with no hypotheses; nothing
+about the distribution of primes follows from it by itself.
+
+### §43.1 Landau's lemma (`Analytic/LandauLemma.lean`)
+
+Source: Koukoulopoulos, GSM 203, Lemma 8.5 (book p. 89) and Lemma 8.6 (p. 90), read at the
+page. Lemma 8.5 bounds `|f^{(k)}(z)| ⩽ 8k!M/(δ^{k+1}R^k)` for `|z| ⩽ (1 − δ)R`, from
+`Re f ⩽ M` on `|z| = R` and `f(0) = 0`, by the coefficient argument; at `k = 1`, `δ = 1/2` that
+is `32M/R`. Lemma 8.6(a): if `g` is analytic in `|z| ⩽ 4R`, `g(0) ≠ 0` and
+`|g| ⩽ e^M|g(0)|` on `|z| = 4R`, then `|g′/g(z) − Σ_{|z_ℓ| ⩽ 2R} 1/(z − z_ℓ)| ⩽ 16M/R` for
+`|z| ⩽ R`. Lemma 8.6(b): from the bound on `|z| = 2R`, at most `2M` zeros in `|z| ⩽ R`.
+
+As built:
+- `borelCaratheodory_deriv`: `f` holomorphic on `ball c R`, `Re f ⩽ M` there, `f c = 0`,
+  `0 < M` ⇒ `‖f′ z‖ ⩽ 24M/R` for `‖z − c‖ ⩽ R/2`. Route: mathlib's
+  `Complex.borelCaratheodory_zero` (the value bound `2M r/(R − r)`) at radius `3R/4`, then
+  Cauchy's estimate `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le` on circles of radius
+  `R/4`. Not the coefficient argument.
+- `landau_divide`: `g = P·G` on `closedBall c (4R)`, `P` the factorized rational function
+  `∏ᶠ u, (· − u)^{m(u)}` of the zeros in `closedBall c (2R)` (`m = MeromorphicOn.divisor`),
+  `G` analytic near `closedBall c (4R)` and non-vanishing on `closedBall c (2R)`. Route:
+  mathlib's `MeromorphicOn.extract_zeros_poles` on `closedBall c (4R)`, with the zeros in the
+  annulus put back; the codiscrete equality is upgraded to equality on the open ball by
+  continuity at each point, then to the closed ball by closure.
+- `landau_lemma` (8.6(a)): the book's hypotheses with `0 < M`; constant `12` in place of `16`.
+  Route: `‖G/G(c)‖ ⩽ e^M` on the sphere (each factor has `‖c − u‖ ⩽ 2R ⩽ ‖z − u‖`), the maximum
+  principle (`Complex.norm_le_of_forall_mem_frontier_norm_le`), a holomorphic logarithm `H` of
+  `G/G(c)` on `ball c (2R)` (`DifferentiableOn.isExactOn_ball`, then `G·e^{−H}` constant), and
+  `borelCaratheodory_deriv` at radius `2R`.
+- `landau_zero_count` (8.6(b) in the form needed): from the bound on `sphere c (4R)`, the zeros
+  in `closedBall c (2R)` number at most `M / log 2` (mathlib's `AnalyticOnNhd.sum_divisor_le`).
+  The radii differ from the book's (`2R` and `4R` in place of `R` and `2R`); the ratio is the
+  same and `1/log 2 < 2`.
+
+### §43.2 B3 and B4 (`Analytic/LFunctionZeros.lean`)
+
+`lzeroFn χ` is `L(s, χ)` for `χ ≠ 1` and mathlib's `LFunctionTrivChar₁ q`, `(s − 1)L(s, χ₀)`,
+for `χ = 1`. It is entire, non-zero at `s = 1` (`lzeroFn_at_one_ne_zero`), and away from `1`
+has the same zeros as `L(s, χ)` with the same orders (`lzeroFn_eq_zero_iff`,
+`lzeroFn_analyticOrderAt_eq`). So "the zeros of `L(s, χ)` in a disc, with multiplicity" is the
+divisor of `lzeroFn χ` on that disc, in the principal case too.
+
+Setup: `w₀ = 1 + η + it`, `0 < η ⩽ 1/10`, Landau with `c = w₀`, `R = 1/5`. On
+`sphere w₀ (4/5)`, `Re s ⩾ 1/5 + η` and `‖s‖ + 2 ⩽ |t| + 4`, so Brief 85's bounds at `σ₀ = 1/5`
+give `‖lzeroFn χ‖ ⩽ K q (|t| + 4)²` (at `s = 1` itself, `‖∏_{p|q}(1 − 1/p)‖ ⩽ 1`); at the centre
+`‖lzeroFn χ (w₀)‖ ⩾ η²/2` from `LFunction_norm_ge_right`. So
+`M = K′(log(q(|t| + 2)) + log(1/η))` works (`lzero_landau_bound`).
+- `lzero_count` (B3): `Σᶠ ρ, divisor (lzeroFn χ) (closedBall w₀ (2/5)) ρ ⩽
+  K(log(q(|t| + 2)) + log(1/η))`.
+- `lzero_logDeriv` (B4): for `‖s − w₀‖ ⩽ 1/5`, `s ≠ 1`, `L(s, χ) ≠ 0`:
+  `‖L′/L(s, χ) + 1_{χ=1}/(s − 1) − Σᶠ ρ, m_χ(ρ)/(s − ρ)‖ ⩽ K(log(q(|t| + 2)) + log(1/η))`,
+  the sum over the zeros in `closedBall w₀ (2/5)`.
+- `lzero_logDeriv_tenth`: the case `η = 1/10`, centre `11/10 + it`, error `K log(q(|t| + 2))`;
+  `strip_mem_tenth_disc`: every `σ + it` with `9/10 ⩽ σ ⩽ 13/10` lies within `1/5` of
+  `11/10 + it`. This is the form §42.4's (B4′) cites.
+
+**Imprimitive characters need no primitive reduction.** Brief 85's bounds hold for every
+character of every modulus, and the zeros counted are those of `L(s, χ)` itself. The extra
+zeros of an imprimitive `L(s, χ)`, from the Euler factors `1 − χ*(p)p^{−s}` with `p | q`, lie on
+`Re s = 0`, outside every disc used here.
+
+### §43.3 B5, Lemma 12.2 (`lemma12_2`)
+
+Source: Koukoulopoulos, Lemma 12.2 (book p. 119), read at the page: for `s = σ + it`, `σ` in
+`[1, 2]`, and `Z` a sublist of the non-trivial zeros with `|γ − t| ⩽ 1` (possibly with
+repetitions),
+`−Re L′/L(s, χ) ⩽ Re 1_{χ=χ₀}/(s − 1) − Σ_{ρ∈Z} Re 1/(s − ρ) + O(log(q|t| + 2q))`; the proof
+passes to the primitive character inducing `χ` (12.1), at a cost `O(log q)`, and uses
+`Re 1/(s − ρ) ⩾ 0` for `β ⩽ 1`.
+
+As built: for `1 < σ ⩽ 6/5` and any `m′ : ℂ → ℝ` with `0 ≤ m′ ≤ m_χ` on the zeros in
+`closedBall (11/10 + it) (2/5)`,
+`−Re L′/L(s, χ) ⩽ Re(1_{χ=1}/(s − 1)) − Σᶠ ρ, m′(ρ) Re(1/(s − ρ)) + K log(q(|t| + 2))`. Route:
+`lzero_logDeriv_tenth`, and `Re ρ < 1` for every zero (`LFunction_ne_zero_of_one_le_re`), so
+`Re 1/(s − ρ) > 0`. The error is the book's, since `log(q|t| + 2q) = log(q(|t| + 2))`.
+
+*Comparison with the book, and why the disc suffices.* The book's `Z` ranges over zeros with
+`|γ − t| ⩽ 1` and `σ ∈ [1, 2]`; here the zeros are those with `|ρ − (11/10 + it)| ⩽ 2/5` (so
+`|γ − t| ⩽ 2/5` and `β ⩾ 7/10`) and `σ ∈ (1, 6/5]`. Theorem 12.3's proof (pp. 119–121, read at
+the page) takes a zero `ρ = β + iγ` with `β ⩾ 1 − c₁/L_γ`, `L_t = log(q max{|t|, 1})`,
+`c₁ = 1/M²`, sets `σ = 1 + 1/(M L_γ)`, and applies Lemma 12.2 at height `2γ` with `Z = ∅` (for
+`χ²`) and at height `γ` with `Z = {ρ}`, `{ρ, ρ}` (a multiple real zero) or `{ρ, ρ̄}` (a real
+character, `0 < |γ| ⩽ 1/(2M log q)`). For large `M`, as the proof takes it, `σ ⩽ 6/5` (as
+`M L_γ ⩾ 5`), and `ρ`, and `ρ̄` in the last case, lie within `2/5` of `11/10 + iγ`, since
+`11/10 − β ⩽ 1/10 + 1/(M² L_γ)` and `2|γ| ⩽ 1/(M log q)`. Taking `m′` to be the multiplicity
+of `Z` (at most `m_χ`) gives each use. No primitive reduction is needed (§43.2).
+
+### §43.4 Audit and what is not claimed
+
+`Audit/ObligationAuditBrief86.lean` lists seven headlines: `borelCaratheodory_deriv`,
+`landau_lemma`, `landau_zero_count`, `lzero_count`, `lzero_logDeriv`, `lzero_logDeriv_tenth`
+and `lemma12_2`, each with no premises; no existing baseline line changes, and
+`siegelWalfisz_obligation` stays **open**. Nothing from PrimeNumberTheoremAnd was adapted.
+These are classical facts of complex analysis and about `L`-functions, proved unconditionally;
+nothing about the distribution of primes follows from them by themselves, they are a
+formalisation and not new, and nothing here is about Sophie Germain primes. `gen_endpoints`
+gets no new row (analytic lemmas, not endpoints).

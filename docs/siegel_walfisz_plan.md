@@ -8,7 +8,8 @@ rectangle residue lemma (`Analytic/RectangleResidue.lean`), and the stretch P6 a
 `perronPsiChi` (`Analytic/PerronPsiChi.lean`); see §41.2–§41.4 of
 `sg_character_large_sieve.md`. Nothing in it is about primes. Brief 85 built B1 and B2
 of Stage B and the facts on `Re s > 1` (§42.1–§42.3), and replaced E1–E3's source with a
-paper derivation (§42.4); Brief 86 continues with B3–B5.
+paper derivation (§42.4). Brief 86 built B3–B5 (§43), completing Stage B; Brief 87 continues
+with Stage Z.
 
 This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
 (Koukoulopoulos), with the source extracted at the page in §41.1 of
@@ -74,6 +75,19 @@ Constants are written `∃ K, …` before the variables they are uniform in.
 - B5 (p. 119, Lemma 12.2): for `σ ∈ (1, 2]` and any sub-multiset `Z` of those zeros,
   `−Re logDeriv (L χ) s ⩽ Re(1_{χ=1}/(s − 1)) − Σ_{ρ∈Z} Re(1/(s − ρ)) + K log(q(|t| + 2))`,
   with the passage to the primitive character (12.1).
+- **Built (Brief 86), in this final form** (§43 of `sg_character_large_sieve.md`), every
+  character of every modulus, no primitive reduction, for the entire function `lzeroFn χ`
+  (`L(s, χ)`, or `(s − 1)L(s, χ₀)` for `χ = 1`; same zeros and orders away from `1`):
+  - B3 `lzero_count`: centre `w₀ = 1 + η + it`, `0 < η ⩽ 1/10`, zeros in
+    `closedBall w₀ (2/5)` at most `K(log(q(|t| + 2)) + log(1/η))` (radius `2/5`, not `1/5`);
+  - B4 `lzero_logDeriv`: for `‖s − w₀‖ ⩽ 1/5`, `s ≠ 1`, `L(s, χ) ≠ 0`,
+    `‖L′/L + 1_{χ=1}/(s − 1) − Σᶠ m(ρ)/(s − ρ)‖ ⩽ K(log(q(|t| + 2)) + log(1/η))`, and at
+    `η = 1/10` (`lzero_logDeriv_tenth`) with error `K log(q(|t| + 2))`; every `σ + it` with
+    `9/10 ⩽ σ ⩽ 13/10` lies in that disc (`strip_mem_tenth_disc`);
+  - B5 `lemma12_2`: `σ ∈ (1, 6/5]`, zeros in `closedBall (11/10 + it) (2/5)` with weights
+    `0 ⩽ m′ ⩽ m`; enough for Theorem 12.3 (§43.3);
+  - from `landau_lemma` (constant 12) and `landau_zero_count` (`M / log 2`),
+    `Analytic/LandauLemma.lean`.
 
 **Stage Z — the zero-free region (SW3).**
 
@@ -100,6 +114,8 @@ sides at every height.
   `ρ` within `1/5` of `1 + η + iT'` (pigeonhole from B3, as on p. 86).
 - E2: on `Re s = σ₁ := 1 − c₁/(2 log(qT))`, `|t| ⩽ T'`, and on the horizontal sides
   `Im s = ±T'`, `σ₁ ⩽ σ ⩽ 1 + 1/log x`: `‖logDeriv (L χ) s‖ ⩽ K log²(qT)` (B4 with Z1).
+  §42.4's (B4′) uses the `η = 1/10` case `lzero_logDeriv_tenth` (Brief 86), whose discs cover
+  the rectangle once `log x ⩾ 5`.
 - E3 (replaces the use of (11.5) in Theorem 12.4's proof):
   `ψχ x = 1_{χ=χ₀}x − 1_{χ=χ₁} x^{β₁}/β₁ + O(x log²(qT)·(1/T + x^{σ₁−1} log T))`,
   via P1, P4–P5 (the residues at `s = 1` and at `β₁`) and E2.
