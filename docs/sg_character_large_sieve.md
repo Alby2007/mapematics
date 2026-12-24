@@ -11131,3 +11131,57 @@ The honesty frame:
   is not reproduced.
 - This is a formalisation of a known kind of argument, not new.
 - Nothing here is about `2p + 1` prime.
+
+## §50 Brief 95: the factor-size exponent, part two
+
+### §50.0 The subtraction threshold against the Lean margin (WS0)
+
+**1. The margin used.** The threshold `γ < e^{0.03}/10` of §49.3 was derived against the
+**Lean-proved** margin `chenMarginD_ge` (`m_D ⩾ 1/100`, in the units of `2w`, i.e. of
+`chenWeight2`). It was not derived against an interval value. The values in §49.2
+(`M ≈ 0.0177` at `α = 1/10`, best `β`) are in the units of `w`, with exact densities. They
+are a different quantity and play no part in Part A.
+
+**2. The derivation.** The normalised unit is `X₁·V₁(x^{1/10})·2e^γ`.
+- **The margin:** `2S₁ − S₂ − T₀ − 2T₁ ⩾ X₁V₁·2e^γ·(m_D − η-losses)`, with `m_D ⩾ 1/100`
+  (`chenMarginD_ge`).
+- **The cost of subtracting:**
+  - `B_γ` is the set of support primes with a prime factor of `2p + 1` in
+    `[x^{1/10}, x^γ)`. On `B_γ` the weight `chenWeight2` is at most `1`, so the count loses
+    at most `#B_γ`.
+  - The upper linear sieve on `q ∈ [x^{1/10}, x^γ)` gives
+    `#B_γ ⩽ X₁V₁·2e^γ·(Σ_q F₀(u_q)/(q − 1)/X₁-normalised + o(1))`.
+  - In the continuum this is `∫_{1/10}^{γ} F₀(4.99 − 10t) dt/t`.
+- **The bound on `F₀`:** `F₀(u) ⩽ 1/3` for `3 ⩽ u ⩽ 4` (`sieveF0_le_third`). Every `u` here
+  lies in `[3.96, 3.99]` for `γ ⩽ 0.104`. So the cost is at most `(1/3)·log(10γ)`.
+- **The condition:** `(1/3)·log(10γ) < 1/100`, i.e. `γ < e^{0.03}/10 ≈ 0.1030455`. This is
+  **exact for that continuous bound**, with no slack: the `η` losses and the
+  discretisation come on top. With the true `F₀`, the threshold is `γ ≈ 0.10354`. That
+  figure is evidence (§49.3).
+
+**3. The discretisation at `γ = 103/1000`.**
+- **The covering:** the pieces of `ChenSmallTerm` at `J = 697` have `t_i = 1/10 + i/3000 =
+  (300 + i)/3000`. `[1/10, 103/1000)` is exactly the first **nine** pieces, `t₉ = 103/1000`.
+- **Brief 94's per-piece bound fails here.** It uses `log(t_{i+1}/t_i) ⩽ 1/300`, giving a
+  cost of `(1/3)·(9/300) = 1/100` exactly. That is zero slack, and the positive `η` losses
+  then make it fail.
+- **A refined per-piece bound, on the same pieces:** `log(t_{i+1}/t_i) ⩽ t_{i+1}/t_i − 1 =
+  1/(300 + i)`. The cost is then at most
+  `(1/3)·H` with `H = Σ_{i=0}^{8} 1/(300 + i) ≈ 0.0296074`. That is `≈ 0.0098691 < 1/100`,
+  a rational slack of `1/100 − H/3 ≈ 1.31 × 10⁻⁴` before `η`. Here `H` is an exact rational,
+  evaluated in Lean by `norm_num`.
+- **The `η` budget for WS1:**
+  - the main and small terms lose `1/100000`;
+  - the two switched bounds lose `3·(1/300000) = 1/100000`;
+  - each piece uses `F₀ + 1/300000` and `Σ_q 1/(q − 1) ⩽ 1/(300 + i) + 10⁻⁶`.
+- **The result** (rational arithmetic, checked in Lean by `norm_num`):
+  `1/100 − 2/100000 − (1/3 + 1/300000)(H + 9·10⁻⁶) ⩾ 1/10000`. This leaves
+  `X₁V₁·2e^γ/10000` for the count.
+
+**Conclusion of WS0.** `103/1000` does not fit with Brief 94's per-piece bound. It does fit
+on the same `J = 697` pieces with the refined per-piece bound `1/(300 + i)`, with rational
+slack `≈ 1.31 × 10⁻⁴` before `η` and `⩾ 10⁻⁴` after. WS1 runs at `γ₁ = 103/1000`. The price
+is the constant:
+- the slack is `10⁻⁴` against Brief 94's `1/400`;
+- the explicit constant becomes `vConst·2e^γ/80000`, against Brief 94's `/3200`;
+- that is 25 times smaller.
