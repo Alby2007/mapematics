@@ -584,6 +584,16 @@ for `χ = 1`), proves it has the zeros of `L(s, χ)`, and applies Landau:
 `lemma12_2` (B5). `Audit/ObligationAuditBrief86.lean` lists the seven
 headlines.
 
+Brief 87 adds `ZeroFreeRegion.lean`, unconditional. It proves the positivity
+inequalities on `Re s > 1` (`three_four_one`, `pair_inequality`,
+`pair_inequality_lift`, `pair_inequality_one`), `principal_bound` and
+`lift_logDeriv_bound`; then, from `lemma12_2`, the cases of the proof of
+Theorem 12.3 (`zf_case_341`, `zf_shape_*`, `zf_case_pair`,
+`zf_case_two_real`), `zeta_zeroFreeRegion`, `principal_zeroFreeRegion`,
+`theorem12_3` and `exceptionalZero_option` (with `InZeroRegion` and
+`ExceptionalData`), and `landau_theorem12_5` and `page_corollary12_7`.
+`Audit/ObligationAuditBrief87.lean` lists the twelve headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

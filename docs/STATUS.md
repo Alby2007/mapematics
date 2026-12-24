@@ -11,14 +11,14 @@ extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
 `Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and the
-files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief86.lean`) and
+files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief87.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-339 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+351 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -114,6 +114,16 @@ sums; none is a distribution estimate.
   `≪ log(q(|t| + 2)) + log(1/η)`, `L′/L` is the sum over them up to the same error, and
   Lemma 12.2 for `1 < σ ⩽ 6/5`. Stage B of the blueprint, completed; the obligation remains
   open.
+- `three_four_one`, `pair_inequality`, `pair_inequality_lift`, `pair_inequality_one`,
+  `principal_bound`, `lift_logDeriv_bound`, `zeta_zeroFreeRegion`,
+  `principal_zeroFreeRegion`, `theorem12_3`, `exceptionalZero_option`,
+  `landau_theorem12_5`, `page_corollary12_7` (`Analytic/ZeroFreeRegion.lean`, Brief 87):
+  the positivity inequalities on `Re s > 1`, the zero-free region for `ζ` and for `L(s, χ₀)`,
+  Koukoulopoulos' Theorem 12.3 (at most one zero in `σ ⩾ 1 − c₁/log(q max{1, |t|})` over all
+  characters mod `q ⩾ 3`, real and simple, of a real non-principal character, packaged as an
+  `Option (ExceptionalData c₁ q)`), Landau's Theorem 12.5 and Page's Corollary 12.7, with an
+  absolute constant that is not an explicit numeral. Stage Z of the blueprint; the exceptional
+  zero is not excluded, and the obligation remains open.
 - `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
   Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
   `gaussSumNormPrimitive_obligation`, from mathlib's

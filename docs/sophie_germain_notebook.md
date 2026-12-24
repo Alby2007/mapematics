@@ -3028,6 +3028,27 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 87 — Siegel–Walfisz, part 4: the zero-free region, Landau and Page
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** Stage Z of the blueprint is
+machine-checked (`Analytic/ZeroFreeRegion.lean`):
+- the positivity inequalities on `Re s > 1` (`three_four_one`, `pair_inequality` and its lift
+  and one-character forms), `principal_bound` and `lift_logDeriv_bound`;
+- `zeta_zeroFreeRegion` (`ζ ≠ 0` on `σ ⩾ 1 − c/log(|t| + 2)` away from `1`) and
+  `principal_zeroFreeRegion`;
+- `theorem12_3`: Koukoulopoulos' Theorem 12.3 with both clauses, every zero in the region
+  `ℛ_q` (`q ⩾ 3`, `ρ ≠ 1`) is real and simple, of a real non-principal character, and there is
+  at most one over all characters mod `q`; `exceptionalZero_option` packages it as an
+  `Option (ExceptionalData c₁ q)`;
+- `landau_theorem12_5` and `page_corollary12_7`.
+
+The constant `c₁ = 1/(2M²)` is absolute but not an explicit numeral (it uses the radius of a
+punctured disc about `1` where `ζ` has no zero). The honesty frame: the exceptional zero is not
+excluded, Siegel's theorem is not touched, and nothing about the distribution of primes follows
+from these by themselves. They are classical theorems formalised, not new. Nothing here is
+about Sophie Germain primes, and the Brun survivor bound remains the only unconditional
+lower-bound result.
+
 ## Brief 86 — Siegel–Walfisz, part 3: Landau's lemma, zeros near `Re s = 1`, and Lemma 12.2
 
 **Unconditional, and `siegelWalfisz_obligation` stays open.** Stage B of the blueprint is

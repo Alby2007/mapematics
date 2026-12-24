@@ -1145,6 +1145,14 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ao Bridge note (2026-12-24, Brief 87)
+
+Brief 87 builds Stage Z of the proof of `siegelWalfisz_obligation`
+(`docs/siegel_walfisz_plan.md`): the zero-free region of Theorem 12.3 with at most one
+exceptional zero (`theorem12_3`, `exceptionalZero_option`), Landau's Theorem 12.5 and Page's
+Corollary 12.7 (§44 of `docs/sg_character_large_sieve.md`). All unconditional; the obligation
+stays open. Pointer note only.
+
 ### 4.5an Bridge note (2026-12-24, Brief 86)
 
 Brief 86 completes Stage B of the proof of `siegelWalfisz_obligation`

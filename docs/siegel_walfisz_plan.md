@@ -8,8 +8,10 @@ rectangle residue lemma (`Analytic/RectangleResidue.lean`), and the stretch P6 a
 `perronPsiChi` (`Analytic/PerronPsiChi.lean`); see §41.2–§41.4 of
 `sg_character_large_sieve.md`. Nothing in it is about primes. Brief 85 built B1 and B2
 of Stage B and the facts on `Re s > 1` (§42.1–§42.3), and replaced E1–E3's source with a
-paper derivation (§42.4). Brief 86 built B3–B5 (§43), completing Stage B; Brief 87 continues
-with Stage Z.
+paper derivation (§42.4). Brief 86 built B3–B5 (§43), completing Stage B. Brief 87 built
+Stage Z (§44): Z1 as `theorem12_3` with `exceptionalZero_option`, Z2 as
+`landau_theorem12_5` and Z3 as `page_corollary12_7` (`Analytic/ZeroFreeRegion.lean`), and
+(Z1) of §42.4 now cites them.
 
 This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
 (Koukoulopoulos), with the source extracted at the page in §41.1 of
@@ -98,6 +100,13 @@ Constants are written `∃ K, …` before the variables they are uniform in.
 - Z2 (p. 123, Theorem 12.5, Landau): two real characters not induced by the same
   primitive one cannot both have real zeros above `1 − c/log(q₁q₂)`.
 - Z3 (p. 124, Corollary 12.7, Page), from Z2.
+- *Built (Brief 87, §44 of `sg_character_large_sieve.md`).* Z1: `theorem12_3` (both clauses,
+  with the guard `ρ ≠ 1`) and `exceptionalZero_option` (an `Option (ExceptionalData c₁ q)`),
+  `c₁ = 1/(2M²)`, absolute but not an explicit numeral; also `zeta_zeroFreeRegion` and
+  `principal_zeroFreeRegion`. Z2: `landau_theorem12_5`, "not induced by the same primitive
+  character" taken as: the lifts to `q₁q₂` have non-principal product. Z3:
+  `page_corollary12_7`, concluding `q₁ = q₂ ∧ HEq χ₁ χ₂`. The proof uses the classical
+  `3 + 4cos + cos 2` form, not `D_σ`.
 
 **Stage E — Perron shifted into the zero-free region (SW4).**
 

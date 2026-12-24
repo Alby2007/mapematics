@@ -9965,6 +9965,12 @@ Brief 88 will formalise it. Everything here is a derivation, not a citation.
 - **(Z1)** There is an absolute `c₁ ∈ (0, 1/10]` such that every zero `ρ = β + iγ` of
   `L(s, χ)` with `|γ| ⩽ T + 1` satisfies `β < 1 − c₁/L`, except possibly one real simple zero
   `β₁` of one real non-principal `χ₁`.
+
+  *Built (Brief 87, §44).* (Z1) holds with `c₁ = zfC1` (`≤ 1/200`): `zf_core_shape` and
+  `zf_core_unique` give it for every `q ⩾ 1` with `log(q(|γ| + 2))` in place of `L`, and for
+  `|γ| ⩽ T + 1`, `log(q(|γ| + 2)) ⩽ log(q(T + 3)) ⩽ 2L`, so `1 − β > 1/(2M²L) = c₁/L`; for
+  `q ⩾ 3` it is also `theorem12_3` with `exceptionalZero_option`, as
+  `log(q max{1, |γ|}) ⩽ L`.
 - **(B4′)** There is an absolute `K` such that for every `s = σ + it` with
   `1 − c₁/(2L) ⩽ σ ⩽ α` and `|t| ⩽ T`:
   `|−(L′/L)(s, χ) − δ_χ/(s − 1) + ε_χ/(s − β₁)| ⩽ K L²`.
@@ -10157,3 +10163,119 @@ These are classical facts of complex analysis and about `L`-functions, proved un
 nothing about the distribution of primes follows from them by themselves, they are a
 formalisation and not new, and nothing here is about Sophie Germain primes. `gen_endpoints`
 gets no new row (analytic lemmas, not endpoints).
+
+## §44 Brief 87: the zero-free region (Theorem 12.3), Landau's theorem and Page's corollary
+
+Everything in this section is machine-checked and unconditional, in
+`Analytic/ZeroFreeRegion.lean`. `siegelWalfisz_obligation` stays **open**. Book pages are
+GSM 203 (Koukoulopoulos), read at the page: Theorem 12.3 and its proof (pp. 119–121), Theorem
+12.5 (p. 123), Corollary 12.7 (p. 124) and, for `ζ`, Theorem 8.3.
+
+### §44.1 WS1: the positivity inequalities on `Re s > 1`
+
+Write `P(ψ, s) := −Re L′/L(s, ψ)` (`negLogDerivRe`). On `Re s > 1`,
+`−L′/L(s, ψ) = Σ ψ(n)Λ(n)n^{−s}` (mathlib's `LSeries_twist_vonMangoldt_eq`). The project uses
+the classical form, not the book's `D_σ` form (the distance of (8.4)): term by term,
+`Re ψ(n)n^{−it} = |ψ(n)| cos θ_n`, and `3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ⩾ 0`.
+- `three_four_one`: `0 ⩽ 3P(1, σ) + 4P(χ, σ + iγ) + P(χ², σ + 2iγ)` for `σ > 1`.
+- `pair_inequality`: for real `χ₁, χ₂` mod `q`, `0 ⩽ P(1) + P(χ₁) + P(χ₂) + P(χ₁χ₂)` at real
+  `σ > 1`, from `(1 + χ₁(n))(1 + χ₂(n)) ⩾ 0`; `pair_inequality_lift` is the same for the lifts
+  of `χ₁` mod `q₁`, `χ₂` mod `q₂` to a common multiple; `pair_inequality_one` is
+  `0 ⩽ P(1) + P(χ)` for real `χ`.
+- `principal_bound`: `P(ψ, σ) ⩽ 1/(σ − 1) + K₀` on `(1, 2]`, uniform in `q` and `ψ`.
+- `lift_logDeriv_bound`: `‖L′/L(χ↑Q, s) − L′/L(χ, s)‖ ⩽ log Q` on `Re s > 1` for `q | Q`,
+  through the Euler factors `1 − χ(p)p^{−s}`, `p | Q`, each contributing at most `log p`.
+
+### §44.2 WS2–WS3: the proof of Theorem 12.3
+
+*Constants.* `K` is Lemma 12.2's (`lemma12_2`, Brief 86), `K₀` is `principal_bound`'s,
+`K₁ := 6K₀ + 6K`, `r > 0` is the radius of a punctured disc about `1` on which `ζ` has no zero
+(`zeta_punctured_disc`, from mathlib's `riemannZeta_residue_one`), and
+`M := 10 + 4K₁ + 10/r` (`zfM`). `c₁ := 1/(2M²)` (`zfC1`, at most `1/200`). **None of these is an
+explicit numeral**: `K`, `K₀` come from existence proofs, and `r` from a limit. They are
+absolute: none depends on `q`, `χ` or `t`.
+
+*The core region.* With `ℓ := log(q(|γ| + 2))`, a zero `ρ = β + iγ ≠ 1` of `L(s, χ)` (any
+`q ⩾ 1`) with `1 − β ⩽ 1/(M²ℓ)` is in the core region. Take `σ := 1 + 1/(Mℓ)` and
+`u := σ − β`, so `u ⩾ 1/(Mℓ)` and `u M²ℓ ⩽ M + 1`. The cases follow the book's proof:
+- `zf_case_341`: `three_four_one`, with Lemma 12.2 at height `γ` and `Z = {ρ}` for `χ`, at height
+  `2γ` and `Z = ∅` for `χ²`, and `principal_bound` for `χ₀`, gives `4/u ⩽ (7M/2 + K₁)ℓ` whenever
+  the poles contribute at most `Mℓ/2`, which is impossible (`zf_num_341`).
+- `zf_shape_ne_one`: `χ ≠ χ₀`. If `|γ| ⩾ 4/(Mℓ)` the poles are small and `zf_case_341`
+  applies; otherwise `‖ρ − 1‖ < 10/M ⩽ r`, and `ρ` is a zero of `ζ` (the extra Euler factors
+  vanish only on `Re s = 0`, `zf_principal_zero_zeta`), contradicting the punctured disc. The
+  book treats `χ₀` by Theorem 8.3 for `ζ`; this is the same use of the pole at `1`.
+- `zf_shape_sq`: `χ² = χ₀` (otherwise both poles vanish).
+- `zf_shape_real`: `γ = 0`. If `|γ| ⩾ 1/(2Mℓ)`, `zf_case_341`; otherwise `ρ` and `ρ̄` are both
+  zeros (`zf_conj_zero`), and `pair_inequality_one` with Lemma 12.2 at `t = 0` and `Z = {ρ, ρ̄}`
+  gives `2u/(u² + γ²) ⩽ (M + K₁)ℓ` with `4γ² ⩽ (1/(Mℓ))²`, which is impossible
+  (`zf_num_conj`). The book's threshold is `|γ| ⩽ 1/(2M log q)`; the one used here is
+  `1/(2Mℓ)`, the same argument with `log q` replaced by `ℓ`.
+- `zf_shape_simple`: the zero is simple. With `Z = {ρ, ρ}`, `2/u ⩽ (M + K₁)ℓ`, impossible
+  (`zf_num_pair`).
+- `zf_core_unique`: two real zeros `β₁, β₂` of `χ₁, χ₂` mod `q` in the core region (at
+  `ℓ = log 2q`) are the same zero of the same character: if `χ₁ ≠ χ₂` then `χ₁χ₂ ≠ χ₀` and
+  `pair_inequality` gives `1/u₁ + 1/u₂ ⩽ (M + K₁)ℓ` (`zf_case_pair`); if `χ₁ = χ₂` and
+  `β₁ ≠ β₂`, `pair_inequality_one` with `Z = {β₁, β₂}` gives the same (`zf_case_two_real`).
+
+*The book's region.* For `q ⩾ 3`, `log(q(|t| + 2)) ⩽ 2 log(q max{1, |t|})`, so the region
+`ℛ_q`: `σ ⩾ 1 − c₁/log(q max{1, |t|})` lies inside the core region (`zf_region_le_core`).
+`InZeroRegion c χ ρ` says `ρ ≠ 1`, `Re ρ ⩾ 1 − c/log(q max{1, |Im ρ|})` and `L(ρ, χ) = 0`.
+
+### §44.3 The headlines of WS2–WS3
+
+- `zeta_zeroFreeRegion`: there is `c > 0` (`1/M²`) with `ζ(β + iγ) = 0`, `β + iγ ≠ 1`
+  implying `β < 1 − c/log(|γ| + 2)`. The case `q = 1` of the core, through `LFunction_modOne_eq`.
+  Its constant is not explicit (above).
+- `principal_zeroFreeRegion`: for `q ⩾ 3`, no zero `ρ ≠ 1` of `L(s, χ₀)` lies in `ℛ_q`.
+- `theorem12_3` (Z1): `∃ c₁ > 0`, for every `q ⩾ 3`, (i) every `(χ, ρ)` with
+  `InZeroRegion c₁ χ ρ` has `χ ≠ 1`, `χ² = 1`, `Im ρ = 0` and
+  `analyticOrderAt (LFunction χ) ρ = 1`; (ii) any two such pairs, over all characters mod
+  `q`, are equal. Both clauses of the book's statement, with the guard `ρ ≠ 1`. This is not
+  weakened: "at most one zero of `∏_χ L(s, χ)` in `ℛ_q`" is clause (ii), counting the zero
+  once, and its simplicity is clause (i).
+- `exceptionalZero_option`: the same `c₁`, and for each `q ⩾ 3` an
+  `E : Option (ExceptionalData c₁ q)` (fields: `χ` real and non-principal, `β ∈ (0, 1)`,
+  `L(β, χ) = 0`, `analyticOrderAt = 1`, `β ⩾ 1 − c₁/log q`) such that every zero `ρ ≠ 1` of
+  every `L(s, χ)` mod `q` has `Re ρ < 1 − c₁/log(q max{1, |Im ρ|})` or is `E`'s zero of `E`'s
+  character. The exceptional zero is not excluded; whether it exists is not decided.
+
+### §44.4 WS4: Landau's Theorem 12.5 and Page's Corollary 12.7
+
+*Landau (p. 123).* The book states: two real non-principal characters not induced by the same
+primitive character, with real zeros `β₁, β₂`, have `min{β₁, β₂} ⩽ 1 − c/log(q₁q₂)`, and leaves
+the proof as an exercise, starting from (12.7). The details as built (`zf_landau`):
+1. Lift `χ₁` mod `q₁` and `χ₂` mod `q₂` to `Q = q₁q₂` (`changeLevel`). The lifts `ψ₁, ψ₂` are
+   real and non-principal, and `L(β_i, ψ_i) = 0` since the extra Euler factors are finite
+   (`LFunction_changeLevel`).
+2. The hypothesis, in Lean: `ψ₁ψ₂ ≠ 1`. For real characters this is "not induced by the same
+   primitive character": `ψ₁ψ₂ = 1` iff `ψ₁ = ψ₂⁻¹ = ψ₂` iff the lifts agree, and two
+   characters induce the same character at a common level exactly when their primitive
+   characters are equal (`changeLevel_injective`, `conductor_changeLevel`).
+3. If both `β_i > 1 − c₁/log Q`, then `1 − β_i ⩽ 1/(M² log 2Q)` (as `log 2Q ⩽ 2 log Q`), and
+   `pair_inequality` at level `Q` with the zeros of `ψ₁`, `ψ₂` and nothing for `ψ₁ψ₂`
+   (`zf_case_pair`) gives the contradiction. This is (12.7) in the classical form.
+`landau_theorem12_5` packages it with `c = c₁`, for any real `β₁, β₂`.
+
+*Page (p. 124).* The book: among real primitive characters of conductor `⩽ Q`, at most one has
+an `L`-function with a real zero `β > 1 − c/log Q`. As built (`page_corollary12_7`, `c = c₁/2`):
+for `Q ⩾ 3`, primitive `χ₁` mod `q₁`, `χ₂` mod `q₂` with `χ_i² = 1`, `q_i ⩽ Q`, and real zeros
+`β_i < 1` above `1 − c/log Q`, the conclusion is `q₁ = q₂ ∧ HEq χ₁ χ₂` ("the same character":
+equal moduli, and equal after transporting along that equality). The guard `β_i < 1` is the
+`ρ ≠ 1` guard: the trivial character mod 1 is primitive and real, and `LFunction 1 1` is
+mathlib's junk value. Proof: each `χ_i` is non-principal by `zf_shape_ne_one`; if the lifts'
+product were non-principal, Landau with `log(q₁q₂) ⩽ 2 log Q` would bound `min β_i`; so the
+lifts are equal, hence the conductors, which are `q₁`, `q₂` by primitivity, and then
+`changeLevel_injective`. Corollary 12.6 (optional) is not built.
+
+### §44.5 Audit and what is not claimed
+
+`Audit/ObligationAuditBrief87.lean` lists twelve headlines: `three_four_one`,
+`pair_inequality`, `pair_inequality_lift`, `pair_inequality_one`, `principal_bound`,
+`lift_logDeriv_bound`, `zeta_zeroFreeRegion`, `principal_zeroFreeRegion`, `theorem12_3`,
+`exceptionalZero_option`, `landau_theorem12_5` and `page_corollary12_7`, each with no
+premises; no existing baseline line changes, and `siegelWalfisz_obligation` stays **open**.
+Nothing from PrimeNumberTheoremAnd was adapted. These are classical theorems (de la Vallée
+Poussin, Landau, Page), formalised, not new. They are not about the distribution of primes by
+themselves; Siegel's theorem, the ineffective input, is not touched; and nothing here is
+about Sophie Germain primes. `gen_endpoints` gets no new row.
