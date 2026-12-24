@@ -831,4 +831,109 @@ theorem rieszMellin {c : ℝ} (hc : 0 < c) {y : ℝ} (hy : 0 < y) :
   rw [key]
   exact hinv
 
+/-! ### WS3 item 2: the smoothed sum as a contour integral on `Re s = c` -/
+
+/-- The integrand `F(β + s) X^s Φ₅(s)`. -/
+noncomputable def goldIntegrand {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) (β X : ℝ) (s : ℂ) : ℂ :=
+  goldFL χ χ₁ ((β : ℂ) + s) * (X : ℂ) ^ s * phi5 s
+
+/-- The smoothed sum `S = Σ f(n) n^{−β} (1 − n/X)₊⁵`. -/
+noncomputable def goldSum {q q₁ : ℕ} (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁)
+    (β X : ℝ) : ℂ :=
+  ∑' n : ℕ, goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) * rieszW (n / X)
+
+theorem sg_natCpow_ne_zero {n : ℕ} (hn : n ≠ 0) (w : ℂ) : (n : ℂ) ^ w ≠ 0 := by
+  rw [Complex.cpow_def_of_ne_zero (Nat.cast_ne_zero.mpr hn)]; exact Complex.exp_ne_zero _
+
+/-- `f(n) n^{−β−s} X^s = f(n) n^{−β} (X/n)^s` for `n ⩾ 1`, `X > 0`. -/
+theorem goldF_term_cpow {q q₁ : ℕ} (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁)
+    {β X : ℝ} (hX : 0 < X) {n : ℕ} (hn : n ≠ 0) (s : ℂ) :
+    LSeries.term (fun n => goldF χ χ₁ n) ((β : ℂ) + s) n * (X : ℂ) ^ s =
+      goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) * (((X / n : ℝ) : ℂ)) ^ s := by
+  rw [LSeries.term_of_ne_zero hn]
+  have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
+  have hnr : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  have harg : ((n : ℝ) : ℂ).arg ≠ Real.pi := by
+    rw [Complex.arg_ofReal_of_nonneg hnr.le]; exact Real.pi_ne_zero.symm
+  have e1 : (n : ℂ) ^ ((β : ℂ) + s) = (n : ℂ) ^ (β : ℂ) * (n : ℂ) ^ s := Complex.cpow_add _ _ hn0
+  have e2 : (((X / n : ℝ) : ℂ)) ^ s = (X : ℂ) ^ s * ((n : ℂ) ^ s)⁻¹ := by
+    rw [div_eq_mul_inv, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hX.le
+      (inv_nonneg.mpr hnr.le), Complex.ofReal_inv, Complex.inv_cpow _ _ harg,
+      Complex.ofReal_natCast]
+  rw [e1, e2, Complex.cpow_neg]
+  have h1 := sg_natCpow_ne_zero hn (β : ℂ)
+  have h2 := sg_natCpow_ne_zero hn s
+  field_simp
+
+/-- `t ↦ y^{c + it} Φ₅(c + it)` is integrable for `y, c > 0`. -/
+theorem cpow_phi5_integrable {y c : ℝ} (hy : 0 < y) (hc : 0 < c) :
+    MeasureTheory.Integrable fun t : ℝ => (y : ℂ) ^ ((c : ℂ) + t * I) * phi5 (c + t * I) := by
+  have hl : Continuous fun t : ℝ => (c : ℂ) + t * I :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  have hm : Continuous fun t : ℝ => (y : ℂ) ^ ((c : ℂ) + t * I) :=
+    hl.const_cpow (Or.inl (by exact_mod_cast hy.ne'))
+  refine ((phi5_integrable hc).norm.const_mul (y ^ c)).mono'
+    (hm.mul (phi5_continuousOn_line hc)).aestronglyMeasurable
+    (Filter.Eventually.of_forall fun t => ?_)
+  rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hy]
+  simp
+
+open Classical in
+/-- **WS3 item 2: the sum as an integral.** For `c > 0` with `β + c > 1` and `X > 0`,
+`(2π)⁻¹ ∫ F(β + c + it) X^{c + it} Φ₅(c + it) dt = Σ f(n) n^{−β} (1 − n/X)₊⁵`. The interchange of
+sum and integral is proved (`integral_tsum_of_summable_integral_norm`), from the absolute
+convergence of `Σ f(n) n^{−β−c}`. Unconditional. -/
+theorem goldSum_eq_integral {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) {β c X : ℝ} (hc : 0 < c) (hβc : 1 < β + c) (hX : 0 < X) :
+    (1 / (2 * Real.pi)) • ∫ t : ℝ, goldIntegrand χ χ₁ β X (c + t * I) = goldSum χ χ₁ β X := by
+  set Fn : ℕ → ℝ → ℂ := fun n t => LSeries.term (fun n => goldF χ χ₁ n) ((β : ℂ) + (c + t * I)) n *
+    ((X : ℂ) ^ ((c : ℂ) + t * I) * phi5 (c + t * I)) with hFn
+  have hre : ∀ t : ℝ, 1 < ((β : ℂ) + (c + t * I)).re := fun t => by simpa using hβc
+  have hpt : ∀ t : ℝ, goldIntegrand χ χ₁ β X (c + t * I) = ∑' n, Fn n t := by
+    intro t
+    rw [hFn, tsum_mul_right, goldIntegrand, goldFL, ← LSeries_goldF χ χ₁ (hre t), LSeries]
+    ring
+  -- each term, explicitly
+  have hval : ∀ n : ℕ, n ≠ 0 → ∀ t : ℝ, Fn n t = goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) *
+      ((((X / n : ℝ) : ℂ)) ^ ((c : ℂ) + t * I) * phi5 (c + t * I)) := by
+    intro n hn t
+    rw [hFn]; simp only
+    rw [← mul_assoc, goldF_term_cpow χ χ₁ hX hn, mul_assoc]
+  have hXn : ∀ n : ℕ, n ≠ 0 → 0 < X / n := fun n hn =>
+    div_pos hX (by exact_mod_cast Nat.pos_of_ne_zero hn)
+  have hzero : ∀ t : ℝ, Fn 0 t = 0 := fun t => by rw [hFn]; simp
+  have hint : ∀ n, MeasureTheory.Integrable (Fn n) := by
+    intro n
+    rcases eq_or_ne n 0 with rfl | hn
+    · have : Fn 0 = fun _ => 0 := funext hzero
+      rw [this]; exact MeasureTheory.integrable_zero _ _ _
+    · have : Fn n = fun t : ℝ => goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) *
+          ((((X / n : ℝ) : ℂ)) ^ ((c : ℂ) + t * I) * phi5 (c + t * I)) := funext (hval n hn)
+      rw [this]
+      exact (cpow_phi5_integrable (hXn n hn) hc).const_mul _
+  have hnorm : ∀ n t, ‖Fn n t‖ = ‖LSeries.term (fun n => goldF χ χ₁ n) ((β + c : ℝ) : ℂ) n‖ *
+      (X ^ c * ‖phi5 (c + t * I)‖) := by
+    intro n t
+    rw [hFn]; simp only
+    rw [norm_mul, norm_mul, norm_cpow_eq_rpow_re_of_pos hX, LSeries.norm_term_eq,
+      LSeries.norm_term_eq]
+    simp
+  have hsum : Summable fun n => ∫ t, ‖Fn n t‖ := by
+    simp_rw [hnorm, MeasureTheory.integral_const_mul]
+    have hs : 1 < (((β + c : ℝ) : ℂ)).re := by simpa using hβc
+    exact (summable_norm_iff.mpr (LSeriesSummable_goldF χ χ₁ hs)).mul_right _
+  have hhas := MeasureTheory.hasSum_integral_of_summable_integral_norm hint hsum
+  have hI : ∀ n : ℕ, (1 / (2 * Real.pi)) • ∫ t, Fn n t =
+      goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) * rieszW (n / X) := by
+    intro n
+    rcases eq_or_ne n 0 with rfl | hn
+    · simp [hzero]
+    · rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (hval n hn)),
+        MeasureTheory.integral_const_mul, ← mul_smul_comm, rieszMellin hc (hXn n hn), one_div_div]
+  have hfin := (hhas.const_smul (1 / (2 * Real.pi))).tsum_eq
+  rw [goldSum, ← tsum_congr hI, hfin]
+  congr 1
+  exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)
+
 end PsiQ2
