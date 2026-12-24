@@ -80,7 +80,10 @@ In brief:
   `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸`. The constant is explicit (and tiny); the
   threshold `X₀` is ineffective, through Siegel–Walfisz. A cumulative form for `p ⩽ X`
   follows. The size condition is `X^{1/10}` rather than the source's `t^{3/11}`, and
-  none of this is about Sophie Germain primes.
+  none of this is about Sophie Germain primes. Brief 94 raises the size condition to
+  `X^{51/500}` (`chenCountExp_lower`, no premises, `K = vConst·2e^γ/3200`), and shows
+  that this weighting cannot reach `3/11`. The margin turns negative between `α = 3/20`
+  and `4/25`, by interval computation, not Lean (notes §49).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

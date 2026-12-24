@@ -85,6 +85,7 @@ CURATED: list[tuple[str, str, str, str]] = [
     ("chenCount_lower", "Brief 93 (numbered at review)", CURRENT, ""),
     ("chenCount_lower_plain", "Brief 93 (numbered at review)", CURRENT, ""),
     ("chenCountUpTo_lower", "Brief 93 (numbered at review)", CURRENT, ""),
+    ("chenCountExp_lower", "Brief 94 (numbered at review)", CURRENT, ""),
 ]
 
 HEADER = """# The endpoint map
@@ -112,7 +113,8 @@ factors" counts with multiplicity (the primary source has not been opened; see
 `chenCount_lower` gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
 `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{1/10}`, with the explicit
 (and tiny) `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸` and an ineffective threshold `X₀`; the size
-condition is `X^{1/10}` rather than the source's `t^{3/11}`. The formalisation
+condition is `X^{1/10}` rather than the source's `t^{3/11}`. Brief 94's `chenCountExp_lower` raises
+it to `X^{51/500}`, with `K = vConst·2e^γ/3200`; this weighting cannot reach `3/11` (notes §49). The formalisation
 does not prove that infinitely many Sophie Germain primes exist (the Sophie
 Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.

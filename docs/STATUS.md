@@ -174,7 +174,13 @@ sums; none is a distribution estimate.
   prime factor of `2p + 1` at least `X^{1/10}`, where `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸`
   (explicit `K`, tiny; ineffective `X₀`, through Siegel–Walfisz); `chenCountUpTo_lower` gives
   `vConst·2e^γ/6400 · X/(log X)²` primes `p ⩽ X`. The size condition is `X^{1/10}` rather than
-  the source's `t^{3/11}`. The infinitude endpoint
+  the source's `t^{3/11}`. Brief 94 (`SophieGermain/LowerBound/ChenCountExponent.lean`) proves
+  **`chenCountExp_lower`**, with no premises: the same count with every prime factor at least
+  `X^{51/500}`, with the explicit constant `vConst·2e^γ/3200` and ineffective `X₀`. It is obtained
+  by subtracting the `p` with a prime factor of `2p + 1` in `[X^{1/10}, X^{51/500})` from the
+  proved margin. Notes §49 show why this weighting cannot reach `3/11`. At `x^{3/11}` the
+  lower sieve vanishes. The margin is negative for every admissible `β` from `α = 4/25` on, by
+  interval computation, not Lean. The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
   statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain

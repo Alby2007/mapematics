@@ -10829,6 +10829,22 @@ open.
 
 ## §49 Brief 94: the factor-size exponent
 
+**Conclusion.**
+- **Best exponent proved:** `51/500 = 0.102`. `ChenCountExponent.chenCountExp_lower`, with no
+  premises, counts at least `vConst·2e^γ/3200 · X/(log X)²` primes `p ∈ (X, 2X]` with
+  `Ω(2p + 1) ⩽ 2` and every prime factor `⩾ X^{51/500}`. It is obtained by subtracting the
+  small-factor `p` from the proved margin. `chenCount_lower` (`1/10`) is unchanged.
+- **The obstruction to `3/11`, in one sentence:** with Chen's weight the size condition is the
+  sifting level `x^α`. The lower sieve needs `α < θ/2 < 1/4`, so it vanishes at `x^{3/11}`.
+  Well before that, the constant comparison is negative for every admissible `β` from
+  `α = 4/25` on (rigorous by interval computation, not Lean). Subtracting the small factors
+  works only up to `γ ≈ 0.103` against the proved margin.
+- **What a route to `3/11` would need:** a different device, not a re-tuning of these
+  parameters. That could be a weighting that controls the small prime factors directly, or
+  a count of `p` with `2p + 1 = qr`, `q < x^{3/11}`, that beats the linear sieve by a
+  constant factor. Which device [3] uses is not established here; [3] was not opened
+  (§49.3).
+
 ### §49.0 Where the exponents enter (WS0)
 
 Write `z = x^α` and `y = x^β`. In the formalisation `α = 1/10` and `β = 997/3000 =
@@ -11079,3 +11095,39 @@ The values:
     weight;
   - it must come from a different device, for example a different weight, or a count
     of the small factors that does better than the linear sieve.
+
+### §49.4 The Lean improvement (WS4)
+
+`SophieGermain/LowerBound/ChenCountExponent.lean` (470 lines) runs the subtraction route of
+§49.3 at `γ = 51/500`. It reuses the existing machinery and proves no new constant
+comparison.
+- **The upper sieve function:** `sieveF0_le_third` gives `F₀(s) ⩽ 1/3` on `[3, 4]`, from
+  `φ(u) ⩽ 1/3` on `[2, 3]`.
+- **The small-factor set:** `smallFactorSet` is `B`.
+  - `exists_piece_six` places every prime of `[x^{1/10}, x^{51/500})` in one of the first
+    six pieces of `ChenSmallTerm` at `J = 697`, where `t_i = 1/10 + i/3000`.
+  - `card_smallFactorSet_upper` (conditional on the linear sieve and Siegel–Walfisz) bounds
+    `#B` by `X₁V₁·2e^γ·101101/15000000`. It uses six pieces, each at most
+    `X₁·(1/300 + 1/30000)·V₁·2e^γ·(1/3 + 1/3000)`.
+- **The lower bound:** `dyadicWeighted_ge_XV` is `dyadic_positive`'s argument with a smaller
+  `η` budget. It gives `X₁V₁·2e^γ·19/2000 ⩽ Σ w₂`, losing `1/4000` on the main and small
+  terms and `1/4000` on the switched sums.
+- **The counting lemma:** `dyadicWeighted_sub_le_exp`, for `x ⩾ 2` with `N < z·y³`, gives
+  `(Σ w₂ − #B − 2·#exc)/2 ⩽ chenCountExp x`. On `B` the weight is at most `1`
+  (`weight_le_one_of_small`), since its small prime is in `[z, y)`.
+- **The constant:**
+  - `19/2000 − 101101/15000000 = 41399/15000000 ⩾ 1/400`;
+  - `X₁V₁ ⩾ vConst·x/(2(log x)²)`;
+  - the exceptions are taken at `vConst·2e^γ/1600`;
+  - so `K = vConst·2e^γ/3200`, about `1.8 × 10⁻⁸`.
+- **The headline:** `chenCountExp_lower`, with no premises.
+  `chenCountExp_le_chenCountRough` and `chenCountRough_lower_of_exp` tie it to Brief 93.
+- **Sanity anchor:** `SanityChenExp.lean` checks `chenCountExp 10 = 3`, since
+  `10^{51/500} ⩽ 2`.
+
+The honesty frame:
+- `K` is explicit; `X₀` is ineffective (Siegel–Walfisz).
+- `51/500` is a small step above `1/10`, and nowhere near `3/11`. The literature's `3/11`
+  is not reproduced.
+- This is a formalisation of a known kind of argument, not new.
+- Nothing here is about `2p + 1` prime.
