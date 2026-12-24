@@ -292,3 +292,105 @@ which contradicts the dimension condition unless that condition is an equality.
 `LinearSieveMain.partial_summation` (Brief 81) assumes `Φ(w) ⩾ 0`, and the
 hypothesis holds in every use in the project (there `Φ ⩾ 0`). Details: §38.1
 item 3 of `docs/sg_character_large_sieve.md`.
+
+## Source notes, consolidated (Brief 83)
+
+One entry per source note, in one format. The dated entries above are the
+original records and stay as they are (this register is append-only); each entry
+here points back to its original. Where a point was recorded twice, the entry
+below merges the two and names both.
+
+### S1. Koukoulopoulos, GSM 203, p. 202: the linear sieve as printed
+
+- **Source.** Koukoulopoulos, *The Distribution of Prime Numbers*, GSM 203,
+  book p. 202 (zero-based PDF index 212), the statement of the linear sieve.
+- **Issue.** The displayed inequality divides `S(A, P)` by `∏_{p∈P}(1 − ν(p)/p)`
+  with no factor `X`; read literally it is not homogeneous. The range of `u`, the
+  exponent in the remainder condition and what the `o(1)` is uniform in are not
+  stated.
+- **Effect on the project.** `linearSieve_obligation` (Brief 74) carries the
+  factor `X`, as in Theorem 18.11 (p. 190) and (19.22) (p. 201), bounds the
+  range of `u`, asks for the remainder condition for every `A`, and takes the
+  limit along one family at a time. It is a reading the printed statement
+  implies (§31.1(a) and §31.2 of `sg_character_large_sieve.md`). Brief 82
+  proved it as registered.
+- **Found in.** Brief 74. Original entry: "2026-12-23 — the odd-moduli filter
+  of `almostPrimeDistribution_obligation`, and a reading of GSM 203 p. 202
+  (Brief 74)", second paragraph.
+
+### S2. Koukoulopoulos, GSM 203, Theorem 26.6: the bracket (the Brief 60 registration)
+
+- **Source.** GSM 203, book p. 283 (PDF index 293), Theorem 26.6.
+- **Issue.** The source is correct: the bracket is `√(MN) + Q√M + Q√N + Q²`. The
+  project's Brief 60 extraction misread the extents of the second and third
+  radicals and registered `√(MN) + √(MQ) + √(NQ) + Q²`, which is strictly
+  stronger.
+- **Effect on the project.** `typeIICharacterSum_obligation` (frozen,
+  `KFrameInterface.lean`) is misregistered and very probably false (the
+  reviewer's numerical test, `review/independent_scoring/typeII-bracket-test.py`);
+  it is never proved and is classified (c) in §3.1 of `docs/STATUS.md`. The
+  corrected `typeIICharacterSumCorrected_obligation` is proved (Brief 62), and
+  every downstream use survives (§18 of `sg_character_large_sieve.md`).
+- **Found in.** Brief 62 (registration in Brief 60). Original entry:
+  "2026-12-22 — the frozen type-II obligation misread the source bracket
+  (Brief 62)".
+
+### S3. Kumchev–Tolev, (4.11): `λ⁻` at single primes
+
+- **Source.** Kumchev–Tolev, arXiv math/0412220, (4.11), PDF p. 31, with (4.18).
+- **Issue.** (4.11) states `λ±(d) = 0` for `d ⩾ y`. For `λ⁻` this fails at a
+  single prime: no condition applies when `r = 1`, so `λ⁻(p) = −1` for every
+  prime, including `p ⩾ y`.
+- **Effect on the project.** Harmless where the source uses the weights (every
+  prime below the level). `RosserWeights.rosserLower_support` (Brief 77) assumes
+  every prime of `P` is below the level; `rosserUpper_support` needs no such
+  hypothesis. Brief 82's lower cases satisfy it.
+- **Found in.** Brief 77. Original entry: "Source notes", "2026-12-23 —
+  Kumchev–Tolev (4.11) at single primes (Brief 77)".
+
+### S4. Bordignon–Johnston–Starichkova, Lemmas 9 and 12: two printed constants
+
+- **Source.** Bordignon–Johnston–Starichkova, arXiv 2207.09452v6, Lemma 9
+  (PDF p. 8) and Lemma 12 (PDF p. 13).
+- **Issue.** Lemma 9's `γ_{s₀} = e^{s₀−2}` is too small on `(s₀, s₀ + 0.2]`
+  (the value that works is `e^{s₀−1.8}`); Lemma 12's comparison fails at the
+  printed `ε ⩽ 1/74` with `γ₂ = 1`. The paper's qualitative conclusion stands;
+  only its constants `C₁`, `C₂` are affected.
+- **Effect on the project.** None: the project uses `4e/3` on all of `[2, ∞)`
+  and a single-ratio Stage D valid for `ε ⩽ 1/150` (§35.1 of
+  `sg_character_large_sieve.md`).
+- **Found in.** Brief 78. Original entry: "Source notes", "2026-12-23 —
+  Bordignon–Johnston–Starichkova, Lemmas 9 and 12 (Brief 78)".
+
+### S5. arXiv 2007.08774, Lemma 7: the omitted hypothesis `Φ(w) ⩾ 0`
+
+- **Source.** arXiv 2007.08774, Lemma 7 (PDF pp. 9–10), Nathanson's
+  partial-summation inequality (his Lemma 9.8).
+- **Issue.** Printed without the hypothesis `Φ(w) ⩾ 0`; for `Φ ≡ −1` the
+  inequality contradicts the dimension condition.
+- **Effect on the project.** `LinearSieveMain.partial_summation` (Brief 81)
+  assumes `Φ(w) ⩾ 0`; it holds in every use, including the main-term bounds that
+  Brief 82's assembly consumes.
+- **Found in.** Brief 81 (relied on in Brief 82). Original entry: "Source
+  notes", "2026-12-23 — arXiv 2007.08774, Lemma 7: the hypothesis `Φ(w) ⩾ 0`
+  (Brief 81)", written in Brief 82's T0.
+
+### S6. Matomäki–Shao, Hypothesis 6.3(2): the coprimality condition of part (2)
+
+- **Source.** Matomäki–Shao [MS2017], Hypothesis 6.3, p. 15, and the switched
+  sieve of §A.4, p. 32.
+- **Issue.** The source is correct. Part (2)'s coprimality condition excludes no
+  modulus at the instance `L₁(n) = n + 1`, `L₂(n) = 2n + 3`, while the project's
+  registration of `almostPrimeDistribution_obligation` filters to odd moduli,
+  and the switched sieve needs even moduli.
+- **Effect on the project.** The registration is still implied by the print, but
+  it is not what the switched sieve consumes; `switchedDistribution_obligation`
+  (Brief 75) includes even moduli, and Brief 76 proves it from Siegel–Walfisz.
+- **Found in.** Brief 74. Original entry: the same Brief 74 entry as S1, first
+  paragraph.
+
+### Page citations
+
+The wrong GSM 203 page citations in frozen files (Theorem 26.4, Corollary 13.4,
+Theorem 12.1) are errors in project documents, not in the source; they are in
+the entries of Brief 66 and Brief 68 above, which this section does not repeat.
