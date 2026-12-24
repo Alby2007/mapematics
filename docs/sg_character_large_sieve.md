@@ -10874,9 +10874,8 @@ The argument has four parameters:
 For it to go through, all of the following must hold.
 
 1. **Numerology** (strict): `α + 3β > 1`. Source: the hypothesis `N < z·y³` of
-   `chenWeight2_pos_isAlmostPrime`, proved as `NS_lt_zN_mul_yN_cube`; [MS2017] (6.2) uses
-   `x^{1/10}` and `x^{1/3−ε}` (book p. 29 of the arXiv text, the definitions of `B₁` and
-   `B₂`).
+   `chenWeight2_pos_isAlmostPrime`, proved as `NS_lt_zN_mul_yN_cube`; [MS2017] §6, (6.2), defines
+   `B₁` and `B₂` with `x^{1/10}` and `x^{1/3−ε}`.
 2. **The shape of the weight**: `β ⩽ 1/3`. The large triples `y ⩽ p₁ ⩽ p₂ ⩽ (N/p₁)^{1/2}`
    need `p₁ ⩽ N^{1/3}`.
 3. **Lower sieve for `S₁`** (strict): `s₁ = θ/α > 2`, i.e. `α < θ/2`. The lower sieve
@@ -10920,3 +10919,94 @@ For it to go through, all of the following must hold.
 - The scan of §49.2 shows the best `β` is at the lower end `β ↓ (1 − α)/3` of the
   numerology. Lowering `β` shortens `S₂`'s range by more than it costs in the switched
   densities.
+
+### §49.2 The admissible region (WS2)
+
+**Structural ceilings, derived exactly.**
+- From constraint 3: `α < θ/2 < 1/4`.
+- From constraints 1 and 4 together: `(1 − α)/3 < β ⩽ θ − α`, so `α < (3θ − 1)/2 < 1/4`.
+- The switched ranges impose nothing (constraint 5).
+- So no `α ⩾ 1/4` is admissible for any `θ < 1/2`.
+
+**The margin, as a function.** `M(α, β, θ)` is as defined in §49.1. Its dependence on
+the parameters:
+- **`θ`:** it increases in `θ`.
+  - `f₀` increases.
+  - `F₀((θ − t)/α)` is `1/u` on the range used for `α ⩾ 0.16`, so it decreases there.
+  - `α/θ` decreases.
+- **`α`:** no monotonicity in `α` is claimed. Three effects compete:
+  - `f₀(θ/α)` decreases in `α`;
+  - the switched coefficient `α/θ` increases;
+  - `S₂`'s integrand changes shape.
+- **`β`:** on the range scanned, the evidence below shows `M` decreasing in `β`.
+
+**Evidence** (floating point, `tools/chen_exponent/margin_evidence.py`): `θ = 0.499`,
+best `β` on a 41-point grid of `[(1 − α)/3, 1/3]`. Here S₁ is `f₀(θ/α)`, S₂/2 is the `S₂`
+term and T is the switched term.
+
+| `α` | best `β` | `M` | S₁ | S₂/2 | T |
+|---|---|---|---|---|---|
+| 0.100 | 0.30417 | +0.01822 | 0.28022 | 0.18911 | 0.07290 |
+| 0.110 | 0.29667 | +0.01738 | 0.27910 | 0.18272 | 0.07900 |
+| 0.120 | 0.29333 | +0.01443 | 0.27659 | 0.18102 | 0.08114 |
+| 0.130 | 0.29000 | +0.01035 | 0.27179 | 0.17856 | 0.08288 |
+| 0.140 | 0.28667 | +0.00576 | 0.26420 | 0.17421 | 0.08423 |
+| 0.150 | 0.28333 | +0.00069 | 0.25384 | 0.16793 | 0.08521 |
+| 0.200 | 0.26667 | −0.03149 | 0.16117 | 0.10821 | 0.08446 |
+
+The best `β` is always at the lower end of the numerology. At the formalisation's point
+the evidence gives `M(1/10, 997/3000, 0.499) ≈ 0.01661`, against the proved
+`chenMargin_ge` bound `1/100`. In the units of `2w`, with the grid density bounds,
+`chenMarginD` is `≈ 0.01740` against its proved bound `1/100`.
+
+**Rigorous bounds** (`tools/chen_exponent/run_interval.py`).
+- **Method:** interval arithmetic in `mpmath.iv` with outward rounding.
+  - Every integral is enclosed piecewise, using monotone endpoints of each factor:
+    - `log(t − 1)/t` is increasing on `[2, 4]`;
+    - `I(u)` and `1 + I(u)` are increasing;
+    - `1/u`, `1/t` and `1/a` are monotone;
+    - the closed-form inner integrals `(1/c)log((c − β)/β)` and `(1/c)log((1 − 2a)/a)` are
+      bounded factor by factor.
+  - 400 to 600 pieces are used.
+- **Status:** these are computations, not Lean proofs, and are labelled "rigorous by
+  interval computation".
+
+Lower bounds, at `θ = 0.499` and `β = (1 − α)/3 + 10⁻⁴`, which satisfies `α + 3β > 1`:
+
+| `α` | `M ⩾` |
+|---|---|
+| 1/10 (`β = 997/3000`) | 0.015755 |
+| 1/10 | 0.017685 |
+| 11/100 | 0.016971 |
+| 3/25 = 0.12 | 0.014063 |
+| 2/15 ≈ 0.1333 | 0.008546 |
+| 7/50 = 0.14 | 0.005448 |
+| 3/20 = 0.15 | 0.000408 |
+
+Upper bounds, over every `θ ⩽ 1/2` and every `β ∈ [(1 − α)/3, 1/3]`, covered by 40
+subintervals:
+- On `[b₀, b₁]`, the bound uses `S₂ ⩾ ∫_α^{b₀}`, `δ₁ ⩾ ∫_α^{b₀}∫_{b₁}^{(1−a₁)/2}` and
+  `δ₂ ⩾ δ₂(b₁)`.
+- `θ = 1/2` is used through the monotonicity in `θ`.
+
+| `α` | `sup M ⩽` |
+|---|---|
+| 4/25 = 0.16 | −0.001150 |
+| 17/100 | −0.006934 |
+| 9/50 | −0.013151 |
+| 1/5 | −0.026891 |
+
+**Conclusion of WS2.**
+- **Largest `α` established:** `α = 3/20`, rigorous by interval computation. There,
+  `M(3/20, (1 − 3/20)/3 + 10⁻⁴, 0.499) ⩾ 0.0004 > 0`.
+- **Upper bound `α* = 4/25`:** `M < 0` for every admissible `β` and every `θ < 1/2`. So,
+  within this weighting, the reachable exponent lies in `(0.15, 0.16)`.
+- **What `M < 0` covers.** It concerns this weighting with its term-by-term bounds:
+  - Chen's weight `1 − ½Σ − ½Σ − Σ`;
+  - the linear-sieve functions;
+  - the switched upper bound at the optimal `σ`;
+  - exact densities.
+
+  It is not a statement about the theorem itself.
+- **Status:** none of this is a Lean theorem. The formal exponent remains `1/10` unless
+  WS4 says otherwise.
