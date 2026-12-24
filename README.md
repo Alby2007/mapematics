@@ -16,15 +16,15 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 88**, the fifth step of the proof of
-Siegel–Walfisz: the contour shift for `ψ(x, χ)` and Koukoulopoulos'
-Theorem 12.4, with the exceptional term `ε(a)x^{β₁}/(β₁φ(q))`,
-machine-checked and unconditional, the exceptional zero kept, not
-excluded;
-`siegelWalfisz_obligation` remains open (blueprint:
+The latest frozen brief is **Brief 89**, the sixth step of the proof of
+Siegel–Walfisz: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
+by Goldfeld's argument), with an ineffective constant, is machine-checked
+and unconditional, together with the Siegel–Walfisz theorem for `ψ`;
+`siegelWalfisz_obligation` (the `π(x; q, a)` form) will be closed in Brief
+90 and remains open (blueprint:
 [`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)). The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
-tag is `brief-88`; tags are
+tag is `brief-89`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
