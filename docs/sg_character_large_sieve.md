@@ -9969,10 +9969,18 @@ Brief 88 will formalise it. Everything here is a derivation, not a citation.
   `1 − c₁/(2L) ⩽ σ ⩽ α` and `|t| ⩽ T`:
   `|−(L′/L)(s, χ) − δ_χ/(s − 1) + ε_χ/(s − β₁)| ⩽ K L²`.
 
-  (B4′) is what B3–B4 and Z1 give. By B4, `−L′/L(s, χ)` differs by `O(L)` from
-  `δ_χ/(s−1) − Σ_ρ 1/(s − ρ)`, the sum over the `O(L)` zeros (B3) within `2/5` of
-  `1 + η + it`. Every zero except `β₁` has `β < 1 − c₁/L`, so `|s − ρ| ⩾ c₁/(2L)` when
-  `σ ⩾ 1 − c₁/(2L)`, and each of those terms is at most `2L/c₁`. This works at **every**
+  (B4′) is what B3–B4 (in the form Brief 86 proves) and Z1 give. Brief 86's B4 is centred
+  at `w₀ = 1 + η + it` with `η = 1/10` and radius `1/5`, at every height `t`: for
+  `‖s − w₀‖ ⩽ 1/5`, `−L′/L(s, χ)` differs by at most `K log(q(|t| + 2))` from
+  `δ_χ/(s − 1) − Σ_ρ m(ρ)/(s − ρ)`, the sum over the zeros in `closedBall w₀ (2/5)`, of which
+  there are at most `K log(q(|t| + 2))` (B3). Those discs cover the rectangle: a point
+  `s = σ + it` with `9/10 ⩽ σ ⩽ 13/10` lies within `1/5` of `11/10 + it`, and the rectangle
+  `[1 − c₁/(2L), 1 + 1/log x] × [−T, T]` has `1 − c₁/(2L) ⩾ 1 − 1/20` (as `c₁ ⩽ 1/10` and
+  `L ⩾ log 4 > 1`) and `1 + 1/log x ⩽ 13/10` once `log x ⩾ 5`. So no lower bound on `L` is
+  needed: the error is `K log(q(|t| + 2)) ⩽ K L`, absolute. (Brief 85's draft centred the
+  disc at `1 + 1/L`, which does not reach `σ ⩽ 1 + 1/log x` when `L` is small; corrected
+  after the Brief 85 scoring, point 1.) Every zero except `β₁` has `β < 1 − c₁/L`, so
+  `|s − ρ| ⩾ c₁/(2L)` when `σ ⩾ 1 − c₁/(2L)`, and each of those terms is at most `2L/c₁`. This works at **every**
   height `t`, so the plan's E1 (choosing `T′ ∈ [T, T + 1]` away from the ordinates of zeros)
   is not needed on this route: the whole rectangle lies inside the zero-free region. E1 is
   needed only when the contour crosses zeros, as in the explicit-formula proofs.
@@ -10009,8 +10017,10 @@ where `H` is the pair of horizontal integrals.
 The length is `α − σ₁ ⩽ 1`. Hence `|H| ⩽ (1/π)(K L² + 2) e x/T ≪ L² x/T`.
 
 *Step 5, the left side.* On `s = σ₁ + it`, `|t| ⩽ T`:
-- `|L′/L| ⩽ K L² + δ_χ/|s − 1| + ε_χ/|s − β₁| ⩽ K L² + 2L/c₁ + 12L/c₁ ≪ L²`, since
+- `|L′/L| ⩽ K L² + δ_χ/|s − 1| + ε_χ/|s − β₁| ⩽ K L² + 3L/c₁ + 12L/c₁ ≪ L²`, since
   `|s − 1| ⩾ 1 − σ₁ ⩾ c₁/(3L)` and `|s − β₁| ⩾ |σ₁ − β₁| ⩾ c₁/(12L)`;
+  (corrected from `2L/c₁` after the Brief 85 scoring, point 2: when `σ₁ = b`,
+  `1 − σ₁ = c₁/(3L)`.)
 - `|x^s| = x^{σ₁}`;
 - `∫_{−T}^{T} dt/|σ₁ + it| ⩽ 2 + 2 log T`.
 
