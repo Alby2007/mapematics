@@ -1176,4 +1176,371 @@ theorem goldIntegrand_shift {q q₁ : ℕ} [NeZero q] [NeZero q₁]
           (2 * Real.pi * I) :=
   rectBoundary_shift _ _ _ T _ (goldIntegrand_rectBoundary hχ hχ₁ hψ hβ hβ1 hz hX hT)
 
+/-! ### WS3 item 4: the bounds on the edges, and Goldfeld's inequality -/
+
+/-- `‖Φ₅(s)‖ ⩽ 120/m⁶` when `‖s + k‖ ⩾ m > 0` for `k = 0, …, 5`. -/
+theorem phi5_norm_le_of {s : ℂ} {m : ℝ} (hm : 0 < m) (h : ∀ k : ℕ, k ≤ 5 → m ≤ ‖s + k‖) :
+    ‖phi5 s‖ ≤ 120 / m ^ 6 := by
+  have e : s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5) =
+      (s + (0 : ℕ)) * (s + (1 : ℕ)) * (s + (2 : ℕ)) * (s + (3 : ℕ)) * (s + (4 : ℕ)) *
+        (s + (5 : ℕ)) := by push_cast; ring
+  have hd : m ^ 6 ≤ ‖s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * (s + 5)‖ := by
+    rw [e]; simp only [norm_mul]
+    have h0 := h 0 (by norm_num); have h1 := h 1 (by norm_num); have h2 := h 2 (by norm_num)
+    have h3 := h 3 (by norm_num); have h4 := h 4 (by norm_num); have h5 := h 5 (by norm_num)
+    calc m ^ 6 = m * m * m * m * m * m := by ring
+      _ ≤ _ := by gcongr
+  rw [phi5, norm_div, show ‖(120 : ℂ)‖ = 120 by norm_num]
+  exact div_le_div_of_nonneg_left (by norm_num) (by positivity) hd
+
+/-- `‖a + it‖ ⩾ (|t| + 3)/7` when `|a| ⩾ 1/2`. -/
+theorem sg_norm_ge_seventh {a t : ℝ} (ha : 1 / 2 ≤ |a|) : (|t| + 3) / 7 ≤ ‖(a : ℂ) + t * I‖ := by
+  have h1 : |a| ≤ ‖(a : ℂ) + t * I‖ := by
+    have := abs_re_le_norm ((a : ℂ) + t * I); simpa using this
+  have h2 : |t| ≤ ‖(a : ℂ) + t * I‖ := by
+    have := abs_im_le_norm ((a : ℂ) + t * I); simpa using this
+  rcases le_or_gt (1 / 2) |t| with h | h
+  · linarith
+  · linarith
+
+/-- **The left line.** There is an absolute `K` with
+`‖G(−1/2 + it)‖ ⩽ K q² q₁² X^{−1/2} (1 + t²)⁻¹` (`3/4 ⩽ β < 1`, `X > 0`). -/
+theorem goldIntegrand_left_le : ∃ K : ℝ, 0 ≤ K ∧ ∀ (q q₁ : ℕ) [NeZero q] [NeZero q₁]
+    (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁), χ ≠ 1 → χ₁ ≠ 1 →
+    liftMul χ χ₁ ≠ 1 → ∀ β X : ℝ, 3 / 4 ≤ β → β < 1 → 0 < X → ∀ t : ℝ,
+      ‖goldIntegrand χ χ₁ β X (((-1 / 2 : ℝ) : ℂ) + t * I)‖ ≤
+        K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) * (1 + t ^ 2)⁻¹ := by
+  obtain ⟨KF, hKF, hF⟩ := goldFL_norm_le
+  refine ⟨120 * 7 ^ 7 * KF, by positivity, fun q q₁ _ _ χ χ₁ hχ hχ₁ hψ β X hβ hβ1 hX t => ?_⟩
+  set s : ℂ := ((-1 / 2 : ℝ) : ℂ) + t * I with hs
+  set w : ℂ := (β : ℂ) + s with hw
+  set A : ℝ := |t| + 3 with hA
+  have hA0 : 0 < A := by positivity
+  have hwre : w.re = β - 1 / 2 := by simp [hw, hs]; ring
+  have hwim : w.im = t := by simp [hw, hs]
+  have hw1 : w ≠ 1 := by
+    intro h; have := congrArg Complex.re h; rw [hwre] at this; simp at this; linarith
+  have hFw := hF q q₁ χ χ₁ hχ hχ₁ hψ w hw1 (by rw [hwre]; linarith)
+  have hwn : ‖w‖ + 2 ≤ A := by
+    have := Complex.norm_le_abs_re_add_abs_im w
+    rw [hwre, hwim, abs_of_nonneg (by linarith : (0 : ℝ) ≤ β - 1 / 2)] at this
+    rw [hA]; linarith
+  have hwm : A / 7 ≤ ‖w - 1‖ := by
+    have e : w - 1 = ((β - 3 / 2 : ℝ) : ℂ) + t * I := by
+      rw [hw, hs]; push_cast; ring
+    rw [e, hA]
+    exact sg_norm_ge_seventh (by rw [abs_of_neg (by linarith)]; linarith)
+  set Q : ℝ := (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 with hQ
+  have hQ0 : 0 ≤ Q := by positivity
+  have hFb : ‖goldFL χ χ₁ w‖ ≤ 7 * KF * Q * A ^ 4 := by
+    have h1 : ‖goldFL χ χ₁ w‖ * (A / 7) ≤ KF * Q * A ^ 5 := by
+      calc ‖goldFL χ χ₁ w‖ * (A / 7) ≤ ‖goldFL χ χ₁ w‖ * ‖w - 1‖ :=
+            mul_le_mul_of_nonneg_left hwm (norm_nonneg _)
+        _ ≤ KF * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (‖w‖ + 2) ^ 5 := hFw
+        _ ≤ KF * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * A ^ 5 := by gcongr
+        _ = KF * Q * A ^ 5 := by rw [hQ]; ring
+    have h2 : 7 * KF * Q * A ^ 4 = KF * Q * A ^ 5 / (A / 7) := by field_simp
+    rw [h2, le_div_iff₀ (by positivity)]; exact h1
+  have hXs : ‖(X : ℂ) ^ s‖ = X ^ (-(1 / 2 : ℝ)) := by
+    rw [norm_cpow_eq_rpow_re_of_pos hX]; congr 1; simp [hs]; norm_num
+  have hphi : ‖phi5 s‖ ≤ 120 / (A / 7) ^ 6 := by
+    refine phi5_norm_le_of (by positivity) fun k _ => ?_
+    have e : s + k = (((k : ℝ) - 1 / 2 : ℝ) : ℂ) + t * I := by rw [hs]; push_cast; ring
+    rw [e, hA]
+    refine sg_norm_ge_seventh ?_
+    rcases Nat.eq_zero_or_pos k with rfl | hk
+    · norm_num
+    · have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+      rw [abs_of_nonneg (by linarith)]; linarith
+  have hsq : 1 + t ^ 2 ≤ A ^ 2 := by
+    rw [hA]; nlinarith [sq_abs t, abs_nonneg t]
+  have hX0 : 0 ≤ X ^ (-(1 / 2 : ℝ)) := by positivity
+  rw [goldIntegrand, ← hw, norm_mul, norm_mul, hXs]
+  calc ‖goldFL χ χ₁ w‖ * X ^ (-(1 / 2 : ℝ)) * ‖phi5 s‖
+      ≤ (7 * KF * Q * A ^ 4) * X ^ (-(1 / 2 : ℝ)) * (120 / (A / 7) ^ 6) := by gcongr
+    _ = 120 * 7 ^ 7 * KF * Q * X ^ (-(1 / 2 : ℝ)) * (A ^ 2)⁻¹ := by field_simp
+    _ ≤ 120 * 7 ^ 7 * KF * Q * X ^ (-(1 / 2 : ℝ)) * (1 + t ^ 2)⁻¹ := by
+        gcongr
+    _ = _ := by rw [hQ]; ring
+
+/-- **The horizontal sides.** There is an absolute `K` with
+`‖G(x ± iT)‖ ⩽ K q² q₁² X² T⁻²` for `−1/2 ⩽ x ⩽ 2`, `T ⩾ 1`, `X ⩾ 1`. -/
+theorem goldIntegrand_horiz_le : ∃ K : ℝ, 0 ≤ K ∧ ∀ (q q₁ : ℕ) [NeZero q] [NeZero q₁]
+    (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁), χ ≠ 1 → χ₁ ≠ 1 →
+    liftMul χ χ₁ ≠ 1 → ∀ β X : ℝ, 3 / 4 ≤ β → β < 1 → 1 ≤ X → ∀ T : ℝ, 1 ≤ T →
+    ∀ x : ℝ, -1 / 2 ≤ x → x ≤ 2 → ∀ y : ℝ, |y| = T →
+      ‖goldIntegrand χ χ₁ β X ((x : ℂ) + y * I)‖ ≤
+        K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ 2 * (T ^ 2)⁻¹ := by
+  obtain ⟨KF, hKF, hF⟩ := goldFL_norm_le
+  refine ⟨120 * 6 ^ 5 * KF, by positivity,
+    fun q q₁ _ _ χ χ₁ hχ hχ₁ hψ β X hβ hβ1 hX T hT x hx1 hx2 y hy => ?_⟩
+  set s : ℂ := (x : ℂ) + y * I with hs
+  set w : ℂ := (β : ℂ) + s with hw
+  have hT0 : 0 < T := by linarith
+  have hwre : w.re = β + x := by simp [hw, hs]
+  have hwim : w.im = y := by simp [hw, hs]
+  have hw1 : w ≠ 1 := by
+    intro h; have := congrArg Complex.im h; rw [hwim] at this; simp at this
+    rw [this, abs_zero] at hy; linarith
+  have hFw := hF q q₁ χ χ₁ hχ hχ₁ hψ w hw1 (by rw [hwre]; linarith)
+  have hwn : ‖w‖ + 2 ≤ 6 * T := by
+    have := Complex.norm_le_abs_re_add_abs_im w
+    rw [hwre, hwim, hy, abs_of_nonneg (by linarith : (0 : ℝ) ≤ β + x)] at this
+    linarith
+  have hwm : T ≤ ‖w - 1‖ := by
+    have := abs_im_le_norm (w - 1); rw [sub_im, hwim, Complex.one_im, sub_zero, hy] at this
+    exact this
+  set Q : ℝ := (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 with hQ
+  have hQ0 : 0 ≤ Q := by positivity
+  have hFb : ‖goldFL χ χ₁ w‖ ≤ KF * Q * (6 * T) ^ 5 / T := by
+    rw [le_div_iff₀ hT0]
+    calc ‖goldFL χ χ₁ w‖ * T ≤ ‖goldFL χ χ₁ w‖ * ‖w - 1‖ :=
+          mul_le_mul_of_nonneg_left hwm (norm_nonneg _)
+      _ ≤ KF * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (‖w‖ + 2) ^ 5 := hFw
+      _ ≤ KF * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * (6 * T) ^ 5 := by gcongr
+      _ = KF * Q * (6 * T) ^ 5 := by rw [hQ]; ring
+  have hXs : ‖(X : ℂ) ^ s‖ ≤ X ^ 2 := by
+    rw [norm_cpow_eq_rpow_re_of_pos (by linarith)]
+    have : s.re = x := by simp [hs]
+    rw [this, show X ^ 2 = X ^ (2 : ℝ) by norm_cast]
+    exact Real.rpow_le_rpow_of_exponent_le hX hx2
+  have hphi : ‖phi5 s‖ ≤ 120 / T ^ 6 := by
+    refine phi5_norm_le_of hT0 fun k _ => ?_
+    have := abs_im_le_norm (s + k)
+    simp [hs] at this; rw [hy] at this; exact this
+  rw [goldIntegrand, ← hw, norm_mul, norm_mul]
+  calc ‖goldFL χ χ₁ w‖ * ‖(X : ℂ) ^ s‖ * ‖phi5 s‖
+      ≤ (KF * Q * (6 * T) ^ 5 / T) * X ^ 2 * (120 / T ^ 6) := by gcongr
+    _ = 120 * 6 ^ 5 * KF * Q * X ^ 2 * (T ^ 2)⁻¹ := by field_simp
+    _ = _ := by rw [hQ]; ring
+
+/-- `‖F(w)‖ ⩽ Σ ‖f(n) n^{−Re w}‖` for `Re w > 1`. -/
+theorem goldFL_norm_le_tsum {q q₁ : ℕ} [NeZero q] [NeZero q₁] (χ : DirichletCharacter ℂ q)
+    (χ₁ : DirichletCharacter ℂ q₁) {w : ℂ} (hw : 1 < w.re) :
+    ‖goldFL χ χ₁ w‖ ≤ ∑' n, ‖LSeries.term (fun n => goldF χ χ₁ n) (w.re : ℂ) n‖ := by
+  have hw' : 1 < ((w.re : ℝ) : ℂ).re := by simpa using hw
+  have hsum := summable_norm_iff.mpr (LSeriesSummable_goldF χ χ₁ hw')
+  have e : ∀ n, ‖LSeries.term (fun n => goldF χ χ₁ n) w n‖ =
+      ‖LSeries.term (fun n => goldF χ χ₁ n) (w.re : ℂ) n‖ := by
+    intro n; rw [LSeries.norm_term_eq, LSeries.norm_term_eq]; simp
+  rw [goldFL, ← LSeries_goldF χ χ₁ hw, LSeries, ← tsum_congr e]
+  exact norm_tsum_le_tsum_norm ((summable_congr e).mpr hsum)
+
+/-- `G` is integrable on the line `Re s = 2`. -/
+theorem goldIntegrand_right_integrable {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} (hχ : χ ≠ 1) (hχ₁ : χ₁ ≠ 1)
+    (hψ : liftMul χ χ₁ ≠ 1) {β X : ℝ} (hβ : 0 ≤ β) (hX : 0 < X) :
+    MeasureTheory.Integrable fun t : ℝ => goldIntegrand χ χ₁ β X (((2 : ℝ) : ℂ) + t * I) := by
+  set M := ∑' n, ‖LSeries.term (fun n => goldF χ χ₁ n) (((β + 2 : ℝ)) : ℂ) n‖
+  have hl : Continuous fun t : ℝ => ((2 : ℝ) : ℂ) + t * I :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  have hcont : Continuous fun t : ℝ => goldIntegrand χ χ₁ β X (((2 : ℝ) : ℂ) + t * I) := by
+    refine continuous_iff_continuousAt.mpr fun t => ?_
+    have hw1 : (β : ℂ) + (((2 : ℝ) : ℂ) + t * I) ≠ 1 := by
+      intro h; have := congrArg Complex.re h; simp at this; linarith
+    have hF : DifferentiableAt ℂ (goldFL χ χ₁) ((β : ℂ) + (((2 : ℝ) : ℂ) + t * I)) := by
+      unfold goldFL
+      exact (((differentiableAt_riemannZeta hw1).mul ((differentiable_LFunction hχ) _)).mul
+        ((differentiable_LFunction hχ₁) _)).mul ((differentiable_LFunction hψ) _)
+    have hG : DifferentiableAt ℂ (goldIntegrand χ χ₁ β X) (((2 : ℝ) : ℂ) + t * I) := by
+      have h1 : DifferentiableAt ℂ (fun s : ℂ => goldFL χ χ₁ ((β : ℂ) + s))
+          (((2 : ℝ) : ℂ) + t * I) :=
+        hF.comp _ ((differentiableAt_const _).add differentiableAt_id)
+      have h2 : DifferentiableAt ℂ (fun s : ℂ => (X : ℂ) ^ s) (((2 : ℝ) : ℂ) + t * I) :=
+        differentiableAt_id.const_cpow (Or.inl (by exact_mod_cast hX.ne'))
+      have h3 := phi5_differentiableAt (s := ((2 : ℝ) : ℂ) + t * I) fun k _ =>
+        sg_add_nat_ne_zero (by simp) k
+      have e : goldIntegrand χ χ₁ β X =
+          fun s => goldFL χ χ₁ ((β : ℂ) + s) * (X : ℂ) ^ s * phi5 s := rfl
+      rw [e]; exact (h1.mul h2).mul h3
+    exact ContinuousAt.comp (g := goldIntegrand χ χ₁ β X)
+      (f := fun t : ℝ => ((2 : ℝ) : ℂ) + t * I) hG.continuousAt hl.continuousAt
+  refine ((phi5_integrable (c := 2) (by norm_num)).norm.const_mul (M * X ^ 2)).mono'
+    hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun t => ?_)
+  have hre : 1 < ((β : ℂ) + (((2 : ℝ) : ℂ) + t * I)).re := by simp; linarith
+  have hF := goldFL_norm_le_tsum χ χ₁ hre
+  have hre' : ((β : ℂ) + (((2 : ℝ) : ℂ) + t * I)).re = β + 2 := by simp
+  rw [hre'] at hF
+  rw [goldIntegrand, norm_mul, norm_mul, norm_cpow_eq_rpow_re_of_pos hX]
+  have hX2 : X ^ (((2 : ℝ) : ℂ) + t * I).re = X ^ 2 := by simp
+  rw [hX2]
+  have hphi : phi5 (((2 : ℝ) : ℂ) + t * I) = phi5 ((2 : ℝ) + t * I) := rfl
+  calc ‖goldFL χ χ₁ ((β : ℂ) + (((2 : ℝ) : ℂ) + t * I))‖ * X ^ 2 * ‖phi5 (((2 : ℝ) : ℂ) + t * I)‖
+      ≤ M * X ^ 2 * ‖phi5 (((2 : ℝ) : ℂ) + t * I)‖ := by gcongr
+    _ = _ := by rw [hphi]
+
+open Classical in
+/-- **`S ⩾ (1 − 1/X)⁵`.** For real characters and `X ⩾ 1`, every term of the smoothed sum is a
+non-negative real number and the term `n = 1` is `(1 − 1/X)⁵`. -/
+theorem goldSum_ge {q q₁ : ℕ} {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁}
+    (h : χ ^ 2 = 1) (h₁ : χ₁ ^ 2 = 1) (β : ℝ) {X : ℝ} (hX : 1 ≤ X) :
+    (1 - 1 / X) ^ 5 ≤ ‖goldSum χ χ₁ β X‖ := by
+  have hX0 : 0 < X := by linarith
+  set a : ℕ → ℂ := fun n => goldF χ χ₁ n * (n : ℂ) ^ (-(β : ℂ)) * rieszW (n / X) with ha
+  have hfin : ∀ n ∉ Finset.range (⌊X⌋₊ + 1), a n = 0 := by
+    intro n hn
+    rw [Finset.mem_range, not_lt] at hn
+    have h1 : X < n := lt_of_lt_of_le (Nat.lt_floor_add_one X) (by exact_mod_cast hn)
+    have h2 : 1 < (n : ℝ) / X := by rw [one_lt_div hX0]; exact h1
+    rw [ha]; simp only; rw [rieszW_of_gt h2, mul_zero]
+  have hnn : ∀ n, 0 ≤ a n := by
+    intro n
+    rw [ha]; simp only
+    refine mul_nonneg (mul_nonneg (goldF_nonneg h h₁ n) ?_) ?_
+    · rw [show (n : ℂ) = ((n : ℝ) : ℂ) by simp, show (-(β : ℂ)) = ((-β : ℝ) : ℂ) by simp,
+        ← Complex.ofReal_cpow (Nat.cast_nonneg n)]
+      exact Complex.zero_le_real.mpr (Real.rpow_nonneg (Nat.cast_nonneg n) _)
+    · by_cases hle : (n : ℝ) / X ≤ 1
+      · rw [rieszW_of_le hle, ← Complex.ofReal_pow]
+        exact Complex.zero_le_real.mpr (pow_nonneg (by linarith) 5)
+      · rw [rieszW_of_gt (not_le.mp hle)]
+  have h1mem : 1 ∈ Finset.range (⌊X⌋₊ + 1) := by
+    rw [Finset.mem_range]
+    have : 1 ≤ ⌊X⌋₊ := Nat.le_floor (by simpa using hX)
+    omega
+  have hS : goldSum χ χ₁ β X = ∑ n ∈ Finset.range (⌊X⌋₊ + 1), a n := tsum_eq_sum hfin
+  have ha1 : (a 1).re = (1 - 1 / X) ^ 5 := by
+    rw [ha]; simp only
+    rw [goldF_one, Nat.cast_one, Complex.one_cpow, Nat.cast_one,
+      rieszW_of_le (by rw [div_le_one hX0]; exact hX), ← Complex.ofReal_pow, one_mul, one_mul,
+      Complex.ofReal_re]
+  have hre : (1 - 1 / X) ^ 5 ≤ (goldSum χ χ₁ β X).re := by
+    rw [hS, Complex.re_sum, ← ha1]
+    exact Finset.single_le_sum (fun n _ => (Complex.nonneg_iff.mp (hnn n)).1) h1mem
+  exact hre.trans (Complex.re_le_norm _)
+
+/-- `∫_{−T}^{T} (1 + t²)⁻¹ dt ⩽ π`. -/
+theorem sg_integral_inv_one_add_sq_le (T : ℝ) : ∫ t in (-T)..T, (1 + t ^ 2)⁻¹ ≤ Real.pi := by
+  rw [integral_inv_one_add_sq, Real.arctan_neg]
+  have := Real.arctan_lt_pi_div_two T
+  linarith
+
+/-- The left integral: `‖∫_{−T}^{T} G(−1/2 + it) dt‖ ⩽ π K q² q₁² X^{−1/2}`. -/
+theorem goldIntegrand_left_integral_le {K : ℝ} {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} {β X : ℝ}
+    (hb : ∀ t : ℝ, ‖goldIntegrand χ χ₁ β X (((-1 / 2 : ℝ) : ℂ) + t * I)‖ ≤
+        K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) * (1 + t ^ 2)⁻¹)
+    (hK : 0 ≤ K) (hX : 0 < X) {T : ℝ} (hT : 0 ≤ T) :
+    ‖∫ t in (-T)..T, goldIntegrand χ χ₁ β X (((-1 / 2 : ℝ) : ℂ) + t * I)‖ ≤
+      K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) * Real.pi := by
+  set C := K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ))
+  have hC : 0 ≤ C := by positivity
+  have hint : IntervalIntegrable (fun t : ℝ => C * (1 + t ^ 2)⁻¹) MeasureTheory.volume (-T) T := by
+    refine (Continuous.intervalIntegrable ?_ _ _)
+    exact continuous_const.mul ((continuous_const.add (continuous_pow 2)).inv₀
+      fun t => (by positivity : (1 : ℝ) + t ^ 2 ≠ 0))
+  refine (intervalIntegral.norm_integral_le_of_norm_le (by linarith)
+    (Filter.Eventually.of_forall fun t _ => hb t) hint).trans ?_
+  rw [intervalIntegral.integral_const_mul]
+  exact mul_le_mul_of_nonneg_left (sg_integral_inv_one_add_sq_le T) hC
+
+/-- **WS3 item 4: Goldfeld's inequality.** There is an absolute `K > 0` such that for real
+non-principal characters `χ` mod `q` and `χ₁` mod `q₁` whose product `χχ₁` (mod `q q₁`) is
+non-principal, every zero `β ∈ [3/4, 1)` of `L(s, χ₁)` and every `X ⩾ 2`,
+`(1 − 1/X)⁵ ⩽ X^{1−β} ‖L(1, χ)L(1, χ₁)L(1, χχ₁)‖ ‖Φ₅(1 − β)‖ + K q² q₁² X^{−1/2}`.
+(The book's `(q q₁)^{O(1)}` is `q² q₁²`; `χχ₁ ≠ 1` holds when `χ ≠ χ₁` are primitive, as in
+Brief 87's Page theorem.) Unconditional; nothing about the existence of zeros is assumed. -/
+theorem goldfeld_inequality : ∃ K : ℝ, 0 < K ∧ ∀ (q q₁ : ℕ) [NeZero q] [NeZero q₁]
+    (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁), χ ^ 2 = 1 → χ₁ ^ 2 = 1 →
+    χ ≠ 1 → χ₁ ≠ 1 → liftMul χ χ₁ ≠ 1 → ∀ β : ℝ, 3 / 4 ≤ β → β < 1 →
+    LFunction χ₁ β = 0 → ∀ X : ℝ, 2 ≤ X →
+      (1 - 1 / X) ^ 5 ≤ X ^ (1 - β) *
+          ‖LFunction χ 1 * LFunction χ₁ 1 * LFunction (liftMul χ χ₁) 1‖ *
+          ‖phi5 (1 - (β : ℂ))‖ +
+        K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) := by
+  obtain ⟨KL, hKL, hL⟩ := goldIntegrand_left_le
+  obtain ⟨KH, hKH, hH⟩ := goldIntegrand_horiz_le
+  refine ⟨KL / 2 + 1, by positivity,
+    fun q q₁ _ _ χ χ₁ h h₁ hχ hχ₁ hψ β hβ hβ1 hz X hX => ?_⟩
+  have hX0 : 0 < X := by linarith
+  set G := goldIntegrand χ χ₁ β X with hG
+  set H₀ := goldH χ χ₁ β X (1 - β) with hH₀
+  set S := goldSum χ χ₁ β X with hSdef
+  set Q : ℝ := (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 with hQ
+  have hQ0 : 0 ≤ Q := by positivity
+  set B : ℝ := KL * Q * X ^ (-(1 / 2 : ℝ)) / 2 with hB
+  set C : ℝ := 5 * KH * Q * X ^ 2 / (2 * Real.pi) with hCdef
+  have hpi := Real.pi_pos
+  -- the right line
+  have hR := goldIntegrand_right_integrable hχ hχ₁ hψ (β := β) (by linarith) hX0
+  have hSint := goldSum_eq_integral χ χ₁ (β := β) (c := 2) (by norm_num) (by linarith) hX0
+  have hSval : S = (∫ t : ℝ, G (((2 : ℝ) : ℂ) + t * I)) / (2 * Real.pi) := by
+    rw [hSdef, ← hSint, Complex.real_smul]; push_cast; ring
+  have hlim : Filter.Tendsto (fun T : ℝ => (∫ t in (-T)..T, G (((2 : ℝ) : ℂ) + t * I)) /
+      (2 * Real.pi)) Filter.atTop (nhds S) := by
+    rw [hSval]
+    exact (MeasureTheory.intervalIntegral_tendsto_integral hR Filter.tendsto_neg_atTop_atBot
+      Filter.tendsto_id).div_const _
+  -- the bound for each T ⩾ 1
+  have hbd : ∀ T : ℝ, 1 ≤ T →
+      ‖(∫ t in (-T)..T, G (((2 : ℝ) : ℂ) + t * I)) / (2 * Real.pi) - H₀‖ ≤ B + C * (T ^ 2)⁻¹ := by
+    intro T hT
+    rw [hG, goldIntegrand_shift hχ hχ₁ hψ hβ hβ1 hz hX0 hT]
+    set Lf := ∫ t in (-T)..T, goldIntegrand χ χ₁ β X (((-1 / 2 : ℝ) : ℂ) + t * I)
+    set h1 := ∫ x in (-1 / 2 : ℝ)..2, goldIntegrand χ χ₁ β X ((x : ℂ) + T * I)
+    set h2 := ∫ x in (-1 / 2 : ℝ)..2, goldIntegrand χ χ₁ β X ((x : ℂ) - T * I)
+    have e : Lf / (2 * Real.pi) + H₀ + (h1 - h2) / (2 * Real.pi * I) - H₀ =
+        Lf / (2 * Real.pi) + (h1 - h2) / (2 * Real.pi * I) := by ring
+    rw [e]
+    have hLf : ‖Lf‖ ≤ KL * Q * X ^ (-(1 / 2 : ℝ)) * Real.pi := by
+      have := goldIntegrand_left_integral_le (hL q q₁ χ χ₁ hχ hχ₁ hψ β X hβ hβ1 hX0) hKL hX0
+        (T := T) (by linarith)
+      rw [hQ]; convert this using 2; ring
+    have hhb : ∀ y : ℝ, |y| = T → ∀ x ∈ Ι (-1 / 2 : ℝ) 2,
+        ‖goldIntegrand χ χ₁ β X ((x : ℂ) + y * I)‖ ≤ KH * Q * X ^ 2 * (T ^ 2)⁻¹ := by
+      intro y hy x hx
+      rw [Set.uIoc_of_le (by norm_num)] at hx
+      have := hH q q₁ χ χ₁ hχ hχ₁ hψ β X hβ hβ1 (by linarith) T hT x hx.1.le hx.2 y hy
+      rw [hQ]; convert this using 2; ring
+    have hh1 : ‖h1‖ ≤ KH * Q * X ^ 2 * (T ^ 2)⁻¹ * (5 / 2) := by
+      have := intervalIntegral.norm_integral_le_of_norm_le_const
+        (hhb T (abs_of_nonneg (by linarith)))
+      rw [show |(2 : ℝ) - -1 / 2| = 5 / 2 by norm_num] at this; exact this
+    have hh2 : ‖h2‖ ≤ KH * Q * X ^ 2 * (T ^ 2)⁻¹ * (5 / 2) := by
+      have hb2 := hhb (-T) (by rw [abs_neg, abs_of_nonneg (by linarith)])
+      have : ∀ x ∈ Ι (-1 / 2 : ℝ) 2, ‖goldIntegrand χ χ₁ β X ((x : ℂ) - T * I)‖ ≤
+          KH * Q * X ^ 2 * (T ^ 2)⁻¹ := by
+        intro x hx
+        have := hb2 x hx; rwa [show ((x : ℂ) + ((-T : ℝ) : ℂ) * I) = (x : ℂ) - T * I by
+          push_cast; ring] at this
+      have := intervalIntegral.norm_integral_le_of_norm_le_const this
+      rw [show |(2 : ℝ) - -1 / 2| = 5 / 2 by norm_num] at this; exact this
+    calc ‖Lf / (2 * Real.pi) + (h1 - h2) / (2 * Real.pi * I)‖
+        ≤ ‖Lf‖ / (2 * Real.pi) + (‖h1‖ + ‖h2‖) / (2 * Real.pi) := by
+          refine (norm_add_le _ _).trans ?_
+          rw [norm_div, norm_div, ps_norm_two_pi, ps_norm_two_pi_I]
+          gcongr
+          exact norm_sub_le _ _
+      _ ≤ (KL * Q * X ^ (-(1 / 2 : ℝ)) * Real.pi) / (2 * Real.pi) +
+          (KH * Q * X ^ 2 * (T ^ 2)⁻¹ * (5 / 2) + KH * Q * X ^ 2 * (T ^ 2)⁻¹ * (5 / 2)) /
+            (2 * Real.pi) := by gcongr
+      _ = B + C * (T ^ 2)⁻¹ := by rw [hB, hCdef]; field_simp; ring
+  -- the limit
+  have hlimB : Filter.Tendsto (fun T : ℝ => B + C * (T ^ 2)⁻¹) Filter.atTop (nhds (B + C * 0)) :=
+    tendsto_const_nhds.add (tendsto_const_nhds.mul
+      (tendsto_inv_atTop_zero.comp (Filter.tendsto_pow_atTop two_ne_zero)))
+  rw [mul_zero, add_zero] at hlimB
+  have hSH : ‖S - H₀‖ ≤ B :=
+    le_of_tendsto_of_tendsto ((hlim.sub_const H₀).norm) hlimB
+      (Filter.eventually_atTop.mpr ⟨1, fun T hT => hbd T hT⟩)
+  -- the residue's size
+  have hH0 : ‖H₀‖ = X ^ (1 - β) *
+      ‖LFunction χ 1 * LFunction χ₁ 1 * LFunction (liftMul χ χ₁) 1‖ * ‖phi5 (1 - (β : ℂ))‖ := by
+    rw [hH₀, goldH_residue hz hβ1 X, norm_mul, norm_mul, norm_cpow_eq_rpow_re_of_pos hX0]
+    simp only [sub_re, one_re, ofReal_re]
+    ring
+  have hlow := goldSum_ge h h₁ β (X := X) (by linarith)
+  have hX' : 0 ≤ X ^ (-(1 / 2 : ℝ)) := by positivity
+  calc (1 - 1 / X) ^ 5 ≤ ‖S‖ := hlow
+    _ ≤ ‖H₀‖ + ‖S - H₀‖ := by
+        have := norm_add_le H₀ (S - H₀); simp only [add_sub_cancel] at this; linarith
+    _ ≤ ‖H₀‖ + B := by linarith
+    _ ≤ _ := by
+        rw [hH0, hB, hQ]
+        have : KL * ((q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2) * X ^ (-(1 / 2 : ℝ)) / 2 ≤
+            (KL / 2 + 1) * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) := by
+          have hQ' : 0 ≤ (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) := by positivity
+          nlinarith
+        linarith
+
 end PsiQ2
