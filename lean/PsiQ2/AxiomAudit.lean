@@ -148,6 +148,9 @@ import PsiQ2.Audit.ObligationAuditBrief84
 import PsiQ2.Analytic.LFunctionBounds
 import PsiQ2.Analytic.LFunctionRightHalf
 import PsiQ2.Audit.ObligationAuditBrief85
+import PsiQ2.Analytic.LandauLemma
+import PsiQ2.Analytic.LFunctionZeros
+import PsiQ2.Audit.ObligationAuditBrief86
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4005,3 +4008,40 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.vmSum_le_pole
 #print axioms PsiQ2.neg_logDeriv_riemannZeta_le
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief85
+
+-- Brief 86
+#print axioms PsiQ2.landau_bc_value
+#print axioms PsiQ2.borelCaratheodory_deriv
+#print axioms PsiQ2.factorizedRational_apply_eq_prod
+#print axioms PsiQ2.factorizedRational_add_apply
+#print axioms PsiQ2.landau_order_ne_top
+#print axioms PsiQ2.landau_divide
+#print axioms PsiQ2.landau_prod_norm_le
+#print axioms PsiQ2.landau_G_bound
+#print axioms PsiQ2.landau_logDeriv_G_bound
+#print axioms PsiQ2.landau_logDeriv_split
+#print axioms PsiQ2.landau_lemma
+#print axioms PsiQ2.landau_zero_count
+#print axioms PsiQ2.lzeroFn
+#print axioms PsiQ2.lzeroFn_one
+#print axioms PsiQ2.lzeroFn_of_ne_one
+#print axioms PsiQ2.lzeroFn_differentiable
+#print axioms PsiQ2.lzeroFn_analyticOnNhd
+#print axioms PsiQ2.lzeroFn_one_eq
+#print axioms PsiQ2.lzeroFn_at_one_ne_zero
+#print axioms PsiQ2.lzeroFn_eq_zero_iff
+#print axioms PsiQ2.lzeroFn_analyticOrderAt_eq
+#print axioms PsiQ2.eq_zero_of_divisor_ne_zero
+#print axioms PsiQ2.lzeroFn_zero_re_lt_one
+#print axioms PsiQ2.lzeroFn_one_at_one_norm_le
+#print axioms PsiQ2.lzeroFn_norm_le
+#print axioms PsiQ2.lzeroFn_norm_ge
+#print axioms PsiQ2.lz_log_arith
+#print axioms PsiQ2.lzero_landau_bound
+#print axioms PsiQ2.lzero_count
+#print axioms PsiQ2.lzeroFn_logDeriv_eq
+#print axioms PsiQ2.lzero_logDeriv
+#print axioms PsiQ2.strip_mem_tenth_disc
+#print axioms PsiQ2.lzero_logDeriv_tenth
+#print axioms PsiQ2.lemma12_2
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief86

@@ -26,8 +26,11 @@ Pure complex analysis, with no arithmetic input.
   `closedBall c (2R)`, with multiplicity, is at most `M / log 2`, from mathlib's
   `AnalyticOnNhd.sum_divisor_le` (Jensen).
 
-The book's constants are 32 and 16 (Lemma 8.5–8.6, GSM 203, pp. 82–83); the constants here are
-those this proof gives.
+Source: Koukoulopoulos, GSM 203, Lemma 8.5 (p. 89) and Lemma 8.6 (p. 90). The book's constants
+are 32 for the derivative (Lemma 8.5 at `k = 1`, `δ = 1/2`) and 16 in Lemma 8.6(a); its
+Lemma 8.6(b) counts the zeros in `|z| ⩽ R` from a bound on `|z| = 2R` and gets `2M`. The
+constants here are those this proof gives (24, 12, and `M / log 2` with the radii `2R` and
+`4R`).
 -/
 
 open Complex Metric Set Filter Topology MeromorphicOn
