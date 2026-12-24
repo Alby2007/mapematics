@@ -16,11 +16,15 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 92**, source verification and the release candidate:
+The latest frozen brief is **Brief 93**, the quantitative Chen endpoint: `chenCount_lower`
+(no premises) gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
+`Ω(2p + 1) ⩽ 2` and prime factors `⩾ X^{1/10}` (explicit `K = vConst·2e^γ/1600`, tiny;
+ineffective `X₀`; `X^{1/10}` rather than the source's `t^{3/11}`); its local tag is
+`brief-93`. Brief 92 is source verification and the release candidate:
 the endpoint cited to Friedlander–Iwaniec, *Opera de Cribro* Theorem 25.11, as reproduced by
 Garcia–Luca–Shi–Udell (2020, Theorem 6), with the multiplicity proviso of
 `docs/fidelity_audit.md` §3.1.1; the fidelity catalogue brought to paper v48; and the record
-`docs/RELEASE_CANDIDATE.md`. No change to what is proved; its local tag is `brief-92`.
+`docs/RELEASE_CANDIDATE.md`, with no change to what is proved.
 Brief 91 is the statement-fidelity audit
 (`docs/fidelity_audit.md`): every numbered paper item checked, Lean against paper and
 paper against the published source. Brief 90 closes the proof of Siegel–Walfisz (below). Brief 89, the sixth step: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,

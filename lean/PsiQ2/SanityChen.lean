@@ -8,7 +8,7 @@ Small closed instances that pin what `chenCount` and `chenCountRough` mean: the 
 `(X, 2X]`, with the lower end excluded and the upper end included, and `Ω(2p + 1) ⩽ 2` counts
 prime factors with multiplicity. The primes in `(10, 20]` are 11, 13, 17 and 19, and
 `2p + 1` is 23, 27 = 3³, 35 and 39. So 13 is excluded, and three are counted. These checks
-use `norm_num`, `simp` and `decide` (no `native_decide`) and assume nothing.
+use `norm_num`, `simp` and `decide` (kernel-checked), and assume nothing.
 -/
 
 namespace PsiQ2.ChenCount
