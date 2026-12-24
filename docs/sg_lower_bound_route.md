@@ -1145,6 +1145,14 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ap Bridge note (2026-12-24, Brief 88)
+
+Brief 88 builds Stage E of the proof of `siegelWalfisz_obligation`
+(`docs/siegel_walfisz_plan.md`): (B4′) on the rectangle, the contour shift for `ψ(x, χ)` (E3,
+`psiChi_estimate`, `psiChi_estimate_sqrt`) and Theorem 12.4 (E4, `theorem12_4`) with the
+exceptional term `ε(a)x^{β₁}/(β₁φ(q))` (§45 of `docs/sg_character_large_sieve.md`). All
+unconditional, the exceptional zero kept; the obligation stays open. Pointer note only.
+
 ### 4.5ao Bridge note (2026-12-24, Brief 87)
 
 Brief 87 builds Stage Z of the proof of `siegelWalfisz_obligation`

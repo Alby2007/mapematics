@@ -124,6 +124,16 @@ sums; none is a distribution estimate.
   `Option (ExceptionalData c₁ q)`), Landau's Theorem 12.5 and Page's Corollary 12.7, with an
   absolute constant that is not an explicit numeral. Stage Z of the blueprint; the exceptional
   zero is not excluded, and the obligation remains open.
+- `perronPsiChi_LFunction`, `exData_spec`, `psiAP_orthogonality`, `logDeriv_rect_bound`,
+  `shift_rectBoundary`, `psiChi_estimate`, `psiChi_estimate_sqrt`, `exChar_inv`,
+  `theorem12_4`, `log_pow_le_exp_sqrt_log`, `theorem12_4_logPower`
+  (`Analytic/PerronShift.lean`, Brief 88): Perron's formula for `ψ(x, χ)` with `LFunction`,
+  the exceptional data for every modulus, orthogonality for `ψ(x; q, a)`, (B4′) on the
+  rectangle, the contour shift (E3) and Koukoulopoulos' Theorem 12.4 (E4):
+  `|ψ(x; q, a) − x/φ(q) + ε(a)x^{β₁}/(β₁φ(q))| ⩽ K x e^{−(c₁/18)√log x}` for
+  `1 ⩽ q ⩽ e^{√log x}`, `(a, q) = 1`, `log x ⩾ 5`, with `ε(a) = χ₁(a)` or `0` (the exceptional
+  term in the form §45.0 establishes; source note S7). Stage E of the blueprint; the
+  exceptional zero is kept, Siegel's theorem is not used, and the obligation remains open.
 - `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
   Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
   `gaussSumNormPrimitive_obligation`, from mathlib's

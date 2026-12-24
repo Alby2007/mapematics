@@ -11,7 +11,10 @@ of Stage B and the facts on `Re s > 1` (§42.1–§42.3), and replaced E1–E3's
 paper derivation (§42.4). Brief 86 built B3–B5 (§43), completing Stage B. Brief 87 built
 Stage Z (§44): Z1 as `theorem12_3` with `exceptionalZero_option`, Z2 as
 `landau_theorem12_5` and Z3 as `page_corollary12_7` (`Analytic/ZeroFreeRegion.lean`), and
-(Z1) of §42.4 now cites them.
+(Z1) of §42.4 now cites them. Brief 88 built Stage E (§45) in `Analytic/PerronShift.lean`:
+E2 as `logDeriv_rect_bound`, E3 as `psiChi_estimate` and `psiChi_estimate_sqrt`, E4 as
+`theorem12_4`, all unconditional with the exceptional zero kept; E1 was not needed. The
+exceptional term of E4 is `ε(a) x^{β₁}/(β₁ φ(q))` (§45.0; `docs/corrections.md` S7).
 
 This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
 (Koukoulopoulos), with the source extracted at the page in §41.1 of
@@ -114,24 +117,36 @@ Constants are written `∃ K, …` before the variables they are uniform in.
 and 12.4) and Davenport (ch. 20, pp. 121–122) use explicit formulas, and GSM 203 Exercise
 8.4(d) (p. 93) has the shift structure for `Σμ(n)` only. The route is therefore the paper
 derivation in §42.4 of `sg_character_large_sieve.md` (assumptions Z1 and B4′, the two-edge
-choice for `β₁`, the residues at `1` and `β₁`, and `T = e^{√log x}`), and **Brief 88 will
-formalise that derivation.** It also shows that E1 is not needed on this route: the
+choice for `β₁`, the residues at `1` and `β₁`, and `T = e^{√log x}`), and **Brief 88
+formalised that derivation** (§45). It also shows that E1 is not needed on this route: the
 rectangle lies inside the zero-free region, so B4 with Z1 bounds `L′/L` on the horizontal
-sides at every height.
+sides at every height. **E1 is removed from the plan** (Brief 88).
 
-- E1: for `T ⩾ 2` there is `T' ∈ [T, T + 1]` with `|T' − γ| ⩾ c/log(qT)` for every zero
-  `ρ` within `1/5` of `1 + η + iT'` (pigeonhole from B3, as on p. 86).
 - E2: on `Re s = σ₁ := 1 − c₁/(2 log(qT))`, `|t| ⩽ T'`, and on the horizontal sides
   `Im s = ±T'`, `σ₁ ⩽ σ ⩽ 1 + 1/log x`: `‖logDeriv (L χ) s‖ ⩽ K log²(qT)` (B4 with Z1).
   §42.4's (B4′) uses the `η = 1/10` case `lzero_logDeriv_tenth` (Brief 86), whose discs cover
-  the rectangle once `log x ⩾ 5`.
+  the rectangle once `log x ⩾ 5`. **Built (Brief 88):** `logDeriv_strip_bound` and
+  `logDeriv_rect_bound`: `‖L′/L + 1_{χ=1}/(s − 1) − ε_χ/(s − β₁)‖ ⩽ K L²`, `L = log(q(T + 2))`,
+  on `1 − c₁/(2L) ⩽ Re s ⩽ 1 + 1/log x`, `|Im s| ⩽ T`, `s ≠ β₁` when `χ` is exceptional.
 - E3 (replaces the use of (11.5) in Theorem 12.4's proof):
   `ψχ x = 1_{χ=χ₀}x − 1_{χ=χ₁} x^{β₁}/β₁ + O(x log²(qT)·(1/T + x^{σ₁−1} log T))`,
-  via P1, P4–P5 (the residues at `s = 1` and at `β₁`) and E2.
-- E4 (p. 121, Theorem 12.4): an absolute `c₂ > 0` with
-  `|ψAP x q a − x/φ(q) + χ₁(a)x^{β₁}/φ(q)| ⩽ K x e^{−c₂√log x}` for `x ⩾ q ⩾ 3`,
-  `(a, q) = 1`: orthogonality (in the project since Brief 61), E3 with `T = e^{√log x}`,
-  the primitive reduction (11.6)–(11.7), and the trivial bound for `q > e^{√log x}`.
+  via P1, P4–P5 (the residues at `s = 1` and at `β₁`) and E2. **Built (Brief 88):**
+  `psiChi_estimate` (every `q ⩾ 1`, `χ`, `log x ⩾ 5`, `T ⩾ 2`):
+  `|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K(x log²x/T + log x + L² x/T + L² x^{b} log T)`,
+  `b = 1 − c₁/(3L)` in place of `σ₁` (`σ₁ ⩽ b`); and `psiChi_estimate_sqrt` at
+  `T = e^{√log x}`, `q ⩽ e^{√log x}`: `⩽ K x e^{−c₃√log x}`, `c₃ = c₁/18`. The singularities
+  are filled with `dslope` (`shiftH`), so `rectBoundary_residue` gets a function holomorphic on
+  the closed rectangle (`shift_rectBoundary`).
+- E4 (p. 121, Theorem 12.4). **Built (Brief 88)** as `theorem12_4`: for `x ⩾ 2`,
+  `log x ⩾ 5`, `1 ⩽ q ⩽ e^{√log x}`, `(a, q) = 1`,
+  `|ψAP x q a − x/φ(q) + ε(a)x^{β₁}/(β₁φ(q))| ⩽ K x e^{−c₂√log x}`, `c₂ = c₁/18`, with
+  `ε(a) = χ₁(a)` (`exChar`, real: `exChar_trichotomy`, `exChar_inv`) or `0`. The book prints
+  `χ₁(a)x^{β₁}/φ(q)`; §45.0 shows that form does not follow from the proof without an extra
+  input, and records it as S7 in `docs/corrections.md`. Orthogonality (`psiAP_orthogonality`)
+  and E3 suffice: no primitive reduction is needed (B3–Z1 hold for every character), and the
+  range `q > e^{√log x}` (the trivial bound) is not built, since Stage A needs only
+  `q ⩽ (log x)^A`; `log_pow_le_exp_sqrt_log` gives the inclusion once
+  `log x ⩾ ((⌈2A⌉₊ + 1)!)²`, and `theorem12_4_logPower` composes it.
 
 **Stage S — Siegel (SW5).**
 
@@ -150,7 +165,16 @@ sides at every height.
 **Stage A — assembly (SW6).**
 
 - A1: for `A > 0` there are `C, c > 0` with `|ψAP x q a − x/φ(q)| ⩽ C x e^{−c√log x}` for
-  `q ⩽ (log x)^A`, `(a, q) = 1`, `x ⩾ x₀`: E4 with S3 at `ε = 1/(2A)`, as on p. 127.
+  `q ⩽ (log x)^A`, `(a, q) = 1`, `x ⩾ x₀`: E4 with S3 at `ε = 1/(4A)`. **The Siegel step,
+  exactly (Brief 88's E4 fixes its shape).** `theorem12_4_logPower A` leaves the term
+  `ε(a)x^{β₁}/(β₁φ(q))` with `|ε(a)| ⩽ 1` and `β₁ = exBeta q ⩾ 1/2` (`exBeta_ge_half`), so
+  `|term| ⩽ 2x·x^{β₁−1}`. Brief 89's target is therefore S3 in the form
+  `∀ ε > 0, ∃ c > 0, ∀ q ⩾ 1, ∀ e ∈ exData q, e.β ⩽ 1 − c·q^{−ε}`
+  (Siegel's Theorem 12.10, p. 127, applied to `e.χ`, which is real and non-principal). With
+  `q ⩽ (log x)^A` and `ε = 1/(4A)`, `q^{−ε} ⩾ (log x)^{−1/4}`, so
+  `x^{β₁−1} = e^{−(1−β₁)log x} ⩽ exp(−c(ε)(log x)^{3/4}) ⩽ exp(−c(ε)√log x)` for `log x ⩾ 1`;
+  A1 follows with `c = min(c₂, c(ε))`. (`ε = 1/(2A)`, as on p. 127, also suffices; `1/(4A)`
+  leaves room in the exponent.)
 - A2: `|ψAP − thetaAP| ⩽ K√x log² x` (prime powers; Brief 70's `abs_psi_sub_theta_le` is
   the `q = 1` case and the proof is the same).
 - A3 `siegelWalfisz_proved : siegelWalfisz_obligation`: Abel summation from `thetaAP` to
@@ -166,7 +190,7 @@ mathlib Cauchy ─────┴─ P2, P3 ─ P4 ─ P5 ───────�
 mathlib: LFunction, LSeries_twist_vonMangoldt_eq ────┘           │
 B1 ─┬─ B3 (mathlib sum_divisor_le)                               │
 B2 ─┴─ B4 (mathlib borelCaratheodory) ─ B5 ─ Z1 ─ Z2, Z3         │
-                         B4 + Z1 ─ E1, E2 ─ E3                   │
+                         B4 + Z1 ─ E2 ─ E3   (E1 not needed)     │
 S1, S2, P4, B1 ─ S3 ─────────────────────────────────────────────┘
 ```
 
@@ -221,7 +245,8 @@ Imprimitive characters: (11.6)–(11.7) pass `ψχ` to the primitive character a
 `O((log q)(log x))`; zeros of `L χ` in `Re s > 0` are those of the inducing primitive
 character (the extra Euler factors vanish only on `Re s = 0`), so B3–B5, Z1 and E1–E3
 are stated for primitive `χ` and transferred once. The principal character uses
-`(s − 1)ζ(s)` in B1 and the pole at `s = 1` in E3.
+`(s − 1)ζ(s)` in B1 and the pole at `s = 1` in E3. (As built, Briefs 86–88 state B3–E4 for every
+character of every modulus through `lzeroFn`, so no transfer is needed.)
 
 ## 5. Design decisions for later briefs
 
@@ -253,7 +278,7 @@ are stated for primitive `χ` and transferred once. The principal character uses
 | 85 (SW2a) | B1, B2: polynomial bounds for `L χ` and `(s − 1)ζ` on `Re s ⩾ σ₀ > 0`, the lower bound on `Re s > 1`, uniform in `q` | B1–B2 | 1500–2500 | identifying `LFunction` with the partial-summation continuation on `0 < Re s ⩽ 1` |
 | 86 (SW2b) | B3–B5: zero counting and the partial-fraction formula near `Re s = 1`; Lemma 12.2 | B3–B5 | 2000–3000 | turning Borel–Carathéodory into Lemma 8.6(a) with the divisor sum |
 | 87 (SW3) | Z1–Z3: the zero-free region with one exceptional zero; Landau; Page | Z1–Z3 | 2000–3000 | the real-zero cases on pp. 120–121 |
-| 88 (SW4) | E1–E4: Theorem 12.4 by a shift into the zero-free region | E1–E4 | 2000–3000 | uniformity in `q` and `T` of the horizontal sides |
+| 88 (SW4) | E2–E4: Theorem 12.4 by a shift into the zero-free region (**built**, §45; E1 not needed) | E2–E4 | 2000–3000 | uniformity in `q` and `T` of the horizontal sides |
 | 89 (SW5) | S1–S3: Theorem 12.8 and Siegel's theorem with the Riesz weight | S1–S3 | 2000–3000 | the exponent bookkeeping of p. 126 with B1's exponent |
 | 90 (SW6) | A1–A3: `siegelWalfisz_proved`; the audit flips the obligation to proved | A1–A3 | 1000–2000 | bookkeeping only |
 

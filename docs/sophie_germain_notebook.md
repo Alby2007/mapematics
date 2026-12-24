@@ -3028,6 +3028,33 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 88 — Siegel–Walfisz, part 5: the contour shift, `ψ(x, χ)` and Theorem 12.4
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** Stage E of the blueprint is
+machine-checked (`Analytic/PerronShift.lean`):
+- `perronPsiChi_LFunction` (Perron's formula for `ψ(x, χ)` against `−L′/L` with mathlib's
+  `LFunction`), `exData` and `exData_spec` (the exceptional data for every modulus), and
+  `psiAP_orthogonality`;
+- (B4′) `logDeriv_rect_bound`: `‖L′/L + 1_{χ=1}/(s − 1) − ε_χ/(s − β₁)‖ ⩽ K log²(q(T + 2))` on
+  the rectangle `[1 − c₁/(2L), 1 + 1/log x] × [−T, T]`;
+- E3: `psiChi_estimate` (every `T ⩾ 2`) and `psiChi_estimate_sqrt`
+  (`|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K x e^{−(c₁/18)√log x}` for `q ⩽ e^{√log x}`), through
+  the residue lemma applied to a function whose singularities are filled with `dslope`;
+- E4, `theorem12_4`: `|ψ(x; q, a) − x/φ(q) + ε(a) x^{β₁}/(β₁ φ(q))| ⩽ K x e^{−(c₁/18)√log x}`
+  for `1 ⩽ q ⩽ e^{√log x}`, `(a, q) = 1`, `log x ⩾ 5`, with `ε(a) = χ₁(a)` or `0`; and the
+  inclusion lemma `log_pow_le_exp_sqrt_log` with `theorem12_4_logPower` (`q ⩽ (log x)^A`).
+
+The exceptional term is `ε(a) x^{β₁}/(β₁ φ(q))`, not the printed `χ₁(a)x^{β₁}/φ(q)`: §45.0
+of `sg_character_large_sieve.md` shows the printed form needs an extra input on `β₁`, and
+`docs/corrections.md` records it as S7. The honesty frame: the exceptional zero is kept, not
+excluded, and Siegel's theorem is not used; nothing about primes in progressions with a
+uniform error follows until Stage S bounds `β₁`. These are classical theorems formalised, not
+new. Nothing here is about Sophie Germain primes, and the Brun survivor bound remains the only
+unconditional lower-bound result.
+
+Audit: eleven headlines in `Audit/ObligationAuditBrief88.lean`, no premises, no existing
+baseline line changed.
+
 ## Brief 87 — Siegel–Walfisz, part 4: the zero-free region, Landau and Page
 
 **Unconditional, and `siegelWalfisz_obligation` stays open.** Stage Z of the blueprint is

@@ -10330,3 +10330,117 @@ consolidated section of `docs/corrections.md`.
 `s = β₁` gives (§42.4 Step 3). For Siegel–Walfisz the difference is immaterial: Stage A
 bounds `x^{β₁}` by `x e^{−c(A)√log x}` for `q ⩽ (log x)^A` (Siegel), and then both forms
 agree up to the error.
+
+### §45.1 WS1: Perron with `LFunction`, the exceptional data for every `q`, orthogonality
+
+All in `lean/PsiQ2/Analytic/PerronShift.lean`; unconditional.
+
+- `perronPsiChi_LFunction`: Brief 84's `perronPsiChi` with `LSeries` replaced by `LFunction`
+  on `Re s > 1` (`ps_LFunction_eventuallyEq`, `ps_deriv_LFunction_eq`, through
+  `LFunction_eq_LSeries` on the open half-plane and `Filter.EventuallyEq.deriv_eq`):
+  `‖ψ(x, χ) − (2π)⁻¹∫_{−T}^{T} F(α + it) dt‖ ⩽ K(x log²x/T + log x)`, `α = 1 + 1/log x`,
+  `F(s) = psiIntegrand χ x s = −(L′/L)(s)·x^s/s`, every modulus, `x, T ⩾ 2`, absolute `K`.
+- `exData q : Option (ExceptionalData zfC1 q)`: Brief 87's `exceptionalZero_option` at
+  `c = zfC1` for `q ⩾ 3`, and `none` for `q ⩽ 2` (every character mod 1 or 2 is principal,
+  `dc_eq_one_of_le_two`). `exData_spec`: every zero `ρ ≠ 1` of `L(·, χ)` with
+  `|Im ρ| ⩽ T + 1` has `Re ρ < 1 − zfC1/log(q(T + 2))` or is the exceptional `β₁` of
+  `χ = χ₁`. `IsExc q χ`, `exEps q χ ∈ {0, 1}` and `exBeta q` read it off; `isExc_props`
+  collects `3 ⩽ q`, `χ ≠ 1`, `χ² = 1`, `0 < β₁ < 1`, the zero, its simplicity and
+  `1 − c₁/log q ⩽ β₁`; `exBeta_ge_half` gives `β₁ ⩾ 1/2`.
+- `psiChi χ x = Σ_{n ⩽ x} χ(n)Λ(n)` and `psiAP x q a = Σ_{n ⩽ x, n ≡ a} Λ(n)`, with
+  `psiAP_orthogonality`: `ψ(x; q, a) = φ(q)⁻¹ Σ_χ χ̄(a) ψ(x, χ)` for `(a, q) = 1`.
+  `thetaAP` (Brief 67) is **not** reused: it sums `log p` over primes, so it is `θ`, not `ψ`;
+  Stage A will pass from `ψ` to `θ` (A2 of the plan).
+
+### §45.2 WS2: (B4′)
+
+`logDeriv_strip_bound` and `logDeriv_rect_bound`. For `T ⩾ 2`, `L = log(q(T + 2))`, and `s`
+with `1 − zfC1/(2L) ⩽ Re s ⩽ 13/10` (`⩽ 1 + 1/log x` with `log x ⩾ 5` in the second form),
+`|Im s| ⩽ T` and `s ≠ β₁` when `χ` is exceptional: `L(s, χ) ≠ 0` (for `χ ≠ 1` or `s ≠ 1`),
+and for `s ≠ 1`
+
+  `‖L′/L(s) + 1_{χ=1}/(s − 1) − ε_χ/(s − β₁)‖ ⩽ K L²`.
+
+**Sign convention:** the bracket is `L′/L` plus the pole term at `1` minus the term of the
+zero at `β₁`, as `lzero_logDeriv_tenth` has it (`L′/L = −1/(s − 1) + Σ m(ρ)/(s − ρ) + O(L)`
+near `1`). Proof: the disc of `lzero_logDeriv_tenth` at height `Im s` covers `s`
+(`strip_mem_tenth_disc`, `ps_edge_ge`); by `exData_spec` every zero in it other than `β₁`
+has real part below `1 − zfC1/L`, so its distance to `s` is at least `zfC1/(2L)`; the zero
+count `lzero_count` at `η = 1/10` bounds their number by `K₂(L + log 10)`, so their sum is at
+most `2K₂(1 + log 10)L²/zfC1` (`ps_zeros_sum_le`); the `β₁` term is the one kept on the left.
+`K = K₁ + 2K₂(1 + log 10)/zfC1 + 5`.
+
+### §45.3 WS3: the shift (E3)
+
+- **σ₁, the two-edge rule.** `a = 1 − c₁/(2L)`, `b = 1 − c₁/(3L)`;
+  `sigmaOne q χ T = b` if `χ` is exceptional and `|β₁ − a| < c₁/(12L)`, otherwise `a`.
+  `sigmaOne_props`: `a ⩽ σ₁ ⩽ b`, and `|σ₁ − β₁| ⩾ c₁/(12L)` whenever `χ` is exceptional
+  (if `β₁` is near `a` it is at least `c₁/(12L)` below `b`, since `b − a = c₁/(6L)`). So the
+  left edge keeps distance `c₁/(12L)` from `β₁`, and (B4′) bounds `F` there.
+- **The pole.** `poleP q χ T` (`χ` exceptional and `σ₁ < β₁`) says the rectangle
+  `[σ₁, α] × [−T, T]` contains `β₁`. If `β₁ ⩽ σ₁` it does not, and the term
+  `x^{β₁}/β₁` in the statement is absorbed: `‖x^{β₁}/β₁‖ ⩽ 2x^{σ₁}` (`exc_mismatch_le`, `β₁ ⩾ 1/2`).
+- **Filling the singularities.** `G = shiftG` is `lzeroFn χ` with the zero at `β₁` divided
+  out (`dslope (lzeroFn χ) β₁`) when the pole is crossed, else `lzeroFn χ`; it is entire and
+  has no zero on the closed rectangle (`shiftG_ne_zero`). Then
+  `h = shiftH = −(G′/G)·x^s/s + 1_{χ=1}·dslope(x^s/s, 1) − 1_{pole}·dslope(x^s/s, β₁)`
+  is differentiable at every point of the closed rectangle (`shiftH_differentiableAt`;
+  `Re s ⩾ σ₁ ⩾ 9/10 > 1/4`, so `s ≠ 0`), and `F = principal parts + h` at every point of the
+  rectangle other than `1` and `β₁` (`shift_identity_pt`, through `ps_logDeriv_dslope`:
+  `g′/g = 1/(s − β) + k′/k` for `g = (s − β)k`, and `ps_dslope_expand`). The principal
+  parts are `x/(s − 1)` (for `χ = 1`) and `−(x^{β₁}/β₁)/(s − β₁)` (if crossed). The function
+  passed to `rectBoundary_residue` is this `h`, with the countable set `∅`; `F` minus its
+  principal parts is never passed unfilled. The boundary integrals of `F` and of the
+  decomposition agree because they agree on the four edges (`rectBoundary_congr_edges`;
+  no edge meets `1` or `β₁`, `shift_edge_avoid`). Result, `shift_rectBoundary`:
+  `rectBoundary F (σ₁ − iT) (α + iT) = 2πi(δ_χ x − 1_{pole} x^{β₁}/β₁)`.
+- **The edges.** Left (`left_integrand_bound`, `left_integral_bound`): `‖F(σ₁ + it)‖ ⩽
+  K L² x^{σ₁}/√(σ₁² + t²)`, and `∫_{−T}^{T} dt/√(σ₁² + t²) = 2 arsinh(T/σ₁) ⩽ 8 log T`
+  (`ps_integral_inv_sqrt`, `ps_integral_inv_sqrt_le`; the antiderivative is
+  `arsinh(t/σ)`). Horizontal (`horiz_integrand_bound`, `horiz_integral_bound`): on
+  `|Im s| = T` the distances to `1` and `β₁` are at least `T`, so `‖F‖ ⩽ K L² e x/T`
+  (`x^{Re s} ⩽ e x`), and the edges have length `⩽ 1`.
+- **E3, general (headline 1), `psiChi_estimate`.** `rectBoundary_shift` turns the residue
+  step into `V_α = V_{σ₁} + (δ_χ x − 1_{pole} x^{β₁}/β₁) + H`; with the Perron transfer,
+  the edge bounds and the mismatch, for every `q ⩾ 1`, `χ`, `x ⩾ 2`, `log x ⩾ 5`, `T ⩾ 2`:
+
+  `|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K(x log²x/T + log x + L² x/T + L² x^{b} log T)`,
+
+  with `x^{b}`, `b = 1 − c₁/(3L)`, in place of `x^{σ₁}` (`σ₁ ⩽ b`, `ps_rpow_sigmaOne_le`),
+  so the statement does not mention `σ₁`. The threshold `log x ⩾ 5` sufficed; no further
+  `x₀` was needed.
+- **E3 at `T = e^{√log x}` (headline 2), `psiChi_estimate_sqrt`.** For `x ⩾ 2`,
+  `log x ⩾ 5` and `1 ⩽ q ⩽ e^{√log x}`: `⩽ K x e^{−c₃√log x}`, **`c₃ = c₁/18`**,
+  `c₁ = zfC1`. With `u = √log x ⩾ 2`: `L ⩽ 3u` (`ps_L_le_three_u`); `x^{b} ⩽ x e^{−c₁u/9}`
+  (`ps_term4`); the four terms are at most `20u⁴x e^{−c₁u/9}` (`ps_terms_le`); and
+  `u⁴e^{−c₁u/9} ⩽ 24(72/c₁)⁴e^{−c₁u/18}` (`ps_poly_exp`, from `y⁴/4! ⩽ e^y`).
+
+### §45.4 WS4: E4, Theorem 12.4
+
+- `theorem12_4`: for `x ⩾ 2`, `log x ⩾ 5`, `1 ⩽ q ⩽ e^{√log x}` and `(a, q) = 1`,
+
+  `|ψ(x; q, a) − x/φ(q) + ε(a) x^{β₁}/(β₁ φ(q))| ⩽ K x e^{−c₂√log x}`, **`c₂ = c₁/18`**,
+
+  with `ε(a) = exChar q a = χ₁(a)` if `exData q` is `some`, else `0`. This is the §45.0 form.
+  `exChar_inv`: `χ₁(a)⁻¹ = χ₁(a)` (from `χ₁² = 1`); `exChar_trichotomy`: `ε(a) ∈ {1, −1, 0}`,
+  so the term is real. Proof: `ps_e4_identity` writes the left side as
+  `φ(q)⁻¹ Σ_χ χ̄(a)·(ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁)` (orthogonality, `ps_sum_delta`,
+  `ps_sum_eps`), and each term is bounded by headline 2 (`‖χ̄(a)‖ = 1`, `φ(q)` characters).
+- **The inclusion lemma**, `log_pow_le_exp_sqrt_log`: `(log x)^A ⩽ e^{√log x}` once
+  `log x ⩾ ((⌈2A⌉₊ + 1)!)²` (with `n = ⌈2A⌉₊` and `u = √log x ⩾ (n + 1)!`:
+  `(log x)^A = u^{2A} ⩽ u^n ⩽ e^u`). `theorem12_4_logPower A` is Theorem 12.4 on
+  `q ⩽ (log x)^A` under that threshold.
+- **The full range** `q > e^{√log x}` (trivial bound) is **not** built: it is optional in
+  the brief and Stage A does not use it. No primitive reduction is used.
+
+### §45.5 Obligations and honesty
+
+No obligation changes status: `siegelWalfisz_obligation` stays **open**, and nothing here
+assumes Siegel's theorem or the absence of the exceptional zero. Every result of this brief is
+unconditional and keeps `β₁` explicitly. These are classical results (GSM 203, ch. 12, Theorem 12.4),
+formalised; nothing is new. They say nothing about Sophie
+Germain primes.
+
+### §45.6 Size
+
+`Analytic/PerronShift.lean`: 1754 lines (estimate 2000–3000), 116 declarations.

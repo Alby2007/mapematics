@@ -594,6 +594,17 @@ Theorem 12.3 (`zf_case_341`, `zf_shape_*`, `zf_case_pair`,
 `ExceptionalData`), and `landau_theorem12_5` and `page_corollary12_7`.
 `Audit/ObligationAuditBrief87.lean` lists the twelve headlines.
 
+Brief 88 adds `PerronShift.lean`, unconditional. It transfers Perron's formula for
+`ψ(x, χ)` to `LFunction` (`perronPsiChi_LFunction`), fixes the exceptional data for every
+modulus (`exData`, `exData_spec`, `IsExc`, `exEps`, `exBeta`), and proves orthogonality for
+`ψ(x; q, a)` (`psiChi`, `psiAP`, `psiAP_orthogonality`); then (B4′) on the rectangle
+(`logDeriv_strip_bound`, `logDeriv_rect_bound`); the shift (`sigmaOne`, `poleP`, `shiftG`,
+`shiftH` with the singularities filled by `dslope`, `shift_identity_pt`,
+`shift_rectBoundary`), the edge bounds (`left_integral_bound`, `horiz_integral_bound`) and
+E3 (`psiChi_estimate`, `psiChi_estimate_sqrt`); and E4 (`exChar`, `exChar_inv`,
+`theorem12_4`, `log_pow_le_exp_sqrt_log`, `theorem12_4_logPower`).
+`Audit/ObligationAuditBrief88.lean` lists the eleven headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
