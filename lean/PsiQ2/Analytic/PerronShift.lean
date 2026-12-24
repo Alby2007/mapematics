@@ -1019,4 +1019,407 @@ theorem shift_rectBoundary (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) 
     · exact hpt _ (by rw [ps_re_add]) (by rw [ps_re_add]; exact hσα)
         (by rw [ps_im_add]; exact hy') (Or.inl (ps_re_add _ _))
 
+/-! ### WS3: the bounds on the edges (§42.4 Steps 4–5) -/
+
+theorem ps_norm_sub_ge_re (s p : ℂ) : |s.re - p.re| ≤ ‖s - p‖ := by
+  have := Complex.abs_re_le_norm (s - p); simpa using this
+
+theorem ps_norm_sub_ge_im (s p : ℂ) : |s.im - p.im| ≤ ‖s - p‖ := by
+  have := Complex.abs_im_le_norm (s - p); simpa using this
+
+open Classical in
+theorem ps_delta_norm_le {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) {m : ℝ} (hm : 0 < m)
+    (h : m ≤ ‖s - 1‖) : ‖(if χ = 1 then 1 / (s - 1) else 0 : ℂ)‖ ≤ 1 / m := by
+  split_ifs
+  · rw [norm_div, norm_one]; exact one_div_le_one_div_of_le hm h
+  · rw [norm_zero]; positivity
+
+theorem ps_eps_norm_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ) {m : ℝ}
+    (hm : 0 < m) (h : IsExc q χ → m ≤ ‖s - exBeta q‖) :
+    ‖exEps q χ / (s - exBeta q)‖ ≤ 1 / m := by
+  by_cases hE : IsExc q χ
+  · rw [exEps_of_isExc hE, norm_div, norm_one]; exact one_div_le_one_div_of_le hm (h hE)
+  · rw [exEps_of_not_isExc hE, zero_div, norm_zero]; positivity
+
+/-- The triangle inequality for (B4′): `‖A‖ ⩽ ‖A + d − e‖ + ‖d‖ + ‖e‖`. -/
+theorem ps_tri {A d e : ℂ} {M : ℝ} (h : ‖A + d - e‖ ≤ M) : ‖A‖ ≤ M + ‖d‖ + ‖e‖ := by
+  have h1 : A = (A + d - e) - d + e := by ring
+  calc ‖A‖ = ‖(A + d - e) - d + e‖ := by rw [← h1]
+    _ ≤ ‖(A + d - e) - d‖ + ‖e‖ := norm_add_le _ _
+    _ ≤ ‖A + d - e‖ + ‖d‖ + ‖e‖ := by linarith [norm_sub_le (A + d - e) d]
+    _ ≤ M + ‖d‖ + ‖e‖ := by linarith
+
+/-- `‖F(s)‖ = ‖L′/L(s)‖ x^{Re s}/‖s‖`. -/
+theorem psiIntegrand_norm {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {x : ℝ} (hx : 0 < x)
+    (s : ℂ) : ‖psiIntegrand χ x s‖ =
+      ‖deriv (LFunction χ) s / LFunction χ s‖ * x ^ s.re / ‖s‖ := by
+  rw [psiIntegrand, norm_div, norm_mul, norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos hx]
+
+/-- `x^u ⩽ e·x` for `u ⩽ 1 + 1/log x`, `x ⩾ 2`. -/
+theorem ps_rpow_le_ex {x u : ℝ} (hx : 2 ≤ x) (hu : u ≤ 1 + 1 / Real.log x) :
+    x ^ u ≤ Real.exp 1 * x := by
+  have hx1 : 1 < x := by linarith
+  calc x ^ u ≤ x ^ (1 + 1 / Real.log x) := Real.rpow_le_rpow_of_exponent_le hx1.le hu
+    _ = Real.exp 1 * x := by
+      rw [Real.rpow_add (by linarith), Real.rpow_one, pc_rpow_inv_log x hx1]; ring
+
+/-- **The integrand on the left edge** (§42.4 Step 5): for `s = σ₁ + it`, `|t| ⩽ T`,
+`‖F(s)‖ ⩽ K L² x^{σ₁}/√(σ₁² + t²)`. -/
+theorem left_integrand_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x T : ℝ), 2 ≤ x → 2 ≤ T → ∀ t : ℝ, |t| ≤ T →
+      ‖psiIntegrand χ x ((sigmaOne q χ T : ℂ) + t * I)‖ ≤
+        K * Real.log (q * (T + 2)) ^ 2 * x ^ sigmaOne q χ T /
+          Real.sqrt (sigmaOne q χ T ^ 2 + t ^ 2) := by
+  obtain ⟨K, hK, hB4⟩ := logDeriv_strip_bound
+  have hc := zfC1_pos
+  refine ⟨K + 15 / zfC1, by positivity, fun q _ χ x T hx hT t ht => ?_⟩
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  set L := Real.log (q * (T + 2)) with hLdef
+  have hL : 0 < L := by linarith
+  set σ₁ := sigmaOne q χ T with hσdef
+  obtain ⟨ha, hb, hE⟩ := sigmaOne_props q χ hL
+  obtain ⟨hσ9, hσ1⟩ := sigmaOne_bounds q χ hT
+  set s : ℂ := (σ₁ : ℂ) + t * I with hsdef
+  have hsre : s.re = σ₁ := ps_re_add _ _
+  have hsim : s.im = t := ps_im_add _ _
+  have h3 : 0 < zfC1 / (3 * L) := by positivity
+  have h12 : 0 < zfC1 / (12 * L) := by positivity
+  have hs1d : zfC1 / (3 * L) ≤ ‖s - 1‖ := by
+    have := ps_norm_sub_ge_re s 1
+    rw [hsre, Complex.one_re, abs_of_neg (by linarith)] at this
+    linarith
+  have hsBd : IsExc q χ → zfC1 / (12 * L) ≤ ‖s - exBeta q‖ := by
+    intro hEx
+    have := ps_norm_sub_ge_re s (exBeta q)
+    rw [hsre, Complex.ofReal_re] at this
+    exact (hE hEx).trans this
+  have hs1 : s ≠ 1 := by
+    intro h; rw [h, sub_self, norm_zero] at hs1d; linarith
+  have hex : ¬ (IsExc q χ ∧ s = exBeta q) := by
+    rintro ⟨hEx, h⟩; have := hsBd hEx; rw [h, sub_self, norm_zero] at this; linarith
+  have hY := (hB4 q χ T hT s (by rw [hsre]; exact ha) (by rw [hsre]; linarith)
+    (by rw [hsim]; exact ht) hex).2 hs1
+  have hA := ps_tri hY
+  have hd := ps_delta_norm_le χ s h3 hs1d
+  have he := ps_eps_norm_le χ s h12 hsBd
+  have e3 : 1 / (zfC1 / (3 * L)) = 3 * L / zfC1 := by field_simp
+  have e12 : 1 / (zfC1 / (12 * L)) = 12 * L / zfC1 := by field_simp
+  rw [e3] at hd; rw [e12] at he
+  have hLL : L ≤ L ^ 2 := by nlinarith
+  have hlog : ‖deriv (LFunction χ) s / LFunction χ s‖ ≤ (K + 15 / zfC1) * L ^ 2 := by
+    have : 3 * L / zfC1 + 12 * L / zfC1 = 15 / zfC1 * L := by field_simp; ring
+    have h15 : 15 / zfC1 * L ≤ 15 / zfC1 * L ^ 2 := mul_le_mul_of_nonneg_left hLL (by positivity)
+    nlinarith
+  have hxpos : 0 < x := by linarith
+  rw [psiIntegrand_norm χ hxpos, hsre, hsdef, Complex.norm_add_mul_I]
+  have hsq : 0 < Real.sqrt (σ₁ ^ 2 + t ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  rw [div_le_div_iff_of_pos_right hsq]
+  exact mul_le_mul_of_nonneg_right hlog (by positivity)
+
+/-- **The integrand on the horizontal edges** (§42.4 Step 4): for `σ₁ ⩽ Re s ⩽ α` and
+`|Im s| = T`, `‖F(s)‖ ⩽ K L² x/T`. -/
+theorem horiz_integrand_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x T : ℝ), 2 ≤ x → 5 ≤ Real.log x → 2 ≤ T → ∀ s : ℂ,
+      sigmaOne q χ T ≤ s.re → s.re ≤ 1 + 1 / Real.log x → |s.im| = T →
+      ‖psiIntegrand χ x s‖ ≤ K * Real.log (q * (T + 2)) ^ 2 * x / T := by
+  obtain ⟨K, hK, hB4⟩ := logDeriv_strip_bound
+  refine ⟨(K + 1) * Real.exp 1, by positivity, fun q _ χ x T hx hlx hT s hre hre2 him => ?_⟩
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  set L := Real.log (q * (T + 2)) with hLdef
+  have hL : 0 < L := by linarith
+  obtain ⟨ha, -, -⟩ := sigmaOne_props q χ hL
+  obtain ⟨-, hα6⟩ := ps_alpha_bounds hlx
+  have hT0 : (0 : ℝ) < T := by linarith
+  have hs1d : T ≤ ‖s - 1‖ := by
+    have := ps_norm_sub_ge_im s 1; rwa [Complex.one_im, sub_zero, him] at this
+  have hsBd : IsExc q χ → T ≤ ‖s - exBeta q‖ := by
+    intro _
+    have := ps_norm_sub_ge_im s (exBeta q); rwa [Complex.ofReal_im, sub_zero, him] at this
+  have hs1 : s ≠ 1 := by intro h; rw [h, sub_self, norm_zero] at hs1d; linarith
+  have hex : ¬ (IsExc q χ ∧ s = exBeta q) := by
+    rintro ⟨hEx, h⟩; have := hsBd hEx; rw [h, sub_self, norm_zero] at this; linarith
+  have hY := (hB4 q χ T hT s (ha.trans hre) (by linarith) him.le hex).2 hs1
+  have hA := ps_tri hY
+  have hd := ps_delta_norm_le χ s hT0 hs1d
+  have he := ps_eps_norm_le χ s hT0 hsBd
+  have hT2 : 1 / T ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hT
+  have hlog : ‖deriv (LFunction χ) s / LFunction χ s‖ ≤ (K + 1) * L ^ 2 := by nlinarith
+  have hxpos : 0 < x := by linarith
+  have hsn : T ≤ ‖s‖ := by have := Complex.abs_im_le_norm s; rwa [him] at this
+  have hxs := ps_rpow_le_ex hx hre2
+  rw [psiIntegrand_norm χ hxpos]
+  calc ‖deriv (LFunction χ) s / LFunction χ s‖ * x ^ s.re / ‖s‖
+      ≤ (K + 1) * L ^ 2 * (Real.exp 1 * x) / T := by
+        apply div_le_div₀ (by positivity) _ hT0 hsn
+        exact mul_le_mul hlog hxs (by positivity) (by positivity)
+    _ = (K + 1) * Real.exp 1 * L ^ 2 * x / T := by ring
+
+/-- `∫_{−T}^{T} dt/√(σ² + t²) = 2 arsinh(T/σ)` for `σ > 0`. -/
+theorem ps_integral_inv_sqrt {σ : ℝ} (hσ : 0 < σ) (T : ℝ) :
+    ∫ t in (-T)..T, 1 / Real.sqrt (σ ^ 2 + t ^ 2) = 2 * Real.arsinh (T / σ) := by
+  have hpos : ∀ t : ℝ, 0 < Real.sqrt (σ ^ 2 + t ^ 2) := fun t => Real.sqrt_pos.mpr (by positivity)
+  have hder : ∀ t ∈ Set.uIcc (-T) T, HasDerivAt (fun t => Real.arsinh (t / σ))
+      (1 / Real.sqrt (σ ^ 2 + t ^ 2)) t := by
+    intro t _
+    have h1 := (Real.hasDerivAt_arsinh (t / σ)).comp t ((hasDerivAt_id t).div_const σ)
+    refine HasDerivAt.congr_deriv h1 ?_
+    have hs : Real.sqrt (1 + (t / σ) ^ 2) = Real.sqrt (σ ^ 2 + t ^ 2) / σ := by
+      rw [show 1 + (t / σ) ^ 2 = (σ ^ 2 + t ^ 2) / σ ^ 2 by field_simp, Real.sqrt_div
+        (by positivity), Real.sqrt_sq hσ.le]
+    rw [hs]
+    have := hpos t
+    field_simp
+  have hcont : Continuous fun t : ℝ => 1 / Real.sqrt (σ ^ 2 + t ^ 2) :=
+    continuous_const.div (by fun_prop) (fun t => (hpos t).ne')
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder (hcont.intervalIntegrable _ _),
+    neg_div, Real.arsinh_neg]
+  ring
+
+/-- `arsinh y ⩽ log(1 + 2y)` for `y ⩾ 0`. -/
+theorem ps_arsinh_le {y : ℝ} (hy : 0 ≤ y) : Real.arsinh y ≤ Real.log (1 + 2 * y) := by
+  unfold Real.arsinh
+  have hs : Real.sqrt (1 + y ^ 2) ≤ 1 + y := by
+    rw [Real.sqrt_le_iff]; constructor <;> nlinarith
+  have hp : 0 < y + Real.sqrt (1 + y ^ 2) :=
+    add_pos_of_nonneg_of_pos hy (Real.sqrt_pos.mpr (by positivity))
+  exact Real.log_le_log hp (by linarith)
+
+/-- `∫_{−T}^{T} dt/√(σ² + t²) ⩽ 8 log T` for `σ ⩾ 1/2`, `T ⩾ 2`. -/
+theorem ps_integral_inv_sqrt_le {σ T : ℝ} (hσ : 1 / 2 ≤ σ) (hT : 2 ≤ T) :
+    ∫ t in (-T)..T, 1 / Real.sqrt (σ ^ 2 + t ^ 2) ≤ 8 * Real.log T := by
+  have hσ0 : 0 < σ := by linarith
+  rw [ps_integral_inv_sqrt hσ0]
+  have hy : 0 ≤ T / σ := by positivity
+  have h1 := ps_arsinh_le hy
+  have hTσ : T / σ ≤ 2 * T := by rw [div_le_iff₀ hσ0]; nlinarith
+  have h2 : Real.log (1 + 2 * (T / σ)) ≤ Real.log (1 + 4 * T) :=
+    Real.log_le_log (by positivity) (by linarith)
+  have h3 : Real.log (1 + 4 * T) ≤ 4 * Real.log T := by
+    rw [show (4 : ℝ) * Real.log T = Real.log (T ^ 4) by rw [Real.log_pow]; norm_num]
+    apply Real.log_le_log (by positivity)
+    have : 8 * T ≤ T ^ 4 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) hT 3]
+    nlinarith
+  linarith
+
+theorem ps_norm_two_pi : ‖(2 * (Real.pi : ℂ))‖ = 2 * Real.pi := by
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]; norm_num
+
+theorem ps_norm_two_pi_I : ‖(2 * (Real.pi : ℂ) * I)‖ = 2 * Real.pi := by
+  rw [norm_mul, ps_norm_two_pi, Complex.norm_I, mul_one]
+
+/-- **The left integral** (§42.4 Step 5): `‖(2π)⁻¹ ∫_{−T}^{T} F(σ₁ + it) dt‖ ⩽ K L² x^{σ₁} log T`. -/
+theorem left_integral_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x T : ℝ), 2 ≤ x → 2 ≤ T →
+      ‖(∫ t in (-T)..T, psiIntegrand χ x ((sigmaOne q χ T : ℂ) + t * I)) / (2 * Real.pi)‖ ≤
+        K * Real.log (q * (T + 2)) ^ 2 * x ^ sigmaOne q χ T * Real.log T := by
+  obtain ⟨K, hK, hF⟩ := left_integrand_bound
+  refine ⟨2 * K, by positivity, fun q _ χ x T hx hT => ?_⟩
+  set σ₁ := sigmaOne q χ T with hσdef
+  obtain ⟨hσ9, -⟩ := sigmaOne_bounds q χ hT
+  set C := K * Real.log (q * (T + 2)) ^ 2 * x ^ σ₁ with hC
+  have hC0 : 0 ≤ C := by positivity
+  have hsqp : ∀ t : ℝ, 0 < Real.sqrt (σ₁ ^ 2 + t ^ 2) := fun t => Real.sqrt_pos.mpr (by positivity)
+  have hcont : Continuous fun t : ℝ => C * (1 / Real.sqrt (σ₁ ^ 2 + t ^ 2)) :=
+    continuous_const.mul (continuous_const.div (by fun_prop) (fun t => (hsqp t).ne'))
+  have hI : ‖∫ t in (-T)..T, psiIntegrand χ x ((σ₁ : ℂ) + t * I)‖ ≤
+      ∫ t in (-T)..T, C * (1 / Real.sqrt (σ₁ ^ 2 + t ^ 2)) := by
+    apply intervalIntegral.norm_integral_le_of_norm_le (by linarith)
+    · refine Filter.Eventually.of_forall (fun t ht => ?_)
+      have ht' : |t| ≤ T := abs_le.mpr ⟨ht.1.le, ht.2⟩
+      have := hF q χ x T hx hT t ht'
+      rw [← hσdef] at this
+      rw [mul_one_div]; exact this
+    · exact hcont.intervalIntegrable _ _
+  rw [intervalIntegral.integral_const_mul] at hI
+  have hJ := ps_integral_inv_sqrt_le (σ := σ₁) (by linarith) hT
+  have hpi : 6 ≤ 2 * Real.pi := by linarith [Real.pi_gt_three]
+  rw [norm_div, ps_norm_two_pi, div_le_iff₀ (by linarith)]
+  have hlogT : 0 ≤ Real.log T := Real.log_nonneg (by linarith)
+  calc ‖∫ t in (-T)..T, psiIntegrand χ x ((σ₁ : ℂ) + t * I)‖ ≤ C * (8 * Real.log T) :=
+        hI.trans (mul_le_mul_of_nonneg_left hJ hC0)
+    _ ≤ 2 * C * Real.log T * 6 := by nlinarith
+    _ ≤ 2 * C * Real.log T * (2 * Real.pi) :=
+        mul_le_mul_of_nonneg_left hpi (by positivity)
+    _ = 2 * K * Real.log (q * (T + 2)) ^ 2 * x ^ σ₁ * Real.log T * (2 * Real.pi) := by
+        rw [hC]; ring
+
+/-- **The horizontal integrals** (§42.4 Step 4): with `α = 1 + 1/log x`,
+`‖(∫_{σ₁}^{α} F(u + iT) du − ∫_{σ₁}^{α} F(u − iT) du)/(2πi)‖ ⩽ K L² x/T`. -/
+theorem horiz_integral_bound : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x T : ℝ), 2 ≤ x → 5 ≤ Real.log x → 2 ≤ T →
+      ‖((∫ u in (sigmaOne q χ T)..(1 + 1 / Real.log x), psiIntegrand χ x ((u : ℂ) + T * I))
+        - (∫ u in (sigmaOne q χ T)..(1 + 1 / Real.log x), psiIntegrand χ x ((u : ℂ) - T * I)))
+          / (2 * Real.pi * I)‖ ≤ K * Real.log (q * (T + 2)) ^ 2 * x / T := by
+  obtain ⟨K, hK, hF⟩ := horiz_integrand_bound
+  refine ⟨K, hK, fun q _ χ x T hx hlx hT => ?_⟩
+  set σ₁ := sigmaOne q χ T with hσdef
+  set α := 1 + 1 / Real.log x with hαdef
+  obtain ⟨hσ9, hσ1⟩ := sigmaOne_bounds q χ hT
+  obtain ⟨hα1, hα6⟩ := ps_alpha_bounds hlx
+  have hσα : σ₁ ≤ α := by linarith
+  set C := K * Real.log (q * (T + 2)) ^ 2 * x / T with hC
+  have hC0 : 0 ≤ C := by have : 0 < T := by linarith
+                         positivity
+  have hT0 : 0 ≤ T := by linarith
+  have htop : ‖∫ u in σ₁..α, psiIntegrand χ x ((u : ℂ) + T * I)‖ ≤ C * |α - σ₁| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro u hu
+    rw [Set.uIoc_of_le hσα] at hu
+    have := hF q χ x T hx hlx hT ((u : ℂ) + T * I) (by rw [ps_re_add]; exact hu.1.le)
+      (by rw [ps_re_add]; exact hu.2) (by rw [ps_im_add, abs_of_nonneg hT0])
+    exact this
+  have hbot : ‖∫ u in σ₁..α, psiIntegrand χ x ((u : ℂ) - T * I)‖ ≤ C * |α - σ₁| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro u hu
+    rw [Set.uIoc_of_le hσα] at hu
+    have hre : ((u : ℂ) - T * I).re = u := by simp
+    have him : ((u : ℂ) - T * I).im = -T := by simp
+    have := hF q χ x T hx hlx hT ((u : ℂ) - T * I) (by rw [hre]; exact hu.1.le)
+      (by rw [hre]; exact hu.2) (by rw [him, abs_neg, abs_of_nonneg hT0])
+    exact this
+  have hlen : |α - σ₁| ≤ 1 := by rw [abs_of_nonneg (by linarith)]; linarith
+  have hpi : 2 ≤ 2 * Real.pi := by linarith [Real.pi_gt_three]
+  rw [norm_div, ps_norm_two_pi_I, div_le_iff₀ (by linarith)]
+  calc ‖(∫ u in σ₁..α, psiIntegrand χ x ((u : ℂ) + T * I)) -
+        ∫ u in σ₁..α, psiIntegrand χ x ((u : ℂ) - T * I)‖
+      ≤ C * |α - σ₁| + C * |α - σ₁| := (norm_sub_le _ _).trans (add_le_add htop hbot)
+    _ ≤ C * 2 := by nlinarith
+    _ ≤ C * (2 * Real.pi) := mul_le_mul_of_nonneg_left hpi hC0
+
+/-! ### WS3: E3 in general form -/
+
+/-- `x^{β}/β` as a real number: `xsDiv x β = x^β/β` for `x > 0`. -/
+theorem xsDiv_ofReal {x : ℝ} (hx : 0 < x) (B : ℝ) :
+    xsDiv x (B : ℂ) = ((x ^ B / B : ℝ) : ℂ) := by
+  rw [xsDiv, Complex.ofReal_div, Complex.ofReal_cpow hx.le]
+
+/-- `‖x^β/β‖ ⩽ 2 x^σ` for `1/2 ⩽ β ⩽ σ`, `x ⩾ 1`. -/
+theorem ps_xsDiv_le {x B σ : ℝ} (hx : 1 ≤ x) (hB : 1 / 2 ≤ B) (hBσ : B ≤ σ) :
+    ‖xsDiv x (B : ℂ)‖ ≤ 2 * x ^ σ := by
+  have hx0 : 0 < x := by linarith
+  have hB0 : 0 < B := by linarith
+  rw [xsDiv_ofReal hx0, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  have h1 : x ^ B ≤ x ^ σ := Real.rpow_le_rpow_of_exponent_le hx hBσ
+  rw [div_le_iff₀ hB0]
+  have : 0 ≤ x ^ σ := by positivity
+  nlinarith
+
+open Classical in
+/-- **The exceptional-term mismatch.** The residue crossed is `1_{pole} x^{β₁}/β₁`, the term in the
+statement is `ε x^{β₁}/β₁`; they differ only when `β₁ ⩽ σ₁`, where `x^{β₁}/β₁ ⩽ 2x^{σ₁}`
+(the two-edge rule). -/
+theorem exc_mismatch_le (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ} (hx : 1 ≤ x) :
+    ‖(exEps q χ - (if poleP q χ T then 1 else 0)) * xsDiv x (exBeta q)‖ ≤
+      2 * x ^ sigmaOne q χ T := by
+  have h0 : 0 ≤ 2 * x ^ sigmaOne q χ T := by positivity
+  by_cases hE : IsExc q χ
+  · rw [exEps_of_isExc hE]
+    by_cases hp : poleP q χ T
+    · simp [hp, h0]
+    · have hle : exBeta q ≤ sigmaOne q χ T := by
+        by_contra h; exact hp ⟨hE, lt_of_not_ge h⟩
+      simp only [hp, ↓reduceIte, sub_zero, one_mul]
+      exact ps_xsDiv_le hx (exBeta_ge_half hE) hle
+  · have hp : ¬ poleP q χ T := fun hp => hE hp.1
+    simp [exEps_of_not_isExc hE, hp, h0]
+
+/-- `x^{σ₁} ⩽ x^{b}` with `b = 1 − c/(3L)`. -/
+theorem ps_rpow_sigmaOne_le (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {x T : ℝ}
+    (hx : 1 ≤ x) (hT : 2 ≤ T) :
+    x ^ sigmaOne q χ T ≤ x ^ (1 - zfC1 / (3 * Real.log (q * (T + 2)))) := by
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  exact Real.rpow_le_rpow_of_exponent_le hx (sigmaOne_props q χ (by linarith)).2.1
+
+/-- The exact decomposition behind E3. -/
+theorem ps_assembly_identity (ψ Va Vs H R δ e p φ : ℂ) (hshift : Va = Vs + R + H)
+    (hR : R = δ - p * φ) :
+    ψ - δ + e * φ = (ψ - Va) + Vs + H + (e - p) * φ := by
+  rw [hshift, hR]; ring
+
+open Classical in
+/-- **E3, general form** (headline 1). For every `q ⩾ 1`, every character `χ` mod `q`,
+`log x ⩾ 5` and `T ⩾ 2`, with `L = log(q(T + 2))` and `b = 1 − c₁/(3L)`,
+`|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K (x log²x/T + log x + L² x/T + L² x^{b} log T)`.
+Here `δ_χ = 1_{χ = 1}`, `ε_χ = 1` exactly when `χ` is the exceptional character mod `q`
+(`exData q`), and `β₁ = exBeta q`. Unconditional: no Siegel-type input, and the exceptional zero is
+neither assumed absent nor bounded away from 1; `x^{b}` stands in for `x^{σ₁}` (`σ₁ ⩽ b`). -/
+theorem psiChi_estimate : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (x T : ℝ), 2 ≤ x → 5 ≤ Real.log x → 2 ≤ T →
+      ‖psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * xsDiv x (exBeta q)‖ ≤
+        K * (x * Real.log x ^ 2 / T + Real.log x + Real.log (q * (T + 2)) ^ 2 * x / T +
+          Real.log (q * (T + 2)) ^ 2 * x ^ (1 - zfC1 / (3 * Real.log (q * (T + 2)))) *
+            Real.log T) := by
+  classical
+  obtain ⟨K₀, hK₀, hP⟩ := perronPsiChi_LFunction
+  obtain ⟨K₁, hK₁, hLft⟩ := left_integral_bound
+  obtain ⟨K₂, hK₂, hHor⟩ := horiz_integral_bound
+  refine ⟨K₀ + K₁ + K₂ + 4, by linarith, fun q _ χ x T hx2 hlx hT => ?_⟩
+  have hx1 : 1 ≤ x := by linarith
+  have hxpos : 0 < x := by linarith
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hL1 := ps_L_ge_one hq1 hT
+  set L := Real.log (q * (T + 2)) with hLdef
+  set b := 1 - zfC1 / (3 * L) with hbdef
+  set σ₁ := sigmaOne q χ T with hσdef
+  set α := 1 + 1 / Real.log x with hαdef
+  set F := psiIntegrand χ x with hFdef
+  set Va := (∫ t in (-T)..T, F ((α : ℂ) + t * I)) / (2 * Real.pi) with hVa
+  set Vs := (∫ t in (-T)..T, F ((σ₁ : ℂ) + t * I)) / (2 * Real.pi) with hVs
+  set H := ((∫ u in σ₁..α, F ((u : ℂ) + T * I)) - (∫ u in σ₁..α, F ((u : ℂ) - T * I)))
+    / (2 * Real.pi * I) with hH
+  have hshift : Va = Vs + shiftRes q χ x T + H :=
+    rectBoundary_shift F σ₁ α T (shiftRes q χ x T) (shift_rectBoundary q χ hxpos hlx hT)
+  have hR : shiftRes q χ x T = (if χ = 1 then (x : ℂ) else 0) -
+      (if poleP q χ T then (1 : ℂ) else 0) * xsDiv x (exBeta q) := by
+    unfold shiftRes; split_ifs <;> ring
+  rw [ps_assembly_identity _ _ _ _ _ _ _ _ _ hshift hR]
+  have h1 : ‖psiChi χ x - Va‖ ≤ K₀ * (x * Real.log x ^ 2 / T + Real.log x) := hP q χ x T hx2 hT
+  have h2 : ‖Vs‖ ≤ K₁ * L ^ 2 * x ^ σ₁ * Real.log T := hLft q χ x T hx2 hT
+  have h3 : ‖H‖ ≤ K₂ * L ^ 2 * x / T := hHor q χ x T hx2 hlx hT
+  have h4 := exc_mismatch_le q χ (T := T) hx1
+  have hσb : x ^ σ₁ ≤ x ^ b := ps_rpow_sigmaOne_le q χ hx1 hT
+  have hlogT : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) hT
+  have hlog2 : 1 / 2 ≤ Real.log 2 := by have := Real.log_two_gt_d9; linarith
+  have hLL : 1 ≤ L ^ 2 := by nlinarith
+  have hxb0 : 0 ≤ x ^ b := by positivity
+  have hxσ0 : 0 ≤ x ^ σ₁ := by positivity
+  have hA : 0 ≤ x * Real.log x ^ 2 / T + Real.log x := by
+    have : 0 ≤ Real.log x := by linarith
+    have : 0 < T := by linarith
+    positivity
+  have hB : 0 ≤ L ^ 2 * x / T := by have : 0 < T := by linarith
+                                    positivity
+  have hC : 0 ≤ L ^ 2 * x ^ b * Real.log T := by
+    have : 0 ≤ Real.log T := by linarith
+    positivity
+  have h2' : ‖Vs‖ ≤ K₁ * (L ^ 2 * x ^ b * Real.log T) := by
+    calc ‖Vs‖ ≤ K₁ * L ^ 2 * x ^ σ₁ * Real.log T := h2
+      _ ≤ K₁ * L ^ 2 * x ^ b * Real.log T := by
+        have : 0 ≤ Real.log T := by linarith
+        gcongr
+      _ = K₁ * (L ^ 2 * x ^ b * Real.log T) := by ring
+  have h4' : 2 * x ^ σ₁ ≤ 4 * (L ^ 2 * x ^ b * Real.log T) := by
+    have : x ^ b ≤ L ^ 2 * x ^ b := le_mul_of_one_le_left hxb0 hLL
+    have : (1 / 2) * (L ^ 2 * x ^ b) ≤ L ^ 2 * x ^ b * Real.log T := by
+      have := mul_le_mul_of_nonneg_left (hlog2.trans hlogT) (by positivity : 0 ≤ L ^ 2 * x ^ b)
+      linarith
+    nlinarith
+  have h3' : ‖H‖ ≤ K₂ * (L ^ 2 * x / T) := by rw [mul_div_assoc] at h3 ⊢; nlinarith
+  calc ‖psiChi χ x - Va + Vs + H + (exEps q χ - (if poleP q χ T then 1 else 0)) *
+        xsDiv x (exBeta q)‖
+      ≤ ‖psiChi χ x - Va‖ + ‖Vs‖ + ‖H‖ +
+          ‖(exEps q χ - (if poleP q χ T then 1 else 0)) * xsDiv x (exBeta q)‖ := by
+        refine (norm_add_le _ _).trans ?_
+        gcongr
+        refine (norm_add_le _ _).trans ?_
+        gcongr
+        exact norm_add_le _ _
+    _ ≤ K₀ * (x * Real.log x ^ 2 / T + Real.log x) + K₁ * (L ^ 2 * x ^ b * Real.log T) +
+          K₂ * (L ^ 2 * x / T) + 4 * (L ^ 2 * x ^ b * Real.log T) := by linarith
+    _ ≤ (K₀ + K₁ + K₂ + 4) * (x * Real.log x ^ 2 / T + Real.log x + L ^ 2 * x / T +
+          L ^ 2 * x ^ b * Real.log T) := by nlinarith
+
 end PsiQ2
