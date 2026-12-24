@@ -109,4 +109,118 @@ theorem dyadicWeighted_ge_quant_proved :
   dyadicWeighted_ge_quant linearSieve_proved siegelWalfisz_proved
     (switchedDistribution_of_siegelWalfisz siegelWalfisz_proved)
 
+/-! ### WS2: the count -/
+
+/-- `IsAlmostPrime k` is decidable: `n ≠ 0 ∧ Ω(n) ⩽ k`. -/
+instance decidableIsAlmostPrime (k : ℕ) : DecidablePred (IsAlmostPrime k) := fun n => by
+  unfold IsAlmostPrime; infer_instance
+
+/-- The primes `p ∈ (X, 2X]` with `2p + 1` having at most two prime factors, counted with
+multiplicity. -/
+noncomputable def chenCount (X : ℕ) : ℕ :=
+  ((Finset.Ioc X (2 * X)).filter fun p => p.Prime ∧ IsAlmostPrime 2 (2 * p + 1)).card
+
+open scoped Classical in
+/-- The same, with every prime factor of `2p + 1` at least `X^{1/10}` (a real condition,
+decided classically). -/
+noncomputable def chenCountRough (X : ℕ) : ℕ :=
+  ((Finset.Ioc X (2 * X)).filter fun p => p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) ∧
+     ∀ r : ℕ, r.Prime → r ∣ 2 * p + 1 → (X : ℝ) ^ ((1 : ℝ) / 10) ≤ r).card
+
+theorem chenCountRough_le_chenCount (X : ℕ) : chenCountRough X ≤ chenCount X := by
+  unfold chenCountRough chenCount
+  apply card_le_card
+  intro p hp
+  simp only [mem_filter] at hp ⊢
+  exact ⟨hp.1, hp.2.1, hp.2.2.1⟩
+
+/-- `Ioc X (2X) = Ico (X + 1) (2X + 1)`, the window of the dyadic support. -/
+theorem Ioc_eq_Ico_succ (X : ℕ) : Finset.Ioc X (2 * X) = Finset.Ico (X + 1) (2 * X + 1) := by
+  ext p; simp only [mem_Ioc, mem_Ico]; omega
+
+/-- Each weight is at most twice the indicator of its positivity. -/
+theorem weight_le_two_ite (z y N m : ℕ) :
+    (chenWeight2 z y N m : ℝ) ≤ if (0 : ℝ) < chenWeight2 z y N m then 2 else 0 := by
+  split_ifs with h
+  · exact_mod_cast chenWeight2_le_two z y N m
+  · exact not_lt.mp h
+
+/-- The weighted sum splits over the non-exceptional and the exceptional support. -/
+theorem dyadicWeighted_split (x : ℕ) :
+    dyadicWeighted x =
+      ∑ p ∈ (dyadicSupport x).filter (fun p => p ∉ dyadicExc x),
+        (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ) +
+      ∑ p ∈ dyadicExc x, (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ) := by
+  unfold dyadicWeighted
+  rw [← sum_filter_add_sum_filter_not (dyadicSupport x) (fun p => p ∉ dyadicExc x)]
+  congr 1
+  refine sum_congr ?_ fun _ _ => rfl
+  ext p
+  simp only [mem_filter, not_not, dyadicExc]
+  tauto
+
+/-- The exceptional part is at most `2·#exceptions`. -/
+theorem sum_exc_le (x : ℕ) :
+    ∑ p ∈ dyadicExc x, (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ) ≤
+      2 * ((dyadicExc x).card : ℝ) := by
+  calc ∑ p ∈ dyadicExc x, (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ)
+      ≤ ∑ _p ∈ dyadicExc x, (2 : ℝ) := sum_le_sum fun p _ => by
+        exact_mod_cast chenWeight2_le_two _ _ _ _
+    _ = 2 * ((dyadicExc x).card : ℝ) := by rw [sum_const, nsmul_eq_mul]; ring
+
+/-- The non-exceptional support elements of positive weight. -/
+noncomputable def goodPos (x : ℕ) : Finset ℕ :=
+  ((dyadicSupport x).filter (fun p => p ∉ dyadicExc x)).filter
+    fun p => (0 : ℝ) < chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1)
+
+/-- The non-exceptional part is at most `2·#(positive weights)`. -/
+theorem sum_good_le (x : ℕ) :
+    ∑ p ∈ (dyadicSupport x).filter (fun p => p ∉ dyadicExc x),
+        (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ) ≤ 2 * ((goodPos x).card : ℝ) := by
+  calc ∑ p ∈ (dyadicSupport x).filter (fun p => p ∉ dyadicExc x),
+        (chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) : ℝ)
+      ≤ ∑ p ∈ (dyadicSupport x).filter (fun p => p ∉ dyadicExc x),
+          (if (0 : ℝ) < chenWeight2 (zN x) (yN x) (NS x) (2 * p + 1) then (2 : ℝ) else 0) :=
+        sum_le_sum fun p _ => weight_le_two_ite _ _ _ _
+    _ = 2 * ((goodPos x).card : ℝ) := by
+        rw [goodPos, ← sum_filter, sum_const, nsmul_eq_mul]; ring
+
+/-- The size condition: a prime factor of `2p + 1`, `p` in the support, is `⩾ x^{1/10}`. -/
+theorem rpow_le_of_dvd_support {x p r : ℕ} (hp : p ∈ dyadicSupport x) (hr : r.Prime)
+    (hrd : r ∣ 2 * p + 1) : (x : ℝ) ^ ((1 : ℝ) / 10) ≤ r := by
+  have hz : (x : ℝ) ^ ((1 : ℝ) / 10) ≤ zN x := Nat.le_ceil _
+  have hzr : (zN x : ℝ) ≤ r := by exact_mod_cast zN_le_of_dvd_support hp hr hrd
+  linarith
+
+open scoped Classical in
+/-- Every non-exceptional support element of positive weight is counted by
+`chenCountRough`. -/
+theorem goodPos_subset {x : ℕ} (hx : 2 ≤ x) (hN : NS x < zN x * yN x ^ 3) :
+    goodPos x ⊆
+      (Finset.Ioc x (2 * x)).filter fun p => p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) ∧
+      ∀ r : ℕ, r.Prime → r ∣ 2 * p + 1 → (x : ℝ) ^ ((1 : ℝ) / 10) ≤ r := by
+  intro p hp
+  obtain ⟨hp1, hw⟩ := mem_filter.mp hp
+  obtain ⟨hps, hpne⟩ := mem_filter.mp hp1
+  have hps' := mem_dyadicSupport.mp hps
+  refine mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega, by omega⟩, hps'.1.2.2, ?_,
+    fun r hr hrd => rpow_le_of_dvd_support hps hr hrd⟩
+  refine chenWeight2_pos_isAlmostPrime (zN_le_yN x (by omega)) hN ?_ (by omega)
+    (fun r hr hrd => zN_le_of_dvd_support hps hr hrd) ?_ (by exact_mod_cast hw)
+  · unfold NS; omega
+  · intro r hr hz hy hsq
+    exact hpne (mem_filter.mpr ⟨hps, r, mem_Ico.mpr ⟨hz, hy⟩, hr, hsq⟩)
+
+/-- **The counting lemma**: for `x ⩾ 2` with `N < z·y³`,
+`(Σ_p w(2p + 1) − 2·#exceptions)/2 ⩽ chenCountRough x`. Unconditional. -/
+theorem dyadicWeighted_sub_exc_le {x : ℕ} (hx : 2 ≤ x) (hN : NS x < zN x * yN x ^ 3) :
+    (dyadicWeighted x - 2 * ((dyadicExc x).card : ℝ)) / 2 ≤ chenCountRough x := by
+  have hsplit := dyadicWeighted_split x
+  have he := sum_exc_le x
+  have hg := sum_good_le x
+  have hc : ((goodPos x).card : ℝ) ≤ chenCountRough x := by
+    unfold chenCountRough
+    exact_mod_cast card_le_card (goodPos_subset hx hN)
+  linarith
+
 end PsiQ2.ChenCount
