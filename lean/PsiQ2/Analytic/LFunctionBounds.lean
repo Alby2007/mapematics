@@ -320,4 +320,290 @@ theorem LFunction_eq_Lps {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (h
     rw [DirichletCharacter.LFunction_eq_LSeries χ hw, LSeries_eq_Lps hχ hw]
   exact hf.eqOn_of_preconnected_of_eventuallyEq hg hpc h2 hev hs
 
+/-! ### B1: the non-principal bound, uniform in the modulus -/
+
+theorem Lps_norm_le {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
+    {s : ℂ} {σ₀ : ℝ} (hσ₀ : 0 < σ₀) (hs : σ₀ ≤ s.re) :
+    ‖Lps χ s‖ ≤ q * ‖s‖ * (1 + 1 / σ₀) := by
+  have hu := (lb_summable_rpow σ₀ hσ₀).mul_left ((q : ℝ) * ‖s‖)
+  have hb : ‖Lps χ s‖ ≤ ∑' m : ℕ, (q : ℝ) * ‖s‖ * ((m : ℝ) + 1) ^ (-σ₀ - 1) :=
+    tsum_of_norm_bounded hu.hasSum (fun m => LpsTerm_norm_le_of hχ m s hs le_rfl hσ₀)
+  rw [tsum_mul_left] at hb
+  have hq : (0 : ℝ) ≤ q * ‖s‖ := mul_nonneg (Nat.cast_nonneg q) (norm_nonneg s)
+  exact hb.trans (mul_le_mul_of_nonneg_left (lb_tsum_rpow_le σ₀ hσ₀) hq)
+
+/-- **B1.** For `σ₀ > 0` there is `K` (depending only on `σ₀`) with
+`‖L(s, χ)‖ ⩽ K q (‖s‖ + 2)` for every modulus `q ⩾ 1`, every non-principal `χ` mod `q` and every
+`s` with `Re s ⩾ σ₀`. Here `K = 1 + 1/σ₀`. -/
+theorem LFunction_norm_le_nonprincipal (σ₀ : ℝ) (hσ₀ : 0 < σ₀) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
+      ∀ s : ℂ, σ₀ ≤ s.re →
+        ‖DirichletCharacter.LFunction χ s‖ ≤ K * q * (‖s‖ + 2) := by
+  refine ⟨1 + 1 / σ₀, by positivity, fun q _ χ hχ s hs => ?_⟩
+  rw [LFunction_eq_Lps hχ (by linarith)]
+  refine (Lps_norm_le hχ hσ₀ hs).trans ?_
+  have hK : 0 ≤ 1 + 1 / σ₀ := by positivity
+  have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
+  have : (q : ℝ) * ‖s‖ ≤ q * (‖s‖ + 2) := mul_le_mul_of_nonneg_left (by linarith) hq
+  nlinarith [mul_le_mul_of_nonneg_right this hK]
+
+/-! ### The Riemann zeta function: `(s − 1)ζ(s)` on `Re s > 0` -/
+
+/-- The `m`-th term of the regularised zeta series:
+`(s−1)(m+1)^{-s} − ((m+1)^{1−s} − (m+2)^{1−s})`. -/
+noncomputable def zetaRegTerm (m : ℕ) (s : ℂ) : ℂ :=
+  (s - 1) * ((m : ℂ) + 1) ^ (-s) - (((m : ℂ) + 1) ^ (1 - s) - ((m : ℂ) + 2) ^ (1 - s))
+
+/-- `Σ_m zetaRegTerm m s`; on `Re s > 0` it equals `(s − 1)ζ(s) − 1` (`sub_one_mul_riemannZeta_eq`). -/
+noncomputable def zetaReg (s : ℂ) : ℂ := ∑' m : ℕ, zetaRegTerm m s
+
+/-- Second-order mean value bound: `‖zetaRegTerm m s‖ ⩽ ‖s − 1‖‖s‖(m+1)^{-σ-1}` for `σ ⩾ −1`. -/
+theorem zetaRegTerm_norm_le (m : ℕ) (s : ℂ) (hs : -1 ≤ s.re) :
+    ‖zetaRegTerm m s‖ ≤ ‖s - 1‖ * ‖s‖ * ((m : ℝ) + 1) ^ (-s.re - 1) := by
+  set n : ℝ := (m : ℝ) + 1 with hn
+  have hn0 : 0 < n := by positivity
+  set c : ℂ := (1 - s) * (n : ℂ) ^ (-s) with hc
+  set g : ℝ → ℂ := fun t => (t : ℂ) ^ (1 - s) - (n : ℂ) ^ (1 - s) - c * ((t : ℂ) - n) with hg
+  set C : ℝ := ‖s - 1‖ * ‖s‖ * n ^ (-s.re - 1) with hC
+  have hderiv : ∀ x ∈ Set.Icc n (n + 1), HasDerivWithinAt g
+      ((1 - s) * (x : ℂ) ^ (-s) - c) (Set.Icc n (n + 1)) x := by
+    intro x hx
+    have hx0 : 0 < x := lt_of_lt_of_le hn0 hx.1
+    have h1 := lb_hasDerivAt_cpow (1 - s) hx0
+    rw [show (1 - s) - 1 = -s by ring] at h1
+    have h2 : HasDerivAt (fun t : ℝ => c * ((t : ℂ) - n)) (c * 1) x :=
+      ((hasDerivAt_id x).ofReal_comp.sub_const (n : ℂ)).const_mul c
+    rw [mul_one] at h2
+    exact ((h1.sub_const ((n : ℂ) ^ (1 - s))).sub h2).hasDerivWithinAt
+  have hbound : ∀ x ∈ Set.Ico n (n + 1), ‖(1 - s) * (x : ℂ) ^ (-s) - c‖ ≤ C := by
+    intro x hx
+    have e : (1 - s) * (x : ℂ) ^ (-s) - c = (1 - s) * ((x : ℂ) ^ (-s) - (n : ℂ) ^ (-s)) := by
+      rw [hc]; ring
+    rw [e, norm_mul, show ‖1 - s‖ = ‖s - 1‖ from norm_sub_rev _ _]
+    have h := lb_cpow_neg_sub_le s hs hn0 hx.1
+    have hxn : x - n ≤ 1 := by linarith [hx.2]
+    have hpos : 0 ≤ ‖s‖ * n ^ (-s.re - 1) := by positivity
+    have : ‖(x : ℂ) ^ (-s) - (n : ℂ) ^ (-s)‖ ≤ ‖s‖ * n ^ (-s.re - 1) := by
+      refine h.trans ?_
+      nlinarith [hx.1]
+    rw [hC, mul_assoc]
+    exact mul_le_mul_of_nonneg_left this (norm_nonneg _)
+  have hmvt := norm_image_sub_le_of_norm_deriv_le_segment' hderiv hbound (n + 1)
+    ⟨by linarith, le_rfl⟩
+  have hgn : g n = 0 := by simp [hg]
+  have hgn1 : g (n + 1) = zetaRegTerm m s := by
+    simp only [hg, hc, zetaRegTerm, hn]
+    push_cast
+    ring_nf
+  rw [hgn, sub_zero, hgn1, show n + 1 - n = 1 by ring, mul_one] at hmvt
+  exact hmvt
+
+theorem zetaRegTerm_differentiable (m : ℕ) : Differentiable ℂ (zetaRegTerm m) := by
+  intro w
+  unfold zetaRegTerm
+  have h1 : ((m : ℂ) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+  have h2 : ((m : ℂ) + 2) ≠ 0 := by
+    have : ((m : ℂ) + 2) = ((m + 2 : ℕ) : ℂ) := by push_cast; ring
+    rw [this]; exact_mod_cast (by omega : m + 2 ≠ 0)
+  exact ((differentiableAt_id.sub_const 1).mul
+    (differentiableAt_id.neg.const_cpow (Or.inl h1))).sub
+    (((differentiableAt_const 1).sub differentiableAt_id).const_cpow (Or.inl h1) |>.sub
+      (((differentiableAt_const 1).sub differentiableAt_id).const_cpow (Or.inl h2)))
+
+theorem zetaRegTerm_norm_le_of (m : ℕ) (s : ℂ) {η R : ℝ} (hη : η ≤ s.re) (hR : ‖s‖ ≤ R)
+    (hη0 : 0 < η) : ‖zetaRegTerm m s‖ ≤ (R + 1) * R * ((m : ℝ) + 1) ^ (-η - 1) := by
+  refine (zetaRegTerm_norm_le m s (by linarith)).trans ?_
+  have h1 : ((m : ℝ) + 1) ^ (-s.re - 1) ≤ ((m : ℝ) + 1) ^ (-η - 1) :=
+    lb_rpow_mono m (by linarith)
+  have hs1 : ‖s - 1‖ ≤ R + 1 := by
+    have := norm_sub_le s 1; simp at this; linarith
+  have hR0 : 0 ≤ R := (norm_nonneg s).trans hR
+  exact mul_le_mul (mul_le_mul hs1 hR (norm_nonneg _) (by linarith)) h1 (by positivity)
+    (by positivity)
+
+theorem zetaReg_summable {s : ℂ} (hs : 0 < s.re) : Summable (fun m => zetaRegTerm m s) := by
+  refine Summable.of_norm_bounded ((lb_summable_rpow s.re hs).mul_left (‖s - 1‖ * ‖s‖)) ?_
+  intro m
+  simpa [mul_assoc] using zetaRegTerm_norm_le m s (by linarith)
+
+theorem differentiableOn_zetaReg : DifferentiableOn ℂ zetaReg {s : ℂ | 0 < s.re} := by
+  intro s0 hs0
+  have hs0' : 0 < s0.re := hs0
+  set η := s0.re / 2 with hη
+  have hη0 : 0 < η := by positivity
+  set U : Set ℂ := {w : ℂ | η < w.re} ∩ Metric.ball s0 1 with hU
+  have hUo : IsOpen U :=
+    (isOpen_lt continuous_const continuous_re).inter Metric.isOpen_ball
+  have hmem : s0 ∈ U := ⟨show η < s0.re by linarith, Metric.mem_ball_self one_pos⟩
+  have hdiff : DifferentiableOn ℂ (fun w => ∑' m : ℕ, zetaRegTerm m w) U := by
+    refine differentiableOn_tsum_of_summable_norm
+      ((lb_summable_rpow η hη0).mul_left ((‖s0‖ + 1 + 1) * (‖s0‖ + 1)))
+      (fun m => (zetaRegTerm_differentiable m).differentiableOn) hUo ?_
+    intro m w hw
+    have hwre : η ≤ w.re := le_of_lt hw.1
+    have hwR : ‖w‖ ≤ ‖s0‖ + 1 := by
+      have := hw.2
+      rw [Metric.mem_ball, dist_eq_norm] at this
+      linarith [norm_sub_norm_le w s0]
+    simpa [mul_assoc] using zetaRegTerm_norm_le_of m w hwre hwR hη0
+  exact (hdiff.differentiableAt (hUo.mem_nhds hmem)).differentiableWithinAt
+
+theorem lb_zeta_partial (s : ℂ) (N : ℕ) :
+    ∑ m ∈ Finset.range N, zetaRegTerm m s
+      = (s - 1) * ∑ m ∈ Finset.range N, ((m : ℂ) + 1) ^ (-s) - (1 - ((N : ℂ) + 1) ^ (1 - s)) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ, ih, Finset.sum_range_succ, lb_cast_succ_add_one]
+    unfold zetaRegTerm
+    ring
+
+theorem lb_cpow_succ_norm (N : ℕ) (w : ℂ) :
+    ‖((N : ℂ) + 1) ^ w‖ = ((N : ℝ) + 1) ^ w.re := by
+  have hpos : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  have e : ((N : ℂ) + 1) = (((N : ℝ) + 1 : ℝ) : ℂ) := by push_cast; ring
+  rw [e, norm_cpow_eq_rpow_re_of_pos hpos]
+
+theorem lb_zeta_tendsto {s : ℂ} (hs : 1 < s.re) :
+    Tendsto (fun N : ℕ => ∑ m ∈ Finset.range N, ((m : ℂ) + 1) ^ (-s)) atTop
+      (𝓝 (riemannZeta s)) := by
+  have hsum : Summable (fun m : ℕ => ((m : ℂ) + 1) ^ (-s)) := by
+    refine Summable.of_norm_bounded (lb_summable_rpow (s.re - 1) (by linarith)) (fun m => ?_)
+    rw [lb_cpow_succ_norm, neg_re]
+    exact le_of_eq (by ring_nf)
+  rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs]
+  have e : (fun n : ℕ => 1 / ((n : ℂ) + 1) ^ s) = (fun m : ℕ => ((m : ℂ) + 1) ^ (-s)) := by
+    funext n; rw [cpow_neg, one_div]
+  rw [e]
+  exact hsum.hasSum.tendsto_sum_nat
+
+theorem lb_cpow_one_sub_tendsto {s : ℂ} (hs : 1 < s.re) :
+    Tendsto (fun N : ℕ => ((N : ℂ) + 1) ^ (1 - s)) atTop (𝓝 0) := by
+  refine squeeze_zero_norm (fun N => le_of_eq (lb_cpow_succ_norm N (1 - s))) ?_
+  have h := lb_tendsto_rpow_succ (σ := s.re - 1) (by linarith)
+  refine h.congr (fun N => ?_)
+  congr 1; simp
+
+/-- On `Re s > 1`: `zetaReg s = (s − 1)ζ(s) − 1`. -/
+theorem zetaReg_eq_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
+    zetaReg s = (s - 1) * riemannZeta s - 1 := by
+  have h1 : Tendsto (fun N : ℕ => (s - 1) * ∑ m ∈ Finset.range N, ((m : ℂ) + 1) ^ (-s)
+      - (1 - ((N : ℂ) + 1) ^ (1 - s))) atTop (𝓝 ((s - 1) * riemannZeta s - (1 - 0))) :=
+    ((lb_zeta_tendsto hs).const_mul (s - 1)).sub (tendsto_const_nhds.sub
+      (lb_cpow_one_sub_tendsto hs))
+  rw [sub_zero] at h1
+  have h2 := (zetaReg_summable (by linarith : 0 < s.re)).hasSum.tendsto_sum_nat
+  refine tendsto_nhds_unique h2 (h1.congr (fun N => ?_))
+  rw [lb_zeta_partial]
+
+/-- For `s ≠ 1`, `LFunctionTrivChar₁ 1 s = (s − 1)ζ(s)`. -/
+theorem lb_trivChar₁_one_eq {s : ℂ} (hs : s ≠ 1) :
+    DirichletCharacter.LFunctionTrivChar₁ 1 s = (s - 1) * riemannZeta s := by
+  rw [DirichletCharacter.LFunctionTrivChar₁, Function.update_of_ne hs,
+    DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hs]
+  simp
+
+/-- `1 + zetaReg` is the entire function `LFunctionTrivChar₁ 1` on `Re s > 0`. -/
+theorem one_add_zetaReg_eq {s : ℂ} (hs : 0 < s.re) :
+    1 + zetaReg s = DirichletCharacter.LFunctionTrivChar₁ 1 s := by
+  set U : Set ℂ := {s : ℂ | 0 < s.re} with hU
+  have hUo : IsOpen U := isOpen_lt continuous_const continuous_re
+  have hf : AnalyticOnNhd ℂ (fun s => 1 + zetaReg s) U :=
+    (differentiableOn_zetaReg.const_add 1).analyticOnNhd hUo
+  have hg : AnalyticOnNhd ℂ (DirichletCharacter.LFunctionTrivChar₁ 1) U :=
+    (DirichletCharacter.differentiable_LFunctionTrivChar₁ 1).differentiableOn.analyticOnNhd hUo
+  have hpc : IsPreconnected U := (convex_halfSpace_re_gt 0).isPreconnected
+  have h2 : (2 : ℂ) ∈ U := by simp [hU]
+  have hev : (fun s => 1 + zetaReg s) =ᶠ[𝓝 (2 : ℂ)] DirichletCharacter.LFunctionTrivChar₁ 1 := by
+    have ho : IsOpen {s : ℂ | 1 < s.re} := isOpen_lt continuous_const continuous_re
+    filter_upwards [ho.mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with w hw
+    have hw1 : w ≠ 1 := by intro h; rw [h] at hw; simp at hw
+    rw [zetaReg_eq_of_one_lt_re hw, lb_trivChar₁_one_eq hw1]
+    ring
+  exact hf.eqOn_of_preconnected_of_eventuallyEq hg hpc h2 hev hs
+
+/-- `(s − 1)ζ(s) = 1 + zetaReg s` for `s ≠ 1` with `Re s > 0`. -/
+theorem sub_one_mul_riemannZeta_eq {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
+    (s - 1) * riemannZeta s = 1 + zetaReg s := by
+  rw [one_add_zetaReg_eq hs, lb_trivChar₁_one_eq hs1]
+
+theorem zetaReg_norm_le {s : ℂ} {σ₀ : ℝ} (hσ₀ : 0 < σ₀) (hs : σ₀ ≤ s.re) :
+    ‖zetaReg s‖ ≤ ‖s - 1‖ * ‖s‖ * (1 + 1 / σ₀) := by
+  have hu := (lb_summable_rpow σ₀ hσ₀).mul_left (‖s - 1‖ * ‖s‖)
+  have hb : ‖zetaReg s‖ ≤ ∑' m : ℕ, ‖s - 1‖ * ‖s‖ * ((m : ℝ) + 1) ^ (-σ₀ - 1) := by
+    refine tsum_of_norm_bounded hu.hasSum (fun m => ?_)
+    refine (zetaRegTerm_norm_le m s (by linarith)).trans ?_
+    exact mul_le_mul_of_nonneg_left (lb_rpow_mono m (by linarith)) (by positivity)
+  rw [tsum_mul_left] at hb
+  exact hb.trans (mul_le_mul_of_nonneg_left (lb_tsum_rpow_le σ₀ hσ₀) (by positivity))
+
+/-- **The Riemann zeta function.** For `σ₀ > 0` there is `K` (here `2 + 1/σ₀`) with
+`‖(s − 1)ζ(s)‖ ⩽ K (‖s‖ + 2)²` for every `s ≠ 1` with `Re s ⩾ σ₀`. -/
+theorem sub_one_mul_riemannZeta_norm_le (σ₀ : ℝ) (hσ₀ : 0 < σ₀) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ s : ℂ, s ≠ 1 → σ₀ ≤ s.re →
+      ‖(s - 1) * riemannZeta s‖ ≤ K * (‖s‖ + 2) ^ 2 := by
+  refine ⟨2 + 1 / σ₀, by positivity, fun s hs1 hs => ?_⟩
+  rw [sub_one_mul_riemannZeta_eq (by linarith) hs1]
+  have hz := zetaReg_norm_le hσ₀ hs
+  have hs1' : ‖s - 1‖ ≤ ‖s‖ + 1 := by
+    have := norm_sub_le s 1; simp at this; linarith
+  have ha : 0 ≤ ‖s‖ := norm_nonneg s
+  have hk : 0 ≤ 1 / σ₀ := by positivity
+  have hprod : ‖s - 1‖ * ‖s‖ ≤ (‖s‖ + 2) ^ 2 := by
+    nlinarith [mul_le_mul_of_nonneg_right hs1' ha]
+  have hprod0 : 0 ≤ ‖s - 1‖ * ‖s‖ := by positivity
+  calc ‖1 + zetaReg s‖ ≤ 1 + ‖zetaReg s‖ := by
+        have := norm_add_le 1 (zetaReg s); simpa using this
+    _ ≤ 1 + ‖s - 1‖ * ‖s‖ * (1 + 1 / σ₀) := by linarith
+    _ ≤ (2 + 1 / σ₀) * (‖s‖ + 2) ^ 2 := by
+        have h1 : (1 : ℝ) ≤ (‖s‖ + 2) ^ 2 := by nlinarith
+        nlinarith [mul_le_mul_of_nonneg_right hprod hk]
+
+/-! ### The principal character mod `q` -/
+
+theorem lb_euler_factor_norm_le (q : ℕ) [NeZero q] {s : ℂ} (hs : 0 ≤ s.re) :
+    ‖∏ p ∈ q.primeFactors, (1 - (p : ℂ) ^ (-s))‖ ≤ q := by
+  rw [norm_prod]
+  have hle : ∀ p ∈ q.primeFactors, ‖1 - (p : ℂ) ^ (-s)‖ ≤ (p : ℝ) := by
+    intro p hp
+    have hp2 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
+    have hp0 : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+    have hnorm : ‖(p : ℂ) ^ (-s)‖ ≤ 1 := by
+      have e : (p : ℂ) = ((p : ℝ) : ℂ) := by push_cast; rfl
+      rw [e, norm_cpow_eq_rpow_re_of_pos hp0, neg_re]
+      exact Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (by omega : 1 ≤ p))
+        (by linarith)
+    have := norm_sub_le (1 : ℂ) ((p : ℂ) ^ (-s))
+    have h2 : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+    simp at this
+    linarith
+  calc ∏ p ∈ q.primeFactors, ‖1 - (p : ℂ) ^ (-s)‖ ≤ ∏ p ∈ q.primeFactors, (p : ℝ) :=
+        Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) hle
+    _ = ((∏ p ∈ q.primeFactors, p : ℕ) : ℝ) := by push_cast; rfl
+    _ ≤ q := by
+        exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne q))
+          (Nat.prod_primeFactors_dvd q)
+
+/-- **The principal character.** For `σ₀ > 0` there is `K` (here `2 + 1/σ₀`) with
+`‖(s − 1) L(s, χ₀)‖ ⩽ K q (‖s‖ + 2)²` for every modulus `q ⩾ 1` and every `s ≠ 1` with
+`Re s ⩾ σ₀`, `χ₀` the principal character mod `q`. -/
+theorem sub_one_mul_LFunction_one_norm_le (σ₀ : ℝ) (hσ₀ : 0 < σ₀) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q] (s : ℂ), s ≠ 1 → σ₀ ≤ s.re →
+      ‖(s - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ q) s‖
+        ≤ K * q * (‖s‖ + 2) ^ 2 := by
+  obtain ⟨K, hK, hb⟩ := sub_one_mul_riemannZeta_norm_le σ₀ hσ₀
+  refine ⟨K, hK, fun q _ s hs1 hs => ?_⟩
+  have e : (s - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ q) s
+      = (∏ p ∈ q.primeFactors, (1 - (p : ℂ) ^ (-s))) * ((s - 1) * riemannZeta s) := by
+    have := DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta (N := q) hs1
+    rw [DirichletCharacter.LFunctionTrivChar] at this
+    rw [this]; ring
+  rw [e, norm_mul]
+  have h1 := lb_euler_factor_norm_le q (s := s) (by linarith)
+  have h2 := hb s hs1 hs
+  calc ‖∏ p ∈ q.primeFactors, (1 - (p : ℂ) ^ (-s))‖ * ‖(s - 1) * riemannZeta s‖
+      ≤ q * (K * (‖s‖ + 2) ^ 2) :=
+        mul_le_mul h1 h2 (norm_nonneg _) (Nat.cast_nonneg q)
+    _ = K * q * (‖s‖ + 2) ^ 2 := by ring
+
 end PsiQ2
