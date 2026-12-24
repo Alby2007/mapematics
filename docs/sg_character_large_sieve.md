@@ -9782,3 +9782,90 @@ in `{0, ±1}`, not their identification with Kronecker symbols.
 `|Σ_{n⩽y} χ(n)| ⩽ q` suffices for item 4's route at the cost of `q` in place of
 `√q log q`, harmless for `q ⩽ (log x)^A`), and the smooth Mellin pair of Exercise 7.2
 (Goldfeld). Both are recorded in the blueprint.
+
+### §41.2 Perron's formula for Dirichlet series, as built (WS2)
+
+`perronDirichlet` (`lean/PsiQ2/Analytic/PerronDirichlet.lean`) is the brief's draft statement
+unchanged; the fallback (`α = θ + 1 + 1/log x` exactly) was not needed:
+
+```
+theorem perronDirichlet (A C θ : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C) (hθ : -1 ≤ θ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ f : ℕ → ℂ,
+      (∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ C * (n:ℝ) ^ θ * (1 + Real.log n) ^ A) →
+      ∀ x T α : ℝ, 2 ≤ x → 2 ≤ T → θ + 1 + 1 / Real.log x ≤ α →
+        ‖(∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n)
+          - (∫ t in (-T)..T, LSeries f (α + t * I) * (x:ℂ) ^ ((α:ℂ) + t * I) / ((α:ℂ) + t * I))
+              / (2 * Real.pi)‖
+        ≤ K * (x ^ α * Real.log x ^ (A + 1) / T + x ^ (α - 1) * Real.log x ^ A)
+```
+
+The witness is `K = C(172·4^A + 48(4(A+1))^A + 3^A)`, chosen before `f`, `x`, `T` and `α`;
+it does not depend on `θ`.
+
+**Mapping to Theorem 7.2 (p. 71).** The book's `(1/2πi)∫_{α−iT}^{α+iT} F(s) x^s/s ds` is
+`(1/2π)∫_{−T}^{T} … dt` with `s = α + it`, the normalisation of `perronMean` (Brief 61).
+`F` is mathlib's `LSeries f`. The sum `Σ_{n⩽x}` is `Σ_{1⩽n⩽⌊x⌋}`, which includes `n = x`;
+the book's statement does the same, and the half-weight discrepancy at `n = x` is inside
+the `x^{α−1}(log x)^A` term. The hypotheses are the book's: `x, T ⩾ 2`, `θ ⩾ −1`,
+`α ⩾ θ + 1 + 1/log x`, `|f(n)| ⩽ C n^θ (log n + 1)^A` for `n ⩾ 1` (the value `f(0)` plays no
+role, since `LSeries` ignores it), and the implied constant depends on `A` and `C` only, as
+the book says.
+
+**The proof, against pp. 78–80.** The interchange of the sum and the finite integral is
+`integral_tsum_of_summable_integral_norm`, with each term's integral bounded by
+`2T x^α ‖f(n)‖ n^{−α}/α` and `Σ ‖f(n)‖ n^{−α}` summable (`pd_mean_eq_tsum`). Pointwise,
+`perron_lemma` at `y = n/x` (for `n ≠ x`) and `|1 − perronMean 1 α T| ⩽ 1` (for `n = x`)
+give `pd_diff_le`. The book's split `E₁`–`E₄` becomes three regions (`pdErr_le_regions`):
+`|n − x| ⩽ 1` (at most three terms, each `⩽ (2/x)(4 log x)^A`); `1 < |n − x| ⩽ x/2`, where
+`|log(n/x)| ⩾ |n − x|/(2x)` and the book's dyadic count is replaced by the harmonic-type sum
+`Σ_{n<M, n≠k} 1/|n − k| ⩽ 2(1 + log M)` (same order); and `|n − x| > x/2`, where
+`|log(n/x)| ⩾ 1/3` and `Σ n^{−1−δ}(1 + log n)^A ⩽ 4(2(A+1))^A δ^{−A−1}` with
+`δ = min(α − θ − 1, 1) ⩾ 1/(2 log x)`. These are derivations at the level of the book's
+proof, not citations. Nothing is adapted from an external formalisation.
+
+### §41.3 The residue lemma for rectangles, as built (WS3)
+
+`lean/PsiQ2/Analytic/RectangleResidue.lean`. `rectBoundary f z w` is mathlib's boundary
+expression (bottom, minus top, plus `I` times right, minus `I` times left), verbatim.
+
+- `rectBoundary_inv_sub`: for `p` strictly inside (`InOpenRect z w p`), the boundary integral
+  of `(s − p)⁻¹` is `2πi`. Translation to the origin, then real FTC on each side: the
+  logarithmic parts cancel and the `arctan` parts pair to `2π`.
+- `rectBoundary_pow_inv_sub`: for `j ⩾ 2` the boundary integral of `(s − p)^{−j}` is `0`, by
+  the primitive `−(s − p)^{1−j}/(j − 1)` on the edges (`rectBoundary_eq_zero_of_primitive`).
+- `rectBoundary_residue`: with `principalPart P J c s = Σ_{p∈P} Σ_{1⩽j⩽J} c(p, j)(s − p)^{−j}`,
+  the poles strictly inside, `1 ⩽ J`, and `h` continuous on the closed rectangle and
+  differentiable on the open one off a countable set, the boundary integral of
+  `principalPart P J c + h` is `2πi Σ_{p∈P} c(p, 1)`.
+- `rectBoundary_shift`: the same in the `(2π)⁻¹∫ dt` normalisation, for the rectangle
+  `[β₁, β₂] × [−T, T]`.
+- `perron_boundary_inv_of_rectBoundary`: the frozen `perron_boundary_inv` (Brief 61) recovered
+  from `rectBoundary_inv_sub` at `p = 0`, as a consistency check.
+
+**Representation of principal parts.** Explicit finite sums with coefficients
+`c : ℂ → ℕ → ℂ`, so the residue at `p` is `c(p, 1)` by definition; no meromorphic-function
+API, no general residue theorem. §41.1 item 2 found that the book's shifts meet only simple
+poles; the higher-order case is proved anyway, as the brief asked.
+
+### §41.4 Perron's formula for `ψ(x, χ)` (WS4, the stretch)
+
+`perronPsiChi` (`lean/PsiQ2/Analytic/PerronPsiChi.lean`): for every Dirichlet character `χ`
+of every modulus and `x, T ⩾ 2`, with `α = 1 + 1/log x`,
+`‖Σ_{n⩽x} χ(n)Λ(n) − (1/2π)∫_{−T}^{T} (−L′/L)(α + it, χ) x^{α+it}/(α+it) dt‖ ⩽ K(x(log x)²/T + log x)`,
+with `K = e·K₀` absolute (`K₀` the constant of `perronDirichlet` at `A = C = 1`). It is
+`perronDirichlet` at `f = χΛ`, `θ = 0`, with `x^α = e·x`, `x^{α−1} = e`, and
+`F = −L′/L` on `Re s > 1` from mathlib's `DirichletCharacter.LSeries_twist_vonMangoldt_eq`.
+No zero of any `L`-function is used.
+
+### §41.5 Audit and what is not claimed
+
+`Audit/ObligationAuditBrief84.lean` lists seven headlines (`perronDirichlet`,
+`rectBoundary_inv_sub`, `rectBoundary_pow_inv_sub`, `rectBoundary_residue`,
+`rectBoundary_shift`, `perron_boundary_inv_of_rectBoundary`, `perronPsiChi`), each with no
+premises; no existing baseline line changes. `siegelWalfisz_obligation` stays **open**.
+Everything in this brief is unconditional complex analysis of general Dirichlet series and
+explicit functions: nothing about the distribution of primes follows from it by itself, it
+is a formalisation of textbook material and not new, and nothing here is about Sophie
+Germain primes. `gen_endpoints` gets no new row: it maps endpoints of the Chen and
+Bombieri–Vinogradov chains, and these are analytic lemmas on the way to one.
+

@@ -1145,6 +1145,16 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5al Bridge note (2026-12-24, Brief 84)
+
+Brief 84 begins the proof of `siegelWalfisz_obligation`, the only open input of the Chen
+route (`docs/ENDPOINTS.md`). The source is extracted at the page (§41.1 of
+`docs/sg_character_large_sieve.md`), the blueprint is `docs/siegel_walfisz_plan.md`, and its
+first stage is machine-checked and unconditional: Perron's formula for Dirichlet series
+(`perronDirichlet`), the residue lemma for rectangles (`rectBoundary_residue`), and Perron's
+formula for `ψ(x, χ)` (`perronPsiChi`). Nothing about primes follows from these by
+themselves; the obligation stays open. Pointer note only.
+
 ### 4.5ak Bridge note (2026-12-24, Brief 83)
 
 Brief 83 tidies the records after the linear sieve and surveys the last input of the

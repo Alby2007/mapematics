@@ -549,6 +549,20 @@ removable singularity peeled off as its own construction, the horizontal
 and vertical boundary estimates segment by segment, and arctan elementary
 calculus; no prime content, unconditional.
 
+Brief 84 adds three files under `Analytic/`, all unconditional and without
+prime content. `PerronDirichlet.lean` proves `perronDirichlet`, Perron's
+formula for Dirichlet series (Koukoulopoulos' Theorem 7.2), from
+`perron_lemma`: the interchange of sum and integral, the pointwise bound, and
+the three-region error sum (the `pd`-prefixed lemmas). `RectangleResidue.lean`
+defines `rectBoundary` (mathlib's boundary expression) and `principalPart`,
+and proves the simple-pole value `2πi`, the vanishing for poles of order
+`j ⩾ 2`, the residue lemma `rectBoundary_residue`, the shift form
+`rectBoundary_shift`, and the consistency check
+`perron_boundary_inv_of_rectBoundary`. `PerronPsiChi.lean` proves
+`perronPsiChi`, the case `f = χΛ` against `−L′/L`; it imports
+`Mathlib.NumberTheory.LSeries.Dirichlet`. `Audit/ObligationAuditBrief84.lean`
+lists the seven headlines for the obligation audit.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

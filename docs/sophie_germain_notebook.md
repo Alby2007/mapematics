@@ -3028,6 +3028,28 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 84 — Siegel–Walfisz, part 1: Perron's formula for Dirichlet series and the residue lemma
+
+**Unconditional, and `siegelWalfisz_obligation` stays open.** The proof of the
+Siegel–Walfisz theorem has begun; its first stage is machine-checked:
+- `perronDirichlet` (`Analytic/PerronDirichlet.lean`): Koukoulopoulos' Theorem 7.2, Perron's
+  formula for a Dirichlet series with coefficients `|f(n)| ⩽ C n^θ (1 + log n)^A`, with the
+  explicit constant `C(172·4^A + 48(4(A+1))^A + 3^A)`, uniform in `f`, `x`, `T` and `α`;
+- `rectBoundary_residue` and `rectBoundary_shift` (`Analytic/RectangleResidue.lean`): the
+  residue lemma for rectangles, principal parts as explicit finite sums;
+- `perronPsiChi` (`Analytic/PerronPsiChi.lean`, the stretch): Perron's formula for
+  `ψ(x, χ)` against `−L′/L`, every character, absolute constant.
+
+The honesty frame: these are inequalities and identities about general Dirichlet series and
+explicit functions, and nothing about the distribution of primes follows from them by
+themselves. They formalise textbook material and are not new. The Siegel–Walfisz theorem
+is classical and its constant is ineffective; nothing here is about Sophie Germain primes,
+and the Brun survivor bound remains the only unconditional lower-bound result.
+
+Also in this brief: the source at the page (§41.1 of `sg_character_large_sieve.md`) and the
+blueprint `docs/siegel_walfisz_plan.md` (Briefs 85–90 proposed). Audit: seven headlines in
+`Audit/ObligationAuditBrief84.lean`, no premises, no existing baseline line changed.
+
 ## Brief 83 — tidy-up after the linear sieve, and a survey for Siegel–Walfisz
 
 **No mathematical claim changes.** One registered obligation is proved outright:

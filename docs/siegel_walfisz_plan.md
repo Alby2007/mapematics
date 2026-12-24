@@ -2,8 +2,11 @@
 
 **Status (Brief 84):** `siegelWalfisz_obligation` is **open**. It is the only named
 hypothesis of the current Chen endpoint for `2p + 1` and of the Bombieri–Vinogradov
-theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 builds Stage P below (Perron's formula for
-Dirichlet series and the residue lemma on rectangles); nothing in it is about primes.
+theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 built Stage P below, machine-checked and
+unconditional: P1–P5 as `perronDirichlet` (`Analytic/PerronDirichlet.lean`) and the
+rectangle residue lemma (`Analytic/RectangleResidue.lean`), and the stretch P6 as
+`perronPsiChi` (`Analytic/PerronPsiChi.lean`); see §41.2–§41.4 of
+`sg_character_large_sieve.md`. Nothing in it is about primes. Brief 85 starts Stage B.
 
 This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
 (Koukoulopoulos), with the source extracted at the page in §41.1 of
