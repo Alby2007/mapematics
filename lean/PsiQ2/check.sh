@@ -159,6 +159,8 @@ fi
 
 echo "== checking documentation links =="
 python3 ../tools/check_doc_links.py
+echo "== checking the records against the baseline =="
+python3 ../tools/check_records.py
 echo "== checking the endpoint map against the baseline =="
 python3 ../tools/gen_endpoints.py --check
 

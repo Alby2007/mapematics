@@ -39,19 +39,18 @@ In brief:
   Vaughan's identity with Corollary 26.7, and the type-I bounds (Theorem 26.2,
   Corollary 26.3). The case `κ = 0` of Koukoulopoulos' Theorem 13.2, through
   his Exercise 14.8.
+- **Unconditional, the linear sieve.** The linear sieve (GSM 203 p. 202,
+  Iwaniec's beta sieve at `κ = 1`), registered as `linearSieve_obligation`, is
+  proved in the library (`linearSieve_proved`, Briefs 77–82). It is a known
+  theorem, formalised.
 - **Conditional.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which is not proved here
-  and is ineffective. Three of the
-  Chen chain's distribution obligations for `2p + 1` now follow from
-  Siegel–Walfisz; the chain still assumes the linear sieve (the missing
-  span) and the switched-sums distribution (non-concentration is proved,
-  its instance being degenerate). Conditional on Siegel–Walfisz,
+  and is ineffective. Conditional on Siegel–Walfisz,
   infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`: a known result, far
   weaker than Chen's theorem, and the project's first lower bound for
   primes rather than sieve survivors. Chen's constant comparison is
-  machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, but by itself
-  it does not prove the weighted sum positive, since the linear sieve and the
-  switched sums are still needed. The linear sieve, registered as a single named
+  machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, and by itself
+  it does not prove the weighted sum positive. The linear sieve, registered as a single named
   obligation faithful to GSM 203 p. 202, is now proved in the library
   (`linearSieve_proved`). Chen's argument for `2p + 1` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which is not proved here

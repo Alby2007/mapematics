@@ -1091,6 +1091,8 @@ note only.
 
 ### 4.5ab Bridge note (2026-12-23, Brief 74)
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 Brief 74 registered the linear sieve as one named obligation,
 `linearSieve_obligation`, faithful to GSM 203 p. 202, and did not prove it.
 With it and `siegelWalfisz_obligation`, the main term `S₁` and the
@@ -1105,6 +1107,8 @@ Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §31. Pointer note only.
 
 ### 4.5ac Bridge note (2026-12-23, Brief 75)
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 Brief 75 registered the switched distribution in the form the switched sieve
 consumes, `switchedDistribution_obligation`, and did not prove it. With it,
@@ -1122,6 +1126,8 @@ lower-bound result. Details: `docs/sg_character_large_sieve.md` §32. Pointer
 note only.
 
 ### 4.5ad Bridge note (2026-12-23, Brief 76)
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 Brief 76 derived the switched distribution from Siegel–Walfisz
 (`switchedDistribution_of_siegelWalfisz`): the switched weights factor exactly
@@ -1154,6 +1160,8 @@ Sophie Germain primes. Details: §39. Pointer note only.
 
 ### 4.5ai Bridge note (2026-12-23, Brief 81)
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 Brief 81 is the fifth stage of the proof of the linear sieve. The main terms of
 Rosser's sieve are machine-checked, unconditionally (`LinearSieveMain.lean`):
 `G⁺ = V(z) + Σ_{n odd} T_n` and `G⁻ = V(z) − Σ_{n even} T_n`, the recursion for
@@ -1166,6 +1174,8 @@ endpoint for `2p + 1` is still conditional on both. Nothing here is new, and
 nothing here is about Sophie Germain primes. Details: §38. Pointer note only.
 
 ### 4.5ah Bridge note (2026-12-23, Brief 80)
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 Brief 80 is the fourth stage of the proof of the linear sieve. The constant of
 the integral system is machine-checked, unconditionally, to be `A = 2e^γ`,
@@ -1180,6 +1190,8 @@ nothing here is about Sophie Germain primes. Details: §37. Pointer note only.
 
 ### 4.5ag Bridge note (2026-12-23, Brief 79)
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 Brief 79 is the third stage of the proof of the linear sieve. The series
 `𝔽 = 1 + Σ_{n odd} f_n` and `𝕗 = 1 − Σ_{n even} f_n` of Bordignon–Johnston–
 Starichkova are machine-checked, unconditionally, to converge, to be
@@ -1191,6 +1203,8 @@ still conditional on both. Nothing here is new, and nothing here is about
 Sophie Germain primes. Details: §36. Pointer note only.
 
 ### 4.5af Bridge note (2026-12-23, Brief 78)
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 Brief 78 is the second stage of the proof of the linear sieve. For `h` and `H`
 of Bordignon–Johnston–Starichkova, the bounds `h(s − 1) ⩽ (4e/3)h(s)` and
@@ -1205,6 +1219,8 @@ here is new, and nothing here is about Sophie Germain primes. Details: §35.
 Pointer note only.
 
 ### 4.5ae Bridge note (2026-12-23, Brief 77)
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 Brief 77 began the proof of the linear sieve. The named source (Motohashi's
 TIFR lectures) could not be downloaded, so the sources are arXiv papers:

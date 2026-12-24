@@ -86,7 +86,8 @@ Sizes are Lean line estimates; "risk" is the main way a brief could stall.
     This part is conditional on Siegel–Walfisz.
 - **Endpoints:**
   - `nonConcentration_obligation_holds : nonConcentration_obligation`;
-  - the Chen endpoint restated with three hypotheses,
+  - the Chen endpoint restated with three hypotheses (superseded: the endpoint now
+    assumes Siegel–Walfisz alone, Brief 82),
     `[siegelWalfisz_obligation, almostPrimeDistribution_obligation,
     chenL3MissingSpan]`;
   - the Mertens and density lemmas.
@@ -177,7 +178,8 @@ Sizes are Lean line estimates; "risk" is the main way a brief could stall.
   - This brief should open with an extraction-only workstream that checks
     each L2 field against its [MS2017] counterpart. It should stop if one
     does not match.
-- **Option B (later arc).** Formalise the beta sieve itself to discharge
+- **Option B (later arc; done in Briefs 77–82 by Rosser's sieve, see
+  `docs/linear_sieve_plan.md`).** Formalise the beta sieve itself to discharge
   `linearSieve_obligation`. Friedlander–Iwaniec ch. 11 must be opened and
   extracted first; it was not opened in Brief 71. This is likely several
   briefs and is not needed for the conditional endpoint.
@@ -356,7 +358,8 @@ Brief 76 carried out Brief 76's task above.
   gives infinitely many primes `p` with `2p + 1` a `P₂`, assuming
   `linearSieve_obligation` and `siegelWalfisz_obligation` only.
 
-**What remains** is the two classical theorems themselves: the linear sieve
+*(Brief 76 record, superseded by Brief 82: the linear sieve is now proved; see
+"Final status (Brief 82)" below.)* **What remained** was the two classical theorems themselves: the linear sieve
 (the Jurkat–Richert theorem, registered as `linearSieve_obligation`) and the
 Siegel–Walfisz theorem (`siegelWalfisz_obligation`). Neither is proved here,
 and Siegel–Walfisz is ineffective. This is the analogue of Chen's theorem for

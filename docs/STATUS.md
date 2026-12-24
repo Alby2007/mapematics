@@ -118,8 +118,9 @@ about primes by itself.
 - `chenMargin_ge` (`SophieGermain/LowerBound/ChenMargin.lean`):
   `M(1/1000) ⩾ 1/100`, where `M(ε)` is the combination of linear-sieve function
   values of [MS2017] Appendix A, normalised by `2e^γ`. By itself it does **not**
-  prove Chen's weighted sum positive: the linear sieve and the switched sums are
-  still needed. With it: `chenDelta1_eq`, `chenDelta2_eq` (the densities as
+  prove Chen's weighted sum positive. (At Brief 73 the linear sieve and the
+  switched sums were still needed; the switched distribution followed from
+  Siegel–Walfisz in Brief 76 and the linear sieve was proved in Brief 82.) With it: `chenDelta1_eq`, `chenDelta2_eq` (the densities as
   single integrals) and the four identities checking the closed forms against
   the sieve-function system.
 
@@ -257,8 +258,14 @@ exceptions (Brief 75).** Unconditional.
 
 The named hypotheses each theorem assumes, exactly as the baseline lists them.
 
+Several rows are endpoints of earlier routes that later briefs superseded; they
+keep their recorded premises. Which endpoint is current, and by what each
+superseded one was replaced, is generated from the baseline in
+`docs/ENDPOINTS.md`.
+
 | theorem | file (under `SophieGermain/`) | assumes |
 |---|---|---|
+| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (current Chen endpoint) | `LowerBound/LinearSieveProof.lean` | `siegelWalfisz_obligation` |
 | `bombieriVinogradov_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
 | `corollary13_4_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
 | `theorem13_2_obligation_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
@@ -332,7 +339,9 @@ chain also has a three-hypothesis form
 (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched`), as
 `nonConcentration_obligation` is proved.
 
-**The main and small terms of Chen's sum (Brief 74).** The linear sieve is
+**The main and small terms of Chen's sum (Brief 74).** *Superseded in part by
+Brief 82, which proves the linear sieve; the endpoints below are frozen and keep
+`linearSieve_obligation` as a recorded premise.* The linear sieve is
 registered as one named obligation, `linearSieve_obligation`, faithful to
 GSM 203 p. 202; it is not proved. With it and Siegel–Walfisz:
 - `chenMain_lower` bounds the main term `S₁` below by
@@ -346,7 +355,8 @@ The audit lists exactly these two hypotheses for all three. These are
 standard textbook steps, and by themselves they are not a positive
 Chen-weighted count.
 
-**Chen's argument for `2p + 1`, end to end (Brief 75).** The switched
+**Chen's argument for `2p + 1`, end to end (Brief 75).** *Superseded by
+Briefs 76 and 82: the endpoint now assumes Siegel–Walfisz alone.* The switched
 distribution is registered as `switchedDistribution_obligation`, in the form
 the switched sieve consumes; it is not proved, and Brief 76 is to derive it
 from Siegel–Walfisz. With it, the linear sieve and Siegel–Walfisz:
@@ -363,7 +373,8 @@ here. This is the analogue of Chen's theorem for `2p + 1`, a known result,
 formalised along the textbook argument; it is not about Sophie Germain primes.
 The older `P₂` chains of §2 (through `chenL3MissingSpan`) are unchanged.
 
-**Chen's argument for `2p + 1` on two named hypotheses (Brief 76).**
+**Chen's argument for `2p + 1` on two named hypotheses (Brief 76).** *Superseded
+by Brief 82, which proves the linear sieve.*
 `switchedDistribution_of_siegelWalfisz` derives the switched distribution from
 Siegel–Walfisz: the switched weights factor exactly as a convolution `α ∗ β`
 (`α` bounded, supported in `[x^{2/5}, 7x^{2/3}]`; `β` the primes `⩾ x^{1/10}`),
@@ -425,7 +436,7 @@ The registering brief is the commit that introduced the definition.
 | `characterLargeSieve_obligation` | `CharacterObligations.lean` | 51 | proved | the primitive-character large sieve (Jameson LS3.17 shape) |
 | `additiveToCharacterTransfer_obligation` | `CharacterObligations.lean` | 51 | proved | additive large sieve ⇒ character form |
 | `conductorReorganization_obligation` | `CharacterObligations.lean` | 51 | proved | regrouping characters by conductor |
-| `gaussSumNormPrimitive_obligation` | `CharacterObligations.lean` | 51 | open | `‖τ(χ)‖ = √q` for primitive `χ`; the transfer uses mathlib's theorem instead, so nothing needs this `Prop` |
+| `gaussSumNormPrimitive_obligation` | `CharacterObligations.lean` | 51 | proved | `‖τ(χ)‖ = √q` for primitive `χ`; proved in Brief 83 by `gaussSumNormPrimitive_proved` (`GaussSumNorm.lean`, no premises), which applies mathlib's `DirichletCharacter.norm_gaussSum_stdAddChar`; the transfer already used that theorem, so no headline needed this `Prop` |
 | `bilinearDistribution_obligation` | `CharacterObligations.lean` | 51 | open | Harper's Proposition 7.4 shape |
 | `coprimeVarianceLargeSieve_obligation` | `CoprimeVarianceObligation.lean` | 56 | proved | Harper's Theorem 7.2 part 1 |
 | `wellFactorableBV_obligation` | `AnalyticObligations.lean` | 48 | reduced | [MS2017] Hypothesis 6.3(1), well-factorable BV at level `x^{1/2−ε}`; implied by `siegelWalfisz_obligation` (Brief 71) |
@@ -461,7 +472,7 @@ is open.
 ## 4. The paper map
 
 The numbered results of `paper/Sophie Germain primes and the arithmetic input.md`
-(tag `brief-74`) with the declaration that backs each and the named
+(version 46, committed in Brief 83's T0, through Theorem 40) with the declaration that backs each and the named
 hypotheses it assumes. Differences of substance between the paper's wording
 and the Lean statement are listed for the reviewer in §24.2 of
 `docs/sg_character_large_sieve.md`.
@@ -487,7 +498,7 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 17 | `chenWeight2_pos_length_le_two` | none |
 | Theorem 18 | `chenExceptions_card_le` | none |
 | Theorem 19 | `chenWitness_numerology_pointwise`, `chen_exception_dominance_witnessed` | none |
-| conditional chain (§8) | `exists_prime_almostPrime_two_mul_add_one_of_chenInput`, `…_of_L4_and_gap` | `ChenWeightedSieveInput`; `chenL3MissingSpan` and `ChenDistributionInputs` |
+| conditional chain (§8, superseded by Theorems 38–40) | `exists_prime_almostPrime_two_mul_add_one_of_chenInput`, `…_of_L4_and_gap` | `ChenWeightedSieveInput`; `chenL3MissingSpan` and `ChenDistributionInputs` |
 | Theorem 20 | `large_sieve_inequality`, `large_sieve_inequality_uniform` | none |
 | Theorem 21 | `characterLargeSieve_holds`, `characterLargeSieve_primary` | none |
 | Theorem 22 | `coprimeVarianceLargeSieve_holds` | none |
@@ -505,16 +516,16 @@ and the Lean statement are listed for the reviewer in §24.2 of
 | Theorem 34 | `fundamental_lemma_lower`, with `sum_prime_reciprocal_Ioc_le`, `prod_inv_one_sub_le` and `prod_one_sub_ge` | none |
 | Theorem 35 | `chenType_positiveCount_of_siegelWalfisz`, `exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 | Theorem 36 | `chenMargin_ge`, `chenMargin_pos`, with `chenDelta1_eq` and `chenDelta2_eq` | none |
-| Theorem 37 | `chenMain_lower`, `chenSmall_upper`, `chenMainSmall_combined`, with `two_chenMargin_eq` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)) |
-| Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)) |
-| (Brief 77, not yet in the paper) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` | none |
-| (Brief 78, not yet in the paper) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` | none |
-| (Brief 80, not yet in the paper) | `qfun_one_eq`, `Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` | none |
-| (Brief 81, not yet in the paper) | `rosserG_upper_eq`, `rosserG_lower_eq`, `Tn_succ`, `Tn_one_eq`, `partial_summation`, `sum_tauSeq_le`, `Tn_le`, `rosserG_upper_le`, `rosserG_lower_ge` | none |
-| (Brief 82, not yet in the paper) | `linearSieve_proved`, with `hdim_of_axiom2`, `rosserRem_smallSeq_le` and the four cases `eventually_upper`, `eventually_upper_one`, `eventually_lower`, `eventually_lower_two` | none |
-| (Brief 82, not yet in the paper) | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` | `siegelWalfisz_obligation` (Hypothesis (SW)) |
-| (Brief 79, not yet in the paper) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` | none |
-| (Brief 76, not yet in the paper) | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation` |
+| Theorem 37 | `chenMain_lower`, `chenSmall_upper`, `chenMainSmall_combined`, with `two_chenMargin_eq` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)); (LS) is proved by Theorem 40 |
+| Theorem 38 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve`, with `switched_upper_normalised`, `switchedMass_le` and `chenMarginD_ge` | `linearSieve_obligation` (Hypothesis (LS)), `siegelWalfisz_obligation` (Hypothesis (SW)), `switchedDistribution_obligation` (Hypothesis (SD)); superseded by Theorems 39 and 40 |
+| Theorem 39 | `switchedDistribution_of_siegelWalfisz` and `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz`, with `sum_norm_apDiscrepancy_windowConv_le` (no hypothesis) and `primeCharSum_small_of_siegelWalfisz` | `siegelWalfisz_obligation`; the endpoint `linearSieve_obligation`, `siegelWalfisz_obligation`, superseded by Theorem 40 |
+| the proof of (LS), §8 before Theorem 40 (Rosser's weights) | `rosserLower_sandwich`, `rosserUpper_sandwich`, `siftedSum_le_rosser`, `siftedSum_ge_rosser` (Brief 77) | none |
+| the proof of (LS) (the functions `f_n`) | `Hfn_le`, `Hfn_three_le`, `hfn_sub_one_le`, `fn_eq_zero`, `fn_le_of_odd`, `fn_le_of_even`, `fn_summable_and_tsum_le` (Brief 78) | none |
+| the proof of (LS) (`𝔽`, `𝕗`, `𝕗(2) = 0`) | `FF_continuousOn`, `ff_continuousOn`, `abs_FF_sub_one_le`, `abs_ff_sub_one_le`, `mul_FF_eq_Aconst`, `mul_FF_eq_integral`, `mul_ff_eq_integral`, `tendsto_sq_mul_FF_sub_one`, `tendsto_sq_mul_ff_sub_one`, `ff_two_eq_zero` (Brief 79) | none |
+| the proof of (LS) (`A = 2e^γ`, the identification) | `qfun_one_eq`, `Aconst_eq_two_exp_eulerMascheroni`, `FF_eq_sieveF0`, `ff_eq_sieveSmallF0` (Brief 80) | none |
+| the proof of (LS) (the main terms, `C = 29600`) | `rosserG_upper_eq`, `rosserG_lower_eq`, `Tn_succ`, `Tn_one_eq`, `partial_summation`, `sum_tauSeq_le`, `Tn_le`, `rosserG_upper_le`, `rosserG_lower_ge` (Brief 81) | none |
+| Theorem 40 | `linearSieve_proved`, with `hdim_of_axiom2`, `rosserRem_smallSeq_le` and the four cases `eventually_upper`, `eventually_upper_one`, `eventually_lower`, `eventually_lower_two` (Brief 82) | none |
+| Theorem 40, consequence | `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (Brief 82) | `siegelWalfisz_obligation` (Hypothesis (SW)) |
 
 ## 5. What is not claimed
 
@@ -524,17 +535,19 @@ and the Lean statement are listed for the reviewer in §24.2 of
   about bounded almost-primes.
 - The Chen chain is conditional throughout. Even the weaker positive count
   and the `Ω(2p + 1) ⩽ 7` infinitude of Brief 72 assume Siegel–Walfisz, which
-  is not proved here; they are far weaker than Chen's theorem. The chain to
-  the almost-prime (`P₂`) statement additionally assumes the switched-sums
-  distribution (`almostPrimeDistribution_obligation`) and the linear-sieve
-  span (`chenL3MissingSpan`), both open, and no positive Chen-weighted count
-  is proved.
+  is not proved here; they are far weaker than Chen's theorem. The older chain
+  to the almost-prime (`P₂`) statement (Briefs 48–72) additionally assumes the
+  switched-sums distribution (`almostPrimeDistribution_obligation`) and the
+  linear-sieve span (`chenL3MissingSpan`), both open; that route is superseded
+  by the dyadic chain of Briefs 75–82, whose endpoint assumes Siegel–Walfisz
+  alone.
 - The main- and small-term bounds of Brief 74 take the linear sieve
   (`linearSieve_obligation`) as a premise, as well as Siegel–Walfisz. Since
   Brief 82 the linear sieve is proved (`linearSieve_proved`), so they hold on
   Siegel–Walfisz alone, which is not proved here. They are not a positive
   Chen-weighted count.
-- The `P₂` endpoint of Brief 75 for `2p + 1` assumes the linear sieve,
+- (Superseded by Briefs 76 and 82; kept as the record.) The `P₂` endpoint of
+  Brief 75 for `2p + 1` assumes the linear sieve,
   Siegel–Walfisz and the switched distribution
   (`switchedDistribution_obligation`), none of which is proved here. It is the
   analogue of Chen's theorem for `2p + 1`, a known result formalised; it says

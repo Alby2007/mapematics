@@ -639,7 +639,8 @@ theorem for multiplicative functions).  It proves the frozen
 dividing `n₀`).  The endpoints are `corollary13_4_of_theorem13_2` and
 `bombieriVinogradov_of_theorem13_2_and_siegelWalfisz`, **conditional** on
 `theorem13_2_obligation` and `siegelWalfisz_obligation`, neither proved;
-Corollary 13.4 is reduced, not discharged.
+Corollary 13.4 is reduced, not discharged. (Superseded by Brief 70:
+`theorem13_2_obligation` follows from Siegel–Walfisz, `MoebiusPNT.lean`.)
 
 `MeanValueElementary.lean` (Brief 69) is elementary and unconditional. It
 defines `Λ_f` (`lamF`), `τ_f` (`tauF`), `τ_k` (`tauK`) and `r_f` (`remF`) with
@@ -648,7 +649,8 @@ constant linear in `M` (`exercise14_8_linear`, and `exercise14_8_linear_of_le`
 for every `k ⩾ 1`) by strong induction for `τ_f` and the transfer through
 `f = τ_f ∗ r_f`. It proves the case `κ = 0` of `theorem13_2_obligation`
 (`theorem13_2_kappa_zero`), with `theorem13_2_obligation_iff` splitting the
-obligation into its cases `κ = 0` and `κ = −1`. The obligation stays open.
+obligation into its cases `κ = 0` and `κ = −1`. The obligation stays open
+(Brief 69; Brief 70 reduces it to Siegel–Walfisz).
 
 `MoebiusPNT.lean` (Brief 70) proves `pntLogPowerError` (the Prime Number
 Theorem with log-power error for mathlib's `Chebyshev.psi`) from

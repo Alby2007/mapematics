@@ -1,6 +1,9 @@
 # The linear sieve: the plan (Brief 77 onward)
 
-**Status (Brief 77):** `linearSieve_obligation` is **open**. Brief 77 formalised
+**Status (Brief 82): complete.** `linearSieve_obligation` is **proved**
+(`linearSieve_proved`); see "Status: complete (Brief 82)" below. The rest of this
+paragraph is the Brief 77 record. *Status (Brief 77):* `linearSieve_obligation` was
+**open**. Brief 77 formalised
 Rosser's weights and their sandwich property, unconditionally, and wrote the
 blueprint. The full blueprint, with the sources and their pages, is §34.2 of
 `docs/sg_character_large_sieve.md`. The sources are in §34.1.

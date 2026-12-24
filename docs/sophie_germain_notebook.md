@@ -2906,6 +2906,8 @@ All declarations are in `lean/PsiQ2/SophieGermain/LowerBound/ChenMargin.lean`.
 
 ## Brief 74 — the linear sieve as one named textbook theorem, and the main and small terms of Chen's sum
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 **Conditional on `linearSieve_obligation` and `siegelWalfisz_obligation`, the
 main term and the small-prime correction of Chen's sum for `2p + 1` are
 bounded with the constants of Brief 73's margin:**
@@ -2944,6 +2946,8 @@ Files:
   - No status changed.
 
 ## Brief 75 — the switched sums, and the dyadic Chen chain: a `P₂` endpoint for `2p + 1` from named hypotheses
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 **Conditional on `linearSieve_obligation`, `siegelWalfisz_obligation` and
 `switchedDistribution_obligation`, there are infinitely many primes `p` with
@@ -2985,6 +2989,8 @@ Files:
   - No existing status changed.
 
 ## Brief 76 — the switched distribution from Siegel–Walfisz: Chen's argument for `2p + 1` on two named hypotheses
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 **Conditional on `linearSieve_obligation` and `siegelWalfisz_obligation`, there
 are infinitely many primes `p` with `2p + 1` a product of at most two primes**
@@ -3051,6 +3057,8 @@ Files:
 
 ## Brief 81 — the linear sieve, part 5: the main terms `G±` against `V(z)·(𝔽 + Cε)` and `V(z)·(𝕗 − Cε)`
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 **Unconditional: for a finite set `P` of primes below `z`, a density `0 ⩽ δ < 1` with
 the `(1 + ε)` dimension condition and `0 ⩽ ε ⩽ 1/150`,
 `G⁺ ⩽ V(z)(𝔽(s) + 29600ε)` for `s ⩾ 1` and `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)` for `s ⩾ 2`**
@@ -3082,6 +3090,8 @@ Files:
   deliverable, all with no premises. No status changed.
 
 ## Brief 80 — the linear sieve, part 4: the constant `A = 2e^γ`, and the match with the registered closed forms
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 **Unconditional: `A = 3𝔽(3) = 2e^γ`, and `𝔽 = 2e^γ·F₀` on `[1, 5]` and
 `𝕗 = 2e^γ·f₀` on `[2, 6]` for Brief 73's closed forms**
@@ -3115,6 +3125,8 @@ Files:
 
 ## Brief 79 — the linear sieve, part 3: `𝔽` and `𝕗` as series, the integral system, the limits, and `𝕗(2) = 0`
 
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
+
 **Unconditional: the series `𝔽 = 1 + Σ_{n odd} f_n` and `𝕗 = 1 − Σ_{n even} f_n`
 converge and are continuous, satisfy the integral system `s𝔽(s) = A` on `[1, 3]`,
 `s𝔽(s) = A + ∫_3^s 𝕗(t − 1)`, `s𝕗(s) = 2𝕗(2) + ∫_2^s 𝔽(t − 1)`, tend to `1` faster
@@ -3144,6 +3156,8 @@ Files:
   no premises. No status changed.
 
 ## Brief 78 — the linear sieve, part 2: the functions `f_n`, their support and their decay
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 **Unconditional: for `h` and `H` of Bordignon–Johnston–Starichkova,
 `H(s) ⩽ 0.9607·s·h(s)` for `s ⩾ 2`, and the functions `f_n` vanish on
@@ -3181,6 +3195,8 @@ Files:
   premises. No status changed.
 
 ## Brief 77 — the linear sieve, part 1: the source, the blueprint, and Rosser's weights
+
+> **Superseded in part (Brief 82).** `linearSieve_obligation` is now proved (`linearSieve_proved`), and Chen's argument for `2p + 1` assumes `siegelWalfisz_obligation` alone (`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`; see `docs/STATUS.md` and `docs/ENDPOINTS.md`). The section below is the record as of its brief and is kept unchanged.
 
 **Unconditional: Rosser's weights at `β = 2` satisfy the sandwich
 `Σ_{d ∣ n} λ⁻(d) ⩽ 1_{(n, P) = 1} ⩽ Σ_{d ∣ n} λ⁺(d)`, and the sifted sum lies
