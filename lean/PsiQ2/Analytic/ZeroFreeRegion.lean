@@ -20,7 +20,7 @@ The inputs from Briefs 85–86 are `logDeriv_LFunction_norm_le`, `vmSum_le_pole`
 Nothing about the distribution of primes follows from these statements by themselves.
 -/
 
-open Complex Metric Set Filter Topology MeromorphicOn DirichletCharacter
+open Complex Metric Set Filter Topology MeromorphicOn DirichletCharacter ComplexConjugate
 
 namespace PsiQ2
 
@@ -308,5 +308,826 @@ theorem lift_logDeriv_bound {q Q : ℕ} [NeZero q] [NeZero Q] (h : q ∣ Q)
     _ ≤ ∑ p ∈ Q.primeFactors, Real.log p := Finset.sum_le_sum (fun p hp =>
         zf_euler_logDeriv_le χ (Nat.prime_of_mem_primeFactors hp) hs)
     _ ≤ Real.log Q := zf_sum_log_primeFactors_le Q
+
+/-! ### Tools for Z1: Lemma 12.2 in the forms used, conjugation, and divisors -/
+
+/-- The constant of `lemma12_2`. -/
+noncomputable def zfK : ℝ := Classical.choose lemma12_2
+
+theorem zfK_pos : 0 < zfK := (Classical.choose_spec lemma12_2).1
+
+/-- The constant of `principal_bound`. -/
+noncomputable def zfK0 : ℝ := Classical.choose principal_bound
+
+theorem zfK0_nonneg : 0 ≤ zfK0 := (Classical.choose_spec principal_bound).1
+
+theorem zf_principal {q : ℕ} [NeZero q] (ψ : DirichletCharacter ℂ q) {σ : ℝ} (h1 : 1 < σ)
+    (h2 : σ ≤ 2) : negLogDerivRe ψ σ ≤ 1 / (σ - 1) + zfK0 :=
+  (Classical.choose_spec principal_bound).2 q ψ σ h1 h2
+
+open Classical in
+/-- `lemma12_2` with `P`. -/
+theorem zf_l122 {q : ℕ} [NeZero q] (ψ : DirichletCharacter ℂ q) {σ : ℝ} (h1 : 1 < σ)
+    (h2 : σ ≤ 6 / 5) (t : ℝ) (m' : ℂ → ℝ) (hm0 : ∀ ρ, 0 ≤ m' ρ)
+    (hm : ∀ ρ, m' ρ ≤ divisor (lzeroFn ψ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ) :
+    negLogDerivRe ψ ((σ : ℂ) + t * I) ≤
+      (if ψ = 1 then 1 / ((σ + t * I : ℂ) - 1) else 0).re -
+        ∑ᶠ ρ, m' ρ * (1 / ((σ + t * I : ℂ) - ρ)).re + zfK * Real.log (q * (|t| + 2)) :=
+  (Classical.choose_spec lemma12_2).2 q ψ σ t h1 h2 m' hm0 hm
+
+theorem zf_re_one_div (σ t : ℝ) (ρ : ℂ) :
+    (1 / ((σ + t * I : ℂ) - ρ)).re = (σ - ρ.re) / ((σ - ρ.re) ^ 2 + (t - ρ.im) ^ 2) := by
+  rw [one_div, Complex.inv_re, Complex.normSq_apply]
+  simp only [sub_re, add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one,
+    sub_self, add_zero, sub_im, add_im, mul_im, zero_add]
+  ring
+
+/-- The order of `lzeroFn χ` is finite everywhere. -/
+theorem zf_order_ne_top {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ) :
+    analyticOrderAt (lzeroFn χ) ρ ≠ ⊤ := by
+  refine (lzeroFn_analyticOnNhd χ univ).analyticOrderAt_ne_top_of_isPreconnected
+    isPreconnected_univ (mem_univ 1) (mem_univ ρ) ?_
+  rw [((lzeroFn_analyticOnNhd χ univ) 1 trivial).analyticOrderAt_eq_zero.mpr
+    (lzeroFn_at_one_ne_zero χ)]
+  exact ENat.zero_ne_top
+
+/-- A zero of order at least `n` in the disc gives divisor at least `n`. -/
+theorem zf_divisor_ge {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {c : ℂ} {r : ℝ} {ρ : ℂ}
+    (hρ : ρ ∈ closedBall c r) {n : ℕ} (hn : (n : ℕ∞) ≤ analyticOrderAt (lzeroFn χ) ρ) :
+    (n : ℤ) ≤ divisor (lzeroFn χ) (closedBall c r) ρ := by
+  rw [divisor_apply (lzeroFn_analyticOnNhd χ _).meromorphicOn hρ,
+    ((lzeroFn_analyticOnNhd χ univ) ρ trivial).meromorphicOrderAt_eq]
+  obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp (zf_order_ne_top χ ρ)
+  rw [← hk] at hn ⊢
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
+  exact_mod_cast hn
+
+theorem zf_order_ge_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0) : (1 : ℕ∞) ≤ analyticOrderAt (lzeroFn χ) ρ := by
+  rw [Order.one_le_iff_ne_zero, analyticOrderAt_ne_zero]
+  exact ⟨(lzeroFn_analyticOnNhd χ univ) ρ trivial, (lzeroFn_eq_zero_iff χ h1).mpr hz⟩
+
+theorem zf_divisor_nonneg {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (c : ℂ) (r : ℝ)
+    (ρ : ℂ) : (0 : ℝ) ≤ divisor (lzeroFn χ) (closedBall c r) ρ := by
+  exact_mod_cast (lzeroFn_analyticOnNhd χ (closedBall c r)).divisor_nonneg ρ
+
+/-- `m'` concentrated at one zero. -/
+theorem zf_single_weight {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {c : ℂ} {r : ℝ}
+    {ρ : ℂ} (hρ : ρ ∈ closedBall c r) (h1 : ρ ≠ 1) (hz : LFunction χ ρ = 0) (z : ℂ) :
+    (if z = ρ then (1 : ℝ) else 0) ≤ divisor (lzeroFn χ) (closedBall c r) z := by
+  split_ifs with h
+  · subst h; exact_mod_cast zf_divisor_ge χ hρ (n := 1) (by exact_mod_cast zf_order_ge_one χ h1 hz)
+  · exact zf_divisor_nonneg χ c r z
+
+theorem zf_finsum_single (f : ℂ → ℝ) (ρ : ℂ) (a : ℝ) :
+    ∑ᶠ z, (if z = ρ then a else 0) * f z = a * f ρ := by
+  rw [finsum_eq_single _ ρ (fun z hz => by simp [hz])]
+  simp
+
+theorem zf_finsum_pair (f : ℂ → ℝ) {ρ₁ ρ₂ : ℂ} (h : ρ₁ ≠ ρ₂) :
+    ∑ᶠ z, (if z = ρ₁ ∨ z = ρ₂ then (1 : ℝ) else 0) * f z = f ρ₁ + f ρ₂ := by
+  rw [finsum_eq_sum_of_support_subset (s := {ρ₁, ρ₂}) _ (fun z hz => by
+    simp only [Function.mem_support, ne_eq, ite_mul, one_mul, zero_mul] at hz
+    simp only [Finset.coe_insert, Finset.coe_singleton, mem_insert_iff, mem_singleton_iff]
+    by_contra hc; exact hz (by simp [hc])), Finset.sum_pair h]
+  simp [h.symm]
+
+/-- The real points of the disc used on the real axis. -/
+theorem zf_mem_ball_re {ρ : ℂ} (h1 : 7 / 10 ≤ ρ.re) (h2 : ρ.re ≤ 3 / 2) :
+    ρ ∈ closedBall ((11 / 10 : ℂ) + ρ.im * I) (2 / 5) := by
+  rw [mem_closedBall, dist_eq_norm]
+  have : ρ - ((11 / 10 : ℂ) + ρ.im * I) = ((ρ.re - 11 / 10 : ℝ) : ℂ) := by
+    apply Complex.ext <;> simp
+  rw [this, Complex.norm_real, Real.norm_eq_abs, abs_le]
+  constructor <;> linarith
+
+theorem zf_mem_ball_near {ρ : ℂ} (h1 : 9 / 10 ≤ ρ.re) (h2 : ρ.re ≤ 1) (h3 : |ρ.im| ≤ 1 / 10) :
+    ρ ∈ closedBall (11 / 10 : ℂ) (2 / 5) := by
+  rw [mem_closedBall, dist_eq_norm]
+  have h := Complex.norm_le_abs_re_add_abs_im (ρ - 11 / 10)
+  have hre : (ρ - 11 / 10).re = ρ.re - 11 / 10 := by simp
+  have him : (ρ - 11 / 10).im = ρ.im := by simp
+  rw [hre, him] at h
+  have : |ρ.re - 11 / 10| ≤ 1 / 5 := by rw [abs_le]; constructor <;> linarith
+  linarith
+
+theorem zf_real_char_conj {q : ℕ} {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1) (n : ℕ) :
+    conj (ψ n) = ψ n := by
+  rcases zf_real_char_val hψ n with h | h | h <;> rw [h] <;> simp
+
+theorem zf_term_conj {q : ℕ} {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1) (z : ℂ) (n : ℕ) :
+    conj (LSeries.term (fun n => ψ n) (conj z) n) = LSeries.term (fun n => ψ n) z n := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp
+  rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, map_div₀, zf_real_char_conj hψ,
+    cpow_conj _ _ (by rw [natCast_arg]; exact Real.pi_ne_zero.symm), Complex.conj_conj]
+  simp
+
+theorem zf_LSeries_conj {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1)
+    {z : ℂ} (hz : 1 < z.re) : conj (LFunction ψ (conj z)) = LFunction ψ z := by
+  have hz' : 1 < (conj z).re := by simpa using hz
+  rw [LFunction_eq_LSeries ψ hz', LFunction_eq_LSeries ψ hz]
+  show conj (∑' n, LSeries.term (fun n => ψ n) (conj z) n) = ∑' n, LSeries.term (fun n => ψ n) z n
+  rw [conj_tsum]
+  exact tsum_congr (zf_term_conj hψ z)
+
+/-- **Conjugation symmetry.** For a real non-principal `ψ`, `L(s̄, ψ) = conj L(s, ψ)`. -/
+theorem zf_LFunction_conj {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1)
+    (h1 : ψ ≠ 1) (s : ℂ) : LFunction ψ (conj s) = conj (LFunction ψ s) := by
+  have hdiff : Differentiable ℂ (LFunction ψ) := differentiable_LFunction h1
+  have hg : Differentiable ℂ (fun z => conj (LFunction ψ (conj z))) := by
+    intro z
+    have := (hdiff (conj z)).conj_conj
+    simpa [Function.comp_def] using this
+  have heq : Set.EqOn (LFunction ψ) (fun z => conj (LFunction ψ (conj z))) univ := by
+    have hA : AnalyticOnNhd ℂ (LFunction ψ) univ := fun z _ => hdiff.analyticAt z
+    have hB : AnalyticOnNhd ℂ (fun z => conj (LFunction ψ (conj z))) univ :=
+      fun z _ => hg.analyticAt z
+    refine hA.eqOn_of_preconnected_of_eventuallyEq hB isPreconnected_univ (mem_univ 2) ?_
+    have hopen : IsOpen {z : ℂ | 1 < z.re} := isOpen_lt continuous_const continuous_re
+    filter_upwards [hopen.mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with z hz
+    exact (zf_LSeries_conj hψ hz).symm
+  have := heq (mem_univ (conj s))
+  simp only [Complex.conj_conj] at this
+  rw [this]
+
+theorem zf_conj_zero {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1)
+    (h1 : ψ ≠ 1) {ρ : ℂ} (hz : LFunction ψ ρ = 0) : LFunction ψ (conj ρ) = 0 := by
+  rw [zf_LFunction_conj hψ h1, hz, map_zero]
+
+/-- **The pole of `ζ`.** `ζ` has no zeros in a punctured disc about `1`. -/
+theorem zeta_punctured_disc : ∃ r : ℝ, 0 < r ∧ ∀ s : ℂ, s ≠ 1 → ‖s - 1‖ < r →
+    riemannZeta s ≠ 0 := by
+  have h := riemannZeta_residue_one.eventually_ne one_ne_zero
+  rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at h
+  obtain ⟨r, hr, h⟩ := h
+  refine ⟨r, hr, fun s hs1 hs => ?_⟩
+  have := h (by rwa [dist_eq_norm]) (Set.mem_compl_singleton_iff.mpr hs1)
+  exact right_ne_zero_of_mul this
+
+/-- The radius of `zeta_punctured_disc`. -/
+noncomputable def zfR : ℝ := Classical.choose zeta_punctured_disc
+
+theorem zfR_pos : 0 < zfR := (Classical.choose_spec zeta_punctured_disc).1
+
+theorem zf_zeta_ne_zero {s : ℂ} (h1 : s ≠ 1) (h : ‖s - 1‖ < zfR) : riemannZeta s ≠ 0 :=
+  (Classical.choose_spec zeta_punctured_disc).2 s h1 h
+
+/-- A zero of `L(s, χ₀)` with `Re s > 0` and `s ≠ 1` is a zero of `ζ`. -/
+theorem zf_principal_zero_zeta {q : ℕ} [NeZero q] {ρ : ℂ} (h1 : ρ ≠ 1) (hre : 0 < ρ.re)
+    (hz : LFunction (1 : DirichletCharacter ℂ q) ρ = 0) : riemannZeta ρ = 0 := by
+  have h : LFunction (1 : DirichletCharacter ℂ q) ρ =
+      (∏ p ∈ q.primeFactors, (1 - (p : ℂ) ^ (-ρ))) * riemannZeta ρ :=
+    LFunctionTrivChar_eq_mul_riemannZeta h1
+  rw [hz] at h
+  rcases mul_eq_zero.mp h.symm with h0 | h0
+  · exfalso
+    obtain ⟨p, hp, hp0⟩ := Finset.prod_eq_zero_iff.mp h0
+    have hp2 := (Nat.prime_of_mem_primeFactors hp).two_le
+    have hlt : ‖(p : ℂ) ^ (-ρ)‖ < 1 := by
+      rw [Complex.norm_natCast_cpow_of_pos (by omega), neg_re]
+      exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast (by omega : 1 < p))
+        (by linarith)
+    have : (p : ℂ) ^ (-ρ) = 1 := by linear_combination -hp0
+    rw [this, norm_one] at hlt; exact lt_irrefl _ hlt
+  · exact h0
+
+/-! ### Z1: constants and elementary inequalities -/
+
+/-- `K₁ = 6 K₀ + 6 K`, the error constant of the combined inequalities. -/
+noncomputable def zfK1 : ℝ := 6 * zfK0 + 6 * zfK
+
+theorem zfK1_nonneg : 0 ≤ zfK1 := by unfold zfK1; linarith [zfK0_nonneg, zfK_pos]
+
+/-- `M = 10 + 4 K₁ + 10 / r`; the region's constant is `c₁ = 1 / M²` (halved for `q ⩾ 3`). -/
+noncomputable def zfM : ℝ := 10 + 4 * zfK1 + 10 / zfR
+
+theorem zfM_ge : 10 + 4 * zfK1 ≤ zfM := by
+  unfold zfM; linarith [div_pos (by norm_num : (0 : ℝ) < 10) zfR_pos]
+
+theorem zfM_pos : 0 < zfM := by linarith [zfM_ge, zfK1_nonneg]
+
+theorem zfM_R : 10 / zfM ≤ zfR := by
+  have h : 10 / zfR ≤ zfM := by unfold zfM; linarith [zfK1_nonneg]
+  rw [div_le_iff₀ zfR_pos] at h
+  rw [div_le_iff₀ zfM_pos]; linarith
+
+theorem zf_q_ge_one (q : ℕ) [NeZero q] : (1 : ℝ) ≤ q := by
+  exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+
+theorem zf_log_ge_half (q : ℕ) [NeZero q] (t : ℝ) : 1 / 2 ≤ Real.log (q * (|t| + 2)) := by
+  have hq := zf_q_ge_one q
+  have h2 : (2 : ℝ) ≤ q * (|t| + 2) := by nlinarith [abs_nonneg t]
+  have := Real.log_le_log (by norm_num) h2
+  linarith [Real.log_two_gt_d9]
+
+theorem zf_log_zero_le (q : ℕ) [NeZero q] (t : ℝ) :
+    Real.log (q * 2) ≤ Real.log (q * (|t| + 2)) := by
+  have hq := zf_q_ge_one q
+  exact Real.log_le_log (by positivity) (by nlinarith [abs_nonneg t])
+
+theorem zf_log_two_t (q : ℕ) [NeZero q] (t : ℝ) :
+    Real.log (q * (|2 * t| + 2)) ≤ 2 * Real.log (q * (|t| + 2)) := by
+  have hq := zf_q_ge_one q
+  have hX : (2 : ℝ) ≤ q * (|t| + 2) := by nlinarith [abs_nonneg t]
+  rw [← Real.log_rpow (by linarith) 2]
+  apply Real.log_le_log (by positivity)
+  rw [abs_mul, abs_two, Real.rpow_two]
+  nlinarith [abs_nonneg t]
+
+theorem zf_delta_pos {M ℓ : ℝ} (hM : 0 < M) (hℓ : 0 < ℓ) : 0 < 1 / (M * ℓ) := by positivity
+
+theorem zf_delta_le {M ℓ : ℝ} (hM : 10 ≤ M) (hℓ : 1 / 2 ≤ ℓ) : 1 / (M * ℓ) ≤ 1 / 5 := by
+  rw [div_le_div_iff₀ (by nlinarith) (by norm_num)]; nlinarith
+
+theorem zf_delta_mul {M ℓ : ℝ} (hM : 0 < M) (hℓ : 0 < ℓ) : 1 / (M * ℓ) * (M * ℓ) = 1 := by
+  field_simp
+
+theorem zf_beta_near {M ℓ β : ℝ} (hM : 10 ≤ M) (hℓ : 1 / 2 ≤ ℓ)
+    (hβ : 1 - β ≤ 1 / (M ^ 2 * ℓ)) : 1 - β ≤ 1 / 50 := by
+  have : 1 / (M ^ 2 * ℓ) ≤ 1 / 50 := by
+    rw [div_le_div_iff₀ (by nlinarith) (by norm_num)]; nlinarith
+  linarith
+
+theorem zf_u_bound {M ℓ β : ℝ} (hM : 0 < M) (hℓ : 0 < ℓ) (hβ : 1 - β ≤ 1 / (M ^ 2 * ℓ)) :
+    (1 + 1 / (M * ℓ) - β) * (M ^ 2 * ℓ) ≤ M + 1 := by
+  have h1 : (1 - β) * (M ^ 2 * ℓ) ≤ 1 := by rwa [le_div_iff₀ (by positivity)] at hβ
+  have h2 : 1 / (M * ℓ) * (M ^ 2 * ℓ) = M := by field_simp
+  nlinarith
+
+theorem zf_inv_ge {u X Y : ℝ} (hu : 0 < u) (h : u * X ≤ Y) : X ≤ Y * (1 / u) := by
+  rw [mul_one_div, le_div_iff₀ hu]; linarith
+
+/-- The numerical contradiction for the 3–4–1 case. -/
+theorem zf_num_341 {M K ℓ u : ℝ} (hK : 0 ≤ K) (hM : 9 + 4 * K ≤ M) (hℓ : 0 < ℓ) (hu : 0 < u)
+    (hu' : u * (M ^ 2 * ℓ) ≤ M + 1) (h : 4 * (1 / u) ≤ (7 / 2 * M + K) * ℓ) : False := by
+  have hX := zf_inv_ge hu hu'
+  have h1 : 4 * (M ^ 2 * ℓ) ≤ (M + 1) * ((7 / 2 * M + K) * ℓ) := by
+    calc 4 * (M ^ 2 * ℓ) ≤ 4 * ((M + 1) * (1 / u)) := by linarith
+      _ = (M + 1) * (4 * (1 / u)) := by ring
+      _ ≤ (M + 1) * ((7 / 2 * M + K) * ℓ) :=
+          mul_le_mul_of_nonneg_left h (by linarith)
+  have h2 : 4 * M ^ 2 ≤ (M + 1) * (7 / 2 * M + K) := by
+    have : ℓ * (4 * M ^ 2) ≤ ℓ * ((M + 1) * (7 / 2 * M + K)) := by nlinarith
+    exact le_of_mul_le_mul_left this hℓ
+  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ M - 9 - 4 * K) (by linarith : (0 : ℝ) ≤ M),
+    mul_nonneg hK (by linarith : (0 : ℝ) ≤ M)]
+
+/-- The numerical contradiction for two zeros on the real axis. -/
+theorem zf_num_pair {M K ℓ u₁ u₂ : ℝ} (hK : 0 ≤ K) (hM : 3 + 3 * K ≤ M) (hℓ : 0 < ℓ)
+    (hu₁ : 0 < u₁) (hu₁' : u₁ * (M ^ 2 * ℓ) ≤ M + 1) (hu₂ : 0 < u₂)
+    (hu₂' : u₂ * (M ^ 2 * ℓ) ≤ M + 1) (h : 1 / u₁ + 1 / u₂ ≤ (M + K) * ℓ) : False := by
+  have hX₁ := zf_inv_ge hu₁ hu₁'
+  have hX₂ := zf_inv_ge hu₂ hu₂'
+  have h1 : 2 * (M ^ 2 * ℓ) ≤ (M + 1) * ((M + K) * ℓ) := by
+    calc 2 * (M ^ 2 * ℓ) ≤ (M + 1) * (1 / u₁ + 1 / u₂) := by linarith
+      _ ≤ (M + 1) * ((M + K) * ℓ) := mul_le_mul_of_nonneg_left h (by linarith)
+  have h2 : 2 * M ^ 2 ≤ (M + 1) * (M + K) := by
+    have : ℓ * (2 * M ^ 2) ≤ ℓ * ((M + 1) * (M + K)) := by nlinarith
+    exact le_of_mul_le_mul_left this hℓ
+  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ M - 3 - 3 * K) (by linarith : (0 : ℝ) ≤ M),
+    mul_nonneg hK (by linarith : (0 : ℝ) ≤ M)]
+
+/-- The numerical contradiction for a pair of conjugate zeros near the real axis. -/
+theorem zf_num_conj {M K ℓ u δ γ : ℝ} (hK : 0 ≤ K) (hM : 10 + 4 * K ≤ M) (hℓ : 0 < ℓ)
+    (hδ : δ * (M * ℓ) = 1) (hδu : δ ≤ u) (hu' : u * (M ^ 2 * ℓ) ≤ M + 1)
+    (hγ : 4 * γ ^ 2 ≤ δ ^ 2) (h : 2 * u / (u ^ 2 + γ ^ 2) ≤ (M + K) * ℓ) : False := by
+  have hMp : 0 < M := by linarith
+  have hδp : 0 < δ := by
+    by_contra hc
+    have : δ * (M * ℓ) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hc) (by positivity)
+    linarith
+  have hup : 0 < u := lt_of_lt_of_le hδp hδu
+  have hden : 0 < u ^ 2 + γ ^ 2 := by positivity
+  have h1 : 2 * u ≤ (M + K) * ℓ * (u ^ 2 + γ ^ 2) := by rwa [div_le_iff₀ hden] at h
+  -- multiply by `δ M`, using `δ M ℓ = 1`
+  have h2 : 2 * u * (δ * M) ≤ (M + K) * (u ^ 2 + γ ^ 2) := by
+    have : (M + K) * ℓ * (u ^ 2 + γ ^ 2) * (δ * M) = (M + K) * (u ^ 2 + γ ^ 2) * (δ * (M * ℓ)) :=
+      by ring
+    rw [hδ, mul_one] at this
+    nlinarith [mul_le_mul_of_nonneg_right h1 (by positivity : (0 : ℝ) ≤ δ * M)]
+  -- `u M ⩽ δ (M + 1)`
+  have h3 : u * M ≤ δ * (M + 1) := by
+    have : u * (M ^ 2 * ℓ) * δ = u * M * (δ * (M * ℓ)) := by ring
+    rw [hδ, mul_one] at this
+    nlinarith [mul_le_mul_of_nonneg_right hu' hδp.le]
+  have h4 : M * (u ^ 2 + γ ^ 2) ≤ u * δ * (5 / 4 * M + 1) := by
+    nlinarith [mul_le_mul_of_nonneg_left h3 hup.le, mul_le_mul_of_nonneg_left hδu hδp.le]
+  have h5 : 2 * M ^ 2 * (u * δ) ≤ (M + K) * (5 / 4 * M + 1) * (u * δ) := by
+    nlinarith [mul_le_mul_of_nonneg_left h4 (by linarith : (0 : ℝ) ≤ M + K)]
+  have h6 : 2 * M ^ 2 ≤ (M + K) * (5 / 4 * M + 1) := le_of_mul_le_mul_right h5 (by positivity)
+  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ M - 10 - 4 * K) (by linarith : (0 : ℝ) ≤ M),
+    mul_nonneg hK (by linarith : (0 : ℝ) ≤ M)]
+
+theorem zf_log_two_ge_half (q : ℕ) [NeZero q] : 1 / 2 ≤ Real.log (q * 2) := by
+  simpa using zf_log_ge_half q 0
+
+theorem zf_re_one_div_ofReal (σ β : ℝ) : (1 / ((σ : ℂ) - β)).re = 1 / (σ - β) := by
+  rw [← Complex.ofReal_sub, ← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+
+theorem zf_re_one_div_real (σ : ℝ) (ρ : ℂ) :
+    (1 / ((σ : ℂ) - ρ)).re = (σ - ρ.re) / ((σ - ρ.re) ^ 2 + ρ.im ^ 2) := by
+  have := zf_re_one_div σ 0 ρ
+  simpa using this
+
+theorem zf_inv_delta (M ℓ : ℝ) : 1 / (1 + 1 / (M * ℓ) - 1) = M * ℓ := by
+  rw [add_sub_cancel_left, one_div_one_div]
+
+/-! ### Z1: the cases of the proof of Theorem 12.3 -/
+
+open Classical in
+/-- No zero in the disc: `P(σ + it, ψ) ⩽ K log(q(|t| + 2))` for non-principal `ψ`. -/
+theorem zf_P_none {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ≠ 1) {σ : ℝ}
+    (h1 : 1 < σ) (h2 : σ ≤ 6 / 5) (t : ℝ) :
+    negLogDerivRe ψ ((σ : ℂ) + t * I) ≤ zfK * Real.log (q * (|t| + 2)) := by
+  have h := zf_l122 ψ h1 h2 t (fun _ => 0) (fun _ => le_refl 0)
+    (fun z => zf_divisor_nonneg ψ _ _ z)
+  simp only [hψ, ↓reduceIte, zero_re, zero_mul, finsum_zero, sub_zero, zero_add] at h
+  exact h
+
+open Classical in
+/-- One zero `ρ`, at its own height. -/
+theorem zf_P_single {q : ℕ} [NeZero q] (ψ : DirichletCharacter ℂ q) {σ : ℝ} (h1 : 1 < σ)
+    (h2 : σ ≤ 6 / 5) {ρ : ℂ} (hρ1 : ρ ≠ 1) (hz : LFunction ψ ρ = 0) (hre1 : 7 / 10 ≤ ρ.re)
+    (hre2 : ρ.re < 1) :
+    negLogDerivRe ψ ((σ : ℂ) + ρ.im * I) ≤
+      (if ψ = 1 then 1 / ((σ + ρ.im * I : ℂ) - 1) else 0).re - 1 / (σ - ρ.re) +
+        zfK * Real.log (q * (|ρ.im| + 2)) := by
+  have hball := zf_mem_ball_re hre1 (by linarith)
+  have h := zf_l122 ψ h1 h2 ρ.im (fun z => if z = ρ then 1 else 0)
+    (fun z => by split_ifs <;> norm_num) (zf_single_weight ψ hball hρ1 hz)
+  simp only [zf_finsum_single, one_mul] at h
+  rw [zf_re_one_div, sub_self] at h
+  have hne : σ - ρ.re ≠ 0 := by linarith
+  have : (σ - ρ.re) / ((σ - ρ.re) ^ 2 + 0 ^ 2) = 1 / (σ - ρ.re) := by
+    rw [show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero]; field_simp
+  rw [this] at h
+  exact h
+
+/-- One real zero of a non-principal character, on the real axis. -/
+theorem zf_P_real_zero {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ≠ 1) {σ : ℝ}
+    (h1 : 1 < σ) (h2 : σ ≤ 6 / 5) {β : ℝ} (hz : LFunction ψ β = 0) (hb1 : 7 / 10 ≤ β)
+    (hb2 : β < 1) : negLogDerivRe ψ σ ≤ -(1 / (σ - β)) + zfK * Real.log (q * 2) := by
+  have hβ1 : (β : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  have h := zf_P_single ψ h1 h2 hβ1 hz (by simpa using hb1) (by simpa using hb2)
+  simp only [ofReal_im, ofReal_re, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add, hψ,
+    ↓reduceIte, zero_re, zero_sub] at h
+  exact h
+
+open Classical in
+/-- The real-axis bound: for real non-principal `ψ`, `∑ m'(ρ) Re 1/(σ - ρ) ⩽ 1/(σ - 1) + K₀ + K L`.
+-/
+theorem zf_real_axis {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ^ 2 = 1)
+    (hψ1 : ψ ≠ 1) {σ : ℝ} (h1 : 1 < σ) (h2 : σ ≤ 6 / 5) (m' : ℂ → ℝ) (hm0 : ∀ ρ, 0 ≤ m' ρ)
+    (hm : ∀ ρ, m' ρ ≤ divisor (lzeroFn ψ) (closedBall (11 / 10 : ℂ) (2 / 5)) ρ) :
+    ∑ᶠ ρ, m' ρ * (1 / ((σ : ℂ) - ρ)).re ≤ 1 / (σ - 1) + zfK0 + zfK * Real.log (q * 2) := by
+  have hp := pair_inequality_one hψ h1
+  have hP1 := zf_principal (1 : DirichletCharacter ℂ q) h1 (by linarith)
+  have hP2 := zf_l122 ψ h1 h2 0 m' hm0
+    (by rw [show ((11 / 10 : ℂ) + ((0 : ℝ) : ℂ) * I) = 11 / 10 by simp]; exact hm)
+  simp only [ofReal_zero, zero_mul, add_zero, abs_zero, zero_add, hψ1, ↓reduceIte, zero_re,
+    zero_sub] at hP2
+  linarith
+
+/-- **The 3–4–1 case.** A zero `ρ` with `1 - β ⩽ 1/(M² L)`, where the poles at `σ + iγ` and
+`σ + 2iγ` together contribute at most `M L / 2`, is impossible. -/
+theorem zf_case_341 {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0) {ℓ σ : ℝ} (hℓ : ℓ = Real.log (q * (|ρ.im| + 2)))
+    (hσ : σ = 1 + 1 / (zfM * ℓ)) (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * ℓ))
+    (hpole : by classical exact
+      4 * (if χ = 1 then 1 / ((σ + ρ.im * I : ℂ) - 1) else 0).re +
+        (if χ ^ 2 = 1 then 1 / ((σ + (2 * ρ.im : ℝ) * I : ℂ) - 1) else 0).re ≤ zfM * ℓ / 2) :
+    False := by
+  classical
+  have hℓ2 : 1 / 2 ≤ ℓ := hℓ ▸ zf_log_ge_half q ρ.im
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM := zfM_ge
+  have hK1 := zfK1_nonneg
+  have hM10 : 10 ≤ zfM := by linarith
+  have hβ1 : ρ.re < 1 := lzeroFn_zero_re_lt_one χ ((lzeroFn_eq_zero_iff χ h1).mpr hz)
+  have hnear := zf_beta_near hM10 hℓ2 hβ
+  have hδ0 := zf_delta_pos zfM_pos hℓ0
+  have hδ5 := zf_delta_le hM10 hℓ2
+  have hσ1 : 1 < σ := by rw [hσ]; linarith
+  have hσ2 : σ ≤ 6 / 5 := by rw [hσ]; linarith
+  have hu := zf_u_bound zfM_pos hℓ0 hβ
+  rw [← hσ] at hu
+  have h341 := three_four_one χ hσ1 ρ.im
+  have hP1 := zf_principal (1 : DirichletCharacter ℂ q) hσ1 (by linarith)
+  have hinv : 1 / (σ - 1) = zfM * ℓ := by rw [hσ]; exact zf_inv_delta zfM ℓ
+  rw [hinv] at hP1
+  have hP2 := zf_P_single χ hσ1 hσ2 h1 hz (by linarith) hβ1
+  rw [← hℓ] at hP2
+  have hP3 := zf_l122 (χ ^ 2) hσ1 hσ2 (2 * ρ.im) (fun _ => 0) (fun _ => le_refl 0)
+    (fun z => zf_divisor_nonneg _ _ _ z)
+  simp only [zero_mul, finsum_zero, sub_zero] at hP3
+  have hlog := zf_log_two_t q ρ.im
+  rw [← hℓ] at hlog
+  have hK0 := zfK0_nonneg
+  have hK := zfK_pos
+  have hKlog := mul_le_mul_of_nonneg_left hlog hK.le
+  have hK0ℓ := mul_le_mul_of_nonneg_left hℓ2 hK0
+  have key : 4 * (1 / (σ - ρ.re)) ≤ (7 / 2 * zfM + zfK1) * ℓ := by
+    unfold zfK1
+    nlinarith
+  exact zf_num_341 hK1 (by linarith) hℓ0 (by linarith) hu key
+
+theorem zf_pole_val (σ t : ℝ) :
+    (1 / ((σ + t * I : ℂ) - 1)).re = (σ - 1) / ((σ - 1) ^ 2 + t ^ 2) := by
+  rw [zf_re_one_div]; simp
+
+theorem zf_num_pole_principal {δ γ : ℝ} (hδ : 0 < δ) (hγ : 4 * δ ≤ |γ|) :
+    4 * (δ / (δ ^ 2 + γ ^ 2)) + δ / (δ ^ 2 + (2 * γ) ^ 2) ≤ 1 / (2 * δ) := by
+  have hg : 16 * δ ^ 2 ≤ γ ^ 2 := by
+    rw [← sq_abs γ]; nlinarith
+  have h1 : 4 * (δ / (δ ^ 2 + γ ^ 2)) ≤ 1 / (4 * δ) := by
+    rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
+  have h2 : δ / (δ ^ 2 + (2 * γ) ^ 2) ≤ 1 / (4 * δ) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
+  have h3 : 1 / (4 * δ) + 1 / (4 * δ) = 1 / (2 * δ) := by field_simp; ring
+  linarith
+
+theorem zf_num_pole_real {δ γ : ℝ} (hδ : 0 < δ) (hγ : δ ≤ 2 * |γ|) :
+    δ / (δ ^ 2 + (2 * γ) ^ 2) ≤ 1 / (2 * δ) := by
+  have hg : δ ^ 2 ≤ (2 * γ) ^ 2 := by
+    rw [mul_pow, ← sq_abs γ, ← mul_pow]; exact pow_le_pow_left₀ hδ.le hγ 2
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
+
+theorem zf_half_ML {ℓ : ℝ} (hℓ : 0 < ℓ) : zfM * ℓ / 2 = 1 / (2 * (1 / (zfM * ℓ))) := by
+  have := zfM_pos; field_simp
+
+/-- **Shape (i).** A zero in the core region belongs to a non-principal character. -/
+theorem zf_shape_ne_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0)
+    (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2)))) : χ ≠ 1 := by
+  classical
+  rintro rfl
+  have hℓ2 := zf_log_ge_half q ρ.im
+  set ℓ := Real.log (q * (|ρ.im| + 2)) with hℓ
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM10 : 10 ≤ zfM := by linarith [zfM_ge, zfK1_nonneg]
+  have hδ0 := zf_delta_pos zfM_pos hℓ0
+  by_cases hγ : 4 * (1 / (zfM * ℓ)) ≤ |ρ.im|
+  · refine zf_case_341 1 h1 hz hℓ rfl hβ ?_
+    rw [ite_eq_left_iff.mpr (fun h => absurd rfl h), ite_eq_left_iff.mpr (fun h => absurd (one_pow 2) h), zf_pole_val, zf_pole_val, add_sub_cancel_left,
+      zf_half_ML hℓ0]
+    exact zf_num_pole_principal hδ0 hγ
+  · have hγ' := not_le.mp hγ
+    have hβ1 : ρ.re < 1 := lzeroFn_zero_re_lt_one _ ((lzeroFn_eq_zero_iff _ h1).mpr hz)
+    have hnear := zf_beta_near hM10 hℓ2 hβ
+    have hζ := zf_principal_zero_zeta h1 (by linarith) hz
+    apply zf_zeta_ne_zero h1 _ hζ
+    have hn := Complex.norm_le_abs_re_add_abs_im (ρ - 1)
+    simp only [sub_re, one_re, sub_im, one_im, sub_zero] at hn
+    have hre : |ρ.re - 1| ≤ 2 / zfM := by
+      rw [abs_sub_comm, abs_of_nonneg (by linarith)]
+      refine hβ.trans ?_
+      rw [div_le_div_iff₀ (by positivity) zfM_pos]; nlinarith
+    have hδ2 : 1 / (zfM * ℓ) ≤ 2 / zfM := by
+      rw [div_le_div_iff₀ (by positivity) zfM_pos]; nlinarith [zfM_pos]
+    have hR := zfM_R
+    have : 10 / zfM = 2 / zfM + 4 * (2 / zfM) := by ring
+    linarith
+
+/-- **Shape (ii).** A zero in the core region belongs to a real character. -/
+theorem zf_shape_sq {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0)
+    (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2)))) : χ ^ 2 = 1 := by
+  classical
+  by_contra hsq
+  have hχ1 : χ ≠ 1 := by rintro rfl; exact hsq (one_pow 2)
+  have hℓ2 := zf_log_ge_half q ρ.im
+  refine zf_case_341 χ h1 hz rfl rfl hβ ?_
+  rw [ite_eq_right_iff.mpr (fun h => absurd h hχ1), ite_eq_right_iff.mpr (fun h => absurd h hsq), zero_re]
+  have := zfM_pos
+  have : 0 ≤ zfM * Real.log (q * (|ρ.im| + 2)) / 2 := by positivity
+  linarith
+
+/-- **Shape (iii).** A zero in the core region of a real non-principal character is real. -/
+theorem zf_shape_real {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0)
+    (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2)))) (hχ1 : χ ≠ 1)
+    (hsq : χ ^ 2 = 1) : ρ.im = 0 := by
+  classical
+  by_contra hγ0
+  have hℓ2 := zf_log_ge_half q ρ.im
+  set ℓ := Real.log (q * (|ρ.im| + 2)) with hℓ
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM := zfM_ge
+  have hK1 := zfK1_nonneg
+  have hM10 : 10 ≤ zfM := by linarith
+  have hδ0 := zf_delta_pos zfM_pos hℓ0
+  have hδ5 := zf_delta_le hM10 hℓ2
+  by_cases hγ : 1 / (zfM * ℓ) ≤ 2 * |ρ.im|
+  · refine zf_case_341 χ h1 hz hℓ rfl hβ ?_
+    rw [ite_eq_right_iff.mpr (fun h => absurd h hχ1), ite_eq_left_iff.mpr (fun h => absurd hsq h), zero_re, zf_pole_val, add_sub_cancel_left, zf_half_ML hℓ0]
+    linarith [zf_num_pole_real hδ0 hγ]
+  · have hγ' := not_le.mp hγ
+    have hβ1 : ρ.re < 1 := lzeroFn_zero_re_lt_one χ ((lzeroFn_eq_zero_iff χ h1).mpr hz)
+    have hnear := zf_beta_near hM10 hℓ2 hβ
+    set σ := 1 + 1 / (zfM * ℓ) with hσ
+    have hσ1 : 1 < σ := by rw [hσ]; linarith
+    have hσ2 : σ ≤ 6 / 5 := by rw [hσ]; linarith
+    have hu := zf_u_bound zfM_pos hℓ0 hβ
+    rw [← hσ] at hu
+    have hz' := zf_conj_zero hsq hχ1 hz
+    have hne : ρ ≠ conj ρ := by
+      intro h; apply hγ0; have := congrArg Complex.im h; simp at this; linarith
+    have hconj1 : conj ρ ≠ 1 := by
+      intro h; apply h1; rw [← Complex.conj_conj ρ, h, map_one]
+    have him : |ρ.im| ≤ 1 / 10 := by linarith
+    have hb1 : ρ ∈ closedBall (11 / 10 : ℂ) (2 / 5) := zf_mem_ball_near (by linarith) hβ1.le him
+    have hb2 : conj ρ ∈ closedBall (11 / 10 : ℂ) (2 / 5) :=
+      zf_mem_ball_near (by simp; linarith) (by simp; linarith) (by simpa using him)
+    have hm : ∀ z, (if z = ρ ∨ z = conj ρ then (1 : ℝ) else 0) ≤
+        divisor (lzeroFn χ) (closedBall (11 / 10 : ℂ) (2 / 5)) z := by
+      intro z
+      split_ifs with h
+      · rcases h with rfl | rfl
+        · exact_mod_cast zf_divisor_ge χ hb1 (n := 1) (by exact_mod_cast zf_order_ge_one χ h1 hz)
+        · exact_mod_cast zf_divisor_ge χ hb2 (n := 1)
+            (by exact_mod_cast zf_order_ge_one χ hconj1 hz')
+      · exact zf_divisor_nonneg χ _ _ z
+    have hra := zf_real_axis hsq hχ1 hσ1 hσ2 _ (fun z => by split_ifs <;> norm_num) hm
+    rw [zf_finsum_pair _ hne, zf_re_one_div_real, zf_re_one_div_real] at hra
+    simp only [Complex.conj_re, Complex.conj_im, neg_sq] at hra
+    have hinv : 1 / (σ - 1) = zfM * ℓ := by rw [hσ]; exact zf_inv_delta zfM ℓ
+    rw [hinv] at hra
+    have hlog := zf_log_zero_le q ρ.im
+    rw [← hℓ] at hlog
+    have hK0 := zfK0_nonneg
+    have hK := zfK_pos
+    have hKlog := mul_le_mul_of_nonneg_left hlog hK.le
+    have hK0ℓ := mul_le_mul_of_nonneg_left hℓ2 hK0
+    have key : 2 * (σ - ρ.re) / ((σ - ρ.re) ^ 2 + ρ.im ^ 2) ≤ (zfM + zfK1) * ℓ := by
+      have : 2 * (σ - ρ.re) / ((σ - ρ.re) ^ 2 + ρ.im ^ 2) =
+          (σ - ρ.re) / ((σ - ρ.re) ^ 2 + ρ.im ^ 2) + (σ - ρ.re) / ((σ - ρ.re) ^ 2 + ρ.im ^ 2) :=
+        by ring
+      rw [this]; unfold zfK1; nlinarith
+    have hγ4 : 4 * ρ.im ^ 2 ≤ (1 / (zfM * ℓ)) ^ 2 := by
+      have : (2 * |ρ.im|) ^ 2 ≤ (1 / (zfM * ℓ)) ^ 2 :=
+        pow_le_pow_left₀ (by positivity) hγ'.le 2
+      rw [mul_pow, sq_abs] at this; linarith
+    exact zf_num_conj hK1 hM hℓ0 (zf_delta_mul zfM_pos hℓ0) (by rw [hσ]; linarith) hu hγ4 key
+
+/-- **Shape (iv).** A real zero in the core region of a real non-principal character is simple. -/
+theorem zf_shape_simple {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0)
+    (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2)))) (hχ1 : χ ≠ 1)
+    (hsq : χ ^ 2 = 1) (him : ρ.im = 0) : analyticOrderAt (LFunction χ) ρ = 1 := by
+  classical
+  rw [← lzeroFn_analyticOrderAt_eq χ h1]
+  obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp (zf_order_ne_top χ ρ)
+  have hk1 := zf_order_ge_one χ h1 hz
+  rw [← hk] at hk1 ⊢
+  have hk1' : 1 ≤ k := by exact_mod_cast hk1
+  by_contra hk2
+  have hk2' : 2 ≤ k := by
+    have : k ≠ 1 := fun h => hk2 (by rw [h]; rfl)
+    omega
+  have hℓ2 := zf_log_ge_half q ρ.im
+  set ℓ := Real.log (q * (|ρ.im| + 2)) with hℓ
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM := zfM_ge
+  have hK1 := zfK1_nonneg
+  have hM10 : 10 ≤ zfM := by linarith
+  have hδ5 := zf_delta_le hM10 hℓ2
+  have hβ1 : ρ.re < 1 := lzeroFn_zero_re_lt_one χ ((lzeroFn_eq_zero_iff χ h1).mpr hz)
+  have hnear := zf_beta_near hM10 hℓ2 hβ
+  set σ := 1 + 1 / (zfM * ℓ) with hσ
+  have hσ1 : 1 < σ := by rw [hσ]; linarith [zf_delta_pos zfM_pos hℓ0]
+  have hσ2 : σ ≤ 6 / 5 := by rw [hσ]; linarith
+  have hu := zf_u_bound zfM_pos hℓ0 hβ
+  rw [← hσ] at hu
+  have hb : ρ ∈ closedBall (11 / 10 : ℂ) (2 / 5) :=
+    zf_mem_ball_near (by linarith) hβ1.le (by rw [him]; norm_num)
+  have hm : ∀ z, (if z = ρ then (2 : ℝ) else 0) ≤
+      divisor (lzeroFn χ) (closedBall (11 / 10 : ℂ) (2 / 5)) z := by
+    intro z
+    split_ifs with h
+    · subst h
+      exact_mod_cast zf_divisor_ge χ hb (n := 2) (by rw [← hk]; exact_mod_cast hk2')
+    · exact zf_divisor_nonneg χ _ _ z
+  have hra := zf_real_axis hsq hχ1 hσ1 hσ2 _ (fun z => by split_ifs <;> norm_num) hm
+  simp only [zf_finsum_single] at hra
+  rw [zf_re_one_div_real, him] at hra
+  have hne : σ - ρ.re ≠ 0 := by linarith
+  have h2 : (σ - ρ.re) / ((σ - ρ.re) ^ 2 + 0 ^ 2) = 1 / (σ - ρ.re) := by
+    rw [show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero]; field_simp
+  rw [h2] at hra
+  have hinv : 1 / (σ - 1) = zfM * ℓ := by rw [hσ]; exact zf_inv_delta zfM ℓ
+  rw [hinv] at hra
+  have hlog := zf_log_zero_le q ρ.im
+  rw [← hℓ] at hlog
+  have hK0 := zfK0_nonneg
+  have hK := zfK_pos
+  have hKlog := mul_le_mul_of_nonneg_left hlog hK.le
+  have hK0ℓ := mul_le_mul_of_nonneg_left hℓ2 hK0
+  have key : 1 / (σ - ρ.re) + 1 / (σ - ρ.re) ≤ (zfM + zfK1) * ℓ := by unfold zfK1; nlinarith
+  exact zf_num_pair hK1 (by linarith) hℓ0 (by linarith) hu (by linarith) hu key
+
+/-- The shape of a zero in the core region `1 - β ⩽ 1/(M² log(q(|γ| + 2)))`. -/
+theorem zf_core_shape {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ρ : ℂ} (h1 : ρ ≠ 1)
+    (hz : LFunction χ ρ = 0)
+    (hβ : 1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2)))) :
+    χ ≠ 1 ∧ χ ^ 2 = 1 ∧ ρ.im = 0 ∧ analyticOrderAt (LFunction χ) ρ = 1 := by
+  have a := zf_shape_ne_one χ h1 hz hβ
+  have b := zf_shape_sq χ h1 hz hβ
+  have c := zf_shape_real χ h1 hz hβ a b
+  exact ⟨a, b, c, zf_shape_simple χ h1 hz hβ a b c⟩
+
+theorem zf_beta_lt_one {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hψ : ψ ≠ 1) {β : ℝ}
+    (hz : LFunction ψ β = 0) : β < 1 := by
+  by_contra h
+  exact LFunction_ne_zero_of_one_le_re ψ (Or.inl hψ) (by simpa using not_lt.mp h) hz
+
+/-- **The pair case.** Real zeros of two real non-principal characters mod `Q` with a
+non-principal product cannot both be in the core region. -/
+theorem zf_case_pair {Q : ℕ} [NeZero Q] {ψ₁ ψ₂ : DirichletCharacter ℂ Q} (h₁ : ψ₁ ^ 2 = 1)
+    (h₂ : ψ₂ ^ 2 = 1) (hn₁ : ψ₁ ≠ 1) (hn₂ : ψ₂ ≠ 1) (h₁₂ : ψ₁ * ψ₂ ≠ 1) {β₁ β₂ : ℝ}
+    (hz₁ : LFunction ψ₁ β₁ = 0) (hz₂ : LFunction ψ₂ β₂ = 0)
+    (hb₁ : 1 - β₁ ≤ 1 / (zfM ^ 2 * Real.log (Q * 2)))
+    (hb₂ : 1 - β₂ ≤ 1 / (zfM ^ 2 * Real.log (Q * 2))) : False := by
+  have hℓ2 := zf_log_two_ge_half Q
+  set ℓ := Real.log (Q * 2) with hℓ
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM := zfM_ge
+  have hK1 := zfK1_nonneg
+  have hM10 : 10 ≤ zfM := by linarith
+  have hδ5 := zf_delta_le hM10 hℓ2
+  have hlt₁ := zf_beta_lt_one hn₁ hz₁
+  have hlt₂ := zf_beta_lt_one hn₂ hz₂
+  have hnear₁ := zf_beta_near hM10 hℓ2 hb₁
+  have hnear₂ := zf_beta_near hM10 hℓ2 hb₂
+  set σ := 1 + 1 / (zfM * ℓ) with hσ
+  have hσ1 : 1 < σ := by rw [hσ]; linarith [zf_delta_pos zfM_pos hℓ0]
+  have hσ2 : σ ≤ 6 / 5 := by rw [hσ]; linarith
+  have hu₁ := zf_u_bound zfM_pos hℓ0 hb₁
+  have hu₂ := zf_u_bound zfM_pos hℓ0 hb₂
+  rw [← hσ] at hu₁ hu₂
+  have hp := pair_inequality h₁ h₂ hσ1
+  have hP1 := zf_principal (1 : DirichletCharacter ℂ Q) hσ1 (by linarith)
+  have hinv : 1 / (σ - 1) = zfM * ℓ := by rw [hσ]; exact zf_inv_delta zfM ℓ
+  rw [hinv] at hP1
+  have hP₁ := zf_P_real_zero hn₁ hσ1 hσ2 hz₁ (by linarith) hlt₁
+  have hP₂ := zf_P_real_zero hn₂ hσ1 hσ2 hz₂ (by linarith) hlt₂
+  have hP₁₂ := zf_P_none h₁₂ hσ1 hσ2 0
+  simp only [ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] at hP₁₂
+  rw [← hℓ] at hP₁ hP₂ hP₁₂
+  have hK0 := zfK0_nonneg
+  have hK := zfK_pos
+  have hK0ℓ := mul_le_mul_of_nonneg_left hℓ2 hK0
+  have key : 1 / (σ - β₁) + 1 / (σ - β₂) ≤ (zfM + zfK1) * ℓ := by unfold zfK1; nlinarith
+  exact zf_num_pair hK1 (by linarith) hℓ0 (by linarith) hu₁ (by linarith) hu₂ key
+
+/-- Two distinct real zeros of one real non-principal character cannot both be in the core
+region. -/
+theorem zf_case_two_real {q : ℕ} [NeZero q] {ψ : DirichletCharacter ℂ q} (hsq : ψ ^ 2 = 1)
+    (hn : ψ ≠ 1) {β₁ β₂ : ℝ} (hne : β₁ ≠ β₂) (hz₁ : LFunction ψ β₁ = 0)
+    (hz₂ : LFunction ψ β₂ = 0) (hb₁ : 1 - β₁ ≤ 1 / (zfM ^ 2 * Real.log (q * 2)))
+    (hb₂ : 1 - β₂ ≤ 1 / (zfM ^ 2 * Real.log (q * 2))) : False := by
+  have hℓ2 := zf_log_two_ge_half q
+  set ℓ := Real.log (q * 2) with hℓ
+  have hℓ0 : 0 < ℓ := by linarith
+  have hM := zfM_ge
+  have hK1 := zfK1_nonneg
+  have hM10 : 10 ≤ zfM := by linarith
+  have hδ5 := zf_delta_le hM10 hℓ2
+  have hlt₁ := zf_beta_lt_one hn hz₁
+  have hlt₂ := zf_beta_lt_one hn hz₂
+  have hnear₁ := zf_beta_near hM10 hℓ2 hb₁
+  have hnear₂ := zf_beta_near hM10 hℓ2 hb₂
+  set σ := 1 + 1 / (zfM * ℓ) with hσ
+  have hσ1 : 1 < σ := by rw [hσ]; linarith [zf_delta_pos zfM_pos hℓ0]
+  have hσ2 : σ ≤ 6 / 5 := by rw [hσ]; linarith
+  have hu₁ := zf_u_bound zfM_pos hℓ0 hb₁
+  have hu₂ := zf_u_bound zfM_pos hℓ0 hb₂
+  rw [← hσ] at hu₁ hu₂
+  have hne' : (β₁ : ℂ) ≠ β₂ := fun h => hne (Complex.ofReal_injective h)
+  have hβ1₁ : (β₁ : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  have hβ1₂ : (β₂ : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  have hb₁' : (β₁ : ℂ) ∈ closedBall (11 / 10 : ℂ) (2 / 5) :=
+    zf_mem_ball_near (by simp; linarith) (by simp; linarith) (by simp)
+  have hb₂' : (β₂ : ℂ) ∈ closedBall (11 / 10 : ℂ) (2 / 5) :=
+    zf_mem_ball_near (by simp; linarith) (by simp; linarith) (by simp)
+  have hm : ∀ z, (if z = (β₁ : ℂ) ∨ z = (β₂ : ℂ) then (1 : ℝ) else 0) ≤
+      divisor (lzeroFn ψ) (closedBall (11 / 10 : ℂ) (2 / 5)) z := by
+    intro z
+    split_ifs with h
+    · rcases h with rfl | rfl
+      · exact_mod_cast zf_divisor_ge ψ hb₁' (n := 1) (by exact_mod_cast zf_order_ge_one ψ hβ1₁ hz₁)
+      · exact_mod_cast zf_divisor_ge ψ hb₂' (n := 1) (by exact_mod_cast zf_order_ge_one ψ hβ1₂ hz₂)
+    · exact zf_divisor_nonneg ψ _ _ z
+  have hra := zf_real_axis hsq hn hσ1 hσ2 _ (fun z => by split_ifs <;> norm_num) hm
+  rw [zf_finsum_pair _ hne', zf_re_one_div_ofReal, zf_re_one_div_ofReal] at hra
+  have hinv : 1 / (σ - 1) = zfM * ℓ := by rw [hσ]; exact zf_inv_delta zfM ℓ
+  rw [hinv, ← hℓ] at hra
+  have hK0 := zfK0_nonneg
+  have hK := zfK_pos
+  have hK0ℓ := mul_le_mul_of_nonneg_left hℓ2 hK0
+  have key : 1 / (σ - β₁) + 1 / (σ - β₂) ≤ (zfM + zfK1) * ℓ := by unfold zfK1; nlinarith
+  exact zf_num_pair hK1 (by linarith) hℓ0 (by linarith) hu₁ (by linarith) hu₂ key
+
+theorem zf_real_inv_self {q : ℕ} {χ : DirichletCharacter ℂ q} (h : χ ^ 2 = 1) : χ⁻¹ = χ :=
+  inv_eq_of_mul_eq_one_right (by rw [← sq]; exact h)
+
+/-- Uniqueness in the core region: two real zeros near `1` are the same zero of the same
+character. -/
+theorem zf_core_unique {q : ℕ} [NeZero q] {χ₁ χ₂ : DirichletCharacter ℂ q} {β₁ β₂ : ℝ}
+    (h1₁ : (β₁ : ℂ) ≠ 1) (h1₂ : (β₂ : ℂ) ≠ 1) (hz₁ : LFunction χ₁ β₁ = 0)
+    (hz₂ : LFunction χ₂ β₂ = 0) (hb₁ : 1 - β₁ ≤ 1 / (zfM ^ 2 * Real.log (q * 2)))
+    (hb₂ : 1 - β₂ ≤ 1 / (zfM ^ 2 * Real.log (q * 2))) : χ₁ = χ₂ ∧ β₁ = β₂ := by
+  have hβ' : ∀ β : ℝ, 1 - β ≤ 1 / (zfM ^ 2 * Real.log (q * 2)) →
+      1 - (β : ℂ).re ≤ 1 / (zfM ^ 2 * Real.log (q * (|(β : ℂ).im| + 2))) := by
+    intro β h; simpa using h
+  have hn₁ := zf_shape_ne_one χ₁ h1₁ hz₁ (hβ' _ hb₁)
+  have hn₂ := zf_shape_ne_one χ₂ h1₂ hz₂ (hβ' _ hb₂)
+  have hsq₁ := zf_shape_sq χ₁ h1₁ hz₁ (hβ' _ hb₁)
+  have hsq₂ := zf_shape_sq χ₂ h1₂ hz₂ (hβ' _ hb₂)
+  by_cases hχ : χ₁ = χ₂
+  · refine ⟨hχ, ?_⟩
+    subst hχ
+    by_contra hne
+    exact zf_case_two_real hsq₁ hn₁ hne hz₁ hz₂ hb₁ hb₂
+  · exfalso
+    refine zf_case_pair hsq₁ hsq₂ hn₁ hn₂ ?_ hz₁ hz₂ hb₁ hb₂
+    intro h
+    apply hχ
+    rw [← zf_real_inv_self hsq₁]
+    exact inv_eq_of_mul_eq_one_right h
+
+/-! ### WS2: the principal character and `ζ` -/
+
+/-- **The zero-free region for `ζ`.** There is an absolute `c > 0` with `ζ(β + iγ) ≠ 0` for
+`β ⩾ 1 - c / log(|γ| + 2)`, `β + iγ ≠ 1`. Large `|γ|`: the 3–4–1 inequality and `lemma12_2`;
+small `|γ|`: the pole of `ζ` at `1` (`zeta_punctured_disc`, whose radius is not explicit). -/
+theorem zeta_zeroFreeRegion : ∃ c : ℝ, 0 < c ∧ ∀ β γ : ℝ, riemannZeta (β + γ * I) = 0 →
+    (β + γ * I : ℂ) ≠ 1 → β < 1 - c / Real.log (|γ| + 2) := by
+  refine ⟨1 / zfM ^ 2, by have := zfM_pos; positivity, fun β γ hz h1 => ?_⟩
+  by_contra hc
+  have hc' := not_lt.mp hc
+  refine zf_shape_ne_one (q := 1) (1 : DirichletCharacter ℂ 1) (ρ := β + γ * I) h1
+    (by rw [LFunction_modOne_eq]; exact hz) ?_ rfl
+  simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+    add_zero, add_im, mul_im, zero_add, Nat.cast_one, one_mul]
+  rw [div_div] at hc'
+  linarith
+
+/-- `c₁ = 1/(2M²)`, the constant of the region `ℛ_q`. -/
+noncomputable def zfC1 : ℝ := 1 / (2 * zfM ^ 2)
+
+theorem zfC1_pos : 0 < zfC1 := by unfold zfC1; have := zfM_pos; positivity
+
+theorem zfC1_le : zfC1 ≤ 1 / 200 := by
+  unfold zfC1
+  have hM : 10 ≤ zfM := by linarith [zfM_ge, zfK1_nonneg]
+  rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+
+/-- `ρ` is a zero of `L(s, χ)` in the region `ℛ_q`: `ρ ≠ 1` and
+`Re ρ ⩾ 1 - c / log(q max{1, |Im ρ|})`. -/
+def InZeroRegion (c : ℝ) {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ) : Prop :=
+  ρ ≠ 1 ∧ 1 - c / Real.log (q * max 1 |ρ.im|) ≤ ρ.re ∧ LFunction χ ρ = 0
+
+/-- The region `ℛ_q` lies inside the core region, for `q ⩾ 3`. -/
+theorem zf_region_le_core {q : ℕ} (hq : 3 ≤ q) (t : ℝ) :
+    zfC1 / Real.log (q * max 1 |t|) ≤ 1 / (zfM ^ 2 * Real.log (q * (|t| + 2))) := by
+  have hq' : (3 : ℝ) ≤ q := by exact_mod_cast hq
+  have hm1 : (1 : ℝ) ≤ max 1 |t| := le_max_left _ _
+  have hmt : |t| ≤ max 1 |t| := le_max_right _ _
+  have hA : 0 < Real.log (q * max 1 |t|) := Real.log_pos (by nlinarith)
+  have hB0 : 0 < Real.log (q * (|t| + 2)) := Real.log_pos (by nlinarith [abs_nonneg t])
+  have hB : Real.log (q * (|t| + 2)) ≤ 2 * Real.log (q * max 1 |t|) := by
+    rw [← Real.log_rpow (by positivity) 2]
+    apply Real.log_le_log (by positivity)
+    rw [Real.rpow_two]
+    have h1 : (q : ℝ) * (|t| + 2) ≤ q * (3 * max 1 |t|) := by nlinarith
+    have hqm : (3 : ℝ) ≤ q * max 1 |t| := by nlinarith
+    have h2 : (q : ℝ) * (3 * max 1 |t|) ≤ (q * max 1 |t|) ^ 2 := by
+      have : (q * max 1 |t|) ^ 2 - q * (3 * max 1 |t|) = (q * max 1 |t|) * (q * max 1 |t| - 3) :=
+        by ring
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ q * max 1 |t|) (by linarith : (0 : ℝ) ≤ q * max 1 |t| - 3)]
+    linarith
+  unfold zfC1
+  have hM := zfM_pos
+  rw [div_div, one_div_le_one_div (by positivity) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left hB (sq_nonneg zfM)]
+
+theorem zf_region_core {q : ℕ} [NeZero q] (hq : 3 ≤ q) {χ : DirichletCharacter ℂ q} {ρ : ℂ}
+    (h : InZeroRegion zfC1 χ ρ) :
+    1 - ρ.re ≤ 1 / (zfM ^ 2 * Real.log (q * (|ρ.im| + 2))) := by
+  have := zf_region_le_core hq ρ.im
+  linarith [h.2.1]
+
+/-- **The principal character.** For `q ⩾ 3`, no zero `ρ ≠ 1` of `L(s, χ₀)` lies in `ℛ_q`. -/
+theorem principal_zeroFreeRegion : ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q], 3 ≤ q →
+    ∀ ρ : ℂ, ρ ≠ 1 → LFunction (1 : DirichletCharacter ℂ q) ρ = 0 →
+      ρ.re < 1 - c / Real.log (q * max 1 |ρ.im|) := by
+  refine ⟨zfC1, zfC1_pos, fun q _ hq ρ h1 hz => ?_⟩
+  by_contra hc
+  have hR : InZeroRegion zfC1 (1 : DirichletCharacter ℂ q) ρ := ⟨h1, not_lt.mp hc, hz⟩
+  exact zf_shape_ne_one _ h1 hz (zf_region_core hq hR) rfl
 
 end PsiQ2
