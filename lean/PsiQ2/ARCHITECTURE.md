@@ -620,6 +620,17 @@ filled function (`goldP`, `goldQ := dslope goldP 0`, `goldH`), `goldIntegrand_re
 WS5: `sg_rpow_le_exp`, `exceptional_term_le`, `siegelWalfisz_psi`.
 `Audit/ObligationAuditBrief89.lean` lists the fourteen headlines.
 
+Brief 90 adds `SiegelWalfiszPi.lean`, unconditional (ineffective through Siegel's theorem).
+WS1: `psiAP_natCast`, `psiAP_prime_part`, `chebyshev_psi_sub_theta_eq`,
+`psiAP_sub_thetaAP_bounds`, `sqrt_mul_log_le_exp`, `siegelWalfisz_theta`. WS2: `invLogStep`
+(`w_n`), `invLogStep_nonneg`, `sum_invLogStep`, `sum_invLogStep_le`, `primeCountAP_eq_inv_abel`,
+`liMain`, `inv_log_intervalIntegrable`, `logIntegral_succ_sub_bounds`,
+`liMain_sub_logIntegral_bounds`, `thetaAP_bounds`, `primeCountAP_sub_li_eq`,
+`abs_thetaAP_sub_le`, `primeCountAP_sub_li_le`. WS3: `sw_error_absorb`, `siegelWalfisz_proved`
+(the frozen `siegelWalfisz_obligation`), `exists_prime_almostPrime_two_mul_add_one`,
+`infinite_prime_almostPrime_two_mul_add_one`. `Audit/ObligationAuditBrief90.lean` lists the six
+headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

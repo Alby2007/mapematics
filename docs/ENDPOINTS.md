@@ -11,11 +11,13 @@ endpoint or was superseded by a later one. A superseded endpoint is frozen and
 still proved; it keeps the premises it was proved with, and the later
 declaration proves the same conclusion, or its premises, on fewer hypotheses.
 
-The current Chen endpoint, `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`
-(Theorem 40), assumes `siegelWalfisz_obligation` alone. Siegel–Walfisz is not
-proved here and is ineffective. The result is known (Chen's theorem for
-`2p + 1`), formalised; it is not about Sophie Germain primes, and every `piSG`
-endpoint is an upper bound. The full registry of named hypotheses is §3 of
+The current Chen endpoint, `exists_prime_almostPrime_two_mul_add_one` (Brief 90),
+assumes nothing: `siegelWalfisz_proved` (Brief 90) proves `siegelWalfisz_obligation`,
+the only premise of the Theorem 40 endpoint. It rests on Siegel's theorem, so its
+implicit constants are ineffective, and it is an existence statement that gives no
+explicit `p`. The result is known (a Chen-type theorem for `2p + 1`), formalised;
+it does not prove that infinitely many Sophie Germain primes exist (the Sophie
+Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.
 
 | declaration | result | premises (baseline) | status |
@@ -49,6 +51,8 @@ endpoint is an upper bound. The full registry of named hypotheses is §3 of
 | `switchedDistribution_of_siegelWalfisz` | Theorem 39 | `siegelWalfisz_obligation` | current |
 | `exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz` | Theorem 39 | `linearSieve_obligation`, `siegelWalfisz_obligation` | superseded by `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (Theorem 40; Brief 76 endpoint) |
 | `linearSieve_proved` | Theorem 40 | none | current |
-| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` | Theorem 40 | `siegelWalfisz_obligation` | current |
+| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` | Theorem 40 | `siegelWalfisz_obligation` | superseded by `exists_prime_almostPrime_two_mul_add_one` (Brief 90): `siegelWalfisz_proved` proves its premise `siegelWalfisz_obligation` |
+| `siegelWalfisz_proved` | Brief 90 (numbered at review) | none | current |
+| `exists_prime_almostPrime_two_mul_add_one` | Brief 90 (numbered at review) | none | current |
 
-30 endpoints: 21 current, 9 superseded.
+32 endpoints: 22 current, 10 superseded.

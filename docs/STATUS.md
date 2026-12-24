@@ -11,14 +11,14 @@ extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
 `Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and the
-files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief87.lean`) and
+files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief90.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-351 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+382 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -146,7 +146,21 @@ sums; none is a distribution estimate.
   Siegel–Walfisz theorem for `ψ`, `|ψ(x; q, a) − x/φ(q)| ⩽ K x e^{−c√log x}` for
   `q ⩽ (log x)^A`, `(a, q) = 1`, `x` above an explicit threshold, `c` ineffective. Stage S and
   A1 of the blueprint; unconditional. The `π(x; q, a)` form, `siegelWalfisz_obligation`,
-  remains open (Brief 90).
+  is proved in Brief 90 (next item).
+- `siegelWalfisz_theta`, `primeCountAP_eq_inv_abel`, `primeCountAP_sub_li_le`,
+  `siegelWalfisz_proved`, `exists_prime_almostPrime_two_mul_add_one`,
+  `infinite_prime_almostPrime_two_mul_add_one` (`Analytic/SiegelWalfiszPi.lean`, Brief 90):
+  from `ψ` to `θ` (prime powers removed, `ψ − θ ⩽ 2√x log x`), from `θ` to `π` (the inverted
+  Abel identity, by induction), the main term against `li` to `O(1)` (`0 ⩽ M(N) − li(N) ⩽
+  2/log 2`), and the error transform, uniform in `q`; hence **`siegelWalfisz_proved`**, the
+  registered `siegelWalfisz_obligation` (Stage A of the blueprint), with ineffective constants.
+  Composed with Brief 82's `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`, it gives
+  **`exists_prime_almostPrime_two_mul_add_one`**: for every `P₀` there is a prime `p > P₀` with
+  `2p + 1` having at most two prime factors counted with multiplicity, with no premises. This is
+  a Chen-type theorem for the linear form `2p + 1`, a formalisation of known mathematics. It
+  rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
+  statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain
+  primes exist (the conjecture remains open; the parity barrier is untouched).
 - `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
   Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
   `gaussSumNormPrimitive_obligation`, from mathlib's
@@ -330,9 +344,14 @@ keep their recorded premises. Which endpoint is current, and by what each
 superseded one was replaced, is generated from the baseline in
 `docs/ENDPOINTS.md`.
 
+Since Brief 90 `siegelWalfisz_obligation` is proved (`siegelWalfisz_proved`). The rows below
+keep the premises they were proved with; a row that assumes only `siegelWalfisz_obligation`
+therefore holds outright once composed with `siegelWalfisz_proved`, but only the composition
+named in §1 (`exists_prime_almostPrime_two_mul_add_one`) is a declared, audited theorem.
+
 | theorem | file (under `SophieGermain/`) | assumes |
 |---|---|---|
-| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (current Chen endpoint) | `LowerBound/LinearSieveProof.lean` | `siegelWalfisz_obligation` |
+| `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` (Brief 82; superseded by `exists_prime_almostPrime_two_mul_add_one`, Brief 90, no premises) | `LowerBound/LinearSieveProof.lean` | `siegelWalfisz_obligation` |
 | `bombieriVinogradov_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
 | `corollary13_4_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
 | `theorem13_2_obligation_of_siegelWalfisz` | `LowerBound/MoebiusPNT.lean` | `siegelWalfisz_obligation` |
@@ -489,7 +508,7 @@ The registering brief is the commit that introduced the definition.
 
 | hypothesis | file (under `SophieGermain/LowerBound/` unless shown) | brief | status | what it records |
 |---|---|---|---|---|
-| `siegelWalfisz_obligation` | `AnalyticObligations.lean` | 48 | open | Siegel–Walfisz, in a form Koukoulopoulos' Theorem 12.1 (p. 118) implies; ineffective |
+| `siegelWalfisz_obligation` | `AnalyticObligations.lean` | 48 | proved | Siegel–Walfisz, in a form Koukoulopoulos' Theorem 12.1 (p. 118) implies; proved in Brief 90 by `siegelWalfisz_proved` (`Analytic/SiegelWalfiszPi.lean`, no premises), through Siegel's theorem (Brief 89); ineffective |
 | `theorem13_2_obligation` | `MoebiusProgressions.lean` | 67 | reduced | Koukoulopoulos' Theorem 13.2 (p. 134) at `k = 1`, `κ ∈ {0, −1}`; its case `κ = 0` is proved (`theorem13_2_kappa_zero`, Brief 69), its case `κ = −1` from Siegel–Walfisz (Brief 70) |
 | `pntLogPowerError` | `MoebiusPNT.lean` | 70 | reduced | the Prime Number Theorem with log-power error for `ψ`, every `y ⩾ 2`; proved from Siegel–Walfisz; not an obligation |
 | `primeInputForThm13_2` | `MoebiusProgressions.lean` | 67 | reduced | the prime-sum input (13.1) for `f = 1_{(n,n₀)=1}μχ`; proved from Siegel–Walfisz; not an obligation |
@@ -543,7 +562,9 @@ evidence column cites where the entry is defined, which headline theorems take i
 as a premise (read from `OBLIGATIONS_baseline.txt`), and the record that explains
 it. The classification is documentary: it changes no statement and no status.
 Brief 83 proved one entry outright, `gaussSumNormPrimitive_obligation`
-(`gaussSumNormPrimitive_proved`), so it is no longer open.
+(`gaussSumNormPrimitive_proved`), so it is no longer open. Brief 90 proved
+`siegelWalfisz_obligation` (`siegelWalfisz_proved`), the only entry of class (a), so **class (a)
+is now empty**: no open entry lies on the critical path of any current endpoint.
 
 Classes: **(a)** open, on the critical path; **(b)** superseded by a later route;
 **(c)** misregistered or believed false, do not prove; **(d)** a different track,
@@ -551,7 +572,6 @@ or out of scope.
 
 | entry | class | defined in | headlines with it as a premise | evidence |
 |---|---|---|---|---|
-| `siegelWalfisz_obligation` | (a) | `LowerBound/AnalyticObligations.lean` (Brief 48) | 30, among them the current Chen endpoint `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz` | the only named hypothesis of the current Chen and Bombieri–Vinogradov endpoints (`docs/ENDPOINTS.md`); Koukoulopoulos' Theorem 12.1 implies it (§22.1 of `sg_character_large_sieve.md`); the next programme, `docs/siegel_walfisz_survey.md` |
 | `chenL3MissingSpan` | (b) | `LowerBound/ChenMap.lean` (Brief 48) | 3: `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap`, `…_of_siegelWalfisz_and_gap`, `…_of_siegelWalfisz_and_switched` | the "missing span" of the first conditional chain (Briefs 48–72); superseded by the dyadic chain (Brief 75), whose endpoint now assumes Siegel–Walfisz alone (Briefs 76, 82); `chen_positivity_plan.md`, final status |
 | `typeIICharacterSum_obligation` | (c) | `LowerBound/KFrameInterface.lean` (Brief 60, frozen) | 1: `typeIICharacterSum_obligation_implies_corrected` (an implication, not a use) | registers Theorem 26.6 with the bracket misread as `√(MQ) + √(NQ)`; the reviewer's numerical test indicates it is false for every constant; superseded by `typeIICharacterSumCorrected_obligation`, proved (Brief 62); `corrections.md`, entry of 2026-12-22 |
 | `largeSieve_obligation` | (b) | `LowerBound/AnalyticObligations.lean` (Brief 48) | 1: `largeSieve_obligation_implies_uniform` (an implication, not a use) | the additive large sieve at the constant `N + Q²`; superseded by `largeSieveUniform_obligation` (the constant `πN + Q²`), proved in Brief 50, which every consumer uses; the bridge docstring calls it the amended form. The brief's draft guessed (d); no consumer needs `N + Q²` |
@@ -624,9 +644,17 @@ and the Lean statement are listed for the reviewer in §24.2 of
   here is evidence for it. Every `piSG` endpoint is an upper bound.
 - The Brun survivor count is not a lower bound for `piSG` and not a theorem
   about bounded almost-primes.
-- The Chen chain is conditional throughout. Even the weaker positive count
-  and the `Ω(2p + 1) ⩽ 7` infinitude of Brief 72 assume Siegel–Walfisz, which
-  is not proved here; they are far weaker than Chen's theorem. The older chain
+- Since Brief 90 the `P₂` endpoint for `2p + 1` is unconditional
+  (`exists_prime_almostPrime_two_mul_add_one`, no premises): Siegel–Walfisz is proved
+  (`siegelWalfisz_proved`). It is a Chen-type theorem for the linear form `2p + 1`, a
+  formalisation of known mathematics, not a new one. It rests on Siegel's theorem, so its
+  implicit constants are ineffective, and it is an existence statement that gives no explicit
+  `p`. It says nothing about whether `2p + 1` is prime: it does not prove that infinitely many
+  Sophie Germain primes exist, the Sophie Germain conjecture remains open, and the parity
+  barrier is untouched.
+- (The record before Brief 90.) The Chen chain was conditional throughout. Even the weaker
+  positive count and the `Ω(2p + 1) ⩽ 7` infinitude of Brief 72 assume Siegel–Walfisz, which
+  Brief 90 proves; they are far weaker than Chen's theorem. The older chain
   to the almost-prime (`P₂`) statement (Briefs 48–72) additionally assumes the
   switched-sums distribution (`almostPrimeDistribution_obligation`) and the
   linear-sieve span (`chenL3MissingSpan`), both open; that route is superseded

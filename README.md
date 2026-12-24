@@ -19,13 +19,21 @@ experimental results remain in the repository and are summarised below.
 The latest frozen brief is **Brief 89**, the sixth step of the proof of
 Siegel–Walfisz: Siegel's theorem (Koukoulopoulos' Theorems 12.9 and 12.10,
 by Goldfeld's argument), with an ineffective constant, is machine-checked
-and unconditional, together with the Siegel–Walfisz theorem for `ψ`;
-`siegelWalfisz_obligation` (the `π(x; q, a)` form) will be closed in Brief
-90 and remains open (blueprint:
-[`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)). The linear
+and unconditional, together with the Siegel–Walfisz theorem for `ψ`. The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
 tag is `brief-89`; tags are
-pushed after independent review. The one-page
+pushed after independent review.
+
+Brief 90 completes the proof of Siegel–Walfisz (blueprint:
+[`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)): from `ψ` to `π`, the
+registered `siegelWalfisz_obligation` is proved (`siegelWalfisz_proved`), and with it the
+endpoint for `2p + 1` holds with no premises: `exists_prime_almostPrime_two_mul_add_one`,
+for every `P₀` there is a prime `p > P₀` such that `2p + 1` has at most two prime factors
+counted with multiplicity. This is a Chen-type theorem for the linear form `2p + 1`, a
+formalisation of known mathematics, not a new result. It rests on Siegel's theorem, so its
+implicit constants are ineffective, and it is an existence statement that gives no explicit
+`p`. It does not prove that infinitely many Sophie Germain primes exist: the Sophie Germain
+conjecture remains open, and the parity barrier is untouched. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -48,18 +56,22 @@ In brief:
   Iwaniec's beta sieve at `κ = 1`), registered as `linearSieve_obligation`, is
   proved in the library (`linearSieve_proved`, Briefs 77–82). It is a known
   theorem, formalised.
-- **Conditional.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
-  conditional on the Siegel–Walfisz theorem alone, which is not proved here
-  and is ineffective. Conditional on Siegel–Walfisz,
-  infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`: a known result, far
-  weaker than Chen's theorem, and the project's first lower bound for
-  primes rather than sieve survivors. Chen's constant comparison is
+- **Unconditional since Brief 90, Siegel–Walfisz and the `P₂` endpoint.** The
+  Siegel–Walfisz theorem in the registered `π(x; q, a)` form (`siegelWalfisz_proved`,
+  ineffective), and the Chen-type theorem for `2p + 1`
+  (`exists_prime_almostPrime_two_mul_add_one`, no premises); a known theorem,
+  formalised, and not about Sophie Germain primes.
+- **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
+  conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
+  that premise in the library, and its constants are ineffective. Conditional on
+  Siegel–Walfisz, infinitely many primes `p` have `Ω(2p + 1) ⩽ 7`: a known result, far
+  weaker than Chen's theorem. Chen's constant comparison is
   machine-checked as `M(1/1000) ⩾ 1/100`; it is unconditional, and by itself
   it does not prove the weighted sum positive. The linear sieve, registered as a single named
   obligation faithful to GSM 203 p. 202, is now proved in the library
   (`linearSieve_proved`). Chen's argument for `2p + 1` is machine-checked
-  conditional on the Siegel–Walfisz theorem alone, which is not proved here
-  and is ineffective; the result is known, and this is a formalisation, not a
+  conditional on the Siegel–Walfisz theorem alone (Brief 82), and Brief 90
+  discharges that premise; the result is known, and this is a formalisation, not a
   new theorem.
 - **Every `piSG` endpoint is an upper bound.** The Sophie Germain conjecture
   is open, and nothing here is evidence for it.

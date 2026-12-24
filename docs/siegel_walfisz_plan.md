@@ -1,8 +1,11 @@
 # Siegel–Walfisz: the blueprint (Brief 84)
 
-**Status (Brief 85):** `siegelWalfisz_obligation` is **open**. It is the only named
-hypothesis of the current Chen endpoint for `2p + 1` and of the Bombieri–Vinogradov
-theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 built Stage P below, machine-checked and
+**Status (Brief 90): the programme is closed.** `siegelWalfisz_obligation` is **proved**
+(`siegelWalfisz_proved`, `Analytic/SiegelWalfiszPi.lean`, Stage A, notes §47), with
+ineffective constants, and the endpoint for `2p + 1` holds with no premises
+(`exists_prime_almostPrime_two_mul_add_one`); see "The programme, closed" at the end. Before
+Brief 90 the obligation was the only named hypothesis of the Chen endpoint for `2p + 1` and
+of the Bombieri–Vinogradov theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 built Stage P below, machine-checked and
 unconditional: P1–P5 as `perronDirichlet` (`Analytic/PerronDirichlet.lean`) and the
 rectangle residue lemma (`Analytic/RectangleResidue.lean`), and the stretch P6 as
 `perronPsiChi` (`Analytic/PerronPsiChi.lean`); see §41.2–§41.4 of
@@ -183,9 +186,15 @@ sides at every height. **E1 is removed from the plan** (Brief 88).
   leaves room in the exponent.) **Built** (Brief 89): `siegelWalfisz_psi`, at `ε = 1/(2A)`
   (notes §46.5); `K`, `c` depend on `A`, `c` ineffective.
 - A2: `|ψAP − thetaAP| ⩽ K√x log² x` (prime powers; Brief 70's `abs_psi_sub_theta_le` is
-  the `q = 1` case and the proof is the same).
+  the `q = 1` case and the proof is the same). **Built** (Brief 90):
+  `psiAP_sub_thetaAP_bounds`, `0 ⩽ ψAP − thetaAP ⩽ ψ − θ ⩽ 2√x log x` by mathlib's
+  `Chebyshev.psi_sub_theta_le`, and `siegelWalfisz_theta` (notes §47.1).
 - A3 `siegelWalfisz_proved : siegelWalfisz_obligation`: Abel summation from `thetaAP` to
-  `primeCountAP` against `logIntegral`, §3.
+  `primeCountAP` against `logIntegral`, §3. **Built** (Brief 90): the inverted Abel identity
+  `primeCountAP_eq_inv_abel` (by induction, not through `thetaAP_eq_abel`), the main term
+  against `li` by telescoping (`liMain_sub_logIntegral_bounds`, `0 ⩽ M(N) − li(N) ⩽ 2/log 2`),
+  the error transform with a per-term bound uniform in `q` (`primeCountAP_sub_li_le`), and
+  `siegelWalfisz_proved` (notes §47.0, §47.2–§47.3).
 
 ## 2. The dependency graph
 
@@ -287,7 +296,7 @@ character of every modulus through `lzeroFn`, so no transfer is needed.)
 | 87 (SW3) | Z1–Z3: the zero-free region with one exceptional zero; Landau; Page | Z1–Z3 | 2000–3000 | the real-zero cases on pp. 120–121 |
 | 88 (SW4) | E2–E4: Theorem 12.4 by a shift into the zero-free region (**built**, §45; E1 not needed) | E2–E4 | 2000–3000 | uniformity in `q` and `T` of the horizontal sides |
 | 89 (SW5) | S1–S3: Theorem 12.8 and Siegel's theorem with the Riesz weight | S1–S3 | 2000–3000 | the exponent bookkeeping of p. 126 with B1's exponent |
-| 90 (SW6) | A1–A3: `siegelWalfisz_proved`; the audit flips the obligation to proved | A1–A3 | 1000–2000 | bookkeeping only |
+| 90 (SW6) | A1–A3: `siegelWalfisz_proved`; the audit flips the obligation to proved (**built**, §47; 550 lines) | A1–A3 | 1000–2000 | bookkeeping only |
 
 Total about 10,500–16,500 lines, as the survey estimated, but without the Gamma factor
 and the full explicit formula, whose place is taken by B1–B2 and E1–E3.
@@ -309,3 +318,25 @@ and the full explicit formula, whose place is taken by B1–B2 and E1–E3.
 - **S3.** Every constant must be uniform in `q`, `χ` and the second character; the only
   ineffective step is the choice of the minimal exceptional conductor, a classical
   existential in Lean. Split into "the Mellin inequality" and "the exponent bookkeeping".
+
+## The programme, closed (Brief 90)
+
+Briefs 84–90 proved the Siegel–Walfisz theorem in the registered form, following GSM 203
+chapters 7, 8, 11 and 12 with the departures recorded in the notes:
+
+| brief | stages | file(s) under `lean/PsiQ2/Analytic/` | lines |
+|---|---|---|---|
+| 84 | P1–P6 (Perron's formula, the residue lemma, `ψ(x, χ)`) | `PerronDirichlet`, `RectangleResidue`, `PerronPsiChi` | 1675 |
+| 85 | B1–B2 (bounds for `L(s, χ)` and `(s − 1)ζ`) | `LFunctionBounds`, `LFunctionRightHalf` | 917 |
+| 86 | B3–B5 (zero counting, Lemma 12.2) | `LFunctionZeros`, `LandauLemma` | 884 |
+| 87 | Z1–Z3 (the zero-free region, Landau, Page) | `ZeroFreeRegion` | 1345 |
+| 88 | E2–E4 (Theorem 12.4 with the exceptional zero) | `PerronShift` | 1754 |
+| 89 | S1–S3 and A1 (Goldfeld, Siegel's theorem, Siegel–Walfisz for `ψ`) | `Siegel` | 2021 |
+| 90 | A2–A3 (`ψ` to `θ` to `π`, `siegelWalfisz_proved`) | `SiegelWalfiszPi` | 550 |
+
+Total: 9146 lines (audit files excluded), against the estimate of 10,500–16,500. Every step is
+unconditional; the only ineffective step is Siegel's theorem (Brief 89), so every constant of
+`siegelWalfisz_proved` and of everything downstream of it is ineffective. With it, Brief 82's
+Chen-type endpoint holds with no premises (`exists_prime_almostPrime_two_mul_add_one`). This is
+a formalisation of classical mathematics, not new mathematics; it does not prove that
+infinitely many Sophie Germain primes exist, and the Sophie Germain conjecture remains open.

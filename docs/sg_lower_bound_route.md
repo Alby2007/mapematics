@@ -1145,6 +1145,16 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ar Bridge note (2026-12-24, Brief 90)
+
+Brief 90 builds Stage A (`docs/siegel_walfisz_plan.md`): from `ψ` to `θ` to `π`, and
+`siegelWalfisz_proved : siegelWalfisz_obligation` (§47 of `docs/sg_character_large_sieve.md`).
+With it the Chen-type endpoint for `2p + 1` holds with no premises
+(`exists_prime_almostPrime_two_mul_add_one`). Unconditional, ineffective (Siegel's theorem), a
+formalisation of known mathematics; it is not about Sophie Germain primes, the conjecture
+remains open, and the parity barrier is untouched. The Siegel–Walfisz programme is closed.
+Pointer note only.
+
 ### 4.5aq Bridge note (2026-12-24, Brief 89)
 
 Brief 89 builds Stage S of the proof of `siegelWalfisz_obligation`

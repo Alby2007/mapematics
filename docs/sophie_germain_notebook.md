@@ -3028,6 +3028,35 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 90 — Siegel–Walfisz, part 7: from ψ to π, the obligation proved, and the endpoint for 2p + 1
+
+**Unconditional, with ineffective constants.** Stage A of the blueprint is machine-checked
+(`Analytic/SiegelWalfiszPi.lean`, 550 lines):
+- `ψ` to `θ`: `0 ⩽ ψ(N; q, a) − θ(N; q, a) ⩽ ψ(N) − θ(N) ⩽ 2√N log N`
+  (`psiAP_sub_thetaAP_bounds`, through mathlib's `Chebyshev.psi_sub_theta_le`), the eventual
+  inequality `sqrt_mul_log_le_exp` with an explicit threshold, and the Siegel–Walfisz theorem
+  for `θ` (`siegelWalfisz_theta`);
+- `θ` to `π`: the inverted Abel identity `π(N) = θ(N)/log N + Σ_{2⩽n<N} θ(n)(1/log n −
+  1/log(n + 1))` (`primeCountAP_eq_inv_abel`, by induction), the main term against `li` to
+  `O(1)` (`liMain_sub_logIntegral_bounds`, `0 ⩽ M(N) − li(N) ⩽ 2/log 2`, by telescoping), and
+  the error transform with a per-term bound uniform in `q` (`primeCountAP_sub_li_le`);
+- **`siegelWalfisz_proved : siegelWalfisz_obligation`**, the registered statement imported, and
+  **`exists_prime_almostPrime_two_mul_add_one`**: for every `P₀` there is a prime `p > P₀`
+  with `2p + 1` having at most two prime factors counted with multiplicity, with no premises
+  (and its `Set.Infinite` form).
+
+The honesty frame: this is a formalisation of known mathematics, a Chen-type theorem for the
+linear form `2p + 1`, not new and not a discovery. It depends on Siegel's theorem, so its
+implicit constants are **ineffective**; the endpoint is an existence statement and gives no
+explicit `p`. Nothing here proves that infinitely many Sophie Germain primes exist: whether
+`2p + 1` is prime is untouched, the Sophie Germain conjecture remains open, and the parity
+barrier is untouched. Every `piSG` endpoint is still an upper bound.
+
+Audit: six headlines in `Audit/ObligationAuditBrief90.lean`, all with no premises;
+`siegelWalfisz_obligation`'s status changes from open to proved, and no other existing line of
+the baseline changes. With this brief the Siegel–Walfisz programme (Briefs 84–90, 9146 lines)
+is closed (`docs/siegel_walfisz_plan.md`).
+
 ## Brief 89 — Siegel–Walfisz, part 6: Siegel's theorem by Goldfeld's argument
 
 **Unconditional, with an ineffective constant, and `siegelWalfisz_obligation` stays open.**

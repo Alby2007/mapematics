@@ -10698,3 +10698,68 @@ Notation: `q ⩾ 1`, `(a, q) = 1`, `φ = φ(q) ⩾ 1`; `π(n) = primeCountAP n q
    depend on `A`; `c` is ineffective (through Siegel's theorem).
 
 Both points close on paper. This reduction is the builder's derivation, not a citation.
+
+### §47.1 ψ to θ (WS1)
+
+`psiAP_natCast` and `psiAP_prime_part` relate the index sets explicitly: `psiAP N q a` sums over
+`Icc 1 N` filtered by `n ≡ a`, `thetaAP N q a` over `range (N + 1)` filtered by primality and
+`p ≡ a`; on primes the two sets agree (a prime is `⩾ 1`) and `Λ p = log p`.
+`chebyshev_psi_sub_theta_eq` writes mathlib's `ψ(N) − θ(N)` as the sum of `Λ` over non-primes in
+`Ioc 0 N`, and `psiAP_sub_thetaAP_bounds` gives `0 ⩽ ψ(N; q, a) − θ(N; q, a) ⩽ ψ(N) − θ(N) ⩽
+2√N log N` (`Chebyshev.psi_sub_theta_le`). The eventual inequality is its own lemma,
+`sqrt_mul_log_le_exp`: `2√x (log x + 2) ⩽ x e^{−c√log x}` for `c ⩾ 0`, `x ⩾ 1`,
+`log x ⩾ (2c + 5)²`. `siegelWalfisz_theta` combines it with Brief 89's `siegelWalfisz_psi`:
+`|θ(N; q, a) − N/φ(q)| ⩽ (K + 1) N e^{−c√log N}` for `log N ⩾ L₀ := max(5, ((⌈2A⌉₊ + 1)!)²,
+(2c + 5)²)`, `1 ⩽ q ⩽ (log N)^A`, `(a, q) = 1`.
+
+### §47.2 θ to π (WS2)
+
+- **The identity.** `primeCountAP_eq_inv_abel` (for `N ⩾ 2`) is proved directly by induction
+  on `N`, through `primeCountAP_succ` and `thetaAP_succ`, as in §47.0 item 2; it is not derived
+  from `thetaAP_eq_abel`. `w_n` is `invLogStep n`; `sum_invLogStep` telescopes it and
+  `sum_invLogStep_le` gives `Σ_{2⩽n<N} w_n ⩽ 2`.
+- **The main term.** `liMain N = N/log N + Σ_{2⩽n<N} n w_n` (the brief's `M(N)` times
+  `φ(q)`). `liMain_sub_logIntegral_bounds`: `1/log 2 + 1/log N ⩽ liMain N − li(N) ⩽ 2/log 2`
+  for `N ⩾ 2`, by the telescoping of §47.0 item 3 with `logIntegral_succ_sub_bounds`
+  (`1/log(n + 1) ⩽ li(n + 1) − li(n) ⩽ 1/log n`, by `integral_interval_sub_left` and monotone
+  bounds for the integral). So `|φ(q)M(N) − li(N)| ⩽ 3`, an absolute constant, with no use of
+  `liAbel` or `abs_liAbel_sub_le`. This replaces the brief's suggested integration by parts.
+- **The error transform.** `primeCountAP_sub_li_eq` is the exact identity of §47.0 item 4.
+  `abs_thetaAP_sub_le` is the per-term bound of item 5: given the `θ` bound at level `2A`, for
+  `log N ⩾ max(2L₀, 4)`, `1 ⩽ q ⩽ (log N)^A`, `(a, q) = 1` and every `2 ⩽ n ⩽ N`,
+  `|θ(n; q, a) − n/φ(q)| ⩽ K N e^{−(c/2)√log N} + 2√N(log N + 1)`. The case `n > √N` uses
+  `(log n)^{2A} ⩾ ((log N)/2)^{2A} ⩾ (log N)^A ⩾ q` (for `log N ⩾ 4`); the case `n ⩽ √N` uses
+  `thetaAP_bounds` (`θ(n) ⩽ (n + 1) log n`). `primeCountAP_sub_li_le` assembles:
+  `|π(N; q, a) − li(N)/φ(q)| ⩽ 3(K N e^{−(c/2)√log N} + 2√N(log N + 1)) + 3`, uniformly in `q`
+  and `a`. (The exponent loses a factor `1/2` against item 5's `1/√2`; a matter of
+  convenience.)
+
+### §47.3 The obligation and the endpoint (WS3)
+
+`siegelWalfisz_proved : siegelWalfisz_obligation`, the registered statement imported from
+`AnalyticObligations.lean`, not restated. For `A > 0`: `siegelWalfisz_theta` at level `2A` gives
+`K, c, L₀`; then `C = 3K + 3`, the exponent constant `c/2`, and
+`x₀ = ⌈exp(max(max(2L₀, 4), (c + 5)²))⌉₊`, which absorbs every threshold (`sw_error_absorb`
+turns the bound of §47.2 into `C x e^{−(c/2)√log x}` for `log x ⩾ (c + 5)²`). `C` and `c`
+depend on `A`; `c` is ineffective, through Siegel's theorem.
+
+`exists_prime_almostPrime_two_mul_add_one` is
+`exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz siegelWalfisz_proved`, and
+`infinite_prime_almostPrime_two_mul_add_one` is its `Set.Infinite` form. The audit records
+`HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one | premises=[] | other=[] | ...`
+and a closure with `assumed=[]`, the obligation under `proved=`.
+
+### §47.4 Audit and size
+
+The baseline's one changed line is `siegelWalfisz_obligation`'s status (`open` → `proved`),
+with the attached `HYP_CONCLUDED_BY ... siegelWalfisz_proved | premises=[]`; six headlines
+are added, all with `premises=[]`. The existing headline and closure lines do not change: a
+theorem that took the obligation as a premise keeps it under `assumed=`, as with
+`linearSieve_obligation` in Brief 82, because the audit's closure is per theorem. No closure is
+`unjustified`. `SiegelWalfiszPi.lean` is 550 lines (estimate 1000–2000); Briefs 84–90 total
+9146 lines (`docs/siegel_walfisz_plan.md`, the closing table).
+
+The honesty frame: a formalisation of known mathematics, a Chen-type theorem for the linear
+form `2p + 1`; ineffective through Siegel's theorem; an existence statement with no explicit
+`p`; nothing here proves that infinitely many Sophie Germain primes exist, the Sophie Germain
+conjecture remains open, and the parity barrier is untouched.
