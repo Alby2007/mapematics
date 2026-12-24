@@ -141,6 +141,10 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveProof
 import PsiQ2.Audit.ObligationAuditBrief82
 import PsiQ2.SophieGermain.LowerBound.GaussSumNorm
 import PsiQ2.Audit.ObligationAuditBrief83
+import PsiQ2.Analytic.PerronDirichlet
+import PsiQ2.Analytic.RectangleResidue
+import PsiQ2.Analytic.PerronPsiChi
+import PsiQ2.Audit.ObligationAuditBrief84
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3843,3 +3847,85 @@ beyond the project's universal baseline. -/
 -- Brief 83
 #print axioms PsiQ2.gaussSumNormPrimitive_proved
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief83
+
+-- Brief 84
+#print axioms PsiQ2.pd_one_add_log_le
+#print axioms PsiQ2.pd_rpow_step
+#print axioms PsiQ2.pd_sum_rpow_le
+#print axioms PsiQ2.pdWeight
+#print axioms PsiQ2.pdWeight_nonneg
+#print axioms PsiQ2.pdWeight_zero
+#print axioms PsiQ2.pdWeight_le
+#print axioms PsiQ2.pdWeight_sum_le
+#print axioms PsiQ2.pdWeight_summable
+#print axioms PsiQ2.pdWeight_tsum_le
+#print axioms PsiQ2.pd_term_mul_eq
+#print axioms PsiQ2.pd_norm_term_le
+#print axioms PsiQ2.pd_continuous_integrand
+#print axioms PsiQ2.pd_mean_eq_tsum
+#print axioms PsiQ2.pd_harmonic_eq
+#print axioms PsiQ2.pd_sum_inv_dist_le
+#print axioms PsiQ2.pd_log_facts
+#print axioms PsiQ2.pd_abs_log_ge_near
+#print axioms PsiQ2.pd_abs_log_ge_far
+#print axioms PsiQ2.pd_inv_dist_le
+#print axioms PsiQ2.pdErr
+#print axioms PsiQ2.pdErr_nonneg
+#print axioms PsiQ2.pdErr_le_weight
+#print axioms PsiQ2.pdWeight_le_near
+#print axioms PsiQ2.pdErr_le_regions
+#print axioms PsiQ2.pd_coef_le
+#print axioms PsiQ2.pd_one_sub_mean_one_le
+#print axioms PsiQ2.pd_diff_le
+#print axioms PsiQ2.pd_near_sum_le
+#print axioms PsiQ2.pd_mid_sum_le
+#print axioms PsiQ2.pdErr_tsum_le
+#print axioms PsiQ2.pd_delta_pow_le
+#print axioms PsiQ2.pdErr_tsum_le_simple
+#print axioms PsiQ2.pd_sum_eq_tsum
+#print axioms PsiQ2.pd_perron_summable
+#print axioms PsiQ2.pd_diff_le_all
+#print axioms PsiQ2.pd_tsum_diff_le
+#print axioms PsiQ2.pd_final_arith
+#print axioms PsiQ2.perronDirichlet
+#print axioms PsiQ2.rectBoundary
+#print axioms PsiQ2.rr_log_ftc
+#print axioms PsiQ2.rr_horizontal
+#print axioms PsiQ2.rr_vertical
+#print axioms PsiQ2.rr_arctan_sum
+#print axioms PsiQ2.rr_boundary_inv_origin
+#print axioms PsiQ2.InOpenRect
+#print axioms PsiQ2.rr_horiz_shift
+#print axioms PsiQ2.rr_vert_shift
+#print axioms PsiQ2.rectBoundary_inv_sub
+#print axioms PsiQ2.OnRectEdge
+#print axioms PsiQ2.rr_hasDerivAt_horiz
+#print axioms PsiQ2.rr_hasDerivAt_vert
+#print axioms PsiQ2.rr_horiz_integral
+#print axioms PsiQ2.rr_vert_integral
+#print axioms PsiQ2.rectBoundary_eq_zero_of_primitive
+#print axioms PsiQ2.OnRectEdge.ne_of_inOpenRect
+#print axioms PsiQ2.rectBoundary_pow_inv_sub
+#print axioms PsiQ2.RectIntegrable
+#print axioms PsiQ2.RectIntegrable.add
+#print axioms PsiQ2.RectIntegrable.const_mul
+#print axioms PsiQ2.rectIntegrable_zero
+#print axioms PsiQ2.RectIntegrable.sum
+#print axioms PsiQ2.rectBoundary_add
+#print axioms PsiQ2.rectBoundary_const_mul
+#print axioms PsiQ2.rectBoundary_zero
+#print axioms PsiQ2.rectBoundary_sum
+#print axioms PsiQ2.rectIntegrable_of_continuousAt
+#print axioms PsiQ2.rectIntegrable_of_continuousOn
+#print axioms PsiQ2.principalPart
+#print axioms PsiQ2.rectIntegrable_pow_inv_sub
+#print axioms PsiQ2.rectBoundary_pole_term
+#print axioms PsiQ2.rectIntegrable_principalPart
+#print axioms PsiQ2.rectBoundary_principalPart
+#print axioms PsiQ2.rectBoundary_residue
+#print axioms PsiQ2.rectBoundary_shift
+#print axioms PsiQ2.perron_boundary_inv_of_rectBoundary
+#print axioms PsiQ2.pc_rpow_inv_log
+#print axioms PsiQ2.pc_coef_le
+#print axioms PsiQ2.perronPsiChi
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief84

@@ -6,8 +6,8 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # Perron's formula for Dirichlet series (Brief 84, WS2)
 
-The machine-checked content of Koukoulopoulos' Theorem 7.2 (GSM 203, book p. 78; proof
-pp. 78–80): for `f : ℕ → ℂ` with `|f(n)| ≤ C n^θ (1 + log n)^A` (`n ≥ 1`, `θ ≥ -1`), and
+The machine-checked content of Koukoulopoulos' Theorem 7.2 (GSM 203, stated on book p. 71;
+proof pp. 78–80): for `f : ℕ → ℂ` with `|f(n)| ≤ C n^θ (1 + log n)^A` (`n ≥ 1`, `θ ≥ -1`), and
 `x, T ≥ 2`, `α ≥ θ + 1 + 1/log x`,
 
   `Σ_{n ≤ x} f(n) = (1/2πi) ∫_{α-iT}^{α+iT} F(s) x^s/s ds + O(x^α (log x)^{A+1}/T + x^{α-1}(log x)^A)`,
@@ -975,7 +975,7 @@ theorem pd_final_arith (C P Q R L xa x T S B0 : ℝ) (hC : 0 ≤ C) (hP : 0 ≤ 
   rw [hgoal]
   linarith
 
-/-- **Perron's formula for Dirichlet series** (GSM 203, Theorem 7.2, book p. 78). Let
+/-- **Perron's formula for Dirichlet series** (GSM 203, Theorem 7.2, book p. 71). Let
 `f : ℕ → ℂ` satisfy `|f(n)| ≤ C n^θ (1 + log n)^A` for `n ≥ 1`, with `θ ≥ -1`. For
 `x, T ≥ 2` and `α ≥ θ + 1 + 1/log x`,
 `Σ_{n ≤ x} f(n) = (1/2π) ∫_{-T}^{T} F(α + it) x^{α+it}/(α+it) dt + O(x^α (log x)^{A+1}/T + x^{α-1}(log x)^A)`,
