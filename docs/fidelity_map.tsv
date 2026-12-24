@@ -1,4 +1,5 @@
-# Brief 91 statement-fidelity map: one row per numbered item of the paper (v47).
+# Brief 91 statement-fidelity map: one row per numbered item of the paper (v47; brought
+# to v48 in Brief 92: Proposition 3, Theorem 19 and Theorem 34 follow the new section 10 lists).
 # Maintained by hand. Columns (tab-separated):
 #   item          the paper's label, exactly as it is printed in bold
 #   paras         how many paragraphs, from the label on, make up the printed statement
@@ -14,7 +15,7 @@
 item	paras	declarations	roles
 Theorem 1	1	PsiQ2.sgInfinite_of_NT_infinitely_often_in_class,PsiQ2.sgInfinite_of_NT_infinitely_often_mod_fifteen	statement,consequence
 Theorem 2	1	PsiQ2.eventually_NT_of_sgDyadic,PsiQ2.SGDyadic	statement,hypothesis registration
-Proposition 3	1	PsiQ2.exists_admissible_residue_mod_prime,PsiQ2.sgSingularProduct_pos	statement,statement
+Proposition 3	1	PsiQ2.exists_admissible_residue_mod_prime,PsiQ2.card_sgBadResidues_two,PsiQ2.card_sgBadResidues_odd_prime,PsiQ2.sgSingularProduct_multipliable,PsiQ2.sgSingularProduct_pos	statement,statement,statement,statement,statement
 Proposition 4	2	PsiQ2.piSG_le_truncated_optimal_crude_error	statement
 Lemma 5	1	PsiQ2.truncatedSelbergDenominator_ge_log_sq	statement
 Theorem 6	4	PsiQ2.piSG_le_20000_of_two_le,PsiQ2.piSG_le_8000_of_two_pow99_le,PsiQ2.piSG_isLittleO_primeCounting,PsiQ2.summable_inv_sophieGermain	statement,statement,consequence,consequence
@@ -30,7 +31,7 @@ Theorem 15	2	PsiQ2.sg_brun_lower_bound_exp_two,PsiQ2.sgBrunSieveLevel	statement,
 Corollary 16	2	PsiQ2.sg_brun_omega_unbounded_exp_two,PsiQ2.sg_brun_omega_corollary_exp_two	statement,statement
 Theorem 17	3	PsiQ2.chenWeight2_pos_length_le_two	statement
 Theorem 18	1	PsiQ2.chenExceptions_card_le	statement
-Theorem 19	1	PsiQ2.chenWitness_numerology_pointwise,PsiQ2.chen_exception_dominance_witnessed	statement,statement
+Theorem 19	1	PsiQ2.chenWitnessZ_tendsto,PsiQ2.chenWitness_numerology_pointwise,PsiQ2.chenWitness_dominance_eventually,PsiQ2.chen_exception_dominance_witnessed	statement,statement,statement,consequence
 Theorem 20	3	PsiQ2.large_sieve_inequality,PsiQ2.large_sieve_inequality_uniform	statement,statement
 Theorem 21	3	PsiQ2.characterLargeSieve_holds,PsiQ2.characterLargeSieve_primary	statement,statement
 Theorem 22	3	PsiQ2.coprimeVarianceLargeSieve_holds,PsiQ2.coprimeVarianceLargeSieve_obligation	statement,hypothesis registration
@@ -49,7 +50,7 @@ Theorem 30	1	PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2,PsiQ2.Moebiu
 Theorem 31	1	PsiQ2.MeanValueElementary.exercise14_8_linear,PsiQ2.MeanValueElementary.theorem13_2_kappa_zero	statement,consequence
 Theorem 32	1	PsiQ2.MoebiusPNT.moebius_sum_le_of_pnt,PsiQ2.MoebiusPNT.theorem13_2_case_neg_one_of_pnt,PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz,PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz,PsiQ2.MoebiusPNT.bombieriVinogradov_of_siegelWalfisz	statement,statement,statement,consequence,consequence
 Theorem 33	3	PsiQ2.ChenDistribution.chenRemainder_sum_le_of_siegelWalfisz,PsiQ2.ChenDistribution.divisorWeighted_remainder_le_of_siegelWalfisz,PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz,PsiQ2.ChenDistribution.typeI_of_siegelWalfisz,PsiQ2.ChenDistribution.typeII_of_siegelWalfisz	statement,statement,consequence,consequence,consequence
-Theorem 34	4	PsiQ2.FundamentalLemma.fundamental_lemma_lower	statement
+Theorem 34	4	PsiQ2.FundamentalLemma.fundamental_lemma_lower,PsiQ2.FundamentalLemma.Dset_log_le	statement,statement
 Theorem 35	1	PsiQ2.ChenPositiveCount.chenType_positiveCount_of_siegelWalfisz,PsiQ2.ChenPositiveCount.exists_prime_omega_two_mul_add_one_le_seven_of_siegelWalfisz	statement,consequence
 Theorem 36	3	PsiQ2.ChenMargin.chenMargin_ge,PsiQ2.ChenMargin.chenMargin_pos	statement,consequence
 Hypothesis (LS)	1	PsiQ2.linearSieve_obligation	hypothesis registration

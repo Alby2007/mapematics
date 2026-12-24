@@ -1,7 +1,8 @@
 # Statement-fidelity audit (Brief 91)
 
 This audit compares three things for every numbered item of the paper
-*Sophie Germain primes and the arithmetic input* (v47): the paper's statement,
+*Sophie Germain primes and the arithmetic input* (v47; verdicts brought to v48,
+and the endpoint's source added, in Brief 92): the paper's statement,
 the Lean statement that backs it, and, where the paper calls a result known,
 classical, printed or attributed, the published statement it points to. It is
 an accuracy check. It changes no theorem, adds no claim, and calls nothing new.
@@ -28,7 +29,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 |---|---|---|---|
 | Theorem 1 | exact | — | |
 | Theorem 2 | exact | — | (D) satisfiability open (§5) |
-| Proposition 3 | Lean weaker (mapped) | — | exact counts and convergence in unlisted lemmas (F2) |
+| Proposition 3 | exact (v48; Lean weaker as mapped at v47) | — | counts and convergence lemmas now in §10 (F2) |
 | Proposition 4 | exact | — | |
 | Lemma 5 | exact | — | |
 | Theorem 6 | exact | — | |
@@ -40,14 +41,14 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Corollary 12 | exact | — | |
 | Theorem 13 | exact | — | |
 | Lemma 14 | exact | — | |
-| Theorem 15 | Lean weaker | — | "explicit c" is ∃ c in Lean (F3) |
+| Theorem 15 | exact (v48; Lean weaker at v47) | — | v48 drops "explicit" (F3) |
 | Corollary 16 | exact | — | |
 | Theorem 17 | exact | related only | literature form not opened for [5, 11] |
-| Theorem 18 | Lean weaker | — | Lean counts only z-rough 2p + 1 (F4) |
-| Theorem 19 | Lean weaker (mapped) | — | mapped Prop is trivially satisfiable; exact form unlisted (F1) |
+| Theorem 18 | exact (v48; Lean weaker at v47) | — | v48 states the z-roughness condition (F4) |
+| Theorem 19 | exact (v48; Lean weaker as mapped at v47) | — | exact lemmas now in §10; the trivially satisfiable Prop is listed as a weaker form (F1) |
 | Theorem 20 | exact | paper = source | |
 | Theorem 21 | exact | related only | |
-| Theorem 22 | Lean weaker | — | "in fact NQ + Q(Q+1)/2" not stated (F5) |
+| Theorem 22 | exact (v48; Lean weaker at v47) | — | v48 moves the sharper form out of the statement and says it is not formalised separately (F5) |
 | Lemma 23 | exact | — | y = 1 value in an unlisted lemma |
 | Theorem 24 | exact | paper implies source | source bracket per S2 |
 | Lemma 25 | exact | paper implies source | |
@@ -63,7 +64,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 31 | exact | paper implies source | |
 | Theorem 32 | exact | — | |
 | Theorem 33 | exact | paper implies source | (Hypothesis 6.3(1) of [12]) |
-| Theorem 34 | Lean stronger | related only | size bound on 𝒟 in an unlisted lemma |
+| Theorem 34 | Lean stronger | related only | size bound on 𝒟 is `Dset_log_le`, in §10 since v48 |
 | Theorem 35 | exact | related only | unconditional form not a separate declaration |
 | Theorem 36 | exact | — | |
 | Hypothesis (LS) | exact | source implies paper | KT reductions on paper only (as the paper says) |
@@ -74,8 +75,14 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 40 | exact | — | |
 | Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1) |
 
-**Counts, Lean against paper (47 items).** exact 41; Lean stronger 1; Lean
-weaker 5; different 0; unmapped 0.
+**Counts, Lean against paper (47 items).** exact 46; Lean stronger 1; Lean
+weaker 0; different 0; unmapped 0.
+
+*Amended 2026-12-24, Brief 92, against paper v48.* The Brief 91 counts, against
+v47, were exact 41, Lean stronger 1, Lean weaker 5. Paper v48 rewords Theorems
+15, 18 and 22 and adds the missing declarations to §10 for Proposition 3,
+Theorem 19 and Theorem 34. With `docs/FIDELITY_STATEMENTS.md` regenerated
+against v48, F1–F5 are exact (§4.1). No Lean statement changed.
 
 **Counts, paper against source (19 attributed items).** paper = source 1; source
 implies paper 8; paper implies source 6; related only 4; source not found 0.
@@ -388,7 +395,28 @@ paper.
 ## 4. Lean against paper, item by item (WS2)
 
 Items whose verdict is *exact* with nothing to note beyond §2 are listed in the
-table only. The findings F1–F5 are the non-exact verdicts.
+table only. The findings F1–F5 were the non-exact verdicts against paper v47.
+
+*Brief 92, against paper v48.* Each finding is resolved by a change to the
+paper, not to Lean, and each verdict is now exact:
+- **F1, Theorem 19.** §10 now lists `chenWitnessZ_tendsto`,
+  `chenWitness_numerology_pointwise` and `chenWitness_dominance_eventually`, and
+  describes `chen_exception_dominance_witnessed` as a weaker existential form
+  that any fast-growing z satisfies. The map gives it the role "consequence".
+- **F2, Proposition 3.** §10 now lists `card_sgBadResidues_two`,
+  `card_sgBadResidues_odd_prime` and `sgSingularProduct_multipliable`.
+- **F3, Theorem 15.** The statement now reads "There are c > 0 and x₀", which
+  is the Lean ∃ c.
+- **F4, Theorem 18.** The statement now counts primes p for which 2p + 1 has no
+  prime factor below z, which is the set `chenExceptions` counts.
+- **F5, Theorem 22.** The statement ends at "with constant exactly 1". The
+  sharper NQ + Q(Q + 1)/2 follows in roman type, with the remark that it is not
+  stated as a separate formal result. The item still spans three paragraphs, so
+  its `paras` entry in the map is unchanged.
+
+The existence of every newly listed declaration is checked by
+`tools/gen_fidelity.py`, which `check.sh` runs. The original findings follow
+unchanged.
 
 ### 4.1 Findings
 
@@ -633,6 +661,11 @@ the sentence as written.
     declaration (F1). The exact lemmas are `chenWitnessZ_tendsto` and
     `chenWitness_dominance_eventually`.
   - **Theorem 22.** "In fact NQ + Q(Q + 1)/2" is not a stated Lean result (F5).
+  - *Brief 92.* Paper v48 addresses all five. Theorems 15, 18, 19 and 22 are
+    exact (§4.1). The Theorem 38 and 41 remarks were reworded in v48 to "a
+    consequence of Chen's method". They are now superseded by the citation in
+    §3.1.1, and the points for v49 are listed in `docs/corrections.md`
+    (Brief 92).
 - **Understated.** None was found that changes a result's status. The
   unconditional forms of Theorems 28–35 are stated in the paper (Theorem 35's
   remark, and §9 through Theorem 41), so they are not understated there.

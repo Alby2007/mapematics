@@ -65,6 +65,27 @@ theorem PsiQ2.exists_admissible_residue_mod_prime :
   ∀ {r : ℕ} [Fact (Nat.Prime r)], ∃ n < r, ¬r ∣ n * (2 * n + 1)
 ```
 
+Lean, statement: `PsiQ2.card_sgBadResidues_two`
+
+```lean
+theorem PsiQ2.card_sgBadResidues_two :
+  (PsiQ2.sgBadResidues 2).card = 1
+```
+
+Lean, statement: `PsiQ2.card_sgBadResidues_odd_prime`
+
+```lean
+theorem PsiQ2.card_sgBadResidues_odd_prime :
+  ∀ {r : ℕ} [inst : Fact (Nat.Prime r)], r ≠ 2 → (PsiQ2.sgBadResidues r).card = 2
+```
+
+Lean, statement: `PsiQ2.sgSingularProduct_multipliable`
+
+```lean
+theorem PsiQ2.sgSingularProduct_multipliable :
+  Multipliable fun p => 1 - PsiQ2.sgLocalError p
+```
+
 Lean, statement: `PsiQ2.sgSingularProduct_pos`
 
 ```lean
@@ -448,7 +469,7 @@ theorem PsiQ2.sum_primesLE_reciprocal_le_log_log_add :
 
 Paper:
 
-> **Theorem 15.** *There are an explicit c > 0 and an x<sub>0</sub> such that for all x ≥ x<sub>0</sub>, with z(x) = ⌊exp(log x/(320 log log x))⌋,*
+> **Theorem 15.** *There are c > 0 and x<sub>0</sub> such that for all x ≥ x<sub>0</sub>, with z(x) = ⌊exp(log x/(320 log log x))⌋,*
 >
 > S(x, z(x)) ≥ c x (log log x)<sup>2</sup>/(log x)<sup>2</sup>.
 
@@ -527,7 +548,7 @@ theorem PsiQ2.chenWeight2_pos_length_le_two :
 
 Paper:
 
-> **Theorem 18.** *For 2 ≤ z, the number of primes p ≤ x for which some prime q ∈ [z, y) satisfies q<sup>2</sup> ∣ 2p + 1 is at most (2x + 1)/(z − 1).*
+> **Theorem 18.** *For 2 ≤ z, the number of primes p ≤ x for which 2p + 1 has no prime factor below z and some prime q ∈ [z, y) satisfies q<sup>2</sup> ∣ 2p + 1 is at most (2x + 1)/(z − 1).*
 
 Lean, statement: `PsiQ2.chenExceptions_card_le`
 
@@ -542,6 +563,13 @@ Paper:
 
 > **Theorem 19.** *Let z(x) = ⌊x<sup>1/10</sup>⌋ and y(x) = ⌊x<sup>19/60</sup>⌋. Then z(x) → ∞, the numerology 2x + 1 < z(x) y(x)<sup>3</sup> holds for every x > 48<sup>20</sup>, and for every c > 0 there is an extractible threshold x<sub>0</sub>(c) beyond which (2x + 1)/(z(x) − 1) < c x/(log x)<sup>2</sup>.*
 
+Lean, statement: `PsiQ2.chenWitnessZ_tendsto`
+
+```lean
+theorem PsiQ2.chenWitnessZ_tendsto :
+  Filter.Tendsto PsiQ2.chenWitnessZ Filter.atTop Filter.atTop
+```
+
 Lean, statement: `PsiQ2.chenWitness_numerology_pointwise`
 
 ```lean
@@ -549,7 +577,17 @@ theorem PsiQ2.chenWitness_numerology_pointwise :
   ∀ (x : ℕ), 48 ^ 20 < x → 2 * x + 1 < PsiQ2.chenWitnessZ x * PsiQ2.chenWitnessY x ^ 3
 ```
 
-Lean, statement: `PsiQ2.chen_exception_dominance_witnessed`
+Lean, statement: `PsiQ2.chenWitness_dominance_eventually`
+
+```lean
+theorem PsiQ2.chenWitness_dominance_eventually :
+  ∀ (c : ℝ),
+    0 < c →
+      ∀ᶠ (x : ℕ) in Filter.atTop,
+        (2 * ↑x + 1) / (↑(PsiQ2.chenWitnessZ x) - 1) < c * (↑x / Real.log ↑x ^ 2)
+```
+
+Lean, consequence: `PsiQ2.chen_exception_dominance_witnessed`
 
 ```lean
 theorem PsiQ2.chen_exception_dominance_witnessed :
@@ -639,7 +677,7 @@ Paper:
 >
 > *Σ<sub>q≤Q</sub> q · Σ<sub>(a,q)=1</sub> |Z(q, a) − (1/φ(q)) Σ<sub>(n,q)=1</sub> a<sub>n</sub>|² ≤ Q(Q + N) · Σ<sub>n</sub> |a<sub>n</sub>|²,*
 >
-> *with constant exactly 1, in fact in the sharper form NQ + Q(Q + 1)/2.*
+> *with constant exactly 1.* The proof gives the sharper form NQ + Q(Q + 1)/2, by summing a per-modulus bound over q ≤ Q; that form is not stated as a separate formal result.
 
 Lean, statement: `PsiQ2.coprimeVarianceLargeSieve_holds`
 
@@ -1300,6 +1338,18 @@ theorem PsiQ2.FundamentalLemma.fundamental_lemma_lower :
                 ↑{i ∈ I | ∀ q ∈ S, q ∣ n i}.card = X * ∏ q ∈ S, g q + R S) →
               (X * ∏ q ∈ P, (1 - g q)) / 5 - ∑ S ∈ PsiQ2.FundamentalLemma.Dset P y w, |R S| ≤
                 ↑{i ∈ I | ∀ q ∈ P, ¬q ∣ n i}.card
+```
+
+Lean, statement: `PsiQ2.FundamentalLemma.Dset_log_le`
+
+```lean
+theorem PsiQ2.FundamentalLemma.Dset_log_le :
+  ∀ (P : Finset ℕ) (y w : ℝ),
+    1 < y →
+      0 ≤ w →
+        (∀ q ∈ P, Nat.Prime q ∧ ↑q ≤ y) →
+          ∀ S ∈ PsiQ2.FundamentalLemma.Dset P y w,
+            S ⊆ P ∧ Real.log (∏ q ∈ S, ↑q) ≤ 799 / 201 * Real.log y + Real.log 4 * w
 ```
 
 ## Theorem 35
@@ -3149,6 +3199,14 @@ def PsiQ2.roughCompanionCutoff :
 def PsiQ2.sgAlphaWidthWitness :
   ℝ → ℕ :=
   fun α => ⌈1 / α⌉₊ + 20
+```
+
+### `PsiQ2.sgBadResidues`
+
+```lean
+def PsiQ2.sgBadResidues :
+  (r : ℕ) → [NeZero r] → Finset (ZMod r) :=
+  fun r [NeZero r] => {n | n * (2 * n + 1) = 0}
 ```
 
 ### `PsiQ2.sgBoundingSieve`
