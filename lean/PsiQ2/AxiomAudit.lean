@@ -161,6 +161,8 @@ import PsiQ2.Analytic.SiegelWalfiszPi
 import PsiQ2.Audit.ObligationAuditBrief90
 import PsiQ2.Sanity
 import PsiQ2.Audit.ObligationAuditBrief91
+import PsiQ2.SanityChen
+import PsiQ2.Audit.ObligationAuditBrief93
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4461,3 +4463,35 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.sanity_logIntegral_two
 #print axioms PsiQ2.sanity_exData_two
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief91
+
+-- Brief 93
+#print axioms PsiQ2.ChenCount.dyadicWeighted_ge_quant
+#print axioms PsiQ2.ChenCount.dyadicWeighted_ge_quant_proved
+#print axioms PsiQ2.ChenCount.chenCount
+#print axioms PsiQ2.ChenCount.chenCountRough
+#print axioms PsiQ2.ChenCount.chenCountRough_le_chenCount
+#print axioms PsiQ2.ChenCount.Ioc_eq_Ico_succ
+#print axioms PsiQ2.ChenCount.weight_le_two_ite
+#print axioms PsiQ2.ChenCount.dyadicWeighted_split
+#print axioms PsiQ2.ChenCount.sum_exc_le
+#print axioms PsiQ2.ChenCount.goodPos
+#print axioms PsiQ2.ChenCount.sum_good_le
+#print axioms PsiQ2.ChenCount.rpow_le_of_dvd_support
+#print axioms PsiQ2.ChenCount.goodPos_subset
+#print axioms PsiQ2.ChenCount.dyadicWeighted_sub_exc_le
+#print axioms PsiQ2.ChenCount.headline_const_eq
+#print axioms PsiQ2.ChenCount.chenCount_lower
+#print axioms PsiQ2.ChenCount.chenCount_lower_plain
+#print axioms PsiQ2.ChenCount.chenCountUpTo
+#print axioms PsiQ2.ChenCount.chenCount_half_le_upTo
+#print axioms PsiQ2.ChenCount.quarter_le_half_floor
+#print axioms PsiQ2.ChenCount.quarter_div_log_sq_le
+#print axioms PsiQ2.ChenCount.chenCountUpTo_lower
+#print axioms PsiQ2.ChenCount.chenCountUpTo_lower_exists
+#print axioms PsiQ2.ChenCount.exists_prime_almostPrime_two_mul_add_one_of_chenCount
+#print axioms PsiQ2.ChenCount.decidableIsAlmostPrime
+#print axioms PsiQ2.ChenCount.sanity_chenCount_set_10
+#print axioms PsiQ2.ChenCount.sanity_chenCount_10
+#print axioms PsiQ2.ChenCount.sanity_rpow_tenth_10_le_two
+#print axioms PsiQ2.ChenCount.sanity_chenCountRough_10
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief93
