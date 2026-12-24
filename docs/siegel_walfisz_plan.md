@@ -1,14 +1,235 @@
-# Siegel–Walfisz: the plan (stub, Brief 83)
+# Siegel–Walfisz: the blueprint (Brief 84)
 
-**Status (Brief 83):** `siegelWalfisz_obligation` is **open**, and it is the only named
+**Status (Brief 84):** `siegelWalfisz_obligation` is **open**. It is the only named
 hypothesis of the current Chen endpoint for `2p + 1` and of the Bombieri–Vinogradov
-theorem for `Λ` (`docs/ENDPOINTS.md`). No brief of this programme has started.
+theorem for `Λ` (`docs/ENDPOINTS.md`). Brief 84 builds Stage P below (Perron's formula for
+Dirichlet series and the residue lemma on rectangles); nothing in it is about primes.
 
-The proposed brief sequence (SW1–SW6: Perron and contour shifting, uniform bounds for
-`L(s, χ)` and its zeros, the zero-free region with an exceptional zero, the explicit
-formula, Siegel's theorem, the assembly) is §6 of `docs/siegel_walfisz_survey.md`,
-with the route at the page in GSM 203 (§4) and what mathlib already provides (§2).
+This blueprint replaces the Brief 83 stub. The route is GSM 203 chapters 7, 8, 11 and 12
+(Koukoulopoulos), with the source extracted at the page in §41.1 of
+`sg_character_large_sieve.md`. Book pages are cited as "p. N". Where the plan departs from
+the book, it says so; those departures are derivations recorded in §41.1 item 4, not
+citations. The survey `docs/siegel_walfisz_survey.md` holds the mathlib inventory.
 
 The honesty frame for every brief of this programme: the Siegel–Walfisz theorem is
-classical, and formalising it is not new mathematics; its constant is ineffective; and
-nothing here is about Sophie Germain primes.
+classical (1935–36), and formalising it is not new mathematics; its constant is
+ineffective (through Siegel's Theorem 12.10), and nothing claims an effective constant;
+nothing here is about Sophie Germain primes; until the last brief,
+`siegelWalfisz_obligation` stays open.
+
+## 1. The lemmas, in Lean-ready form
+
+Notation. `χ : DirichletCharacter ℂ q`; `L χ s := DirichletCharacter.LFunction χ s`
+(`= LSeries ↗χ s` for `1 < s.re`, `DirichletCharacter.LFunction_eq_LSeries`);
+`Λ := ArithmeticFunction.vonMangoldt`; `ψχ x := Σ_{n ∈ Icc 1 ⌊x⌋₊} χ n * Λ n`;
+`ψAP x q a := Σ_{n ⩽ x, n ≡ a} Λ n`; `primeCountAP`, `logIntegral` as registered
+(`AnalyticObligations.lean`); `thetaAP` (Brief 67, `MoebiusProgressions.lean`).
+Constants are written `∃ K, …` before the variables they are uniform in.
+
+**Stage P — Perron and residues (SW1, Brief 84).**
+
+- P1 `perronDirichlet` (p. 71, Theorem 7.2): for `0 ⩽ A`, `0 ⩽ C`, `−1 ⩽ θ` there is `K`
+  such that for all `f` with `‖f n‖ ⩽ C n^θ (1 + log n)^A` (`n ⩾ 1`) and all
+  `x, T ⩾ 2`, `α ⩾ θ + 1 + 1/log x`,
+  `‖Σ_{n⩽x} f n − (2π)⁻¹∫_{−T}^{T} LSeries f (α + it)·e^{(α+it)log x}/(α + it) dt‖ ⩽ K(x^α (log x)^{A+1}/T + x^{α−1}(log x)^A)`.
+  Idea: interchange (summable norms), `perron_lemma` termwise, the `E₁–E₄` split.
+- P2 (simple pole): the boundary integral of `(s − p)⁻¹` over a rectangle with `p`
+  strictly inside is `2πi`. Idea: two explicit primitives
+  (`½log(x² + y²) − i·arctan(x/y)` and its vertical analogue) and the arctan reflection.
+- P3 (`j ⩾ 2`): the boundary integral of `((s − p)^j)⁻¹` is 0. Idea: the primitive
+  `−((s − p)^{j−1})⁻¹/(j − 1)` telescopes over the four sides.
+- P4 (the residue lemma): `g = h + Σ_{p∈P} Σ_{j=1}^{m} c p j·((s − p)^j)⁻¹` with `h`
+  continuous on the closed rectangle and differentiable on the open one off a countable
+  set ⇒ boundary integral of `g` `= 2πi Σ_{p∈P} c p 1`. Idea: mathlib's Cauchy theorem
+  for `h`, P2–P3 for the principal parts.
+- P5 (the shift form), in the `(2π)⁻¹∫ dt` normalisation of `perronMean`.
+- P6 (stretch, Brief 84 WS4): P1 for `f = χ·Λ`, `α = 1 + 1/log x`, with
+  `LSeries (χ·Λ) = −deriv (L χ)/L χ` on `Re s > 1`
+  (`DirichletCharacter.LSeries_twist_vonMangoldt_eq`); constant absolute.
+
+**Stage B — bounds near `Re s = 1` without the functional equation (SW2).**
+
+- B1 (p. 113, Lemma 11.2's method with the trivial character-sum bound): for
+  non-principal `χ` mod `q` and `σ ⩾ σ₀ > 0`, `‖L χ s‖ ⩽ K(σ₀)·q·(‖s‖ + 2)`; partial
+  summation from `‖Σ_{n⩽y} χ n‖ ⩽ q`, with `L χ` identified with the partial-summation
+  continuation on `Re s > 0` (uniqueness of analytic continuation; `LFunction` is
+  entire for `χ ≠ 1`). Same for `(s − 1)·ζ(s)`.
+- B2 (`σ > 1`): `‖L χ s‖ ⩾ ζ(2σ)/ζ(σ) ⩾ (σ − 1)/(2σ)`, from the Euler product.
+- B3 (Lemma 8.6(b), mathlib `AnalyticOnNhd.sum_divisor_le`): centre `w₀ = 1 + η + it`,
+  `η = 1/log(q(|t| + 2))`, radius `1/5`:
+  `Σᶠ u, divisor (L χ) (closedBall w₀ (1/5)) u ⩽ K log(q(|t| + 2))`.
+- B4 (Lemma 8.6(a), from `Complex.borelCaratheodory` and Cauchy's estimate): for
+  `‖s − w₀‖ ⩽ 1/5`,
+  `‖logDeriv (L χ) s − Σ_{ρ ∈ zeros in closedBall w₀ (2/5)} m(ρ)/(s − ρ)‖ ⩽ K log(q(|t| + 2))`.
+- B5 (p. 119, Lemma 12.2): for `σ ∈ (1, 2]` and any sub-multiset `Z` of those zeros,
+  `−Re logDeriv (L χ) s ⩽ Re(1_{χ=1}/(s − 1)) − Σ_{ρ∈Z} Re(1/(s − ρ)) + K log(q(|t| + 2))`,
+  with the passage to the primitive character (12.1).
+
+**Stage Z — the zero-free region (SW3).**
+
+- Z1 (p. 119, Theorem 12.3): an absolute `c₁ > 0` such that for `q ⩾ 3` all zeros of
+  `∏_χ L χ` with `σ ⩾ 1 − c₁/log(q·max{1, |t|})` are at most one real simple `β₁` of a
+  real non-principal `χ₁`. Lean shape: a theorem returning `Option (ExceptionalData q)`
+  (§5) and the zero-freeness off it.
+- Z2 (p. 123, Theorem 12.5, Landau): two real characters not induced by the same
+  primitive one cannot both have real zeros above `1 − c/log(q₁q₂)`.
+- Z3 (p. 124, Corollary 12.7, Page), from Z2.
+
+**Stage E — Perron shifted into the zero-free region (SW4).**
+
+- E1: for `T ⩾ 2` there is `T' ∈ [T, T + 1]` with `|T' − γ| ⩾ c/log(qT)` for every zero
+  `ρ` within `1/5` of `1 + η + iT'` (pigeonhole from B3, as on p. 86).
+- E2: on `Re s = σ₁ := 1 − c₁/(2 log(qT))`, `|t| ⩽ T'`, and on the horizontal sides
+  `Im s = ±T'`, `σ₁ ⩽ σ ⩽ 1 + 1/log x`: `‖logDeriv (L χ) s‖ ⩽ K log²(qT)` (B4 with Z1).
+- E3 (replaces the use of (11.5) in Theorem 12.4's proof):
+  `ψχ x = 1_{χ=χ₀}x − 1_{χ=χ₁} x^{β₁}/β₁ + O(x log²(qT)·(1/T + x^{σ₁−1} log T))`,
+  via P1, P4–P5 (the residues at `s = 1` and at `β₁`) and E2.
+- E4 (p. 121, Theorem 12.4): an absolute `c₂ > 0` with
+  `|ψAP x q a − x/φ(q) + χ₁(a)x^{β₁}/φ(q)| ⩽ K x e^{−c₂√log x}` for `x ⩾ q ⩾ 3`,
+  `(a, q) = 1`: orthogonality (in the project since Brief 61), E3 with `T = e^{√log x}`,
+  the primitive reduction (11.6)–(11.7), and the trivial bound for `q > e^{√log x}`.
+
+**Stage S — Siegel (SW5).**
+
+- S1 (p. 124, Theorem 12.8, effective): `L(1, χ) ≫ 1/(q log² q)` with the trivial
+  character-sum bound (`√q log q` with Pólya–Vinogradov, which the project lacks; the
+  weaker form suffices here); positivity of `1 ∗ χ`.
+- S2: `f = 1 ∗ χ ∗ χ₁ ∗ χχ₁ ⩾ 0` by the four-case local factor (§41.1 item 5).
+- S3 (pp. 125–127, Theorems 12.9–12.10): for `ε > 0` there is `c(ε) > 0` with
+  `L(σ, χ) ≠ 0` for `σ > 1 − c(ε)q^{−ε}`, all real non-principal `χ`. The smooth weight
+  `Φ` of p. 126 and its Mellin transform (Exercise 7.2) are replaced by the Riesz weight
+  `(1 − y)₊` (Exercise 7.1, transform `1/(s(s + 1))`), which needs only the residue lemma
+  P4 and decays like `|t|^{−2}`; the shift goes to `Re s = −1/2` (§41.1 item 4.3), where
+  B1 bounds `F(s + 1)` polynomially. The exponent bookkeeping follows p. 126 with `c₁`
+  replaced by the exponent of B1. (Derivation, not the book's choice of weight.)
+
+**Stage A — assembly (SW6).**
+
+- A1: for `A > 0` there are `C, c > 0` with `|ψAP x q a − x/φ(q)| ⩽ C x e^{−c√log x}` for
+  `q ⩽ (log x)^A`, `(a, q) = 1`, `x ⩾ x₀`: E4 with S3 at `ε = 1/(2A)`, as on p. 127.
+- A2: `|ψAP − thetaAP| ⩽ K√x log² x` (prime powers; Brief 70's `abs_psi_sub_theta_le` is
+  the `q = 1` case and the proof is the same).
+- A3 `siegelWalfisz_proved : siegelWalfisz_obligation`: Abel summation from `thetaAP` to
+  `primeCountAP` against `logIntegral`, §3.
+
+## 2. The dependency graph
+
+```
+perron_lemma (B61) ─┐
+                    ├─ P1 ───────────────────────────┐
+mathlib Cauchy ─────┴─ P2, P3 ─ P4 ─ P5 ─────────────┼─ E3 ─ E4 ─┐
+                                                     │           ├─ A1 ─ A2 ─ A3
+mathlib: LFunction, LSeries_twist_vonMangoldt_eq ────┘           │
+B1 ─┬─ B3 (mathlib sum_divisor_le)                               │
+B2 ─┴─ B4 (mathlib borelCaratheodory) ─ B5 ─ Z1 ─ Z2, Z3         │
+                         B4 + Z1 ─ E1, E2 ─ E3                   │
+S1, S2, P4, B1 ─ S3 ─────────────────────────────────────────────┘
+```
+
+Already available: `perron_lemma`, `perronMean_one_sub_half_eq` (Brief 61); character
+orthogonality and the primitive reduction (Briefs 61–63, 76); `thetaAP`, `liAbel` and the
+discrete Abel summation of Brief 67 (`thetaAP_eq_abel`, `liAbel_eq`, `abs_liAbel_sub_le`,
+`logIntegral_bounds`); `abs_psi_sub_theta_le` (Brief 70). In mathlib:
+`DirichletCharacter.LFunction`, `DirichletCharacter.differentiable_LFunction`,
+`DirichletCharacter.LFunction_eq_LSeries`, `DirichletCharacter.LSeries_twist_vonMangoldt_eq`,
+`DirichletCharacter.LFunction_ne_zero_of_one_le_re`, `Complex.borelCaratheodory`,
+`AnalyticOnNhd.sum_divisor_le`, `MeromorphicOn.divisor`, `analyticOrderAt`,
+`Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`.
+
+## 3. The reduction to the registration
+
+The registration (`AnalyticObligations.lean`) asks, for each `A > 0`, for `C, c > 0` and
+`x₀ : ℕ` with `|primeCountAP x q a − logIntegral x/φ(q)| ⩽ C x e^{−c√log x}` for natural
+`x ⩾ x₀`, `1 ⩽ q ⩽ (log x)^A` and `Nat.Coprime a q`. GSM 203's Theorem 12.1 has an
+absolute `c`; the registration lets `c` depend on `A`, so the printed statement implies it,
+and the chain produces it directly:
+
+1. A1 gives `|ψAP x q a − x/φ(q)| ⩽ C₁ x e^{−c√log x}` for natural `x ⩾ x₁`.
+2. A2 gives `|thetaAP x q a − x/φ(q)| ⩽ C₂ x e^{−c√log x}` (`√x log² x ⩽ x e^{−c√log x}`
+   for large `x`, one eventual inequality).
+3. Abel summation, in the reverse direction to Brief 67's: with
+   `E(n) := thetaAP n q a − n/φ(q)`, Brief 67's discrete identity `thetaAP_eq_abel`
+   (`thetaAP` from `primeCountAP` with the weights `logStep`) is inverted to express
+   `primeCountAP N q a` through `thetaAP n` and the weights `1/log n − 1/log(n + 1)`;
+   the same identity for `n/φ(q)` is compared with `logIntegral` through `liAbel_eq` and
+   `abs_liAbel_sub_le` (`|liAbel N − logIntegral N| ⩽ K`). Subtracting leaves
+   `E(N)/log N + Σ_{n<N} E(n)·(1/log n − 1/log(n + 1)) + O(1/φ(q))`, and
+   `Σ_{n<N} n e^{−c√log n}/(n log² n) ⩽ K N e^{−c′√log N}` (split at `√N`).
+4. Natural `x` with `x ⩾ x₀`: the chain is proved for natural `x`; `x₀` absorbs every
+   eventual inequality, as in Briefs 65–70.
+5. `Nat.Coprime a q` is the condition `a ∈ (ℤ/qℤ)^*`, with residues by `Nat.ModEq`.
+
+So the chain ends exactly at the registered statement, with no change to it.
+
+## 4. Uniformity bookkeeping
+
+| constant | depends on | where discharged |
+|---|---|---|
+| `K` in P1 | `A`, `C`, `θ` | Brief 84; used with `A = 1`, `C = 1`, `θ = 0`: absolute |
+| B1–B5 constants | absolute | the trivial character-sum bound is uniform in `χ`, `q` |
+| `c₁` (Z1), `c` (Z2, Z3) | absolute | from B5 only |
+| `c₂` (E4) | absolute | from `c₁` and `T = e^{√log x}` |
+| `c(ε)` (S3) | `ε`; **ineffective** | the minimal exceptional conductor `q₁` |
+| `C`, `c` in A1 | `A` (through `ε = 1/(2A)`); **ineffective** | A1; the registration lets `c` depend on `A` |
+| `x₀` | `A`; ineffective | A3, absorbing the eventual inequalities |
+
+Imprimitive characters: (11.6)–(11.7) pass `ψχ` to the primitive character at a cost
+`O((log q)(log x))`; zeros of `L χ` in `Re s > 0` are those of the inducing primitive
+character (the extra Euler factors vanish only on `Re s = 0`), so B3–B5, Z1 and E1–E3
+are stated for primitive `χ` and transferred once. The principal character uses
+`(s − 1)ζ(s)` in B1 and the pole at `s = 1` in E3.
+
+## 5. Design decisions for later briefs
+
+- **Zeros with multiplicity** are counted through mathlib's
+  `MeromorphicOn.divisor (L χ) (closedBall w r)` (a function `ℂ → ℤ` of finite support on
+  a compact set) and `analyticOrderAt`; sums over zeros are finsums over the divisor.
+  This is the shape of `AnalyticOnNhd.sum_divisor_le`, so B3 is an instance of it. A
+  `Multiset ℂ` is derived from the divisor only where a list is unavoidable.
+- **"T avoids zeros"** is an existential lemma (E1) returning `T' ∈ [T, T + 1]` with the
+  separation; later statements take `T'` from it rather than assuming separation.
+- **The exceptional zero** is carried as data,
+  `structure ExceptionalData (q : ℕ)` (the character `χ₁`, the zero `β₁`, and the facts
+  that `χ₁` is real and non-principal and `L χ₁ β₁ = 0`), and Theorem 12.4 is stated with
+  `Option (ExceptionalData q)`: `none` (no `β₁` term) or `some e` (the term
+  `χ₁(a)x^{β₁}/φ(q)` present). A disjunction would make every downstream statement
+  repeat the case split; the `Option` keeps one statement, with the term `0` in the
+  `none` case.
+- **Normalisation** stays that of `perronMean`: `(2π)⁻¹∫_{−T}^{T} g(α + it) dt`, with
+  `e^{s log x}` for `x^s`; the shift form P5 is stated in it, so no `2πi` rescaling is
+  needed downstream.
+- **No functional equation and no complex Stirling** on the critical path (§41.1
+  item 4). A later brief that wants the full explicit formula (11.5) would need
+  Theorem 11.1 (in mathlib) and the Gamma bounds of Exercise 1.12, which mathlib lacks.
+
+## 6. The proposed briefs (85 onward)
+
+| brief | deliverable | stages | size | main risk |
+|---|---|---|---|---|
+| 85 (SW2a) | B1, B2: polynomial bounds for `L χ` and `(s − 1)ζ` on `Re s ⩾ σ₀ > 0`, the lower bound on `Re s > 1`, uniform in `q` | B1–B2 | 1500–2500 | identifying `LFunction` with the partial-summation continuation on `0 < Re s ⩽ 1` |
+| 86 (SW2b) | B3–B5: zero counting and the partial-fraction formula near `Re s = 1`; Lemma 12.2 | B3–B5 | 2000–3000 | turning Borel–Carathéodory into Lemma 8.6(a) with the divisor sum |
+| 87 (SW3) | Z1–Z3: the zero-free region with one exceptional zero; Landau; Page | Z1–Z3 | 2000–3000 | the real-zero cases on pp. 120–121 |
+| 88 (SW4) | E1–E4: Theorem 12.4 by a shift into the zero-free region | E1–E4 | 2000–3000 | uniformity in `q` and `T` of the horizontal sides |
+| 89 (SW5) | S1–S3: Theorem 12.8 and Siegel's theorem with the Riesz weight | S1–S3 | 2000–3000 | the exponent bookkeeping of p. 126 with B1's exponent |
+| 90 (SW6) | A1–A3: `siegelWalfisz_proved`; the audit flips the obligation to proved | A1–A3 | 1000–2000 | bookkeeping only |
+
+Total about 10,500–16,500 lines, as the survey estimated, but without the Gamma factor
+and the full explicit formula, whose place is taken by B1–B2 and E1–E3.
+
+## 7. Risks
+
+- **B1, the identification of the continuation.** `LFunction` is defined through Hurwitz
+  zeta functions; that it equals the partial-summation integral on `0 < Re s ⩽ 1` needs
+  uniqueness of analytic continuation on a connected open set
+  (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`). Split: first prove the integral
+  representation analytic on `Re s > 0`, then identify.
+- **B4, Lemma 8.6(a).** Borel–Carathéodory in mathlib bounds `|f|`; the derivative bound
+  needs Cauchy's estimate and dividing out finitely many zeros. Split into "dividing out"
+  and "the estimate".
+- **Z1.** The `3 + 4cos + cos 2` inequality through the distance `D` of (8.4), with
+  separate cases for real zeros. Split real and non-real zeros into separate lemmas.
+- **E2.** The exceptional zero lies inside the region crossed; carry it as an explicit
+  residue through P4 rather than avoid it.
+- **S3.** Every constant must be uniform in `q`, `χ` and the second character; the only
+  ineffective step is the choice of the minimal exceptional conductor, a classical
+  existential in Lean. Split into "the Mellin inequality" and "the exponent bookkeeping".
