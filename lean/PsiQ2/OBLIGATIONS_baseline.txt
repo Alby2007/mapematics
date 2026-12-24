@@ -224,6 +224,7 @@ HEADLINE PsiQ2.exData_spec | premises=[] | other=[Eq, LE.le, Ne, NeZero] | axiom
 HEADLINE PsiQ2.exceptionalZero_option | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_admissible_residue_mod_prime | premises=[] | other=[Fact] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_admissible_residue_shifted_pair | premises=[] | other=[Fact] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | premises=[PsiQ2.chenL3MissingSpan] | other=[bundle:PsiQ2.ChenDistributionInputs] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | premises=[PsiQ2.ChenWeightedSieveInput] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -233,6 +234,7 @@ HEADLINE PsiQ2.goldFL_norm_le | premises=[] | other=[] | axioms=[Classical.choic
 HEADLINE PsiQ2.goldF_nonneg | premises=[] | other=[Eq] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.goldfeld_inequality | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.infinite_prime_almostPrime_two_mul_add_one | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.integral_inv_max_le | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.landau_lemma | premises=[] | other=[<forall>, AnalyticOnNhd, LE.le, LT.lt, Ne] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.landau_theorem12_5 | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -308,6 +310,8 @@ HEADLINE PsiQ2.piSG_le_sixth_add | premises=[] | other=[] | axioms=[Classical.ch
 HEADLINE PsiQ2.piSG_le_tenth_add | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.piSG_le_truncated_optimal_crude_error | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.piSG_le_truncated_optimal_refined_error | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.primeCountAP_eq_inv_abel | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.primeCountAP_sub_li_le | premises=[] | other=[<forall>, LE.le, LT.lt, Nat.Coprime] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.primeCountingAP_le | premises=[] | other=[LE.le, Nat.Prime, Ne, Not] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.primitive_expansion | premises=[] | other=[DirichletCharacter.IsPrimitive, NeZero] | axioms=[Classical.choice, Quot.sound, propext]
@@ -336,7 +340,9 @@ HEADLINE PsiQ2.sg_brun_omega_corollary_exp_two | premises=[] | other=[] | axioms
 HEADLINE PsiQ2.sg_brun_omega_unbounded | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.sg_brun_omega_unbounded_exp_two | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.shift_rectBoundary | premises=[] | other=[LE.le, LT.lt, NeZero] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.siegelWalfisz_proved | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.siegelWalfisz_psi | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.siegelWalfisz_theta | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.siegel_exData | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.siegel_theorem12_10 | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.siegel_theorem12_9 | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
@@ -600,6 +606,7 @@ HEADLINE_CLOSURE PsiQ2.exData_spec | assumed=[] | proved=[] | inside=[] | unjust
 HEADLINE_CLOSURE PsiQ2.exceptionalZero_option | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_admissible_residue_mod_prime | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_admissible_residue_shifted_pair | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one | assumed=[] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | assumed=[PsiQ2.chenL3MissingSpan] | proved=[PsiQ2.ChenWeightedSieveInput] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | assumed=[PsiQ2.ChenWeightedSieveInput] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
@@ -609,6 +616,7 @@ HEADLINE_CLOSURE PsiQ2.goldFL_norm_le | assumed=[] | proved=[] | inside=[] | unj
 HEADLINE_CLOSURE PsiQ2.goldF_nonneg | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.goldfeld_inequality | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.infinite_prime_almostPrime_two_mul_add_one | assumed=[] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.integral_inv_max_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.landau_lemma | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.landau_theorem12_5 | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -684,6 +692,8 @@ HEADLINE_CLOSURE PsiQ2.piSG_le_sixth_add | assumed=[] | proved=[] | inside=[] | 
 HEADLINE_CLOSURE PsiQ2.piSG_le_tenth_add | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.piSG_le_truncated_optimal_crude_error | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.piSG_le_truncated_optimal_refined_error | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.primeCountAP_eq_inv_abel | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.primeCountAP_sub_li_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.primeCountingAP_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.primitive_expansion | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -712,7 +722,9 @@ HEADLINE_CLOSURE PsiQ2.sg_brun_omega_corollary_exp_two | assumed=[] | proved=[] 
 HEADLINE_CLOSURE PsiQ2.sg_brun_omega_unbounded | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.sg_brun_omega_unbounded_exp_two | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.shift_rectBoundary | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.siegelWalfisz_proved | assumed=[] | proved=[PsiQ2.siegelWalfisz_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.siegelWalfisz_psi | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.siegelWalfisz_theta | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.siegel_exData | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.siegel_theorem12_10 | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.siegel_theorem12_9 | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -776,7 +788,7 @@ HYP PsiQ2.largeSieveUniform_obligation | kind=obligation | status=proved
 HYP PsiQ2.largeSieve_obligation | kind=obligation | status=open
 HYP PsiQ2.linearSieve_obligation | kind=obligation | status=proved
 HYP PsiQ2.nonConcentration_obligation | kind=obligation | status=proved
-HYP PsiQ2.siegelWalfisz_obligation | kind=obligation | status=open
+HYP PsiQ2.siegelWalfisz_obligation | kind=obligation | status=proved
 HYP PsiQ2.smallConductorInput_obligation | kind=obligation | status=reduced
 HYP PsiQ2.switchedDistribution_obligation | kind=obligation | status=reduced
 HYP PsiQ2.typeIICharacterSumCorrected_obligation | kind=obligation | status=proved
@@ -817,6 +829,7 @@ HYP_CONCLUDED_BY PsiQ2.largeSieveUniform_obligation | PsiQ2.largeSieve_obligatio
 HYP_CONCLUDED_BY PsiQ2.linearSieve_obligation | PsiQ2.linearSieve_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.nonConcentration_obligation | PsiQ2.ChenDistributionInputs.nonConcentration | premises=[] | other=[bundle:PsiQ2.ChenDistributionInputs]
 HYP_CONCLUDED_BY PsiQ2.nonConcentration_obligation | PsiQ2.NonConcentration.nonConcentration_obligation_holds | premises=[] | other=[]
+HYP_CONCLUDED_BY PsiQ2.siegelWalfisz_obligation | PsiQ2.siegelWalfisz_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.smallConductorInput_obligation | PsiQ2.SmallConductor.smallConductorInput_of_corollary13_4 | premises=[PsiQ2.SmallConductor.corollary13_4_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.switchedDistribution_obligation | PsiQ2.switchedDistribution_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.typeIICharacterSumCorrected_obligation | PsiQ2.typeIICharacterSumCorrected_holds | premises=[] | other=[]

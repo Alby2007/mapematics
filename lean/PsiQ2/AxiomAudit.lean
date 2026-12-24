@@ -157,6 +157,8 @@ import PsiQ2.Analytic.PerronShift
 import PsiQ2.Audit.ObligationAuditBrief88
 import PsiQ2.Analytic.Siegel
 import PsiQ2.Audit.ObligationAuditBrief89
+import PsiQ2.Analytic.SiegelWalfiszPi
+import PsiQ2.Audit.ObligationAuditBrief90
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4411,3 +4413,28 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.exceptional_term_le
 #print axioms PsiQ2.siegelWalfisz_psi
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief89
+-- Brief 90
+#print axioms PsiQ2.psiAP_natCast
+#print axioms PsiQ2.psiAP_prime_part
+#print axioms PsiQ2.chebyshev_psi_sub_theta_eq
+#print axioms PsiQ2.psiAP_sub_thetaAP_bounds
+#print axioms PsiQ2.sqrt_mul_log_le_exp
+#print axioms PsiQ2.siegelWalfisz_theta
+#print axioms PsiQ2.invLogStep
+#print axioms PsiQ2.invLogStep_nonneg
+#print axioms PsiQ2.sum_invLogStep
+#print axioms PsiQ2.sum_invLogStep_le
+#print axioms PsiQ2.primeCountAP_eq_inv_abel
+#print axioms PsiQ2.liMain
+#print axioms PsiQ2.inv_log_intervalIntegrable
+#print axioms PsiQ2.logIntegral_succ_sub_bounds
+#print axioms PsiQ2.liMain_sub_logIntegral_bounds
+#print axioms PsiQ2.thetaAP_bounds
+#print axioms PsiQ2.primeCountAP_sub_li_eq
+#print axioms PsiQ2.abs_thetaAP_sub_le
+#print axioms PsiQ2.primeCountAP_sub_li_le
+#print axioms PsiQ2.sw_error_absorb
+#print axioms PsiQ2.siegelWalfisz_proved
+#print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one
+#print axioms PsiQ2.infinite_prime_almostPrime_two_mul_add_one
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief90
