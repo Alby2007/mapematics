@@ -1145,6 +1145,16 @@ primes, nothing here is evidence toward the Sophie Germain conjecture, and the
 Brun survivor lower bound remains the only unconditional lower-bound result.
 Details: `docs/sg_character_large_sieve.md` §33. Pointer note only.
 
+### 4.5ak Bridge note (2026-12-24, Brief 83)
+
+Brief 83 tidies the records after the linear sieve and surveys the last input of the
+Chen route. The only open obligation on that route is `siegelWalfisz_obligation`
+(§3.1 of `docs/STATUS.md`; the endpoint map is `docs/ENDPOINTS.md`). The survey
+(`docs/siegel_walfisz_survey.md`) lays out GSM 203's proof of Theorem 12.1 (zero-free
+region with one exceptional zero, the explicit formula, Siegel's theorem) and proposes
+the briefs SW1–SW6. `gaussSumNormPrimitive_obligation`, off the route, is proved from
+mathlib. Pointer note only.
+
 ### 4.5aj Bridge note (2026-12-23, Brief 82)
 
 Brief 82 is the assembly of the linear sieve. `linearSieve_obligation` is

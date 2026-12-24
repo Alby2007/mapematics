@@ -851,6 +851,12 @@ list per deliverable.
 `Audit/ObligationAuditBrief82.lean` lists the headlines for the obligation audit, one
 list per step.
 
+`GaussSumNorm.lean` (Brief 83, unconditional) proves
+`gaussSumNormPrimitive_proved : gaussSumNormPrimitive_obligation` in one line from
+mathlib's `DirichletCharacter.norm_gaussSum_stdAddChar`; it imports
+`Mathlib.NumberTheory.LSeries.Nonvanishing`. `Audit/ObligationAuditBrief83.lean` lists it
+for the obligation audit.
+
 ## Audit (the obligation audit, Brief 68)
 
 `Audit/ObligationAudit.lean` defines the command `#obligation_audit`. It

@@ -9537,3 +9537,20 @@ concluding the corresponding half of `LinearSieveConcl` eventually in `x`:
   Sophie Germain primes, and Brun's survivor bound remains the only unconditional
   lower-bound result. This completes the linear-sieve programme of
   `docs/linear_sieve_plan.md`.
+
+## §40 Brief 83 — tidy-up after the linear sieve
+
+Brief 83 is mostly records work (the records consistency check, the endpoint map, the
+classification of the open obligations in §3.1 of `docs/STATUS.md`, the consolidated
+source notes in `docs/corrections.md`, and the Siegel–Walfisz survey,
+`docs/siegel_walfisz_survey.md`). One Lean declaration was added, under the brief's
+narrow rule for an open obligation provable in under about 150 lines:
+
+- `gaussSumNormPrimitive_proved : gaussSumNormPrimitive_obligation`
+  (`LowerBound/GaussSumNorm.lean`, no premises), one line from mathlib's
+  `DirichletCharacter.norm_gaussSum_stdAddChar`
+  (`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`). The obligation (Brief 51, §3.1 of
+  the audit) recorded two routes and preferred the elementary one; that preference was
+  about dependencies, and mathlib's route needs no hypothesis. The registered statement
+  is unchanged. The audit's only change to an existing baseline line is this
+  obligation's status, open → proved. No other obligation changes status.

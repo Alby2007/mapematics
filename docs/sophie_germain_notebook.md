@@ -3028,6 +3028,25 @@ Files:
     siegelWalfisz_obligation]`.
   - No other status changed.
 
+## Brief 83 — tidy-up after the linear sieve, and a survey for Siegel–Walfisz
+
+**No mathematical claim changes.** One registered obligation is proved outright:
+`gaussSumNormPrimitive_proved : gaussSumNormPrimitive_obligation` (`GaussSumNorm.lean`),
+from mathlib's Gauss-sum norm. It is unconditional, and nothing about primes follows from
+it. Everything else is records:
+- `tools/check_records.py` and `tools/gen_endpoints.py` (with `docs/ENDPOINTS.md`), both
+  run by `check.sh`;
+- the open obligations classified (§3.1 of `docs/STATUS.md`): only
+  `siegelWalfisz_obligation` is on the critical path;
+- the source notes consolidated in `docs/corrections.md`;
+- `docs/siegel_walfisz_survey.md`, the scouting survey, with the plan stub
+  `docs/siegel_walfisz_plan.md`.
+
+Chen's argument for `2p + 1` remains machine-checked conditional on the Siegel–Walfisz
+theorem alone, which is not proved here and is ineffective. It is a known theorem
+formalised, it is not about Sophie Germain primes, and the Brun survivor bound remains
+the only unconditional lower-bound result.
+
 ## Brief 82 — the linear sieve, part 6: the assembly, `linearSieve_proved`, and Chen's argument for `2p + 1` on Siegel–Walfisz alone
 
 **Unconditional: `linearSieve_proved : linearSieve_obligation`.** **Conditional on

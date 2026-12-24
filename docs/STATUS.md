@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 82.
+Sophie Germain paper. It is a living document, current at Brief 83.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -11,14 +11,17 @@ extended by `Audit/ObligationAuditLater.lean`, `Audit/ObligationAuditRun.lean`,
 `Audit/ObligationAuditBrief71.lean`, `Audit/ObligationAuditBrief72.lean`,
 `Audit/ObligationAuditBrief73.lean`, `Audit/ObligationAuditBrief74.lean`,
 `Audit/ObligationAuditBrief75.lean`, `Audit/ObligationAuditBrief76.lean` and the
-files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief82.lean`) and
+files `Audit/ObligationAuditBrief77.lean` to `Audit/ObligationAuditBrief83.lean`) and
 compared on every run of `lean/PsiQ2/check.sh`. A *named hypothesis* is a
 `Prop` the library defines and uses as an assumption: every `_obligation`, and
 the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-312 headline theorems.
+313 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+`tools/check_records.py` (this page's registry against the baseline, and the
+latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
+`docs/ENDPOINTS.md`, generated from the baseline).
 
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
@@ -84,6 +87,10 @@ sums; none is a distribution estimate.
   the coprime variance form, constant 1, elementary.
 - `perron_lemma` (`Analytic/Perron.lean`): Koukoulopoulos' Lemma 7.1 (book
   p. 71) with constant 2.
+- `gaussSumNormPrimitive_proved` (`SophieGermain/LowerBound/GaussSumNorm.lean`,
+  Brief 83): `‖τ(χ)‖ = √q` for primitive `χ`, the registered
+  `gaussSumNormPrimitive_obligation`, from mathlib's
+  `DirichletCharacter.norm_gaussSum_stdAddChar`.
 - `typeIICharacterSum_holds_QsqrtM` (`SophieGermain/LowerBound/TypeII.lean`)
   and `typeIICharacterSumCorrected_holds` (`TypeIIBridge.lean`, same folder):
   Theorem 26.6 (book p. 283) with constant 150.

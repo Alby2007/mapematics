@@ -16,10 +16,13 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 82**, the linear sieve, part 6: the
-assembly. The linear sieve is proved in the library: `linearSieve_proved :
-linearSieve_obligation` (Briefs 77–82), with no premises. Its local tag is
-`brief-82`; tags are
+The latest frozen brief is **Brief 83**, a tidy-up after the linear sieve:
+records consistency checks, the endpoint map
+[`docs/ENDPOINTS.md`](docs/ENDPOINTS.md), the open obligations classified, and a
+survey for proving Siegel–Walfisz
+([`docs/siegel_walfisz_survey.md`](docs/siegel_walfisz_survey.md)). The linear
+sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
+tag is `brief-83`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
