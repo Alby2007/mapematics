@@ -10763,3 +10763,66 @@ The honesty frame: a formalisation of known mathematics, a Chen-type theorem for
 form `2p + 1`; ineffective through Siegel's theorem; an existence statement with no explicit
 `p`; nothing here proves that infinitely many Sophie Germain primes exist, the Sophie Germain
 conjecture remains open, and the parity barrier is untouched.
+
+## §48 Brief 93: the quantitative Chen endpoint
+
+**What is proved.** Everything is in `SophieGermain/LowerBound/ChenCount.lean`, with no
+premises unless stated. `ChenDyadic.lean` (Brief 75) is frozen and not edited.
+- `dyadicWeighted_ge_quant` (conditional on `linearSieve_obligation`,
+  `siegelWalfisz_obligation` and `switchedDistribution_obligation`) and
+  `dyadicWeighted_ge_quant_proved` (unconditional): eventually
+  `K₁·x/(log x)² ⩽ Σ_{p ∈ support} w(2p + 1)`, with `K₁ = vConst·E/400`, `E = 2e^γ`.
+- `dyadicWeighted_sub_exc_le`: for `x ⩾ 2` with `N < z·y³`,
+  `(Σ w − 2·#exc)/2 ⩽ chenCountRough x`.
+- **`chenCount_lower`**: there is `X₀` such that for all `X ⩾ X₀`,
+  `vConst·2e^γ/1600 · X/(log X)² ⩽ chenCountRough X`. `chenCountRough X` counts the primes
+  `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{1/10}`.
+- `chenCount_lower_plain` is the same bound for `chenCount`, without the size condition.
+- `chenCountUpTo_lower`: `vConst·2e^γ/6400 · X/(log X)²` primes `p ⩽ X`, for all large
+  `X`. `chenCountUpTo_lower_exists` is its `∃ c > 0` form.
+- `exists_prime_almostPrime_two_mul_add_one_of_chenCount` re-derives the Brief 90 endpoint
+  from the count. The Brief 90 declaration is kept.
+
+**The η budget, as it ran.** It is the one in the docstring of `dyadic_positive`, with the
+same filters:
+- `chenMarginD_ge` gives the margin `E·m_D ⩾ E/100`.
+- `chenMainSmall_combined` at `η = 1/400` loses `E/400` on `2S₁ − S₂`.
+- `switched_upper_normalised` at `E/1200` for `j = 0, 1`, with the factor 2 on `T₁`, loses
+  `3E/1200 = E/400`.
+- That leaves `X₁·V₁·E/200`. With `X₁ ⩾ x/(2 log x)` (`msLogWeightSum_ge_half`) and
+  `V₁ ⩾ vConst/log x` (`V1_zChen_ge`), this is at least `vConst·E/400 · x/(log x)²`.
+- No filter hides an `x`-dependent loss: every filter is an eventual inequality with a
+  constant on the right.
+
+The headline then uses `exc_small` at `K₁/2`, giving `2·#exc < (K₁/2)·x/(log x)²`, so the
+count is at least `(K₁ − K₁/2)/2 = K₁/4`.
+
+**What is explicit.**
+- `K = vConst·2e^γ/1600` is a closed form, with `vConst = exp(−(6/log 2 + 2 − log log 2))`.
+- `K₁ = vConst·2e^γ/400`.
+- The cumulative constant is `vConst·2e^γ/6400`.
+- `X₀` is **not** explicit. It is the threshold of the eventual statements, which pass
+  through Siegel–Walfisz and hence through Siegel's theorem, so it is ineffective.
+
+**The numerical value, as evidence only.**
+- `vConst ≈ 1.633 × 10⁻⁵` and `E = 2e^γ ≈ 3.562`.
+- So `K₁ ≈ 1.45 × 10⁻⁷`, `K ≈ 3.6 × 10⁻⁸`, and the cumulative constant is `≈ 9.1 × 10⁻⁹`.
+- These figures were computed in floating point outside Lean.
+- The constant is tiny and is not claimed to be good. The point is that it is explicit.
+
+**Against the source.** The case `(2, 1, 1)` of *Opera de Cribro* Theorem 25.11, as
+reproduced by Garcia–Luca–Shi–Udell (2020), Theorem 6, gives at least
+`(B/31)·t/(log t)²` primes `p ⩽ t` with `2p + 1` a `P₂` whose prime factors exceed
+`t^{3/11}`, under the multiplicity reading of `docs/fidelity_audit.md` §3.1.1. The
+formalised statement has the same order. It is dyadic, has a smaller constant, and has
+the weaker size condition `X^{1/10}` rather than `t^{3/11}`.
+
+**Sanity anchors** (`SanityChen.lean`): `chenCount 10 = 3` and `chenCountRough 10 = 3`.
+- The primes in `(10, 20]` are 11, 13, 17 and 19, and `2p + 1` is 23, 27, 35 and 39.
+- 13 is excluded, because `27 = 3³`.
+- At `X = 10` the size condition is automatic, since `10^{1/10} ⩽ 2`.
+
+The honesty frame: a formalisation of a known quantitative theorem, not new. `K` is
+explicit and `X₀` is ineffective. The size condition is `X^{1/10}`, not the source's
+`t^{3/11}`. Nothing here is about `2p + 1` prime, and the Sophie Germain conjecture remains
+open.

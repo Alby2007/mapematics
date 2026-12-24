@@ -81,6 +81,10 @@ CURATED: list[tuple[str, str, str, str]] = [
      "premise `siegelWalfisz_obligation`"),
     ("siegelWalfisz_proved", "Brief 90 (numbered at review)", CURRENT, ""),
     ("exists_prime_almostPrime_two_mul_add_one", "Brief 90 (numbered at review)", CURRENT, ""),
+    ("dyadicWeighted_ge_quant_proved", "Brief 93 (numbered at review)", CURRENT, ""),
+    ("chenCount_lower", "Brief 93 (numbered at review)", CURRENT, ""),
+    ("chenCount_lower_plain", "Brief 93 (numbered at review)", CURRENT, ""),
+    ("chenCountUpTo_lower", "Brief 93 (numbered at review)", CURRENT, ""),
 ]
 
 HEADER = """# The endpoint map
@@ -104,9 +108,12 @@ explicit `p`. The result is a known theorem: the case (a, b, c) = (2, 1, 1) of
 Friedlander–Iwaniec's linear-form Chen theorem [*Opera de Cribro*, Theorem 25.11], as
 reproduced by Garcia–Luca–Shi–Udell (2020, Theorem 6), provided its "at most two prime
 factors" counts with multiplicity (the primary source has not been opened; see
-`docs/fidelity_audit.md` §3.1.1). The formalisation proves the infinitude only, not that
-theorem's lower bound or its size condition on the prime factors;
-it does not prove that infinitely many Sophie Germain primes exist (the Sophie
+`docs/fidelity_audit.md` §3.1.1). Since Brief 93 the count is also proved, with no premises:
+`chenCount_lower` gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
+`Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{1/10}`, with the explicit
+(and tiny) `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸` and an ineffective threshold `X₀`; the size
+condition is `X^{1/10}` rather than the source's `t^{3/11}`. The formalisation
+does not prove that infinitely many Sophie Germain primes exist (the Sophie
 Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.
 

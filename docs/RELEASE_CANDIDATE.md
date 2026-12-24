@@ -68,9 +68,13 @@ All three concern citing *Opera de Cribro*, Theorem 25.11, for the endpoint.
   contribution is the formalisation.
 - **The constants are ineffective.** The proof rests on Siegel's theorem, so no
   numerical threshold for p follows.
-- **The Lean endpoint states infinitude only.** It does not state the lower
-  bound ≫ t/(log t)² of the published theorem. It also does not state the
-  condition that the prime factors of 2p + 1 exceed t^{3/11}.
+- **The Lean endpoint and its count.** At `brief-92` the Lean endpoint stated
+  infinitude only. Since Brief 93, `chenCount_lower` also states the count. For
+  all large X, at least K·X/(log X)² primes p ∈ (X, 2X] have Ω(2p + 1) ≤ 2, with
+  every prime factor of 2p + 1 at least X^{1/10}. Here K = vConst·2e^γ/1600, about
+  3.6 × 10⁻⁸: the constant is explicit and tiny, while the threshold X₀ is
+  ineffective. The size condition X^{1/10} is weaker than the t^{3/11} of the
+  published theorem, which is not formalised.
 - **The Sophie Germain conjecture remains open.** The endpoint says nothing about
   primes p for which 2p + 1 is itself prime. Every π_SG endpoint in the project
   is an upper bound.

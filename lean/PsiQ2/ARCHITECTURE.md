@@ -641,6 +641,24 @@ the library, `tools/gen_fidelity.py` writes a scratch Lean file under `tmp/fidel
 prints the statement of every declaration in `docs/fidelity_map.tsv` and every definition
 they use, and `check.sh` fails if `docs/FIDELITY_STATEMENTS.md` is stale.
 
+Brief 93 adds `SophieGermain/LowerBound/ChenCount.lean`, unconditional apart from one
+conditional form (ineffective through Siegel–Walfisz). It imports the frozen
+`ChenDyadic.lean` without editing it, and keeps the quantity that `dyadic_positive`
+throws away:
+- `dyadicWeighted_ge_quant` gives `K₁·x/(log x)² ⩽ Σ w`, with `K₁ = vConst·2e^γ/400`, under
+  the three obligations. `dyadicWeighted_ge_quant_proved` is the same with no premises.
+- `chenCount` and `chenCountRough` count the primes in `(X, 2X]` with `Ω(2p + 1) ⩽ 2`; the
+  rough count adds the condition that every prime factor of `2p + 1` is `⩾ X^{1/10}`.
+- The counting lemma `dyadicWeighted_sub_exc_le` bounds `(Σ w − 2·#exc)/2` above by the
+  rough count.
+- The headline `chenCount_lower` (no premises) has explicit `K = vConst·2e^γ/1600` and
+  ineffective `X₀`.
+- The corollaries are `chenCount_lower_plain`, `chenCountUpTo_lower` (cumulative) and
+  `exists_prime_almostPrime_two_mul_add_one_of_chenCount` (the Brief 90 endpoint,
+  re-derived).
+- `SanityChen.lean` pins `chenCount 10 = chenCountRough 10 = 3`.
+- `Audit/ObligationAuditBrief93.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

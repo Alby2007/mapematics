@@ -168,9 +168,14 @@ sums; none is a distribution estimate.
   theorem, the case (a, b, c) = (2, 1, 1) of Friedlander–Iwaniec's linear-form Chen theorem
   [*Opera de Cribro*, Theorem 25.11], as reproduced by Garcia–Luca–Shi–Udell (2020, Theorem 6),
   provided its "at most two prime factors" counts with multiplicity (the primary source has not
-  been opened; see `docs/fidelity_audit.md` §3.1.1). The formalisation proves the infinitude only,
-  not that theorem's lower bound `≫ t/(log t)²` or its condition that the prime factors exceed
-  `t^{3/11}`. It
+  been opened; see `docs/fidelity_audit.md` §3.1.1). Brief 93 adds the count
+  (`SophieGermain/LowerBound/ChenCount.lean`): **`chenCount_lower`**, with no premises, says that
+  for all large `X` at least `K·X/(log X)²` primes `p ∈ (X, 2X]` have `Ω(2p + 1) ⩽ 2` with every
+  prime factor of `2p + 1` at least `X^{1/10}`, where `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸`
+  (explicit `K`, tiny; ineffective `X₀`, through Siegel–Walfisz); `chenCountUpTo_lower` gives
+  `vConst·2e^γ/6400 · X/(log X)²` primes `p ⩽ X`. The size condition is `X^{1/10}` rather than
+  the source's `t^{3/11}`. The infinitude endpoint
+  (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
   statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain
   primes exist (the conjecture remains open; the parity barrier is untouched).

@@ -69,9 +69,14 @@ In brief:
   theorem: the case (a, b, c) = (2, 1, 1) of Friedlander–Iwaniec's linear-form Chen
   theorem [*Opera de Cribro*, Theorem 25.11], as reproduced by Garcia–Luca–Shi–Udell
   (2020, Theorem 6), provided its "at most two prime factors" counts with multiplicity
-  (the primary source has not been opened; see `docs/fidelity_audit.md` §3.1.1). The
-  formalisation proves the infinitude only, not that theorem's lower bound or its size
-  condition on the prime factors, and it is not about Sophie Germain primes.
+  (the primary source has not been opened; see `docs/fidelity_audit.md` §3.1.1).
+  Since Brief 93 the formalisation also proves a count (`chenCount_lower`, no premises):
+  for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` have `Ω(2p + 1) ⩽ 2`,
+  with every prime factor of `2p + 1` at least `X^{1/10}`, where
+  `K = vConst·2e^γ/1600 ≈ 3.6 × 10⁻⁸`. The constant is explicit (and tiny); the
+  threshold `X₀` is ineffective, through Siegel–Walfisz. A cumulative form for `p ⩽ X`
+  follows. The size condition is `X^{1/10}` rather than the source's `t^{3/11}`, and
+  none of this is about Sophie Germain primes.
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

@@ -520,3 +520,41 @@ builder):
 - **References.** The 2020 paper (S. R. Garcia, F. Luca, K. Shi and G. Udell,
   J. Number Theory 208 (2020), 400–417) is not yet in the list. [3] is already
   *Opera de Cribro*.
+
+## 2026-12-24 — Brief 93: the endpoint's count is formalised
+
+Brief 93 formalises the count: `chenCount_lower`, with no premises, gives at least
+`vConst·2e^γ/1600 · X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime
+factor of `2p + 1` at least `X^{1/10}`, for all large `X`. The constant is explicit; the
+threshold `X₀` is ineffective.
+
+Living documents corrected. Each said that the formalisation proves the infinitude only,
+or that the Lean endpoint states infinitude only. That was accurate at Brief 92 and is
+superseded by the count, with the size condition `X^{1/10}` rather than the source's
+`t^{3/11}`:
+- `README.md` "Current status";
+- `docs/STATUS.md` §1;
+- `tools/gen_endpoints.py` (hence `docs/ENDPOINTS.md`, which also lists the new current
+  endpoints);
+- `docs/RELEASE_CANDIDATE.md` §5;
+- `docs/fidelity_audit.md` §3.1.1, where the Brief 92 text is kept and marked as
+  superseded in part.
+
+The Brief 92 entry above, and the amendment to S8, stand as records of Brief 92.
+
+Points about the paper, for the reviewer. Paper v49 is not edited by the builder.
+- **Theorem 41's statement** asserts infinitude only. The count (`chenCount_lower`), with
+  explicit `K = vConst·2e^γ/1600` and ineffective `X₀`, could be added as a further
+  consequence. It would state `X^{1/10}`, not `t^{3/11}`.
+- **The closing paragraph after Theorem 41** says that the Lean endpoint states
+  infinitude only, and not the lower bound or the size condition. It is now superseded:
+  the lower bound is formalised in dyadic and cumulative forms, and the size condition is
+  formalised only at `X^{1/10}`.
+- **The abstract's endpoint sentence**, "there are infinitely many primes p for which 2p +
+  1 has at most two prime factors", could add the count of order `X/(log X)²` with an
+  explicit constant and an ineffective threshold.
+- **§10** should list `chenCount_lower`, `chenCount_lower_plain`, `chenCountUpTo_lower`
+  (and `chenCountUpTo_lower_exists`), `dyadicWeighted_ge_quant` /
+  `dyadicWeighted_ge_quant_proved`, `dyadicWeighted_sub_exc_le` and
+  `exists_prime_almostPrime_two_mul_add_one_of_chenCount`. The fidelity map already maps
+  the count to Theorem 41 as a consequence.
