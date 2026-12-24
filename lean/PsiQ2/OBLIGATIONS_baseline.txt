@@ -212,6 +212,7 @@ HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | premises
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | premises=[PsiQ2.ChenWeightedSieveInput] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.gaussSumNormPrimitive_proved | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.integral_inv_max_le | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.largeSieveUniform_holds | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -524,6 +525,7 @@ HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | 
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | assumed=[PsiQ2.ChenWeightedSieveInput] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.linearSieve_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.gaussSumNormPrimitive_proved | assumed=[] | proved=[PsiQ2.gaussSumNormPrimitive_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.integral_inv_max_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.largeSieveUniform_holds | assumed=[] | proved=[PsiQ2.largeSieveUniform_obligation] | inside=[] | unjustified=[]
@@ -643,7 +645,7 @@ HYP PsiQ2.chenL3MissingSpan | kind=statement | status=open
 HYP PsiQ2.chen_exception_dominance_open_item | kind=statement | status=proved
 HYP PsiQ2.conductorReorganization_obligation | kind=obligation | status=proved
 HYP PsiQ2.coprimeVarianceLargeSieve_obligation | kind=obligation | status=proved
-HYP PsiQ2.gaussSumNormPrimitive_obligation | kind=obligation | status=open
+HYP PsiQ2.gaussSumNormPrimitive_obligation | kind=obligation | status=proved
 HYP PsiQ2.largeSieveUniform_obligation | kind=obligation | status=proved
 HYP PsiQ2.largeSieve_obligation | kind=obligation | status=open
 HYP PsiQ2.linearSieve_obligation | kind=obligation | status=proved
@@ -683,6 +685,7 @@ HYP_CONCLUDED_BY PsiQ2.chen_exception_dominance_open_item | PsiQ2.chen_exception
 HYP_CONCLUDED_BY PsiQ2.chen_exception_dominance_open_item | PsiQ2.map_exception_dominance_closed | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.conductorReorganization_obligation | PsiQ2.conductorReorganization_holds | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.coprimeVarianceLargeSieve_obligation | PsiQ2.coprimeVarianceLargeSieve_holds | premises=[] | other=[]
+HYP_CONCLUDED_BY PsiQ2.gaussSumNormPrimitive_obligation | PsiQ2.gaussSumNormPrimitive_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.largeSieveUniform_obligation | PsiQ2.largeSieveUniform_holds | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.largeSieveUniform_obligation | PsiQ2.largeSieve_obligation_implies_uniform | premises=[PsiQ2.largeSieve_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.linearSieve_obligation | PsiQ2.linearSieve_proved | premises=[] | other=[]

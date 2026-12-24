@@ -139,6 +139,8 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveMain
 import PsiQ2.Audit.ObligationAuditBrief81
 import PsiQ2.SophieGermain.LowerBound.LinearSieveProof
 import PsiQ2.Audit.ObligationAuditBrief82
+import PsiQ2.SophieGermain.LowerBound.GaussSumNorm
+import PsiQ2.Audit.ObligationAuditBrief83
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3837,3 +3839,7 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82Cases
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82Final
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief82
+
+-- Brief 83
+#print axioms PsiQ2.gaussSumNormPrimitive_proved
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief83
