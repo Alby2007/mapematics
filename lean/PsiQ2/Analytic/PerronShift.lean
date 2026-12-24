@@ -1422,4 +1422,149 @@ theorem psiChi_estimate : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q] (χ : 
     _ ≤ (K₀ + K₁ + K₂ + 4) * (x * Real.log x ^ 2 / T + Real.log x + L ^ 2 * x / T +
           L ^ 2 * x ^ b * Real.log T) := by nlinarith
 
+/-! ### WS3: E3 at `T = exp(√log x)` -/
+
+/-- `L = log(q(T + 2)) ⩽ 3u` for `q ⩽ e^u`, `T = e^u`, `u ⩾ 2`. -/
+theorem ps_L_le_three_u {q : ℕ} (hq : 1 ≤ q) {u : ℝ} (hu : 2 ≤ u) (hqu : (q : ℝ) ≤ Real.exp u) :
+    Real.log (q * (Real.exp u + 2)) ≤ 3 * u := by
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
+  have hT : 2 ≤ Real.exp u := by
+    have := Real.add_one_le_exp u; linarith
+  rw [Real.log_mul hq0.ne' (by positivity)]
+  have h1 : Real.log q ≤ u := by
+    rw [← Real.log_exp u]; exact Real.log_le_log hq0 hqu
+  have h2 : Real.log (Real.exp u + 2) ≤ Real.log (2 * Real.exp u) :=
+    Real.log_le_log (by positivity) (by linarith)
+  rw [Real.log_mul (by norm_num) (Real.exp_pos u).ne', Real.log_exp] at h2
+  have h3 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
+  linarith
+
+/-- `x log²x/T = u⁴ x e^{−u}` for `log x = u²`, `T = e^u`. -/
+theorem ps_term1 {x u : ℝ} (hlx : Real.log x = u ^ 2) :
+    x * Real.log x ^ 2 / Real.exp u = u ^ 4 * (x * Real.exp (-u)) := by
+  rw [hlx, Real.exp_neg]; field_simp
+
+/-- `log x ⩽ u⁴ x e^{−u}` for `log x = u²`, `u ⩾ 1`, `x > 0`. -/
+theorem ps_term2 {x u : ℝ} (hx : 0 < x) (hu : 1 ≤ u) (hlx : Real.log x = u ^ 2) :
+    Real.log x ≤ u ^ 4 * (x * Real.exp (-u)) := by
+  have hxe : x = Real.exp (u ^ 2) := by rw [← hlx, Real.exp_log hx]
+  have h1 : Real.exp u ≤ x := by rw [hxe]; exact Real.exp_le_exp.mpr (by nlinarith)
+  have h2 : 1 ≤ x * Real.exp (-u) := by
+    rw [Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ (Real.exp_pos u), one_mul]; exact h1
+  have h3 : u ^ 2 ≤ u ^ 4 := pow_le_pow_right₀ hu (by norm_num)
+  rw [hlx]
+  have h4 : 0 ≤ u ^ 4 := by positivity
+  nlinarith
+
+/-- `x^{1 − c/(3L)} ⩽ x e^{−cu/9}` for `log x = u²`, `0 < L ⩽ 3u`, `c ⩾ 0`. -/
+theorem ps_term4 {x u L c : ℝ} (hx : 0 < x) (hu : 0 < u) (hL : 0 < L) (hLu : L ≤ 3 * u)
+    (hc : 0 ≤ c) (hlx : Real.log x = u ^ 2) :
+    x ^ (1 - c / (3 * L)) ≤ x * Real.exp (-(c * u / 9)) := by
+  have hxe : x = Real.exp (u ^ 2) := by rw [← hlx, Real.exp_log hx]
+  rw [Real.rpow_def_of_pos hx, hlx, hxe, ← Real.exp_add]
+  apply Real.exp_le_exp.mpr
+  have : c * u / 9 ≤ u ^ 2 * (c / (3 * L)) := by
+    rw [mul_div_assoc', le_div_iff₀ (by positivity)]
+    have : c * u * (3 * L) ≤ c * u * (9 * u) := by
+      apply mul_le_mul_of_nonneg_left (by linarith); positivity
+    nlinarith
+  nlinarith
+
+/-- `u⁴ e^{−cu/9} ⩽ 24 (72/c)⁴ e^{−cu/18}` for `u ⩾ 0`, `c > 0`. -/
+theorem ps_poly_exp {u c : ℝ} (hu : 0 ≤ u) (hc : 0 < c) :
+    u ^ 4 * Real.exp (-(c * u / 9)) ≤ 24 * (72 / c) ^ 4 * Real.exp (-(c / 18 * u)) := by
+  have hy : 0 ≤ c * u / 72 := by positivity
+  have h1 := Real.pow_div_factorial_le_exp (c * u / 72) hy 4
+  have hf : (Nat.factorial 4 : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [hf] at h1
+  have hu4 : u ^ 4 = (72 / c) ^ 4 * (c * u / 72) ^ 4 := by field_simp
+  have h2 : u ^ 4 ≤ 24 * (72 / c) ^ 4 * Real.exp (c * u / 72) := by
+    rw [hu4]
+    have : (c * u / 72) ^ 4 ≤ 24 * Real.exp (c * u / 72) := by
+      rw [div_le_iff₀ (by norm_num)] at h1; linarith
+    have hp : 0 ≤ (72 / c) ^ 4 := by positivity
+    nlinarith
+  have h3 : Real.exp (c * u / 72) * Real.exp (-(c * u / 9)) ≤ Real.exp (-(c / 18 * u)) := by
+    rw [← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+  calc u ^ 4 * Real.exp (-(c * u / 9))
+      ≤ 24 * (72 / c) ^ 4 * Real.exp (c * u / 72) * Real.exp (-(c * u / 9)) :=
+        mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
+    _ = 24 * (72 / c) ^ 4 * (Real.exp (c * u / 72) * Real.exp (-(c * u / 9))) := by ring
+    _ ≤ 24 * (72 / c) ^ 4 * Real.exp (-(c / 18 * u)) :=
+        mul_le_mul_of_nonneg_left h3 (by positivity)
+
+/-- The four terms of E3 at `T = e^u`, `log x = u²`, `1 ⩽ L ⩽ 3u`:
+together at most `20 u⁴ x e^{−cu/9}`. -/
+theorem ps_terms_le {x u L c : ℝ} (hx : 0 < x) (hu : 2 ≤ u) (hL1 : 1 ≤ L) (hLu : L ≤ 3 * u)
+    (hc : 0 < c) (hc1 : c ≤ 9) (hlx : Real.log x = u ^ 2) :
+    x * Real.log x ^ 2 / Real.exp u + Real.log x + L ^ 2 * x / Real.exp u +
+        L ^ 2 * x ^ (1 - c / (3 * L)) * Real.log (Real.exp u) ≤
+      20 * (u ^ 4 * (x * Real.exp (-(c * u / 9)))) := by
+  have hu0 : 0 < u := by linarith
+  have e1 := ps_term1 (x := x) hlx
+  have e2 := ps_term2 hx (by linarith) hlx
+  have e4 := ps_term4 hx hu0 (by linarith) hLu hc.le hlx
+  have hE : Real.exp (-u) ≤ Real.exp (-(c * u / 9)) :=
+    Real.exp_le_exp.mpr (by nlinarith)
+  have hX : 0 ≤ x * Real.exp (-u) := by positivity
+  have hXc : x * Real.exp (-u) ≤ x * Real.exp (-(c * u / 9)) :=
+    mul_le_mul_of_nonneg_left hE hx.le
+  have hL2 : L ^ 2 ≤ 9 * u ^ 2 := by nlinarith
+  have hu1 : 1 ≤ u := by linarith
+  have hu24 : u ^ 2 ≤ u ^ 4 := pow_le_pow_right₀ hu1 (by norm_num)
+  have hu34 : u ^ 3 ≤ u ^ 4 := pow_le_pow_right₀ hu1 (by norm_num)
+  have e3 : L ^ 2 * x / Real.exp u = L ^ 2 * (x * Real.exp (-u)) := by
+    rw [Real.exp_neg]; field_simp
+  rw [Real.log_exp, e1, e3]
+  have hY : 0 ≤ x * Real.exp (-(c * u / 9)) := by positivity
+  have t1 : u ^ 4 * (x * Real.exp (-u)) ≤ u ^ 4 * (x * Real.exp (-(c * u / 9))) :=
+    mul_le_mul_of_nonneg_left hXc (by positivity)
+  have t3 : L ^ 2 * (x * Real.exp (-u)) ≤ 9 * u ^ 4 * (x * Real.exp (-(c * u / 9))) := by
+    calc L ^ 2 * (x * Real.exp (-u)) ≤ (9 * u ^ 2) * (x * Real.exp (-(c * u / 9))) :=
+          mul_le_mul hL2 hXc hX (by positivity)
+      _ ≤ 9 * u ^ 4 * (x * Real.exp (-(c * u / 9))) := by nlinarith
+  have t4 : L ^ 2 * x ^ (1 - c / (3 * L)) * u ≤ 9 * u ^ 4 * (x * Real.exp (-(c * u / 9))) := by
+    calc L ^ 2 * x ^ (1 - c / (3 * L)) * u ≤ (9 * u ^ 2) * (x * Real.exp (-(c * u / 9))) * u :=
+          mul_le_mul_of_nonneg_right (mul_le_mul hL2 e4 (by positivity) (by positivity)) hu0.le
+      _ = 9 * u ^ 3 * (x * Real.exp (-(c * u / 9))) := by ring
+      _ ≤ 9 * u ^ 4 * (x * Real.exp (-(c * u / 9))) := by nlinarith
+  have t2 : Real.log x ≤ u ^ 4 * (x * Real.exp (-(c * u / 9))) := e2.trans t1
+  linarith
+
+open Classical in
+/-- **E3 at `T = exp(√log x)`** (headline 2). For `x ⩾ 2`, `log x ⩾ 5`, `1 ⩽ q ⩽ exp(√log x)`
+and every character `χ` mod `q`,
+`|ψ(x, χ) − δ_χ x + ε_χ x^{β₁}/β₁| ⩽ K x exp(−c₃ √log x)` with `c₃ = c₁/18`, `c₁ = zfC1`.
+Unconditional, exceptional zero kept: `ε_χ = 1` exactly for the exceptional character mod `q`. -/
+theorem psiChi_estimate_sqrt : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℝ), 2 ≤ x → 5 ≤ Real.log x →
+      (q : ℝ) ≤ Real.exp (Real.sqrt (Real.log x)) →
+      ‖psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * xsDiv x (exBeta q)‖ ≤
+        K * x * Real.exp (-(zfC1 / 18 * Real.sqrt (Real.log x))) := by
+  obtain ⟨K, hK, hE3⟩ := psiChi_estimate
+  have hc := zfC1_pos
+  have hc9 : zfC1 ≤ 9 := by have := zfC1_le; linarith
+  refine ⟨K * (20 * (24 * (72 / zfC1) ^ 4)), by positivity, fun q _ χ x hx2 hlx hq => ?_⟩
+  have hq1 : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hxpos : 0 < x := by linarith
+  set u := Real.sqrt (Real.log x) with hudef
+  have hlu : Real.log x = u ^ 2 := by rw [hudef, Real.sq_sqrt (by linarith)]
+  have hu : 2 ≤ u := by
+    rw [hudef, show (2 : ℝ) = Real.sqrt 4 by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] ]
+    exact Real.sqrt_le_sqrt (by linarith)
+  have hT : 2 ≤ Real.exp u := by have := Real.add_one_le_exp u; linarith
+  have hL1 := ps_L_ge_one hq1 hT
+  have hLu := ps_L_le_three_u hq1 hu hq
+  have h1 := hE3 q χ x (Real.exp u) hx2 hlx hT
+  have h2 := ps_terms_le hxpos hu hL1 hLu hc hc9 hlu
+  have h3 := ps_poly_exp (u := u) (by linarith) hc
+  calc _ ≤ _ := h1
+    _ ≤ K * (20 * (u ^ 4 * (x * Real.exp (-(zfC1 * u / 9))))) :=
+        mul_le_mul_of_nonneg_left h2 hK.le
+    _ = K * 20 * x * (u ^ 4 * Real.exp (-(zfC1 * u / 9))) := by ring
+    _ ≤ K * 20 * x * (24 * (72 / zfC1) ^ 4 * Real.exp (-(zfC1 / 18 * u))) :=
+        mul_le_mul_of_nonneg_left h3 (by positivity)
+    _ = K * (20 * (24 * (72 / zfC1) ^ 4)) * x * Real.exp (-(zfC1 / 18 * u)) := by ring
+
 end PsiQ2
