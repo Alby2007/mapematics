@@ -62,7 +62,9 @@ Each needs no named hypothesis. Paths are under `lean/PsiQ2/`.
   Brun's pure sieve in dimension 2. The Sophie Germain sieve survivors up to
   `x` at level `z(x) = exp(log x/(320 log log x))` number at least
   `c·x·(log log x)²/(log x)²` for an explicit `c > 0` and all large `x`.
-  This is the project's only unconditional lower bound. It counts sieve
+  It is the project's only unconditional lower bound for sieve survivors, and it
+  was the only unconditional lower bound of any kind until Brief 90, after which the
+  Chen endpoint and the Brief 72 count also hold unconditionally. It counts sieve
   survivors: it is not a lower bound for `piSG` and not a statement about
   bounded almost-primes. `sg_brun_omega_unbounded_exp_two` is its corollary
   on `Ω(n(2n + 1))`.
@@ -157,7 +159,9 @@ sums; none is a distribution estimate.
   Composed with Brief 82's `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz`, it gives
   **`exists_prime_almostPrime_two_mul_add_one`**: for every `P₀` there is a prime `p > P₀` with
   `2p + 1` having at most two prime factors counted with multiplicity, with no premises. This is
-  a Chen-type theorem for the linear form `2p + 1`, a formalisation of known mathematics. It
+  a Chen-type theorem for the linear form `2p + 1`, a formalisation of known mathematics (known as a
+  consequence of Chen's method; no opened source states the `2p + 1` form as a separate theorem,
+  see `docs/fidelity_audit.md` §3.1). It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
   statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain
   primes exist (the conjecture remains open; the parity barrier is untouched).
@@ -409,8 +413,9 @@ The Chen chain for `2p + 1` is re-anchored at Siegel–Walfisz (Brief 71):
 `nonConcentration_obligation` and `chenL3MissingSpan`, and the audit lists
 exactly these. `wellFactorableBV_obligation`, `typeI_obligation` and
 `typeII_obligation` follow from Siegel–Walfisz at level `x^{1/2−ε}`. No
-positive Chen-weighted count is proved: the positivity lives inside
-`chenL3MissingSpan`. The plan from here is `docs/chen_positivity_plan.md`.
+positive Chen-weighted count was proved at Brief 71: the positivity lived inside
+`chenL3MissingSpan`. (This paragraph is the Brief 71 snapshot; Briefs 82–90
+proved the count, see below.) The plan from here is `docs/chen_positivity_plan.md`.
 
 **Conditional lower bounds for primes (Brief 72).** Distinct from the
 unconditional Brun survivor bound, which counts survivors, not primes.

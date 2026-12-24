@@ -15,7 +15,9 @@ The current Chen endpoint, `exists_prime_almostPrime_two_mul_add_one` (Brief 90)
 assumes nothing: `siegelWalfisz_proved` (Brief 90) proves `siegelWalfisz_obligation`,
 the only premise of the Theorem 40 endpoint. It rests on Siegel's theorem, so its
 implicit constants are ineffective, and it is an existence statement that gives no
-explicit `p`. The result is known (a Chen-type theorem for `2p + 1`), formalised;
+explicit `p`. The result is known as a consequence of Chen's method (a Chen-type theorem
+for `2p + 1`; no opened source states it as a separate theorem, see
+`docs/fidelity_audit.md` §3.1), formalised;
 it does not prove that infinitely many Sophie Germain primes exist (the Sophie
 Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.

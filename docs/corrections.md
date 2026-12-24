@@ -415,3 +415,62 @@ below merges the two and names both.
 The wrong GSM 203 page citations in frozen files (Theorem 26.4, Corollary 13.4,
 Theorem 12.1) are errors in project documents, not in the source; they are in
 the entries of Brief 66 and Brief 68 above, which this section does not repeat.
+
+### S8. Goldston–Graham–Pintz–Yıldırım: the `2p + 1` form attributed to the method
+
+- **Source.** [9] of the paper, read as arXiv:0803.2636v1, p. 2 (the IMRN version
+  was not opened).
+- **Issue.** Not an error. The introduction states that Chen's method, citing
+  Halberstam–Richert ch. 11, gives infinitely many primes `p` with `2p + 1`
+  prime or a product of two distinct primes. It is an attribution to the
+  method, not a theorem proved or stated with proof in [9]. No opened source
+  states the `2p + 1` form as a separate theorem. Matomäki–Shao, Theorem 6.4
+  (arXiv:1512.03213v2, p. 16), is a general two-linear-form Chen theorem, but it
+  is conditional on their Hypothesis 6.3, which they do not verify for
+  `(n, 2n + 1)`.
+- **Effect on the project.** "The result is known" for the endpoint
+  `exists_prime_almostPrime_two_mul_add_one` rests on the method. The README,
+  STATUS and ENDPOINTS sentences are qualified (entry below). Details: §3.1 of
+  `docs/fidelity_audit.md`.
+- **Found in.** Brief 91 (WS3).
+
+S1–S7 were re-read against the sources in Brief 91 and stand as recorded. No
+further misprint was found in the sources opened for the audit.
+
+## 2026-12-24 — Brief 91: corrections from the statement-fidelity audit
+
+Living documents corrected (WS5 of `docs/fidelity_audit.md`, §6):
+- **`docs/STATUS.md` §1, the Brun survivor bound.** "This is the project's only
+  unconditional lower bound" has been false since Brief 90. It now says the Brun
+  bound is the only unconditional lower bound for sieve survivors, and was the
+  only unconditional lower bound until Brief 90.
+- **`docs/STATUS.md`, "Chen-chain pieces proved outright".** "No positive
+  Chen-weighted count is proved" is a Brief 71 snapshot. It is now marked as
+  such, with a pointer to Briefs 82–90.
+- **`README.md`, the history list.** "The first explicit `x/(log x)^2` upper
+  bounds" now reads "the project's first", so it cannot be read as a priority
+  claim.
+- **The endpoint's "known".** In `README.md` "Current status",
+  `docs/STATUS.md` §1 and `tools/gen_endpoints.py` (hence `docs/ENDPOINTS.md`),
+  "a known theorem" and "the result is known" now say known as a consequence of
+  Chen's method (S8).
+
+Points about the paper, for the reviewer. The paper is not edited by the
+builder.
+- **Theorem 38's remark, "which is known [1, 9]".** [9] attributes the result
+  to the method, and [1] was not opened.
+- **Theorem 41's remark, "the result is known (Chen's method, …)".** It has no
+  citation; paper §4 has the accurate form.
+- **Theorem 15's "explicit c".** It is `∃ c` in Lean.
+- **Theorem 19 in §10.** §10 lists `chen_exception_dominance_witnessed`, whose
+  Prop is trivially satisfiable (any `z` growing faster than `(log x)²` works).
+  The exact statements are `chenWitnessZ_tendsto` and
+  `chenWitness_dominance_eventually`.
+- **Theorem 22's "in fact NQ + Q(Q + 1)/2".** It is not a stated Lean result.
+  It follows from `perModulus_coprime_variance_le`.
+- **Theorem 18.** The Lean count is restricted to `2p + 1` coprime to the primes
+  below `z`.
+
+The brief cites the reviewer's audit without its `independent_scoring/` folder.
+The file is at `review/independent_scoring/hypothesis-fidelity-audit.md`, and it
+is not edited.

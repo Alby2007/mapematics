@@ -59,8 +59,9 @@ In brief:
 - **Unconditional since Brief 90, Siegel–Walfisz and the `P₂` endpoint.** The
   Siegel–Walfisz theorem in the registered `π(x; q, a)` form (`siegelWalfisz_proved`,
   ineffective), and the Chen-type theorem for `2p + 1`
-  (`exists_prime_almostPrime_two_mul_add_one`, no premises); a known theorem,
-  formalised, and not about Sophie Germain primes.
+  (`exists_prime_almostPrime_two_mul_add_one`, no premises); known as a consequence
+  of Chen's method (no opened source states it as a separate theorem; see
+  `docs/fidelity_audit.md` §3.1), formalised, and not about Sophie Germain primes.
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on
@@ -259,7 +260,7 @@ These briefs built and sharpened the analytic-number-theory track:
 
 - local admissibility and congruence-root counting;
 - truncated optimal Selberg weights and finite sieve error estimates;
-- the first explicit `x/(log x)^2` upper bounds and reciprocal convergence;
+- the project's first explicit `x/(log x)^2` upper bounds and reciprocal convergence;
 - survivor almost-prime structure, arithmetic-progression sieves, explicit
   Mertens bounds, and prime-modulus Brun–Titchmarsh estimates;
 - full-population companion-factor interval bounds;

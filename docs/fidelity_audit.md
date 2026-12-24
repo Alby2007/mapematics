@@ -1,0 +1,562 @@
+# Statement-fidelity audit (Brief 91)
+
+This audit compares three things for every numbered item of the paper
+*Sophie Germain primes and the arithmetic input* (v47): the paper's statement,
+the Lean statement that backs it, and, where the paper calls a result known,
+classical, printed or attributed, the published statement it points to. It is
+an accuracy check. It changes no theorem, adds no claim, and calls nothing new.
+
+The Lean statements quoted here are machine-generated in
+[`FIDELITY_STATEMENTS.md`](FIDELITY_STATEMENTS.md) from the map
+[`fidelity_map.tsv`](fidelity_map.tsv) by `tools/gen_fidelity.py`. `check.sh`
+re-runs Lean and fails if that file is stale or if the map or paper §10 names a
+declaration that does not exist.
+
+**Verdicts, Lean against paper.** *exact*: the Lean statement says what the paper
+says, up to the conventions listed in §2. *Lean stronger*: Lean proves more
+(weaker hypotheses or a stronger conclusion). *Lean weaker*: Lean proves less
+than the paper states. *different*: neither implies the other. *unmapped*: no
+Lean statement backs the item.
+
+**Relations, paper against source.** *paper = source*; *source implies paper*
+(with a one-line argument); *paper implies source*; *related only*; *source not
+found*. "—" means the paper does not attribute the item to a published source.
+
+## 1. Summary
+
+| Item | Lean vs paper | Paper vs source | Open issues |
+|---|---|---|---|
+| Theorem 1 | exact | — | |
+| Theorem 2 | exact | — | (D) satisfiability open (§5) |
+| Proposition 3 | Lean weaker (mapped) | — | exact counts and convergence in unlisted lemmas (F2) |
+| Proposition 4 | exact | — | |
+| Lemma 5 | exact | — | |
+| Theorem 6 | exact | — | |
+| Proposition 7 | exact | — | |
+| Theorem 8 | exact | — | |
+| Theorem 9 | exact | — | |
+| Corollary 10 | exact | — | |
+| Theorem 11 | exact | — | |
+| Corollary 12 | exact | — | |
+| Theorem 13 | exact | — | |
+| Lemma 14 | exact | — | |
+| Theorem 15 | Lean weaker | — | "explicit c" is ∃ c in Lean (F3) |
+| Corollary 16 | exact | — | |
+| Theorem 17 | exact | related only | literature form not opened for [5, 11] |
+| Theorem 18 | Lean weaker | — | Lean counts only z-rough 2p + 1 (F4) |
+| Theorem 19 | Lean weaker (mapped) | — | mapped Prop is trivially satisfiable; exact form unlisted (F1) |
+| Theorem 20 | exact | paper = source | |
+| Theorem 21 | exact | related only | |
+| Theorem 22 | Lean weaker | — | "in fact NQ + Q(Q+1)/2" not stated (F5) |
+| Lemma 23 | exact | — | y = 1 value in an unlisted lemma |
+| Theorem 24 | exact | paper implies source | source bracket per S2 |
+| Lemma 25 | exact | paper implies source | |
+| Theorem 26 | exact | paper implies source | |
+| Theorem 27 | exact | paper implies source | Λ≤U clause in an unlisted lemma |
+| Hypothesis (S) | exact | source implies paper | |
+| Theorem 28 | exact | source implies paper | |
+| Hypothesis (M) | exact | source implies paper | |
+| Theorem 29 | exact | — | |
+| Hypothesis (SW) | exact | source implies paper | |
+| Hypothesis (T) | exact | source implies paper | |
+| Theorem 30 | exact | — | |
+| Theorem 31 | exact | paper implies source | |
+| Theorem 32 | exact | — | |
+| Theorem 33 | exact | paper implies source | (Hypothesis 6.3(1) of [12]) |
+| Theorem 34 | Lean stronger | related only | size bound on 𝒟 in an unlisted lemma |
+| Theorem 35 | exact | related only | unconditional form not a separate declaration |
+| Theorem 36 | exact | — | |
+| Hypothesis (LS) | exact | source implies paper | KT reductions on paper only (as the paper says) |
+| Theorem 37 | exact | — | |
+| Hypothesis (SD) | exact | — | |
+| Theorem 38 | exact | related only | "known [1, 9]": see §3.1 |
+| Theorem 39 | exact | — | |
+| Theorem 40 | exact | — | |
+| Theorem 41 | exact | source implies paper (SW); related only (endpoint) | see §3.1 |
+
+**Counts, Lean against paper (47 items).** exact 41; Lean stronger 1; Lean
+weaker 5; different 0; unmapped 0.
+
+**Counts, paper against source (19 attributed items).** paper = source 1; source
+implies paper 7; paper implies source 6; related only 5; source not found 0.
+Theorem 41 is counted once, under source implies paper, for its (SW) half; its
+endpoint half has the status of Theorem 38.
+
+**Junk values and vacuity.** No headline relies on a junk value. No headline is
+vacuous. One registered item, `chen_exception_dominance_open_item` (Theorem 19),
+is trivially satisfiable as stated (F1). It is not an input to any endpoint, so
+the stop rule does not apply. §5 has the details.
+
+## 2. Conventions accepted as exact
+
+These differences between Lean and the paper are not counted as discrepancies.
+
+- **Natural x.** "For all large x" and "x ≥ x₀" are stated for natural x.
+  Every count here is a step function, so the natural and real forms are
+  equivalent, up to a change of x₀ where a log factor appears.
+- **Eventually.** "There is x₀" and "for all large x" are `∃ x₀, ∀ x ≥ x₀` or
+  `∀ᶠ x in atTop`, which are equivalent.
+- **Residues.** A residue class a ∈ ℤ is a natural a. Every class mod q has a
+  natural representative.
+- **Counting with multiplicity.** "Ω(m) ≤ k" is `IsAlmostPrime k m` or
+  `primeFactorsList.length ≤ k` (Ω, with multiplicity). `IsAlmostPrime k 0` is
+  false and `IsAlmostPrime k 1` is true. `Sanity.lean` pins all of these (§4.2).
+- **Floors.** Floors of real levels, such as ⌊x^{1/10}⌋ and ⌊2x^{1/2−ε}⌋, are
+  floors in the paper too, or define the same set of integers.
+
+## 3. Paper against source (WS3)
+
+All GSM 203 citations are to the author's preliminary version of Koukoulopoulos,
+*The distribution of prime numbers*, opened locally at the page. Book page =
+zero-based PDF index − 10, the convention of `docs/corrections.md` (Brief 68).
+
+### 3.1 The endpoint: Ω(2p + 1) ≤ 2 infinitely often (mandatory item 1)
+
+- **[9] GGPY**, arXiv:0803.2636v1, p. 2, opened. The introduction says that
+  Chen's method, citing chapter 11 of Halberstam–Richert, proves there are
+  infinitely many primes p with 2p + 1 prime or 2p + 1 = p₁p₂ with p₁ ≠ p₂. It
+  repeats this in the parity-problem paragraph ("Chen's method yields that
+  p + 2 (or 2p + 1)…"). This attributes the result to the method. GGPY does not
+  state or prove it as a theorem of its own. Their form (squarefree P₂) implies
+  the project's Ω(2p + 1) ≤ 2. The IMRN version and Halberstam–Richert ch. 11
+  were not opened.
+- **[1] Chen 1973** was not opened. The brief records that it states the
+  Goldbach and p + 2 forms. Nothing here confirms or denies a 2p + 1 statement
+  in [1].
+- **[12] Matomäki–Shao**, arXiv:1512.03213v2, opened. Their Theorem 6.4 (p. 16)
+  is a published general Chen theorem for an admissible pair of linear forms
+  L₁(n) = u₁n + v₁ and L₂(n) = u₂n + v₂, with weights ωₙ. It holds under their
+  Hypothesis 6.3 (p. 15), and its conclusion counts n with L₁(n) prime and
+  L₂(n) = P₂ with all prime factors ≥ x^{1/10}. With ωₙ = 1 and
+  L = (n, 2n + 1) it gives the endpoint, provided Hypothesis 6.3 holds for that
+  pair. The source does not verify that; it verifies it only for its own
+  weights. The project proves the parts of Hypothesis 6.3 its route uses
+  (Theorems 33 and 39, with S6), but that is the project's proof, not the
+  source's.
+- **Plain statement.** No opened published source states "infinitely many
+  primes p with Ω(2p + 1) ≤ 2" as a proved theorem. GGPY attributes it to
+  Chen's method. Matomäki–Shao prove a general form conditional on a
+  distribution hypothesis that they do not verify for (n, 2n + 1). "The result
+  is known" therefore rests on the method. The paper's §4 says exactly this
+  ("stated in the literature as a consequence of the method rather than as a
+  separate theorem; see [9]"). The remarks after Theorems 38 and 41 are shorter
+  and are listed as unclear in §6.
+
+### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
+
+- **Printed.** For A > 0 there is an absolute constant c > 0 such that, for
+  1 ≤ q ≤ (log x)^A and a ∈ (ℤ/qℤ)*, π(x; q, a) = li(x)/φ(q) + O_A(x e^{−c√log x}).
+  li(x) = ∫₂ˣ dt/log t (book p. 1).
+- **Relation: source implies paper.** The registered form takes, for each A,
+  some C, c > 0 and x₀, and natural x ≥ x₀. The printed c is absolute, so it
+  serves for every A, and the O_A constant is the registered C. So the printed
+  statement implies the registered one. The converse fails only in that the
+  registered c may depend on A. "A form his printed statement implies" (paper
+  and docstring) states the direction correctly.
+- **The reviewer's audit.** It is at
+  `review/independent_scoring/hypothesis-fidelity-audit.md` (the brief's path omits the
+  `independent_scoring/` folder). It judged the same direction from
+  secondary sources, and this check at the page agrees. That file is not edited.
+
+### 3.3 (LS) against GSM 203 p. 202 and Kumchev–Tolev §4.2 (mandatory item 3)
+
+- **GSM p. 202.** Iwaniec's choice of the sets Πⱼ gives
+  f(u) + o(1) ≤ S(𝒜, 𝒫)/∏(1 − ν(p)/p) ≤ F(u) + o(1) as D, X → ∞, under Axioms
+  1–3 (pp. 185–188), with 𝒫 ⊆ [1, y] and u = log D/log y. For κ = 1:
+  uF(u) = A = 2e^γ for u ≤ β + 1 = 3, uf(u) = B = 0 for u ≤ β = 2,
+  (uF(u))′ = f(u − 1) for u > 3, and (uf(u))′ = F(u − 1) for u > 2. No range
+  of u is printed. Axiom 2 (p. 187) is the paper's density condition, uniformly
+  for 3/2 ≤ y₁ ≤ y₂ ≤ max 𝒫. Axiom 3 (p. 188) bounds Σ_{d≤D, d|𝒫} τ_m(d)|r_d|
+  by X/(log X)^A for one A. S1 records that the printed display omits the
+  factor X.
+- **Paper's F and f.** F = 2e^γF₀ with F₀(s) = (1 + I(max(s, 3)))/s, and
+  f = 2e^γf₀. These match this system: sF(s) = 2e^γ for s ≤ 3, and on
+  [2, 4], sf(s) = 2e^γ log(s − 1), as `sieveSmallF0` shows.
+- **Relation: source implies paper.** (LS) asks for the remainder bound for
+  every A along one family, fixes u, and bounds u to [2, 6] below and [1, 5]
+  above. Each of these strengthens the hypotheses or weakens the conclusion of
+  the printed statement (S1 caveats apart).
+- **Kumchev–Tolev**, arXiv math/0412220v1, §4.2, pp. 31–33, opened. The
+  density condition (4.15) holds for 2 ≤ w₁ < w₂ with κ = 1 and K independent
+  of w₁, w₂. With s = log y/log z, (4.23) gives
+  S ≤ XV(z)(F(s) + O((log y)^{−1/3})) + R for s ≥ 1, and (4.24) gives the lower
+  bound with f(s) for s ≥ 2. R is Σ|r(X, d)| over d | P(z), d < y. F and f are
+  the continuous solutions of a delay-differential system, cited to Greaves and
+  Iwaniec, with no closed forms. The weights λ± are (4.17)–(4.18).
+- **u ranges.** F for s ≥ 1 and f for s ≥ 2. The paper's ranges lie inside.
+- **Relation: source implies paper**, after the reductions the paper names
+  (dropping density-zero primes, placing z just above y, absorbing R). They are
+  arguments on paper and are not formalised, as the paper already says.
+- **The λ⁻ point S3** is unaffected. The project uses Rosser's weights at β = 2,
+  which are proved in Lean (Brief 77), not (4.11) at single primes.
+
+### 3.4 Theorem 28 and Theorem 35 (mandatory item 4)
+
+- **Theorem 28 against GSM (26.5), p. 279.** The book states
+  Σ_{q≤Q} max_{√x≤y≤x} max_a |Δ_Λ(y; q, a)| ≪_A x/(log x)^A for x ≥ 2 and
+  Q ≤ √x/(log x)^{A+3}. Its Theorem 18.9 (p. 189) is the π-form, at exponent
+  A + 1.
+  - **Relation: source implies paper**, for the conclusion. Take B = A + 3. The
+    range y < √x is absorbed by Chebyshev's bound |Δ_Λ(y; q, a)| ≪ √x, summed
+    over q ≤ Q.
+  - **Window.** The paper takes the maximum over all y ≤ x, and the book over
+    √x ≤ y ≤ x. Lean states the hypothesis-(S) form, and with Theorem 41 the
+    conclusion holds unconditionally.
+- **Theorem 35 against GSM Corollary 18.13, p. 190.** The book gives
+  #{p ≤ x : Ω(p + 2) ≤ 7} ≫ x/(log x)², by the fundamental lemma at level
+  x^{1/7.8} with Bombieri–Vinogradov. Remark 18.14 credits Chen with 2 in place
+  of 7.
+  - **Relation: related only.** The paper's statement is for 2p + 1, p ∈ (x, 2x]
+    and level x^{50/399}. It is the same method, not the same statement, and the
+    paper says "of the type of", which is accurate.
+
+### 3.5 The analytic chain against GSM 203 (mandatory item 5)
+
+| GSM 203 | Page | Lean | Relation |
+|---|---|---|---|
+| Theorem 7.2 (Perron) | 71 | `perronDirichlet` | Lean = printed |
+| Lemma 8.6(a) | 90 | `landau_lemma` | Lean implies printed (a) |
+| Theorem 12.3 | 119 | `theorem12_3`, `exceptionalZero_option` | Lean = printed |
+| Theorem 12.5 (Landau) | 123 | `landau_theorem12_5` | Lean = printed |
+| Corollary 12.7 (Page) | 124 | `page_corollary12_7` | Lean = printed, for Q ≥ 3 |
+| Theorem 12.4 | 121 | `theorem12_4`, `psiChi_estimate_sqrt` | differs (S7 term; range of q) |
+| Theorem 12.9 | 125 | (implied by 12.10) | Lean implies printed |
+| Theorem 12.10 (Siegel) | 127 | `siegel_theorem12_10` | Lean = printed |
+
+- **Theorem 7.2.** The same hypotheses: |f(n)| ≤ Cn^θ(1 + log n)^A,
+  x, T ≥ 2 and α ≥ θ + 1 + 1/log x. The same error x^α(log x)^{A+1}/T +
+  x^{α−1}(log x)^A, with K depending on A, C and θ. The integral over
+  t ∈ [−T, T] divided by 2π is (1/2πi)∫ ds.
+- **Lemma 8.6(a).** The printed constant is 16M/R and Lean's is 12M/R, which is
+  sharper. Lean assumes M > 0, where the book allows M ≥ 0. At M = 0 the maximum
+  principle makes g constant, and the bound is trivial. Lean also excludes the
+  zeros z_ℓ, where the printed expression extends by continuity. Part (b) is not
+  among the mapped declarations.
+- **Theorem 12.3.**
+  - The region is σ ≥ 1 − c₁/log(qτ), τ = max{1, |t|}, q ≥ 3. Lean's
+    `InZeroRegion` uses exactly log(q · max 1 |Im ρ|). The brief's concern that
+    Lean uses log(q·max(1,|t|)) and q ≥ 3 is therefore no difference: the book
+    uses the same.
+  - The book says the region holds at most one zero of Z_q, and that if it
+    exists it is real and simple, with a real non-principal χ₁. Lean says every
+    zero in the region has χ ≠ 1, χ² = 1, Im ρ = 0 and order 1, and that any two
+    pairs (χ, ρ) in the region coincide. Together these state the same.
+- **Theorem 12.5.** "Not induced by the same primitive character" is encoded as
+  "the lifts to q₁q₂ have a non-principal product". The two are equivalent for
+  real characters (notes §44.4).
+- **Corollary 12.7.** Lean adds Q ≥ 3 and βᵢ < 1. At Q ≤ 2, c/log Q is
+  degenerate in the book too. βᵢ < 1 excludes nothing for non-principal
+  characters.
+- **Theorem 12.4: the term.** The book prints
+  ψ(x; q, a) = (x − χ₁(a)x^{β₁})/φ(q) + O(x e^{−c₂√log x}) for x ≥ q ≥ 3 and
+  (a, q) = 1. Lean has the term χ₁(a)x^{β}/(βφ(q)), the proof's form (S7).
+- **Theorem 12.4: the range.** Lean holds for 1 ≤ q ≤ exp(√log x) and
+  log x ≥ 5. The book reduces larger q ≤ x to the trivial bound inside its
+  proof, and that step is not formalised (optional in Brief 88).
+- **Theorem 12.4: relation.** Lean implies the printed statement with the
+  corrected term, restricted to q ≤ e^{√log x}, and nothing more.
+- **Theorems 12.9 and 12.10.** Lean's 12.10 is the printed statement: every real
+  non-principal χ mod q, every real zero β, β ≤ 1 − c(ε)q^{−ε}, with c
+  ineffective. The brief's "real zeros only" is the book's statement too:
+  L(σ, χ) ≠ 0 for real σ. Theorem 12.9 (primitive, one exception) follows from
+  12.10.
+
+### 3.6 Other attributed items
+
+- **Theorem 17 (related only).** "The combinatorial core of Chen's theorem
+  exactly as in the literature [5, 11, 12]". [5] and [11] were not opened.
+  Matomäki–Shao's Appendix A proves their Theorem 6.4 with Chen's weighting.
+  The combinatorial lemma is not isolated there as a statement, so the relation
+  is related only.
+- **Theorem 20 (paper = source).** Davenport ch. 27, pp. 156–157: Gallagher's
+  method gives the large sieve with Δ = πN + δ^{−1}, and with δ = Q^{−2} this is
+  πN + Q². The sharper Q² + 2π⌊N/2⌋ is the project's own form of the same proof.
+  Selberg's N + δ^{−1} − 1 is stated there and is not proved here, as the paper
+  says.
+- **Theorem 21 (related only).** Davenport ch. 27, Theorem 4, p. 160, has
+  (N + 3Q²). The paper's πN + Q² is the same transfer applied to Gallagher's
+  constant. Neither constant dominates the other.
+- **Theorem 24 (paper implies source).** GSM Theorem 26.6, p. 283. The paper's
+  explicit 150, with the bracket √(MN) + Q√M + Q√N + Q², implies the printed ≪
+  bound in the reading recorded in S2.
+- **Lemma 25 (paper implies source).** GSM Lemma 23.1, p. 237, is for U, V ≥ 1.
+  The paper and Lean hold for all real U and V.
+- **Theorem 26 (paper implies source).** GSM Corollary 26.7, p. 285. The paper
+  has the explicit 1800 and the maximum over all y ≤ x.
+- **Theorem 27 (paper implies source).** GSM Theorem 26.2 (p. 280) matches,
+  constant 2 included. Corollary 26.3 (p. 281) is ≪ UV log x, and the paper's 3
+  is explicit.
+- **(S) (source implies paper).** GSM Theorem 26.4, p. 281, holds for x ≥ 3,
+  r ∈ ℕ with r ≤ x, any χ mod q ≤ (log x)^C, and √x ≤ y ≤ x. The registered form
+  has natural x ≥ x₀ and adds r = 0. There the sum has at most the term n = 1,
+  where Λ♭(1) = 0, so it vanishes.
+- **(M) (source implies paper).** GSM Corollary 13.4, p. 135 (Brief 66).
+- **(T) (source implies paper).** GSM Theorem 13.2, p. 134, at k = 1, with
+  Remark 13.3. For κ ∈ {0, −1} the main terms vanish, and the error is
+  x(log Q)^{J+1}/(log x)^{J+1−κ} for x ≥ e^{(log Q)^{1+ε}}. The constants depend
+  on k, J, ε and the constant in (13.1), as the registered ∃ K after C does.
+- **Theorem 31 (paper implies source).** GSM Exercise 14.8, p. 155, asks for
+  M′ = M′(k, A, M) for any k and A > 0. The paper gives c₁M + c₂ for
+  k ∈ {1, 2} and A ≥ k, which is such an M′ in that range.
+- **Theorem 33 (paper implies source).** It implies Matomäki–Shao
+  Hypothesis 6.3(1), p. 15, for L = (n, 2n + 1), ωₙ = 1 and level x^{1/2−ε}:
+  - The two λ shapes are bounded by τ(r), and the saving (log x)^A beats
+    (log x)^{10}.
+  - The source's main term (1/φ(r))Σ 1/log n differs from the paper's
+    Σ 1/log(n + 1), and the source's range p ∈ [x, 2x) from the paper's
+    (x, 2x]. Both differences contribute O(x^{1/2}) over r ≤ x^{1/2}.
+- **Theorem 34 (related only).** GSM Theorem 19.1, p. 195, gives sieve weights
+  λ± with error terms for u ≥ u_κ. The paper's fixed-constant form, with factor
+  1/5 and an explicit family 𝒟, is the weaker form the paper describes.
+
+## 4. Lean against paper, item by item (WS2)
+
+Items whose verdict is *exact* with nothing to note beyond §2 are listed in the
+table only. The findings F1–F5 are the non-exact verdicts.
+
+### 4.1 Findings
+
+- **F1. Theorem 19: the mapped statement is trivially satisfiable.**
+  - **What §10 maps.** `chen_exception_dominance_witnessed` proves
+    `chen_exception_dominance_open_item`, which says: there is z : ℕ → ℕ with
+    z → ∞ such that, for every c > 0, eventually (2x + 1)/(z(x) − 1) <
+    c·x/(log x)². That holds for z(x) = x², so as stated it carries none of
+    Theorem 19's content.
+  - **The exact statement exists, unlisted.** `chenWitnessZ_tendsto`
+    (z(x) = ⌊x^{1/10}⌋ → ∞) and `chenWitness_dominance_eventually` (the bound
+    for that z, for every c > 0) state the paper's claims exactly. The proof of
+    the mapped Prop uses them, and the threshold in the proof is
+    ⌊(2700/c + 2)^{30}⌋₊ + 1, which is extractible. The numerology
+    (`chenWitness_numerology_pointwise`) is exact.
+  - **Verdict.** Lean weaker as mapped. The exact form is proved under names
+    paper §10 does not list.
+  - **Not a stop-rule trigger.** The item feeds no endpoint: the Chen endpoint's
+    closure does not contain it (`OBLIGATIONS_baseline.txt`).
+- **F2. Proposition 3.** The mapped declarations give an admissible residue for
+  every prime and 0 < 𝔖. The exact bad-residue counts are
+  `card_sgBadResidues_two` (1) and `card_sgBadResidues_odd_prime` (2). The local
+  densities are `sgNu` (1/2 at 2, 2/r at odd r). Convergence of the product is
+  `sgSingularProduct_multipliable`. That last lemma also guards against a junk
+  value: `sgSingularProduct` is a `tprod`, which would be 1 if the product were
+  not multipliable. Paper §10 does not list these lemmas. Verdict: Lean weaker
+  as mapped, exact with them.
+- **F3. Theorem 15.** The paper says "an explicit c > 0", and Lean states
+  ∃ c > 0. Effectivity is not part of the Lean statement. Whether a closed-form
+  c can be read off the proof is not checked here. Verdict: Lean weaker, on
+  effectivity only.
+- **F4. Theorem 18.** The paper counts primes p ≤ x with q² | 2p + 1 for some
+  prime q ∈ [z, y). `chenExceptions x z y` counts only values 2p + 1 that are
+  also coprime to every prime below z. That is the set the Chen argument needs,
+  and the bound is proved only for it. Verdict: Lean weaker.
+- **F5. Theorem 22.** Lean states the constant Q(Q + N). The sharper
+  NQ + Q(Q + 1)/2 of the paper's "in fact" appears only inside the proof
+  (`CoprimeVarianceProof.lean`). It follows by summing the per-modulus lemma
+  `perModulus_coprime_variance_le` over q ≤ Q, which paper §10 does not list.
+  Verdict: Lean weaker, for that clause only.
+
+### 4.2 Notes on exact and stronger items
+
+- **Theorem 2.** The hypothesis (D) is `SGDyadic`: there is c > 0 with
+  π_SG(2x) − π_SG(x) ≥ c x/(log x)² eventually, for natural x.
+- **Proposition 7.** Lean adds 1 ≤ s. The case s = 0 has no survivors, so
+  nothing is lost.
+- **Theorem 9.** x/ℓ ≥ 2^{256} is `brunTitchmarshY0 ≤ x/ℓ`, with
+  `brunTitchmarshY0 = 2^256`. ℓ − 1 is natural subtraction at ℓ ≥ 3.
+- **Corollary 10 and Theorem 13.** The "explicit bounds" are
+  `sgFactorIntervalCutoff α`, `roughCompanionCutoff θ` and
+  `P2CompanionCutoff θ`, all closed forms built from 2^256 and
+  M = ⌈1/θ⌉ + 20. C(θ) is `roughCompanionConstant θ` = 128(M + 2)² + 2.
+- **Theorem 11 and Corollary 12.** Every listed pair and constant exists. The
+  map lists a representative set; (40, 2^160), 84, 64, 59, 80, 70 and 60 exist
+  as well (paper §10).
+- **Lemma 14.** C = 1 + log 4/log 2 + log 2(1/log 2 − 1/log 3) − log log 2,
+  about 3.7356.
+- **Theorem 17.** Lean adds m ≠ 0. The paper's "no prime factor below z"
+  already excludes m = 0 for z ≥ 3. Chen's weight is `chenWeight2` = 2w(m).
+- **Lemma 23.** The value arctan(T/α)/π at y = 1 is `perronMean_one`, which is
+  unlisted. The within-α/(πT) clause is mapped.
+- **Theorem 27.** Λ♯ is `lambdaSharpBook`, the paper's
+  μ≤V ∗ log − Λ≤U ∗ μ≤V ∗ 1. The bound (log 4 + 4)U for Λ≤U is
+  `apDiscrepancy_truncMangoldtBelow_le_mul`, which is unlisted.
+- **Theorem 34: Lean stronger.** Lean allows the aᵢ to be any naturals, 0
+  included. `SieveSetup` adds C ≥ 0, which is harmless: the density hypothesis
+  with C < 0 implies it with C = 0. The size bound
+  log ∏_{q∈S} q ≤ (799/201) log y + (log 4)w for S ∈ 𝒟 is `Dset_log_le`,
+  which is unlisted. Verdict: Lean stronger for the inequality, with the size
+  clause in an unlisted lemma.
+- **Theorem 35 and Theorems 28–33.** Lean states these in their conditional
+  form, on `siegelWalfisz_obligation`. The unconditional forms the paper asserts
+  are the composition with `siegelWalfisz_proved`, which is not a separate
+  declaration. The composition is one application, so this is not counted as a
+  discrepancy.
+- **Theorem 35's sifting condition.** "No prime factor at most x^{50/399}" is
+  coprimality to `primorial ⌊x^{50/399}⌋₊`, which is the same set.
+- **(LS), (SD), (S), (M), (T), (SW).** Each registered Prop matches the paper's
+  displayed statement quantifier for quantifier. The constants follow the
+  paper's order: (T)'s K comes after C : ℝ → ℝ, and (S)'s K is uniform in U, V,
+  q, χ and r.
+- **Theorem 41.** `exists_prime_almostPrime_two_mul_add_one` takes no premises,
+  and `infinite_prime_almostPrime_two_mul_add_one` is its `Set.Infinite` form.
+
+## 5. Definitions, junk values and vacuity (WS4)
+
+### 5.1 Definitions
+
+Every definition the mapped statements use is printed in
+`FIDELITY_STATEMENTS.md`: 172 project definitions, transitively. Each was read
+against the paper. The ones the brief names:
+
+- **`IsAlmostPrime k n`** is n ≠ 0 ∧ Ω(n) ≤ k, with multiplicity. It is true at
+  n = 1.
+- **`primeCountAP x q a`** counts primes p ≤ x with p ≡ a (mod q).
+- **`logIntegral x`** is ∫₂ˣ dt/log t, the book's li (book p. 1).
+- **`thetaAP`, `psiAP`, `psiChi`** are the usual sums over n ≤ ⌊x⌋ (θ over
+  primes p ≤ N; ψ with Λ(n)).
+- **Sieve functions.** `sieveF0`, `sieveSmallF0` and `sieveI` are the paper's F₀,
+  f₀ and I, and `chenMargin` is M(ε).
+- **`exData q`** is `none` for q < 3. For q ≥ 3 it is a choice of the at most
+  one exceptional datum given by `exceptionalZero_option`: χ real non-principal
+  and 0 < β < 1, a simple zero with β ≥ 1 − c₁/log q.
+- **`InZeroRegion`** is ρ ≠ 1 ∧ 1 − c/log(q·max 1 |Im ρ|) ≤ Re ρ ∧
+  L(ρ, χ) = 0.
+- **`maxDiscrepancy` and `apDiscrepancy`** take the maximum over y ≤ x and
+  a ∈ {1} ∪ (coprime residues). The discrepancy is the class sum over 1 ≤ n ≤ y
+  minus the coprime mean, the book's Δ_f (p. 279).
+- **`windowedMaxRestricted`** is the maximum over integers y ∈ [√x, x].
+
+### 5.2 Junk-value sweep
+
+Every headline statement in `FIDELITY_STATEMENTS.md` was checked for the
+constructs below. None relies on a junk value.
+
+- **Division.** Every denominator is guarded:
+  - φ(q) has q ≥ 1;
+  - z − 1 has z ≥ 2;
+  - (ℓ − 1)·log(x/ℓ) has ℓ ≥ 3 and x/ℓ ≥ 2^{256};
+  - x/D(z, R) has D ≥ 1, since d = 1 lies in the carrier for R ≥ 1;
+  - 1/√U and 1/√V have U, V ≥ 1;
+  - /(log x)^A has x ≥ 2, or x ≥ x₀ with q ≥ 1 ≤ (log x)^C forcing log x ≥ 1.
+- **The one junk division.** In `theorem12_4` the term
+  exChar·x^{exBeta}/exBeta becomes x⁰/0 = 0 when `exData q = none`, but it is
+  multiplied by `exChar = 0` in that case, so the term is 0, the intended value.
+  `sanity_exData_two` pins `none` below 3.
+- **log of ≤ 0 and rpow of a base ≤ 0.** Every log argument is guarded by one of
+  x ≥ 2, Q ≥ 2, Q ≥ 3, q ≥ 3, y₁ ≥ 3/2, or x ≥ exp(…). (log x)^A uses rpow with
+  base log x ≥ 0, and the cases log x ∈ [0, 1) are excluded by the same guards.
+- **sqrt.** The arguments are always nonnegative sums, products of naturals,
+  or log x with x ≥ 1.
+- **Natural subtraction.** ℓ − 1 at ℓ ≥ 3. The case z − 1 is a real cast.
+- **⌊·⌋₊ of negatives.** Floors are only of x^θ with x ≥ 0, and of the exp in
+  `sgBrunSieveLevel`.
+- **tprod and tsum.** `sgSingularProduct` is guarded by
+  `sgSingularProduct_multipliable` (F2). No headline uses `tsum`.
+  `summable_inv_sophieGermain` asserts summability itself.
+- **LSeries off its region.** `perronDirichlet` evaluates the series on
+  Re s = α > θ + 1, where it converges absolutely.
+- **LFunction 1 1.** Excluded wherever it could matter: `InZeroRegion` and
+  `exceptionalZero_option` have ρ ≠ 1, and `lzero_logDeriv` has s ≠ 1.
+  `ExceptionalData` has β < 1, and Page's corollary has βᵢ < 1.
+- **deriv.** It is used only of `LFunction χ` at points off its pole, where the
+  function is differentiable.
+- **finsum.** `landau_lemma` and `lzero_logDeriv` sum over the divisor of an
+  analytic function that is not identically zero, on a closed ball, which has
+  finite support.
+- **limUnder.** Not used in any headline.
+
+### 5.3 Non-vacuity
+
+- **The conditional headlines.**
+  - The premises `siegelWalfisz_obligation` and `linearSieve_obligation` are
+    proved (`siegelWalfisz_proved`, `linearSieve_proved`). `smallConductorInput`,
+    `corollary13_4`, `theorem13_2`, `switchedDistribution`, `pntLogPowerError`,
+    `wellFactorableBV`, `typeI` and `typeII` are implied by Siegel–Walfisz
+    (the machine status is `reduced`). So every headline whose premises are
+    among these has satisfiable premises.
+  - Their structural hypotheses, such as `LinearSieveHyp` and `SieveSetup`, are
+    satisfiable: the Chen endpoint's proof instantiates both, and
+    `linearSieveHyp_nonvacuous` states it for the first.
+  - The numeric hypotheses, such as 2 ≤ x and 1 ≤ q, are satisfiable on their
+    face.
+- **The proved obligations use their content.**
+  - `siegelWalfisz_obligation` is not trivially true. C x e^{−c√log x}/x → 0, so
+    no fixed C, c meets it without the theorem.
+  - `linearSieve_obligation` carries the sieve limits f(u) and F(u).
+  - The large-sieve obligations carry explicit constants.
+  - The one exception is F1, `chen_exception_dominance_open_item`, which is
+    trivially satisfiable.
+- **The open registered hypotheses.** None is an input to a paper item's Lean
+  statement except `SGDyadic`.
+  - `SGDyadic` (Theorem 2). Its satisfiability is open: it is a quantitative
+    Sophie Germain statement. It is consistent with every proved upper bound,
+    such as Theorem 6, and the Hardy–Littlewood conjecture implies it. Theorem 2
+    is therefore a conditional of unknown non-vacuity, which is how the paper
+    presents it.
+  - `largeSieve_obligation` (N + Q²) is true by Selberg's N − 1 + Q², which is
+    not proved here.
+  - `typeIICharacterSum_obligation` is the superseded √(MQ) reading (Brief 62),
+    and its truth is not settled here. Its only headline is the implication to
+    the corrected form, which is proved unconditionally.
+  - `chenL3MissingSpan`, `bilinearDistribution_obligation`,
+    `RestrictionAwareSmallConductorInput` and `Thm9Statement` are premises of no
+    paper item's mapped statement. The three superseded Chen-chain headlines
+    that assume `chenL3MissingSpan` are not paper items.
+
+### 5.4 Sanity checks
+
+`lean/PsiQ2/Sanity.lean` holds 19 `sanity_*` theorems, each proved by `decide`,
+`norm_num` or `simp`, with no premises. They are in the obligation audit as
+headlines.
+
+- **`IsAlmostPrime 2`:** 15 and 25 yes; 30, 27 (Ω = 3) and 0 no; 1 yes.
+- **Counts:** `primeCountAP 100 4 1 = 11`, `primeCountAP 100 4 3 = 13` and
+  `piSG 30 = 6`.
+- **The endpoint predicate** `Nat.Prime p ∧ IsAlmostPrime 2 (2p + 1)` at
+  p = 2, 3, 5, 7, 11, where 2·7 + 1 = 15 is P₂ and not prime, and its failure
+  at 13 (27 = 3³).
+- **Sophie Germain:** 11 is one and 7 is not.
+- **Definitions:** `logIntegral 2 = 0` and `exData 2 = none`.
+
+## 6. Claims in README, STATUS, ENDPOINTS and the paper (WS5)
+
+Every sentence that says proved, unconditional, effective, known, new or first,
+or that draws a Sophie Germain consequence, was read. The sentences that pass are
+listed by kind: *supported* means the Lean library and the opened sources back
+the sentence as written.
+
+- **Supported.** Every "conditional on …" and "unconditional" sentence for a
+  headline whose machine-derived premises match it. Every "ineffective" and
+  "not effective" sentence. Every "upper bound" and "not evidence" sentence for
+  π_SG. Every "does not prove that infinitely many Sophie Germain primes exist"
+  sentence. Paper §4 on the 2p + 1 form ("a consequence of the method"). Paper
+  Theorem 35's "of the type of Corollary 18.13". The (SW), (M) and (T) "form his
+  printed statement implies" sentences. The (LS) paragraph, including its own
+  caveats.
+- **Overstated, corrected in this brief** (recorded in `docs/corrections.md`):
+  - **STATUS §1.** "This is the project's only unconditional lower bound" (the
+    Brun survivor bound) has been false since Brief 90. The Chen endpoint and
+    the Theorem 35 count hold unconditionally. Corrected to say the Brun bound
+    is the only unconditional lower bound for sieve survivors, and was the only
+    unconditional lower bound until Brief 90.
+  - **STATUS, "Chen-chain pieces proved outright" (the Brief 71 snapshot).** "No
+    positive Chen-weighted count is proved" is stale. Corrected with a pointer to
+    Briefs 82–90.
+  - **README, history list.** "The first explicit x/(log x)² upper bounds" can
+    be read as a priority claim. Corrected to "the project's first".
+- **Unclear, qualified in this brief.** These are the "a known theorem" and "the
+  result is known" sentences for the 2p + 1 endpoint, in the README "Current
+  status", STATUS §1 and the ENDPOINTS generator. Each now says the result is
+  known as a consequence of Chen's method and points to §3.1.
+- **Unclear, in the paper.** The paper is not edited; these are for the
+  reviewer.
+  - **Theorem 38's remark.** "Which is known [1, 9]": [9] attributes the 2p + 1
+    form to Chen's method, and [1] was not opened (§3.1).
+  - **Theorem 41's remark.** "The result is known (Chen's method, …)" has no
+    citation at that sentence. Paper §4 gives the accurate form.
+  - **Theorem 15.** "An explicit c" is stated as ∃ c in Lean (F3).
+  - **Theorem 19.** §10 lists a Prop that is trivially satisfiable as the backing
+    declaration (F1). The exact lemmas are `chenWitnessZ_tendsto` and
+    `chenWitness_dominance_eventually`.
+  - **Theorem 22.** "In fact NQ + Q(Q + 1)/2" is not a stated Lean result (F5).
+- **Understated.** None was found that changes a result's status. The
+  unconditional forms of Theorems 28–35 are stated in the paper (Theorem 35's
+  remark, and §9 through Theorem 41), so they are not understated there.
