@@ -1543,4 +1543,364 @@ theorem goldfeld_inequality : ∃ K : ℝ, 0 < K ∧ ∀ (q q₁ : ℕ) [NeZero 
           nlinarith
         linarith
 
+/-! ### WS4: Siegel's theorem (Theorems 12.9 and 12.10) -/
+
+/-- For real `β > 0`, `β ≠ 1`, a lift `changeLevel` vanishes at `β` iff the character does: the
+extra Euler factors `1 - χ(p)p^{-β}` are non-zero. -/
+theorem LFunction_changeLevel_eq_zero_iff {M N : ℕ} [NeZero M] [NeZero N] (hMN : M ∣ N)
+    (χ : DirichletCharacter ℂ M) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≠ 1) :
+    LFunction (changeLevel hMN χ) β = 0 ↔ LFunction χ β = 0 := by
+  have hs : (β : ℂ) ≠ 1 := by exact_mod_cast hβ1
+  rw [LFunction_changeLevel hMN χ (Or.inr hs), mul_eq_zero]
+  refine or_iff_left fun h => ?_
+  obtain ⟨p, hp, h0⟩ := Finset.prod_eq_zero_iff.mp h
+  have hp2 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
+  have hlt : ‖χ p * (p : ℂ) ^ (-(β : ℂ))‖ < 1 := by
+    rw [norm_mul, Complex.norm_natCast_cpow_of_pos (by omega)]
+    simp only [neg_re, ofReal_re]
+    have h1 : ‖χ p‖ ≤ 1 := DirichletCharacter.norm_le_one χ _
+    have h2 : (p : ℝ) ^ (-β) < 1 :=
+      Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast (by omega : 1 < p)) (by linarith)
+    calc ‖χ p‖ * (p : ℝ) ^ (-β) ≤ 1 * (p : ℝ) ^ (-β) := by gcongr
+      _ < 1 := by rw [one_mul]; exact h2
+  have : χ p * (p : ℂ) ^ (-(β : ℂ)) = 1 := by linear_combination -h0
+  rw [this, norm_one] at hlt
+  exact lt_irrefl _ hlt
+
+/-- If `χχ₁` (mod `q q₁`) is principal and `χ₁` is real, then `χ` and `χ₁` induce the same
+character mod `q q₁`, so a zero `β ∈ (0, 1)` of `L(s, χ)` is a zero of `L(s, χ₁)`. -/
+theorem LFunction_eq_zero_of_liftMul_eq_one {q q₁ : ℕ} [NeZero q] [NeZero q₁]
+    {χ : DirichletCharacter ℂ q} {χ₁ : DirichletCharacter ℂ q₁} (h₁ : χ₁ ^ 2 = 1)
+    (hψ : liftMul χ χ₁ = 1) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≠ 1) (hz : LFunction χ β = 0) :
+    LFunction χ₁ β = 0 := by
+  have hreal : (changeLevel (dvd_mul_left q₁ q) χ₁) ^ 2 = 1 := by
+    rw [← map_pow, h₁, map_one]
+  have heq : changeLevel (dvd_mul_right q q₁) χ = changeLevel (dvd_mul_left q₁ q) χ₁ := by
+    rw [eq_inv_of_mul_eq_one_left hψ, zf_real_inv_self hreal]
+  have h2 : LFunction (changeLevel (dvd_mul_right q q₁) χ) β = 0 :=
+    (LFunction_changeLevel_eq_zero_iff _ _ hβ hβ1).mpr hz
+  rw [heq, LFunction_changeLevel_eq_zero_iff _ _ hβ hβ1] at h2
+  exact h2
+
+/-- `‖Φ₅(1 − β)‖ ⩽ 1/(1 − β)` for `β < 1`. -/
+theorem phi5_one_sub_norm_le {β : ℝ} (hβ : β < 1) : ‖phi5 (1 - (β : ℂ))‖ ≤ 1 / (1 - β) := by
+  have hr : 0 < 1 - β := by linarith
+  have e : phi5 (1 - (β : ℂ)) = ((120 / ((1 - β) * (1 - β + 1) * (1 - β + 2) * (1 - β + 3) *
+      (1 - β + 4) * (1 - β + 5)) : ℝ) : ℂ) := by
+    rw [phi5]; push_cast; ring
+  have hP : (120 : ℝ) ≤ (1 - β + 1) * (1 - β + 2) * (1 - β + 3) * (1 - β + 4) * (1 - β + 5) := by
+    calc (120 : ℝ) = 1 * 2 * 3 * 4 * 5 := by norm_num
+      _ ≤ _ := by gcongr <;> linarith
+  rw [e, Complex.norm_real, Real.norm_of_nonneg (by positivity),
+    div_le_div_iff₀ (by positivity) hr]
+  calc 120 * (1 - β) ≤ ((1 - β + 1) * (1 - β + 2) * (1 - β + 3) * (1 - β + 4) * (1 - β + 5)) *
+        (1 - β) := mul_le_mul_of_nonneg_right hP hr.le
+    _ = _ := by ring
+
+/-- `log(q + 1) ⩽ 2 q^δ / δ` for `q ⩾ 1`, `0 < δ ⩽ 1`. -/
+theorem sg_log_le_rpow {q : ℕ} (hq : 1 ≤ q) {dl : ℝ} (hdl : 0 < dl) (hdl1 : dl ≤ 1) :
+    Real.log ((q : ℝ) + 1) ≤ 2 * (q : ℝ) ^ dl / dl := by
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have h1 := Real.log_le_rpow_div (x := (q : ℝ) + 1) (by positivity) hdl
+  have h2 : ((q : ℝ) + 1) ^ dl ≤ 2 * (q : ℝ) ^ dl := by
+    calc ((q : ℝ) + 1) ^ dl ≤ (2 * (q : ℝ)) ^ dl :=
+          Real.rpow_le_rpow (by positivity) (by linarith) hdl.le
+      _ = 2 ^ dl * (q : ℝ) ^ dl := Real.mul_rpow (by norm_num) (by positivity)
+      _ ≤ 2 * (q : ℝ) ^ dl := by
+          gcongr
+          calc (2 : ℝ) ^ dl ≤ 2 ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) hdl1
+            _ = 2 := Real.rpow_one 2
+  calc Real.log ((q : ℝ) + 1) ≤ ((q : ℝ) + 1) ^ dl / dl := h1
+    _ ≤ 2 * (q : ℝ) ^ dl / dl := by gcongr
+
+/-- **The lower bound for `L(1, χ)` from Goldfeld's inequality.** There is an absolute `C > 0`:
+if `χ₁` mod `q₁` has a zero `β₁ ∈ [1 − δ, 1)` (`0 < δ ⩽ 1/4`) and `χ` mod `q ⩾ q₁` is real
+non-principal with `χχ₁` non-principal, then `C ⩽ q₁ ‖L(1, χ)‖ log(q + 1) q^{8δ}`.
+(`X = (64K + 2)² q⁸` in `goldfeld_inequality`.) Unconditional. -/
+theorem goldfeld_lower : ∃ C : ℝ, 0 < C ∧ ∀ (q q₁ : ℕ) [NeZero q] [NeZero q₁]
+    (χ : DirichletCharacter ℂ q) (χ₁ : DirichletCharacter ℂ q₁), χ ^ 2 = 1 → χ₁ ^ 2 = 1 →
+    χ ≠ 1 → χ₁ ≠ 1 → liftMul χ χ₁ ≠ 1 → q₁ ≤ q → ∀ dl : ℝ, 0 < dl → dl ≤ 1 / 4 →
+    ∀ β₁ : ℝ, 1 - dl ≤ β₁ → β₁ < 1 → LFunction χ₁ β₁ = 0 →
+      C ≤ (q₁ : ℝ) * ‖LFunction χ 1‖ * Real.log ((q : ℝ) + 1) * (q : ℝ) ^ (8 * dl) := by
+  obtain ⟨K, hK, hG⟩ := goldfeld_inequality
+  have hK0 := sgK0_pos
+  set A : ℝ := (64 * K + 2) ^ 2 with hA
+  have hA1 : 4 ≤ A := by rw [hA]; nlinarith
+  have hA0 : 0 < A := by linarith
+  refine ⟨1 / (64 * 80 * A * sgK0), div_pos one_pos (mul_pos (mul_pos (by norm_num) hA0) hK0),
+    fun q q₁ _ _ χ χ₁ h h₁ hχ hχ₁ hψ hqq dl hdl hdl1 β₁ hβa hβb hz => ?_⟩
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
+  have hqq' : (q₁ : ℝ) ≤ q := by exact_mod_cast hqq
+  have hq₁0 : (0 : ℝ) ≤ q₁ := Nat.cast_nonneg _
+  have hq8 : 1 ≤ (q : ℝ) ^ 8 := one_le_pow₀ hq1
+  set X : ℝ := A * (q : ℝ) ^ 8 with hX
+  have hX2 : 2 ≤ X := by rw [hX]; nlinarith
+  have hX0 : 0 < X := by linarith
+  have hβ34 : 3 / 4 ≤ β₁ := by linarith
+  have hr : 0 < 1 - β₁ := by linarith
+  have hGi := hG q q₁ χ χ₁ h h₁ hχ hχ₁ hψ β₁ hβ34 hβb hz X hX2
+  have h32 : 1 / 32 ≤ (1 - 1 / X) ^ 5 := by
+    have h1 : 1 / X ≤ 1 / 2 := by rw [div_le_div_iff₀ hX0 (by norm_num)]; linarith
+    have h2 : 1 / 2 ≤ 1 - 1 / X := by linarith
+    calc (1 / 32 : ℝ) = (1 / 2) ^ 5 := by norm_num
+      _ ≤ (1 - 1 / X) ^ 5 := pow_le_pow_left₀ (by norm_num) h2 5
+  have hq4 : 0 < (q : ℝ) ^ 4 := by positivity
+  have hB : 0 < (64 * K + 2) * (q : ℝ) ^ 4 := mul_pos (by linarith) hq4
+  have hsq : X ^ (-(1 / 2 : ℝ)) = ((64 * K + 2) * (q : ℝ) ^ 4)⁻¹ := by
+    rw [Real.rpow_neg hX0.le, ← Real.sqrt_eq_rpow, hX, hA,
+      show (64 * K + 2) ^ 2 * (q : ℝ) ^ 8 = ((64 * K + 2) * (q : ℝ) ^ 4) ^ 2 by ring,
+      Real.sqrt_sq hB.le]
+  have herr : K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 * X ^ (-(1 / 2 : ℝ)) ≤ 1 / 64 := by
+    rw [hsq, ← div_eq_mul_inv, div_le_div_iff₀ hB (by norm_num)]
+    have h1 : (q₁ : ℝ) ^ 2 ≤ (q : ℝ) ^ 2 := pow_le_pow_left₀ hq₁0 hqq' 2
+    have h2 : K * (q : ℝ) ^ 2 * (q₁ : ℝ) ^ 2 ≤ K * (q : ℝ) ^ 2 * (q : ℝ) ^ 2 := by gcongr
+    nlinarith
+  have hphi := phi5_one_sub_norm_le hβb
+  have hL1 := LFunction_one_norm_le_of_zero_crude hχ₁ hβ34 hβb hz
+  have hlog0 : 0 ≤ Real.log ((q : ℝ) + 1) := Real.log_nonneg (by linarith)
+  have hlogψ : Real.log (((q * q₁ : ℕ) : ℝ) + 1) ≤ 2 * Real.log ((q : ℝ) + 1) := by
+    have e : 2 * Real.log ((q : ℝ) + 1) = Real.log (((q : ℝ) + 1) ^ 2) := by
+      rw [Real.log_pow]; norm_num
+    rw [e]
+    refine Real.log_le_log (by positivity) ?_
+    push_cast
+    nlinarith [mul_le_mul_of_nonneg_left hqq' (by linarith : (0 : ℝ) ≤ q)]
+  have hLψ : ‖LFunction (liftMul χ χ₁) 1‖ ≤ 2 * sgK0 * Real.log ((q : ℝ) + 1) := by
+    calc _ ≤ sgK0 * Real.log (((q * q₁ : ℕ) : ℝ) + 1) := LFunction_one_norm_le_log hψ
+      _ ≤ sgK0 * (2 * Real.log ((q : ℝ) + 1)) := mul_le_mul_of_nonneg_left hlogψ hK0.le
+      _ = _ := by ring
+  have hqdl : 0 < (q : ℝ) ^ (8 * dl) := Real.rpow_pos_of_pos (by linarith) _
+  have hXp : X ^ (1 - β₁) ≤ A * (q : ℝ) ^ (8 * dl) := by
+    have h1 : X ^ (1 - β₁) ≤ X ^ dl := Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
+    have h2 : X ^ dl = A ^ dl * (q : ℝ) ^ (8 * dl) := by
+      rw [hX, Real.mul_rpow hA0.le (by positivity),
+        show (8 : ℝ) * dl = ((8 : ℕ) : ℝ) * dl by norm_num, Real.rpow_natCast_mul (by positivity)]
+    have h3 : A ^ dl ≤ A := by
+      calc A ^ dl ≤ A ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
+        _ = A := Real.rpow_one A
+    rw [h2] at h1
+    exact h1.trans (mul_le_mul_of_nonneg_right h3 hqdl.le)
+  have hmain : 1 / 64 ≤ X ^ (1 - β₁) *
+      ‖LFunction χ 1 * LFunction χ₁ 1 * LFunction (liftMul χ χ₁) 1‖ *
+      ‖phi5 (1 - (β₁ : ℂ))‖ := by linarith
+  rw [norm_mul, norm_mul] at hmain
+  have hn1 : 0 ≤ 40 * (q₁ : ℝ) * (1 - β₁) := mul_nonneg (by positivity) hr.le
+  have hn2 : 0 ≤ 2 * sgK0 * Real.log ((q : ℝ) + 1) := mul_nonneg (by linarith) hlog0
+  have e1 : ‖LFunction χ 1‖ * ‖LFunction χ₁ 1‖ * ‖LFunction (liftMul χ χ₁) 1‖ ≤
+      ‖LFunction χ 1‖ * (40 * q₁ * (1 - β₁)) * (2 * sgK0 * Real.log ((q : ℝ) + 1)) :=
+    mul_le_mul (mul_le_mul_of_nonneg_left hL1 (norm_nonneg _)) hLψ (norm_nonneg _)
+      (mul_nonneg (norm_nonneg _) hn1)
+  have hn3 : 0 ≤ ‖LFunction χ 1‖ * (40 * q₁ * (1 - β₁)) * (2 * sgK0 * Real.log ((q : ℝ) + 1)) :=
+    mul_nonneg (mul_nonneg (norm_nonneg _) hn1) hn2
+  have e2 := mul_le_mul hXp e1 (by positivity) (mul_pos hA0 hqdl).le
+  have e3 := mul_le_mul e2 hphi (norm_nonneg _) (mul_nonneg (mul_pos hA0 hqdl).le hn3)
+  have heq : (A * (q : ℝ) ^ (8 * dl)) * (‖LFunction χ 1‖ * (40 * q₁ * (1 - β₁)) *
+        (2 * sgK0 * Real.log ((q : ℝ) + 1))) * (1 / (1 - β₁)) =
+      80 * A * sgK0 * ((q₁ : ℝ) * ‖LFunction χ 1‖ * Real.log ((q : ℝ) + 1) *
+        (q : ℝ) ^ (8 * dl)) := by
+    field_simp; ring
+  rw [div_le_iff₀ (mul_pos (mul_pos (by norm_num) hA0) hK0)]
+  nlinarith [hmain, e3, heq]
+
+/-- **From a lower bound for `L(1, χ)` to a zero-free interval.** If
+`C ⩽ Q ‖L(1, χ)‖ log(q + 1) q^{8δ}` then every real zero `β < 1` of `L(s, χ)` has
+`(1 − β) q^{11δ} ⩾ min(Cδ³/(32 Q K₀), δ/8)`, by WS2's `‖L(1, χ)‖ ⩽ (1 − β) 4K₀ log²(q + 1)`
+for zeros within `1/(4 log(q + 1))` of `1`. -/
+theorem zero_gap_of_lower {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
+    {C Q dl : ℝ} (hQ : 0 < Q) (hdl : 0 < dl) (hdl1 : dl ≤ 1)
+    (hlow : C ≤ Q * ‖LFunction χ 1‖ * Real.log ((q : ℝ) + 1) * (q : ℝ) ^ (8 * dl))
+    {β : ℝ} (hβ1 : β < 1) (hz : LFunction χ β = 0) :
+    min (C * dl ^ 3 / (32 * Q * sgK0)) (dl / 8) ≤ (1 - β) * (q : ℝ) ^ (11 * dl) := by
+  have hK0 := sgK0_pos
+  have hq2 := zf_level_ge_two hχ
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast (by omega : 1 ≤ q)
+  have hq0 : (0 : ℝ) < q := by linarith
+  have hL1 := sg_log_ge_one hq2
+  have hLle := sg_log_le_rpow (by omega : 1 ≤ q) hdl hdl1
+  set Lg := Real.log ((q : ℝ) + 1) with hLg
+  set P := (q : ℝ) ^ dl with hP
+  set R := (q : ℝ) ^ (8 * dl) with hR
+  have hP1 : 1 ≤ P := Real.one_le_rpow hq1 hdl.le
+  have hR1 : 1 ≤ R := Real.one_le_rpow hq1 (by linarith)
+  have h11 : (q : ℝ) ^ (11 * dl) = R * P ^ 3 := by
+    rw [hR, hP, ← Real.rpow_mul_natCast hq0.le, ← Real.rpow_add hq0]; congr 1; push_cast; ring
+  have hr : 0 ≤ 1 - β := by linarith
+  have hLdl : Lg * dl ≤ 2 * P := by
+    have := (le_div_iff₀ hdl).mp hLle; linarith
+  by_cases hb : 1 - 1 / (4 * Lg) ≤ β
+  · have hup := LFunction_one_norm_le_of_zero hχ hb hβ1 hz
+    refine (min_le_left _ _).trans ?_
+    have h2 : Lg ^ 3 * dl ^ 3 ≤ 8 * P ^ 3 := by
+      have := pow_le_pow_left₀ (mul_nonneg (by linarith) hdl.le) hLdl 3
+      calc Lg ^ 3 * dl ^ 3 = (Lg * dl) ^ 3 := by ring
+        _ ≤ (2 * P) ^ 3 := this
+        _ = 8 * P ^ 3 := by ring
+    have hnn : 0 ≤ 4 * sgK0 * Q * (1 - β) * R :=
+      mul_nonneg (mul_nonneg (by positivity) hr) (by linarith)
+    have hchain : C * dl ^ 3 ≤ 32 * Q * sgK0 * ((1 - β) * (q : ℝ) ^ (11 * dl)) := by
+      calc C * dl ^ 3 ≤ (Q * ((1 - β) * (4 * sgK0 * Lg ^ 2)) * Lg * R) * dl ^ 3 := by
+            refine mul_le_mul_of_nonneg_right (hlow.trans ?_) (by positivity)
+            have := mul_le_mul_of_nonneg_left hup hQ.le
+            have h3 := mul_le_mul_of_nonneg_right this (by linarith : (0 : ℝ) ≤ Lg)
+            exact mul_le_mul_of_nonneg_right h3 (by linarith)
+        _ = (4 * sgK0 * Q * (1 - β) * R) * (Lg ^ 3 * dl ^ 3) := by ring
+        _ ≤ (4 * sgK0 * Q * (1 - β) * R) * (8 * P ^ 3) := mul_le_mul_of_nonneg_left h2 hnn
+        _ = 32 * Q * sgK0 * ((1 - β) * (q : ℝ) ^ (11 * dl)) := by rw [h11]; ring
+    rw [div_le_iff₀ (by positivity)]
+    linarith
+  · refine (min_le_right _ _).trans ?_
+    have hb' : 1 / (4 * Lg) < 1 - β := by linarith [not_le.mp hb]
+    have hPle : P ≤ (q : ℝ) ^ (11 * dl) := Real.rpow_le_rpow_of_exponent_le hq1 (by linarith)
+    calc dl / 8 ≤ P / (4 * Lg) := by
+          rw [div_le_div_iff₀ (by norm_num) (by linarith)]; nlinarith
+      _ = (1 / (4 * Lg)) * P := by ring
+      _ ≤ (1 - β) * P := mul_le_mul_of_nonneg_right hb'.le (by linarith)
+      _ ≤ (1 - β) * (q : ℝ) ^ (11 * dl) := mul_le_mul_of_nonneg_left hPle hr
+
+/-- From `d ⩽ (1 − β) q^{11δ}` (`11δ ⩽ ε`, `0 ⩽ c ⩽ d`) to `β ⩽ 1 − c q^{−ε}`. -/
+theorem sg_gap_to_bound {q ε dl c d β : ℝ} (hq1 : 1 ≤ q) (h11 : 11 * dl ≤ ε) (hc : 0 ≤ c)
+    (hcd : c ≤ d) (h : d ≤ (1 - β) * q ^ (11 * dl)) : β ≤ 1 - c * q ^ (-ε) := by
+  have hq0 : 0 < q := by linarith
+  have hpos : 0 < q ^ (11 * dl) := Real.rpow_pos_of_pos hq0 _
+  have hr : 0 ≤ 1 - β := by
+    by_contra hn
+    have := mul_neg_of_neg_of_pos (not_le.mp hn) hpos
+    linarith
+  have h2 : d ≤ (1 - β) * q ^ ε :=
+    h.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hq1 h11) hr)
+  have hqe : 0 < q ^ ε := Real.rpow_pos_of_pos hq0 _
+  have h3 : c * q ^ (-ε) ≤ 1 - β := by
+    rw [Real.rpow_neg hq0.le, ← div_eq_mul_inv, div_le_iff₀ hqe]
+    linarith
+  linarith
+
+/-- `d ⩽ 1 − β` gives `d ⩽ (1 − β) q^{11δ}` (`q ⩾ 1`, `δ ⩾ 0`). -/
+theorem sg_le_mul_rpow {q dl d β : ℝ} (hq1 : 1 ≤ q) (hdl : 0 ≤ dl) (h : d ≤ 1 - β) (hd : 0 ≤ d) :
+    d ≤ (1 - β) * q ^ (11 * dl) :=
+  h.trans (le_mul_of_one_le_right (hd.trans h) (Real.one_le_rpow hq1 (by linarith)))
+
+/-- A real non-principal character mod `n + 1` with a real zero in `[1 − dl, 1)`. -/
+def sgNearZero (dl : ℝ) (n : ℕ) : Prop :=
+  ∃ χ : DirichletCharacter ℂ (n + 1), χ ^ 2 = 1 ∧ χ ≠ 1 ∧
+    ∃ β : ℝ, 1 - dl ≤ β ∧ β < 1 ∧ LFunction χ β = 0
+
+/-- Every real zero of a non-principal `L(s, χ)` is `< 1`. -/
+theorem sg_zero_lt_one {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) {β : ℝ}
+    (hz : LFunction χ β = 0) : β < 1 := by
+  by_contra hb
+  exact LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) (by simpa using not_lt.mp hb) hz
+
+/-- Siegel, the case where no real non-principal character at any level has a real zero in
+`[1 − dl, 1)`: `c = dl`. -/
+theorem siegel_case_none {ε dl : ℝ} (hdl0 : 0 < dl) (h11 : 11 * dl ≤ ε)
+    (hP : ∀ n, ¬ sgNearZero dl n) (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hsq : χ ^ 2 = 1) (hne : χ ≠ 1) (β : ℝ) (hz : LFunction χ β = 0) :
+    β ≤ 1 - dl * (q : ℝ) ^ (-ε) := by
+  have hβ1 := sg_zero_lt_one hne hz
+  obtain ⟨n, rfl⟩ : ∃ n, q = n + 1 := Nat.exists_eq_succ_of_ne_zero (NeZero.ne q)
+  have hq1 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left 1 n
+  have hβδ : β < 1 - dl := by
+    by_contra hb
+    exact hP n ⟨χ, hsq, hne, β, not_lt.mp hb, hβ1, hz⟩
+  exact sg_gap_to_bound hq1 h11 hdl0.le le_rfl (sg_le_mul_rpow hq1 hdl0.le (by linarith) hdl0.le)
+
+/-- The zeros of `L(s, χ₁)` stay a positive distance from `1` (ineffective: the distance is not
+computed). -/
+theorem sg_zero_gap_exists {q₁ : ℕ} [NeZero q₁] {χ₁ : DirichletCharacter ℂ q₁} (h₁ne : χ₁ ≠ 1) :
+    ∃ η : ℝ, 0 < η ∧ ∀ β : ℝ, β < 1 → LFunction χ₁ β = 0 → η ≤ 1 - β := by
+  have hcont : ContinuousAt (fun t : ℝ => LFunction χ₁ (t : ℂ)) 1 :=
+    ContinuousAt.comp (g := LFunction χ₁) (f := fun t : ℝ => (t : ℂ))
+      (differentiable_LFunction h₁ne _).continuousAt Complex.continuous_ofReal.continuousAt
+  have hne1 : LFunction χ₁ ((1 : ℝ) : ℂ) ≠ 0 := by
+    rw [ofReal_one]; exact LFunction_apply_one_ne_zero h₁ne
+  obtain ⟨η, hη, hηs⟩ := Metric.eventually_nhds_iff.mp (hcont.eventually_ne hne1)
+  refine ⟨η, hη, fun β hβ hz => ?_⟩
+  by_contra hc
+  refine hηs (y := β) ?_ hz
+  rw [Real.dist_eq, abs_of_neg (by linarith)]; linarith
+
+/-- Siegel, the exceptional case: `χ₁` mod `n₁ + 1` has a real zero `β₁ ∈ [1 − dl, 1)` and no
+smaller level has one. The constant depends on `n₁`, on `β₁` (through `goldfeld_lower`'s use of
+it) and on `η` from `sg_zero_gap_exists`: it is ineffective. -/
+theorem siegel_case_exceptional {ε dl : ℝ} (hdl0 : 0 < dl) (hdl1 : dl ≤ 1 / 44)
+    (h11 : 11 * dl ≤ ε) {n₁ : ℕ} (χ₁ : DirichletCharacter ℂ (n₁ + 1)) (h₁sq : χ₁ ^ 2 = 1)
+    (h₁ne : χ₁ ≠ 1) {β₁ : ℝ} (hβ₁a : 1 - dl ≤ β₁) (hβ₁b : β₁ < 1)
+    (hβ₁z : LFunction χ₁ β₁ = 0) (hmin : ∀ n, n < n₁ → ¬ sgNearZero dl n) :
+    ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ^ 2 = 1 →
+      χ ≠ 1 → ∀ β : ℝ, LFunction χ β = 0 → β ≤ 1 - c * (q : ℝ) ^ (-ε) := by
+  obtain ⟨η, hη, hgapη⟩ := sg_zero_gap_exists h₁ne
+  obtain ⟨C, hC, hCb⟩ := goldfeld_lower
+  have hK0 := sgK0_pos
+  have hq₁pos : (0 : ℝ) < ((n₁ + 1 : ℕ) : ℝ) := by positivity
+  have hc₄0 : 0 < min (C * dl ^ 3 / (32 * ((n₁ + 1 : ℕ) : ℝ) * sgK0)) (dl / 8) :=
+    lt_min (div_pos (mul_pos hC (pow_pos hdl0 3)) (mul_pos (mul_pos (by norm_num) hq₁pos) hK0))
+      (by linarith)
+  refine ⟨min dl (min η (min (C * dl ^ 3 / (32 * ((n₁ + 1 : ℕ) : ℝ) * sgK0)) (dl / 8))),
+    lt_min hdl0 (lt_min hη hc₄0), fun q _ χ hsq hne β hz => ?_⟩
+  have hc0 := (lt_min hdl0 (lt_min hη hc₄0)).le
+  have hβ1 := sg_zero_lt_one hne hz
+  obtain ⟨n, rfl⟩ : ∃ n, q = n + 1 := Nat.exists_eq_succ_of_ne_zero (NeZero.ne q)
+  have hq1 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left 1 n
+  by_cases hβδ : β < 1 - dl
+  · exact sg_gap_to_bound hq1 h11 hc0 (min_le_left _ _)
+      (sg_le_mul_rpow hq1 hdl0.le (by linarith) hdl0.le)
+  have hβδ' : 1 - dl ≤ β := not_lt.mp hβδ
+  have hβ0 : 0 < β := by linarith
+  by_cases hn : n < n₁
+  · exact absurd ⟨χ, hsq, hne, β, hβδ', hβ1, hz⟩ (hmin n hn)
+  have hn' : n₁ + 1 ≤ n + 1 := by omega
+  by_cases hψ : liftMul χ χ₁ = 1
+  · have hz₁ := LFunction_eq_zero_of_liftMul_eq_one h₁sq hψ hβ0 hβ1.ne hz
+    exact sg_gap_to_bound hq1 h11 hc0 ((min_le_right _ _).trans (min_le_left _ _))
+      (sg_le_mul_rpow hq1 hdl0.le (hgapη β hβ1 hz₁) hη.le)
+  · have hlow := hCb (n + 1) (n₁ + 1) χ χ₁ hsq h₁sq hne h₁ne hψ hn' dl hdl0 (by linarith)
+      β₁ hβ₁a hβ₁b hβ₁z
+    have hgap := zero_gap_of_lower hne hq₁pos hdl0 (by linarith) hlow hβ1 hz
+    exact sg_gap_to_bound hq1 h11 hc0 ((min_le_right _ _).trans (min_le_right _ _)) hgap
+
+/-- **Siegel's theorem (Koukoulopoulos, Theorem 12.10, book p. 127), for real zeros.** For every
+`ε > 0` there is `c(ε) > 0` such that `L(β, χ) ≠ 0` for every real `β > 1 − c(ε) q^{−ε}` and every
+real non-principal Dirichlet character `χ` mod `q`.
+
+**The constant is ineffective.** The proof (Goldfeld's, book pp. 126–127) splits on whether some
+real non-principal character has a real zero in `[1 − δ, 1)`, `δ = min(ε, 1)/44`; if so it takes the
+least such modulus `q₁` (`Nat.find`) and a zero `β₁` of such a `χ₁`, and the constant depends on
+`q₁`, on `β₁` and on the distance from `1` to the zeros of `L(s, χ₁)`, none of which the argument
+computes. No hypothesis is assumed: the theorem is unconditional, with an ineffective constant.
+
+Primitivity is not needed: when `χχ₁` is principal the zeros of `L(s, χ)` in `(0, 1)` are zeros of
+`L(s, χ₁)` (`LFunction_eq_zero_of_liftMul_eq_one`), which the constant already accounts for. -/
+theorem siegel_theorem12_10 : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q), χ ^ 2 = 1 → χ ≠ 1 → ∀ β : ℝ, LFunction χ β = 0 →
+      β ≤ 1 - c * (q : ℝ) ^ (-ε) := by
+  classical
+  intro ε hε
+  have hdl0 : 0 < min ε 1 / 44 := div_pos (lt_min hε one_pos) (by norm_num)
+  have hdl1 : min ε 1 / 44 ≤ 1 / 44 := div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num)
+  have h11 : 11 * (min ε 1 / 44) ≤ ε := by have := min_le_left ε 1; linarith
+  by_cases hP : ∃ n, sgNearZero (min ε 1 / 44) n
+  · -- the least level `n₁ + 1` with a real zero in `[1 − dl, 1)` (ineffective step)
+    obtain ⟨χ₁, h₁sq, h₁ne, β₁, hβ₁a, hβ₁b, hβ₁z⟩ := Nat.find_spec hP
+    exact siegel_case_exceptional hdl0 hdl1 h11 χ₁ h₁sq h₁ne hβ₁a hβ₁b hβ₁z
+      fun n hn => Nat.find_min hP hn
+  · exact ⟨_, hdl0, siegel_case_none hdl0 h11 (fun n h => hP ⟨n, h⟩)⟩
+
+/-- **Siegel's theorem, primitive form (Koukoulopoulos, Theorem 12.9, book p. 126).** The case of
+`siegel_theorem12_10` for primitive characters (primitivity is not used). Ineffective constant;
+unconditional. -/
+theorem siegel_theorem12_9 : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q), χ.IsPrimitive → χ ^ 2 = 1 → χ ≠ 1 → ∀ β : ℝ,
+      LFunction χ β = 0 → β ≤ 1 - c * (q : ℝ) ^ (-ε) :=
+  fun ε hε => (siegel_theorem12_10 ε hε).imp fun _ ⟨hc, h⟩ =>
+    ⟨hc, fun q _ χ _ hsq hne β hz => h q χ hsq hne β hz⟩
+
+/-- **The headline (Stage A's target): Siegel's bound for the exceptional zero.** For every
+`ε > 0` there is `c(ε) > 0` with `e.β ⩽ 1 − c(ε) q^{−ε}` for every modulus `q ⩾ 1` and every
+recorded exceptional zero `e ∈ exData q` (Brief 88). The constant is ineffective (see
+`siegel_theorem12_10`); the theorem is unconditional. -/
+theorem siegel_exData : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q],
+    ∀ e ∈ exData q, e.β ≤ 1 - c * (q : ℝ) ^ (-ε) :=
+  fun ε hε => (siegel_theorem12_10 ε hε).imp fun _ ⟨hc, h⟩ =>
+    ⟨hc, fun q _ e _ => h q e.χ e.sq_eq_one e.ne_one e.β e.isZero⟩
+
 end PsiQ2
