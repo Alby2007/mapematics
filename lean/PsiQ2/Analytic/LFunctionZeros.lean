@@ -374,4 +374,75 @@ theorem lzero_logDeriv_tenth : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
       _ ≤ _ := mul_le_mul_of_nonneg_left hLq2 (by positivity)
   nlinarith
 
+open Classical in
+/-- **B5 (Koukoulopoulos, Lemma 12.2, in the form proved here).** For `1 < σ ≤ 6/5`,
+`s = σ + it`, and any `m′` with `0 ≤ m′ ≤ m` (the multiplicities of the zeros of `L(s, χ)` in
+`closedBall (11/10 + it) (2/5)`):
+`−Re L′/L(s, χ) ≤ Re(1_{χ=1}/(s − 1)) − Σᶠ ρ, m′(ρ) Re(1/(s − ρ)) + K log(q(|t| + 2))`,
+uniformly in `q`, `χ`, `t` and `σ`. Unconditional. -/
+theorem lemma12_2 : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (σ t : ℝ), 1 < σ → σ ≤ 6 / 5 → ∀ m' : ℂ → ℝ, (∀ ρ, 0 ≤ m' ρ) →
+    (∀ ρ, m' ρ ≤ divisor (lzeroFn χ) (closedBall (11 / 10 + t * I : ℂ) (2 / 5)) ρ) →
+    -(deriv (LFunction χ) (σ + t * I) / LFunction χ (σ + t * I)).re ≤
+      (if χ = 1 then 1 / ((σ + t * I : ℂ) - 1) else 0).re -
+        ∑ᶠ ρ, m' ρ * (1 / ((σ + t * I : ℂ) - ρ)).re + K * Real.log (q * (|t| + 2)) := by
+  obtain ⟨K, hK, h⟩ := lzero_logDeriv_tenth
+  refine ⟨K, hK, fun q _ χ σ t hσ hσ6 m' hm0 hm => ?_⟩
+  set s : ℂ := σ + t * I with hsdef
+  set V := closedBall (11 / 10 + t * I : ℂ) (2 / 5) with hV
+  set D := divisor (lzeroFn χ) V with hD
+  have hsre : s.re = σ := by simp [s]
+  have hs1 : s ≠ 1 := by
+    intro h1; have := congrArg Complex.re h1; rw [hsre] at this; simp at this; linarith
+  have hL : LFunction χ s ≠ 0 :=
+    LFunction_ne_zero_of_one_le_re χ (Or.inr hs1) (by rw [hsre]; linarith)
+  have hE := h q χ t s (strip_mem_tenth_disc (by linarith) (by linarith)) hs1 hL
+  -- the zeros: positive real part of `1/(s − ρ)`
+  have hfin : D.support.Finite := D.finiteSupport (isCompact_closedBall _ _)
+  set S := hfin.toFinset with hS
+  have hpos : ∀ u ∈ S, 0 < (1 / (s - u)).re := by
+    intro u hu
+    have hDu : D u ≠ 0 := by simpa [S] using hu
+    have hzero := eq_zero_of_divisor_ne_zero (lzeroFn_analyticOnNhd χ V) hDu
+    have hure := lzeroFn_zero_re_lt_one χ hzero
+    have hsu : (s - u).re = σ - u.re := by simp [hsre]
+    have hne : s - u ≠ 0 := by
+      intro h0; have := congrArg Complex.re h0; rw [hsu] at this; simp at this; linarith
+    rw [one_div, Complex.inv_re, hsu]
+    exact div_pos (by linarith) (Complex.normSq_pos.mpr hne)
+  have hsumD : (∑ᶠ ρ, (D ρ : ℂ) / (s - ρ)).re = ∑ u ∈ S, (D u : ℝ) * (1 / (s - u)).re := by
+    rw [finsum_eq_sum_of_support_subset (s := S), Complex.re_sum]
+    · refine Finset.sum_congr rfl fun u _ => ?_
+      rw [show ((D u : ℤ) : ℂ) / (s - u) = ((D u : ℝ) : ℂ) * (1 / (s - u)) by push_cast; ring,
+        Complex.re_ofReal_mul]
+    · intro u hu
+      rw [Function.mem_support] at hu
+      rw [hS, Set.Finite.coe_toFinset, Function.mem_support]
+      intro h0; apply hu; rw [h0]; simp
+  have hsumm : ∑ᶠ ρ, m' ρ * (1 / (s - ρ)).re = ∑ u ∈ S, m' u * (1 / (s - u)).re := by
+    apply finsum_eq_sum_of_support_subset
+    intro u hu
+    rw [Function.mem_support] at hu
+    rw [hS, Set.Finite.coe_toFinset, Function.mem_support]
+    intro h0; apply hu
+    have h1 := hm u
+    rw [show D u = 0 from h0] at h1
+    have : m' u = 0 := le_antisymm (by exact_mod_cast h1) (hm0 u)
+    rw [this, zero_mul]
+  have hcmp : ∑ᶠ ρ, m' ρ * (1 / (s - ρ)).re ≤ (∑ᶠ ρ, (D ρ : ℂ) / (s - ρ)).re := by
+    rw [hsumD, hsumm]
+    exact Finset.sum_le_sum fun u hu =>
+      mul_le_mul_of_nonneg_right (hm u) (hpos u hu).le
+  set E := deriv (LFunction χ) s / LFunction χ s + (if χ = 1 then 1 / (s - 1) else 0) -
+      ∑ᶠ ρ, (D ρ : ℂ) / (s - ρ) with hEdef
+  have hA : deriv (LFunction χ) s / LFunction χ s =
+      E - (if χ = 1 then 1 / (s - 1) else 0) + ∑ᶠ ρ, (D ρ : ℂ) / (s - ρ) := by
+    rw [hEdef]; ring
+  have hEre : -E.re ≤ K * Real.log (q * (|t| + 2)) := by
+    have h1 := Complex.abs_re_le_norm E
+    have h2 := neg_abs_le E.re
+    linarith
+  rw [hA, Complex.add_re, Complex.sub_re]
+  linarith
+
 end PsiQ2
