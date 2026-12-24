@@ -1567,4 +1567,188 @@ theorem psiChi_estimate_sqrt : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
         mul_le_mul_of_nonneg_left h3 (by positivity)
     _ = K * (20 * (24 * (72 / zfC1) ^ 4)) * x * Real.exp (-(zfC1 / 18 * u)) := by ring
 
+/-! ### WS4: E4, Theorem 12.4 (in the `x^{β₁}/β₁` form, §45.0) -/
+
+/-- `ε(a) = χ₁(a)` if there is an exceptional character `χ₁` mod `q`, `0` otherwise. -/
+noncomputable def exChar (q : ℕ) [NeZero q] (a : ℕ) : ℂ :=
+  match exData q with
+  | some e => e.χ a
+  | none => 0
+
+theorem ps_unit_of_coprime {q a : ℕ} (ha : Nat.Coprime a q) : IsUnit (a : ZMod q) :=
+  (ZMod.isUnit_iff_coprime a q).mpr ha
+
+/-- For a real character, `χ(a)·χ(a) = 1` at a reduced class. -/
+theorem ps_real_char_mul_self {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (h : χ ^ 2 = 1)
+    {a : ℕ} (ha : Nat.Coprime a q) : χ a * χ a = 1 := by
+  have hu := ps_unit_of_coprime ha
+  have h1 := congrArg (fun ψ : DirichletCharacter ℂ q => ψ (a : ZMod q)) h
+  simp only [sq, MulChar.coeToFun_mul, Pi.mul_apply, MulChar.one_apply hu] at h1
+  exact h1
+
+/-- **`χ₁(a)⁻¹ = χ₁(a)`.** -/
+theorem exChar_inv (q : ℕ) [NeZero q] {a : ℕ} (ha : Nat.Coprime a q) :
+    (exChar q a)⁻¹ = exChar q a := by
+  unfold exChar
+  rcases hq : exData q with _ | e
+  · simp
+  · simp only
+    exact inv_eq_of_mul_eq_one_right (ps_real_char_mul_self e.sq_eq_one ha)
+
+/-- `ε(a) ∈ {1, −1, 0}`: the exceptional term is real. -/
+theorem exChar_trichotomy (q : ℕ) [NeZero q] {a : ℕ} (ha : Nat.Coprime a q) :
+    exChar q a = 1 ∨ exChar q a = -1 ∨ exChar q a = 0 := by
+  unfold exChar
+  rcases hq : exData q with _ | e
+  · simp
+  · simp only
+    rcases mul_self_eq_one_iff.mp (ps_real_char_mul_self e.sq_eq_one ha) with h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+
+theorem ps_isExc_iff_of_some {q : ℕ} [NeZero q] {e : ExceptionalData zfC1 q}
+    (he : exData q = some e) (χ : DirichletCharacter ℂ q) : IsExc q χ ↔ e.χ = χ := by
+  unfold IsExc
+  rw [he]
+  constructor
+  · rintro ⟨e', he', rfl⟩
+    rw [Option.mem_def, Option.some_inj] at he'
+    rw [he']
+  · intro h; exact ⟨e, rfl, h⟩
+
+open Classical in
+theorem ps_sum_delta (q : ℕ) [NeZero q] {a : ℕ} (ha : Nat.Coprime a q) (x : ℝ) :
+    ∑ χ : DirichletCharacter ℂ q, (χ a)⁻¹ * (if χ = 1 then (x : ℂ) else 0) = x := by
+  have hu := ps_unit_of_coprime ha
+  simp only [mul_ite, mul_zero]
+  rw [Finset.sum_ite_eq' Finset.univ (1 : DirichletCharacter ℂ q), ite_eq_left (Finset.mem_univ _)]
+  rw [show ((1 : DirichletCharacter ℂ q) a) = 1 from MulChar.one_apply hu, inv_one, one_mul]
+
+theorem ps_sum_eps (q : ℕ) [NeZero q] {a : ℕ} (ha : Nat.Coprime a q) (φ : ℂ) :
+    ∑ χ : DirichletCharacter ℂ q, (χ a)⁻¹ * (exEps q χ * φ) = exChar q a * φ := by
+  classical
+  rcases hq : exData q with _ | e
+  · have hn : ∀ χ : DirichletCharacter ℂ q, ¬ IsExc q χ := by
+      rintro χ ⟨e, he, -⟩; rw [hq] at he; simp at he
+    simp [exEps, hn, exChar, hq]
+  · have hE : ∀ χ : DirichletCharacter ℂ q,
+        (χ a)⁻¹ * (exEps q χ * φ) = if e.χ = χ then (χ a)⁻¹ * φ else 0 := by
+      intro χ
+      by_cases h : e.χ = χ
+      · rw [exEps_of_isExc ((ps_isExc_iff_of_some hq χ).mpr h), ite_eq_left h, one_mul]
+      · rw [exEps_of_not_isExc (fun h' => h ((ps_isExc_iff_of_some hq χ).mp h')), ite_eq_right h,
+          zero_mul, mul_zero]
+    rw [Finset.sum_congr rfl (fun χ _ => hE χ), Finset.sum_ite_eq Finset.univ e.χ,
+      ite_eq_left (Finset.mem_univ _)]
+    have hinv := exChar_inv q ha
+    unfold exChar at hinv ⊢
+    rw [hq] at hinv ⊢
+    simp only at hinv ⊢
+    rw [hinv]
+
+theorem ps_norm_char_inv {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {a : ℕ}
+    (ha : Nat.Coprime a q) : ‖(χ a)⁻¹‖ = 1 := by
+  have hu := ps_unit_of_coprime ha
+  rw [norm_inv, show (a : ZMod q) = ((hu.unit : (ZMod q)ˣ) : ZMod q) from hu.unit_spec.symm,
+    DirichletCharacter.unit_norm_eq_one, inv_one]
+
+theorem ps_card_chars (q : ℕ) [NeZero q] :
+    ((Finset.univ : Finset (DirichletCharacter ℂ q)).card : ℝ) = q.totient := by
+  rw [Finset.card_univ, ← Nat.card_eq_fintype_card,
+    DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ q]
+
+open Classical in
+/-- The orthogonality step of E4: the error for `ψ(x; q, a)` is the average of the errors for
+`ψ(x, χ)` against `χ̄(a)`. -/
+theorem ps_e4_identity (q : ℕ) [NeZero q] {a : ℕ} (ha : Nat.Coprime a q) (x : ℝ) (φ : ℂ) :
+    (psiAP x q a : ℂ) - x / (q.totient : ℂ) + exChar q a * φ / (q.totient : ℂ) =
+      (q.totient : ℂ)⁻¹ * ∑ χ : DirichletCharacter ℂ q, (χ a)⁻¹ *
+        (psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * φ) := by
+  classical
+  rw [psiAP_orthogonality q a ha x]
+  have h1 : ∀ χ : DirichletCharacter ℂ q, (χ a)⁻¹ *
+      (psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * φ) =
+        (χ a)⁻¹ * psiChi χ x - (χ a)⁻¹ * (if χ = 1 then (x : ℂ) else 0) +
+          (χ a)⁻¹ * (exEps q χ * φ) := fun χ => by ring
+  rw [Finset.sum_congr rfl (fun χ _ => h1 χ), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ps_sum_delta q ha, ps_sum_eps q ha]
+  ring
+
+/-- **E4: Theorem 12.4** (Koukoulopoulos GSM 203, p. 121, in the form §45.0 establishes: the
+exceptional term is `ε(a) x^{β₁}/(β₁ φ(q))`, following Davenport ch. 20 (9)). For `x ⩾ 2`,
+`log x ⩾ 5`, `1 ⩽ q ⩽ exp(√log x)` and `(a, q) = 1`,
+`|ψ(x; q, a) − x/φ(q) + ε(a) x^{β₁}/(β₁ φ(q))| ⩽ K x exp(−c₂ √log x)`, `c₂ = zfC1/18`,
+with `ε(a) = χ₁(a)` (a real number, `exChar_trichotomy`) if `exData q` is `some`, else `0`.
+Unconditional: no Siegel-type input, and the exceptional zero is neither assumed absent nor
+bounded away from `1`. This is not the Siegel–Walfisz theorem; `siegelWalfisz_obligation` stays
+open. -/
+theorem theorem12_4 : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q] (a : ℕ), Nat.Coprime a q →
+    ∀ x : ℝ, 2 ≤ x → 5 ≤ Real.log x → (q : ℝ) ≤ Real.exp (Real.sqrt (Real.log x)) →
+      ‖(psiAP x q a : ℂ) - x / (q.totient : ℂ) +
+          exChar q a * ((x ^ exBeta q / exBeta q : ℝ) : ℂ) / (q.totient : ℂ)‖ ≤
+        K * x * Real.exp (-(zfC1 / 18 * Real.sqrt (Real.log x))) := by
+  classical
+  obtain ⟨K, hK, hE⟩ := psiChi_estimate_sqrt
+  refine ⟨K, hK, fun q _ a ha x hx2 hlx hq => ?_⟩
+  have hxpos : 0 < x := by linarith
+  rw [← xsDiv_ofReal hxpos, ps_e4_identity q ha x]
+  have hφ : (0 : ℝ) < q.totient := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  set B := K * x * Real.exp (-(zfC1 / 18 * Real.sqrt (Real.log x))) with hB
+  have hterm : ∀ χ ∈ (Finset.univ : Finset (DirichletCharacter ℂ q)), ‖(χ a)⁻¹ *
+      (psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * xsDiv x (exBeta q))‖ ≤ B := by
+    intro χ _
+    rw [norm_mul, ps_norm_char_inv χ ha, one_mul]
+    exact hE q χ x hx2 hlx hq
+  rw [norm_mul, norm_inv, Complex.norm_natCast]
+  calc (q.totient : ℝ)⁻¹ * ‖∑ χ : DirichletCharacter ℂ q, (χ a)⁻¹ *
+        (psiChi χ x - (if χ = 1 then (x : ℂ) else 0) + exEps q χ * xsDiv x (exBeta q))‖
+      ≤ (q.totient : ℝ)⁻¹ * ((Finset.univ : Finset (DirichletCharacter ℂ q)).card * B) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact (norm_sum_le _ _).trans (by
+          have := Finset.sum_le_card_nsmul _ _ _ hterm
+          simpa [nsmul_eq_mul] using this)
+    _ = B := by rw [ps_card_chars]; field_simp
+
+/-- **The inclusion lemma.** `(log x)^A ⩽ exp(√log x)` once `log x ⩾ ((⌈2A⌉₊ + 1)!)²`, so the
+range `q ⩽ (log x)^A` of the Siegel–Walfisz theorem lies inside the range of Theorem 12.4. -/
+theorem log_pow_le_exp_sqrt_log {A x : ℝ}
+    (hx : ((Nat.factorial (⌈2 * A⌉₊ + 1) : ℕ) : ℝ) ^ 2 ≤ Real.log x) :
+    Real.log x ^ A ≤ Real.exp (Real.sqrt (Real.log x)) := by
+  set n := ⌈2 * A⌉₊ with hn
+  set F : ℝ := ((Nat.factorial (n + 1) : ℕ) : ℝ) with hF
+  have hF1 : 1 ≤ F := by rw [hF]; exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _)
+  have hlx0 : 0 ≤ Real.log x := le_trans (by positivity) hx
+  set u := Real.sqrt (Real.log x) with hu
+  have hlu : Real.log x = u ^ 2 := by rw [hu, Real.sq_sqrt hlx0]
+  have huF : F ≤ u := by
+    rw [hu]; calc F = Real.sqrt (F ^ 2) := (Real.sqrt_sq (by linarith)).symm
+      _ ≤ Real.sqrt (Real.log x) := Real.sqrt_le_sqrt hx
+  have hu1 : 1 ≤ u := hF1.trans huF
+  have hu0 : 0 ≤ u := by linarith
+  have h1 : Real.log x ^ A = u ^ (2 * A) := by
+    rw [hlu, ← Real.rpow_natCast u 2, ← Real.rpow_mul hu0]; norm_num
+  have h2 : u ^ (2 * A) ≤ u ^ n := by
+    rw [← Real.rpow_natCast]
+    exact Real.rpow_le_rpow_of_exponent_le hu1 (Nat.le_ceil _)
+  have h3 := Real.pow_div_factorial_le_exp u hu0 (n + 1)
+  rw [div_le_iff₀ (by positivity), ← hF] at h3
+  have h4 : u ^ n * F ≤ u ^ n * u := mul_le_mul_of_nonneg_left huF (by positivity)
+  have h5 : u ^ n ≤ Real.exp u := by
+    have : u ^ n * F ≤ Real.exp u * F := by rw [pow_succ] at h3; linarith
+    exact le_of_mul_le_mul_right this (by linarith)
+  rw [h1]; exact h2.trans h5
+
+/-- Theorem 12.4 at `q ⩽ (log x)^A`: the inclusion lemma composed with `theorem12_4`. -/
+theorem theorem12_4_logPower (A : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ (q : ℕ) [NeZero q]
+    (a : ℕ), Nat.Coprime a q → ∀ x : ℝ, 2 ≤ x → 5 ≤ Real.log x →
+      ((Nat.factorial (⌈2 * A⌉₊ + 1) : ℕ) : ℝ) ^ 2 ≤ Real.log x →
+      (q : ℝ) ≤ Real.log x ^ A →
+      ‖(psiAP x q a : ℂ) - x / (q.totient : ℂ) +
+          exChar q a * ((x ^ exBeta q / exBeta q : ℝ) : ℂ) / (q.totient : ℂ)‖ ≤
+        K * x * Real.exp (-(zfC1 / 18 * Real.sqrt (Real.log x))) := by
+  obtain ⟨K, hK, h⟩ := theorem12_4
+  exact ⟨K, hK, fun q _ a ha x hx2 hlx hfx hq =>
+    h q a ha x hx2 hlx (hq.trans (log_pow_le_exp_sqrt_log hfx))⟩
+
 end PsiQ2
