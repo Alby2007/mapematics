@@ -16,15 +16,15 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 87**, the fourth step of the proof of
-Siegel–Walfisz: the zero-free region for Dirichlet `L`-functions with at
-most one exceptional zero (Theorem 12.3), Landau's theorem and Page's
-corollary, machine-checked and unconditional, the exceptional zero not
+The latest frozen brief is **Brief 88**, the fifth step of the proof of
+Siegel–Walfisz: the contour shift for `ψ(x, χ)` and Koukoulopoulos'
+Theorem 12.4, with the exceptional term `ε(a)x^{β₁}/(β₁φ(q))`,
+machine-checked and unconditional, the exceptional zero kept, not
 excluded;
 `siegelWalfisz_obligation` remains open (blueprint:
 [`docs/siegel_walfisz_plan.md`](docs/siegel_walfisz_plan.md)). The linear
 sieve is proved in the library (`linearSieve_proved`, Briefs 77–82). Its local
-tag is `brief-87`; tags are
+tag is `brief-88`; tags are
 pushed after independent review. The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
