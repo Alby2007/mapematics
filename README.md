@@ -16,10 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 94**, the factor-size exponent. Notes §49 trace why the
-size condition is `X^{1/10}`. They show by interval computation that this weighting cannot
-reach `3/11`. `chenCountExp_lower` (no premises) raises the condition to `X^{51/500}`. Its
-local tag is `brief-94`. Brief 93 is the quantitative Chen endpoint: `chenCount_lower`
+The latest frozen brief is **Brief 95**, the factor-size exponent, part two.
+`chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
+`X^{103/1000}`. Notes §50 record where `3/11` is attributed, with no derivation found in
+any opened source, and map what a `3/11` weighting would need. Its local tag is `brief-95`.
+Brief 94 traced why the size condition is `X^{1/10}`, showed by interval computation that
+this weighting cannot reach `3/11`, and proved `chenCountExp_lower` at `X^{51/500}`. Brief 93 is the quantitative Chen endpoint: `chenCount_lower`
 (no premises) gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
 `Ω(2p + 1) ⩽ 2` and prime factors `⩾ X^{1/10}` (explicit `K = vConst·2e^γ/1600`, tiny;
 ineffective `X₀`; `X^{1/10}` rather than the source's `t^{3/11}`). Brief 92 is source verification and the release candidate:
