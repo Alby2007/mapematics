@@ -671,6 +671,16 @@ the size condition from `X^{1/10}` to `X^{51/500}` by subtraction:
 - `SanityChenExp.lean` pins `chenCountExp 10 = 3`.
 - `Audit/ObligationAuditBrief94.lean` lists the new headlines.
 
+Brief 95 adds `SophieGermain/LowerBound/ChenCountExponent2.lean`, unconditional apart from
+its conditional forms. It imports the frozen `ChenCountExponent.lean` without editing it,
+and takes the subtraction route to `X^{103/1000}`:
+- `smallFactorSet2` is bounded on nine `J = 697` pieces, with the per-piece bound
+  `log_ratio_697_le_inv` (`1/(300 + i)`). `nine_piece_cost_le` is the exact rational check.
+- `dyadicWeighted_ge_XV2` is the positivity with the smaller `η` budget.
+- `chenCountExp2_lower` (no premises) has `K = vConst·2e^γ/80000`.
+- `SanityChenExp2.lean` pins `chenCountExp2 10 = 3`.
+- `Audit/ObligationAuditBrief95.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

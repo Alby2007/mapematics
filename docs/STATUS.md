@@ -180,7 +180,12 @@ sums; none is a distribution estimate.
   by subtracting the `p` with a prime factor of `2p + 1` in `[X^{1/10}, X^{51/500})` from the
   proved margin. Notes §49 show why this weighting cannot reach `3/11`. At `x^{3/11}` the
   lower sieve vanishes. The margin is negative for every admissible `β` from `α = 4/25` on, by
-  interval computation, not Lean. The infinitude endpoint
+  interval computation, not Lean. Brief 95 (`ChenCountExponent2.lean`) proves
+  **`chenCountExp2_lower`**, with no premises, at `X^{103/1000}`. That is the limit of the
+  subtraction route against the proved margin, and its constant `vConst·2e^γ/80000` is 25
+  times smaller. Notes §50 record that `3/11` is attributed to Iwaniec's 1996 Rutgers notes,
+  with no derivation in any opened source. They map what a `3/11` weighting would need.
+  The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
   statement that gives no explicit `p`; and it does not prove that infinitely many Sophie Germain

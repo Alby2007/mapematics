@@ -11134,6 +11134,19 @@ The honesty frame:
 
 ## §50 Brief 95: the factor-size exponent, part two
 
+**Conclusion.**
+- **The exponent now proved is `103/1000`.** `ChenCountExponent2.chenCountExp2_lower`, with
+  no premises, gives `K = vConst·2e^γ/80000`, 25 times smaller than Brief 94's, and an
+  ineffective `X₀`. It is the limit of the subtraction route against the proved margin
+  (§50.0). `chenCount_lower` (`1/10`) and `chenCountExp_lower` (`51/500`) are unchanged.
+- **Where 3/11 comes from:** opened sources confirm that it is attributed to Iwaniec's
+  1996 Rutgers course notes (Green–Tao §6, for `p + 2`) and to *Opera de Cribro* Theorem
+  25.11 (GLSU). None describes the method.
+- **Part B recommendation:** not determinable from opened sources. On our own analysis, a
+  plain linear-sieve route needs a level of distribution above `x^{6/11}` (a new
+  distribution theorem, large). A switching device for the small-factor range is the
+  alternative, at an unknown constant.
+
 ### §50.0 The subtraction threshold against the Lean margin (WS0)
 
 **1. The margin used.** The threshold `γ < e^{0.03}/10` of §49.3 was derived against the

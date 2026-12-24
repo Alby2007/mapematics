@@ -85,7 +85,9 @@ In brief:
   none of this is about Sophie Germain primes. Brief 94 raises the size condition to
   `X^{51/500}` (`chenCountExp_lower`, no premises, `K = vConst·2e^γ/3200`), and shows
   that this weighting cannot reach `3/11`. The margin turns negative between `α = 3/20`
-  and `4/25`, by interval computation, not Lean (notes §49).
+  and `4/25`, by interval computation, not Lean (notes §49). Brief 95 takes the
+  subtraction route to its limit, `X^{103/1000}` (`chenCountExp2_lower`, no premises,
+  `K = vConst·2e^γ/80000`), and maps what the literature's `3/11` would need (notes §50).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on
