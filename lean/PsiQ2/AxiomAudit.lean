@@ -159,6 +159,8 @@ import PsiQ2.Analytic.Siegel
 import PsiQ2.Audit.ObligationAuditBrief89
 import PsiQ2.Analytic.SiegelWalfiszPi
 import PsiQ2.Audit.ObligationAuditBrief90
+import PsiQ2.Sanity
+import PsiQ2.Audit.ObligationAuditBrief91
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4438,3 +4440,24 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.exists_prime_almostPrime_two_mul_add_one
 #print axioms PsiQ2.infinite_prime_almostPrime_two_mul_add_one
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief90
+-- Brief 91
+#print axioms PsiQ2.sanity_isAlmostPrime_15
+#print axioms PsiQ2.sanity_isAlmostPrime_25
+#print axioms PsiQ2.sanity_not_isAlmostPrime_30
+#print axioms PsiQ2.sanity_not_isAlmostPrime_27
+#print axioms PsiQ2.sanity_not_isAlmostPrime_0
+#print axioms PsiQ2.sanity_isAlmostPrime_1
+#print axioms PsiQ2.sanity_primeCountAP_100_4_1
+#print axioms PsiQ2.sanity_primeCountAP_100_4_3
+#print axioms PsiQ2.sanity_endpoint_2
+#print axioms PsiQ2.sanity_endpoint_3
+#print axioms PsiQ2.sanity_endpoint_5
+#print axioms PsiQ2.sanity_endpoint_7
+#print axioms PsiQ2.sanity_endpoint_11
+#print axioms PsiQ2.sanity_not_endpoint_13
+#print axioms PsiQ2.sanity_isSophieGermain_11
+#print axioms PsiQ2.sanity_not_isSophieGermain_7
+#print axioms PsiQ2.sanity_piSG_30
+#print axioms PsiQ2.sanity_logIntegral_two
+#print axioms PsiQ2.sanity_exData_two
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief91
