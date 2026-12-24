@@ -142,6 +142,75 @@ zero-based PDF index − 10, the convention of `docs/corrections.md` (Brief 68).
   separate theorem; see [9]"). The remarks after Theorems 38 and 41 are shorter
   and are listed as unclear in §6.
 
+#### 3.1.1 Brief 92: the 2020 reproduction of Friedlander–Iwaniec, Theorem 25.11
+
+Source opened: S. R. Garcia, F. Luca, K. Shi and G. Udell, *Primitive root bias
+for twin primes II: Schinzel-type theorems for totient quotients and the
+sum-of-divisors function*, J. Number Theory 208 (2020), 400–417 (the journal
+typesetting, doi 10.1016/j.jnt.2019.08.003, from the first author's site,
+`PAPERS/PRBTP2.pdf`). Theorem 6 was read from page images of pp. 408–409
+rendered at 150 dpi, not only from the text extraction. Below, "GLSU" is this
+paper.
+
+- **Attribution (p. 408).** §3 says Theorem 6 is a generalisation of Chen's
+  theorem to linear forms, due to Friedlander and Iwaniec, citing
+  "[9, Thm. 25.11]". GLSU's [9] is *Opera de Cribro* (AMS Colloq. Publ. 57,
+  2010), which is [3] in the project's paper. The theorem is headed "Chen,
+  Friedlander–Iwaniec".
+- **Hypotheses (p. 408), as printed.**
+  - a, c ≥ 1 (the page image shows "≥", for both a and c);
+  - b ≠ 0;
+  - a, b, c pairwise coprime integers;
+  - 2 ∣ abc;
+  - t sufficiently large, in terms of abc.
+- **Conclusion (pp. 408–409).**
+  - The counted set is {p ≤ t : ap + b = cs}; p denotes a prime, as in GLSU's
+    use of the theorem in §3, where the p obtained is a prime.
+  - Its size is at least W(abc)/(31c) · Bt/(log t)².
+  - The condition on s is "at most two prime factors, each one larger than
+    t^{3/11}" (p. 409).
+  - W(d) is the product over odd primes p ∣ d of (1 − 1/(p − 1))^{−1}, and
+    B = 2 ∏_{p≥3} (1 − 1/(p − 1)²).
+- **How GLSU apply it (§3, p. 409).** With a = b = 1 and c = Q, where Q is even
+  and Q > 1, giving p + 1 = QS with S having at most two prime factors, both
+  greater than max{Q, x}. So a = 1 is used, and c > 1 there. §5 makes the same
+  kind of application for σ. Neither use needs S squarefree: §3 uses only
+  φ(S)/S → 1.
+- **Multiplicity.** GLSU do not say whether "at most two prime factors" counts
+  with multiplicity. The only nearby gloss is the parenthetical
+  "semiprime (a number with precisely two prime factors)" in Chen's theorem, on
+  p. 408, which is also silent on multiplicity. No notation section defines it.
+  So the paper does not settle the point.
+- **The specialisation (a, b, c) = (2, 1, 1).** Every hypothesis holds: a = 2
+  ≥ 1, c = 1 ≥ 1 (this needs the printed "≥ 1", not "> 1"), b = 1 ≠ 0, the
+  three are pairwise coprime, and 2 ∣ abc = 2. W(2) = 1 (no odd prime divides
+  2), and B > 0: each factor lies in (0, 1) and the product converges, since
+  Σ 1/(p − 1)² < ∞ (B is twice the twin-prime constant). The conclusion: for all
+  t ≥ t₀, at least (B/31) · t/(log t)² primes p ≤ t have 2p + 1 = s with s
+  having at most two prime factors, each larger than t^{3/11}.
+- **The Lean endpoint against that conclusion.** `exists_prime_almostPrime_two_mul_add_one`
+  is ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2p + 1), where
+  `IsAlmostPrime 2 n` is n ≠ 0 ∧ Ω(n) ≤ 2. Given P₀, t/(log t)² → ∞ gives a
+  t ≥ t₀ with (B/31) t/(log t)² > P₀. The counted set then has more than P₀
+  members, which are positive integers, so one of them, p, exceeds P₀. That p is
+  prime, and s = 2p + 1 ≥ 5, so s ≠ 0. If "at most two prime factors" counts
+  with multiplicity (s is a P₂), then Ω(s) ≤ 2, which is `IsAlmostPrime 2 s`.
+  So the source implies the Lean endpoint, under that reading.
+- **The reading matters.** If it counts distinct primes, s = p₁²p₂ is allowed:
+  each factor exceeds t^{3/11}, and 3 · 3/11 < 1, so the size condition does not
+  exclude it. Then Ω(s) = 3 and the implication fails. The size condition does
+  give Ω(s) ≤ 3 under either reading: s ≤ 2t + 1 and s > t^{3Ω(s)/11}, so
+  Ω(s) ≤ 3 for large t. That is weaker than the endpoint.
+- **Recorded relation.** Source implies paper (and the Lean endpoint),
+  provided "at most two prime factors" means P₂, counted with multiplicity, the
+  standard sense for Chen-type theorems. This is to be confirmed in the primary
+  source, [3] *Opera de Cribro*, Theorem 25.11.
+- **The converse fails.** The Lean endpoint proves infinitude only. It does
+  not prove the count (B/31) t/(log t)², and it does not prove that the prime
+  factors of 2p + 1 exceed t^{3/11}.
+- **Primary source.** *Opera de Cribro* was not available to the builder and
+  was not opened. Theorem 25.11 is known here only as GLSU reproduce it.
+
 ### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
 
 - **Printed.** For A > 0 there is an absolute constant c > 0 such that, for
