@@ -10279,3 +10279,54 @@ Nothing from PrimeNumberTheoremAnd was adapted. These are classical theorems (de
 Poussin, Landau, Page), formalised, not new. They are not about the distribution of primes by
 themselves; Siegel's theorem, the ineffective input, is not touched; and nothing here is
 about Sophie Germain primes. `gen_endpoints` gets no new row.
+
+## §45 Brief 88: the contour shift, `ψ(x, χ)` and Theorem 12.4 (Stage E)
+
+### §45.0 The form of the exceptional term (WS0)
+
+**The sources, opened at the page in this brief.**
+- GSM 203 (`tmp/koukoulopoulos.pdf`, zero-based PDF index = book page + 10), **Theorem 12.4,
+  p. 121**: `ψ(x; q, a) = (x − χ₁(a)x^{β₁})/φ(q) + O(x e^{−c₂√log x})`, uniformly for
+  `x ⩾ q ⩾ 3` and `(a, q) = 1`, the `χ₁(a)x^{β₁}` term present only if the exceptional zero
+  of Theorem 12.3 exists.
+- **Its proof, p. 122.** Orthogonality and the explicit formula (11.5) give (12.8); (12.9)
+  bounds every zero other than `β₁`; the conclusion is displayed as
+  `ψ(x; q, a) = x/φ(q) − χ₁(a)x^{β₁}/β₁ + R` with `R ≪ x e^{−c₂√log x}` (with `T = e^{√log x}`,
+  `q ⩽ e^{√log x}`), and then "Since `χ̄₁(a) = χ₁(a)` … the proof is complete". So the proof
+  ends at `x^{β₁}/β₁` (orthogonality supplies the factor `1/φ(q)`, which this display also
+  omits; a misprint in the proof, not in the statement). No step passes from `x^{β₁}/β₁` to
+  the printed `x^{β₁}`.
+- **Davenport**, *Multiplicative Number Theory* (2nd ed., `tmp/davenport.pdf`, book page =
+  PDF index − 10), ch. 20, (9), **p. 123**:
+  `ψ(x; q, a) = x/φ(q) − χ̄₁(a)x^{β₁}/(φ(q)β₁) + O(x exp(−C(log x)^{1/2}))`, uniformly for
+  `q ⩽ exp(C(log x)^{1/2})` (his (7), p. 122). This is the `x^{β₁}/β₁` form.
+
+**The derivation.** Write `η = 1 − β₁ ∈ (0, 1)` and `ℓ = log x`. The two main terms differ by
+`χ₁(a)·x^{β₁}(1/β₁ − 1)/φ(q) = χ₁(a)·x·(η/β₁)e^{−ηℓ}/φ(q)`, of absolute value
+`≍ x·η e^{−ηℓ}/φ(q)` (as `β₁ ⩾ 1/2`). As a function of `η`, `η e^{−ηℓ}` is largest at
+`η = 1/ℓ`, where it is `1/(eℓ)`. So for an exceptional zero with `1 − β₁ = 1/log x` the
+difference is `≍ x/(e φ(q) log x)`, against the permitted error `x e^{−c₂√log x}`.
+- *Is such a zero excluded by what is proved?* Theorem 12.3 admits `β₁` whenever
+  `1 − β₁ ⩽ c₁/log q`, so `1 − β₁ = 1/log x` is admitted whenever `log q ⩽ c₁ log x`.
+  Theorem 12.8 (p. 124) gives only `1 − β₁ ≫ 1/(q^{1/2} log⁴ q)` (Davenport, §14 (12), quoted
+  on p. 123: `1/(q^{1/2} log² q)`), which is below `1/log x` as soon as `q^{1/2} log² q ≫ log x`,
+  for instance `q ≍ (log x)³`. In that
+  range `φ(q) ⩽ q ≪ (log x)³`, so the difference is `≫ x/(log x)⁴`, which is not
+  `O(x e^{−c₂√log x})`. Nothing proved (here or in either source) excludes this case.
+- *Conversely*, the printed form together with the derived form (a theorem) would give, at
+  `log x = 1/(1 − β₁)` (allowed: `1/(1 − β₁) ⩾ log q/c₁ ⩾ log q`, so `x ⩾ q`),
+  `(1 − β₁)/(e φ(q)) ≪ exp(−c₂(1 − β₁)^{−1/2})`, that is a lower bound of the shape
+  `1 − β₁ ≫ 1/log²(q/(1 − β₁))`, far stronger than Theorem 12.8 and not known.
+
+**Verdict: the printed form does not follow without an extra input; it is not shown to be
+false.** The extra input is a bound on the exceptional zero itself:
+`(1 − β₁)·x^{β₁ − 1} ≪ φ(q)·e^{−c√log x}` uniformly in the stated range (it holds, for
+instance, for `q ⩽ (log x)^A` by Siegel's theorem, ineffectively; it fails to follow from
+Theorem 12.8). Without it, the uniform statement that the derivation, the book's own proof
+and Davenport's (9) support is the `x^{β₁}/β₁` form. Source note S7 is added to the
+consolidated section of `docs/corrections.md`.
+
+**What this brief uses.** The `x^{β₁}/β₁` form throughout (E3 and E4), as the residue at
+`s = β₁` gives (§42.4 Step 3). For Siegel–Walfisz the difference is immaterial: Stage A
+bounds `x^{β₁}` by `x e^{−c(A)√log x}` for `q ⩽ (log x)^A` (Siegel), and then both forms
+agree up to the error.

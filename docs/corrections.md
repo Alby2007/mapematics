@@ -389,6 +389,27 @@ below merges the two and names both.
 - **Found in.** Brief 74. Original entry: the same Brief 74 entry as S1, first
   paragraph.
 
+### S7. Koukoulopoulos, GSM 203, Theorem 12.4: the exceptional term
+
+- **Source.** GSM 203, Theorem 12.4, book p. 121 (PDF index 131), and its proof,
+  p. 122 (PDF index 132); compared with Davenport, *Multiplicative Number Theory*,
+  ch. 20, (9), p. 123.
+- **Issue.** The statement prints the main term as `(x − χ₁(a)x^{β₁})/φ(q)`. The
+  proof ends at `x/φ(q) − χ₁(a)x^{β₁}/β₁ + R` (the display also omits the factor
+  `1/φ(q)` on the `β₁` term, which orthogonality supplies), and no step passes from
+  `x^{β₁}/β₁` to `x^{β₁}`. The difference, `χ₁(a)x^{β₁}(1/β₁ − 1)/φ(q)`, is
+  `≍ x/(φ(q) log x)` for an exceptional zero with `1 − β₁ = 1/log x`, which
+  Theorems 12.3 and 12.8 do not exclude when, for instance, `q ≍ (log x)³`; it is
+  then not `O(x e^{−c₂√log x})`. So the printed form does not follow, uniformly in
+  `q`, without an extra input bounding `(1 − β₁)x^{β₁−1}` (it is not shown false).
+  Davenport's (9) has the `x^{β₁}/(φ(q)β₁)` form.
+- **Effect on the project.** Brief 88's E3 and E4 (`PerronShift.lean`) use the
+  `x^{β₁}/β₁` form, which the residue gives; the derivation is §45.0 of
+  `sg_character_large_sieve.md`. For Siegel–Walfisz the two forms agree up to the
+  error once Siegel's theorem bounds `x^{β₁}` (Stage A).
+- **Found in.** Brief 88 (WS0); the concern was raised in the brief and checked
+  independently at the page.
+
 ### Page citations
 
 The wrong GSM 203 page citations in frozen files (Theorem 26.4, Corollary 13.4,
