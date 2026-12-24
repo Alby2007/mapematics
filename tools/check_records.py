@@ -12,7 +12,9 @@ Checks, standard library only:
    ``lean/PsiQ2/OBLIGATIONS_baseline.txt`` records for that hypothesis. The
    quoted status is the first word of the status cell (``open``, ``reduced`` or
    ``proved``); documentary markers after it (``**superseded**``, ``*``, ``†``)
-   are ignored. The registry and the baseline must list the same hypotheses.
+   are ignored. The registry is the first table of that section, up to the next
+   heading (the classification table of §3.1 is not read). The registry and the
+   baseline must list the same hypotheses.
 
 The fingerprint files are found with ``git ls-files``, as in
 ``tools/check_doc_links.py``, so the result is the same on a fresh clone as on
@@ -94,7 +96,7 @@ def main() -> int:
             if short in baseline:
                 errors.append(f"baseline: two hypotheses with the short name {short}")
             baseline[short] = st
-    sec = re.search(r"^## 3\. The named hypotheses\n(.*?)^## 4\.", status, re.S | re.M)
+    sec = re.search(r"^## 3\. The named hypotheses\n(.*?)^#{2,3} ", status, re.S | re.M)
     if not sec:
         errors.append("docs/STATUS.md: no section '## 3. The named hypotheses'")
         registry: dict[str, str] = {}

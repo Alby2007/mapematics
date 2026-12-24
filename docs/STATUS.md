@@ -431,7 +431,7 @@ The registering brief is the commit that introduced the definition.
 | `RestrictionAwareSmallConductorInput` | `KFrameInterface.lean` | 60 | open | the same quantifier shape as a predicate on any sequence |
 | `typeIICharacterSum_obligation` | `KFrameInterface.lean` | 60 | open, **superseded** | Theorem 26.6 with the bracket misread; very probably false; superseded by the corrected form (Brief 62) |
 | `typeIICharacterSumCorrected_obligation` | `TypeIIBridge.lean` | 62 | proved | Theorem 26.6 (p. 283) as printed |
-| `largeSieve_obligation` | `AnalyticObligations.lean` | 48 | open | the additive large sieve at the sharp constant |
+| `largeSieve_obligation` | `AnalyticObligations.lean` | 48 | open | the additive large sieve at the classical constant `N + Q²` (the docstring calls `N − 1 + Q²` the sharp value); stronger than the proved `πN + Q²` form, which every consumer uses |
 | `largeSieveUniform_obligation` | `LargeSieveBridge.lean` | 50 | proved | the same at the relaxed constant `πN + Q²` |
 | `characterLargeSieve_obligation` | `CharacterObligations.lean` | 51 | proved | the primitive-character large sieve (Jameson LS3.17 shape) |
 | `additiveToCharacterTransfer_obligation` | `CharacterObligations.lean` | 51 | proved | additive large sieve ⇒ character form |
@@ -468,6 +468,30 @@ Brief 72 not to `nonConcentration_obligation`, which is proved.
 † Concluded only by the two `sgInfinite_of_NT_…` theorems of §2, from the
 open hypothesis that NT holds infinitely often. In substance the conjecture
 is open.
+
+### 3.1 The open entries, classified (Brief 83)
+
+Every entry the baseline records as `status=open`, with a classification. The
+evidence column cites where the entry is defined, which headline theorems take it
+as a premise (read from `OBLIGATIONS_baseline.txt`), and the record that explains
+it. The classification is documentary: it changes no statement and no status.
+Brief 83 proved one entry outright, `gaussSumNormPrimitive_obligation`
+(`gaussSumNormPrimitive_proved`), so it is no longer open.
+
+Classes: **(a)** open, on the critical path; **(b)** superseded by a later route;
+**(c)** misregistered or believed false, do not prove; **(d)** a different track,
+or out of scope.
+
+| entry | class | defined in | headlines with it as a premise | evidence |
+|---|---|---|---|---|
+| `siegelWalfisz_obligation` | (a) | `LowerBound/AnalyticObligations.lean` (Brief 48) | 30, among them the current Chen endpoint `exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz` and `bombieriVinogradov_of_siegelWalfisz` | the only named hypothesis of the current Chen and Bombieri–Vinogradov endpoints (`docs/ENDPOINTS.md`); Koukoulopoulos' Theorem 12.1 implies it (§22.1 of `sg_character_large_sieve.md`); the next programme, `docs/siegel_walfisz_survey.md` |
+| `chenL3MissingSpan` | (b) | `LowerBound/ChenMap.lean` (Brief 48) | 3: `exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap`, `…_of_siegelWalfisz_and_gap`, `…_of_siegelWalfisz_and_switched` | the "missing span" of the first conditional chain (Briefs 48–72); superseded by the dyadic chain (Brief 75), whose endpoint now assumes Siegel–Walfisz alone (Briefs 76, 82); `chen_positivity_plan.md`, final status |
+| `typeIICharacterSum_obligation` | (c) | `LowerBound/KFrameInterface.lean` (Brief 60, frozen) | 1: `typeIICharacterSum_obligation_implies_corrected` (an implication, not a use) | registers Theorem 26.6 with the bracket misread as `√(MQ) + √(NQ)`; the reviewer's numerical test indicates it is false for every constant; superseded by `typeIICharacterSumCorrected_obligation`, proved (Brief 62); `corrections.md`, entry of 2026-12-22 |
+| `largeSieve_obligation` | (b) | `LowerBound/AnalyticObligations.lean` (Brief 48) | 1: `largeSieve_obligation_implies_uniform` (an implication, not a use) | the additive large sieve at the constant `N + Q²`; superseded by `largeSieveUniform_obligation` (the constant `πN + Q²`), proved in Brief 50, which every consumer uses; the bridge docstring calls it the amended form. The brief's draft guessed (d); no consumer needs `N + Q²` |
+| `bilinearDistribution_obligation` | (b) | `LowerBound/CharacterObligations.lean` (Brief 51) | none | Harper's Proposition 7.4 shape, registered for a Bombieri–Vinogradov route through the character large sieve; the project took Koukoulopoulos' chapter 26 route instead (Briefs 61–70), which reaches Bombieri–Vinogradov from Siegel–Walfisz without it; §15 of `sg_character_large_sieve.md` |
+| `RestrictionAwareSmallConductorInput` | (b) | `LowerBound/KFrameInterface.lean` (Brief 60, frozen) | none | a predicate on a sequence, not a claim: its docstring notes it cannot hold for every sequence; its one instance, `smallConductorInput_obligation` (at `Λ♭`), is reduced to Siegel–Walfisz (Briefs 66–70) |
+| `Thm9Statement` | (d) | `General/Statements.lean` (Brief 17) | none | Herzog–Longobardi–Maj, Theorem 9, from the group-theory track (`ψ′`); a premise only of `main_conditional` and `main_conditional_with_lemma24`, while `main` proves `ResidualQ2Statement` without it |
+| `SGDyadic` | (d) | `SophieGermain/ConditionalDensity.lean` (Brief 29) | 1: `eventually_NT_of_sgDyadic` | the paper's Hypothesis (D), a positive lower density of Sophie Germain primes in dyadic intervals; it implies that there are infinitely many Sophie Germain primes, which is open; not on any lower-bound route of this project |
 
 ## 4. The paper map
 
