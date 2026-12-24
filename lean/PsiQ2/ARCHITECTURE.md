@@ -631,6 +631,16 @@ WS1: `psiAP_natCast`, `psiAP_prime_part`, `chebyshev_psi_sub_theta_eq`,
 `infinite_prime_almostPrime_two_mul_add_one`. `Audit/ObligationAuditBrief90.lean` lists the six
 headlines.
 
+Brief 91 (the statement-fidelity audit) adds no mathematics. `Sanity.lean` holds 19
+`sanity_*` closed instances, proved by `decide`, `norm_num` or `simp`, that pin what the
+definitions mean: `IsAlmostPrime` counts with multiplicity, excludes `0` and admits `1`;
+`primeCountAP 100 4 1 = 11`, `primeCountAP 100 4 3 = 13`, `piSG 30 = 6`; the endpoint
+predicate at `p = 2, 3, 5, 7, 11` and its failure at `13`; `logIntegral 2 = 0`;
+`exData 2 = none`. `Audit/ObligationAuditBrief91.lean` lists them as headlines. Outside
+the library, `tools/gen_fidelity.py` writes a scratch Lean file under `tmp/fidelity/`,
+prints the statement of every declaration in `docs/fidelity_map.tsv` and every definition
+they use, and `check.sh` fails if `docs/FIDELITY_STATEMENTS.md` is stale.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

@@ -23,6 +23,11 @@ lists. Every theorem named here depends only on Lean's standard axioms
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
 
+Since Brief 91 a fourth check, `tools/gen_fidelity.py --check`, re-runs Lean on every
+declaration mapped to a paper item (`docs/fidelity_map.tsv`) and compares the result with
+`docs/FIDELITY_STATEMENTS.md`. The statement-fidelity audit, item by item, is
+`docs/fidelity_audit.md`.
+
 Book pages for Koukoulopoulos, *The Distribution of Prime Numbers* (GSM 203)
 are book pages; the zero-based PDF index of the author's preliminary copy is
 the book page + 10. Wrong page citations in frozen files are tabulated in
