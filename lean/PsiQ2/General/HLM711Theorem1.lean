@@ -256,4 +256,156 @@ theorem hlm711_thm1_case_p2 {a : ℕ}
   rw [hcard] at hmul
   linarith [hcontra, hmul]
 
+-- P3a.1: the order shape `n = 2^a·3^b` from maxPrimeFac = 3
+lemma exists_two_three_pow_of_maxPrimeFac_eq_three {n : ℕ} (hn : 1 < n)
+    (hmax : n.maxPrimeFac = 3) (h2 : 2 ∣ n) :
+    ∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧ n = 2 ^ a * 3 ^ b := by
+  have hn0 : n ≠ 0 := by omega
+  have hsupp : n.primeFactors = {2, 3} := by
+    apply le_antisymm
+    · intro p hp
+      have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      have hpd : p ∣ n := Nat.dvd_of_mem_primeFactors hp
+      have hle : p ≤ n.maxPrimeFac := Nat.le_maxPrimeFac (by omega) hpp hpd
+      rw [hmax] at hle
+      have hp2 : 2 ≤ p := hpp.two_le
+      interval_cases p
+      · exact Finset.mem_insert_self 2 {3}
+      · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton_self 3))
+    · intro p hp
+      simp at hp
+      rcases hp with rfl | rfl
+      · exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two, h2, by omega⟩
+      · have h3d : 3 ∣ n := by
+          rw [← hmax]
+          exact Nat.maxPrimeFac_dvd
+        exact Nat.mem_primeFactors.mpr ⟨Nat.prime_three, h3d, by omega⟩
+  have hprod : n.factorization.prod (· ^ ·) = n :=
+    Nat.prod_factorization_pow_eq_self hn0
+  have hsupp2 : n.factorization.support = {2, 3} := by
+    rw [Nat.support_factorization]
+    exact hsupp
+  unfold Finsupp.prod at hprod
+  rw [hsupp2] at hprod
+  rw [Finset.prod_pair (by norm_num : (2:ℕ) ≠ 3)] at hprod
+  have h3d : 3 ∣ n := by
+    rw [← hmax]
+    exact Nat.maxPrimeFac_dvd
+  exact ⟨n.factorization 2, n.factorization 3,
+    Nat.Prime.factorization_pos_of_dvd Nat.prime_two hn0 h2,
+    Nat.Prime.factorization_pos_of_dvd Nat.prime_three hn0 h3d,
+    hprod.symm⟩
+
+-- P3a.2: proper divisors other than n/2 are at most n/3
+lemma div_le_third_of_dvd_ne {n d : ℕ} (hd : d ∣ n) (hdn : d < n)
+    (hne : d ≠ n / 2) : d ≤ n / 3 := by
+  obtain ⟨k, hk⟩ := hd
+  have hn0 : 0 < n := by omega
+  have hk2 : 2 ≤ k := by
+    by_contra hlt
+    interval_cases k
+    · simp at hk
+      omega
+    · rw [mul_one] at hk
+      omega
+  have hk3 : 3 ≤ k := by
+    by_contra hlt
+    have hk2e : k = 2 := by omega
+    rw [hk2e] at hk
+    have hhalf : n / 2 = d := by omega
+    exact hne hhalf.symm
+  have h3d : d * 3 ≤ n := by
+    rw [hk]
+    exact Nat.mul_le_mul_left d hk3
+  exact (Nat.le_div_iff_mul_le (by norm_num)).mpr h3d
+
+-- generalized coset-count: inside Subgroup.zpowers x exact, outside bounded
+lemma psi_le_psiC_add_cosets {n m B : ℕ} (hcard : Fintype.card G = n)
+    (x : G) (hordx : orderOf x = m)
+    (hbnd : ∀ g : G, g ∉ Subgroup.zpowers x → orderOf g ≤ B) :
+    psi G ≤ psiC m + (n - m) * B := by
+  classical
+  have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset G)
+    (· ∈ Subgroup.zpowers x) (fun g => orderOf g)
+  have hinside : ∑ g ∈ Finset.univ.filter (· ∈ Subgroup.zpowers x), orderOf g = psiC m := by
+    rw [sum_filter_zpowers_eq_psi]
+    have hcyc : psi (Subgroup.zpowers x) = psiC (Fintype.card (Subgroup.zpowers x)) :=
+      psi_of_cyclic _
+    rw [hcyc, Fintype.card_zpowers, hordx]
+  have houtcard : (Finset.univ.filter (· ∉ Subgroup.zpowers x)).card = n - m := by
+    have hsum := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset G))
+      (· ∈ Subgroup.zpowers x)
+    rw [Finset.card_univ, hcard, card_filter_zpowers, hordx] at hsum
+    omega
+  have houtle : ∑ g ∈ Finset.univ.filter (· ∉ Subgroup.zpowers x), orderOf g ≤ (n - m) * B := by
+    calc ∑ g ∈ Finset.univ.filter (· ∉ Subgroup.zpowers x), orderOf g
+        ≤ ∑ _g ∈ Finset.univ.filter (· ∉ Subgroup.zpowers x), B := by
+          apply Finset.sum_le_sum
+          intro g hg
+          exact hbnd g (Finset.mem_filter.mp hg).2
+      _ = (Finset.univ.filter (· ∉ Subgroup.zpowers x)).card * B := by
+          rw [Finset.sum_const]
+          exact nsmul_eq_mul _ _
+      _ = (n - m) * B := by rw [houtcard]
+  unfold psi
+  linarith [hsplit, hinside, houtle]
+
+-- the exponent arithmetic: factorization of 2^a·3^b at 3 is b
+lemma factorization_two_pow_mul_three_pow_at_three {a b : ℕ} :
+    (2 ^ a * 3 ^ b).factorization 3 = b := by
+  have h2a : (2 ^ a) ≠ 0 := by positivity
+  have h3b : (3 ^ b) ≠ 0 := by positivity
+  rw [Nat.factorization_mul h2a h3b]
+  simp only [Finsupp.coe_add, Pi.add_apply]
+  have hzero : (2 ^ a).factorization 3 = 0 := by
+    rw [Nat.factorization_pow, Finsupp.smul_apply]
+    have h23 : (2 : ℕ).factorization 3 = 0 := by
+      have h2prime : (2 : ℕ).Prime := Nat.prime_two
+      rw [h2prime.factorization]
+      exact Finsupp.single_eq_of_ne (by norm_num)
+    rw [h23]
+    simp
+  have hone : (3 ^ b).factorization 3 = b := by
+    rw [Nat.factorization_pow, Finsupp.smul_apply]
+    have h33 : (3 : ℕ).factorization 3 = 1 := by
+      have h3prime : (3 : ℕ).Prime := Nat.prime_three
+      rw [h3prime.factorization]
+      exact Finsupp.single_eq_same
+    rw [h33]
+    simp
+  rw [hzero, hone]
+  simp
+
+-- P3b: the cyclic Sylow-3 inside an index-2 cyclic subgroup
+lemma exists_cyclic_sylow_three_le_zpowers {a b : ℕ}
+    (hcard : Fintype.card G = 2 ^ a * 3 ^ b) (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (x : G) (hord : orderOf x = 2 ^ (a - 1) * 3 ^ b) :
+    ∃ P : Sylow 3 G, IsCyclic (P : Subgroup G) ∧ (P : Subgroup G) ≤ Subgroup.zpowers x := by
+  classical
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have hfinite : Finite G := Fintype.finite inferInstance
+  -- the element y = x^(2^(a−1)) has order 3^b
+  set y := x ^ (2 ^ (a - 1)) with hydef
+  have hordy : orderOf y = 3 ^ b := by
+    rw [hydef, orderOf_pow, hord]
+    have hgcd : (2 ^ (a - 1) * 3 ^ b).gcd (2 ^ (a - 1)) = 2 ^ (a - 1) := by
+      rw [Nat.gcd_comm]
+      exact Nat.gcd_eq_left (dvd_mul_right _ _)
+    rw [hgcd]
+    exact Nat.mul_div_cancel_left (3 ^ b) (pow_pos (by norm_num) _)
+  -- H = Subgroup.zpowers y is a 3-subgroup of cardinality 3^b
+  have hcardH : Nat.card (Subgroup.zpowers y) = 3 ^ b := by
+    rw [Nat.card_zpowers]
+    exact hordy
+  have hfact3 : (Nat.card G).factorization 3 = b := by
+    rw [Nat.card_eq_fintype_card, hcard]
+    exact factorization_two_pow_mul_three_pow_at_three
+  have hcardHsylow : Nat.card (Subgroup.zpowers y) = 3 ^ (Nat.card G).factorization 3 := by
+    rw [hcardH, hfact3]
+  exact ⟨Sylow.ofCard (Subgroup.zpowers y) hcardHsylow, by
+    rw [Sylow.coe_ofCard]
+    exact Subgroup.isCyclic_zpowers y, by
+    rw [Sylow.coe_ofCard]
+    exact Subgroup.zpowers_le.mpr (pow_mem (Subgroup.mem_zpowers x) _)⟩
+
 end PsiQ2
