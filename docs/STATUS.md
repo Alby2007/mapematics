@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 98.
+Sophie Germain paper. It is a living document, current at Brief 99.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -588,6 +588,7 @@ The registering brief is the commit that introduced the definition.
 | `ChenWeightedSieveInput` | `ConditionalChen.lean` | 44 | reduced | the analytic input of Chen's theorem for `2p + 1`, black-boxed; concluded only from the unproved bundle `ChenSieveOutputInput` |
 | `linearSieve_obligation` | `LinearSieve.lean` | 74 | proved | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md`; proved as registered by `linearSieve_proved` (Brief 82, `LinearSieveProof.lean`, no premises), through Briefs 77–82 (`docs/linear_sieve_plan.md`) |
 | `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | reduced | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76); implied by `siegelWalfisz_obligation` (`switchedDistribution_of_siegelWalfisz`, Brief 76) |
+| `switchedDistributionGen_obligation` | `SwitchedDistributionGen.lean` | 99 | proved | the switched distribution for general exponents `(α, β)`; the frozen `switchedDistribution_obligation` is the case `(1/10, 997/3000)` (`switchedDistributionGen_frozen_iff`); proved for `1/10 ⩽ α ⩽ β`, `2/5 ⩽ α + β` by `switchedDistributionGen_proved`, and at `(1/8, 3/10)` by `switchedDistribution8_proved` (`SwitchedBVGen.lean`, Brief 99) |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
 | `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |
