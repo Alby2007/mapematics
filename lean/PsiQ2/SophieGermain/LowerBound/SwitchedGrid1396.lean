@@ -658,7 +658,19 @@ theorem gridSum1396_zero_le :
   have h : gridSumCol grid1396a grid1396b 62 grid1396K = ∑ i ∈ range 62, grid1396Col i := rfl
   rw [h]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]
-  linarith [grid1396_col_0, grid1396_col_1, grid1396_col_2, grid1396_col_3, grid1396_col_4, grid1396_col_5, grid1396_col_6, grid1396_col_7, grid1396_col_8, grid1396_col_9, grid1396_col_10, grid1396_col_11, grid1396_col_12, grid1396_col_13, grid1396_col_14, grid1396_col_15, grid1396_col_16, grid1396_col_17, grid1396_col_18, grid1396_col_19, grid1396_col_20, grid1396_col_21, grid1396_col_22, grid1396_col_23, grid1396_col_24, grid1396_col_25, grid1396_col_26, grid1396_col_27, grid1396_col_28, grid1396_col_29, grid1396_col_30, grid1396_col_31, grid1396_col_32, grid1396_col_33, grid1396_col_34, grid1396_col_35, grid1396_col_36, grid1396_col_37, grid1396_col_38, grid1396_col_39, grid1396_col_40, grid1396_col_41, grid1396_col_42, grid1396_col_43, grid1396_col_44, grid1396_col_45, grid1396_col_46, grid1396_col_47, grid1396_col_48, grid1396_col_49, grid1396_col_50, grid1396_col_51, grid1396_col_52, grid1396_col_53, grid1396_col_54, grid1396_col_55, grid1396_col_56, grid1396_col_57, grid1396_col_58, grid1396_col_59, grid1396_col_60, grid1396_col_61]
+  linarith [grid1396_col_0, grid1396_col_1, grid1396_col_2, grid1396_col_3, grid1396_col_4,
+    grid1396_col_5, grid1396_col_6, grid1396_col_7, grid1396_col_8, grid1396_col_9, grid1396_col_10,
+    grid1396_col_11, grid1396_col_12, grid1396_col_13, grid1396_col_14, grid1396_col_15,
+    grid1396_col_16, grid1396_col_17, grid1396_col_18, grid1396_col_19, grid1396_col_20,
+    grid1396_col_21, grid1396_col_22, grid1396_col_23, grid1396_col_24, grid1396_col_25,
+    grid1396_col_26, grid1396_col_27, grid1396_col_28, grid1396_col_29, grid1396_col_30,
+    grid1396_col_31, grid1396_col_32, grid1396_col_33, grid1396_col_34, grid1396_col_35,
+    grid1396_col_36, grid1396_col_37, grid1396_col_38, grid1396_col_39, grid1396_col_40,
+    grid1396_col_41, grid1396_col_42, grid1396_col_43, grid1396_col_44, grid1396_col_45,
+    grid1396_col_46, grid1396_col_47, grid1396_col_48, grid1396_col_49, grid1396_col_50,
+    grid1396_col_51, grid1396_col_52, grid1396_col_53, grid1396_col_54, grid1396_col_55,
+    grid1396_col_56, grid1396_col_57, grid1396_col_58, grid1396_col_59, grid1396_col_60,
+    grid1396_col_61]
 
 /-- **The `T₂` grid sum**: `0.04159843… ⩽ D₁ = 83197/2000000`. -/
 theorem gridSum1396_one_le :
@@ -666,7 +678,10 @@ theorem gridSum1396_one_le :
   have h : gridSumCol grid1396a2 grid1396b2 18 grid1396K2 = ∑ i ∈ range 18, grid1396Col2 i := rfl
   rw [h]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]
-  linarith [grid1396_col2_0, grid1396_col2_1, grid1396_col2_2, grid1396_col2_3, grid1396_col2_4, grid1396_col2_5, grid1396_col2_6, grid1396_col2_7, grid1396_col2_8, grid1396_col2_9, grid1396_col2_10, grid1396_col2_11, grid1396_col2_12, grid1396_col2_13, grid1396_col2_14, grid1396_col2_15, grid1396_col2_16, grid1396_col2_17]
+  linarith [grid1396_col2_0, grid1396_col2_1, grid1396_col2_2, grid1396_col2_3, grid1396_col2_4,
+    grid1396_col2_5, grid1396_col2_6, grid1396_col2_7, grid1396_col2_8, grid1396_col2_9,
+    grid1396_col2_10, grid1396_col2_11, grid1396_col2_12, grid1396_col2_13, grid1396_col2_14,
+    grid1396_col2_15, grid1396_col2_16, grid1396_col2_17]
 
 /-! ### The covers -/
 
