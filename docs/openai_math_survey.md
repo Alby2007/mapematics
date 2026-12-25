@@ -5,6 +5,34 @@ records what the Lean source of one public repository states, at one commit, mat
 this project's open inputs. Nothing from that repository was imported, copied, built or run;
 no `.lean` file of this project changed.
 
+## Conclusion
+
+- **Coverage.** All ten topics had at least one declaration in the release; Group A (the Job 2
+  inputs) had hits in all five topics, but **every Group A hit is weaker than, or different
+  from, what Job 2 needs**. There is a classical Kloosterman sum with twisted multiplicativity
+  and the elementary bound `|S(h, k; N)| ≤ τ(N)²·N^{3/4}·(N, h, k)^{1/4}` (exponent `3/4`, not
+  Weil's `1/2`); there are Hasse's bound `a_p² ≤ 4p` for elliptic curves over prime fields,
+  weight-2 newforms with a Petersson pairing, a Euclidean-coordinate hyperbolic Laplacian and a
+  cubic Eisenstein series on hyperbolic 3-space, and a `K`-Bessel function. There is **no** Weil
+  bound for Kloosterman sums, no Riemann hypothesis for general curves, no Petersson or
+  Kuznetsov trace formula, no Poincaré series, no Maass forms, no Selberg eigenvalue bound and
+  no Deshouillers–Iwaniec bound (search terms in §1).
+- **Candidates for open inputs.** One: `Ostmann.publishedAdditiveLargeSieve`, the additive large
+  sieve with the constant `M + Q²`, which, re-indexed, **implies our open
+  `largeSieve_obligation`** (§2, §3). No other open input or Job 2 node has a candidate that
+  implies it; `wellFactorableLevel_obligation` (`H`) has nothing close.
+- **Most promising pair:** that one, because the match is exact after re-indexing, the
+  dependency closure is small (21 files, 1,349 lines, only Mathlib imports, all present in our
+  pinned mathlib) and the licence is Apache-2.0. Its value to the project is small: no consumer
+  of ours needs the constant `N + Q²` (STATUS: every consumer uses the proved `πN + Q²` form).
+- **Effect on the Job 2 costing (notes §59.5): no change to the total** (roughly 35–80 briefs).
+  At most the elementary part of node 3 (the Kloosterman sum, its twisted multiplicativity and
+  prime-power reductions) has a counterpart; the Weil bound at primes, the spectral input
+  (node 4) and Deligne (node 5) have none.
+- **Honesty.** OpenAI's release states results that the community has not reviewed; a passing
+  Lean build is a statement about the artifact, not about the mathematics. Nothing here
+  discharges any obligation of this project, and the decision on any use is Alby's (§3).
+
 ## 0. The source (WS0)
 
 | item | value |
@@ -12,11 +40,11 @@ no `.lean` file of this project changed.
 | repository | `github.com/openai/math`, found by `gh search repos math --owner openai`; owner confirmed from the GitHub API: organisation `openai`, display name "OpenAI", `is_verified: true`, not a fork |
 | commit read | `25d68c071b4859f800ddbe07a3d51f37830104d2` (committed 2026-12-19T17:19:35−08:00), default branch `main` |
 | clone | shallow (`--depth 1`), blobless and sparse (`lean/` and top-level files only) into the gitignored `tmp/openai-math/`; `git status` of this repository shows nothing from it. The first full shallow clone broke off (early EOF); the blobless clone succeeded, and the `lean/` blobs were fetched in batches with `git backfill`. There is no `~/.ccr/` on this machine, so no proxy step applied |
-| licence | Apache License 2.0: `LICENSE` at the root and `lean/LICENSE` (byte-identical); `lean/formalization.yaml` also states `license: "Apache-2.0"`. Some files carry their own Apache-2.0 header naming other authors (for example `OAI/NumberTheory/BSD/WeakBSD.lean`, "The Formal Conjectures Authors", marked as modified) |
+| licence | Apache License 2.0: `LICENSE` at the root and `lean/LICENSE` (byte-identical); the release's `formalization.yaml` (in its `lean` folder) also states `license: "Apache-2.0"`. Some files carry their own Apache-2.0 header naming other authors (for example `OAI/NumberTheory/BSD/WeakBSD.lean`, "The Formal Conjectures Authors", marked as modified) |
 | Lean toolchain | `leanprover/lean4:v4.34.1` (`lean/lean-toolchain`); ours is `v4.36.0` |
 | mathlib pin | `d13f23b723b8a846827a245b89c10fc7d3f11612` (upstream `leanprover-community/mathlib4` URL in `lean/lake-manifest.json`, not a fork URL). Ours is `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. In our local mathlib checkout (not shallow) their commit is present, dated 2026-09-24, ours 2026-11-16; theirs is **not an ancestor** of ours and is on no local branch. Gap recorded, not closed |
 | other packages | the manifest lists 60 packages, among them `PrimeNumberTheoremAnd`, `StrongPNT`, `AINTLIB`, `ClassFieldTheory`, `carleson`, `elliptic-curves`, `heights`. They are fetched by Lake and are **not in the clone; they were not searched** |
-| file count | 250,033 files in the tree at this commit, 235,902 of them `.lean`; 235,179 under `lean/OAI/` (the brief's figure of about 23,600 is a tenfold undercount at this commit) |
+| file count | 250,033 files in the tree at this commit, 235,902 of them `.lean`; 235,179 under the release's `lean` folder, subfolder `OAI` (the brief's figure of about 23,600 is a tenfold undercount at this commit) |
 | what the repository says it is | its README describes a collection of manuscripts and Lean artifacts produced by an unreleased OpenAI model across many fields; its `history.md` entry of 19 December 2026 lists the four manuscripts on the Birch and Swinnerton-Dyer rank conjecture and related statements. These are OpenAI's claims; this survey takes no view on them |
 
 **Method.** A scanner of our own (kept in the session scratchpad, run with `python -I`, reading

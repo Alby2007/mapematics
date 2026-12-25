@@ -13475,3 +13475,21 @@ so Brief 108 stays in the roadmap of §59.6.
   bounds a remainder, and `wellFactorableLevel_obligation` stays open and assumed by no
   theorem. `H`, `3/11` and any count remain unclaimed. Formalising Iwaniec's combinatorics
   is not new mathematics.
+
+## §61 Brief 106: a survey of OpenAI's `openai/math` Lean release (records only)
+
+Brief 106 is a read-only side survey, recorded in `docs/openai_math_survey.md` (a brief working
+document): OpenAI's public repository `openai/math` at commit `25d68c0` was cloned into the
+gitignored `tmp/`, its Lean statements were read (nothing imported, built or run), and they were
+matched against the eight open inputs of `OBLIGATIONS_baseline.txt` and the Job 2 nodes of §59.5.
+The one declaration that implies an open input is `Ostmann.publishedAdditiveLargeSieve`, which,
+re-indexed, gives `largeSieve_obligation` (the `N + Q²` form, which no consumer of ours needs);
+for Job 2 the release has only an elementary `N^{3/4}` Kloosterman bound, Hasse's bound for
+elliptic curves and holomorphic weight-2 newforms: no Weil bound for Kloosterman sums, no
+Kuznetsov formula, no Deshouillers–Iwaniec bound, so the Job 2 costing of §59.5 (roughly 35–80
+briefs) is unchanged. The release's results are OpenAI's unrefereed claims; nothing here
+discharges an obligation. **Roadmap shift:** this survey took the number 106, so the §59.6
+roadmap items keep their content and move up by one: the main terms of the boxed weights are
+now Brief 107, the well-factorable linear sieve Brief 108, the mechanical generalisations of
+§59.2 Brief 109, and the numerics and assembly at `(3/11, 3/11)` Brief 110 (the Brief 105
+scoring file's "For Brief 106" item is Brief 107).
