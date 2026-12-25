@@ -194,4 +194,40 @@ def ResidualQ2Statement (G : Type u) [Group G] [Fintype G] : Prop :=
   ¬ Group.IsNilpotent G →
   psiRatio G ≤ 679 / 2623
 
+/-- **H_711_Theorem3.** Herzog, Longobardi and Maj, arXiv:1610.03669v1,
+Theorem 3 (p. 3): for `G` non-cyclic of order `n` with smallest prime
+divisor `q`, `ψ(G) < (1/(q−1))ψ(C_n)` — the strict bound, uniform in `q`
+**including `q = 2`** (where it degenerates to `ψ(G) < ψ(C_n)`).
+
+In ratio form: `ψ′(G) < 1/(q−1)`, the subtraction in `ℚ` after casting —
+no natural-subtraction truncation.  Strict, and not the `7/11` theorem.
+No parity hypothesis anywhere: even-order groups are in scope. -/
+def Hlm711Theorem3Statement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    psiRatio H < 1 / (((Fintype.card H).minFac : ℚ) - 1)
+
+/-- **H_711_Theorem1.** Herzog, Longobardi and Maj, arXiv:1610.03669v1,
+Theorem 1 (p. 2): for `G` non-cyclic of order `n`,
+`ψ(G) ≤ (7/11)ψ(C_n)` — the exact upper bound, best possible.
+
+In ratio form: `ψ′(G) ≤ 7/11`.  Inequality only — no equality
+classification exists in the source beyond the attainment family of
+Proposition 2, and nothing stronger is encoded here. -/
+def Hlm711Theorem1Statement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    psiRatio H ≤ 7 / 11
+
+/-- **H_711_Proposition2.** Herzog, Longobardi and Maj, arXiv:1610.03669v1,
+Proposition 2 (p. 2): for `n = 4k` with `k` odd, the group `C_{2k} × C₂`
+attains the `7/11` bound — `ψ(C_{2k} × C₂) = (7/11)ψ(C_n)` exactly.
+
+The odd positive integer `k` is parametrized as `2k+1` (so `2k` in the
+source notation is `2(2k+1)` here); this is the same quantification —
+`k = 1, 3, 5, …` in the source is `2·0+1, 2·1+1, 2·2+1, …` here — with
+the `NeZero` instances carried by construction rather than by hypothesis.
+Attainment **only**: nothing about uniqueness or classification is
+encoded, because none exists in the source. -/
+def Hlm711Proposition2Statement : Prop :=
+  ∀ k : ℕ, psiRatio (cyclicZMod (2 * (2 * k + 1)) × cyclicZMod 2) = 7 / 11
+
 end PsiQ2
