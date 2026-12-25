@@ -11438,3 +11438,78 @@ sieves on `{2p + 1}`; the switched sums stay at 1/2. No level up to 0.565, and n
 combination with `θ₁ = 1/2`, reaches it. The numerology matches Tao's pointer to *Opera de
 Cribro* §25.6 and the Bombieri–Friedlander–Iwaniec level `4/7`. That Friedlander–Iwaniec
 **use** this mechanism is not established from opened sources.
+
+### §51.3 Does it carry over to 2p + 1? (WS3)
+
+This takes each ingredient WS2 needs (levels `θ₁ = θ₂ ≈ 0.571`, `θ₃ = 1/2`) in turn.
+
+**1. The residue class: the decisive difference.**
+- **At level 1/2 (what the project has):** Bombieri–Vinogradov bounds
+  `Σ_{d ⩽ D} max_{(a,d)=1} |π(x; d, a) − π(x)/φ(d)|`. The maximum is over all classes, so
+  the form of the class is irrelevant. `d ∣ 2p + 1` means `p ≡ −2̄ (mod d)`, and that is
+  covered exactly as `p ≡ −2 (mod d)` is for `p + 2`. This is why the project's
+  `linearSieve_proved` route works for `{2p + 1}`. Its remainder hypothesis
+  (`LinearSieveHyp`, last clause) sums `|r_d|` in absolute value over `d ⩽ D`, which is
+  this kind of statement.
+- **Above level 1/2:** the one theorem located is Bombieri–Friedlander–Iwaniec, as stated
+  in Lichtman, arXiv:2109.02851v2, Theorem 2.2 and eq. (1.3). It needs:
+  - a **fixed** `a ∈ ℤ`, with the implied constant depending on `a`;
+  - `(q, a) = 1`;
+  - a **well-factorable** `λ`, so a signed weighted sum and not an absolute value;
+  - level `Q ⩽ x^{4/7−ε}`.
+- **For `p + 2`:** the class is `a = −2`, a fixed integer. The theorem applies directly
+  (our reading of the statement).
+- **For `2p + 1`:** the class is `a_d ≡ −2̄ (mod d)`, i.e. `a_d = (d − 1)/2` for odd `d`.
+  It is not a fixed integer: it grows with `d`. The theorem as stated in Lichtman does not
+  cover it. Equivalent forms:
+  - `2p ≡ −1 (mod d)`, a fixed class for the sequence `{2p}`;
+  - `p ≡ −1·2̄`, a class "`a/b`" with fixed `a = −1`, `b = 2`.
+- **Verdict on the class (our analysis, not from a source): unclear, probably a re-proof.**
+  The 2p + 1 case does not follow from the stated theorem by a change of variable, because
+  the class mod `d` is not a fixed integer. It would need either a version of the theorem
+  for classes `a·b̄` with fixed `a, b`, or a re-proof. *Opera de Cribro* Theorem 25.11
+  asserts the conclusion for every `ap + b = cs` (GLSU p. 408, Brief 92). That suggests
+  Friedlander–Iwaniec have such a form, but the book was not opened, and the suggestion is
+  not a proof of any step.
+
+**2. The lower and upper sieve themselves.** Above level 1/2 the remainder must be in
+Iwaniec's well-factorable form: the linear sieve weights are well-factorable, and the
+remainder is the signed sum against them. The opened statement is Matomäki–Shao Lemma A.1,
+citing *Opera de Cribro* Theorems 12.19–12.20 and Iwaniec, Acta Arith. 37 (1980). The
+project's linear sieve (`LinearSieveHyp`) asks for the absolute-value remainder, which
+cannot exceed level 1/2 for general sequences. So a **new sieve theorem** is needed in Lean:
+the linear sieve with well-factorable remainder. It is independent of `2p + 1`.
+
+**3. The singular series and local factors.** For `{2p + 1 : p ⩽ x}`:
+- `g(2) = 0`, since `2p + 1` is odd;
+- `g(q) = 1/(q − 1)` for odd `q`;
+- the same density as for `p + 2` away from 2.
+
+The project already uses these at level 1/2. Raising the level changes only the remainder
+input, not the densities or `V(z)` (our analysis). Nothing changes here.
+
+**4. The switched sums.**
+- **Level needed:** WS2 needs no raise here; `θ₃ = 1/2` suffices, with `M ⩾ 0.00096`
+  (R4).
+- **What exists:** the project's switched machinery (`SwitchedDistribution` and the
+  others, at level 1/2, proved from Siegel–Walfisz) is unchanged.
+- **The class here is fixed:** the switched sum sieves `(m − 1)/2` for `m = p₁p₂p₃`, so
+  `d ∣ (m − 1)/2` means `m ≡ 1 (mod 2d)`, a fixed integer class (our analysis). So even a
+  later raise of `θ₃` would not meet the class problem of item 1; it would meet the
+  different problem of a level above 1/2 for the bilinear sequence of triples. That is not
+  needed.
+- **The margin is very small (0.00096)** at `θ₃ = 1/2`. A Lean proof would need a very
+  tight constant comparison.
+
+**5. What [17] and [3, Theorem 25.11] imply.**
+- **What GLSU say (Brief 92):** GLSU (J. Number Theory 208 (2020), p. 408) state
+  Theorem 6 as "Chen, Friedlander–Iwaniec" and cite "[9, Thm. 25.11]", their \[9\] being
+  *Opera de Cribro*.
+- **Its hypotheses:** `a, c ⩾ 1`, `b ≠ 0`, `a, b, c` pairwise coprime, `2 ∣ abc`, and `t`
+  large in terms of `abc`.
+- **Its conclusion:** at least `W(abc)/(31c)·Bt/(log t)²` primes `p ⩽ t` with
+  `ap + b = cs`, `s` having at most two prime factors, each larger than `t^{3/11}`.
+- **Its proof:** GLSU give none and state no distribution input.
+- **What this implies:** the literature claims the result for `(2, 1, 1)`. Neither source
+  opened here shows how. The claim is not treated as a proof of the class step (item 1) or
+  of any other step.
