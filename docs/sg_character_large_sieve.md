@@ -13263,3 +13263,41 @@ from Maynard II and Lichtman 2023, whose inputs would have to be checked separat
   gives a level above ½ for all the pieces of `Λ`. **None identified.**
 - So **no partial discharge reaches `θ* = 289/500`**; Job 2 at that level needs the spectral
   input of item 4.
+
+### §59.6 Job 1: roadmap to `chenCount311_lower_of (H)` (WS6)
+
+The target is a count at factor size `X^{3/11}`, conditional on exactly one hypothesis,
+`wellFactorableLevel_obligation (289/500)`, with every other input the project already proves
+(Siegel–Walfisz-free endpoints as in Brief 102, the switched sums at level ½). Sizes are **our
+estimates** in Lean lines, from Briefs 77–82 (the Rosser sieve, about 6,000 lines over six briefs)
+and 97–102 (the general chain).
+
+| brief | content | size | depends on |
+|---|---|---|---|
+| 105 | **The interval weights.** Iwaniec's grid `𝒢 = {D^{ε²(1+η)^n}}`, the boxed Rosser weights with admissibility on the interval endpoints, the sandwich and the identity (Lemma 2 in boxed form), and **Lemma 1**: every admissible sequence splits into two with products `⩽ M`, `⩽ N`; hence the remainder is a sum of at most `exp(8ε^{−3})` forms `bilinearRemainder` with `IwaniecCoeff` coefficients | 1,200–2,000 | `RosserWeights.lean` |
+| 106 | **The main terms of the boxed weights** (Iwaniec §5): the comparison with the unboxed `G±` by the classes `A`–`D` of moduli, costing `O(ε³ + ε^{−6}K³e^L/log D)`, then `rosserG_upper_le`/`rosserG_lower_ge` give `V(z)(F(s) + E)` and `V(z)(f(s) − E)` for `z ⩽ D` | 1,500–2,500 | 105, `LinearSieveMain.lean` |
+| 107 | **The well-factorable linear sieve**: the fundamental-lemma pre-sifting at `u = D^{ε²}` (Iwaniec §4), the Buchstab step extending the lower bound to `z ⩽ D^{1/2}`, a conclusion `WellFactorableSieveConcl` in the form of `LinearSieveConcl` with the bilinear remainder; then the instance for `{2p + 1}`: `chenMainGen_lower` at a level parameter, from `wellFactorableLevel_obligation θ` | 1,500–2,500 | 105, 106, `FundamentalLemma.lean`, `WellFactorableHyp.lean` |
+| 108 | **The mechanical generalisations of §59.2**: `V₁(x^{1/6})/V₁(x^α) → 6α` for `α > 1/6`; the case `β = α` (`S₂ = 0`, `T₀ = 0`); the `j = 1` box for `α ⩽ 1/3`; the assembly without `α < β` | 300–600 | the general chain (independent of 105–107) |
+| 109 | **Numerics and assembly at `(3/11, 3/11)`**: a rigorous `f₀(θ/α)` at `s ≈ 2.116`, the `j = 1` grid at resolution `1/400` (25 columns, 494 cells), the margin `⩾ 1/200`, the exceptional set (empty at `β = α`), and `chenCount311_lower_of (h : wellFactorableLevel_obligation (289/500))`, with the `ω`-form and a consistency chain | 1,200–2,000 | 107, 108 |
+
+**Total: five briefs (four to seven), about 6,000–9,500 lines.** Order: 105 → 106 → 107 → 109,
+with 108 at any point before 109 (it is independent and could run alongside 105).
+
+**Decision points.**
+- *After 105:* whether Lemma 1's splitting meets `H`'s shape. `H` lets the hypothesis choose the
+  split `μ`, and Lemma 1 works for every `MN = D`, so it should; the coefficients must be
+  supported on odd squarefree `m | P(z)` (the project's prime set excludes 2), which
+  `IwaniecCoeff` already asks. If the boxed weights' support condition differs from `m < M`
+  (Iwaniec's is `⩽ M` on the interval products), `H` would be restated once, before anything
+  assumes it.
+- *After 106:* the size of the error `E`. Iwaniec's `E ≪ ε + ε^{−8}e^{K+L}(log D)^{−1/3}` is
+  `o(1)` but not explicit in the source; the project needs an explicit `ε`-term that fits the
+  margin's slack, which at `289/500` on the `1/400` grid is `0.00537 − 0.005 ≈ 0.0004` in
+  margin units. If the explicit constant is too large, the options are the `1/800` grid at the
+  same level (margin `0.00512` at `577/1000`; at `289/500` it is larger), a smaller budget (a
+  smaller `K`), or a higher `θ` in `H`.
+- *Before 109:* whether to state the final count with the full budget (constant equal to
+  Theorem 41's `K`) or a positive budget (level `23/40` suffices, smaller constant). Recommended:
+  the full budget at `289/500`, as §59.1.
+- *At any point:* nothing in Job 1 proves `H`. The headline will be conditional, the obligation
+  audit will list `wellFactorableLevel_obligation` as its premise, and its docstring must say so.
