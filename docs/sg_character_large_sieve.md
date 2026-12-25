@@ -13016,3 +13016,49 @@ stay at level ½. Against the levels the sources reach **for fixed classes** (§
 this design does not use; `10/17 ≈ 0.588` and `3/5` are above `θ*`, with room for
 `α ≈ 0.281` and `0.290`. So the needed level lies strictly between BFI's `4/7` and the levels of
 Maynard and Lichtman, and it is needed for the **lower** linear-sieve weights.
+
+### §59.2 The chain's side conditions at `α = β = 3/11` (WS2)
+
+Every side condition of the general chain (Briefs 97–102: `ChenParamsGen`, `ChenMainTermsGen`,
+`ChenSmallTermGen`, `SwitchedDistributionGen`, `SwitchedMassGen`, `SwitchedBVGen`,
+`SwitchedSieveGen`, `ChenAssemblyGen`, `ChenNumericsGen`, and the core `ChenWeight`), checked at
+`(α, β) = (3/11, 3/11)` with the levels of §59.1 (lower sieve `θ = 289/500 − 1/1000`, switched
+sums `499/1000`). The Lean statements read; the classification is **our analysis, not from a
+source**. Classes: **A**, an artefact of the parameters chosen, removable by a mechanical
+generalisation; **R**, a real limit of the argument at this `α`; **C**, a combinatorial limit in
+`ChenWeight.lean`.
+
+| condition | where it is used | at `(3/11, 3/11)` | class |
+|---|---|---|---|
+| `2 ⩽ θ/α ⩽ 6` with `θ = 499/1000` fixed | `chenMainGen_lower` (the lower sieve on `{2p+1}` at level `x^{0.499}`, `f₀` on `[2, 6]`) | **fails**: `0.499/(3/11) ≈ 1.83 < 2`, so `f(s) = 0` and level ½ gives nothing | **R at level ½**; removed only by `H` and the well-factorable sieve, with `θ` a parameter: at `θ = 0.577`, `s ≈ 2.116` ✓ |
+| `α ⩽ 1/6` | `V1_ratio_tendsto_gen` (`V₁(x^{1/6})/V₁(x^α) → 6α`), hence `switched_upper_normalisedGen`, `switchedSumGen_upper`, `dyadicWeightedGen_ge_quant`, `chenCountGen_lower_of` | **fails** (`3/11 > 1/6`) | **A**: the limit `6α` holds for every `α > 0` by Mertens; only the lemma `V1_ratio_tendsto` is stated for `a ⩽ b`. The switched sieve itself sifts at `x^{1/6}` independently of `α` |
+| `α < β` (strict) | `chenSmallGen_upper` (Riemann pieces of `S₂`), `dyadicWeightedGen_ge_quant`, `chenCountGen_lower_of` | **fails** at `β = α` | **A**: at `β = α`, `zGen = yGen` and `S2Gen = 0`; a case `β = α` with `S₂ = 0` replaces the pieces |
+| `α + β ⩽ 499/1000`; `ChenAdmissible.pieces`: `β ⩽ θ − α` | `chenSmallGen_upper` (each `S₂` piece needs `u = (θ − t)/α ⩾ 1`), `FuG_continuousOn` | **fails** (`6/11 > 0.499`) | **A, vacuous** at `β = α` (no `S₂`); for `β > α` it becomes `β ⩽ θ_upper − α`, a requirement on the upper level |
+| `θ ⩽ 6α` (`h6`) | `chenSmallGen_upper`, assembly | holds (`6α ≈ 1.64`) | — |
+| `1/10 ⩽ α` | `zGen_facts`, `correction_eventuallyGen`, `switchedDistributionGen_of_siegelWalfisz`, `switched_upperGen` | holds | — |
+| `α ⩽ β`, `2/5 ⩽ α + β` | `switchedAlpha_supportGen`, `switchedDistributionGen_proved` (window convolution), `rpow_two_fifths_le_zGen_mul_yGen` | hold (`α + β = 6/11`) | — |
+| `1/4 ⩽ β ⩽ 1995/6000` (and `β ⩽ 17/50`) | `switchedWGen_ge_gen`, `box_mem_zero_gen`, `box_mem_one_gen` | hold (`3/11 ≈ 0.273`) | — |
+| `α ⩽ 1/5` | `box_mem_zero_gen`, `box_mem_one_gen`, `switchedWGen_ge_gen` (the lower bound `W_j ⩾ c·x/log x` from Brief 75's fixed boxes) | **fails** | **A**. For `j = 1` the box `[x^{1995/6000}, x^{1996/6000}) × [x^{1997/6000}, x^{2002/6000})` still lies in `T₁`: `α ⩽ 1/5` is used only to put the third prime above `x^α`, which holds for `α ⩽ 1/3`. For `j = 0`, `T₀` is empty at `β = α`, so `W₀ = 0`, the lower bound is false, but `T₀ = 0` and the switched bound for `j = 0` is trivial; a case split replaces it |
+| `β ⩽ 1/3`, `201/200 ⩽ α + 3β` | `ChenAdmissible`, `NS_lt_zGen_mul_yGen_cubeGen` | hold (`α + 3β = 12/11`) | — |
+| grid boxes `a + b ⩽ 7/10` | `switchedWGen_le_gridCol` (the third prime stays above `x^{0.3}`) | hold for the `j = 1` grid at `(3/11, 3/11)` (checked by `frontier.check_boxes` in §59.1) | — |
+| switched level `0.499`, sifting at `x^{1/6}`, `u = 2.994` | `linearSieveHyp_switchedGen`, `switched_upperGen` | unchanged; the switched side stays at level ½ | — |
+| core: `z ⩽ y`, `N < z·y³`, no `q² | m` for `q ∈ [z, y)` | `chenWeight2_pos_isAlmostPrime` | `z = y` ✓; `4·3/11 = 12/11 > 1` ✓ (eventually, `NS_lt_zGen_mul_yGen_cubeGen`); the square-free condition is vacuous (`[z, y)` empty), and the exceptional set `dyadicExcGen` is empty | **C: none** |
+| Iwaniec's range `2 ⩽ z ⩽ D^{1/2}` | the well-factorable sieve of Job 1 | `x^{3/11} ⩽ x^{0.2885}` ✓ | — |
+
+**No real limit at `α = 3/11` other than the level.** The switched sieve's level `x^{1/6}` and the
+window convolution's ranges are not binding at `(3/11, 3/11)`: the switched distribution theorem
+needs only `1/10 ⩽ α ⩽ β` and `2/5 ⩽ α + β`, and the grid's `a + b ⩽ 7/10` holds. The
+combinatorial core applies with `z = y`.
+
+**Conclusion of WS2: the generalisations Job 1 needs** (sizes are our estimates, in Lean lines):
+1. *The lower sieve on `{2p + 1}` at a level parameter `θ > 1/2`*, from `H` through the
+   well-factorable sieve (Job 1's main piece, §59.6).
+2. *`V₁(x^{1/6})/V₁(x^α) → 6α` for `α > 1/6`*: one lemma variant of `V1_ratio_tendsto`,
+   30–60 lines, and the `hα6` hypotheses dropped from the switched and assembly statements.
+3. *The case `β = α`*: `S2Gen α α = 0`, `T₀ = 0`, and an assembly variant without `α < β`,
+   `α + β ⩽ θ`, or the `j = 0` box: 100–200 lines.
+4. *The `j = 1` lower bound for `α ⩽ 1/3`*: `box_mem_one_gen` restated with `α ⩽ 1/3`,
+   about 40 lines.
+5. *The numerics at `(3/11, 3/11)`*: a rigorous `f₀(θ/α)` at `s ≈ 2.116` (the branch
+   `log(s − 1)/s`) and the `j = 1` grid at resolution `1/400`, which has 25 columns and 494 cells
+   (`frontier.lean_lines` estimate: 350 lines).
