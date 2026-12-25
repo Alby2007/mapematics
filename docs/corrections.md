@@ -558,3 +558,16 @@ Points about the paper, for the reviewer. Paper v49 is not edited by the builder
   `dyadicWeighted_ge_quant_proved`, `dyadicWeighted_sub_exc_le` and
   `exists_prime_almostPrime_two_mul_add_one_of_chenCount`. The fidelity map already maps
   the count to Theorem 41 as a consequence.
+
+## 2026-12-25 — Brief 96: reference [18] of the paper (v52)
+
+Paper v52's reference 18 reads "J. Théor. Nombres Bordeaux 18 (2006), 147–187". The page
+range is wrong. The journal's record on Numdam
+(`https://www.numdam.org/articles/10.5802/jtnb.538/`, opened 2026-12-25) gives:
+
+> B. Green and T. Tao, Restriction theory of the Selberg sieve, with applications,
+> J. Théor. Nombres Bordeaux 18 (2006), no. 1, 147–182. DOI 10.5802/jtnb.538.
+
+Authors, title, volume and year are correct. The end page is 182, not 187. The arXiv
+listing (math/0405581v2) says only "to appear" and gives no page range. For the reviewer
+to apply; the builder does not edit the paper.
