@@ -11329,3 +11329,39 @@ is used.
   Nathanson, Chapter 10). Failing that, run a records-only evidence computation of route
   (b)'s constant before any Lean.
 - **The decision to start is Alby's.**
+
+## §51 Brief 96: what gives 3/11, and does it carry over to 2p + 1?
+
+### §51.1 The expositions, tabulated (WS1)
+
+`z` is the sifting level, `y` the end of the small-prime range of the weight, and `D` the
+sieve level. Every row was opened on 2026-12-25 unless it says otherwise.
+
+| source (opened at) | problem | `z` | `y` | `D` and remainder input | weight | factor size stated | 3/11? |
+|---|---|---|---|---|---|---|---|
+| Tao, *254A Supplement 5: the linear sieve and Chen's theorem* (blog, 29 Jan 2015), §3 | `p + 2` | `x^{1/8}` | `x^{1/3}` | `D = x^{1/2−ε}`. Bombieri–Vinogradov (his Notes 3, Thm 17) for `A₁` and `A_{2,p}`; the general Bombieri–Vinogradov (Notes 3, Thm 16) with Siegel–Walfisz for the switched sum `A₃`, upper sieve at sifting level `D^{1/(1+ε)}` | Chen's: `1 − ½Σ_{p ⩽ x^{1/3}} 1_{p∣n} − ½Σ 1_{n = p₁p₂p₃}` (his Lemma 11) | "each of which is at least `p^{1/8}`" (§3) | in the **comments**: Tao's reply of 10 July 2019 says that §25.6 of Friedlander–Iwaniec allows `z` as large as `x^{3/11}`. No mechanism is given. An anonymous comment proposes `z = x^{1/k}` with `k ≈ 7.585` for the same argument. That is evidence only, not checked |
+| R. Baxter, "Chen's Theorem", Columbia, Spring 2024 (`math.berkeley.edu/~avizeff/additive/talk_19.pdf`), pp. 1–3 (text extracted only from pp. 1–3) | Goldbach, `N = p + P₂` | `N^{1/8}` (eq. (1)) | `N^{1/3}` (eq. (2)) | not reached in the extracted pages | `1 − ½Σ_{z ⩽ q < y} k − ½Σ_{z ⩽ p₁ < y ⩽ p₂ ⩽ p₃}` (eq. (3)); Theorem 3 is the Chen-type lower bound | none in pp. 1–3 | not in pp. 1–3 |
+| Bordignon–Johnston–Starichkova, arXiv:2207.09452v6, §5 eq. (104), Lemma 37 (read through the arXiv HTML; §§6–11 not read) | Goldbach, explicit | `N^{1/8}` | `N^{1/3}` | explicit distribution in progressions at level about 1/2 (§4, Lemmas 35–36); no well-factorable form and no level above 1/2 in the parts read | Nathanson's Theorem 10.2 form (Lemma 37) | none in the parts read | not in the parts read |
+| Matomäki–Shao, arXiv:1512.03213v2 (Compositio 153 (2017) 1220–1256), Hypothesis 6.3, Theorem 6.4, Appendix A, Lemma A.1 | linear forms | `x^{1/10}` | `x^{1/3−ε}` | `x^{1/2−ε}` with **well-factorable** weights. Lemma A.1 is the linear sieve with Iwaniec's well-factorable error term (Acta Arith. 37 (1980)), cited from *Opera de Cribro* Theorems 12.19–12.20 | Chen's, in general form | prime factors `⩾ x^{1/10}` (Theorem 6.4) | no |
+| Halberstam, Astérisque 24–25 (1975), pp. 281–282 (Brief 94) | Goldbach and `p + 2` | `x^{1/10}` | `x^{1/3}` | Bombieri–Vinogradov at level 1/2 | `1 − ½Σ − ½ΣΣ` | none stated | no |
+| Green–Tao, arXiv:math/0405581v2, §6 (Brief 95); J. Théor. Nombres Bordeaux 18 (2006) 147–182 | `p + 2` | — | — | — | — | `p₁, p₂ > p^{3/11}`, attributed to Iwaniec's 1996 Rutgers notes | yes, attribution only |
+| Lichtman, arXiv:2109.02851v2, §1 eq. (1.3) and Theorem 2.2 | twin-prime upper bound, not Chen | — | — | states the Bombieri–Friedlander–Iwaniec theorem (their \[2, Theorem 10\]). For a **fixed** `a ∈ ℤ` and a well-factorable `λ` of level `Q ⩽ x^{4/7−ε}`, the `λ`-weighted sum over `q ⩽ Q`, `(q, a) = 1`, of `π(x; q, a) − π(x)/φ(q)` is `≪_{a,A,ε} x/(log x)^A`. Also Maynard `x^{7/12}` and his own `x^{10/17}` for modified weights | — | — | no |
+
+**Tried and not opened:**
+- Motohashi, *Sieve methods and prime number theory*, TIFR Lectures 72: the URL
+  `www.math.tifr.res.in/~publ/ln/tifr72.pdf` failed its certificate check, and
+  `mathweb.tifr.res.in/~publ/ln/tifr72.pdf` returned 404;
+- Iwaniec, *Sieve methods*, Rutgers 1996: no copy found;
+- Nathanson, *Additive Number Theory: The Classical Bases*, Chapter 10: not open;
+- Friedlander–Iwaniec, *Opera de Cribro*, §25.6 and Theorem 25.11: not open;
+- Bombieri–Friedlander–Iwaniec (Acta Math. 156 (1986)), and Iwaniec, Acta Arith. 37
+  (1980): not opened. They are cited above only as their statements appear in Lichtman and
+  Matomäki–Shao.
+
+**What WS1 establishes:**
+- Every exposition opened that gives a mechanism runs at level 1/2. With Bombieri–Vinogradov
+  or its well-factorable form, the sifting level is `x^{1/8}` (Tao, Baxter,
+  Bordignon–Johnston–Starichkova) or `x^{1/10}` (Halberstam, Matomäki–Shao).
+- The one pointer to 3/11 with a location is Tao's comment: *Opera de Cribro* §25.6, which
+  was not opened.
+- No opened source shows the mechanism behind 3/11.
