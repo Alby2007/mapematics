@@ -16,7 +16,11 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 102**, the last two steps at level `½`:
+The latest frozen brief is **Brief 103**, records only: no opened distribution theorem above
+level `½` covers the class `−2̄ (mod q)` that `q ∣ 2p + 1` imposes; `3/11` does not survive grid
+densities at levels `(4/7, 4/7, 1/2)`; and the route needs the Deshouillers–Iwaniec bounds,
+beyond mathlib (notes §58). Its local tag is `brief-103`. Before it, **Brief 102**, the last two
+steps at level `½`:
 `chenCount1396_lower`, with no premises, gives for all large `X` at least `K·X/(log X)²`
 primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least
 `X^{13/96}`, with the same `K = vConst·2e^γ/1600`; `chenCount8b_lower` gives the `X^{1/8}`
