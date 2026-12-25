@@ -112,6 +112,8 @@ In brief:
   Brief 101, records only, maps how far past `X^{1/8}` the current weight could go (about
   `X^{0.135}` with the same constant, by interval computation, not in Lean), and claims no
   larger exponent (notes §56).
+  Brief 102 proves the counts `chenCount1396_lower` (factor size `X^{13/96}`, the same
+  constant) and `chenCount8b_lower` (`X^{1/8}`, constant `(3/2)·K`), with no premises (notes §57).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

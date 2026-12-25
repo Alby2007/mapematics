@@ -226,6 +226,17 @@ sums; none is a distribution estimate.
   `x^{13/96}` with one new cover lemma. Any positive constant stops below `x^{0.149}`. Among
   the weights of Chen's shape that the Lean combinatorial core supports, none passes
   `x^{0.158}`. No exponent above `1/8` is claimed.
+  Brief 102 proves the assembly for general exponents with the margin budget `c` as a
+  parameter (`chenCountGen_lower_of`, constant `(c/(1/100))·K`) and takes the last two steps
+  at level `½`. `chenCount1396_lower`, with no premises, gives for all large `X` at least
+  `K·X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of
+  `2p + 1` at least `X^{13/96}`, with Theorem 41's `K`. `chenCount8b_lower` (no premises)
+  gives the `X^{1/8}` count with `(3/2)·K`, from `β = 147/500`. Both statements write the
+  size condition out; the margins and density grids are proved in Lean from rational tables,
+  and the thresholds are ineffective. The chain `chenCount1396 ⩽ chenCount8 ⩽ … ⩽ chenCount`
+  and the Brief 90 endpoint are re-derived (notes §57). The level-`½` work on this weighting
+  ends here (ceiling below `x^{0.158}`, notes §56); no exponent above `13/96` is claimed,
+  and the literature's `t^{3/11}` is not reached.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

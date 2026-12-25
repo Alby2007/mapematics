@@ -12374,3 +12374,119 @@ A side option, cheaper than (a): re-instance `1/8` with `β = 147/500`. That giv
 | `tools/chen_exponent/weights.py` | 78 |
 
 No Lean file changed.
+
+## §57 Brief 102: the last two steps at level ½ (`X^{13/96}` with the same `K`, `X^{1/8}` with `(3/2)·K`)
+
+**Conclusion.** Chen's assembly is proved for general exponents `(α, β)` with the margin
+budget `c` as a parameter (`chenCountGen_lower_of`, conditional on the linear sieve and
+Siegel–Walfisz, both proved in the library); the count it gives has constant
+`(c/(1/100))·K`, `K = vConst·2e^γ/1600`. Two instances follow with no premises:
+
+> `chenCount1396_lower`: for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]`
+> have `2p + 1` with at most two prime factors counted with multiplicity, every prime factor
+> `r` of `2p + 1` satisfying `X^{13/96} ⩽ r`; `K` is Theorem 41's constant.
+>
+> `chenCount8b_lower`: the same with `X^{1/8}` and constant `K₈′ = (3/2)·K`
+> (`c₈′ = 3/200` in doubled units, `3/400` in margin units); the counted set is that of
+> `chenCount8_lower`, whose constant is `K`.
+
+The level-`½` work on this weighting ends here. Brief 101 found the ceiling for Chen's
+coefficients, and for any coefficients the combinatorial core of Theorem 17 accepts, below
+`x^{0.158}` (notes §56.2), and `13/96 ≈ 0.1354` is the largest exponent that keeps the full
+budget at grid resolution `1/400` (notes §56.1). Further steps would trade the constant for a
+little exponent (option (b) of §56.3), or need a level above `½` (option (d)). The
+literature's `t^{3/11}` is not reached. Nothing here is new: this is Chen's argument,
+formalised at other parameters. Nothing here concerns `2p + 1` prime; the Sophie Germain
+conjecture remains open. All thresholds are ineffective (Siegel–Walfisz, hence Siegel's
+theorem).
+
+No frozen file and no existing theorem is edited; every new declaration is in a new file.
+
+### §57.1 The general assembly (WS1, `ChenAssemblyGen.lean`)
+
+- `dyadicSupportGen α x`, `dyadicWeightedGen α β x` and `dyadicWeightedGen_ge`
+  (`2S₁ − S₂ − T₀ − 2T₁ ⩽ Σ w`), the proof of Brief 100's decomposition at general exponents.
+- `NS_lt_zGen_mul_yGen_cubeGen`: `4x + 3 < z·y³` eventually, from `201/200 ⩽ α + 3β`.
+- The exceptional set `dyadicExcGen` with `card_dyadicExcGen_le` and `excGen_small`
+  (unconditional), and the counting lemma `dyadicWeightedGen_sub_exc_le`.
+- `dyadicWeightedGen_ge_quant`: with densities `D` bounding the switched masses and a margin
+  `c + 2·(6α·F₀(2.994)·(½D₀ + D₁)) ⩽ 2f₀(θ/α) − ∫_α^β F₀((θ − t)/α)/t dt`, eventually
+  `Σ w ⩾ vConst·E·c/4 · x/(log x)²`. The η split is `c/4` on the sieve side and `c/8` on
+  each switched sum.
+- `chenCountGen_lower_of`, under the side conditions `1/10 ⩽ α < β`, `α ⩽ 1/6`,
+  `2/5 ⩽ α + β ⩽ 499/1000`, `499/1000 ⩽ 6α`, `1/4 ⩽ β ⩽ 1995/6000`, `201/200 ⩽ α + 3β`.
+  **Proportionality:** the constant is `(c/(1/100))·K`, so the full budget `c = 1/100`
+  (doubled) gives `K` exactly.
+- **Consistency:** `chenCount8_lower_of_gen` re-derives Brief 100's `chenCount8_lower_of`
+  from the general theorem at `(1/8, 3/10, c = 1/100)` with Brief 99's grids; Brief 100's
+  theorem is kept.
+
+### §57.2 `X^{13/96}` (WS2)
+
+- **Shared numerics (`ChenNumericsGen.lean`):** the cover threshold `2001/2000`
+  (`eventually_four_mul_add_three_lt_tc`, `four_mul_add_three_lt_of_tc`), the closed form of
+  the `S₂` integral for `θ/4 ⩽ α ⩽ β < θ` (`chenS2_integral_eq`), and the `δ₁`, `δ₂`
+  integrands for general `β` with continuity and step bounds.
+- **The exact margin:** `chenMargin1396_ge : 1/200 ⩽ chenMarginGen (13/96) (29/100) (1/1000)`,
+  from 40- and 10-step rational tables (lower bound `0.005508`; interval value `≈ 0.00762`).
+  `θ/α = 5988/1625 ∈ [2, 4]`; `(θ − t)/α ∈ [1.54, 2.69]` on `[α, β]`.
+- **The grids (`SwitchedGrid1396.lean`), resolution `1/400`:** `T₁` columns
+  `max(13/96, (54 + i)/400)`, `i < 62`, rows `min((116 + k)/400, (2001/2000 − aᵢ)/2)`;
+  `T₂` columns `min((116 + i)/400, 2001/6000)`, `i < 18`, rows from each column's own
+  `aᵢ`. Every last row ends exactly at the cover bound, so one generic lemma covers each
+  column; `a + b ⩽ 7/10` on every box. Grid sums `0.53951448… ⩽ D₀ = 2697573/5000000` and
+  `0.04159843… ⩽ D₁ = 83197/2000000`, one `norm_num` lemma per column.
+- **The grid margin:** `chenMarginD1396_ge`, at least `1/100` in doubled units (`1/200` in
+  margin units), against the evidence value `0.005074` (single units): the full budget, so
+  `K` is unchanged. Brief 101's per-column exact last rows were essential; rows snapped to
+  the grid would give only `0.00342`.
+- **The count (`ChenCount1396.lean`):** `chenCount1396_lower` (no premises), its
+  conditional form, `chenCount1396_lower_omega` (`IsAlmostPrime` unfolded) and the named
+  count with `chenCount1396_eq`.
+
+### §57.3 `X^{1/8}` with `β = 147/500` (WS3)
+
+- **Evidence first** (`tools/chen_exponent/grids102.py`): grid margin `0.0151823` in doubled
+  units with the frozen threshold `201/200`; exact margin lower bound `0.010191` (single).
+- `chenMargin8b_ge : 1/100 ⩽ chenMarginGen (1/8) (147/500) (1/1000)` (interval value
+  `≈ 0.0122`).
+- **The grids (`SwitchedGrid8b.lean`):** `T₁` columns `min((50 + i)/400, 147/500)`, `i < 68`,
+  rows `min(max(147/500, (117 + k)/400), (201/200 − aᵢ)/2)`; `T₂` columns
+  `max(147/500, (117 + i)/400)`, `i < 17`, rows from the column's own `aᵢ`. Grid sums
+  `0.60082645… ⩽ D₀ = 1201653/2000000` and `0.03696895… ⩽ D₁ = 36969/1000000`.
+- **The proved budget:** `chenMarginD8b_ge` with `c₈′ = 3/200` in doubled units (`3/400` in
+  margin units), as expected.
+- **The count (`ChenCount8b.lean`):** `chenCount8b_lower` with constant
+  `3/2·(vConst·2e^γ/1600)`, written out; `chenCount8b_lower_omega`; the ratio
+  `chenCount8b_const_ratio` (`(3/200)/(1/100) = 3/2`); and `chenCount8_lower_of_8b`,
+  Brief 100's statement as a corollary.
+
+### §57.4 The chain (WS4, `ChenChain1396.lean`)
+
+- `chenCount1396_le_chenCount8` for `X ⩾ 1`, and `chenCount1396_chain`:
+  `chenCount1396 ⩽ chenCount8 ⩽ chenCountExp2 ⩽ chenCountExp ⩽ chenCountRough ⩽ chenCount`.
+- `chenCount8_lower_of_1396` and `chenCount_plain_lower_of_1396`: the earlier counts with
+  constant `K` from the new count.
+- `exists_prime_almostPrime_two_mul_add_one_of_chenCount1396`: the Brief 90 endpoint
+  re-derived. The earlier theorems are kept.
+- **Sanity:** `SanityChen1396.lean` proves `chenCount1396 10 = 3`, where
+  `10^{13/96} ⩽ 10^{1/7} ⩽ 2` makes the size condition automatic.
+
+### §57.5 Size
+
+| File | Lines |
+|---|---|
+| `ChenAssemblyGen.lean` | 587 |
+| `ChenNumericsGen.lean` | 213 |
+| `ChenMargin1396.lean` | 541 |
+| `SwitchedGrid1396.lean` | 830 |
+| `ChenCount1396.lean` | 114 |
+| `ChenMargin8b.lean` | 541 |
+| `SwitchedGrid8b.lean` | 856 |
+| `ChenCount8b.lean` | 135 |
+| `ChenChain1396.lean` | 94 |
+| `SanityChen1396.lean` | 58 |
+| **Total** | **3,969** |
+
+Under the brief's stop line of about 4,500. The margin and grid files are generated by
+`tools/chen_exponent/grids102.py` from exact rationals and re-checked by `norm_num`.

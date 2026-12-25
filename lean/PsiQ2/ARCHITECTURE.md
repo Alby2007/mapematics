@@ -741,6 +741,31 @@ file. None edits a frozen file.
 - `SanityChen8.lean` pins `chenCount8 10 = 3`.
 - `Audit/ObligationAuditBrief100.lean` lists the new headlines.
 
+Brief 102 adds nine files and one sanity file. None edits a frozen file.
+- `SophieGermain/LowerBound/ChenAssemblyGen.lean`: the assembly for general `(α, β)` with
+  the margin budget as a parameter: `dyadicWeightedGen_ge`, the exceptional set
+  `dyadicExcGen` (unconditional), `dyadicWeightedGen_ge_quant`, `chenCountGen_lower_of`
+  (conditional on the linear sieve and Siegel–Walfisz; constant `(c/(1/100))·K`), and
+  `chenCount8_lower_of_gen`, Brief 100's conditional count re-derived.
+- `SophieGermain/LowerBound/ChenNumericsGen.lean` (unconditional): the cover threshold
+  `2001/2000`, the closed form of the `S₂` integral, and the `δ₁`, `δ₂` integrands for
+  general `β`.
+- `SophieGermain/LowerBound/ChenMargin1396.lean`, `ChenMargin8b.lean` (unconditional,
+  generated tables): `chenMargin1396_ge` and `chenMargin8b_ge`.
+- `SophieGermain/LowerBound/SwitchedGrid1396.lean`, `SwitchedGrid8b.lean`: the density grids
+  at resolution `1/400` with per-column `T₂` rows, the covers, the masses (conditional on
+  Siegel–Walfisz, with `_proved` forms), and the grid margins `chenMarginD1396_ge`
+  (budget `1/100`, doubled) and `chenMarginD8b_ge` (`3/200`).
+- `SophieGermain/LowerBound/ChenCount1396.lean`: `chenCount1396_lower_of`, the headline
+  `chenCount1396_lower` (factor size `X^{13/96}`, constant `K`), `chenCount1396_lower_omega`
+  and `chenCount1396` with `chenCount1396_eq`.
+- `SophieGermain/LowerBound/ChenCount8b.lean`: `chenCount8b_lower` (factor size `X^{1/8}`,
+  constant `(3/2)·K`), its `_omega` form, the ratio, and `chenCount8_lower_of_8b`.
+- `SophieGermain/LowerBound/ChenChain1396.lean`: `chenCount1396_chain`, the earlier counts
+  with constant `K`, and the Brief 90 endpoint re-derived.
+- `SanityChen1396.lean` pins `chenCount1396 10 = 3`.
+- `Audit/ObligationAuditBrief102.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
