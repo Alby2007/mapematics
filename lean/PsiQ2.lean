@@ -32,6 +32,7 @@ import PsiQ2.General.HLMStructuralGlueQ
 import PsiQ2.General.HLMPropositionDQgt3
 import PsiQ2.General.HLMCorollaryB
 import PsiQ2.General.HLM711Arithmetic
+import PsiQ2.General.HLM711Structural
 import PsiQ2.General.HLMCorollary2
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.HypothesesV4
