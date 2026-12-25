@@ -43,3 +43,24 @@ The levels are hypotheses about inputs, not facts. Nothing here is checked by Le
   `1/200`, `1/400`, `1/800`, with shared rows and with rows that start at each column's
   `aᵢ`. The densities and the margin are mpmath quadrature. It checks itself against the
   frozen sums at `(1/10, 997/3000)`. Supports §53.5.
+
+## Brief 101: the exponent frontier
+
+These scripts support §56 of `docs/sg_character_large_sieve.md`.
+
+- `frontier.py` generalises `grid8_evidence.py` to any admissible `(α, β)`.
+  - It builds the two switched-density grids with per-column rows. Uniform and geometric
+    grids are both available, and the last row of each column ends exactly at the cover bound.
+  - It reproduces `SwitchedGrid8.lean`'s sums exactly at `(1/8, 3/10)`, resolution `1/400`.
+  - **Rigorous by interval computation:**
+    - the exact margin `chenMarginGen α β (1/1000)`, from closed forms on the simple branches
+      and monotone enclosures of `δ₁` and `δ₂`;
+    - the grid sums, as interval sums;
+    - the margin computed with the grid sums.
+  - **Evidence:** the searches for β and the scan over α (floating point).
+  - It runs in about two minutes: `python3 tools/chen_exponent/frontier.py`.
+- `weights.py` (WS2) tests Chen's weight with free coefficients against the constraint
+  that the Lean combinatorial core imposes. It gives rigorous upper bounds over all
+  admissible β and coefficients.
+
+Nothing here is checked by Lean.
