@@ -13118,3 +13118,76 @@ no headline changes, since no theorem assumes it). `docs/STATUS.md`'s registry h
 **Docstrings** state what `H` is, its source (Iwaniec 1980, Theorem 1, p. 309), why it is
 plausible (the fixed-class analogues BFI I Theorem 10, Maynard II Theorems 1.1–1.2, Lichtman 2023
 Proposition 6.6), and that **no proof is known to us for the class `−2̄ (mod q)`**.
+
+### §59.4 The class `−2̄ (mod q)` (WS4; our analysis, not from a source)
+
+Everything in this subsection is **our analysis, not from a source**, apart from the citations of
+what BFI I and Maynard II say, which repeat §58.1–§58.2. The algebraic identities were checked
+numerically by `tmp/b104/scripts/kloost.py` (scratch, not committed): 12122 cases, odd
+`q < 60`, `|m|, |n| ⩽ 6`, `|u| < 40`, no failure. A numerical check is not a proof; each
+identity also has the short proof given.
+
+**1. The class.** For odd `q`, `q | 2p + 1` iff `2p ≡ −1 (mod q)` iff `p ≡ −2̄ (mod q)`, and
+`−2̄ ≡ (q − 1)/2 (mod q)`, since `2·(q − 1)/2 = q − 1`. Also `2̄ ≡ (q + 1)/2`.
+
+**2. Kloosterman sums.**
+- *The phase.* For every integer `u`, `e(2̄u/q) = (−1)^u · e(u/(2q))`, because
+  `2̄u/q ≡ (q + 1)u/(2q) = u/2 + u/(2q) (mod 1)`. The right side is `q`-periodic in `u`, since
+  replacing `u` by `u + q` multiplies both factors by `−1` (`q` odd).
+- *Twisted multiplicativity at `2q`.* For odd `q`, `S(a, b; 2q) = S(a, b; 2)·S(a·2̄, b·2̄; q)`
+  with `S(a, b; 2) = e((a + b)/2) = (−1)^{a+b}` (the Chinese remainder theorem on
+  `x mod 2q ↔ (x mod 2, x mod q)`; the inverse of `q` mod 2 is 1).
+- *Hence*, with `c = 2`: `S(2̄m, n; q) = S(2̄m, 2̄·(2n); q) = (−1)^{m+2n} S(m, 2n; 2q)`, i.e.
+  **`S(2̄m, n; q) = (−1)^m · S(m, 2n; 2q)`**. Together with `S(c̄m, n; q) = S(m, c̄n; q)`, a
+  Kloosterman sum carrying the class `−2̄` becomes a Kloosterman sum **to modulus `2q` with
+  entries `(m, 2n)` independent of `q`, times the fixed character `(−1)^m` mod 2**. Splitting
+  `m` by parity, `(−1)^m S(m, 2n; 2q)` is `S(2m′, 2n; 2q)` on even `m = 2m′` and
+  `−S(m, 2n; 2q)` on odd `m`: two fixed-coefficient sums, each over a residue class of `m` mod 2.
+- *The same works for any fixed dilation* `b` coprime to `q` (the class `−b̄`), with modulus
+  `bq` and a character mod `b`.
+
+**3. Where a BFI-type proof uses the fixed class**, as opened (§58.1–§58.2). In BFI I §3
+(pp. 214–216) the congruence `mn ≡ a (mod qr)` is detected after Cauchy's inequality in `m`;
+Poisson summation in `m` produces phases with `a` in the numerator (displayed in Maynard II's
+outline, p. 4), and the resulting sums of Kloosterman sums go to the Deshouillers–Iwaniec bound
+(BFI I Lemma 1, p. 210, citing Deshouillers–Iwaniec Theorem 12), whose bound grows with the
+numerator (Maynard I p. 2, Maynard III p. 2). With step 2:
+- the class `−2̄` enters only through phases `e(−2̄·u/qr)` (for odd `qr`), which become
+  `(−1)^u e(−u/(2qr))`: a **fixed numerator** over the modulus `2qr`, times a character mod 2
+  in the integer variable `u`;
+- equivalently, the congruence `mn ≡ −2̄ (mod qr)` is `(2m)n ≡ −1 (mod qr)`. In the bilinear
+  pieces the 2 is absorbed in the coefficient that Cauchy's inequality removes; in a smooth
+  variable it becomes the condition `n ≡ 0 (mod 2)`, which Poisson summation handles together
+  with the class mod `qr` by the Chinese remainder theorem, at modulus `2qr`;
+- in both readings the sums fed to Deshouillers–Iwaniec would have **fixed coefficients**
+  (numerator `±1` or `±2`), moduli multiplied by 2 (ranges unchanged up to a factor 2), and one
+  extra congruence mod 2 on a summation variable, i.e. a sum over `Γ₀`-type levels multiplied by 2.
+
+Whether that is the form those bounds accept **cannot be checked here**: the
+Deshouillers–Iwaniec paper (Invent. Math. 70 (1982)) was not opened, so its Theorem 12's exact
+hypotheses (the level, the shape of the coefficient sequences, whether a congruence on the
+dual variable is allowed) are not known to us at the page.
+
+**4. The alternative `{2p}` in the class `−1`.** The sequence is `Λ(n/2)·1_{2 | n}`, in the class
+`n ≡ −1 (mod q)` for odd `q`. Heath-Brown's identity (BFI I Lemma 5, p. 211) writes `Λ` as a
+combination of convolutions `μ ∗ ⋯ ∗ μ ∗ 1 ∗ ⋯ ∗ 1 ∗ log`; for `n = 2k` the 2 must be attached to
+one factor of `k`:
+- *bilinear (type II) ranges:* attach the 2 to the coefficient removed by Cauchy's inequality
+  (`α_m`, used only through `‖α‖`, BFI I pp. 214–215); the form keeps the class `−1` and
+  `|α| ⩽ 1` with support on even `m`. **Survives**, as recorded in §58.2;
+- *type I ranges (a long smooth variable):* the smooth variable runs over even integers, a
+  smooth sum on a progression mod 2; Poisson summation at modulus `2q` (Chinese remainder
+  theorem) gives the twisted sums of step 2. **Survives in form**, subject to the
+  Deshouillers–Iwaniec point above;
+- *the all-smooth special cases* (BFI I §§11–14, "Special case I–IV", which the OCR of §58.1
+  renders only partly): the same mechanism applies to each smooth variable, but these cases
+  use the most specialised estimates of the paper, and they were not read in a reliable text.
+  **Not settled.**
+
+**Conclusion of WS4: not settled.** By our analysis, at the level of Kloosterman sums the class
+`−2̄` **does** reduce to fixed-coefficient sums: `S(2̄m, n; q) = (−1)^m S(m, 2n; 2q)`, a fixed
+numerator at modulus `2q` with a character mod 2, and the same mechanism carries the dilation
+`{2p}` through every piece of Heath-Brown's identity. What is not settled is whether the
+Deshouillers–Iwaniec theorems accept the resulting sums (modulus doubled, a congruence mod 2 on
+a dual variable), and whether BFI's all-smooth special cases go through unchanged; neither can
+be decided from the sources opened. No claim is made that `H` holds or that the reduction works.
