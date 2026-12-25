@@ -13318,3 +13318,20 @@ with 108 at any point before 109 (it is independent and could run alongside 105)
   the full budget at `289/500`, as §59.1.
 - *At any point:* nothing in Job 1 proves `H`. The headline will be conditional, the obligation
   audit will list `wellFactorableLevel_obligation` as its premise, and its docstring must say so.
+
+## §60 Brief 105: Iwaniec's boxed Rosser weights and Lemma 1 (Job 1, part one)
+
+### §60.0 The level used for `H` (WS0, records only)
+
+- **The level used downstream is `θ_H = 29/50 = 0.58`.** Brief 109 will instantiate
+  `wellFactorableLevel_obligation (29/50)`.
+- **The computed minimum is `θ* = 289/500 = 0.578`** (Brief 104, §59.1): at that level the margin
+  at `α = 3/11`, `β = α`, is `⩾ 0.00537` (rigorous by interval computation, grid `1/400`)
+  against the full budget `1/200`.
+- **Why `29/50`:** at `289/500` the margin clears the budget by only about `0.0004`, and the
+  error `E` of Iwaniec's Theorem 1 (`E ≪ ε + ε^{−8}e^{K+L}(log D)^{−1/3}`, §59.0) must also fit in
+  that slack once it is made explicit (Brief 106). At `29/50` the grid margin is about `0.0083`
+  (the §59.1 scan, evidence; Brief 109 makes it rigorous), leaving about `0.0033` for `E`.
+  `29/50` lies between BFI's `4/7 ≈ 0.571` and Maynard II's `7/12 ≈ 0.583`, both fixed-class levels.
+- **The obligation is unchanged:** it stays parametric in `θ`, open, and assumed by no theorem.
+  `STATUS.md`'s registry row records the choice.
