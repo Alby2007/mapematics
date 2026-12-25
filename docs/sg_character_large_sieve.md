@@ -13239,7 +13239,7 @@ uncertainty stated; none is from a source.
    The Deshouillers–Iwaniec paper was not opened, so this list is from the secondary descriptions
    in BFI I and Maynard I–III. **25–60 briefs**, very high uncertainty; each item is a large
    piece of analysis that mathlib does not have.
-5. *Deligne's bounds* (Maynard I Proposition 5.4 uses correlations of hyper-Kloosterman sums,
+5. *Deligne's bounds* (Maynard III Proposition 5.4 uses correlations of hyper-Kloosterman sums,
    from Deligne, p. 10 of the arXiv text): **out of reach** at any size we can estimate (étale
    cohomology). A route to `289/500` would have to avoid it: BFI I's Theorem 10 (`4/7`) uses
    Deshouillers–Iwaniec but, as far as §58.2 records, not Deligne; Maynard II and Lichtman
@@ -13254,7 +13254,7 @@ from Maynard II and Lichtman 2023, whose inputs would have to be checked separat
 - *Level `½ + δ` without spectral input.* Maynard III (arXiv:2006.08250) Theorems 1.1–1.2 treat
   residue classes uniformly at moduli `x^{1/2+δ}` for a small `δ`, avoiding the spectral theory,
   as Zhang and Polymath did (Maynard III p. 2); its outline says the propositions rely on the
-  Weil bound except Proposition 5.4, which relies on Deligne (pp. 10–11 of the arXiv text).
+  Weil bound except Proposition 5.4, which relies on Deligne (pp. 6 and 10 of the arXiv text).
   Uniformity in the class would remove the `−2̄` question, but the level is `½ + δ` with a small
   `δ`, far below `289/500`, and the margin at level ½ reaches only `α ≈ 0.135` (§56). **Not a
   partial discharge of `H` at `289/500`.**
