@@ -12835,6 +12835,23 @@ obligation. Statements about sources cite the opened page; everything else is la
 **our analysis, not from a source**. Nothing here claims that `H` holds, that the class
 reduction of §59.4 works, or anything about `3/11` beyond what is computed and labelled.
 
+**Conclusion.** Iwaniec's Theorem 1 (1980, p. 309), now opened, gives the linear sieve with a
+remainder that is a sum of at most `exp(8ε^{−3})` bilinear forms over `m < M`, `n < N`, `MN = D`,
+for every `z ⩽ D^{1/2}` (§59.0). At `α = 3/11` the best `β` is `α` itself, which empties `S₂`, so
+only the **lower** sieve on `{2p + 1}` needs a level above ½: `289/500` on the Lean grid at
+resolution `1/400` (`577/1000` at `1/800`, `23/40` with exact densities), while the switched sums
+stay at ½ (§59.1, interval computation; the searches are evidence). That level lies above BFI's
+`4/7` and below Maynard's and Lichtman's `7/12`, `10/17`, `3/5`, all proved for fixed classes
+only. Apart from the level, every side condition of the chain at `(3/11, 3/11)` is a mechanical
+generalisation (§59.2). `H` is registered, open, as `wellFactorableLevel_obligation`
+(`WellFactorableHyp.lean`, definitions only, §59.3). By our analysis the class `−2̄` becomes a
+fixed numerator at modulus `2q`, `S(2̄m, n; q) = (−1)^m S(m, 2n; 2q)`, but whether the spectral
+bounds accept the result is **not settled** (§59.4). Job 2 needs Kloosterman sums, the Weil bound
+and the Kuznetsov–Deshouillers–Iwaniec theory, none in mathlib: roughly 35–80 briefs with very
+high uncertainty, and no partial discharge reaches `289/500` (§59.5). Job 1, the chain conditional
+on `H`, is about five briefs, 105–109 (§59.6). Nothing here is evidence toward the Sophie Germain
+conjecture, and `3/11` is not reached.
+
 ### §59.0 Iwaniec 1980 (WS0)
 
 **Reference.** H. Iwaniec, *A new form of the error term in the linear sieve*, Acta Arithmetica
@@ -13267,8 +13284,8 @@ from Maynard II and Lichtman 2023, whose inputs would have to be checked separat
 ### §59.6 Job 1: roadmap to `chenCount311_lower_of (H)` (WS6)
 
 The target is a count at factor size `X^{3/11}`, conditional on exactly one hypothesis,
-`wellFactorableLevel_obligation (289/500)`, with every other input the project already proves
-(Siegel–Walfisz-free endpoints as in Brief 102, the switched sums at level ½). Sizes are **our
+`wellFactorableLevel_obligation (289/500)`, with every other input already proved in the project
+(as for Brief 102's counts, which have no premises; the switched sums stay at level ½). Sizes are **our
 estimates** in Lean lines, from Briefs 77–82 (the Rosser sieve, about 6,000 lines over six briefs)
 and 97–102 (the general chain).
 

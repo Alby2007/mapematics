@@ -766,6 +766,14 @@ Brief 102 adds nine files and one sanity file. None edits a frozen file.
 - `SanityChen1396.lean` pins `chenCount1396 10 = 3`.
 - `Audit/ObligationAuditBrief102.lean` lists the new headlines.
 
+Brief 104 adds one file, definitions only, and no theorem. None edits a frozen file.
+- `SophieGermain/LowerBound/WellFactorableHyp.lean`: `IwaniecCoeff` (coefficients bounded by 1
+  on odd squarefree `m < M` with prime factors below `z`), `bilinearRemainder` (Iwaniec's
+  bilinear form in `msRemainder`), the splits `splitM`, `splitN`, and the **open** obligation
+  `wellFactorableLevel_obligation θ`, the hypothesis `H` of the `3/11` route (notes §59.3). No
+  theorem concludes or assumes it; `scripts/obligation_audit.lean` imports the file so the
+  baseline lists it.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
