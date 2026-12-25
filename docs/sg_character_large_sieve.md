@@ -12655,3 +12655,98 @@ argument for the sequence `{2p}` in the fixed class `−1`, at level `x^{4/7−�
 pieces appear to carry over, but its all-smooth pieces would need to be checked. That is a
 statement about where the difficulty lies, not a proof, and it does not reconstruct the
 Friedlander–Iwaniec argument.
+
+### §58.3 The margin at three levels (WS3)
+
+**Model.** `tools/chen_exponent/frontier.py` now has three-level versions of its exact and grid
+margins (`exact_margin_lv_iv`, `grid_margin_lv_iv`), and `run_levels103.py` produces every
+number below. The margin, in the units of `chenMarginGen` (full budget `1/200`), is
+
+`M = f₀(θ₁/α) − ½∫_α^β F₀((θ₂ − t)/α) dt/t − (α/θ₃)(½δ₁ + δ₂)`,
+
+with `θᵢ = (level) − 1/1000` for the lower sieve on `S₁`, the upper sieve on the `S₂` pieces,
+and the upper sieve on the switched sums. The grid margin replaces `δ₁, δ₂` by the per-column
+grid sums of `switchedWGen_le_gridCol`, with the cover threshold `T_c = 201/200`. The bracket
+uses `margin_interval`'s general enclosures, so no simple branch of `f₀` or `F₀` is assumed.
+
+- For `θ₃ ⩽ 1/2` the switched coefficient `α/θ₃` is the Lean pipeline's `6αF₀(6θ₃)`. For
+  `θ₃ > 1/2` it assumes the switched sequence is sifted at `z = x^{θ₃/3}` rather than
+  `x^{1/6}` (**our analysis, not from a source**; the Lean switched theorem has
+  `1/10 ⩽ α ⩽ 1/6` and sifts at `x^{1/6}`).
+- **Regression:** Brief 96's (R4) and (R3) at levels `0.571` are reproduced, `0.0009626` and
+  `0.006213`.
+- **Labels:** margins are **rigorous by interval computation** (outward rounding, monotone
+  Riemann enclosures, exact rational grids). The choices of `β` and the `α` scan are
+  **evidence**. Nothing is checked by Lean, and every level above ½ is a **hypothesis**: §58.1
+  found no opened theorem giving it for `{2p + 1}`.
+
+**At `α = 3/11`** (best `β` is the bottom of its range, `β = α`, so the `T₁` grid is empty):
+
+| Levels `(θ₁, θ₂, θ₃) + 1/1000` | exact densities | grid 1/400 | grid 1/800 | grid 1/1600 |
+|---|---|---|---|---|
+| `(4/7, 4/7, 1/2)` | `⩾ 0.000215` | `⩾ −0.00447` | `⩾ −0.00325` | `⩾ −0.00265` |
+| `(4/7, 4/7, 4/7)` | `⩾ 0.00543` | `⩾ 0.00133` | `⩾ 0.00240` | `⩾ 0.00293` |
+| `(3/5, 3/5, 1/2)` | `⩾ 0.0399` | `⩾ 0.0353` | `⩾ 0.0365` | `⩾ 0.0371` |
+
+The grid sum `D₁` is `⩽ 0.08483`, `0.08260` and `0.08149` at the three resolutions. The grid
+overshoot costs between 0.0028 and 0.0049 at `α = 3/11`.
+
+The negative entries are lower bounds, not proofs of failure. In the `(4/7, 4/7, 1/2)` row,
+though, the exact margin is only 0.000215, which is less than the grid overshoot at every
+resolution tested.
+
+**Largest `α`** (`α = p/q` with `q ⩽ 120` in `[1/8, 3/10]`, `β` a multiple of `1/500` or the
+bottom of its range; the search is evidence, the margin at the point found is rigorous):
+
+| Levels | exact, full budget | exact, positive | grid 1/400, full budget | grid 1/400, positive |
+|---|---|---|---|---|
+| `(4/7, 4/7, 1/2)` | `17/63 ≈ 0.2698` (`⩾ 0.00568`) | `31/114 ≈ 0.2719` (`⩾ 0.00176`) | `27/101 ≈ 0.2673` (`⩾ 0.00511`) | `10/37 ≈ 0.2703` (`⩾ 0.0000272`) |
+| `(4/7, 4/7, 4/7)` | `3/11 ≈ 0.2727` (`⩾ 0.00543`) | `11/40 = 0.275` (`⩾ 0.000549`) | `13/48 ≈ 0.2708` (`⩾ 0.00515`) | `3/11` (`⩾ 0.00133`) |
+| `(3/5, 3/5, 1/2)` | `30/103 ≈ 0.2913` (`⩾ 0.00557`) | `32/109 ≈ 0.2936` (`⩾ 0.000345`) | `20/69 ≈ 0.2899` (`⩾ 0.00520`) | `26/89 ≈ 0.2921` (`⩾ 0.000358`) |
+
+**Does `3/11` survive grid densities?**
+- **At `(4/7, 4/7, 1/2)`: no.** Brief 96's barely positive margin (0.00096 at level 0.571) is
+  0.000215 at `4/7 − 1/1000`, and the grid overshoot is larger than that at every resolution
+  down to 1/1600. Even the exact margin is far below the full budget.
+- **The switched level it needs** with `θ₁ = θ₂ = 4/7 − 1/1000` (bisection to 1/1000;
+  rigorous margin at the level found):
+
+  | Densities | positive margin | full budget |
+  |---|---|---|
+  | exact | `1/2` (`⩾ 0.000215`) | `0.566` (`⩾ 0.00508`) |
+  | grid 1/1600 | `0.532` (`⩾ 0.0000383`) | `0.604` (`⩾ 0.00504`) |
+  | grid 1/400 | `0.554` (`⩾ 0.0000535`) | `0.629` (`⩾ 0.00505`) |
+
+- **Is that switched level available?** The switched sum sieves `(p₁p₂p₃ − 1)/2`, and
+  `d ∣ (m − 1)/2` means `m ≡ 1 (mod 2d)`, a **fixed integer class** (§51.4, our analysis). So
+  the class problem of §58.1 does not arise there. What is needed instead is a level above ½
+  for products of three primes, with linear-sieve weights. Two opened statements are of that
+  kind. Both are for a fixed `a` and both require every factor in `[x^{1/4}, x^{3/7+ε}]`:
+  - Maynard I, Proposition 7.4 (p. 14), for the moduli of his Theorem 1.1, up to `x^{11/21}`;
+  - Lichtman (2022), Proposition 5.4 (p. 9), for quadrilinear moduli up to `x^{17/32}`.
+
+  At `α = 3/11`, our analysis gives the following:
+  - the switched triples have `p₁ ⩾ x^{3/11} > x^{1/4}`, but the largest factor reaches
+    `x^{5/11} > x^{3/7}`;
+  - neither proposition is stated for linear-sieve weights;
+  - `11/21 ≈ 0.524` and `17/32 ≈ 0.531` are both below the 0.532 that the 1/1600 grid needs.
+
+  So no opened theorem supplies it.
+- **At `(4/7, 4/7, 4/7)`** the grid margin is positive but below the full budget: 0.00293 at
+  1/1600, which would give `K_α/K ≈ 0.59` under Brief 100's `η` split. That needs a switched
+  level of `4/7`, which is not available (above).
+- **At `(3/5, 3/5, 1/2)`** `3/11` survives with a wide margin (`⩾ 0.037` at 1/1600) and the
+  switched sums at ½. But level `3/5` is known only for triply well-factorable weights
+  (Maynard II, Theorem 1.1); for linear-sieve weights the opened values are `7/12` (Maynard II,
+  Theorem 1.2, upper weights only) and up to `66/107` depending on the moduli (Lichtman 2023,
+  Proposition 6.6). All of these are for a fixed integer class.
+
+**Conclusion of WS3.** With Chen's weights as the project formalises them and grid densities,
+`3/11` is **not** reached at levels `(4/7, 4/7, 1/2)`. It is reached with a positive (not full)
+budget if the switched sums also have level `4/7`, and comfortably at `(3/5, 3/5, 1/2)`. None
+of those inputs exists for `{2p + 1}` in an opened source.
+
+At `(4/7, 4/7, 1/2)` the best exponents are:
+- with grid densities at 1/400: `α ≈ 0.267` (`27/101`) with the full budget, and `≈ 0.270`
+  (`10/37`) with any positive budget;
+- with exact densities: `17/63 ≈ 0.270` and `31/114 ≈ 0.272`.

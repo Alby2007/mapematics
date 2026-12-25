@@ -64,3 +64,16 @@ These scripts support §56 of `docs/sg_character_large_sieve.md`.
   admissible β and coefficients.
 
 Nothing here is checked by Lean.
+
+## Brief 103: three levels with grid densities
+
+These support §58.3 of `docs/sg_character_large_sieve.md`.
+
+- `frontier.py` gains three-level margins (`exact_margin_lv_iv`, `grid_margin_lv_iv`): separate
+  levels for the lower sieve, the upper sieve on the `S₂` pieces and the switched sums, as in
+  `margin_levels.py`, with the per-column grid sums in place of the exact densities. The
+  switched coefficient `α/θ₃` for `θ₃ > 1/2` assumes sifting at `x^{θ₃/3}` (our analysis).
+- `run_levels103.py` prints the table at `α = 3/11` for the levels `(4/7, 4/7, 1/2)`,
+  `(4/7, 4/7, 4/7)` and `(3/5, 3/5, 1/2)`, and the largest `α` for each. Margins are rigorous by
+  interval computation; the `β` and `α` searches are evidence. It runs in a few minutes.
+- The levels above ½ are hypotheses: no opened theorem gives them for `{2p + 1}` (§58.1).

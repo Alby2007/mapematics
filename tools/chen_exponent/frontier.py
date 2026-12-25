@@ -243,6 +243,89 @@ def scan(tcs=(TC, F(2001, 2000)), Rs=(400, 800, 1600), lo=F(1, 8), hi=F(152, 100
                   f"largest with a positive budget {pos} ({float(pos):.4f})", flush=True)
     return out
 
+# ---- Brief 103, WS3: three separate levels (margin_levels.py, notes 51.2), with grid densities.
+# theta1: the lower sieve for S1; theta2: the upper sieve for the S2 pieces; theta3: the upper sieve
+# for the switched sums. Each is (level - 1/1000). The switched coefficient is alpha/theta3, as in
+# Brief 96: for theta3 <= 1/2 this is 6 alpha F0(6 theta3); for theta3 > 1/2 it assumes the switched
+# sequence is sifted at z = D^{1/3} = x^{theta3/3} instead of x^{1/6} (our analysis, not from a
+# source; the Lean switched theorem has 1/10 <= alpha <= 1/6 and sifts at x^{1/6}).
+# The bracket uses margin_interval's general enclosures (f0 on (2, 6], F0 on [1, 5]), so no simple
+# branch is assumed. Labels as above: RIGOROUS BY INTERVAL COMPUTATION for *_lv_iv, EVIDENCE for
+# the beta and alpha searches. Nothing here is checked by Lean; the levels are hypotheses.
+def admissible_lv(al, be, t1, t2):
+    lo = max((TC - al) / 3, al); hi = min(F(1, 3), t2 - al)
+    return lo <= be <= hi and t1 / al <= 6 and (t2 - al) / al <= 5 and t1 / al > 2
+
+def _m(q): return mpf(q.numerator) / q.denominator
+
+def bracket_lv_iv(al, be, t1, t2, n=800):
+    """RIGOROUS lower bound of f0(t1/al) - 1/2 int_al^be F0((t2 - t)/al) dt/t."""
+    return iv.mpf(lo_(mi.f0enc(_m(t1) / _m(al)) - mi.S2enc(_m(al), _m(be), _m(t2), n) / 2))
+
+def exact_margin_lv_iv(al, be, t1, t2, t3, n=800):
+    """RIGOROUS lower bound of the three-level margin with the exact densities."""
+    d1 = mi.d1enc(_m(al), _m(be), _m(be), n) if be > al else iv.mpf(0)
+    d2 = mi.d2enc(_m(be), n)
+    return lo_(bracket_lv_iv(al, be, t1, t2, n) - ivq(al) / ivq(t3) * (d1 / 2 + d2))
+
+def grid_margin_lv_iv(al, be, t1, t2, t3, spec, tc=TC, n=800):
+    """RIGOROUS lower bound of the three-level margin with the per-column grid sums."""
+    T1, T2 = grid_cells(al, be, spec, tc) if be > al else ([], grid_cells(al, be, spec, tc)[1])
+    check_boxes(T1); check_boxes(T2)
+    D0, D1 = grid_sum_iv(T1), grid_sum_iv(T2)
+    return lo_(bracket_lv_iv(al, be, t1, t2, n) - ivq(al) / ivq(t3) * (D0 / 2 + D1)), D0, D1
+
+def grid_margin_lv_float(al, be, t1, t2, t3, spec, tc=TC):
+    """EVIDENCE: float version (bracket from a coarse enclosure midpoint)."""
+    T1, T2 = grid_cells(al, be, spec, tc) if be > al else ([], grid_cells(al, be, spec, tc)[1])
+    D0, D1 = grid_sum_float(T1), grid_sum_float(T2)
+    b = mi.f0enc(_m(t1) / _m(al)) - mi.S2enc(_m(al), _m(be), _m(t2), 60) / 2
+    return float(b.mid) - float(al / t3) * (D0 / 2 + D1)
+
+def best_beta_lv(al, t1, t2, t3, spec, step=F(1, 1000)):
+    """EVIDENCE: the admissible beta (al itself or a multiple of step) with the largest float margin."""
+    lo, hi = max((TC - al) / 3, al), min(F(1, 3), t2 - al)
+    cands = [lo] + [F(k, 1000) for k in range(ceil(lo * 1000), floor(hi * 1000) + 1)]
+    best = None
+    for be in cands:
+        if not admissible_lv(al, be, t1, t2): continue
+        v = grid_margin_lv_float(al, be, t1, t2, t3, spec) if spec else \
+            float(exact_margin_lv_iv(al, be, t1, t2, t3, 100))
+        if best is None or v > best[1]: best = (be, v)
+    return best
+
+LEVELS = {'(4/7, 4/7, 1/2)': (F(4, 7), F(4, 7), F(1, 2)),
+          '(4/7, 4/7, 4/7)': (F(4, 7), F(4, 7), F(4, 7)),
+          '(3/5, 3/5, 1/2)': (F(3, 5), F(3, 5), F(1, 2))}
+
+def thetas(lv): return tuple(x - F(1, 1000) for x in lv)
+
+def table103(al=F(3, 11), specs=(('u', 400), ('u', 800), ('u', 1600))):
+    print(f"Three-level table at alpha = {al}: theta_i = level - 1/1000; margins RIGOROUS BY INTERVAL "
+          f"COMPUTATION at the evidence-best beta; full budget = 1/200.")
+    for name_, lv in LEVELS.items():
+        t1, t2, t3 = thetas(lv)
+        be = best_beta_lv(al, t1, t2, t3, None)[0]
+        em = exact_margin_lv_iv(al, be, t1, t2, t3, 1600)
+        print(f"  levels {name_}: beta = {be} ({float(be):.5f}); exact margin >= {nstr(em, 6)}", flush=True)
+        for spec in specs:
+            bg = best_beta_lv(al, t1, t2, t3, spec)[0]
+            gm, D0, D1 = grid_margin_lv_iv(al, bg, t1, t2, t3, spec)
+            print(f"     grid {name(spec):>7}: beta = {bg}, D0 <= {nstr(hi_(D0), 6)}, D1 <= {nstr(hi_(D1), 6)},"
+                  f" grid margin >= {nstr(gm, 6)}", flush=True)
+
+def alpha_max_lv(lv, spec, target, lo=F(1, 8), hi=F(3, 10), qmax=120):
+    """EVIDENCE: the largest alpha = p/q (q <= qmax) in [lo, hi] whose best grid margin (spec; None
+    for exact densities) is at least target (target 0 means positive)."""
+    t1, t2, t3 = thetas(lv)
+    cands = sorted({F(p, q) for q in range(1, qmax + 1) for p in range(1, q) if lo <= F(p, q) <= hi},
+                   reverse=True)
+    for al in cands:
+        b = best_beta_lv(al, t1, t2, t3, spec, step=F(1, 500))
+        if b is not None and b[1] > float(target) and (target > 0 or b[1] > 0):
+            return al, b
+    return None
+
 if __name__ == '__main__':
     print("Regression at (1/8, 3/10), resolution 1/400, exact rationals:")
     T1, T2 = grid_cells(F(1, 8), F(3, 10), ('u', 400), snap=True)
