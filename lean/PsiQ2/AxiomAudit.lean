@@ -4986,7 +4986,6 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenAssemblyGen.dyadicWeightedGen_ge_quant
 #print axioms PsiQ2.ChenAssemblyGen.count_const_eq
 #print axioms PsiQ2.ChenAssemblyGen.chenCountGen_lower_of
-#print axioms PsiQ2.ChenAssemblyGen.at
 #print axioms PsiQ2.ChenAssemblyGen.chenCount8_lower_of_gen
 #print axioms PsiQ2.ChenNumericsGen.eventually_four_mul_add_three_lt_tc
 #print axioms PsiQ2.ChenNumericsGen.four_mul_add_three_lt_of_tc
