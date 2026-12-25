@@ -167,6 +167,7 @@ import PsiQ2.SanityChenExp
 import PsiQ2.Audit.ObligationAuditBrief94
 import PsiQ2.SanityChenExp2
 import PsiQ2.Audit.ObligationAuditBrief95
+import PsiQ2.Audit.ObligationAuditBrief97
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4550,3 +4551,84 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenCountExponent2.sanity_chenCountExp2_10
 #print axioms PsiQ2.ChenCountExponent2.sanity_uniform_bound_too_weak
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief95
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta1Gen
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta2Gen
+#print axioms PsiQ2.ChenMarginGeneral.chenMarginGen
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta1Gen_tenth
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta2Gen_tenth
+#print axioms PsiQ2.ChenMarginGeneral.chenMarginGen_tenth
+#print axioms PsiQ2.ChenMarginGeneral.chenMarginGen_chain
+#print axioms PsiQ2.ChenMarginGeneral.chenMarginGen_tenth_ge
+#print axioms PsiQ2.ChenMarginGeneral.switched_coeff_eq
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta1Gen_eq
+#print axioms PsiQ2.ChenMarginGeneral.chenDelta2Gen_eq
+#print axioms PsiQ2.ChenMargin8.arg_main
+#print axioms PsiQ2.ChenMargin8.sieveSmallF0_eight_ge
+#print axioms PsiQ2.ChenMargin8.chen8G
+#print axioms PsiQ2.ChenMargin8.chen8G_integral_eq
+#print axioms PsiQ2.ChenMargin8.log_S2_le
+#print axioms PsiQ2.ChenMargin8.chen8D1
+#print axioms PsiQ2.ChenMargin8.chen8D1_continuousOn
+#print axioms PsiQ2.ChenMargin8.chen8D1_intervalIntegrable
+#print axioms PsiQ2.ChenMargin8.chen8D1_le
+#print axioms PsiQ2.ChenMargin8.chen8D2
+#print axioms PsiQ2.ChenMargin8.chen8D2_continuousOn
+#print axioms PsiQ2.ChenMargin8.chen8D2_intervalIntegrable
+#print axioms PsiQ2.ChenMargin8.chen8D2_le
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_0
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_1
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_2
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_3
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_4
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_5
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_6
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_7
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_8
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_9
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_10
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_11
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_12
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_13
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_14
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_15
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_16
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_17
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_18
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_19
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_20
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_21
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_22
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_23
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_24
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_25
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_26
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_27
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_28
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_29
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_30
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_31
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_32
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_33
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_34
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_35
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_36
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_37
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_38
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_39
+#print axioms PsiQ2.ChenMargin8.chen8D1_int_le_tab_40
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_0
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_1
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_2
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_3
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_4
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_5
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_6
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_7
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_8
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_9
+#print axioms PsiQ2.ChenMargin8.chen8D2_int_le_tab_10
+#print axioms PsiQ2.ChenMargin8.chen8D1_integral_le
+#print axioms PsiQ2.ChenMargin8.chen8D2_integral_le
+#print axioms PsiQ2.ChenMargin8.chenMargin8_ge
+#print axioms PsiQ2.ChenMargin8.chenMargin8_pos
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief97
