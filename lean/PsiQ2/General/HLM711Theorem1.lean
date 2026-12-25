@@ -1,5 +1,6 @@
 import PsiQ2.General.HLM711Theorem3
 import PsiQ2.General.HLMPrimePower
+import Mathlib.GroupTheory.NoncommCoprod
 
 /-!
 # Theorem 1 of Herzog–Longobardi–Maj (gt-brief-07, WS5)
@@ -677,5 +678,104 @@ theorem thm1_p3_subcaseB {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
   have hcert := coset_bound_le_index3 ha hb
   rw [hcard] at hmul
   linarith [hcast, hcert, hmul]
+
+
+/-- Elements of `zpowers x` commute with `x` — the elementary input to the
+product-branch centrality argument. -/
+lemma zpowers_commute_self (x : G) {p : G} (hp : p ∈ Subgroup.zpowers x) :
+    Commute p x := by
+  obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hp
+  exact Commute.zpow_self x k
+
+/-- If `orderOf x = n/2` where `n = |G|` is even, the cyclic subgroup has
+index exactly `2`. -/
+lemma zpowers_index_eq_two_of_orderOf_half (x : G) {n : ℕ}
+    (hcard : Fintype.card G = n) (hn2 : 2 ∣ n)
+    (hord : orderOf x = n / 2) : (Subgroup.zpowers x).index = 2 := by
+  have hcm := Subgroup.card_mul_index (Subgroup.zpowers x)
+  rw [Nat.card_zpowers, hord, Nat.card_eq_fintype_card (α := G), hcard] at hcm
+  have h2n : 2 * (n / 2) = n := Nat.mul_div_cancel' hn2
+  have hpos : 0 < n / 2 := by
+    have hnpos : 0 < n := by
+      rw [← hcard]
+      exact Fintype.card_pos
+    omega
+  have key : (n / 2) * (Subgroup.zpowers x).index = (n / 2) * 2 :=
+    (hcm.trans h2n.symm).trans (mul_comm 2 (n / 2))
+  exact mul_left_cancel₀ (ne_of_gt hpos) key
+
+/-- An index-2 cyclic subgroup is maximal: adjoining any outside element
+generates the whole group. -/
+lemma zpowers_sup_eq_top_of_index_two (x y : G)
+    (hidx : (Subgroup.zpowers x).index = 2) (hyx : y ∉ Subgroup.zpowers x) :
+    Subgroup.zpowers x ⊔ Subgroup.zpowers y = ⊤ := by
+  have hymem : y ∈ Subgroup.zpowers x ⊔ Subgroup.zpowers y :=
+    Subgroup.mem_sup_right (Subgroup.mem_zpowers y)
+  have hlt : Subgroup.zpowers x < Subgroup.zpowers x ⊔ Subgroup.zpowers y := by
+    refine lt_of_le_of_ne le_sup_left ?_
+    intro h
+    exact hyx (h.ge hymem)
+  have hstrict : (Subgroup.zpowers x ⊔ Subgroup.zpowers y).index < (Subgroup.zpowers x).index :=
+    Subgroup.index_strictAnti hlt
+  rw [hidx] at hstrict
+  have hpos : 0 < (Subgroup.zpowers x ⊔ Subgroup.zpowers y).index := Subgroup.index_pos
+  have h1 : (Subgroup.zpowers x ⊔ Subgroup.zpowers y).index = 1 := by omega
+  exact Subgroup.index_eq_one.mp h1
+
+/-- If `p` commutes with both `x` and `y`, and `x, y` generate `G`, then `p`
+commutes with every element of `G` — via the centralizer subgroup, avoiding
+explicit closure induction. -/
+lemma commute_all_of_commute_gen (x y : G)
+    (hgen : Subgroup.zpowers x ⊔ Subgroup.zpowers y = ⊤) (p : G)
+    (hx : Commute p x) (hy : Commute p y) :
+    ∀ g : G, Commute p g := by
+  intro g
+  have hxmem : x ∈ Subgroup.centralizer {p} := by
+    rw [Subgroup.mem_centralizer_iff]
+    intro h hh
+    rw [Set.mem_singleton_iff] at hh
+    rw [hh]
+    exact hx.eq
+  have hymem : y ∈ Subgroup.centralizer {p} := by
+    rw [Subgroup.mem_centralizer_iff]
+    intro h hh
+    rw [Set.mem_singleton_iff] at hh
+    rw [hh]
+    exact hy.eq
+  have hle1 : Subgroup.zpowers x ≤ Subgroup.centralizer {p} :=
+    Subgroup.zpowers_le.mpr hxmem
+  have hle2 : Subgroup.zpowers y ≤ Subgroup.centralizer {p} :=
+    Subgroup.zpowers_le.mpr hymem
+  have hsup : Subgroup.zpowers x ⊔ Subgroup.zpowers y ≤ Subgroup.centralizer {p} :=
+    sup_le hle1 hle2
+  rw [hgen] at hsup
+  have hgin : g ∈ Subgroup.centralizer {p} := hsup (Subgroup.mem_top g)
+  rw [Subgroup.mem_centralizer_iff] at hgin
+  exact hgin p (Set.mem_singleton p)
+
+/-- Internal direct product recognition: elementwise-commuting subgroups of
+coprime order whose cardinalities multiply to `|G|` yield a multiplicative
+equivalence `P × Q ≃* G`. -/
+lemma mulEquiv_prod_of_coprime_central (P Q : Subgroup G)
+    (hcomm : ∀ (p : P) (q : Q), Commute (p : G) (q : G))
+    (hcop : (Nat.card P).Coprime (Nat.card Q))
+    (hcard : Nat.card P * Nat.card Q = Nat.card G) :
+    Nonempty ((P × Q) ≃* G) := by
+  classical
+  have hPQdisj : Disjoint P Q := Subgroup.disjoint_of_coprime_natCard hcop
+  have hcomm' : ∀ (m : P) (n : Q), Commute (P.subtype m) (Q.subtype n) := hcomm
+  let φ := MonoidHom.noncommCoprod P.subtype Q.subtype hcomm'
+  have hinj : Function.Injective φ := by
+    show Function.Injective (P.subtype.noncommCoprod Q.subtype hcomm')
+    rw [MonoidHom.noncommCoprod_injective]
+    refine ⟨fun a b h => Subtype.ext h, fun a b h => Subtype.ext h, ?_⟩
+    rwa [P.range_subtype, Q.range_subtype]
+  have hsurj : Function.Surjective φ := by
+    have hfin : Fintype.card (P × Q) = Fintype.card G := by
+      rw [Fintype.card_prod, ← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card,
+        ← Nat.card_eq_fintype_card]
+      exact hcard
+    exact (Finite.injective_iff_surjective_of_equiv (Fintype.equivOfCardEq hfin)).mp hinj
+  exact ⟨MulEquiv.ofBijective φ ⟨hinj, hsurj⟩⟩
 
 end PsiQ2
