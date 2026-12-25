@@ -214,4 +214,86 @@ theorem chenCount8_lower_named : ∃ X₀ : ℕ, ∀ X ≥ X₀,
       chenCount8 X :=
   chenCount8_lower
 
+/-! ### WS4: consistency with the earlier counts -/
+
+/-- `chenCount8 ⩽ chenCountExp2` for `X ⩾ 1`: `X^{103/1000} ⩽ X^{1/8}`. -/
+theorem chenCount8_le_chenCountExp2 {X : ℕ} (hX : 1 ≤ X) : chenCount8 X ≤ chenCountExp2 X := by
+  classical
+  unfold chenCount8 chenCountExp2
+  apply card_le_card
+  intro p hp
+  simp only [mem_filter] at hp ⊢
+  refine ⟨hp.1, hp.2.1, hp.2.2.1, fun r hr hrd => le_trans ?_ (hp.2.2.2 r hr hrd)⟩
+  exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hX) (by norm_num)
+
+/-- **The chain of inclusions**, for `X ⩾ 1`:
+`chenCount8 ⩽ chenCountExp2 ⩽ chenCountExp ⩽ chenCountRough ⩽ chenCount`
+(factor sizes `X^{1/8} ⩾ X^{103/1000} ⩾ X^{51/500} ⩾ X^{1/10}`, then none). -/
+theorem chenCount8_chain {X : ℕ} (hX : 1 ≤ X) :
+    chenCount8 X ≤ chenCountExp2 X ∧ chenCountExp2 X ≤ chenCountExp X ∧
+      chenCountExp X ≤ chenCountRough X ∧ chenCountRough X ≤ chenCount X :=
+  ⟨chenCount8_le_chenCountExp2 hX, chenCountExp2_le_chenCountExp hX,
+    chenCountExp_le_chenCountRough hX, chenCountRough_le_chenCount X⟩
+
+/-- Transfer of a lower bound along `chenCount8 ⩽ f` (for `X ⩾ 1`). -/
+theorem lower_of_8 {f : ℕ → ℕ} (hf : ∀ X : ℕ, 1 ≤ X → chenCount8 X ≤ f X) :
+    ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) /
+        Real.log X ^ 2 ≤ f X := by
+  obtain ⟨X₀, h⟩ := chenCount8_lower_named
+  exact ⟨max X₀ 1, fun X hX => le_trans (h X (le_trans (le_max_left _ _) hX))
+    (by exact_mod_cast hf X (le_trans (le_max_right _ _) hX))⟩
+
+/-- `chenCountExp2` (Brief 95, `X^{103/1000}`) with constant `K₈`: the constant of
+`chenCountExp2_lower`, `vConst·2e^γ/80000`, improves fiftyfold. No premises. -/
+theorem chenCountExp2_lower_of_8 : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCountExp2 X :=
+  lower_of_8 fun _ hX => chenCount8_le_chenCountExp2 hX
+
+/-- `chenCountExp` (Brief 94, `X^{51/500}`) with constant `K₈`. No premises. -/
+theorem chenCountExp_lower_of_8 : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCountExp X :=
+  lower_of_8 fun _ hX => (chenCount8_chain hX).1.trans (chenCount8_chain hX).2.1
+
+/-- `chenCountRough` (Brief 93, `X^{1/10}`) with constant `K₈`. Since `K₈` equals the
+constant of `chenCount_lower`, this re-derives that statement; `chenCount_lower` itself is
+kept unchanged. No premises. -/
+theorem chenCount_lower_of_8 : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCountRough X :=
+  lower_of_8 fun _ hX =>
+    ((chenCount8_chain hX).1.trans (chenCount8_chain hX).2.1).trans (chenCount8_chain hX).2.2.1
+
+/-- `chenCount` (no size condition) with constant `K₈`. No premises. -/
+theorem chenCount_plain_lower_of_8 : ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) / Real.log X ^ 2 ≤
+      chenCount X :=
+  lower_of_8 fun _ hX => (((chenCount8_chain hX).1.trans (chenCount8_chain hX).2.1).trans
+    (chenCount8_chain hX).2.2.1).trans (chenCount8_chain hX).2.2.2
+
+/-- **Consistency**: the infinitude endpoint `exists_prime_almostPrime_two_mul_add_one`
+(Brief 90), re-derived from `chenCount8_lower`; the Brief 90 theorem is kept unchanged. -/
+theorem exists_prime_almostPrime_two_mul_add_one_of_chenCount8 :
+    ∀ P₀ : ℕ, ∃ p, P₀ < p ∧ p.Prime ∧ IsAlmostPrime 2 (2 * p + 1) := by
+  intro P₀
+  obtain ⟨X₀, h⟩ := chenCount8_lower_named
+  set X := max X₀ (P₀ + 2) with hXdef
+  have hb := h X (le_max_left _ _)
+  have hX2 : (2 : ℝ) ≤ X := by
+    have : 2 ≤ X := le_trans (by omega) (le_max_right _ _)
+    exact_mod_cast this
+  have hL : 0 < Real.log X := Real.log_pos (by linarith)
+  have hpos : 0 < vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * (X : ℝ) /
+      Real.log X ^ 2 := by
+    have := vConst_pos
+    exact div_pos (by positivity) (pow_pos hL 2)
+  have hc : 0 < chenCount8 X := by exact_mod_cast lt_of_lt_of_le hpos hb
+  classical
+  rw [chenCount8_eq] at hc
+  obtain ⟨p, hp⟩ := card_pos.mp hc
+  simp only [mem_filter, mem_Ioc] at hp
+  exact ⟨p, by omega, hp.2.1, hp.2.2.1⟩
+
 end PsiQ2.ChenCount8
