@@ -73,7 +73,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 38 | exact | source implies paper (P₂ proviso) | [3, Thm 25.11] as reproduced by GLSU 2020, Thm 6; was related only until Brief 92 (§3.1.1) |
 | Theorem 39 | exact | — | |
 | Theorem 40 | exact | — | |
-| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` stated in v50 and mapped as a statement since Brief 94 (exact, §3.1.1) |
+| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` stated in v50 and mapped as a statement since Brief 94; from v54 the X^{1/8} count `chenCount8_lower`, mapped as a statement since Brief 101 (exact, §3.1.1) |
 
 **Counts, Lean against paper (47 items).** exact 46; Lean stronger 1; Lean
 weaker 0; different 0; unmapped 0.
@@ -266,6 +266,39 @@ paper.
   same count with size condition X^{51/500} and the smaller explicit constant
   vConst·2e^γ/3200. It is a further consequence, not part of v50's statement.
   It is still far from the source's t^{3/11}; see notes §49.
+- **Brief 101: Theorem 41 against paper v54.** v54 changes the size condition of
+  Theorem 41 to X^{1/8}; the rest of the statement is unchanged. Re-checked clause
+  by clause against `ChenCount8.chenCount8_lower`:
+  - "there is X₀ such that for every integer X ≥ X₀" is `∃ X₀ : ℕ, ∀ X ≥ X₀`.
+  - "at least K X/(log X)² primes p ∈ (X, 2X]" is the lower bound on the card of
+    a filter of `Finset.Ioc X (2 * X)` by `p.Prime`.
+  - "2p + 1 with at most two prime factors, counted with multiplicity" is
+    `IsAlmostPrime 2 (2 * p + 1)` (Ω ≤ 2); `chenCount8_lower_omega` writes it out
+    as `(2 * p + 1).primeFactorsList.length ≤ 2`.
+  - "each at least X^{1/8}" is `∀ r, r.Prime → r ∣ 2 * p + 1 → (X : ℝ) ^ ((1 : ℝ) / 8) ≤ r`,
+    with the real exponent written in the statement.
+  - "K = 2e^γc₀/1600" is `vConst * (2 * exp γ) / 1600`, the same constant as before.
+  - "X₀ is not effective" is a remark, true of the proof (Siegel–Walfisz).
+
+  **Verdict: exact.** In `fidelity_map.tsv`, `chenCount8_lower` and
+  `chenCount8_lower_omega` now have the role *statement*; `chenCount_lower`,
+  `chenCount_lower_plain` and `chenCountUpTo_lower`, the X^{1/10} count that v54's
+  proof sketch and remark name as implied, have the role *consequence*
+  (`ChenCount8.chenCount_lower_of_8` derives the first from the X^{1/8} count with
+  the same K); `chenCount8_chain` stays *supporting*. `FIDELITY_STATEMENTS.md` is
+  regenerated against v54.
+
+  v54's proof sketch and remark were read against the Lean. Each claim holds:
+  the sieve and switched estimates exist for general exponents (`ChenSmallTermGen`,
+  `SwitchedBVGen`, `SwitchedSieveGen`); the constant comparison is re-proved at
+  (1/8, 3/10) (`chenMargin8_ge`, `chenMarginD8_ge`); the switched densities are
+  bounded on a 1/400 grid (`SwitchedGrid8`), finer than the frozen 1/200; the
+  margin budget is the same 1/100 in doubled units; and the X^{1/8} count implies
+  the X^{1/10} one with the same K. Two phrases are slightly broader than the Lean,
+  for the reviewer: "for general exponents" (the general theorems carry side
+  conditions, among them θ ≤ 6α, α + 3β ≥ 201/200 and a + b ≤ 7/10 on every grid
+  box), and "so K is the same" (K also needs the lower bound on V₁, which
+  `V1_zChenGen_ge` proves for every α ∈ (0, 1]). Neither changes what is proved.
 
 ### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
 
