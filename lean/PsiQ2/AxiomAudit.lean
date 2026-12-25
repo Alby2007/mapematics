@@ -170,6 +170,7 @@ import PsiQ2.Audit.ObligationAuditBrief95
 import PsiQ2.Audit.ObligationAuditBrief97
 import PsiQ2.Audit.ObligationAuditBrief98
 import PsiQ2.Audit.ObligationAuditBrief99
+import PsiQ2.Audit.ObligationAuditBrief100
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4907,3 +4908,50 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.SwitchedSieveGen.switched_upper8_proved
 #print axioms PsiQ2.SwitchedSieveGen.switchedSum8_upper
 #print axioms PsiQ2.SwitchedSieveGen.switchedSum8_upper_proved
+
+-- Brief 100
+#print axioms PsiQ2.ChenDyadic8.dyadicSupport8
+#print axioms PsiQ2.ChenDyadic8.card_dyadicSupport8
+#print axioms PsiQ2.ChenDyadic8.dyadicWeighted8
+#print axioms PsiQ2.ChenDyadic8.mem_dyadicSupport8
+#print axioms PsiQ2.ChenDyadic8.switchedAGen8_zero_eq
+#print axioms PsiQ2.ChenDyadic8.switchedAGen8_one_eq
+#print axioms PsiQ2.ChenDyadic8.sum_smallCount_eq_S2Gen8
+#print axioms PsiQ2.ChenDyadic8.dyadicWeighted8_ge
+#print axioms PsiQ2.ChenDyadic8.NS_lt_zGen_mul_yGen_cube8
+#print axioms PsiQ2.ChenDyadic8.V1_zChenGen_ge
+#print axioms PsiQ2.ChenDyadic8.V1_zChenGen8_ge
+#print axioms PsiQ2.ChenDyadic8.V1_zChen_ge_viaGen
+#print axioms PsiQ2.ChenDyadic8.dyadicWeighted8_ge_quant
+#print axioms PsiQ2.ChenDyadic8.dyadicWeighted8_ge_quant_proved
+#print axioms PsiQ2.ChenException8.dyadicExc8
+#print axioms PsiQ2.ChenException8.zGen8_le_of_dvd_support
+#print axioms PsiQ2.ChenException8.rpow8_le_of_dvd_support
+#print axioms PsiQ2.ChenException8.coprime_sieveProduct8
+#print axioms PsiQ2.ChenException8.two_le_zGen8
+#print axioms PsiQ2.ChenException8.card_dyadicExc8_le
+#print axioms PsiQ2.ChenException8.exc8_bound_small
+#print axioms PsiQ2.ChenException8.exc8_small
+#print axioms PsiQ2.ChenCount8.dyadicWeighted8_split
+#print axioms PsiQ2.ChenCount8.sum_exc8_le
+#print axioms PsiQ2.ChenCount8.goodPos8
+#print axioms PsiQ2.ChenCount8.sum_good8_le
+#print axioms PsiQ2.ChenCount8.goodPos8_subset
+#print axioms PsiQ2.ChenCount8.dyadicWeighted8_sub_exc_le
+#print axioms PsiQ2.ChenCount8.chenCount8_lower_of
+#print axioms PsiQ2.ChenCount8.chenCount8_lower
+#print axioms PsiQ2.ChenCount8.chenCount8_lower_omega
+#print axioms PsiQ2.ChenCount8.chenCount8
+#print axioms PsiQ2.ChenCount8.chenCount8_eq
+#print axioms PsiQ2.ChenCount8.chenCount8_lower_named
+#print axioms PsiQ2.ChenCount8.chenCount8_le_chenCountExp2
+#print axioms PsiQ2.ChenCount8.chenCount8_chain
+#print axioms PsiQ2.ChenCount8.lower_of_8
+#print axioms PsiQ2.ChenCount8.chenCountExp2_lower_of_8
+#print axioms PsiQ2.ChenCount8.chenCountExp_lower_of_8
+#print axioms PsiQ2.ChenCount8.chenCount_lower_of_8
+#print axioms PsiQ2.ChenCount8.chenCount_plain_lower_of_8
+#print axioms PsiQ2.ChenCount8.exists_prime_almostPrime_two_mul_add_one_of_chenCount8
+#print axioms PsiQ2.ChenCount8.sanity_rpow8_10_le_two
+#print axioms PsiQ2.ChenCount8.sanity_chenCount8_10
+#print axioms PsiQ2.ChenCount8.sanity_chenCount8_explicit_10

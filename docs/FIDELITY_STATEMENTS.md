@@ -1653,6 +1653,46 @@ theorem PsiQ2.ChenCountExponent2.chenCountExp2_lower :
         ↑(PsiQ2.ChenCountExponent2.chenCountExp2 X)
 ```
 
+Lean, supporting: `PsiQ2.ChenCount8.chenCount8_lower`
+
+```lean
+theorem PsiQ2.ChenCount8.chenCount8_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (1 / 8) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenCount8.chenCount8_lower_omega`
+
+```lean
+theorem PsiQ2.ChenCount8.chenCount8_lower_omega :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                (2 * p + 1 ≠ 0 ∧ (2 * p + 1).primeFactorsList.length ≤ 2) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (1 / 8) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenCount8.chenCount8_chain`
+
+```lean
+theorem PsiQ2.ChenCount8.chenCount8_chain :
+  ∀ {X : ℕ},
+    1 ≤ X →
+      PsiQ2.ChenCount8.chenCount8 X ≤ PsiQ2.ChenCountExponent2.chenCountExp2 X ∧
+        PsiQ2.ChenCountExponent2.chenCountExp2 X ≤ PsiQ2.ChenCountExponent.chenCountExp X ∧
+          PsiQ2.ChenCountExponent.chenCountExp X ≤ PsiQ2.ChenCount.chenCountRough X ∧
+            PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
+```
+
 ## Chain: GSM 203 Theorem 7.2 (Perron)
 
 Not a numbered item: a declaration of the analytic chain that paper section 10
@@ -2045,6 +2085,18 @@ def PsiQ2.ChenCount.chenCountUpTo :
 def PsiQ2.ChenCount.decidableIsAlmostPrime :
   (k : ℕ) → DecidablePred (PsiQ2.IsAlmostPrime k) :=
   fun k n => id inferInstance
+```
+
+### `PsiQ2.ChenCount8.chenCount8`
+
+```lean
+def PsiQ2.ChenCount8.chenCount8 :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (1 / 8) ≤ ↑r}.card
 ```
 
 ### `PsiQ2.ChenCountExponent.chenCountExp`
