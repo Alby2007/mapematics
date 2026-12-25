@@ -12949,3 +12949,70 @@ Kumchev–Tolev and Bombieri–Jurkat–Sinnott (`RosserWeights.lean`, `LinearSi
   form `LinearSieveConcl` with a bilinear remainder hypothesis in place of Axiom 3. The project's
   `G±` bounds could replace Lemma 3, and its fundamental lemma Lemma 4, so the new work is
   (i)–(iv). Size: 3–5 briefs, as in §58.4 (refined in §59.6).
+
+### §59.1 Choosing `H`: the minimal sieve level (WS1)
+
+**Model.** `tools/chen_exponent/run_levels104.py`, on `frontier.py`'s three-level margins
+(§58.3), at `α = 3/11` with the switched sums at `θ₃ = 499/1000` (level ½, which
+Siegel–Walfisz covers). A level `L` is evaluated at `θ = L − 1/1000`, the `ε` of the hypothesis.
+Margins are in the units of `chenMarginGen`, full budget `1/200`. Every margin written `⩾` is
+**rigorous by interval computation** (a lower bound); the bisections, the `β` choices and the
+values on the failing side are **evidence** (floating point). Nothing is checked by Lean, and
+every level above ½ is a **hypothesis**.
+
+**`β = α` is optimal, re-checked.** At every level tested the best admissible `β` is the bottom
+of its range, `β = α = 3/11` (the numerology `α + 3β ⩾ 201/200` holds there, `12/11`). With
+`β = α`, `y = z` and **the sum `S₂ = Σ_{z ⩽ p < y} S(𝒜_p, z)` is empty**, and so is the switched
+set `T₀` (`z ⩽ p₁ < y`). The margin is then `f₀(θ_lower/α) − (α/θ₃)·D₁`, where `D₁` is the `T₁`
+density (or its grid sum). The upper sieve on `{2p + 1}` is not used at all; the switched sums
+use the upper sieve on their own sequence at level ½. *(Our analysis, from the margin's form.)*
+
+**1. The common level** (both sieves at `θ*`, switched sums at ½):
+
+| densities | full budget `1/200` | margin at `θ*` | positive budget | margin at `θ*` |
+|---|---|---|---|---|
+| grid `1/400` | `θ* = 289/500 = 0.578` | `⩾ 0.00537` | `23/40 = 0.575` | `⩾ 0.00093` |
+| grid `1/800` | `577/1000 = 0.577` | `⩾ 0.00512` | `287/500 = 0.574` | `⩾ 0.00065` |
+| exact | `23/40 = 0.575` | `⩾ 0.00562` | `143/250 = 0.572` | `⩾ 0.00109` |
+
+At the level `1/1000` below each endpoint the best float margin misses the target (evidence:
+for example `0.00390 < 0.005` at `577/1000` on the `1/400` grid, and `−0.00057` at `287/500`).
+The scan at grid `1/400` (evidence) is monotone:
+
+| level | 0.560 | 0.565 | 0.570 | 0.575 | 0.580 | 0.585 | 0.590 | 0.595 | 0.600 | 0.605 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| margin | −0.0227 | −0.0146 | −0.0067 | 0.0009 | 0.0083 | 0.0154 | 0.0222 | 0.0289 | 0.0353 | 0.0414 |
+
+**2. The Pareto frontier of `(θ_lower, θ_upper)`** (switched sums at ½, grid `1/400`). For every
+lower level from `0.580` to `0.620` the least upper level is `0.547`, and for lower levels up to
+`0.575` no upper level up to `0.700` reaches the full budget (`0.575` reaches a positive budget,
+`⩾ 0.00093`). The value `0.547` is not a margin constraint: it is the admissibility bound
+`β ⩽ θ_upper − α` of `frontier.py` at `β = α`, i.e. `θ_upper ⩾ 6/11 + 1/1000`, which the `S₂`
+pieces need only when `S₂` is not empty. *(Our analysis.)* So the frontier is degenerate: **only
+the lower-sieve level matters**, and the requirement is `θ_lower ⩾ 289/500` (grid `1/400`) or
+`577/1000` (grid `1/800`).
+
+**3. Robustness.**
+- At `θ* = 289/500`, `α = 3/11 − 1/1000` (with `β = α`): margin `⩾ 0.00713` (grid `1/400`),
+  `⩾ 0.01188` (exact). At `10/17`: `⩾ 0.02144` and `⩾ 0.02618`.
+- The largest `α = p/q` (`q ⩽ 120`, evidence) with the margin then verified rigorously:
+
+| level (both sieves) | densities | full budget | positive budget |
+|---|---|---|---|
+| `10/17 ≈ 0.5882` | grid `1/400` | `25/89 ≈ 0.2809` (`⩾ 0.00544`) | `19/67 ≈ 0.2836` (`⩾ 0.00016`) |
+| `10/17` | exact | `28/99 ≈ 0.2828` (`⩾ 0.00562`) | `33/116 ≈ 0.2845` (`⩾ 0.00215`) |
+| `3/5` | grid `1/400` | `20/69 ≈ 0.2899` (`⩾ 0.00520`) | `26/89 ≈ 0.2921` (`⩾ 0.00036`) |
+| `3/5` | exact | `30/103 ≈ 0.2913` (`⩾ 0.00557`) | `32/109 ≈ 0.2936` (`⩾ 0.00034`) |
+
+In every case `β = α` again.
+
+**Conclusion of WS1.** The recommended hypothesis is `H` at **`θ_lower = 289/500`** for the
+lower linear sieve on `{2p + 1}` at sifting level `x^{3/11}` (`s = θ/α ≈ 2.116`), with the full
+budget on the grid of resolution `1/400` already used in Lean (`577/1000` if a `1/800` grid is
+built), and **no hypothesis for the upper sieve**, since `β = α` empties `S₂`. The switched sums
+stay at level ½. Against the levels the sources reach **for fixed classes** (§58.1): `4/7 ≈ 0.571`
+(BFI I Theorem 10) is **below** `θ*` (the margin there is negative on every grid, as in §58.3);
+`7/12 ≈ 0.583` (Maynard II Theorem 1.2) is above `θ*`, but for the **upper** weights only, which
+this design does not use; `10/17 ≈ 0.588` and `3/5` are above `θ*`, with room for
+`α ≈ 0.281` and `0.290`. So the needed level lies strictly between BFI's `4/7` and the levels of
+Maynard and Lichtman, and it is needed for the **lower** linear-sieve weights.

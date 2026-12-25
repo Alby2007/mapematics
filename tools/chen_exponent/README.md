@@ -77,3 +77,18 @@ These support §58.3 of `docs/sg_character_large_sieve.md`.
   `(4/7, 4/7, 4/7)` and `(3/5, 3/5, 1/2)`, and the largest `α` for each. Margins are rigorous by
   interval computation; the `β` and `α` searches are evidence. It runs in a few minutes.
 - The levels above ½ are hypotheses: no opened theorem gives them for `{2p + 1}` (§58.1).
+
+## Brief 104: the minimal sieve level at `α = 3/11`
+
+These support §59.1 of `docs/sg_character_large_sieve.md`.
+
+- `run_levels104.py` uses `frontier.py`'s three-level margins with the switched sums at
+  `θ₃ = 499/1000` (level ½, covered by Siegel–Walfisz). It finds the least common level of the
+  two sieves for the full budget `1/200` and for a positive budget (grids `1/400`, `1/800` and
+  the exact densities), scans the margin against the level, computes the Pareto frontier of
+  `(θ_lower, θ_upper)`, and runs the robustness checks (`α = 3/11 − 1/1000`, and the largest `α`
+  at levels `10/17` and `3/5`).
+- Labels: every margin printed with `>=` is rigorous by interval computation; the bisections,
+  the `β` choices, the "fails below" values and the `α` scans are evidence. It runs in about
+  one minute: `python3 tools/chen_exponent/run_levels104.py`.
+- The levels above ½ are hypotheses (`wellFactorableLevel_obligation`, open).
