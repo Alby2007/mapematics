@@ -73,7 +73,7 @@ found*. "—" means the paper does not attribute the item to a published source.
 | Theorem 38 | exact | source implies paper (P₂ proviso) | [3, Thm 25.11] as reproduced by GLSU 2020, Thm 6; was related only until Brief 92 (§3.1.1) |
 | Theorem 39 | exact | — | |
 | Theorem 40 | exact | — | |
-| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` stated in v50 and mapped as a statement since Brief 94; from v54 the X^{1/8} count `chenCount8_lower`, mapped as a statement since Brief 101 (exact, §3.1.1) |
+| Theorem 41 | exact | source implies paper (SW); source implies paper, P₂ proviso (endpoint) | endpoint half as Theorem 38 (§3.1.1); the count `chenCount_lower` stated in v50 and mapped as a statement since Brief 94; from v54 the X^{1/8} count `chenCount8_lower`, mapped as a statement since Brief 101; from v56 the X^{13/96} count `chenCount1396_lower`, mapped as a statement since Brief 103 (exact, §3.1.1) |
 
 **Counts, Lean against paper (47 items).** exact 46; Lean stronger 1; Lean
 weaker 0; different 0; unmapped 0.
@@ -299,6 +299,45 @@ paper.
   conditions, among them θ ≤ 6α, α + 3β ≥ 201/200 and a + b ≤ 7/10 on every grid
   box), and "so K is the same" (K also needs the lower bound on V₁, which
   `V1_zChenGen_ge` proves for every α ∈ (0, 1]). Neither changes what is proved.
+- **Brief 103: Theorem 41 against paper v56.** v56 changes the size condition of
+  Theorem 41 to X^{13/96}; the rest of the statement is unchanged. Re-checked clause
+  by clause against `ChenCount1396.chenCount1396_lower`:
+  - "Hypothesis (SW) holds" is `siegelWalfisz_proved`.
+  - "there is X₀ such that for every integer X ≥ X₀" is `∃ X₀ : ℕ, ∀ X ≥ X₀`.
+  - "at least K X/(log X)² primes p ∈ (X, 2X]" is the lower bound on the card of
+    a filter of `Finset.Ioc X (2 * X)` by `p.Prime`.
+  - "2p + 1 with at most two prime factors, counted with multiplicity" is
+    `IsAlmostPrime 2 (2 * p + 1)` (Ω ≤ 2); `chenCount1396_lower_omega` writes it out
+    as `(2 * p + 1).primeFactorsList.length ≤ 2`.
+  - "each at least X^{13/96}" is
+    `∀ r, r.Prime → r ∣ 2 * p + 1 → (X : ℝ) ^ ((13 : ℝ) / 96) ≤ r`.
+  - "K = 2e^γc₀/1600" is `vConst * (2 * exp γ) / 1600`, the same constant as before.
+  - "X₀ is not effective" is a remark, true of the proof (Siegel–Walfisz).
+  - "In particular … infinitely many" is
+    `exists_prime_almostPrime_two_mul_add_one`, re-derived from the count by
+    `exists_prime_almostPrime_two_mul_add_one_of_chenCount1396`.
+
+  **Verdict: exact.** In `fidelity_map.tsv`, `chenCount1396_lower` and
+  `chenCount1396_lower_omega` now have the role *statement*; `chenCount8_lower`,
+  `chenCount8_lower_omega` and `chenCount8b_lower`, which v56's remark names, have
+  the role *consequence*; the chains stay *supporting*. `FIDELITY_STATEMENTS.md` is
+  regenerated against v56.
+
+  v56's proof sketch and remark were read against the Lean. The claims hold: the
+  assembly with the margin budget as a parameter (`chenCountGen_lower_of`), the
+  margins re-proved at (13/96, 29/100) (`chenMargin1396_ge`, `chenMarginD1396_ge`),
+  the 1/400 grids (`SwitchedGrid1396`), the same budget and so the same K, the
+  implication of the X^{1/8} and X^{1/10} counts with the same K
+  (`chenCount8_lower_of_1396`, `chenCount1396_chain`), and the constant 3K/2 at
+  X^{1/8} with y = x^{147/500} (`chenCount8b_lower`). Two phrases, for the reviewer:
+  - "x<sup>13/96</sup> is the largest exponent with the full budget at the grid
+    resolution of the formal proof" stands after the parenthesis "(all by interval
+    computation, not in Lean)", so it reads as outside that label. It is Brief 101's
+    interval computation (notes §56.1), over the rational exponents searched with the
+    cover threshold 2001/2000; it is not proved in Lean. It would be exact inside
+    the parenthesis, or with "by the same computation".
+  - "for general exponents" carries side conditions, as recorded for v54 above.
+  Neither changes what is proved.
 
 ### 3.2 (SW) against GSM 203 Theorem 12.1, p. 118 (mandatory item 2)
 
