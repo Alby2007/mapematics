@@ -1107,6 +1107,7 @@ HYP PsiQ2.typeIICharacterSum_obligation | kind=obligation | status=open
 HYP PsiQ2.typeII_obligation | kind=obligation | status=reduced
 HYP PsiQ2.typeI_obligation | kind=obligation | status=reduced
 HYP PsiQ2.wellFactorableBV_obligation | kind=obligation | status=reduced
+HYP PsiQ2.wellFactorableLevel_obligation | kind=obligation | status=open
 HYP_CONCLUDED_BY PsiQ2.AAIStatement | PsiQ2.aaiStatement_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ChenWeightedSieveInput | PsiQ2.chenWeightedSieveInput_of_sieveOutput | premises=[] | other=[bundle:PsiQ2.ChenSieveOutputInput]
 HYP_CONCLUDED_BY PsiQ2.Lemma24Statement | PsiQ2.lemma24Statement_proved | premises=[] | other=[]

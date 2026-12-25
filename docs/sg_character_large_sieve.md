@@ -13062,3 +13062,59 @@ combinatorial core applies with `z = y`.
 5. *The numerics at `(3/11, 3/11)`*: a rigorous `f₀(θ/α)` at `s ≈ 2.116` (the branch
    `log(s − 1)/s`) and the `j = 1` grid at resolution `1/400`, which has 25 columns and 494 cells
    (`frontier.lean_lines` estimate: 350 lines).
+
+### §59.3 `H` as a Lean statement (WS3)
+
+New file `lean/PsiQ2/SophieGermain/LowerBound/WellFactorableHyp.lean`, **definitions only, no
+theorems**, importing `AnalyticObligations.lean` (for `msRemainder` and `msLogWeightSum`):
+- `WellFactorableHyp.IwaniecCoeff z M a`: `|a m| ⩽ 1` for all `m`, and `a m ≠ 0` only for
+  `1 ⩽ m < M`, `m` squarefree, every prime factor odd and `< z` (that is, `m | P(z)`);
+- `WellFactorableHyp.bilinearRemainder x M N a b =
+  Σ_{m < M} Σ_{n < N, (m, n) = 1} a_m b_n · msRemainder x (mn)`;
+- `WellFactorableHyp.splitM x μ = ⌈x^μ⌉₊`, `WellFactorableHyp.splitN x θ ε μ = ⌈x^{θ−ε−μ}⌉₊`;
+- the obligation, verbatim:
+
+```lean
+def wellFactorableLevel_obligation (θ : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ μ : ℝ, 0 < μ ∧ μ < θ - ε ∧
+    ∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧ ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x →
+      ∀ z : ℝ, z ≤ (x : ℝ) ^ ((θ - ε) / 2) →
+      ∀ a b : ℕ → ℝ, IwaniecCoeff z (splitM x μ) a → IwaniecCoeff z (splitN x θ ε μ) b →
+        |bilinearRemainder x (splitM x μ) (splitN x θ ε μ) a b| ≤
+          C * msLogWeightSum x / Real.log x ^ A
+```
+
+**Why `r` is `msRemainder`.** Every sieve statement on `{2p + 1}` in the project uses
+`sieveRemainder (seqA x) (NChen x) (msLogWeightSum x) gInst S`, and
+`ChenMainTerms.sieveRemainder_seqA` proves it equal to `msRemainder x (∏ S)`: the count of
+`p ∈ (x, 2x]` with `∏ S | 2p + 1`, minus `msLogWeightSum x · ∏_{q ∈ S} 1/(q − 1)`, which is
+`msLogWeightSum x / φ(∏ S)` for squarefree odd `∏ S`. With `(m, n) = 1` and both squarefree with
+odd prime factors below `z`, `mn` is exactly such a `∏ S` with `S ⊆ P1Gen`.
+
+**Differences from the brief's wording, and why** (the source governs):
+- *The split is chosen by the hypothesis* (`∃ μ`), not "all `M, N` with `MN ⩽ x^{θ−ε}`".
+  Theorem 1 lets its user choose `M` and `N`. For every split the hypothesis would include
+  `M = 2`, which leaves arbitrary bounded `b_n` at level `x^{θ−ε}`, i.e. the remainders over
+  `z`-smooth moduli in absolute value. No opened theorem gives that above ½, even for a fixed
+  class, so `H` would be stronger than every analogue cited for it.
+- *Support `m | P(z)`, not `(mn, P(z)) = 1`.* Theorem 1 sums over `m, n | P(z)`; the brief's
+  "`(mn, P(z)) = 1`" reads as a slip for this.
+- *Coprime `m, n`.* Theorem 1's remark allows the constraint `mn | P(z)`, which makes `H` weaker.
+- *`z ⩽ x^{(θ−ε)/2}`.* Theorem 1's `z ⩽ D^{1/2}`; also a weakening.
+- *One bilinear form.* Theorem 1's `R^ν` has at most `exp(8ε^{−3})` forms (the `l`-sum); `H` for
+  one form gives the sum with the constant multiplied by that number, which depends only on `ε`.
+- *Error `C·X₁/(log x)^A`* with `X₁ = msLogWeightSum` (`≍ x/log x`), `C` depending on `ε, A`, in
+  the style of `LinearSieveHyp`'s Axiom 3.
+- *Two levels.* `H` is parameterised by `θ`. §59.1 shows that only the lower sieve needs a level
+  above ½ (at `β = α`), so the chain will use `wellFactorableLevel_obligation (289/500)` once;
+  a design with `β > α` would use it a second time for the upper sieve.
+
+**Registration.** `wellFactorableLevel_obligation` ends in `_obligation`, so the obligation audit
+lists it: `scripts/obligation_audit.lean` now imports the new file, and the baseline gains one
+line, `HYP PsiQ2.wellFactorableLevel_obligation | kind=obligation | status=open` (additions only;
+no headline changes, since no theorem assumes it). `docs/STATUS.md`'s registry has its row, marked
+**open**. `AxiomAudit.lean` covers the four definitions and the obligation. The file builds.
+
+**Docstrings** state what `H` is, its source (Iwaniec 1980, Theorem 1, p. 309), why it is
+plausible (the fixed-class analogues BFI I Theorem 10, Maynard II Theorems 1.1–1.2, Lichtman 2023
+Proposition 6.6), and that **no proof is known to us for the class `−2̄ (mod q)`**.

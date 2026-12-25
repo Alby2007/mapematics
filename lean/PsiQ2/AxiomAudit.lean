@@ -172,6 +172,7 @@ import PsiQ2.Audit.ObligationAuditBrief98
 import PsiQ2.Audit.ObligationAuditBrief99
 import PsiQ2.Audit.ObligationAuditBrief100
 import PsiQ2.Audit.ObligationAuditBrief102
+import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -5395,3 +5396,8 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenCount1396.sanity_rpow1396_10_le_two
 #print axioms PsiQ2.ChenCount1396.sanity_chenCount1396_10
 #print axioms PsiQ2.ChenCount1396.sanity_chenCount1396_explicit_10
+#print axioms PsiQ2.WellFactorableHyp.IwaniecCoeff
+#print axioms PsiQ2.WellFactorableHyp.bilinearRemainder
+#print axioms PsiQ2.WellFactorableHyp.splitM
+#print axioms PsiQ2.WellFactorableHyp.splitN
+#print axioms PsiQ2.wellFactorableLevel_obligation
