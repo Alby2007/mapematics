@@ -778,4 +778,117 @@ lemma mulEquiv_prod_of_coprime_central (P Q : Subgroup G)
     exact (Finite.injective_iff_surjective_of_equiv (Fintype.equivOfCardEq hfin)).mp hinj
   exact ⟨MulEquiv.ofBijective φ ⟨hinj, hsurj⟩⟩
 
+
+-- factorization of 2^a·3^b at 2 is a (mirror of the at_three lemma)
+lemma factorization_two_pow_mul_three_pow_at_two {a b : ℕ} :
+    (2 ^ a * 3 ^ b).factorization 2 = a := by
+  have h2a : (2 ^ a) ≠ 0 := by positivity
+  have h3b : (3 ^ b) ≠ 0 := by positivity
+  rw [Nat.factorization_mul h2a h3b]
+  simp only [Finsupp.coe_add, Pi.add_apply]
+  have hzero : (3 ^ b).factorization 2 = 0 := by
+    rw [Nat.factorization_pow, Finsupp.smul_apply]
+    have h32 : (3 : ℕ).factorization 2 = 0 := by
+      rw [Nat.prime_three.factorization]
+      simp
+    rw [h32, smul_zero]
+  rw [hzero, add_zero]
+  rw [Nat.factorization_pow, Finsupp.smul_apply]
+  rw [Nat.prime_two.factorization]
+  simp
+
+/-- `psiRatio` is invariant under isomorphism (local copy, avoiding the heavy
+HLMPropositionE import chain). -/
+theorem psiRatio_mulEquiv_local {G H : Type*} [Group G] [Fintype G] [Group H] [Fintype H]
+    (e : G ≃* H) : psiRatio G = psiRatio H := by
+  have hpsi := psi_mulEquiv e
+  have hcardeq : Fintype.card G = Fintype.card H := Fintype.card_congr e.toEquiv
+  simp only [psiRatio]
+  rw [hpsi, hcardeq]
+
+/-- The product branch of the `p = 3`, index-2 subcase. -/
+theorem thm1_p3_product_branch {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hcard : Fintype.card G = 2 ^ a * 3 ^ b) (hnc : ¬ IsCyclic G)
+    (x y : G) (hordx : orderOf x = (2 ^ a * 3 ^ b) / 2)
+    (hordy : orderOf y = (2 ^ a * 3 ^ b) / 2) (hyx : y ∉ Subgroup.zpowers x)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G) : False := by
+  classical
+  have hn2 : 2 ∣ 2 ^ a * 3 ^ b := by
+    have hd : 2 ∣ 2 ^ a := dvd_pow_self 2 (by omega : a ≠ 0)
+    exact hd.mul_right _
+  have hidx : (Subgroup.zpowers x).index = 2 :=
+    zpowers_index_eq_two_of_orderOf_half x hcard hn2 hordx
+  have hhalf : (2 ^ a * 3 ^ b) / 2 = 2 ^ (a - 1) * 3 ^ b := two_pow_three_pow_div_two ha
+  rw [hhalf] at hordx hordy
+  obtain ⟨Px, hPxcyc, hPxle⟩ := exists_cyclic_sylow_three_le_zpowers hcard ha hb x hordx
+  obtain ⟨Py, hPycyc, hPyle⟩ := exists_cyclic_sylow_three_le_zpowers hcard ha hb y hordy
+  have hPnorm : Px.Normal :=
+    sylow_normal_of_index_le_two Nat.prime_three (by norm_num) x (by rw [hidx]) Px hPxle
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Finite (Sylow 3 G) := Fintype.finite inferInstance
+  letI := Sylow.unique_of_normal Px hPnorm
+  have hPeq : Py = Px := Subsingleton.elim Py Px
+  rw [hPeq] at hPyle
+  have hcommx : ∀ p ∈ (Px : Subgroup G), Commute p x := fun p hp =>
+    zpowers_commute_self x (hPxle hp)
+  have hcommy : ∀ p ∈ (Px : Subgroup G), Commute p y := fun p hp =>
+    zpowers_commute_self y (hPyle hp)
+  have hgen : Subgroup.zpowers x ⊔ Subgroup.zpowers y = ⊤ :=
+    zpowers_sup_eq_top_of_index_two x y hidx hyx
+  have hcent : ∀ p ∈ (Px : Subgroup G), ∀ g : G, Commute p g := fun p hp g =>
+    commute_all_of_commute_gen x y hgen p (hcommx p hp) (hcommy p hp) g
+  -- cardinalities of the Sylow subgroups
+  have hcardGnat : Nat.card G = 2 ^ a * 3 ^ b := by
+    rw [Nat.card_eq_fintype_card]; exact hcard
+  have hcardP : Nat.card (Px : Subgroup G) = 3 ^ b := by
+    have hsyl := Sylow.card_eq_multiplicity (p := 3) Px
+    rw [hcardGnat, factorization_two_pow_mul_three_pow_at_three] at hsyl
+    exact hsyl
+  have hcardQ : ∀ Q : Sylow 2 G, Nat.card (Q : Subgroup G) = 2 ^ a := by
+    intro Q
+    have hsyl := Sylow.card_eq_multiplicity (p := 2) Q
+    rw [hcardGnat, factorization_two_pow_mul_three_pow_at_two] at hsyl
+    exact hsyl
+  -- pick a Sylow-2 subgroup
+  obtain ⟨Q⟩ := (inferInstance : Nonempty (Sylow 2 G))
+  have hcardQ' : Nat.card (Q : Subgroup G) = 2 ^ a := hcardQ Q
+  -- the coprod data
+  have hcomm : ∀ (p : ↥(Px : Subgroup G)) (q : ↥(Q : Subgroup G)),
+      Commute (p : G) (q : G) := by
+    intro p q
+    exact hcent p p.2 q
+  have hcop : (Nat.card (Px : Subgroup G)).Coprime (Nat.card (Q : Subgroup G)) := by
+    rw [hcardP, hcardQ']
+    exact Nat.Coprime.symm (coprime_two_pow_three_pow a b)
+  have hcardprod : Nat.card (Px : Subgroup G) * Nat.card (Q : Subgroup G) = Nat.card G := by
+    rw [hcardP, hcardQ', hcardGnat, mul_comm]
+  obtain ⟨e⟩ := mulEquiv_prod_of_coprime_central (Px : Subgroup G) (Q : Subgroup G)
+    hcomm hcop hcardprod
+  -- Q is non-cyclic: otherwise P × Q is cyclic, hence G is cyclic
+  have hQnc : ¬ IsCyclic (Q : Subgroup G) := by
+    intro hQc
+    have hcopPQ : (Nat.card (Px : Subgroup G)).Coprime (Nat.card (Q : Subgroup G)) := hcop
+    have hprodcyc : IsCyclic (↥(Px : Subgroup G) × ↥(Q : Subgroup G)) :=
+      (Group.isCyclic_prod_iff).mpr ⟨hPxcyc, hQc, hcopPQ⟩
+    have hGcyc : IsCyclic G := isCyclic_of_surjective e.toMonoidHom e.surjective
+    exact hnc hGcyc
+  -- psiRatio arithmetic: ratio multiplicativity collapses the branch
+  have hQrle : psiRatio (Q : Subgroup G) ≤ 7 / 11 := by
+    by_contra hneg
+    have hneg' : (7 / 11 : ℚ) < psiRatio ↥(Q : Subgroup G) := lt_of_not_ge hneg
+    have hcardQf : Fintype.card (Q : Subgroup G) = 2 ^ a := by
+      rw [← Nat.card_eq_fintype_card]; exact hcardQ'
+    exact hlm711_thm1_case_p2 hcardQf hQnc hneg'
+  have hcopf : (Fintype.card (Px : Subgroup G)).Coprime (Fintype.card (Q : Subgroup G)) := by
+    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
+    exact hcop
+  have hratioprod : psiRatio G = psiRatio (Px : Subgroup G) * psiRatio (Q : Subgroup G) := by
+    rw [← psiRatio_mulEquiv_local e]
+    exact psiRatio_prod_of_coprime _ _ hcopf
+  have hPratio : psiRatio (Px : Subgroup G) = 1 := psiRatio_of_cyclic _
+  rw [hPratio, one_mul] at hratioprod
+  rw [hratioprod] at hhyp
+  linarith
+
 end PsiQ2
