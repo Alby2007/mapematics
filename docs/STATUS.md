@@ -210,6 +210,16 @@ sums; none is a distribution estimate.
   keeps the `1/200` budget (`chenMarginD8_ge`, no premises), and the switched sums are
   bounded (`switchedSum8_upper`, with a `_proved` form). The assembly (Brief 100) remains,
   so this is not a count (notes §54).
+  Brief 100 assembles the chain at `(1/8, 3/10)`. `chenCount8_lower`, with no premises,
+  gives for all large `X` at least `vConst·2e^γ/1600 · X/(log X)²` primes `p ∈ (X, 2X]`
+  with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{1/8}`. The counted
+  set is written out in the statement (`chenCount8_lower_omega` also unfolds
+  `IsAlmostPrime`). The constant is the same as `chenCount_lower`'s, and the threshold is
+  ineffective. The conditional form `chenCount8_lower_of` lists the linear sieve and
+  Siegel–Walfisz. The exceptional set is bounded on its own (`card_dyadicExc8_le`,
+  `exc8_small`, unconditional). The chain `chenCount8 ⩽ chenCountExp2 ⩽ chenCountExp ⩽
+  chenCountRough ⩽ chenCount` gives the earlier counts with this constant (notes §55).
+  `X^{1/8}` is the textbook sifting level; the literature's `t^{3/11}` is not reached.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

@@ -104,6 +104,8 @@ In brief:
   `x^{1/8}` included; the switched sums remain, so this is not a count (notes §53).
   Brief 99 proves the switched side for general exponents, with the density grids at
   `x^{1/8}` certified in Lean; the assembly remains, so this is not a count (notes §54).
+  Brief 100 assembles the chain into the count `chenCount8_lower` (no premises): factor size
+  `X^{1/8}`, written out in the statement, and the same constant as `chenCount_lower` (notes §55).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

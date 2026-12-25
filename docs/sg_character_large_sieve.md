@@ -12049,3 +12049,99 @@ No frozen file and no existing theorem is edited. Nothing here concerns `2p + 1`
   | **Total** | **2,629** |
 
   The estimate was about 2,700.
+
+## §55 Brief 100: factor size `X^{1/8}`, part four (the assembly and the count)
+
+**Conclusion.** Chen's chain at `(α, β) = (1/8, 3/10)` is assembled into a count, with no
+premises:
+
+> `chenCount8_lower`: for all large `X`, at least `vConst·2e^γ/1600 · X/(log X)²` primes
+> `p ∈ (X, 2X]` have `2p + 1` with at most two prime factors counted with multiplicity,
+> and every prime factor `r` of `2p + 1` satisfies `X^{1/8} ⩽ r`.
+
+- **The statement.** The counted set is written out as a filter of `Finset.Ioc X (2X)`
+  (`p.Prime ∧ IsAlmostPrime 2 (2p + 1) ∧ ∀ r, r.Prime → r ∣ 2p + 1 → X^{1/8} ⩽ r`).
+  `chenCount8_lower_omega` unfolds `IsAlmostPrime 2` to
+  `2p + 1 ≠ 0 ∧ (2p + 1).primeFactorsList.length ⩽ 2`. The named count `chenCount8` is
+  tied to the filter by `chenCount8_eq` (`rfl`).
+- **The constant.** `K₈ = vConst·2e^γ/1600 ≈ 3.6·10⁻⁸`, `vConst = exp(−(6/log 2 + 2 −
+  log log 2))`. **`K₈ = K`**, the constant of Theorem 41 (`chenCount_lower`); the ratio is
+  exactly `1`. Three reasons, each proved: the margin keeps the frozen `1/100` budget in
+  doubled units (`chenMarginD8_ge`); the η budget leaves `E/200`, as in the frozen chain;
+  and `V₁(x^{1/8}) ⩾ vConst/log x` (`V1_zChenGen_ge`), as at `x^{1/10}`. The threshold `X₀`
+  is ineffective (Siegel–Walfisz, hence Siegel's theorem).
+- **The exceptional set** is a theorem of its own, unconditional and with no sieve input:
+  `#dyadicExc8 x ⩽ (4x + 1)/(⌈x^{1/8}⌉ − 1)` for `x ⩾ 2` (`card_dyadicExc8_le`), and
+  eventually `#dyadicExc8 x ⩽ K·x/(log x)²` for every `K > 0` (`exc8_small`).
+- **Consistency.** For `X ⩾ 1`,
+  `chenCount8 ⩽ chenCountExp2 ⩽ chenCountExp ⩽ chenCountRough ⩽ chenCount`
+  (`chenCount8_chain`). Each earlier count gets the constant `K₈`. For `chenCountRough` this
+  restates `chenCount_lower`, which is kept; for `chenCountExp2` it improves Brief 95's
+  constant fiftyfold. The Brief 90 endpoint is re-derived from the new count
+  (`exists_prime_almostPrime_two_mul_add_one_of_chenCount8`).
+- **Not new.** `X^{1/8}` is the sifting level of the textbook expositions of Chen's
+  theorem (notes §51). This is a formalisation of a known argument. The literature's
+  `t^{3/11}` is not reached. Nothing here concerns `2p + 1` prime; the Sophie Germain
+  conjecture remains open.
+
+No frozen file and no existing theorem is edited.
+
+### §55.1 The assembly (WS1, `ChenDyadic8.lean`)
+
+- `dyadicSupport8 x`: the primes `p ∈ (x, 2x]` with no odd prime factor of `2p + 1` below
+  `x^{1/8}`; its size is `S1Gen (1/8) x` (`rfl`). `dyadicWeighted8 x` sums Chen's weight at
+  `z = ⌈x^{1/8}⌉`, `y = ⌈x^{3/10}⌉`, `N = 4x + 3`.
+- `dyadicWeighted8_ge`: `2S₁ − S₂ − T₀ − 2T₁ ⩽ Σ w`, with `S1Gen`, `S2Gen` and
+  `switchedTGen`; the proof of the frozen `dyadicWeighted_ge` at the new exponents.
+- `NS_lt_zGen_mul_yGen_cube8`: `4x + 3 < z·y³` eventually, from
+  `(1/8 + 3/10) + 2·(3/10) = 41/40 ⩾ 201/200`.
+- `V1_zChenGen_ge`: `vConst/log x ⩽ V₁(x^α)` for `0 < α ⩽ 1`, `x ⩾ 2`. As expected, the
+  proof needs only `1 < x^α ⩽ x`. The frozen `V1_zChen_ge` is rederived at `α = 1/10`.
+- **The η budget** of `dyadicWeighted8_ge_quant`, in units of `X₁·V₁(x^{1/8})·E`:
+
+  | Term | Bound |
+  |---|---|
+  | margin (`chenMarginD8_ge`) | `2f₀ − ∫ ⩾ 1/100 + 2B` |
+  | sieve side, `η = 1/400` | `2S₁ − S₂ ⩾ 2f₀ − ∫ − 1/400` |
+  | switched side, `η = 1/800` | `T₀ + 2T₁ ⩽ 2B + 1/400` |
+  | **total** | `2S₁ − S₂ − T₀ − 2T₁ ⩾ 1/200` |
+
+  Here `B = 6·(1/8)·F₀(2.994)·(½D₀⁸ + D₁⁸)`. With `X₁ ⩾ x/(2 log x)` and
+  `V₁ ⩾ vConst/log x`, the sum is at least `vConst·E/400 · x/(log x)²`.
+
+### §55.2 The exceptions (WS2, `ChenException8.lean`)
+
+- `dyadicExc8 x`: the support primes with `q² | 2p + 1` for a prime
+  `q ∈ [⌈x^{1/8}⌉, ⌈x^{3/10}⌉)`.
+- The bound goes through the injection `p ↦ 2p + 1` into Brief 48's `chenExceptions (2x)`
+  and `chenExceptions_card_le`. It uses only `z = ⌈x^{1/8}⌉ ⩾ 2`. It feeds the counting
+  step: the exceptions carry weight at most `2` each, and `2·#dyadicExc8` is absorbed by
+  half of the positivity constant.
+
+### §55.3 The count and the chain (WS3–WS4, `ChenCount8.lean`)
+
+- The counting lemma `dyadicWeighted8_sub_exc_le`:
+  `(Σ w − 2·#exceptions)/2 ⩽ #(the explicit filter)`, through `chenWeight2_pos_isAlmostPrime`
+  (Brief 50), with `z ⩽ y` and `N < z·y³`; the factor size comes from the support.
+- `chenCount8_lower_of` (conditional on the linear sieve and Siegel–Walfisz) and the
+  instance `chenCount8_lower`. The constant `vConst·E/1600` is a quarter of the positivity
+  constant, as in `chenCount_lower` (`headline_const_eq`).
+- **Anchors at `1/10`.** The general constructions specialise to the frozen ones by
+  anchors proved in earlier briefs: `S1Gen_tenth`, `S2Gen_frozen`, `zGen_tenth`,
+  `yGen_frozen` (Brief 98), the `*_frozen` anchors of `SwitchedDistributionGen` and
+  `switchedDistribution_of_siegelWalfisz_viaGen` (Brief 99). As the brief directs,
+  `chenCount_lower` is not re-derived from the general chain at `1/10`.
+- **Sanity:** `SanityChen8.lean` proves `chenCount8 10 = 3` (11, 17, 19; not 13, since
+  `27 = 3³`), where `10^{1/8} ⩽ 2` makes the size condition automatic.
+
+### §55.4 Size
+
+| File | Lines |
+|---|---|
+| `ChenDyadic8.lean` | 282 |
+| `ChenException8.lean` | 150 |
+| `ChenCount8.lean` | 299 |
+| `SanityChen8.lean` | 56 |
+| **Total** | **787** |
+
+The estimate was about 800.

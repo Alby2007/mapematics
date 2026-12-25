@@ -725,6 +725,22 @@ file; each reuses the frozen parameter-free lemmas.
   (`switchedW8_ge`, `switched_upper8`, `switchedSum8_upper`).
 - `Audit/ObligationAuditBrief99.lean` lists the new headlines.
 
+Brief 100 adds three files that assemble Chen's chain at `(1/8, 3/10)`, and one sanity
+file. None edits a frozen file.
+- `SophieGermain/LowerBound/ChenDyadic8.lean`: `dyadicSupport8`, `dyadicWeighted8`, the
+  decomposition `dyadicWeighted8_ge`, `NS_lt_zGen_mul_yGen_cube8`, `V1_zChenGen_ge`
+  (`0 < α ⩽ 1`), and `dyadicWeighted8_ge_quant` (conditional on the linear sieve and
+  Siegel–Walfisz) with its `_proved` form.
+- `SophieGermain/LowerBound/ChenException8.lean` (unconditional): `dyadicExc8`,
+  `card_dyadicExc8_le` and `exc8_small`.
+- `SophieGermain/LowerBound/ChenCount8.lean`: the counting lemma, `chenCount8_lower_of`,
+  the headline `chenCount8_lower` with the counted set written out,
+  `chenCount8_lower_omega`, `chenCount8` with `chenCount8_eq`, the chain
+  `chenCount8_chain`, the earlier counts with constant `K₈`, and the Brief 90 endpoint
+  re-derived.
+- `SanityChen8.lean` pins `chenCount8 10 = 3`.
+- `Audit/ObligationAuditBrief100.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
