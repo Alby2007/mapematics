@@ -774,6 +774,22 @@ Brief 104 adds one file, definitions only, and no theorem. None edits a frozen f
   theorem concludes or assumes it; `scripts/obligation_audit.lean` imports the file so the
   baseline lists it.
 
+Brief 105 adds two files and an audit file, all unconditional. None edits a frozen file.
+- `SophieGermain/LowerBound/IwaniecWeights.lean`: Iwaniec's grid `D_n = D^{ε²(1+η)^n}`,
+  `η = ε⁹` (`gridPt`, `boxIdx`, covering and disjointness), the boxed Rosser conditions on
+  signatures (`sigAdm`), the boxed weights `boxLam`, `boxUpperW`, `boxLowerW` (boxed
+  coefficient of the large part times Rosser's weight at level `D^ε` of the small part), the
+  comparisons `rosserUpper_le_boxLam`, `boxLam_le_rosserLower`, the sandwich
+  (`boxUpper_sandwich`, `boxLower_sandwich`) and the sieve inequalities (`siftedSum_le_box`,
+  `siftedSum_ge_box`). Reuses `RosserWeights.lean` (notes §60.1).
+- `SophieGermain/LowerBound/IwaniecSplit.lean`: Lemma 1 (`lemma1_list`, `splitPair_spec`), its
+  hypothesis from Rosser's conditions (`c2_of_admL`), the count of signatures
+  (`card_sigSet_le`, `card_sigSet_lt_exp`), the regrouping (`regroup`), and the boxed remainder
+  as a sum of bilinear forms with `IwaniecCoeff` coefficients
+  (`boxRemainder_eq_sum_bilinear_gen`; for `{2p + 1}`, `boxedRemainder_eq_sum_bilinear` and
+  `boxedRemainderLower_eq_sum_bilinear`). No remainder is bounded (notes §60.2).
+- `Audit/ObligationAuditBrief105.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

@@ -130,6 +130,9 @@ In brief:
   that `2p + 1` imposes, so `3/11` stays out of reach (notes §58).
   Brief 104 designs the `3/11` route and registers its hypothesis, open and assumed by no theorem
   (notes §59).
+  Brief 105 formalises Iwaniec's boxed Rosser weights and his Lemma 1, writing the boxed
+  remainder of `2p + 1` as a sum of bilinear forms of the registered shape; unconditional, it
+  bounds no remainder and claims no count (notes §60).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

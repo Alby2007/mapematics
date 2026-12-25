@@ -13335,3 +13335,143 @@ with 108 at any point before 109 (it is independent and could run alongside 105)
   `29/50` lies between BFI's `4/7 ≈ 0.571` and Maynard II's `7/12 ≈ 0.583`, both fixed-class levels.
 - **The obligation is unchanged:** it stays parametric in `θ`, open, and assumed by no theorem.
   `STATUS.md`'s registry row records the choice.
+
+### §60.1 The grid and the boxed weights (WS1, `IwaniecWeights.lean`)
+
+Source: Iwaniec 1980, pp. 310–312, read at the page (local copy, gitignored).
+
+- **The grid.** `η = ε⁹` (`eta`), `D_n = D^{ε²(1+η)^n}` (`gridPt`), so `D_{n+1} = D_n^{1+η}`
+  (`gridPt_succ`) and `D_0 = D^{ε²}`. Every `y ⩾ D_0` lies in exactly one box
+  `D_n ⩽ y < D_{n+1}`: `boxIdx D ε y` is the least `n` with `y < D_{n+1}` (`Nat.find`),
+  with covering (`gridPt_boxIdx_le`, `lt_gridPt_boxIdx_succ`) and disjointness (`boxIdx_unique`).
+  Iwaniec's grid begins at `D^{ε²}` (p. 314, `u = D^{ε²}`); primes below it are the small
+  primes of the fundamental-lemma factor.
+- **Signatures.** A set `T` of large primes (`⩾ D_0`) has the signature
+  `sig T = {boxIdx p : p ∈ T}` (a multiset of box indices). The boxed Rosser conditions
+  `sigAdm` are Rosser's conditions (`RosserWeights.rosserAdm`) with each prime `p` replaced by
+  the left end `D_{boxIdx p}` of its box, read along the signature in decreasing order
+  (`admL`); `admW_comp_iff_sigAdm` proves that this reading is the set condition evaluated
+  at the box ends.
+- **The boxed weights.** `boxLam D θ g k σ = (−1)^{|σ|}` if `σ` satisfies the boxed
+  conditions at level `D` (odd step) or `D^{1/θ}` (even step), else `0`, with `θ = 1 + η`
+  (Iwaniec's relaxation of the even condition by the factor `1 + η`, p. 311). The weight of a
+  set `S` is `boxUpperW`/`boxLowerW`: the boxed coefficient of its large part times Rosser's
+  weight at level `D^ε` of its small part (Iwaniec (17)–(18) with Lemma 4, p. 316), the sign
+  choosing upper or lower for the small factor.
+- **Comparisons.** `rosserUpper_le_boxLam`: on a set of large primes Rosser's upper weight is
+  at most the boxed coefficient (`k = 1`); `boxLam_le_rosserLower` is the lower analogue
+  (`k = 0`). Both use that `D_{boxIdx p} ⩽ p < D_{boxIdx p}^{1+η}`.
+- **The sandwich and the sieve inequalities.** `boxUpper_sandwich`, `boxLower_sandwich`:
+  pointwise, `Σ_{S ∣ n} λ⁻_box(S) ⩽ 1_{(n, P) = 1} ⩽ Σ_{S ∣ n} λ⁺_box(S)`. Then
+  `siftedSum_le_box` and `siftedSum_ge_box` give the upper and lower sieve inequalities
+  with main term `X Σ_S λ_box(S) ∏ δ` and remainder `Σ_S λ_box(S) r_S`, for any sequence.
+  All unconditional.
+- **Reused, not reproved** (`RosserWeights.lean`, Brief 77; `FundamentalLemma.lean`): `rosserLam`,
+  `rosserAdm`, `rosserUpper_sandwich`, `rosserLower_sandwich`, `prod_dvd_iff_of_prime`,
+  `sum_mul_sum_rosser`, `siftedSum_eq_sum_mul`, `abs_rosserLam_le`,
+  `RosserWeights.filter_lt_insert_self`, and `FundamentalLemma.pos`, `pos_insert_self`,
+  `pos_insert_of_mem`.
+- **Deviation from the source, recorded.** Iwaniec writes the boxed sums over ordered tuples of
+  primes `D_i ⩽ p_i < D_i^{1+η}` and needs the subtracted sums over strictly decreasing
+  sequences of box ends so that no squarefree `d` is counted twice (pp. 311–312). Here the
+  weights live on sets of primes, as in `RosserWeights.lean`, so every `d` is counted once
+  whatever its signature and the strictness condition is not needed; the comparison with
+  Rosser's weights is then pointwise on sets (above). This is our completion of the
+  bookkeeping, not a change to the weights.
+
+### §60.2 Lemma 1 and the bilinear form (WS2, `IwaniecSplit.lean`)
+
+- **Lemma 1** (p. 312), our list form `lemma1_list`: for a decreasing list `L` of reals
+  `⩾ 1` satisfying `c2` at level `MN` (every partial product `m` before `x` has
+  `m x² ⩽ MN`), and `0 ⩽ P_M ⩽ M`, `0 ⩽ P_N ⩽ N`, the list splits as `σ_M + σ_N` with
+  `P_M ∏σ_M ⩽ M` and `P_N ∏σ_N ⩽ N`. The proof is Iwaniec's greedy argument, by induction
+  on the list. `splitPair_spec` applies it to a signature, with the box ends as the list.
+- **Lemma 1 as printed** (p. 312): every `ν`-admissible sequence is a union of two disjoint
+  `ν`-admissible sequences with products `⩽ M` and `⩽ N`, for `M, N > 1`, `MN = D`. Our form
+  assumes `MN ⩾ D` (weaker) and proves the split with the product bounds; it does **not**
+  prove that the two parts are themselves `ν`-admissible. The bilinear form needs only the
+  product bounds and `|a|, |b| ⩽ 1`, so nothing downstream uses that clause.
+- **Our completion (i): the hypothesis of Lemma 1 from Rosser's conditions.** Iwaniec's
+  induction uses `D_1 ⋯ D_{r−1} D_r² ⩽ D` for an admissible sequence (p. 312) without proving
+  it. We prove it: `c2_of_admL` derives `c2` from
+  the boxed Rosser conditions when the first prime has square `⩽ D` (here `z² ⩽ D`), and
+  `sigC2_of_sigAdm` lifts it to signatures. A nonzero boxed coefficient therefore satisfies
+  Lemma 1's hypothesis at level `D` (`sigC2_of_boxLam_ne_zero`), for both the even level
+  `D^{1/(1+η)} ⩽ D` and the odd level `D`.
+- **The count** (p. 311). A signature with `c2` has at most `⌊ε⁻²⌋` entries, each at most
+  `⌊ε⁻¹¹⌋` (`sigC2_card_le`, `sigC2_mem_le`: from `D_0^{|σ|} ⩽ D` and `D_n ⩽ D`). Hence
+  `card_sigSet_le`: at most `(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}` signatures, and `card_sigSet_lt_exp`:
+  fewer than `exp(8ε⁻³)` for `0 < ε ⩽ 1`, which is Iwaniec's bound `|𝒟^ν| < exp(8ε⁻³)`.
+  Both are bounds depending only on `ε`, uniform in `D`, `P` and `x`.
+- **Our completion (ii): the regrouping.** A set `T` with signature `σ` is split into
+  `A ∪ B` with `sig A = σ_M`, `sig B = σ_N` in exactly `N_σ = #{μ ⊆ σ : μ = σ_M}` ways
+  (counted as sub-multisets; `regroup`, `card_filter_sig_eq_count`). Dividing by
+  `N_σ ⩾ 1` (`one_le_normN`) makes the sum over pairs `(A, B)` equal to the sum over `T`.
+  Iwaniec leaves this factor implicit.
+- **Our completion (iii): the pre-sifting factor.** The small part `d` (primes below
+  `D^{ε²}`, Rosser's weight at level `D^ε`, so `d < D^ε` by `rosserUpper_support` and
+  `rosserLower_support`) is put into the `m` variable, as on p. 315. The lengths are
+  `M' = ⌊D^ε M^{1+η}⌋ + 1` (`lenM`) and `N' = ⌊N^{1+η}⌋ + 1` (`lenN`): the large part of
+  `m` is at most `∏ D_{n}^{1+η} ⩽ M^{1+η}` (`prod_large_le`), and `d < D^ε`. This is
+  Iwaniec's `R(𝒜, D^ε M^{1+η}, N^{1+η})` (p. 312) with the change `D → D^{1+ε+η}`, which
+  Brief 106 must track.
+- **The headline**, verbatim:
+
+```lean
+theorem boxedRemainder_eq_sum_bilinear (x : ℕ) {z M N : ℝ} (hD : 1 < D) (hε : 0 < ε)
+    (hε1 : ε ≤ 1) {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2 ∧ (p : ℝ) < z)
+    (hz : z ^ 2 ≤ D) (hM : 1 ≤ M) (hN : 1 ≤ N) (hMN : D ≤ M * N) :
+    (∑ S ∈ P.powerset, boxUpperW D ε S *
+        sieveRemainder (seqA x) (NChen x) (msLogWeightSum x) gInst S =
+      ∑ σ ∈ sigSet D ε P, bilinearRemainder x (lenM D ε M) (lenN ε N)
+        (coefA D ε M N P (lamUp D ε) σ) (coefB D ε M N P σ)) ∧
+    (∀ σ ∈ sigSet D ε P, IwaniecCoeff z (lenM D ε M) (coefA D ε M N P (lamUp D ε) σ) ∧
+      IwaniecCoeff z (lenN ε N) (coefB D ε M N P σ)) ∧
+    (sigSet D ε P).card ≤ (⌊1 / ε ^ 11⌋₊ + 2) ^ ⌊1 / ε ^ 2⌋₊
+```
+
+  `boxedRemainderLower_eq_sum_bilinear` is the same for `boxLowerW` (with `lamLow`). The
+  general form `boxRemainder_eq_sum_bilinear_gen` holds for any remainder function and any
+  weight of the boxed shape. All three are unconditional, and none bounds the remainder.
+- **The `IwaniecCoeff` check.** The coefficients match `WellFactorableHyp.IwaniecCoeff`
+  exactly, with no corrected class needed (`coefA_iwaniecCoeff`, `coefB_iwaniecCoeff`):
+  `|a_m| ⩽ 1` (the weights are `±1` times Rosser's weight, divided by `N_σ ⩾ 1`, and the sets
+  with a given product are unique since the primes are distinct), and `a_m ≠ 0` only for
+  squarefree `1 ⩽ m < M'` with odd prime factors below `z`. `docs/corrections.md` is
+  unchanged. The lengths are `lenM`, `lenN`, not the obligation's `splitM x μ = ⌈x^μ⌉`,
+  `splitN x θ ε μ = ⌈x^{θ−ε−μ}⌉`; matching them is Brief 106's work (below).
+
+### §60.3 WS3 (optional): not done
+
+The §59.2 mechanical generalisations (the `V₁` ratio for `α > 1/6`, the case `β = α`, the
+`j = 1` box for `α ⩽ 1/3`, the assembly without `α < β`) were not attempted in this brief,
+so Brief 108 stays in the roadmap of §59.6.
+
+### §60.4 Conclusion
+
+- **In Lean from Iwaniec 1980 §§2–4:** the grid and its boxes; the boxed Rosser weights with
+  the `1 + η` relaxation; their comparison with Rosser's weights; the sandwich and the upper
+  and lower sieve inequalities for the boxed weights times the fundamental-lemma factor;
+  Lemma 1; the count `< exp(8ε⁻³)`; and the remainder of `{2p + 1}` as a sum over at most
+  that many signatures of bilinear forms with `IwaniecCoeff` coefficients, with exact lengths.
+  **Not in Lean:** the main term (Iwaniec's Theorem 4 and Lemma 4 comparisons
+  `Σ λ_box ∏ δ` against `V(z)(F + E)`, with `E ≪ ε + ε^{−8}e^{K+L}(log D)^{−1/3}`), and the
+  Buchstab step to `z ⩽ D^{1/2}`; these are Briefs 106–107.
+- **Every "our completion" step:** (i) Lemma 1's hypothesis derived from Rosser's conditions
+  (`c2_of_admL`, `sigC2_of_sigAdm`); (ii) the regrouping with `N_σ` (`regroup`); (iii) the
+  pre-sifting factor placed in `m` with the lengths `lenM`, `lenN` (`prod_lt_lenM`,
+  `prod_lt_lenN`); and, in WS1, the set formulation, which makes Iwaniec's strictly decreasing
+  sequences unnecessary (§60.1).
+- **The `IwaniecCoeff` check:** passed, no corrected class (§60.2).
+- **What Brief 106 needs:** (a) the main-term comparison (Iwaniec's Theorem 4, Lemma 4 and
+  (19)); (b) the change of level: to feed the remainder into
+  `wellFactorableLevel_obligation θ`, choose `D`, `M`, `N` with `M N ⩾ D`,
+  `lenM D ε M ⩽ splitM x μ` and `lenN ε N ⩽ splitN x θ ε' μ` (an `IwaniecCoeff` coefficient
+  for a shorter length is one for a longer length), which forces
+  `D^{(1+ε)(1+η)} ⪅ x^{θ−ε'}`, Iwaniec's `D → D^{1+ε+η}`; and (c) `z ⩽ x^{(θ−ε')/2}` from
+  `z² ⩽ D`. The count of signatures is a constant depending on `ε` only, so it is absorbed
+  into the obligation's `C` for each fixed `ε`.
+- **Honesty.** Nothing here is a count of Sophie Germain primes or of almost-primes, nothing
+  bounds a remainder, and `wellFactorableLevel_obligation` stays open and assumed by no
+  theorem. `H`, `3/11` and any count remain unclaimed. Formalising Iwaniec's combinatorics
+  is not new mathematics.

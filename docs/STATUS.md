@@ -18,7 +18,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-382 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+557 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -240,6 +240,13 @@ sums; none is a distribution estimate.
   Brief 103, records only, adds no theorem. No opened distribution theorem above level `½`
   covers the class `−2̄ (mod q)` that `q ∣ 2p + 1` imposes, and every opened proof above `½`
   uses Deshouillers–Iwaniec, which is beyond mathlib (notes §58).
+  Brief 105 formalises, unconditionally, the combinatorial part of Iwaniec's 1980 sieve: the
+  grid and the boxed Rosser weights with their sandwich and sieve inequalities
+  (`IwaniecWeights.lean`), Lemma 1, the count of signatures (`< exp(8ε⁻³)`), and the remainder
+  of `{2p + 1}` for the boxed weights as a sum of bilinear forms with `IwaniecCoeff`
+  coefficients (`boxedRemainder_eq_sum_bilinear`, upper and lower, `IwaniecSplit.lean`). No
+  remainder is bounded and no count is claimed; `wellFactorableLevel_obligation` stays open and
+  is assumed by no theorem (notes §60).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
