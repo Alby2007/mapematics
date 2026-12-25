@@ -168,6 +168,7 @@ import PsiQ2.Audit.ObligationAuditBrief94
 import PsiQ2.SanityChenExp2
 import PsiQ2.Audit.ObligationAuditBrief95
 import PsiQ2.Audit.ObligationAuditBrief97
+import PsiQ2.Audit.ObligationAuditBrief98
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -4632,3 +4633,81 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenMargin8.chenMargin8_ge
 #print axioms PsiQ2.ChenMargin8.chenMargin8_pos
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief97
+
+-- Brief 98: the sieve side for general exponents
+#print axioms PsiQ2.ChenParamsGen.zGen
+#print axioms PsiQ2.ChenParamsGen.yGen
+#print axioms PsiQ2.ChenParamsGen.zChenGen
+#print axioms PsiQ2.ChenParamsGen.P1Gen
+#print axioms PsiQ2.ChenParamsGen.le_zGen_iff
+#print axioms PsiQ2.ChenParamsGen.lt_yGen_iff
+#print axioms PsiQ2.ChenParamsGen.le_yGen_iff
+#print axioms PsiQ2.ChenParamsGen.mem_P1Gen
+#print axioms PsiQ2.ChenParamsGen.zChenGen_nonneg
+#print axioms PsiQ2.ChenParamsGen.zChenGen_rpow
+#print axioms PsiQ2.ChenParamsGen.zChenGen_rpow_level
+#print axioms PsiQ2.ChenParamsGen.zGen_tenth
+#print axioms PsiQ2.ChenParamsGen.yGen_frozen
+#print axioms PsiQ2.ChenParamsGen.zChenGen_tenth
+#print axioms PsiQ2.ChenParamsGen.P1Gen_tenth
+#print axioms PsiQ2.ChenParamsGen.ChenAdmissible
+#print axioms PsiQ2.ChenParamsGen.admissible_eight
+#print axioms PsiQ2.ChenParamsGen.admissible_tenth
+#print axioms PsiQ2.ChenMainTermsGen.S1Gen
+#print axioms PsiQ2.ChenMainTermsGen.S1Gen_tenth
+#print axioms PsiQ2.ChenMainTermsGen.siftedSum_seqA_gen
+#print axioms PsiQ2.ChenMainTermsGen.sieveV_P1Gen
+#print axioms PsiQ2.ChenMainTermsGen.linearSieveHyp_S1Gen
+#print axioms PsiQ2.ChenMainTermsGen.chenMainGen_lower
+#print axioms PsiQ2.ChenMainTermsGen.chenMainGen_lower_proved
+#print axioms PsiQ2.ChenMainTermsGen.chenMain8_lower
+#print axioms PsiQ2.ChenMainTermsGen.chenMain8_lower_proved
+#print axioms PsiQ2.ChenMainTermsGen.chenMainGen_tenth
+#print axioms PsiQ2.ChenSmallTermGen.tJG
+#print axioms PsiQ2.ChenSmallTermGen.FuG
+#print axioms PsiQ2.ChenSmallTermGen.gG
+#print axioms PsiQ2.ChenSmallTermGen.stepG_nonneg
+#print axioms PsiQ2.ChenSmallTermGen.tJG_zero
+#print axioms PsiQ2.ChenSmallTermGen.tJG_self
+#print axioms PsiQ2.ChenSmallTermGen.tJG_succ
+#print axioms PsiQ2.ChenSmallTermGen.tJG_ge
+#print axioms PsiQ2.ChenSmallTermGen.tJG_le
+#print axioms PsiQ2.ChenSmallTermGen.tJG_lt_succ
+#print axioms PsiQ2.ChenSmallTermGen.tJG_pos
+#print axioms PsiQ2.ChenSmallTermGen.FuG_pos
+#print axioms PsiQ2.ChenSmallTermGen.FuG_continuousOn
+#print axioms PsiQ2.ChenSmallTermGen.gG_intervalIntegrable
+#print axioms PsiQ2.ChenSmallTermGen.riemannG_piece
+#print axioms PsiQ2.ChenSmallTermGen.sum_log_ratioG
+#print axioms PsiQ2.ChenSmallTermGen.log_ratioG_pos
+#print axioms PsiQ2.ChenSmallTermGen.riemannG_upper
+#print axioms PsiQ2.ChenSmallTermGen.RpG
+#print axioms PsiQ2.ChenSmallTermGen.uJG
+#print axioms PsiQ2.ChenSmallTermGen.seqBG
+#print axioms PsiQ2.ChenSmallTermGen.XBG
+#print axioms PsiQ2.ChenSmallTermGen.S2Gen
+#print axioms PsiQ2.ChenSmallTermGen.S2Gen_frozen
+#print axioms PsiQ2.ChenSmallTermGen.sum_seqBG_filter
+#print axioms PsiQ2.ChenSmallTermGen.siftedSum_seqBG
+#print axioms PsiQ2.ChenSmallTermGen.zChenGen_le_of_mem_RpG
+#print axioms PsiQ2.ChenSmallTermGen.sieveRemainder_seqBG
+#print axioms PsiQ2.ChenSmallTermGen.remainder_pieceG_le
+#print axioms PsiQ2.ChenSmallTermGen.log_ratio_pieceG_pos
+#print axioms PsiQ2.ChenSmallTermGen.uJG_mem
+#print axioms PsiQ2.ChenSmallTermGen.linearSieveHyp_pieceG
+#print axioms PsiQ2.ChenSmallTermGen.exists_pieceG
+#print axioms PsiQ2.ChenSmallTermGen.S2Gen_le_sum_pieces
+#print axioms PsiQ2.ChenSmallTermGen.chenSmallGen_upper
+#print axioms PsiQ2.ChenSmallTermGen.chenSmallGen_upper_proved
+#print axioms PsiQ2.ChenSmallTermGen.chenSmall8_upper
+#print axioms PsiQ2.ChenSmallTermGen.chenSmall8_upper_proved
+#print axioms PsiQ2.ChenSmallTermGen.integrand_tenth
+#print axioms PsiQ2.ChenSmallTermGen.chenSmallGen_tenth
+#print axioms PsiQ2.ChenSmallTermGen.chenMainSmallGen_combined
+#print axioms PsiQ2.ChenSmallTermGen.chenMainSmallGen_combined_proved
+#print axioms PsiQ2.ChenSmallTermGen.two_chenMarginGen_eq
+#print axioms PsiQ2.ChenSmallTermGen.bracket8_ge
+#print axioms PsiQ2.ChenSmallTermGen.chenMainSmall8_combined
+#print axioms PsiQ2.ChenSmallTermGen.chenMainSmall8_combined_proved
+#print axioms PsiQ2.ChenSmallTermGen.chenMainSmallGen_tenth
+#print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief98
