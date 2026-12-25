@@ -16,12 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 99**, factor size `X^{1/8}`, part three: the
-switched side of Chen's chain for general exponents, with the density grids at
-`(1/8, 3/10)` certified in Lean (`chenMarginD8_ge`) and the switched sums bounded there
-(`switchedSum8_upper`, with a `_proved` form). The assembly remains, so it is not a count
-(notes §54). Its local tag is `brief-99`. Brief 98 proved the sieve side for general
-exponents. Brief 97 proved Chen's constant comparison at `1/8` (`chenMargin8_ge`). Brief 96, records only, tabulated the expositions
+The latest frozen brief is **Brief 100**, factor size `X^{1/8}`, part four:
+`chenCount8_lower`, with no premises, gives for all large `X` at least
+`vConst·2e^γ/1600 · X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime
+factor of `2p + 1` at least `X^{1/8}`, the counted set written out in the statement and the
+constant the same as `chenCount_lower`'s (notes §55). Its local tag is `brief-100`.
+Brief 99 proved the switched side, and Brief 98 the sieve side, for general exponents. Brief 97 proved Chen's constant comparison at `1/8` (`chenMargin8_ge`). Brief 96, records only, tabulated the expositions
 of Chen's theorem and tested what gives `3/11`. Brief 95 was the
 factor-size exponent, part two. `chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
 `X^{103/1000}`. Notes §50 record where `3/11` is attributed, with no derivation found in
