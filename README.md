@@ -16,10 +16,13 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 95**, the factor-size exponent, part two.
-`chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
+The latest frozen brief is **Brief 96**, an analysis brief (records only, no new
+Lean). Notes §51 tabulate the expositions of Chen's theorem. By interval computation they
+test what gives `3/11`: sieve level near `x^{4/7}`, with a residue-class question open for
+`2p + 1`. They end with a cost map. Its local tag is `brief-96`. Brief 95 was the
+factor-size exponent, part two. `chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
 `X^{103/1000}`. Notes §50 record where `3/11` is attributed, with no derivation found in
-any opened source, and map what a `3/11` weighting would need. Its local tag is `brief-95`.
+any opened source, and map what a `3/11` weighting would need.
 Brief 94 traced why the size condition is `X^{1/10}`, showed by interval computation that
 this weighting cannot reach `3/11`, and proved `chenCountExp_lower` at `X^{51/500}`. Brief 93 is the quantitative Chen endpoint: `chenCount_lower`
 (no premises) gives, for all large `X`, at least `K·X/(log X)²` primes `p ∈ (X, 2X]` with
