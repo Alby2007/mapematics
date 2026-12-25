@@ -16,11 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 97**, factor size `X^{1/8}`, part one.
-`chenMarginGen` is Chen's margin for general exponents; it reduces to Brief 73's
-`chenMargin` at `α = 1/10`. `chenMargin8_ge` proves `1/200 ⩽ chenMarginGen (1/8) (3/10)
-(1/1000)`, with no premises. That is a constant comparison, not a count; notes §52 plan
-the rest. Its local tag is `brief-97`. Brief 96, records only, tabulated the expositions
+The latest frozen brief is **Brief 98**, factor size `X^{1/8}`, part two: the sieve
+side of Chen's chain (`S₁`, `S₂` and their combination) for general exponents, conditional
+on the linear sieve and Siegel–Walfisz with `_proved` forms, instantiated at `(1/8, 3/10)`
+and checked against the frozen `1/10` statements. The switched sums remain, so it is not
+a count (notes §53). Its local tag is `brief-98`. Brief 97 proved Chen's constant
+comparison at `1/8` (`chenMargin8_ge`). Brief 96, records only, tabulated the expositions
 of Chen's theorem and tested what gives `3/11`. Brief 95 was the
 factor-size exponent, part two. `chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
 `X^{103/1000}`. Notes §50 record where `3/11` is attributed, with no derivation found in
