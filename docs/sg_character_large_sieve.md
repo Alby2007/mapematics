@@ -11641,7 +11641,7 @@ grids and the margin with those grid densities.
 | switched pairs: `α + β ⩾ 2/5` | `rpow_two_fifths_le_zN_mul_yN` (SwitchedBV) | `17/40 = 0.425` ✓ |
 | `β ⩽ 1/3` and the `T₂` range `x^β ⩽ p₁ ⩽ x^{1/3}` | `switchedTriples`, `cover1` | ✓ |
 | `S₁`: lower sieve with `2 ⩽ u ⩽ 6`, `u = θ/α` | `LinearSieveConcl` | `u = 3.992` ✓ |
-| `S₂` pieces: upper sieve with `1 ⩽ u ⩽ 5`, `u = (θ − t)/α`, `t ∈ [α, β]` | `LinearSieveConcl` | `u ∈ [1.592, 2.992]` ✓; needs `α + β ⩽ θ − α`, i.e. `17/40 ⩽ 0.374`? No: the bound needed is `u ⩾ 1`, i.e. `β ⩽ θ − α = 0.374` ✓ |
+| `S₂` pieces: upper sieve with `1 ⩽ u ⩽ 5`, `u = (θ − t)/α`, `t ∈ [α, β]` | `LinearSieveConcl` | `u ∈ [1.592, 2.992]` ✓ (`u ⩾ 1` at `t = β` means `β ⩽ θ − α = 0.374`) |
 | switched sieve: `u = 6θ = 2.994`, sifting level `x^{1/6}` | `SwitchedSieve` | unchanged ✓ |
 | exceptions `q² ∣ 2p + 1`, `q ∈ [z, y)`: at most `(4x + 3)/(z − 1)` | `card_dyadicExc_le` | `≪ x^{7/8}`, negligible against `x/(log x)²` ✓ |
 | `z ⩾ x^{1/10}` for `zN_facts` | `SwitchedBV` | ✓ |
@@ -11659,3 +11659,120 @@ grids and the margin with those grid densities.
 7. `ChenCount8`: `chenCount8_lower`. About 360 lines.
 
 That is roughly 4,600 lines, over two or three briefs (§52.3).
+
+### §52.1 The general margin (WS1)
+
+`ChenMarginGeneral.lean` defines, with `θ = 1/2 − ε`,
+`chenMarginGen α β ε = f₀(θ/α) − ½∫_α^β F₀((θ − t)/α) dt/t − 6α·F₀(6θ)·(½δ₁(α, β) + δ₂(β))`.
+Its densities `chenDelta1Gen α β` and `chenDelta2Gen β` are the double integrals of
+`chenDelta1`/`chenDelta2` with `1/10` replaced by `α` and `1/3 − ε` by `β`.
+
+**Where the pieces come from:**
+- **the `S₁` term:** the lower sieve at level `x^θ` and sifting level `x^α`, so
+  `s = θ/α`;
+- **the `S₂` term:** the upper sieve on the pieces `A_p`, `p ∈ [x^α, x^β)`, at level
+  `x^θ/p`;
+- **the switched term:** the upper sieve at sifting level `x^{1/6}` (`ySw`) and
+  `s = 6θ`, renormalised by `V(x^{1/6})/V(x^α) → 6α`. At `α = 1/10` this is the `3/5` of
+  `V1_ratio_tendsto_chen`.
+
+**The reduction is proved.**
+- `chenMarginGen_tenth : chenMarginGen (1/10) (1/3 − ε) ε = chenMargin ε`, for every
+  `ε`. The proof is definitional, plus three `ring` rewrites of the arguments.
+- `chenMarginGen_chain` gives the frozen chain's parameters, `(1/10, 997/3000, 1/1000)`.
+- `chenMarginGen_tenth_ge` re-reads `chenMargin_ge` through it.
+
+**Agreement with `margin_levels.py`.**
+- `switched_coeff_eq` proves `6α·F₀(6θ) = α/θ` for `0 < θ ⩽ 1/2`, which is the script's
+  `(α/θ₃)` at equal levels. Its `S₁` and `S₂` are the same expressions, and its `δ₁, δ₂`
+  are the single-integral forms `chenDelta1Gen_eq`, `chenDelta2Gen_eq`.
+- In evidence, `margin_levels.M_ev` at three levels `0.499` gives `0.0166129` at
+  `(1/10, 997/3000)`, which is `chenMargin(1/1000)`, and `0.0114794` at `(1/8, 3/10)`. An
+  independent evaluation of the Lean formula gives the same values to 30 digits. So the
+  script's interval values are evidence for the Lean definition, though not a proof
+  about it.
+
+### §52.2 The comparison at `α = 1/8` (WS2)
+
+**The parameters.**
+- `β₈ = 3/10` and `ε₈ = 1/1000`, so the level is `x^{499/1000}`, as in the frozen chain.
+- `β₈` is a multiple of `1/200`, which suits the density grids (§52.0). It gives
+  `α + 3β = 41/40`, with slack `0.02` over the numerology's `201/200`.
+- The best `β` (`≈ 7/24`) would give a larger margin (`0.0125` against `0.0115`), but
+  only `0.004` of slack and an awkward grid.
+- Interval value of the margin at `(1/8, 3/10, 1/1000)`: `≈ 0.011479` (`margin_levels.py`
+  evidence; Brief 96's rigorous bounds were at other `β`).
+
+**The theorem.** `chenMargin8_ge : 1/200 ⩽ chenMarginGen (1/8) (3/10) (1/1000)`. It is
+proved; `c₈ = 1/200`. The branches:
+- **main term:** `s = 3.992` lies on the branch `[2, 4]` of `f₀`, where
+  `f₀(s) = log(s − 1)/s`, so `f₀(3.992) ⩾ 2·0.54797103/3.992`;
+- **`S₂`:** `s = 8(0.499 − t) ∈ [1.592, 2.992]` for `t ∈ [1/8, 3/10]`, on the branch
+  `F₀(s) = 1/s`. So the integral has the closed form `log(4488/995)/3.992`
+  (`chen8G_integral_eq`), with `log(4488/995) ⩽ 1.50641972`;
+- **switched term:** `F₀(2.994) = 1/2.994`, with coefficient `3/4`;
+- **`δ₁(1/8, 3/10) ⩽ 0.558562685`:** 40 steps of width `7/1600` (value `0.54848`);
+- **`δ₂(3/10) ⩽ 0.024951008`:** 10 steps of width `1/300` (value `0.022666`).
+
+The bound obtained is `0.00964`, over `1/200`. None of `ChenMargin.lean`'s `I`-tables
+were needed: at `α = 1/8` no argument of `F₀` exceeds 3.
+
+**Size:** `ChenMargin8.lean` is 644 lines and `ChenMarginGeneral.lean` 142, against
+`ChenMargin.lean`'s 2,411. Both compiled at the first full attempt.
+
+### §52.3 The plan (WS3)
+
+**Brief 98: the sieve side at `(1/8, 3/10)`.**
+- **New files:**
+  - `ChenParams8` (`zN8`, `yN8`, `zChen8`);
+  - `ChenMainTerms8` (`S₁` at `u = 3.992`, from `linearSieve_proved`);
+  - `ChenSmallTerm8` (the mesh on `[1/8, 3/10]`, the pieces at `u = (θ − t)/α`, and the
+    comparison with `∫ chen8G`).
+- **Reused unchanged:** `LinearSieve*`, `ChenWeight`, `ChenDecomposition` and the
+  Mertens/`V` machinery.
+- **Decision point:** none expected; the sieve ranges hold with room.
+- **Size:** about 1,100 lines.
+
+**Brief 99: the switched side.**
+- **New files:**
+  - `SwitchedDistribution8` and `SwitchedBV8` (the window convolution at `zN8, yN8`;
+    `α + β = 17/40 ⩾ 2/5`);
+  - `SwitchedSieve8` (the ratio `V(x^{1/6})/V(x^{1/8}) → 3/4`; the switched sieve at
+    `u = 2.994`, unchanged);
+  - `SwitchedMass8` (the grids).
+- **Decision point: the grid densities.**
+  - The margin with grid densities stays positive only while
+    `½D₀⁸ + D₁⁸ < 0.3427`; for the η budget unchanged (margin `⩾ 1/200`), it must be at
+    most `0.3227`.
+  - The exact values give `0.2969`.
+  - At `α = 1/10` the resolution-`1/200` grids overshot `δ₁` by about 15%
+    (`23/40` against `0.4988`).
+  - The same overshoot at `α = 1/8` would give about `0.343`, which is **not enough**.
+  - **Fallbacks:** a finer grid (`1/400`, or non-uniform near `p₁ = x^{1/8}` where the
+    integrand is largest); a smaller η budget, which keeps positivity at a smaller
+    constant; or `α` slightly below `1/8` (for example `3/25`), at a smaller gain.
+  - This is the one place where an inequality might fail.
+- **Size:** about 2,700 lines.
+
+**Brief 100: the assembly.**
+- **New files:**
+  - `ChenDyadic8`: the margin with `D⁸` (as `chenMarginD_ge`, now from `chenMargin8_ge`'s
+    pieces), `dyadic_positive8`, and `NS < zN8·yN8³` (`41/40 ⩾ 201/200`);
+  - `ChenCount8`: `chenCount8_lower`, the count of primes `p ⩽ X` with `2p + 1 = P₂` and
+    every prime factor `> X^{1/8}`.
+  - The exceptions are `≪ x^{7/8}`.
+- **Decision point:** none beyond Brief 99's.
+- **Size:** about 800 lines.
+
+**The constant, as evidence.**
+- Theorem 41's `K = 2e^γc₀/1600` comes from a margin of `1/100` in doubled units, the η
+  budget, and `V(z) ⩾ vConst/log x`. That last bound does not depend on `z`.
+- If Brief 99 keeps the doubled margin `⩾ 1/100`, the same budget gives `K₈ = K`, so the
+  exponent rises from `103/1000` to `1/8` with no loss in the constant (evidence).
+- With a smaller grid margin, `K₈` scales down in proportion.
+
+**Parametric versions or copies.** The frozen files cannot be edited, so every
+hard-coded declaration needs a new version. Stating them for general `(α, β)` under the
+§52.0 constraints, rather than copying them with `1/8` built in, would cost perhaps 20%
+more. It would make a later exponent (for example `2/15`, notes §51.4) a matter of new
+numerics only. We recommend parametric versions for briefs 98–99.
