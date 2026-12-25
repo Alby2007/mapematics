@@ -11788,3 +11788,149 @@ hard-coded declaration needs a new version. Stating them for general `(α, β)` 
 §52.0 constraints, rather than copying them with `1/8` built in, would cost perhaps 20%
 more. It would make a later exponent (for example `2/15`, notes §51.4) a matter of new
 numerics only. We recommend parametric versions for briefs 98–99.
+
+## §53 Brief 98: factor size `X^{1/8}`, part two (the sieve side)
+
+**Conclusion.** The sieve side of Chen's chain is machine-checked for general exponents
+`(α, β)` and instantiated at `(1/8, 3/10)`.
+- **What is proved:**
+  - the lower bound for `S₁` at sifting level `x^α` (`chenMainGen_lower`);
+  - the upper bound for `S₂` on `[x^α, x^β)` (`chenSmallGen_upper`);
+  - their combination for `2S₁ − S₂` (`chenMainSmallGen_combined`).
+- **Conditions:** each conditional form assumes `linearSieve_obligation` and
+  `siegelWalfisz_obligation`, as the frozen `1/10` statements do. Each has a `_proved`
+  form with no premises.
+- **Consistency:** at `(1/10, 997/3000)` the general theorems give back the frozen
+  statements (`chenMainGen_tenth`, `chenSmallGen_tenth`, `chenMainSmallGen_tenth`).
+- **The bracket at `(1/8, 3/10)`:** it exceeds the switched part by at least `1/100`
+  (`bracket8_ge`, from Brief 97's `chenMargin8_ge`).
+- **What is not proved:** this is **not** a count at `X^{1/8}`. The switched sums (Brief 99)
+  and the assembly (Brief 100) remain.
+- **The optional evidence (WS5):**
+  - With `SwitchedMass`'s grid scheme unchanged at resolution `1/200`, the margin at
+    `(1/8, 3/10)` is slightly **negative** (`−4.4·10⁻⁵`).
+  - The excess sits mostly in the `T₂` grid, whose shared rows count `p₂ < p₁`.
+  - Resolution `1/400` with rows that start at each column's own `aᵢ` gives `0.00645`,
+    which keeps the `1/200` budget (§53.5).
+
+No frozen file and no existing theorem is edited. Nothing here concerns `2p + 1` prime.
+
+### §53.1 The parameters (WS1, `ChenParamsGen.lean`)
+
+- **Definitions:**
+  - `zGen α x = ⌈x^α⌉₊` and `yGen β x = ⌈x^β⌉₊`;
+  - `zChenGen α x = x^α` and `P1Gen α x = oddPrimesBelow (zChenGen α x)`.
+- **Ceiling lemmas:** `le_zGen_iff`, `lt_yGen_iff`, `le_yGen_iff`.
+- **Anchors, all by `rfl`:** `zGen (1/10) = zN`, `yGen (997/3000) = yN`,
+  `zChenGen (1/10) = zChen`, `P1Gen (1/10) = P1`.
+- **The admissible region:** `ChenAdmissible α β θ` records the §52.0 constraints:
+  - `0 < α ⩽ β ⩽ 1/3`;
+  - `201/200 ⩽ α + 3β`;
+  - `2/5 ⩽ α + β`;
+  - `β ⩽ θ − α`.
+
+  `admissible_eight` and `admissible_tenth` are the instances at `θ = 499/1000`. The sieve
+  side uses only the last constraint; the other three are for the switched side.
+
+### §53.2 The main term (WS2, `ChenMainTermsGen.lean`)
+
+- **`S1Gen α x`** counts the primes `p ∈ (x, 2x]` with no odd prime factor of `2p + 1`
+  below `x^α`. It reuses the frozen instance data (`seqA`, `gInst`, `msLogWeightSum`, the
+  remainders) unchanged. `S1Gen (1/10) = S1` holds by `rfl`.
+- **`chenMainGen_lower`:** for `α > 0` with `2 ⩽ θ/α ⩽ 6` (`θ = 499/1000`) and every
+  `η > 0`, eventually `X₁·V₁(x^α)·(2e^γ f₀(θ/α) − η) ⩽ S1Gen α x`.
+  - The proof is Brief 74's.
+  - `zChen_rpow_main` is generalised to `zChenGen_rpow_level`: `(x^α)^{θ/α} = x^θ`.
+- **Instances:**
+  - `chenMain8_lower` at `θ/α = 499/125 = 3.992`;
+  - `chenMain8_lower_proved` and `chenMainGen_lower_proved`, with no premises.
+- **Consistency:** `chenMainGen_tenth` derives the frozen `chenMain_lower` statement.
+
+### §53.3 The small-prime term and the combination (WS3–WS4, `ChenSmallTermGen.lean`)
+
+- **`S2Gen α β x`** is `Σ_{x^α ⩽ q < x^β}` of the `S1Gen α` count with `q | 2p + 1`.
+  `S2Gen (1/10) (997/3000) = S2` holds by `rfl`.
+- **The mesh:**
+  - `tJG α β J i = α + i(β − α)/J`, the pieces `RpG`, and the levels
+    `uJG = (θ − t_{i+1})/α`;
+  - `uJG_mem`: `1 ⩽ u ⩽ 5`.
+- **The Riemann sum:** `riemannG_piece` and `riemannG_upper` generalise `riemann_piece`
+  and `riemann_upper`, with `Fu` replaced by `FuG α t = F₀((θ − t)/α)`.
+- **`chenSmallGen_upper`:** for `0 < α < β`, `α + β ⩽ θ` and `θ ⩽ 6α`, eventually
+  `S2Gen ⩽ X₁·V₁(x^α)·(2e^γ ∫_α^β F₀((θ − t)/α)/t dt + η)`.
+  - Instances: `chenSmall8_upper` and its `_proved` form.
+  - Consistency: `chenSmallGen_tenth`.
+- **`chenMainSmallGen_combined`:** under the same hypotheses,
+  `X₁·V₁(x^α)·2e^γ·(2f₀(θ/α) − ∫ − η) ⩽ 2S1Gen − S2Gen`.
+  - Instances: `chenMainSmall8_combined` and its `_proved` form.
+  - Consistency: `chenMainSmallGen_tenth`.
+- **The link to the margin:** `two_chenMarginGen_eq` generalises `two_chenMargin_eq`:
+  `2·chenMarginGen α β (1/1000)` is the bracket minus twice the switched part
+  `6α·F₀(6θ)·(δ₁/2 + δ₂)`. `bracket8_ge` applies it at `(1/8, 3/10)`.
+
+### §53.4 Differences from the brief
+
+- **Hypotheses.** The general theorems take `0 < α < β`, `α + β ⩽ θ` and `θ ⩽ 6α`
+  directly, rather than `ChenAdmissible`.
+  - `α + β ⩽ θ` is `ChenAdmissible.pieces`.
+  - `θ ⩽ 6α` keeps every piece in the upper sieve's range `u ⩽ 5`. It holds at `1/8`
+    (`6α = 3/4`) and at `1/10` (`6α = 3/5`).
+  - `2 ⩽ θ/α` follows from `α < β` and `α + β ⩽ θ`.
+- **`θ` is fixed** at `499/1000`, the level of the frozen remainder sums. A general `θ`
+  would need a general remainder exponent and was not asked for.
+- **The integrand** at `(1/8, 3/10)` is kept in the form `F₀((θ − t)/α)/t`, not rewritten
+  as `F₀(3.992 − 8t)/t`. At `1/10` it is rewritten (`integrand_tenth`) to match the frozen
+  statements.
+- **Cost.** The general version was built directly; it costs no more than a copy would.
+  - Size: 1,020 lines against the estimate of about 1,100:
+    - `ChenParamsGen` 101 lines;
+    - `ChenMainTermsGen` 142;
+    - `ChenSmallTermGen` 777.
+  - The fallback (a direct `(1/8, 3/10)` instance) was not needed.
+
+### §53.5 The switched density grids (WS5, evidence only)
+
+`tools/chen_exponent/grid8_evidence.py` computes the grid sums exactly as rationals, by
+`SwitchedMass`'s scheme:
+- `gridSum` over boxes `[x^{aᵢ}, x^{aᵢ₊₁}) × [x^{bₖ}, x^{bₖ₊₁})`;
+- each column's row count set by the cover condition `a + 2b ⩾ 201/200` of
+  `four_mul_add_three_lt_of`;
+- every box with `aᵢ₊₁ + bₖ₊₁ ⩽ 7/10`.
+
+The densities and the margin are mpmath quadrature (floating point). As a check, at
+`(1/10, 997/3000)` and resolution `1/200` the script reproduces the frozen sums `0.574705…`
+and `0.001391…`.
+
+Margins below are in `chenMarginGen` units, the units of `chenMargin8_ge ⩾ 1/200`. Exact
+values at `(1/8, 3/10)`: `δ₁ = 0.548480`, `δ₂ = 0.022666`, margin `0.011479`.
+- Positivity with grids needs `½D₀ + D₁ < 0.34273`.
+- The `1/200` budget needs `½D₀ + D₁ < 0.32277`.
+
+| Resolution | `T₂` rows | `D₀` | `D₁` | `½D₀ + D₁` | Margin with grids |
+|---|---|---|---|---|---|
+| `1/200` | shared (as frozen) | 0.594765 | 0.045524 | 0.3429 | −0.0000437 |
+| `1/400` | shared | 0.578442 | 0.043478 | 0.3327 | 0.00251 |
+| `1/800` | shared | 0.570336 | 0.042560 | 0.3277 | 0.00376 |
+| `1/200` | from `aᵢ` | 0.594765 | 0.030802 | 0.3282 | 0.00364 |
+| `1/400` | from `aᵢ` | 0.578442 | 0.027763 | 0.3170 | 0.00645 |
+| `1/800` | from `aᵢ` | 0.570336 | 0.026361 | 0.3115 | 0.00782 |
+
+Reading:
+- **The `T₁` grid** overshoots `δ₁` by 8.4% at `1/200`, against 15.2% at `1/10`.
+- **The `T₂` grid** is the larger problem.
+  - At `1/8` the `T₂` range `[x^{3/10}, x^{67/200})` has seven columns, against one at
+    `1/10`.
+  - The frozen grid's rows are shared by all columns and start at `β`, so they count
+    pairs with `p₂ < p₁`. `D₁` is twice `δ₂`.
+- **Rows from `aᵢ`.** Starting each column's rows at its own `aᵢ` (valid, since
+  `p₂ ⩾ p₁ ⩾ x^{aᵢ}`) removes most of the excess.
+  - This is not `gridSum`'s shape. It needs a version of `switchedW_le_grid` with a row
+    start per column, a small change to a proof that sums over boxes anyway.
+- **Recommendation for Brief 99:** resolution `1/400` with rows from `aᵢ` keeps the `1/200`
+  budget, and with it the expected constant.
+  - Fallback: `1/400` with shared rows keeps positivity, at a constant about half as
+    large.
+  - Resolution `1/200` with shared rows, the frozen scheme unchanged, does **not** work at
+    `(1/8, 3/10)`.
+
+This is evidence, not proof; Brief 99 must certify whichever grid it uses in Lean.

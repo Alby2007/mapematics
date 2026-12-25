@@ -694,6 +694,21 @@ Brief 97 adds two unconditional files. Neither edits a frozen file.
   - `δ₁` and `δ₂` by 40- and 10-step tables with rational `log` bounds.
 - `Audit/ObligationAuditBrief97.lean` lists the new headlines.
 
+Brief 98 adds three files for the sieve side at general exponents. None edits a frozen
+file, and each reuses the frozen instance data (`seqA`, `gInst`, `msLogWeightSum`).
+- `SophieGermain/LowerBound/ChenParamsGen.lean` (unconditional):
+  - `zGen`, `yGen`, `zChenGen` and `P1Gen`, with `rfl` anchors to `zN`, `yN`, `zChen`
+    and `P1`;
+  - `ChenAdmissible`, with instances at `(1/8, 3/10)` and `(1/10, 997/3000)`.
+- `SophieGermain/LowerBound/ChenMainTermsGen.lean`:
+  - `S1Gen` and `chenMainGen_lower`, conditional on the linear sieve and Siegel–Walfisz;
+  - the `1/8` instance, the `_proved` forms, and `chenMainGen_tenth`.
+- `SophieGermain/LowerBound/ChenSmallTermGen.lean`:
+  - `S2Gen`, the mesh on `[α, β]`, and `chenSmallGen_upper`;
+  - `chenMainSmallGen_combined`, with instances, `_proved` forms and `_tenth` checks;
+  - `two_chenMarginGen_eq` and `bracket8_ge`.
+- `Audit/ObligationAuditBrief98.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

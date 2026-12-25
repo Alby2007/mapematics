@@ -35,3 +35,11 @@ These scripts support §51.2 of `docs/sg_character_large_sieve.md`.
   Brief 94, the `1/8` route (R1, R2) and the `3/11` bounds (R3–R6).
 
 The levels are hypotheses about inputs, not facts. Nothing here is checked by Lean.
+
+## Brief 98: the switched density grids at `1/8`
+
+- `grid8_evidence.py`: **evidence.** It computes the grid sums `D₀`, `D₁` of
+  `SwitchedMass.lean`'s scheme as exact rationals, at `(1/8, 3/10)` and resolutions
+  `1/200`, `1/400`, `1/800`, with shared rows and with rows that start at each column's
+  `aᵢ`. The densities and the margin are mpmath quadrature. It checks itself against the
+  frozen sums at `(1/10, 997/3000)`. Supports §53.5.

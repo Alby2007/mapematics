@@ -195,6 +195,13 @@ sums; none is a distribution estimate.
   `1/200 ⩽ chenMarginGen (1/8) (3/10) (1/1000)` (`chenMargin8_ge`, no premises). This is a
   constant comparison, not a count. A count at `X^{1/8}` still needs the pipeline re-run
   (notes §52.3).
+  Brief 98 proves the sieve side of that re-run for general exponents: the lower bound
+  for `S₁` (`chenMainGen_lower`), the upper bound for `S₂` (`chenSmallGen_upper`) and
+  their combination (`chenMainSmallGen_combined`). Each is conditional on the linear sieve
+  and Siegel–Walfisz, and has a `_proved` form with no premises. At `(1/10, 997/3000)` they
+  give back the frozen statements; at `(1/8, 3/10)` they are instantiated. The switched
+  sums and the assembly remain, so this is not a count. Evidence in notes §53.5 shows that
+  the frozen switched-density grid fails at `1/8` and that a finer grid works.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
