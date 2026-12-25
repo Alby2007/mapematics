@@ -102,6 +102,8 @@ In brief:
   this is a margin, not yet a count (notes §52).
   Brief 98 proves the sieve side of Chen's chain (`S₁`, `S₂`) for general exponents, at
   `x^{1/8}` included; the switched sums remain, so this is not a count (notes §53).
+  Brief 99 proves the switched side for general exponents, with the density grids at
+  `x^{1/8}` certified in Lean; the assembly remains, so this is not a count (notes §54).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

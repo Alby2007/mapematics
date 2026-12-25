@@ -709,6 +709,22 @@ file, and each reuses the frozen instance data (`seqA`, `gInst`, `msLogWeightSum
   - `two_chenMarginGen_eq` and `bracket8_ge`.
 - `Audit/ObligationAuditBrief98.lean` lists the new headlines.
 
+Brief 99 adds five files for the switched side at general exponents. None edits a frozen
+file; each reuses the frozen parameter-free lemmas.
+- `SophieGermain/LowerBound/SwitchedDistributionGen.lean`: `switchedTriplesGen` and the
+  weights built on it, with `rfl` anchors, and `switchedDistributionGen_obligation`.
+- `SophieGermain/LowerBound/SwitchedMassGen.lean` (conditional on Siegel–Walfisz):
+  `tripleSetGen`, the box bound, `gridSumCol` and the per-column grid theorem
+  `switchedWGen_le_gridCol`, with the frozen `switchedW_le_grid` rederived.
+- `SophieGermain/LowerBound/SwitchedGrid8.lean`: the `1/400` grids at `(1/8, 3/10)`,
+  84 column tables, the covers, `switchedMass8_le` and `chenMarginD8_ge` (unconditional).
+- `SophieGermain/LowerBound/SwitchedBVGen.lean`: Brief 76's switched distribution with the
+  exponents as parameters (suffix `Gen`), the `1/8` instance and `_proved` forms.
+- `SophieGermain/LowerBound/SwitchedSieveGen.lean`: Brief 75's switched sieve on the general
+  triples, `V1_ratio_tendsto_gen`, `switched_upper_normalisedGen`, and the `1/8` instance
+  (`switchedW8_ge`, `switched_upper8`, `switchedSum8_upper`).
+- `Audit/ObligationAuditBrief99.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

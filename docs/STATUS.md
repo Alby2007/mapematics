@@ -202,6 +202,14 @@ sums; none is a distribution estimate.
   give back the frozen statements; at `(1/8, 3/10)` they are instantiated. The switched
   sums and the assembly remain, so this is not a count. Evidence in notes §53.5 shows that
   the frozen switched-density grid fails at `1/8` and that a finer grid works.
+  Brief 99 proves the switched side for general exponents: the switched distribution
+  from Siegel–Walfisz (`switchedDistributionGen_of_siegelWalfisz`), a per-column density
+  grid theorem (`switchedWGen_le_gridCol`) and the switched upper sieve
+  (`switched_upper_normalisedGen`). At `(1/8, 3/10)` the grids at resolution `1/400` are
+  certified in Lean (`D₀⁸ = 578443/1000000`, `D₁⁸ = 27763/1000000`), the margin with them
+  keeps the `1/200` budget (`chenMarginD8_ge`, no premises), and the switched sums are
+  bounded (`switchedSum8_upper`, with a `_proved` form). The assembly (Brief 100) remains,
+  so this is not a count (notes §54).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

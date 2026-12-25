@@ -11934,3 +11934,118 @@ Reading:
     `(1/8, 3/10)`.
 
 This is evidence, not proof; Brief 99 must certify whichever grid it uses in Lean.
+
+## §54 Brief 99: factor size `X^{1/8}`, part three (the switched side)
+
+**Conclusion.** The switched side of Chen's chain is machine-checked for general exponents
+and instantiated at `(1/8, 3/10)`, with the density grids certified in Lean.
+- **The grid branch:** the primary one. Resolution `1/400`, the `T₁` grid with shared rows
+  (70 columns), the `T₂` grid with rows starting at each column's own `aᵢ` (14 columns).
+  No fallback was needed.
+- **The grid margin (proved):** `chenMarginD8_ge`, unconditional. The bracket of
+  `chenMainSmall8_combined` exceeds `2·6·(1/8)·F₀(2.994)·(½D₀⁸ + D₁⁸)` by at least `1/100`
+  (doubled units; `1/200` in the units of `chenMarginGen`), with
+  `D₀⁸ = 578443/1000000 ⩾ 0.5784423…` and `D₁⁸ = 27763/1000000 ⩾ 0.0277629…`. The interval
+  value of the excess is `≈ 0.0129`, against `0.01` needed.
+- **The switched side at `(1/8, 3/10)`:**
+  - the switched distribution from Siegel–Walfisz (`switchedDistribution8_of_siegelWalfisz`,
+    with `_proved`);
+  - the masses `W_j ⩽ (D_j⁸ + η)·2x/log x` (`switchedMass8_le`, with `_proved`);
+  - the switched sums `½T₀ + T₁ ⩽ X₁V₁(x^{1/8})·2e^γ·(6·(1/8)·F₀(2.994)·(½D₀⁸ + D₁⁸) + η)`
+    (`switchedSum8_upper`, conditional on the linear sieve and Siegel–Walfisz, with
+    `_proved`), in the units of `chenMainSmall8_combined`.
+- **What Brief 100 needs:** `ChenDyadic8`, the dyadic weighted sum at `(1/8, 3/10)` with
+  `2S₁ − S₂ − T₀ − 2T₁ ⩽` the weighted sum (Brief 93's `dyadicWeighted_ge` with the general
+  triples), the exceptional set at the new parameters, and `chenCount8_lower`. Expected
+  constant: `K₈ = 2e^γ·c₀/1600`, as in Theorem 41 (`c₀ = vConst`). Two facts support this:
+  `chenMarginD8_ge` gives the same `1/100` doubled-units budget the frozen chain uses, and
+  `V1_zChen_ge`'s proof uses only `x^α ⩽ x`, so `V₁(x^{1/8}) ⩾ c₀/log x` holds as well.
+  Brief 100 must prove it.
+- **What is not proved:** this is **not** a count at `X^{1/8}`.
+
+No frozen file and no existing theorem is edited. Nothing here concerns `2p + 1` prime.
+
+### §54.1 The switched sequence (WS1, `SwitchedDistributionGen.lean`)
+
+- `switchedTriplesGen α β j x m`: Brief 75's triples at `z = ⌈x^α⌉`, `y = ⌈x^β⌉`, and with
+  them `switchedAGen`, `switchedWGen`, `switchedWCoprimeGen`, `switchedClassGen`,
+  `switchedRemSumGen`. The frozen ones are the case `(1/10, 997/3000)`, by `rfl`.
+- `switchedDistributionGen_obligation α β`, a named `Prop` with
+  `switchedDistributionGen_frozen_iff` to the frozen `switchedDistribution_obligation`.
+  It is proved for `1/10 ⩽ α ⩽ β`, `2/5 ⩽ α + β` in WS3.
+
+### §54.2 The density grids (WS2, `SwitchedMassGen.lean`, `SwitchedGrid8.lean`)
+
+- **The per-column grid theorem** `switchedWGen_le_gridCol`: Brief 75's
+  `switchedW_le_grid` with rows `b i k` for column `i`, conditional on
+  `siegelWalfisz_obligation` through the frozen `fiber_le_box`. The frozen statement is
+  rederived as the case `b i = b` (`switchedW_le_grid_of_gridCol`), as a check.
+- **The tables at resolution `1/400`:**
+
+  | Grid | Columns | Rows of column `i` | Sum | Bound |
+  |---|---|---|---|---|
+  | `T₁` | `(50 + i)/400`, `i < 70` | `(120 + k)/400`, `k < (113 − i)/2` | `0.5784424` | `578443/1000000` |
+  | `T₂` | `(120 + i)/400`, `i < 14` | `(120 + i + k)/400`, `k < (43 − 3i)/2` | `0.0277629` | `27763/1000000` |
+
+  Row counts come from the cover condition `a + 2b ⩾ 201/200`
+  (`four_mul_add_three_lt_of`). Every box has `aᵢ₊₁ + b ⩽ 7/10`. Each column sum is one
+  `norm_num` lemma; the rational bounds were computed exactly beforehand. The whole file
+  checks in under a minute.
+- **The covers** `cover8_zero` and `cover8_one`. The `T₂` cover uses `p₂ ⩾ p₁ ⩾ x^{aᵢ}` for
+  the first row of each column.
+- **`chenMarginD8_ge`:** the margin with `D₀⁸`, `D₁⁸`, by the same rational bounds as
+  `chenMargin8_ge` (`sieveSmallF0_eight_ge`, `chen8G_integral_eq`, `log_S2_le`).
+
+### §54.3 The switched distribution (WS3, `SwitchedBVGen.lean`)
+
+- Brief 76's proof with the exponents as parameters. Parameter-free lemmas of
+  `SwitchedBV.lean` are used unchanged. The 29 declarations that mention `z`, `y` or the
+  switched weights are restated with suffix `Gen`.
+- **Hypotheses:**
+  - `α ⩽ β`, for `z ⩽ y`;
+  - `2/5 ⩽ α + β`, for the support `k ⩾ x^{2/5}` of `α_j`;
+  - `1/10 ⩽ α`, for `z ⩾ 3` and `log(z − 1) ⩾ (log x)/25` (the proof of `zN_facts` with
+    `x^{1/10} ⩽ x^α`).
+- **Instance** at `(1/8, 3/10)`, with `_proved` forms. The frozen
+  `switchedDistribution_of_siegelWalfisz` is rederived at `(1/10, 997/3000)`
+  (`switchedDistribution_of_siegelWalfisz_viaGen`), as a check.
+
+### §54.4 The switched upper sieve (WS4, `SwitchedSieveGen.lean`)
+
+- Brief 75's switched sieve on the general triples. The sifting level `x^{1/6}`,
+  `u = 2.994` and the level `x^{0.499}` are unchanged.
+- **The correction** `W^{(d)} → W` keeps `x^{29/30} log x`: every prime factor of a counted
+  value is `⩾ x^α ⩾ x^{1/10}`.
+- **Sizes:**
+  - `W_j ⩽ 18x` always (`switchedWGen_le_eighteen`, from `a_j ⩽ 9`);
+  - the lower bound `c·x/log x ⩽ W_j` is a hypothesis of the general theorems, proved at
+    `(1/8, 3/10)` by Brief 75's two boxes (`switchedW8_ge`), which lie in both regions.
+- **The ratio** `V1_ratio_tendsto_gen`: `V₁(x^{1/6})/V₁(x^α) → 6α` for `0 < α ⩽ 1/6`, and
+  `V1_ratio_tendsto_eight` (`3/4`).
+- **The normalisation** `switched_upper_normalisedGen`: a density bound `D` for `W_j` as
+  hypothesis, `6α` in place of `3/5`.
+- **Instance:** `switched_upper8` per `j`, and `switchedSum8_upper` for `½T₀ + T₁`, each
+  with `_proved`.
+
+### §54.5 Differences from the brief
+
+- `β ⩽ 1/3` is not a hypothesis of `switchedDistributionGen_of_siegelWalfisz`: the proof does
+  not use it.
+- The general switched-sieve theorems take the lower bound for `W_j` and the density bound
+  as hypotheses rather than proving them for all `(α, β)`. Both are proved at
+  `(1/8, 3/10)`, where the endpoints have only the linear sieve and Siegel–Walfisz as
+  premises.
+- The consistency check at `1/10` was optional and is not done for WS4. WS2 and WS3 have
+  their frozen statements rederived.
+- **Line counts:**
+
+  | File | Lines |
+  |---|---|
+  | `SwitchedDistributionGen.lean` | 108 |
+  | `SwitchedMassGen.lean` | 251 |
+  | `SwitchedGrid8.lean` | 593 |
+  | `SwitchedBVGen.lean` | 757 |
+  | `SwitchedSieveGen.lean` | 920 |
+  | **Total** | **2,629** |
+
+  The estimate was about 2,700.
