@@ -119,6 +119,8 @@ In brief:
   larger exponent (notes §56).
   Brief 102 proves the counts `chenCount1396_lower` (factor size `X^{13/96}`, the same
   constant) and `chenCount8b_lower` (`X^{1/8}`, constant `(3/2)·K`), with no premises (notes §57).
+  Brief 103, records only, finds no opened distribution theorem above level `½` for the class
+  that `2p + 1` imposes, so `3/11` stays out of reach (notes §58).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

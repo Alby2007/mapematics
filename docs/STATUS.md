@@ -237,6 +237,9 @@ sums; none is a distribution estimate.
   and the Brief 90 endpoint are re-derived (notes §57). The level-`½` work on this weighting
   ends here (ceiling below `x^{0.158}`, notes §56); no exponent above `13/96` is claimed,
   and the literature's `t^{3/11}` is not reached.
+  Brief 103, records only, adds no theorem. No opened distribution theorem above level `½`
+  covers the class `−2̄ (mod q)` that `q ∣ 2p + 1` imposes, and every opened proof above `½`
+  uses Deshouillers–Iwaniec, which is beyond mathlib (notes §58).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

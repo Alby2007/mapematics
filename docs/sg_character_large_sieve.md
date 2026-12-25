@@ -12500,7 +12500,24 @@ Every statement about a source cites the theorem and page that were opened; ever
 is labelled **our analysis, not from a source**. Friedlander–Iwaniec's argument for `3/11` is
 not reconstructed here: *Opera de Cribro* was not available.
 
-<!-- §58 conclusion: added in WS5 -->
+**Conclusion.**
+- **Is there an opened distribution theorem above level ½ for `2p + 1`?** No. Every opened
+  theorem above ½ with sieve weights (Bombieri–Friedlander–Iwaniec I, Theorem 10, at
+  `x^{4/7}`; Maynard II at `x^{3/5}` and `x^{7/12}`; Lichtman up to `x^{66/107}`) is for one
+  fixed integer class. `q ∣ 2p + 1` puts `p` in the class `−2̄ (mod q)`, which depends on `q`.
+  The opened theorems that allow such classes (Maynard III) are too weak or stop at
+  `x^{1/2+1/1000}`. Treating `{2p}` in the fixed class `−1` is the likely way through, but
+  whether BFI's argument carries over is **not determinable from opened sources** (§58.1–§58.2).
+- **Does `3/11` survive grid densities?** Not at levels `(4/7, 4/7, 1/2)`. The exact margin there
+  is 0.000215, below the grid overshoot at every resolution to 1/1600, and the best exponent with
+  the full budget is about 0.267. It survives with a positive budget if the switched sums also
+  have level `4/7`, and comfortably at level `3/5`. No opened theorem supplies either (§58.3).
+- **What would the route cost?** A well-factorable linear sieve (3–5 briefs), a BFI-type
+  distribution theorem for `{2p}` (15–30 briefs), level parameters through the margin, grids and
+  switched side (2–3), and an assembly (1). Above all it needs the **Deshouillers–Iwaniec bounds
+  for sums of Kloosterman sums**, which every opened proof uses. They come from the spectral
+  theory of automorphic forms, which is beyond mathlib. Whether to start is Alby's decision
+  (§58.4).
 
 ### §58.0 Fidelity at paper v56 (WS0)
 
