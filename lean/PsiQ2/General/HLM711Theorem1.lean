@@ -408,4 +408,274 @@ lemma exists_cyclic_sylow_three_le_zpowers {a b : ℕ}
     rw [Sylow.coe_ofCard]
     exact Subgroup.zpowers_le.mpr (pow_mem (Subgroup.mem_zpowers x) _)⟩
 
+-- exact division facts for n = 2^a·3^b
+lemma two_pow_three_pow_div_two {a b : ℕ} (ha : 1 ≤ a) :
+    (2 ^ a * 3 ^ b) / 2 = 2 ^ (a - 1) * 3 ^ b := by
+  have h1 : 2 ^ a = 2 * 2 ^ (a - 1) := by
+    have haeq : a = (a - 1) + 1 := by omega
+    conv_lhs => rw [haeq]
+    rw [pow_succ]
+    ring
+  calc (2 ^ a * 3 ^ b) / 2 = (2 * (2 ^ (a - 1) * 3 ^ b)) / 2 := by
+        rw [h1]
+        ring_nf
+    _ = 2 ^ (a - 1) * 3 ^ b := Nat.mul_div_cancel_left _ (by norm_num)
+
+lemma two_pow_three_pow_div_three {a b : ℕ} (hb : 1 ≤ b) :
+    (2 ^ a * 3 ^ b) / 3 = 2 ^ a * 3 ^ (b - 1) := by
+  have h1 : 3 ^ b = 3 * 3 ^ (b - 1) := by
+    have hbeq : b = (b - 1) + 1 := by omega
+    conv_lhs => rw [hbeq]
+    rw [pow_succ]
+    ring
+  calc (2 ^ a * 3 ^ b) / 3 = (3 * (2 ^ a * 3 ^ (b - 1))) / 3 := by
+        rw [h1]
+        ring_nf
+    _ = 2 ^ a * 3 ^ (b - 1) := Nat.mul_div_cancel_left _ (by norm_num)
+
+-- helper: the subtraction half-identity
+lemma two_pow_three_pow_sub_half {a b : ℕ} (ha : 1 ≤ a) :
+    2 ^ a * 3 ^ b - 2 ^ (a - 1) * 3 ^ b = 2 ^ (a - 1) * 3 ^ b := by
+  have h1 : 2 ^ a * 3 ^ b = 2 * (2 ^ (a - 1) * 3 ^ b) := by
+    have haeq : a = (a - 1) + 1 := by omega
+    conv_lhs => rw [haeq]
+    rw [pow_succ]
+    ring
+  omega
+
+-- coprimality of the two prime powers
+lemma coprime_two_pow_three_pow (a b : ℕ) : (2 ^ a).Coprime (3 ^ b) := by
+  have h23 : (2 : ℕ).Coprime 3 := by norm_num
+  exact (h23.pow_left a).pow_right b
+
+-- the count-product exponent identity
+lemma count_prod_two_three {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    (2 ^ (a - 1) * 3 ^ b) * (2 ^ a * 3 ^ (b - 1)) =
+      2 ^ (2 * a - 1) * 3 ^ (2 * b - 1) := by
+  have e1 : (a - 1) + a = 2 * a - 1 := by omega
+  have e2 : b + (b - 1) = 2 * b - 1 := by omega
+  calc (2 ^ (a - 1) * 3 ^ b) * (2 ^ a * 3 ^ (b - 1))
+      = (2 ^ (a - 1) * 2 ^ a) * (3 ^ b * 3 ^ (b - 1)) := by ring
+    _ = 2 ^ ((a - 1) + a) * 3 ^ (b + (b - 1)) := by
+        rw [← pow_add 2 (a - 1) a, ← pow_add 3 b (b - 1)]
+    _ = 2 ^ (2 * a - 1) * 3 ^ (2 * b - 1) := by rw [e1, e2]
+
+-- the master index-2 arithmetic: the coset-count output is bounded by (7/11)ψC(n)
+lemma coset_bound_le_index2 {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    ((psiC ((2 ^ a * 3 ^ b) / 2) + ((2 ^ a * 3 ^ b) - (2 ^ a * 3 ^ b) / 2) *
+      ((2 ^ a * 3 ^ b) / 3) : ℕ) : ℚ) ≤ (7 / 11) * (psiC (2 ^ a * 3 ^ b) : ℚ) := by
+  have hdiv2 : (2 ^ a * 3 ^ b) / 2 = 2 ^ (a - 1) * 3 ^ b :=
+    two_pow_three_pow_div_two ha
+  have hdiv3 : (2 ^ a * 3 ^ b) / 3 = 2 ^ a * 3 ^ (b - 1) :=
+    two_pow_three_pow_div_three hb
+  rw [hdiv2, hdiv3]
+  rw [two_pow_three_pow_sub_half ha]
+  rw [count_prod_two_three ha hb]
+  -- split psiC multiplicatively on both sides
+  have hcop1 : (2 ^ (a - 1)).Coprime (3 ^ b) := coprime_two_pow_three_pow _ _
+  have hcop2 : (2 ^ a).Coprime (3 ^ b) := coprime_two_pow_three_pow _ _
+  rw [psiC_mul_coprime hcop1, psiC_mul_coprime hcop2]
+  -- push the casts through
+  push_cast
+  -- closed forms
+  rw [psiC_prime_pow_rat_closed Nat.prime_two (a - 1)]
+  rw [psiC_prime_pow_rat_closed Nat.prime_two a]
+  rw [psiC_prime_pow_rat_closed Nat.prime_three b]
+  push_cast
+  -- the X, Y opaque parametrization
+  set X := (2 : ℚ) ^ (2 * a) with hXdef
+  set Y := (3 : ℚ) ^ (2 * b) with hYdef
+  -- exponent conversions into X, Y
+  have hexp1 : (2 : ℚ) ^ (2 * (a - 1) + 1) = X / 2 := by
+    have h1 : 2 * (a - 1) + 1 = 2 * a - 1 := by omega
+    rw [h1]
+    have h2 : X / 2 = (2 : ℚ) ^ (2 * a - 1) := by
+      rw [hXdef]
+      have h3 : 2 * a = (2 * a - 1) + 1 := by omega
+      conv_lhs => rw [h3]
+      rw [pow_succ]
+      ring
+    rw [h2]
+  have hexp2 : (2 : ℚ) ^ (2 * a + 1) = 2 * X := by
+    rw [pow_succ, hXdef]
+    ring
+  have hexp3 : (3 : ℚ) ^ (2 * b + 1) = 3 * Y := by
+    rw [pow_succ, hYdef]
+    ring
+  have hexp4 : (2 : ℚ) ^ (2 * a - 1) * (3 : ℚ) ^ (2 * b - 1) = X * Y / 6 := by
+    have h1 : (2 : ℚ) ^ (2 * a - 1) = X / 2 := by
+      rw [← hexp1]
+      congr 1
+      omega
+    have h2 : (3 : ℚ) ^ (2 * b - 1) = Y / 3 := by
+      have h3 : Y / 3 = (3 : ℚ) ^ (2 * b - 1) := by
+        rw [hYdef]
+        have h4 : 2 * b = (2 * b - 1) + 1 := by omega
+        conv_lhs => rw [h4]
+        rw [pow_succ]
+        ring
+      rw [h3]
+    rw [h1, h2]
+    ring
+  -- the bounds on X, Y for the certificate
+  have hX4 : (4 : ℚ) ≤ X := by
+    rw [hXdef]
+    have h1 : (2 : ℚ) ^ 2 ≤ (2 : ℚ) ^ (2 * a) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    have h2 : (2 : ℚ) ^ 2 = 4 := by norm_num
+    linarith
+  have hY9 : (9 : ℚ) ≤ Y := by
+    rw [hYdef]
+    have h1 : (3 : ℚ) ^ 2 ≤ (3 : ℚ) ^ (2 * b) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    have h2 : (3 : ℚ) ^ 2 = 9 := by norm_num
+    linarith
+  -- assemble: rewrite everything in X, Y and finish with the certificate
+  have hcert := cert_p3_index2 hX4 hY9
+  rw [hexp1, hexp2, hexp3, hexp4]
+  linarith [hcert]
+
+-- n − n/3 for n = 2^a·3^b
+lemma two_pow_three_pow_sub_third {a b : ℕ} (hb : 1 ≤ b) :
+    2 ^ a * 3 ^ b - 2 ^ a * 3 ^ (b - 1) = 2 * (2 ^ a * 3 ^ (b - 1)) := by
+  have h1 : 2 ^ a * 3 ^ b = 3 * (2 ^ a * 3 ^ (b - 1)) := by
+    have hbeq : b = (b - 1) + 1 := by omega
+    conv_lhs => rw [hbeq]
+    rw [pow_succ]
+    ring
+  omega
+
+-- the count product for subcase B
+lemma count_prod_B {a b : ℕ} (hb : 1 ≤ b) :
+    (2 * (2 ^ a * 3 ^ (b - 1))) * (2 ^ a * 3 ^ (b - 1)) =
+      2 * (2 ^ (2 * a) * 3 ^ (2 * b - 2)) := by
+  have e1 : a + a = 2 * a := by omega
+  have e2 : (b - 1) + (b - 1) = 2 * b - 2 := by omega
+  calc (2 * (2 ^ a * 3 ^ (b - 1))) * (2 ^ a * 3 ^ (b - 1))
+      = 2 * ((2 ^ a * 2 ^ a) * (3 ^ (b - 1) * 3 ^ (b - 1))) := by ring
+    _ = 2 * (2 ^ (a + a) * 3 ^ ((b - 1) + (b - 1))) := by
+        rw [← pow_add 2 a a, ← pow_add 3 (b - 1) (b - 1)]
+    _ = 2 * (2 ^ (2 * a) * 3 ^ (2 * b - 2)) := by rw [e1, e2]
+
+-- the master index-3 arithmetic
+lemma coset_bound_le_index3 {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    ((psiC ((2 ^ a * 3 ^ b) / 3) + ((2 ^ a * 3 ^ b) - (2 ^ a * 3 ^ b) / 3) *
+      ((2 ^ a * 3 ^ b) / 3) : ℕ) : ℚ) ≤ (7 / 11) * (psiC (2 ^ a * 3 ^ b) : ℚ) := by
+  have hdiv3 : (2 ^ a * 3 ^ b) / 3 = 2 ^ a * 3 ^ (b - 1) :=
+    two_pow_three_pow_div_three hb
+  rw [hdiv3]
+  rw [two_pow_three_pow_sub_third hb]
+  rw [count_prod_B hb]
+  have hcop1 : (2 ^ a).Coprime (3 ^ (b - 1)) := coprime_two_pow_three_pow _ _
+  have hcop2 : (2 ^ a).Coprime (3 ^ b) := coprime_two_pow_three_pow _ _
+  rw [psiC_mul_coprime hcop1, psiC_mul_coprime hcop2]
+  push_cast
+  rw [psiC_prime_pow_rat_closed Nat.prime_two a]
+  rw [psiC_prime_pow_rat_closed Nat.prime_three (b - 1)]
+  rw [psiC_prime_pow_rat_closed Nat.prime_three b]
+  push_cast
+  set X := (2 : ℚ) ^ (2 * a) with hXdef
+  set Y := (3 : ℚ) ^ (2 * b) with hYdef
+  have hexp2 : (2 : ℚ) ^ (2 * a + 1) = 2 * X := by
+    rw [pow_succ, hXdef]
+    ring
+  have hexp3 : (3 : ℚ) ^ (2 * b + 1) = 3 * Y := by
+    rw [pow_succ, hYdef]
+    ring
+  have hexp5 : (3 : ℚ) ^ (2 * (b - 1) + 1) = Y / 3 := by
+    have h1 : 2 * (b - 1) + 1 = 2 * b - 1 := by omega
+    rw [h1]
+    have h2 : Y / 3 = (3 : ℚ) ^ (2 * b - 1) := by
+      rw [hYdef]
+      have h3 : 2 * b = (2 * b - 1) + 1 := by omega
+      conv_lhs => rw [h3]
+      rw [pow_succ]
+      ring
+    rw [h2]
+  have hexp4 : (2 : ℚ) ^ (2 * a) * (3 : ℚ) ^ (2 * b - 2) = X * Y / 9 := by
+    have h2 : (3 : ℚ) ^ (2 * b - 2) = Y / 9 := by
+      have h2' : Y / 9 = (3 : ℚ) ^ (2 * b - 2) := by
+        rw [hYdef]
+        have h3 : 2 * b = (2 * b - 2) + 2 := by omega
+        conv_lhs => rw [h3]
+        rw [pow_add]
+        ring
+      rw [h2']
+    rw [← hXdef, h2]
+    ring
+  have hX4 : (4 : ℚ) ≤ X := by
+    rw [hXdef]
+    have h1 : (2 : ℚ) ^ 2 ≤ (2 : ℚ) ^ (2 * a) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    have h2 : (2 : ℚ) ^ 2 = 4 := by norm_num
+    linarith
+  have hY9 : (9 : ℚ) ≤ Y := by
+    rw [hYdef]
+    have h1 : (3 : ℚ) ^ 2 ≤ (3 : ℚ) ^ (2 * b) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    have h2 : (3 : ℚ) ^ 2 = 9 := by norm_num
+    linarith
+  have hcert := cert_p3_index3 hX4 hY9
+  rw [hexp2, hexp3, hexp5, hexp4]
+  linarith [hcert]
+
+-- the psiRatio opening conversion, packaged
+lemma seven_elevenths_mul_psiC_lt_psi (hhyp : (7 / 11 : ℚ) < psiRatio G)
+    (hn1 : 1 < Fintype.card G) :
+    (7 / 11 : ℚ) * psiC (Fintype.card G) < psi G := by
+  have hpsiCpos : (0 : ℚ) < psiC (Fintype.card G) := by
+    exact_mod_cast psiC_pos (by omega : Fintype.card G ≠ 0)
+  have hratio : psiRatio G = (psi G : ℚ) / psiC (Fintype.card G) := rfl
+  rw [hratio] at hhyp
+  exact (lt_div_iff₀ hpsiCpos).mp hhyp
+
+-- placeholder test of the chain shape: count → cast → certificate → contradiction
+theorem thm1_p3_subcaseA2 {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hcard : Fintype.card G = 2 ^ a * 3 ^ b) (hnc : ¬ IsCyclic G)
+    (x : G) (hordx : orderOf x = (2 ^ a * 3 ^ b) / 2)
+    (hout : ∀ g : G, g ∉ Subgroup.zpowers x → orderOf g ≤ (2 ^ a * 3 ^ b) / 3)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G) : False := by
+  have hn1 : 1 < Fintype.card G := by
+    rw [hcard]
+    have : 2 ^ 1 * 3 ^ 1 ≤ 2 ^ a * 3 ^ b := by
+      apply Nat.mul_le_mul
+      · exact Nat.pow_le_pow_right (by norm_num) ha
+      · exact Nat.pow_le_pow_right (by norm_num) hb
+    norm_num at this
+    linarith
+  have hmul : (7 / 11 : ℚ) * psiC (Fintype.card G) < psi G :=
+    seven_elevenths_mul_psiC_lt_psi hhyp hn1
+  have hcount := psi_le_psiC_add_cosets hcard x hordx hout
+  have hcast : (psi G : ℚ) ≤
+      ((psiC ((2 ^ a * 3 ^ b) / 2) + ((2 ^ a * 3 ^ b) - (2 ^ a * 3 ^ b) / 2) *
+        ((2 ^ a * 3 ^ b) / 3) : ℕ) : ℚ) := by
+    exact_mod_cast hcount
+  have hcert := coset_bound_le_index2 ha hb
+  rw [hcard] at hmul
+  linarith [hcast, hcert, hmul]
+
+theorem thm1_p3_subcaseB {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hcard : Fintype.card G = 2 ^ a * 3 ^ b) (hnc : ¬ IsCyclic G)
+    (x : G) (hordx : orderOf x = (2 ^ a * 3 ^ b) / 3)
+    (hout : ∀ g : G, g ∉ Subgroup.zpowers x → orderOf g ≤ (2 ^ a * 3 ^ b) / 3)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G) : False := by
+  have hn1 : 1 < Fintype.card G := by
+    rw [hcard]
+    have : 2 ^ 1 * 3 ^ 1 ≤ 2 ^ a * 3 ^ b := by
+      apply Nat.mul_le_mul
+      · exact Nat.pow_le_pow_right (by norm_num) ha
+      · exact Nat.pow_le_pow_right (by norm_num) hb
+    norm_num at this
+    linarith
+  have hmul : (7 / 11 : ℚ) * psiC (Fintype.card G) < psi G :=
+    seven_elevenths_mul_psiC_lt_psi hhyp hn1
+  have hcount := psi_le_psiC_add_cosets hcard x hordx hout
+  have hcast : (psi G : ℚ) ≤
+      ((psiC ((2 ^ a * 3 ^ b) / 3) + ((2 ^ a * 3 ^ b) - (2 ^ a * 3 ^ b) / 3) *
+        ((2 ^ a * 3 ^ b) / 3) : ℕ) : ℚ) := by
+    exact_mod_cast hcount
+  have hcert := coset_bound_le_index3 ha hb
+  rw [hcard] at hmul
+  linarith [hcast, hcert, hmul]
+
 end PsiQ2
