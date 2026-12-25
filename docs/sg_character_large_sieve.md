@@ -12145,3 +12145,232 @@ No frozen file and no existing theorem is edited.
 | **Total** | **787** |
 
 The estimate was about 800.
+
+## §56 Brief 101: the exponent frontier
+
+**Conclusion.** This brief is records only: no Lean theorem is added, and no exponent above
+`1/8` is claimed.
+- **The current weight, with the full budget (the same `K`):**
+  - with the existing Lean lemmas (cover threshold `201/200`), up to `α = 3/23 ≈ 0.1304` at
+    the grid resolution `1/400` that `SwitchedGrid8.lean` already handles, and up to
+    `9/67 ≈ 0.1343` at `1/1600`;
+  - with one new cover lemma at threshold `2001/2000`, up to `13/96 ≈ 0.1354` at `1/400` and
+    `5/36 ≈ 0.1389` at `1/1600`.
+- **The current weight, with any positive budget:** up to `13/90 ≈ 0.1444` (`K_α ≈ 0.009 K`)
+  with the existing lemmas, and `11/74 ≈ 0.1486` (`K_α ≈ 0.004 K`) with the new cover lemma,
+  both at `1/1600`.
+- **Other weights.** Among the weights of Chen's shape that the Lean combinatorial core
+  supports, Chen's coefficients are optimal, and none has a positive margin at any
+  `α ⩾ 0.158`. No source opened gives a weight with factor size above `x^{1/8}` at level `1/2`.
+  **No tested weight passes `0.15`** by a usable margin.
+
+Every margin and grid sum quoted below is **rigorous by interval computation**
+(`tools/chen_exponent/frontier.py`, `weights.py`), and none is checked by Lean. The searches
+for `β` and the scan over `α` are evidence. The `(λ, μ, ν)` constraint and the Lean cost
+estimates are our analysis, not from a source.
+
+### §56.0 Fidelity at paper v54 (WS0)
+
+v54 states Theorem 41 with `X^{1/8}`. `fidelity_map.tsv` now gives:
+- `chenCount8_lower` and `chenCount8_lower_omega` the role *statement*;
+- the `X^{1/10}` count (`chenCount_lower`, `chenCount_lower_plain`, `chenCountUpTo_lower`)
+  the role *consequence*;
+- `chenCount8_chain` the role *supporting*.
+
+`FIDELITY_STATEMENTS.md` is regenerated. The verdict is **exact** (`docs/fidelity_audit.md`,
+the Brief 101 entry). v54's proof sketch and remark agree with the Lean. Two phrases are
+slightly broader than it, and are left for the reviewer:
+- "for general exponents": the general theorems carry side conditions, among them
+  `θ ⩽ 6α`, `α + 3β ⩾ 201/200` and `a + b ⩽ 7/10` on every grid box;
+- "so K is the same": this also needs the lower bound on `V₁` (`V1_zChenGen_ge`).
+
+### §56.1 The current weight (WS1)
+
+**The scheme.** `frontier.py` builds the grids of `SwitchedMassGen.switchedWGen_le_gridCol`
+with per-column rows for general `(α, β)`:
+- `T₁`: columns from `α` to `β`, rows from `β`;
+- `T₂`: columns from `β`, rows from each column's own `aᵢ`;
+- in both, the last row of column `i` ends exactly at the cover bound `(T_c − aᵢ)/2`.
+
+In `T₁` every row starts at `β`, because `p₂ ⩾ y` whatever `p₁` is; so "per-column" changes
+only the row counts there. Grids with geometric spacing (finer at small `a` and `b`, where
+`1/(ab(1 − a − b))` is largest) were tested too.
+
+**Regression.** At `(1/8, 3/10)`, `1/400`, with rows snapped to multiples of `1/400` as in
+Lean, the script reproduces `SwitchedGrid8.lean` exactly:
+- `D₀ = 0.5784424`, `D₁ = 0.0277629`;
+- grid margin `0.0064499`;
+- `70` and `14` columns.
+
+**Simple branches.** For `1/8 ⩽ α < θ/2` every sieve function is on its simple branch (our
+analysis):
+- `s = θ/α ∈ (2, 4]`, so `f₀(s) = log(s − 1)/s`;
+- `u ⩽ 3` on `[α, β]`, so `F₀ = 1/u`, and the `S₂` integral has the closed form
+  `(α/θ)·log(β(θ − α)/(α(θ − β)))`;
+- `6α·F₀(2.994) = α/θ`.
+
+So a new margin proof needs no `δ` tables. The count uses only the grid margin, as
+`ChenDyadic8` uses `chenMarginD8_ge` and not `chenMargin8_ge`.
+
+**The budget.** Brief 100's η split scales (checked against `dyadicWeighted8_ge_quant`):
+- with grid margin `c`, take `η = c/2` on the sieve side and `η = c/4` on the switched side;
+- this leaves `c` in units of `X₁·V₁·E`;
+- the lower bounds on `X₁` and `V₁` do not depend on `α` (`V1_zChenGen_ge` holds for every
+  `α ∈ (0, 1]`).
+
+So `K_α = 200c·K`, and `c ⩾ 1/200` keeps `K`.
+
+**The table.** `θ = 499/1000` and cover threshold `201/200`. `β` is the admissible multiple of
+`1/1000` with the best grid margin at `1/1600`; it is always the numerology bound
+`⌈1000(201/200 − α)/3⌉/1000`. Grid margins are lower bounds.
+
+| `α` | `β` | exact margin | `1/400` | `1/800` | `1/1600` | geo `0.005` | `K_α/K` at `1/400`, `1/800`, `1/1600` |
+|---|---|---|---|---|---|---|---|
+| `1/8` | `147/500` | `[0.012201, 0.012237]` | `0.007591` | `0.008724` | `0.009291` | `0.008682` | `1.52`, `1.75`, `1.86` |
+| `2/15` | `291/1000` | `[0.008540, 0.008574]` | `0.003788` | `0.004954` | `0.005539` | `0.004886` | `0.76`, `0.99`, `1.11` |
+| `1/7` | `36/125` | `[0.003874, 0.003906]` | `−0.001036` | `0.000179` | `0.000781` | `0.000084` | `0`, `0.036`, `0.156` |
+| `29/200` | `287/1000` | `[0.002834, 0.002865]` | `−0.002125` | `−0.000895` | `−0.000284` | `−0.000998` | `0`, `0`, `0` |
+| `3/20` | `57/200` | `[0.000265, 0.000296]` | `−0.004796` | `−0.003532` | `−0.002905` | `−0.003640` | `0`, `0`, `0` |
+
+With one new cover lemma at threshold `2001/2000` (grid margins at `1/400`, `1/800`, `1/1600`):
+
+| `α` | `1/400` | `1/800` | `1/1600` | `K_α/K` |
+|---|---|---|---|---|
+| `2/15` | `0.006045` | `0.007177` | `0.007746` | `1.21`, `1.44`, `1.55` |
+| `1/7` | `0.001288` | `0.002466` | `0.003053` | `0.26`, `0.49`, `0.61` |
+| `29/200` | `0.000216` | `0.001409` | `0.002004` | `0.04`, `0.28`, `0.40` |
+| `3/20` | `−0.002420` | `−0.001194` | `−0.000582` | `0` |
+
+**The reviewer's extrapolation, tested.**
+- "The full budget survives only to about 2/15": true at `1/1600`, false at `1/400`. At
+  `1/400`, `2/15` supports only `0.76 K`, and the full budget stops at `3/23`.
+- "0.14 is positive only with a much smaller K": confirmed. At `1/7 ≈ 0.143`, `K_α` is
+  `0.036 K` at `1/800` and `0.16 K` at `1/1600`.
+
+**Where the overshoot comes from.** The grid margin falls short of the exact margin by about
+`0.0022` at every resolution, because the cover needs rows up to `(201/200 − a)/2` rather
+than `(1 − a)/2`. The threshold `201/200` is that of the frozen `four_mul_add_three_lt_of`.
+Any threshold above `1` holds eventually, so a new lemma at `2001/2000` recovers most of
+this; the table above shows it. The rest of the overshoot halves with each doubling of the
+resolution. Geometric grids are no better than uniform ones with as many cells.
+
+**A note on `1/8` itself.** With `β = 147/500` in place of `3/10`, the grid margin at the
+existing resolution `1/400` is `0.00759`, which would give `K₈ ≈ 1.5 K`. This is not
+formalised.
+
+**Scan** (evidence; α = p/q with q ⩽ 100; each endpoint re-checked by interval computation):
+
+| threshold, resolution | largest `α`, full budget (`K_α/K`) | largest `α`, positive budget (`K_α/K`) |
+|---|---|---|
+| `201/200`, `1/400` | `3/23 ≈ 0.1304` (`1.029`) | `11/78 ≈ 0.1410` (`0.0043`) |
+| `201/200`, `1/800` | `13/98 ≈ 0.1327` (`1.061`) | `1/7 ≈ 0.1429` (`0.036`) |
+| `201/200`, `1/1600` | `9/67 ≈ 0.1343` (`1.004`) | `13/90 ≈ 0.1444` (`0.0091`) |
+| `2001/2000`, `1/400` | `13/96 ≈ 0.1354` (`1.015`) | `9/62 ≈ 0.1452` (`0.024`) |
+| `2001/2000`, `1/800` | `11/80 ≈ 0.1375` (`1.023`) | `9/61 ≈ 0.1475` (`0.019`) |
+| `2001/2000`, `1/1600` | `5/36 ≈ 0.1389` (`1.022`) | `11/74 ≈ 0.1486` (`0.0037`) |
+
+**Lean cost** (our analysis). The general theorems need, at the new `(α, β)`:
+- a grid file, about `250 + 4·(columns)` lines. That is about `570` at `1/400` (80–85
+  columns, about 3,000 cells, as in `SwitchedGrid8`); about `900` at `1/800` (about 160
+  columns, 11,000 cells); and about `1,550` at `1/1600` (about 320 columns, 45,000 cells,
+  sixteen times `SwitchedGrid8`'s `norm_num` load, which is the main risk);
+- a bracket file of about 150 lines: a rational bound on `log(s − 1)/s`, and the `S₂` closed
+  form generalising `chen8G_integral_eq`;
+- the instances of `ChenDyadic8`, `ChenException8` and `ChenCount8`, about 730 lines;
+- for the new threshold, one cover lemma of about 20 lines.
+
+Brief 75's boxes for the lower bound on `W_j` still lie in both regions at these `(α, β)`.
+All the `α` above satisfy the general theorems' side conditions (`1/10 ⩽ α ⩽ 1/6`,
+`θ ⩽ 6α`, admissibility). That gives **one brief** of about 1,500 lines at `1/400` or `1/800`,
+and one to two briefs at `1/1600`, depending on how `norm_num` scales.
+
+### §56.2 Other weights at level `1/2` (WS2)
+
+**1. Chen's weight with free coefficients.** Let
+`w = 1 − λ·#{p | m : z ⩽ p < y} − μ·#T_small − ν·#T_large`, with the triple sets of
+`ChenWeight.lean`; Chen's coefficients are `(1/2, 1/2, 1)`. `chenWeight2_pos_length_le_two`
+splits on `a = #{p | m : z ⩽ p < y}` for `m` with `Ω(m) ⩾ 3`. The same argument proves the
+`P₂` conclusion exactly when (our analysis):
+- `λ ⩾ 1/2`: the case `a ⩾ 2`, where no triple is guaranteed;
+- `λ + μ ⩾ 1`: the case `a = 1`, where one small triple is guaranteed;
+- `ν ⩾ 1`: the case `a = 0`, where one large triple is guaranteed.
+
+Each case occurs with exactly the minimal count, so these are also necessary for the
+argument. Nonnegative coefficients keep `w ⩽ 1` and the signs of the sieve bounds.
+
+The margin `f₀ − λS₂ − (α/θ)(μδ₁ + νδ₂)` decreases in every coefficient, and on
+`λ ∈ [1/2, 1]` it is linear in `λ`. So its supremum is at `(1/2, 1/2, 1)` or at `(1, 0, 1)`.
+Upper bounds over all `θ′ ⩽ 1/2` and all `β` with `α + 3β ⩾ 1` (rigorous by interval
+computation):
+
+| `α` | `(1/2, 1/2, 1)` | `(1, 0, 1)` |
+|---|---|---|
+| `0.15` | `⩽ 0.00419` | `⩽ −0.0941` |
+| `0.17` | `⩽ −0.00705` | `⩽ −0.0935` |
+| `0.2` | `⩽ −0.0282` | `⩽ −0.0890` |
+
+Chen's coefficients are optimal, since `S₂ > (α/θ)δ₁` throughout (for example `0.336`
+against `0.139` at `α = 0.15`; evidence). The brief's two-parameter family, with one `μ` for
+both triple sets, needs `μ ⩾ 1` and is worse still. **No weight in the admissible family has
+a positive margin at any `α ⩾ 0.158`**: the bound for `(1/2, 1/2, 1)` is `−0.0000466` at
+`0.158`. At `3/20` the exact margin is positive (`⩾ 0.000265`), so the family's threshold lies
+in `(0.150, 0.158)`.
+
+**2. Sources opened** (arXiv HTML versions, read in the browser):
+
+| Source | Weight | Sifting level | Distribution level | Factor size above `x^{1/8}`? |
+|---|---|---|---|---|
+| R. Li, "On Chen's theorem, Goldbach's conjecture and almost prime twins II", arXiv:2405.05727v4 | Lemma 3.1 (§3): Chen-type, with many switched and Buchstab terms | `N^{1/11.49}` | Lichtman and Pascadi levels above `1/2` (§2) | no: the sifting level is below `1/8`, and only the constant is improved (Theorem 1.1: 1.9728) |
+| M. Bordignon, D. R. Johnston, V. Starichkova, "An explicit version of Chen's theorem and the linear sieve", arXiv:2207.09452v6 | Lemma 37 (§5), after Nathanson's Theorem 10.2: `S(A, z) − ½Σ S(A_q, z) − ½S(B, y)` | `z = N^{1/8}`, `y = N^{1/3}` ((104)) | `1/2`, explicit | no: exactly `1/8`, the textbook level; Theorem 3 states no factor size |
+| J. B. Friedlander, H. Iwaniec, "Sifting for small primes from an arithmetic progression", arXiv:2303.06122v1 | none for Chen | — | — | no: it concerns Linnik's theorem |
+
+- The PDFs of these papers, and of arXiv:1504.00533, could not be read as text here. 1504.00533
+  is not recorded as opened.
+- Sources tried in Briefs 95–96 (Green–Tao, Cui–Li–Xue, Yamada, Matomäki–Shao, Lichtman, Wu)
+  gave no weight above `x^{1/8}` at level `1/2` either (§§50–51).
+- *Opera de Cribro* §25.6 remains unopened.
+
+**3. A theoretical bound.** Within the method, the bound of item 1 is one: for weights of the
+admissible shape, with the linear-sieve functions at level at most `1/2` and the switched
+sums bounded by the upper linear sieve, no `α ⩾ 0.158` is reached (rigorous by interval
+computation). No argument covering every Chen-shaped weight (more triple types, Buchstab
+iterations, variable coefficients) and giving a bound `α* < 1/4` was found.
+
+**Conclusion of WS2:** no tested weight passes `0.15`.
+
+### §56.3 Recommendation (WS3)
+
+Ranked by gain against cost. **The decision is Alby's.**
+
+1. **(a) The current weight at `13/96 ≈ 0.1354` with the same `K`**, at grid resolution
+   `1/400`, with one new cover lemma at threshold `2001/2000`.
+   - Gain: factor size `X^{13/96}` in place of `X^{1/8}`, the same constant.
+   - Cost: one brief of about 1,500 lines. The grid is the size of `SwitchedGrid8`, so the
+     `norm_num` load is already known.
+   - Without the new lemma, `3/23 ≈ 0.1304` at the same cost.
+   - Pushing to `5/36 ≈ 0.1389` needs `1/1600`, about sixteen times the `norm_num` load, for
+     `+0.0035` in the exponent.
+2. **(b) The current weight at the largest positive budget**, for example `9/61 ≈ 0.1475` at
+   `1/800` with the new lemma (`K_α ≈ 0.019 K`), or `11/74 ≈ 0.1486` at `1/1600`
+   (`K_α ≈ 0.004 K`).
+   - Gain: about `0.01` more in the exponent than (a), at a constant 50 to 270 times smaller.
+   - Cost: as (a), at a larger grid.
+   - Poor value.
+3. **(c) A new weight:** none found. Within the shape the Lean core supports, Chen's
+   coefficients are optimal and the ceiling is below `0.158`. Passing it would need a new
+   combinatorial core and a new margin, with no candidate in hand.
+4. **(d) The route to `3/11` at a level above `1/2`** (Brief 96), unchanged. It needs
+   *Opera de Cribro* §25.6 and a Bombieri–Friedlander–Iwaniec type theorem for the class
+   `−2̄ mod d`. It is the largest by far.
+
+A side option, cheaper than (a): re-instance `1/8` with `β = 147/500`. That gives
+`K₈ ≈ 1.5 K` at the existing resolution, with the same files' shape (§56.1).
+
+### §56.4 Files
+
+| File | Lines |
+|---|---|
+| `tools/chen_exponent/frontier.py` | 267 |
+| `tools/chen_exponent/weights.py` | 78 |
+
+No Lean file changed.

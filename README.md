@@ -106,6 +106,9 @@ In brief:
   `x^{1/8}` certified in Lean; the assembly remains, so this is not a count (notes §54).
   Brief 100 assembles the chain into the count `chenCount8_lower` (no premises): factor size
   `X^{1/8}`, written out in the statement, and the same constant as `chenCount_lower` (notes §55).
+  Brief 101, records only, maps how far past `X^{1/8}` the current weight could go (about
+  `X^{0.135}` with the same constant, by interval computation, not in Lean), and claims no
+  larger exponent (notes §56).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on

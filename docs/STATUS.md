@@ -220,6 +220,12 @@ sums; none is a distribution estimate.
   `exc8_small`, unconditional). The chain `chenCount8 ⩽ chenCountExp2 ⩽ chenCountExp ⩽
   chenCountRough ⩽ chenCount` gives the earlier counts with this constant (notes §55).
   `X^{1/8}` is the textbook sifting level; the literature's `t^{3/11}` is not reached.
+  Brief 101, records only, maps the exponent frontier of this weight (rigorous by interval
+  computation, not in Lean; notes §56). With the same constant, the current Lean lemmas
+  support sifting levels up to `x^{3/23}` at the existing grid resolution, and up to
+  `x^{13/96}` with one new cover lemma. Any positive constant stops below `x^{0.149}`. Among
+  the weights of Chen's shape that the Lean combinatorial core supports, none passes
+  `x^{0.158}`. No exponent above `1/8` is claimed.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
