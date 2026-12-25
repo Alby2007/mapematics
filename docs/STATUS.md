@@ -190,6 +190,11 @@ sums; none is a distribution estimate.
   where the project has `x^{1/2}`. The one such theorem located needs a fixed integer
   residue class, which `2p + 1` does not give. `X^{1/8}` is reachable at level 1/2 with a
   new margin proof. Nothing new is proved in Lean.
+  Brief 97 proves that margin. It defines Chen's margin for general exponents
+  (`chenMarginGen`), which reduces to Brief 73's `chenMargin` at `α = 1/10`, and proves
+  `1/200 ⩽ chenMarginGen (1/8) (3/10) (1/1000)` (`chenMargin8_ge`, no premises). This is a
+  constant comparison, not a count. A count at `X^{1/8}` still needs the pipeline re-run
+  (notes §52.3).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

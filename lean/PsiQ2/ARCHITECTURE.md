@@ -681,6 +681,19 @@ and takes the subtraction route to `X^{103/1000}`:
 - `SanityChenExp2.lean` pins `chenCountExp2 10 = 3`.
 - `Audit/ObligationAuditBrief95.lean` lists the new headlines.
 
+Brief 97 adds two unconditional files. Neither edits a frozen file.
+- `SophieGermain/LowerBound/ChenMarginGeneral.lean` defines `chenMarginGen α β ε`, Chen's
+  margin for general exponents:
+  - `chenMarginGen_tenth` reduces it to `ChenMargin.chenMargin` at `α = 1/10`,
+    `β = 1/3 − ε`;
+  - `switched_coeff_eq` is the switched coefficient `6α·F₀(6θ) = α/θ`;
+  - `chenDelta1Gen_eq` and `chenDelta2Gen_eq` are the single-integral densities.
+- `SophieGermain/LowerBound/ChenMargin8.lean` proves
+  `chenMargin8_ge : 1/200 ⩽ chenMarginGen (1/8) (3/10) (1/1000)`:
+  - the `S₂` integral in closed form;
+  - `δ₁` and `δ₂` by 40- and 10-step tables with rational `log` bounds.
+- `Audit/ObligationAuditBrief97.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

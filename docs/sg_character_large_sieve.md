@@ -11597,6 +11597,17 @@ The decision is Alby's.
 
 ## §52 Brief 97: factor size `X^{1/8}`, part one
 
+**Conclusion.**
+- **The reduction (WS1) is proved.** `chenMarginGen_tenth` shows that the general margin
+  at `α = 1/10`, `β = 1/3 − ε` is Brief 73's `chenMargin ε`.
+- **The comparison at `α = 1/8` (WS2) is proved.** `chenMargin8_ge` gives
+  `1/200 ⩽ chenMarginGen (1/8) (3/10) (1/1000)`, so `c₈ = 1/200`, against an interval value
+  of `≈ 0.0115`.
+- **Size:** 644 lines, plus 133 for the general file, against `ChenMargin.lean`'s 2,411.
+- **The plan** needs three more briefs (about 4,600 lines). The one numerical risk is the
+  switched density grids (§52.3).
+- **No count at `X^{1/8}` is proved.** A margin is not the endpoint.
+
 ### §52.0 The parameter audit (WS0)
 
 **The scan.** `tools/chen_exponent/param_scan.py` is a heuristic text scan, not a proof.
@@ -11717,8 +11728,9 @@ proved; `c₈ = 1/200`. The branches:
 The bound obtained is `0.00964`, over `1/200`. None of `ChenMargin.lean`'s `I`-tables
 were needed: at `α = 1/8` no argument of `F₀` exceeds 3.
 
-**Size:** `ChenMargin8.lean` is 644 lines and `ChenMarginGeneral.lean` 142, against
-`ChenMargin.lean`'s 2,411. Both compiled at the first full attempt.
+**Size:** `ChenMargin8.lean` is 644 lines and `ChenMarginGeneral.lean` 133, against
+`ChenMargin.lean`'s 2,411. `ChenMargin8.lean` compiled at the first attempt;
+`ChenMarginGeneral.lean` needed one no-op tactic removed.
 
 ### §52.3 The plan (WS3)
 

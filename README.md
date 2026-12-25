@@ -95,6 +95,8 @@ In brief:
   `K = vConst·2e^γ/80000`), and maps what the literature's `3/11` would need (notes §50).
   Brief 96 records, by interval computation, that `3/11` needs sieve level near
   `x^{4/7}`, and a class form unclear for `2p + 1` (notes §51).
+  Brief 97 proves Chen's constant comparison at sifting level `x^{1/8}` (`chenMargin8_ge`);
+  this is a margin, not yet a count (notes §52).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on
