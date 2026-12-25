@@ -11513,3 +11513,67 @@ input, not the densities or `V(z)` (our analysis). Nothing changes here.
 - **What this implies:** the literature claims the result for `(2, 1, 1)`. Neither source
   opened here shows how. The claim is not treated as a proof of the class step (item 1) or
   of any other step.
+
+### §51.4 Cost map and recommendation (WS4)
+
+The sizes come from the existing files:
+- the linear sieve proof `LinearSieve*.lean` is about 5,200 lines;
+- `ChenMargin.lean` is 2,411;
+- the Chen main, small, dyadic and positivity files together are about 1,900;
+- the switched files (`SwitchedSieve`, `SwitchedMass`, `SwitchedDistribution`,
+  `SwitchedBV`) are about 3,600.
+
+The Bombieri–Vinogradov arc was Briefs 61–70 and the Siegel arc Briefs 84–90.
+
+**Route A: `X^{1/8}` (or up to `X^{2/15}`) at level 1/2.**
+- **Inputs:** no new analytic input. `linearSieve_proved`, `siegelWalfisz_proved` and the
+  switched machinery at level 1/2 are all already proved.
+- **Missing:**
+  - a re-parametrisation of the pipeline from `z = x^{1/10}` to `z = x^{1/8}`: the pieces
+    of `ChenSmallTerm`, the numerology `N < z·y³`, the switched densities and the
+    exception bound;
+  - a new margin proof at `α = 1/8`. Rigorously its margin is `⩾ 0.0121` in `w`-units, so
+    the comparison is comfortable, though not trivial.
+- **Size:** about `ChenMargin.lean` (2,400 lines) for the margin, plus a re-run of the
+  pipeline files at the new parameters. Roughly two to four briefs.
+- **Gain:** `0.103 → 0.125`. At `2/15 ≈ 0.133` the margin is `⩾ 0.0085`, at similar cost.
+  At `3/20` it is only `⩾ 0.0004`, which would make the Lean comparison much harder.
+
+**Route B: `X^{3/11}` by the level hypothesis.** The missing pieces:
+1. **The linear sieve with Iwaniec's well-factorable remainder,** lower and upper bound.
+   This is a new sieve theorem. The project's sieve uses the absolute-value remainder.
+   Size: comparable to the existing linear sieve proof, about 5,000 lines, several briefs.
+   In the literature it is a combinatorial argument with no new analysis.
+2. **A Bombieri–Friedlander–Iwaniec type theorem at level `x^{4/7−ε}`** for well-factorable
+   weights, in the class `−2̄ (mod d)`. Its proof in the literature uses the dispersion
+   method and estimates for sums of Kloosterman sums. None of this is in the project, and
+   as far as we know it is not in mathlib. Item 1 of §51.3 adds a class-form question.
+   Size: **larger than the Bombieri–Vinogradov and Siegel arcs together**, likely much
+   larger. Not estimated more precisely: the sources were not opened.
+3. **A new margin proof at `α = 3/11`** with levels `(0.571, 0.571, 0.499)`. The margin is
+   only `⩾ 0.00096`, rigorous by interval computation. With `θ₃` also raised it is
+   `⩾ 0.0062`, but that needs a level above 1/2 for the switched sums too. Size: about
+   `ChenMargin.lean`, with a much tighter comparison.
+4. **A re-parametrisation of the pipeline** at `z = x^{3/11}`, `y ≈ z`. Several briefs.
+
+**Intermediate exponents with a single new input.** In evidence (§51.2):
+- raising only `θ₃` to 4/7 gives `α ≈ 0.170`;
+- raising only `θ₂` to 4/7 gives `α ≈ 0.192`;
+- raising `θ₁` needs `θ₂` too, since `α + β ⩽ θ₂`.
+
+Raising `θ₂` meets the same class problem and the same Bombieri–Friedlander–Iwaniec input
+as Route B, so it is no cheaper. Raising `θ₃` alone needs a level above 1/2 for the
+bilinear sequence of triples, in the fixed class `1 (mod 2d)`. No opened source gives one,
+so its cost is unknown.
+
+**Ranked recommendation (gain against cost):**
+1. **Route A at `X^{1/8}` (or `X^{2/15}`).** Modest gain (`0.103 → 0.125`) at moderate
+   cost, with no new analytic input. A clean target with a comfortable rigorous margin.
+2. **Obtain and read *Opera de Cribro* §25.6 and Theorem 25.11** before any Route B work.
+   They would settle the mechanism and the class form for `ap + b`. The cost is access to
+   the book, no Lean.
+3. **Route B (`X^{3/11}`).** Large gain at very large cost. It is dominated by a
+   Bombieri–Friedlander–Iwaniec type theorem, with an open question about its class form
+   for `2p + 1`. Not advisable until item 2 is done.
+
+The decision is Alby's.
