@@ -77,6 +77,7 @@ not updated when later briefs sharpen the picture.
 | file | contents |
 |---|---|
 | `RELEASE_CANDIDATE.md` | Brief 92 — the release-candidate record for the tag `brief-92`: the commit, the pinned Lean and mathlib, the endpoint and its axioms verbatim, the gate results, the paper version (v48) and the pending v49 points, the limitations in plain words, and reproduction steps with the measured build time. Nothing in it is posted. |
+| `openai_math_survey.md` | Brief 106 — a read-only survey of OpenAI's public Lean release `openai/math` at commit `25d68c0` (cloned into the gitignored `tmp/`, nothing imported, built or run): the source and its pins, an inventory of declarations for the Job 2 inputs (Kloosterman sums, the Riemann hypothesis for curves, modular forms, spectral theory, Bessel functions) and for cross-checks (Siegel–Walfisz, zero-free regions, Bombieri–Vinogradov, large sieves, sieve weights, explicit formulas), the match against the eight open inputs and the Job 2 nodes, and the usability of the one pair that implies an open input (`largeSieve_obligation`). The release's results are OpenAI's unrefereed claims. |
 | `brief24_survey.md` | Brief 24 exact-rational survey data. |
 | `brief25_sg_survey.md` | Brief 25 `SGCondition` survey over primes to `10^6`. |
 | `brief26_transition.md` | Brief 26 extremal-family transition data. |
