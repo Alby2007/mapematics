@@ -11594,3 +11594,68 @@ so its cost is unknown.
    for `2p + 1`. Not advisable until item 2 is done.
 
 The decision is Alby's.
+
+## §52 Brief 97: factor size `X^{1/8}`, part one
+
+### §52.0 The parameter audit (WS0)
+
+**The scan.** `tools/chen_exponent/param_scan.py` is a heuristic text scan, not a proof.
+For each file on the chain from `chenCount_lower` back to its definitions, it counts the
+declarations whose text names a parameter of the frozen chain:
+- `α` (`z = x^{1/10}`: `zN`, `zChen`, `1/10`);
+- `β` (`y = x^{997/3000}`: `yN`, `997/3000`);
+- `ε` (`499/100`, `2994/1000`, `1/1000`, `499/1000`);
+- derived constants (`J = 697`, the η budget `1/400`, `1/1200`);
+- the switched sifting level (`ySw = x^{1/6}`, `3/5`).
+
+Then each hit is classified by hand.
+
+| file | declarations | naming a parameter | classification of the hits |
+|---|---|---|---|
+| `ChenWeight`, `ChenDecomposition`, `ChenExceptionBound`, `ChenDistribution`, `LinearSieve*` | 11, 17, 10, 57, 156 | 0 | **parametric**: stated for general `z, y, N` (the weight and `chenWeight2_pos_isAlmostPrime`), or for general `X, y, u` (`LinearSieveHyp`/`LinearSieveConcl`, `linearSieve_proved`). Reused unchanged |
+| `SwitchedDistribution` | 20 | 10 | hard-coded definitions `zN`, `yN` and their `ceil` lemmas. `NS = 4x + 3` and `switchedLevel = x^{499/1000}` do not depend on `α, β`. **Mechanical** |
+| `ChenMainTerms` | 26 | 10 | `zChen`, `P1`, `S1` and the sieve call at `u = 4.99`. **Mechanical** (`u = 3.992` lies in the lower-sieve range `[2, 6]`) |
+| `ChenSmallTerm` | 37 | 27 | the mesh `tJ` on `[1/10, 997/3000]`, the piecewise upper sieve on the `S₂` pieces, the integral comparison. **Mechanical**: the continuity and mesh argument is an ε–δ argument; the pieces use `u = (θ − t)/α ∈ [1.592, 2.992] ⊆ [1, 5]` |
+| `SwitchedMass` | 94 | 4 by the scan; by hand also the grids `grid0a = (20 + i)/200`, `grid0b = (66 + k)/200`, `grid1a`, the boxes and about 70 column-table lemmas | the density bounds `D₀ = 23/40 ⩾ δ₁`, `D₁ = 7/5000 ⩾ δ₂` by explicit grids at resolution `1/200` in the exponent. **New numerical inequalities**: new grids for `(1/8, 3/10)`. Both are multiples of `1/200`, so the grid machinery (`switchedW_le_grid`, `cover0`, `cover1`) applies with new tables. The `T₂` cover becomes wider (`p₁ ∈ [x^{60/200}, x^{67/200})`, 7 columns instead of 1) |
+| `SwitchedSieve` | 41 | 17 | `ySw = x^{1/6}` (independent of `α`), the switched sieve at `u = 2.994` (unchanged), and the ratio `V(x^{1/6})/V(x^{1/10}) → 3/5` (`V1_ratio_tendsto_chen`). **Mechanical**: the ratio becomes `→ 6α = 3/4` |
+| `SwitchedBV` | 63 | 21 | the window convolution of Brief 76: pairs `(p₁, p₂)` from `zN, yN`, `β(n) = 1` for primes `n ⩾ zN`, and `rpow_two_fifths_le_zN_mul_yN` (`α + β ⩾ 2/5`). Also `zN_facts`, through `x^{1/50}`, which needs only `z ⩾ x^{1/10}`. **Mechanical** |
+| `ChenPositiveCount` | 29 | 7 | the `ε = 1/1000` constants of the main term. **Mechanical** |
+| `ChenDyadic` | 19 | 18 | `chenMarginD_ge`, the η budget, `dyadic_positive`, `NS_lt_zN_mul_yN_cube`. **New numerical inequality**: the margin with the new grid densities `D₀⁸, D₁⁸`, in place of `chenMarginD_ge`. The rest is mechanical |
+| `ChenCount` | 24 | 10 | the count and its constant `K`. **Mechanical** |
+| `ChenMargin` | 334 | 198 | the numerical enclosures at `α = 1/10`. **Not re-proved**: this brief's `ChenMarginGeneral` and `ChenMargin8` replace it at the new parameters |
+
+**Totals:**
+- 938 declarations on the chain;
+- 322 name a parameter by the scan, plus about 70 grid-table lemmas found by hand in
+  `SwitchedMass`;
+- the remaining 616 are parametric or do not depend on `(α, β, ε)`.
+
+**No real change in the argument is needed anywhere.** The hard-coded declarations are
+mechanical generalisations, except two new numerical inequalities: the switched density
+grids and the margin with those grid densities.
+
+**The constraints on `(α, β)`**, read from the Lean statements, at `(1/8, 3/10)`:
+| constraint | Lean source | value at `(1/8, 3/10)` |
+|---|---|---|
+| `z·y³ > N` eventually: `201/200 ⩽ α + 3β` | `four_mul_add_three_lt_of` (SwitchedMass), used by `NS_lt_zN_mul_yN_cube` | `41/40 = 1.025 ⩾ 1.005` ✓ |
+| switched pairs: `α + β ⩾ 2/5` | `rpow_two_fifths_le_zN_mul_yN` (SwitchedBV) | `17/40 = 0.425` ✓ |
+| `β ⩽ 1/3` and the `T₂` range `x^β ⩽ p₁ ⩽ x^{1/3}` | `switchedTriples`, `cover1` | ✓ |
+| `S₁`: lower sieve with `2 ⩽ u ⩽ 6`, `u = θ/α` | `LinearSieveConcl` | `u = 3.992` ✓ |
+| `S₂` pieces: upper sieve with `1 ⩽ u ⩽ 5`, `u = (θ − t)/α`, `t ∈ [α, β]` | `LinearSieveConcl` | `u ∈ [1.592, 2.992]` ✓; needs `α + β ⩽ θ − α`, i.e. `17/40 ⩽ 0.374`? No: the bound needed is `u ⩾ 1`, i.e. `β ⩽ θ − α = 0.374` ✓ |
+| switched sieve: `u = 6θ = 2.994`, sifting level `x^{1/6}` | `SwitchedSieve` | unchanged ✓ |
+| exceptions `q² ∣ 2p + 1`, `q ∈ [z, y)`: at most `(4x + 3)/(z − 1)` | `card_dyadicExc_le` | `≪ x^{7/8}`, negligible against `x/(log x)²` ✓ |
+| `z ⩾ x^{1/10}` for `zN_facts` | `SwitchedBV` | ✓ |
+
+**Conclusion: the new files.**
+1. `ChenParams8` (or parametric versions): `zN8 = ⌈x^{1/8}⌉`, `yN8 = ⌈x^{3/10}⌉` and their
+   lemmas. About 100 lines.
+2. `ChenMainTerms8`: `S₁` at `u = 3.992`. About 350 lines.
+3. `ChenSmallTerm8`: `S₂` on the mesh over `[1/8, 3/10]`. About 650 lines.
+4. `SwitchedMass8`: new density grids, `D₀⁸ ⩾ δ₁(1/8, 3/10)` and `D₁⁸ ⩾ δ₂(3/10)`. About
+   1,200 lines; the main numerical risk (§52.3).
+5. `SwitchedDistribution8`, `SwitchedBV8` and `SwitchedSieve8`: the switched sums at the
+   new ranges, and the ratio `→ 3/4`. About 1,500 lines, mostly mechanical copies.
+6. `ChenDyadic8`: the margin with `D⁸` and the positivity. About 450 lines.
+7. `ChenCount8`: `chenCount8_lower`. About 360 lines.
+
+That is roughly 4,600 lines, over two or three briefs (§52.3).
