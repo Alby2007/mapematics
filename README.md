@@ -16,10 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 96**, an analysis brief (records only, no new
-Lean). Notes §51 tabulate the expositions of Chen's theorem. By interval computation they
-test what gives `3/11`: sieve level near `x^{4/7}`, with a residue-class question open for
-`2p + 1`. They end with a cost map. Its local tag is `brief-96`. Brief 95 was the
+The latest frozen brief is **Brief 97**, factor size `X^{1/8}`, part one.
+`chenMarginGen` is Chen's margin for general exponents; it reduces to Brief 73's
+`chenMargin` at `α = 1/10`. `chenMargin8_ge` proves `1/200 ⩽ chenMarginGen (1/8) (3/10)
+(1/1000)`, with no premises. That is a constant comparison, not a count; notes §52 plan
+the rest. Its local tag is `brief-97`. Brief 96, records only, tabulated the expositions
+of Chen's theorem and tested what gives `3/11`. Brief 95 was the
 factor-size exponent, part two. `chenCountExp2_lower` (no premises) takes the subtraction route to its limit,
 `X^{103/1000}`. Notes §50 record where `3/11` is attributed, with no derivation found in
 any opened source, and map what a `3/11` weighting would need.
