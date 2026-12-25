@@ -13191,3 +13191,75 @@ numerator at modulus `2q` with a character mod 2, and the same mechanism carries
 Deshouillers–Iwaniec theorems accept the resulting sums (modulus doubled, a congruence mod 2 on
 a dual variable), and whether BFI's all-smooth special cases go through unchanged; neither can
 be decided from the sources opened. No claim is made that `H` holds or that the reduction works.
+
+### §59.5 Job 2: mathlib coverage and the dependency tree (WS5)
+
+**Coverage at the pinned mathlib** (`lean/lake-manifest.json`, the checkout in
+`lean/.lake/packages/mathlib`), by `grep` over `Mathlib/` on 2026-12-25. Present or absent is a
+fact about the tree; "usable for" is our analysis.
+
+| topic | in pinned mathlib | where | usable for Job 2? |
+|---|---|---|---|
+| Kloosterman sums | **absent** (no file mentions them; nor does the project, apart from docstrings) | — | must be built |
+| Gauss sums | present | `NumberTheory/GaussSum.lean` (`gaussSum`, `gaussSum_mul_gaussSum_eq_card`, `gaussSum_sq`), `NumberTheory/DirichletCharacter/GaussSum.lean`, `Analysis/Fourier/ZMod.lean` | yes: the `√q` size for primitive characters is there |
+| Jacobi sums | present | `NumberTheory/JacobiSum/Basic.lean` | marginal |
+| Weil bound / Riemann hypothesis for curves over finite fields | **absent** (no Hasse or Weil bound; `RiemannZeta.lean` only states the classical hypothesis) | — | must be built |
+| Deligne's bounds (Weil II) | **absent** | — | out of reach (below) |
+| Ramanujan sums `c_q(n)` | **absent** | — | small to build |
+| modular forms | present, substantial (42 files) | `NumberTheory/ModularForms/` (slash actions, `CongruenceSubgroup.Gamma0`/`Gamma1`, cusps, `q`-expansions, `Petersson.lean`, cusp-form submodule, level-one dimension formulas, `LFunction.lean`) | holomorphic theory only |
+| Hecke operators | abstract only | `NumberTheory/HeckeRing/Defs.lean` (Hecke rings of a Hecke pair, Shimura ch. 3) | not as operators on forms |
+| Eisenstein series | holomorphic only | `NumberTheory/ModularForms/EisensteinSeries/` | no real-analytic `E(z, s)`, no continuation |
+| Maass forms | **absent** | — | must be built |
+| hyperbolic Laplacian, spectral decomposition of `L²(Γ\ℍ)` | **absent**; the Laplacian is Euclidean (`Analysis/InnerProductSpace/Laplacian.lean`); spectral theorems are for matrices and continuous functional calculus | `Analysis/Matrix/Spectrum.lean`, `Analysis/CStarAlgebra/…` | must be built (the unbounded self-adjoint theory too) |
+| Bessel functions | `J_a` only, defined via `₀F₁` (2026); the file's TODO lists the second kind, the differential equation, the integrals | `Analysis/SpecialFunctions/Bessel.lean` | the `J`, `K` integral transforms of Kuznetsov's formula must be built |
+| Kuznetsov / Petersson trace formulas | **absent** (Petersson's *inner product* only) | — | must be built |
+| large sieve | absent in mathlib; **present in the project** (the character large sieve, Briefs 50–62) | `PsiQ2/SophieGermain/LowerBound/…` | yes, for characters; not for Fourier coefficients of Maass forms |
+| Selberg sieve | present (upper bound `Λ²` sieve) | `NumberTheory/SelbergSieve.lean` | marginal (the project has its own sieves) |
+| Poisson summation | present | `Analysis/Fourier/PoissonSummation.lean` | yes (completion of sums) |
+| Dirichlet characters, `L`-functions | present | `NumberTheory/DirichletCharacter/`, `NumberTheory/LSeries/` | already used |
+
+**Dependency tree of Job 2** (proving `H` at `289/500` for `{2p + 1}`, i.e. for the class `−2̄`,
+along the BFI I / Maynard II route of §58.2). Sizes are **our estimates in briefs**, with the
+uncertainty stated; none is from a source.
+1. *Combinatorial decomposition* of `Λ`: Heath-Brown's identity (BFI I Lemma 5, p. 211). The
+   project has Vaughan's identity (Brief 63). **1 brief**, low uncertainty.
+2. *The bilinear (type II) and type I machinery*: Cauchy's inequality, dispersion, completion by
+   Poisson summation to modulus `2qr` (§59.4), the reduction to sums of Kloosterman sums, the
+   well-factorable bookkeeping of the Iwaniec weights, BFI's or Maynard's case analysis.
+   **6–12 briefs**, medium uncertainty (Maynard II is about 60 pages).
+3. *Kloosterman sums and the Weil bound* `|S(m, n; c)| ⩽ τ(c)(m, n, c)^{1/2}c^{1/2}`: Kloosterman
+   sums, twisted multiplicativity, prime powers by elementary evaluation, primes by the Riemann
+   hypothesis for the curves involved (Stepanov's elementary method is the shortest route we know
+   of; no source for it was opened here). **4–8 briefs**, high uncertainty.
+4. *The spectral input*: Deshouillers–Iwaniec's bounds for sums of Kloosterman sums, used in
+   every opened proof above level ½ (§58.2). They need the Kuznetsov trace formula for
+   `Γ₀(q)`, hence Maass forms, the spectral decomposition of `L²(Γ₀(q)\ℍ)` with the continuous
+   spectrum (Eisenstein series and their meromorphic continuation), the Bessel transforms, the
+   large sieve for Fourier coefficients of cusp forms, and bounds for exceptional eigenvalues.
+   The Deshouillers–Iwaniec paper was not opened, so this list is from the secondary descriptions
+   in BFI I and Maynard I–III. **25–60 briefs**, very high uncertainty; each item is a large
+   piece of analysis that mathlib does not have.
+5. *Deligne's bounds* (Maynard I Proposition 5.4 uses correlations of hyper-Kloosterman sums,
+   from Deligne, p. 10 of the arXiv text): **out of reach** at any size we can estimate (étale
+   cohomology). A route to `289/500` would have to avoid it: BFI I's Theorem 10 (`4/7`) uses
+   Deshouillers–Iwaniec but, as far as §58.2 records, not Deligne; Maynard II and Lichtman
+   were not checked for this.
+
+**Total for Job 2: roughly 35–80 briefs**, dominated by item 4, with very high uncertainty, and
+conditional on the class question of §59.4, which this design leaves not settled. Note that BFI's
+`4/7` is itself below the needed `289/500`; the levels above it (`7/12`, `10/17`, `3/5`) come
+from Maynard II and Lichtman 2023, whose inputs would have to be checked separately.
+
+**Partial discharges.**
+- *Level `½ + δ` without spectral input.* Maynard III (arXiv:2006.08250) Theorems 1.1–1.2 treat
+  residue classes uniformly at moduli `x^{1/2+δ}` for a small `δ`, avoiding the spectral theory,
+  as Zhang and Polymath did (Maynard III p. 2); its outline says the propositions rely on the
+  Weil bound except Proposition 5.4, which relies on Deligne (pp. 10–11 of the arXiv text).
+  Uniformity in the class would remove the `−2̄` question, but the level is `½ + δ` with a small
+  `δ`, far below `289/500`, and the margin at level ½ reaches only `α ≈ 0.135` (§56). **Not a
+  partial discharge of `H` at `289/500`.**
+- *The Weil bound alone* gives type II estimates with a saving only in restricted ranges (for
+  example `Q^{1/2}R² < N`, Maynard III p. 5); we found no opened statement in which Weil alone
+  gives a level above ½ for all the pieces of `Λ`. **None identified.**
+- So **no partial discharge reaches `θ* = 289/500`**; Job 2 at that level needs the spectral
+  input of item 4.
