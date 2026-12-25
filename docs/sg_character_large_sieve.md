@@ -12610,3 +12610,48 @@ reaches between `7/12` and `66/107`, also for a fixed integer class. **None of t
 uniform-class theorems that do allow this class (Maynard III) are either too weak in their
 error term or not for the primes, or stop at level `x^{1/2 + 1/1000}`.
 
+### §58.2 The class `−2̄` (WS2; our analysis, not from a source)
+
+Everything in this subsection is **our analysis, not from a source**. It reads the published
+arguments for where the class enters. It does not reconstruct Friedlander–Iwaniec's argument
+for `3/11`, which the project has not seen.
+
+**Where the fixed class is used.** In the dispersion argument of BFI I §3 (pp. 214–216), the
+condition `mn ≡ a (mod qr)` is detected after Cauchy's inequality in `m`, and Poisson
+summation in `m` turns it into exponentials of the shape `e(ah n̄ / qr)`-type terms (the
+Maynard II outline, p. 4, displays them with `a` in the numerator). Those sums of
+Kloosterman sums are then bounded by Deshouillers–Iwaniec (BFI I Lemma 1), whose bounds grow
+with the size of the numerator. That is why `a` must be fixed, or at most `x^ε` (Maynard I
+p. 2, Maynard III p. 2), or at most `x^{1+δ}` with Lichtman's refined bound. For
+`a = −2̄ (mod q)` the numerator is `(q − 1)/2`, of size `q`, and it changes with `q`. So the
+theorems do not apply as stated.
+
+**The sequence `{2p}` in the class `−1`.** This is the natural way to make the class a fixed
+integer: `q ∣ 2p + 1` is the same as `n ≡ −1 (mod q)` for `n = 2p`. In the bilinear (type II)
+pieces of the Heath-Brown decomposition the factor 2 can be attached to the coefficient that
+BFI's §3 removes by Cauchy's inequality (`α_m`, used only through `‖α‖`, pp. 214–215). The
+bilinear form then has the fixed class `−1`, with `α` supported on even `m`. That part looks
+within reach of BFI's argument. The pieces in which every factor is smooth (BFI I §§11–14,
+"Special case I–IV") are different: there the 2 has to sit on a smooth variable, and its
+inverse returns inside the exponentials (`e(−h·\overline{2n}/q)`), or a parity condition has
+to be carried through Poisson summation and the Kloosterman bounds. Whether that costs
+anything is not settled by anything opened here. The main term and the Siegel–Walfisz input
+change trivially (the density of `{2p}` in a class prime to an odd `q`).
+
+**A uniform-class theorem.** Maynard III Theorem 1.2 needs `a ≡ b (mod q₁q₂)` with `b`
+independent of `q₃`. The class `−2̄ (mod q₁q₂q₃)` reduces to `−2̄ (mod q₁q₂)`, which depends
+only on `q₁q₂`, so **the residue condition of Theorem 1.2 is met**. But:
+- its level is `x^{1/2+δ}` with `δ < 1/1000`, at most `x^{0.501}`, far below what §58.3 needs;
+- it is stated with absolute values over moduli `q₁q₂q₃` with `Q₂, Q₃` in narrow ranges, and
+  whether Iwaniec's linear-sieve weights can be split in that shape is not stated in any
+  opened source.
+
+Theorem 1.1 allows every class but has the error `δπ(x)`; Theorem 1.3 concerns a minorant.
+Neither gives a sieve remainder for `{2p + 1}`.
+
+**Conclusion of WS2: not determinable from opened sources.** No opened theorem covers `E(θ)`
+above level ½ with well-factorable weights. The route most likely to work is BFI I's
+argument for the sequence `{2p}` in the fixed class `−1`, at level `x^{4/7−ε}`. Its bilinear
+pieces appear to carry over, but its all-smooth pieces would need to be checked. That is a
+statement about where the difficulty lies, not a proof, and it does not reconstruct the
+Friedlander–Iwaniec argument.
