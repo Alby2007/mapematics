@@ -16,7 +16,11 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 104**, the design of the `3/11` route: Iwaniec's bilinear-remainder
+The latest frozen brief is **Brief 105**, the combinatorial part of Iwaniec's 1980 sieve, machine-checked
+and unconditional: the boxed Rosser weights with their sandwich, Lemma 1, the count of signatures
+`< exp(8ε⁻³)`, and the boxed remainder of `2p + 1` as a sum of bilinear forms with `IwaniecCoeff`
+coefficients; no remainder is bounded and no count is claimed (notes §60). Its local tag is
+`brief-105`. Before it, **Brief 104**, the design of the `3/11` route: Iwaniec's bilinear-remainder
 sieve opened; at `α = 3/11` only the lower sieve needs a level above `½`, namely `289/500`; and the
 hypothesis registered, open, as `wellFactorableLevel_obligation` (definitions only, notes §59). Its
 local tag is `brief-104`. Before it, **Brief 103**, records only: no opened distribution theorem above
