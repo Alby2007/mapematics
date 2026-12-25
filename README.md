@@ -16,7 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 101**, records only: the exponent frontier of the current
+The latest frozen brief is **Brief 102**, the last two steps at level `½`:
+`chenCount1396_lower`, with no premises, gives for all large `X` at least `K·X/(log X)²`
+primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least
+`X^{13/96}`, with the same `K = vConst·2e^γ/1600`; `chenCount8b_lower` gives the `X^{1/8}`
+count with `(3/2)·K`. Both rest on an assembly for general exponents with the margin budget
+as a parameter (notes §57). Its local tag is `brief-102`. Before it, Brief 101, records only: the exponent frontier of the current
 weight past `X^{1/8}` (about `X^{0.135}` with the same constant, by interval computation, not
 in Lean; no larger exponent is claimed), and the fidelity map at paper v54 (notes §56). Its
 local tag is `brief-101`. Before it, **Brief 100**, factor size `X^{1/8}`, part four:
