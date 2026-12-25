@@ -12750,3 +12750,60 @@ At `(4/7, 4/7, 1/2)` the best exponents are:
 - with grid densities at 1/400: `α ≈ 0.267` (`27/101`) with the full budget, and `≈ 0.270`
   (`10/37`) with any positive budget;
 - with exact densities: `17/63 ≈ 0.270` and `31/114 ≈ 0.272`.
+
+### §58.4 What the route would cost (WS4)
+
+The sizes below are **our analysis, not from a source**, in units of past briefs: the linear
+sieve took six (Briefs 77–82), Siegel–Walfisz seven (Briefs 84–90), the Bombieri–Vinogradov
+arc about ten (Briefs 61–70), and the exponent work from `1/8` to `13/96` six (Briefs 97–102).
+
+| Piece | What it is | Size (briefs) | Needs a level parameter? |
+|---|---|---|---|
+| 1. Well-factorable linear sieve | Iwaniec's modified weights `λ̃^±` (Acta Arith. 37, 1980, not opened; described by Maynard II p. 3 and Lichtman 2023 p. 28) and the error term in well-factorable form | 3–5, on top of the existing `linearSieve_proved` | the sieve level `D = x^θ` is already a parameter of the linear sieve; the well-factorable decomposition is new |
+| 2. The distribution theorem for `{2p + 1}` | A BFI I Theorem 10 analogue for `{2p}` in the class `−1` (§58.2): Heath-Brown's identity, the dispersion method, Poisson summation, the bilinear ranges and the all-smooth special cases (BFI I is 49 pages) | 15–30, **excluding** piece 3, and only if the class question of §58.2 resolves favourably | new; it replaces the level-½ Bombieri–Vinogradov input for `S₁` and `S₂` |
+| 3. The Kloosterman input | Deshouillers–Iwaniec bounds for sums of Kloosterman sums (BFI I Lemma 1, p. 210), from the Kuznetsov trace formula | see the gate below | — |
+| 4. Margin and grids at the new levels | A three-level margin, `θ₃` switched level, finer grids, and a new cover for `α > 1/6` | 2–3 | **yes**: `ChenParamsGen` fixes `θ = 499/1000`; the switched theorem has `1/10 ⩽ α ⩽ 1/6` and sifts at `x^{1/6}` |
+| 5. Assembly | Reusing `chenCountGen_lower_of`, whose constant is `(c/(1/100))·K` for the proved margin `c` | 1 | the sieve and switched inputs must take the new levels |
+
+**Which pieces need a level parameter added (our analysis).**
+- `ChenParamsGen.lean`, `ChenMainTermsGen.lean` and `ChenSmallTermGen.lean` take `θ` fixed at
+  `499/1000`. A separate `θ₁` (lower sieve) and `θ₂` (upper sieve on `S₂`) would be needed.
+- The switched side (`SwitchedDistributionGen`, `SwitchedMassGen`, `SwitchedBVGen`,
+  `SwitchedSieveGen`) runs at level ½ from Siegel–Walfisz. It is restricted to
+  `1/10 ⩽ α ⩽ 1/6` and sifts at `x^{1/6}`. `α = 3/11` is outside that range.
+- §58.3 shows that at `(4/7, 4/7, 1/2)` the margin at `3/11` is below the grid overshoot, so the
+  switched sums would also need a level above ½ (about 0.53 for a positive budget at 1/1600).
+  That is a further distribution theorem, for products of three primes in the fixed class
+  `1 (mod 2d)` (§58.3), not counted in the table.
+
+**The hard gate.** Every opened proof of a level above ½ with well-factorable weights uses the
+Deshouillers–Iwaniec bounds for sums of Kloosterman sums:
+- BFI I, Lemma 1 (p. 210);
+- Maynard I, §3.1 (p. 5);
+- Maynard II, §2 (p. 4);
+- Lichtman (2023), §2 and Theorem 1.8 (pp. 4–6).
+
+Those bounds come from the spectral theory of automorphic forms (the Kuznetsov trace formula
+on `Γ₀(q)`). The pinned mathlib has none of it: no Maass forms, no Kuznetsov formula and no
+spectral large sieve. It would be a project of its own, larger than any arc so far.
+
+The one opened route that avoids spectral theory is Maynard III. It uses Zhang's method and
+the Weil and Deligne bounds (pp. 2, 5–7), but it stops at level `x^{1/2+δ}` with `δ < 1/1000`
+for the primes. The Deligne bounds are themselves far beyond mathlib.
+
+So **the route to `3/11` needs Deshouillers–Iwaniec**, which is beyond mathlib. Whether to start
+it is Alby's decision.
+
+***Opera de Cribro* (Friedlander–Iwaniec, AMS Colloquium Publications 57, 2010): what to
+obtain.** These sections are pointed to by the opened sources; their page numbers are not known
+here.
+- **§25.6**, which Tao's comment of 10 July 2019 (Brief 96, §51.1) says allows `z` as large as
+  `x^{3/11}`: the mechanism for `3/11`.
+- **Theorem 25.11**, which GLSU (J. Number Theory 208 (2020), p. 408; Brief 92) cite for the
+  `3/11` statement. Read it with the rest of Chapter 25 (Chen's theorem).
+- **§12.4** (Lichtman 2023, p. 28) and **Chapter 12.7** (Maynard II, p. 22): the precise
+  definition of Iwaniec's well-factorable linear-sieve weights, for piece 1.
+- **Theorem 6.12** (Maynard II, p. 7; Lichtman 2023, p. 10): the fundamental lemma as these
+  papers use it, and **Lemma 12.1** (Maynard III, p. 12).
+- Whatever distribution theorem §25.6 relies on, and especially how it handles the class
+  `−2̄`, or the sequence `{2p}`, at a level above ½. This is the open question of §58.2.
