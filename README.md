@@ -16,7 +16,10 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 103**, records only: no opened distribution theorem above
+The latest frozen brief is **Brief 104**, the design of the `3/11` route: Iwaniec's bilinear-remainder
+sieve opened; at `α = 3/11` only the lower sieve needs a level above `½`, namely `289/500`; and the
+hypothesis registered, open, as `wellFactorableLevel_obligation` (definitions only, notes §59). Its
+local tag is `brief-104`. Before it, **Brief 103**, records only: no opened distribution theorem above
 level `½` covers the class `−2̄ (mod q)` that `q ∣ 2p + 1` imposes; `3/11` does not survive grid
 densities at levels `(4/7, 4/7, 1/2)`; and the route needs the Deshouillers–Iwaniec bounds,
 beyond mathlib (notes §58). Its local tag is `brief-103`. Before it, **Brief 102**, the last two
@@ -125,6 +128,8 @@ In brief:
   constant) and `chenCount8b_lower` (`X^{1/8}`, constant `(3/2)·K`), with no premises (notes §57).
   Brief 103, records only, finds no opened distribution theorem above level `½` for the class
   that `2p + 1` imposes, so `3/11` stays out of reach (notes §58).
+  Brief 104 designs the `3/11` route and registers its hypothesis, open and assumed by no theorem
+  (notes §59).
 - **Conditional, as recorded.** The Bombieri–Vinogradov theorem for `Λ` is machine-checked
   conditional on the Siegel–Walfisz theorem alone, which Brief 90 proves; the theorem keeps
   that premise in the library, and its constants are ineffective. Conditional on
