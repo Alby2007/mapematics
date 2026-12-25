@@ -423,3 +423,102 @@ theorem exists_actual_zero_density_constant :
 ```
 - *In plain words:* a zero-density estimate `N(σ, Q, H) ≪ (Q²H)^{10(1−σ)}(log QH)^{11}` for the zeros retained after an optional exceptional family is set aside (`totalZeroCount`, `Ostmann/ZeroDensity/ActualZeros.lean:40`; the retention rule was not read: **unclear** in detail).
 - *Premises:* none. *Axioms:* not determinable. *Status:* proved.
+
+## 2. Matching against the project's open inputs (WS2)
+
+**The list, from the source.** `lean/PsiQ2/OBLIGATIONS_baseline.txt` has exactly eight lines with
+`status=open`, the eight the brief names. Notes on the list:
+- `largeSieve_obligation` is the `N + Q²` form; the `πN + Q²` form `largeSieveUniform_obligation`
+  is proved (Brief 50) and is what every consumer uses (STATUS).
+- `typeIICharacterSum_obligation` is the superseded Brief-60 shape (`√(MQ)`, `√(NQ)` terms); the
+  corrected shape `typeIICharacterSumCorrected_obligation` (`Q√M`, `Q√N`) is proved (Brief 62).
+- `SGDyadic` is essentially the Sophie Germain statement: **out of scope**, not searched for.
+- `Thm9Statement` is the group-theoretic Theorem 9 (`psiRatio` for non-cyclic groups); searched
+  as `psiRatio`, "sum of element orders", `∑ g : G, orderOf`: no hit.
+- `chenL3MissingSpan` is an internal span of this project's Chen chain (`ChenDistributionInputs →
+  Nonempty ChenSieveOutputInput`); it has no analogue outside the project.
+
+Added: the Job 2 nodes of notes §59.5.
+
+| item | closest declaration | relation |
+|---|---|---|
+| `wellFactorableLevel_obligation` (`H`, level `θ`, Iwaniec coefficients, class `−2̄`) | none (the release's only level-of-distribution statement is B7.1, at level `½`) | **None** |
+| `SGDyadic` | out of scope | — |
+| `Thm9Statement` | none | **None** |
+| `chenL3MissingSpan` | none | **None** |
+| `RestrictionAwareSmallConductorInput c` (windowed restricted maximum of a general sequence `c`, small conductors) | B6.3 `LargePrimeGaps.siegelWalfisz` (primes only) | **Different** |
+| `largeSieve_obligation` | B8.1 `Ostmann.publishedAdditiveLargeSieve` | **Implies ours** |
+| `typeIICharacterSum_obligation` (superseded) | B8.2 `primitive_multiplicative_large_sieve` | **Different** |
+| `bilinearDistribution_obligation` | none | **None** |
+| Job 2: Weil bound `|S(m, n; c)| ≤ τ(c)(m, n, c)^{1/2}c^{1/2}` | A1.6 `standardSum_bound` | **Weaker** |
+| Job 2: Kuznetsov formula | none (A4.2 is an Eisenstein series on another group) | **None** |
+| Job 2: Deshouillers–Iwaniec bounds | none | **None** |
+| Job 2: a BFI-type distribution theorem (level above `½`, well-factorable weights) | B7.1 `bombieriVinogradov` (level `½`) | **Weaker** |
+
+**Per pair.**
+
+*`largeSieve_obligation` ← B8.1 (implies ours).* Ours
+(`AnalyticObligations.lean`): for `1 ≤ N`, `1 ≤ Q` and `a : ℕ → ℂ` vanishing off
+`Ico M (M + N)`, `Σ_{q ≤ Q} Σ_{h < q, (h, q) = 1} |Σ_{n ∈ Ico M (M+N)} a n · exp(2πi h n/q)|² ≤
+(N + Q²) Σ ‖a n‖²`. Instantiate theirs with their `M := N`, `J := (M : ℤ)` and
+`c i := a (M + i)` for `i : Fin N`; the map `i ↦ M + i` is a bijection `Fin N → Ico M (M + N)`,
+so the inner sums, the right-hand sums and the index sets `q ∈ Icc 1 Q`,
+`h ∈ (range q).filter (Coprime · q)` coincide, and the phases agree:
+`exp(2πi·((M + i : ℤ) : ℂ)·h/q) = exp((2π h (M + i)/q : ℝ)·i)` (a cast identity; `q ≥ 1`
+throughout). Our support hypothesis is not needed.
+- *Quantifier order:* both are universally quantified with no constants: nothing to order.
+- *Ranges:* both natural `N`, `Q`, `M` (theirs `J : ℤ`, more general); both `≤`, no `x₀`.
+- *Effectivity:* the constant is the explicit `N + Q²` on both sides.
+- *Definitions:* exponentials and reduced residues as displayed; no division by zero (`q ≥ 1`); no
+  `tsum`, no logarithm; `h = 0` for `q = 1` is included on both sides (`Coprime 0 1`).
+- *Formalisation's own hypotheses:* `publishedAdditiveLargeSieve` takes no arguments; the
+  release has no added axioms or placeholders (§0). Its closure was not built here.
+
+*`RestrictionAwareSmallConductorInput` ↔ B6.3 (different).* Ours bounds
+`windowedMaxRestricted q x c χ r` for an arbitrary sequence `c`, every character mod `q` and
+every restriction modulus `r ≤ x`, by `K x/(log x)^A` for `q ≤ (log x)^C`. Theirs bounds only the
+prime sum `Σ χ(n)Λ(n)` at the endpoint `x` for primitive characters. Neither implies the other
+as stated (ours is a hypothesis on `c`, theirs a theorem about `Λ`).
+- *Quantifier order:* theirs chooses `M`, `x₀` after `A`, `B`, as ours chooses `K`, `x₀` after
+  `A`, `C`. *Ranges:* real `x` (theirs) against natural `x` (ours). *Effectivity:* both `∃`.
+
+*`typeIICharacterSum_obligation` ↔ B8.2 (different).* Ours bounds a sum over primitive characters
+of a maximum over truncations of a Dirichlet convolution `f ∗ g`, weighted by `q/φ(q)`, by a
+bilinear bound with `√(MN)`, `√(MQ)`, `√(NQ)`, `Q²`. Theirs is a mean-square large sieve for one
+sequence, without truncation and without the weight `q/φ(q)`. It is an ingredient of such a bound,
+not an implication of it.
+
+*Job 2, the Weil bound ↔ A1.6 (weaker).* Theirs gives `τ(N)²·N^{3/4}·(N, h, k)^{1/4}` (or
+`^{1/2}` in the variant); the Weil bound is `τ(c)·(m, n, c)^{1/2}·c^{1/2}`. Missing: the exponent
+`1/2` at primes, which notes §59.5 records as needing the Riemann hypothesis for the curves
+involved (Stepanov's method named there without an opened source); the release's prime bound A1.5 comes from a fourth-moment count. The divisor factor is
+`τ²` against `τ`. *Definitions:* `standardSum N h k` is the classical `S(h, k; N)` with
+`e(x) = exp(2πix)` (`standardSum_exp`); `N ≠ 0` is a typeclass argument, so no junk value at `0`.
+*Quantifiers:* none (the bound is explicit).
+
+*Job 2, a BFI-type theorem ↔ B7.1 (weaker).* Theirs reaches level `x^{1/2}(log x)^{−b}` for `Λ` in
+all classes, with the error at the endpoint only. A BFI-type theorem needs a level above `½` for
+well-factorable weights in a fixed class. Missing: the level, the weights, and the maximum over
+`y ≤ x`. *Quantifier order:* theirs chooses `b` after `A` (as in the classical statement).
+*Ranges:* real `x`, explicit `⌊·⌋₊` on the level. *Effectivity:* `∃ b M x₀`, not explicit.
+
+**Cross-checks against inputs the project already has (Group B; recorded, not matched).**
+- *Siegel–Walfisz.* Ours, `siegelWalfisz_obligation` (proved, Brief 90), has the error
+  `C x exp(−c√log x)` for natural `x ≥ x₀` and `q ≤ (log x)^A`, with `logIntegral = ∫_2^x` and
+  `primeCountAP x q a` the primes `p ≤ x`, `p ≡ a (mod q)`. B6.1 has the log-power error
+  `C X/(log X)^M` for real `X`, with the same `li` normalisation (`∫_2^x`) and the same count
+  (`intervalPrimes 0 X q r`). **Ours implies B6.1** (apply ours with `A + 1` in place of `A` at `x = ⌊X⌋`, so that
+  `q ≤ (log X)^A ≤ (log ⌊X⌋)^{A+1}` for large `X`; reduce `r : ℤ` to `a = r mod q`; then
+  `exp(−c√log x) ≪ (log x)^{−M}`, `π(X; q, r) = π(⌊X⌋; q, a)` and `li(X) − li(⌊X⌋) ≤ 1/log 2`). B6.2 has a different range
+  and is not implied by ours.
+- *Bombieri–Vinogradov.* Ours (`bombieriVinogradov_of_siegelWalfisz`, premise discharged since
+  Brief 90) bounds `Σ_{q ≤ Q} maxDiscrepancy Λ x q`, which takes the maximum over `y ≤ x` and over
+  reduced classes, with `B = A + 3` explicit. B7.1 takes no maximum over `y` and an unspecified `b`.
+  **Ours is stronger** at the same level.
+- *Large sieve.* Ours proved: `largeSieveUniform_obligation` (`πN + Q²`). B8.1 has `N + Q²`
+  (stronger; see the pair above). B8.2 against our multiplicative large sieve: not compared in
+  detail, as nothing open depends on it.
+- *Sieve weights.* B9.1 is a dimension-2, Brun-type fundamental lemma with a huge threshold
+  (`s ≥ 480024`); our fundamental lemma (Brief 76) and Rosser weights (Briefs 77–82) have no
+  counterpart in the release; B9.2 defines the linear-sieve functions but states no sieve
+  inequality.
