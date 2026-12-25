@@ -522,3 +522,49 @@ well-factorable weights in a fixed class. Missing: the level, the weights, and t
   (`s ≥ 480024`); our fundamental lemma (Brief 76) and Rosser weights (Briefs 77–82) have no
   counterpart in the release; B9.2 defines the linear-sieve functions but states no sieve
   inequality.
+
+## 3. Usability (WS3)
+
+One pair qualifies (relation *implies ours* or *stronger*): **`largeSieve_obligation` ←
+`OAI.Ostmann.publishedAdditiveLargeSieve`.**
+
+1. **Dependency closure, by import lines only:** 21 files of the release, 1,349 lines in total,
+   all under `OAI/NumberTheory/Ostmann/` (`Preliminaries/` 19 files; `Characters/SkewKernelSquare`;
+   `Quadratic/KernelEigenvalueBound`), plus Mathlib. The Mathlib modules imported are
+   `Algebra.BigOperators.Field`, `Analysis.CStarAlgebra.Matrix`, `Analysis.Complex.Basic`,
+   `Analysis.Complex.Exponential`, `Analysis.Complex.Trigonometric`,
+   `Analysis.InnerProductSpace.PiL2`, `Analysis.Matrix.Spectrum`, `Analysis.Real.Pi.Bounds`,
+   `Analysis.SpecialFunctions.Trigonometric.Bounds`, `Data.Finset.Interval`, `Data.Finset.Sort`,
+   `LinearAlgebra.Matrix.ConjTranspose`, `LinearAlgebra.Matrix.Diagonal`,
+   `NumberTheory.ZetaValues`, `Tactic`. No other package of the release's manifest is imported.
+2. **Compatibility, from reading only.** All 15 Mathlib modules exist as files in our pinned
+   mathlib. None of the 21 files uses the `module` system (`module` / `public import`). Their
+   toolchain (`v4.34.1`) is older than ours (`v4.36.0`), and their mathlib commit (2026-09-24) is
+   not an ancestor of ours (2026-11-16): lemma renames or deprecations between the two cannot be
+   ruled out without building, which this brief does not do.
+3. **Licence.** Apache License, Version 2.0 (`LICENSE`, byte-identical to `lean/LICENSE`). The 21
+   files carry no per-file header. Apache-2.0 permits reproduction and derivative works on
+   conditions that include giving recipients a copy of the licence, stating changes in modified
+   files, and retaining attribution notices; that is a reading of the licence text, not legal
+   advice.
+4. **Options** (unranked):
+   - (a) *Cite it as an explicit `Prop` hypothesis.* Nothing to do in Lean: our
+     `largeSieve_obligation` already is that `Prop`; the survey records that OpenAI's release
+     states a proof of the same statement (after re-indexing). Cost: a sentence in the register.
+   - (b) *Port the proof with attribution.* About 1,350 lines over 21 files, plus adaptation to our
+     toolchain and mathlib and to our statement's indexing; perhaps one brief. It would move one
+     open obligation to proved. No consumer of ours needs it, since every consumer uses the proved
+     `πN + Q²` form.
+   - (c) *Nothing:* the open obligation stays open and unused, as now.
+5. **Effect on the Job 2 costing:** **no change.** This pair is not on the Job 2 tree. In Group A
+   nothing implies or strengthens a Job 2 node; the nearest material (A1.2–A1.6) covers only the
+   elementary part of node 3 (the sum, twisted multiplicativity, prime powers), which is the cheap
+   part of its estimated 4–8 briefs; the Weil bound at primes, all of node 4 (25–60 briefs) and
+   node 5 have no counterpart. The total stays at roughly 35–80 briefs.
+6. **Caveat.** The release is unrefereed. That its Lean artifacts may replay with every check
+   passing shows the artifacts are internally consistent with the Lean kernel and the stated
+   axioms; it does not show that their statements say what the corresponding textbook or
+   manuscript theorems say, this survey compares none of the release's statements with the literature. Anything this project took from it, as a hypothesis or as a ported proof,
+   would keep the project's conditional framing: a named hypothesis remains a named hypothesis,
+   and a port would be re-checked by our own build and gate. **The decision is Alby's; no port has
+   been started.**
