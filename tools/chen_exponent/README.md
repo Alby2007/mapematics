@@ -15,3 +15,23 @@ checked by Lean.
 
 Run them from the repository root, for example `python3 tools/chen_exponent/run_interval.py`.
 `run_interval.py` takes a few minutes.
+
+## Brief 96: separate levels of distribution
+
+These scripts support §51.2 of `docs/sg_character_large_sieve.md`.
+
+- `margin_levels.py` defines the margin with three levels:
+  - `θ₁` for the lower sieve on `S₁`;
+  - `θ₂` for the upper sieve on the `S₂` pieces;
+  - `θ₃` for the switched sums.
+
+  With equal levels it is Brief 94's margin exactly. It has two kinds of output:
+  - `M_ev` and `best_beta_ev`: **evidence**;
+  - `Mlow` and `Mup_allbeta`: **rigorous by interval computation**, built on the
+    enclosures of `margin_interval.py`.
+- `levels_evidence.py`: **evidence.** It scans the levels in `{1/2, 4/7, 3/5}`, finds the
+  largest `α` for each, and finds the smallest common level that reaches `3/11`.
+- `run_levels.py`: **rigorous by interval computation.** It runs the regression against
+  Brief 94, the `1/8` route (R1, R2) and the `3/11` bounds (R3–R6).
+
+The levels are hypotheses about inputs, not facts. Nothing here is checked by Lean.

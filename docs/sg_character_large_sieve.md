@@ -11365,3 +11365,76 @@ sieve level. Every row was opened on 2026-12-25 unless it says otherwise.
 - The one pointer to 3/11 with a location is Tao's comment: *Opera de Cribro* §25.6, which
   was not opened.
 - No opened source shows the mechanism behind 3/11.
+
+### §51.2 Testing mechanisms for 3/11 (WS2)
+
+**The model.** The margin of §49.1 is
+`M(α, β; θ₁, θ₂, θ₃) = f₀(θ₁/α) − ½∫_α^β F₀((θ₂ − t)/α) dt/t − (α/θ₃)(½δ₁ + δ₂)`, in
+`w`-units:
+- `θ₁` is the level of the lower sieve on `S₁`;
+- `θ₂` is the level of the upper sieve on the `S₂` pieces;
+- `θ₃` is the level of the upper sieve on the switched sums.
+
+`tools/chen_exponent/margin_levels.py` implements it. Raising a level is a **hypothesis**
+about an input, not a fact. The model itself is the one Brief 94 derived for the project's
+weight. Using it at `α > 1/4` with levels above 1/2 is **our analysis, not from a source**,
+and is not checked in Lean.
+
+**1. Regression.** At equal levels `0.499` the new code reproduces Brief 94. In evidence:
+`M(0.1, 0.30010) = 0.018177876` and `M(0.15, 0.28343) = 0.000668851`, identical in both
+codes. Rigorous: `M ⩾ 0.017685` at `(1/10, 3/10 + 10⁻⁴)`, as in §49.2.
+
+**2. The 1/8 route, at level 1/2** (the project's existing inputs). Rigorous by interval
+computation, at `θ = 0.499`:
+- `M ⩾ 0.003765` at `α = 1/8`, `β = 1/3`: the seminar note's and Tao's parameters (R1);
+- `M ⩾ 0.012114` at `α = 1/8`, `β = 7/24 + 10⁻⁴`, the project's best `β` (R2).
+
+So `X^{1/8}` is reachable with the existing analytic inputs and a new margin proof. This is
+not new information beyond §49.2, which already gave `M ⩾ 0.000408` at `α = 3/20`. In the
+Lean units (`2w`) the margin at `1/8` is about `0.024`, against the `1/100` proved for
+`1/10`.
+
+**3. The level hypothesis.** The evidence scan (`levels_evidence.py`) is floating point:
+| `θ₁` | `θ₂` | `θ₃` | largest `α` with `M > 0` (evidence) | `M` at `α = 3/11`, best `β` |
+|---|---|---|---|---|
+| 1/2 | 1/2 | 1/2 | 0.1513 | inadmissible (`f₀(11/6) = 0`) |
+| 1/2 | 1/2 | 4/7 | 0.1702 | inadmissible |
+| 1/2 | 1/2 | 3/5 | 0.1758 | inadmissible |
+| 1/2 | 4/7 | 1/2 | 0.1922 | −0.0431 |
+| 1/2 | 4/7 | 4/7 | 0.2022 | −0.0380 |
+| 1/2 | 3/5 | 3/5 | 0.2099 | −0.0361 |
+| 4/7 | 1/2 | any | 0.2485 | inadmissible (`α + β ⩽ θ₂` fails) |
+| 4/7 | 4/7 | 1/2 | 0.2731 | +0.0018 |
+| 4/7 | 4/7 | 4/7 | 0.2759 | +0.0070 |
+| 3/5 | 3/5 | 3/5 | 0.2948 | +0.0468 |
+
+The smallest common level that reaches 3/11 is `≈ 0.56705`; with `θ₃ = 1/2` it is
+`θ₁ = θ₂ ≈ 0.57027` (evidence). At `α = 3/11` the best `β` is at the bottom of its range,
+`β ↓ α`: the `S₂` range is empty, and only the triples remain.
+
+Rigorous by interval computation (`run_levels.py`):
+- **(R3)** at levels `(0.571, 0.571, 0.571)`, just below `4/7`: `M(3/11, 3/11 + 10⁻⁴) ⩾
+  0.006213`;
+- **(R4)** at levels `(0.571, 0.571, 0.499)`: `M(3/11, 3/11 + 10⁻⁴) ⩾ 0.000963`;
+- **(R5)** at all levels `⩽ 0.565`: `sup_β M(3/11, β) ⩽ −0.002834`;
+- **(R6)** at levels `⩽ (1/2, 0.6, 0.6)`: `sup_β M(3/11, β) ⩽ −0.033458`;
+- exactly: `θ₁ > 6/11` is necessary, since `f₀(s) = 0` for `s ⩽ 2`.
+
+**Which levels were raised:** to reach 3/11 with these weights, both the lower sieve
+(`θ₁`) and the upper sieve on the `S₂` pieces (`θ₂`) must be raised to about 0.57, just
+below 4/7. The switched sums can stay at 1/2.
+
+**4. Other mechanisms.**
+- **A switching argument for the small factors**, or a different weight: no opened source
+  describes one. They do not fit this framework without a derivation of their densities,
+  so they are not tested.
+- **Subtraction** (Briefs 94–95) is the special case already tested; it stops at `103/1000`
+  against the proved margin.
+
+**Conclusion of WS2: no source shows the mechanism.** Of the mechanisms tested, the level
+hypothesis reaches 3/11 with the project's weight, rigorous by interval computation in the
+Brief 94 model. It needs level `x^{0.571}`, just below `x^{4/7}`, for the lower and upper
+sieves on `{2p + 1}`; the switched sums stay at 1/2. No level up to 0.565, and no
+combination with `θ₁ = 1/2`, reaches it. The numerology matches Tao's pointer to *Opera de
+Cribro* §25.6 and the Bombieri–Friedlander–Iwaniec level `4/7`. That Friedlander–Iwaniec
+**use** this mechanism is not established from opened sources.
