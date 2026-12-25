@@ -88,6 +88,8 @@ CURATED: list[tuple[str, str, str, str]] = [
     ("chenCountExp_lower", "Brief 94 (numbered at review)", CURRENT, ""),
     ("chenCountExp2_lower", "Brief 95 (not stated in the paper)", CURRENT, ""),
     ("chenCount8_lower", "Brief 100 (not stated in the paper)", CURRENT, ""),
+    ("chenCount1396_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
+    ("chenCount8b_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
 ]
 
 HEADER = """# The endpoint map
@@ -120,7 +122,8 @@ it to `X^{51/500}`, with `K = vConst·2e^γ/3200`, and Brief 95's `chenCountExp2
 with `K = vConst·2e^γ/80000`; this weighting cannot reach `3/11` (notes §49, §50). Brief 100's
 `chenCount8_lower` raises the size condition to `X^{1/8}`, the textbook sifting level, with the
 same `K = vConst·2e^γ/1600` as `chenCount_lower` and the condition written out in its statement
-(notes §55). The formalisation
+(notes §55). Brief 102's `chenCount1396_lower` raises it to `X^{13/96}` with the same `K`,
+and `chenCount8b_lower` gives the `X^{1/8}` count with `(3/2)·K` (notes §57). The formalisation
 does not prove that infinitely many Sophie Germain primes exist (the Sophie
 Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.
