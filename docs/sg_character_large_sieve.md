@@ -12824,3 +12824,128 @@ here.
   papers use it, and **Lemma 12.1** (Maynard III, p. 12).
 - Whatever distribution theorem §25.6 relies on, and especially how it handles the class
   `−2̄`, or the sequence `{2p}`, at a level above ½. This is the open question of §58.2.
+
+## §59 Brief 104: the `3/11` route from first principles, design (records and one definitions file)
+
+This section is the design for both jobs of the `3/11` route that Alby decided to build from
+first principles: Job 1, the chain conditional on one explicit distribution hypothesis `H`, and
+Job 2, the proof of `H`. **No Lean theorem is added.** The only Lean change is
+`WellFactorableHyp.lean`, which contains definitions only and registers `H` as an open
+obligation. Statements about sources cite the opened page; everything else is labelled
+**our analysis, not from a source**. Nothing here claims that `H` holds, that the class
+reduction of §59.4 works, or anything about `3/11` beyond what is computed and labelled.
+
+### §59.0 Iwaniec 1980 (WS0)
+
+**Reference.** H. Iwaniec, *A new form of the error term in the linear sieve*, Acta Arithmetica
+37 (1980), 307–320, received 28.12.1977, revised 31.03.1980. Open copy: the ICM digital
+archive, `https://matwbn.icm.edu.pl/ksiazki/aa/aa37/aa37127.pdf` (a scan with no text layer,
+8 PDF pages of two journal pages each, pp. 306–321). It was downloaded into the gitignored
+`tmp/sources/`, rendered to page images, and read in full, pp. 307–320, on 2026-12-25. It is
+not committed. Page numbers below are the printed ones. This replaces the secondary
+description recorded in §58.1 under "Not opened".
+
+**Setting (§1, pp. 307–308).** A finite sequence `𝒜`, a set of primes `𝒫`,
+`P(z) = ∏_{p < z, p ∈ 𝒫} p`, `S(𝒜, 𝒫, z)` the number of elements with no prime factor
+`p < z` in `𝒫`, and `|𝒜_d| = (ω(d)/d)X + r(𝒜, d)` for squarefree `d | P(z)`, with `ω`
+multiplicative and `0 ⩽ ω(p) < p`. Two hypotheses, for all `z > w ⩾ 2` with constants
+`K, L > 1`:
+- (1) `∏_{w ⩽ p < z, p ∈ 𝒫} (1 − ω(p)/p)^{−1} ⩽ (log z/log w)^κ (1 + K/log w)` (the dimension
+  condition; the linear case is `κ = 1`);
+- (2) `Σ_{w ⩽ p < z, p ∈ 𝒫} Σ_{α ⩾ 2} ω(p^α)/p^α ⩽ L/log 3w`.
+
+The classical form (3)–(4) has the remainder (5) `R(𝒜, D) = Σ_{d < D, d | P(z)} |r(𝒜, d)|`, in
+which every error term appears in absolute value, so "there cannot be any cancellation of the
+errors" (p. 308). `F`, `f` are the Jurkat–Richert functions [6]: `sF(s) = 2e^C` on `0 < s ⩽ 3`,
+`sf(s) = 0` on `0 < s ⩽ 2`, `(sF(s))' = f(s − 1)` for `s > 3`, `(sf(s))' = F(s − 1)` for `s > 2`
+(p. 309).
+
+**Theorem 1 (p. 309), paraphrased.**
+- *Hypotheses:* `0 < ε < 1/3`, `M > 1`, `N > 1`, `D = MN`, (1) and (2) (at `κ = 1`).
+- *Conclusion,* for all `2 ⩽ z ⩽ D^{1/2}`, with `s = log D/log z`:
+  - (7) `S(𝒜, 𝒫, z) ⩽ V(z)X{F(s) + E(ε, D, K, L)} + R⁺(𝒜, M, N)`;
+  - (8) `S(𝒜, 𝒫, z) ⩾ V(z)X{f(s) − E(ε, D, K, L)} − R⁻(𝒜, M, N)`;
+  - `E(ε, D, K, L) ≪ ε + ε^{−8}e^{K+L}(log D)^{−1/3}`, with absolute implied constants.
+- *The remainder* (9): for `ν = ±`,
+  `R^ν(𝒜, M, N) = Σ_{l < exp(8ε^{−3})} Σ_{m < M, m | P(z)} Σ_{n < N, n | P(z)} a^ν_{m,l} b^ν_{n,l} r(𝒜, mn)`.
+  The coefficients depend at most on `M`, `N` and `ε`, and are bounded by 1 in absolute value.
+  **Note the `l`-sum,** which the brief's summary omits: `R^ν` is a sum of at most
+  `exp(8ε^{−3})` bilinear forms, a number depending only on `ε`.
+- *Remark in the theorem:* (7) and (8) remain true if `m` and `n` in the remainder are
+  constrained by `mn | P(z)`.
+- *Both bounds hold for `z ⩽ D^{1/2}`.* The upper bound is in fact proved for `z ⩽ D` before the
+  reduction (p. 312), but Theorem 1 states the common range.
+
+**The applications stated** (p. 310; "the proofs will appear elsewhere"): Theorem 2, that an
+irreducible `an² + bn + c` with `a > 0`, `c` odd has infinitely many values with at most two
+prime factors; Theorem 3, a Brun–Titchmarsh bound `π(x; q, a) < (2 + ε)x/(φ(q) log D(x, q))`
+with `D(x, q)` explicit in three ranges of `q`, and conditional improvements under the
+Lindelöf and Hooley conjectures. Pp. 309–310 also list the methods for treating `R^ν`:
+Fourier expansion of `r(𝒜, mn)` with Cauchy–Schwarz, Perron's formula with mean-value or
+Halász–Montgomery–Huxley estimates, and Linnik's dispersion method.
+
+**Structure of the proof, as read.**
+1. *Theorem 4 (p. 311)* is the sharper statement. For `R ⩾ 1`, `0 < ε < 3^{−R}`, `D ⩾ 2` it
+   bounds Rosser-type sums `W^±_R(𝒜, 𝒫, z)` (p. 310: `S(𝒜, 𝒫, z)` plus or minus sums of
+   `S(𝒜_{p₁⋯p_k}, 𝒫, p_k)` over primes satisfying the conditions `(w^±)`), with two
+   remainders: `R^ν_1 = Σ_{d < D^ε, d | P(D^{ε²})} φ^ν_d(D^ε) r(𝒜, d)` and
+   `R^ν = Σ_{(D₁,…,D_r) ∈ 𝒟^ν} Σ_{d < D^ε} λ^ν_d(ε, D₁, …, D_r) H_d(…)`, where `H_d` sums
+   `r(𝒜, dp₁⋯p_r)` over primes `D_i ⩽ p_i < D_i^{1+η}`. The `D_i` run over the geometric grid
+   `𝒢 = {D^{ε²(1+η)^n}}`, `η = ε⁹`, and `𝒟^±` are the admissible sequences, with
+   `|𝒟^ν| < exp(8ε^{−3})` (p. 311).
+2. *§2 (pp. 311–312), Theorem 1 from Theorem 4.* Lemma 1 (p. 312): every admissible sequence
+   splits into two admissible subsequences with products `⩽ M` and `⩽ N` (induction on `r`,
+   using `D₁⋯D_{r−1}D_r² ⩽ D`). This turns each `R^ν` term into a bilinear form. The lower
+   bound is extended to all `z ⩽ D^{1/2}` by Buchstab's identity, with the subtracted terms
+   `S(𝒜_p, 𝒫, D^{1/4})` bounded by Rosser's upper-bound sieve with weights `φ⁺_d`, `|φ⁺_d| ⩽ 1`,
+   supported on `d < D^{1/4}` (the exponent in the text is partly cut off in the scan; the
+   displayed sum runs over `d < D^{1/4}`). Its remainder is again bilinear: `p` and `d` are the
+   two variables when `N ⩾ D^{1/4}`, and `pd` is one variable otherwise (p. 312).
+3. *§3 (pp. 313–314), main lemmas from Iwaniec's "Rosser's sieve", Acta Arith. 36 (1980)
+   171–202 [5].* Rosser's weights `μ^±_d` (the admissibility conditions `p₁⋯p_{2l}p³_{2l+1} < D`
+   and `p₁⋯p_{2l−1}p³_{2l} < D`); Lemma 2 = Lemma 1 of [5], the identities
+   `W^±(𝒜, 𝒫, z) = Σ_{d | P(z)} μ^±_d |𝒜_d|`; Lemma 3 = Lemmas 18 and 20 of [5], the main
+   terms `M^±(D, 𝒫, z) = Σ μ^±_d ω(d)/d` within `V(z){F(s) + O(e^{√K−s}(log D)^{−1/3})}` and
+   `V(z){f(s) − …}` for `z ⩽ D`, `z ⩽ D^{1/2}`. Remark 1 cites Iwaniec 1971 [4] for the exponent
+   `−1` in place of `−1/3` and for `Σ_{d < D} |μ^±_d| ≪ D(log D)^{−2}`. Remark 2: for `z < D^{1/2}`
+   every `d` in the support of `μ^±` factors as `d = d₁d₂`, `d₁ < M`, `d₂ < N`, for any `MN = D`;
+   p. 314 compares Selberg's `λ_d = Σ_{[d₁,d₂]=d} ρ_{d₁}ρ_{d₂}` and credits Motohashi [7].
+4. *Lemma 4 (p. 316):* the fundamental lemma at level `D^ε` (Halberstam–Richert [2]), with
+   `φ^±_1 = 1`, `|φ^±_d| ⩽ 1`, `φ^±_d = 0` for `d ⩾ D^ε`, and main term `V(u)(1 + O(…))`.
+5. *§4 (pp. 314–317), the remainders.* For `z < D^{−1/log ε}` reduce to `z₁ = D^{−1/log ε}`. For
+   `D^{−1/log ε} ⩽ z < D^{1/2}` set `u = D^{ε²}`, sift `𝒜` first by the primes below `u` (Lemma 4),
+   then apply Lemma 2 to the rest, with every prime above `u` placed in its interval
+   `[D_i, D_i^{1+η})`; the admissibility is decided on the interval endpoints, which is what makes
+   the remainder bilinear. This gives (23)–(24) with main terms `Λ^±` (25)–(26).
+6. *§5 (pp. 317–320), the main terms.* `Λ^± = M^±(D^ε, 𝒫, u)·L^±(ε, D, P(z)) + O(EV(z))` (29),
+   and `L^+` is compared with `M^+(D, 𝒫̃, z)` by sorting the moduli into four classes (p. 318):
+   `A`, not squarefree; `B`, two prime factors in one interval; `C` and `D`, near the
+   admissibility boundary. The estimates (31)–(33) give `O(ε³ + ε^{−6}K³e^L(log D)^{−1})`, and
+   Lemma 3 finishes (27), the upper main term; (28) "much the same".
+
+**Earlier results used.** Rosser's sieve as developed in [5] (Lemmas 1, 18, 20), the fundamental
+lemma [2], the Jurkat–Richert functions [6], Buchstab's identity, and [4] in Remark 1.
+
+**How the project's linear sieve relates** (our analysis, not from a source). The project
+proved `linearSieve_obligation` in Briefs 77–82 by Rosser's weights at `β = 2`, following
+Kumchev–Tolev and Bombieri–Jurkat–Sinnott (`RosserWeights.lean`, `LinearSieveMain.lean`,
+`LinearSieveProof.lean`):
+- *Reusable as they stand:* the weights `rosserLam` and the sandwich `rosserUpper_sandwich`,
+  `rosserLower_sandwich` (Iwaniec's Lemma 2 in sandwich form); the signed identity
+  `sum_lam_divSum`, `Σ λ(S)A_{∏S} = X·G + Σ λ(S) r_S`, which already keeps the remainder signed;
+  the main terms `rosserG_upper_le`, `rosserG_lower_ge` (`G⁺ ⩽ V(z)(𝔽(s) + 29600ε)` for `s ⩾ 1`,
+  `G⁻ ⩾ V(z)(𝕗(s) − 29600ε)` for `s ⩾ 2`: Iwaniec's Lemma 3 with other constants); the
+  fundamental lemma (`FundamentalLemma.lean`, Iwaniec's Lemma 4); `𝔽 = 2e^γ·sieveF0`,
+  `𝕗 = 2e^γ·sieveSmallF0`; the small-prime removal E1 of `LinearSieveProof.lean`.
+- *What the project's statements consume:* `rosserRem`, the **absolute** sum
+  `Σ_{S ⊆ P, ∏S < D} |r_S|`, and Axiom 3 in `LinearSieveHyp` as `Σ |sieveRemainder| ⩽ X/(log X)^A`.
+  That is the classical (5), which cannot go above level ½ for `{2p + 1}` with the project's
+  inputs.
+- *What a bilinear-remainder version needs:* (i) Iwaniec's interval weights: primes above
+  `u = D^{ε²}` grouped into the intervals of `𝒢`, with admissibility decided on the endpoints;
+  (ii) Lemma 1, the splitting of an admissible sequence into products `⩽ M` and `⩽ N`; (iii) the
+  main-term comparison of §5 (classes `A`–`D`), showing that the interval weights cost `O(ε)`;
+  (iv) the Buchstab step that extends the lower bound to `z ⩽ D^{1/2}`; (v) a conclusion in the
+  form `LinearSieveConcl` with a bilinear remainder hypothesis in place of Axiom 3. The project's
+  `G±` bounds could replace Lemma 3, and its fundamental lemma Lemma 4, so the new work is
+  (i)–(iv). Size: 3–5 briefs, as in §58.4 (refined in §59.6).
