@@ -11332,6 +11332,23 @@ is used.
 
 ## §51 Brief 96: what gives 3/11, and does it carry over to 2p + 1?
 
+**Conclusion.**
+- **What gives 3/11: not determined from opened sources.**
+  - Every exposition opened that shows a mechanism works at level 1/2 and sifts at
+    `x^{1/8}` or `x^{1/10}`.
+  - The only located pointer is Tao's comment that *Opera de Cribro* §25.6 allows
+    `z = x^{3/11}`; the book was not opened.
+  - Tested in the Brief 94 model, rigorous by interval computation: the project's weight
+    reaches `α = 3/11` if the lower sieve and the `S₂` upper sieve both have level about
+    `x^{0.571}`, just below `x^{4/7}`. No level up to 0.565 suffices.
+- **Does it carry over to 2p + 1: unclear.**
+  - The local factors and the switched sums carry over.
+  - The located level-`4/7` theorem (Bombieri–Friedlander–Iwaniec, as stated by Lichtman)
+    needs a fixed integer residue class. For `2p + 1` the class `−2̄ (mod d)` varies with
+    `d`, so it would need a stated `a·b̄` form or a re-proof.
+  - Formalising Route B is very large. Route A (`X^{1/8}` at level 1/2) needs no new
+    analytic input.
+
 ### §51.1 The expositions, tabulated (WS1)
 
 `z` is the sifting level, `y` the end of the small-prime range of the weight, and `D` the

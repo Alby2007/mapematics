@@ -185,6 +185,11 @@ sums; none is a distribution estimate.
   subtraction route against the proved margin, and its constant `vConst·2e^γ/80000` is 25
   times smaller. Notes §50 record that `3/11` is attributed to Iwaniec's 1996 Rutgers notes,
   with no derivation in any opened source. They map what a `3/11` weighting would need.
+  Brief 96 (notes §51, records only) tests mechanisms by interval computation. `3/11` is
+  reached with this weight only if the lower and `S₂` sieves have level about `x^{0.571}`,
+  where the project has `x^{1/2}`. The one such theorem located needs a fixed integer
+  residue class, which `2p + 1` does not give. `X^{1/8}` is reachable at level 1/2 with a
+  new margin proof. Nothing new is proved in Lean.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
