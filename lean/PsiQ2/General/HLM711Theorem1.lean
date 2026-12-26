@@ -891,4 +891,133 @@ theorem thm1_p3_product_branch {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
   rw [hratioprod] at hhyp
   linarith
 
+
+/-- Index `1` would make `zpowers x = ⊤`, i.e. `G` cyclic. -/
+lemma index_ne_one_of_not_isCyclic (x : G) (hnc : ¬ IsCyclic G) :
+    (Subgroup.zpowers x).index ≠ 1 := by
+  intro h1
+  have htop : Subgroup.zpowers x = ⊤ := Subgroup.index_eq_one.mp h1
+  exact hnc (isCyclic_iff_exists_zpowers_eq_top.mpr ⟨x, htop⟩)
+
+/-- `orderOf x * index = n` — the exact index-order conversion. -/
+lemma orderOf_mul_index_eq_card (x : G) {n k : ℕ}
+    (hcard : Fintype.card G = n) (hidx : (Subgroup.zpowers x).index = k) :
+    orderOf x * k = n := by
+  have hcm := Subgroup.card_mul_index (Subgroup.zpowers x)
+  rw [Nat.card_zpowers, hidx, Nat.card_eq_fintype_card (α := G), hcard] at hcm
+  exact hcm
+
+lemma orderOf_eq_half_of_index_two (x : G) {n : ℕ}
+    (hcard : Fintype.card G = n) (hidx : (Subgroup.zpowers x).index = 2) :
+    orderOf x = n / 2 := by
+  have hmul := orderOf_mul_index_eq_card x hcard hidx
+  omega
+
+lemma orderOf_eq_third_of_index_three (x : G) {n : ℕ}
+    (hcard : Fintype.card G = n) (hidx : (Subgroup.zpowers x).index = 3) :
+    orderOf x = n / 3 := by
+  have hmul := orderOf_mul_index_eq_card x hcard hidx
+  omega
+
+/-- The divisor trichotomy for element orders in a non-cyclic group: orders
+divide `n`, never equal `n`, and if not `n/2` are at most `n/3`. -/
+lemma orderOf_le_third_of_ne_half {n : ℕ} (hcard : Fintype.card G = n)
+    (hnc : ¬ IsCyclic G) (g : G) (ghalf : orderOf g ≠ n / 2) :
+    orderOf g ≤ n / 3 := by
+  have hnpos : 0 < n := by
+    rw [← hcard]
+    exact Fintype.card_pos
+  have hdvd : orderOf g ∣ n := by
+    rw [← hcard]
+    exact orderOf_dvd_card
+  have hne : orderOf g ≠ n := by
+    intro heq
+    have hcm := Subgroup.card_mul_index (Subgroup.zpowers g)
+    rw [Nat.card_zpowers, heq, Nat.card_eq_fintype_card (α := G), hcard] at hcm
+    have hidx1 : (Subgroup.zpowers g).index = 1 := by
+      have : n * (Subgroup.zpowers g).index = n * 1 := by
+        rw [hcm, mul_one]
+      exact Nat.mul_left_cancel hnpos this
+    have htop : Subgroup.zpowers g = ⊤ := Subgroup.index_eq_one.mp hidx1
+    exact hnc (isCyclic_iff_exists_zpowers_eq_top.mpr ⟨g, htop⟩)
+  have hlt : orderOf g < n := by
+    have hle : orderOf g ≤ n := Nat.le_of_dvd hnpos hdvd
+    omega
+  exact div_le_third_of_dvd_ne hdvd hlt ghalf
+
+/-- `minFac = 3` when the largest prime divisor is `3` and the order is odd. -/
+lemma minFac_eq_three_of_maxPrimeFac_odd {n : ℕ} (hn : 1 < n)
+    (hmax : n.maxPrimeFac = 3) (hodd : ¬ 2 ∣ n) : n.minFac = 3 := by
+  have hfac : n.minFac.Prime := Nat.minFac_prime (by omega)
+  have hdvd : n.minFac ∣ n := Nat.minFac_dvd n
+  have hle : n.minFac ≤ n.maxPrimeFac :=
+    Nat.le_maxPrimeFac (by omega) hfac hdvd
+  rw [hmax] at hle
+  have h2le : 2 ≤ n.minFac := hfac.two_le
+  interval_cases h : n.minFac
+  · exfalso
+    exact hodd (h ▸ hdvd)
+  · rfl
+
+/-- The index-2 analysis, shared by the direct index-2 case and the index-3
+reduction: an element `z` of order `n/2` either has a companion of the same
+order outside its cyclic subgroup (product branch) or not (subcase A2). -/
+theorem thm1_p3_index2_analysis {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hcard : Fintype.card G = 2 ^ a * 3 ^ b) (hnc : ¬ IsCyclic G)
+    (z : G) (hordz : orderOf z = (2 ^ a * 3 ^ b) / 2)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G) (hn1 : 1 < Fintype.card G) : False := by
+  classical
+  by_cases hex : ∃ y : G, y ∉ Subgroup.zpowers z ∧ orderOf y = (2 ^ a * 3 ^ b) / 2
+  · obtain ⟨y, hyz, hordy⟩ := hex
+    exact thm1_p3_product_branch ha hb hcard hnc z y hordz hordy hyz hhyp
+  · push Not at hex
+    have hout : ∀ g : G, g ∉ Subgroup.zpowers z → orderOf g ≤ (2 ^ a * 3 ^ b) / 3 := by
+      intro g hg
+      exact orderOf_le_third_of_ne_half hcard hnc g (hex g hg)
+    exact thm1_p3_subcaseA2 ha hb hcard hnc z hordz hout hhyp
+
+/-- **Case `p = 3` of Theorem 1** — the full dispatcher (extraction §3.3,
+pp. 14–15): the opening index bound is `≤ 3`; a 3-group contradicts Theorem 3
+at `minFac = 3`; otherwise `n = 2^a·3^b` with `a, b ≥ 1` and the index-2 /
+index-3 alternatives feed the product branch or the certificates. -/
+theorem hlm711_thm1_case_p3 (hn1 : 1 < Fintype.card G)
+    (hmax : (Fintype.card G).maxPrimeFac = 3) (hnc : ¬ IsCyclic G)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G) : False := by
+  classical
+  obtain ⟨x, hx⟩ := hlm711_thm1_opening hn1 hhyp
+  rw [hmax] at hx
+  have hcpos : (0 : ℚ) < 14 / (11 * (3 + 1 : ℚ)) := by norm_num
+  have hidxlt := index_rat_lt_of_orderOf_gt hcpos x rfl hx
+  have hidxrw : (1 : ℚ) / (14 / (11 * (3 + 1 : ℚ))) = 22 / 7 := by norm_num
+  rw [hidxrw] at hidxlt
+  have hidx3 : (Subgroup.zpowers x).index ≤ 3 :=
+    index_le_three_of_rat_lt_twentytwo_seven hidxlt
+  have hidxne1 : (Subgroup.zpowers x).index ≠ 1 := index_ne_one_of_not_isCyclic x hnc
+  have hidxpos : 0 < (Subgroup.zpowers x).index := Subgroup.index_pos
+  by_cases h2dvd : 2 ∣ Fintype.card G
+  · obtain ⟨a, b, ha, hb, hnshape⟩ :=
+      exists_two_three_pow_of_maxPrimeFac_eq_three hn1 hmax h2dvd
+    interval_cases hidx : (Subgroup.zpowers x).index
+    · omega
+    · have hordx : orderOf x = (2 ^ a * 3 ^ b) / 2 :=
+        orderOf_eq_half_of_index_two x hnshape hidx
+      exact thm1_p3_index2_analysis ha hb hnshape hnc x hordx hhyp hn1
+    · have hordx : orderOf x = (2 ^ a * 3 ^ b) / 3 :=
+        orderOf_eq_third_of_index_three x hnshape hidx
+      by_cases hh : ∃ z : G, orderOf z = (2 ^ a * 3 ^ b) / 2
+      · obtain ⟨z, hordz⟩ := hh
+        exact thm1_p3_index2_analysis ha hb hnshape hnc z hordz hhyp hn1
+      · push Not at hh
+        have hout : ∀ g : G, g ∉ Subgroup.zpowers x → orderOf g ≤ (2 ^ a * 3 ^ b) / 3 := by
+          intro g hg
+          exact orderOf_le_third_of_ne_half hnshape hnc g (hh g)
+        exact thm1_p3_subcaseB ha hb hnshape hnc x hordx hout hhyp
+  · have hmin : (Fintype.card G).minFac = 3 :=
+      minFac_eq_three_of_maxPrimeFac_odd hn1 hmax h2dvd
+    have h3 := hlm711_theorem3 (H := G) hnc
+    rw [hmin] at h3
+    norm_num at h3
+    linarith
+
+
 end PsiQ2
