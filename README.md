@@ -16,7 +16,12 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 107**, the main terms of Iwaniec's boxed Rosser weights compared with
+The latest frozen brief is **Brief 108**, Iwaniec's boxed lower sieve applied to `2p + 1` with the
+small primes removed and the remainders bounded by the open distribution hypothesis `H`
+(`wellFactorableLevel_obligation`): `chenMainGenWF_lower` and `chenMain311WF_lower` are
+machine-checked with `H` as an explicit premise, which is not proved, give a lower bound for a sifted
+sum and not a count, and are not evidence toward the Sophie Germain conjecture (notes §63). Its
+local tag is `brief-108`. Before it, **Brief 107**, the main terms of Iwaniec's boxed Rosser weights compared with
 Rosser's `F(s)` and `f(s)` with an explicit error, and the two sieve inequalities for `2p + 1` that
 combine them with Brief 105's bilinear remainders; machine-checked and unconditional, with the
 dimension hypothesis a premise, no remainder bounded and no count claimed (notes §62). Its local tag

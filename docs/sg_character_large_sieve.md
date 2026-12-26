@@ -13649,6 +13649,25 @@ statement is in range and no extension to `z ⩽ D^{1/2}` is needed here; the nu
 
 ## §63 Brief 108: Iwaniec's sieve applied to `{2p + 1}`, with the remainders bounded by `H`
 
+**Conclusion (Brief 108).** With the open `wellFactorableLevel_obligation θ` as an explicit premise
+`hH`, `chenMainGenWF_lower` proves, for `θ' < θ`, `0 < α ⩽ 1`, `2 ⩽ θ'/α ⩽ 6` and every `η > 0`,
+that eventually `X₁·V₁(x^α)·(2e^γ f₀(θ'/α) − η) ⩽ S1Gen α x`: the shape of `chenMainGen_lower` with
+the level `499/1000` replaced by `θ'`. The instance `chenMain311WF_lower` (`α = 3/11`,
+`θ' = 577/1000 ∈ (6/11, 29/50)`, `θ'/α = 6347/3000`) assumes `H` at `29/50`. The proof applies
+Brief 107's boxed lower sieve at level `D = x^{θ'}` to the pre-sifted sequence `a' = smallSeq`
+(primes below `w` removed, `ε₁ ≈ 6C/log w`, hence the dimension hypothesis only on the primes
+`⩾ w`), and writes the remainder of `a'` as a sum, over the signatures `σ` and the subsets
+`T ⊆ Q₀` of the removed primes, of bilinear forms in which the factor `∏T` is absorbed into the
+`m` variable, so the coefficients stay `IwaniecCoeff` at the length `(∏Q₀)·lenM`: no corrected
+obligation was needed. The lengths are matched to `H`'s `⌈x^μ⌉`, `⌈x^{θ−ε_H−μ}⌉` by an explicit
+exponent split (`exists_split_exponents`, §63.2), and the number of forms is the constant
+`(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}·2^{⌈w⌉}`, so with `A = 2` the total remainder is `o(X₁·V₁)`. Everything
+except the two endpoints is unconditional; `H` is not proved, `wellFactorableLevel_obligation`
+stays open, no count of Sophie Germain primes is claimed, and nothing here is evidence toward the
+Sophie Germain conjecture. **What this brief does not do:** the upper-sieve terms with the same
+pre-sifting, the Chen weights and the assembly at `α = 3/11`; these belong to the later briefs of
+the roadmap of §61.
+
 ### §63.0 The plan (WS0, records only; written before any Lean)
 
 **Sources read for this plan** (all in the repository): `IwaniecSieve.lean`, `IwaniecMain.lean`,
@@ -13703,4 +13722,45 @@ so with `A = 2` the remainder `⩽ K·C_H·X₁/(log x)²` is at most `η₁·X�
 **Honesty frame.** `wellFactorableLevel_obligation θ` is open. Every theorem that uses it has it as
 an explicit premise; the unconditional lemmas have no premise. Nothing here is a count, and nothing
 is evidence for `H` or the Sophie Germain conjecture.
+
+### §63.1 The pre-sifted boxed sieve (WS1, `IwaniecInstance.lean`)
+
+`shiftCoef t s a k = s·a(k/t)` for `t ∣ k`, else `0`, and `shiftCoef_iwaniecCoeff`: for `t`
+squarefree with odd prime factors below `z`, coprime to the support, `shiftCoef t s a` is an
+`IwaniecCoeff` at any length `M' ⩾ t·Lm`. `bilinear_shift` identifies the bilinear form of
+`shiftCoef` over the longer ranges with `s` times the form against `R(t·m·n)`, using that `n` is
+coprime to `t` on the support of the second coefficient. `remainder_presift` is the Axiom 1
+identity for `a' = smallSeq (seqA x) Q₀`, from Brief 82's `sieveRemainder_smallSeq`.
+`presift_remainder_eq` applies the generic `boxRemainder_eq_sum_bilinear_gen` with the remainder
+function `R'(d) = Σ_T (−1)^{|T|} msRemainder x (d·∏T)`: the boxed lower remainder of `a'` over
+`P_large` equals `Σ_σ Σ_{T⊆Q₀} bilinearRemainder x ((∏Q₀)·lenM) lenN (shiftCoef (∏T) ((−1)^{|T|})
+(coefA … σ)) (coefB … σ)`, with `IwaniecCoeff` coefficients and `|sigSet| ⩽ (⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}`.
+`hdim_large_inst` (named to avoid a clash with Brief 107's `hdim_large`) gives the dimension
+hypothesis on `P_large` from `hdim_of_axiom2` and `axiom2_inst`. `presift_sieve_lower` combines
+these with `siftedSum_ge_box` and `boxLowerMain_ge`. All unconditional; no remainder is bounded.
+
+### §63.2 The lengths and the remainder (WS2–WS3, `IwaniecInstance.lean`)
+
+Order of constants: `ε_H = (θ − θ')/2`; `μ` from `H` at `ε_H` and `(C, x₀)` from `H` with `A = 2`;
+`ν = θ − ε_H − μ`; `κ = min(μ, ε_H)/4`, `κ' = min(ν, ε_H)/4`; `ε ⩽ min(min(μ, ε_H)/(4θ'), α/θ')`
+and `e₁₀` from `boxMainError_small_cap` (a cap on `ε` added to `boxMainError_small`, same proof);
+`ε₁ = e₁₀` and `w = exp(1 + 6·dimConst/ε₁)`; then `m₁ = min(θ', (μ − κ − θ'ε)/(1+η))`,
+`n₁ = θ' − m₁` with `η = ε⁹`, so `θ'ε + m₁(1+η) ⩽ μ − κ` and `n₁(1+η) ⩽ ν − κ'`
+(`exists_split_exponents`; the slack condition is `κ + κ' + θ'(ε + η) ⩽ μ + ν − θ' = ε_H`).
+With `D = x^{θ'}`, `M = x^{m₁}`, `N = x^{n₁}` (so `D = MN`), `lenM ⩽ x^{θ'ε + m₁(1+η)} + 1` and
+`lenN ⩽ x^{n₁(1+η)} + 1`; `∏Q₀ ⩽ ⌈w⌉^{⌈w⌉}`, and `eventually_lengths` gives, for large `x`,
+`⌈w⌉^{⌈w⌉}·lenM ⩽ ⌈x^μ⌉` and `lenN ⩽ ⌈x^ν⌉`. `iwaniecCoeff_mono` and `bilinearRemainder_extend`
+move the forms to `H`'s lengths. `presift_remainder_le` bounds the total by
+`(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}·2^{|Q₀|}·B`, `B` the bound of `H` at this `x` (taken as a hypothesis there; `H`
+is not assumed in the file), and `eventually_rem_small` shows `K·C·X₁/(log x)² ⩽ η₁·X₁·V₁(x^α)`
+from `V1_zChenGen_ge`. The requirement `z ⩽ x^{(θ−ε_H)/2}` holds as `2α ⩽ θ' ⩽ θ − ε_H`.
+
+### §63.3 The endpoints (WS4, `ChenMainTermsWF.lean`)
+
+`wf_pointwise` is the unconditional inequality at one `x` given the bounds of `H` at that `x`.
+`chenMainGenWF_lower (hH : wellFactorableLevel_obligation θ)` and `chenMain311WF_lower
+(hH : wellFactorableLevel_obligation (29/50))` are the two endpoints (statements in the audit
+baseline: `premises=[wellFactorableLevel_obligation]`). Differences from `chenMainGen_lower`: the
+extra hypothesis `α ⩽ 1` (for `V1_zChenGen_ge`; it is implied there by the level `499/1000`), the
+level `θ'` free below `θ`, and the premise `hH` in place of the two proved obligations.
 

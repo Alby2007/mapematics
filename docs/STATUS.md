@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 107.
+Sophie Germain paper. It is a living document, current at Brief 108.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -18,7 +18,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-568 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+581 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -254,6 +254,12 @@ sums; none is a distribution estimate.
   `iwaniecSieve_lower` for `{2p + 1}` (`IwaniecSieve.lean`). The dimension hypothesis on `δ` is a
   premise of each statement; no remainder is bounded and no count is claimed; `wellFactorableLevel_obligation`
   stays open (notes §62).
+  Brief 108 applies the boxed lower sieve to `{2p + 1}` with the primes below `w` removed and
+  bounds the remainder by `H`: `chenMainGenWF_lower` and `chenMain311WF_lower` (conditional, with
+  `wellFactorableLevel_obligation` as an explicit premise; `H` is open), over the unconditional
+  `presift_sieve_lower`, `presift_remainder_eq`, `hdim_large_inst`, `eventually_lengths`,
+  `presift_remainder_le`, `eventually_rem_small` and `wf_pointwise` (`IwaniecInstance.lean`,
+  `ChenMainTermsWF.lean`). A lower bound for a sifted sum, not a count (notes §63).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
@@ -633,7 +639,7 @@ The registering brief is the commit that introduced the definition.
 | `linearSieve_obligation` | `LinearSieve.lean` | 74 | proved | the linear sieve, GSM 203 p. 202 (Iwaniec's beta sieve at `κ = 1`), in the family form with Axiom 3 for every `A`; the fidelity reading is §31.2 of `sg_character_large_sieve.md`; proved as registered by `linearSieve_proved` (Brief 82, `LinearSieveProof.lean`, no premises), through Briefs 77–82 (`docs/linear_sieve_plan.md`) |
 | `switchedDistribution_obligation` | `SwitchedDistribution.lean` | 75 | reduced | the switched sums `T₁`, `T₂` in progressions `m ≡ 1 (mod 2r)`, all squarefree `r ⩽ x^{0.499}`, saving `(log x)^{−A}`; the form the switched sieve consumes (§32.2 of `sg_character_large_sieve.md`); to be derived from Siegel–Walfisz (Brief 76); implied by `siegelWalfisz_obligation` (`switchedDistribution_of_siegelWalfisz`, Brief 76) |
 | `switchedDistributionGen_obligation` | `SwitchedDistributionGen.lean` | 99 | proved | the switched distribution for general exponents `(α, β)`; the frozen `switchedDistribution_obligation` is the case `(1/10, 997/3000)` (`switchedDistributionGen_frozen_iff`); proved for `1/10 ⩽ α ⩽ β`, `2/5 ⩽ α + β` by `switchedDistributionGen_proved`, and at `(1/8, 3/10)` by `switchedDistribution8_proved` (`SwitchedBVGen.lean`, Brief 99) |
-| `wellFactorableLevel_obligation` | `WellFactorableHyp.lean` | 104 | open | the distribution hypothesis `H` of the `3/11` route (notes §59.3): the remainders `msRemainder x (mn)` of `{2p + 1}` weighted by bilinear coefficients `a_m b_n` of level `x^{θ−ε}` in the form of Iwaniec's Theorem 1 (Acta Arith. 37 (1980), p. 309), the split chosen by the hypothesis, are `≪ X₁/(log x)^A`; parameterised by `θ`; fixed-class analogues are BFI I Thm 10, Maynard II Thms 1.1–1.2 and Lichtman Prop. 6.6, but the class here is `−2̄ (mod q)` and no proof is known to us; no theorem assumes it yet. Level used downstream (Brief 105, notes §60.0): `θ_H = 29/50`; the computed minimum is `289/500` (Brief 104, rigorous at grid `1/400`), and `29/50` leaves slack for Iwaniec's error `E`; the obligation stays parametric in `θ` |
+| `wellFactorableLevel_obligation` | `WellFactorableHyp.lean` | 104 | open | the distribution hypothesis `H` of the `3/11` route (notes §59.3): the remainders `msRemainder x (mn)` of `{2p + 1}` weighted by bilinear coefficients `a_m b_n` of level `x^{θ−ε}` in the form of Iwaniec's Theorem 1 (Acta Arith. 37 (1980), p. 309), the split chosen by the hypothesis, are `≪ X₁/(log x)^A`; parameterised by `θ`; fixed-class analogues are BFI I Thm 10, Maynard II Thms 1.1–1.2 and Lichtman Prop. 6.6, but the class here is `−2̄ (mod q)` and no proof is known to us; assumed (as an explicit premise) only by `chenMainGenWF_lower` and `chenMain311WF_lower` (Brief 108). Level used downstream (Brief 105, notes §60.0): `θ_H = 29/50`; the computed minimum is `289/500` (Brief 104, rigorous at grid `1/400`), and `29/50` leaves slack for Iwaniec's error `E`; the obligation stays parametric in `θ` |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
 | `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |

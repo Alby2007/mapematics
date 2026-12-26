@@ -803,6 +803,17 @@ Brief 107 adds two files and an audit file, all unconditional. None edits a froz
   terms; the dimension hypothesis is a premise and no remainder is bounded (notes §62.3).
 - `Audit/ObligationAuditBrief107.lean` lists the new headlines.
 
+Brief 108 adds two files and an audit file. None edits a frozen file.
+- `SophieGermain/LowerBound/IwaniecInstance.lean` (unconditional): `shiftCoef` and
+  `shiftCoef_iwaniecCoeff`, `bilinear_shift`, `remainder_presift`, `presift_remainder_eq`,
+  `hdim_large_inst`, `presift_sieve_lower` (the boxed lower sieve for the pre-sifted sequence),
+  `boxMainError_small_cap`, `exists_split_exponents`, `eventually_lengths`,
+  `presift_remainder_le` and `eventually_rem_small` (notes §63.1–63.2).
+- `SophieGermain/LowerBound/ChenMainTermsWF.lean`: `wf_pointwise` (unconditional) and the two
+  conditional endpoints `chenMainGenWF_lower`, `chenMain311WF_lower`, which take
+  `wellFactorableLevel_obligation` as an explicit premise (open; notes §63.3).
+- `Audit/ObligationAuditBrief108.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
