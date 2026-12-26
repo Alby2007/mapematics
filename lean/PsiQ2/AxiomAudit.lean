@@ -3,6 +3,7 @@ import PsiQ2.General.HLMOddDescent
 import PsiQ2.General.HLMPropositionE
 import PsiQ2.General.HLMCorollary2
 import PsiQ2.General.HLMCorollaryB
+import PsiQ2.General.Thm9Assembly
 import PsiQ2.General.SemidirectLemma24
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.Parametric.Q7
@@ -3686,3 +3687,7 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80
 #print axioms PsiQ2.hlmTheoremAQGt3IneqStatement_proved
 #print axioms PsiQ2.hlmCorollaryBIneqStatement_proved
+#print axioms PsiQ2.hlm711_theorem3
+#print axioms PsiQ2.hlm711_theorem1
+#print axioms PsiQ2.hlm711_proposition2
+#print axioms PsiQ2.thm9Statement_proved
