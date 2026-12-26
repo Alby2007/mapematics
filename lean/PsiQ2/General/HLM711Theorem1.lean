@@ -15,10 +15,12 @@ open PsiQ2
 
 namespace PsiQ2
 
+universe u
+
 attribute [local instance] Fintype.ofFinite
 attribute [local instance] Classical.propDecidable
 
-variable {G : Type*} [Group G] [Fintype G]
+variable {G : Type u} [Group G] [Fintype G]
 
 lemma exists_orderOf_gt_const_mul {n : ℕ} {c : ℚ}
     (hn : Fintype.card G = n) (hgt : c * (n : ℚ) ^ 2 < psi G) :
@@ -1019,5 +1021,520 @@ theorem hlm711_thm1_case_p3 (hn1 : 1 < Fintype.card G)
     norm_num at h3
     linarith
 
+
+/-- The decomposition half of the centralizer endgame, factored out for the
+Theorem-1 numerals: in the proper-centralizer configuration,
+`psiRatio G < ψZ/ψF + |P|/ψP` strictly, with no numeral evaluations yet. -/
+theorem psiRatio_lt_sum_of_proper_centralizer {P F : Subgroup G} [P.Normal]
+    [IsCyclic P] [IsCyclic F]
+    {p a : ℕ} (hp : p.Prime) (ha : 0 < a) (hcardP : Nat.card P = p ^ a)
+    (hcomp : Subgroup.IsComplement' P F)
+    (hcop : (Nat.card P).Coprime (Nat.card F)) :
+    psiRatio G < (psi (centralizerIn P F) : ℚ) / psi F +
+      (Fintype.card P : ℚ) / psi P := by
+  classical
+  set Z := centralizerIn P F with hZdef
+  have hstrict := psi_lt_prime_power_complement_strict hp ha hcardP hcomp hcop
+  have hcardmul : Nat.card P * Nat.card F = Nat.card G := hcomp.card_mul_card
+  have hcF : Fintype.card F = Nat.card F := by rw [Nat.card_eq_fintype_card]
+  have hcP : Fintype.card P = Nat.card P := by rw [Nat.card_eq_fintype_card]
+  have hcG : Fintype.card G = Nat.card G := by rw [Nat.card_eq_fintype_card]
+  have hpsiCGsplit : psiC (Fintype.card G) = psiC (Nat.card P) * psiC (Nat.card F) := by
+    rw [hcG, ← hcardmul]
+    exact psiC_mul_coprime hcop
+  have hpsiPcyc : psi P = psiC (Fintype.card P) := psi_of_cyclic P
+  have hpsiFcyc : psi F = psiC (Fintype.card F) := psi_of_cyclic F
+  have hpsiPpos : (0 : ℚ) < psi P := by
+    rw [hpsiPcyc]
+    exact_mod_cast psiC_pos Fintype.card_ne_zero
+  have hpsiFpos : (0 : ℚ) < psi F := by
+    rw [hpsiFcyc]
+    exact_mod_cast psiC_pos Fintype.card_ne_zero
+  have hpsiCGQ : (psiC (Fintype.card G) : ℚ) = (psi P : ℚ) * psi F := by
+    have h1 : (psiC (Fintype.card G) : ℚ) = psiC (Nat.card P) * psiC (Nat.card F) := by
+      exact_mod_cast hpsiCGsplit
+    rw [h1, ← hcP, ← hcF, ← hpsiPcyc, ← hpsiFcyc]
+  have hstrictQ : (psi G : ℚ) < psi P * psi Z + Fintype.card P * psi F := by
+    exact_mod_cast hstrict
+  have hratio : psiRatio G = (psi G : ℚ) / psiC (Fintype.card G) := rfl
+  rw [hratio, hpsiCGQ]
+  have hstep : (psi G : ℚ) / ((psi P : ℚ) * psi F)
+      < (psi P * psi Z + Fintype.card P * psi F) / ((psi P : ℚ) * psi F) := by
+    apply div_lt_div_of_pos_right hstrictQ
+    exact mul_pos hpsiPpos hpsiFpos
+  have hsplit : ((psi P : ℚ) * psi Z + Fintype.card P * psi F) / ((psi P : ℚ) * psi F)
+      = (psi Z : ℚ) / psi F + (Fintype.card P : ℚ) / psi P := by
+    field_simp
+  rw [hsplit] at hstep
+  exact hstep
+
+/-- The sharper power-ratio certificate for the Theorem-1 endgame:
+`(r^{2t+1}+1)/(r^{2t+3}+1) ≤ 1/(r+1)` for `r ≥ 2`, nonstrict (equality at
+`r = 2, t = 0`). Cross-multiplied this is `r^{2t}(r^2 - r - 1) · r ≥ r`. -/
+lemma pow_ratio_le_inv_succ {r : ℕ} (hr : 2 ≤ r) (t : ℕ) :
+    ((r : ℚ) ^ (2 * t + 1) + 1) / ((r : ℚ) ^ (2 * t + 3) + 1)
+      ≤ 1 / ((r : ℚ) + 1) := by
+  have hr2 : (2 : ℚ) ≤ r := by exact_mod_cast hr
+  have hdenpos : (0 : ℚ) < r ^ (2 * t + 3) + 1 := by positivity
+  have hsuccpos : (0 : ℚ) < (r : ℚ) + 1 := by positivity
+  rw [div_le_div_iff₀ hdenpos hsuccpos, one_mul]
+  -- key factored certificate: `r^{2t+1}(r^2 - r - 1) ≥ r`
+  have hrr : (1 : ℚ) ≤ r ^ 2 - r - 1 := by nlinarith
+  have hpow1 : (1 : ℚ) ≤ (r : ℚ) ^ (2 * t) := one_le_pow₀ (by linarith)
+  have hcert : (1 : ℚ) ≤ (r : ℚ) ^ (2 * t) * (r ^ 2 - r - 1) := by
+    have hmul := mul_le_mul hpow1 hrr zero_le_one (by positivity : (0 : ℚ) ≤ r ^ (2 * t))
+    rw [one_mul] at hmul
+    exact hmul
+  set A := (r : ℚ) ^ (2 * t + 1) with hAdef
+  have hfact : (r : ℚ) ^ (2 * t) * (r ^ 2 - r - 1) * r = A * (r ^ 2 - r - 1) := by
+    rw [hAdef]
+    ring
+  have hkey : r ≤ A * (r ^ 2 - r - 1) := by
+    have h1 := mul_le_mul_of_nonneg_right hcert (by positivity : (0 : ℚ) ≤ r)
+    rw [one_mul] at h1
+    rwa [← hfact]
+  -- expand the cross-multiplied goal into atoms
+  have e1 : (r : ℚ) ^ (2 * t + 3) = A * r ^ 2 := by rw [hAdef]; ring
+  have e2 : (r : ℚ) ^ (2 * t + 2) = A * r := by rw [hAdef]; ring
+  have hLHS : (r ^ (2 * t + 1) + 1) * (r + 1) = A * r + A + r + 1 := by rw [hAdef]; ring
+  rw [e1, hLHS]
+  have hkeyexp : A * r ^ 2 - A * r - A ≥ r := by
+    have h2 : A * (r ^ 2 - r - 1) = A * r ^ 2 - A * r - A := by ring
+    rw [← h2]; exact hkey
+  linarith [hkeyexp]
+
+/-- The sharper cyclic-subgroup ratio bound: for `d ∣ m`, `1 ≤ d < m`,
+the ratio `ψ(C_d)/ψ(C_m)` is at most `1/(minFac m + 1)` in ℚ, nonstrict. -/
+lemma psiC_ratio_le_inv_succ_minFac {d m : ℕ} (hd : 1 ≤ d) (hdm : d ∣ m)
+    (hlt : d < m) :
+    (psiC d : ℚ) / psiC m ≤ 1 / ((m.minFac : ℚ) + 1) := by
+  have hmpos : 0 < m := by omega
+  have hmne : m ≠ 0 := by omega
+  have hqprime : m.minFac.Prime := Nat.minFac_prime (by omega)
+  have hdpos : 0 < d := by omega
+  have hkpos : 0 < m / d := Nat.div_pos (Nat.le_of_dvd hmpos hdm) hdpos
+  have hkm : m = d * (m / d) := (Nat.mul_div_cancel' hdm).symm
+  have hk1 : 1 < m / d := by
+    have h1ne : m / d ≠ 1 := by
+      intro h1
+      rw [h1, mul_one] at hkm
+      omega
+    omega
+  set r := (m / d).minFac with hrdef
+  have hrr : r.Prime := Nat.minFac_prime (by omega)
+  have hrk : r ∣ m / d := Nat.minFac_dvd _
+  have hkdm : (m / d) ∣ m := ⟨d, by rw [mul_comm]; exact hkm⟩
+  have hrm : r ∣ m := dvd_trans hrk hkdm
+  have hdvdmr : d ∣ m / r := by
+    obtain ⟨c, hc⟩ := hrk
+    use c
+    have hm2eq : m = r * (d * c) := by
+      calc m = d * (m / d) := hkm
+        _ = d * (r * c) := by rw [hc]
+        _ = r * (d * c) := by ring
+    have hrdiv : m / r = d * c := by
+      conv_lhs => rw [hm2eq]
+      exact Nat.mul_div_cancel_left _ hrr.pos
+    rw [hrdiv]
+  have hpm : (0 : ℚ) < psiC m := by exact_mod_cast psiC_pos hmne
+  have hred : (psiC d : ℚ) / psiC m ≤ (psiC (m / r) : ℚ) / psiC m := by
+    apply div_le_div_of_nonneg_right _ hpm.le
+    have hmrne : m / r ≠ 0 := by
+      have : 0 < m / r := Nat.div_pos (Nat.le_of_dvd hmpos hrm) hrr.pos
+      omega
+    have hle : psiC d ≤ psiC (m / r) := psiC_le_of_dvd hdvdmr hmrne
+    exact_mod_cast hle
+  set s := m.factorization r with hsdef
+  set M := ordCompl[r] m with hMdef
+  have hs1 : 1 ≤ s := by
+    have := Nat.Prime.factorization_pos_of_dvd hrr hmne hrm
+    omega
+  have hmsplit : m = r ^ s * M := (Nat.ordProj_mul_ordCompl_eq_self m r).symm
+  have hcoprM : (r : ℕ).Coprime M := Nat.coprime_ordCompl hrr hmne
+  have heval : (psiC (m / r) : ℚ) / psiC m
+      = (psiC (r ^ (s - 1)) : ℚ) / psiC (r ^ s) :=
+    psiC_div_prime_ratio_eq hrr hs1 hmsplit hcoprM hmne
+  have heval2 : (psiC (r ^ (s - 1)) : ℚ) / psiC (r ^ s)
+      = (r ^ (2 * (s - 1) + 1) + 1 : ℚ) / (r ^ (2 * (s - 1) + 3) + 1) := by
+    have hsub : s = (s - 1) + 1 := by omega
+    rw [show r ^ s = r ^ ((s - 1) + 1) from by rw [← hsub]]
+    exact psiC_prime_pow_ratio_eval hrr (s - 1)
+  -- the sharper certificate, bridged to the pure-ℚ exponent form
+  have hcert : (r ^ (2 * (s - 1) + 1) + 1 : ℚ) / (r ^ (2 * (s - 1) + 3) + 1)
+      ≤ 1 / ((r : ℚ) + 1) := by
+    have h1 := pow_ratio_le_inv_succ hrr.two_le (s - 1)
+    convert h1 using 2
+  have hqr : m.minFac ≤ r := Nat.minFac_le_of_dvd hrr.two_le hrm
+  have hanti : 1 / ((r : ℚ) + 1) ≤ 1 / ((m.minFac : ℚ) + 1) := by
+    apply one_div_le_one_div_of_le
+    · have : (0 : ℚ) < m.minFac := by exact_mod_cast hqprime.pos
+      linarith
+    · have : (m.minFac : ℚ) ≤ r := by exact_mod_cast hqr
+      linarith
+  calc (psiC d : ℚ) / psiC m ≤ (psiC (m / r) : ℚ) / psiC m := hred
+    _ = (psiC (r ^ (s - 1)) : ℚ) / psiC (r ^ s) := heval
+    _ = (r ^ (2 * (s - 1) + 1) + 1 : ℚ) / (r ^ (2 * (s - 1) + 3) + 1) := heval2
+    _ ≤ 1 / ((r : ℚ) + 1) := hcert
+    _ ≤ 1 / ((m.minFac : ℚ) + 1) := hanti
+
+
+
+/-- strict multiplied form from strict ratio bound -/
+lemma psiC_lt_psi_mul_of_ratio_lt (H : Type*) [Group H] [Fintype H] {c : ℚ}
+    (hc : 0 < c) (h : 1 / c < psiRatio H) :
+    (psiC (Fintype.card H) : ℚ) < psi H * c := by
+  have hn : Fintype.card H ≠ 0 := Fintype.card_ne_zero
+  have hpsiCpos : (0 : ℚ) < psiC (Fintype.card H) := by
+    exact_mod_cast psiC_pos hn
+  have hratio : psiRatio H = (psi H : ℚ) / psiC (Fintype.card H) := rfl
+  rw [hratio] at h
+  have hm := (div_lt_div_iff₀ hc hpsiCpos).mp h
+  simp at hm
+  exact hm
+
+/-- strict ratio from strict multiplied form -/
+lemma ratio_lt_of_psiC_lt_psi_mul (H : Type*) [Group H] [Fintype H] {c : ℚ}
+    (hc : 0 < c) (h : (psiC (Fintype.card H) : ℚ) < psi H * c) :
+    1 / c < psiRatio H := by
+  have hn : Fintype.card H ≠ 0 := Fintype.card_ne_zero
+  have hpsiCpos : (0 : ℚ) < psiC (Fintype.card H) := by
+    exact_mod_cast psiC_pos hn
+  have hratio : psiRatio H = (psi H : ℚ) / psiC (Fintype.card H) := rfl
+  rw [hratio]
+  rw [div_lt_div_iff₀ hc hpsiCpos]
+  have h2 : (1 : ℚ) * psiC (Fintype.card H) < psi H * c := by
+    convert h using 2 <;> ring
+  exact h2
+
+/-- The strict descent cancellation: constant-generic, strictness-preserving
+version of `psiC_le_psi_mul_complement_descent`. -/
+theorem psiC_lt_psi_mul_complement_descent_strict {P F : Subgroup G} [P.Normal] [IsCyclic P]
+    {p a : ℕ} (hp : p.Prime) (ha : 0 < a) (hcardP : Nat.card P = p ^ a)
+    (hcomp : Subgroup.IsComplement' P F)
+    (hcop : (Nat.card P).Coprime (Nat.card F))
+    {c : ℚ} (hc : 0 < c)
+    (h : (psiC (Fintype.card G) : ℚ) < psi G * c) :
+    (psiC (Fintype.card F) : ℚ) < psi F * c := by
+  classical
+  have hcardmul : Nat.card P * Nat.card F = Nat.card G := hcomp.card_mul_card
+  have hfincardF : Fintype.card F = Nat.card F := by
+    rw [Nat.card_eq_fintype_card]
+  have hfincardG : Fintype.card G = Nat.card G := by
+    rw [Nat.card_eq_fintype_card]
+  have hcoppow : (p ^ a).Coprime (Nat.card F) := by
+    rw [← hcardP]
+    exact hcop
+  have hpsiCsplit : psiC (Fintype.card G) = psiC (p ^ a) * psiC (Fintype.card F) := by
+    rw [hfincardG, ← hcardmul, hfincardF, hcardP]
+    exact psiC_mul_coprime hcoppow
+  have hpsiP : psi P = psiC (p ^ a) := by
+    have h2 := psi_of_cyclic P
+    rw [← hcardP]
+    convert h2 using 2
+    rw [Nat.card_eq_fintype_card]
+  have hp10 := (psi_le_mul_complement_and_eq_iff_centralizer hp ha hcardP hcomp hcop).1
+  have hpsipos : (0 : ℚ) < psiC (p ^ a) := by
+    exact_mod_cast psiC_pos (pow_ne_zero _ hp.pos.ne')
+  have h1 : (psi G : ℚ) ≤ psi P * psi F := by exact_mod_cast hp10
+  have h2 : (psiC (Fintype.card G) : ℚ)
+      = psiC (p ^ a) * psiC (Fintype.card F) := by exact_mod_cast hpsiCsplit
+  have h3 : (psi P : ℚ) = psiC (p ^ a) := by exact_mod_cast hpsiP
+  have h4 : psiC (p ^ a) * (psi F : ℚ) * c > psiC (p ^ a) * psiC (Fintype.card F) := by
+    calc psiC (p ^ a) * (psi F : ℚ) * c
+        = ((psi P : ℚ) * psi F) * c := by rw [h3]
+      _ ≥ (psi G : ℚ) * c := by
+          apply mul_le_mul_of_nonneg_right h1 hc.le
+      _ > (psiC (Fintype.card G) : ℚ) := h
+      _ = psiC (p ^ a) * psiC (Fintype.card F) := h2
+  have heq : psiC (p ^ a) * (psi F : ℚ) * c = psiC (p ^ a) * ((psi F : ℚ) * c) := by ring
+  rw [heq] at h4
+  exact lt_of_mul_lt_mul_left h4 hpsipos.le
+
+
+/-- helper: the index bound at `p ≥ 5`, cast down to naturals -/
+lemma index_lt_prime_of_orderOf_gt_const {n p : ℕ} (hp5 : 5 ≤ p)
+    (x : G) (hn : Fintype.card G = n)
+    (h : (14 / (11 * ((p : ℚ) + 1))) * n < orderOf x) :
+    (Subgroup.zpowers x).index < p := by
+  have hcpos : (0 : ℚ) < 14 / (11 * ((p : ℚ) + 1)) := by positivity
+  have hidxlt := index_rat_lt_of_orderOf_gt hcpos x hn h
+  have hrew : (1 : ℚ) / (14 / (11 * ((p : ℚ) + 1))) = 11 * (p + 1) / 14 := by
+    field_simp
+  rw [hrew] at hidxlt
+  have hlt := eleven_mul_succ_div_fourteen_lt hp5
+  have hchain : ((Subgroup.zpowers x).index : ℚ) < p := lt_trans hidxlt hlt
+  exact_mod_cast hchain
+
+
+/-- **The Theorem-1 centralizer endgame.** In the proper-centralizer
+configuration with Sylow prime `p ≥ 5`, the ratio is strictly below `7/11`:
+the decomposition `psiRatio < ψZ/ψF + |P|/ψP` with the sharper bounds
+`ψZ/ψF ≤ 1/3` and `|P|/ψP < 1/4`, assembling to `7/12 < 7/11`. -/
+theorem thm1_psiRatio_lt_of_proper_centralizer {P F : Subgroup G} [P.Normal]
+    [IsCyclic P] [IsCyclic F]
+    {p a : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p) (ha : 0 < a) (hcardP : Nat.card P = p ^ a)
+    (hcomp : Subgroup.IsComplement' P F)
+    (hcop : (Nat.card P).Coprime (Nat.card F))
+    (hproper : centralizerIn P F ≠ ⊤)
+    (hF1 : 1 < Fintype.card F) :
+    psiRatio G < 7 / 11 := by
+  classical
+  set Z := centralizerIn P F with hZdef
+  -- the decomposition
+  have hdecomp := psiRatio_lt_sum_of_proper_centralizer hp ha hcardP hcomp hcop
+  -- conversions, as in the WS4 endgame
+  have hcF : Fintype.card F = Nat.card F := by rw [Nat.card_eq_fintype_card]
+  have hcP : Fintype.card P = Nat.card P := by rw [Nat.card_eq_fintype_card]
+  haveI hZcyc : IsCyclic Z := Subgroup.isCyclic Z
+  have hpsiZcyc : psi Z = psiC (Fintype.card Z) := psi_of_cyclic Z
+  have hpsiFcyc : psi F = psiC (Fintype.card F) := psi_of_cyclic F
+  -- the first summand: the sharper cyclic ratio bound
+  have hdvdN : Nat.card Z ∣ Nat.card F := Subgroup.card_subgroup_dvd_card Z
+  have hZcardlt : Fintype.card Z < Fintype.card F := card_lt_of_ne_top hproper
+  have hZ1 : 1 ≤ Nat.card Z := Nat.card_pos
+  have hltN : Nat.card Z < Nat.card F := by
+    have h1 : Fintype.card Z = Nat.card Z := by rw [Nat.card_eq_fintype_card]
+    rw [h1, hcF] at hZcardlt
+    exact hZcardlt
+  have hratioZ : (psi Z : ℚ) / psi F = (psiC (Nat.card Z) : ℚ) / psiC (Nat.card F) := by
+    rw [hpsiZcyc, hpsiFcyc]
+    have h1 : Fintype.card Z = Nat.card Z := by rw [Nat.card_eq_fintype_card]
+    rw [h1, hcF]
+  have hminFac_eq : (Nat.card F).minFac = (Fintype.card F).minFac := by
+    rw [← hcF]
+  have hratio1 : (psi Z : ℚ) / psi F ≤ 1 / 3 := by
+    rw [hratioZ]
+    have hbound := psiC_ratio_le_inv_succ_minFac hZ1 hdvdN hltN
+    rw [hminFac_eq] at hbound
+    -- `minFac F ≥ 2` since `1 < card F`
+    have hqprime : (Fintype.card F).minFac.Prime := Nat.minFac_prime (by omega : Fintype.card F ≠ 1)
+    have hq2 : (2 : ℚ) ≤ (Fintype.card F).minFac := by exact_mod_cast hqprime.two_le
+    have hanti : 1 / (((Fintype.card F).minFac : ℚ) + 1) ≤ 1 / 3 := by
+      apply one_div_le_one_div_of_le (by norm_num : (0 : ℚ) < 3)
+      linarith
+    exact le_trans hbound hanti
+  -- the second summand: the `|P|/ψ(P)` chain at `p ≥ 5`
+  have hratio2 : (Fintype.card P : ℚ) / psi P < 1 / 4 := by
+    have hcardPeq : Fintype.card P = p ^ a := by
+      rw [hcP]
+      exact hcardP
+    have hlt := cardP_div_psiP_lt_inv_pred hp ha hcardPeq
+    have hp5q : (5 : ℚ) ≤ p := by exact_mod_cast hp5
+    have hanti : 1 / ((p : ℚ) - 1) ≤ 1 / 4 := by
+      apply one_div_le_one_div_of_le (by norm_num : (0 : ℚ) < 4)
+      linarith
+    exact lt_of_lt_of_le hlt hanti
+  -- the assembly: strict outer, mixed inner
+  have hsum : (psi Z : ℚ) / psi F + (Fintype.card P : ℚ) / psi P < 7 / 12 := by
+    have h1 := add_lt_add_of_le_of_lt hratio1 hratio2
+    norm_num at h1 ⊢
+    exact h1
+  exact lt_trans (lt_trans hdecomp hsum) (by norm_num)
+
+
+/-- If the largest prime divisor is 2, `n` is a power of 2. -/
+lemma exists_two_pow_of_maxPrimeFac_eq_two {n : ℕ} (hn : 1 < n)
+    (hmax : n.maxPrimeFac = 2) :
+    ∃ a : ℕ, 1 ≤ a ∧ n = 2 ^ a := by
+  have hn0 : n ≠ 0 := by omega
+  have hsupp : n.primeFactors = {2} := by
+    apply le_antisymm
+    · intro p hp
+      have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      have hpd : p ∣ n := Nat.dvd_of_mem_primeFactors hp
+      have hle : p ≤ n.maxPrimeFac := Nat.le_maxPrimeFac (by omega) hpp hpd
+      rw [hmax] at hle
+      have hp2 : 2 ≤ p := hpp.two_le
+      have : p = 2 := by omega
+      rw [this]
+      exact Finset.mem_singleton_self 2
+    · intro p hp
+      simp at hp
+      rw [hp]
+      have h2d : 2 ∣ n := by
+        rw [← hmax]
+        exact Nat.maxPrimeFac_dvd
+      exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two, h2d, by omega⟩
+  have hprod : n.factorization.prod (· ^ ·) = n :=
+    Nat.prod_factorization_pow_eq_self hn0
+  have hsupp2 : n.factorization.support = {2} := by
+    rw [Nat.support_factorization]
+    exact hsupp
+  unfold Finsupp.prod at hprod
+  rw [hsupp2] at hprod
+  rw [Finset.prod_singleton] at hprod
+  have h2d : 2 ∣ n := by
+    rw [← hmax]
+    exact Nat.maxPrimeFac_dvd
+  exact ⟨n.factorization 2,
+    Nat.Prime.factorization_pos_of_dvd Nat.prime_two hn0 h2d,
+    hprod.symm⟩
+
+
+/-- **The `p ≥ 5` case of Theorem 1.** The Theorem-3 descent replays at the
+`7/11` numerals: normal cyclic Sylow `P`, strict descent of the ratio bound
+onto the complement `F`, induction cyclicity of `F`, and the centralizer
+dichotomy — centralizing makes `G` cyclic (contradicting non-cyclicity),
+proper gives the `< 7/11` endgame (contradicting the hypothesis). -/
+theorem hlm711_thm1_case_pgt3 (hn1 : 1 < Fintype.card G)
+    (hp5 : 5 ≤ (Fintype.card G).maxPrimeFac) (hnc : ¬ IsCyclic G)
+    (hhyp : (7 / 11 : ℚ) < psiRatio G)
+    (ih : ∀ {K : Type u} [Group K] [Fintype K], Fintype.card K < Fintype.card G →
+      (7 / 11 : ℚ) < psiRatio K → IsCyclic K) : False := by
+  classical
+  set n := Fintype.card G with hndef
+  set p : ℕ := (Fintype.card G).maxPrimeFac with ← hpdef
+  have hpprime : p.Prime := Nat.prime_maxPrimeFac_of_one_lt hn1
+  have hpdvd : p ∣ Fintype.card G := by
+    have h : (Fintype.card G).maxPrimeFac ∣ Fintype.card G := Nat.maxPrimeFac_dvd
+    rwa [hpdef] at h
+  -- step 1: the opening element
+  obtain ⟨x, hx⟩ := hlm711_thm1_opening hn1 hhyp
+  -- step 2: the index bound `[G:⟨x⟩] < p`
+  have hp5' : 5 ≤ p := hp5
+  have hidx : (Subgroup.zpowers x).index < p :=
+    index_lt_prime_of_orderOf_gt_const hp5' x rfl hx
+  -- step 3: the normal cyclic Sylow packaging
+  obtain ⟨P, hPnorm, hPCsub, hPcyc, hapos0, hcardP⟩ :=
+    exists_normal_cyclic_sylow_of_orderOf_gt hpprime x hn1 hpdvd hidx
+  haveI hPnormI : (P : Subgroup G).Normal := hPnorm
+  haveI hPcycI : IsCyclic (P : Subgroup G) := hPcyc
+  set a := (Nat.card G).factorization p with hadef
+  -- step 4: Schur–Zassenhaus complement
+  have hexact : a = (Nat.card G).factorization p := rfl
+  have hcopPF : (Nat.card (P : Subgroup G)).Coprime (P : Subgroup G).index :=
+    coprime_card_pow_index_of_sylow hpprime hapos0 hcardP hexact
+  obtain ⟨F, hcomp⟩ := Subgroup.exists_right_complement'_of_coprime hcopPF
+  have hcardmul : Nat.card (P : Subgroup G) * Nat.card F = Nat.card G := hcomp.card_mul_card
+  have hcardFpos : 0 < Nat.card F := Nat.card_pos
+  have hPpos : 0 < Nat.card (P : Subgroup G) := Nat.card_pos
+  have hcop : (Nat.card (P : Subgroup G)).Coprime (Nat.card F) := by
+    have hFidx : Nat.card F = (P : Subgroup G).index := by
+      have h2 : (Nat.card (P : Subgroup G)) * (P : Subgroup G).index = Nat.card G :=
+        Subgroup.card_mul_index _
+      exact Nat.mul_left_cancel hPpos (by rw [hcardmul, h2])
+    rw [hFidx]
+    exact hcopPF
+  -- case split: is `F` trivial?
+  by_cases hF1 : Nat.card F = 1
+  · -- base case: `n = p^a` exactly — the prime-power cyclicity machine
+    have hna : Nat.card G = p ^ a := by
+      rw [← hcardmul, hcardP, hF1, mul_one]
+    have hcardGp : Fintype.card G = p ^ a := by
+      have h1 : Nat.card G = Fintype.card G := Nat.card_eq_fintype_card
+      rw [h1] at hna
+      exact hna
+    have hnQ : ((Fintype.card G : ℚ) / (Fintype.card G).maxPrimeFac)
+        = (p : ℚ) ^ (a - 1) := by
+      have h1 : ((Fintype.card G : ℕ) : ℚ) = (p : ℚ) ^ a := by
+        have h2 : ((Fintype.card G : ℕ) : ℚ) = ((p ^ a : ℕ) : ℚ) := by
+          exact_mod_cast hcardGp
+        rw [h2]
+        push_cast
+        ring
+      rw [hpdef, h1]
+      exact pow_div_eq_pow_pred hpprime.pos hapos0
+    -- the opening constant dominates `1/p` at `p ≥ 5`
+    have hp5q : (5 : ℚ) ≤ p := by exact_mod_cast hp5'
+    have hnpos : (0 : ℚ) < Fintype.card G := by exact_mod_cast (by omega : 0 < Fintype.card G)
+    have hcmp : (n : ℚ) / p ≤ (14 / (11 * ((p : ℚ) + 1))) * n := by
+      have hppos : (0 : ℚ) < p := by exact_mod_cast hpprime.pos
+      have hpc : (11 : ℚ) * (p + 1) ≤ 14 * p := by linarith
+      have h1p : (1 : ℚ) / p ≤ 14 / (11 * (p + 1)) := by
+        rw [div_le_div_iff₀ hppos (by positivity : (0:ℚ) < 11 * (p + 1))]
+        linarith [hpc]
+      calc (n : ℚ) / p = (1 / p) * n := by ring
+        _ ≤ (14 / (11 * (p + 1))) * n :=
+            mul_le_mul_of_nonneg_right h1p hnpos.le
+    have hcmp2 : ((Fintype.card G : ℚ) / (Fintype.card G).maxPrimeFac)
+        ≤ (14 / (11 * ((Fintype.card G).maxPrimeFac + 1 : ℚ))) * Fintype.card G := hcmp
+    have hxp : (p : ℚ) ^ (a - 1) < orderOf x := by
+      rw [← hnQ]
+      exact lt_of_le_of_lt hcmp2 hx
+    exact hnc (isCyclic_of_prime_power_card_of_exists_orderOf_gt_div hpprime hapos0 hcardGp
+      ⟨x, hxp⟩)
+  · -- descent case: `1 < |F|`
+    have hF1' : 1 < Nat.card F := by omega
+    -- the strict multiplied form at `c = 11/7`
+    have hc7 : (0 : ℚ) < 11 / 7 := by norm_num
+    have hrw711 : (1 : ℚ) / (11 / 7) = 7 / 11 := by norm_num
+    have hhyp' : (1 : ℚ) / (11 / 7) < psiRatio G := by rwa [hrw711]
+    have hmulG : (psiC (Fintype.card G) : ℚ) < psi G * (11 / 7) :=
+      psiC_lt_psi_mul_of_ratio_lt G hc7 hhyp'
+    have hdesc : (psiC (Fintype.card F) : ℚ) < psi F * (11 / 7) :=
+      psiC_lt_psi_mul_complement_descent_strict hpprime hapos0 hcardP hcomp hcop hc7 hmulG
+    have hratioF : (1 : ℚ) / (11 / 7) < psiRatio F :=
+      ratio_lt_of_psiC_lt_psi_mul F hc7 hdesc
+    rw [hrw711] at hratioF
+    -- induction on `F` — strictly smaller cardinality
+    have hcardFlt : Fintype.card F < Fintype.card G := by
+      have hP1 : 1 < Nat.card (P : Subgroup G) := by
+        rw [hcardP]
+        exact one_lt_pow₀ hpprime.one_lt hapos0.ne'
+      have hfin1 : Fintype.card F = Nat.card F := by rw [Nat.card_eq_fintype_card]
+      have hfin2 : Fintype.card G = Nat.card G := by rw [Nat.card_eq_fintype_card]
+      rw [hfin1, hfin2]
+      nlinarith [hcardmul, hP1, hcardFpos]
+    haveI hFcyc : IsCyclic F := ih hcardFlt hratioF
+    -- the centralizer dichotomy
+    by_cases htop : centralizerIn (P : Subgroup G) F = ⊤
+    · exact hnc (isCyclic_of_centralizerIn_eq_top hcomp hcop htop)
+    · have hF1fin : 1 < Fintype.card F := by
+        have h1 : Fintype.card F = Nat.card F := by rw [Nat.card_eq_fintype_card]
+        rw [h1]
+        exact hF1'
+      have hend := thm1_psiRatio_lt_of_proper_centralizer hpprime hp5' hapos0 hcardP hcomp
+        hcop htop hF1fin
+      linarith [hend, hhyp]
+
+
+/-- **Theorem 1, contrapositive form, by strong induction on the
+cardinality.**  If `ψ(G)/ψ(C_n) > 7/11` strictly, then `G` is cyclic. -/
+theorem hlm711_thm1_aux :
+    ∀ bound : ℕ, ∀ {H : Type u} [Group H] [Fintype H], Fintype.card H ≤ bound →
+      (7 / 11 : ℚ) < psiRatio H → IsCyclic H := by
+  intro bound
+  induction bound using Nat.strong_induction_on with
+  | _ bound ihstrong =>
+    intro H hGrp hFin hcardle hhyp
+    have ih : ∀ {K : Type u} [Group K] [Fintype K], Fintype.card K < Fintype.card H →
+        (7 / 11 : ℚ) < psiRatio K → IsCyclic K := by
+      intro K hKGrp hKFin hKlt hKhyp
+      exact ihstrong (Fintype.card K) (by omega) (le_refl _) hKhyp
+    classical
+    by_cases hn1 : Fintype.card H = 1
+    · obtain ⟨u, hu⟩ := Fintype.card_eq_one_iff.mp hn1
+      haveI : Subsingleton H := ⟨fun a b => by rw [hu a, hu b]⟩
+      exact isCyclic_of_subsingleton
+    · have hn1' : 1 < Fintype.card H := by
+        have hpos : 0 < Fintype.card H := Fintype.card_pos
+        omega
+      by_cases hncyc : IsCyclic H
+      · exact hncyc
+      · exfalso
+        have hpprime := Nat.prime_maxPrimeFac_of_one_lt hn1'
+        have hp2or : (Fintype.card H).maxPrimeFac = 2 ∨ (Fintype.card H).maxPrimeFac = 3 ∨
+            5 ≤ (Fintype.card H).maxPrimeFac := by
+          have h2 := hpprime.two_le
+          have h4 : (Fintype.card H).maxPrimeFac ≠ 4 := by
+            intro hm4
+            rw [hm4] at hpprime
+            exact (by decide : ¬ Nat.Prime 4) hpprime
+          omega
+        rcases hp2or with hp2 | hp3 | hp5
+        · obtain ⟨a, ha1, hcardshape⟩ := exists_two_pow_of_maxPrimeFac_eq_two hn1' hp2
+          exact hlm711_thm1_case_p2 hcardshape hncyc hhyp
+        · exact hlm711_thm1_case_p3 hn1' hp3 hncyc hhyp
+        · exact hlm711_thm1_case_pgt3 hn1' hp5 hncyc hhyp ih
+
+/-- **Theorem 1 of Herzog–Longobardi–Maj**: a non-cyclic finite group `H`
+satisfies `psiRatio H ≤ 7/11` — the exact upper bound, attained by the
+`C_{2k} × C₂` family (Proposition 2).  The direct form, from the
+contrapositive induction `hlm711_thm1_aux`. -/
+theorem hlm711_theorem1 : Hlm711Theorem1Statement := by
+  intro H hGrp hFin hnc
+  by_contra hlt
+  push Not at hlt
+  exact hnc (hlm711_thm1_aux (Fintype.card H) (le_refl _) hlt)
 
 end PsiQ2
