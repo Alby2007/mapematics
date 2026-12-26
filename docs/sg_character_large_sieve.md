@@ -13493,3 +13493,85 @@ roadmap items keep their content and move up by one: the main terms of the boxed
 now Brief 107, the well-factorable linear sieve Brief 108, the mechanical generalisations of
 §59.2 Brief 109, and the numerics and assembly at `(3/11, 3/11)` Brief 110 (the Brief 105
 scoring file's "For Brief 106" item is Brief 107).
+
+## §62 Brief 107: the main terms of Iwaniec's boxed weights
+
+### §62.0 The plan of the comparison (WS0, records only; written before any Lean)
+
+**Source.** Iwaniec 1980, §5 (pp. 316–320), read at the page image on 2026-12-26 from the
+gitignored copy in `tmp/sources/` (PyMuPDF rendering, since `pdftoppm` is not installed here).
+Page numbers are the printed ones. The brief's "(19)" is the printed definition of the sums
+`H_{(D₁,…,D_r)}` (p. 315); the comparison itself is Lemma 4 (p. 316, (20)–(22)), the main terms
+`Λ^±` (25)–(26), the goal (27)–(28), the reduction (29), the classes A–D (30) and their estimates
+(31)–(33), and the conclusion on p. 320.
+
+**What the source does.** (i) Lemma 4: the pre-sifting weights `φ^±` at level `D^ε` on the primes
+below `u = D^{ε²}` satisfy `Σ φ^±_d ω(d)/d = V(u){1 + O(e^{−1/ε} + …)}` (22), the fundamental
+lemma, which is how Brief 76/105 take them. (ii) The main term `Λ⁺` is `Σ φ⁺ ω(d)/d` minus/plus
+the boxed sums (25); replacing `φ⁻` by `φ⁺` in the negative terms costs at most
+`(Σφ⁺ω/d − Σφ⁻ω/d)·Σ_{q|P(z,u)} ω(q)/q` (p. 317). (iii) What remains is the large-prime sum `L⁺`,
+compared with Rosser's own main term `M⁺(D, 𝒫̃, z)` at level `D`: a modulus `q` that contributes to
+one and not to the other lies in one of four classes (p. 318): **A** `q` not squarefree; **B** `q`
+has two prime factors in one box `[B_n, B_{n+1})`; **C** `q = p₁⋯p_{2r+1}` with
+`D^{1/(1+η)} ⩽ p₁⋯p_{2l}p_{2l+1}³ < D` for some `l`; **D** `q = p₁⋯p_{2r}` with
+`D ⩽ p₁⋯p_{2l}p_{2l+1}³ < D^{1+η}` for some `l`. (iv) The estimates: A `≪ ε⁻⁴Ke^L(log D)⁻¹`
+(31); B `≪ ε⁶ + ε⁻⁵K³(log D)⁻¹` (32); `C ∪ D` is covered by the factorisations `q = m·p·n` with
+`D^{1/(1+η)} ⩽ m p³ < D^{1+η}` and bounded by
+`(Σ_m ω(m)/m)(Σ_p ω(p)/p)(Σ_n ω(n)/n)`, the middle sum over the window
+`m₁ ⩽ p³ < m₂` with `m₁ = max{u³, D^{1/(1+η)}/m}`, `m₂ = min{z³, D^{1+η}/m}`, which the
+dimension condition (1) turns into `log(V(m₁^{1/3})/V(m₂^{1/3})) < ε⁷ + K/log u`; the total is
+`≪ ε³ + ε⁻⁶K³(log D)⁻¹` (33). (v) Conclusion: `Λ⁺ ⩽ V(z){F(s) + E(ε, D, K, L)}`,
+`E ≪ ε + ε⁻⁸e^{K+L}(log D)^{−1/3}` (the form recorded in §59.0).
+
+**What changes in the formalisation (each a consequence of Brief 105's design, not a new
+argument).**
+
+- *Classes A and B do not occur.* The weights live on **sets** of primes (§60.1), so every `q`
+  is squarefree (A) and is counted once however its primes sit in the boxes (B). `boxLam` is a
+  function of the signature, and `rosserUpper_le_boxLam`, `boxLam_le_rosserLower` are pointwise
+  on every set of large primes. Only C and D remain, and in the form below they are one class.
+- *The boundary set is defined by Rosser's own admissibility at two levels.*
+  For `θ = 1 + η` and `k ∈ {0, 1}` let `Bdry_k(T)` be: `rosserAdm (D^θ) k 1 T` and not
+  `rosserAdm (D^{1/θ}) k 1 T`. Brief 105 proved `rosserAdm Dl ⇒ sigAdm Dl` and
+  `sigAdm (Dl^{1/θ}) ⇒ rosserAdm Dl` (`sigAdm_of_rosserAdm`, `rosserAdm_of_sigAdm`); with
+  these, pointwise on sets `T` of large primes, **`c⁺(sig T) ⩽ λ⁺_D(T) + 1_{Bdry₁}(T)`** and
+  **`c⁻(sig T) ⩾ λ⁻_D(T) − 1_{Bdry₀}(T)`**, where `λ^±_D` are Rosser's weights at level `D`
+  (`rosserUpper D`, `rosserLower D`). *This is where the `(1 + η)` relaxation of Brief 105's even
+  step enters*: the permissive terms use level `D` on the endpoints, which gives Rosser's
+  condition only at level `D^{1+η}`; the strict terms use `D^{1/(1+η)}`; the relaxation is
+  exactly the width `D^{1/θ}` to `D^θ` of the shell. It enters nowhere else.
+- *The shell.* `T ∈ Bdry_k` forces a tested `q ∈ T` with
+  `D^{1/θ} ⩽ (∏_{r ∈ T, r > q} r)·q³ < D^θ`; the source's classes C and D are the two halves
+  `[D^{1/θ}, D)` and `[D, D^θ)` of this shell.
+- *The comparison with `V`.* The source normalises by `V(z)` through Lemma 4 and a ratio
+  `V(u)/V(z)`; here `Vb P δ z = Vb P_small δ u · Vb P_large δ z` exactly (`P` splits at `u`),
+  and the large-prime main term is bounded by the project's `rosserG_upper_le` and
+  `rosserG_lower_ge` applied to `P_large` (the dimension hypothesis transfers to `P_large` and to
+  `P_small`, with the same constant).
+
+**Where `η = ε⁹` and the grid enter.** Only through the width of the shell: its logarithmic width
+over `3 log u = 3ε² log D` is `ρ = (θ − 1/θ)/(3ε²) ⩽ 2η/(3ε²) = (2/3)ε⁷`, the source's `ε⁷` in the
+display before (33). The number of boxes and the signatures do not enter the main term at all
+(they enter the remainder, §60: at most `exp(8ε⁻³)` signatures).
+
+**The error form to be proved.** The project's dimension hypothesis is
+`hdim_{ε₁}: V(u') ⩽ (1 + ε₁)(log v/log u')V(v)` for `1 < u' ⩽ v`, `0 ⩽ ε₁ ⩽ 1/150`
+(`LinearSieveMain.rosserG_upper_le`). **Deviation from the brief's target `(log D)^{−c}`:** the
+statements keep `ε₁` as an explicit parameter instead of converting it to `(log D)^{−c}`. The
+two small quantities are then independent, and the error is
+`E(ε, ε₁) = 29600·ε₁ + C₁ε + C₂ε⁻⁶ε₁` with explicit `C₁`, `C₂` (fixed when the proof is
+written). The conversion is a statement about the density, recorded where it is used (Brief 108):
+for `δ(p) = 1/(p − 1)`, Mertens gives `hdim_{ε₁}` on `[D^{ε²}, ∞)` with `ε₁ ≪ 1/(ε² log D)`. This
+satisfies the downstream need: for every `η₀ > 0` there are `ε` and `ε₁₀` with
+`E(ε, ε₁) ⩽ η₀` for all `ε₁ ⩽ ε₁₀` (`boxMainError_small`). No hypothesis beyond `hdim` is needed:
+Iwaniec's (2) (the bound `L` on prime powers) concerns non-squarefree moduli, which sets of
+primes exclude, so class A has no counterpart.
+
+**The proof, in the order of the Lean.** (1) the pointwise comparison above; (2) the mass of
+`Bdry_k` over the large primes `P_large` is at most `Π_L²·(ε₁ + ρ + ε₁ρ)` with
+`Π_L = ∏_{p ∈ P_large}(1 + δ p) ⩽ 1/Vb P_large δ z`: the factorisation `T = M ∪ {q} ∪ N` with
+the window sum `Σ_{q: lo ⩽ m q³ < hi} δ(q) ⩽ V(a)/V(b) − 1` by `sum_delta_Vb`; (3) the sum over
+`S ⊆ P` splits over `P_large × P_small`, the small part giving
+`Σ_U φ^±(U)∏δ = V_small(1 + O(e^{−1/ε} + ε₁))` by `rosserG_upper_le`, `rosserG_lower_ge` at
+`s = 1/ε`, `abs_FF_sub_one_le_exp`, `abs_ff_sub_one_le_exp`, and
+`c·Σφ^{sgn c} ⩽ c·V_small + |c|·V_small·e`; (4) combine.
