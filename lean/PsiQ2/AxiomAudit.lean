@@ -174,6 +174,8 @@ import PsiQ2.Audit.ObligationAuditBrief100
 import PsiQ2.Audit.ObligationAuditBrief102
 import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
 import PsiQ2.SophieGermain.LowerBound.IwaniecSplit
+import PsiQ2.SophieGermain.LowerBound.IwaniecMain
+import PsiQ2.SophieGermain.LowerBound.IwaniecSieve
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -5524,3 +5526,80 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.IwaniecSplit.sq_le_of_lt
 #print axioms PsiQ2.IwaniecSplit.boxedRemainder_eq_sum_bilinear
 #print axioms PsiQ2.IwaniecSplit.boxedRemainderLower_eq_sum_bilinear
+#print axioms PsiQ2.IwaniecMain.rosserAdm_mono_level
+#print axioms PsiQ2.IwaniecMain.Bdry
+#print axioms PsiQ2.IwaniecMain.Bdry_shell
+#print axioms PsiQ2.IwaniecMain.rpow_inv_le
+#print axioms PsiQ2.IwaniecMain.le_rpow_theta
+#print axioms PsiQ2.IwaniecMain.rpow_theta_inv
+#print axioms PsiQ2.IwaniecMain.boxLam_upper_le
+#print axioms PsiQ2.IwaniecMain.boxLam_lower_ge
+#print axioms PsiQ2.IwaniecMain.ShellP
+#print axioms PsiQ2.IwaniecMain.Bdry_shellP
+#print axioms PsiQ2.IwaniecMain.window_sum_le
+#print axioms PsiQ2.IwaniecMain.shellRho
+#print axioms PsiQ2.IwaniecMain.shellRho_nonneg
+#print axioms PsiQ2.IwaniecMain.shell_window_sum_le
+#print axioms PsiQ2.IwaniecMain.split_at
+#print axioms PsiQ2.IwaniecMain.split_at_notMem
+#print axioms PsiQ2.IwaniecMain.split_at_disjoint
+#print axioms PsiQ2.IwaniecMain.prod_split_at
+#print axioms PsiQ2.IwaniecMain.shell_mass_le
+#print axioms PsiQ2.IwaniecMain.sum_powerset_union
+#print axioms PsiQ2.IwaniecMain.Vb_union
+#print axioms PsiQ2.IwaniecMain.large_small_disjoint
+#print axioms PsiQ2.IwaniecMain.large_small_union
+#print axioms PsiQ2.IwaniecMain.Vb_small_of_le
+#print axioms PsiQ2.IwaniecMain.Vb_large_of_lt
+#print axioms PsiQ2.IwaniecMain.Vb_small_of_ge
+#print axioms PsiQ2.IwaniecMain.Vb_split_P
+#print axioms PsiQ2.IwaniecMain.small_prod_pos
+#print axioms PsiQ2.IwaniecMain.ratio_ge_one
+#print axioms PsiQ2.IwaniecMain.hdim_large
+#print axioms PsiQ2.IwaniecMain.hdim_small
+#print axioms PsiQ2.IwaniecMain.largePart_union
+#print axioms PsiQ2.IwaniecMain.smallPart_union
+#print axioms PsiQ2.IwaniecMain.disjoint_large_small
+#print axioms PsiQ2.IwaniecMain.mem_largePart_ge
+#print axioms PsiQ2.IwaniecMain.mem_smallPart_lt
+#print axioms PsiQ2.IwaniecMain.inner_upper
+#print axioms PsiQ2.IwaniecMain.inner_lower
+#print axioms PsiQ2.IwaniecMain.sign_bound_upper
+#print axioms PsiQ2.IwaniecMain.sign_bound_lower
+#print axioms PsiQ2.IwaniecMain.shellW
+#print axioms PsiQ2.IwaniecMain.one_lt_gridPt_zero
+#print axioms PsiQ2.IwaniecMain.prod_nonneg_of_subset
+#print axioms PsiQ2.IwaniecMain.boundary_mass_le
+#print axioms PsiQ2.IwaniecMain.sum_prod_eq
+#print axioms PsiQ2.IwaniecMain.boxUpperMain_abstract
+#print axioms PsiQ2.IwaniecMain.boxLowerMain_abstract
+#print axioms PsiQ2.IwaniecMain.shellRho_le
+#print axioms PsiQ2.IwaniecMain.shellW_le
+#print axioms PsiQ2.IwaniecMain.smallErr
+#print axioms PsiQ2.IwaniecMain.smallErr_nonneg
+#print axioms PsiQ2.IwaniecMain.small_level_ratio
+#print axioms PsiQ2.IwaniecMain.decay_at_inv
+#print axioms PsiQ2.IwaniecMain.three_le_inv
+#print axioms PsiQ2.IwaniecMain.FF_near
+#print axioms PsiQ2.IwaniecMain.ff_near
+#print axioms PsiQ2.IwaniecMain.small_prod_nonneg
+#print axioms PsiQ2.IwaniecMain.small_bounds
+#print axioms PsiQ2.IwaniecMain.exp_neg_inv_le
+#print axioms PsiQ2.IwaniecMain.boxMainErr
+#print axioms PsiQ2.IwaniecMain.err_le
+#print axioms PsiQ2.IwaniecMain.Vb_large_prod
+#print axioms PsiQ2.IwaniecMain.Vb_small_prod
+#print axioms PsiQ2.IwaniecMain.Vb_factor
+#print axioms PsiQ2.IwaniecMain.large_lower
+#print axioms PsiQ2.IwaniecMain.pi_mul_V_le_one
+#print axioms PsiQ2.IwaniecMain.pi_le
+#print axioms PsiQ2.IwaniecMain.shellW_nonneg
+#print axioms PsiQ2.IwaniecMain.boxUpperMain_le
+#print axioms PsiQ2.IwaniecMain.boxLowerMain_ge
+#print axioms PsiQ2.IwaniecMain.boxMainError_small
+#print axioms PsiQ2.IwaniecSieve.msLogWeightSum_nonneg
+#print axioms PsiQ2.IwaniecSieve.gInst_unit
+#print axioms PsiQ2.IwaniecSieve.seqA_nonneg
+#print axioms PsiQ2.IwaniecSieve.two_le_ratio
+#print axioms PsiQ2.IwaniecSieve.iwaniecSieve_upper
+#print axioms PsiQ2.IwaniecSieve.iwaniecSieve_lower
