@@ -187,6 +187,45 @@ inequality half, and Corollary B's inequality content (the uniform numerals
 `85/301` at `q = 3` and `337/2101` at `q > 3`) — unconditional, standard
 axioms. No equality content at `q > 3` is in scope anywhere.
 
+`General/HLM711Arithmetic.lean` is the arithmetic certificate layer of
+gt-brief-07 (the `7/11` theorem of arXiv:1610.03669): Lemma 2.1 — the
+totient ratio bound `totient_ge_minFac_sub_one_div_maxPrimeFac_mul` — the
+`psiC` product-ratio machinery, the `1/(r+1)` power-ratio certificates, the
+`p = 2`/`p = 3` certificates consumed by the case analysis, and the numerals
+(`psiC_four`, `psi_klein`, `hlmF_two`).
+
+`General/HLM711Structural.lean` is the structural glue of gt-brief-07: the
+parity-free small-index Sylow normality machine
+(`sylow_normal_of_index_lt_prime`), the strict packaging of the Lemma 2.2(5)
+sum comparison, and the Schur–Zassenhaus coprime-complement extraction with
+its ratio descent/conversion chain.
+
+`General/HLM711Theorem3.lean` is Theorem 3 of arXiv:1610.03669:
+`hlm711_theorem3` — a non-cyclic group of odd order with smallest prime
+divisor `q` satisfies the strict bound `psiRatio < 1/(q−1)` — proved by
+strong induction on the cardinality, the centralizer dichotomy closing
+through the strict decomposition. Unconditional, standard axioms.
+
+`General/HLM711Theorem1.lean` is Theorem 1 of arXiv:1610.03669 — the exact
+upper bound — plus Proposition 2: `hlm711_theorem1` — every non-cyclic
+finite group satisfies `psiRatio ≤ 7/11` — and `hlm711_proposition2`, the
+attainment of the bound by the `C_{2k} × C₂` family at odd `k` (attainment
+only; no equality classification exists in the source and none is claimed).
+The proof is the case analysis on the largest prime divisor `p`: `p = 2`
+through the prime-power machinery, `p = 3` through the cyclic-Sylow-3
+construction with the direct-product, index-2, and index-3 subcases, and
+`p ≥ 5` through the strict quotient descent to the coprime complement,
+closing by strong induction on the cardinality. Unconditional, standard
+axioms.
+
+`General/Thm9Assembly.lean` is the payoff assembly of gt-brief-07:
+`thm9Statement_proved : Thm9Statement` — the unscoped Theorem-9 inequality
+of [4] for **all** finite groups, by the `minFac` case split: the even case
+rewrites through `hlmF_two` and applies the `7/11` theorem, the odd case is
+the frozen `thm9StatementOdd_proved` verbatim. Unconditional, standard
+axioms. This discharges the track's last honesty gap — the `q = 2` case of
+[4]'s Theorem 9 is machine-checked rather than cited.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles

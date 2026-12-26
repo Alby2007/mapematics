@@ -1,5 +1,25 @@
 # The exact-upper-bound paper (the `7/11` theorem) — extraction and consumption map
 
+
+> **Status note (2026-12-26, gt-brief-07).** The §5.6 gap list is
+> **discharged in full**. Every named gap is machine-checked, unconditional
+> (standard axioms only): `hlm711_theorem3` (Theorem 3) and
+> `hlm711_theorem1` (Theorem 1, the `7/11` theorem) in
+> `lean/PsiQ2/General/HLM711Theorem3.lean` and
+> `lean/PsiQ2/General/HLM711Theorem1.lean`; `hlm711_proposition2`
+> (attainment) in the same module as Theorem 1;
+> `totient_ge_minFac_sub_one_div_maxPrimeFac_mul` (Lemma 2.1) in
+> `lean/PsiQ2/General/HLM711Arithmetic.lean`;
+> `sylow_normal_of_index_lt_prime` (the parity-free reassembly) and the strict packaging in
+> `lean/PsiQ2/General/HLM711Structural.lean`. The costed payoff,
+> `thm9Statement_proved : Thm9Statement`, is machine-checked in
+> `lean/PsiQ2/General/Thm9Assembly.lean` — the unscoped Theorem-9
+> inequality for all finite groups. The extraction's central findings were
+> confirmed in implementation: the core is externality-free (no
+> conditionalization anywhere), the parity audit is clean, and the residual
+> cost was certificate-grade rational arithmetic of the predicted character.
+> The note is additive; the extraction below is unchanged.
+
 **gt-brief-06, 2026-12-25. The group-theory track's second living extraction
 document, and the first extraction of the post-mission completeness
 programme.** This document extracts, at the completeness standard of

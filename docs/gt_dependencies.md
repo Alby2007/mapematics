@@ -1,5 +1,20 @@
 # The two unformalised dependencies of Corollary 2 — extraction and consumption map
 
+> **Status note (2026-12-26, gt-brief-07).** The `q = 2` case of [4]'s
+> Theorem 9 — the one case this document's extraction deliberately left out
+> of scope, because it passes through the exact-upper-bound paper — is
+> **discharged**: `thm9Statement_proved : Thm9Statement`, the unscoped
+> Theorem-9 inequality for **all** finite groups, is machine-checked in
+> `lean/PsiQ2/General/Thm9Assembly.lean`, unconditional, with axiom audit
+> exactly `[propext, Classical.choice, Quot.sound]`. The assembly is the
+> `minFac` case split this document predicted: the even case rewrites
+> through `hlmF 2 = 7/11` and applies `hlm711_theorem1` — Theorem 1 of
+> arXiv:1610.03669, machine-checked in gt-brief-07 — and the odd case is the
+> frozen `thm9StatementOdd_proved` verbatim. **The track's last known
+> honesty gap is closed**: no part of the project's consumption of [4] rests
+> on a cited-but-unformalized input any longer. The note is additive; the
+> extraction below is unchanged.
+
 > **Status note (2026-12-25, gt-brief-04).** Corollary 2 is **assembled**:
 > `HlmCorollary2Statement` — both halves of the project paper's headline
 > corollary — is machine-checked as `hlmCorollary2Statement_proved` in

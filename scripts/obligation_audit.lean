@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditGt05
+import PsiQ2.Audit.ObligationAuditGt07
 
 /-!
 Runs the Brief 68 obligation audit, extended in Brief 69 to the headline
@@ -14,11 +14,12 @@ theorems of `Audit/ObligationAuditLater.lean` and in Brief 70 to those of
 `Audit/ObligationAuditBrief78.lean`, in Brief 79 to those of
 `Audit/ObligationAuditBrief79.lean`, in Brief 80 to those of
 `Audit/ObligationAuditBrief80.lean` and in gt-brief-02 to the odd-order
-Herzog–Longobardi–Maj headline of `Audit/ObligationAuditGt02.lean`. From the `lean/` directory:
+Herzog–Longobardi–Maj headline of `Audit/ObligationAuditGt02.lean`,
+through gt-brief-07 to the `7/11` headlines of `Audit/ObligationAuditGt07.lean`. From the `lean/` directory:
 
     lake env lean ../scripts/obligation_audit.lean
 
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_gt05
+#obligation_audit_gt07
