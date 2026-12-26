@@ -1,5 +1,6 @@
 import PsiQ2.SophieGermain.LowerBound.IwaniecSieve
 import PsiQ2.SophieGermain.LowerBound.ChenMainTermsGen
+import PsiQ2.SophieGermain.LowerBound.ChenDyadic8
 
 /-!
 # Iwaniec's sieve for `{2p + 1}` with the small primes removed (Brief 108, WS1–WS3)
@@ -16,7 +17,7 @@ namespace PsiQ2
 namespace IwaniecInstance
 
 open Finset IwaniecWeights IwaniecSplit IwaniecMain ChenMainTerms ChenPositiveCount
-  WellFactorableHyp
+  WellFactorableHyp MertensPowerRange ChenParamsGen
 
 /-! ### The coefficients `ã_k = s·a_{k/t}` for `t ∣ k` -/
 
@@ -362,6 +363,244 @@ theorem presift_sieve_lower (x : ℕ) {z w M N D ε e1 : ℝ} {PL Q₀ : Finset 
   rw [← hrem]
   have := mul_le_mul_of_nonneg_left hmain (mul_nonneg hX hVQ.le)
   linarith
+
+/-! ### WS2: lengths, monotonicity, and the choice of `ε` -/
+
+/-- `IwaniecCoeff` is monotone in the length. -/
+theorem iwaniecCoeff_mono {z : ℝ} {M M' : ℕ} {a : ℕ → ℝ} (h : IwaniecCoeff z M a)
+    (hM : M ≤ M') : IwaniecCoeff z M' a := fun m =>
+  ⟨(h m).1, fun hne =>
+    let ⟨h1, h2, h3, h4⟩ := (h m).2 hne
+    ⟨h1, lt_of_lt_of_le h2 hM, h3, h4⟩⟩
+
+/-- A bilinear form over longer ranges equals the form over the supports' ranges, when the
+coefficients vanish beyond them. -/
+theorem bilinearRemainder_extend (x : ℕ) {M M' N N' : ℕ} {a b : ℕ → ℝ}
+    (ha : ∀ m, a m ≠ 0 → m < M) (hb : ∀ n, b n ≠ 0 → n < N) (hM : M ≤ M') (hN : N ≤ N') :
+    bilinearRemainder x M' N' a b = bilinearRemainder x M N a b := by
+  unfold bilinearRemainder
+  have hinner : ∀ m : ℕ, ∑ n ∈ (range N').filter (fun n => Nat.Coprime m n),
+      a m * b n * msRemainder x (m * n) =
+      ∑ n ∈ (range N).filter (fun n => Nat.Coprime m n), a m * b n * msRemainder x (m * n) := by
+    intro m
+    symm
+    refine sum_subset (filter_subset_filter _ (range_subset_range.mpr hN)) fun n hn hn' => ?_
+    have : b n = 0 := by
+      by_contra hne
+      exact hn' (mem_filter.mpr ⟨mem_range.mpr (hb n hne), (mem_filter.mp hn).2⟩)
+    rw [this]; simp
+  rw [sum_congr rfl fun m _ => hinner m]
+  symm
+  refine sum_subset (range_subset_range.mpr hM) fun m hm hm' => ?_
+  have : a m = 0 := by
+    by_contra hne
+    exact hm' (mem_range.mpr (ha m hne))
+  refine sum_eq_zero fun n _ => ?_
+  rw [this]; simp
+
+/-- **`boxMainError_small` with a cap on `ε`**: the same statement, with `ε ⩽ c` for any `c > 0`
+(the proof of `boxMainError_small` with `ε` replaced by `min(ε, c)`). -/
+theorem boxMainError_small_cap {η₀ c : ℝ} (hη₀ : 0 < η₀) (hc : 0 < c) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 3 ∧ ε ≤ c ∧ ∃ e10 : ℝ, 0 < e10 ∧ e10 ≤ 1 / 150 ∧
+      ∀ e1 : ℝ, 0 ≤ e1 → e1 ≤ e10 → boxMainErr ε e1 ≤ η₀ := by
+  have hc0 := LinearSieveFF.cDecay_pos
+  set A : ℝ := 8 + 1440 * LinearSieveFF.cDecay with hA
+  have hA0 : 0 < A := by rw [hA]; positivity
+  set ε : ℝ := min (min (1 / 3) c) (η₀ / (2 * A)) with hε
+  have hε0 : 0 < ε := lt_min (lt_min (by norm_num) hc) (by positivity)
+  have hε3 : ε ≤ 1 / 3 := (min_le_left _ _).trans (min_le_left _ _)
+  have hεc : ε ≤ c := (min_le_left _ _).trans (min_le_right _ _)
+  have hεA : ε ≤ η₀ / (2 * A) := min_le_right _ _
+  have hAε : A * ε ≤ η₀ / 2 := by
+    calc A * ε ≤ A * (η₀ / (2 * A)) := mul_le_mul_of_nonneg_left hεA hA0.le
+      _ = η₀ / 2 := by field_simp
+  set M : ℝ := 29600 + 16 / ε ^ 6 + 118400 / ε ^ 4 with hM
+  have hM0 : 0 < M := by rw [hM]; positivity
+  refine ⟨ε, hε0, hε3, hεc, min (1 / 150) (η₀ / 2 / M), lt_min (by norm_num) (by positivity),
+    min_le_left _ _, fun e1 he1 he1' => ?_⟩
+  have h1 : e1 ≤ η₀ / 2 / M := he1'.trans (min_le_right _ _)
+  have h2 : e1 * M ≤ η₀ / 2 := by
+    calc e1 * M ≤ η₀ / 2 / M * M := mul_le_mul_of_nonneg_right h1 hM0.le
+      _ = η₀ / 2 := by field_simp
+  have h3 : 8 * ε + 1440 * LinearSieveFF.cDecay * ε ^ 2 ≤ A * ε := by
+    rw [hA]
+    have : ε ^ 2 ≤ ε := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left this (by positivity : (0 : ℝ) ≤ 1440 * LinearSieveFF.cDecay)]
+  unfold boxMainErr
+  linarith
+
+/-- **The exponent split** (WS2): real numbers `m₁, n₁ ⩾ 0` with `m₁ + n₁ = θ'`,
+`θ'ε + m₁(1+η) ⩽ μ − κ` and `n₁(1+η) ⩽ ν − κ'`, provided the sum of the slacks fits. -/
+theorem exists_split_exponents {θ' ε η μ ν κ κ' : ℝ} (hθ : 0 < θ') (hε : 0 ≤ ε) (hη : 0 ≤ η)
+    (hκ : 0 ≤ κ) (hκ' : 0 ≤ κ') (hν : κ' ≤ ν) (hμ : κ + θ' * ε ≤ μ)
+    (hsum : κ + κ' + θ' * (ε + η) ≤ μ + ν - θ') :
+    ∃ m₁ n₁ : ℝ, 0 ≤ m₁ ∧ 0 ≤ n₁ ∧ m₁ + n₁ = θ' ∧ θ' * ε + m₁ * (1 + η) ≤ μ - κ ∧
+      n₁ * (1 + η) ≤ ν - κ' := by
+  have h1η : 0 < 1 + η := by linarith
+  set u : ℝ := (μ - κ - θ' * ε) / (1 + η) with hu
+  have hu0 : 0 ≤ u := div_nonneg (by linarith) h1η.le
+  have hu1 : u * (1 + η) = μ - κ - θ' * ε := by rw [hu]; field_simp
+  refine ⟨min θ' u, θ' - min θ' u, le_min hθ.le hu0, by linarith [min_le_left θ' u], by ring, ?_, ?_⟩
+  · have : min θ' u * (1 + η) ≤ u * (1 + η) :=
+      mul_le_mul_of_nonneg_right (min_le_right _ _) h1η.le
+    linarith
+  · rcases le_total θ' u with h | h
+    · rw [min_eq_left h]; simp; linarith
+    · rw [min_eq_right h]
+      have : (θ' - u) * (1 + η) = θ' * (1 + η) - (μ - κ - θ' * ε) := by rw [sub_mul, hu1]
+      rw [this]; nlinarith
+
+/-! ### WS2: the lengths at `D = x^θ'`, `M = x^m₁`, `N = x^n₁` -/
+
+open Filter in
+/-- The length bounds: `lenM ⩽ D^ε M^{1+η} + 1` and `lenN ⩽ N^{1+η} + 1`. -/
+theorem lenM_le_real {D ε M : ℝ} (hD : 0 ≤ D) (hM : 0 ≤ M) :
+    (lenM D ε M : ℝ) ≤ D ^ ε * M ^ (1 + eta ε) + 1 := by
+  unfold lenM
+  push_cast
+  have := Nat.floor_le (mul_nonneg (Real.rpow_nonneg hD ε) (Real.rpow_nonneg hM (1 + eta ε)))
+  linarith
+
+theorem lenN_le_real {ε N : ℝ} (hN : 0 ≤ N) : (lenN ε N : ℝ) ≤ N ^ (1 + eta ε) + 1 := by
+  unfold lenN
+  push_cast
+  have := Nat.floor_le (Real.rpow_nonneg hN (1 + eta ε))
+  linarith
+
+theorem lenM_pow_le (x : ℕ) (hx : 1 ≤ x) (θ' m₁ ε : ℝ) :
+    (lenM ((x : ℝ) ^ θ') ε ((x : ℝ) ^ m₁) : ℝ) ≤
+      (x : ℝ) ^ (θ' * ε + m₁ * (1 + eta ε)) + 1 := by
+  have hx0 : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  have hxp : (0 : ℝ) < x := by exact_mod_cast hx
+  refine (lenM_le_real (Real.rpow_nonneg hx0 _) (Real.rpow_nonneg hx0 _)).trans ?_
+  rw [← Real.rpow_mul hx0, ← Real.rpow_mul hx0, ← Real.rpow_add hxp]
+
+theorem lenN_pow_le (x : ℕ) (hx : 1 ≤ x) (n₁ ε : ℝ) :
+    (lenN ε ((x : ℝ) ^ n₁) : ℝ) ≤ (x : ℝ) ^ (n₁ * (1 + eta ε)) + 1 := by
+  have hx0 : (0 : ℝ) ≤ x := Nat.cast_nonneg x
+  refine (lenN_le_real (Real.rpow_nonneg hx0 _)).trans ?_
+  rw [← Real.rpow_mul hx0]
+
+open Filter in
+/-- For `c ⩾ 1`, `a ⩽ μ − κ`, `0 < κ ⩽ μ`: eventually `c·(x^a + 1) ⩽ x^μ`. -/
+theorem eventually_len_le {c a μ κ : ℝ} (hc : 1 ≤ c) (hκ : 0 < κ) (hκμ : κ ≤ μ)
+    (ha : a ≤ μ - κ) : ∀ᶠ x : ℕ in atTop, c * ((x : ℝ) ^ a + 1) ≤ (x : ℝ) ^ μ := by
+  have hlim : Tendsto (fun x : ℕ => (x : ℝ) ^ κ) atTop atTop :=
+    (tendsto_rpow_atTop hκ).comp tendsto_natCast_atTop_atTop
+  filter_upwards [hlim.eventually_ge_atTop (2 * c), eventually_ge_atTop 1] with x hx hx1
+  have hx1r : (1 : ℝ) ≤ x := by exact_mod_cast hx1
+  have hxp : (0 : ℝ) < x := by linarith
+  have hy1 : (1 : ℝ) ≤ (x : ℝ) ^ (μ - κ) := Real.one_le_rpow hx1r (by linarith)
+  have hay : (x : ℝ) ^ a ≤ (x : ℝ) ^ (μ - κ) := Real.rpow_le_rpow_of_exponent_le hx1r ha
+  have hxm : (x : ℝ) ^ μ = (x : ℝ) ^ κ * (x : ℝ) ^ (μ - κ) := by
+    rw [← Real.rpow_add hxp]; congr 1; ring
+  rw [hxm]
+  nlinarith [mul_le_mul_of_nonneg_right hx (by linarith : (0 : ℝ) ≤ (x : ℝ) ^ (μ - κ))]
+
+/-! ### WS3: the remainder bounded by `H` -/
+
+/-- **The remainder of the pre-sifted boxed sieve, bounded by `H`** (WS3): given the bound `B` of
+`wellFactorableLevel_obligation` at the lengths `splitM x μ`, `splitN x θ ε_H μ` (hypothesis
+`hHx`, the instance of `H` at this `x` and `z`; `H` is **not** assumed in this file), and the
+lengths fitting (`(∏Q₀)·lenM ⩽ splitM`, `lenN ⩽ splitN`), the sum of the bilinear forms is at most
+`(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}·2^{|Q₀|}·B`. -/
+theorem presift_remainder_le (x : ℕ) {z w M N D ε : ℝ} {PL Q₀ : Finset ℕ} {Mh Nh : ℕ} {B : ℝ}
+    (hD : 1 < D) (hε : 0 < ε) (hε1 : ε ≤ 1)
+    (hPL : ∀ p ∈ PL, p.Prime ∧ p ≠ 2 ∧ (p : ℝ) < z ∧ w ≤ (p : ℝ))
+    (hQ : ∀ p ∈ Q₀, p.Prime ∧ p ≠ 2 ∧ (p : ℝ) < w) (hwz : w ≤ z) (hzD : z ^ 2 ≤ D)
+    (hM : 1 ≤ M) (hN : 1 ≤ N) (hMN : D ≤ M * N)
+    (hlenM : (∏ p ∈ Q₀, p) * lenM D ε M ≤ Mh) (hlenN : lenN ε N ≤ Nh) (hB : 0 ≤ B)
+    (hHx : ∀ a b : ℕ → ℝ, IwaniecCoeff z Mh a → IwaniecCoeff z Nh b →
+      |bilinearRemainder x Mh Nh a b| ≤ B) :
+    |∑ σ ∈ sigSet D ε PL, ∑ T ∈ Q₀.powerset,
+        bilinearRemainder x ((∏ p ∈ Q₀, p) * lenM D ε M) (lenN ε N)
+          (shiftCoef (∏ p ∈ T, p) ((-1 : ℝ) ^ T.card) (coefA D ε M N PL (lamLow D ε) σ))
+          (coefB D ε M N PL σ)| ≤
+      ((⌊1 / ε ^ 11⌋₊ + 2) ^ ⌊1 / ε ^ 2⌋₊ : ℕ) * (2 ^ Q₀.card : ℕ) * B := by
+  obtain ⟨-, hcoef, hcard⟩ := presift_remainder_eq x hD hε hε1 hPL hQ hwz hzD hM hN hMN
+  have hterm : ∀ σ ∈ sigSet D ε PL, ∀ T ∈ Q₀.powerset,
+      |bilinearRemainder x ((∏ p ∈ Q₀, p) * lenM D ε M) (lenN ε N)
+          (shiftCoef (∏ p ∈ T, p) ((-1 : ℝ) ^ T.card) (coefA D ε M N PL (lamLow D ε) σ))
+          (coefB D ε M N PL σ)| ≤ B := by
+    intro σ hσ T hT
+    obtain ⟨ha, hb⟩ := hcoef σ hσ T hT
+    rw [bilinearRemainder_extend x (M := (∏ p ∈ Q₀, p) * lenM D ε M) (N := lenN ε N)
+      (M' := Mh) (N' := Nh) (fun m hm => ((ha m).2 hm).2.1) (fun n hn => ((hb n).2 hn).2.1)
+      hlenM hlenN |>.symm]
+    exact hHx _ _ (iwaniecCoeff_mono ha hlenM) (iwaniecCoeff_mono hb hlenN)
+  calc _ ≤ ∑ σ ∈ sigSet D ε PL, |∑ T ∈ Q₀.powerset, _| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ σ ∈ sigSet D ε PL, ∑ T ∈ Q₀.powerset, B := by
+        refine sum_le_sum fun σ hσ => (abs_sum_le_sum_abs _ _).trans ?_
+        exact sum_le_sum fun T hT => hterm σ hσ T hT
+    _ = ((sigSet D ε PL).card : ℝ) * ((2 ^ Q₀.card : ℕ) : ℝ) * B := by
+        simp only [sum_const, card_powerset, nsmul_eq_mul]
+        push_cast; ring
+    _ ≤ _ := by
+        refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by positivity)) hB
+        exact_mod_cast hcard
+
+/-! ### WS2/WS3: the eventual statements -/
+
+open Filter in
+/-- **The lengths fit `H`'s lengths** (WS2): for `D = x^θ'`, `M = x^m₁`, `N = x^n₁` with the
+exponent inequalities of `exists_split_exponents` (strict slack `κ, κ' > 0`), eventually
+`cw·lenM ⩽ splitM x μ` and `lenN ⩽ splitN x θ ε_H μ`. -/
+theorem eventually_lengths (cw : ℕ) (hcw : 1 ≤ cw) {θ θ' m₁ n₁ ε μ κ κ' ε_H : ℝ}
+    (hκ : 0 < κ) (hκμ : κ ≤ μ) (hκ' : 0 < κ') (hκ'ν : κ' ≤ θ - ε_H - μ)
+    (ha : θ' * ε + m₁ * (1 + eta ε) ≤ μ - κ) (hb : n₁ * (1 + eta ε) ≤ (θ - ε_H - μ) - κ') :
+    ∀ᶠ x : ℕ in atTop,
+      cw * lenM ((x : ℝ) ^ θ') ε ((x : ℝ) ^ m₁) ≤ splitM x μ ∧
+        lenN ε ((x : ℝ) ^ n₁) ≤ splitN x θ ε_H μ := by
+  have hcw' : (1 : ℝ) ≤ cw := by exact_mod_cast hcw
+  filter_upwards [eventually_len_le hcw' hκ hκμ ha, eventually_len_le (le_refl (1 : ℝ)) hκ' hκ'ν hb,
+    eventually_ge_atTop 1] with x h1 h2 hx
+  constructor
+  · unfold splitM
+    have hle := lenM_pow_le x hx θ' m₁ ε
+    have hc : ((cw * lenM ((x : ℝ) ^ θ') ε ((x : ℝ) ^ m₁) : ℕ) : ℝ) ≤ (x : ℝ) ^ μ := by
+      push_cast
+      calc (cw : ℝ) * (lenM ((x : ℝ) ^ θ') ε ((x : ℝ) ^ m₁) : ℝ)
+          ≤ cw * ((x : ℝ) ^ (θ' * ε + m₁ * (1 + eta ε)) + 1) :=
+            mul_le_mul_of_nonneg_left hle (by positivity)
+        _ ≤ (x : ℝ) ^ μ := h1
+    exact_mod_cast hc.trans (Nat.le_ceil _)
+  · unfold splitN
+    have hle := lenN_pow_le x hx n₁ ε
+    have hc : (lenN ε ((x : ℝ) ^ n₁) : ℝ) ≤ (x : ℝ) ^ (θ - ε_H - μ) := by
+      calc (lenN ε ((x : ℝ) ^ n₁) : ℝ) ≤ (x : ℝ) ^ (n₁ * (1 + eta ε)) + 1 := hle
+        _ = 1 * ((x : ℝ) ^ (n₁ * (1 + eta ε)) + 1) := (one_mul _).symm
+        _ ≤ _ := h2
+    exact_mod_cast hc.trans (Nat.le_ceil _)
+
+open Filter in
+/-- **The remainder is small against the main term** (WS3): for constants `K, C ⩾ 0` and
+`η₁ > 0`, `0 < α ⩽ 1`, eventually `K·(C·X₁/(log x)²) ⩽ η₁·(X₁·V₁(x^α))`. From
+`V1_zChenGen_ge`: `V₁(x^α) ⩾ c₀/log x`. -/
+theorem eventually_rem_small {K C η₁ α : ℝ} (hK : 0 ≤ K) (hC : 0 ≤ C) (hη₁ : 0 < η₁)
+    (hα0 : 0 < α) (hα1 : α ≤ 1) :
+    ∀ᶠ x : ℕ in atTop, K * (C * msLogWeightSum x / Real.log x ^ (2 : ℝ)) ≤
+      η₁ * (msLogWeightSum x * V1 (zChenGen α x)) := by
+  have hv := MertensTwoSided.vConst_pos
+  have hlog : Tendsto (fun x : ℕ => Real.log x) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hlog.eventually_ge_atTop (K * C / (η₁ * MertensTwoSided.vConst)),
+    eventually_ge_atTop 2] with x hL hx2
+  have hxr : (2 : ℝ) ≤ x := by exact_mod_cast hx2
+  have hLpos : 0 < Real.log x := Real.log_pos (by linarith)
+  have hX := IwaniecSieve.msLogWeightSum_nonneg x
+  have hV := PsiQ2.ChenDyadic8.V1_zChenGen_ge hα0 hα1 hx2
+  rw [Real.rpow_two]
+  have h1 : K * C ≤ η₁ * MertensTwoSided.vConst * Real.log x := by
+    rw [div_le_iff₀ (by positivity)] at hL; linarith
+  have h2 : K * (C * msLogWeightSum x / Real.log x ^ 2) ≤
+      η₁ * (msLogWeightSum x * (MertensTwoSided.vConst / Real.log x)) := by
+    rw [show K * (C * msLogWeightSum x / Real.log x ^ 2) =
+        (K * C) * msLogWeightSum x / Real.log x ^ 2 by ring,
+      show η₁ * (msLogWeightSum x * (MertensTwoSided.vConst / Real.log x)) =
+        (η₁ * MertensTwoSided.vConst * Real.log x) * msLogWeightSum x / Real.log x ^ 2 by
+          field_simp]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hX) (by positivity)
+  exact h2.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hV hX) hη₁.le)
 
 end IwaniecInstance
 
