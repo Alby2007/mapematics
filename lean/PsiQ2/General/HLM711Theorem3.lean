@@ -933,4 +933,35 @@ theorem hlm711_theorem3 : Hlm711Theorem3Statement := by
   · exact h
   · exact absurd (hlm711_thm3_aux (Fintype.card H) (le_refl _) h) hnc
 
+/-- **Corollary 4 of Herzog–Longobardi–Maj** (remark level): a non-cyclic
+group of odd order satisfies `psiRatio < 1/2` — Theorem 3 at `q ≥ 3`, since
+`1/(q−1) ≤ 1/2`. -/
+theorem hlm711_corollary4 {H : Type u} [Group H] [Fintype H] (hnc : ¬ IsCyclic H)
+    (hodd : ¬ 2 ∣ Fintype.card H) : psiRatio H < 1 / 2 := by
+  have h3 := hlm711_theorem3 (H := H) hnc
+  have hn1 : 1 < Fintype.card H := by
+    have hpos : 0 < Fintype.card H := Fintype.card_pos
+    rcases eq_or_ne (Fintype.card H) 1 with h1 | hne
+    · exfalso
+      obtain ⟨u, hu⟩ := Fintype.card_eq_one_iff.mp h1
+      haveI : Subsingleton H := ⟨fun a b => by rw [hu a, hu b]⟩
+      exact hnc isCyclic_of_subsingleton
+    · omega
+  have hprime := Nat.prime_maxPrimeFac_of_one_lt hn1
+  have hmf2 : (Fintype.card H).minFac ≠ 2 := by
+    intro h2
+    have hdvd : 2 ∣ Fintype.card H := h2 ▸ Nat.minFac_dvd _
+    exact hodd hdvd
+  have hmfge : 3 ≤ (Fintype.card H).minFac := by
+    have h2 := (Nat.minFac_prime (by omega : Fintype.card H ≠ 1)).two_le
+    omega
+  have hbound : 1 / (((Fintype.card H).minFac : ℚ) - 1) ≤ 1 / 2 := by
+    have hmfq : (3 : ℚ) ≤ (Fintype.card H).minFac := by exact_mod_cast hmfge
+    have hpos2 : (0 : ℚ) < 2 := by norm_num
+    have hposmf : (0 : ℚ) < ((Fintype.card H).minFac : ℚ) - 1 := by linarith
+    have : (2 : ℚ) ≤ ((Fintype.card H).minFac : ℚ) - 1 := by linarith
+    exact one_div_le_one_div_of_le hpos2 this
+  linarith
+
+
 end PsiQ2
