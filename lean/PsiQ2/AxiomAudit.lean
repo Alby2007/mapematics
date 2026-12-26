@@ -176,6 +176,8 @@ import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
 import PsiQ2.SophieGermain.LowerBound.IwaniecSplit
 import PsiQ2.SophieGermain.LowerBound.IwaniecMain
 import PsiQ2.SophieGermain.LowerBound.IwaniecSieve
+import PsiQ2.SophieGermain.LowerBound.IwaniecInstance
+import PsiQ2.SophieGermain.LowerBound.ChenMainTermsWF
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -5603,3 +5605,32 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.IwaniecSieve.two_le_ratio
 #print axioms PsiQ2.IwaniecSieve.iwaniecSieve_upper
 #print axioms PsiQ2.IwaniecSieve.iwaniecSieve_lower
+#print axioms PsiQ2.IwaniecInstance.shiftCoef
+#print axioms PsiQ2.IwaniecInstance.shiftCoef_iwaniecCoeff
+#print axioms PsiQ2.IwaniecInstance.coefA_support
+#print axioms PsiQ2.IwaniecInstance.coefB_support
+#print axioms PsiQ2.IwaniecInstance.primeFactor_ge
+#print axioms PsiQ2.IwaniecInstance.coprime_of_lt_ge
+#print axioms PsiQ2.IwaniecInstance.bilinear_shift
+#print axioms PsiQ2.IwaniecInstance.remainder_presift
+#print axioms PsiQ2.IwaniecInstance.presift_nonneg
+#print axioms PsiQ2.IwaniecInstance.primeFactor_lt
+#print axioms PsiQ2.IwaniecInstance.presift_remainder_eq
+#print axioms PsiQ2.IwaniecInstance.hdim_large_inst
+#print axioms PsiQ2.IwaniecInstance.presift_sieve_lower
+#print axioms PsiQ2.IwaniecInstance.iwaniecCoeff_mono
+#print axioms PsiQ2.IwaniecInstance.bilinearRemainder_extend
+#print axioms PsiQ2.IwaniecInstance.boxMainError_small_cap
+#print axioms PsiQ2.IwaniecInstance.exists_split_exponents
+#print axioms PsiQ2.IwaniecInstance.lenM_le_real
+#print axioms PsiQ2.IwaniecInstance.lenN_le_real
+#print axioms PsiQ2.IwaniecInstance.lenM_pow_le
+#print axioms PsiQ2.IwaniecInstance.lenN_pow_le
+#print axioms PsiQ2.IwaniecInstance.eventually_len_le
+#print axioms PsiQ2.IwaniecInstance.presift_remainder_le
+#print axioms PsiQ2.IwaniecInstance.eventually_lengths
+#print axioms PsiQ2.IwaniecInstance.eventually_rem_small
+#print axioms PsiQ2.ChenMainTermsWF.prod_le_const
+#print axioms PsiQ2.ChenMainTermsWF.wf_pointwise
+#print axioms PsiQ2.ChenMainTermsWF.chenMainGenWF_lower
+#print axioms PsiQ2.ChenMainTermsWF.chenMain311WF_lower
