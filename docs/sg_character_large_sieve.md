@@ -13647,3 +13647,60 @@ at `(3/11, θ_H = 29/50)` the parameters satisfy `s ≈ 2.127 ⩾ 2` and `z² �
 statement is in range and no extension to `z ⩽ D^{1/2}` is needed here; the numerical value of
 `f(s)` at that point and its use belong to Brief 110.
 
+## §63 Brief 108: Iwaniec's sieve applied to `{2p + 1}`, with the remainders bounded by `H`
+
+### §63.0 The plan (WS0, records only; written before any Lean)
+
+**Sources read for this plan** (all in the repository): `IwaniecSieve.lean`, `IwaniecMain.lean`,
+`IwaniecSplit.lean` (the coefficient construction, `lenM`, `lenN`, and the generic
+`boxRemainder_eq_sum_bilinear_gen`, which holds for **any** remainder function `R : ℕ → ℝ`),
+`WellFactorableHyp.lean` (`IwaniecCoeff`, `bilinearRemainder`, `wellFactorableLevel_obligation`),
+`LinearSieveProof.lean` (E1 and E2), `ChenMainTermsGen.lean`. No external source is cited.
+
+**1. The form of the dimension hypothesis.** `boxLowerMain_ge` takes `hdim` for the sifting set
+it is applied to, for all `1 < u ⩽ v`, with parameter `ε₁ ⩽ 1/150`; the reviewer's note (Brief 107
+scoring) is right that for `δ = 1/(p − 1)` this fails with small `ε₁` if small primes are in the
+set, since `Vb(u)/Vb(v) = (log v/log u)(1 + O(1/log u))`. So the boxed sieve is applied to
+`P_large = {p ∈ P1Gen α x : w ⩽ p}`, and the hypothesis is `hdim_of_axiom2` (E2) with
+`C = dimConst`, `ε = ε₁`, `log w = 1 + 6C/ε₁`, `hax2 = axiom2_inst`. Hence `ε₁` is the free
+parameter, `w = wε₁ := exp(1 + 6·dimConst/ε₁)`, and `ε₁ ≈ 6C/log w`, as in `wOf`.
+
+**2. Removing the primes below `w`.** The route is the project's own (E1 of `LinearSieveProof`),
+which is the route the brief expects, so nothing is rebuilt: `smallSeq a Q₀` is `a'`,
+`siftedSum_smallSeq` gives `S(a', P_large) = S(a, Q₀ ∪ P_large)`,
+`sieveRemainder_smallSeq` gives the Axiom 1 identity `r'_{T₀} = Σ_{T ⊆ Q₀} (−1)^{|T|} r_{T₀ ∪ T}` for
+`X' = X·sieveV δ Q₀`, with `Q₀ = {p ∈ P1Gen α x : p < w}`. For `T₀` a set of primes of `P_large`
+(all `⩾ w`, so disjoint from `Q₀`) this is `r'(d) = R'(d) := Σ_{T ⊆ Q₀} (−1)^{|T|}
+msRemainder x (d·∏T)` at `d = ∏T₀` (`sieveRemainder_seqA`). Then
+`boxRemainder_eq_sum_bilinear_gen` with `R = R'` writes the boxed remainder as
+`Σ_σ Σ_m Σ_n coefA·coefB·R'(mn)`. **Absorbing `∏T` into `m`:** fix `σ` and `T ⊆ Q₀`, `t = ∏T`
+(squarefree, odd primes `< w`). The variable `n` is a product of primes of `P_large` (so coprime
+to `t`) and so is `m`; the sequence `ã_k = (−1)^{|T|}·a_{k/t}` for `t ∣ k` and `0` otherwise has
+support in squarefree `k < t·lenM` with odd prime factors below `z` (`t` and `m` are coprime,
+`w < z`), `|ã| ⩽ 1`, and `Coprime(tm, n) ↔ Coprime(m, n)`. So it is `IwaniecCoeff z (P(w)·lenM)`
+with `P(w) = ∏ Q₀ ⩾ t`, **inside the support condition of `IwaniecCoeff`, so no corrected
+obligation is needed**; `H` is applied once per pair `(σ, T)`, at most
+`(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}·2^{|Q₀|}` of them, a constant of `(ε, w)`.
+
+**3. The lengths.** `H` fixes `M_H = ⌈x^μ⌉`, `N_H = ⌈x^{θ − ε_H − μ}⌉` with `μ = μ(ε_H)`. The
+split of the sieve is `M = x^{μ₁}`, `N = x^{ν₁}` at level `D = x^{θ'}` (so `s = θ'/α` exactly, with
+no continuity step), with `μ₁ + ν₁ = θ'` (so `D = MN`) and the strict exponent inequalities
+`(1+η)μ₁ + θ'ε < μ`, `(1+η)ν₁ < θ − ε_H − μ` (with `η = ε⁹`); then
+`P(w)·lenM ⩽ M_H` and `lenN ⩽ N_H` for large `x`. Their sum is
+`θ'(1+η) + θ'ε + ε_H < θ`, possible for small `ε`, `ε_H`, since `θ' < θ`. Shorter supports still
+satisfy `IwaniecCoeff` at the longer lengths, and the sums over the longer ranges agree because
+the coefficients vanish there.
+
+**4. Order of constants.** `θ' < θ`, `α` with `2 ⩽ θ'/α`, and `η` are given. Then:
+`ε_H` from `θ − θ'`; `μ = μ(ε_H)` from `H`; `ε` from `boxMainError_small` capped by `μ`, `θ − θ'`
+and `α`; `e10` from `boxMainError_small`; `ε₁ = min(e10, 1/150)`; `w = exp(1 + 6C/ε₁)`; the
+exponents `μ₁, ν₁`; `A = 2`, then `(C_H, x₀)` from `H`; `K = (⌊ε⁻¹¹⌋+2)^{⌊ε⁻²⌋}·2^{|Q₀|}` (a
+function of `ε`, `w`, and of the set `Q₀`, whose size is at most `w`); finally `x`.
+
+**5. The remainder against the main term.** `X₁·V₁(x^α) ⩾ vConst·X₁/log x` (`V1_zChenGen_ge`),
+so with `A = 2` the remainder `⩽ K·C_H·X₁/(log x)²` is at most `η₁·X₁·V₁(x^α)` for large `x`.
+
+**Honesty frame.** `wellFactorableLevel_obligation θ` is open. Every theorem that uses it has it as
+an explicit premise; the unconditional lemmas have no premise. Nothing here is a count, and nothing
+is evidence for `H` or the Sophie Germain conjecture.
+
