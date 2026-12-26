@@ -13496,6 +13496,29 @@ scoring file's "For Brief 106" item is Brief 107).
 
 ## §62 Brief 107: the main terms of Iwaniec's boxed weights
 
+**Conclusion (Brief 107).** The main terms of the boxed weights are compared with Rosser's,
+unconditionally: for `1 < D`, `0 < ε ⩽ 1/3`, `0 ⩽ ε₁ ⩽ 1/150`, a set `P` of primes below `z` with
+`D^{ε²} ⩽ z` and the project's dimension hypothesis with parameter `ε₁`,
+`Σ_S λ⁺_box(S)∏δ ⩽ V(z)·(F(s) + E)` and `Σ_S λ⁻_box(S)∏δ ⩾ V(z)·(f(s) − E)` (`boxUpperMain_le`
+for `1 ⩽ s`, `boxLowerMain_ge` for `2 ⩽ s`, `s = log D/log z`), with the explicit error
+`E = 8ε + 1440·c·ε² + ε₁(29600 + 16ε⁻⁶ + 118400ε⁻⁴)`, `c` the decay constant of Brief 76
+(`boxMainErr`); `boxMainError_small` makes `E` smaller than any `η₀ > 0`. Compared with the
+source's `E ≪ ε + ε⁻⁸e^{K+L}(log D)^{−1/3}` the dimension error `ε₁` is kept as a parameter, and
+there is no `K, L`: the weights live on sets of primes, so Iwaniec's classes A and B (non-squarefree
+and two primes in one box) do not occur. The `(1+η)` relaxation of the even step enters only as
+the width of one Rosser-admissibility shell `[D^{1/θ}, D^θ)`, `θ = 1 + η`, `η = ε⁹`; its
+logarithmic width over `3 log u` is at most `ε⁷` (`shellRho_le`), and it contributes the `8ε`
+term. Combined with Brief 105 (`IwaniecSieve.lean`): `iwaniecSieve_upper` and
+`iwaniecSieve_lower` bound the sifted sum of `{2p + 1}` above by `X·V(z)(F(s) + E)` plus, and
+below by `X·V(z)(f(s) − E)` plus, a sum over at most `(⌊ε⁻¹¹⌋ + 2)^{⌊ε⁻²⌋}` bilinear remainders
+with `IwaniecCoeff` coefficients at the lengths `lenM`, `lenN`. Everything is unconditional; the
+dimension hypothesis is a premise of the statements. No remainder is bounded
+(`wellFactorableLevel_obligation` stays open and is assumed by no theorem), no count is claimed,
+and nothing here is evidence toward the Sophie Germain conjecture. **What Brief 108 needs:** the
+dimension hypothesis for `δ(p) = 1/(p−1)` with `ε₁ ≪ 1/(ε² log D)` from Mertens; the matching of
+`lenM`, `lenN` with the obligation's `⌈x^μ⌉`, `⌈x^{θ−ε−μ}⌉` (this forces
+`D^{(1+ε)(1+η)} ≲ x^{θ−ε}`); and the bound of the sum of bilinear remainders by the hypothesis `H`.
+
 ### §62.0 The plan of the comparison (WS0, records only; written before any Lean)
 
 **Source.** Iwaniec 1980, §5 (pp. 316–320), read at the page image on 2026-12-26 from the
@@ -13575,3 +13598,52 @@ the window sum `Σ_{q: lo ⩽ m q³ < hi} δ(q) ⩽ V(a)/V(b) − 1` by `sum_del
 `Σ_U φ^±(U)∏δ = V_small(1 + O(e^{−1/ε} + ε₁))` by `rosserG_upper_le`, `rosserG_lower_ge` at
 `s = 1/ε`, `abs_FF_sub_one_le_exp`, `abs_ff_sub_one_le_exp`, and
 `c·Σφ^{sgn c} ⩽ c·V_small + |c|·V_small·e`; (4) combine.
+
+### §62.1 The pointwise comparison and the shell (WS1, `IwaniecMain.lean`)
+
+For a set `T` of primes `⩾ u = D^{ε²}`, the boxed coefficient `c^±(T)` satisfies
+`c⁺(T) ⩽ λ⁺_D(T) + 1_{Bdry₁}(T)` and `c⁻(T) ⩾ λ⁻_D(T) − 1_{Bdry₀}(T)` (`boxLam_upper_le`,
+`boxLam_lower_ge`), where `Bdry_k = {T : rosserAdm (D^θ) k 1 T ∧ ¬ rosserAdm (D^{1/θ}) k 1 T}`
+(`Bdry`). This is Iwaniec's classes C and D in one: a set counted by the boxed weights and not by
+Rosser's has a tested prime `q` with `D^{1/θ} ⩽ m·q³ < D^θ`, `m` the product of the larger primes
+(`Bdry_shell`). The shell mass over the large primes is at most `Π_L²·w` with
+`Π_L = ∏_{p ⩾ u}(1 + δ p)` and `w = (1+ε₁)(1+ρ) − 1` (`shell_mass_le`); the proof factorises
+`T = M ∪ {q} ∪ N` (`split_at`, `prod_split_at`), bounds the window sum over `q` by
+`V(a)/V(b) − 1` through `sum_delta_Vb` and the dimension hypothesis (`shell_window_sum_le`), and
+sums with `∏(1+δ) = Σ_{T}∏δ`. The dimension hypothesis passes to the primes below and above `u`
+with the same `ε₁` (`hdim_small`, `hdim_large`), and `V(z)` factors as `V_large·V_small`
+(`Vb_factor`). The large part satisfies `V_large ⩾ ε²/2` and `Π_L ⩽ 2/ε²` (`large_lower`,
+`pi_le`), from the dimension hypothesis between `u` and `z`.
+
+### §62.2 The main terms (WS2, `IwaniecMain.lean`)
+
+The small primes (below `u`, at level `D^ε`, so `s = 1/ε ⩾ 3`) give
+`G^±_small = V_small(1 ± e)`, `e = 3cε·e^{−1/ε} + 29600ε₁` (`small_bounds`, from
+`rosserG_upper_le`, `rosserG_lower_ge`, `abs_FF_sub_one_le_exp`, `abs_ff_sub_one_le_exp`). The sum
+over `S ⊆ P` splits over `(T, U) ∈ P_large × P_small` (`sum_powerset_union`), and the sign trick
+`c·Σφ^{sgn c} ⩽ c·V + |c|·V·e` (`sign_bound_upper`, `sign_bound_lower`) gives the abstract bounds
+`boxUpperMain_abstract`, `boxLowerMain_abstract`. The comparison with `V(z)·F(s)` uses
+`G⁺_large ⩽ V_large(F(s) + 29600ε₁)` (`rosserG_upper_le` on the large primes) and
+`V_small ⩽ K·V(z)`, `K = 2/ε²`; the total error is `29600ε₁ + K³w + K²e`, bounded by `boxMainErr`
+using `w ⩽ 2ε₁ + ε⁷` (`shellW_le`, `shellRho_le`) and `e^{−1/ε} ⩽ 120ε⁵` (`exp_neg_inv_le`,
+`err_le`). The statements need `D^{ε²} ⩽ z` (so that the large primes are in range) and
+`ε ⩽ 1/3`; `ε₁ ⩽ 1/150` is the existing range of `rosserG_upper_le`.
+**Where the `(1+η)` relaxation enters:** only as the shell width, `ρ = (θ − 1/θ)/(3ε²) ⩽ ε⁷`
+(`shellRho_le`). **Our completion** (the source leaves these to the reader): the merged shell
+instead of two classes; the choice of the tested prime and the injectivity of
+`T ↦ (M, q, N)`; the window sum bounded as `V(a)/V(b) − 1` without logarithms; the lower bound
+`V_large ⩾ ε²/2` from the dimension hypothesis; and the explicit constants.
+
+### §62.3 The sieve inequalities for `{2p + 1}` (WS3, `IwaniecSieve.lean`)
+
+`iwaniecSieve_upper` and `iwaniecSieve_lower` combine `siftedSum_le_box`, `siftedSum_ge_box`
+(Brief 105), `boxUpperMain_le`, `boxLowerMain_ge` and `boxedRemainder_eq_sum_bilinear`,
+`boxedRemainderLower_eq_sum_bilinear` for `a = seqA x` on `[1, 4x+1]`, `δ = gInst`,
+`X = msLogWeightSum x`, `P` a set of odd primes below `z` with `z² ⩽ D`; the dimension
+hypothesis for `gInst` on `P` is an explicit premise, and `s ⩾ 2` follows from `z² ⩽ D`. They
+bound no remainder: the sum of bilinear remainders is left as it is, and the open
+`wellFactorableLevel_obligation` is neither used nor discharged. **On the Buchstab extension:**
+at `(3/11, θ_H = 29/50)` the parameters satisfy `s ≈ 2.127 ⩾ 2` and `z² ⩽ D`, so the lower
+statement is in range and no extension to `z ⩽ D^{1/2}` is needed here; the numerical value of
+`f(s)` at that point and its use belong to Brief 110.
+

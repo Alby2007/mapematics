@@ -790,6 +790,19 @@ Brief 105 adds two files and an audit file, all unconditional. None edits a froz
   `boxedRemainderLower_eq_sum_bilinear`). No remainder is bounded (notes §60.2).
 - `Audit/ObligationAuditBrief105.lean` lists the new headlines.
 
+Brief 107 adds two files and an audit file, all unconditional. None edits a frozen file.
+- `SophieGermain/LowerBound/IwaniecMain.lean`: the pointwise comparison of the boxed coefficient
+  with Rosser's weights up to a Rosser-admissibility shell (`Bdry`, `boxLam_upper_le`,
+  `boxLam_lower_ge`), the shell mass (`shell_window_sum_le`, `shell_mass_le`), the split of the
+  dimension hypothesis at `u = D^{ε²}` (`hdim_small`, `hdim_large`, `Vb_factor`), the small-prime
+  bounds (`small_bounds`), the sign trick, the abstract main terms (`boxUpperMain_abstract`,
+  `boxLowerMain_abstract`) and the headlines `boxUpperMain_le`, `boxLowerMain_ge`,
+  `boxMainError_small` with the explicit error `boxMainErr` (notes §62.1–62.2).
+- `SophieGermain/LowerBound/IwaniecSieve.lean`: `iwaniecSieve_upper` and `iwaniecSieve_lower`
+  for `{2p + 1}`, combining Brief 105's sieve inequalities and bilinear remainders with the main
+  terms; the dimension hypothesis is a premise and no remainder is bounded (notes §62.3).
+- `Audit/ObligationAuditBrief107.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the

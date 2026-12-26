@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 105.
+Sophie Germain paper. It is a living document, current at Brief 107.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -18,7 +18,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-557 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+568 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -247,6 +247,13 @@ sums; none is a distribution estimate.
   coefficients (`boxedRemainder_eq_sum_bilinear`, upper and lower, `IwaniecSplit.lean`). No
   remainder is bounded and no count is claimed; `wellFactorableLevel_obligation` stays open and
   is assumed by no theorem (notes §60).
+  Brief 107 compares, unconditionally, the main terms of the boxed weights with Rosser's:
+  `boxUpperMain_le` (`Σ λ⁺_box ∏δ ⩽ V(z)(F(s) + E)`), `boxLowerMain_ge` (`⩾ V(z)(f(s) − E)`) and
+  `boxMainError_small`, with the explicit error `E = 8ε + 1440cε² + ε₁(29600 + 16ε⁻⁶ + 118400ε⁻⁴)`
+  (`IwaniecMain.lean`), and combines them with Brief 105 into `iwaniecSieve_upper` and
+  `iwaniecSieve_lower` for `{2p + 1}` (`IwaniecSieve.lean`). The dimension hypothesis on `δ` is a
+  premise of each statement; no remainder is bounded and no count is claimed; `wellFactorableLevel_obligation`
+  stays open (notes §62).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

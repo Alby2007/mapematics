@@ -16,7 +16,11 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 105**, the combinatorial part of Iwaniec's 1980 sieve, machine-checked
+The latest frozen brief is **Brief 107**, the main terms of Iwaniec's boxed Rosser weights compared with
+Rosser's `F(s)` and `f(s)` with an explicit error, and the two sieve inequalities for `2p + 1` that
+combine them with Brief 105's bilinear remainders; machine-checked and unconditional, with the
+dimension hypothesis a premise, no remainder bounded and no count claimed (notes §62). Its local tag
+is `brief-107`. Before it, **Brief 105**, the combinatorial part of Iwaniec's 1980 sieve, machine-checked
 and unconditional: the boxed Rosser weights with their sandwich, Lemma 1, the count of signatures
 `< exp(8ε⁻³)`, and the boxed remainder of `2p + 1` as a sum of bilinear forms with `IwaniecCoeff`
 coefficients; no remainder is bounded and no count is claimed (notes §60). Its local tag is
