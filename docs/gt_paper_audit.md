@@ -232,3 +232,38 @@ Cross-verified against the machine-checked certificates: the constant terms repr
 `transitionSufficiencyNumerator_pos`'s `143151840` and
 `transitionNecessityNumerator_pos`'s `14004359868856` **exactly** — the independent
 sympy computation and the Lean Horner certificates are the same polynomials.
+
+## WS3 expansion notes
+
+### Theorem 5 (commit 4ed76d9)
+
+Expanded to a full proof. The polynomial claim was verified exactly before
+splicing (stop-and-report gate passed): the Step-1 difference after the
+substitutions is the displayed polynomial in s and t, all coefficients
+positive, matching the paper's text term-for-term, and the (r−1)³ divisibility
+of the exceptional-case numerator holds after full cancellation.
+
+### Lemma 6 (commit 9cf1f99)
+
+Expanded to a full proof, following the machine-checked chain of
+`General/NonNormalSylow.lean`. One precision change against the old sketch:
+the centraliser-sum decomposition is an exact equality (unique coprime
+decomposition in the normal Hall complement), not merely an inequality — the
+expanded text states and justifies the equality, which is stronger than what
+the Lean carrier `psi_le_nonnormal_sylow_terms` needs.
+
+### Lemma 6′
+
+**Statement corrected during expansion.** The published statement read "Under
+the hypotheses of Lemma 6, but with n_r > 1 arbitrary", omitting the
+cyclicity of P. The cyclicity is load-bearing: the low-order order-sum count
+(elements of order at most r^{a−1} in one Sylow are exactly the unique
+subgroup of that order, hence sum exactly ψ(r^{a−1})) is false in a
+non-cyclic abelian r-group — e.g. in C_r × C_r every element has order ≤ r
+and the order-sum is r³ − r + 1, far above ψ(r) = r² − r + 1 — and the
+generator-splitting structure of the proof presupposes it. The Lean
+formalisation carries the hypothesis explicitly as `hPcyclic : IsCyclic P` in
+`psiRatio_le_of_nonnormal_cyclic_sylow` (the name itself records it), and the
+application context (the modified Step 1) provides cyclicity in every use, so
+no downstream consumption is affected. Corrected to "but with P cyclic and
+n_r > 1 arbitrary" as a mechanical unambiguous fix in the expansion commit.

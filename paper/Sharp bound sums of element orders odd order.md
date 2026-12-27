@@ -206,9 +206,35 @@ Put τ(q) = (1 + (q + 1)<sup>2</sup>/(2q<sup>3</sup>))/(q<sup>2</sup> + 3q + 3) 
 
 Two changes to the proof of Theorem 1 make it work in this generality. First, Step 1 only needs a cyclic subgroup ⟨x⟩ of index below qr, which (T1) provides as soon as c(q) > (q + 3)/(q<sup>2</sup>(q + 2)). If r divides the index, the cofactor is less than q and has no prime factor below q, so the index is r and (T4) applies. Otherwise the Sylow r-subgroup P is cyclic, its number of conjugates n<sub>r</sub> divides the index, and [N<sub>G</sub>(P) : C<sub>G</sub>(P)] ≤ [N<sub>G</sub>(P) : ⟨x⟩] < q, so N<sub>G</sub>(P) ≤ C<sub>G</sub>(P). Second, Lemma 6 extends to any number of conjugates.
 
-**Lemma 6′.** *Under the hypotheses of Lemma 6, but with n<sub>r</sub> > 1 arbitrary, ψ′(G) ≤ R(r, a)(1 + (n<sub>r</sub>/(2r + 1))(q + 1)<sup>2</sup>/q<sup>4</sup>) + (q + 1)<sup>2</sup>/q<sup>4</sup>, where \|P\| = r<sup>a</sup>. In particular ψ′(G) ≤ τ(q) when n<sub>r</sub> < qr.*
+**Lemma 6′.** *Under the hypotheses of Lemma 6, but with P cyclic and n<sub>r</sub> > 1 arbitrary, ψ′(G) ≤ R(r, a)(1 + (n<sub>r</sub>/(2r + 1))(q + 1)<sup>2</sup>/q<sup>4</sup>) + (q + 1)<sup>2</sup>/q<sup>4</sup>, where \|P\| = r<sup>a</sup>. In particular ψ′(G) ≤ τ(q) when n<sub>r</sub> < qr.*
 
-*Proof sketch.* As for Lemma 6, but split the non-central r-elements y into generators of a Sylow subgroup and the rest. A generator y of P<sub>i</sub> has C<sub>M</sub>(y) = C<sub>M</sub>(P<sub>i</sub>), of index exactly n<sub>r</sub>, which gives the term (q + 1)<sup>2</sup>/q<sup>4</sup>. The remaining elements have order at most r<sup>a−1</sup> and centraliser index at least 2r + 1, which gives the term with R(r, a). ∎
+*Proof.* The set-up is exactly as in Lemma 6, whose proof we use verbatim through the decomposition
+
+ψ(G) = Σ<sub>y</sub> o(y) ψ(C<sub>M</sub>(y)), (†)
+
+the sum over r-elements y of G, with M the normal Hall r′-subgroup of order s. The central r-elements again contribute at most ψ(Z<sub>r</sub>)ψ(M), with Z<sub>r</sub> = Z(G) ∩ P of order r<sup>e</sup>, e \< a. For each noncentral r-element y the index t<sub>y</sub> = [M : C<sub>M</sub>(y)] is congruent to 1 modulo r, odd, and not 1, by the fixed-point congruence and parity arguments of Lemma 6 — the only difference being that no upper bound is available now. Hence t<sub>y</sub> ≥ 2r + 1, the values r + 1 and 1 being excluded, and t<sub>y</sub> is composite: a prime t<sub>y</sub> ≡ 1 (mod r) is at least 2r + 1 \> r, yet t<sub>y</sub> divides s, whose prime divisors are at most r. Consequently the factorisation argument of Lemma 6 applies to every composite divisor t of s whose prime factors are at least q:
+
+t·ψ(s/t)/ψ(s) ≤ (q + 1)<sup>2</sup>/q<sup>4</sup>, (1)
+
+with the identical proof — the exact prime-factorisation identity, the weighted drop reducing to ℓ<sup>2b+1</sup> − ℓ<sup>2j+1</sup> + ℓ + 1 \> 0, and the two composite cases. Since t<sub>y</sub> ≥ 2r + 1, every noncentral r-element y therefore satisfies
+
+ψ(C<sub>M</sub>(y)) ≤ ψ(s/t<sub>y</sub>) = (t<sub>y</sub>·ψ(s/t<sub>y</sub>)/ψ(s))·ψ(s)/t<sub>y</sub> ≤ ((q + 1)<sup>2</sup>/q<sup>4</sup>)·ψ(s)/(2r + 1). (2)
+
+Now split the noncentral r-elements by order. An element y of order exactly r<sup>a</sup> lies in some Sylow r-subgroup P<sub>i</sub>, necessarily of order r<sup>a</sup>, so y generates P<sub>i</sub> and centralising y is centralising all of P<sub>i</sub>, whence C<sub>M</sub>(y) = C<sub>M</sub>(P<sub>i</sub>), of index exactly n<sub>r</sub> by the orbit–stabiliser argument of Lemma 6. In particular (1) applies with t = n<sub>r</sub>, which is composite by the same prime-divisor argument. The elements of order r<sup>a</sup> in one Sylow P<sub>i</sub> have order-sum at most ψ(P<sub>i</sub>) = ψ(r<sup>a</sup>), since P<sub>i</sub> is cyclic; counting over the n<sub>r</sub> Sylow subgroups, the full-order terms contribute at most
+
+n<sub>r</sub> · ψ(r<sup>a</sup>) · ψ(s/n<sub>r</sub>). (3)
+
+The remaining noncentral r-elements have order at most r<sup>a−1</sup>. In one Sylow P<sub>i</sub>, cyclic of order r<sup>a</sup> since P is, the elements of order at most r<sup>a−1</sup> are exactly the unique subgroup of order r<sup>a−1</sup> — this is where cyclicity enters — so their order-sum is exactly ψ(r<sup>a−1</sup>); counting over the Sylow subgroups and applying the uniform centraliser bound (2), the low-order terms contribute at most
+
+n<sub>r</sub> · ψ(r<sup>a−1</sup>) · ((q + 1)<sup>2</sup>/q<sup>4</sup>) · ψ(s)/(2r + 1). (4)
+
+The split is what gains the factor R(r, a) = ψ(r<sup>a−1</sup>)/ψ(r<sup>a</sup>) on the bulk of the elements: without it the order-sum of all noncentral elements of one Sylow is only bounded by ψ(r<sup>a</sup>), and the resulting estimate is too weak precisely by the missing ratio. Divide (†), bounded by the central term plus (3) plus (4), by ψ(n) = ψ(r<sup>a</sup>)ψ(s). The central term is at most R(r, a) exactly as in Lemma 6. The term (3) loses its factor ψ(r<sup>a</sup>) and is at most (q + 1)<sup>2</sup>/q<sup>4</sup> by (1) with t = n<sub>r</sub>. The term (4) contributes
+
+(ψ(r<sup>a−1</sup>)/ψ(r<sup>a</sup>)) · (n<sub>r</sub>/(2r + 1)) · (q + 1)<sup>2</sup>/q<sup>4</sup> = R(r, a) · (n<sub>r</sub>/(2r + 1)) · (q + 1)<sup>2</sup>/q<sup>4</sup>.
+
+Adding the three gives the first claim. For the second, since r \> q are odd primes, r ≥ q + 2, so R(r, a) ≤ R(r, 1) = 1/(r<sup>2</sup> − r + 1) ≤ 1/((q + 2)<sup>2</sup> − (q + 2) + 1) = 1/(q<sup>2</sup> + 3q + 3), the quadratic increasing in r; and n<sub>r</sub> \< qr gives n<sub>r</sub>/(2r + 1) \< qr/(2r + 1) \< q/2, hence (n<sub>r</sub>/(2r + 1))·(q + 1)<sup>2</sup>/q<sup>4</sup> \< (q + 1)<sup>2</sup>/(2q<sup>3</sup>). Substituting,
+
+ψ′(G) ≤ (1 + (q + 1)<sup>2</sup>/(2q<sup>3</sup>))/(q<sup>2</sup> + 3q + 3) + (q + 1)<sup>2</sup>/q<sup>4</sup> = τ(q). ∎
 
 **Theorem 8.** *Let q ≥ 5 be a prime with c(q) > τ(q), and let G be a non-nilpotent group of odd order with smallest prime divisor q and q<sup>2</sup> ∣ \|G\|. Then ψ′(G) ≤ c(q). Equality holds if and only if either G ≅ (C<sub>p</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub> with (m, pq) = 1, or G ≅ (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>m</sub> with (m, ℓp′) = 1, where in each case the corresponding group of the two families has ψ′ = c(q).*
 
