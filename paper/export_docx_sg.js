@@ -1,4 +1,7 @@
-// Export "paper/Sophie Germain primes and the arithmetic input.md" to docx.
+// Export a paper markdown source to docx.  The paper is selected by the
+// first command-line argument, defaulting to the Sophie Germain paper:
+//   node paper/export_docx_sg.js
+//   node paper/export_docx_sg.js "Sharp bound sums of element orders odd order"
 // Handles headings, paragraphs, blockquotes, bullet lists, tables, bold,
 // italic, inline code and <sub>/<sup> tags.  Uses only the already-installed
 // docx package.  Does not share code with export_docx.js (which is hard-wired
@@ -214,11 +217,12 @@ function convert(md) {
   return children;
 }
 
-const src = 'paper/Sophie Germain primes and the arithmetic input.md';
-const out = 'paper/Sophie Germain primes and the arithmetic input.docx';
+const paperName = process.argv[2] || 'Sophie Germain primes and the arithmetic input';
+const src = `paper/${paperName}.md`;
+const out = `paper/${paperName}.docx`;
 const md = fs.readFileSync(src, 'utf-8');
 const doc = new Document({
-  title: 'Sophie Germain primes and the arithmetic input',
+  title: paperName,
   creator: 'Albert Jemmett',
   styles: {
     default: {

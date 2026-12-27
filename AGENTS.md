@@ -118,7 +118,10 @@ bash PsiQ2/check.sh
   map. Both must be updated in the same brief that changes what they describe.
 - The paper drafts in `paper/` track the project; the `.docx` files are
   generated (`node paper/export_docx_sg.js` from the repo root, after
-  `npm install` in `paper/`) — regenerate, don't hand-edit.
+  `npm install` in `paper/`; the first argument selects the paper, defaulting
+  to the Sophie Germain paper — for the group-theory paper use
+  `node paper/export_docx_sg.js "Sharp bound sums of element orders odd order"`)
+  — regenerate, don't hand-edit.
 - **Paper updates are part of brief review.** When a brief passes review,
   the reviewer updates the relevant paper's `.md` source with the brief's
   results in the paper's own style — numbered results in sequence, the
