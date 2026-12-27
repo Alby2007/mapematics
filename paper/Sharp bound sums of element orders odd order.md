@@ -20,7 +20,7 @@ For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cy
 
 *Proof.* Let q be the smallest prime divisor of \|G\| and suppose G is not nilpotent, so not cyclic. If q ≥ 5, the bound of \[4\] gives ψ′(G) ≤ f(q) ≤ f(5) = 121/521, where f(x) = (x<sup>4</sup> + x<sup>3</sup> − x<sup>2</sup> + 1)/(x<sup>5</sup> + 1). If q = 3 and 9 ∣ \|G\|, Theorem 1 gives ψ′(G) ≤ 679/2623. Both values are below 85/301. The remaining case, q = 3 exactly dividing \|G\|, is Theorem A of \[5\], including its equality statement. ∎
 
-Corollary 2 is the odd-order counterpart of the 13/21 criterion. Theorem 1 is the ingredient not covered by \[4\] and \[5\]; the corollary also uses those two results. The inequality of \[4\] is formalised for odd-order groups, and Theorem A of \[5\] at q = 3 is formalised with its equality characterisation — in each case exactly the form used here — and the corollary itself is machine-checked, assembled from these inputs.
+Corollary 2 is the odd-order counterpart of the 13/21 criterion. Theorem 1 is the ingredient not covered by \[4\] and \[5\]; the corollary also uses those two results. The inequality of \[4\] is formalised for odd-order groups (and, through the 7/11 theorem of \[2\], also formalised for all finite groups, which Corollary 2 does not consume), and Theorem A of \[5\] at q = 3 is formalised with its equality characterisation — in each case exactly the form used here — and the corollary itself is machine-checked, assembled from these inputs.
 
 ## 2. Tools
 
@@ -207,7 +207,7 @@ The inequality of \[4\] is now formalised as well, scoped to odd-order groups �
 theorem PsiQ2.thm9StatementOdd_proved : Thm9StatementOdd
 ```
 
-where Thm9StatementOdd says: for every non-cyclic finite group H of odd order, ψ′(H) ≤ f(q) with q the smallest prime divisor of \|H\|. The q = 2 case of \[4\] passes through the 7/11 theorem of the earlier exact-upper-bound paper, which is unformalised and never used here, and the equality classification of \[4\] is not part of the statement; neither is consumed by Corollary 2. The theorem takes no hypotheses beyond those displayed, and \#print axioms reports only Lean's standard axioms.
+where Thm9StatementOdd says: for every non-cyclic finite group H of odd order, ψ′(H) ≤ f(q) with q the smallest prime divisor of \|H\|. The q = 2 case of \[4\] passes through the 7/11 theorem of \[2\], which is not part of this statement and is treated below, and the equality classification of \[4\] is not part of the statement; the latter is not consumed by Corollary 2. The theorem takes no hypotheses beyond those displayed, and \#print axioms reports only Lean's standard axioms.
 
 Theorem A of \[5\] at q = 3 — again exactly the form the corollary consumes — is formalised as well, both halves:
 
@@ -224,6 +224,24 @@ theorem PsiQ2.hlmCorollary2Statement_proved : HlmCorollary2Statement
 where HlmCorollary2Statement is the corollary verbatim: for H of odd order, ψ′(H) &gt; 85/301 implies H nilpotent, and a non-nilpotent H with ψ′(H) = 85/301 is (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m</sub> with (m, 42) = 1. The proof is the case analysis of the introduction, nothing more: the smallest prime divisor is 3 or at least 5; at 5 or more the second-maximal inequality descends below 121/521, at 3 with 9 dividing the order Theorem 1 descends below 679/2623, and at exact division Theorem A at q = 3 is the classification itself. No input is re-proved or strengthened. The theorem takes no hypotheses beyond those displayed, and \#print axioms reports only Lean's standard axioms.
 
 Beyond what the corollary consumes, the inequality content of \[5\] is now machine-checked in full: Theorem A part (2) at q &gt; 3 — the bound ψ′(G) ≤ f(p) for p the smallest prime above q — and Corollary B's uniform numerals 85/301 at q = 3 and 337/2101 at q &gt; 3, both unconditional with standard axioms. Neither is consumed by anything in this paper. The equality classifications at q &gt; 3, which depend on further results outside \[4\] and \[5\], are not formalised; the proof of the inequality half machine-checks the strong form of Bertrand's postulate — a prime strictly between n and 2n − 1 for n &gt; 3 — which the variable-q arithmetic pivot requires at exactly that strength.
+
+The 7/11 theorem of \[2\] is machine-checked as well, together with the strict bound from which \[2\] derives its odd-order corollary. Both are stated for every non-cyclic finite group, of any order:
+
+```lean
+theorem PsiQ2.hlm711_theorem3 : Hlm711Theorem3Statement
+theorem PsiQ2.hlm711_theorem1 : Hlm711Theorem1Statement
+theorem PsiQ2.hlm711_proposition2 : Hlm711Proposition2Statement
+```
+
+where Hlm711Theorem3Statement says: for every non-cyclic finite group H, ψ′(H) \< 1/(q − 1) with q the smallest prime divisor of \|H\| — the bound is uniform in q and includes q = 2, where it reads ψ′(H) \< 1; Hlm711Theorem1Statement says: for every non-cyclic finite group H, ψ′(H) ≤ 7/11; and Hlm711Proposition2Statement says that ψ′(C<sub>2k</sub> × C<sub>2</sub>) = 7/11 for every odd k, so that the 7/11 bound is attained. The last is attainment only: no classification of the extremal groups is formalised, and none is claimed. In the formalisation, the p = 3 case of Theorem 1 of \[2\] consumes the strict bound (Theorem 3 of \[2\]). The solvability criteria of \[2\] are not part of the formalisation. For groups of odd order the strict bound gives ψ′(H) \< 1/2, which is also formalised (hlm711_corollary4). None of these is consumed by Corollary 2. All depend only on Lean’s standard axioms and take no hypotheses beyond those displayed.
+
+With the 7/11 theorem the inequality of \[4\] is formalised without the restriction to odd order:
+
+```lean
+theorem PsiQ2.thm9Statement_proved : Thm9Statement
+```
+
+where Thm9Statement says: for every non-cyclic finite group H, ψ′(H) ≤ f(q) with q the smallest prime divisor of \|H\|. The proof is a case split on the parity of \|H\|: for even order q = 2, f(2) = 7/11, and the claim is Theorem 1 of \[2\]; for odd order it is thm9StatementOdd_proved. The equality classification of \[4\] remains outside the formalisation. The theorem takes no hypotheses beyond those displayed, and \#print axioms reports only Lean’s standard axioms. No part of the formalised argument for Corollary 2, or for the inequality of \[4\], now rests on a cited but unformalised input; the equality classifications at q \> 3 in \[5\] and in \[4\], and the solvability criteria of \[2\], remain unformalised and are not consumed here.
 
 Theorem 5 is formalised in the same framework, with the numerical hypotheses checked for every Sophie Germain prime at once (no case split and no bound on q):
 
@@ -251,7 +269,7 @@ theorem PsiQ2.generalQ_sharp_of_tau (q : ℕ) (hq : q.Prime) (h5 : 5 ≤ q)
 
 where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. Lemma 6′ is psiRatio_le_of_nonnormal_cyclic_sylow and the modified Step 1 is step1_index_lt_q_mul_r. Theorem 9 is tau_lt_configMax_of_IC together with tau_lt_threshold, giving generalQ_sharp_of_IC and generalQ_sharp_of_NT_or_IC; the earlier exact equivalence between c(q) > T(q) and (NT) is configMax_gt_threshold_iff. Corollary 10 for q ≤ 10<sup>4</sup> is generalQ_sharp_of_le_10000, with (IC) certified by one explicit prime for each q. Theorem 11 is configMax_eq_two_candidates, unique_maximiser_of_sgConditionStrict and familyB_wins_iff_all_index, with the uniform inequalities sg_pair_gt_familyA_of_le and sg_pair_lt_familyA_of_ge. The single-family form of the equality case is generalQ_sharp_explicit, and its unconditional version for 11 ≤ q ≤ 1000, with the hypothesis of Theorem 11 checked by explicit prime witnesses, is generalQ_sharp_explicit_of_le_1000. The valuation arguments are familyA_ne_sg_pair and familyA_ne_familyB_of_phi10_prime, and the reduction to the infinitude of Sophie Germain primes is infinite_sophieGermain_of_forall_NT. The cases q = 5 and 7 are also stated in the unified form. The searches up to 10<sup>6</sup>, 10<sup>7</sup> and 10<sup>8</sup> are scripts and are not part of the Lean development. All of these depend only on Lean’s standard axioms.
 
-Code: github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-05, Lean v4.36.0, mathlib commit fc4f59e; the group-theory development continues in this repository, forked from github.com/Alby2007/mapematics at tag brief-28. The build was reproduced from a clean checkout on a second machine.
+Code: github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-07, Lean v4.36.0, mathlib commit fc4f59e; the group-theory development continues in this repository, forked from github.com/Alby2007/mapematics at tag brief-28. The build was reproduced from a clean checkout on a second machine.
 
 ## 7. How the result was found
 
@@ -265,7 +283,7 @@ This work was carried out with AI systems. Devin agents (Cognition) ran the comp
 
 1.  H. Amiri, S. M. Jafarian Amiri and I. M. Isaacs, Sums of element orders in finite groups, Comm. Algebra 37 (2009), 2978-2980.
 
-2.  M. Herzog, P. Longobardi and M. Maj, An exact upper bound for sums of element orders in non-cyclic finite groups, J. Pure Appl. Algebra 222 (2018), 1628-1642.
+2.  M. Herzog, P. Longobardi and M. Maj, An exact upper bound for sums of element orders in non-cyclic finite groups, J. Pure Appl. Algebra 222 (2018), 1628-1642. arXiv:1610.03669.
 
 3.  M. Herzog, P. Longobardi and M. Maj, Sums of element orders in groups of order 2m with m odd, Comm. Algebra 47 (2019), 2035-2048.
 
