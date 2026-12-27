@@ -52,6 +52,12 @@ out). The count has the explicit constant K = vConst·2e^γ/1600, about 3.6 × 1
 ineffective threshold X₀ (the proof rests on Siegel's theorem). Weaker counts follow by the chain
 `chenCount1396_chain`.
 
+*Brief 116 addition (not part of the state frozen at `brief-110`; the paper has not been updated).*
+Two further unconditional counts, in new files, with no hypothesis and only the standard three axioms:
+`chenCount1394_lower` (every prime factor of `2p + 1` at least `X^{13/94}`, at Theorem 41's constant
+`K`) and `chenCount748_lower` (at least `X^{7/48}`, at the smaller constant `(21/100)·K`). Both have
+ineffective thresholds. Theorem 41 itself, `chenCount1396_lower`, is unchanged (notes §71).
+
 ### 2.2 Conditional: Theorem 42, on one named premise
 
 ```

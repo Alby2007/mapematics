@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 113 (Brief 111 was records only; see below).
+Sophie Germain paper. It is a living document, current at Brief 116 (Briefs 111, 114 and 115 were records only; see below).
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -237,6 +237,12 @@ sums; none is a distribution estimate.
   and the Brief 90 endpoint are re-derived (notes §57). The level-`½` work on this weighting
   ends here (ceiling below `x^{0.158}`, notes §56); no exponent above `13/96` is claimed,
   and the literature's `t^{3/11}` is not reached.
+  Brief 116 (new files only, finer grids, cover threshold `1 + 10⁻⁵`, nothing frozen edited) adds two
+  further unconditional counts. `chenCount1394_lower` has factor size `X^{13/94}` at **Theorem 41's
+  constant `K`**. `chenCount748_lower` has factor size `X^{7/48}` at the **smaller constant
+  `(21/100)·K`**, a trade of constant for exponent, not a count at constant `K`. Thresholds are
+  ineffective, `chenCount1396_lower` stays proved, the `3/11` result stays conditional on the open
+  `H₂`, and the unconditional exponent at constant `K` is `13/94` (notes §71).
   Brief 103, records only, adds no theorem. No opened distribution theorem above level `½`
   covers the class `−2̄ (mod q)` that `q ∣ 2p + 1` imposes, and every opened proof above `½`
   uses Deshouillers–Iwaniec, which is beyond mathlib (notes §58).
