@@ -592,9 +592,17 @@ command takes targets, `-o` and `--package` only), so `tools/build_lowmem.sh` bu
 modules one at a time and then runs an ordinary `lake build` for everything else:
 
 ```bash
-bash tools/build_lowmem.sh      # from the repository root, in Git Bash or a Linux shell
-cd lean && bash PsiQ2/check.sh  # then the gate; its own `lake build` finds everything built
+cd lean && lake exe cache get && cd ..   # once, in a fresh clone: mathlib's prebuilt cache (see Setup)
+bash tools/build_lowmem.sh               # from the repository root, in Git Bash or a Linux shell
+cd lean && bash PsiQ2/check.sh           # then the gate; its own `lake build` finds everything built
 ```
+
+A fresh clone also needs `lean/.lake` to be built from nothing: the first `lake exe cache get`
+fetches mathlib's source revision with git before it unpacks the prebuilt files (about 5 minutes
+here, with the archive already in the local cache), and the project's own modules then take about 37
+minutes with `tools/build_lowmem.sh` (Brief 118, a genuinely clean clone). The gate takes about
+8.5 minutes after that. The finished `lean/.lake` is about 9.3 GB, of which about 2.2 GB is the
+project's own build products and 7.1 GB mathlib and the other packages.
 
 The script writes only to `lean/.lake` (like `lake build`), stops at the first failure and does not
 touch mathlib's cache. Timings on the author's machine (AMD Ryzen 5 7600, 6 cores / 12 threads,
