@@ -267,3 +267,21 @@ formalisation carries the hypothesis explicitly as `hPcyclic : IsCyclic P` in
 application context (the modified Step 1) provides cyclicity in every use, so
 no downstream consumption is affected. Corrected to "but with P cyclic and
 n_r > 1 arbitrary" as a mechanical unambiguous fix in the expansion commit.
+
+## F. WS3 status-claims verification (Section 5, "What is proved and what is open")
+
+Row-by-row check of the closing status paragraph against the machine endpoints
+and the audit table above. Every claim verified exact; no wording change was
+needed.
+
+| Claim | Verification |
+|---|---|
+| "The group theory is complete … follow from the single inequality c(q) > τ(q) (Theorem 8)" | `generalQ_sharp_of_tau` (`GeneralQ/FrontierV4.lean`) — exact content of Theorem 8. |
+| "(IC) … the least prime p ≡ 1 (mod q) is at most (q − 1)²" | statement of Theorem 9's condition, definitionally exact. |
+| "heuristically … about q log² q" | heuristic, hedged as such. |
+| "(NT) for all q would imply infinitely many Sophie Germain primes … q ≡ 1 (mod 15) … 3 divides 2q + 1 and q + 2, and 5 divides 4q + 1" | arithmetic verified: q = 15m + 1 gives 2q+1 = 3(10m+1), q+2 = 3(5m+1), 4q+1 = 5(12m+1), each composite for q ≥ 31; the three non-Sophie (NT) alternatives are all eliminated, leaving the Sophie-Germain-in-(q, 2q) alternative. Exact. |
+| "every odd prime q ≤ 10⁴ (checked entirely in Lean)" | `generalQ_sharp_of_le_10000` (`GeneralQ/UnconditionalV4.lean:27`): primes 5 ≤ q ≤ 10000, kernel-checked certificates, no computer-check dependency; q = 3 is Theorem 1 itself. Exact. |
+| "every q ≤ 10⁸ (with a computer check of (IC))" | scan row in §E: deterministic Miller-Rabin valid below 3.3·10¹⁴, range 5 ≤ q ≤ 10⁸; q = 3 by Theorem 1. Exact. |
+| "every Sophie Germain prime … by direct arguments" | `sophieGermain_sharp` (`Parametric/SophieGermain.lean:1260`): q prime, 2q+1 prime. Exact. |
+| "q = 7, 13, 17 by direct arguments" | `q7_sharp`, `q13_sharp`, `q17_sharp` — fingerprinted since briefs 24/25, axiom-audited. Exact. |
+| "… beyond the computed ranges, observations" | correctly hedged: the winner/tie structure is proved only under the number-theoretic hypotheses (Theorem 11's `SGConditionStrict`) or in the computed ranges. Exact. |
