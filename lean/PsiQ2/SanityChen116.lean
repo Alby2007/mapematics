@@ -8,7 +8,7 @@ At `X = 10` the size condition `r ⩾ 10^{a}` is automatic for `a ⩽ 1/6`: ever
 `2`, and `10^{1/6} ⩽ 2` since `10 ⩽ 2⁶`. Both `13/94` and `7/48` are at most `1/6`. So the explicit
 filters of `chenCount1394_lower` and `chenCount748_lower` at `X = 10` have `3` elements, as
 `chenCount8 10` does: 11, 17 and 19 are counted, and 13 is not, since `2·13 + 1 = 27 = 3³`.
-Kernel-checked (`rw`, `filter_congr`; no `native_decide`); assumes nothing. The values are
+Kernel-checked (`rw`, `filter_congr`; no compiled evaluation); assumes nothing. The values are
 those of the earlier counts, since at `X = 10` the larger exponent changes nothing.
 -/
 
