@@ -770,7 +770,7 @@ Brief 104 adds one file, definitions only, and no theorem. None edits a frozen f
 - `SophieGermain/LowerBound/WellFactorableHyp.lean`: `IwaniecCoeff` (coefficients bounded by 1
   on odd squarefree `m < M` with prime factors below `z`), `bilinearRemainder` (Iwaniec's
   bilinear form in `msRemainder`), the splits `splitM`, `splitN`, and the **open** obligation
-  `wellFactorableLevel_obligation θ`, the hypothesis `H` of the `3/11` route (notes §59.3). No
+  `wellFactorableLevel_obligation θ`, the hypothesis `H` of the `3/11` route (notes §59.3); **refuted as encoded in Brief 112, false for every `θ`** (`wellFactorableLevel_obligation_false`). No
   theorem concludes or assumes it; `scripts/obligation_audit.lean` imports the file so the
   baseline lists it.
 
@@ -811,7 +811,7 @@ Brief 108 adds two files and an audit file. None edits a frozen file.
   `presift_remainder_le` and `eventually_rem_small` (notes §63.1–63.2).
 - `SophieGermain/LowerBound/ChenMainTermsWF.lean`: `wf_pointwise` (unconditional) and the two
   conditional endpoints `chenMainGenWF_lower`, `chenMain311WF_lower`, which take
-  `wellFactorableLevel_obligation` as an explicit premise (open; notes §63.3).
+  `wellFactorableLevel_obligation` as an explicit premise (**refuted as encoded in Brief 112, so vacuous as stated**; notes §63.3, §67).
 - `Audit/ObligationAuditBrief108.lean` lists the new headlines.
 
 Brief 109 adds four files and an audit file. None edits a frozen file.
@@ -828,7 +828,7 @@ Brief 109 adds four files and an audit file. None edits a frozen file.
   `dyadicWeightedGen_ge_abstract`, the counts `chenCountGenL_lower_of` and
   `chenCountDiagL_lower_of`, the consistency theorems `chenCountGen_lower_of_viaL` and
   `chenCount8_lower_of_viaL`, and `chenCount311_lower_of_margin` (premises: the open
-  `wellFactorableLevel_obligation` and an explicit margin hypothesis).
+  `wellFactorableLevel_obligation`, refuted as encoded in Brief 112, and an explicit margin hypothesis).
 - `Audit/ObligationAuditBrief109.lean` lists the new headlines.
 
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
@@ -1187,8 +1187,8 @@ Brief 110 adds three files, a sanity file and an audit file. None edits a frozen
 - `SophieGermain/LowerBound/ChenMargin311.lean` (unconditional): `chenMargin311_ge`,
   `1/100 ⩽ chenMarginDiagL (3/11) (579/1000) D₁³¹¹`.
 - `SophieGermain/LowerBound/ChenCount311.lean`: `chenCount311_lower_of` and
-  `chenCount311_lower_of_omega` (**conditional on the open `wellFactorableLevel_obligation
-  (29/50)`**), the named count `chenCount311`, and the unconditional chain
+  `chenCount311_lower_of_omega` (**conditional on `wellFactorableLevel_obligation
+  (29/50)`**, which Brief 112 refuted as encoded, so these are vacuous as stated; superseded by `chenCount311_lower_of_wf`), the named count `chenCount311`, and the unconditional chain
   `chenCount311_le_chenCount1396`, `chenCount311_chain`.
 - `SanityChen311.lean` pins `chenCount311 10 = 3`.
 - `SophieGermain/LowerBound/WellFactorableHypBounded.lean` (Brief 112): `wellFactorableLevel_obligation_false` (the encoded `H` is false for every `θ`) and the corrected `wellFactorableLevelBounded_obligation` (the old body with `ε < θ`; open at `29/50`).

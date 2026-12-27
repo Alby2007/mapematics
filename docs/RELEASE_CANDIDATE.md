@@ -91,6 +91,9 @@ that records the reduction and the side condition, not a proof at 29/50). The su
 `chenCount311_lower_of` (premise H, refuted) stay in the library, frozen. The unconditional exponent
 is 13/94, not 3/11.
 
+The dependency audit of these headlines, and a check of every place the `3/11` count is described,
+is in `docs/release_audit.md` (Brief 118).
+
 ## 3. The gate
 
 Recorded from `bash PsiQ2/check.sh`, run from `lean/` at the freeze of Brief 116 (commit

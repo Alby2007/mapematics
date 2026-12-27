@@ -280,7 +280,8 @@ sums; none is a distribution estimate.
   (`H`, open: not proved here, and no proof is known to us for the class `−2̄ mod q`)**, at least
   `vConst·(2e^γ)/1600·X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime
   factor of `2p + 1` at least `X^{3/11}`. Not unconditional; the unconditional exponent is
-  `13/96` (notes §65).
+  `13/96` at Brief 110 (`13/94` from Brief 116) (notes §65). The premise `H` was refuted as encoded in
+  Brief 112 (below), so this theorem is vacuous as stated.
   Brief 111 is records only (no Lean declaration added or changed): it freezes Job 1 and opens the
   research programme on `H`. It finds that `wellFactorableLevel_obligation` is refutable as
   encoded (`ε` is unrestricted; `docs/corrections.md`), so the theorems conditional on it are
