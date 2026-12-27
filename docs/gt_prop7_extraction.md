@@ -265,7 +265,17 @@ Now suppose a `q*`-group `G` of order `n` satisfies `(***)`.
    psiC_lower-style declaration was found. The existing hlm_step2_averaging
    in General/HLMOddDescent.lean proves the same index conclusion from the
    strict violation hypothesis hlmF q < psiRatio G, not from equality plus
-   strict T1; the equality version is a small but real gap.]`
+   strict T1; no equality-facing variable averaging endpoint exists yet.
+
+   **WS5 correction to the cost assessment.** Although the strict form is the
+   paper-faithful justification, it is not logically necessary for the scoped
+   formalisation. Non-strict averaging produces an element of order at least
+   the mean; the reciprocal index bound is then non-strict at the displayed
+   constant, but every downstream use passes through a strict arithmetic
+   comparison (`< q+1` in the prime-power case and `< p` in the odd large-prime
+   case). This is exactly the architecture already machine-checked at `q = 3`
+   as hlm_q3_averaging_weak. Thus the genuine gap is a variable weak-averaging
+   endpoint, not strict T1.]`
 
 ### 1.4 The prime-power case `p = q` [4, p. 8]
 
@@ -698,7 +708,7 @@ but does not by itself discharge the equality classification:
 Thus even with gt-brief-07, the even equality classification is not already
 present. It is, however, entirely unnecessary for the consumption in [5]:
 Eq.1 applies Proposition 7 to a group `M` of **odd** order whose least prime
-is at least `5`, so the odd-`q` case suffices. This answers the scoping part
+is at least `7`, so the odd-`q` case suffices. This answers the scoping part
 of the first brief question at the Proposition-7 level; §3 rechecks it at the
 exact consumption step.
 
@@ -716,7 +726,7 @@ exact consumption step.
 | strict final comparison | the cyclic-quotient obstruction | yes; this is exactly why the proof separates `q≥3` |
 
 Hence the honest formalisation scope for the consumption is: **prime `q ≥ 3`
-(or in the consumption `q ≥ 5`), order odd, Case A vacuous, no order-`8`
+(or in the consumption `q ≥ 7`), order odd, Case A vacuous, no order-`8`
 computation, no `2^a3^b` coset machinery, no `43/75` branch**. What remains
 external-heavy is the prime-power Shen–Chen–Wu input and the `2m` maximality
 lemma; parity itself is not the main obstruction.
@@ -729,8 +739,8 @@ lemma; parity itself is not the main obstruction.
 | `ψ(C_{q²})` formula | `psiC_prime_pow`, `psiC_prime_pow_rat_closed` | machine-checked |
 | `ψ(C_q×C_q)=(q²−1)q+1` at variable `q` | close internal form `psi_zpower_pair_eq_hlm`; only `q=2` external numeral `psi_klein` | partial; no packaged declaration |
 | `f(q)<1` | none named | elementary gap |
-| strict T1 needed for equality averaging | only non-strict `psiC_lower`; strict source proof opened | named arithmetic gap |
-| equality averaging | `hlm_step2_averaging` is the strict-violation version, not the equality version | small adaptation gap |
+| strict T1 paper justification | only non-strict `psiC_lower`; strict source proof opened | paper-faithful gap, but unnecessary for the scoped formal target |
+| equality averaging | `hlm_step2_averaging` is the strict-violation version; no variable weak equality version | small adaptation gap |
 | strong induction on largest prime | inequality spine `hlm_thm9odd_aux` | architecture present, equality version missing |
 | order-`q²` classification | mathlib abelianness input used in `PrimeIndex.lean` | partial; no endpoint |
 | Shen–Chen–Wu prime-power maximum | none | external input, source UNVERIFIED |
@@ -819,11 +829,11 @@ in the equality proof**. In fact the averaged element gives exactly the
 structure needed.
 
 Let `G` be a non-cyclic `q`-group of order `q^r`, `r ≥ 2`, and suppose it
-satisfied equality `(***)`. The strict opening extraction in §1.3 gives an
-element `x` with
+satisfied equality `(***)`. The equality-facing weak opening of §1.3 gives an
+element `x` whose index is at most the displayed constant
 
 ```
-[G : ⟨x⟩] < (q⁵ + 1)(q + 1)/(q⁵ + q⁴ − q³ + q)
+[G : ⟨x⟩] ≤ (q⁵ + 1)(q + 1)/(q⁵ + q⁴ − q³ + q)
            = (q⁵ + 1)/(q(q³ − q +1)).
 ```
 
@@ -834,7 +844,7 @@ Since
   = q⁴ − q³ + q − 1 > 0,
 ```
 
-the index is `< q + 1`. The index of a subgroup of a `q`-group is a power of
+that constant is `< q + 1`, hence so is the index. The index of a subgroup of a `q`-group is a power of
 `q`; it is not `1` because `G` is non-cyclic. Hence
 
 ```
@@ -1519,6 +1529,14 @@ the q = 5/p = 7 numeral logic, the missing Proposition-E equality endpoint,
 and a formal extremal-shape predicate. No Corollary-B equality statement or
 proof exists.]`
 
+For the global Corollary-B equality statement there is also a `q = 3`
+exclusion on p. 14: Theorem A(1) gives `psiRatio G ≤ 85/301`, and
+`337/2101 < 85/301`, so equality with the smaller uniform numeral is
+impossible at `q = 3`. That branch is unusually cheap in the current project
+because the full `q = 3` equality classification is already machine-checked
+as `hlmTheoremAQ3Statement_proved`; only the numeral comparison and case
+assembly would be new.
+
 ### 3.8 Exact answer to the brief's consumption-shape questions
 
 1. **Which instance of Proposition 7 is consumed?** Not the bare prime `q` of
@@ -1758,7 +1776,7 @@ consumption instance actually `q ≥ 7`), the existing reuse inventory is:
   Proposition 6's inequality; prime-power coset counting
   (`psi_primepow_le_of_index_eq`); and its rational comparison
   (`hlm_step3_comparison`);
-- **small strictenings/repackagings:** equality-facing averaging; strict
+- **small strictenings/repackagings:** variable weak equality averaging; strict
   Step-3 comparison for exponent `r ≥ 3`; strict `f` monotonicity;
   `hlmF < 1`; and the equality-facing semidirect assembly (the existing
   `hlm_semidirect_case_false` is contradiction-oriented, not a
@@ -1819,3 +1837,381 @@ the `(m,p!)` reassembly arithmetic, and the printed proof's successful
 non-cyclic-quotient induction. The normalization route is therefore the
 route that should be costed in WS5; verbatim extraction remains valuable as a
 guide, but verbatim formalisation is not the recommended target.
+
+## 5. The consumption map, costed decomposition, evidence, and recommendation
+
+### 5.1 The consumption driver, typed in project notation
+
+Nothing in this subsection is a proposed Lean registration yet; it is the
+paper-level typing that a proof brief would have to encode exactly. The
+schematic product notation suppresses the unavoidable associativity nesting
+of `×`, not the mathematical shape.
+
+**The Proposition-7 extremal predicate.** For prime `q`, the needed shape is
+
+```
+IsHlmProp7ExtremalAt q G :=
+  ∃ k : ℕ, 0 < k ∧ Nat.Coprime k (Nat.factorial q) ∧
+    Nonempty (G ≃* (cyclicZMod q × cyclicZMod q) × cyclicZMod k)
+```
+
+up to the exact product nesting chosen by the implementation. The factorial
+coprimality is the body-text form `(k,q!) = 1`; under the `q*`-group
+hypothesis it is equivalent to the abstract's `(k,q) = 1`, but the factorial
+form is the one consumed.
+
+**The scoped Proposition-7 target.** The useful odd-scope theorem is
+
+```
+hlm_prop7_odd :
+  q.Prime → 3 ≤ q →
+  (Fintype.card G).minFac = q →
+  (psiRatio G = hlmF (q : ℚ) ↔ IsHlmProp7ExtremalAt q G)
+```
+
+No separate oddness hypothesis is needed: if the least prime divisor is odd,
+the order is odd. Nor is a non-cyclicity hypothesis needed in the `iff`: the
+left side is false for cyclic groups because `hlmF q < 1`, while the right
+side is false because the displayed group is non-cyclic. For the actual
+consumption one may instantiate at `q ≥ 7`; proving the natural `q ≥ 3`
+scope costs no additional even-case machinery because Case A is already
+vacuous at odd primes and the final comparison certificate starts at `q = 3`.
+
+**The Proposition-E extremal predicate.** For `p = q.nextPrime`, the target
+shape is
+
+```
+IsHlmAQgt3ExtremalAt q p G :=
+  ∃ m₁ : ℕ, 0 < m₁ ∧ Nat.Coprime m₁ (Nat.factorial p) ∧
+    Nonempty (G ≃* cyclicZMod q × cyclicZMod p × cyclicZMod p × cyclicZMod m₁)
+```
+
+again up to product nesting. The exactness condition on the order is part of
+the Proposition-E hypothesis, not an extra assumption:
+
+```
+q.Prime, 5 ≤ q,
+(Fintype.card G).minFac = q,
+¬ q ^ 2 ∣ Fintype.card G.
+```
+
+This is the project encoding of `n = qm`, `(m,q) = 1`. Since `q` is the
+least prime divisor and `q ≥ 5`, the group automatically has odd order.
+
+**The Proposition-E target.**
+
+```
+hlm_propE_qgt3 :
+  q.Prime → 5 ≤ q →
+  (Fintype.card G).minFac = q →
+  ¬ q ^ 2 ∣ Fintype.card G →
+  (psiRatio G = hlmF ((q.nextPrime : ℕ) : ℚ) ↔
+    IsHlmAQgt3ExtremalAt q q.nextPrime G)
+```
+
+Theorem A(2)'s equality half is exactly this `iff` repackaged beside the
+already machine-checked inequality `hlmTheoremAQGt3IneqStatement_proved`.
+
+**The Corollary-B equality target.** In the `q > 3` scope, the target is
+
+```
+psiRatio G = 337 / 2101 ↔ IsHlmAQgt3ExtremalAt 5 7 G
+```
+
+under the same exact-division/minimum-prime hypotheses. For the global printed
+Corollary B, the missing work additionally includes the cheap `q = 3`
+exclusion: `85/301` is the sharp bound there and `337/2101 < 85/301`; the
+project already has `hlmTheoremAQ3Statement_proved`.
+
+### 5.2 The consumption map in one table
+
+| downstream statement | direct input | where the input enters | current status |
+|---|---|---|---|
+| Proposition E(2), construction | direct-product numerals and coprime cancellation | Eq.0 | packaging gap only |
+| Proposition E(2), only-if | **Proposition 7 at `r = p = q.nextPrime`** | Eq.1 only, after `C` is normal/direct | principal missing input |
+| Proposition E(2), nonnormal branches | Proposition D, T4, Lemma 2.5, Proposition 2.2 | Eq.2–Eq.4 | heavy inputs machine-checked; equality-facing interfaces missing |
+| Theorem A(2), equality half | Proposition E(2) | restatement | missing only through Proposition E |
+| Corollary B(2), equality | strict `f` monotonicity + Proposition E at `(q,p) = (5,7)` | uniform specialization | missing through Proposition E plus small arithmetic |
+| Corollary B, global equality | the above plus the `q = 3` numeral exclusion | [5], p. 14 | `q = 3` equality machinery already machine-checked |
+
+The exact Proposition-7 consumption instance is at least prime `p ≥ 7`, not
+the original exact-division prime `q ≥ 5`. The odd-scope theorem at `q ≥ 3`
+is nevertheless the natural formal target because it costs no additional even
+machinery and avoids a consumption-specific artificial restriction.
+
+### 5.3 The gap list as named lemmas
+
+The names below are implementation names, not existing declarations. Each was
+checked against the current tree as absent; neighbouring reuse is recorded in
+§§1.9 and 4. “Small”, “medium”, and “structural” here refer to the expected
+proof burden before integration friction, not to mathematical importance.
+
+#### Arithmetic and numerical packaging
+
+1. `hlmF_lt_of_lt` — strict decrease of `hlmF` at natural arguments,
+   `2 ≤ a → a < b → hlmF b < hlmF a`. Small: the step difference behind
+   `hlmF_succ_le_rat` is already positive; the work is exporting strictness
+   and telescoping it.
+2. `hlmF_lt_one` — `2 ≤ q → hlmF q < 1`. Small certificate.
+3. `hlm_step3_comparison_strict` — the strict form of the existing prime-power
+   coset comparison for exponent `r ≥ 3`. Small certificate.
+4. `psiRatio_lt_hlmF_of_primepow_index_eq` — the equality-excluding form of
+   `psiRatio_le_hlmF_of_primepow_index_eq` at exponent `r ≥ 3`. Small/medium
+   repackaging of existing coset counting plus item 3.
+5. `psi_cyclicZMod_pair_self` — for prime `q`,
+   `psi (cyclicZMod q × cyclicZMod q) = (q ^ 2 - 1) * q + 1`. Medium packaging
+   of the internal variable-prime pair count.
+6. `psiRatio_cyclic_pair_self` — the same count as a ratio against
+   `cyclicZMod (q^2)`. Small after item 5.
+7. `hlm_prop7_weak_averaging` — variable-`q` weak equality averaging for the
+   Proposition-7 constant. Medium certificate/index glue. No strict-T1 input
+   is required.
+8. `hlm_qgt3_averaging_weak` — variable-`q` weak equality averaging for the
+   Proposition-E constant `hlmF (q.nextPrime)`. Medium; the strict-violation
+   proof `hlm_qgt3_averaging` already contains the Bertrand chain.
+
+#### Extremal predicates and construction directions
+
+9. `IsHlmProp7ExtremalAt` — the `C_q × C_q × C_k` predicate with
+   `Nat.Coprime k (Nat.factorial q)`. Small definition, medium integration
+   cost.
+10. `hlm_prop7_extremal_attains` — construction direction of Proposition 7.
+    Medium: iterative coprime cancellation plus items 5–6.
+11. `IsHlmAQgt3ExtremalAt` — the `C_q × C_p × C_p × C_m` predicate with
+    `Nat.Coprime m (Nat.factorial p)`.
+12. `hlm_propE_qgt3_extremal_attains` — construction direction of Proposition
+    E(2). Medium: the same numerals and one additional cyclic factor.
+
+#### Proposition 7 structural gaps
+
+13. `mulEquiv_cyclicZMod_pair_self_of_card_eq_prime_sq` — a non-cyclic group
+    of order `q^2` is isomorphic to `cyclicZMod q × cyclicZMod q`. Structural;
+    the abelianness input exists in mathlib but the external-product endpoint
+    does not.
+14. `psi_quotient_inherits_eq_at` — variable-ratio equality inheritance
+    through a normal cyclic Sylow subgroup, together with equality propagation
+    to centrality. Medium; generalises `hlm_q3_quotient_inherits_eq`.
+15. `hlm_prop7_cyclic_quotient_false` — the equality-facing repackaging of the
+    strict semidirect endgame. Small/medium: the strict chain already exists;
+    the contradiction-only `hlm_semidirect_case_false` has the wrong logical
+    interface.
+16. `hlm_prop7_extremal_of_noncyclic_quotient` — induction classification of
+    the quotient and reassembly of the central cyclic Sylow prime-power factor
+    into the cyclic coprime tail. Structural glue; this is the Proposition-7
+    analogue of the q = 3 absorption pattern, with a simpler direct-product
+    target but variable coprimality bookkeeping.
+17. `hlm_prop7_odd_aux` — the equality strong-induction kernel on the largest
+    prime divisor. Structural integration.
+18. `hlm_prop7_odd` — the final scoped `iff`.
+
+#### Proposition E structural gaps on the normalization-isolation route
+
+19. `hlm_qgt3_cyclic_quotient_lt` — the positive strict obstruction of the
+    cyclic-quotient branch, using `hlm_lemma25` and `prop22_chain`. Medium;
+    most of the chain is already assembled inside `hlm_qgt3_sylow_endgame`.
+20. `hlm_qgt3_prime_index_eq_false` — equality-facing T4 branch assembly:
+    cyclic case reroutes to item 19, nilpotence contradicts non-normality, and
+    the exceptional case is strict by `psiRatio_lt_of_primeIndexCase3_param`.
+    Medium.
+21. `normal_of_characteristic_of_normal` — the characteristic-subgroup
+    transitivity wrapper needed in the normalization lift, if mathlib's exact
+    form does not line up. Small.
+22. `sylow_minFac_normal_lift_through_central_quotient` — if `P` is central,
+    the image of the exact-order-`q` Sylow factor is normal in `G/P`, then the
+    factor is normal in `G`. Structural glue; this is the key new group-theoretic
+    packaging of the normalization route.
+23. `hlm_qgt3_minFac_sylow_normal_of_eq` — the normalization induction of
+    §3.9: equality at `hlmF (q.nextPrime)` forces the exact-order-`q` Burnside
+    factor to be normal. Structural integration of items 19–22.
+24. `hlm_qgt3_direct_product_reduction` — from normalization to
+    `G = M × C_q`, `psiRatio M = hlmF (q.nextPrime)`, and
+    `minFac |M| = q.nextPrime`, using `thm9StatementOdd_proved` and item 1.
+    Medium.
+25. `hlm_propE_qgt3` — the final Proposition-E `iff`, using item 24 and the
+    scoped Proposition-7 theorem. Small once the inputs exist.
+26. `hlmTheoremAQGt3EqStatement_proved` — Theorem A(2)'s equality half,
+    packaged beside the already proved inequality. Small assembly.
+27. `hlmCorollaryBEqStatement_proved` — Corollary B's equality cases,
+    including the `q = 3` numeral exclusion and the `(5,7)` classification.
+    Medium because of statement design and case plumbing, not because of new
+    mathematics.
+
+#### Explicit non-gaps
+
+- **Strict T1 is not a required gap.** It is the paper-faithful justification
+  in [4], but weak averaging suffices because all downstream index comparisons
+  are strict after the constant arithmetic.
+- **Shen–Chen–Wu is not a gap** on this route.
+- **`2m` Lemma 2.7 is not a gap** on this route.
+- **The successful non-cyclic-quotient tail absorption of printed Proposition
+  E is not a gap** on the normalization-isolation route; it is only needed for
+  verbatim formalisation of the printed proof.
+
+### 5.4 Decomposition into proof briefs, priced
+
+Calibration: gt-brief-02 actual 1403 lines, gt-brief-03 actual 2594 lines,
+gt-brief-05 actual 1622 lines, and gt-brief-07 actual 3175 lines against a
+1300–2300 envelope. The last is the important warning: certificate-heavy and
+structural-glue-heavy work in this repository overruns optimistic estimates,
+especially when type-level isomorphisms and cardinality/coprime bookkeeping
+dominate. The estimates below are for new or substantially new Lean lines,
+including statement registration and audit glue, not for docs or specs.
+
+#### Proof brief A — the scoped Proposition-7 equality classification
+
+| component | estimate | principal friction |
+|---|---:|---|
+| extremal predicate, pair numeral, construction direction (`psi_cyclicZMod_pair_self`, `IsHlmProp7ExtremalAt`, `hlm_prop7_extremal_attains`) | 300–500 | direct-product nesting, coprime factorial arithmetic, conversion between internal zpowers counts and external products |
+| arithmetic interfaces (`hlmF_lt_of_lt`, `hlmF_lt_one`, weak averaging, strict Step 3) | 300–500 | telescoping strictness and certificate-grade rational comparisons |
+| prime-power case (`mulEquiv_cyclicZMod_pair_self_of_card_eq_prime_sq`, `psiRatio_lt_hlmF_of_primepow_index_eq`) | 200–400 | the order-`q²` external classification endpoint is the unpredictable mathlib-impedance item |
+| Case-B descent and successful quotient induction (`psi_quotient_inherits_eq_at`, `hlm_prop7_extremal_of_noncyclic_quotient`) | 450–750 | quotient cardinality/coprimality plumbing, tail absorption, universe and associativity rewrites |
+| cyclic-quotient obstruction and master induction (`hlm_prop7_cyclic_quotient_false`, `hlm_prop7_odd_aux`, `hlm_prop7_odd`) | 350–600 | repackaging a contradiction-oriented endgame and integrating the branch split |
+| **Brief A total** | **1500–2500 lines** | structural glue dominates; certificates are the secondary cost |
+
+This is cheaper than re-running gt-brief-03 because the Proposition-6
+inequality, the semidirect arithmetic, the small-index Sylow machine and the
+prime-power coset count already exist; Lemma 2.5 and T4 additionally already
+exist for Brief B. It is not a small
+brief because the equality induction and direct-product reassembly are new.
+
+#### Proof brief B — Proposition E at `q > 3` by normalization isolation
+
+| component | estimate | principal friction |
+|---|---:|---|
+| target predicate and construction (`IsHlmAQgt3ExtremalAt`, `hlm_propE_qgt3_extremal_attains`) | 250–450 | four-factor product reassociation and factorial-coprime arithmetic |
+| weak averaging and equality interfaces (`hlm_qgt3_averaging_weak`, reuse/generalisation of `psi_quotient_inherits_eq_at`) | 200–350 | adapting strict-violation proofs to weak equality hypotheses |
+| positive obstruction branches (`hlm_qgt3_cyclic_quotient_lt`, `hlm_qgt3_prime_index_eq_false`) | 300–550 | extracting positive strict upper bounds from `False`-oriented inequality endgames |
+| normalization lift and induction (`sylow_minFac_normal_lift_through_central_quotient`, `hlm_qgt3_minFac_sylow_normal_of_eq`) | 400–700 | characteristic-subgroup plumbing, quotient preimages, exact-division inheritance, strong induction integration |
+| direct-product reduction and Proposition-E assembly (`hlm_qgt3_direct_product_reduction`, `hlm_propE_qgt3`) | 200–350 | strict `f` equality forcing and correct instantiation of Proposition 7 at `p = q.nextPrime` |
+| Theorem A(2) and Corollary B equality packaging (`hlmTheoremAQGt3EqStatement_proved`, `hlmCorollaryBEqStatement_proved`) | 200–350 | statement design, the `(5,7)` numeral logic, and the cheap but finicky `q = 3` exclusion |
+| **Brief B total** | **1300–2200 lines** | normalization glue dominates; heavy external-looking inputs are already present |
+
+#### Combined costing
+
+| route | estimate | comment |
+|---|---:|---|
+| **Briefs A+B, normalization-isolation route** | **2800–4700 lines** | the recommended decomposition if the work is done |
+| planning envelope after the gt-brief-07 overrun calibration | **3200–5200 lines** | use this for scheduling rather than the optimistic lower end |
+| same work, but formalising printed Proposition E verbatim | add **400–800 lines** | tail absorption and the successful non-cyclic-quotient induction are not needed for the theorem |
+| paper-faithful Proposition 7 imports | not recommended | Lemma 2.7 alone is roughly a medium structural import (on the order of 500–900 lines); Shen–Chen–Wu is a much larger prime-power classification input and is not even source-verified |
+
+The two-brief order is strict: **Proposition 7 first, Proposition E second**.
+Proposition E's only use of the equality classification is Eq.1, but that use
+is indispensable. There is no honest unconditional full equality classification
+at `q > 3` without it.
+
+The normalization reduction can be proved before Proposition 7 as an internal
+lemma if desired, but doing so does not change the dependency order of the
+public endpoints and does not by itself deliver the payoff. It is therefore a
+workstream inside Brief B, not a separate public brief.
+
+### 5.5 External-input verdicts and conditionalisation surface
+
+**Verdicts.**
+
+1. **Shen–Chen–Wu** — source inaccessible in this brief; the cited Theorem
+   4.4(1)/Lemma 4.2 statements remain **UNVERIFIED** at source. Verdict:
+   **replaceable by an elementary argument (sketched)** for the exact scoped
+   consequence needed here, namely strict exclusion of equality for a
+   non-cyclic `q^r` group with a cyclic subgroup of index `q` and exponent
+   `r ≥ 3`. It is not needed on the recommended route.
+2. **The `2m` paper, Lemma 2.7** — source opened locally and the statement
+   verified against rendered pages. Verdict: **obtainable and extractable**,
+   but **replaceable by an elementary argument** in the scoped proof: properness
+   of `C_F(P)` is enough because the existing semidirect endgame is already
+   strict. It is not needed on the recommended route.
+
+**Conditionalisation required by the recommended route: none.** Both nominal
+external inputs are bypassed; every remaining input is either machine-checked
+in the current tree or elementary arithmetic/structural glue. Consequently the
+choice “proceed with a conditionalised input” is not the natural one here:
+there is no external input worth conditionalising.
+
+If someone instead insisted on a paper-faithful reconstruction without
+obtaining Shen–Chen–Wu, the exact conditional hypothesis would have to be a
+single explicitly named Prop, for example
+
+```
+ShenChenWuPrimePowerSecondMaximumInput :
+  ∀ q r : ℕ, q.Prime → 3 ≤ q → 3 ≤ r →
+    ∀ G : Type u, [Group G] → [Fintype G] →
+      Fintype.card G = q ^ r → ¬ IsCyclic G →
+        psi G ≤ (q ^ (2 * r) + q ^ 3 - q ^ 2 + 1) / (q + 1)
+```
+
+with the statement understood **only as cited inside [4]**, because the source
+was not opened. The `/` here would need a natural-number or rational encoding
+fixed by the proof brief; the important point is the exact claimed numerical
+bound. Lemma 2.7 of the `2m` paper would not need conditionalisation as an
+unverified input — it was opened — but importing it would still cost the
+second-largest-value predicate and the external-semidirect construction. Both
+paper-faithful imports are dominated by the scoped bypasses.
+
+### 5.6 Evidence, stated separately from the recommendation
+
+The evidence is:
+
+1. **No external blocker remains.** Shen–Chen–Wu is unopened, but irrelevant
+   to the scoped proof; the `2m` paper is opened but likewise unnecessary.
+2. **The consumption is narrower than first expected.** Proposition 7 is used
+   once, at the direct-product opening of Proposition E, and only at an odd
+   prime at least `7` in the actual chain. Case A, order 8, the `2^a3^b`
+   analyses, and all even endgames are outside scope.
+3. **The proof need not be verbatim.** The normalization reduction in §3.9
+   removes the printed proof's hardest reassembly branch. This is a genuine
+   cost reduction discovered by re-extracting the equality half, not a change
+   in the mathematical target.
+4. **The reuse surface is unusually strong.** Proposition D at `q > 3`, T4,
+   Lemma 2.5 with equality propagation, Proposition 2.2's assembled chain,
+   strong Bertrand, AAI with equality-iff-central, the small-index Sylow
+   machinery, the coprime-action identities, the prime-power coset count, the
+   strict semidirect certificates, and the complete `q = 3` equality proof are
+   already machine-checked.
+5. **The remaining cost is real and mostly structural.** It is concentrated in
+   equality induction, quotient interfaces, direct-product/tail reassembly,
+   characteristic-subgroup lifting, extremal-shape packaging, and certificate
+   strictness. The normalized-route estimate is 2800–4700 lines, with a
+   planning envelope of 3200–5200 after the gt-brief-07 calibration.
+6. **The mathematical risk is low but the integration risk is not.** There is
+   no known missing theorem after the bypasses and no analytic input. The
+   risks are mathlib impedance in the order-`q²` endpoint, type-level product
+   reassociation, coprime-factorial bookkeeping, and refactoring strict
+   contradiction proofs into positive equality-facing interfaces.
+7. **The printed sources have only minor defects in this part.** The `p₁/q₁`
+   notation slip and the citation of Proposition 2.2(1) where part (2) is
+   required are visible typos; the intended comparison is present and correct.
+   No comparison in the scoped route failed after reconstruction.
+8. **The payoff is narrow.** In the exact terms required by the brief: none of
+   this is consumed by Corollary 2 or by any result of the project paper; it
+   would complete the formalised content of [4] and [5], and it would change
+   the formal-verification section of the paper only by removing the sentence
+   that the `q > 3` and [4] equality classifications are not formalised.
+
+### 5.7 Recommendation
+
+**Recommendation: do not schedule this as the next proof brief on mission
+grounds.** The mission payoff is too narrow to justify a 3200–5200-line
+planning envelope ahead of work that changes the project paper itself. The
+extraction should stand as the costing record.
+
+If the track nevertheless elects HLM completeness as a goal in its own right,
+then the correct decision is **proceed unconditionally, in two briefs, in the
+order costed above**:
+
+1. first the scoped odd Proposition-7 equality classification;
+2. then Proposition E at `q > 3` by the normalization-isolation route, followed
+   by Theorem A(2)'s equality half and Corollary B equality.
+
+Do **not** proceed by conditionalising Shen–Chen–Wu or the `2m` maximality
+lemma; neither is needed. Do **not** formalise the printed proofs verbatim;
+in particular, do not pay for the successful non-cyclic-quotient tail
+absorption in Proposition E or for the external-semidirect construction behind
+Lemma 2.7. A conditional full Proposition-E assembly is technically possible
+and honest under the repository's named-input discipline, but it is not the
+recommended course: the input it would conditionalise is exactly the first
+brief of the unconditional route, so it buys little except a premature public
+endpoint.
+
+The conditional priority judgment is therefore explicit: **defer by default;
+if completeness is chosen, use the two-brief unconditional normalization
+route.**
