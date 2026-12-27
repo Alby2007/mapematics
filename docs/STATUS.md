@@ -299,6 +299,11 @@ sums; none is a distribution estimate.
   grid of resolution `1/6400` with cover threshold `1 + 10⁻⁵` gives `⩾ 0.0000934`; the formal grid of
   Brief 110 does not, the full budget needs level `⩾ 0.5746` even with the exact density, and no change of
   weighting helps. `H₂` stays open at `29/50` and at `4/7`; the conditional status is unchanged.
+  Brief 115 is records only (computation, no Lean; notes §70): within the model of §59.1, the exact-density
+  frontier for the unconditional exponent at level `1/2` is `0.1416` at the full constant and `0.1513` at a positive
+  one (floating-point search, rigorous 4-decimal points below), and formal grids reach, for example, `1/7` at
+  `0.2575` times Theorem 41's constant with Theorem 41's grid size; Theorem 41 (`13/96`) is unchanged and no gain
+  is claimed.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

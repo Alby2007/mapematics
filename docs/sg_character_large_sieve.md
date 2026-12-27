@@ -14554,3 +14554,84 @@ its "exact" rows came from `best_beta_lv`'s `n = 100` enclosure (a valid but loo
 `10/37` `⩾ 0.00490`, `14/51` `⩾ −0.00331`). It does hold for the formal grid `1/400` at `Tc = 201/200`.
 Logged in `docs/corrections.md`. Nothing in the library, a fingerprint or the obligation baseline
 changed in this brief; the paper is untouched.
+
+## §70 Brief 115: how far can the unconditional exponent be pushed at level `1/2` by trading the count's constant for exponent? (computation and scoping only)
+
+**Conclusion (our analysis, not in Lean; every number below is interval or floating-point computation, labelled RIG or EV).**
+**Within the model of §59.1, a smaller constant buys a real gain over `13/96 ≈ 0.1354`, and the exact-density frontier at level `1/2` lies between `0.1416` (the full constant `K`) and `0.1513` (a positive constant, however small); but the gain a formal grid can reach is much smaller than the frontier, and every gain costs a smaller constant, stated as such.**
+(i) *Constants.* The count's constant is `K_c = (c / (1/200)) · K`, where `K = vConst · 2e^γ/1600` is Theorem 41's constant and `c` the margin in `chenMarginGen` units (read off the statement of `chenCountGen_lower_of`, `ChenAssemblyGen.lean`); Theorem 41 itself has `c = 1/200` exactly and the grid margin `⩾ 0.0050739` (`K_c/K = 1.0148` in the reproduction below). Nothing here keeps `K`: each exponent below comes with its own `K_c/K`, always smaller than `1` once `α` exceeds the frontier at the full budget.
+(ii) *Exact densities (route I's ceiling), EV.* With the exact switched densities, level `1/2` (`θ = 499/1000`) and the cover threshold `1 + 10⁻⁵`, the largest `α` with margin `⩾ c` is `0.14156` (`c = 1/200`, `K_c = K`), `0.14654` (`c = 1/400`, `0.5 K`), `0.14942` (`1/1000`, `0.2 K`), `0.15083` (`1/4000`, `0.05 K`), `0.15111` (`1/10000`, `0.02 K`) and `0.15130` (positive margin). RIG: the 4-decimal values `0.1415`, `0.1464`, `0.1493`, `0.1508`, `0.1510` and `0.1512` have margin enclosures above their `c` at `n = 64000`. The upper side is EV only (§70.2). At the frozen assembly's numerology `201/200 ⩽ α + 3β` the same frontier is `0.14090`, `0.14582`, `0.14866`, `0.15006`, `0.15033`, `0.15052` (EV).
+(iii) *Formal grids (route G), RIG at the reported fractions.* The existing lemmas (frozen assembly, cover threshold `2001/2000`, grid `1/400`, `77` columns, `2803` cells, the size of Theorem 41's) reach **`α = 1/7` at `K_c = 0.2575 K`**, and `9/62 ≈ 0.14516` at `0.0244 K`. A grid of `65` columns and `1919` cells (`R = 1/330`, threshold `1 + 10⁻⁵`, which needs a cover lemma instance at that threshold) reaches `1/7` at `0.2026 K`. About `10⁴` cells (`R = 1/750`, `142` columns) reach `13/88 ≈ 0.14773` at `0.0309 K`, or `7/48 ≈ 0.14583` at `0.216 K`. About `4 × 10⁴` cells (`R = 1/1600`, `297` columns) reach `7/47 ≈ 0.14894` at `0.0089 K`. At the full constant the best reached is `13/94 ≈ 0.1383` (`1.0032 K`, `10038` cells), a gain of `0.0029` over `13/96`.
+(iv) *Route I.* The grid sum exceeds the exact-density margin's integral by about `0.95/R` to `1.0/R` (measured at three points, EV), so a lemma bounding the grid sum by the integral plus `C/R` with `C ≈ 1` closes the gap to the exact frontier only if the exact integrals are themselves certified; that needs a second-order quadrature lemma as well, and a cost of roughly 5 to 8 briefs (§70.4). The decision to formalise any of this is Alby's. **Nothing here proves an exponent**; Theorem 41 (`13/96`, unconditional) is unchanged, and so are the library, every fingerprint and the obligation baseline.
+
+**70.1 Reproduction (WS1).** Scripts under the gitignored `tmp/b115/`; the model is `chenMarginGen` of §59.1 (both sieves at `θ = 499/1000`, Chen's weight `(1/2, 1/2, 1)`).
+(a) Theorem 41's point `α = 13/96`, `β = 29/100`, grid `1/400`, threshold `2001/2000`: `D₀ = 0.53951448`, `D₁ = 0.04159843` (the Lean bounds `0.53951460`, `0.04159850`), margin `⩾ 0.0050739272` (RIG), against the budget `0.005`. The grid has `80` columns and `2887` cells (`62` columns, `2635` cells for `T₁`; `18`, `252` for `T₂`). **The brief's "25 columns and 494 cells at `13/96`" are Brief 110's `3/11` figures, not Theorem 41's.**
+(b) Exact densities at `α = 3/20`, `β = 57/200`: enclosures `[0.000219, 0.000342]` (`n = 1000`), `[0.0002653, 0.0002960]` (`n = 4000`), `[0.0002768, 0.0002845]` (`n = 16000`); so the "`⩾ 0.000265`" of §56 reproduces, and the value is near `0.00028`.
+(c) The upper bound at `α = 0.158` for Chen's coefficients, `⩽ −0.0000466` at the coarse enclosure (`nb 40`, `n 200`), reproduces; at `(nb 80, n 800)` it is `−0.00144`, so the earlier figure was loose, not wrong.
+(d) The §56.1 scan, full and positive budgets at `2001/2000`: grid `1/400`: `13/96` (`⩾ 0.00507393`, `1.0148 K`) and `9/62` (`⩾ 0.000121779`, `0.0244 K`); grid `1/1600`: `5/36 ≈ 0.1389` (`⩾ 0.00510893`, `1.0218 K`) and `11/74` (`⩾ 0.0000186954`, `0.0037 K`). All four reproduce.
+
+**70.2 The exact-density frontier at level `1/2` (WS2).** Best `β` is at its numerology lower end in every case (e.g. `α = 0.15`: `β = 0.28333`, margin `+0.000693`, against `+0.00028` at the fixed `β = 57/200`). RIG enclosures at the largest fraction `p/q` (`q ⩽ 200`) with margin above `c`, `β` rounded up to `1/1000`, cover `1 + 10⁻⁵`, shown converged by `n = 1000, 4000, 16000, 64000`:
+
+| Budget `c` (`K_c/K`) | `α` | `β` | Enclosure at `n = 64000` |
+|---|---|---|---|
+| `1/200` (`1.0`) | `25/177 = 0.14124` | `287/1000` | `[0.005009739, 0.005011777]` |
+| `1/400` (`0.5`) | `25/171 = 0.14620` | `57/200` | `[0.002584208, 0.002586188]` |
+| `1/1000` (`0.2`) | `27/181 = 0.14917` | `71/250` | `[0.001036265, 0.00103821]` |
+| `1/4000` (`0.05`) | `17/113 = 0.15044` | `71/250` | `[0.0002552649, 0.0002571899]` |
+| `1/10000` (`0.02`) | `21/139 = 0.15108` | `283/1000` | `[0.0001113006, 0.0001132283]` |
+| positive (`0`) | `13/86 = 0.15116` | `283/1000` | `[5.953767e-5, 6.146413e-5]` |
+
+Convergence: the lower bounds move by about `3 × 10⁻⁶` between `n = 16000` and `64000` and the enclosure width is about `2 × 10⁻⁶`; the values are stable to the digits shown. At 4 decimals, the largest `α` with a RIG margin above `c` (β from the numerology lower end rounded up to `10⁻⁴`) is `0.1415`, `0.1464`, `0.1493`, `0.1508`, `0.1510`, `0.1512`, and the next 4-decimal point is below `c` in each case (`0.1416: 0.00497 < 0.005`; `0.1465: 0.00250 < 0.0025`; `0.1494: 0.000994 < 0.001`; `0.1509: 0.000197 < 0.00025`; `0.1511`: the enclosure `[9.84 × 10⁻⁵, 1.003 × 10⁻⁴]` straddles `0.0001`; `0.1513: −2.5 × 10⁻⁵`). **The upper side is EV.** I ran the rigorous all-`β` upper bound `Msup` at `θ = 0.499` (`nb 120`, `n 1600`) at six points; each exceeds its budget (for example `0.00133` at `α = 0.15` against `0.001`, `0.000538` at `0.1515` against `0.00025`, `3.7 × 10⁻⁶` at `0.1525` against `0`), so it rules nothing out and brackets nothing. The frontier is therefore stated as the EV value with RIG-positive 4-decimal points below it. The positive-margin threshold lies in `(0.150, 0.158)` in §56.2; EV now puts it at about `0.1513`.
+
+**70.3 Route G: the grid frontier (WS3).** The grid code reproduces the Lean grid sums exactly (checked at Theorem 41's point: `D₀`, `D₁`, `80` columns, `2887` cells) and is a vectorised float version of `frontier.grid_cells`. Columns and rows follow §56.2: `T₁` from `α` to `β`, `T₂` from `β` to `Tc/3`, box weight `(a₁/a₀ − 1)(b₁/b₀ − 1)/(1 − a₁ − b₁)`. EV `α*` for frozen-assembly numerology (`201/200 ⩽ α + 3β`), by grid resolution `1/R` and cover threshold `Tc`; the columns and cells are at the positive-margin point (exact for `R = 400` and `800`, from the frozen-numerology runs; for `R ⩾ 1600` read from the numerology-matched runs, which differ by about `1 %`):
+
+| `R` | `Tc` | `α*` positive | `α*` at `0.2 K` | `α*` at `K` | columns | cells |
+|---|---|---|---|---|---|---|
+| `400` | `2001/2000` | `0.14537` | `0.14336` | `0.13556` | `77` | `2803` |
+| `400` | `1 + 10⁻⁵` | `0.14579` | `0.14410` | `0.13602` | `77` | `2802` |
+| `800` | `2001/2000` | `0.14770` | `0.14569` | `0.13771` | `150` | `10753` |
+| `800` | `1 + 10⁻⁵` | `0.14811` | `0.14610` | `0.13847` | `150` | `10752` |
+| `1600` | `2001/2000` | `0.14868` | `0.14667` | `0.13909` | about `297` | about `42300` |
+| `1600` | `1 + 10⁻⁴` | `0.14901` | `0.14738` | `0.13944` | `298` | `42110` |
+| `3200` | `1 + 10⁻⁴` | `0.14949` | `0.14787` | `0.13996` | about `590` | about `168000` |
+| `6400` | `1 + 10⁻⁵` | `0.15020` | `0.14819` | `0.14030` | about `1175` | about `667000` |
+
+(`R = 201/200` is worse everywhere: `0.14079` at `1/400`, `0.14529` at `1/6400`. If an assembly lemma used the grid's own threshold as the numerology, the values would rise by about `0.0006` to `0.0008`; `0.14644` at `1/400`, `1 + 10⁻⁵`. That is a new statement beside the frozen `chenCountGen_lower_of`, not an edit of it.)
+
+RIG at fractions (interval grid sums, frozen numerology, `K_c/K = 200 × margin`); the margin is the interval lower bound:
+
+| Grid | Cells (columns) | `α` | `β` | RIG margin | `K_c/K` |
+|---|---|---|---|---|---|
+| `1/400`, `2001/2000` | `2802 (78)` | `1/7` | `36/125` | `⩾ 0.00128764` | `0.2575` |
+| `1/400`, `2001/2000` | `2803 (77)` | `9/62` | `287/1000` | `⩾ 0.000121779` | `0.0244` |
+| `1/330`, `1 + 10⁻⁵` | `1919 (65)` | `1/7` | `36/125` | `⩾ 0.00101298` | `0.2026` |
+| `1/330`, `1 + 10⁻⁵` | `1968 (65)` | `10/69` | `287/1000` | `⩾ 2.62522e-6` | `0.0005` |
+| `1/750`, `1 + 10⁻⁵` | `9504 (142)` | `7/48` | `287/1000` | `⩾ 0.00108112` | `0.2162` |
+| `1/750`, `1 + 10⁻⁵` | `9504 (142)` | `13/88` | `143/500` | `⩾ 0.000154445` | `0.0309` |
+| `1/750`, `1 + 10⁻⁵` | `10038 (149)` | `13/94` | `289/1000` | `⩾ 0.00501614` | `1.0032` |
+| `1/800`, `1 + 10⁻⁴` | `10752 (150)` | `13/88` | `143/500` | `⩾ 0.000188638` | `0.0377` |
+| `1/1600`, `1 + 10⁻⁴` | `42562 (300)` | `14/95` | `143/500` | `⩾ 0.0010074` | `0.2015` |
+| `1/1600`, `1 + 10⁻⁴` | `41884 (297)` | `7/47` | `143/500` | `⩾ 4.43006e-5` | `0.0089` |
+| `1/1600`, `1 + 10⁻⁴` | `44350 (313)` | `11/79` | `289/1000` | `⩾ 0.00511313` | `1.0226` |
+
+The largest fraction (denominator `⩽ 100`) with a positive RIG margin is `10/69`, `9/62`, `13/88` and `7/47` for `R = 330, 400, 750/800, 1600`. Practical frontier: within `2000` cells, `1/7` at `0.20 K`; within `10⁴` cells, `13/88` at `0.03 K` or `7/48` at `0.22 K`, and `13/94` at the full constant. The Lean cost of a grid file is measured: `SwitchedGrid1396.lean` is `830` lines for `80` columns (`255` `norm_num`), roughly `250 + 7 × columns`, so about `1250` lines at `142` columns and `2400` at `297`; it compiles in `51 s` with `18 s` of that the imports (`SwitchedGrid311`, `25` columns: `32 s`), so a few hundred columns elaborate in minutes. These line counts are estimates, not measurements, beyond the three files timed.
+
+**70.4 Route I: the lemma, scoped (WS4).** No Lean was written. *The comparison.* Each grid box has weight `(a₁/a₀ − 1)(b₁/b₀ − 1)/(1 − a₁ − b₁)`, which dominates `∬ da db / (a b (1 − a − b))` over the box (upper corner in the factor `1/(1 − a − b)`, and `a₁/a₀ − 1 = ∫ da/a₀ ⩾ ∫ da/a`); the exact densities `δ₁`, `δ₂` of §59.1 are the corresponding integrals with the inner `b` integral done in closed form (a logarithm). So the grid sum is an upper Riemann sum, and the lemma wanted is *grid sum `⩽` exact integral `+ C/R` uniformly in `(α, β)` in the used range*. *Measured `C`.* The margin deficit (exact minus grid, EV, cover `1 + 10⁻⁵`) times `R` is between `0.93` and `1.05` at the three points tried (`α = 1/7`, `0.14`, `0.15`; `R = 330` to `12800`; for example `0.0028770` at `R = 330`, `0.0005914` at `1600` and `0.0000783` at `12800` for `α = 1/7`, `β = 0.288`), so `C ≈ 1`; a proved constant would be larger. *Mathlib at the pinned revision `fc4f59e5`* (names read from `Mathlib/Analysis/SumIntegralComparisons.lean` and `Mathlib/MeasureTheory/Integral/IntervalIntegral/`): `AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`, `MonotoneOn.integral_le_sum`, `MonotoneOn.sum_le_integral` and their `_Ico` forms (step `1`, so a rescaling of the variable is needed for step `1/R`); `intervalIntegral.sum_integral_adjacent_intervals`, `intervalIntegral.integral_mono_on`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`, `integral_inv_of_pos`, `integral_log`; and for the two-variable step `MeasureTheory.integral_prod`, `MeasureTheory.integral_integral_swap`. *What is missing.* The integrand's two factors are not both monotone in the same direction, so the lemma is not a direct instance of the monotone-sum comparison; it needs a column-by-column argument (the `b`-sum in closed form, then a monotone or convex comparison in `a`), and the cover boundary `a + b ⩽ 7/10` cuts the last row of each column. *A bound on the exact integral still has to be certified.* The `δ` integrals have no closed form that I found, and the lemma only moves the grid sum to the integral; to use a coarse `R`, a second-order quadrature lemma (error `O(1/R²)`) is needed as well. *Size (estimate, a band):* the first-order lemma `2` to `3` briefs, the second-order lemma and a certified integral `3` to `5` more, an instance at the chosen `(α, c)` `1` more: **roughly `5` to `8` briefs**, against `1` to `2` for the grid route at about `10⁴` cells. *Exponent route (I) reaches:* the exact frontier of §70.2 less what the remaining `C'/R` costs; with a certified integral to `10⁻⁵`, the 4-decimal points `0.1415` (`1.0 K`), `0.1464` (`0.5 K`), `0.1493` (`0.2 K`), `0.1508` (`0.05 K`), `0.1512` (positive), with a new assembly numerology (otherwise subtract about `0.0006`).
+
+**70.5 The options (WS5).** `13/96 ≈ 0.13542` is today's unconditional exponent. Gains are over it. Margins are RIG at the fraction shown (Python interval computation, not Lean); the frontier values for route I are EV with RIG 4-decimal points.
+
+| Route | `α` | `K_c/K` | Gain over `13/96` | Lean cost (estimate) | Rigour |
+|---|---|---|---|---|---|
+| G, `1/400`, `2001/2000`, existing lemmas | `1/7 = 0.14286` | `0.2575` | `+0.0074` | `1` brief, grid file of Theorem 41's size | RIG margin |
+| G, `1/330`, cover `1 + 10⁻⁵` (about `1900` cells) | `1/7` | `0.2026` | `+0.0074` | `1` brief, new cover instance | RIG margin |
+| G, `1/750` (about `9500` cells) | `7/48 = 0.14583` | `0.2162` | `+0.0104` | `1` to `2` briefs (about `1250` lines of grid) | RIG margin |
+| G, `1/750` | `13/88 = 0.14773` | `0.0309` | `+0.0123` | `1` to `2` briefs | RIG margin |
+| G, `1/750` (full constant) | `13/94 = 0.13830` | `1.0032` | `+0.0029` | `1` to `2` briefs | RIG margin |
+| G, `1/1600` (about `4 × 10⁴` cells) | `7/47 = 0.14894` | `0.0089` | `+0.0135` | `2` to `3` briefs (about `2400` lines of grid) | RIG margin |
+| I, certified exact density | `0.1415` | `1.0` | `+0.0061` | about `5` to `8` briefs | EV frontier, RIG 4-decimal point |
+| I | `0.1493` | `0.2` | `+0.0139` | about `5` to `8` briefs | same |
+| I | `0.1512` | positive (about `0.007`) | `+0.0158` | about `5` to `8` briefs | same |
+
+Each entry is a *formal derivation of a smaller-constant count along the project's route*, not a count of Sophie Germain primes; it counts primes `p` for which `2p + 1` has at most two prime factors, each at least `X^α`, which is not a statement about Sophie Germain primes, and nothing here is evidence toward the conjecture. `K_c` is smaller than `K` in every row but the two near the frontier. The decision whether to formalise any row is Alby's; I have not started one.
+
+**70.6 Not checked in Lean.** Everything above is computation in Python (float and interval); scripts are in the gitignored `tmp/b115/`. The EV searches (`α*` by bisection over grids and exact densities) are floating point; the margins at the reported fractions are rigorous by interval computation. Nothing in the library, a fingerprint or the obligation baseline changed; the paper is untouched.
