@@ -188,6 +188,9 @@ import PsiQ2.SophieGermain.LowerBound.ChenCount311
 import PsiQ2.SophieGermain.LowerBound.WellFactorableHypBounded
 import PsiQ2.SophieGermain.LowerBound.ChenCount311Bounded
 import PsiQ2.SophieGermain.LowerBound.WellFactorableHalf
+import PsiQ2.SophieGermain.LowerBound.WellFactorableWeights
+import PsiQ2.SophieGermain.LowerBound.WellFactorableWeightsChain
+import PsiQ2.SophieGermain.LowerBound.ChenCount311WF
 import PsiQ2.SanityChen311
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
@@ -5751,3 +5754,24 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.WellFactorableHalf.bilinearRemainder_eq_msBilinearRemSum
 #print axioms PsiQ2.WellFactorableHalf.ceil_rpow_le
 #print axioms PsiQ2.WellFactorableHalf.lengths_mul_le
+#print axioms PsiQ2.WellFactorableWeights.factoredWeight
+#print axioms PsiQ2.WellFactorableWeights.WellFactorableAt
+#print axioms PsiQ2.WellFactorableWeights.sum_factoredWeight
+#print axioms PsiQ2.WellFactorableWeights.mul_lt_ceil
+#print axioms PsiQ2.WellFactorableWeights.sum_factored_eq_bilinear
+#print axioms PsiQ2.wellFactorableWeights_obligation
+#print axioms PsiQ2.wellFactorableWeights_of_bounded
+#print axioms PsiQ2.wellFactorableWeights_of_le_half
+#print axioms PsiQ2.WellFactorableWeightsChain.sigForm
+#print axioms PsiQ2.WellFactorableWeightsChain.pieceWeight
+#print axioms PsiQ2.WellFactorableWeightsChain.piece_factor
+#print axioms PsiQ2.WellFactorableWeightsChain.piece_wf
+#print axioms PsiQ2.WellFactorableWeightsChain.eventually_len_le_uniform
+#print axioms PsiQ2.WellFactorableWeightsChain.eventually_lengths_window
+#print axioms PsiQ2.WellFactorableWeightsChain.presift_remainder_le_wf
+#print axioms PsiQ2.WellFactorableWeightsChain.wfw_pointwise
+#print axioms PsiQ2.ChenCount311WF.chenMainGenWFW_lower
+#print axioms PsiQ2.ChenCount311WF.chenMain311WFW_lower
+#print axioms PsiQ2.ChenCount311WF.chenCount311_lower_of_margin_wf
+#print axioms PsiQ2.ChenCount311WF.chenCount311_lower_of_wf
+#print axioms PsiQ2.ChenCount311WF.chenCount311_lower_of_wf_omega

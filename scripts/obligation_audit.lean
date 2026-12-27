@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditBrief112
+import PsiQ2.Audit.ObligationAuditBrief113
 import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
 
 /-!
@@ -39,8 +39,9 @@ hypotheses includes its open obligation `wellFactorableLevel_obligation`. Brief 
 to the headline theorems of `Audit/ObligationAuditBrief105.lean` (Brief 103 added none), and
 Brief 107 to those of `Audit/ObligationAuditBrief107.lean` (Brief 106 added none), Brief 108 to those of
 `Audit/ObligationAuditBrief108.lean` and Brief 109 to those of `Audit/ObligationAuditBrief109.lean` and Brief 110 to those of
-`Audit/ObligationAuditBrief110.lean`, Brief 111 added none, and Brief 112 to those of
-`Audit/ObligationAuditBrief112.lean`. From
+`Audit/ObligationAuditBrief110.lean`, Brief 111 added none, Brief 112 to those of
+`Audit/ObligationAuditBrief112.lean`, and Brief 113 to those of
+`Audit/ObligationAuditBrief113.lean`. From
 the `lean/` directory:
 
     lake env lean ../scripts/obligation_audit.lean
@@ -48,4 +49,4 @@ the `lean/` directory:
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_through112
+#obligation_audit_through113
