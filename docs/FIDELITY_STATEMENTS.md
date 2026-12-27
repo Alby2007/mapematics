@@ -1755,18 +1755,18 @@ Paper:
 
 > **Hypothesis (WF<sub>θ</sub>)** (a bilinear level of distribution for 2p + 1). *For an integer x let X be the sum of 1/log(n + 1) over x ≤ n < 2x, and let r(d) be the number of primes p ∈ (x, 2x] with d ∣ 2p + 1, minus X/φ(d). For every ε with 0 < ε < θ there is μ with 0 < μ < θ − ε such that for every A > 0 the following holds for all large integers x. Let M = ⌈x<sup>μ</sup>⌉, N = ⌈x<sup>θ−ε−μ</sup>⌉ and z ≤ x<sup>(θ−ε)/2</sup>, and let a<sub>m</sub> and b<sub>n</sub> be supported on squarefree m < M and n < N whose prime factors are odd and below z, with \|a<sub>m</sub>\| ≤ 1 and \|b<sub>n</sub>\| ≤ 1. Then the sum of a<sub>m</sub>b<sub>n</sub>r(mn) over coprime m and n is at most C(ε, A) X/(log x)<sup>A</sup> in absolute value.*
 
-Lean, hypothesis registration: `PsiQ2.wellFactorableLevelBounded_obligation`
+Lean, hypothesis registration: `PsiQ2.wellFactorableWeights_obligation`
 
 ```lean
-def PsiQ2.wellFactorableLevelBounded_obligation :
+def PsiQ2.wellFactorableWeights_obligation :
   ℝ → Prop :=
   fun θ =>
     ∀ (ε : ℝ),
       0 < ε →
         ε < θ →
-          ∃ μ,
-            0 < μ ∧
-              μ < θ - ε ∧
+          ∃ τ,
+            0 < τ ∧
+              τ ≤ (θ - ε) / 2 ∧
                 ∀ (A : ℝ),
                   0 < A →
                     ∃ C,
@@ -1775,15 +1775,11 @@ def PsiQ2.wellFactorableLevelBounded_obligation :
                           ∀ (x : ℕ),
                             x₀ ≤ x →
                               ∀ z ≤ ↑x ^ ((θ - ε) / 2),
-                                ∀ (a b : ℕ → ℝ),
-                                  PsiQ2.WellFactorableHyp.IwaniecCoeff z
-                                      (PsiQ2.WellFactorableHyp.splitM x μ) a →
-                                    PsiQ2.WellFactorableHyp.IwaniecCoeff z
-                                        (PsiQ2.WellFactorableHyp.splitN x θ ε μ) b →
-                                      |PsiQ2.WellFactorableHyp.bilinearRemainder x
-                                            (PsiQ2.WellFactorableHyp.splitM x μ)
-                                            (PsiQ2.WellFactorableHyp.splitN x θ ε μ) a b| ≤
-                                        C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
+                                ∀ (lam : ℕ → ℝ),
+                                  PsiQ2.WellFactorableWeights.WellFactorableAt x (θ - ε) τ z lam →
+                                    |∑ d ∈ Finset.range ⌈↑x ^ (θ - ε)⌉₊,
+                                          lam d * PsiQ2.msRemainder x d| ≤
+                                      C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
 ```
 
 ## Theorem 42
@@ -1792,11 +1788,11 @@ Paper:
 
 > **Theorem 42** (conditional). *Assume Hypothesis (WF<sub>29/50</sub>). Then there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> at least K X/(log X)<sup>2</sup> primes p ∈ (X, 2X] have 2p + 1 with at most two prime factors, counted with multiplicity, each at least X<sup>3/11</sup>, with K as in Theorem 41.*
 
-Lean, statement: `PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded`
+Lean, statement: `PsiQ2.ChenCount311WF.chenCount311_lower_of_wf`
 
 ```lean
-theorem PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded :
-  PsiQ2.wellFactorableLevelBounded_obligation (29 / 50) →
+theorem PsiQ2.ChenCount311WF.chenCount311_lower_of_wf :
+  PsiQ2.wellFactorableWeights_obligation (29 / 50) →
     ∃ X₀,
       ∀ X ≥ X₀,
         PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
@@ -1807,11 +1803,11 @@ theorem PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded :
                     ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
 ```
 
-Lean, statement: `PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded_omega`
+Lean, statement: `PsiQ2.ChenCount311WF.chenCount311_lower_of_wf_omega`
 
 ```lean
-theorem PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded_omega :
-  PsiQ2.wellFactorableLevelBounded_obligation (29 / 50) →
+theorem PsiQ2.ChenCount311WF.chenCount311_lower_of_wf_omega :
+  PsiQ2.wellFactorableWeights_obligation (29 / 50) →
     ∃ X₀,
       ∀ X ≥ X₀,
         PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
@@ -1869,12 +1865,12 @@ theorem PsiQ2.IwaniecSieve.iwaniecSieve_lower :
                                     (⌊1 / ε ^ 11⌋₊ + 2) ^ ⌊1 / ε ^ 2⌋₊
 ```
 
-Lean, supporting: `PsiQ2.ChenCount311Bounded.chenMainGenWF_lower_bounded`
+Lean, supporting: `PsiQ2.ChenCount311WF.chenMainGenWFW_lower`
 
 ```lean
-theorem PsiQ2.ChenCount311Bounded.chenMainGenWF_lower_bounded :
+theorem PsiQ2.ChenCount311WF.chenMainGenWFW_lower :
   ∀ {θ : ℝ},
-    PsiQ2.wellFactorableLevelBounded_obligation θ →
+    PsiQ2.wellFactorableWeights_obligation θ →
       ∀ {θ' α : ℝ},
         θ' < θ →
           0 < α →
@@ -3519,20 +3515,29 @@ def PsiQ2.WellFactorableHyp.bilinearRemainder :
       ∑ n ∈ Finset.range N with m.Coprime n, a m * b n * PsiQ2.msRemainder x (m * n)
 ```
 
-### `PsiQ2.WellFactorableHyp.splitM`
+### `PsiQ2.WellFactorableWeights.WellFactorableAt`
 
 ```lean
-def PsiQ2.WellFactorableHyp.splitM :
-  ℕ → ℝ → ℕ :=
-  fun x μ => ⌈↑x ^ μ⌉₊
+def PsiQ2.WellFactorableWeights.WellFactorableAt :
+  ℕ → ℝ → ℝ → ℝ → (ℕ → ℝ) → Prop :=
+  fun x t τ z lam =>
+    ∀ (μ : ℝ),
+      τ ≤ μ →
+        μ ≤ t - τ →
+          ∃ a b,
+            PsiQ2.WellFactorableHyp.IwaniecCoeff z ⌈↑x ^ μ⌉₊ a ∧
+              PsiQ2.WellFactorableHyp.IwaniecCoeff z ⌈↑x ^ (t - μ)⌉₊ b ∧
+                ∀ (d : ℕ),
+                  lam d = PsiQ2.WellFactorableWeights.factoredWeight ⌈↑x ^ μ⌉₊ ⌈↑x ^ (t - μ)⌉₊ a b d
 ```
 
-### `PsiQ2.WellFactorableHyp.splitN`
+### `PsiQ2.WellFactorableWeights.factoredWeight`
 
 ```lean
-def PsiQ2.WellFactorableHyp.splitN :
-  ℕ → ℝ → ℝ → ℝ → ℕ :=
-  fun x θ ε μ => ⌈↑x ^ (θ - ε - μ)⌉₊
+def PsiQ2.WellFactorableWeights.factoredWeight :
+  ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+  fun M N a b d =>
+    ∑ m ∈ Finset.range M, ∑ n ∈ Finset.range N with m.Coprime n, if m * n = d then a m * b n else 0
 ```
 
 ### `PsiQ2.brunTitchmarshY0`
@@ -4388,18 +4393,18 @@ def PsiQ2.wellFactorableBV_obligation :
                                 ↑x / Real.log ↑x ^ 10
 ```
 
-### `PsiQ2.wellFactorableLevelBounded_obligation`
+### `PsiQ2.wellFactorableWeights_obligation`
 
 ```lean
-def PsiQ2.wellFactorableLevelBounded_obligation :
+def PsiQ2.wellFactorableWeights_obligation :
   ℝ → Prop :=
   fun θ =>
     ∀ (ε : ℝ),
       0 < ε →
         ε < θ →
-          ∃ μ,
-            0 < μ ∧
-              μ < θ - ε ∧
+          ∃ τ,
+            0 < τ ∧
+              τ ≤ (θ - ε) / 2 ∧
                 ∀ (A : ℝ),
                   0 < A →
                     ∃ C,
@@ -4408,15 +4413,11 @@ def PsiQ2.wellFactorableLevelBounded_obligation :
                           ∀ (x : ℕ),
                             x₀ ≤ x →
                               ∀ z ≤ ↑x ^ ((θ - ε) / 2),
-                                ∀ (a b : ℕ → ℝ),
-                                  PsiQ2.WellFactorableHyp.IwaniecCoeff z
-                                      (PsiQ2.WellFactorableHyp.splitM x μ) a →
-                                    PsiQ2.WellFactorableHyp.IwaniecCoeff z
-                                        (PsiQ2.WellFactorableHyp.splitN x θ ε μ) b →
-                                      |PsiQ2.WellFactorableHyp.bilinearRemainder x
-                                            (PsiQ2.WellFactorableHyp.splitM x μ)
-                                            (PsiQ2.WellFactorableHyp.splitN x θ ε μ) a b| ≤
-                                        C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
+                                ∀ (lam : ℕ → ℝ),
+                                  PsiQ2.WellFactorableWeights.WellFactorableAt x (θ - ε) τ z lam →
+                                    |∑ d ∈ Finset.range ⌈↑x ^ (θ - ε)⌉₊,
+                                          lam d * PsiQ2.msRemainder x d| ≤
+                                      C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
 ```
 
 ### `PsiQ2.windowedMaxRestricted`

@@ -1,4 +1,4 @@
-# Release candidate (refreshed at Brief 112, state at Brief 112)
+# Release candidate (refreshed at Brief 113, state at Brief 113)
 
 A factual record of the state that the tag `brief-110` freezes, written for Alby. It asserts only
 what `check.sh` checks, or what the commands in §2 print. It supersedes the Brief 92 version, which
@@ -8,8 +8,8 @@ from it.** What is released, and where, is Alby's decision.
 ## 0. Which results are conditional, in one paragraph
 
 There is **one unconditional headline** (Theorem 41, §2.1) and **one conditional headline**
-(Theorem 42, §2.2). The conditional one now assumes `wellFactorableLevelBounded_obligation (29/50)`, the corrected H (Brief 112); its predecessor `wellFactorableLevel_obligation (29/50)` is refuted (`wellFactorableLevel_obligation_false`) and its theorems are vacuous.
-[Brief 112: the corrected H is open at 29/50 and true at every level at most 1/2.] H is **open** in the intended sense (no proof is known to us, and none for the residue class of
+(Theorem 42, §2.2). The conditional one now assumes `wellFactorableWeights_obligation (29/50)`, H₂, the weights form of the hypothesis (Brief 113), which is implied by the corrected `wellFactorableLevelBounded_obligation (29/50)` of Brief 112, so H₂ is the weaker premise; it is open and no published theorem covers it (the fixed-class level is 4/7 < 29/50); its predecessor `wellFactorableLevel_obligation (29/50)` is refuted (`wellFactorableLevel_obligation_false`) and its theorems are vacuous.
+[Brief 112: the corrected H is open at 29/50 and true at every level at most 1/2. Brief 113: the same holds for H₂.] H is **open** in the intended sense (no proof is known to us, and none for the residue class of
 2p + 1), and, separately, **H as written in Lean and in the paper v58 is false for every θ** because
 its quantifier over ε is unrestricted (`docs/corrections.md`, 2026-12-27; §5 below). Until a
 corrected statement is adopted, every theorem with H as a premise is vacuously true, and Theorem 42

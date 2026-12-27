@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 112 (Brief 111 was records only; see below).
+Sophie Germain paper. It is a living document, current at Brief 113 (Brief 111 was records only; see below).
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -288,6 +288,12 @@ sums; none is a distribution estimate.
   `29/50`); the `3/11` count is re-derived as `chenCount311_lower_of_bounded` (and `_omega`),
   **conditional on `wellFactorableLevelBounded_obligation (29/50)`**; the old declarations stay as
   records of the defect. `docs/hypothesis_audit.md` audits every open hypothesis (notes §67).
+  Brief 113 restates it for well-factorable weights: `wellFactorableWeights_obligation` (`H₂`) is implied by
+  `wellFactorableLevelBounded_obligation` (`wellFactorableWeights_of_bounded`), so it is no stronger; it holds at
+  every level `θ ≤ 1/2` (`wellFactorableWeights_of_le_half`, a satisfiability witness); the `3/11` count is
+  re-derived as `chenCount311_lower_of_wf` (and `_omega`), **conditional on
+  `wellFactorableWeights_obligation (29/50)`, which is open and not covered by a published theorem** (the
+  fixed-class theorem BFI I Theorem 10 reaches `4/7 < 29/50`; notes §68).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence
@@ -669,6 +675,7 @@ The registering brief is the commit that introduced the definition.
 | `switchedDistributionGen_obligation` | `SwitchedDistributionGen.lean` | 99 | proved | the switched distribution for general exponents `(α, β)`; the frozen `switchedDistribution_obligation` is the case `(1/10, 997/3000)` (`switchedDistributionGen_frozen_iff`); proved for `1/10 ⩽ α ⩽ β`, `2/5 ⩽ α + β` by `switchedDistributionGen_proved`, and at `(1/8, 3/10)` by `switchedDistribution8_proved` (`SwitchedBVGen.lean`, Brief 99) |
 | `wellFactorableLevel_obligation` | `WellFactorableHyp.lean` | 104 | open | **refuted as encoded (Brief 112): `wellFactorableLevel_obligation_false`, false for every `θ` (take `ε = |θ| + 1`); kept, with `open` the machine status, as a frozen record of the defect; superseded by `wellFactorableLevelBounded_obligation` below.** The original description follows. the distribution hypothesis `H` of the `3/11` route (notes §59.3): the remainders `msRemainder x (mn)` of `{2p + 1}` weighted by bilinear coefficients `a_m b_n` of level `x^{θ−ε}` in the form of Iwaniec's Theorem 1 (Acta Arith. 37 (1980), p. 309), the split chosen by the hypothesis, are `≪ X₁/(log x)^A`; parameterised by `θ`; fixed-class analogues are BFI I Thm 10, Maynard II Thms 1.1–1.2 and Lichtman Prop. 6.6, but the class here is `−2̄ (mod q)` and no proof is known to us; assumed (as an explicit premise) only by `chenMainGenWF_lower` and `chenMain311WF_lower` (Brief 108). Level used downstream (Brief 105, notes §60.0): `θ_H = 29/50`; the computed minimum is `289/500` (Brief 104, rigorous at grid `1/400`), and `29/50` leaves slack for Iwaniec's error `E`; the obligation stays parametric in `θ` |
 | `wellFactorableLevelBounded_obligation` | `WellFactorableHypBounded.lean` | 51 | reduced | **the corrected `H` (Brief 112, candidate C1 of notes §66.1): the old body with `ε < θ` added after `0 < ε`, nothing else changed; parameterised by `θ`. Open at `29/50`, the level the `3/11` count needs.** The machine status `reduced` records only the side condition `θ ≤ 1/2` of `wellFactorableLevelBounded_of_le_half` (true at every level `θ ≤ 1/2`, no other assumption: a satisfiability witness, not a result at `29/50`). Assumed (as an explicit premise) by `chenMainGenWF_lower_bounded`, `chenMain311WF_lower_bounded`, `chenCount311_lower_of_margin_bounded`, `chenCount311_lower_of_bounded` and `chenCount311_lower_of_bounded_omega`; audit row in `docs/hypothesis_audit.md`. |
+| `wellFactorableWeights_obligation` | `WellFactorableWeights.lean` | 112 | reduced | **the well-factorable-weights form `H₂` of the hypothesis (Brief 113, candidate C2b of notes §66.1): for every `0 < ε < θ` there is a margin `τ` such that every weight `λ` that factors as `Σ_{mn=d} a_m b_n` at every split `μ ∈ [τ, θ−ε−τ]` (`IwaniecCoeff` at lengths `⌈x^μ⌉`, `⌈x^{θ−ε−μ}⌉`) has `\|Σ_{d<⌈x^{θ−ε}⌉} λ(d) r(d)\| ≪ X₁/(log x)^A`; parameterised by `θ`. Open at `29/50`: the fixed-class theorem BFI I Theorem 10 reaches `4/7 < 29/50`, and the class here is `−2̄ (mod d)`.** The machine status `reduced` records only that `wellFactorableLevelBounded_obligation` implies it (`wellFactorableWeights_of_bounded`) and the side condition `θ ≤ 1/2` of `wellFactorableWeights_of_le_half`. Assumed (as an explicit premise) by `chenMainGenWFW_lower`, `chenMain311WFW_lower`, `chenCount311_lower_of_margin_wf`, `chenCount311_lower_of_wf` and `chenCount311_lower_of_wf_omega`; audit row in `docs/hypothesis_audit.md`. |
 | `chenL3MissingSpan` | `ChenMap.lean` | 48 | open | the missing linear-sieve span (distribution inputs ⇒ sieve output) |
 | `chen_exception_dominance_open_item` | `ChenConsistency.lean` | 48 | proved | the exception-dominance specification, closed in Brief 49 |
 | `SGDyadic` | `SophieGermain/ConditionalDensity.lean` | 29 | open | positive lower density of Sophie Germain primes in dyadic intervals |

@@ -14427,8 +14427,7 @@ with the margin **rigorous by interval computation** is `α = 27/101 ≈ 0.2673`
 margins at the reported points are rigorous. This is **not** checked in Lean (the library
 instantiates the chain at `α = 3/11`, `θ' = 579/1000`), and it needs `H₂` at `4/7` for the class
 `−2̄ (mod d)`, which is not a published theorem either. It says only that the `3/11` target is not
-sharp for the model at that level: the model's thresholds for the exponent move with the level by a few
-parts in a hundred. It is not evidence toward the Sophie Germain conjecture.
+sharp for the model at that level: the model's best exponent at level `4/7` is about `0.005` to `0.002` below `3/11`. It is not evidence toward the Sophie Germain conjecture.
 
 **68.4 What is unchanged.** `H₂` is open at `29/50`. The old declarations (`H` as encoded, `H₁`,
 and their chains) are untouched and stay listed: `chenCount311_lower_of_bounded` is valid under a
