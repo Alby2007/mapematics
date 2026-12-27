@@ -1753,7 +1753,7 @@ theorem PsiQ2.ChenChain1396.chenCount1396_chain :
 
 Paper:
 
-> **Hypothesis (WF<sub>θ</sub>)** (a bilinear level of distribution for 2p + 1). *Let r(d) be the remainder of the weighted count of primes p ∈ (x, 2x] with d ∣ 2p + 1, as in the application of Hypothesis (LS), and X the corresponding weighted total. For every ε > 0 there is μ with 0 < μ < θ − ε such that for every A > 0 the following holds for all large x. Let M = ⌈x<sup>μ</sup>⌉, N = ⌈x<sup>θ−ε−μ</sup>⌉ and z ≤ x<sup>(θ−ε)/2</sup>, and let a<sub>m</sub> and b<sub>n</sub> be supported on squarefree m < M and n < N whose prime factors are odd and below z, with \|a<sub>m</sub>\| ≤ 1 and \|b<sub>n</sub>\| ≤ 1. Then the sum of a<sub>m</sub>b<sub>n</sub>r(mn) over coprime m and n is at most C(ε, A) X/(log x)<sup>A</sup> in absolute value.*
+> **Hypothesis (WF<sub>θ</sub>)** (a bilinear level of distribution for 2p + 1). *For an integer x let X be the sum of 1/log(n + 1) over x ≤ n < 2x, and let r(d) be the number of primes p ∈ (x, 2x] with d ∣ 2p + 1, minus X/φ(d). For every ε with 0 < ε < θ there is μ with 0 < μ < θ − ε such that for every A > 0 the following holds for all large integers x. Let M = ⌈x<sup>μ</sup>⌉, N = ⌈x<sup>θ−ε−μ</sup>⌉ and z ≤ x<sup>(θ−ε)/2</sup>, and let a<sub>m</sub> and b<sub>n</sub> be supported on squarefree m < M and n < N whose prime factors are odd and below z, with \|a<sub>m</sub>\| ≤ 1 and \|b<sub>n</sub>\| ≤ 1. Then the sum of a<sub>m</sub>b<sub>n</sub>r(mn) over coprime m and n is at most C(ε, A) X/(log x)<sup>A</sup> in absolute value.*
 
 Lean, hypothesis registration: `PsiQ2.wellFactorableLevelBounded_obligation`
 
