@@ -164,7 +164,35 @@ For q = 7 and 13 the proof of Theorem 5 fails at Step 1: with c = B(q), the aver
 
 **Lemma 6.** *Let G have odd order, let r be the largest prime divisor of \|G\|, let q ≥ 5 be the smallest, and let P be a Sylow r-subgroup with N<sub>G</sub>(P) ≤ C<sub>G</sub>(P) and exactly 2r + 1 conjugates. Then ψ′(G) ≤ 1/(r<sup>2</sup> − r + 1) + (q + 1)<sup>2</sup>/q<sup>4</sup>.*
 
-*Proof sketch.* By Burnside's normal complement theorem, G = M ⋊ P with M normal of order s, and every r′-element lies in M. Summing over r-parts, ψ(G) = Σ<sub>y</sub> o(y)ψ(C<sub>M</sub>(y)), the sum running over r-elements y. If y is central, C<sub>M</sub>(y) = M. Otherwise [M : C<sub>M</sub>(y)] is odd, congruent to 1 mod r and at most [M : C<sub>M</sub>(P)] = 2r + 1, so it equals 2r + 1. Using (T3) and counting r-elements over the 2r + 1 Sylow subgroups gives ψ′(G) ≤ ψ(r<sup>e</sup>)/ψ(r<sup>a</sup>) + t ψ(s/t)/ψ(s), where t = 2r + 1, \|P\| = r<sup>a</sup> and r<sup>e</sup> is the r-part of Z(G), with e < a. The first term is at most 1/(r<sup>2</sup> − r + 1). For the second, t is not prime (a prime 2r + 1 > r cannot divide \|G\|), its prime factors are at least q, and a factor-by-factor estimate bounds it by (q + 1)<sup>2</sup>/q<sup>4</sup>. ∎
+*Proof.* Since P ≤ N<sub>G</sub>(P) ≤ C<sub>G</sub>(P), every element of P centralises P, so P is abelian, and Burnside's normal complement theorem applies: G = M ⋊ P with M normal of order s prime to r, and M, being the normal Hall r′-subgroup, contains every r′-element of G.
+
+Every element g ∈ G decomposes uniquely as g = yz with y an r-element, z an r′-element and yz = zy — the coprime decomposition inside ⟨g⟩ — and then z ∈ M centralises y, while o(g) = o(y)o(z). Conversely every pair (y, z) with y an r-element and z ∈ C<sub>M</sub>(y) arises in this way. Hence, summing over r-elements y of G,
+
+ψ(G) = Σ<sub>y</sub> o(y) ψ(C<sub>M</sub>(y)). (†)
+
+Write Z<sub>r</sub> for the group of central r-elements, the Sylow r-subgroup Z(G) ∩ P of the centre, with |Z<sub>r</sub>| = r<sup>e</sup>. A central r-element y lies in every Sylow r-subgroup and has C<sub>M</sub>(y) = M, so the central terms of (†) contribute exactly ψ(Z<sub>r</sub>)ψ(M).
+
+For a noncentral r-element y we pin down the index [M : C<sub>M</sub>(y)] exactly. First, [M : C<sub>M</sub>(P)] equals the number of conjugates of P, namely 2r + 1: the conjugates of P are already conjugate under M — since G = MP, any g with P<sup>g</sup> = Q factors as g = mx with x ∈ P normalising P — so M acts transitively on the 2r + 1 Sylow r-subgroups, and the stabiliser of P is the subgroup of elements of M normalising, hence centralising, P. Second, since the Sylow subgroups are conjugate under M and the centraliser index is constant on conjugacy classes, we may assume y ∈ P; then ⟨y⟩ ≤ P gives C<sub>M</sub>(y) ⊇ C<sub>M</sub>(P), so the index is at most 2r + 1. Third, the index is congruent to 1 modulo r: the r-group ⟨y⟩ acts on the r′-group M by conjugation, its non-fixed orbits have size divisible by r, and its fixed points form C<sub>M</sub>(y), so |M| ≡ |C<sub>M</sub>(y)| (mod r); writing |M| = |C<sub>M</sub>(y)|·[M : C<sub>M</sub>(y)] and cancelling the coprime factor |C<sub>M</sub>(y)| gives the congruence. Fourth, the index is odd (it divides the odd number |M|), and it is not 1, for otherwise C<sub>M</sub>(y) = M, so y would centralise both M and the abelian P, hence G = MP. The integers below 2r + 1 congruent to 1 modulo r are 1, r + 1 and 2r + 1; the first two are excluded and r + 1 is even, so the index is exactly 2r + 1. Consequently |C<sub>M</sub>(y)| = s/(2r + 1), and (T3) gives ψ(C<sub>M</sub>(y)) ≤ ψ(s/(2r + 1)). Counting the orders of all r-elements over the 2r + 1 Sylow subgroups — overcounting those lying in several, which is legitimate in an upper bound — the sum of o(y) over the r-elements of one Sylow P<sub>i</sub> is ψ(P<sub>i</sub>) ≤ ψ(r<sup>a</sup>) by (T3), so the noncentral terms of (†) contribute at most
+
+(2r + 1) · ψ(r<sup>a</sup>) · ψ(s/(2r + 1)).
+
+Now divide by ψ(n) = ψ(r<sup>a</sup>)ψ(s) — coprimality — and estimate the two terms. For the central term, (T3) gives ψ(M) ≤ ψ(s) and ψ(Z<sub>r</sub>) ≤ ψ(r<sup>e</sup>), so the term is at most ψ(r<sup>e</sup>)/ψ(r<sup>a</sup>). Here e \< a, for e = a would mean P ⊆ Z(G), whence P ⊴ G, against the 2r + 1 conjugates. Therefore the ratio is at most ψ(r<sup>a−1</sup>)/ψ(r<sup>a</sup>) = R(r, a), which decreases in a, and at a = 1 it is exactly 1/(r<sup>2</sup> − r + 1): the central term is at most 1/(r<sup>2</sup> − r + 1). For the noncentral term the factor ψ(r<sup>a</sup>) cancels, leaving, with t = 2r + 1, the quantity t·ψ(s/t)/ψ(s). Factor it exactly over the primes ℓ dividing t — multiplicativity of ψ over coprime cyclic orders gives the identity
+
+t·ψ(s/t)/ψ(s) = Π<sub>ℓ ∣ t</sub> ℓ<sup>j</sup> · ψ(ℓ<sup>b−j</sup>)/ψ(ℓ<sup>b</sup>),   j = v<sub>ℓ</sub>(t), b = v<sub>ℓ</sub>(s),
+
+the product running over the distinct prime divisors ℓ of t. Each prime factor is bounded by the weighted drop
+
+ℓ<sup>j</sup> · ψ(ℓ<sup>b−j</sup>)/ψ(ℓ<sup>b</sup>) ≤ (ℓ + 1)/ℓ<sup>j+1</sup>,
+
+because substituting ψ(ℓ<sup>m</sup>) = (ℓ<sup>2m+1</sup> + 1)/(ℓ + 1) and cross-multiplying reduces the inequality to ℓ<sup>2b+1</sup> − ℓ<sup>2j+1</sup> + ℓ + 1 \> 0, which holds term by term since j ≤ b. The right side decreases in j trivially, and in ℓ because (ℓ + 1)/ℓ<sup>j+1</sup> = 1/ℓ<sup>j</sup> + 1/ℓ<sup>j+1</sup> decreases term by term; since the prime divisors of t, dividing s, are at least q, each factor is therefore at most (q + 1)/q<sup>2</sup>. Now t is not prime — a prime 2r + 1 \> r dividing |G| would contradict the maximality of r — and t is composite in one of two ways. Either t has two distinct prime divisors, whose two factors already contribute at most ((q + 1)/q<sup>2</sup>)<sup>2</sup> = (q + 1)<sup>2</sup>/q<sup>4</sup>, with every further factor below 1 only helping; or t = ℓ<sup>j</sup> is a power of a single prime with j ≥ 2, and then the single factor is at most
+
+(ℓ + 1)/ℓ<sup>3</sup> = 1/ℓ<sup>2</sup> + 1/ℓ<sup>3</sup> ≤ 1/q<sup>2</sup> + 1/q<sup>3</sup> \< 1/q<sup>2</sup> + 2/q<sup>3</sup> + 1/q<sup>4</sup> = (q + 1)<sup>2</sup>/q<sup>4</sup>,
+
+the middle inequality being term-by-term. Either way the product is at most (q + 1)<sup>2</sup>/q<sup>4</sup>.
+
+Adding the two terms,
+
+ψ′(G) ≤ 1/(r<sup>2</sup> − r + 1) + (q + 1)<sup>2</sup>/q<sup>4</sup>. ∎
 
 If [G : ⟨x⟩] < 4r and q ≥ 5, then either [G : ⟨x⟩] = r, or the Sylow r-subgroup is cyclic and normal, or it is cyclic with 2r + 1 conjugates and normaliser ⟨x⟩. In the last case Lemma 6 applies. The rest of the proof is unchanged, with finite checks in place of the general inequalities of Theorem 5.
 
