@@ -46,11 +46,11 @@ For α = 2 this equals f(r), and it does not increase with α. Since f is decrea
 
 Suppose the theorem fails and let G be a counterexample of least order: G is odd, non-nilpotent, has smallest prime divisor 3, satisfies 9 ∣ n, and ψ′(G) \> 679/2623. Let r be the largest prime divisor of n. A group of prime-power order is nilpotent, so r ≥ 5.
 
-**Step 1: an element of small index.** By (T1), ψ(G) \> (679/2623)(3/(r + 1)) n<sup>2</sup>. As ψ(G) is a sum of n element orders, some x ∈ G has o(x) \> (2037/2623) n/(r + 1), so \[G : ⟨x⟩\] \< (2623/2037)(r + 1) \< 2r.
+**Step 1: an element of small index.** The counterexample assumption is ψ(G) \> (679/2623)ψ(C<sub>n</sub>), and (T1) with q = 3, p = r gives ψ(C<sub>n</sub>) ≥ 3n<sup>2</sup>/(r + 1); chaining, ψ(G) \> (679/2623)(3/(r + 1)) n<sup>2</sup>. As ψ(G) is a sum of n element orders, some x ∈ G has o(x) \> (2037/2623) n/(r + 1) — note 3 · 679 = 2037 — so \[G : ⟨x⟩\] \< (2623/2037)(r + 1) \< 2r, the last comparison rearranging to 2623 \< 1451r, which holds since r ≥ 5.
 
 **Step 2: r ∤ \[G : ⟨x⟩\].** Then ⟨x⟩ contains a Sylow r-subgroup P, which is cyclic, and ⟨x⟩ ≤ N<sub>G</sub>(P). So \[G : N<sub>G</sub>(P)\] is less than 2r and congruent to 1 mod r, hence equal to 1 or r + 1. The latter is even while n is odd, so P ⊴ G. Go to Step 4.
 
-**Step 3: r ∣ \[G : ⟨x⟩\].** Then \[G : ⟨x⟩\] = r and (T4) applies. G is not nilpotent. In the exceptional case, (T5), (2.1) and coprimality give ψ(G) \< ψ(H)ψ(o(y)) ≤ (121/521) ψ(n), so ψ′(G) \< 121/521 \< 679/2623, a contradiction. Otherwise P is a cyclic normal Sylow r-subgroup. Go to Step 4.
+**Step 3: r ∣ \[G : ⟨x⟩\].** Then \[G : ⟨x⟩\] = r and (T4) applies. G is not nilpotent. In the exceptional case, (T5), (2.1) and coprimality give ψ(G) \< ψ(H)ψ(o(y)) ≤ (121/521) ψ(n), so ψ′(G) \< 121/521 \< 679/2623 — the last comparison by cross-multiplication, 121 · 2623 = 317383 \< 353759 = 679 · 521 — a contradiction. Otherwise P is a cyclic normal Sylow r-subgroup. Go to Step 4.
 
 **Step 4: P cyclic and normal.** By the Schur-Zassenhaus theorem G = P ⋊ F with s = \|F\| = n/\|P\|. Since r ≠ 3, 9 ∣ s. Let Z = C<sub>F</sub>(P).
 
@@ -60,11 +60,11 @@ Suppose the theorem fails and let G be a counterexample of least order: G is odd
 
 ψ′(G) = (1 − u) z + u c.
 
-> First, c ≤ 1 by (T3). Second, some element of F acts nontrivially on P, so F induces an automorphism of P of some odd prime order ℓ, and ℓ ≠ r because (r, \|F\|) = 1. As ℓ divides \|Aut P\| = r<sup>a−1</sup>(r − 1), where \|P\| = r<sup>a</sup>, we get ℓ ∣ r − 1, and since r − 1 is even, r − 1 ≥ 2ℓ ≥ 6. Hence r ≥ 7 and u = r<sup>a</sup>(r + 1)/(r<sup>2a+1</sup> + 1) ≤ 7/43, because u decreases in both r and a. Third, by (T3), ψ(Z) ≤ ψ(C<sub>d</sub>) with d = \|Z\| a proper divisor of the odd number s. The ratio ψ(C<sub>d</sub>)/ψ(C<sub>s</sub>) factors over primes ℓ ∣ s, and at least one factor is at most R(ℓ, b) = (ℓ<sup>2b−1</sup> + 1)/(ℓ<sup>2b+1</sup> + 1), where ℓ<sup>b</sup> ∥ s. R decreases in b, because R(ℓ, b) \> R(ℓ, b + 1) reduces to (ℓ<sup>2</sup> − 1)<sup>2</sup> \> 0. For ℓ = 3 we have b ≥ 2, giving at most ψ(C<sub>3</sub>)/ψ(C<sub>9</sub>) = 7/61; for ℓ ≥ 5 the factor is at most 1/21. So z ≤ 7/61.
+> First, c ≤ 1 by (T3). Second, some element of F acts nontrivially on P, so F induces an automorphism of P of some odd prime order ℓ, and ℓ ≠ r because (r, \|F\|) = 1. As ℓ divides \|Aut P\| = r<sup>a−1</sup>(r − 1), where \|P\| = r<sup>a</sup>, we get ℓ ∣ r − 1, and since r − 1 is even, r − 1 ≥ 2ℓ ≥ 6. Hence r ≥ 7 and u = r<sup>a</sup>(r + 1)/(r<sup>2a+1</sup> + 1) ≤ 7/43: the ratio u(r, a)/u(r, a + 1) = (r<sup>2a+3</sup> + 1)/(r<sup>2a+2</sup> + r) exceeds 1 because (r − 1)(r<sup>2a+2</sup> − 1) \> 0, so u decreases in a; and u(r, 1) = r(r + 1)/(r<sup>3</sup> + 1) = r/(r<sup>2</sup> − r + 1) = 1/(r − 1 + 1/r) decreases in r, so the maximum at r = 7, a = 1 is 7/(49 − 7 + 1) = 7/43. Third, by (T3), ψ(Z) ≤ ψ(C<sub>d</sub>) with d = \|Z\| a proper divisor of the odd number s. The ratio ψ(C<sub>d</sub>)/ψ(C<sub>s</sub>) factors over primes ℓ ∣ s, and at least one factor is at most R(ℓ, b) = (ℓ<sup>2b−1</sup> + 1)/(ℓ<sup>2b+1</sup> + 1), where ℓ<sup>b</sup> ∥ s. R decreases in b, because R(ℓ, b) \> R(ℓ, b + 1) reduces to (ℓ<sup>2</sup> − 1)<sup>2</sup> \> 0. For ℓ = 3 we have b ≥ 2, so the factor is at most R(3, 2) = (3<sup>3</sup> + 1)/(3<sup>5</sup> + 1) = 28/244 = 7/61, which is ψ(C<sub>3</sub>)/ψ(C<sub>9</sub>) since ψ(C<sub>3</sub>) = 7 and ψ(C<sub>9</sub>) = 61; for ℓ ≥ 5 the exponent is at least 1, so the factor is at most R(ℓ, 1) = (ℓ + 1)/(ℓ<sup>3</sup> + 1) = 1/(ℓ<sup>2</sup> − ℓ + 1) ≤ 1/(25 − 5 + 1) = 1/21. Since 7/61 \> 1/21 (cross-multiplying, 147 \> 61), every factor is at most 7/61, and the remaining factors are at most 1, so z ≤ 7/61.
 >
-> Since (1 − u)z + uc increases in z and c, and (1 − u)(7/61) + u increases in u,
+> Since (1 − u)z + uc increases in z and c (the coefficients 1 − u and u are positive), and (1 − u)(7/61) + u = (54/61)u + 7/61 increases in u (the coefficient 1 − 7/61 = 54/61 is positive),
 
-ψ′(G) ≤ (1 − 7/43)(7/61) + 7/43 = 679/2623,
+ψ′(G) ≤ (1 − 7/43)(7/61) + 7/43 = (36 · 7 + 7 · 61)/(43 · 61) = 679/2623,
 
 > a contradiction. ∎
 
