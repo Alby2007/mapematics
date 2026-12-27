@@ -17,6 +17,8 @@ by the explicitly conditional endpoint.
 
 namespace PsiQ2
 
+universe u
+
 /-- A second-family witness at `q`: primes `ℓ` and `p` with `q < ℓ`,
 `ℓ ∣ p - 1`, and the size condition `2p ≤ q²`. This is only a predicate;
 this module proves no instance of it. -/
@@ -140,5 +142,33 @@ theorem tau_lt_configMax_of_secondFamilyWitness {q : ℕ} {c : ℚ}
     exact Or.inr ⟨ℓ, p, hℓ, hqℓ, hp, hdiv, rfl⟩
   have hle : sgConfigValue ℓ p ≤ c := hc.2 _ hconf
   exact hlt.trans_le hle
+
+
+/-- The sharp general-`q` frontier theorem with the numerical input supplied
+by a second-family witness. This endpoint uses no uniform existence input:
+the witness for this particular `q` remains explicit in the theorem type,
+and the theorem does not prove that such a witness exists. -/
+theorem generalQ_sharp_of_largeFactorWitness (q : ℕ) (hq : q.Prime) (h13 : 13 ≤ q)
+    (hw : HasSecondFamilyWitness q) (c : ℚ) (hc : IsConfigMax q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ¬ 2 ∣ Fintype.card G → (Fintype.card G).minFac = q →
+    q ^ 2 ∣ Fintype.card G → ¬ Group.IsNilpotent G →
+    psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G) := by
+  have htau : tau q < c := tau_lt_configMax_of_secondFamilyWitness hq h13 hc hw
+  exact generalQ_sharp_of_tau q hq (by omega) c hc htau G
+
+/-- The explicitly conditional sharp theorem obtained from the named uniform
+input `SecondFamilyWitnessesFrom q₀`. This is the only endpoint in this
+module that consumes that input; it does not prove the input, any instance
+of it, or any second-family witness. -/
+theorem generalQ_sharp_of_secondFamilyWitnesses (q₀ q : ℕ)
+    (hq : q.Prime) (h13 : 13 ≤ q) (hq0 : q₀ ≤ q)
+    (hinput : SecondFamilyWitnessesFrom q₀)
+    (c : ℚ) (hc : IsConfigMax q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ¬ 2 ∣ Fintype.card G → (Fintype.card G).minFac = q →
+    q ^ 2 ∣ Fintype.card G → ¬ Group.IsNilpotent G →
+    psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G) := by
+  exact generalQ_sharp_of_largeFactorWitness q hq h13 (hinput q hq hq0) c hc G
 
 end PsiQ2
