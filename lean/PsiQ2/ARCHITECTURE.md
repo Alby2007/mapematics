@@ -387,7 +387,11 @@ group-theoretic part of the sharp theorem from the single numerical input
 shifted polynomial certificates. `GeneralQ/FrontierV4.lean` assembles the v4
 sharp theorem, whose only numerical input is `tau q < c` with `c` the maximal
 configuration value; `GeneralQ/TauArithmetic.lean` is its arithmetic
-certificate machinery, in nested Horner form.
+certificate machinery, in nested Horner form. `GeneralQ/WitnessArithmetic.lean`
+is the second-family witness interface: it machine-checks the strict numerical
+comparison for `(C_p ⋊ C_ℓ) × C_{q²}`, consumes a per-prime witness at
+`IsConfigMax`, and exposes the uniform large-prime-factor input only through
+the explicitly conditional wrapper `generalQ_sharp_of_secondFamilyWitnesses`.
 
 **Transitions and ties.** `GeneralQ/Transition.lean` is the index-two
 extremal-family transition, `GeneralQ/TransitionAllK.lean` the transition at

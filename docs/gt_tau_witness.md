@@ -10,6 +10,26 @@ The observation being checked is not assumed in advance. Workstream 1 below
 verifies the algebraic part and also sharpens it; the literature and
 computation sections are filled in their own workstreams.
 
+## gt-brief-12 formalisation status, 2026-12-27
+
+The interface scoped in §4 is now machine-checked in
+`lean/PsiQ2/GeneralQ/WitnessArithmetic.lean`. The formalised arithmetic is
+exactly the scoped comparison chain: `tau q < 2/q²`, `2/q² ≤ 1/p` from
+`2p ≤ q²`, `1/p < u p 1`, and `u p 1 < sgConfigValue ℓ p`. In particular,
+`tau_lt_configMax_of_secondFamilyWitness` is the machine-checked form of the
+paper's Proposition 9′ at the configuration-maximum interface, and
+`generalQ_sharp_of_largeFactorWitness` is the sharp frontier theorem with the
+per-prime witness still explicit.
+
+The uniform existence statement `SecondFamilyWitnessesFrom q₀` is **not**
+proved. It is a named propositional input, visible in the obligation audit,
+and is consumed only by the explicitly conditional endpoint
+`generalQ_sharp_of_secondFamilyWitnesses`. No computed witness, primality
+search, finite range, or large-prime-factor analytic theorem has been imported
+into the Lean development. The small primes `q ∈ {5, 7, 11}`, the finite
+intermediate range, and formalisation of the analytic input remain outside
+the machine-checked development.
+
 ## 1. The algebra of the second-family witness
 
 ### 1.1 Formulas read from the current tree
