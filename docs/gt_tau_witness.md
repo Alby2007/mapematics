@@ -1008,7 +1008,220 @@ uncertified intermediate interval in any computable way.
 
 ## 4. Lean-side scoping and cost
 
-_To be completed in Workstream 4._
+This section is read-only scoping. No `.lean` file was created, edited, or
+built in this brief.
+
+### 4.1 The attachment point
+
+The correct attachment point is `GeneralQ/TauArithmetic.lean`, not
+`FrontierV4.lean`. The reason is structural:
+
+- `FrontierV4.lean` is the short universal assembly containing only
+  `generalQ_sharp_of_tau`;
+- `TauArithmetic.lean` already contains the closed form `tau_eq_closed`,
+  the family-A comparison certificates, the definition `IC`,
+  `tau_lt_configMax_of_IC`, `generalQ_sharp_of_IC`, and
+  `generalQ_sharp_of_NT_or_IC`;
+- the witness proof is another arithmetic certificate consumed through
+  `IsConfigMax` in exactly the same way as `tau_lt_configMax_of_IC`.
+
+The additive declarations would therefore sit next to the existing `IC`
+lemmas in `TauArithmetic.lean` (or, if the file is judged too crowded, in a
+new additive module importing it; the mathematically natural home is still
+the `TauArithmetic` certificate layer). No frozen declaration need move or
+change.
+
+The individual witness predicate could be
+
+```lean
+def HasSecondFamilyWitness (q : ℕ) : Prop :=
+  ∃ ℓ p : ℕ, ℓ.Prime ∧ q < ℓ ∧ p.Prime ∧ ℓ ∣ p - 1 ∧ 2 * p ≤ q ^ 2
+```
+
+and the uniform unproved arithmetic input could be
+
+```lean
+def SecondFamilyWitnessesFrom (q₀ : ℕ) : Prop :=
+  ∀ q : ℕ, q.Prime → q₀ ≤ q → HasSecondFamilyWitness q
+```
+
+The numerical certificate would have the shape
+
+```lean
+theorem tau_lt_configMax_of_secondFamilyWitness {q : ℕ} {c : ℚ}
+    (hq : q.Prime) (h13 : 13 ≤ q)
+    (hc : IsConfigMax q c) (hw : HasSecondFamilyWitness q) :
+    tau q < c
+```
+
+and the frontier theorem would have exactly the same group-theoretic
+conclusion as `generalQ_sharp_of_IC`:
+
+```lean
+theorem generalQ_sharp_of_largeFactorWitness (q : ℕ)
+    (hq : q.Prime) (h13 : 13 ≤ q) (hw : HasSecondFamilyWitness q)
+    (c : ℚ) (hc : IsConfigMax q c)
+    (G : Type u) [Group G] [Fintype G] :
+    ¬ 2 ∣ Fintype.card G → (Fintype.card G).minFac = q →
+    q ^ 2 ∣ Fintype.card G → ¬ Group.IsNilpotent G →
+    psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G)
+```
+
+Its proof is the two-line assembly once
+`tau_lt_configMax_of_secondFamilyWitness` exists:
+
+```lean
+have htau : tau q < c :=
+  tau_lt_configMax_of_secondFamilyWitness hq h13 hc hw
+exact generalQ_sharp_of_tau q hq (by omega) c hc htau G
+```
+
+A uniform conditional wrapper could additionally take
+`SecondFamilyWitnessesFrom q₀` and instantiate `hw` at the ambient `q`. That
+wrapper would be convenience packaging, not a stronger theorem.
+
+### 4.2 What the certificate costs
+
+The naive one-step rational certificate is unattractive. If the difference
+
+```text
+sgConfigValue ℓ p - tau q
+```
+
+is put directly over a common denominator, exact computer algebra gives a
+numerator of total degree `9` in `(q,ℓ,p)` with `55` monomials, over a
+denominator of total degree `10`. That direct form is not even positive
+without the size constraint, so using it would force a large multi-variable
+absorption argument.
+
+The proof in Section 1 avoids that certificate entirely. It is a chain of
+three small comparisons:
+
+```text
+sgConfigValue ℓ p - u(p)
+  = (p-1)² / ((ℓ²-ℓ+1)(p²-p+1)) > 0,
+
+u(p) - 1/p
+  = (p-1) / (p(p²-p+1)) > 0,
+
+2/q² - tau q
+  = (q³ - 10q² - 19q - 6) / (2q⁴(q²+3q+3)) > 0
+    for q ≥ 13.
+```
+
+For the third step the shifted numerator is
+
+```text
+q³ - 10q² - 19q - 6
+  = s³ + 29s² + 228s + 254,    q = s + 13,
+```
+
+with all coefficients positive. Thus the certificate layer is three small
+fraction identities plus positivity/nonzero bookkeeping, not a degree-9
+three-variable polynomial. The needed prime formulas already exist:
+`u_prime_one_eq`, `psiC_prime_rat`, `sg_u_prime_one_lt_one`, and
+`sg_u_prime_one_pos`. The remaining friction is the usual one in this
+repository: natural-to-rational casts, denominator positivity, subtraction
+versus `lt`/`le` normal forms, and correct use of `field_simp`/`ring` without
+generating fragile goals.
+
+Using the gt-brief-07 calibration honestly — actual `3175` lines against a
+`1300–2300` envelope, about `38%` above the top of that range — the cost is:
+
+| component | estimate |
+|---|---:|
+| witness predicates and docstrings | 30–50 lines |
+| `sgConfigValue ℓ p > u(p)` and `u(p) > 1/p` | 60–110 lines |
+| `tau q < 2/q²` for `q ≥ 13` | 60–110 lines |
+| chaining a witness to `tau q < sgConfigValue ℓ p` | 40–70 lines |
+| consumption through `IsConfigMax` | 30–60 lines |
+| frontier and optional uniform conditional wrappers | 50–90 lines |
+| obligation-audit/fingerprint registration glue | 20–40 lines |
+| **base estimate** | **290–520 lines** |
+| **planning envelope after the gt-brief-07 overrun calibration** | **400–700 lines** |
+
+This is a small arithmetic/interface brief by repository standards, not a
+structural brief. The estimate depends on using the three-step chain. A
+direct degree-9 certificate strategy could plausibly double it and should not
+be chosen.
+
+### 4.3 Fingerprint and obligation-audit registration
+
+Adding declarations does not by itself alter any frozen statement: the
+fingerprint checker compares frozen baseline entries and permits additional
+current entries. At the freeze of a future proof brief, however, the normal
+registration would be:
+
+1. generate the current fingerprint with `PsiQ2/fingerprint.sh`;
+2. add a new `FINGERPRINT_gtbriefNN.txt` for that proof brief;
+3. add one corresponding `fingerprint_check.py ... --extended` line to
+   `check.sh`;
+4. add `generalQ_sharp_of_largeFactorWitness` (and, if treated as a headline,
+   the uniform conditional wrapper) to a new additive
+   `Audit/ObligationAuditGtNN.lean` list;
+5. regenerate `OBLIGATIONS_baseline.txt` deliberately with the documented
+   command, since the audit output would then include the new headline.
+
+None of that is done here. In particular, no Lean verification is claimed for
+the witness lemma today.
+
+### 4.4 The unproved arithmetic input, honestly
+
+For a suitable threshold `q₀` — explicitly, the astronomical `q₁` of
+Section 2 — the statement
+
+```text
+for every prime q ≥ q₀, HasSecondFamilyWitness q
+```
+
+follows from the analytic number theory extracted in Section 2, but it is
+**not proved in this repository**. If it is used in
+Lean, it must appear as a named `Prop` hypothesis, exactly in the project's
+established pattern. The honest conditional wrapper would state plainly in
+its docstring:
+
+```text
+This theorem is conditional on SecondFamilyWitnessesFrom q₀, an unproved
+number-theoretic input in this repository. The group-theoretic reduction is
+machine-checked; the shifted-prime input is not. This is not an unconditional
+all-q theorem, and it is not evidence about Sophie Germain primes.
+```
+
+That docstring pattern is necessary even though the input is true in the
+outside literature: formal verification status is about what this repository
+checks, not about external truth.
+
+The frozen sieve snapshot already contains substantial machinery but not the
+needed theorem. The README states that Bombieri–Vinogradov for `Λ` is
+machine-checked conditional on Siegel–Walfisz alone, and that
+Siegel–Walfisz is not proved here and is ineffective. The architecture
+inventory says the same for `bombieriVinogradov_of_siegelWalfisz`. Any claim
+that the upstream sieve track has since proved Siegel–Walfisz cannot be
+verified against code in this repository and is therefore **UNVERIFIED** for
+present purposes. Under the fossilization contract, upstream progress would
+enter here only by deliberate manual cherry-pick.
+
+A Lean proof of even the Goldfeld-strength input would need, at minimum:
+
+- a Bombieri–Vinogradov-type average equidistribution input at the strength
+  and indexing actually consumed by Goldfeld's argument;
+- the Chebyshev double-counting identity for the weighted large-prime-factor
+  sum;
+- Brun–Titchmarsh upper bounds in the corresponding ranges;
+- enough prime-number-theorem error control to make the main term positive;
+- final packaging as an every-large-`x` existence or positive-density theorem.
+
+The existing conditional Bombieri–Vinogradov endpoint is relevant but is not
+a drop-in completion of that list: the Goldfeld argument consumes particular
+weighted sums and elementary sieve upper bounds, and the effective
+Akbary–Hambrook version would additionally require explicit constants through
+the whole analytic chain. The much deeper Fouvry/Baker–Harman improvements
+are not needed for the present exponent margin; Goldfeld's `θ > 1/2` shape is
+already enough asymptotically. Nevertheless this is an analytic-number-theory
+formalisation project of a different scale from the 400–700-line arithmetic
+witness lemma, and under the fossilization contract it belongs upstream or in
+a deliberate cherry-picked sequence, not silently inside the group-theory
+frontier.
 
 ## 5. Consequences for the paper and recommendation
 
