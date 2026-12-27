@@ -88,7 +88,10 @@ CURATED: list[tuple[str, str, str, str]] = [
     ("chenCountExp_lower", "Brief 94 (numbered at review)", CURRENT, ""),
     ("chenCountExp2_lower", "Brief 95 (not stated in the paper)", CURRENT, ""),
     ("chenCount8_lower", "Brief 100 (not stated in the paper)", CURRENT, ""),
-    ("chenCount1396_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
+    ("chenCount1396_lower", "Brief 102 (stated in paper v56 to v61 as Theorem 41)", "superseded",
+     "`chenCount1394_lower` (Brief 116, paper v62's Theorem 41): same constant `K`, larger exponent `13/94`; "
+     "`chenCount1394_le_chenCount1396` shows the `13/94` count is at most this one, so this statement is implied. "
+     "Still proved, unchanged and unconditional"),
     ("chenCount1394_lower", "Brief 116 (not stated in the paper)", CURRENT, ""),
     ("chenCount748_lower", "Brief 116 (not stated in the paper)", CURRENT, ""),
     ("chenCount8b_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),

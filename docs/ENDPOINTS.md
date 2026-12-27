@@ -79,7 +79,7 @@ Germain conjecture remains open), and every `piSG` endpoint is an upper bound. T
 | `ChenCountExponent.chenCountExp_lower` | Brief 94 (numbered at review) | none | current |
 | `ChenCountExponent2.chenCountExp2_lower` | Brief 95 (not stated in the paper) | none | current |
 | `ChenCount8.chenCount8_lower` | Brief 100 (not stated in the paper) | none | current |
-| `ChenCount1396.chenCount1396_lower` | Brief 102 (not stated in the paper) | none | current |
+| `ChenCount1396.chenCount1396_lower` | Brief 102 (stated in paper v56 to v61 as Theorem 41) | none | superseded by `chenCount1394_lower` (Brief 116, paper v62's Theorem 41): same constant `K`, larger exponent `13/94`; `chenCount1394_le_chenCount1396` shows the `13/94` count is at most this one, so this statement is implied. Still proved, unchanged and unconditional |
 | `ChenCount1394.chenCount1394_lower` | Brief 116 (not stated in the paper) | none | current |
 | `ChenCount748.chenCount748_lower` | Brief 116 (not stated in the paper) | none | current |
 | `ChenCount8b.chenCount8b_lower` | Brief 102 (not stated in the paper) | none | current |
@@ -87,4 +87,4 @@ Germain conjecture remains open), and every `piSG` endpoint is an upper bound. T
 | `ChenCount311Bounded.chenCount311_lower_of_bounded` | Brief 112 (not stated in the paper) | `wellFactorableLevelBounded_obligation` | current |
 | `ChenCount311WF.chenCount311_lower_of_wf` | Brief 113 (not stated in the paper) | `wellFactorableWeights_obligation` | current |
 
-46 endpoints: 35 current, 11 superseded.
+46 endpoints: 34 current, 12 superseded.

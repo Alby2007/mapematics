@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 116 (Briefs 111, 114 and 115 were records only; see below).
+Sophie Germain paper. It is a living document, current at Brief 116 (Briefs 111, 114, 115 and 117 were records or tooling only; see below).
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -308,7 +308,7 @@ sums; none is a distribution estimate.
   Brief 115 is records only (computation, no Lean; notes §70): within the model of §59.1, the exact-density
   frontier for the unconditional exponent at level `1/2` is `0.1416` at the full constant and `0.1513` at a positive
   one (floating-point search, rigorous 4-decimal points below), and formal grids reach, for example, `1/7` at
-  `0.2575` times Theorem 41's constant with Theorem 41's grid size; Theorem 41 (`13/96`) is unchanged and no gain
+  `0.2575` times Theorem 41's constant with Theorem 41's grid size; Theorem 41 (`13/96` at that brief; `13/94` from Brief 116) is unchanged and no gain
   is claimed.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
