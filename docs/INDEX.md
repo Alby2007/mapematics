@@ -87,3 +87,4 @@ not updated when later briefs sharpen the picture.
 | `brief26_transition.md` | Brief 26 extremal-family transition data. |
 | `brief27_ties.md` / `brief28_ties.md` | Briefs 27–28 tie-separation analysis: what is formalised, what remains open. |
 | `gt_paper_audit.md` | gt-brief-09 — the claim-level audit map between the paper's proofs, the Lean declarations, and the cited sources: every displayed result of paper Sections 1–5 matched against the formalisation, the citation verification against the opened sources, and the computation provenance. |
+| `gt_tau_witness.md` | gt-brief-11 — the verification of the second-family witness route to `tau q < c(q)`: the algebra and sharp constants, the large-prime-factor source extraction, the per-`q` witness computation, the read-only Lean scoping and costing, and the consequences/recommendation for the paper. Nothing proved in Lean. |
