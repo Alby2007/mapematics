@@ -68,7 +68,9 @@ Suppose the theorem fails and let G be a counterexample of least order: G is odd
 
 > a contradiction. ∎
 
-The argument follows the proof of Theorem A in \[5\], which uses the hypothesis that 3 divides n exactly once to pass to G/P by induction and conclude that F is cyclic. That induction fails when 9 ∣ n, since G/P may be a non-cyclic nilpotent group with large ψ′. Step (4b) avoids it: the estimate needs nothing about F beyond (T3).
+The argument follows the proof of Theorem A in \[5\], which uses the hypothesis that 3 divides n exactly once to pass to G/P by induction and conclude that F is cyclic. That induction fails when 9 ∣ n, since G/P may be a non-cyclic nilpotent group with large ψ′. Step (4b) avoids it: the estimate needs nothing about F beyond (T3). The case analysis is summarised in Figure 1.
+
+![Figure 1. The case analysis of the proof of Theorem 1: the small-index element forces a cyclic normal Sylow r-subgroup once the exceptional case of (T4) is excluded, and the two centraliser cases then yield contradictions. The same architecture, with q in place of 3 and the numerical hypotheses adjusted, is reused in Theorems 5, 7 and 8.](paper/fig_proof_architecture.png)
 
 ## 4. Sharpness and the equality case
 
@@ -93,6 +95,8 @@ The construction behind Theorem 1 makes sense for every odd prime q. Let p be th
 ψ′(G<sub>q</sub>) = B(q) := (1 − u)z + u,  u = p/(p<sup>2</sup> − p + 1),  z = ψ(q)/ψ(q<sup>2</sup>).
 
 This gives B(3) = 679/2623, B(5) = 7831/57831 and B(7) = 31547/569371. We checked every non-nilpotent group of odd order at most 2000 with smallest prime q and q<sup>2</sup> ∣ |G|; only q = 3, 5 and 7 occur. In each case the maximum of ψ′ is exactly B(q). For q = 5 it is attained only by C<sub>11</sub> ⋊ C<sub>25</sub> and C<sub>7</sub> × (C<sub>11</sub> ⋊ C<sub>25</sub>), and for q = 7 only by C<sub>29</sub> ⋊ C<sub>49</sub>.
+
+### 5.1 Sophie Germain primes
 
 If q is a Sophie Germain prime, meaning 2q + 1 is also prime, then p = 2q + 1, since p − 1 is an even multiple of q. In that case
 
@@ -160,6 +164,8 @@ Theorem 1 and Theorem 3 are the case q = 3. The Sophie Germain primes below 100 
 
 For other q, B(q) need not be the maximum. Take a prime ℓ > q, a prime p′ ≡ 1 (mod ℓ), and the group (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> with faithful action. It satisfies the hypotheses for q, and its value of ψ′ is (1 − u′)/(ℓ<sup>2</sup> − ℓ + 1) + u′ with u′ = p′/(p′<sup>2</sup> − p′ + 1). For q = 17, the choice ℓ = 23, p′ = 47 gives 25945/1096641 ≈ 0.0237, while B(17) ≈ 0.0132. Among groups of these two shapes, B(q) is the largest value for q = 3, 5, 7, 11, 13, 23, 29, 41 and 53, and is beaten for q = 17, 19, 31, 37, 43, 47 and every prime from 59 to 79. None of the primes where it is beaten is a Sophie Germain prime, in line with Theorem 5. The winning ℓ is typically itself a Sophie Germain prime, because that makes p′ = 2ℓ + 1 as small as possible.
 
+### 5.2 Small primes
+
 For q = 7 and 13 the proof of Theorem 5 fails at Step 1: with c = B(q), the averaging argument only gives a cyclic subgroup of index less than 4r, not 2r. The extra case this allows is handled by the following lemma.
 
 **Lemma 6.** *Let G have odd order, let r be the largest prime divisor of \|G\|, let q ≥ 5 be the smallest, and let P be a Sylow r-subgroup with N<sub>G</sub>(P) ≤ C<sub>G</sub>(P) and exactly 2r + 1 conjugates. Then ψ′(G) ≤ 1/(r<sup>2</sup> − r + 1) + (q + 1)<sup>2</sup>/q<sup>4</sup>.*
@@ -200,7 +206,16 @@ If [G : ⟨x⟩] < 4r and q ≥ 5, then either [G : ⟨x⟩] = r, or the Sylow r
 
 For q = 17 the same method, combined with an equality analysis for the second shape, gives ψ′(G) ≤ 25945/1096641, with equality exactly for (C<sub>47</sub> ⋊ C<sub>23</sub>) × C<sub>m</sub>, where C<sub>23</sub> acts faithfully and (m, 23 · 47) = 1. This is the first case in which the extremal group is not of the form in Theorem 5. It is also a special case of the next theorem.
 
-**General q.** For an odd prime q let c(q) be the largest value of ψ′ over the groups C<sub>p</sub> ⋊ C<sub>q²</sub> (p prime, p ≡ 1 mod q, kernel of order q) and (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> (ℓ, p′ prime, q < ℓ, p′ ≡ 1 mod ℓ, faithful action). The maximum exists, because the values of the second family tend to 0 as ℓ grows, and for fixed q or ℓ the smallest admissible prime gives the largest value. Put T(q) = (q + 3)/(4q(q + 2)).
+### 5.3 General q
+
+For an odd prime q let c(q) be the largest value of ψ′ over the groups C<sub>p</sub> ⋊ C<sub>q²</sub> (p prime, p ≡ 1 mod q, kernel of order q) and (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> (ℓ, p′ prime, q < ℓ, p′ ≡ 1 mod ℓ, faithful action). The maximum exists, because the values of the second family tend to 0 as ℓ grows, and for fixed q or ℓ the smallest admissible prime gives the largest value. Put T(q) = (q + 3)/(4q(q + 2)).
+
+The two families are displayed in the table. In both rows u abbreviates the cyclic estimate u(r, 1) = r/(r<sup>2</sup> − r + 1) at the relevant prime r, and z<sub>0</sub> = ψ(q)/ψ(q<sup>2</sup>).
+
+| family | group | conditions | value of ψ′ |
+|---|---|---|---|
+| first | C<sub>p</sub> ⋊ C<sub>q²</sub>, kernel of order q | p prime, q ∣ p − 1 | (1 − u)z<sub>0</sub> + u at r = p |
+| second | (C<sub>p′</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub>, faithful action | ℓ, p′ prime, q \< ℓ, ℓ ∣ p′ − 1 | (1 − u)/(ℓ<sup>2</sup> − ℓ + 1) + u at r = p′ |
 
 Put τ(q) = (1 + (q + 1)<sup>2</sup>/(2q<sup>3</sup>))/(q<sup>2</sup> + 3q + 3) + (q + 1)<sup>2</sup>/q<sup>4</sup>, which is about 2/q<sup>2</sup>.
 
@@ -267,6 +282,8 @@ the last inequality being maximality, since q ∣ r − 1 makes the configuratio
 since ℓ ∣ r − 1 makes the configuration admissible. In both cases ψ′(G) ≤ c, and the inequality chain of the proof is complete: no counterexample exists.
 
 For the equality case, induct on n as in Section 4 with the weak inequality ψ′(G) ≥ c. The exceptional case is impossible because its chain is strict. In case (4a), F is a smaller group in the same scope — odd, non-nilpotent, smallest prime divisor q, q<sup>2</sup> ∣ |F| — and ψ′(F) = ψ′(G) = c, so by induction F is extremal, and P, cyclic of order prime to q and to the primes of the extremal configuration, is central: G = P × F has the stated form. In case (4b) equality forces equality at every step of the corner chains: u = u(r, 1) forces a = 1; c′ = 1 forces F cyclic by the equality case of (T3); and z attaining its bound forces the drop to occur at the single prime ℓ with the maximal exponent, with every other factor equal to 1. The two cases of the corner chain give the two families: if ℓ = q, then q<sup>2</sup> ∥ s and [F : Z] = q, so F ≅ C<sub>q²</sub> × C<sub>m′</sub> with the C<sub>q²</sub> factor acting on P ≅ C<sub>r</sub> with kernel of order q — the first family, the uniqueness of the action up to isomorphism following as in the proof of Theorem 5 — and if ℓ \> q, then ℓ ∥ s exactly, [F : Z] = ℓ, and F ≅ C<sub>ℓ</sub> × C<sub>m′</sub> with C<sub>ℓ</sub> acting faithfully on P ≅ C<sub>r</sub> — the second family, the coprime cyclic factors collecting into C<sub>m</sub>. In each case equality in the final step forces the configuration value itself to equal c, that is, the pair (ℓ, r) — or (q, r) — is a maximiser. Conversely every group of either family whose value is c attains the bound, since the coprime cyclic factor leaves ψ′ unchanged. ∎
+
+### 5.4 The arithmetic input
 
 **Theorem 9.** *Let q ≥ 5 be prime. Then c(q) > τ(q) holds in each of the following cases:*
 
@@ -350,6 +367,8 @@ For large q the hypothesis of Proposition 9′ follows from published results on
 
 The two theorems used are published results that are not formalised here. The explicit threshold is far beyond any computation, so Corollary 10 and Proposition 10′ do not meet: for primes q between 10<sup>8</sup> and the explicit threshold the conclusion of Theorem 8 is not known.
 
+### 5.5 The maximiser
+
 **Which family attains c(q).** Write the smallest prime congruent to 1 mod 2q as 2kq + 1 and call k the index of q; so k = 1 exactly when q is a Sophie Germain prime. A group of the second family with prime p′ can only beat the first family if p′ < 2kq + 1, since otherwise both u and z in its value (1 − u)z + u are smaller than for C<sub>2kq+1</sub> ⋊ C<sub>q²</sub>. Writing p′ = 2jℓ + 1 forces j < k, and for each j only the smallest admissible ℓ matters. So c(q) is the largest of at most k explicit values, and the first family attains it, strictly, when q is a Sophie Germain prime.
 
 Let ℓ₁ be the smallest Sophie Germain prime above q.
@@ -402,9 +421,24 @@ for k ≥ 2 and q ≥ 4k<sup>3</sup>: the numerator of the single-fraction diffe
 
 Another valuation argument separates the families more generally. If a prime P ≡ 2 (mod 3) divides q<sup>4</sup> − q<sup>3</sup> + q<sup>2</sup> − q + 1 and not p − 1, then the value of C<sub>p</sub> ⋊ C<sub>q²</sub> differs from that of every group in the second family, since prime factors of x<sup>2</sup> − x + 1 are 3 or ≡ 1 (mod 3). For p = 2kq + 1 this applies to about 91% of primes q < 10<sup>6</sup>. Two further facts are proved: no value of the first family equals one of the second when q ≡ p ≡ 2 (mod 3), and if q < ℓ < 2q a tie with p′ = 2jℓ + 1 forces j ≥ q<sup>3</sup>. An exact search over about a million configurations of each family found no ties.
 
-We computed the winner for every prime 5 ≤ q ≤ 10<sup>7</sup>. The first family wins exactly when q is a Sophie Germain prime or q ∈ {7, 13}. Whenever the second family wins, the maximiser is the group built on ℓ₁, and there are no ties. Beyond q = 13 the prime ℓ₁ never comes closer than about two thirds of the threshold kq − 2(k<sup>2</sup> − 1), so a further change of family would need a far larger gap between Sophie Germain primes than any in this range.
+We computed the winner for every prime 5 ≤ q ≤ 10<sup>7</sup>. The first family wins exactly when q is a Sophie Germain prime or q ∈ {7, 13}. Whenever the second family wins, the maximiser is the group built on ℓ₁, and there are no ties. Beyond q = 13 the prime ℓ₁ never comes closer than about two thirds of the threshold kq − 2(k<sup>2</sup> − 1), so a further change of family would need a far larger gap between Sophie Germain primes than any in this range. Figure 2 displays the computation in the range q ≤ 10<sup>4</sup>.
 
-**What is proved and what is open.** The group theory is complete. For every prime q ≥ 5, the sharp bound and the classification follow from the single inequality c(q) \> τ(q) (Theorem 8). The remaining problem is number-theoretic, and it is a finite one. The first-family condition (IC) says that the least prime p ≡ 1 (mod q) is at most (q − 1)<sup>2</sup>. It is sufficient, but it is not the natural boundary of the method: it is sharp for the first family, and it asks about the least prime in a single residue class, of the type studied by Linnik. It is open; heuristically the least such prime is of size about q log<sup>2</sup> q, far below (q − 1)<sup>2</sup>, but even on the Generalised Riemann Hypothesis the general bound for the least prime in an arithmetic progression, ((φ(q) log q)<sup>2</sup> by Lamzouri, Li and Soundararajan \[11, Corollary 1.2\]), exceeds (q − 1)<sup>2</sup> by a factor of about (log q)<sup>2</sup> for the class 1 modulo q. So (IC) for every q is not known to follow even from GRH. The weaker condition of Proposition 9′ does not have this difficulty. It asks only for some prime p ≤ q<sup>2</sup>/2 with a prime factor above q in p − 1, and it follows for every sufficiently large q from published theorems on large prime factors of shifted primes \[9, 10\], which are not formalised here. An earlier version of the method needed (NT) instead. (NT) for all q would imply that there are infinitely many Sophie Germain primes: by Dirichlet's theorem there are infinitely many primes q ≡ 1 (mod 15), and for these 3 divides 2q + 1 and q + 2, and 5 divides 4q + 1, so (NT) requires a Sophie Germain prime in (q, 2q). No such implication is known for (IC) or for the hypothesis of Proposition 9′. Sophie Germain primes still enter in Theorem 11, which describes the maximiser more precisely. What is established is: every odd prime q ≤ 10<sup>4</sup> (checked entirely in Lean), every q ≤ 10<sup>8</sup> (with a computer check of (IC), and of the hypothesis of Proposition 9′ for q ≥ 13), every Sophie Germain prime and q = 7, 13, 17 by direct arguments, and, resting on the cited theorems of \[9\] and \[10\], every sufficiently large q: explicitly every q with q<sup>2</sup>/2 ≥ exp(exp(13.47)), where the bound from \[10\] is ineffective. What is open is the range between 10<sup>8</sup> and that threshold. That the first family wins only for Sophie Germain primes and 7 and 13, that the winner always uses ℓ₁, and that ties never occur are, beyond the computed ranges, observations.
+![Figure 2. The two families in exact rational arithmetic for the 1227 primes 5 ≤ q ≤ 10<sup>4</sup>. (a) the champions of each family scaled by q<sup>2</sup> (faint), the winning value saturated, and τ(q)q<sup>2</sup> dashed; (b) the ratio of the second-family to the first-family champion. The first family wins exactly at the Sophie Germain primes and at q = 7, 13, and the winning value stays above τ(q) throughout by a factor of at least 1.33.](paper/fig_families.png)
+
+### 5.6 What is proved and what is open
+
+The group theory is complete. For every prime q ≥ 5, the sharp bound and the classification follow from the single inequality c(q) \> τ(q) (Theorem 8). The remaining problem is number-theoretic, and it is a finite one. The first-family condition (IC) says that the least prime p ≡ 1 (mod q) is at most (q − 1)<sup>2</sup>. It is sufficient, but it is not the natural boundary of the method: it is sharp for the first family, and it asks about the least prime in a single residue class, of the type studied by Linnik. It is open; heuristically the least such prime is of size about q log<sup>2</sup> q, far below (q − 1)<sup>2</sup>, but even on the Generalised Riemann Hypothesis the general bound for the least prime in an arithmetic progression, ((φ(q) log q)<sup>2</sup> by Lamzouri, Li and Soundararajan \[11, Corollary 1.2\]), exceeds (q − 1)<sup>2</sup> by a factor of about (log q)<sup>2</sup> for the class 1 modulo q. So (IC) for every q is not known to follow even from GRH. The weaker condition of Proposition 9′ does not have this difficulty. It asks only for some prime p ≤ q<sup>2</sup>/2 with a prime factor above q in p − 1, and it follows for every sufficiently large q from published theorems on large prime factors of shifted primes \[9, 10\], which are not formalised here. An earlier version of the method needed (NT) instead. (NT) for all q would imply that there are infinitely many Sophie Germain primes: by Dirichlet's theorem there are infinitely many primes q ≡ 1 (mod 15), and for these 3 divides 2q + 1 and q + 2, and 5 divides 4q + 1, so (NT) requires a Sophie Germain prime in (q, 2q). No such implication is known for (IC) or for the hypothesis of Proposition 9′. Sophie Germain primes still enter in Theorem 11, which describes the maximiser more precisely. What is established is: every odd prime q ≤ 10<sup>4</sup> (checked entirely in Lean), every q ≤ 10<sup>8</sup> (with a computer check of (IC), and of the hypothesis of Proposition 9′ for q ≥ 13), every Sophie Germain prime and q = 7, 13, 17 by direct arguments, and, resting on the cited theorems of \[9\] and \[10\], every sufficiently large q: explicitly every q with q<sup>2</sup>/2 ≥ exp(exp(13.47)), where the bound from \[10\] is ineffective. What is open is the range between 10<sup>8</sup> and that threshold. That the first family wins only for Sophie Germain primes and 7 and 13, that the winner always uses ℓ₁, and that ties never occur are, beyond the computed ranges, observations.
+
+The position is summarised in the table; the rows overlap, since a prime can be reached by more than one route.
+
+| primes q | how c(q) \> τ(q) is met | status |
+|---|---|---|
+| q ≤ 10<sup>4</sup> | (IC), one explicit certified prime for each q | machine-checked end to end in Lean |
+| q ≤ 10<sup>8</sup> | (IC), or the hypothesis of Proposition 9′ for q ≥ 13 | unconditional; exact computation by script, outside Lean |
+| Sophie Germain primes, and q = 7, 13, 17 | direct arguments (Theorems 5, 7) | machine-checked uniformly in q |
+| q with q<sup>2</sup>/2 ≥ exp(exp(13.47)) | the witness primes exist by Akbary–Hambrook \[9\] | rests on a cited theorem, not formalised; effective threshold |
+| all sufficiently large q | the witness primes exist by Fouvry \[10\] | rests on a cited theorem, not formalised; ineffective bound |
+| 10<sup>8</sup> \< q below that threshold | nothing known | open |
 
 **Question 12.** *Does the conclusion of Theorem 8 hold for every odd prime q? What is missing is the range of primes between 10<sup>8</sup> and the explicit threshold of Proposition 10′, where the hypothesis of Proposition 9′ is not known. Independently, is the least prime congruent to 1 modulo an odd prime q always at most (q − 1)<sup>2</sup> for q ≥ 5? This is a natural question about progressions, but it is no longer the route to Theorem 8 for every q.*
 
@@ -494,7 +528,7 @@ theorem PsiQ2.sophieGermain_sharp (q : ℕ) (hq : q.Prime) (hp : (2 * q + 1).Pri
 
 Here sgBound q is B(q), defined from the extremal configuration, and a separate theorem, sophieGermain_attained, constructs C<sub>2q+1</sub> ⋊ C<sub>q²</sub> and proves that it meets every hypothesis with ψ′ = B(q). The q = 3 statement main_sharp is recovered as an instance.
 
-Lemma 6 is formalised as psiRatio_le_of_card_sylow_eq_two_mul_add_one, using mathlib's version of Burnside's theorem, and Theorem 7 as q7_sharp and q13_sharp, each with an attainment theorem. The q = 17 result is q17_sharp. Theorem 8 is
+Theorem 8 is
 
 ```lean
 theorem PsiQ2.generalQ_sharp_of_tau (q : ℕ) (hq : q.Prime) (h5 : 5 ≤ q)
@@ -505,7 +539,26 @@ theorem PsiQ2.generalQ_sharp_of_tau (q : ℕ) (hq : q.Prime) (h5 : 5 ≤ q)
     psiRatio G ≤ c ∧ (psiRatio G = c ↔ IsGeneralQExtremal q c G)
 ```
 
-where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. Lemma 6′ is psiRatio_le_of_nonnormal_cyclic_sylow and the modified Step 1 is step1_index_lt_q_mul_r. Theorem 9 is tau_lt_configMax_of_IC together with tau_lt_threshold, giving generalQ_sharp_of_IC and generalQ_sharp_of_NT_or_IC; the earlier exact equivalence between c(q) > T(q) and (NT) is configMax_gt_threshold_iff. Proposition 9′ is tau_lt_configMax_of_secondFamilyWitness, assembled with Theorem 8 as generalQ_sharp_of_largeFactorWitness; the uniform conditional form is generalQ_sharp_of_secondFamilyWitnesses, in which the existence of witnesses from some q₀ onward is the named unproved input SecondFamilyWitnessesFrom. Corollary 10 for q ≤ 10<sup>4</sup> is generalQ_sharp_of_le_10000, with (IC) certified by one explicit prime for each q. Theorem 11 is configMax_eq_two_candidates, unique_maximiser_of_sgConditionStrict and familyB_wins_iff_all_index, with the uniform inequalities sg_pair_gt_familyA_of_le and sg_pair_lt_familyA_of_ge. The single-family form of the equality case is generalQ_sharp_explicit, and its unconditional version for 11 ≤ q ≤ 1000, with the hypothesis of Theorem 11 checked by explicit prime witnesses, is generalQ_sharp_explicit_of_le_1000. The valuation arguments are familyA_ne_sg_pair and familyA_ne_familyB_of_phi10_prime, and the reduction to the infinitude of Sophie Germain primes is infinite_sophieGermain_of_forall_NT. The cases q = 5 and 7 are also stated in the unified form. The searches up to 10<sup>6</sup>, 10<sup>7</sup> and 10<sup>8</sup> are scripts and are not part of the Lean development. All of these depend only on Lean’s standard axioms.
+where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. The correspondence between the numbered results of Section 5 and the Lean development is summarised in the table.
+
+| paper result | Lean declaration(s) | notes |
+|---|---|---|
+| Theorem 5 | sophieGermain_sharp, sophieGermain_attained | uniform in the Sophie Germain prime q; main_sharp is the instance q = 3 |
+| Lemma 6 | psiRatio_le_of_card_sylow_eq_two_mul_add_one | using mathlib's version of Burnside's theorem |
+| Theorem 7 | q7_sharp, q13_sharp | each with an attainment theorem |
+| the q = 17 result | q17_sharp | |
+| Lemma 6′ | psiRatio_le_of_nonnormal_cyclic_sylow | |
+| the modified Step 1 | step1_index_lt_q_mul_r | |
+| Theorem 8 | generalQ_sharp_of_tau | c and the hypotheses on G explicit, as displayed above |
+| Theorem 9 | tau_lt_configMax_of_IC, tau_lt_threshold, generalQ_sharp_of_IC, generalQ_sharp_of_NT_or_IC | the exact equivalence between c(q) \> T(q) and (NT) is configMax_gt_threshold_iff |
+| Proposition 9′ | tau_lt_configMax_of_secondFamilyWitness, generalQ_sharp_of_largeFactorWitness | uniform conditional form generalQ_sharp_of_secondFamilyWitnesses, on the named unproved input SecondFamilyWitnessesFrom |
+| Corollary 10, q ≤ 10<sup>4</sup> | generalQ_sharp_of_le_10000 | (IC) certified by one explicit prime for each q |
+| Theorem 11 | configMax_eq_two_candidates, unique_maximiser_of_sgConditionStrict, familyB_wins_iff_all_index | with the uniform inequalities sg_pair_gt_familyA_of_le and sg_pair_lt_familyA_of_ge |
+| the equality case as a single family | generalQ_sharp_explicit, generalQ_sharp_explicit_of_le_1000 | unconditional for 11 ≤ q ≤ 1000, the hypothesis of Theorem 11 checked by explicit prime witnesses |
+| the valuation arguments | familyA_ne_sg_pair, familyA_ne_familyB_of_phi10_prime | |
+| the (NT) reduction | infinite_sophieGermain_of_forall_NT | a reduction only: (NT) for all q would imply infinitely many Sophie Germain primes |
+
+The cases q = 5 and 7 are also stated in the unified form. The searches up to 10<sup>6</sup>, 10<sup>7</sup> and 10<sup>8</sup> are scripts and are not part of the Lean development. All of these depend only on Lean’s standard axioms.
 
 Proposition 9′ is machine-checked as tau_lt_configMax_of_secondFamilyWitness: the chain τ(q) \< 2/q<sup>2</sup> ≤ 1/p \< u \< (1 − u)/(ℓ<sup>2</sup> − ℓ + 1) + u ≤ c(q) is formalised exactly, and generalQ_sharp_of_largeFactorWitness assembles it with Theorem 8, the primes ℓ and p for the particular q remaining explicit hypotheses. What is not machine-checked is the existence of such primes. The statement that every prime q ≥ q₀ admits them is the named input SecondFamilyWitnessesFrom q₀, consumed only by the explicitly conditional generalQ_sharp_of_secondFamilyWitnesses; no instance of it is proved, and the search for pairs up to 10<sup>8</sup> is a script. The theorems of Akbary and Hambrook \[9\] and of Fouvry \[10\] behind Proposition 10′ are cited published results and are not machine-checked here, and neither is the Lamzouri–Li–Soundararajan bound \[11\] quoted in Section 5. Consequently Proposition 10′ rests on cited published results and on the machine-checked Proposition 9′ and Theorem 8, and is not a formalised endpoint.
 
