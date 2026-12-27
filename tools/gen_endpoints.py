@@ -89,6 +89,8 @@ CURATED: list[tuple[str, str, str, str]] = [
     ("chenCountExp2_lower", "Brief 95 (not stated in the paper)", CURRENT, ""),
     ("chenCount8_lower", "Brief 100 (not stated in the paper)", CURRENT, ""),
     ("chenCount1396_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
+    ("chenCount1394_lower", "Brief 116 (not stated in the paper)", CURRENT, ""),
+    ("chenCount748_lower", "Brief 116 (not stated in the paper)", CURRENT, ""),
     ("chenCount8b_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
     ("chenCount311_lower_of", "Brief 110 (stated in paper v58 as Theorem 42)", "superseded",
      "`chenCount311_lower_of_bounded` (Brief 112): its premise `wellFactorableLevel_obligation` is false for "
@@ -130,7 +132,7 @@ with `K = vConst·2e^γ/80000`; this weighting cannot reach `3/11` (notes §49, 
 `chenCount8_lower` raises the size condition to `X^{1/8}`, the textbook sifting level, with the
 same `K = vConst·2e^γ/1600` as `chenCount_lower` and the condition written out in its statement
 (notes §55). Brief 102's `chenCount1396_lower` raises it to `X^{13/96}` with the same `K`,
-and `chenCount8b_lower` gives the `X^{1/8}` count with `(3/2)·K` (notes §57). Brief 110's
+and `chenCount8b_lower` gives the `X^{1/8}` count with `(3/2)·K` (notes §57). Brief 116's `chenCount1394_lower` raises it to `X^{13/94}` with the same `K`, and `chenCount748_lower` to `X^{7/48}` with the smaller constant `(21/100)·K` (notes §71). Brief 110's
 `chenCount311_lower_of` states the count with every prime factor at least `X^{3/11}` and the same
 `K`, **conditional on the open `wellFactorableLevel_obligation (29/50)`** (`H`), which this project
 has not proved and for which no proof is known to us for the class `-2̄ mod q`; it is the only

@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditBrief113
+import PsiQ2.Audit.ObligationAuditBrief116
 import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
 
 /-!
@@ -41,7 +41,8 @@ Brief 107 to those of `Audit/ObligationAuditBrief107.lean` (Brief 106 added none
 `Audit/ObligationAuditBrief108.lean` and Brief 109 to those of `Audit/ObligationAuditBrief109.lean` and Brief 110 to those of
 `Audit/ObligationAuditBrief110.lean`, Brief 111 added none, Brief 112 to those of
 `Audit/ObligationAuditBrief112.lean`, and Brief 113 to those of
-`Audit/ObligationAuditBrief113.lean`. From
+`Audit/ObligationAuditBrief113.lean`, and Brief 116 to those of
+`Audit/ObligationAuditBrief116.lean` (Briefs 114 and 115 added none). From
 the `lean/` directory:
 
     lake env lean ../scripts/obligation_audit.lean
@@ -49,4 +50,4 @@ the `lean/` directory:
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_through113
+#obligation_audit_through116
