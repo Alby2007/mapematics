@@ -15,7 +15,7 @@ opened sources), with the local text extractions used:
 |---|---|---|
 | [1] | Amiri–Jafarian Amiri–Isaacs, *Sums of element orders in finite groups*, Comm. Algebra 37 (2009) | **UNVERIFIED** — not on arXiv under its title or authors' arXiv listings; no copy opened |
 | [2] | HLM, *An exact upper bound …*, arXiv:1610.03669v1 | opened (`tmp/hlm-exact-1610.03669.pdf`, text `tmp/hlm-exact.txt`) |
-| [3] | HLM, *Sums of element orders in groups of order 2m with m odd*, Comm. Algebra 47 (2019) | **UNVERIFIED** — confirmed absent from arXiv (the Herzog arXiv listing in this area is exactly [2]/[4]/[5]); no copy opened |
+| [3] | HLM, *Sums of element orders in groups of order 2m with m odd*, Comm. Algebra 47 (2019) | opened (`tmp/hlm-2m-commalg-2019.pdf`; SHA-256 verified; see the gt-brief-11 correction note) |
 | [4] | HLM, *The second maximal groups …*, arXiv:1901.09662v1 | opened (`tmp/hlm-second-maximal-1901.09662.pdf`, text `tmp/hlm-second-maximal.txt`) |
 | [5] | HLM, *Sums of element orders in groups of odd order*, arXiv:1905.12291v1 | opened (`tmp/hlm-odd-order-1905.12291.pdf`, text `tmp/hlm-odd-order.txt`) |
 | [6] | Marques, MSc dissertation, Brasília 2020 | **UNVERIFIED** — the UnB repository item could not be located; no copy opened |
@@ -60,6 +60,37 @@ outputs were:
 Both numerator coefficient lists are positive and match the two displays
 added to the paper in `bb2aba2` exactly.
 
+## Review-correction note, 2026-12-27 (gt-brief-11 T0; additive)
+
+The `2m` paper cited as the paper's reference [3] has now been opened. The
+local manuscript PDF `tmp/hlm-2m-commalg-2019.pdf` was hash-checked before use:
+332,244 bytes, SHA-256
+`37c4539630cdddace4cc7df21db853ca233ca77146ffe32d8556e67e758f5cd2`.
+Rendered manuscript page 8 (PDF page 8), at the start of Section III, states
+Theorem 3.1 as follows: if `p` is the largest prime divisor of `|G|` and `G`
+contains a cyclic subgroup `X` of index `p`, then `G = P ⋊ K`, where `P` is
+the Sylow `p`-subgroup and `K ≤ X`; moreover either (1) `G` is nilpotent,
+(2) `P` is cyclic, or (3)
+`G = (⟨a⟩ × ⟨b⟩) ⋊ ⟨y⟩` with `K = ⟨y⟩`, `P = ⟨a⟩ × ⟨b⟩`,
+`|a| = p^{n−1}` for some `n ≥ 2`, `|b| = p`, `(|y|,p) = 1`, `a^y = a`, and
+`b^y = b^r` for an integer `r` not congruent to `1 mod p`.
+
+Clause-by-clause comparison with the paper's (T4): the largest-prime and
+cyclic-index hypotheses agree; the `G = P ⋊ K`, `K ≤ X` conclusion agrees;
+the nilpotent/cyclic/exceptional trichotomy agrees; and the exceptional
+orders, coprimality and conjugation clauses agree. The differences are only
+parameter names: the paper calls the prime `r` where the source uses `p`,
+uses `α` where the source uses `n`, and uses `k` for the conjugation exponent
+where the source uses `r`. Accordingly (T4) is now verified.
+
+The first page of the manuscript verifies the title, authors, journal
+(“Published on Communications in Algebra”) and DOI
+`10.1080/00927872.2018.1527924`. It does not print the volume or page range;
+Crossref metadata for the same DOI records volume 47, issue 5, pages
+2035–2048, matching the paper's reference entry. The reference entry does not
+itself display the DOI; that is an omission of optional metadata, not an
+incorrect citation. The paper itself is unchanged.
+
 ## A. Sections 1–2: the statements and the tools
 
 | Paper claim (section) | Lean declaration(s), file | Match | Notes |
@@ -70,7 +101,7 @@ added to the paper in `bb2aba2` exactly.
 | (T1) — [5, Lemma 2.3(4)]: `ψ(Cₙ) ≥ qn²/(p+1)` (§2) | `psiC_lower` in `General/CyclicArithmetic.lean:392`: `(n.minFac) · n² / (n.maxPrimeFac + 1) ≤ psiC n` | exact | Same statement with `q = minFac`, `p = maxPrimeFac`. |
 | (T2) — [5, Lemma 2.3(6)]: `ψ(G) = ψ(P)ψ(Z) + |P|·ψ(F∖Z)` (§2) | `psi_eq_of_prime_power_complement` in `General/CoprimeActions.lean:680` | reformulated | Lean has `∑ f with f ∉ Z, orderOf f` for `ψ(F∖Z)` — the literal sum rather than a named `ψ` on the complement of `Z` — and hypotheses `P` prime-power cyclic normal, coprime complement. Same mathematics. See the citation audit for the dropped `|F| > 1` hypothesis. |
 | (T3) — [1]: `ψ(H) ≤ ψ(|H|)`, equality only if cyclic (§2) | `aai_strict` in `General/CyclicMaximality.lean:703`; packaged as `aaiStatement_proved : AAIStatement` | stronger in Lean | The paper quotes the nonstrict form with equality condition; the Lean development proves the strict form `ψ(H) < ψ(C_|H|)` for non-cyclic `H` directly, which is the equality-condition content. The paper's Section 6 says the strict form is formalised "following the reproduction of the proof in [6]" — consistent. |
-| (T4) — [3, Theorem 3.1]: the prime-index structure trichotomy (§2) | `PrimeIndex.lean` development; the case distinction consumed as `primeIndexCase3` machinery in `General/PrimeIndexCase3.lean` and `Q3/Assembly.lean` (`not_isCyclic_of_primeIndexCase3`, `false_of_primeIndexCase3`) | reformulated | The paper quotes the structure theorem as a citation; Section 6 says it is formalised "in full, including K ≤ X … proved directly, not taken from a reference". The Lean development re-proves the content rather than citing it. Detailed row in the citation audit (source UNVERIFIED). |
+| (T4) — [3, Theorem 3.1]: the prime-index structure trichotomy (§2) | `PrimeIndex.lean` development; the case distinction consumed as `primeIndexCase3` machinery in `General/PrimeIndexCase3.lean` and `Q3/Assembly.lean` (`not_isCyclic_of_primeIndexCase3`, `false_of_primeIndexCase3`) | reformulated | The paper quotes the structure theorem as a citation; Section 6 says it is formalised "in full, including K ≤ X … proved directly, not taken from a reference". The Lean development re-proves the content rather than citing it. Detailed row in the citation audit (source now opened and verified). |
 | (T5) — [5, Lemma 2.4]: exceptional-case `ψ(G) < ψ(⟨a⟩×⟨b⟩)ψ(⟨y⟩)` (§2) | the exceptional-branch consumption chain in `Q3/Assembly.lean` (`false_of_primeIndexCase3` family) and `General/PrimeIndexCase3.lean` | reformulated | The strict product inequality is carried inside the case-elimination lemmas rather than as a standalone named theorem. Verified verbatim against the opened source — see the citation audit. Section 6 says "(T5), from first principles". |
 | Computation (2.1) — `ψ(H)/ψ(r^α)` formula, `= f(r)` at `α = 2`, nonincreasing in `α`, `≤ 121/521` for `r ≥ 5` (§2) | `hlmF_le_121_521` in `General/CyclicArithmetic.lean:603`; the `ψ(⟨a⟩×⟨b⟩)` counting inside `PrimeIndexCase3` machinery | reformulated | The endpoint `≤ 121/521` for `r ≥ 5` is a named theorem; the displayed explicit formula for the ratio is carried inside the case analysis, not displayed as a standalone identity. The claimed monotonicity in `α` and the `α = 2` evaluation are folded into the same machinery. Detailed verification in the step map. |
 
@@ -173,7 +204,7 @@ module; the specific content claims below were checked individually.
 | "together with their equality cases `u = 7/43`, `z = 7/61`" | accurate | `final_arith_eq` (`Q3/Equality.lean:43`) proves the equality corner `u = 7/43 ∧ z = 7/61 ∧ c = 1` — the equality-case content exists inside the equality analysis |
 | (T3) strict, "following the reproduction of the proof in [6]" | accurate as a claim about the development | `aai_strict` docstring says verbatim it follows Marques Chapter 2 — the source [6] itself is UNVERIFIED (not opened); see the citation audit |
 | (T5) from first principles | accurate | the exceptional-branch machinery re-proves the content inside `PrimeIndexCase3` |
-| (T4) "in full, including K ≤ X … Maschke replaced by an explicit eigenvector argument" | accurate as a claim about the development | the `PrimeIndex*` module family carries the structure theorem internally; source [3] itself UNVERIFIED — see the citation audit |
+| (T4) "in full, including K ≤ X … Maschke replaced by an explicit eigenvector argument" | accurate as a claim about the development | the `PrimeIndex*` module family carries the structure theorem internally; source [3] itself now opened and verified — see the citation audit |
 | `main_sharp` displayed verbatim; `IsExtremal63` gloss | accurate | verbatim in `Q3/Equality.lean` |
 | "does not use the f(q) bound of [4]; the exceptional case uses (2.1) instead" | accurate | the `q = 3` exceptional branch chains `hlmF_le_121_521`, not any `f(q)` — confirmed in the WS5-era architecture and unchanged |
 | The parametric-framework description | accurate | `q3_hypotheses` (`Q3/Main.lean:13`) instantiates `Q2Hypotheses 3 (679/2623)` |
@@ -206,7 +237,7 @@ the theorem numbering is the source's own). Verdicts: MATCH / MATCH-WITH-NOTE
 | (T1) [5, Lemma 2.3(4)] | "If q and p are the smallest and the largest prime divisors of n, then ψ(Cₙ) ≥ qn²/(p+1)" — verbatim in [5] §2, itself attributed there to "([11], Proof of Lemma 2.9(2))" where [5]'s ref [11] is the audited paper's [2] | MATCH | The paper's citation is exactly correct. Provenance chain: the content is the cyclic-estimate step inside [2]'s Lemma 2.9 proof, restated as a numbered item in [5]. |
 | (T2) [5, Lemma 2.3(6)] | "Let G = P ⋊ F, where P is a cyclic p-group and F is a group satisfying **|F| > 1** and (p,|F|) = 1. Let Z = C_F(P). Then ψ(G) = ψ(P)ψ(Z) + |P|ψ(F∖Z)" | MATCH-WITH-NOTE | The paper's quote drops the hypothesis `|F| > 1`. The resulting stronger statement is still true (at `|F| = 1` the sum is empty and the identity is trivial), so this is a harmless strengthening, not an error — but it is a dropped hypothesis against the source, recorded per the audit discipline. The paper's formula is otherwise verbatim. |
 | (T3) [1] | source not opened — [1] (Comm. Algebra 37, 2009) is not on arXiv and no copy was located | UNVERIFIED | Corroborated but not verified: [7]'s Theorem A restates the same content ("ψ(G)/ψ(Cn) ≤ 1 with equality iff G cyclic"), and [4]'s abstract restates it verbatim with the year 2009. The paper's quote "ψ(H) ≤ ψ(|H|), equality only if H cyclic" is consistent with both restatements. No correction made or warranted. |
-| (T4) [3, Theorem 3.1] | source not opened — [3] (Comm. Algebra 47, 2019) is confirmed absent from arXiv; no copy located | UNVERIFIED | Internal corroboration: [5]'s proof of its Lemma 2.4 opens with "By Theorem 3.2 of [13]" (where [5]'s ref [13] is the audited paper's [3]) for the formula `ψ(G) = (p−1)²ψ(Z) + pψ(⟨a⟩)ψ(⟨y⟩)` in exactly the exceptional configuration of the paper's (T4) — so [3] §3 does contain the exceptional-configuration analysis, and the existence of a numbered structure theorem there is consistent. The exact statement of Theorem 3.1 — including the `K ≤ X` clause the paper quotes — cannot be confirmed. No correction made. |
+| (T4) [3, Theorem 3.1] | rendered manuscript p. 8: if `p` is the largest prime divisor of `|G|` and `X` is cyclic of index `p`, then `G = P ⋊ K` with `P` the Sylow `p`-subgroup and `K ≤ X`; moreover `G` is nilpotent, or `P` is cyclic, or `G = (⟨a⟩ × ⟨b⟩) ⋊ ⟨y⟩` with `K = ⟨y⟩`, `P = ⟨a⟩ × ⟨b⟩`, `|a| = p^{n−1}` (`n ≥ 2`), `|b| = p`, `(|y|,p) = 1`, `a^y = a`, `b^y = b^r`, `r ≢ 1 (mod p)` | MATCH | Clause-by-clause agreement. Parameter renamings only: paper prime `r` = source `p`; paper `α` = source `n`; paper exponent `k` = source `r`. Source SHA-256 and bibliographic verification are in the gt-brief-11 correction note. |
 | (T5) [5, Lemma 2.4] | "Let G = (⟨a⟩ × ⟨b⟩) ⋊ ⟨y⟩, where p is an odd prime number and o(a) = p^{α−1} for some integer α > 1, o(b) = p, (o(y),p) = 1, a^y = a and b^y = b^r for some integer r not congruent to 1 modulo p. Then ψ(G) < ψ(⟨a⟩ × ⟨b⟩)ψ(⟨y⟩)" | MATCH | Verbatim, including all hypotheses. (Note the source uses `r` for the conjugation exponent where the paper uses `k`, and the source's prime is `p` where the paper writes `r` — parameter renaming only, no content difference.) |
 | [4], the `f(q)` bound | **Theorem 4** of arXiv:1901.09662v1: "Let q be a prime and let G be a non-cyclic [q-least-prime-divisor] group of order n. Then ψ(G)/ψ(Cn) ≤ ((q²−1)q+1)(q+1)/(q⁵+1) = f(q), with equality iff n = q²k, (k,q!) = 1, G = (C_q × C_q) × C_k" — note `((q²−1)q+1)(q+1) = q⁴+q³−q²+1`, the paper's numerator | MATCH | The paper cites [4] only as "the bound of [4]" / "the inequality of [4]" without a theorem number — accurate. **Numbering map (recorded for the reader):** the f(q) bound is Theorem 4 of [4] arXiv v1; it is restated inside [5] as [5]'s own **Theorem 9** ([5] cites it as "Theorem 4 of [14]"); the Lean names `Thm9Statement`/`Thm9StatementOdd` follow the [5]-restatement numbering, as documented in `docs/gt_dependencies.md`. No defect in the paper. The equality classification the paper mentions ("remains outside the formalisation") is the `(C_q × C_q) × C_k` clause — verbatim in the source. |
 | [5], Theorem A parts (1) and (2) | verbatim above: part (1) q = 3: `≤ 85/301` with equality iff `n = 3·7·m₁`, `(m₁,42) = 1`, `G = (C₇ ⋊ C₃) × C_{m₁}` non-abelian semidirect; part (2) q > 3: `≤ f(p)` with equality iff `n = qp²m₁`, `G = C_q × C_p × C_p × C_{m₁}` | MATCH | The paper's intro gloss "ψ′(G) ≤ 85/301 when q = 3, with equality exactly for (C₇ ⋊ C₃) × C_{m₁}" matches part (1) exactly (the `n = 3·7·m₁` order-shape clause is implied by the displayed group structure). The paper's Section-6 gloss of the q > 3 equality classes as depending on further results is consistent with the source (the nilpotent `C_q × C_p × C_p` structure). |
@@ -222,7 +253,7 @@ the theorem numbering is the source's own). Verdicts: MATCH / MATCH-WITH-NOTE
 
 - **No citation in the paper is wrong in any verifiable respect.** Every attribution checked against an opened source matched verbatim or with the noted harmless difference.
 - **One MATCH-WITH-NOTE**: (T2) drops the source's `|F| > 1` hypothesis (a true strengthening, recorded).
-- **Three UNVERIFIED**, all for want of access, none contradicted: (T3)/[1] and the opening sentence (same source), (T4)/[3]. Both have internal corroboration; neither warrants any change to the paper under the brief's rules.
+- **Two UNVERIFIED**, both for want of access to [1], none contradicted: (T3)/[1] and the opening sentence (same source). After the gt-brief-11 correction note, (T4)/[3] is verified and matches; no change to the paper is warranted.
 - **Numbering map recorded**: `f(q)` is Theorem 4 of [4], restated as Theorem 9 of [5]; the Lean `Thm9*` names follow the [5] numbering. The paper itself never misnumbers.
 - **One provenance note**: (T1) is cited to [5, Lemma 2.3(4)], whose own source attribution is the proof of Lemma 2.9(2) of [2] — the citation as written is correct, and the deeper origin is recorded here for the specialist reader.
 
