@@ -79,6 +79,7 @@ import PsiQ2.GeneralQ.TiesV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.FrontierV4
 import PsiQ2.GeneralQ.TauArithmetic
+import PsiQ2.GeneralQ.WitnessArithmetic
 import PsiQ2.SophieGermain.Conjecture
 import PsiQ2.SophieGermain.NTConnection
 import PsiQ2.SophieGermain.Admissibility
