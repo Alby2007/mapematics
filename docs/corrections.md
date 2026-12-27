@@ -640,3 +640,17 @@ wording differs from the Lean until the paper is revised (v59). Not edited here.
 
 **The audit.** `docs/hypothesis_audit.md`: no other open hypothesis was refuted; no row there is a
 verification.
+
+## 2026-12-27 — Brief 114: §68.3's exact-density rows at level 4/7
+
+**What changed.** Notes §69.5. §68.3 reported the largest exponent at level `4/7` as `17/63` (full
+budget) and `31/114` (positive), both for the exact switched density, and concluded that the model's
+best exponent at that level is below `3/11`. Those two rows were produced by `frontier.py`'s
+`alpha_max_lv` with `spec = None`, which evaluates the margin with a coarse `n = 100` interval
+enclosure; the reported margins are valid lower bounds but the search stops early. With `n = 3200` the
+exact-density margin at `(α, L) = (3/11, 4/7)` is `⩾ 0.000229`, positive, and the exact positive frontier
+is about `α ≈ 0.27285` (full budget about `0.27023`). The two grid rows (`27/101`, `10/37`, formal grid
+`1/400`, `Tc = 201/200`) are unaffected.
+
+**Not changed.** §68.3 itself (a section of a living document, left as written); every Lean
+declaration; the obligation baseline; the fingerprints. `H₂` is open at `29/50` and at `4/7`.

@@ -294,6 +294,11 @@ sums; none is a distribution estimate.
   re-derived as `chenCount311_lower_of_wf` (and `_omega`), **conditional on
   `wellFactorableWeights_obligation (29/50)`, which is open and not covered by a published theorem** (the
   fixed-class theorem BFI I Theorem 10 reaches `4/7 < 29/50`; notes §68).
+  Brief 114 is records only (computation, no Lean; notes §69): in the model of §59.1, the exact switched
+  density gives a positive margin at `(3/11, 4/7)` (`⩾ 0.000229`, rigorous by interval computation) and a
+  grid of resolution `1/6400` with cover threshold `1 + 10⁻⁵` gives `⩾ 0.0000934`; the formal grid of
+  Brief 110 does not, the full budget needs level `⩾ 0.5746` even with the exact density, and no change of
+  weighting helps. `H₂` stays open at `29/50` and at `4/7`; the conditional status is unchanged.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

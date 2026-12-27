@@ -14436,3 +14436,121 @@ vacuous (§66, §67). The paper's Hypothesis (WF<sub>θ</sub>) and Theorem 42 na
 until the reviewer revises the paper (v60); the fidelity map now points at `H₂` and the new
 headline, so the catalogue's quoted wording differs from the Lean until then. Nothing here is
 evidence toward the Sophie Germain conjecture, and nothing is called new.
+
+## §69 Brief 114: can the `3/11` argument need a lower-sieve level of `4/7` or less? (computation only)
+
+**Conclusion (our analysis, not in Lean; everything below is interval or floating-point computation).**
+**Yes, but only for a positive margin and only by numerics, not by any change of weighting; and the
+full budget stays out of reach at `4/7`.** (i) *No structural lever helps.* At `α = 3/11` the diagonal
+weighting `β = α` (the library's, with `ν = 1`) is optimal: a separate upper-sieve level, free
+weight coefficients, and a higher switched level change nothing or cost more (§69.3). A higher switched
+level `φ` does lower the needed level by about `0.0004` to `0.0005` per `0.01` of `φ`, but it is a
+further unproved hypothesis (§69.3, lever 3). No opened source gives another weighting (lever 4).
+(ii) *The `4/7` obstruction of §68.3 is a numerical one in the library's grid, not in the argument.*
+With the exact switched density the margin at `(α, θ) = (3/11, 4/7)` is **positive: `⩾ 0.000229`
+(rigorous by interval computation, `n = 3200`), `⩾ 0.000236` at `n = 6400`**, against the full budget
+`0.005`. §68.3's "exact" rows (`17/63`, `31/114`) came from a coarse `n = 100` enclosure inside the `α`
+search and are **not** the exact frontier; the exact positive frontier at level `4/7` is about
+`α ≈ 0.27285`, above `3/11` (§69.1, §69.5). (iii) The formal grid of Brief 110 (resolution `1/400`, cover
+threshold `201/200`) misses by `0.0045`; a grid of resolution `1/6400` with cover threshold `1 + 10⁻⁵`
+gives margin **`⩾ 0.0000934` (rigorous) at level exactly `4/7`**. So in the model the argument can be made
+to need level `4/7`, at positive margin about `2%` of the budget, with a Lean cost that is very large
+(§69.4). (iv) The full budget `0.005` needs level `⩾ 0.5746` even with the exact density. None of this
+proves `H₂`; `H₂` at `4/7` for the class `−2̄ (mod d)` is not a published theorem (§68.2). It is not
+evidence toward the Sophie Germain conjecture, and nothing here is called new.
+
+**Conventions.** The model is §59.1's: lower sieve and upper sieve at level `L`, switched sums at level
+`φ = 1/2` unless stated, margin evaluated at `θ = L − 1/1000`, `β = α = 3/11` unless stated, units of
+`chenMarginGen` (**full budget** `1/200`, i.e. `c = 1/100` in the doubled units of
+`chenMarginDiagL`; **positive** means margin `> 0`). The shape of the assembly's hypothesis
+(`c ⩽ chenMarginDiagL …`, `ChenMarginLevel.lean`) takes `c` as a parameter and the count's constant
+(`1/1600` at `c = 1/100`) looks proportional to it, so a positive margin would give a count with a
+smaller constant; that proportionality was not re-derived in Lean here. Scripts: `tmp/b114/` (gitignored;
+`margin.py` wraps `tools/chen_exponent/frontier.py`, so a positive result models what the library's
+assembly consumes). Labels: **RIG** = rigorous by interval computation (a lower bound); **EV** =
+floating point or a search.
+
+**69.1 Reproduction (WS1).** All reproduce.
+- Brief 110 point `(3/11, θ' = 579/1000)`, formal grid `1/400`: `D₁ = 0.0848328880` (notes `0.0848328879`),
+  25 columns and 494 cells; doubled margin **`0.016552`** with the exact grid sum and `0.016545`
+  with the Lean bound `D₁ = 8484/100000` (notes `0.016545`), against the doubled budget `0.01`.
+- Minimal common level at `α = 3/11`, switched `1/2`, full budget: grid `1/400` `289/500 = 0.578`;
+  grid `1/800` `577/1000`; exact `23/40`. Positive: `23/40`, `287/500`, `143/250` (same three).
+- The four rows of §68.3 at level `4/7`: `27/101` (RIG margin `⩾ 0.0051131`), `10/37` (`⩾ 2.71571e-5`),
+  `17/63` (`⩾ 0.00568088`), `31/114` (`⩾ 0.001757`). The two exact rows are reproduced exactly by the
+  search's coarse enclosure (`n = 100` inside `best_beta_lv`); see §69.5.
+
+**69.2 Where the deficit is (WS2).** At `α = β = 3/11`, `L = 4/7` (`θ₁ = 0.570429`, `θ₃ = 0.499`),
+`S₂ = 0` and `δ₁ = 0` (diagonal), so the margin is `f₀(θ₁/α) − (α/θ₃)·D₁`:
+
+| term | exact density | formal grid `1/400`, `Tc = 201/200` |
+|---|---|---|
+| `f₀(θ₁/α) = f₀(2.09157)` | `0.0418912` | `0.0418912` |
+| `(α/θ₃)·D₁`, `α/θ₃ = 0.54655` | `0.04166` (`δ₂ ∈ [0.076175, 0.076228]`) | `0.0463652` (`D₁ = 0.0848329`) |
+| margin | **`+0.00023`** (RIG `⩾ 0.000229`) | **`−0.00447`** (RIG) |
+| shortfall to full budget `0.005` | `0.00477` | `0.00947` |
+
+Derivatives (densities held fixed): `∂M/∂θ₁ = f₀'(s)/α = +1.5326`; `∂M/∂θ₃ = +(α/θ₃²)D₁ = +0.0835`
+(exact) or `+0.0929` (grid); `∂M/∂D₁ = −0.54655`. Reduction in one term alone to reach the full
+budget: main term up by `0.00477` (exact; `11.4%` of it, or `θ₁` up by `0.0031`) or switched term down
+by `11.4%`; for the formal grid `0.00947` (switched term down `20.4%`, to `D₁ = 0.0675`). The grid's own
+excess over the exact density is `D₁ − δ₂ ≈ 0.0086`, i.e. `0.0047` of margin: moving the cover
+threshold from `201/200` to `1 + 10⁻⁵` at resolution `1/400` removes `0.00435` of `D₁`, raising the
+resolution from `1/400` to `1/6400` at that threshold removes a further `0.0040`, leaving about `0.0003`
+above the exact density. The exact density's margin is `0.0047` short of the full budget, which is
+what level `4/7` costs: it is the main term `f₀`, not the grid, that cannot reach the full budget.
+
+**69.3 The levers (WS3).** Minimal lower-sieve level `L` for `α = 3/11` and largest `α` at `L = 4/7`,
+switched sums at `1/2` unless stated. EV unless marked.
+
+| # | lever | level for `3/11` (positive / full) | `α` at `4/7` | library consumes it? |
+|---|---|---|---|---|
+| 0 | baseline `β = α`, exact density (EV; RIG at the level) | `0.5713` / `0.5746` | `≈ 0.27285` positive, `≈ 0.27023` full | n/a: a density, not a grid |
+| 1 | `β > α` with an `S₂` term | **unchanged** (`0.572` / `0.575`, step `1/1000`) | no gain | yes: it is the existing assembly at `β = α` |
+| 2 | other weights `(λ, μ, ν)`, `ν ⩾ 1` forced | **unchanged** | no gain | the assembly uses Chen's `(1/2, 1/2, 1)`; I did not check free coefficients in Lean |
+| 3 | switched level `φ > 1/2` | `0.5713 → 0.5669` positive and `0.5746 → 0.5701` full as `φ` goes `0.50 → 0.60` | crosses `4/7` near `φ ≈ 0.56` to `0.57` | no: a further unproved hypothesis |
+| 4 | a weighting from the literature | none found | — | — |
+| 5 | grid resolution and cover threshold (not in the brief's list) | positive `0.5714` at `1/6400`, `1 + 10⁻⁵` (RIG margin `⩾ 5.0e-5`); full `0.5747` | positive at `3/11` | needs new Lean (§69.4) |
+
+*Lever 1.* With upper-sieve level `θ₂ = 1/2` no `β > α` is admissible (`β ⩽ θ₂ − α = 0.2263 < α`),
+so the upper sieve is unused, as in Brief 110. At hypothetical upper levels the margin falls along `β`:
+at `L = 0.575`, `θ₂ = 2/3`: `+0.00565` at `β = α`, `−0.00026` at `β = 0.2828`; at `θ₂ = 1` it is flat to
+`β = 0.2828` and then falls (`+0.00534` at `0.2929`, `+0.00114` at `1/3`). The weight `(1, 0, 1)` is worse
+than Chen's at every tested `β > α`. *Lever 3* (model of `frontier.py`'s three-level margin: only the
+coefficient `α/θ₃` changes; the grid and cover are kept): minimal level at `φ = 0.50, 0.52, 0.54, 0.56,
+0.58, 0.60`: exact positive `0.5713, 0.5703, 0.5693, 0.5684, 0.5676, 0.5669`; exact full `0.5746, 0.5736,
+0.5726, 0.5717, 0.5708, 0.5701`; formal grid `1/400` positive `0.5744, 0.5732, 0.5722, 0.5712, 0.5702,
+0.5694`, full `0.5778, 0.5766, 0.5755, 0.5744, 0.5735, 0.5726`. A switched level above `1/2` is a Bombieri–Vinogradov-type statement for primes beyond `1/2`,
+of BFI type, and **is a further unproved hypothesis**; it does not lower what must be assumed overall,
+and the trade is not cheap. *Lever 4.* **Opened this brief:** Matomäki–Zuniga-Alterman, "Weighted sieves
+with switching", arXiv:2405.19063v3 (abstract and the HTML text, about 54 000 characters, searched for
+`3/11`, `large prime factors` and `P_2`: no hit). It treats pairs `(p, P₃)` at distribution level
+`0.267`, not `P₂` with large factors. Earlier opened sources (§56.2, §57 tables: Li, Bordignon–Johnston–
+Starichkova, Tao, Baxter, Matomäki–Shao, Halberstam) give no weight above `x^{1/8}` at level `1/2`; the
+only pointers to `3/11` (Green–Tao's attribution to Iwaniec's 1996 Rutgers notes; Tao's comment on
+*Opera de Cribro* §25.6) lead to sources **not opened**. Nothing here is a weighting the library
+could consume.
+
+**69.4 What a Lean brief would need (outline only; no Lean written, unverified).** Level `4/7` at
+positive margin by lever 5 needs: (a) a cover lemma at threshold `1 + 10⁻⁵` (a copy of
+`four_mul_add_three_lt_of_tc`, which is at `2001/2000`); (b) a bound `D₁ ⩽ 0.07650` for the `T₂` grid:
+at `1/6400`, `1 + 10⁻⁵` the grid has about `400` columns and `1.2 × 10⁵` cells (Brief 110: `25` and
+`494`), so a per-column `norm_num` proof is a very large file; the alternative is a comparison of the
+box sum with the exact integral with an explicit `O(1/R)` error, a new analytic lemma of its own
+(at `1/3200` the grid sum is `0.07674`, still above the needed `0.07665`; at `1/6400` it is `0.07648`);
+(c) the density bound `hmass` for that grid (the per-column theorem `switchedWGen_le_gridCol` is generic
+in the grid); (d) a restatement of Theorem 42 at `H₂(4/7 + δ)` with a margin of about `10⁻⁴`, a much
+smaller count constant. The margin is thin: it depends on the convention `θ = L − 1/1000` (a smaller loss
+raises it by `1.53` per unit of `θ₁`). The gain is not in the hypothesis class: `H₂` at `4/7` for the class
+`−2̄ (mod d)` is still not a published theorem (§68.2), so this lowers the level `H₂` must reach by
+`0.0086` (from `29/50 = 0.58` to `0.5714`), and no more.
+
+**69.5 Not checked in Lean; one correction.** Everything above is computation. The `α` and level
+searches are floating point; the margins at the reported points are rigorous. **Correction to §68.3:**
+its "exact" rows came from `best_beta_lv`'s `n = 100` enclosure (a valid but loose lower bound), so
+`17/63` and `31/114` understate the exact-density frontier and "the model's best exponent at level
+`4/7` is about `0.005` to `0.002` below `3/11`" does not hold for the exact density
+(RIG margins at `β = α`, level `4/7`: `3/11` `⩾ 0.000229`, `17/63` `⩾ 0.00570`, `27/100` `⩾ 0.00540`,
+`10/37` `⩾ 0.00490`, `14/51` `⩾ −0.00331`). It does hold for the formal grid `1/400` at `Tc = 201/200`.
+Logged in `docs/corrections.md`. Nothing in the library, a fingerprint or the obligation baseline
+changed in this brief; the paper is untouched.
