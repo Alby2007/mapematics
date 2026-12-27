@@ -1749,6 +1749,50 @@ theorem PsiQ2.ChenChain1396.chenCount1396_chain :
               PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
 ```
 
+Lean, supporting: `PsiQ2.ChenCount311.chenCount311_lower_of`
+
+```lean
+theorem PsiQ2.ChenCount311.chenCount311_lower_of :
+  PsiQ2.wellFactorableLevel_obligation (29 / 50) →
+    ∃ X₀,
+      ∀ X ≥ X₀,
+        PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+            Real.log ↑X ^ 2 ≤
+          ↑{p ∈ Finset.Ioc X (2 * X) |
+                Nat.Prime p ∧
+                  PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+                    ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenCount311.chenCount311_lower_of_omega`
+
+```lean
+theorem PsiQ2.ChenCount311.chenCount311_lower_of_omega :
+  PsiQ2.wellFactorableLevel_obligation (29 / 50) →
+    ∃ X₀,
+      ∀ X ≥ X₀,
+        PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+            Real.log ↑X ^ 2 ≤
+          ↑{p ∈ Finset.Ioc X (2 * X) |
+                Nat.Prime p ∧
+                  (2 * p + 1 ≠ 0 ∧ (2 * p + 1).primeFactorsList.length ≤ 2) ∧
+                    ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenCount311.chenCount311_chain`
+
+```lean
+theorem PsiQ2.ChenCount311.chenCount311_chain :
+  ∀ {X : ℕ},
+    1 ≤ X →
+      PsiQ2.ChenCount311.chenCount311 X ≤ PsiQ2.ChenCount1396.chenCount1396 X ∧
+        PsiQ2.ChenCount1396.chenCount1396 X ≤ PsiQ2.ChenCount8.chenCount8 X ∧
+          PsiQ2.ChenCount8.chenCount8 X ≤ PsiQ2.ChenCountExponent2.chenCountExp2 X ∧
+            PsiQ2.ChenCountExponent2.chenCountExp2 X ≤ PsiQ2.ChenCountExponent.chenCountExp X ∧
+              PsiQ2.ChenCountExponent.chenCountExp X ≤ PsiQ2.ChenCount.chenCountRough X ∧
+                PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
+```
+
 ## Chain: GSM 203 Theorem 7.2 (Perron)
 
 Not a numbered item: a declaration of the analytic chain that paper section 10
@@ -2153,6 +2197,18 @@ def PsiQ2.ChenCount1396.chenCount1396 :
         Nat.Prime p ∧
           PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
             ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 96) ≤ ↑r}.card
+```
+
+### `PsiQ2.ChenCount311.chenCount311`
+
+```lean
+def PsiQ2.ChenCount311.chenCount311 :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
 ```
 
 ### `PsiQ2.ChenCount8.chenCount8`
@@ -2965,6 +3021,43 @@ def PsiQ2.WellFactorable :
                 (∀ (n : ℕ), |β n| ≤ 1) ∧
                   (∀ (m : ℕ), M < ↑m → α m = 0) ∧
                     (∀ (n : ℕ), N < ↑n → β n = 0) ∧ ∀ (d : ℕ), lam d = PsiQ2.dirichletConv α β d
+```
+
+### `PsiQ2.WellFactorableHyp.IwaniecCoeff`
+
+```lean
+def PsiQ2.WellFactorableHyp.IwaniecCoeff :
+  ℝ → ℕ → (ℕ → ℝ) → Prop :=
+  fun z M a =>
+    ∀ (m : ℕ),
+      |a m| ≤ 1 ∧
+        (a m ≠ 0 → 1 ≤ m ∧ m < M ∧ Squarefree m ∧ ∀ (q : ℕ), Nat.Prime q → q ∣ m → q ≠ 2 ∧ ↑q < z)
+```
+
+### `PsiQ2.WellFactorableHyp.bilinearRemainder`
+
+```lean
+def PsiQ2.WellFactorableHyp.bilinearRemainder :
+  ℕ → ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ :=
+  fun x M N a b =>
+    ∑ m ∈ Finset.range M,
+      ∑ n ∈ Finset.range N with m.Coprime n, a m * b n * PsiQ2.msRemainder x (m * n)
+```
+
+### `PsiQ2.WellFactorableHyp.splitM`
+
+```lean
+def PsiQ2.WellFactorableHyp.splitM :
+  ℕ → ℝ → ℕ :=
+  fun x μ => ⌈↑x ^ μ⌉₊
+```
+
+### `PsiQ2.WellFactorableHyp.splitN`
+
+```lean
+def PsiQ2.WellFactorableHyp.splitN :
+  ℕ → ℝ → ℝ → ℝ → ℕ :=
+  fun x θ ε μ => ⌈↑x ^ (θ - ε - μ)⌉₊
 ```
 
 ### `PsiQ2.brunTitchmarshY0`
@@ -3818,6 +3911,36 @@ def PsiQ2.wellFactorableBV_obligation :
                                     (PsiQ2.dirichletConv (PsiQ2.primeRangeIndicator P P') lam')
                                     (2 * ↑x ^ (1 / 2 - ε))| ≤
                                 ↑x / Real.log ↑x ^ 10
+```
+
+### `PsiQ2.wellFactorableLevel_obligation`
+
+```lean
+def PsiQ2.wellFactorableLevel_obligation :
+  ℝ → Prop :=
+  fun θ =>
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ μ,
+          0 < μ ∧
+            μ < θ - ε ∧
+              ∀ (A : ℝ),
+                0 < A →
+                  ∃ C,
+                    0 < C ∧
+                      ∃ x₀,
+                        ∀ (x : ℕ),
+                          x₀ ≤ x →
+                            ∀ z ≤ ↑x ^ ((θ - ε) / 2),
+                              ∀ (a b : ℕ → ℝ),
+                                PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                    (PsiQ2.WellFactorableHyp.splitM x μ) a →
+                                  PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                      (PsiQ2.WellFactorableHyp.splitN x θ ε μ) b →
+                                    |PsiQ2.WellFactorableHyp.bilinearRemainder x
+                                          (PsiQ2.WellFactorableHyp.splitM x μ)
+                                          (PsiQ2.WellFactorableHyp.splitN x θ ε μ) a b| ≤
+                                      C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
 ```
 
 ### `PsiQ2.windowedMaxRestricted`

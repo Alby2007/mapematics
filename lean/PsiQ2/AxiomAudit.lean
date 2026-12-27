@@ -182,6 +182,10 @@ import PsiQ2.SophieGermain.LowerBound.SwitchedSieveGenL
 import PsiQ2.SophieGermain.LowerBound.ChenDiagonal
 import PsiQ2.SophieGermain.LowerBound.ChenMarginLevel
 import PsiQ2.SophieGermain.LowerBound.ChenAssemblyL
+import PsiQ2.SophieGermain.LowerBound.SwitchedGrid311
+import PsiQ2.SophieGermain.LowerBound.ChenMargin311
+import PsiQ2.SophieGermain.LowerBound.ChenCount311
+import PsiQ2.SanityChen311
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -5670,3 +5674,65 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenAssemblyL.dyadicWeightedGenDiagL_ge_quant
 #print axioms PsiQ2.ChenAssemblyL.chenCountDiagL_lower_of
 #print axioms PsiQ2.ChenAssemblyL.chenCount311_lower_of_margin
+#print axioms PsiQ2.SwitchedGrid311.grid311a
+#print axioms PsiQ2.SwitchedGrid311.grid311b
+#print axioms PsiQ2.SwitchedGrid311.grid311K
+#print axioms PsiQ2.SwitchedGrid311.grid311Col
+#print axioms PsiQ2.SwitchedGrid311.grid311a_zero
+#print axioms PsiQ2.SwitchedGrid311.grid311a_last
+#print axioms PsiQ2.SwitchedGrid311.grid311a_ge
+#print axioms PsiQ2.SwitchedGrid311.grid311a_le
+#print axioms PsiQ2.SwitchedGrid311.grid311a_pos
+#print axioms PsiQ2.SwitchedGrid311.grid311a_mono
+#print axioms PsiQ2.SwitchedGrid311.grid311a_succ_le
+#print axioms PsiQ2.SwitchedGrid311.grid311b_le_cap
+#print axioms PsiQ2.SwitchedGrid311.grid311b_pos
+#print axioms PsiQ2.SwitchedGrid311.grid311b_mono
+#print axioms PsiQ2.SwitchedGrid311.grid311b_zero
+#print axioms PsiQ2.SwitchedGrid311.grid311_cap
+#print axioms PsiQ2.SwitchedGrid311.grid311_hab
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_0
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_1
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_2
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_3
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_4
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_5
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_6
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_7
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_8
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_9
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_10
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_11
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_12
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_13
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_14
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_15
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_16
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_17
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_18
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_19
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_20
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_21
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_22
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_23
+#print axioms PsiQ2.SwitchedGrid311.grid311_col_24
+#print axioms PsiQ2.SwitchedGrid311.gridSum311_le
+#print axioms PsiQ2.SwitchedGrid311.cover311
+#print axioms PsiQ2.SwitchedGrid311.switchedDensity311
+#print axioms PsiQ2.SwitchedGrid311.switchedDensity311_nonneg
+#print axioms PsiQ2.SwitchedGrid311.switchedMass311_le
+#print axioms PsiQ2.SwitchedGrid311.switchedMass311_le_proved
+#print axioms PsiQ2.ChenMargin311.cm311_arg
+#print axioms PsiQ2.ChenMargin311.cm311_sieveSmallF0_ge
+#print axioms PsiQ2.ChenMargin311.cm311_F0
+#print axioms PsiQ2.ChenMargin311.chenMargin311_ge
+#print axioms PsiQ2.ChenCount311.chenCount311_lower_of
+#print axioms PsiQ2.ChenCount311.chenCount311_lower_of_omega
+#print axioms PsiQ2.ChenCount311.chenCount311
+#print axioms PsiQ2.ChenCount311.chenCount311_eq
+#print axioms PsiQ2.ChenCount311.chenCount311_lower_named
+#print axioms PsiQ2.ChenCount311.chenCount311_le_chenCount1396
+#print axioms PsiQ2.ChenCount311.chenCount311_chain
+#print axioms PsiQ2.ChenCount311.sanity_rpow311_10_le_two
+#print axioms PsiQ2.ChenCount311.sanity_chenCount311_10
+#print axioms PsiQ2.ChenCount311.sanity_chenCount311_explicit_10
