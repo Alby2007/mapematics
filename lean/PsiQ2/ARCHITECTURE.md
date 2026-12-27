@@ -190,21 +190,28 @@ axioms. No equality content at `q > 3` is in scope anywhere.
 `General/HLM711Arithmetic.lean` is the arithmetic certificate layer of
 gt-brief-07 (the `7/11` theorem of arXiv:1610.03669): Lemma 2.1 — the
 totient ratio bound `totient_ge_minFac_sub_one_div_maxPrimeFac_mul` — the
-`psiC` product-ratio machinery, the `1/(r+1)` power-ratio certificates, the
-`p = 2`/`p = 3` certificates consumed by the case analysis, and the numerals
-(`psiC_four`, `psi_klein`, `hlmF_two`).
+strict `psiC`-totient comparison `psiC_gt_card_mul_totient`, the `1/(r+1)`
+power-ratio certificates, the `p = 2`/`p = 3` certificates consumed by the
+case analysis, and the numerals (`psiC_four`, `psi_klein`, `hlmF_two`).
 
 `General/HLM711Structural.lean` is the structural glue of gt-brief-07: the
 parity-free small-index Sylow normality machine
 (`sylow_normal_of_index_lt_prime`), the strict packaging of the Lemma 2.2(5)
-sum comparison, and the Schur–Zassenhaus coprime-complement extraction with
-its ratio descent/conversion chain.
+sum comparison (`psi_lt_prime_power_complement_strict`), and the
+Schur–Zassenhaus coprime-complement extraction
+(`exists_complement_cyclic_of_quotient_cyclic`).  The ratio
+descent/conversion chain that consumes these lives with the inductions, in
+`HLM711Theorem3.lean` and `HLM711Theorem1.lean`.
 
 `General/HLM711Theorem3.lean` is Theorem 3 of arXiv:1610.03669:
-`hlm711_theorem3` — a non-cyclic group of odd order with smallest prime
-divisor `q` satisfies the strict bound `psiRatio < 1/(q−1)` — proved by
-strong induction on the cardinality, the centralizer dichotomy closing
-through the strict decomposition. Unconditional, standard axioms.
+`hlm711_theorem3` — every non-cyclic finite group, of any order, with
+smallest prime divisor `q` satisfies the strict bound `psiRatio < 1/(q−1)`.
+No parity hypothesis anywhere: the bound holds at `q = 2` too, where it
+degenerates to `psiRatio < 1`; the odd-order specialisation
+(`psiRatio < 1/2`) is the remark-level corollary `hlm711_corollary4`,
+proved in this module. The proof is strong induction on the cardinality,
+the centralizer dichotomy closing through the strict decomposition.
+Unconditional, standard axioms.
 
 `General/HLM711Theorem1.lean` is Theorem 1 of arXiv:1610.03669 — the exact
 upper bound — plus Proposition 2: `hlm711_theorem1` — every non-cyclic
