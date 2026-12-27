@@ -185,6 +185,9 @@ import PsiQ2.SophieGermain.LowerBound.ChenAssemblyL
 import PsiQ2.SophieGermain.LowerBound.SwitchedGrid311
 import PsiQ2.SophieGermain.LowerBound.ChenMargin311
 import PsiQ2.SophieGermain.LowerBound.ChenCount311
+import PsiQ2.SophieGermain.LowerBound.WellFactorableHypBounded
+import PsiQ2.SophieGermain.LowerBound.ChenCount311Bounded
+import PsiQ2.SophieGermain.LowerBound.WellFactorableHalf
 import PsiQ2.SanityChen311
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
@@ -5736,3 +5739,15 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenCount311.sanity_rpow311_10_le_two
 #print axioms PsiQ2.ChenCount311.sanity_chenCount311_10
 #print axioms PsiQ2.ChenCount311.sanity_chenCount311_explicit_10
+#print axioms PsiQ2.wellFactorableLevel_obligation_false
+#print axioms PsiQ2.wellFactorableLevelBounded_obligation
+#print axioms PsiQ2.wellFactorableLevelBounded_of_le_half
+#print axioms PsiQ2.ChenCount311Bounded.chenMainGenWF_lower_bounded
+#print axioms PsiQ2.ChenCount311Bounded.chenMain311WF_lower_bounded
+#print axioms PsiQ2.ChenCount311Bounded.chenCount311_lower_of_margin_bounded
+#print axioms PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded
+#print axioms PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded_omega
+#print axioms PsiQ2.WellFactorableHalf.iw_support
+#print axioms PsiQ2.WellFactorableHalf.bilinearRemainder_eq_msBilinearRemSum
+#print axioms PsiQ2.WellFactorableHalf.ceil_rpow_le
+#print axioms PsiQ2.WellFactorableHalf.lengths_mul_le

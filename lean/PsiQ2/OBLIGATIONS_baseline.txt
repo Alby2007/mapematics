@@ -43,6 +43,11 @@ HEADLINE PsiQ2.ChenCount311.chenCount311_chain | premises=[] | other=[LE.le] | a
 HEADLINE PsiQ2.ChenCount311.chenCount311_le_chenCount1396 | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenCount311.chenCount311_lower_of | premises=[PsiQ2.wellFactorableLevel_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenCount311.chenCount311_lower_of_omega | premises=[PsiQ2.wellFactorableLevel_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded | premises=[PsiQ2.wellFactorableLevelBounded_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded_omega | premises=[PsiQ2.wellFactorableLevelBounded_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_margin_bounded | premises=[PsiQ2.wellFactorableLevelBounded_obligation] | other=[<forall>, LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenCount311Bounded.chenMain311WF_lower_bounded | premises=[PsiQ2.wellFactorableLevelBounded_obligation] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.ChenCount311Bounded.chenMainGenWF_lower_bounded | premises=[PsiQ2.wellFactorableLevelBounded_obligation] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenCount8.chenCount8_chain | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenCount8.chenCount8_eq | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.ChenCount8.chenCount8_lower | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -617,6 +622,7 @@ HEADLINE PsiQ2.variance_identity_coprime_classes | premises=[] | other=[NeZero] 
 HEADLINE PsiQ2.vmSum_eq | premises=[] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.vmSum_le_pole | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.weightedRemainder_le_of_bilinear_control | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.wellFactorableLevelBounded_of_le_half | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.zeta_zeroFreeRegion | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE_CLOSURE PsiQ2.BVAssembly.bombieriVinogradov_of_smallConductorInput | assumed=[PsiQ2.smallConductorInput_obligation] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.BVAssembly.large_conductor_sum_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -663,6 +669,11 @@ HEADLINE_CLOSURE PsiQ2.ChenCount311.chenCount311_chain | assumed=[] | proved=[] 
 HEADLINE_CLOSURE PsiQ2.ChenCount311.chenCount311_le_chenCount1396 | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenCount311.chenCount311_lower_of | assumed=[PsiQ2.wellFactorableLevel_obligation] | proved=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenCount311.chenCount311_lower_of_omega | assumed=[PsiQ2.wellFactorableLevel_obligation] | proved=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded | assumed=[PsiQ2.wellFactorableLevelBounded_obligation] | proved=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_bounded_omega | assumed=[PsiQ2.wellFactorableLevelBounded_obligation] | proved=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenCount311Bounded.chenCount311_lower_of_margin_bounded | assumed=[PsiQ2.wellFactorableLevelBounded_obligation] | proved=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenCount311Bounded.chenMain311WF_lower_bounded | assumed=[PsiQ2.wellFactorableLevelBounded_obligation] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.ChenCount311Bounded.chenMainGenWF_lower_bounded | assumed=[PsiQ2.wellFactorableLevelBounded_obligation] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenCount8.chenCount8_chain | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenCount8.chenCount8_eq | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.ChenCount8.chenCount8_lower | assumed=[] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistributionGen_obligation] | inside=[] | unjustified=[]
@@ -1237,6 +1248,7 @@ HEADLINE_CLOSURE PsiQ2.variance_identity_coprime_classes | assumed=[] | proved=[
 HEADLINE_CLOSURE PsiQ2.vmSum_eq | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.vmSum_le_pole | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.weightedRemainder_le_of_bilinear_control | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.wellFactorableLevelBounded_of_le_half | assumed=[] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.siegelWalfisz_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.wellFactorableLevelBounded_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.zeta_zeroFreeRegion | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HYP PsiQ2.AAIStatement | kind=statement | status=proved
 HYP PsiQ2.ChenWeightedSieveInput | kind=statement | status=reduced
@@ -1273,6 +1285,7 @@ HYP PsiQ2.typeIICharacterSum_obligation | kind=obligation | status=open
 HYP PsiQ2.typeII_obligation | kind=obligation | status=reduced
 HYP PsiQ2.typeI_obligation | kind=obligation | status=reduced
 HYP PsiQ2.wellFactorableBV_obligation | kind=obligation | status=reduced
+HYP PsiQ2.wellFactorableLevelBounded_obligation | kind=obligation | status=reduced
 HYP PsiQ2.wellFactorableLevel_obligation | kind=obligation | status=open
 HYP_CONCLUDED_BY PsiQ2.AAIStatement | PsiQ2.aaiStatement_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ChenWeightedSieveInput | PsiQ2.chenWeightedSieveInput_of_sieveOutput | premises=[] | other=[bundle:PsiQ2.ChenSieveOutputInput]
@@ -1322,3 +1335,4 @@ HYP_CONCLUDED_BY PsiQ2.typeII_obligation | PsiQ2.ChenDistributionInputs.typeII |
 HYP_CONCLUDED_BY PsiQ2.typeI_obligation | PsiQ2.ChenDistribution.typeI_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.wellFactorableBV_obligation | PsiQ2.ChenDistribution.wellFactorableBV_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.wellFactorableBV_obligation | PsiQ2.ChenDistributionInputs.wfBV | premises=[] | other=[bundle:PsiQ2.ChenDistributionInputs]
+HYP_CONCLUDED_BY PsiQ2.wellFactorableLevelBounded_obligation | PsiQ2.wellFactorableLevelBounded_of_le_half | premises=[] | other=[LE.le]
