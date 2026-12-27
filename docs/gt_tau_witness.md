@@ -1157,8 +1157,8 @@ registration would be:
 3. add one corresponding `fingerprint_check.py ... --extended` line to
    `check.sh`;
 4. add `generalQ_sharp_of_largeFactorWitness` (and, if treated as a headline,
-   the uniform conditional wrapper) to a new additive
-   `Audit/ObligationAuditGtNN.lean` list;
+   the uniform conditional wrapper) to the headline list of a new additive
+   obligation-audit module for that proof brief;
 5. regenerate `OBLIGATIONS_baseline.txt` deliberately with the documented
    command, since the audit output would then include the new headline.
 
