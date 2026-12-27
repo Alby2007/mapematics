@@ -502,7 +502,356 @@ asymptotically about `5q/2`, so it is not the same numerical threshold.
 
 ## 2. Sources for large prime factors of `p - 1`
 
-_To be completed in Workstream 2._
+### 2.1 Opened source artifacts
+
+The literature claims below were checked against opened copies, not against
+snippets. The copies are local temporary artifacts under `tmp/gt11/`, which
+is gitignored; the hashes are recorded here so the extraction can be audited.
+
+| source | opened artifact | SHA-256 |
+|---|---|---|
+| Harman 2005, Math. Comp. 74, 2035-2041 | archived AMS PDF, 7 pages | `530a7344d1fa021867be6c7b496ae632af8561bd15cafb7dd808c38bb2cc1033` |
+| Akbary-Hambrook, Math. Comp. 84 (2015), 1901-1932 | archived AMS PDF, 32 pages | `842621129898ada8f3993562dab9d2906579cfc8ffd67b14464fba5a51d77de7` |
+| Lamzouri-Li-Soundararajan, Math. Comp. 84 (2015), 2391-2412 | archived AMS PDF, 22 pages | `79ad045d0f204842005d96db2ffb5d63daadbec67bab6cf58f0d3cfa7e2ffdab` |
+| its 2017 corrigendum, Math. Comp. 86, 2551-2554 | archived AMS PDF, 4 pages | `42004f1656fbcaf14f05cce1c63789bc958266ca2131b9efc90962d08a8e439a` |
+| Baker-Harman 1998, Acta Arith. 83, 331-361 | archived ICM/Acta scan, 31 pages | `ae78a465f525fb040c5821321702a3f213d58830d676a2670b845e5ed5f0071a` |
+| Goldfeld 1969, Mathematika 16, 23-27 | author's Columbia scan, 5 pages | `dd24f355783610e2f7c2bee4d85f36a732173131b0a2d5deff0dd58d4c37a68e` |
+| Fouvry 1985, Invent. Math. 79, 383-407 | GDZ scan pages assembled locally | `5995081643f84e83ace963fc0bca2b836dc300f71a94b29d4ece57c069c4818f` |
+| Li 2025 preprint, arXiv:2508.18285v3 | arXiv PDF, 30 pages | `8e892c0037cfe528cbf28c07db7a16ee1226087bf5d10d6886f9397339657003` |
+
+The Baker-Harman 1996 proceedings chapter *The Brun-Titchmarsh theorem on
+average* (Progress in Mathematics 138, pp. 39-103) was located
+bibliographically but not opened: the publisher route did not yield the
+chapter, and the accessible scanned-book routes were access-restricted. No
+statement below is attributed directly to that unopened chapter.
+
+### 2.2 Harman's effective theorem
+
+Harman's Theorem 2 (paper pp. 2035-2036) states:
+
+```text
+Let a ∈ ℤ and θ < 1 - (1/2) exp(-1/4) = 0.6105... . Then there exist
+effectively computable constants X₁(a,θ), δ(θ) > 0 such that, if x > X₁,
+    #{p ≤ x : P(p+a) > x^θ} > δ(θ) x/log x.
+```
+
+Here `P(n)` is the greatest prime factor of `n`. The case needed below is
+`a = -1`, for which `p+a = p-1`.
+
+The theorem is effective but not numerically explicit. Harman says on
+p. 2036 that he will explain why all constants are effective but “will make
+no attempt to calculate them”, while asserting that a reader could work out a
+permissible value for `θ = 0.6`, `a = -1`. Thus Harman alone does not supply
+a usable `X₁`; one would have to trace:
+
+- the explicit prime-number-theorem error used in the Chebyshev device;
+- the small-modulus Brun-Titchmarsh contributions;
+- the absolute constants in his prime-moduli Bombieri-Vinogradov variant
+  (his Theorem 3, p. 2039), itself obtained by scrutinising Vaughan's proof;
+- the parameter choices `U`, `V` and the final comparison in Section 4.
+
+The mechanism is explicit in the paper. Writing `U(x,N)` for the weighted
+small-factor contribution, equation (2.2) is
+
+```text
+∑_{p₁≤x} ∑_{p₂∣p₁−1, p₂>N} log p₂ = x - U(x,N) + o(x),
+```
+
+and if `U(x,N) < (1-η)x` then the number of `p ≤ x` with `P(p-1) > N` is
+asymptotically at least `ηx/(2log x)` (equations (2.2)-(2.4), p. 2037).
+Harman's Theorem 3 is an effective Bombieri-Vinogradov-type estimate whose
+moduli are restricted to primes; avoiding exceptional-character ineffectivity
+is the point of the paper. Section 4 chooses parameters and obtains the
+exponent limit `α < 1 - ½exp(-1/4)`.
+
+### 2.3 Akbary-Hambrook's explicit effective threshold
+
+Akbary and Hambrook supply exactly the missing numerical tracing. Their
+Theorem 2.5 (paper p. 1906) states that for `ε > 0` and
+
+```text
+1/2 ≤ θ < 1 - (1/2)exp(-1/4) = 0.6105...,
+δ(θ) = 1/2 + 2 log(2-2θ),
+```
+
+there is an effectively computable `C₀(θ,ε)` such that
+
+```text
+∑_{p₁≤x} ∑_{x^θ < p₂ ≤ x, p₂∣p₁−1} log p₂
+  > δ(θ)x - (26+ε) x loglog x/log x
+```
+
+for `x ≥ C₀(θ,ε)`. Corollary 2.6(ii) (p. 1907) converts this weighted lower
+bound to the counting statement: for fixed positive integer `n`, if `x` is
+large enough that `loglog x/log x < δ(θ)/(n(26+ε))`, then
+
+```text
+#{p₁ ≤ x : P(p₁-1) > x^θ}
+  > δ(θ)(1 - 1/n) x/log x.
+```
+
+Most importantly, Corollary 2.7(ii) (p. 1907) gives numerical constants for
+`θ = 0.6`, `n = 100`, `ε = 2`:
+
+```text
+for x ≥ exp(exp(13.47)),
+    #{p ≤ x : P(p-1) > x^0.6} > 0.0531 x/log x.        (20)
+```
+
+This is an every-sufficiently-large-`x` positive-proportion statement, not an
+infinitely-often statement. The numerical value is consistent with
+`δ(0.6)(1-1/100) = 0.05317576839786477...`, rounded down to `0.0531`.
+
+The decimal size of the threshold is relevant:
+
+```text
+X_AH = exp(exp(13.47)),
+log₁₀ X_AH = e^13.47/log 10 ≈ 307419.196089488.
+```
+
+Thus `X_AH` has approximately `307420` decimal digits.
+
+### 2.4 Goldfeld, Fouvry, and Baker-Harman
+
+**Goldfeld 1969.** Goldfeld's Theorem 1 (paper p. 23) states, for fixed
+integer `a` and `x > e`,
+
+```text
+∑_{p≤x} ∑_{x^{1/2}<q≤x, q∣p+a} log q
+  = x/2 + O(x loglog x/log x),
+```
+
+where `p` and `q` are primes. On the same page he derives
+
+```text
+N_a(x,x^{1/2})
+  ≥ x/(2log x) + O(x loglog x/(log x)^2),
+```
+
+where `N_a(x,y)` counts primes `p ≤ x` for which `p+a` has a prime factor
+greater than `y`. For large `x` this is positive at the square-root barrier.
+The closing remark on p. 25 says that a further Brun-Titchmarsh argument
+gives a nonzero `c₀`, with `c₀ ≈ 1/12` working in that method, yielding a
+nontrivial lower bound up to exponent `1/2+c₀`; this is the source of the
+often-quoted `7/12 = 0.5833...` exponent. The proof uses the classical
+Bombieri theorem with unspecified constants and is ineffective for present
+purposes. This agrees with Harman p. 2036 and Akbary-Hambrook p. 1902, both
+of which describe these classical proofs as ineffective.
+
+**Fouvry 1985.** The first page of Fouvry's paper defines, for nonzero
+integer `a`, `x ≥ 2`, and `δ ≥ 0`,
+
+```text
+A_a(x,δ)
+  = |{p : a+2 ≤ p ≤ x, P⁺(p-a) ≥ x^δ}|,
+A*_a(x,δ)
+  = |{p : a+2 ≤ p ≤ x, p ≡ 2 mod 3, P⁺(p-a) ≥ x^δ}|.
+```
+
+It then isolates the assertion that there exist `c₀(δ,a) > 0` and
+`x₀(δ,a)` such that, for every `x > x₀(δ,a)`,
+
+```text
+A*_a(x,δ) ≥ c₀ x/log x.                                           (21)
+```
+
+Théorème 1 states that assertion (21) is true for
+
+```text
+δ = δ₀ = 0.6687.
+```
+
+This is exactly the every-large-`x` positive-proportion quantifier shape,
+with an additional harmless congruence restriction `p ≡ 2 mod 3`. Taking
+`a = 1` gives shifted primes `p-1`. No value or computable formula for `x₀`
+is given; the proof is ineffective in the same classical sense. For the
+present question Fouvry is important because it is an opened source that
+itself has the required quantifier shape, independently of any later
+attribution to Baker-Harman.
+
+**Baker-Harman 1998.** The opened Acta Arithmetica paper states, as its
+Theorem 2 on p. 332:
+
+```text
+For infinitely many primes p, P⁺(p-a) > p^0.677.
+```
+
+That printed theorem is an **infinitely-often** statement with exponent
+measured against `p`, not the every-large-`x` positive-proportion statement
+with exponent measured against `x`. It therefore does not, by itself, have
+the quantifier shape required here. This is a quantifier finding, not a
+hidden algebraic patch: no use is made of Theorem 2 as a positive-density
+input.
+
+Harman 2005 nevertheless states as its Theorem 1, citing Baker-Harman
+references [2,3], that for `θ ≤ 0.677` and all large `x > X₀(a,θ)`,
+
+```text
+#{p ≤ x : P(p+a) > x^θ} > δ(θ)x/log x
+```
+
+for some `δ(θ) > 0`, adding that the method gives the displayed lower bound
+even though it was not stated explicitly. Akbary-Hambrook likewise describes
+the `0.677` result in that positive-density form. Since the 1996 proceedings
+chapter [2] was not opened and the opened 1998 paper's Theorem 2 has the
+weaker quantifier shape, the positive-density `0.677` attribution is recorded
+as **not fully verified at source**. This does not affect the outcome:
+Fouvry's opened Théorème 1 already gives the same quantifier shape at
+`0.6687`, and Akbary-Hambrook gives the explicit effective statement at
+`0.6`.
+
+**Li 2025 preprint.** A current preprint search found Runbo Li,
+arXiv:2508.18285v3, whose Theorem 1 states that there are infinitely many
+primes `p` with `P⁺(p+a) > p^{0.679-ε}`. It is an infinitely-often
+statement, so it is not applicable to the every-large-`x` input needed here.
+It is recorded only as a search candidate and is not relied on.
+
+### 2.5 The exact form needed and the resulting thresholds
+
+Use the sharper Lemma W₂ of Section 1.5. It is enough to find primes `p,ℓ`
+with
+
+```text
+p ≤ q²/2,    ℓ = P(p-1) > q,    ℓ ∣ p-1.
+```
+
+The second and third conditions are automatic from `ℓ = P(p-1)`. Apply a
+positive-density theorem at
+
+```text
+x = q²/2.
+```
+
+If the theorem uses exponent `θ`, then
+
+```text
+x^θ > q
+⇔ (q²/2)^θ > q
+⇔ q^{2θ-1} > 2^θ
+⇔ q > 2^{θ/(2θ-1)}.                                              (22)
+```
+
+More generally, at `x = q²/C` the same comparison is
+
+```text
+q^{2θ-1} > C^θ
+⇔ q > C^{θ/(2θ-1)}.                                              (23)
+```
+
+For the explicit Akbary-Hambrook exponent `θ = 0.6` and `C = 2`,
+
+```text
+q > 2^{0.6/0.2} = 2^3 = 8.
+```
+
+Hence for every prime `q ≥ 11`, and in particular for every `q ≥ 13` in the
+scope of Lemma W₂, a prime counted by (20) at `x = q²/2` has
+`P(p-1) > q`. Since `p ≤ x` means `2p ≤ q²`, Lemma W₂ applies. Therefore
+
+```text
+for every prime q with q²/2 ≥ exp(exp(13.47)),
+    c(q) > tau(q)                                                (24)
+```
+
+follows from Akbary-Hambrook Corollary 2.7(ii), Lemma W₂, and
+`IsConfigMax`. Equivalently the effective threshold is
+
+```text
+q₁ = the least prime q with q ≥ sqrt(2 exp(exp(13.47))).           (25)
+```
+
+Its decimal scale is
+
+```text
+log₁₀ sqrt(2 X_AH) ≈ 153709.748559742,
+sqrt(2 X_AH) ≈ 5.6048 × 10^153709,
+```
+
+so `q₁` is a number of approximately `153710` decimal digits. This is not a
+remote computational target; it is astronomically beyond any conceivable
+per-`q` enumeration. The theorem statement is nevertheless explicit and
+effective in the logical sense.
+
+For comparison, the same algebra for the reviewer's original constant
+`C = 3` gives `q > 3^3 = 27` at `θ = 0.6`; using `C = 2` is what removes the
+small-prime gap between 13 and 29. At Fouvry's ineffective exponent
+`θ = 0.6687` and `C = 2`, the comparison inequality is already `q > 3.9502`;
+at Baker-Harman's quoted `0.677` it would be `q > 3.7644`. These small
+algebraic thresholds are irrelevant beside the unknown or astronomical
+analytic thresholds, but they confirm that exponent margin is not the issue.
+Any fixed `θ > 1/2` eventually satisfies (22).
+
+The unconditional certified computation in the existing Lean development
+reaches only finite `q` ranges around `10^8` (see Workstream 3 for the
+witness computation planned here). Thus even in outcome row A there remains
+a gigantic uncertified interval
+
+```text
+10^8-ish  <  q  <  q₁ ≈ 10^(1.5371 × 10^5),
+```
+
+unless the computation is extended or a much better explicit analytic
+threshold is proved. No source opened here supplies such a better explicit
+threshold.
+
+### 2.6 The GRH arithmetic-progression comparison
+
+Lamzouri, Li, and Soundararajan state Corollary 1.2 (paper p. 2393) as
+follows:
+
+```text
+Assume GRH. Let q > 3, and let a (mod q) be a reduced residue class.
+The least prime in the arithmetic progression a (mod q) satisfies
+    P(a,q) ≤ (φ(q)log q)^2.
+```
+
+The corollary combines their Theorem 1.4 with a computer check of moduli
+`q ≤ 20000`; the paper's Section 4.3 gives the large-`q` contradiction
+argument. The 2017 corrigendum says that the error it corrects affects only
+the asymptotic bounds in Theorems 1.2 and 1.3 and that “all the other
+results in the paper, including all explicit bounds, remain unaltered.”
+Corollary 1.2 is an explicit bound and is therefore unaffected.
+
+For prime modulus `q` and residue class `a = 1`, `φ(q) = q-1`, so the GRH
+bound becomes
+
+```text
+P(1,q) ≤ ((q-1)log q)^2.                                         (26)
+```
+
+The first-family condition (IC) asks instead for
+
+```text
+P(1,q) ≤ (q-1)^2.                                                (27)
+```
+
+The right side of (26) is worse than the right side of (27) by a factor
+`(log q)^2`. Consequently (IC) does not follow from this general GRH bound.
+Moreover the paper's heuristic scale `≈ q log² q` is smaller than the general
+GRH upper scale `(q-1)^2(log q)^2` by a factor of approximately `q`. The
+external feedback is therefore correct on this point: even GRH, in the best
+general explicit form opened here, is far from sufficient for (IC). This is
+a separate issue from the second-family witness route, which does not ask
+for the least prime in the progression `1 mod q`.
+
+### 2.7 UNVERIFIED or not-relied-on literature items
+
+- **UNVERIFIED:** Baker-Harman 1996, *The Brun-Titchmarsh theorem on
+  average*, exact theorem statements. Bibliographically located but not
+  opened. In particular the precise origin of the positive-density `0.676`
+  or `0.677` formulation is not verified here.
+- **Not usable in the needed form:** Baker-Harman 1998 Theorem 2, opened and
+  exact, but infinitely often rather than every large `x`.
+- **Not relied on:** the positive-density `0.677` formulation quoted by
+  Harman 2005 and Akbary-Hambrook, because its citation chain was not fully
+  verified at source. Fouvry supplies an opened ineffective substitute at
+  `0.6687`; Akbary-Hambrook supplies an opened explicit effective statement
+  at `0.6`.
+- **Not applicable:** Li 2025 preprint Theorem 1, opened, because it is also
+  infinitely often.
+- No further published result with a smaller explicit every-large-`x`
+  threshold was found in the searches performed. This is a search result,
+  not a proof of absence.
 
 ## 3. Witness computation
 
