@@ -293,4 +293,39 @@ theorem cover311 : ∀ᶠ x : ℕ in atTop, ∀ t ∈ tripleSetGen (3 / 11) (3 /
       linarith)
   exact ⟨i, hi, k, hk, hpi, hpk⟩
 
+/-! ### The density bound (WS2) -/
+
+/-- The grid density at `(3/11, 3/11)` for `T₂`: `D₁³¹¹ = 8484/100000`. -/
+noncomputable def switchedDensity311 : ℝ := 8484 / 100000
+
+theorem switchedDensity311_nonneg : 0 ≤ switchedDensity311 := by
+  unfold switchedDensity311; norm_num
+
+/-- **The `T₂` mass at `(3/11, 3/11)`**, conditional on `siegelWalfisz_obligation`: for every
+`η > 0`, eventually `W₁ ⩽ (D₁³¹¹ + η)·2x/log x`. `switchedWGen_le_gridCol` at `(3/11, 3/11)`,
+`j = 1`, with the grid of this file; its side conditions are discharged explicitly: `0 < aᵢ ⩽
+aᵢ₊₁` (`grid311a_pos`, `grid311a_mono`), `0 < bᵢₖ ⩽ bᵢ,ₖ₊₁` (`grid311b_pos`, `grid311b_mono`),
+`aᵢ₊₁ + bᵢ,ₖ₊₁ ⩽ 7/10` (`grid311_hab`), and the cover (`cover311`). -/
+theorem switchedMass311_le (hSW : siegelWalfisz_obligation) :
+    ∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in atTop, (switchedWGen (3 / 11) (3 / 11) 1 x : ℝ) ≤
+      (switchedDensity311 + η) * (2 * x / Real.log x) := by
+  intro η hη
+  have h := switchedWGen_le_gridCol hSW (3 / 11) (3 / 11) 1 grid311a grid311b 25 grid311K
+    (fun i _ => ⟨grid311a_pos i, grid311a_mono i⟩)
+    (fun i hi k _ => ⟨grid311b_pos (Finset.mem_range.mp hi) k, grid311b_mono i k⟩)
+    grid311_hab cover311 hη
+  filter_upwards [h, eventually_ge_atTop 2] with x hx hx2
+  have hx1 : (1 : ℝ) < x := by exact_mod_cast (by omega : 1 < x)
+  have h2x : 0 ≤ 2 * (x : ℝ) / Real.log x := div_nonneg (by positivity) (Real.log_pos hx1).le
+  refine hx.trans (mul_le_mul_of_nonneg_right ?_ h2x)
+  have e : switchedDensity311 = 8484 / 100000 := rfl
+  rw [e]
+  linarith [gridSum311_le]
+
+/-- `switchedMass311_le` with `siegelWalfisz_proved`. Unconditional, no premises. -/
+theorem switchedMass311_le_proved :
+    ∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in atTop, (switchedWGen (3 / 11) (3 / 11) 1 x : ℝ) ≤
+      (switchedDensity311 + η) * (2 * x / Real.log x) :=
+  switchedMass311_le siegelWalfisz_proved
+
 end PsiQ2.SwitchedGrid311
