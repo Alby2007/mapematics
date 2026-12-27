@@ -1561,7 +1561,7 @@ theorem PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz :
 
 Paper:
 
-> **Theorem 41.** *Hypothesis (SW) holds. Consequently, with no hypothesis, there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> at least K X/(log X)<sup>2</sup> primes p ∈ (X, 2X] have 2p + 1 with at most two prime factors, counted with multiplicity, each at least X<sup>13/96</sup>. Here K = 2e<sup>γ</sup>c<sub>0</sub>/1600 with c<sub>0</sub> = exp(−(6/log 2 + 2 − log log 2)), and X<sub>0</sub> is not effective. In particular there are infinitely many primes p with Ω(2p + 1) ≤ 2.*
+> **Theorem 41.** *Hypothesis (SW) holds. Consequently, with no hypothesis, there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> at least K X/(log X)<sup>2</sup> primes p ∈ (X, 2X] have 2p + 1 with at most two prime factors, counted with multiplicity, each at least X<sup>13/94</sup>. Here K = 2e<sup>γ</sup>c<sub>0</sub>/1600 with c<sub>0</sub> = exp(−(6/log 2 + 2 − log log 2)), and X<sub>0</sub> is not effective. In particular there are infinitely many primes p with Ω(2p + 1) ≤ 2.*
 
 Lean, statement: `PsiQ2.siegelWalfisz_proved`
 
@@ -1693,7 +1693,7 @@ theorem PsiQ2.ChenCount8.chenCount8_chain :
             PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
 ```
 
-Lean, statement: `PsiQ2.ChenCount1396.chenCount1396_lower`
+Lean, supporting: `PsiQ2.ChenCount1396.chenCount1396_lower`
 
 ```lean
 theorem PsiQ2.ChenCount1396.chenCount1396_lower :
@@ -1707,7 +1707,7 @@ theorem PsiQ2.ChenCount1396.chenCount1396_lower :
                   ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 96) ≤ ↑r}.card
 ```
 
-Lean, statement: `PsiQ2.ChenCount1396.chenCount1396_lower_omega`
+Lean, supporting: `PsiQ2.ChenCount1396.chenCount1396_lower_omega`
 
 ```lean
 theorem PsiQ2.ChenCount1396.chenCount1396_lower_omega :
@@ -1747,6 +1747,78 @@ theorem PsiQ2.ChenChain1396.chenCount1396_chain :
           PsiQ2.ChenCountExponent2.chenCountExp2 X ≤ PsiQ2.ChenCountExponent.chenCountExp X ∧
             PsiQ2.ChenCountExponent.chenCountExp X ≤ PsiQ2.ChenCount.chenCountRough X ∧
               PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
+```
+
+Lean, statement: `PsiQ2.ChenCount1394.chenCount1394_lower`
+
+```lean
+theorem PsiQ2.ChenCount1394.chenCount1394_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 94) ≤ ↑r}.card
+```
+
+Lean, statement: `PsiQ2.ChenCount1394.chenCount1394_lower_omega`
+
+```lean
+theorem PsiQ2.ChenCount1394.chenCount1394_lower_omega :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600 * ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                (2 * p + 1 ≠ 0 ∧ (2 * p + 1).primeFactorsList.length ≤ 2) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 94) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenChain1394.chenCount1394_le_chenCount1396`
+
+```lean
+theorem PsiQ2.ChenChain1394.chenCount1394_le_chenCount1396 :
+  ∀ {X : ℕ}, 1 ≤ X → PsiQ2.ChenCount1394.chenCount1394 X ≤ PsiQ2.ChenCount1396.chenCount1396 X
+```
+
+Lean, supporting: `PsiQ2.ChenCount748.chenCount748_lower`
+
+```lean
+theorem PsiQ2.ChenCount748.chenCount748_lower :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      21 / 100 * (PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600) *
+            ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (7 / 48) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenCount748.chenCount748_lower_omega`
+
+```lean
+theorem PsiQ2.ChenCount748.chenCount748_lower_omega :
+  ∃ X₀,
+    ∀ X ≥ X₀,
+      21 / 100 * (PsiQ2.MertensTwoSided.vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600) *
+            ↑X /
+          Real.log ↑X ^ 2 ≤
+        ↑{p ∈ Finset.Ioc X (2 * X) |
+              Nat.Prime p ∧
+                (2 * p + 1 ≠ 0 ∧ (2 * p + 1).primeFactorsList.length ≤ 2) ∧
+                  ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (7 / 48) ≤ ↑r}.card
+```
+
+Lean, supporting: `PsiQ2.ChenChain748.chenCount748_le_chenCount1394`
+
+```lean
+theorem PsiQ2.ChenChain748.chenCount748_le_chenCount1394 :
+  ∀ {X : ℕ}, 1 ≤ X → PsiQ2.ChenCount748.chenCount748 X ≤ PsiQ2.ChenCount1394.chenCount1394 X
 ```
 
 ## Hypothesis (WF<sub>θ</sub>)
@@ -2282,6 +2354,18 @@ def PsiQ2.ChenCount.decidableIsAlmostPrime :
   fun k n => id inferInstance
 ```
 
+### `PsiQ2.ChenCount1394.chenCount1394`
+
+```lean
+def PsiQ2.ChenCount1394.chenCount1394 :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 94) ≤ ↑r}.card
+```
+
 ### `PsiQ2.ChenCount1396.chenCount1396`
 
 ```lean
@@ -2292,6 +2376,18 @@ def PsiQ2.ChenCount1396.chenCount1396 :
         Nat.Prime p ∧
           PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
             ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 96) ≤ ↑r}.card
+```
+
+### `PsiQ2.ChenCount748.chenCount748`
+
+```lean
+def PsiQ2.ChenCount748.chenCount748 :
+  ℕ → ℕ :=
+  fun X =>
+    {p ∈ Finset.Ioc X (2 * X) |
+        Nat.Prime p ∧
+          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
+            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (7 / 48) ≤ ↑r}.card
 ```
 
 ### `PsiQ2.ChenCount8.chenCount8`

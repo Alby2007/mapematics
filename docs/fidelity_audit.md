@@ -852,3 +852,72 @@ claim is described as conditional and unproved. One overstatement follows from F
 described as "unproved" and "not known", which is accurate for the intended statement, but the
 statement as written is refutable, so "unproved" understates the defect. No other overstatement
 found. The sentence that the unconditional exponent remains 13/96 is correct.
+
+## 8. Theorem 41 against paper v62 (Brief 117, WS0)
+
+Paper v62 (tag `brief-116`, Lean files of Brief 116). Findings only: the paper is not edited. Lean:
+`ChenCount1394.chenCount1394_lower` and `chenCount1394_lower_omega`, fidelity role *statement*;
+`siegelWalfisz_proved` for "Hypothesis (SW) holds". `chenCount1396_lower`, `chenCount1396_lower_omega`,
+`chenCount1394_le_chenCount1396`, `chenCount748_lower`, `chenCount748_lower_omega` and
+`chenCount748_le_chenCount1394` are *supporting* in `fidelity_map.tsv`. The sections above (§3.1, §6, §7)
+describe v50 to v58 and are kept as the record of those versions; where they say the unconditional
+exponent is 13/96, that was correct for those versions and is superseded here.
+
+### 8.1 Theorem 41 clause by clause
+
+| clause | paper v62 | Lean | verdict |
+|---|---|---|---|
+| Hypothesis (SW) holds | "Hypothesis (SW) holds" | `siegelWalfisz_proved : siegelWalfisz_obligation` | exact |
+| threshold | there is X₀ such that for every integer X ≥ X₀ | `∃ X₀ : ℕ, ∀ X ≥ X₀` | exact |
+| X₀ and ineffectivity | "X₀ is not effective" | no bound on `X₀`; the proof rests on Siegel's theorem | exact (a remark, true of the proof) |
+| constant | K = 2e^γ c₀/1600, c₀ = exp(−(6/log 2 + 2 − log log 2)) | `vConst * (2 * Real.exp Real.eulerMascheroniConstant) / 1600`, where `vConst = exp(−(6/log 2 + 2 − log log 2))` (the docstring of `ChenCount1394.lean` and the Brief 102 audit) | exact |
+| the counted set | primes p ∈ (X, 2X] | `(Finset.Ioc X (2 * X)).filter fun p => p.Prime ∧ …` | exact |
+| multiplicity | "at most two prime factors, counted with multiplicity" | `IsAlmostPrime 2 (2 * p + 1)`; `chenCount1394_lower_omega` writes it as `2 * p + 1 ≠ 0 ∧ (2 * p + 1).primeFactorsList.length ≤ 2` | exact |
+| the exponent | each at least X^{13/94} | `∀ r : ℕ, r.Prime → r ∣ 2 * p + 1 → (X : ℝ) ^ ((13 : ℝ) / 94) ≤ r` | exact |
+| infinitely many | "there are infinitely many primes p with Ω(2p + 1) ≤ 2" | `exists_prime_almostPrime_two_mul_add_one`, re-derived from the count by `exists_prime_almostPrime_two_mul_add_one_of_chenCount1394` | exact |
+
+The conclusion `chenCount1394_lower` has no premises (obligation baseline: `premises=[]`) and only the
+standard three axioms. **Verdict for Theorem 41: exact.**
+
+### 8.2 The remark's X^{7/48} sentence
+
+"the formal proof also gives the count with every prime factor at least X^{7/48}, with constant 21K/100
+in place of K" against `chenCount748_lower`: the factor size is `(X : ℝ) ^ ((7 : ℝ) / 48) ≤ r`, the constant is
+`21 / 100 * (vConst * (2 * exp γ) / 1600)`, and there are no premises. **Exact.** The sentence is not a
+numbered item; it has no fidelity row. The phrase "trading the constant for exponent" is accurate: the constant is
+smaller than K.
+
+The same remark's "the X^{13/94} count implies the X^{13/96}, X^{1/8} and X^{1/10} ones with the same K" is
+`chenCount1394_chain` (`chenCount1394 ≤ chenCount1396 ≤ chenCount8 ≤ chenCountExp2 ≤ chenCountExp ≤
+chenCountRough ≤ chenCount`) with `chenCount1396_lower_of_1394`, `chenCount8_lower_of_1396` and
+`chenCount_plain_lower_of_1396`; the `1/8` count with constant 3K/2 is `chenCount8b_lower`, unchanged.
+**Exact.**
+
+### 8.3 The proof sketch's formal paragraph
+
+"sifting level x^{13/94} with y = x^{289/1000}" is `(α, β) = (13/94, 289/1000)`; "the switched densities are
+bounded on a finer grid (10,039 cells)" is the grid of `SwitchedGrid1394.lean` (149 columns, 10,039 cells,
+resolution 1/750, cover threshold 1 + 10⁻⁵); "the margin keeps the same budget" is
+`chenMarginD1394_ge` at the budget `1/100` of Theorem 41; "so K is the same" is the constant of
+`chenCount1394_lower`. As for v56 (§3.1 above), "for general exponents" carries the side conditions of
+`chenCountGen_lower_of`, and the lower bound on V is `V1_zChenGen_ge`. Nothing changes what is proved.
+
+### 8.4 Every other occurrence of 13/96, 13/94 and 7/48 in v62
+
+| place | text | Lean | verdict |
+|---|---|---|---|
+| abstract | "at least a constant times X/(log X)² primes … Ω(2p + 1) ≤ 2 with every prime factor of 2p + 1 at least X^{13/94}", "same holds with X^{3/11}" conditionally on an unproved hypothesis at level x^{29/50} | `chenCount1394_lower`; `chenCount311_lower_of_wf` under `wellFactorableWeights_obligation (29/50)`, open | exact; the conditional claim is labelled unproved |
+| Theorem 41 statement | X^{13/94} | `chenCount1394_lower` | exact (§8.1) |
+| proof sketch | "sifting level x^{13/94} with y = x^{289/1000}", "10,039 cells" | §8.3 | exact |
+| remark after Theorem 41 | "the size condition X^{13/94}, which is weaker than the t^{3/11} of [17]" | the size condition is the one in `chenCount1394_lower` | exact |
+| remark after Theorem 41 | "the X^{13/94} count implies the X^{13/96}, X^{1/8} and X^{1/10} ones with the same K" | §8.2 | exact |
+| remark after Theorem 41 | "X^{7/48}, with constant 21K/100" | `chenCount748_lower` | exact (§8.2) |
+| remark after Theorem 41 | "positive at sifting level x^{0.15} … about x^{0.1416} … about x^{0.1513} (all by interval computation, not in Lean)" | Brief 101 and Brief 115 computations, labelled not in Lean | not a Lean claim; labelled as such |
+| remark after Theorem 42 | "the unconditional exponent remains 13/94 (Theorem 41)" | `chenCount1394_lower` is the unconditional count at constant K; `chenCount748_lower` has exponent 7/48 at a smaller constant | exact: the exponent at constant K is 13/94 |
+| remark after Theorem 42 | "the least level at which the argument works is about x^{289/500} … " | Brief 114 computations (notes §69), not Lean | not a Lean claim |
+| section 10 | `chenCount1394_lower`, `chenCount1394_lower_omega`, `chenCount748_lower`, `chenCount748_lower_omega`, `chenCount1394_le_chenCount1396`, `chenCount748_le_chenCount1394`, `chenCount1396_lower`, `chenCount1396_chain` | every name resolves (287 section-10 names checked by `gen_fidelity.py --check`); tag `brief-116` exists on origin | exact |
+
+No substantive mismatch between v62 and the Lean. Two points for the reviewer, neither a mismatch:
+the paper does not mention that `chenCount748_lower`'s exponent 7/48 is not reached at constant K (it says
+"with constant 21K/100 in place of K", which is the statement); and the phrase "the same K" in the proof
+sketch is true of `chenCount1394_lower` only, not of the 7/48 count (the paragraph is about the 13/94 run).
