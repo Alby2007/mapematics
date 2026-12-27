@@ -14096,3 +14096,118 @@ Candidate corrections: C1 (a one-line repair of a separate defect, consumed unch
 (not adopted; C2a would need the match of the project's weights with the weights a published
 theorem covers, C2b would need a new lemma). **Not settled:** whether a fixed-class theorem
 covers the sieve's own lower-bound weights at level `0.5795`.
+
+### §66.2 Question 2: the class `−2̄ (mod q)` (WS3)
+
+**0. The Deshouillers–Iwaniec paper was opened.** J.-M. Deshouillers and H. Iwaniec, *Kloosterman
+sums and Fourier coefficients of cusp forms*, Invent. Math. 70 (1982/83), 219–288. Attempts, in order:
+(1) EuDML `eudml.org/doc/142900` (a guessed id): a different paper; (2) EuDML full-text search for
+the title: no result in the returned page; (3) `link.springer.com/article/10.1007/BF01390728`:
+HTTP 503; (4) the Göttingen Digitalisation Centre (GDZ) volume `PPN356556735_0070`: the IIIF
+manifest `manifests.sub.uni-goettingen.de/iiif/presentation/PPN356556735_0070/manifest` is served,
+lists the paper as range `LOG_0018` and its section 1 as `LOG_0020`, and the per-section PDF
+`gdz.p.sub.uni-goettingen.de/download/pdf/PPN356556735_0070/LOG_0020.pdf` downloaded (17 pages, an
+image scan, no text layer, rendered and read). It is in the gitignored `tmp/b111/` and is not
+committed. **Section 1 (pp. 223–239) was read; sections 2–9 (the proofs) were not.**
+
+**1. The Deshouillers–Iwaniec statements, as opened.**
+- *Theorem 2* (p. 230), the large sieve inequalities for Fourier coefficients of cusp forms and
+  Eisenstein series: each of three expressions is majorised, up to a constant depending on `ε`,
+  by `(K² + μ(𝔞)N^{1+ε})‖a_N‖₂²` (`μ(𝔞)` as in their (1.1)).
+- *Theorem 10* (p. 236): `C, M, N, R, S > 0`, a `C^∞` weight `g(c, m, n, r, s)` supported in
+  `[C, 2C] × (0, ∞)⁴` with `|∂^{ν₁+…+ν₅} g| ≪ c^{−ν₁}m^{−ν₂}n^{−ν₃}r^{−ν₄}s^{−ν₅}` ((1.53)), arbitrary
+  complex `a_m`, `b_{n,r,s}`, and
+  `ℒ^±(C,M,N,R,S) = Σ_{r∼R, s∼S, (r,s)=1} Σ_{0<n⩽N} Σ_{m⩽M} a_m b_{n,r,s} Σ_{(c,s)=1} g(c,m,n,r,s) S(m r̄, ±n; sc)`;
+  then `ℒ^± ≪_ε (CMNRS)^ε L(C,M,N,R,S)‖a_M‖₂‖b_{N,R,S}‖₂` with
+  `L² = SR (S²RC² + MN + SMC²)(S²RC² + MN + SNC²)/(S²RC² + MN) + S²C³√((SR + N)RM)` ((1.56)).
+- *Theorem 12* (p. 237): `C, D, N, R, S > 0`, arbitrary complex `b_{n,r,s}`, a weight `g(c, d, n, r, s)`
+  supported in `[C, 2C] × [D, 2D] × (0, ∞)³` satisfying (1.53), and
+  `𝒦(C,D,N,R,S) = Σ_{R<r⩽2R, S<s⩽2S, (r,s)=1} Σ_{0<n⩽N} b_{n,r,s} Σ_{c} Σ_{d, (rd, sc)=1} g(c,d,n,r,s) e(n·\overline{rd}/(sc))`
+  (`\overline{rd}` a solution of `rd·\overline{rd} ≡ 1 (mod sc)`). Then
+  **`𝒦 ≪ (CDNRS)^ε K(C,D,N,R,S)‖b_{N,R,S}‖₂`, `K² = CS(RS + N)(C + DR) + C²DS√((RS + N)R) + D²NRS^{−1}`**,
+  the implied constant depending on `ε` alone. This is BFI I's Lemma 1 (p. 210), which cites it
+  as `[2, Theorem 12]` and prints the same `𝒦`, `K` (shown in BFI I p. 210).
+- *The dependence on the class is through `N` only.* Both theorems bound over **all** `n ⩽ N`
+  with **arbitrary** coefficients, and `N` enters `K²` linearly (in `CS(RS + N)(C + DR)` and in
+  `D²NRS^{−1}`) and under a square root.
+
+**2. Where the class `a` enters a BFI-type proof, as opened.**
+- BFI I p. 207 (stated): "the parameter `a` is now forced to be (more or less) fixed". Maynard I
+  p. 2: the Deshouillers–Iwaniec estimates "require us to only consider the situation when `a` is
+  fixed (or a small power of `x`)".
+- BFI I §3 (pp. 214–216): the congruence `mn ≡ a (mod qr)` after Cauchy's inequality;
+  Poisson summation in `m` (Lemma 2, pp. 210–211, phases `e(−ah/q)`); Linnik's dispersion
+  `𝒮 = 𝒮₁ − 2𝒮₂ + 𝒮₃`.
+- BFI I §8 (pp. 223–224): the sum is arranged as `ℳ(C, D, K, H, Q) = Σ_c Σ_d Σ_k Σ_h Σ_q a(h,q)
+  e(a h k \overline{·}/…)`, and **Lemma 6 (p. 224)** applies Lemma 1 to
+  `𝒦(C, D, |a|HKQ, Q², 1)` with coefficients `B_{nr}` summed over `a k (h₁q₂ − h₂q₁) = n`
+  (read from the text of p. 224; the display is cut in the scan's OCR). So the **numerator `a`
+  makes the `n`-range `N = |a|HKQ`** (shown in BFI I p. 224), and (8.4) is stated "the constant
+  implied in `≪` depending on `ε` and `a` only".
+- *The smooth ranges* (BFI I §§11–14, "Special cases"): not read in a reliable text (the OCR
+  of those pages is garbled); **not settled** here.
+
+**3. The class `−2̄` against Theorem 12, step by step** (all of this is **our analysis**; the
+identities are those of §59.4, checked there numerically and by short proofs; each "fits" below
+is a claim that the transformed sum has the printed shape of Theorem 12, not that the bound
+then gives the needed saving).
+- *Why the identity is needed.* For the class `a = −2̄ (mod qr)` the representative integer
+  is of size `≈ qr/2`, so `N = |a|HKQ` becomes `≈ qr·HKQ`; since `N` enters `K²` linearly, the
+  gain over the fixed-class case is lost by a factor `≈ qr ≈ x^{0.58}`. **Without the
+  identity the class does not fit** (follows from the display of `N` above and `K²`).
+- *The phase.* For odd `m = sc` and an integer `u`, `e(2̄u/m) = (−1)^u e(u/(2m))` (§59.4). Put
+  `u = n·v` with `v` the odd representative of `\overline{rd} (mod m)`. When `rd` is odd, `v` is
+  also the inverse of `rd` modulo `2m` (it is odd and congruent modulo `m`), so
+  `e(2̄ n \overline{rd}/(sc)) = (−1)^n e(n·\overline{rd}/(2sc))`.
+- **Step A, the sign `(−1)^n`.** It is a function of `n`, absorbed into `b_{n,r,s}`; `‖b‖₂` is
+  unchanged; Theorem 12 allows arbitrary complex `b_{n,r,s}` (p. 237). **Fits, by our
+  analysis** (the arbitrariness of `b` is shown in DI p. 237).
+- **Step B, the modulus `2sc` and the coefficient.** `2sc = s′c` with `s′ = 2s`: a change
+  of the range `S ↦ 2S` with `b` supported on even `s′`, and the numerator stays `n` (the
+  identity turned the factor `2̄` into the modulus, not into the numerator). The bound
+  `K` is polynomial in `S`, so the loss is a constant. For the form `S(2̄m, n; q) =
+  (−1)^m S(m, 2n; 2q)` the coefficient `2n` is likewise absorbed by `b`. **Fits, by our
+  analysis.**
+- **Step C, the parity of the smooth variable `d`.** In Theorem 12 the condition
+  `(rd, s′c) = 1` with `s′` even forces `rd` odd, so **only odd `d` occur** in the form
+  above. In the sum from the proof, `d` ranges over a smooth interval with both parities. For
+  even `d` the phase is `e(2̄ n \overline{rd}/(sc))` with `rd` even and the inverse of `rd` mod
+  `2sc` does not exist, so the identity above does not give the printed shape; writing
+  `d = 2^k d′` repeats the problem with `2̄^{k+1}`. A parity restriction on `d` cannot be
+  imposed through `g`, because `1_{d even} g = ½(1 + (−1)^d)g` and `(−1)^d = e(d/2)` violates
+  the derivative bounds (1.53). **Does not fit as printed; not settled** whether the 2-adic
+  splitting `d = 2^k d′` closes it with a loss polynomial in `2^k` and a trivial bound for large `k`
+  (our expectation, not shown).
+- **Step D, the ranges.** With Steps A–C the `K`-bound used is the same function of
+  `(C, D, N, R, S)` up to constants, with `N` as for a fixed class. **Fits, by our analysis,
+  conditional on Step C.**
+- **Theorem 10/11** (p. 236), used when the weight depends on `m` as `S(m r̄, ±n; sc)`: the
+  identity turns `S(2̄m, n; q)` into `(−1)^m S(m, 2n; 2q)`; `(−1)^m` goes into `a_m`, `2n` into
+  `n`, and `2q` is a modulus `s′c` with `s′` even, as in Step B. **Fits, by our analysis,
+  with the same parity caveat on the variable that carries the inverse.**
+
+**4. The `{2p}` alternative** (our analysis). Count `n = 2p` in the **fixed** class `n ≡ −1
+(mod q)`, with `Λ(n/2)1_{2|n}`. A fixed class is what BFI I, Maynard I–II and Lichtman
+2309.08522 treat (the last also uniformly for `|a| < x^δ`, Theorem 1.7 (1.6), p. 4). The
+sequence is not `Λ` but `Λ(·/2)` restricted to even integers; Heath–Brown's identity (BFI I
+Lemma 5, p. 211) gives `Λ(n/2)` as convolutions with the factor 2 attached to one of the
+variables:
+- *bilinear (type II) pieces:* the 2 goes to the coefficient removed by Cauchy's inequality
+  (`α_m`, `|α| ⩽ 1`, supported on even `m`); the class stays `−1`. **Fits, by our analysis**
+  (as in §58.2, §59.4).
+- *type I and smooth pieces:* the smooth variable runs over even integers, a smooth sum on a
+  progression mod 2; Poisson summation at modulus `2q` by the Chinese remainder theorem. **The
+  same parity issue as Step C, in a different position; not settled.**
+- *all-smooth special cases* (BFI I §§11–14): **not settled** (item 2).
+The `{2p}` route does not need the identity (the class is fixed), but it replaces a question
+about Kloosterman sums with a question about the decomposition of `1_P(n/2)`.
+
+**Conclusion of WS3: not settled; the obstruction, if there is one, is at Step C.** By our
+analysis, the class `−2̄` **fits** Deshouillers–Iwaniec Theorem 12 (p. 237) at the level of the
+coefficients, the modulus and the ranges (Steps A, B, D): a sign into `b`, a doubled modulus
+into `s′`, the numerator kept small by the identity. It **does not fit as printed** for the even
+values of the smooth variable `d` (Step C), where the printed `(rd, s′c) = 1` and smooth
+weights exclude the terms the proof produces. Whether the 2-adic splitting closes Step C, and
+whether BFI's all-smooth special cases carry over, is not settled by the sources opened. Even if
+it closes, §66.1 shows the level obstruction (`0.5795` against `29/56`, `11/21` for single-split
+bilinear statements) is separate and comes first; the class question is secondary to it.
