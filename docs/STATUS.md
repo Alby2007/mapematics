@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 110 (Brief 111 is records only; see below).
+Sophie Germain paper. It is a living document, current at Brief 112 (Brief 111 was records only; see below).
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -282,6 +282,12 @@ sums; none is a distribution estimate.
   fixed-class theorems reach total levels `29/56` and `11/21`, below the `0.5795` that `H` asks
   for; and that the class `−2̄` is not settled (notes §66). `H` is open and nothing here
   discharges any of it.
+  Brief 112 repairs it by addition: `wellFactorableLevel_obligation_false` records the defect; the corrected
+  `wellFactorableLevelBounded_obligation` (the old body with `ε < θ`) is open at `29/50` and true at every
+  level `θ ≤ 1/2` (`wellFactorableLevelBounded_of_le_half`, a satisfiability witness, not a result at
+  `29/50`); the `3/11` count is re-derived as `chenCount311_lower_of_bounded` (and `_omega`),
+  **conditional on `wellFactorableLevelBounded_obligation (29/50)`**; the old declarations stay as
+  records of the defect. `docs/hypothesis_audit.md` audits every open hypothesis (notes §67).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

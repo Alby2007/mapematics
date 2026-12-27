@@ -90,7 +90,11 @@ CURATED: list[tuple[str, str, str, str]] = [
     ("chenCount8_lower", "Brief 100 (not stated in the paper)", CURRENT, ""),
     ("chenCount1396_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
     ("chenCount8b_lower", "Brief 102 (not stated in the paper)", CURRENT, ""),
-    ("chenCount311_lower_of", "Brief 110 (not stated in the paper)", CURRENT, ""),
+    ("chenCount311_lower_of", "Brief 110 (stated in paper v58 as Theorem 42)", "superseded",
+     "`chenCount311_lower_of_bounded` (Brief 112): its premise `wellFactorableLevel_obligation` is false for "
+     "every `θ` (`wellFactorableLevel_obligation_false`), so this theorem is vacuously true as stated; "
+     "kept as a frozen record of the defect"),
+    ("chenCount311_lower_of_bounded", "Brief 112 (not stated in the paper)", CURRENT, ""),
 ]
 
 HEADER = """# The endpoint map
@@ -128,7 +132,7 @@ and `chenCount8b_lower` gives the `X^{1/8}` count with `(3/2)·K` (notes §57). 
 `chenCount311_lower_of` states the count with every prime factor at least `X^{3/11}` and the same
 `K`, **conditional on the open `wellFactorableLevel_obligation (29/50)`** (`H`), which this project
 has not proved and for which no proof is known to us for the class `-2̄ mod q`; it is the only
-endpoint in this map whose premise is such a hypothesis (notes §65). The formalisation
+endpoint in this map whose premise is such a hypothesis (notes §65). Brief 112 found that premise false for every `θ` (`wellFactorableLevel_obligation_false`), so `chenCount311_lower_of` is vacuous as stated and is listed as superseded; the live endpoint is `chenCount311_lower_of_bounded`, conditional on the open, corrected `wellFactorableLevelBounded_obligation (29/50)` (notes §67). The formalisation
 does not prove that infinitely many Sophie Germain primes exist (the Sophie
 Germain conjecture remains open), and every `piSG` endpoint is an upper bound. The full registry of named hypotheses is §3 of
 `docs/STATUS.md`.

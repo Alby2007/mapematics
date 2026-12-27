@@ -1191,4 +1191,8 @@ Brief 110 adds three files, a sanity file and an audit file. None edits a frozen
   (29/50)`**), the named count `chenCount311`, and the unconditional chain
   `chenCount311_le_chenCount1396`, `chenCount311_chain`.
 - `SanityChen311.lean` pins `chenCount311 10 = 3`.
+- `SophieGermain/LowerBound/WellFactorableHypBounded.lean` (Brief 112): `wellFactorableLevel_obligation_false` (the encoded `H` is false for every `θ`) and the corrected `wellFactorableLevelBounded_obligation` (the old body with `ε < θ`; open at `29/50`).
+- `SophieGermain/LowerBound/ChenCount311Bounded.lean` (Brief 112): the `3/11` chain re-derived from the corrected hypothesis (`chenMainGenWF_lower_bounded`, `chenMain311WF_lower_bounded`, `chenCount311_lower_of_margin_bounded`, `chenCount311_lower_of_bounded` and `_omega`), **conditional on `wellFactorableLevelBounded_obligation (29/50)`**; the old chain is untouched.
+- `SophieGermain/LowerBound/WellFactorableHalf.lean` (Brief 112): `wellFactorableLevelBounded_of_le_half`, the corrected hypothesis at every `θ ≤ 1/2` with no other assumption (a satisfiability witness; nothing at `29/50`).
+- `Audit/ObligationAuditBrief112.lean` lists the new headlines.
 - `Audit/ObligationAuditBrief110.lean` lists the new headlines.

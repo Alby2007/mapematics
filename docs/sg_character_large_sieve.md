@@ -14277,3 +14277,64 @@ hypothesis a sieve with those weights consumes. Size: about one records brief, n
 after (a) and (b) is settled would the first Lean node be N1 (about one brief, low
 uncertainty) followed by N3 (Kloosterman sums and the Weil bound), whose statement does not
 depend on the class question.
+
+
+## §67 Brief 112: the repair of `H` by additions, the `3/11` count from the corrected hypothesis, the level-`1/2` witness, and the hypothesis audit
+
+**Conclusion first.** `wellFactorableLevel_obligation θ` is false for every `θ` (take
+`ε = |θ| + 1`): `wellFactorableLevel_obligation_false`. The corrected hypothesis
+`wellFactorableLevelBounded_obligation θ` is the old body with `ε < θ` added after `0 < ε`
+(candidate C1 of §66.1; C2a and C2b are not adopted). Nothing in the library was edited: the old
+declarations stay, as records of the defect. The `3/11` count is re-derived from the corrected
+hypothesis as `chenCount311_lower_of_bounded` (and `_omega`), **conditional on
+`wellFactorableLevelBounded_obligation (29/50)`, which is open**: not proved here, and no proof is
+known to us for the class `−2̄ mod q`. The corrected hypothesis is true at every level `θ ≤ 1/2`
+(`wellFactorableLevelBounded_of_le_half`, from the proved Siegel–Walfisz theorem), so it is
+satisfiable; this says nothing at `29/50`. The audit of every other open hypothesis
+(`docs/hypothesis_audit.md`) found no further refutation, and verifies none of them.
+
+**67.1 The repair (WS0, WS1).** `WellFactorableHypBounded.lean` (59 lines) holds the refutation
+theorem and the corrected definition. `ChenCount311Bounded.lean` (187 lines) re-derives the chain
+`chenMainGenWFB → chenMain311WFB → chenCount311_lower_of_margin_bounded →
+chenCount311_lower_of_bounded[_omega]`. The proofs are the old proofs with exactly one change: the
+single use of the hypothesis, `hH εH hεH0` at `εH = (θ − θ')/2`, becomes `hH εH hεH0 hεHθ` with
+`hεHθ : εH < θ` by `linarith`. Every lemma that does not mention the hypothesis is reused by
+name. The conclusions of the new headlines are definitionally those of `chenCount311_lower_of` and
+`chenCount311_lower_of_omega`: checked by `rfl` in a scratch file, not a library theorem. At
+`θ = 29/50`, `εH = 1/2000 < 29/50`, so the added argument is available at every use.
+
+**67.2 The witness (WS2).** `WellFactorableHalf.lean` (169 lines) proves
+`wellFactorableLevelBounded_of_le_half : θ ≤ 1/2 → wellFactorableLevelBounded_obligation θ`, with
+no other assumption. With `μ = (θ − ε)/2` and the lengths `⌈x^μ⌉`, `⌈x^{θ−ε−μ}⌉`: for coefficients
+of class `IwaniecCoeff` (supported on squarefree odd integers) the bilinear remainder equals
+`msBilinearRemSum`; `msBilinearRemSum_regroup` writes it as a sum `Σ_{d ⩽ D} c_d·r(d)` with
+`|c_d| ⩽ τ(d)` and `D = ⌊2x^{1/2−ε/2}⌋ ⩾ MN`; and
+`divisorWeighted_remainder_le_of_siegelWalfisz` (Brief 71) bounds that by `x/(log x)^{A+1}`, at most
+`2·X₁/(log x)^A`. This is Bombieri–Vinogradov-strength input, ineffective (Siegel's theorem). It
+is a **satisfiability witness**: the level the `3/11` count needs is `29/50 > 1/2`. There is no
+premise-free `_half` corollary, because the obligation audit would then read the hypothesis as
+`proved`; the side condition `θ ≤ 1/2` keeps the machine status `reduced`, which records only the
+side condition.
+
+**67.3 What the corrected hypothesis is.** At one split with arbitrary coefficients, it is a
+bilinear-in-the-moduli statement of total level `θ − ε`. It is true at `1/2` (67.2). It would
+follow from an Elliott–Halberstam-type bound for `{2p + 1}`, in the sense that such a bound at
+level `θ` controls the remainders for all coefficients at that level (**our analysis, not a
+source**). It is stronger than the opened single-split fixed-class theorems (BFI I Theorem 8,
+`29/56`; Maynard I Theorem 1.1, `11/21`; §66.1), and open at `29/50`.
+
+**67.4 The audit (WS3).** `docs/hypothesis_audit.md` has one row for every open hypothesis and
+every headline premise, with the quantifier prefix, the refutation attempt, a witness where cheap
+and a verdict. The only refuted hypothesis is `wellFactorableLevel_obligation`. The scratch
+check of `Thm9Statement` (`tmp/b112_thm9.py`: every non-cyclic abelian group of order at most 80
+and every dihedral group `D_n`, `3 ≤ n ≤ 40`) found no counterexample and equality at `Z₂ × Z₂`
+and `Z₃ × Z₃`. `RestrictionAwareSmallConductorInput` is a family in `c`, false at `c ≡ 1`, and
+must be read at a named `c`. `tools/check_records.py` now fails if an open hypothesis or a
+headline premise has no row.
+
+**67.5 What is unchanged.** `H`, corrected, is open at `29/50`. The `3/11` count is conditional
+and not unconditional; the unconditional exponent is `13/96`. The frozen declarations of Briefs
+104 to 110 are untouched, and the paper is for the reviewer (the paper's Hypothesis (WF<sub>θ</sub>)
+and Theorem 42 still name the old declarations, so the fidelity catalogue's quoted wording now
+differs from the Lean until the paper is revised). Nothing here is evidence toward the Sophie
+Germain conjecture.

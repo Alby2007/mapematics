@@ -614,3 +614,29 @@ theorem covers those coefficients for the lower-bound weights at `0.5795` is not
 **Not changed.** No library declaration, no paper text. Candidate corrections C1 (`ε < θ`) and
 C2a/C2b are in notes §66.1, labelled "not adopted"; the paper's Hypothesis (WF<sub>θ</sub>) is
 for the reviewer.
+
+
+## 2026-12-27 — Brief 112: candidate C1 adopted; the repair is by addition
+
+**What changed.** Notes §67. The first Brief 111 finding (the quantifier defect: `ε` unrestricted)
+is repaired by **addition**. `wellFactorableLevel_obligation_false` records that the encoded
+hypothesis is false for every `θ`. The corrected `wellFactorableLevelBounded_obligation` is the
+old body with `ε < θ` added (candidate C1; C2a and C2b are not adopted). Theorem 42's Lean
+endpoint is now `chenCount311_lower_of_bounded` (and `_omega`), conditional on
+`wellFactorableLevelBounded_obligation (29/50)`, which is open. The corrected statement is true at
+every level `θ ≤ 1/2` (`wellFactorableLevelBounded_of_le_half`), so it is satisfiable; that is
+not a result at `29/50`.
+
+**Not changed.** `WellFactorableHyp.lean`, `ChenMainTermsWF.lean`, `ChenCount311.lean`,
+`ChenAssemblyL.lean`, `IwaniecInstance.lean` and every other existing declaration are untouched.
+The old declarations (`wellFactorableLevel_obligation`, `chenMainGenWF_lower`,
+`chenMain311WF_lower`, `chenCount311_lower_of_margin`, `chenCount311_lower_of`,
+`chenCount311_lower_of_omega`) stay as frozen records of the defect; theorems that take the old
+obligation are vacuously true as stated and are listed as superseded in `docs/ENDPOINTS.md`.
+
+**For the reviewer.** The paper v58's Hypothesis (WF<sub>θ</sub>) and Theorem 42 carry the old
+wording; the fidelity map now points them at the new declarations, so the catalogue's quoted
+wording differs from the Lean until the paper is revised (v59). Not edited here.
+
+**The audit.** `docs/hypothesis_audit.md`: no other open hypothesis was refuted; no row there is a
+verification.
