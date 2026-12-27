@@ -14666,3 +14666,35 @@ Each entry is a *formal derivation of a smaller-constant count along the project
 **72.2 Building on a small machine.** Each of the two Brief 116 grid files, `SwitchedGrid1394` and `SwitchedGrid748`, reached a peak working set of about `6.1` and `6.0` GB when compiled alone (Windows `PeakWorkingSet64`, sampled every 0.3 s). That figure includes about `3.2` GB of mapped mathlib `.olean` files that every module in the library loads (the median over the modules of a clean build was `3.2` GB, and a small module `ChenCount1394` showed `3.2` GB). Others in the same sample: `SwitchedGrid8b` `4.4` GB, `SwitchedGrid1396` `4.0`–`4.2` GB, `GeneralQ/ICCertificates` `3.7`–`4.1` GB, `SwitchedGrid311` `3.5` GB. Only the two Brief 116 files exceed the baseline by more than about 2 GB, so `tools/build_lowmem.sh` lists exactly those two. The reviewer's `4.5` GB figure for them is a different measurement (another platform and metric); the order of magnitude agrees. At the pinned version (Lake 5.0.0, Lean v4.36.0) `lake build --help` shows no option limiting the number of concurrent module builds, so the script builds the two heavy modules one at a time and then runs an ordinary `lake build`. Timings on a Ryzen 5 7600 (6 cores / 12 threads, 31 GB, Windows 11), unconstrained: `SwitchedGrid1394` `149` s and `SwitchedGrid748` `142` s alone, the rest of the library `1,006` s, about `40` minutes for a complete build of the project's own modules from an empty project build directory. That clean build was run in two segments because the session was interrupted at `18,628/18,867` jobs; the second segment is the `1,006` s one. Mathlib's cache was not touched. On a small machine the last step will take longer in proportion to the core count; I did not measure a constrained machine.
 
 **72.3 The release candidate.** `docs/RELEASE_CANDIDATE.md` is refreshed to the state at Brief 116: unconditional Theorem 41 at `13/94` and the `7/48` count at `(21/100)·K`; conditional Theorem 42 at `3/11` on `wellFactorableWeights_obligation (29/50)` (`H₂`, open), with `H₁` and the refuted `H` listed as superseded; the open obligations; the build commands including the script; the tags. In the endpoint map `chenCount1396_lower` is now marked as superseded by `chenCount1394_lower` (implied by it through `chenCount1394_le_chenCount1396`; still proved, unchanged).
+
+## §73 Brief 118: reproducibility and release audit (records and tooling only)
+
+**73.0 Conclusion.** No Lean file, fingerprint entry or baseline line changed. A genuinely clean clone of tag `brief-117` builds with `tools/build_lowmem.sh` and passes `bash PsiQ2/check.sh` with `CHECK_EXIT:0` (WS1). Lean's own thread and memory settings do not lower the peak working set of the heavy grid module by more than about `1.5%`; the mapped mathlib `.olean` files dominate it (WS2). The release candidate's headlines have no premise where they are described as unconditional, and every place the `3/11` count is described states that it is conditional or, since Brief 112, vacuous as stated; four wording gaps in the records were fixed and none was found in the paper (WS3, `docs/release_audit.md`).
+
+**73.1 The clean build (WS1).** A new clone of `origin` at tag `brief-117` (`33889bc`) under the gitignored `tmp/b118/clean`, with no `.lake` reused. Machine as in §72.2 (Ryzen 5 7600, 12 threads, 31 GB, Windows 11). Elan was the repository's portable one (`.tools/elan-home`), put on `PATH` by hand; a fresh clone does not have it, so a system elan is a prerequisite the test did not exercise.
+
+| phase | wall time |
+|---|---|
+| `git clone` | 35 s |
+| `lake exe cache get` (fetches the mathlib git source, then unpacks 9,116 cached files; no `.olean` download was needed because the machine-wide cache already held them) | 333 s |
+| `build_lowmem.sh`: `SwitchedGrid1394` alone, with all its dependencies | 948 s |
+| `SwitchedGrid748` alone | 171 s |
+| the rest | 1,105 s |
+| `build_lowmem.sh` total | 2,224 s (about 37 min) |
+| `bash PsiQ2/check.sh` | 505 s, `CHECK_EXIT:0` |
+
+Peak working set (the metric of §72.2: Windows `PeakWorkingSet64` sampled every 0.3 s per `lean.exe` process; it includes about `3.2` GB of mapped mathlib `.olean` files): `SwitchedGrid1394` 6,820 MB and `SwitchedGrid748` 6,703 MB in the lake build, against 6,140 and 5,969 MB when each was compiled alone in §72.2; then `SwitchedGrid8b` 4,416, `SwitchedGrid1396` 4,211, `GeneralQ/ICCertificates` 4,134. The higher figures for the grid modules are measured through `lake build`, not through `lake env lean`. Disk: the finished `lean/.lake` is `9.3` GB (`2.2` GB project build products, `7.1` GB mathlib and the other packages); the clone's own tree is `933` MB. The clone is left in place at `tmp/b118/clean`. The README was missing the first-time cache step in its small-machine block and the real timings and footprint: both added.
+
+**73.2 Memory-ceiling settings (WS2).** Options from `lean --help` at the pinned toolchain (v4.36.0, commit `611c117`): `-j, --threads=num` ("number of threads used to process lean files") and `-M, --memory=num` ("maximum amount of memory that should be used by Lean (in megabytes)"); `lake build --help` has no jobs option. `SwitchedGrid1394` compiled alone with `lake env lean`, in the clean clone:
+
+| setting | wall | peak working set | result |
+|---|---|---|---|
+| baseline | 203 s | 6,129 MB | ok |
+| `-j1` | 938 s | 6,042 MB | ok |
+| `-j2` | 556 s | 6,050 MB | ok |
+| `-M 3000` | 193 s | 3,148 MB | aborts: `lean::memory_exception: excessive memory consumption detected at 'interpreter'`, exit 127 |
+| `-M 5000` | 117 s | 5,001 MB | same abort |
+| `-M 5800` | 132 s | 5,801 MB | same abort |
+| `-M 6500` | 196 s | 6,128 MB | ok |
+
+So fewer threads cost time (`4.6×` slower at `-j1`) and save about `1.4%` of the peak; the memory limit is a hard stop, not a mode that works within less memory, and the module needs a limit above about `6.1` GB. The mapped mathlib footprint and the elaboration state dominate, as the brief's early-stop rule anticipated. Nothing was added to `build_lowmem.sh`. `lake build <module>` against `lake env lean <file>` was not separately re-measured for this module: in an already-built clone `lake build` would not recompile it, and its from-scratch figure is the 6,820 MB of §73.1. Estimate, not measured: splitting `SwitchedGrid1394` into `k` modules that each import the same mathlib prefix would leave the mapped part (`≈3.2` GB) in every process and divide only the module's own part (`≈3` GB), so a peak near `3.2 + 3/k` GB, for example about `4.7` GB at `k = 2`, and about `3.9` GB at `k = 4`; whether the elaboration state divides evenly was not tested.
