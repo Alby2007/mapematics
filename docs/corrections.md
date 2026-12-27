@@ -571,3 +571,29 @@ range is wrong. The journal's record on Numdam
 Authors, title, volume and year are correct. The end page is 182, not 187. The arXiv
 listing (math/0405581v2) says only "to appear" and gives no page range. For the reviewer
 to apply; the builder does not edit the paper.
+
+## 2026-12-27 — Brief 111: `wellFactorableLevel_obligation` is false as encoded (a finding, not a change)
+
+**Finding.** `wellFactorableLevel_obligation θ` (`WellFactorableHyp.lean`) begins
+`∀ ε : ℝ, 0 < ε → ∃ μ : ℝ, 0 < μ ∧ μ < θ - ε ∧ …`. For ε ≥ θ no such μ exists, so the statement is
+false for **every** θ. Checked in scratch (`tmp/notH.lean`, not in the library): taking
+`ε = |θ| + 1` refutes it. Paper v58's Hypothesis (WF<sub>θ</sub>) ("For every ε > 0 there is μ
+with 0 < μ < θ − ε") has the same defect. Iwaniec's Theorem 1 (Acta Arith. 37, p. 309) has
+`0 < ε < 1/3`, which the encoding dropped.
+
+**Consequence.** Every theorem with `wellFactorableLevel_obligation` as a premise
+(`chenMainGenWF_lower`, `chenMain311WF_lower`, `chenCount311_lower_of`,
+`chenCount311_lower_of_omega`, `chenCount311_lower_of_margin`, `chenCount311_lower_named`) is
+vacuously true as stated. The brief-by-brief honesty framing ("conditional on an open hypothesis")
+is therefore not yet the true state: the *intended* hypothesis is open, the *encoded* one is
+refutable.
+
+**Candidate correction, not adopted** (notes §66.1): restrict to `0 < ε < θ` (or `ε ≤ 1/3`). The
+library uses the hypothesis only at ε = (θ − θ′)/2 = 1/2000 (`ChenMainTermsWF.lean`), so the
+consumers would go through unchanged. Neither `WellFactorableHyp.lean` nor the paper was edited;
+the frozen fingerprint pins the statement, so any adoption is a new declaration alongside, decided
+by the reviewer and Alby.
+
+**Smaller wording points (paper v58, for the reviewer):** "weighted count of primes" in
+Hypothesis (WF<sub>θ</sub>) describes an unweighted count (only the main term is log-weighted);
+x is an integer in the Lean.

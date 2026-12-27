@@ -1749,7 +1749,49 @@ theorem PsiQ2.ChenChain1396.chenCount1396_chain :
               PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
 ```
 
-Lean, supporting: `PsiQ2.ChenCount311.chenCount311_lower_of`
+## Hypothesis (WF<sub>θ</sub>)
+
+Paper:
+
+> **Hypothesis (WF<sub>θ</sub>)** (a bilinear level of distribution for 2p + 1). *Let r(d) be the remainder of the weighted count of primes p ∈ (x, 2x] with d ∣ 2p + 1, as in the application of Hypothesis (LS), and X the corresponding weighted total. For every ε > 0 there is μ with 0 < μ < θ − ε such that for every A > 0 the following holds for all large x. Let M = ⌈x<sup>μ</sup>⌉, N = ⌈x<sup>θ−ε−μ</sup>⌉ and z ≤ x<sup>(θ−ε)/2</sup>, and let a<sub>m</sub> and b<sub>n</sub> be supported on squarefree m < M and n < N whose prime factors are odd and below z, with \|a<sub>m</sub>\| ≤ 1 and \|b<sub>n</sub>\| ≤ 1. Then the sum of a<sub>m</sub>b<sub>n</sub>r(mn) over coprime m and n is at most C(ε, A) X/(log x)<sup>A</sup> in absolute value.*
+
+Lean, hypothesis registration: `PsiQ2.wellFactorableLevel_obligation`
+
+```lean
+def PsiQ2.wellFactorableLevel_obligation :
+  ℝ → Prop :=
+  fun θ =>
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ μ,
+          0 < μ ∧
+            μ < θ - ε ∧
+              ∀ (A : ℝ),
+                0 < A →
+                  ∃ C,
+                    0 < C ∧
+                      ∃ x₀,
+                        ∀ (x : ℕ),
+                          x₀ ≤ x →
+                            ∀ z ≤ ↑x ^ ((θ - ε) / 2),
+                              ∀ (a b : ℕ → ℝ),
+                                PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                    (PsiQ2.WellFactorableHyp.splitM x μ) a →
+                                  PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                      (PsiQ2.WellFactorableHyp.splitN x θ ε μ) b →
+                                    |PsiQ2.WellFactorableHyp.bilinearRemainder x
+                                          (PsiQ2.WellFactorableHyp.splitM x μ)
+                                          (PsiQ2.WellFactorableHyp.splitN x θ ε μ) a b| ≤
+                                      C * PsiQ2.msLogWeightSum x / Real.log ↑x ^ A
+```
+
+## Theorem 42
+
+Paper:
+
+> **Theorem 42** (conditional). *Assume Hypothesis (WF<sub>29/50</sub>). Then there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> at least K X/(log X)<sup>2</sup> primes p ∈ (X, 2X] have 2p + 1 with at most two prime factors, counted with multiplicity, each at least X<sup>3/11</sup>, with K as in Theorem 41.*
+
+Lean, statement: `PsiQ2.ChenCount311.chenCount311_lower_of`
 
 ```lean
 theorem PsiQ2.ChenCount311.chenCount311_lower_of :
@@ -1764,7 +1806,7 @@ theorem PsiQ2.ChenCount311.chenCount311_lower_of :
                     ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
 ```
 
-Lean, supporting: `PsiQ2.ChenCount311.chenCount311_lower_of_omega`
+Lean, statement: `PsiQ2.ChenCount311.chenCount311_lower_of_omega`
 
 ```lean
 theorem PsiQ2.ChenCount311.chenCount311_lower_of_omega :
@@ -1779,18 +1821,74 @@ theorem PsiQ2.ChenCount311.chenCount311_lower_of_omega :
                     ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
 ```
 
-Lean, supporting: `PsiQ2.ChenCount311.chenCount311_chain`
+Lean, supporting: `PsiQ2.IwaniecSieve.iwaniecSieve_lower`
 
 ```lean
-theorem PsiQ2.ChenCount311.chenCount311_chain :
-  ∀ {X : ℕ},
-    1 ≤ X →
-      PsiQ2.ChenCount311.chenCount311 X ≤ PsiQ2.ChenCount1396.chenCount1396 X ∧
-        PsiQ2.ChenCount1396.chenCount1396 X ≤ PsiQ2.ChenCount8.chenCount8 X ∧
-          PsiQ2.ChenCount8.chenCount8 X ≤ PsiQ2.ChenCountExponent2.chenCountExp2 X ∧
-            PsiQ2.ChenCountExponent2.chenCountExp2 X ≤ PsiQ2.ChenCountExponent.chenCountExp X ∧
-              PsiQ2.ChenCountExponent.chenCountExp X ≤ PsiQ2.ChenCount.chenCountRough X ∧
-                PsiQ2.ChenCount.chenCountRough X ≤ PsiQ2.ChenCount.chenCount X
+theorem PsiQ2.IwaniecSieve.iwaniecSieve_lower :
+  ∀ (x : ℕ) {z M N D ε e1 : ℝ} {P : Finset ℕ},
+    1 < D →
+      0 < ε →
+        ε ≤ 1 / 3 →
+          (∀ p ∈ P, Nat.Prime p ∧ p ≠ 2 ∧ ↑p < z) →
+            1 < z →
+              z ^ 2 ≤ D →
+                1 ≤ M →
+                  1 ≤ N →
+                    D ≤ M * N →
+                      PsiQ2.IwaniecWeights.gridPt D ε 0 ≤ z →
+                        0 ≤ e1 →
+                          e1 ≤ 1 / 150 →
+                            (∀ (u v : ℝ),
+                                1 < u →
+                                  u ≤ v →
+                                    PsiQ2.LinearSieveMain.Vb P PsiQ2.ChenPositiveCount.gInst u ≤
+                                      (1 + e1) * (Real.log v / Real.log u) *
+                                        PsiQ2.LinearSieveMain.Vb P PsiQ2.ChenPositiveCount.gInst v) →
+                              PsiQ2.msLogWeightSum x *
+                                      (PsiQ2.LinearSieveMain.Vb P PsiQ2.ChenPositiveCount.gInst z *
+                                        (PsiQ2.LinearSieveFF.ff (Real.log D / Real.log z) -
+                                          PsiQ2.IwaniecMain.boxMainErr ε e1)) +
+                                    ∑ σ ∈ PsiQ2.IwaniecSplit.sigSet D ε P,
+                                      PsiQ2.WellFactorableHyp.bilinearRemainder x
+                                        (PsiQ2.IwaniecSplit.lenM D ε M) (PsiQ2.IwaniecSplit.lenN ε N)
+                                        (PsiQ2.IwaniecSplit.coefA D ε M N P
+                                          (PsiQ2.IwaniecSplit.lamLow D ε) σ)
+                                        (PsiQ2.IwaniecSplit.coefB D ε M N P σ) ≤
+                                  PsiQ2.LinearSieve.siftedSum (PsiQ2.ChenMainTerms.seqA x)
+                                    (PsiQ2.ChenMainTerms.NChen x) P ∧
+                                (∀ σ ∈ PsiQ2.IwaniecSplit.sigSet D ε P,
+                                    PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                        (PsiQ2.IwaniecSplit.lenM D ε M)
+                                        (PsiQ2.IwaniecSplit.coefA D ε M N P
+                                          (PsiQ2.IwaniecSplit.lamLow D ε) σ) ∧
+                                      PsiQ2.WellFactorableHyp.IwaniecCoeff z
+                                        (PsiQ2.IwaniecSplit.lenN ε N)
+                                        (PsiQ2.IwaniecSplit.coefB D ε M N P σ)) ∧
+                                  (PsiQ2.IwaniecSplit.sigSet D ε P).card ≤
+                                    (⌊1 / ε ^ 11⌋₊ + 2) ^ ⌊1 / ε ^ 2⌋₊
+```
+
+Lean, supporting: `PsiQ2.ChenMainTermsWF.chenMainGenWF_lower`
+
+```lean
+theorem PsiQ2.ChenMainTermsWF.chenMainGenWF_lower :
+  ∀ {θ : ℝ},
+    PsiQ2.wellFactorableLevel_obligation θ →
+      ∀ {θ' α : ℝ},
+        θ' < θ →
+          0 < α →
+            α ≤ 1 →
+              2 ≤ θ' / α →
+                θ' / α ≤ 6 →
+                  ∀ (η : ℝ),
+                    0 < η →
+                      ∀ᶠ (x : ℕ) in Filter.atTop,
+                        PsiQ2.msLogWeightSum x *
+                              PsiQ2.MertensPowerRange.V1 (PsiQ2.ChenParamsGen.zChenGen α x) *
+                            (2 * Real.exp Real.eulerMascheroniConstant *
+                                PsiQ2.ChenMargin.sieveSmallF0 (θ' / α) -
+                              η) ≤
+                          ↑(PsiQ2.ChenMainTermsGen.S1Gen α x)
 ```
 
 ## Chain: GSM 203 Theorem 7.2 (Perron)
@@ -2199,18 +2297,6 @@ def PsiQ2.ChenCount1396.chenCount1396 :
             ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (13 / 96) ≤ ↑r}.card
 ```
 
-### `PsiQ2.ChenCount311.chenCount311`
-
-```lean
-def PsiQ2.ChenCount311.chenCount311 :
-  ℕ → ℕ :=
-  fun X =>
-    {p ∈ Finset.Ioc X (2 * X) |
-        Nat.Prime p ∧
-          PsiQ2.IsAlmostPrime 2 (2 * p + 1) ∧
-            ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (3 / 11) ≤ ↑r}.card
-```
-
 ### `PsiQ2.ChenCount8.chenCount8`
 
 ```lean
@@ -2247,6 +2333,14 @@ def PsiQ2.ChenCountExponent2.chenCountExp2 :
             ∀ (r : ℕ), Nat.Prime r → r ∣ 2 * p + 1 → ↑X ^ (103 / 1000) ≤ ↑r}.card
 ```
 
+### `PsiQ2.ChenMainTerms.NChen`
+
+```lean
+def PsiQ2.ChenMainTerms.NChen :
+  ℕ → ℕ :=
+  fun x => 4 * x + 1
+```
+
 ### `PsiQ2.ChenMainTerms.P1`
 
 ```lean
@@ -2264,12 +2358,30 @@ def PsiQ2.ChenMainTerms.S1 :
     {p ∈ PsiQ2.ChenPositiveCount.primesIn x | ∀ q ∈ PsiQ2.ChenMainTerms.P1 x, ¬q ∣ 2 * p + 1}.card
 ```
 
+### `PsiQ2.ChenMainTerms.seqA`
+
+```lean
+def PsiQ2.ChenMainTerms.seqA :
+  ℕ → ℕ → ℝ :=
+  fun x m => ↑{p ∈ PsiQ2.ChenPositiveCount.primesIn x | 2 * p + 1 = m}.card
+```
+
 ### `PsiQ2.ChenMainTerms.zChen`
 
 ```lean
 def PsiQ2.ChenMainTerms.zChen :
   ℕ → ℝ :=
   fun x => ↑x ^ (1 / 10)
+```
+
+### `PsiQ2.ChenMainTermsGen.S1Gen`
+
+```lean
+def PsiQ2.ChenMainTermsGen.S1Gen :
+  ℝ → ℕ → ℕ :=
+  fun α x =>
+    {p ∈ PsiQ2.ChenPositiveCount.primesIn x |
+        ∀ q ∈ PsiQ2.ChenParamsGen.P1Gen α x, ¬q ∣ 2 * p + 1}.card
 ```
 
 ### `PsiQ2.ChenMargin.chenDelta1`
@@ -2325,6 +2437,30 @@ def PsiQ2.ChenMargin.sieveI :
 def PsiQ2.ChenMargin.sieveSmallF0 :
   ℝ → ℝ :=
   fun s => (Real.log (max s 2 - 1) + ∫ (t : ℝ) in 3..max s 4 - 1, PsiQ2.ChenMargin.sieveI t / t) / s
+```
+
+### `PsiQ2.ChenParamsGen.P1Gen`
+
+```lean
+def PsiQ2.ChenParamsGen.P1Gen :
+  ℝ → ℕ → Finset ℕ :=
+  fun α x => PsiQ2.MertensPowerRange.oddPrimesBelow (PsiQ2.ChenParamsGen.zChenGen α x)
+```
+
+### `PsiQ2.ChenParamsGen.zChenGen`
+
+```lean
+def PsiQ2.ChenParamsGen.zChenGen :
+  ℝ → ℕ → ℝ :=
+  fun α x => ↑x ^ α
+```
+
+### `PsiQ2.ChenPositiveCount.gInst`
+
+```lean
+def PsiQ2.ChenPositiveCount.gInst :
+  ℕ → ℝ :=
+  fun q => 1 / (↑q - 1)
 ```
 
 ### `PsiQ2.ChenPositiveCount.primesIn`
@@ -2488,6 +2624,257 @@ def PsiQ2.IsSophieGermain :
   fun p => Nat.Prime p ∧ Nat.Prime (2 * p + 1)
 ```
 
+### `PsiQ2.IwaniecMain.boxMainErr`
+
+```lean
+def PsiQ2.IwaniecMain.boxMainErr :
+  ℝ → ℝ → ℝ :=
+  fun ε e1 =>
+    8 * ε + 1440 * PsiQ2.LinearSieveFF.cDecay * ε ^ 2 + e1 * (29600 + 16 / ε ^ 6 + 118400 / ε ^ 4)
+```
+
+### `PsiQ2.IwaniecSplit.bI`
+
+```lean
+def PsiQ2.IwaniecSplit.bI :
+  ℝ → ℝ → ℕ → ℕ :=
+  fun D ε p => PsiQ2.IwaniecWeights.boxIdx D ε ↑p
+```
+
+### `PsiQ2.IwaniecSplit.c2`
+
+```lean
+def PsiQ2.IwaniecSplit.c2 :
+  ℝ → ℝ → List ℝ → Prop :=
+  fun Dl x x_1 => List.brecOn (motive := fun x => ℝ → Prop) x_1 (PsiQ2.IwaniecSplit.c2._f Dl) x
+```
+
+### `PsiQ2.IwaniecSplit.c2._f`
+
+```lean
+def PsiQ2.IwaniecSplit.c2._f :
+  ℝ → (x : List ℝ) → List.below (motive := fun x => ℝ → Prop) x → ℝ → Prop :=
+  fun Dl x f x_1 =>
+    (match (motive := ℝ → (x : List ℝ) → List.below (motive := fun x => ℝ → Prop) x → Prop) x_1,
+        x with
+      | x, [] => fun x => True
+      | m, x :: L => fun x_2 => m * x ^ 2 ≤ Dl ∧ x_2.1 (m * x))
+      f
+```
+
+### `PsiQ2.IwaniecSplit.coefA`
+
+```lean
+def PsiQ2.IwaniecSplit.coefA :
+  ℝ → ℝ → ℝ → ℝ → Finset ℕ → (Multiset ℕ → Finset ℕ → ℝ) → Multiset ℕ → ℕ → ℝ :=
+  fun D ε M N P Λ σ m =>
+    ∑ S ∈ P.powerset, if m = ∏ p ∈ S, p then PsiQ2.IwaniecSplit.wA D ε M N Λ σ S else 0
+```
+
+### `PsiQ2.IwaniecSplit.coefB`
+
+```lean
+def PsiQ2.IwaniecSplit.coefB :
+  ℝ → ℝ → ℝ → ℝ → Finset ℕ → Multiset ℕ → ℕ → ℝ :=
+  fun D ε M N P σ n =>
+    ∑ B ∈ (PsiQ2.IwaniecWeights.largePart D ε P).powerset,
+      if n = ∏ p ∈ B, p then PsiQ2.IwaniecSplit.wB D ε M N σ B else 0
+```
+
+### `PsiQ2.IwaniecSplit.lamLow`
+
+```lean
+def PsiQ2.IwaniecSplit.lamLow :
+  ℝ → ℝ → Multiset ℕ → Finset ℕ → ℝ :=
+  fun D ε σ d =>
+    if
+        0 ≤
+          PsiQ2.IwaniecWeights.boxLam D (1 + PsiQ2.IwaniecWeights.eta ε)
+            (PsiQ2.IwaniecWeights.gridPt D ε) 0 σ then
+      PsiQ2.IwaniecWeights.boxLam D (1 + PsiQ2.IwaniecWeights.eta ε) (PsiQ2.IwaniecWeights.gridPt D ε)
+          0 σ *
+        PsiQ2.RosserWeights.rosserLower (D ^ ε) d
+    else
+      PsiQ2.IwaniecWeights.boxLam D (1 + PsiQ2.IwaniecWeights.eta ε) (PsiQ2.IwaniecWeights.gridPt D ε)
+          0 σ *
+        PsiQ2.RosserWeights.rosserUpper (D ^ ε) d
+```
+
+### `PsiQ2.IwaniecSplit.lenM`
+
+```lean
+def PsiQ2.IwaniecSplit.lenM :
+  ℝ → ℝ → ℝ → ℕ :=
+  fun D ε M => ⌊D ^ ε * M ^ (1 + PsiQ2.IwaniecWeights.eta ε)⌋₊ + 1
+```
+
+### `PsiQ2.IwaniecSplit.lenN`
+
+```lean
+def PsiQ2.IwaniecSplit.lenN :
+  ℝ → ℝ → ℕ :=
+  fun ε N => ⌊N ^ (1 + PsiQ2.IwaniecWeights.eta ε)⌋₊ + 1
+```
+
+### `PsiQ2.IwaniecSplit.normN`
+
+```lean
+def PsiQ2.IwaniecSplit.normN :
+  ℝ → ℝ → ℝ → ℝ → Multiset ℕ → ℕ :=
+  fun D ε M N σ => Multiset.count (PsiQ2.IwaniecSplit.splitPair D ε M N σ).1 σ.powerset
+```
+
+### `PsiQ2.IwaniecSplit.sigC2`
+
+```lean
+def PsiQ2.IwaniecSplit.sigC2 :
+  ℝ → ℝ → Multiset ℕ → Prop :=
+  fun D ε σ =>
+    PsiQ2.IwaniecSplit.c2 D 1
+      (List.map (PsiQ2.IwaniecWeights.gridPt D ε) (σ.sort fun x1 x2 => x1 ≥ x2))
+```
+
+### `PsiQ2.IwaniecSplit.sigSet`
+
+```lean
+def PsiQ2.IwaniecSplit.sigSet :
+  ℝ → ℝ → Finset ℕ → Finset (Multiset ℕ) :=
+  fun D ε P =>
+    Finset.filter (PsiQ2.IwaniecSplit.sigC2 D ε)
+      (Finset.image (PsiQ2.IwaniecWeights.sig (PsiQ2.IwaniecSplit.bI D ε))
+        (PsiQ2.IwaniecWeights.largePart D ε P).powerset)
+```
+
+### `PsiQ2.IwaniecSplit.splitPair`
+
+```lean
+def PsiQ2.IwaniecSplit.splitPair :
+  ℝ → ℝ → ℝ → ℝ → Multiset ℕ → Multiset ℕ × Multiset ℕ :=
+  fun D ε M N σ =>
+    if h :
+        ∃ q,
+          q.1 + q.2 = σ ∧
+            (Multiset.map (PsiQ2.IwaniecWeights.gridPt D ε) q.1).prod ≤ M ∧
+              (Multiset.map (PsiQ2.IwaniecWeights.gridPt D ε) q.2).prod ≤ N then
+      Classical.choose h
+    else (0, σ)
+```
+
+### `PsiQ2.IwaniecSplit.wA`
+
+```lean
+def PsiQ2.IwaniecSplit.wA :
+  ℝ → ℝ → ℝ → ℝ → (Multiset ℕ → Finset ℕ → ℝ) → Multiset ℕ → Finset ℕ → ℝ :=
+  fun D ε M N Λ σ S =>
+    if
+        PsiQ2.IwaniecWeights.sig (PsiQ2.IwaniecSplit.bI D ε) (PsiQ2.IwaniecWeights.largePart D ε S) =
+          (PsiQ2.IwaniecSplit.splitPair D ε M N σ).1 then
+      Λ σ (PsiQ2.IwaniecWeights.smallPart D ε S) / ↑(PsiQ2.IwaniecSplit.normN D ε M N σ)
+    else 0
+```
+
+### `PsiQ2.IwaniecSplit.wB`
+
+```lean
+def PsiQ2.IwaniecSplit.wB :
+  ℝ → ℝ → ℝ → ℝ → Multiset ℕ → Finset ℕ → ℝ :=
+  fun D ε M N σ B =>
+    if
+        PsiQ2.IwaniecWeights.sig (PsiQ2.IwaniecSplit.bI D ε) B =
+          (PsiQ2.IwaniecSplit.splitPair D ε M N σ).2 then
+      1
+    else 0
+```
+
+### `PsiQ2.IwaniecWeights.admL`
+
+```lean
+def PsiQ2.IwaniecWeights.admL :
+  ℝ → ℕ → ℝ → List ℝ → Prop :=
+  fun Dl x x_1 x_2 =>
+    List.brecOn (motive := fun x => ℕ → ℝ → Prop) x_2 (PsiQ2.IwaniecWeights.admL._f Dl) x x_1
+```
+
+### `PsiQ2.IwaniecWeights.admL._f`
+
+```lean
+def PsiQ2.IwaniecWeights.admL._f :
+  ℝ → (x : List ℝ) → List.below (motive := fun x => ℕ → ℝ → Prop) x → ℕ → ℝ → Prop :=
+  fun Dl x f x_1 x_2 =>
+    (match (motive := ℕ → ℝ → (x : List ℝ) → List.below (motive := fun x => ℕ → ℝ → Prop) x → Prop)
+        x_1, x_2, x with
+      | x, x_3, [] => fun x => True
+      | k, m, x :: L => fun x_3 => ((k + 1) % 2 = 0 → m * x ^ 3 < Dl) ∧ x_3.1 (k + 1) (m * x))
+      f
+```
+
+### `PsiQ2.IwaniecWeights.boxIdx`
+
+```lean
+def PsiQ2.IwaniecWeights.boxIdx :
+  ℝ → ℝ → ℝ → ℕ :=
+  fun D ε y => if h : ∃ n, y < PsiQ2.IwaniecWeights.gridPt D ε (n + 1) then Nat.find h else 0
+```
+
+### `PsiQ2.IwaniecWeights.boxLam`
+
+```lean
+def PsiQ2.IwaniecWeights.boxLam :
+  ℝ → ℝ → (ℕ → ℝ) → ℕ → Multiset ℕ → ℝ :=
+  fun D θ g k σ =>
+    if PsiQ2.IwaniecWeights.sigAdm (if (σ.card + k) % 2 = 1 then D else D ^ (1 / θ)) g k σ then
+      (-1) ^ σ.card
+    else 0
+```
+
+### `PsiQ2.IwaniecWeights.eta`
+
+```lean
+def PsiQ2.IwaniecWeights.eta :
+  ℝ → ℝ :=
+  fun ε => ε ^ 9
+```
+
+### `PsiQ2.IwaniecWeights.gridPt`
+
+```lean
+def PsiQ2.IwaniecWeights.gridPt :
+  ℝ → ℝ → ℕ → ℝ :=
+  fun D ε n => D ^ (ε ^ 2 * (1 + PsiQ2.IwaniecWeights.eta ε) ^ n)
+```
+
+### `PsiQ2.IwaniecWeights.largePart`
+
+```lean
+def PsiQ2.IwaniecWeights.largePart :
+  ℝ → ℝ → Finset ℕ → Finset ℕ :=
+  fun D ε S => {p ∈ S | PsiQ2.IwaniecWeights.gridPt D ε 0 ≤ ↑p}
+```
+
+### `PsiQ2.IwaniecWeights.sig`
+
+```lean
+def PsiQ2.IwaniecWeights.sig :
+  (ℕ → ℕ) → Finset ℕ → Multiset ℕ :=
+  fun b S => Multiset.map b S.val
+```
+
+### `PsiQ2.IwaniecWeights.sigAdm`
+
+```lean
+def PsiQ2.IwaniecWeights.sigAdm :
+  ℝ → (ℕ → ℝ) → ℕ → Multiset ℕ → Prop :=
+  fun Dl g k σ => PsiQ2.IwaniecWeights.admL Dl k 1 (List.map g (σ.sort fun x1 x2 => x1 ≥ x2))
+```
+
+### `PsiQ2.IwaniecWeights.smallPart`
+
+```lean
+def PsiQ2.IwaniecWeights.smallPart :
+  ℝ → ℝ → Finset ℕ → Finset ℕ :=
+  fun D ε S => {p ∈ S | ¬PsiQ2.IwaniecWeights.gridPt D ε 0 ≤ ↑p}
+```
+
 ### `PsiQ2.LinearSieve.LinearSieveConcl`
 
 ```lean
@@ -2566,6 +2953,60 @@ def PsiQ2.LinearSieve.sieveV :
 def PsiQ2.LinearSieve.siftedSum :
   (ℕ → ℝ) → ℕ → Finset ℕ → ℝ :=
   fun a N P => ∑ n ∈ Finset.Icc 1 N with ∀ p ∈ P, ¬p ∣ n, a n
+```
+
+### `PsiQ2.LinearSieveFF.cDecay`
+
+```lean
+def PsiQ2.LinearSieveFF.cDecay :
+  ℝ :=
+  2 * Real.exp 2 / (1 - 9607 / 10000)
+```
+
+### `PsiQ2.LinearSieveFF.ff`
+
+```lean
+def PsiQ2.LinearSieveFF.ff :
+  ℝ → ℝ :=
+  fun s => if 2 ≤ s then 1 - ∑' (n : ℕ), PsiQ2.LinearSieveFn.fn (2 * n + 2) s else 0
+```
+
+### `PsiQ2.LinearSieveFn.cLow`
+
+```lean
+def PsiQ2.LinearSieveFn.cLow :
+  ℕ → ℝ :=
+  fun n => if n % 2 = 1 then 3 else 2
+```
+
+### `PsiQ2.LinearSieveFn.fn`
+
+```lean
+def PsiQ2.LinearSieveFn.fn :
+  ℕ → ℝ → ℝ :=
+  fun x x_1 => Nat.brecOn (motive := fun x => ℝ → ℝ) x PsiQ2.LinearSieveFn.fn._f x_1
+```
+
+### `PsiQ2.LinearSieveFn.fn._f`
+
+```lean
+def PsiQ2.LinearSieveFn.fn._f :
+  (x : ℕ) → Nat.below (motive := fun x => ℝ → ℝ) x → ℝ → ℝ :=
+  fun x f x_1 =>
+    (match (motive := (x : ℕ) → ℝ → Nat.below (motive := fun x => ℝ → ℝ) x → ℝ) x, x_1 with
+      | 0, x => fun x => 0
+      | 1, s => fun x => max (3 - s) 0 / s
+      | n.succ.succ, s => fun x =>
+        (∫ (t : ℝ) in max s (PsiQ2.LinearSieveFn.cLow (n + 2))..↑n + 4, x.1 (t - 1)) / s)
+      f
+```
+
+### `PsiQ2.LinearSieveMain.Vb`
+
+```lean
+def PsiQ2.LinearSieveMain.Vb :
+  Finset ℕ → (ℕ → ℝ) → ℝ → ℝ :=
+  fun P δ u => ∏ p ∈ P with ↑p < u, (1 - δ p)
 ```
 
 ### `PsiQ2.MSWellFactorable`
@@ -2744,6 +3185,39 @@ def PsiQ2.P2CompanionCount :
 def PsiQ2.P2CompanionCutoff :
   ℝ → ℕ :=
   fun θ => PsiQ2.roughCompanionCutoff θ
+```
+
+### `PsiQ2.RosserWeights.rosserAdm`
+
+```lean
+def PsiQ2.RosserWeights.rosserAdm :
+  ℝ → ℕ → ℕ → Finset ℕ → Prop :=
+  fun D k m S =>
+    ∀ q ∈ S, (k + PsiQ2.FundamentalLemma.pos S q) % 2 = 0 → ↑((m * ∏ r ∈ S with q < r, r) * q ^ 3) < D
+```
+
+### `PsiQ2.RosserWeights.rosserLam`
+
+```lean
+def PsiQ2.RosserWeights.rosserLam :
+  ℝ → ℕ → Finset ℕ → ℝ :=
+  fun D k S => if PsiQ2.RosserWeights.rosserAdm D k 1 S then (-1) ^ S.card else 0
+```
+
+### `PsiQ2.RosserWeights.rosserLower`
+
+```lean
+def PsiQ2.RosserWeights.rosserLower :
+  ℝ → Finset ℕ → ℝ :=
+  fun D S => PsiQ2.RosserWeights.rosserLam D 0 S
+```
+
+### `PsiQ2.RosserWeights.rosserUpper`
+
+```lean
+def PsiQ2.RosserWeights.rosserUpper :
+  ℝ → Finset ℕ → ℝ :=
+  fun D S => PsiQ2.RosserWeights.rosserLam D 1 S
 ```
 
 ### `PsiQ2.SGCondition`

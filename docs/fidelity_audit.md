@@ -783,3 +783,72 @@ the sentence as written.
 - **Understated.** None was found that changes a result's status. The
   unconditional forms of Theorems 28–35 are stated in the paper (Theorem 35's
   remark, and §9 through Theorem 41), so they are not understated there.
+
+## 7. Theorem 42 and Hypothesis (WF<sub>θ</sub>) against the Lean (Brief 111, WS0)
+
+Paper v58 (tag `brief-110`). Findings only: the paper and `WellFactorableHyp.lean` are not edited.
+
+### 7.1 Theorem 42, clause by clause
+
+Lean: `chenCount311_lower_of` and `chenCount311_lower_of_omega` (`ChenCount311.lean`), fidelity role
+*statement*.
+
+| clause | paper | Lean | verdict |
+|---|---|---|---|
+| premise | Hypothesis (WF<sub>29/50</sub>) | `wellFactorableLevel_obligation (29 / 50)` | exact as a name; **but see §7.2, F6: the premise is false as encoded** |
+| threshold | there is X<sub>0</sub> such that for every integer X ≥ X<sub>0</sub> | `∃ X₀ : ℕ, ∀ X ≥ X₀` | exact |
+| constant | K X/(log X)<sup>2</sup>, K as in Theorem 41 | `vConst * (2 * exp γ) / 1600 * X / log X ^ 2`, the constant of `chenCount1396_lower` | exact |
+| counted set | primes p ∈ (X, 2X] | `Finset.Ioc X (2 * X)` filtered by `p.Prime` | exact |
+| multiplicity | at most two prime factors, counted with multiplicity | `IsAlmostPrime 2 (2p + 1)` (`primeFactorsList.length ≤ 2`, with multiplicity); the `_omega` form writes it out | exact |
+| size condition | each at least X<sup>3/11</sup> | `∀ r, r.Prime → r ∣ 2p + 1 → (X : ℝ) ^ ((3 : ℝ) / 11) ≤ r` | exact |
+
+Verdict on the statement: **exact**, given the premise. The statement is only as meaningful as the
+premise, and F6 below shows the premise as written is refutable.
+
+### 7.2 Hypothesis (WF<sub>θ</sub>) against `wellFactorableLevel_obligation`
+
+Clause by clause (paper v58, p. of §8 *Hypothesis (WF<sub>θ</sub>)*):
+
+- **Order of quantifiers.** Paper: for every ε a μ; for every A, for all large x; then z, a, b.
+  Lean: `∀ ε > 0, ∃ μ, 0 < μ ∧ μ < θ − ε ∧ ∀ A > 0, ∃ C > 0, ∃ x₀, ∀ x ≥ x₀, ∀ z ≤ x^{(θ−ε)/2},
+  ∀ a b, …`. The same order. "All large x" is read as an x₀ chosen before z, a, b (uniform in them),
+  which is what the Lean says; C and x₀ depend on ε, A (and θ) only. Match.
+- **M and N.** `splitM x μ = ⌈x^μ⌉₊`, `splitN x θ ε μ = ⌈x^{θ−ε−μ}⌉₊`. Match. Lean takes x : ℕ;
+  the paper's "all large x" does not say integer (F8, harmless: Theorem 42 uses integers).
+- **z.** `z ≤ x^{(θ−ε)/2}`, no lower bound on z in either. Match.
+- **Coefficient class.** `IwaniecCoeff z M a`: `|a m| ≤ 1` for all m, and `a m ≠ 0` only for
+  `1 ≤ m < M`, m squarefree, every prime factor odd and `< z`. The paper: "supported on
+  squarefree m < M and n < N whose prime factors are odd and below z, with |a<sub>m</sub>| ≤ 1".
+  Match; the Lean makes the lower bound `1 ≤ m` and real-valuedness explicit (F8).
+- **Coprimality filter.** `bilinearRemainder` sums `m ∈ range M`, `n ∈ range N` with
+  `Nat.Coprime m n`; the paper "over coprime m and n". Match.
+- **r(d).** `msRemainder x d = msPrimeAPCount x d − (1/φ(d))·msLogWeightSum x`, where
+  `msPrimeAPCount x d` counts the primes `p ∈ (x, 2x]` with `d ∣ 2p + 1`, **each with weight 1**.
+  The paper says "the remainder of the **weighted** count of primes p ∈ (x, 2x] with d ∣ 2p + 1,
+  as in the application of Hypothesis (LS)". **Mismatch F7:** the Lean count is unweighted; only
+  the main term is log-weighted (`Σ_{x ≤ n < 2x} 1/log(n+1)`, the mass of the primes). The word
+  "weighted" misdescribes the count.
+- **X.** `msLogWeightSum x = Σ_{x ≤ n < 2x} 1/log(n+1)` (about `x/log x`). The paper's "the
+  corresponding weighted total" is this mass, not the weighted total of the sequence; read with F7.
+- **The bound.** `|…| ≤ C · msLogWeightSum x / (log x)^A`, C > 0 depending on ε, A; the paper
+  "C(ε, A) X/(log x)<sup>A</sup>". Match.
+- **F6 (substantive).** Both the paper ("For every ε > 0 there is μ with 0 < μ < θ − ε") and the
+  Lean quantify ε over **all** positive reals. For ε ≥ θ there is no μ with `0 < μ < θ − ε`, so the
+  statement is **false for every θ**: a scratch Lean check (`tmp/notH.lean`, not in the library)
+  proves `¬ wellFactorableLevel_obligation θ` for every real θ, by taking ε = |θ| + 1. Iwaniec's
+  Theorem 1 has `0 < ε < 1/3`; the hypothesis needs a bound such as `ε < θ` (or `ε ≤ 1/3`). The
+  library consumes it only at ε<sub>H</sub> = (θ − θ′)/2 = 1/2000 (`ChenMainTermsWF.lean`, line
+  193), so a corrected statement would be consumed unchanged (notes §66.1). Nothing is edited here.
+  As encoded, every theorem "conditional on H" (`chenMainGenWF_lower`, `chenMain311WF_lower`,
+  `chenCount311_lower_of`, `_omega`, `chenCount311_lower_of_margin`) is vacuously true, and the
+  paper's Theorem 42 and Hypothesis (WF<sub>θ</sub>) have the same defect.
+
+### 7.3 Abstract and introduction (v58) against the Lean
+
+The unconditional claim (the X<sup>13/96</sup> count, `chenCount1396_lower`, `chenCount1396_lower_omega`,
+no hypothesis) and the conditional claim (X<sup>3/11</sup> under "an explicit, unproved distribution
+hypothesis ... at level x<sup>29/50</sup>") match the Lean in shape and are labelled correctly: the 3/11
+claim is described as conditional and unproved. One overstatement follows from F6: the hypothesis is
+described as "unproved" and "not known", which is accurate for the intended statement, but the
+statement as written is refutable, so "unproved" understates the defect. No other overstatement
+found. The sentence that the unconditional exponent remains 13/96 is correct.
