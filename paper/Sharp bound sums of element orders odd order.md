@@ -240,7 +240,33 @@ Adding the three gives the first claim. For the second, since r \> q are odd pri
 
 In the second case q<sup>2</sup> divides m, but the power of q in m is not restricted further.
 
-*Proof sketch.* Run the proof with c = c(q), using the modified Step 1 above. Since τ(q) > (q + 3)/(q<sup>2</sup>(q + 2)), the cyclic subgroup exists, and the non-normal case is excluded by Lemma 6′. In Step 3 and Step (4b) the relevant pair (ℓ, r) itself defines a group of one of the two families, whose value bounds the quantity to be estimated, so those conditions follow from maximality; the equality case forces (ℓ, r) to be a maximiser. ∎
+*Proof.* Put c = c(q) and run the argument of Sections 3 and 4 with 3 replaced by q and the target constant replaced by c, in the parametric form displayed in the proof of Theorem 5, with the modified Step 1 of the preceding paragraph. The numerical input for Step 1 is the strict inequality c \> (q + 3)/(q<sup>2</sup>(q + 2)), which the hypothesis c \> τ(q) supplies because
+
+τ(q) − (q + 3)/(q<sup>2</sup>(q + 2)) = (2q<sup>5</sup> + 7q<sup>4</sup> + 20q<sup>3</sup> + 45q<sup>2</sup> + 44q + 12)/(2q<sup>4</sup>(q<sup>2</sup> + 3q + 3)(q + 2)) \> 0,
+
+numerator and denominator having all coefficients positive. The cyclic subgroup ⟨x⟩ of index below qr then exists by (T1). If r divides the index, the cofactor is less than q and has no prime factor below q, so the index is exactly r and (T4) applies; the proof then proceeds exactly as in the parametric argument, Steps 3 and 4 below. Otherwise the Sylow r-subgroup P is cyclic, its number of conjugates n<sub>r</sub> divides the index, so n<sub>r</sub> \< qr, and [N<sub>G</sub>(P) : C<sub>G</sub>(P)] ≤ [N<sub>G</sub>(P) : ⟨x⟩] \< q while every prime divisor of the index [N<sub>G</sub>(P) : C<sub>G</sub>(P)], dividing n, is at least q — so the index is 1 and N<sub>G</sub>(P) ≤ C<sub>G</sub>(P). If moreover P is not normal, Lemma 6′ applies, and since n<sub>r</sub> \< qr it gives ψ′(G) ≤ τ(q) \< c: no counterexample exists here. There remain the two cases of the parametric proof, in both of which P is a cyclic normal Sylow r-subgroup, G = P ⋊ F by Schur–Zassenhaus, and the numerical content is the pair of comparisons (H2), (H3) of the proof of Theorem 5 with c in place of B(q). The point is that both are now consequences of the maximality of c.
+
+For (H2), the exceptional case of (T4), the chain of the proof of Theorem 5 reads ψ(H)/ψ(r<sup>α</sup>) ≤ f(r) \< u(r, 1), with some prime ℓ ≥ q dividing r − 1. If ℓ = q then r ≡ 1 (mod q), so the configuration C<sub>r</sub> ⋊ C<sub>q²</sub> is admissible in the first family, and its value exceeds u(r, 1):
+
+qConfigValue(q, r) − u(r, 1) = (1 − u(r, 1))·(ψ(q)/ψ(q<sup>2</sup>)) \> 0.
+
+If ℓ \> q then r ≡ 1 (mod ℓ), so the configuration (C<sub>r</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> is admissible in the second family — the coprime cyclic factor C<sub>q²</sub> multiplies both ψ and ψ(C<sub>n</sub>) by the same factor and does not change ψ′ — and its value exceeds u(r, 1):
+
+sgConfigValue(ℓ, r) − u(r, 1) = (1 − u(r, 1))/(ℓ<sup>2</sup> − ℓ + 1) \> 0.
+
+Either way the pair (ℓ, r) itself defines an admissible configuration whose value bounds u(r, 1) from above, so maximality of c gives u(r, 1) ≤ c, and the chain is strict at its second step: ψ′(G) \< c in the exceptional case. This is exactly the sense in which the condition follows from maximality: the quantity to be estimated is bounded by the value of a group of one of the two families, and c is the largest such value.
+
+For (H3), case (4b), write u = u(r, a) and z = ψ(Z)/ψ(C<sub>s</sub>) as in Section 3, so ψ′(G) = (1 − u)z + uc′ with c′ ≤ 1, hence ψ′(G) ≤ (1 − u)z + u. Now the sharpening over the proof of Theorem 5: the dropping prime can be tied to the action. The quotient F/Z acts faithfully on P; for any prime ℓ dividing [F : Z] = s/d, an element of order ℓ in F/Z embeds in Aut P, so ℓ divides |Aut P| = r<sup>a−1</sup>(r − 1), and ℓ ≠ r since (r, |F|) = 1, whence ℓ ∣ r − 1. Choose such an ℓ dividing s/d — at least one prime divides s/d since d is a proper divisor — so the same prime controls both the drop of z and the congruence of r. The factorisation of z over the primes of s has every factor at most 1, with the ℓ-factor at most R(ℓ, b), decreasing in b. If ℓ = q then b ≥ 2 since q<sup>2</sup> ∣ s, so the factor is at most R(q, 2) = ψ(q)/ψ(q<sup>2</sup>) and z ≤ ψ(q)/ψ(q<sup>2</sup>). The corner expression (1 − u)z + u is a convex combination, increasing in z because 1 − u \> 0 and in u when z \< 1, and u ≤ u(r, 1) by the monotonicity in a displayed in the proof of Theorem 5; substituting both bounds,
+
+ψ′(G) ≤ (1 − u(r, 1))·(ψ(q)/ψ(q<sup>2</sup>)) + u(r, 1) = qConfigValue(q, r) ≤ c,
+
+the last inequality being maximality, since q ∣ r − 1 makes the configuration admissible. If instead ℓ \> q then b ≥ 1, the factor is at most R(ℓ, 1) = 1/(ℓ<sup>2</sup> − ℓ + 1), and z ≤ 1/(ℓ<sup>2</sup> − ℓ + 1). The same monotonicity gives
+
+ψ′(G) ≤ (1 − u(r, 1))/(ℓ<sup>2</sup> − ℓ + 1) + u(r, 1) = sgConfigValue(ℓ, r) ≤ c,
+
+since ℓ ∣ r − 1 makes the configuration admissible. In both cases ψ′(G) ≤ c, and the inequality chain of the proof is complete: no counterexample exists.
+
+For the equality case, induct on n as in Section 4 with the weak inequality ψ′(G) ≥ c. The exceptional case is impossible because its chain is strict. In case (4a), F is a smaller group in the same scope — odd, non-nilpotent, smallest prime divisor q, q<sup>2</sup> ∣ |F| — and ψ′(F) = ψ′(G) = c, so by induction F is extremal, and P, cyclic of order prime to q and to the primes of the extremal configuration, is central: G = P × F has the stated form. In case (4b) equality forces equality at every step of the corner chains: u = u(r, 1) forces a = 1; c′ = 1 forces F cyclic by the equality case of (T3); and z attaining its bound forces the drop to occur at the single prime ℓ with the maximal exponent, with every other factor equal to 1. The two cases of the corner chain give the two families: if ℓ = q, then q<sup>2</sup> ∥ s and [F : Z] = q, so F ≅ C<sub>q²</sub> × C<sub>m′</sub> with the C<sub>q²</sub> factor acting on P ≅ C<sub>r</sub> with kernel of order q — the first family, the uniqueness of the action up to isomorphism following as in the proof of Theorem 5 — and if ℓ \> q, then ℓ ∥ s exactly, [F : Z] = ℓ, and F ≅ C<sub>ℓ</sub> × C<sub>m′</sub> with C<sub>ℓ</sub> acting faithfully on P ≅ C<sub>r</sub> — the second family, the coprime cyclic factors collecting into C<sub>m</sub>. In each case equality in the final step forces the configuration value itself to equal c, that is, the pair (ℓ, r) — or (q, r) — is a maximiser. Conversely every group of either family whose value is c attains the bound, since the coprime cyclic factor leaves ψ′ unchanged. ∎
 
 **Theorem 9.** *Let q ≥ 5 be prime. Then c(q) > τ(q) holds in each of the following cases:*
 
