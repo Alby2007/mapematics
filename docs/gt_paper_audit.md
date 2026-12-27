@@ -26,6 +26,40 @@ paper claim; `reformulated` — same mathematics, different packaging (say how);
 `weaker in Lean` / `stronger in Lean` — precisely; `not formalised` — whether
 it is a computer check, a cited input, or an expository remark; `unverified`.
 
+## Review-correction note, 2026-12-27 (gt-brief-10 T0; additive)
+
+The gt-brief-09 review found that the paper's prose proof of Theorem 11(1)
+handled only the alternative "a Sophie Germain prime lies in `(q, 2q−3]`".
+For the other two alternatives of the theorem hypothesis — "`2q+1` is prime"
+and "`4q+1` is prime" — it did not show that every index-`j ≥ 2`
+configuration of the second family is strictly below a first-family
+candidate. The reviewer closed the prose gap in commit `bb2aba2` by adding
+the comparisons `B(q) − J(q+2) > 0` and
+`qConfigValue(q, 4q+1) − J(q+2) > 0`. The Lean development is unaffected:
+`SGConditionStrict` is definitionally the three-way disjunction
+`(2*q+1).Prime ∨ (4*q+1).Prime ∨ ∃ ℓ, ℓ.Prime ∧ (2*ℓ+1).Prime ∧ q < ℓ ∧ ℓ ≤ 2*q−3`
+(`GeneralQ/JOne.lean:18-20`), and `configMax_eq_two_candidates` case-splits
+on all three disjuncts (`GeneralQ/JOne.lean:387ff`). The `exact` row below is
+therefore a judgement about the Lean statement, not about the pre-correction
+paper prose.
+
+Verification performed before this note was written: the diff of `bb2aba2`
+and the current Theorem 11(1) paragraph were read; the two comparisons were
+re-derived independently with exact computer algebra (sympy 1.14.0,
+`sp.factor`/`sp.fraction`) from the paper's displayed formulas for `B(q)`,
+`J(x)`, and the Lean/published closed form of `qConfigValue(q,4q+1)`. The
+outputs were:
+
+- `B(q) − J(q+2)`: numerator coefficients, descending,
+  `[16, 140, 600, 1264, 1068, 416, 976, 992, 448, 128]`; denominator
+  `(q² + 3q + 3)(4q² + 2q + 1)(16q² + 68q + 73)(q⁴ − q³ + q² − q + 1)`.
+- `qConfigValue(q,4q+1) − J(q+2)`: numerator coefficients, descending,
+  `[128, 1344, 3968, 3888, 1600, 3472, 2912, 704, 128]`; denominator
+  `(q² + 3q + 3)(16q² + 4q + 1)(16q² + 68q + 73)(q⁴ − q³ + q² − q + 1)`.
+
+Both numerator coefficient lists are positive and match the two displays
+added to the paper in `bb2aba2` exactly.
+
 ## A. Sections 1–2: the statements and the tools
 
 | Paper claim (section) | Lean declaration(s), file | Match | Notes |
@@ -96,7 +130,7 @@ separate declaration.
 | `c(3) = 679/2623`, `c(5) = B(5)`, `c(7) = B(7)` — so Theorems 1/3/5/7 are the conclusion of Theorem 8 at `q = 3, 5, 7` | the consistency development `GeneralQ/Consistency.lean` | exact | |
 | Corollary 10 — conclusion of Theorem 8 for every odd prime `q ≤ 10⁸`; `q ≤ 10⁴` entirely in Lean | `generalQ_sharp_of_le_10000` (`GeneralQ/UnconditionalV4.lean:27`) for the `10⁴` part; the `10⁸` part is the (IC) computer search plus the conditional theorem | reformulated | The `10⁸` claim is conditional-on-search in exactly the way the paper states; the Lean covers `q ≤ 10000` — note the paper writes `10⁴` and the declaration uses `10000`, consistent. |
 | "Which family attains" — index `k`, `j < k` forcing, at most `k` explicit values, first family strict at Sophie Germain `q` | `primeIndex` machinery (`GeneralQ/ConfigMax.lean`); the candidate reduction `configurationCandidates` same file | exact | |
-| Theorem 11(1) — `c(q)` the larger of two explicit candidates | `configMax_eq_two_candidates` (`GeneralQ/JOne.lean:387`) | exact | The `max` form in Lean subsumes the "second counting only if `2ℓ₁+1 < 2kq+1`" clause; `SGConditionStrict` encodes the hypothesis disjunction of Theorem 11's opening. The polynomial inequality of the proof sketch is inside `JOne` — WS3 display target. |
+| Theorem 11(1) — `c(q)` the larger of two explicit candidates | `configMax_eq_two_candidates` (`GeneralQ/JOne.lean:387`) | exact | The `max` form in Lean subsumes the "second counting only if `2ℓ₁+1 < 2kq+1`" clause; `SGConditionStrict` encodes the hypothesis disjunction of Theorem 11's opening. Review correction, 2026-12-27: the paper's prose originally proved the `j ≥ 2` exclusion only for the Sophie-Germain-interval alternative; the missing `2q+1`-prime and `4q+1`-prime alternatives were closed in `bb2aba2` by the displayed comparisons `B(q) − J(q+2) > 0` and `qConfigValue(q,4q+1) − J(q+2) > 0` (see the dated note above). This does not change the `exact` Lean-correspondence judgement, which concerns the Lean statement. The polynomial inequality of the proof sketch is inside `JOne` — WS3 display target. |
 | Theorem 11(2) — exactly one group attains `c(q)`; for `q ≥ 11` a single explicit family | `unique_maximiser_of_sgConditionStrict` (`GeneralQ/TiesComplete.lean:783`); the mod-3 valuation input `familyA_ne_sg_pair` (`:397`); packaged `generalQ_sharp_explicit`, `generalQ_sharp_explicit_of_le_1000` (`GeneralQ/Explicit.lean`) | exact | The "ℓ ≡ 2 mod 3" argument and the divisibility-by-exactly-9 valuation are the `padicValRat` machinery in `TiesComplete`. |
 | Theorem 11(3) — the `ℓ₁ ≤ kq − 2(k²−1)` criterion at `k ≥ 2`, `q ≥ 4k³`; one direction at `q ≥ 3k` | `familyB_wins_iff_all_index` (`GeneralQ/TransitionAllK.lean:400`); directions `sg_pair_gt_familyA_of_le` (`:324`, at `3k ≤ q`) and `sg_pair_lt_familyA_of_ge` (`:342`, at `4k³ ≤ q`) | exact | The substitution polynomials ("after substituting k = t+2 and q = 3k+s …") are inside the TransitionAllK certificates — WS3 display target. |
 | The second valuation argument — `P ≡ 2 mod 3` dividing `q⁴−q³+q²−q+1` separating families | `familyA_ne_familyB_of_phi10_prime` (`GeneralQ/TiesComplete.lean:656`) | exact | `phi10Nat q` is the cyclotomic factor. |
