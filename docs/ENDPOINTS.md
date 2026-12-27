@@ -80,8 +80,8 @@ Germain conjecture remains open), and every `piSG` endpoint is an upper bound. T
 | `ChenCountExponent2.chenCountExp2_lower` | Brief 95 (not stated in the paper) | none | current |
 | `ChenCount8.chenCount8_lower` | Brief 100 (not stated in the paper) | none | current |
 | `ChenCount1396.chenCount1396_lower` | Brief 102 (stated in paper v56 to v61 as Theorem 41) | none | superseded by `chenCount1394_lower` (Brief 116, paper v62's Theorem 41): same constant `K`, larger exponent `13/94`; `chenCount1394_le_chenCount1396` shows the `13/94` count is at most this one, so this statement is implied. Still proved, unchanged and unconditional |
-| `ChenCount1394.chenCount1394_lower` | Brief 116 (not stated in the paper) | none | current |
-| `ChenCount748.chenCount748_lower` | Brief 116 (not stated in the paper) | none | current |
+| `ChenCount1394.chenCount1394_lower` | Brief 116 (stated in paper v62 as Theorem 41) | none | current |
+| `ChenCount748.chenCount748_lower` | Brief 116 (mentioned in paper v62's remark after Theorem 41, not numbered) | none | current |
 | `ChenCount8b.chenCount8b_lower` | Brief 102 (not stated in the paper) | none | current |
 | `ChenCount311.chenCount311_lower_of` | Brief 110 (stated in paper v58 as Theorem 42) | `wellFactorableLevel_obligation` | superseded by `chenCount311_lower_of_bounded` (Brief 112): its premise `wellFactorableLevel_obligation` is false for every `θ` (`wellFactorableLevel_obligation_false`), so this theorem is vacuously true as stated; kept as a frozen record of the defect |
 | `ChenCount311Bounded.chenCount311_lower_of_bounded` | Brief 112 (not stated in the paper) | `wellFactorableLevelBounded_obligation` | current |

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Build the Lean library on a machine with little memory.
 #
-# The two Brief 116 grid files (SwitchedGrid1394, SwitchedGrid748) each need about 4.5 GB
-# for the elaborator, and Lake at the pinned version (5.0.0, Lean v4.36.0) has no option to
+# The two Brief 116 grid files (SwitchedGrid1394, SwitchedGrid748) each reach a peak
+# working set of about 6 GB (measured when compiled alone: 6.1 and 6.0 GB, Windows peak working
+# set; about 3.2 GB of that is the mapped mathlib .olean files every module loads, so the
+# modules' own part is about 3 GB), and Lake at the pinned version (5.0.0, Lean v4.36.0) has no option to
 # limit how many modules it builds at once (checked against `lake build --help` and the Lake
 # source in the toolchain: the only job-related field is a job counter). So this script builds
 # the heavy modules one at a time, each alone, and then builds everything else with an ordinary
