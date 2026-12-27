@@ -1,23 +1,23 @@
 # Math Atlas
 
-> **Track note (2026-12-23, gt-brief-01).** This repository (`maths2`, remote
-> `mapematics-gt`) is the **group-theory-paper track**, forked from
-> `mapematics` at master `c6721a0`. The Sophie Germain sieve track is a
-> **frozen snapshot** here: it continues in the upstream repository and is
-> never edited in this one. Conversely the group-theory development is
-> fossilised upstream: all group-theory work happens here. The mission of
-> this track is the paper *A sharp bound for sums of element orders in
-> non-nilpotent groups of odd order* — first closing its last honesty gap
-> (the two cited-but-unformalised dependencies of Corollary 2), then bringing
-> the expository proof sketches to specialist standard. This track's briefs
+> **Track note (2026-12-23, gt-brief-01; updated 2026-12-27, gt-brief-12).**
+> This repository (`maths2`, remote `mapematics-gt`) is the
+> **group-theory-paper track**, forked from `mapematics` at master `c6721a0`.
+> The Sophie Germain sieve track is a **frozen snapshot** here: it continues
+> in the upstream repository and is never edited in this one. Conversely the
+> group-theory development is fossilised upstream: all group-theory work
+> happens here. The mission of this track was the paper *A sharp bound for
+> sums of element orders in non-nilpotent groups of odd order* — first
+> closing its last honesty gap (the two cited-but-unformalised dependencies
+> of Corollary 2), then bringing the expository proof sketches to specialist
+> standard. **Both halves are complete as of `gt-brief-12`**; the per-brief
+> account is under "How the repository got here" below. This track's briefs
 > are `specs/gt-brief-*.md` with tags `gt-brief-NN`, a namespace disjoint
 > from the upstream `math-atlas-brief-*` series. Cross-pollination between
-> the two repositories is by manual cherry-pick only. gt-brief-01 extracted
-> both unformalised dependencies line by line into `docs/gt_dependencies.md`
-> and scoped the two proof briefs that close the gap (nothing is proved in
-> that brief; the extraction is paper-level scoping). The rest of this
-> README is the upstream snapshot and describes the shared history
-> accurately.
+> the two repositories is by manual cherry-pick only. The rest of this README
+> is the upstream snapshot and describes the shared history accurately;
+> where its "current status" speaks of the sieve, that is the frozen
+> snapshot.
 
 Math Atlas began as a concept-dependency-graph project: a Lean/mathlib
 ground-truth graph and textbook extraction graphs sharing one schema, aligned
@@ -35,13 +35,15 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 80**, the linear sieve, part 4: the constant
+The latest frozen brief of the fossilised sieve snapshot is **Brief 80**, the linear sieve, part 4: the constant
 `A = 2e^γ`, and the match with the registered closed forms. The proof of the
 linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 (Brief 78), the functions `𝔽`, `𝕗` (Brief 79) and the constant `2e^γ` with the
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
-pushed after independent review. The one-page
+pushed after independent review. (The group-theory track's own development
+is frozen at **`gt-brief-12`** — see the track note above and the gt-track
+record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -121,10 +123,31 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   proved from the explicit numerical inequality `τ(q) < c(q)`, where `c(q)` is
   the maximum over two explicit semidirect-product families. The group theory
   is therefore complete once that arithmetic input is available.
-- **Arithmetic input.** The sufficient index condition `(IC)` asks that the
-  least prime `p ≡ 1 (mod q)` satisfy `p ≤ (q−1)^2`. It is certified in Lean
-  through `q ≤ 10^4`; external computation extends the check through
-  `q ≤ 10^8`. Whether it holds for every prime `q ≥ 5` is open.
+- **Corollary 2 machine-checked.** The paper's headline corollary — every
+  group of odd order with `ψ′(G) > 85/301` is nilpotent — is assembled from
+  its machine-checked inputs as `hlmCorollary2Statement_proved`. No part of
+  it rests on a cited but unformalised input.
+- **The `7/11` theorem and the unscoped inequality.** Theorem 3, Theorem 1
+  and Proposition 2 of the exact-upper-bound paper (arXiv:1610.03669) are
+  machine-checked, and with them the inequality of Herzog–Longobardi–Maj for
+  **all** finite groups (`thm9Statement_proved`). The inequality content of
+  the variable-`q` papers beyond what the corollary consumes — Theorem A
+  part (2) at `q > 3` and Corollary B's uniform numerals — is also
+  machine-checked (`hlmTheoremAQGt3IneqStatement_proved`,
+  `hlmCorollaryBIneqStatement_proved`); the equality classifications at
+  `q > 3` are not, and nothing in the paper consumes them.
+- **Arithmetic input.** Two sufficient conditions are formalised. The index
+  condition `(IC)` — the least prime `p ≡ 1 (mod q)` is at most `(q−1)^2` —
+  is certified in Lean through `q ≤ 10^4` and by external computation through
+  `q ≤ 10^8`. The weaker second-family witness condition — some prime
+  `p ≤ q²/2` has a prime divisor `ℓ > q` of `p − 1` — is machine-checked as
+  an interface (`generalQ_sharp_of_largeFactorWitness`; the paper's
+  Proposition 9′ as `tau_lt_configMax_of_secondFamilyWitness`), certified by
+  exact computation for every prime `13 ≤ q ≤ 10^8`, and follows for every
+  sufficiently large `q` from published large-prime-factor theorems that are
+  **not** formalised here (explicitly for `q²/2 ≥ exp(exp(13.47))`). The
+  finite intermediate range is open. Whether `(IC)` itself holds for every
+  prime `q ≥ 5` is open, but it is no longer the route to the sharp bound.
 - The same development formalises the needed Amiri–Jafarian Amiri–Isaacs input,
   HLM Lemma 2.4, and the relevant structure theorem for groups with a cyclic
   subgroup of prime index, rather than treating them as black-box assumptions.
@@ -431,6 +454,65 @@ exact interface as unproved obligations (`docs/sg_character_large_sieve.md`). Br
 See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
+
+### The group-theory track: gt-briefs 01–12
+
+On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
+freezing the sieve track here at Brief 80 and taking over all group-theory
+work (the fossilization contract is in `AGENTS.md`). The mission had two
+halves: close the honesty gap of the paper's Corollary 2 — its two
+cited-but-unformalised inputs — and bring the paper's proof sketches to
+specialist standard. Both are complete; what remains open is arithmetic, and
+the paper says so.
+
+- **gt-brief-01** (extraction, nothing proved): fork verification, the
+  fossilization contract, and the line-by-line extraction of the two
+  unformalised dependencies of Corollary 2 into `docs/gt_dependencies.md`.
+- **gt-brief-02** machine-checked Herzog–Longobardi–Maj's second-maximal
+  inequality at odd `q` (`thm9StatementOdd_proved`), the input the proof of
+  Theorem A consumes at its opening step.
+- **gt-brief-03** machine-checked Theorem A part (1) at `q = 3`, both halves
+  — the `85/301` bound with its equality classification
+  (`hlmTheoremAQ3Statement_proved`). Every input Corollary 2 consumes was
+  then machine-checked in exactly the form the proof consumes it.
+- **gt-brief-04** assembled Corollary 2 itself
+  (`hlmCorollary2Statement_proved`). The honesty gap was closed.
+- **gt-brief-05** formalised outward: Theorem A part (2) at `q > 3`, the
+  inequality half, and Corollary B's uniform numerals `85/301` at `q = 3`
+  and `337/2101` at `q > 3`, plus the strong form of Bertrand's postulate
+  the variable-`q` pivot requires. The equality classifications at `q > 3`
+  were excluded as not self-contained.
+- **gt-brief-06** (extraction, nothing proved): the exact-upper-bound paper
+  arXiv:1610.03669 line by line into `docs/gt_711_extraction.md`.
+- **gt-brief-07** machine-checked the `7/11` theorem: Theorem 3 (the strict
+  `1/(q−1)` bound uniform in `q`), Theorem 1, Proposition 2 (attainment —
+  no equality classification exists in the source), and the unscoped
+  inequality for all finite groups (`thm9Statement_proved`).
+- **gt-brief-08** (docs-only): the gt-brief-07 review fixes.
+- **gt-brief-09** brought the paper to specialist standard: every proof
+  audited step by step against the Lean development and the cited sources
+  (`docs/gt_paper_audit.md`), the proof sketches expanded, and Lemma 6′
+  corrected with its missing "P cyclic" hypothesis. No Lean file touched.
+- **gt-brief-10** (extraction, nothing proved): Proposition 7 of
+  Herzog–Longobardi–Maj and the equality classifications at `q > 3` — what
+  they consume, what they cost (`3200–5200` lines), and the recommendation
+  to defer: nothing in the paper consumes them. The `2m` structure theorem
+  citation was verified against the opened source in passing.
+- **gt-brief-11** (verification and scoping, nothing proved): the
+  second-family witness observation — `c(q) > τ(q)` follows when some prime
+  `p ≤ q²/2` has a prime factor `ℓ > q` of `p − 1` — verified algebraically
+  and sharpened (the constant `2` for `q ≥ 13`), the large-prime-factor
+  literature extracted at the opened sources, and witnesses certified in
+  exact arithmetic for every prime `13 ≤ q ≤ 10^8`
+  (`docs/gt_tau_witness.md`, `scripts/gt_tau_witness.py`). Consequence:
+  the paper's "remaining obstacle" is a finite intermediate range of
+  arithmetic, not the least prime in an arithmetic progression.
+- **gt-brief-12** machine-checked the witness interface: the paper's
+  Proposition 9′ as `tau_lt_configMax_of_secondFamilyWitness`, the frontier
+  `generalQ_sharp_of_largeFactorWitness`, and the explicitly conditional
+  wrapper on the named unproved input `SecondFamilyWitnessesFrom` — the
+  uniform existence of witnesses, which follows in the literature from
+  cited large-prime-factor theorems and is not proved here.
 
 ## Licences and credits
 
