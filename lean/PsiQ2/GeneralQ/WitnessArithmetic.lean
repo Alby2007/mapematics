@@ -125,4 +125,20 @@ theorem tau_lt_sgConfigValue_of_witness {q ℓ p : ℕ}
   have htau_inv : tau q < 1 / (p : ℚ) := htau.trans_le hmid
   exact htau_inv.trans (hu.trans hsg)
 
+
+/-- Proposition 9′ for the second family, at the configuration-maximum
+interface: a second-family witness makes `tau q` smaller than every maximal
+configuration value. The witness is an explicit hypothesis; this theorem
+does not prove that one exists. -/
+theorem tau_lt_configMax_of_secondFamilyWitness {q : ℕ} {c : ℚ}
+    (hq : q.Prime) (h13 : 13 ≤ q)
+    (hc : IsConfigMax q c) (hw : HasSecondFamilyWitness q) :
+    tau q < c := by
+  rcases hw with ⟨ℓ, p, hℓ, hqℓ, hp, hdiv, hsize⟩
+  have hlt := tau_lt_sgConfigValue_of_witness hq h13 hℓ hqℓ hp hdiv hsize
+  have hconf : IsGeneralQConfigurationValue q (sgConfigValue ℓ p) := by
+    exact Or.inr ⟨ℓ, p, hℓ, hqℓ, hp, hdiv, rfl⟩
+  have hle : sgConfigValue ℓ p ≤ c := hc.2 _ hconf
+  exact hlt.trans_le hle
+
 end PsiQ2
