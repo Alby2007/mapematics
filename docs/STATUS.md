@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 110.
+Sophie Germain paper. It is a living document, current at Brief 110 (Brief 111 is records only; see below).
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -275,6 +275,13 @@ sums; none is a distribution estimate.
   `vConst·(2e^γ)/1600·X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime
   factor of `2p + 1` at least `X^{3/11}`. Not unconditional; the unconditional exponent is
   `13/96` (notes §65).
+  Brief 111 is records only (no Lean declaration added or changed): it freezes Job 1 and opens the
+  research programme on `H`. It finds that `wellFactorableLevel_obligation` is refutable as
+  encoded (`ε` is unrestricted; `docs/corrections.md`), so the theorems conditional on it are
+  vacuously true as stated until a corrected hypothesis is adopted; that the opened single-split
+  fixed-class theorems reach total levels `29/56` and `11/21`, below the `0.5795` that `H` asks
+  for; and that the class `−2̄` is not settled (notes §66). `H` is open and nothing here
+  discharges any of it.
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

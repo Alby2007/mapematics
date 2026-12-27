@@ -13952,7 +13952,7 @@ Brief 110 does not start it.
 
 ## §66 Brief 111: freezing Job 1 and opening the research programme on `H`
 
-**Conclusion (filled in at the freeze; see the end of §66.3).** Placeholder removed at WS5.
+**Conclusion.** Three answers, each with its source, and none a proof of `H`. **(1) Fixed class (§66.1): `H` as encoded is stronger than what the opened fixed-class theorems give.** `H` asks for arbitrary coefficients at one split with total level `0.5795`; the strongest opened single-split statements, BFI I Theorem 8 (p. 208) and Maynard I Theorem 1.1 (p. 3), reach `29/56 ≈ 0.518` and `11/21 ≈ 0.524`. The well-factorable theorems (`4/7`, `7/12`, `3/5`, `66/107`) are about a different class of weights and their proofs choose the split per piece. A separate defect, that the encoded `H` is false for every `θ` because `ε` is unrestricted, has the candidate correction C1 (`ε < θ`), consumed unchanged by the library at `ε = 1/2000`; the strength defect has candidates C2a and C2b, neither adopted. Whether a published theorem covers the sieve's own lower-bound weights at `0.5795` is **not settled**. **(2) The class `−2̄` (§66.2): not settled.** The Deshouillers–Iwaniec paper was opened (GDZ scan); Theorem 12 (p. 237) accepts arbitrary coefficients, and by our analysis the sign, the doubled modulus and the coefficient `2n` fit it, with the numerator kept small by `S(2̄m, n; q) = (−1)^m S(m, 2n; 2q)`; the even values of the smooth variable `d` do not fit as printed. The level obstruction of (1) comes first. **(3) Job 2 costing (§66.3):** about `40–100` briefs, dominated by the spectral input, very high uncertainty; the Maynard II and Lichtman 2309.08522 routes need no Deligne; the suggested first node is a records brief fixing the exact hypothesis, not Lean. The decision is Alby's. Job 1 (Briefs 105–110) is frozen; the `X^{3/11}` count stays conditional on `H`.
 
 *Everything in this section is a records result. No Lean declaration was added or changed, `H` is not proved, nothing here is evidence toward the Sophie Germain conjecture, and nothing is called new. "Shown in [source, page]" means the statement was opened at that page in this brief; "our analysis" means it is ours and is not from a source; "not settled" means neither.*
 
@@ -14226,8 +14226,8 @@ Alby's. Sizes are **our estimates**, with the band stated; none is from a source
   "Deligne"; Maynard II's inputs are DI Theorem 12 (Lemma 6.12), the Weil bound (Proposition 5.2,
   p. 4: "following quickly from the Weil bound"), the fundamental lemma and Heath-Brown's
   identity; Lichtman uses the exceptional-eigenvalue exponent `7/64` of Kim–Sarnak (Def. 1.6,
-  p. 4; the number is from the source text). Maynard I's text mentions Deligne seven times,
-  context not read in this brief. So **a route through BFI I / Maynard II / Lichtman 2309.08522
+  p. 4; the number is from the source text). Maynard I does use Deligne (its §20, Lemma 20.1, "Deligne bound", for the triple divisor
+  function in progressions; "we rely crucially on Deligne's results"). So **a route through BFI I / Maynard II / Lichtman 2309.08522
   needs no Deligne** (shown by the absence in those two texts), which removes the node §59.5
   called "out of reach" for that route.
 - *Which theorem a route would target.* §66.1: if the route is "fixed-class theorem for the
@@ -14265,7 +14265,7 @@ Alby's. Sizes are **our estimates**, with the band stated; none is from a source
 band), dominated by N4, with very high uncertainty. The band widens at the top rather than the
 bottom because two nodes that §59.5 treated as settled (the level-`0.5795` match, the class)
 are now recorded as unsettled. A route through **Maynard I only** (no `7/12` or `66/107`) cannot
-reach `0.5795` for the single-split form (`11/21`, §66.1).
+reach `0.5795` for the single-split form (`11/21`, §66.1), and it uses Deligne.
 
 **The first node one would build** (a suggestion; the decision is Alby's). Not N4. The
 questions §66.1 and §66.2 leave open are **statements, not proofs**: (a) a published theorem

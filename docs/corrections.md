@@ -597,3 +597,20 @@ by the reviewer and Alby.
 **Smaller wording points (paper v58, for the reviewer):** "weighted count of primes" in
 Hypothesis (WF<sub>θ</sub>) describes an unweighted count (only the main term is log-weighted);
 x is an integer in the Lean.
+
+## 2026-12-27 — Brief 111, second finding: `H` as encoded asks for more than the opened fixed-class theorems give
+
+**Finding.** Notes §66.1. Beyond the quantifier defect above, `wellFactorableLevel_obligation θ`
+is a bilinear-in-the-moduli statement at **one** split with **arbitrary** coefficients, at the
+effective level `θ − ε = 0.5795`. The opened single-split theorems, BFI I Theorem 8 (p. 208:
+`θ₁ + θ₂ < 29/56`) and Maynard I Theorem 1.1 (p. 3: total level at most `11/21`), stop at
+`0.518` and `0.524`. The well-factorable theorems (BFI I Theorem 10, `4/7`; Maynard II
+Theorems 1.1 and 1.2, `3/5` and `7/12`; Lichtman 2309.08522, `66/107`) concern weights
+factorable at every split, a different class, and their proofs choose the split per piece. The
+intended hypothesis, Iwaniec's remainder for **his own** coefficients at a split of the user's
+choice (Acta Arith. 37, Theorem 1, p. 309), is weaker than the encoded one; whether a published
+theorem covers those coefficients for the lower-bound weights at `0.5795` is not settled.
+
+**Not changed.** No library declaration, no paper text. Candidate corrections C1 (`ε < θ`) and
+C2a/C2b are in notes §66.1, labelled "not adopted"; the paper's Hypothesis (WF<sub>θ</sub>) is
+for the reviewer.
