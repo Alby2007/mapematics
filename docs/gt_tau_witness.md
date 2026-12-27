@@ -855,7 +855,156 @@ for the least prime in the progression `1 mod q`.
 
 ## 3. Witness computation
 
-_To be completed in Workstream 3._
+### 3.1 Script and certification method
+
+The computation is `scripts/gt_tau_witness.py`. It writes no output files. The
+two commands used here are
+
+```bash
+python scripts/gt_tau_witness.py --limit 100000000
+python scripts/gt_tau_witness.py --no-range --reviewer-points
+```
+
+The script uses the sharper constant `C = 2` of Lemma W₂. Its natural search
+is exactly the one suggested in the brief: start with `ℓ = nextprime(q)`, try
+
+```text
+p = 2jℓ + 1      (j = 1,2,...)
+```
+
+while `2p ≤ q²`, and fall back to the next prime `ℓ` if necessary. Every
+reported witness is then certified in exact rational arithmetic:
+
+- `ℓ` and `p` are prime;
+- `q < ℓ`;
+- `ℓ ∣ p - 1` (by construction and checked again);
+- `2p ≤ q²`;
+- `sgConfigValue ℓ p > tau q`, using `Fraction` objects and the formulas read
+  from `GeneralQ/Main.lean` and `GeneralQ/TauArithmetic.lean`.
+
+Primality is tested by the deterministic Miller-Rabin base set
+
+```text
+[2, 325, 9375, 28178, 450775, 9780504, 1795265022],
+```
+
+which is exact for integers below `2⁶⁴`. Every integer tested in this work is
+below that bound; for the main range `q ≤ 10⁸`, the size constraint alone
+gives `p ≤ 5 × 10¹⁵ < 2⁶⁴`. This is not a probabilistic certification.
+
+### 3.2 Main range result
+
+The full command output was:
+
+```text
+range report
+  primes q with 13 <= q <= 100000000: 5761450
+  exact-certified witnesses: 5761450
+  failures: 0 []
+  worst j: q=73342091 ell=73342163 j=142 p=20829174293 ell_tries=1 exact_ok=True
+  most ell tries: q=13 ell=23 j=1 p=47 ell_tries=3 exact_ok=True
+  last q: q=99999989 ell=100000007 j=9 p=1800000127 ell_tries=1 exact_ok=True
+  candidate primality tests: 57396703
+  runtime_seconds: 324.397
+```
+
+The machine line was
+Windows 11, Python 3.14.0, AMD64 Family 25 Model 97 Stepping 2, 12 logical
+CPUs; the script is single-process. Thus:
+
+- range: every prime `13 ≤ q ≤ 100,000,000`;
+- number of primes: **5,761,450**;
+- exact-certified witnesses: **5,761,450**;
+- failures within the search budget: **none**;
+- worst `j`: **142**, at `q = 73,342,091`, with
+  `(ℓ,p) = (73,342,163, 20,829,174,293)`;
+- largest number of distinct `ℓ` values tried: **3**, occurring at the small
+  boundary case `q = 13`;
+- candidate primality tests: **57,396,703**;
+- runtime: **324.397 seconds**.
+
+A failure would have been information about the search budget, not a proof of
+nonexistence; there were no failures. The computation does not prove anything
+about any individual `q > 10⁸`, and it is not part of the Lean development.
+
+The natural-search witnesses are generally much smaller than the outer bound
+`q²/2`: `p` is of order a small multiple of `q` times the index `j`, not of
+order `q²`. That is why the computation is cheap. The worst case is therefore
+best reported by the index `j`, not by closeness to `q²/2`.
+
+### 3.3 The reviewer's five data points
+
+The brief did not record the reviewer's exact pairs, only their scale. The
+script reconstructs independent pairs at that scale by the large-`ℓ` device
+
+```text
+ℓ ≈ q²/12,     p = 2ℓ + 1 ≈ q²/6.
+```
+
+It scans forward through primes `ℓ` until `p` is prime, then performs the same
+exact certification. The output was:
+
+| `q` | reconstructed `(ℓ,p)` | `p/q²` | `value·q²` | `tau(q)·q²` | exact |
+|---:|---|---:|---:|---:|---|
+| 101 | `(911, 1823)` | 0.178707969807 | 5.611089120175 | 1.995678533691 | yes |
+| 1009 | `(85049, 170099)` | 0.167078061569 | 5.985402186688 | 1.999510836156 | yes |
+| 10007 | `(8345171, 16690343)` | 0.166670010317 | 5.999881428405 | 1.999950099876 | yes |
+| 100003 | `(833384003, 1666768007)` | 0.166666800542 | 5.999995198492 | 1.999995000800 | yes |
+| 1000000 | `(83333333483, 166666666967)` | 0.166666666967 | 5.999999989368 | 1.999999500007 | yes, formal |
+
+The last row is formal algebra only: `10⁶` is composite, so it is not an
+instance of the prime-`q` theorem. The script prints `q_prime=False` for that
+row. The first row is less close to `q²/6` than the later ones, but still has
+the same scale and an exact certified inequality. For the four larger prime
+values, the reconstruction is extremely close to the reviewer's reported
+`p ≈ q²/6`, `value·q² ≈ 6`, `tau(q)q² ≈ 2`. Thus the reviewer's numerical
+evidence is independently confirmed in substance. Since the exact pairs were
+not in the brief, identity with the reviewer's original pairs is not claimed.
+
+For contrast, the natural small-`ℓ` first witnesses at these five values are
+
+```text
+q = 101:     (ℓ,p,j) = (103, 619, 3)
+q = 1009:    (ℓ,p,j) = (1013, 2027, 1)
+q = 10007:   (ℓ,p,j) = (10009, 40037, 2)
+q = 100003:  (ℓ,p,j) = (100019, 1800343, 9)
+q = 1000000: (ℓ,p,j) = (1000003, 36000109, 18)    [formal]
+```
+
+These have much smaller `p` and much larger margins, but they are not at the
+reviewer's illustrative `p ≈ q²/6` scale.
+
+### 3.4 Feasible cap and comparison with the analytic threshold
+
+The demonstrated cap in this brief is `q ≤ 10⁸`, exactly certified in about
+5.4 minutes. Nothing in the algorithm suggests a mathematical obstruction to
+pushing somewhat farther; the limiting resources are the odd-only sieve memory
+and serial Miller-Rabin time. A move to `10⁹` was not run and is not needed:
+even optimistic extrapolation does not change the comparison with the analytic
+threshold.
+
+The explicit Akbary-Hambrook threshold from Section 2 is
+
+```text
+q₁ ≈ sqrt(2 exp(exp(13.47))) ≈ 5.6048 × 10^153709,
+```
+
+a number with about `153710` decimal digits. The computed range `10⁸` and
+`q₁` are not merely separated by a large factor in the ordinary computational
+sense; they are separated by more than `153700` decimal digits. No per-`q`
+enumeration program can bridge that interval. Consequently the computation
+and the explicit analytic theorem do **not** combine into a theorem for every
+prime `q`. They establish two ends of a finite-but-astronomical gap:
+
+```text
+13 ≤ q ≤ 10⁸             exact per-`q` witnesses computed here;
+q ≥ q₁                   witnesses guaranteed by Akbary-Hambrook + Lemma W₂;
+10⁸ < q < q₁             not covered by either computation or the explicit theorem.
+```
+
+The ineffective Fouvry theorem covers the tail in the all-but-finitely-many
+sense but gives no explicit location for the tail, so it does not shrink the
+uncertified intermediate interval in any computable way.
 
 ## 4. Lean-side scoping and cost
 
