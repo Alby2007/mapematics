@@ -1134,3 +1134,688 @@ reuses strong external facts, while the narrower odd-`q` consumption admits a
 shorter route through machinery already formalized for Proposition 6. Any
 formalisation plan should therefore decompose the **scoped equality theorem**,
 not the paper's proof verbatim.
+
+## 3. The consumption side in [5]: Proposition E and Corollary B at `q > 3`
+
+### 3.1 Exact statements and notation
+
+All page references in this section are to arXiv:1905.12291v1, whose relevant
+pages were re-opened as rendered images: Theorem A and Corollary B on pp. 4–5,
+Proposition E on p. 5, and the `q > 3` equality proof on pp. 12–13.
+
+**Proposition E(2) [5, p. 5, verbatim].** *If `q > 3` and if `p` denotes the
+smallest prime bigger than `q`, then*
+
+```
+ψ(G)/ψ(C_n) = (p⁴+p³−p²+1)/(p⁵+1)
+```
+
+*if and only if `n = qp²m₁` with `(m₁,p!) = 1` and
+`G = C_q × C_p × C_p × C_{m₁}`.*
+
+Here `|G| = n = qm`, `q` is the smallest prime divisor of `n`, and
+`(m,q) = 1`; thus `q` exactly divides `n`. In project notation `p` is exactly
+`q.nextPrime`, and the ratio is `hlmF (q.nextPrime : ℚ)`. Since `q` is an odd
+prime with `q > 3`, actually `q ≥ 5` and hence `p ≥ 7`.
+
+**Theorem A(2), equality half [5, p. 4].** Theorem A is the conjunction of
+Proposition D (the inequality) and Proposition E (the equality
+classification). Its equality half is therefore exactly the Proposition-E
+statement above; there is no additional proof.
+
+**Corollary B(2), equality case [5, pp. 4, 13].** Under the same hypotheses,
+the uniform inequality is
+
+```
+ψ(G)/ψ(C_n) ≤ 337/2101,
+```
+
+with equality iff
+
+```
+q = 5,   n = 5·7²·m₁,   (m₁,7!) = 1,
+G = C₅ × C₇ × C₇ × C_{m₁}.
+```
+
+This is the monotone specialization of Theorem A(2): `p ≥ 7`,
+`f(p) ≤ f(7) = 337/2101`, equality in the uniform numeral forces `p = 7`,
+hence `q = 5`, and then Proposition E classifies the group.
+
+Two printed defects in the proof on p. 13 must be recorded. First, the paper
+writes `p₁` for the least prime congruent to `1 mod q`, although Proposition
+2.2 defines it as `q₁`; this is a notation typo. Second, it cites
+“Proposition 2.2(1)” for `g_q(q₁) < f(p)` in the `q > 3` proof, but part (1)
+is the numerical `q = 3` statement; the intended and correct citation is
+unambiguously **Proposition 2.2(2)**. Thus the mathematical step closes, but
+not literally by the printed part number. This is a citation typo, not a gap
+in the underlying comparison.
+
+### 3.2 Eq.0 — construction direction [5, p. 12]
+
+If `G = C_k × C_q × C_p × C_p` with `(k,p!) = 1`, the printed computation is
+
+```
+ψ(G) = ψ(C_k)ψ(C_q)ψ(C_p × C_p)
+     = ψ(C_k)ψ(C_q) · (p⁴+p³−p²+1)/(p+1),
+ψ(G)/ψ(|G|)
+     = ((p⁴+p³−p²+1)/(p+1)) · 1/ψ(C_{p²})
+     = (p⁴+p³−p²+1)/(p⁵+1).
+```
+
+Expanded:
+
+1. `(k,p!) = 1` makes all four direct factors pairwise coprime in the
+   product order `k q p²`, so coprime multiplicativity applies iteratively.
+2. Every nonidentity element of `C_p × C_p` has order `p`, hence
+   `ψ(C_p×C_p) = (p²−1)p+1 = p³−p+1`. Exact algebra confirms
+   `(p³−p+1)(p+1) = p⁴+p³−p²+1`.
+3. `ψ(C_{p²}) = (p⁵+1)/(p+1)`, and the cyclic factors `C_k`, `C_q` cancel
+   against the corresponding factors of `ψ(C_n)`.
+
+`[machine status: coprime product machinery is machine-checked as
+psi_prod_of_coprime, psiRatio_prod_of_coprime and psiRatio_of_cyclic;
+psiC_prime_pow/psiC_prime_pow_rat_closed give the cyclic prime-power factor.
+The internal variable-prime pair count psi_zpower_pair_eq_hlm is close reuse,
+but there is no packaged external numeral psi (cyclicZMod p × cyclicZMod p) =
+(p²−1)p+1, no target extremal predicate, and no construction endpoint for
+C_q × C_p × C_p × C_k. This is a packaging gap, not an external mathematical
+input.]`
+
+### 3.3 Opening of the only-if proof and Eq.1 — the sole consumption of [4]'s equality classification [5, p. 12]
+
+Suppose `q > 3`, `|G| = n = qm`, `(m,q) = 1`, and
+`psiRatio G = hlmF p` with `p = q.nextPrime`. Since `f(p) < 1`, `G` is
+non-cyclic. The exact-division Burnside decomposition gives
+
+```
+G = M ⋊ C,   C ≅ C_q,   q ∤ |M|.
+```
+
+Let `r` be the least prime divisor of `|M|`. Since every prime divisor of
+`|M|` is `> q` and `p` is the smallest such prime, `r ≥ p`.
+
+`[machine status: burnside_smallest_prime_exact in General/HLMStructuralGlue.lean
+is exactly the machine-checked exact-division decomposition. The deduction
+r ≥ q.nextPrime is implemented inside hlm_qgt3_complement_nonnormal in
+General/HLMPropositionDQgt3.lean but not exported as a standalone lemma.
+hlmF_lt_one remains an elementary unpackaged certificate.]`
+
+#### Eq.1, direct-product case: `C` normal
+
+If `C` is normal, normality of both factors plus disjointness makes the
+product direct:
+
+```
+G = M × C,
+```
+
+so `psiRatio G = psiRatio M`, and `M` is non-cyclic. Since `M` has odd order
+and least prime divisor `r`, Theorem 9 gives
+
+```
+psiRatio M ≤ f(r) ≤ f(p).
+```
+
+But `psiRatio M = psiRatio G = f(p)`, so equality must hold throughout. In
+particular `r = p`; this inference uses **strict** decrease of `f`, not just
+the non-strict `f(r) ≤ f(p)`. Then
+
+```
+psiRatio M = f(r),
+```
+
+and Theorem 9's equality classification — Proposition 7 of [4], at least
+prime `r = p` — gives
+
+```
+M = C_p × C_p × C_k,   (k,p!) = 1.
+```
+
+Multiplying back by `C ≅ C_q` gives
+
+```
+G = C_q × C_p × C_p × C_k,
+```
+
+as required.
+
+This is the **only** consumption of the equality classification of [4] in
+Proposition E at `q > 3`. The instance is narrower than the general theorem:
+the Proposition-7 prime is `r = p`, where `p` is the next prime after an odd
+prime `q ≥ 5`; hence the instance can be scoped to odd prime `p ≥ 7`. The
+coprimality form is exactly `(k,p!) = 1`.
+
+`[machine status: the direct-product recognition and ratio collapse are
+machine-checked inside hlm_qgt3_complement_nonnormal, using
+mulEquivProdOfCentralisingComplement, psiRatio_prod_of_coprime and
+psiRatio_of_cyclic; thm9StatementOdd_proved supplies the inequality for M;
+hlmF_le_of_le supplies only non-strict monotonicity. Missing: strict decrease
+hlmF r < hlmF p for p < r; any machine-checked Proposition-7 equality
+classification; the target extremal-shape reassembly. The first is a small
+arithmetic strengthening because the step difference underlying
+hlmF_succ_le_rat is strict; the second is the main input costed in this
+document.]`
+
+### 3.4 Eq.2 — averaging when `C` is not normal [5, p. 12]
+
+Now suppose `C` is not normal. Let `p₂` be the largest prime divisor of
+`|G|` and `P` a Sylow `p₂`-subgroup. Lemma 2.3(4) gives the cyclic lower
+bound, so the equality assumption yields
+
+```
+ψ(G) = f(p)ψ(|G|) ≥ f(p)q/(p₂+1) · n².
+```
+
+The paper concludes that some `x ∈ G` satisfies
+
+```
+o(x) > f(p)q/(p₂+1) · n,
+[G : ⟨x⟩] < (p₂+1)/(f(p)q).
+```
+
+As in Proposition 7, strict averaging is compressed in the source. Here the
+machine-checked `q = 3` equality development already uses the more robust
+weak form: non-strict averaging gives some `x` with order at least the mean;
+the final arithmetic comparison is strict, so the resulting index bound is
+still strict. That is the correct equality-facing architecture.
+
+The remaining printed chain is:
+
+1. strong Bertrand: `p ≤ 2q − 3`, hence `q ≥ (p+3)/2`;
+2. `f(p) > 1/p`; exact algebra gives
+
+   ```
+   f(p) − 1/p = (p−1)(p+1)(p²−p+1) /
+                  (p(p+1)(p⁴−p³+p²−p+1)) > 0;
+   ```
+
+3. hence `f(p)q > (p+3)/(2p)` and
+
+   ```
+   [G:⟨x⟩] < 2p(p₂+1)/(p+3) < 2p₂,
+   ```
+
+   since `p(p₂+1) < p₂(p+3)` is exactly `p < 3p₂`.
+
+`[machine status: the strict-violation version is already machine-checked as
+hlm_qgt3_averaging in General/HLMPropositionDQgt3.lean; it includes the
+Bertrand and polynomial chain. The equality-facing weak architecture exists
+only in the specialised q = 3 numeral as hlm_q3_averaging_weak in
+General/HLMPropositionE.lean. There is no variable-q weak/equality averaging
+endpoint. Strong Bertrand and the next-prime layer are machine-checked as
+nextPrime_add_two_le in General/StrongBertrand.lean and
+nextPrime_le_two_mul_sub_three in General/HLMVariableArithmetic.lean;
+hlm_one_lt_hlmF_mul is exactly f(p) > 1/p in multiplicative form.]`
+
+### 3.5 Eq.3 — `p₂` does not divide the index [5, pp. 12–13]
+
+If `p₂ ∤ [G:⟨x⟩]`, then `⟨x⟩` contains a cyclic Sylow `p₂`-subgroup and the
+small-index Sylow argument makes `P` a normal cyclic Sylow subgroup. The
+paper says “as shown in the proof of Proposition D”.
+
+`[machine status: exists_normal_cyclic_sylow_of_small_index in
+General/SylowSmallIndex.lean is exactly this machine-checked input at the
+< 2p₂ odd-order bound.]`
+
+#### 3.5.1 Equality descent to `G/P`
+
+AAI's factor bound gives
+
+```
+ψ(P)ψ(G/P) ≥ ψ(G) = f(p)ψ(P)ψ(C_|G/P|),
+```
+
+hence
+
+```
+ψ(G/P) ≥ f(p)ψ(C_|G/P|),
+```
+
+and if equality holds at the quotient, then the first inequality was equality,
+so `P` is central.
+
+The quotient still has exact-division shape `|G/P| = qm₁`, `(m₁,q) = 1`, and
+is smaller than `G`.
+
+`[machine status: psi_sylow_factor_bound is exactly AAI with equality iff
+central; psiC_mul_coprime carries the cyclic factorisation; the quotient shape
+is machine-checked as hlm_quotient_shape_q in General/HLMStructuralGlueQ.lean.
+The equality-inheritance package exists only in q = 3 numeral form as
+hlm_q3_quotient_inherits_eq. There is no variable-c/variable-q equality-
+inheritance declaration.]`
+
+#### 3.5.2 Non-cyclic quotient: induction succeeds
+
+If `G/P` is non-cyclic, Proposition D at `q > 3` gives the opposite
+inequality, so the weak comparison is an equality:
+
+```
+psiRatio (G/P) = f(p).
+```
+
+Then `P` is central, `G = P × F` with `F ≅ G/P`, and the induction hypothesis
+classifies the quotient:
+
+```
+G/P = C_q × C_p × C_p × C_{k₁},   (k₁,p!) = 1.
+```
+
+Here `p₂ > p`: already `p₂ ≥ p`, while `p₂ = p` is impossible in this
+successful branch because the induction-classified quotient still has `p²`
+dividing its order even though a Sylow `p₂`-subgroup has been quotiented out.
+Since `P` is a `p₂`-group with `p₂ > p`, `|P|` is coprime both to `k₁` and
+to `p!`; the cyclic coprime product of `P` with `C_{k₁}` absorbs `P` into the
+cyclic tail:
+
+```
+G = C_q × C_p × C_p × C_{k₁|P|},   (k₁|P|,p!) = 1.
+```
+
+`[machine status: hlm_propD_qgt3 is machine-checked and is exactly the
+Proposition-D inequality needed here. The strong-cardinality induction
+architectures exist in both hlm_propD_qgt3_aux and the equality analogue at
+q = 3, hlm_propE_q3_aux. The q = 3 proof also contains a machine-checked
+absorption pattern step4a_eq_primePrime for a different semidirect extremal
+shape. The present direct-product target has no predicate/endpoints, and the
+absorption of a central cyclic Sylow prime power into a cyclic coprime tail
+has only generic components — mulEquivProdOfCentralisingComplement,
+Group.isCyclic_prod_iff and mulEquivOfCyclicCardEq — not a packaged theorem.]`
+
+#### 3.5.3 Cyclic quotient: strict obstruction
+
+If `G/P` is cyclic, write `G = P ⋊ F` with `F ≅ G/P` cyclic. Since `q`
+divides `|F|` and `C` is not normal, the complement-normalisation chain
+forces the Sylow-`q` action to be nontrivial; more precisely `q` does not
+divide `|C_F(P)|`. The fixed-point-free alternative then forces a faithful
+order-`q` action, so
+
+```
+p₂ ≡ 1 (mod q).
+```
+
+Since both `p₂` and `q` are odd, `p₂ ≥ 2q+1`. Lemma 2.5 and monotonicity of
+`g_q` give
+
+```
+psiRatio G ≤ g_q(p₂) ≤ g_q(q₁),
+```
+
+where `q₁` is the least prime congruent to `1 mod q`; the printed page uses
+`p₁` by typo. Proposition 2.2(2) gives the strict pivot
+
+```
+g_q(q₁) < f(p),
+```
+
+contradicting `psiRatio G = f(p)`. Thus the cyclic-quotient branch cannot
+occur in the equality proof.
+
+`[machine status: almost every input is already machine-checked:
+sylow_genPrime_nonnormal_forces_coprime_action,
+hlm_modular_deduction_q, hlm_lemma25 (including equality propagation),
+hlmGQ_le_of_le, and the assembled strict pivot prop22_chain. In fact
+hlm_qgt3_sylow_endgame already assembles exactly this contradiction in the
+strict-violation proof. What is missing is only the equality-facing invocation
+and quotient-case packaging, not new mathematics.]`
+
+### 3.6 Eq.4 — `p₂` divides the index [5, p. 13]
+
+Since `[G:⟨x⟩] < 2p₂` and `p₂` divides it, the index is exactly `p₂`.
+Theorem 3.1 of the `2m` paper (the project's T4) gives `G = P ⋊ F` with `P`
+a normal Sylow `p₂`-subgroup, `F` cyclic, and one of:
+
+1. `P` cyclic;
+2. `G` nilpotent;
+3. the exceptional `(⟨a⟩×⟨b⟩) ⋊ ⟨y⟩` configuration.
+
+In case (1), `G/P ≅ F` is cyclic, so the strict obstruction of §3.5.3
+applies verbatim. In case (2), every Sylow subgroup is normal, contradicting
+non-normality of `C`. In case (3), Lemma 2.4 and Theorem 9 give
+
+```
+ψ(G) < ψ(⟨a⟩×⟨b⟩)ψ(⟨y⟩)
+     ≤ f(p₂)ψ(|G|)
+     ≤ f(p)ψ(|G|)
+     = ψ(G),
+```
+
+a contradiction.
+
+`[machine status: thm31Statement_proved is machine-checked in
+General/PrimeIndex.lean. The exceptional-case strict comparison is
+machine-checked parametrically as psiRatio_lt_of_primeIndexCase3_param in
+Parametric/Bounds.lean and is already consumed at variable q in
+hlm_qgt3_prime_index_branch. Nilpotence gives normality of Sylow subgroups
+through existing typeclass machinery. Missing is the equality-facing branch
+assembly and the fact that case (1) feeds the equality-facing cyclic-quotient
+obstruction rather than the strict-violation endgame.]`
+
+### 3.7 Corollary B(2)'s equality case [5, pp. 4, 13]
+
+The uniform proof first applies Theorem A(2):
+
+```
+psiRatio G ≤ f(p),
+```
+
+where `q ≥ 5` and `p = q.nextPrime ≥ 7`. Strict decrease of `f` gives
+`f(p) ≤ f(7) = 337/2101`, with strict inequality if `p > 7`. Therefore, if
+the uniform equality `psiRatio G = 337/2101` holds, necessarily `p = 7`. The
+only prime `q > 3` whose next prime is `7` is `q = 5`. Proposition E(2) then
+gives exactly
+
+```
+n = 5·7²·m₁,   (m₁,7!) = 1,
+G = C₅ × C₇ × C₇ × C_{m₁}.
+```
+
+Conversely this family attains `f(7) = 337/2101` by Eq.0.
+
+`[machine status: hlmF_seven is machine-checked, and the uniform inequality
+endpoint hlmCorollaryBIneqStatement_proved is already proved in
+General/HLMCorollaryB.lean using hlmTheoremAQGt3IneqStatement_proved and
+hlmF_le_of_le. The equality case additionally needs strict decrease of f,
+the q = 5/p = 7 numeral logic, the missing Proposition-E equality endpoint,
+and a formal extremal-shape predicate. No Corollary-B equality statement or
+proof exists.]`
+
+### 3.8 Exact answer to the brief's consumption-shape questions
+
+1. **Which instance of Proposition 7 is consumed?** Not the bare prime `q` of
+   Theorem A. It is the least prime `r` of the Burnside kernel `M`, forced to
+   equal `p = q.nextPrime`. Since `q > 3` is prime, `q ≥ 5` and the consumed
+   Proposition-7 prime can be scoped to `p ≥ 7`.
+2. **Which coprimality typography?** Exactly `(k,p!) = 1` in Theorem 9 /
+   Proposition 7. The `(k,q) = 1` shorthand of [4]'s abstract is not the form
+   consumed.
+3. **Which parts of Proposition 7 are needed?** Only odd-prime instances.
+   Case A, the order-`8` computation, the `2^a3^b` analysis, and all `q = 2`
+   endgames are unused. Moreover, as shown in §2, neither external citation is
+   needed in this scope: Shen–Chen–Wu is bypassed by the strict prime-power
+   coset certificate, and the `2m` maximality lemma is bypassed by properness
+   of the centralizer.
+4. **Where exactly is it consumed?** Only Eq.1, the direct-product case in
+   which the Burnside order-`q` complement `C` is normal. The rest of
+   Proposition E uses Proposition D, T4, Lemma 2.5, Proposition 2.2 and
+   induction, but not Proposition 7 again.
+
+
+### 3.9 WS4 item 4 — what is possible without Proposition 7?
+
+The verbatim proof's successful non-cyclic-quotient branch appears to make
+Proposition E inseparable from Proposition 7 only through Eq.1. Re-examining
+the branch structure gives a sharper and useful isolation statement.
+
+#### A normalization reduction that does not use Proposition 7
+
+Consider the weaker statement
+
+```
+N(H): if q > 3 exactly divides |H| and psiRatio H = f(nextPrime q),
+      then the order-q Burnside/Sylow factor of H is normal.
+```
+
+This has a strong-induction proof sketch that never invokes the equality
+classification of Theorem 9/Proposition 7:
+
+1. Burnside-decompose `H = M ⋊ C` with `C` of order `q`. If `C` is normal,
+   there is nothing to prove; suppose it is not.
+2. Run Eq.2 averaging. In the small-index branch, let `P` be the normal
+   cyclic Sylow `p₂`-subgroup. Equality descent makes `Q = H/P` inherit the
+   weak comparison.
+3. If `Q` is cyclic, the cyclic-complement obstruction of Eq.3 gives a strict
+   contradiction, using only Lemma 2.5 and Proposition 2.2.
+4. If `Q` is non-cyclic, Proposition D upgrades the weak comparison to
+   equality. AAI equality propagation makes `P` central. Since `Q` is smaller
+   and has the same exact-division shape, the induction hypothesis `N(Q)`
+   says that its order-`q` Sylow subgroup is normal.
+5. The image of `C` in `Q` is such an order-`q` Sylow subgroup. Its preimage
+   in `H` is `PC`, hence `PC` is normal. Since `P` is central, `PC` is the
+   direct product of a `p₂`-group and the order-`q` group `C`; therefore `C`
+   is the unique, hence characteristic, Sylow `q`-subgroup of `PC`. A
+   characteristic subgroup of a normal subgroup is normal in `H`, so `C` is
+   normal — contradicting the initial assumption.
+6. In the prime-index branch, the cyclic-`P` case reduces to the same cyclic
+   quotient obstruction, nilpotence already makes `C` normal, and the
+   exceptional T4 case is strictly impossible.
+
+Thus normalization is not merely a corollary of the full equality
+classification; it is a genuine intermediate theorem with independent content.
+Equivalently, Proposition D's inequality can be strengthened in the
+non-normal-complement case:
+
+```
+if the order-q Burnside factor is not normal, then psiRatio H < f(nextPrime q).
+```
+
+This is a paper-level sketch, not yet a machine-checked theorem. Its heavy
+inputs (`hlm_propD_qgt3`, T4, Lemma 2.5, `prop22_chain`, AAI equality
+propagation and the small-index Sylow machinery) are present; its missing
+interfaces are exactly the variable-`q` weak averaging and variable-ratio
+equality-inheritance packages plus normality/characteristic-subgroup glue.
+
+#### Consequences for the decomposition
+
+Once `N(H)` is available, the equality classification proof becomes much
+shorter than the printed induction:
+
+1. `H = M × C_q` and `psiRatio M = psiRatio H = f(p)`;
+2. Theorem 9 and strict monotonicity force `minFac |M| = p`;
+3. Proposition 7 at the single prime `p` classifies `M`.
+
+The paper's successful non-cyclic-quotient reassembly branch — absorbing the
+central Sylow `p₂`-factor into a cyclic coprime tail — is then unnecessary.
+It is needed only for a verbatim reconstruction of the printed proof, not for
+the narrower formal target. This does **not** remove Proposition 7: Eq.1 is
+still the mathematical classification input. It removes most of the
+Proposition-E induction/absorption cost around it.
+
+#### Honest partial statements
+
+There are therefore three distinct options:
+
+1. **Unconditional partial reduction.** Prove the normalization/strictness
+   statement above under an honest auxiliary name. This has real content and
+   does not burn the final Proposition-E name, but it is not itself an
+   equality classification.
+2. **Conditional full assembly.** Introduce the scoped Proposition-7 equality
+   classification as an explicitly named `Prop` hypothesis and prove the full
+   Proposition-E/Theorem-A/Corollary-B endpoints conditionally. This follows
+   the repository's conditional-input discipline and reserves the
+   unconditional names. It is honest, but the payoff is limited until the
+   input is discharged.
+3. **No partial public endpoint.** Keep all of the above as private/internal
+   lemmas and expose only the final unconditional equality classifications.
+   This is the cleanest bibliographic interface but delays all visible payoff.
+
+The gt-brief-05 reviewer was right to forbid calling a partial branch-assemblage
+“Proposition E”: the construction and obstruction branches alone are not the
+`iff`. But that verdict does not rule out the honestly named normalization
+reduction or a conditional theorem with the Proposition-7 input explicit.
+
+## 4. Machine-checked reuse inventory, checked against the current tree
+
+This inventory was compiled by grepping and reading the current Lean tree after
+the gt-brief-09 state. It distinguishes three classes: exact machine-checked
+carriers, near misses whose proof objects are reusable only after refactoring,
+and missing endpoints. No claim here is based on the older dependency document
+alone; where that document was consulted, the declaration was re-grepped.
+
+### 4.1 Exact machine-checked carriers relevant to Proposition E at `q > 3`
+
+| consumption step | machine-checked declaration | assessment |
+|---|---|---|
+| exact-division Burnside decomposition `G = M ⋊ C`, `C` of order `q` | `burnside_smallest_prime_exact` (`General/HLMStructuralGlue.lean`) | exact |
+| coprime direct-product multiplicativity | `psi_prod_of_coprime`, `psiRatio_prod_of_coprime` (`General/EqualityTools.lean`) | exact |
+| cyclic ratio triviality | `psiRatio_of_cyclic` (`General/EqualityTools.lean`) | exact |
+| direct-product recognition from a centralising complement | `mulEquivProdOfCentralisingComplement` (`General/CoprimeActions.lean`) | exact |
+| cyclic coprime product recognition | mathlib `Group.isCyclic_prod_iff`, project `mulEquivOfCyclicCardEq` | exact components |
+| Theorem 9 odd-order inequality for `M` | `thm9StatementOdd_proved` (`General/HLMOddDescent.lean`); unscoped form `thm9Statement_proved` (`General/Thm9Assembly.lean`) | exact inequality input |
+| non-strict integer monotonicity of `f` | `hlmF_le_of_le` (`General/HLMVariableArithmetic.lean`) | exact but insufficient where equality forces equality of arguments |
+| `f(p) > 1/p` | `hlm_one_lt_hlmF_mul` (`General/HLMPropositionDQgt3.lean`) | exact multiplicative form |
+| next-prime basic interface | `nextPrime_prime`, `lt_nextPrime`, `nextPrime_le_of_prime_lt` (`General/NextPrime.lean`) | exact |
+| strong Bertrand bound | `nextPrime_add_two_le` (`General/StrongBertrand.lean`) | exact |
+| parity improvement `p ≤ 2q−3` | `nextPrime_le_two_mul_sub_three` (`General/HLMVariableArithmetic.lean`) | exact |
+| Proposition 2.2(2) assembled pivot | `prop22_chain` (`General/HLMVariableArithmetic.lean`) | exact: `g_q(p₂) < f(nextPrime q)` when `p₂ ≥ 2q+1` |
+| strict-violation averaging at variable `q` | `hlm_qgt3_averaging` (`General/HLMPropositionDQgt3.lean`) | mathematically exact chain, wrong logical interface for equality |
+| normal cyclic Sylow at small index | `exists_normal_cyclic_sylow_of_small_index` (`General/SylowSmallIndex.lean`) | exact |
+| AAI factor bound with equality iff central | `psi_sylow_factor_bound`, `psi_le_mul_complement_and_eq_iff_centralizer` (`General/CyclicMaximality.lean`) | exact |
+| quotient exact-division shape | `hlm_quotient_shape_q` (`General/HLMStructuralGlueQ.lean`) | exact |
+| Proposition D at `q > 3` | `hlm_propD_qgt3` (`General/HLMPropositionDQgt3.lean`) | exact and already unconditional |
+| Theorem A(2) inequality statement endpoint | `hlmTheoremAQGt3IneqStatement_proved` (`General/HLMCorollaryB.lean`) | exact |
+| complement action forced by non-normal Sylow `q` | `sylow_genPrime_nonnormal_forces_coprime_action` (`General/HLMStructuralGlueQ.lean`) | exact |
+| modular deduction `q ∣ p₂−1` | `hlm_modular_deduction_q` (`General/HLMStructuralGlueQ.lean`) | exact |
+| Lemma 2.5 semidirect bound | `hlm_lemma25` (`General/HLMLemma25.lean`) | exact, with equality propagation `psiRatio = g_q(p) ⇒ card P = p` |
+| T4 prime-index trichotomy | `thm31Statement_proved` (`General/PrimeIndex.lean`) | exact |
+| exceptional T4 case strict bound | `psiRatio_lt_of_primeIndexCase3_param` (`Parametric/Bounds.lean`) | exact |
+| Corollary B uniform inequality | `hlmCorollaryBIneqStatement_proved` (`General/HLMCorollaryB.lean`) | exact inequality only |
+| `f(7)` numeral | `hlmF_seven` (`General/HLMVariableArithmetic.lean`) | exact |
+
+### 4.2 Near misses and reusable architectures
+
+1. **The `q = 3` equality proof.** `hlm_propE_q3`,
+   `hlm_propE_q3_aux`, `hlm_q3_extremal_of_noncyclic_quotient`,
+   `hlm_q3_extremal_of_cyclic_complement`, and
+   `hlm_q3_prime_index_extremal` in `General/HLMPropositionE.lean` form a
+   complete equality-classification architecture. They are not numerically or
+   structurally the `q > 3` theorem, but their induction shape, equality
+   inheritance, branch split and absorption design are directly reusable.
+2. **Weak averaging.** `hlm_q3_averaging_weak` is exactly the right logical
+   interface for equality proofs but is hard-coded to `85/301` and `q = 3`.
+   `hlm_qgt3_averaging` is variable-`q` but hard-coded to the strict violation
+   `hlmF (nextPrime q) < psiRatio G`. The needed declaration is the variable-`q`
+   weak version.
+3. **Equality inheritance.** `hlm_q3_quotient_inherits_eq` proves exactly the
+   needed AAI cancellation/centrality package at the numeral `85/301`; no
+   variable-ratio version exists. The strict inequality analogue
+   `hlm_quotient_inherits` is not a substitute.
+4. **The variable-`q` Sylow endgame.** `hlm_qgt3_sylow_endgame` already
+   contains the cyclic-complement obstruction chain, including the complement
+   normalisation, modular deduction, Lemma 2.5 and `prop22_chain`; however it
+   is exported as a `False` proof under the strict-violation hypothesis. It
+   must be refactored into a positive strict upper-bound lemma usable under
+   equality.
+5. **The variable-`q` prime-index branch.** `hlm_qgt3_prime_index_branch` has
+   the same issue: correct branch mathematics, wrong logical interface.
+6. **Absorption into a coprime tail.** `step4a_eq_primePrime` in
+   `Parametric/PrimePrimeClassification.lean` machine-checks the design pattern
+   of absorbing a central cyclic prime-power factor into a cyclic coprime tail,
+   but for the faithful prime-prime extremal shape, not for the direct-product
+   shape `C_q × C_p × C_p × C_m`. Its proof is useful architecture, not an
+   applicable theorem.
+7. **The variable-prime pair numeral.** `psi_zpower_pair_eq_hlm` in
+   `General/SemidirectIdentities.lean` is the close internal counting input for
+   `ψ(C_p×C_p)`, but there is no external-product packaged numeral.
+
+### 4.3 Missing endpoints and declarations for Proposition E at `q > 3`
+
+The following are absent as named project declarations after grepping:
+
+1. **Strict monotonicity of `f`** at natural arguments:
+   `a < b ⇒ hlmF b < hlmF a` for `2 ≤ a`. Only non-strict `hlmF_le_of_le`
+   exists. The underlying step certificate in `hlmF_succ_le_rat` is already
+   positive, so this is small arithmetic repackaging.
+2. **`hlmF < 1`** at prime/integer inputs, used to infer non-cyclicity from an
+   equality ratio. Elementary but unwritten.
+3. **A target extremal predicate** for the shape
+   `C_q × C_p × C_p × C_m`, including the coprimality condition `(m,p!) = 1`
+   (or a faithful Lean encoding of `p!`-coprimality).
+4. **The construction direction** for that predicate: attainment
+   `psiRatio = hlmF p`. This requires the external `C_p×C_p` numeral and
+   iterative coprime direct-product cancellation.
+5. **Variable-`q` weak averaging** at equality/weak-comparison interface.
+6. **Variable-ratio equality inheritance** through a normal cyclic Sylow
+   subgroup, generalising `hlm_q3_quotient_inherits_eq`.
+7. **The direct-product opening classification** (`C` normal): strict `f`
+   monotonicity plus the scoped Proposition-7 equality classification.
+8. **The non-cyclic quotient absorption endpoint**, reassembling the central
+   Sylow `p₂`-factor into the cyclic coprime tail while preserving `(m,p!)`.
+   This is required for a verbatim reconstruction of the printed proof, but
+   not for the normalization-isolation route of §3.9.
+9. **The equality-facing cyclic-quotient obstruction**, as a positive strict
+   upper-bound package.
+10. **The equality-facing prime-index branch assembly**.
+11. **The master induction and final `iff` for Proposition E(2)**. In the
+    normalization-isolation route this is a normalization induction followed
+    by the direct-product classification step, not the printed proof's
+    shape-reassembling induction.
+12. **The equality halves of Theorem A(2) and Corollary B(2)** as statements,
+    and their proofs. `HlmTheoremAQGt3IneqStatement` and
+    `HlmCorollaryBIneqStatement` deliberately exclude them at present.
+
+### 4.4 Missing endpoints for the scoped Proposition-7 input itself
+
+For the Proposition-7 equality classification at odd prime `q` (in the
+consumption instance actually `q ≥ 7`), the existing reuse inventory is:
+
+- **already exact:** coprime product machinery; cyclic prime-power arithmetic
+  (`psiC_prime_pow`, `psiC_prime_pow_rat_closed`); the strict semidirect
+  arithmetic chain (`hlm_strict_ratio_prime_power_complement`,
+  `hlm_step9_ratio`, `hlm_step10_ratio`, `hlm_step11_comparison`);
+  normal-Sylow machinery; the Schur–Zassenhaus cyclic complement
+  (`exists_complement_cyclic_of_quotient_cyclic`); the exact coprime-action
+  identity (`psi_eq_of_prime_power_complement`); AAI's equality interface;
+  Proposition 6's inequality; prime-power coset counting
+  (`psi_primepow_le_of_index_eq`); and its rational comparison
+  (`hlm_step3_comparison`);
+- **small strictenings/repackagings:** equality-facing averaging; strict
+  Step-3 comparison for exponent `r ≥ 3`; strict `f` monotonicity;
+  `hlmF < 1`; and the equality-facing semidirect assembly (the existing
+  `hlm_semidirect_case_false` is contradiction-oriented, not a
+  characterization endpoint);
+- **structural gaps:** the order-`q²` external classification endpoint;
+  equality cancellation/inheritance through the quotient; the strong
+  equality-induction spine; the extremal-shape predicate; direct-product
+  reassembly; and the final `iff`;
+- **not gaps after the WS3 verdict:** Shen–Chen–Wu's prime-power second
+  maximum and the `2m` centralizer-maximality lemma. Both are bypassed in the
+  scoped route.
+
+Thus the work splits cleanly into (A) a scoped Proposition-7 equality theorem
+and (B) a largely reusable Proposition-E assembly that consumes it once, with
+most other heavy inputs already machine-checked.
+
+### 4.5 Reuse map by named proof block
+
+The dependency structure is unusually favourable:
+
+| block | principal external-looking input | current reuse verdict |
+|---|---|---|
+| Eq.0 construction | direct-product numerals | small packaging gap |
+| Eq.1 direct-product opening | **Proposition 7 equality classification** | principal missing input; the target of this brief's costing |
+| Eq.2 averaging | T1 and strong Bertrand | both present; weak equality interface missing |
+| Eq.3 non-cyclic quotient | Proposition D + induction + absorption | Proposition D and induction architecture present; absorption missing |
+| Eq.3 cyclic quotient | Lemma 2.5 + Proposition 2.2 | heavy inputs present; positive equality-facing package missing |
+| Eq.4 prime index | T4 + exceptional strict bound | both present; equality-facing assembly missing |
+| Corollary B equality | strict monotonicity + Proposition E | strict monotonicity small; Proposition E principal missing input |
+
+For a verbatim reconstruction, the only genuinely theorem-scale missing
+mathematical inputs are therefore the scoped Proposition-7 equality
+classification itself and the equality-side assembly of Proposition E.
+Everything else is either machine-checked, a strict/non-strict interface
+correction, or direct-product packaging.
+
+### 4.6 The cheaper normalization-isolation route
+
+The reuse picture improves further if the formal target is the theorem rather
+than the printed proof verbatim. Section 3.9's normalization reduction removes
+the successful non-cyclic-quotient classification branch entirely. Under that
+route the required new work is:
+
+1. variable-`q` weak averaging;
+2. variable-ratio equality inheritance and AAI centrality propagation;
+3. the positive cyclic-quotient obstruction (already mathematically assembled
+   in the strict-violation endgame);
+4. the equality-facing T4 branch assembly;
+5. quotient/normality lifting through a central Sylow factor and the
+   characteristic-Sylow argument;
+6. strict `f` monotonicity and the direct-product opening;
+7. the scoped Proposition-7 equality classification;
+8. the target direct-product predicate, construction direction, and final
+   statements.
+
+Notably absent from that list are the central-Sylow tail-absorption endpoint,
+the `(m,p!)` reassembly arithmetic, and the printed proof's successful
+non-cyclic-quotient induction. The normalization route is therefore the
+route that should be costed in WS5; verbatim extraction remains valuable as a
+guide, but verbatim formalisation is not the recommended target.
