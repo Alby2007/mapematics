@@ -13949,3 +13949,150 @@ release and no Lean). **Job 2, proving `H`**, is untouched: it needs the Kuznets
 Iwaniec theory and well-factorable distribution theorems, none in mathlib, and is costed at
 roughly 35–80 briefs with very high uncertainty (§59.5); no partial discharge reaches `289/500`.
 Brief 110 does not start it.
+
+## §66 Brief 111: freezing Job 1 and opening the research programme on `H`
+
+**Conclusion (filled in at the freeze; see the end of §66.3).** Placeholder removed at WS5.
+
+*Everything in this section is a records result. No Lean declaration was added or changed, `H` is not proved, nothing here is evidence toward the Sophie Germain conjecture, and nothing is called new. "Shown in [source, page]" means the statement was opened at that page in this brief; "our analysis" means it is ours and is not from a source; "not settled" means neither.*
+
+### §66.1 Question 1: does a fixed-class theorem give `H`? (WS2)
+
+**0. What `H` is, as encoded.** `wellFactorableLevel_obligation θ` (`WellFactorableHyp.lean`, line 104)
+fixes `ε`, lets the hypothesis choose **one** split exponent `μ`, and then asks, for every
+`z ⩽ x^{(θ−ε)/2}` and **all** coefficient sequences `a, b` of the class `IwaniecCoeff` (`|a_m| ⩽ 1`,
+supported on squarefree `m < M = ⌈x^μ⌉` whose prime factors are odd and `< z`; likewise `b` on
+`n < N = ⌈x^{θ−ε−μ}⌉`), for the bound
+`|Σ_{m<M} Σ_{n<N, (m,n)=1} a_m b_n r(mn)| ⩽ C·X/(log x)^A`, with `r(d)` the remainder of the
+count of primes `p ∈ (x, 2x]` with `d | 2p + 1` (unweighted count minus `(1/φ(d))·X`, `X` the
+log-weighted total). The coefficients sit on the **moduli** `m, n`, not on the integers being
+counted; the modulus `mn` is a convolution of two arbitrary sequences at **one** split.
+Our analysis of the shape: it is a "bilinear in the moduli, one split, arbitrary coefficients"
+statement.
+
+**`H_fixed(a)`** (the brief's definition): the same statement with `d | 2p + 1` replaced by
+`p ≡ a (mod d)` for one fixed integer `a`, `(d, a) = 1`, the same coefficient class, split,
+lengths and error. (Our analysis: `H` itself is **not** `H_fixed(a)` for any `a`, because
+`d | 2p + 1` is the class `−2̄ (mod d)`, which depends on `d`; §66.2 treats that.)
+
+**1. The statements, as opened** (page = printed page).
+
+| Source, statement | Weights on the moduli | Level | Class | Error |
+|---|---|---|---|---|
+| BFI I, Acta Math. 156, **Theorem 8** (p. 208) | arbitrary `γ_{q₁}, δ_{q₂} ≪ τ(·)^B`, `q₁ ⩽ x^{θ₁}`, `q₂ ⩽ x^{θ₂}`; **one split, arbitrary coefficients** | `θ₁ < 1/3`, `θ₂ < 1/5`, `5θ₁ + 2θ₂ < 2`, `θ₁ + θ₂ < 29/56` | fixed `a ≠ 0`, `(q₁q₂, a) = 1` | `≪ x·𝓛^{−A}`, for `ψ` (the text of `ψ(x; q₁q₂, a) − x/φ(q₁q₂)`) |
+| BFI I **Theorem 9** (p. 208) | absolute values over `q ⩽ Q` inside a sum over `r ⩽ R`; `R < x^{1/10−ε}`, `QR < x𝓛^{−B}` | `QR` up to `x·𝓛^{−B}` for `R < x^{1/10−ε}` | fixed `a ≠ 0` | `≪ x𝓛^{−A}` |
+| BFI I **Theorem 10** (p. 209) | `λ(q)` **well factorable of level `Q`** (definition p. 208: for **every** `Q₁Q₂ = Q` there are `λ₁, λ₂`, `|λ_i| ⩽ 1`, supported on `[1, Q_i]`, with `λ = λ₁ ∗ λ₂`) | `Q = x^{4/7−ε}` | fixed `a ≠ 0` | `≪ x𝓛^{−A}` for `ψ` |
+| Maynard I, arXiv 2006.06572, **Theorem 1.1** (p. 3) | absolute values over all `q₁ ⩽ Q₁`, `q₂ ⩽ Q₂`, `(q_i, a) = 1` (so any `1`-bounded coefficients at **one split**) | `Q₁Q₂² < x^{1−100ε}`, `Q₁¹²Q₂⁷ < x^{4−100ε}`, `Q₁²⁰Q₂¹⁹ < x^{10−100ε}` | fixed `a ∈ ℤ` | `≪_{a,ε,A} x/(log x)^A` for `π` |
+| Maynard II, arXiv 2006.07088, **Theorem 1.1** (p. 2) | **triply well factorable** of level `Q`: for every `Q = Q₁Q₂Q₃` a factorisation (Definition 2) | `Q ⩽ x^{3/5−ε}` | fixed `a ∈ ℤ` (stated for `a ∈ ℤ`; "fixed positive integer", p. 6) | `≪ x/(log x)^A` |
+| Maynard II **Theorem 1.2** (p. 3) | the well-factorable **upper-bound** linear-sieve weights `λ⁺` of level `D` | `D ⩽ x^{7/12−ε}` | fixed `a ∈ ℤ` | `≪ x/(log x)^A` |
+| Maynard II **Proposition 8.2** (p. 19) | arbitrary `1`-bounded `λ^{(1)}, λ^{(2)}, λ^{(3)}` at **one given triple** `(Q₁, Q₂, Q₃)`, with `Q₁ ≲ N/x` and three further conditions in `N, Q_i` (the display is partly cut in the cached text) | ranges, not a single level | fixed `a` | `≪ x/(log x)^A` |
+| Lichtman, arXiv 2309.08522, **Corollary 1.5** (p. 3) and **Theorem 1.7** (p. 4) | triply well factorable of level `x^ν` | `ν < 66/107 ≈ 0.617` (Cor. 1.5); (1.6) uniform in `0 < |a| < x^δ`, (1.7) in `|a| < x^{1+δ}` at the lower level `(5−δ)/8 − ε` | fixed nonzero `a` (uniform in `|a| < x^δ`) | `≪ x/(log x)^A` |
+| Lichtman 2309.08522 §7 / **Proposition 6.6** (p. 28, as recorded in §58.1; footnote 7, p. 6, read now) | Iwaniec's **modified** linear-sieve weights `λ̃_q`, "not triply well-factorable, but … well-factorable" (p. 6, fn. 7) | `7/12 ≈ 0.583` up to `66/107`, "depending on the anatomy" of `q` (p. 6) | fixed `a` (used with `a = −2` in the application) | as above |
+
+(Maynard I Theorem 1.1 is stated with absolute values, which dominate any bilinear form with
+`1`-bounded coefficients; BFI I Theorem 8 is stated with explicit arbitrary coefficients. Both
+are **single-split, arbitrary-coefficient** statements, the shape of `H`.)
+
+**2. Does any of them imply `H_fixed(a)`?** The level `H` needs is the effective level
+`θ − ε = 29/50 − 1/2000 = 0.5795` (the library instantiates `H` at `ε_H = 1/2000`,
+`ChenMainTermsWF.lean:193`; the sieve level is `θ' = 579/1000`).
+
+- *Single-split theorems.* The largest total `θ₁ + θ₂` Theorem 8 allows is **`29/56 ≈ 0.5179`**
+  (the stated constraint). The largest total `μ + ν` with `Q₁ = x^μ`, `Q₂ = x^ν` allowed by
+  Maynard I Theorem 1.1 is **`11/21 ≈ 0.5238`** at `(μ, ν) = (1/21, 10/21)` (a linear
+  programme over (1.3)–(1.5); it agrees with the source's "moduli `q < x^{11/21}`", p. 3).
+  Both are **below `0.5795`**. So, **neither implies `H_fixed(a)`, at any `μ`**; their
+  hypotheses on the levels fail for the level `H` asks for. (Shown in BFI I p. 208 and
+  Maynard I p. 3; the arithmetic is ours.)
+- *Well-factorable theorems* (BFI I Theorem 10, `4/7 ≈ 0.5714`; Maynard II Theorem 1.1, `3/5`;
+  Lichtman Corollary 1.5, `66/107`). Their hypothesis is a property of the sequence `λ` (a
+  factorisation at **every** split). `H` is a statement about **every** convolution
+  `a ∗ b` at **one** split, a different class. Our analysis: `H_fixed(a)` at a level `L`
+  *implies* the conclusion of Theorem 10 at that level for those `λ`, at the chosen split
+  (take `λ₁, λ₂` for that split); the converse fails, since a convolution of two sequences
+  supported on primes of size `Q₁` and `Q₂` has no factorisation at a split with `Q₁' < Q₁`
+  (a number with two prime factors of sizes `Q₁, Q₂` factors only as `1·q`, `p₁·p₂`, `q·1`).
+  So a well-factorable theorem **does not directly give** `H_fixed(a)`. Its **proof** works
+  piece by piece with a split chosen for each piece: in BFI I §17 (p. 249) the proof of
+  Theorem 10 applies Theorems 1 and 2 with `R = x^{−ε}N` and `Q ⩽ x^{4/7−4ε}N^{−1}` (as read from the
+  scan), so the split depends on the piece's size `N` ((17.1)–(17.2), p. 249); in Maynard II §8 (the proof of Proposition 5.1, after Proposition 8.2, pp. 19–21) the split is
+  `Q₁ ≈ N`, `Q₂ ≈ Q/x^{2/5}`, `Q₃ = x^{2/5}/N`, up to powers of `x^ε` (the exponents are
+  partly garbled in the cached text), again a function of `N`.
+  A **single** split `(M, N)` therefore uses the proof only for the pieces whose size fits that
+  split. Whether the remaining pieces (those with the other sizes) can be given a bound at
+  the same split is **not settled** by these sources.
+- *The sieve's own weights.* Iwaniec 1980 Theorem 1 (p. 309, read in Brief 104, §59.0) has
+  remainders `Σ_l Σ_m Σ_n a^ν_{m,l} b^ν_{n,l} r(𝒜, mn)` with coefficients **depending on
+  `M, N, ε`**, bounded by `1`, and with `M, N` free subject to `MN = D`. So the sieve needs the
+  distribution bound for **its own** coefficients at a split it may choose, not for arbitrary
+  ones. Maynard II (p. 3) and Lichtman 2309.08522 (p. 6, fn. 7) state that Iwaniec's
+  (modified) weights are well factorable; levels `7/12` (Maynard II Theorem 1.2, upper weights)
+  and `7/12 … 66/107` (Lichtman Proposition 6.6) reach `0.5795`. Whether they cover the
+  **lower**-bound weights the project's count needs, with the same coefficient structure
+  (squarefree, odd primes `< z`) and for the class `−2̄`, is **not settled** here.
+
+**3. The smaller differences.**
+- *Weighted total `X`.* `H` bounds by `C·X/(log x)^A` with `X = Σ_{n∈[x,2x)} 1/log(n+1)`, the
+  log-weighted total; the opened statements bound by `x/(log x)^A` for `ψ` or `π`. `X ≍ x/log x`,
+  so the two differ by one power of `log x` and the saving `(log x)^{−A}`, `A` arbitrary,
+  absorbs it for every `A`; **does not matter** (our analysis).
+- *Count vs. `ψ`.* `H` counts primes (unweighted); BFI I Theorems 8–10 are for `ψ`. Partial
+  summation moves between them with a change of `A`; **does not matter** (standard; not
+  checked in a source here).
+- *Coprimality `(m, n) = 1`.* In `H` the sum is restricted to `(m, n) = 1`; Theorem 8 has
+  `(q₁q₂, a) = 1` instead and no condition between `q₁` and `q₂`. A coprimality condition is
+  removed by Möbius inversion at a cost of a divisor-function loss, **if** the coefficient
+  class is stable under it; for `IwaniecCoeff` it is, in the squarefree case, since
+  `1_{(m,n)=1} = Σ_{e | (m,n)} μ(e)` and `e` is a divisor of squarefree `m` and `n`. Our
+  analysis; the loss is `τ`-power and absorbed by the `(log x)^{−A}`.
+- *Squarefreeness and support below `z`.* These are **restrictions** of the coefficient
+  class, so they only make `H` weaker than "arbitrary coefficients" and never matter for
+  the implication direction `source ⇒ H_fixed`.
+- *`(d, a) = 1`.* For `H_fixed(a)` with `a ≠ 0` the sources assume `(q, a) = 1`; if
+  `d` has a prime factor dividing `a`, the class is empty or the condition fails; for `H` itself
+  `(d, 2) = 1` is automatic since the prime factors of `m, n` are odd.
+
+**4. Candidate corrections (candidate correction, not adopted).** Two independent defects.
+
+*C1 — the quantifier defect (finding F6, `docs/corrections.md`, Brief 111).* As encoded `H`
+is false for every `θ`, because `ε` ranges over all positive reals, and for `ε ⩾ θ` no `μ`
+with `0 < μ < θ − ε` exists. The statement Iwaniec's theorem needs only has `0 < ε < 1/3`
+(Theorem 1, p. 309). Candidate, Lean-ready:
+`∀ ε : ℝ, 0 < ε → ε < θ → ∃ μ : ℝ, 0 < μ ∧ μ < θ − ε ∧ …` (everything else as now).
+*Consumption.* `ChenMainTermsWF.lean:193–195` does `obtain ⟨μ, hμ0, hμθ, hHA⟩ := hH εH hεH0`
+with `εH = (θ − θ')/2 = 1/2000`; with C1 the call is `hH εH hεH0 hεHθ` with
+`hεHθ : εH < θ`, which `norm_num` proves from `θ = 29/50`. **Nothing else in
+`IwaniecInstance.lean` or `ChenMainTermsWF.lean` mentions `ε` of `H` (our reading of the two
+files); consumption goes through with that one added argument.**
+
+*C2 — the strength defect (this question).* `H` asks for arbitrary coefficients at one
+split at level `0.5795`. The opened single-split theorems stop at `0.518` and `0.524`
+(item 2). Two candidate restatements:
+- **C2a (the sieve's own coefficients, at the chosen split).** Replace "for all `a, b` of class
+  `IwaniecCoeff`" by "for the coefficient sequences `a^ν_{m,l}, b^ν_{n,l}` that Iwaniec's
+  Theorem 1 produces" (a named predicate on the sieve's weights). *Consumption:* this needs
+  the weights of `IwaniecWeights.lean`/`IwaniecSplit.lean` to be exhibited as such
+  coefficient sequences; the library's `iwaniecSieve_lower` consumes `bilinearRemainder`
+  with `IwaniecCoeff` hypotheses (Brief 105, 107), so the step "the actual weights are
+  `IwaniecCoeff` at the split" is what a C2a would be applied to. **That is what the library
+  already proves for the boxed weights, but whether it yields a statement a published theorem
+  covers is not settled** (Lichtman's `λ̃^±` are Iwaniec's *modified* weights, a variant; the
+  match with the project's boxed weights has not been checked).
+- **C2b (a well-factorable form).** Replace by "for every `λ` well factorable of level
+  `x^{θ−ε}`" (BFI I definition p. 208). *Consumption does **not** go through as written*: the
+  library needs the remainder for the sieve's weights as a bilinear form at one `(M, N)`, and
+  would need an additional lemma that the boxed weights are well factorable of that level, which
+  is not in the library and not proved here.
+The levels in the table show C2 is the only direction in which a published statement
+(`7/12`, `66/107`, for Iwaniec-type weights, fixed class) could be matched to `0.5795`; nothing
+is claimed beyond that.
+
+**Conclusion of WS2: `H` as encoded is stronger than what the opened fixed-class theorems
+give.** For the single-split, arbitrary-coefficient form that `H` states, the strongest opened
+statements (BFI I Theorem 8, Maynard I Theorem 1.1) reach total levels `29/56` and `11/21`,
+below `0.5795`; the well-factorable theorems reach `4/7`, `7/12`, `3/5`, `66/107` but are
+statements about a different class of weights, and their proofs choose the split per piece.
+Candidate corrections: C1 (a one-line repair of a separate defect, consumed unchanged) and C2a/C2b
+(not adopted; C2a would need the match of the project's weights with the weights a published
+theorem covers, C2b would need a new lemma). **Not settled:** whether a fixed-class theorem
+covers the sieve's own lower-bound weights at level `0.5795`.
