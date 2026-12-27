@@ -13767,7 +13767,31 @@ level `θ'` free below `θ`, and the premise `hH` in place of the two proved obl
 
 ## §64 Brief 109: the mechanical generalisations, so that the Chen assembly runs on the diagonal `β = α` with the lower sieve at a level parameter
 
-*Status: WS0 plan only. The conclusion paragraph is written at WS5, when the Lean is frozen.*
+**Conclusion (Brief 109).** The Chen assembly now runs on the diagonal `β = α` with the `S₁`
+lower bound an input at a level parameter `θ₁`, so Brief 108's `chenMainGenWF_lower` (under the
+open `H`) can feed it at `(α, θ₁) = (3/11, 579/1000)`. The five conditions of notes §59.2 were
+handled as follows. (1) `α ⩽ 1/6`: `V1_ratio_tendsto_all`, the Mertens limit `6α` for every
+`α > 0`, by inverting `V₁(x^α)/V₁(x^{1/6}) → (1/6)/α` for `α > 1/6`
+(`SwitchedSieveGenL.lean`). (2) `α < β`: on the diagonal `S2Gen α α x = 0` by definition
+(`ChenDiagonal.lean`). (3) `α + β ⩽ 499/1000` and `β ⩽ θ − α`: only the `S₂` bound needed them;
+on the diagonal it is absent, and `T₀ = 0` since `chenTriplesSmall z z` is empty. (4) `α ⩽ 1/5` in
+the boxes: for `j = 1` the box serves `α ⩽ 2002/6000` and `β ⩽ 1995/6000`
+(`box_mem_one_genL`, `switchedWGen_one_geL`); the recorded restriction `α ⩽ 1995/6000` on the
+diagonal is a property of this box, not of the problem. (5) the level: `hS1`, the conclusion shape
+of `chenMainGen_lower`, enters as a hypothesis in `ChenAssemblyL.lean`
+(`dyadicWeightedGen_ge_abstract`, `chenCountGenL_lower_of`, `chenCountDiagL_lower_of`); the
+`S₂` and switched upper bounds stay at `499/1000`. The exceptional set on the diagonal is
+**empty**, not merely small (`dyadicExcGen_diag`). Consistency is proved as theorems:
+`switchedSumGen_upper_viaL`, `chenCountGen_lower_of_viaL` (the statement of `chenCountGen_lower_of`
+from the level-parameter assembly at `θ₁ = 499/1000`), `chenCount8_lower_of_viaL`, and
+`chenMarginDiagL_level` (`δ₁(α, α) = 0`, so the diagonal margin at `499/1000` is
+`2·chenMarginGen α α (1/1000)`). The last theorem, `chenCount311_lower_of_margin`, takes the
+open `wellFactorableLevel_obligation (29/50)` and an explicit margin premise
+`c ⩽ chenMarginDiagL (3/11) (579/1000) D₁` with a density `D₁` for the `j = 1` mass; neither is
+established here, so **no count at `X^{3/11}` is claimed**, conditional or not, and nothing here
+is evidence toward the Sophie Germain conjecture. **What Brief 110 must supply:** the rigorous
+lower bound for `f₀(6369/3000)`, the `j = 1` grid sum `D₁` at resolution `1/400` with the
+density bound `hmass`, and the margin inequality; then the final count.
 
 ### §64.0 The plan (WS0, records only; written before any Lean)
 

@@ -16,12 +16,17 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 108**, Iwaniec's boxed lower sieve applied to `2p + 1` with the
+The latest frozen brief is **Brief 109**, the mechanical generalisations of the Chen assembly: the
+switched sieve for every `α`, the diagonal `β = α`, and the count with the lower-sieve level as a
+parameter, machine-checked and consistent with Briefs 100 and 102; its endpoint
+`chenCount311_lower_of_margin` assumes the open `wellFactorableLevel_obligation` and an
+unverified margin premise, and no count at `X^{3/11}` is claimed (notes §64). Its local tag is
+`brief-109`. Before it, **Brief 108**, Iwaniec's boxed lower sieve applied to `2p + 1` with the
 small primes removed and the remainders bounded by the open distribution hypothesis `H`
 (`wellFactorableLevel_obligation`): `chenMainGenWF_lower` and `chenMain311WF_lower` are
 machine-checked with `H` as an explicit premise, which is not proved, give a lower bound for a sifted
 sum and not a count, and are not evidence toward the Sophie Germain conjecture (notes §63). Its
-local tag is `brief-108`. Before it, **Brief 107**, the main terms of Iwaniec's boxed Rosser weights compared with
+tag is `brief-108`. Before it, **Brief 107**, the main terms of Iwaniec's boxed Rosser weights compared with
 Rosser's `F(s)` and `f(s)` with an explicit error, and the two sieve inequalities for `2p + 1` that
 combine them with Brief 105's bilinear remainders; machine-checked and unconditional, with the
 dimension hypothesis a premise, no remainder bounded and no count claimed (notes §62). Its local tag

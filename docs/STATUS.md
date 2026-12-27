@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 108.
+Sophie Germain paper. It is a living document, current at Brief 109.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -18,7 +18,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-581 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+611 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -260,6 +260,13 @@ sums; none is a distribution estimate.
   `presift_sieve_lower`, `presift_remainder_eq`, `hdim_large_inst`, `eventually_lengths`,
   `presift_remainder_le`, `eventually_rem_small` and `wf_pointwise` (`IwaniecInstance.lean`,
   `ChenMainTermsWF.lean`). A lower bound for a sifted sum, not a count (notes §63).
+  Brief 109 removes the mechanical limits of the Chen assembly: the switched sieve for every `α`
+  (`V1_ratio_tendsto_all`), the diagonal `β = α` (`S₂ = T₀ = 0`, empty exceptional set), the
+  margin and the count with the `S₁` lower bound an input at a level parameter
+  (`chenCountGenL_lower_of`, `chenCountDiagL_lower_of`), consistent with Briefs 100 and 102 by
+  theorem, and `chenCount311_lower_of_margin`, which takes the open
+  `wellFactorableLevel_obligation (29/50)` and an unverified margin premise; no count at
+  `X^{3/11}` is claimed (notes §64).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

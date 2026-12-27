@@ -814,6 +814,23 @@ Brief 108 adds two files and an audit file. None edits a frozen file.
   `wellFactorableLevel_obligation` as an explicit premise (open; notes §63.3).
 - `Audit/ObligationAuditBrief108.lean` lists the new headlines.
 
+Brief 109 adds four files and an audit file. None edits a frozen file.
+- `SophieGermain/LowerBound/SwitchedSieveGenL.lean`: `V1_ratio_tendsto_all`,
+  `switched_upper_normalisedGenL`, `box_mem_one_genL`, `switchedWGen_one_geL`,
+  `switchedTGen_one_upperL`, `switchedSumGenL_upper` and the consistency
+  `switchedSumGen_upper_viaL` (notes §64.0).
+- `SophieGermain/LowerBound/ChenDiagonal.lean` (unconditional): `S2Gen_diag`,
+  `switchedTGen_zero_diag`, `dyadicExcGen_diag`, `dyadicWeightedGen_ge_diag`,
+  `NS_lt_zGen_mul_yGen_cube_diag`, `diag_count_le`.
+- `SophieGermain/LowerBound/ChenMarginLevel.lean`: `chenMarginGenL`, `chenMarginDiagL` and their
+  consistency with `chenMarginGen`.
+- `SophieGermain/LowerBound/ChenAssemblyL.lean`: the budget arithmetic
+  `dyadicWeightedGen_ge_abstract`, the counts `chenCountGenL_lower_of` and
+  `chenCountDiagL_lower_of`, the consistency theorems `chenCountGen_lower_of_viaL` and
+  `chenCount8_lower_of_viaL`, and `chenCount311_lower_of_margin` (premises: the open
+  `wellFactorableLevel_obligation` and an explicit margin hypothesis).
+- `Audit/ObligationAuditBrief109.lean` lists the new headlines.
+
 `TypeII.lean` (Brief 61) is the proof of Koukoulopoulos' Theorem 26.6
 machine-checked end to end, following the fixed §15.1 arrangement
 literally: support reduction, the half-integer discretization, the
