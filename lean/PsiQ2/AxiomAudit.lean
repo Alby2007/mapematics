@@ -22,6 +22,7 @@ import PsiQ2.Parametric.ClassificationV4
 import PsiQ2.GeneralQ.UnconditionalV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.Explicit
+import PsiQ2.GeneralQ.WitnessArithmetic
 import PsiQ2.Q3.SophieGermainInstance
 import PsiQ2.SophieGermain.Admissibility
 import PsiQ2.SophieGermain.CRT
@@ -3691,3 +3692,11 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.hlm711_theorem1
 #print axioms PsiQ2.hlm711_proposition2
 #print axioms PsiQ2.thm9Statement_proved
+#print axioms PsiQ2.u_prime_one_lt_sgConfigValue
+#print axioms PsiQ2.one_div_lt_u_prime_one
+#print axioms PsiQ2.tau_lt_two_div_sq
+#print axioms PsiQ2.two_div_sq_le_one_div_of_witness_size
+#print axioms PsiQ2.tau_lt_sgConfigValue_of_witness
+#print axioms PsiQ2.tau_lt_configMax_of_secondFamilyWitness
+#print axioms PsiQ2.generalQ_sharp_of_largeFactorWitness
+#print axioms PsiQ2.generalQ_sharp_of_secondFamilyWitnesses

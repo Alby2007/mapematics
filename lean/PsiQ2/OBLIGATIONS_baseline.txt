@@ -172,6 +172,8 @@ HEADLINE PsiQ2.exists_admissible_residue_shifted_pair | premises=[] | other=[Fac
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | premises=[PsiQ2.chenL3MissingSpan] | other=[bundle:PsiQ2.ChenDistributionInputs] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | premises=[PsiQ2.ChenWeightedSieveInput] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | premises=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.generalQ_sharp_of_largeFactorWitness | premises=[] | other=[Dvd.dvd, Eq, LE.le, Nat.Prime, Not, PsiQ2.HasSecondFamilyWitness, PsiQ2.IsConfigMax] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.generalQ_sharp_of_secondFamilyWitnesses | premises=[PsiQ2.SecondFamilyWitnessesFrom] | other=[Dvd.dvd, Eq, LE.le, Nat.Prime, Not, PsiQ2.IsConfigMax] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.hlm711_proposition2 | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.hlm711_theorem1 | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -262,6 +264,7 @@ HEADLINE PsiQ2.sum_tau_sq_le | premises=[] | other=[] | axioms=[Classical.choice
 HEADLINE PsiQ2.summable_inv_sophieGermain | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.survivor_almostPrime | premises=[] | other=[LE.le, PsiQ2.sgSurvivor] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.switchedDistribution_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.tau_lt_configMax_of_secondFamilyWitness | premises=[] | other=[LE.le, Nat.Prime, PsiQ2.HasSecondFamilyWitness, PsiQ2.IsConfigMax] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.tau_mul_le | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.thm9StatementOdd_proved | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.thm9Statement_proved | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
@@ -452,6 +455,8 @@ HEADLINE_CLOSURE PsiQ2.exists_admissible_residue_shifted_pair | assumed=[] | pro
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_L4_and_gap | assumed=[PsiQ2.chenL3MissingSpan] | proved=[PsiQ2.ChenWeightedSieveInput] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_chenInput | assumed=[PsiQ2.ChenWeightedSieveInput] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.exists_prime_almostPrime_two_mul_add_one_of_linearSieve_and_siegelWalfisz | assumed=[PsiQ2.linearSieve_obligation, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.generalQ_sharp_of_largeFactorWitness | assumed=[] | proved=[PsiQ2.AAIStatement, PsiQ2.Lemma24Statement, PsiQ2.Thm31Statement] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.generalQ_sharp_of_secondFamilyWitnesses | assumed=[PsiQ2.SecondFamilyWitnessesFrom] | proved=[PsiQ2.AAIStatement, PsiQ2.Lemma24Statement, PsiQ2.Thm31Statement] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.half_log_succ_add_c_le_sum_inv_odd | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.hlm711_proposition2 | assumed=[] | proved=[PsiQ2.Hlm711Proposition2Statement] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.hlm711_theorem1 | assumed=[] | proved=[PsiQ2.Hlm711Theorem1Statement, PsiQ2.Hlm711Theorem3Statement] | inside=[] | unjustified=[]
@@ -542,6 +547,7 @@ HEADLINE_CLOSURE PsiQ2.sum_tau_sq_le | assumed=[] | proved=[] | inside=[] | unju
 HEADLINE_CLOSURE PsiQ2.summable_inv_sophieGermain | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.survivor_almostPrime | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.switchedDistribution_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.tau_lt_configMax_of_secondFamilyWitness | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.tau_mul_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.thm9StatementOdd_proved | assumed=[] | proved=[PsiQ2.Thm9StatementOdd] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.thm9Statement_proved | assumed=[] | proved=[PsiQ2.Hlm711Theorem1Statement, PsiQ2.Hlm711Theorem3Statement, PsiQ2.Thm9Statement, PsiQ2.Thm9StatementOdd] | inside=[] | unjustified=[]
@@ -575,6 +581,7 @@ HYP PsiQ2.ResidualQ2Statement | kind=parameterised | status=proved
 HYP PsiQ2.RestrictionAwareSmallConductorInput | kind=parameterised | status=open
 HYP PsiQ2.SGDyadic | kind=statement | status=open
 HYP PsiQ2.SGInfinite | kind=statement | status=reduced
+HYP PsiQ2.SecondFamilyWitnessesFrom | kind=parameterised | status=open
 HYP PsiQ2.SmallConductor.corollary13_4_obligation | kind=obligation | status=reduced
 HYP PsiQ2.Thm31Statement | kind=statement | status=proved
 HYP PsiQ2.Thm9Statement | kind=statement | status=proved
