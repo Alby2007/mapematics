@@ -191,3 +191,44 @@ the theorem numbering is the source's own). Verdicts: MATCH / MATCH-WITH-NOTE
 - **Three UNVERIFIED**, all for want of access, none contradicted: (T3)/[1] and the opening sentence (same source), (T4)/[3]. Both have internal corroboration; neither warrants any change to the paper under the brief's rules.
 - **Numbering map recorded**: `f(q)` is Theorem 4 of [4], restated as Theorem 9 of [5]; the Lean `Thm9*` names follow the [5] numbering. The paper itself never misnumbers.
 - **One provenance note**: (T1) is cited to [5, Lemma 2.3(4)], whose own source attribution is the proof of Lemma 2.9(2) of [2] — the citation as written is correct, and the deeper origin is recorded here for the specialist reader.
+
+## H. The exact polynomial checks (WS3 verification record)
+
+Per the brief spec, every polynomial positivity claim expanded in the paper was
+computed — not by hand — with exact rational computer algebra (sympy `expand`/`cancel`
+on integer polynomials; no floating point anywhere). The commands are the one-off
+scripts of this brief (reproduced verbatim in `tmp/gt09/`); the outputs quoted below
+are the exact objects now displayed in the paper.
+
+**Theorem 5, Step-1 polynomial.** Input: `2q(q+2)·N₀ − (q+3)·U·D` with
+`N₀ = 2q⁵+3q⁴−3q³+3q²+q+1`, `U = 4q²+2q+1`, `D = q⁴−q³+q²−q+1` (the cleared form of
+`(q+3)/(q+2) < 2qB(q)` at the closed form of `B(q)`). Output:
+`4q⁶ + 9q⁵ − 12q⁴ + 20q³ − 4q² − 3` — **matches the paper's displayed polynomial
+exactly** (no stop-and-report). Substitution `q = t+3` output:
+`4t⁶ + 81t⁵ + 663t⁴ + 2846t³ + 6818t² + 8697t + 4632`, all coefficients positive —
+the positivity claim is true; the substituted polynomial is now displayed in the paper.
+
+**Theorem 5, the `u(r,1) − f(r)` claim.** `cancel` output:
+`(r³ − 3r² + 3r − 1)/(r⁶ − 2r⁵ + 3r⁴ − 3r³ + 3r² − 2r + 1)` with numerator factoring
+as `(r − 1)³` and denominator `(r²−r+1)(r⁴−r³+r²−r+1)`. The paper's "numerator (r−1)³"
+is exactly true **in lowest terms**; the paper now displays the cancelled fraction and
+the `(r+1)²` cancellation that produces it. No discrepancy.
+
+**Theorem 5, monotonicity displays.** `u(r,1) − u(r+1,1) = (r²+r−1)/(r⁴+r²+1)` and
+`z₀ − 1/((q+2)²−(q+2)+1) = (3q³+q+2)/(q⁶+2q⁵+q⁴−q³+q²+3)` — both exact `cancel`
+outputs, both displayed in the expanded proof.
+
+**Theorem 9 (IC).** The difference `N_A·D_τ − N_τ·D_A` of the family-A value at
+`p = 2kq+1` against `τ(q)` (both closed forms taken verbatim from the Lean
+`qConfigValue_progression_closed_form` and `tau_eq_closed`) is degree 11 in `q,k` with
+31 terms. After `k = t+1`, `q = 2k+2+s` it is a polynomial in `s,t` with **89 terms,
+all coefficients positive** (minimum coefficient 4) — the paper's claim is true; the
+display in the expanded proof gives the polynomial in nested form.
+
+**Theorem 11(3).** Both endpoint numerators computed from the same closed forms:
+sufficiency (`y = kq+2−2k²`, `q = 3k+s`, `k = t+2`) — 92 terms, all positive;
+necessity (`y = kq+3−2k²`, `q = 4k³+s`, `k = t+2`) — 151 terms, all positive.
+Cross-verified against the machine-checked certificates: the constant terms reproduce
+`transitionSufficiencyNumerator_pos`'s `143151840` and
+`transitionNecessityNumerator_pos`'s `14004359868856` **exactly** — the independent
+sympy computation and the Lean Horner certificates are the same polynomials.

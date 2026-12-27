@@ -102,7 +102,59 @@ and the proof of Theorems 1 and 3 goes through.
 
 **Theorem 5.** *Let q be a prime such that 2q + 1 is prime. Let G be a non-nilpotent group of odd order n whose smallest prime divisor is q, with q<sup>2</sup> ∣ n. Then ψ′(G) ≤ B(q), with equality if and only if G ≅ (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub> with (m, q(2q + 1)) = 1, where C<sub>q²</sub> acts on C<sub>2q+1</sub> with kernel of order q.*
 
-*Proof sketch.* Run Sections 3 and 4 with 3 replaced by q and 679/2623 by B(q). Step 1 needs r + 1 < 2qrB(q) for every prime r > q. The worst case is r = q + 2, and the inequality then reduces to 4q<sup>6</sup> + 9q<sup>5</sup> − 12q<sup>4</sup> + 20q<sup>3</sup> − 4q<sup>2</sup> − 3 > 0, which holds for q ≥ 3 because after substituting q = t + 3 every coefficient is positive. Step 2 is unchanged. In the exceptional case of Step 3, y acts on ⟨b⟩ by an automorphism of order greater than 1 dividing r − 1, so some prime ℓ ≥ q divides both o(y) and r − 1. As r − 1 is even, r ≥ 2q + 1, and then ψ(H)/ψ(r<sup>α</sup>) ≤ f(r) < u(r, 1) ≤ u(2q + 1, 1) < B(q), where u(r, a) = r<sup>a</sup>(r + 1)/(r<sup>2a+1</sup> + 1) and f(r) < u(r, 1) because their difference has numerator (r − 1)<sup>3</sup>. In Step (4b) the same argument gives r ≥ 2q + 1, hence u ≤ u(2q + 1, 1); and z ≤ ψ(q)/ψ(q<sup>2</sup>), since a prime ℓ = q contributes a factor at most R(q, 2), and a prime ℓ > q a factor at most 1/(ℓ<sup>2</sup> − ℓ + 1), which is smaller. The equality analysis of Section 4 then forces r = 2q + 1, |P| = 2q + 1, F cyclic, q<sup>2</sup> ∥ |F| and [F : Z] = q. The automorphisms of C<sub>2q+1</sub> of order q generate a single subgroup, and replacing the generator of C<sub>q²</sub> by a suitable power shows that all such semidirect products are isomorphic. ∎
+*Proof.* Write u(r, a) = r<sup>a</sup>(r + 1)/(r<sup>2a+1</sup> + 1), and write B(q) in the form the (T2) computation of Step 4 gives directly for the configuration C<sub>2q+1</sub> ⋊ C<sub>q²</sub>: with
+
+u₀ = u(2q + 1, 1) = (2q + 1)(2q + 2)/((2q + 1)<sup>3</sup> + 1)   and   z₀ = ψ(q)/ψ(q<sup>2</sup>) = (q<sup>3</sup> + 1)/(q<sup>5</sup> + 1),
+
+B(q) = (1 − u₀)z₀ + u₀; expanding the cyclic sums, this is the closed form
+
+B(q) = (2q<sup>5</sup> + 3q<sup>4</sup> − 3q<sup>3</sup> + 3q<sup>2</sup> + q + 1)/((4q<sup>2</sup> + 2q + 1)(q<sup>4</sup> − q<sup>3</sup> + q<sup>2</sup> − q + 1)).
+
+The argument of Sections 3 and 4 is uniform in the smallest prime divisor and the target constant: reading the proof of Theorem 1 with 3 replaced by q and 679/2623 by a constant c, the constants enter only through three numerical comparisons —
+
+(H1) r + 1 \< 2qrc for every prime r \> q — the Step-1 index bound, since (T1) then gives some x of index below (r + 1)/(qc) \< 2r;
+
+(H2) ψ(H)/ψ(r<sup>α</sup>) \< c in the exceptional case of (T4) — the Step-3 contradiction;
+
+(H3) (1 − u)z + uc ≤ c in the noncentralising case (4b) of Step 4.
+
+Everything else — the averaging of Step 1, the congruence-and-parity argument of Step 2, the application of (T4) and (T5) in Step 3, the Schur–Zassenhaus decomposition of Step 4 and the (T2) ratio computation — is group theory independent of the constants, once the strict inequality of Step 1 is in place. We verify (H1)–(H3) for c = B(q), using only that q and 2q + 1 are prime, and then carry out the equality analysis.
+
+**(H1).** Since (r + 1)/(2qr) = (1 + 1/r)/(2q) decreases in r, and a prime r \> q with both odd satisfies r ≥ q + 2, the worst case is the endpoint r = q + 2: it suffices to prove (q + 3)/(q + 2) \< 2q B(q). Substituting the closed form of B(q) and cross-multiplying, all denominators being positive, this is
+
+4q<sup>6</sup> + 9q<sup>5</sup> − 12q<sup>4</sup> + 20q<sup>3</sup> − 4q<sup>2</sup> − 3 \> 0.
+
+Substituting q = t + 3, the left side becomes
+
+4t<sup>6</sup> + 81t<sup>5</sup> + 663t<sup>4</sup> + 2846t<sup>3</sup> + 6818t<sup>2</sup> + 8697t + 4632,
+
+every coefficient of which is positive, so the inequality holds for every q ≥ 3, hence for every prime q. (This substitution, and every polynomial computation in this proof and its successors, was checked by exact rational computer algebra.)
+
+**(H2).** In the exceptional case of (T4), b<sup>y</sup> = b<sup>k</sup> with k ≢ 1 (mod r): y acts on ⟨b⟩ ≅ C<sub>r</sub> by a nontrivial automorphism, and Aut C<sub>r</sub> is cyclic of order r − 1, so the order of this automorphism is greater than 1 and divides both o(y) and r − 1. Every prime divisor of o(y) is at least q, since o(y) divides n and q is the smallest prime divisor of n; hence some prime ℓ ≥ q divides r − 1. As r − 1 is even, r − 1 ≥ 2ℓ ≥ 2q, that is r ≥ 2q + 1. Now chain the estimates. First, ψ(H)/ψ(r<sup>α</sup>) ≤ f(r) by (2.1). Second, f(r) \< u(r, 1), because the difference is, in fully cancelled form,
+
+u(r, 1) − f(r) = (r − 1)<sup>3</sup>/((r<sup>2</sup> − r + 1)(r<sup>4</sup> − r<sup>3</sup> + r<sup>2</sup> − r + 1)) \> 0;
+
+indeed, writing the difference as a single fraction, its numerator is (r − 1)<sup>3</sup>(r + 1)<sup>2</sup> and the factor (r + 1)<sup>2</sup> cancels against the factorisations r<sup>3</sup> + 1 = (r + 1)(r<sup>2</sup> − r + 1) and r<sup>5</sup> + 1 = (r + 1)(r<sup>4</sup> − r<sup>3</sup> + r<sup>2</sup> − r + 1) of the denominator. Third, u(r, 1) decreases in r because
+
+u(r, 1) − u(r + 1, 1) = (r<sup>2</sup> + r − 1)/(r<sup>4</sup> + r<sup>2</sup> + 1) \> 0,
+
+so r ≥ 2q + 1 gives u(r, 1) ≤ u(2q + 1, 1) = u₀. Finally u₀ \< B(q), because B(q) − u₀ = (1 − u₀)z₀ \> 0. The chain reads
+
+ψ(H)/ψ(r<sup>α</sup>) ≤ f(r) \< u(r, 1) ≤ u₀ \< B(q).
+
+(The blunt bound 121/521 used at q = 3 would not suffice here: already at q = 5 it exceeds B(5) ≈ 0.135. The sharper chain is essential.)
+
+**(H3).** In case (4b) some element of F acts nontrivially on P, inducing an automorphism of some prime order ℓ; ℓ divides |F|, so ℓ ≥ q, and ℓ divides |Aut P| = r<sup>a−1</sup>(r − 1) with ℓ ≠ r, so ℓ ∣ r − 1 and again r ≥ 2q + 1. Then u = u(r, a) ≤ u(r, 1), because the ratio u(r, a)/u(r, a + 1) = (r<sup>2a+3</sup> + 1)/(r<sup>2a+2</sup> + r) exceeds 1 — the difference of numerator and denominator is (r − 1)(r<sup>2a+2</sup> − 1) \> 0 — and u(r, 1) ≤ u₀ by the monotonicity displayed above. For z, factor the ratio over the primes ℓ ∣ s as in Section 3: at least one prime drops in the proper divisor d of s, and the factor at a prime ℓ with exponent b in s is at most R(ℓ, b), which decreases in b. At ℓ = q the exponent is at least 2, since q<sup>2</sup> ∣ s, so the factor is at most R(q, 2) = z₀. At a prime ℓ \> q the exponent is at least 1, so the factor is at most R(ℓ, 1) = 1/(ℓ<sup>2</sup> − ℓ + 1) ≤ 1/((q + 2)<sup>2</sup> − (q + 2) + 1), and this is smaller than z₀ because
+
+z₀ − 1/((q + 2)<sup>2</sup> − (q + 2) + 1) = (3q<sup>3</sup> + q + 2)/(q<sup>6</sup> + 2q<sup>5</sup> + q<sup>4</sup> − q<sup>3</sup> + q<sup>2</sup> + 3) \> 0.
+
+Hence z ≤ z₀, with equality only if the q-factor alone drops, attaining R(q, 2). Finally c ≤ 1 by (T3). The combination (1 − u)z + uc increases in z and in c (the coefficients 1 − u and u are positive), so it is at most (1 − u)z₀ + u; and this increases in u because z₀ \< 1, so it is at most (1 − u₀)z₀ + u₀ = B(q). This is (H3).
+
+With (H1)–(H3) in place, the argument of Section 3 gives ψ′(G) ≤ B(q): no counterexample exists.
+
+For the equality case, induct on n as in Section 4, running the same argument with the weak inequality ψ′(G) ≥ B(q) in place of the strict one. The exceptional case of (T4) is impossible because the chain of (H2) is strict at its second step. In case (4a), Z = F gives G = P × F with ψ′(G) = ψ′(F), and F is odd, non-nilpotent (since G = P × F is not and P is a prime-power group), has smallest prime divisor q, satisfies q<sup>2</sup> ∣ |F| and has smaller order than G; by induction F ≅ (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m′</sub> with (m′, q(2q + 1)) = 1. Since 2q + 1 divides |F| and (|F|, r) = 1, we have r ≠ 2q + 1, and r ≠ q as before; so P ≅ C<sub>r<sup>a</sup></sub> is cyclic of order prime to q(2q + 1), central, and G = P × F ≅ (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub> with m = m′r<sup>a</sup> and (m, q(2q + 1)) = 1. In case (4b), ψ′(G) = (1 − u)z + uc = B(q) with u ≤ u₀, z ≤ z₀ and c ≤ 1. The expression increases strictly in z and in c, and at the boundary values it increases strictly in u because z₀ \< 1; so equality forces u = u₀, z = z₀ and c = 1. Since u decreases strictly in r and in a, u = u₀ forces r = 2q + 1 and a = 1, that is |P| = 2q + 1. By (T3), c = 1 forces F cyclic. In the factorisation of z, every factor is at most 1 and strictly below 1 when its prime drops, R is strictly decreasing in b, and every ℓ \> q factor is strictly below z₀; so z = z₀ forces the q-factor alone to drop, with exponent exactly 2 and exactly one step down: q<sup>2</sup> ∥ s and [s : d] = q, hence [F : Z] = q and q<sup>2</sup> ∥ |F|. Write |F| = q<sup>2</sup>m′ with (m′, q) = 1; then F ≅ C<sub>q²</sub> × C<sub>m′</sub>, and m′ is prime to 2q + 1 because P is the Sylow (2q + 1)-subgroup of G. The factor C<sub>m′</sub> lies in Z, so it centralises P, while the C<sub>q²</sub> factor acts on P ≅ C<sub>2q+1</sub> with kernel of order q. Now Aut C<sub>2q+1</sub> ≅ (ℤ/(2q + 1)ℤ)<sup>×</sup> is cyclic of order 2q, so it has a unique subgroup of order q: the image of the action is the same subgroup for every such configuration. Two epimorphisms C<sub>q²</sub> → C<sub>q</sub> send the generator to generators of C<sub>q</sub> differing by a unit modulo q, every unit modulo q lifts to a unit modulo q<sup>2</sup>, and exponentiating the generator of C<sub>q²</sub> by the lift is an automorphism of C<sub>q²</sub> carrying one epimorphism to the other. Hence all the resulting semidirect products are isomorphic, and G ≅ (C<sub>2q+1</sub> ⋊ C<sub>q²</sub>) × C<sub>m</sub> with (m, q(2q + 1)) = 1.
+
+Conversely every such group attains B(q), since the coprime factor multiplies both ψ(G) and ψ(n) by ψ(C<sub>m</sub>). ∎
 
 Theorem 1 and Theorem 3 are the case q = 3. The Sophie Germain primes below 100 are 3, 5, 11, 23, 29, 41, 53, 83 and 89.
 
