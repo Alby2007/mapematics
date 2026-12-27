@@ -14338,3 +14338,102 @@ and not unconditional; the unconditional exponent is `13/96`. The frozen declara
 and Theorem 42 still name the old declarations, so the fidelity catalogue's quoted wording now
 differs from the Lean until the paper is revised). Nothing here is evidence toward the Sophie
 Germain conjecture.
+
+## §68 Brief 113: `H` restated for well-factorable weights (`H₂`), the `3/11` count from `H₂`, and the fidelity of `H₂`
+
+**Conclusion first.** `wellFactorableWeights_obligation θ` (`H₂`, candidate C2b of §66.1) asks for
+the bound on the single sum `Σ_{d < ⌈x^{θ−ε}⌉} λ(d)·r(𝒜_x, d)` for every weight `λ` that factors as
+`λ(d) = Σ_{mn = d} a_m b_n` at every split `μ ∈ [τ, θ−ε−τ]`, with `a`, `b` of class `IwaniecCoeff`
+at the lengths `⌈x^μ⌉`, `⌈x^{θ−ε−μ}⌉`. `H₁` (`wellFactorableLevelBounded_obligation`) implies `H₂`
+(`wellFactorableWeights_of_bounded`), so `H₂` is no stronger; `H₂` holds for `θ ≤ 1/2`
+(`wellFactorableWeights_of_le_half`, side condition kept). The `3/11` count is re-derived from
+`H₂` as `chenCount311_lower_of_wf` (and `_omega`), **conditional on
+`wellFactorableWeights_obligation (29/50)`, which is open**. It is **not** covered by a published
+theorem: for a fixed class, BFI I Theorem 10 (p. 209) reaches level `4/7 ≈ 0.5714`, the argument
+needs `0.5795` at `θ = 29/50` (about `0.578` at its computed minimum, §59.1), and the class here is
+`−2̄ (mod d)`, which depends on the modulus. So `H₂` is the right *shape* of target (weights that
+factor at every split, as in BFI), not a known theorem. Theorem 42 now rests on the weakest of the
+project's three forms of the hypothesis, which is open and above the published fixed-class level.
+No count is claimed at `X^{3/11}`; the unconditional exponent is `13/96`.
+
+**68.1 The class and the hypothesis (WS1, WS2).** `WellFactorableWeights.lean` (138 lines).
+`factoredWeight M N a b d = Σ_{m<M} Σ_{n<N, (m,n)=1} [mn = d] a_m b_n`. `WellFactorableAt x t τ z λ`:
+for every `μ ∈ [τ, t−τ]` there are `a`, `b` with `IwaniecCoeff z ⌈x^μ⌉ a`,
+`IwaniecCoeff z ⌈x^{t−μ}⌉ b` and `λ = factoredWeight ⌈x^μ⌉ ⌈x^{t−μ}⌉ a b`. The sum is over
+`d < ⌈x^t⌉` because every product `mn` of the two ranges is below `x^t` (`mul_lt_ceil`:
+`m < ⌈x^μ⌉ ⇒ m < x^μ`), so `sum_factored_eq_bilinear` identifies the sum with
+`bilinearRemainder x ⌈x^μ⌉ ⌈x^{t−μ}⌉ a b` at any one split. **The margin `τ`** is chosen by the
+hypothesis, after `ε`, as `H₁` chooses `μ`. It is needed: the sieve's own pieces carry the
+pre-sifting factor `D^ε` and the primes below `w` in the `m` variable (`lenM`, `∏Q₀`), so they
+factor only when `μ` is not too small. `H₁ ⇒ H₂`: take `τ = min(μ, θ−ε−μ)` for `H₁`'s `μ`;
+a well-factorable weight factors at `μ`, and its sum is the bilinear remainder `H₁` bounds.
+
+**Clause by clause against BFI I (WS4; p. 208 Definition and Theorem 8, p. 209 Theorem 10, opened
+in the Brief 103 copy: the page image of p. 208 and the text of p. 209).**
+
+| Clause | BFI I | `H₂` | Relation |
+|---|---|---|---|
+| Weights | `λ(q)` "well factorable" of "level" `Q` (p. 208 Definition) | `λ(d)` with `WellFactorableAt` | same idea |
+| Factorisation | for **any** `Q₁, Q₂ ⩾ 1`, `Q₁Q₂ = Q`: `λ = λ₁ ∗ λ₂`, `λᵢ` supported in `[1, Qᵢ]` | for every `μ ∈ [τ, t−τ]` only, `λ = a ⋆ b` (coprime pairs) at `⌈x^μ⌉`, `⌈x^{t−μ}⌉` | **BFI's class is smaller in this clause** (all splits): `H₂` is stated for a larger class |
+| Sizes | `|λᵢ| ⩽ 1` | `|a_m|, |b_n| ⩽ 1` | same |
+| Supports | `[1, Qᵢ]` (real `Qᵢ`) | `1 ⩽ m < ⌈x^μ⌉`, i.e. `m < x^μ`, strictly inside | contained in BFI's |
+| Extra support conditions | none | squarefree, odd, prime factors `< z`, `(m, n) = 1` | **`H₂`'s class is smaller in this clause** |
+| Total level | `Q = x^{4/7−ε}` (Theorem 10) | `x^{θ−ε}`, `θ = 29/50` | `29/50 > 4/7`: **above** |
+| Class of the sum | fixed `a ≠ 0`, `(q, a) = 1` | `d \| 2p + 1`, i.e. the class `−2̄ (mod d)`, depending on `d` | **different** (§66.2) |
+| Remainder | `ψ(x; q, a) − x/φ(q)` | `msRemainder x d`: the count of `p ∈ (x, 2x]` with `d \| 2p + 1` minus `msLogWeightSum x/φ(d)` | prime count with the log-weighted total, against `ψ`; partial summation relates them (our analysis; not checked in Lean) |
+| Error | `≪ x·𝓛^{−A}` | `C·msLogWeightSum x/(log x)^A`, and `msLogWeightSum x ≍ x/log x` | saving of every power of `log x` in both; the exponent `A` shifts by one (our analysis) |
+| Constant | depends on `ε`, `a`, `A` | depends on `ε`, `A` (through `τ`, `C`) | `a` is absent: the class varies with `d` |
+
+Two of the clauses go in opposite directions (all splits against a window; arbitrary supports
+against Iwaniec's), so `H₂` is **not** implied by a theorem for BFI's class, even before the level
+gap. **What `H₂_fixed(a)` at `29/50` would need beyond Theorem 10:** the level `0.5795` against
+`4/7 ≈ 0.5714`, a gap of about `0.0081`, for a fixed class. Whether any opened source covers the
+sieve's *lower* linear-sieve weights at that level: Maynard II Theorem 1.2 (p. 3) is for the
+upper-bound weights `λ⁺` at `7/12`; Lichtman 2309.08522 Proposition 6.6 (p. 28) is for Iwaniec's
+modified weights between `7/12` and `66/107` depending on the anatomy of `q`
+(pages as opened in Brief 111 and recorded in §66.1; not reopened here). Neither is stated for
+the lower weights of Iwaniec's boxed sieve, and each is for a fixed class. **Not settled.**
+
+**68.2 The sieve's pieces are well factorable (WS3).** `WellFactorableWeightsChain.lean`
+(365 lines). `sigForm D ε PL σ R` is the right-hand side of Brief 105's `bilinear_sigma_eq`:
+the sum over the sets of primes in the box with signature `σ`, of the lower weight times `R(∏box)`;
+it does not depend on the split `(M, N)`. `pieceWeight σ T d = (−1)^{|T|}·sigForm σ (e ↦ [∏T·e = d])`.
+`piece_factor`: for every `M', N'` with `(∏Q₀)·lenM ⩽ M'`, `lenN ⩽ N'`, `factoredWeight M' N'
+(shiftCoef (∏T) (−1)^{|T|} a_σ) b_σ = pieceWeight σ T` (from `bilinear_sigma_eq` at `R` the indicator
+of `d`, and `bilinear_shift`). `piece_wf`: so `pieceWeight σ T` is `WellFactorableAt x t τ z` once
+the lengths fit at every `μ ∈ [τ, t−τ]`. `eventually_len_le_uniform` and
+`eventually_lengths_window` give that fit **uniformly in `μ`**: the threshold depends only on the
+slack `κ`, because `exists_split_exponents` is applied per `μ` and its two inequalities do not
+involve `μ`. `presift_remainder_le_wf` bounds the presifted lower remainder (the sum over `σ` and
+`T ⊆ Q₀` of bilinear forms) by `(⌊ε⁻¹¹⌋+2)^{⌊ε⁻²⌋}·2^{|Q₀|}·B` from the instance of `H₂`. No new
+combinatorics: Brief 105's per-signature split is re-read as a statement about weights.
+`wfw_pointwise` is `wf_pointwise` of Brief 108 with that one step replaced. The remaining
+declarations mention the hypothesis only in `ChenCount311WF.lean` (180 lines):
+`chenMainGenWFW_lower`, `chenMain311WFW_lower`, `chenCount311_lower_of_margin_wf`,
+`chenCount311_lower_of_wf`, `chenCount311_lower_of_wf_omega`. Their conclusions are those of
+`chenCount311_lower_of_bounded[_omega]`, checked by `rfl` in a scratch file
+(`tmp/b113_same.lean`), not a library theorem. **The one honest remark:** because the margin `τ`
+comes from `H₂`, the sieve parameter `ε` is chosen after `τ`, with `θ'ε ⩽ min(τ, εH)/4`; the
+exponents `m₁, n₁` of the sieve itself are taken at `μ = τ`, and the pieces are re-factored at every
+other `μ`.
+
+**68.3 Our analysis (labelled): what `H₂` at `θ = 4/7` would give.** By the interval computation of
+`tools/chen_exponent` (`frontier.py`'s `alpha_max_lv`, the model of §59.1: both sieves at level `4/7`,
+the switched sums at `1/2`, the margin evaluated at `θ = L − 1/1000`, `β = α` optimal; the script
+is `tmp/b113_level47.py`, run in this brief): the largest exponent between `13/96` and `3/11`
+with the margin **rigorous by interval computation** is `α = 27/101 ≈ 0.2673` (full budget, grid
+`1/400`), `17/63 ≈ 0.2698` (full budget, exact densities), `10/37 ≈ 0.2703` and `31/114 ≈ 0.2719`
+(positive budget, grid `1/400` and exact). The search over `α` is floating point (evidence); the
+margins at the reported points are rigorous. This is **not** checked in Lean (the library
+instantiates the chain at `α = 3/11`, `θ' = 579/1000`), and it needs `H₂` at `4/7` for the class
+`−2̄ (mod d)`, which is not a published theorem either. It says only that the `3/11` target is not
+sharp for the model at that level: the model's thresholds for the exponent move with the level by a few
+parts in a hundred. It is not evidence toward the Sophie Germain conjecture.
+
+**68.4 What is unchanged.** `H₂` is open at `29/50`. The old declarations (`H` as encoded, `H₁`,
+and their chains) are untouched and stay listed: `chenCount311_lower_of_bounded` is valid under a
+**stronger** premise than `chenCount311_lower_of_wf`; `chenCount311_lower_of` is superseded and
+vacuous (§66, §67). The paper's Hypothesis (WF<sub>θ</sub>) and Theorem 42 name the `H₁` declarations
+until the reviewer revises the paper (v60); the fidelity map now points at `H₂` and the new
+headline, so the catalogue's quoted wording differs from the Lean until then. Nothing here is
+evidence toward the Sophie Germain conjecture, and nothing is called new.
