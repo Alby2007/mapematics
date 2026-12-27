@@ -1225,4 +1225,308 @@ frontier.
 
 ## 5. Consequences for the paper and recommendation
 
-_To be completed in Workstream 5._
+Nothing in this section edits the paper. The drafts below are for the reviewer
+to adapt or reject. In particular, every existing formal-verification claim in
+the paper remains true today: no `.lean` file was changed in this brief, no
+new Lean theorem exists yet, and the analytic number-theoretic inputs are not
+machine-checked in this repository.
+
+### 5.1 Outcome matrix
+
+The direct answer to the brief is: **yes, asymptotically**. The second family
+`(C_p ⋊ C_ℓ) × C_{q²}`, combined with published large-prime-factor results
+for `p − 1`, proves `c(q) > τ(q)` for every sufficiently large prime `q`. It
+does not prove the inequality for every `q`; the explicit effective tail is
+astronomically far beyond the computed range. Nor is that asymptotic input
+machine-checked in this repository.
+
+| row | evidence status | what is unconditional | what is conditional or unproved here | what is computed | honest paper status |
+|---|---|---|---|---|---|
+| **A. Effective threshold** | **Realized.** Lemma W₂ is verified; Akbary-Hambrook Corollary 2.7(ii) is opened and has the every-large-`x` quantifier shape with explicit threshold `X_AH = exp(exp(13.47))`. | In the ordinary literature sense, the conclusion of Theorem 8 holds for every prime `q` with `q²/2 ≥ X_AH`, equivalently essentially for `q ≥ q₁`, `q₁ ≈ 5.6048 × 10^153709`. The group-theoretic reduction is machine-checked; the analytic input is a cited published theorem, not formalised here. | In any Lean use, `SecondFamilyWitnessesFrom q₁` would still be a named unproved `Prop` in this repository. | Exact witnesses for every prime `13 ≤ q ≤ 10⁸`. | The paper may say the sharp theorem is now known for `q ≤ 10⁸` and for `q ≥ q₁`, with a finite but astronomically large intermediate interval unresolved. It may not say the remaining obstacle is simply the least-prime progression problem. |
+| **B. Ineffective tail only** | **Also realized independently.** Fouvry's opened Théorème 1 has the required positive-proportion shape at `δ = 0.6687`, with no computable `x₀`. | In the ordinary literature sense, the conclusion of Theorem 8 holds for all sufficiently large primes `q`. This is unconditional but ineffective: no exceptional bound is computable from the proof as extracted. | Same formalisation status as row A; the literature input is not machine-checked here. | Same finite computation to `10⁸`. | The paper may say “for all sufficiently large `q`” even without mentioning the explicit but useless `q₁`; it must still say that the intermediate range is not decided. |
+| **C. No applicable opened source** | **Counterfactual, not the outcome.** Sources in the needed form were opened. | Nothing beyond the already proved finite/conditional results. | The witness input would remain only a named hypothesis. | Same finite computation. | The present paper framing could remain essentially unchanged, though the finite witness computation could be added as evidence only. |
+| **D. Lemma W fails** | **Refuted as a possibility.** The algebra in Section 1 is exact and checked. | None from this route. | None. | Any found pairs would at most be isolated exact checks, not a general route. | No paper revision toward the witness route; the algebra error would have to be reported and the observation withdrawn. |
+
+Rows A and B are not alternatives in the evidence: both are realized. Row A
+gives an explicit threshold, but that threshold is so large that row B's
+ineffective formulation is the more readable asymptotic consequence. Neither
+row closes the intermediate interval.
+
+The logical core of rows A/B is short enough to state exactly:
+
+```text
+positive-density shifted-prime theorem at x = q²/2
+  ⇒ ∃ p ≤ q²/2 with ℓ = P(p-1) > q
+  ⇒ HasSecondFamilyWitness q
+  ⇒ sgConfigValue ℓ p > tau q                  (Lemma W₂)
+  ⇒ tau q < c                                  (IsConfigMax)
+  ⇒ conclusion of generalQ_sharp_of_tau.
+```
+
+For Akbary-Hambrook's `θ = 0.6`, the comparison `x^θ > q` at `x = q²/2` is
+already true for `q > 8`. For Fouvry's larger exponent it is true even
+earlier. Thus there is no hidden small-`q` algebraic obstruction after the
+`q ≥ 13` hypothesis of Lemma W₂.
+
+### 5.2 Passage list and draft replacement wording
+
+The following list covers every passage of
+`paper/Sharp bound sums of element orders odd order.md` whose accuracy or
+emphasis is affected. The current statements are not all literally false; the
+main defect is that they present (IC) as the remaining conceptual bottleneck
+when the weaker second-family input already settles the asymptotic question in
+the literature.
+
+#### 1. Abstract: “It is enough that the least prime …” and “The remaining obstacle …”
+
+Current problem: the first sentence remains true as a sufficient condition,
+but the final sentence is no longer an accurate description of the asymptotic
+obstacle. The finite-range `q ≤ 10⁸` sentence remains true.
+
+**Draft for outcome A/B (actual):**
+
+> It is enough that the least prime congruent to 1 modulo q is at most
+> (q − 1)², but a weaker arithmetic condition already suffices: some prime
+> p ≤ q²/2 has a prime divisor ℓ > q of p − 1. Known positive-density results
+> on large prime factors of shifted primes imply that this weaker condition
+> holds for all sufficiently large q; an explicit effective form gives it for
+> q above a computable but astronomically large threshold. Direct computation
+> certifies it for every prime 13 ≤ q ≤ 10⁸. Thus the sharp bound and
+> classification are known at both ends, while the finite intermediate range
+> remains open. The group-theoretic part is complete.
+
+If the abstract cannot accommodate the long formulation, the last sentence
+can be:
+
+> The remaining unconditional problem is a finite intermediate range of
+> arithmetic certificates, not a gap in the group theory and not solely the
+> least-prime progression problem.
+
+**Draft for outcome C:** retain the current abstract; at most add finite
+witness computations as numerical evidence, with no asymptotic claim.
+
+**Draft for outcome D:** retain the current abstract; do not mention the
+witness route.
+
+#### 2. Theorem 9 and the paragraph after it
+
+Current problem: Theorem 9's (IC)/(NT) alternatives remain true but are no
+longer the sharpest arithmetic sufficient condition. The post-proof paragraph
+says the weaker Step 1 replaces (NT) by (IC); it should now say that (IC) is
+itself only a first-family sufficient condition.
+
+**Draft addition for outcome A/B (actual):**
+
+> There is a still weaker second-family sufficient condition. If primes
+> ℓ and p satisfy q < ℓ, ℓ ∣ p − 1 and 2p ≤ q², then the value of
+> (C_p ⋊ C_ℓ) × C_{q²} exceeds τ(q). Indeed its value is greater than 1/p,
+> while τ(q) < 2/q² for q ≥ 13. Thus (IC) is best viewed as a convenient
+> first-family certificate, not as the natural boundary of the method.
+
+A new displayed alternative could be added to Theorem 9 if the reviewer wants
+the theorem statement itself updated:
+
+> (W) there are primes ℓ, p with q < ℓ, ℓ ∣ p − 1 and 2p ≤ q².
+
+The comparison proof of this alternative requires `q ≥ 13`; the small primes
+are covered by their existing direct arguments.
+
+**Draft for outcome C:** no change is required; a remark may say the algebra
+of (W) was checked but no literature input in the needed form was opened.
+
+**Draft for outcome D:** no change; the proposed alternative is false and
+must not appear.
+
+#### 3. The computation paragraph before Corollary 10
+
+Current problem: the paragraph accurately reports the computer search for
+(IC), but after the witness computation it is incomplete as a description of
+the numerical evidence.
+
+**Draft addition for outcome A/B (actual):**
+
+> A second computation searches directly for the weaker witnesses (W). For
+> every prime 13 ≤ q ≤ 10⁸ it finds primes ℓ, p with q < ℓ, ℓ ∣ p − 1 and
+> 2p ≤ q², and certifies the rational inequality for the corresponding
+> configuration value exactly. The largest progression index needed in the
+> natural search is 142; there are no failures in the range. This computation
+> is evidence and finite certification, not part of the Lean development.
+
+**Draft for outcome C:** the same finite computation may be reported, but no
+asymptotic consequence may be drawn.
+
+**Draft for outcome D:** omit the computation or report it as testing a
+failed algebraic claim.
+
+#### 4. Corollary 10
+
+Current problem: none literally. The corollary's finite range remains true.
+What changes is that it is no longer the end of the known range.
+
+**Draft addition for outcome A (actual):**
+
+> **Corollary 10A.** *For every prime q with q²/2 ≥ exp(exp(13.47)), the
+> conclusion of Theorem 8 holds.* Indeed, Akbary and Hambrook's explicit
+> shifted-prime estimate supplies a prime p in that range with
+> P(p − 1) > q, and the second-family comparison gives c(q) > τ(q). The
+> analytic input is a cited theorem and is not part of the Lean formalisation.
+
+A more readable ineffective version, already available from Fouvry, is:
+
+> **Corollary 10B.** *The conclusion of Theorem 8 holds for every
+> sufficiently large prime q.* The proof is ineffective: the extracted
+> shifted-prime input does not determine the least such q.
+
+**Draft for outcome B:** use only Corollary 10B.
+
+**Draft for outcome C/D:** no addition.
+
+#### 5. “What is proved and what is open”
+
+Current problem: this is the principal passage requiring revision. The
+group-theory sentence remains true; the assertion that the remaining obstacle
+is the least-prime problem is no longer the right mathematical description.
+
+**Draft replacement for outcome A/B (actual):**
+
+> **What is proved and what is open.** The group theory is complete. For
+> every prime q ≥ 5, the sharp bound and the classification follow from the
+> single inequality c(q) > τ(q) (Theorem 8). That inequality is now known in
+> two ranges. Computations certify it for every prime 5 ≤ q ≤ 10⁸, with the
+> range q ≤ 10⁴ checked entirely in Lean through (IC). At the other end,
+> large-prime-factor theorems for shifted primes imply it for all
+> sufficiently large q: Fouvry's positive-density theorem gives an
+> ineffective tail, and the explicit theorem of Akbary and Hambrook gives the
+> effective but enormous threshold q²/2 ≥ exp(exp(13.47)). What remains open
+> is the finite intermediate range. The condition (IC) remains a useful
+> first-family certificate and an interesting arithmetic-progression question
+> in its own right, but it is no longer the correct description of the
+> asymptotic obstacle. Sophie Germain primes still enter in Theorem 11, which
+> describes the maximiser more precisely. That the first family wins only for
+> Sophie Germain primes and 7 and 13, that the winner always uses ℓ₁, and
+> that ties never occur are, beyond the computed ranges, observations.
+
+If the paper does not want the explicit threshold in the main text, replace
+the third sentence of the middle block by:
+
+> Large-prime-factor theorems for shifted primes imply it for all
+> sufficiently large q, ineffectively; an explicit effective version exists
+> but with a threshold far beyond computation.
+
+**Draft for outcome C:** retain the current paragraph essentially unchanged.
+
+**Draft for outcome D:** retain the current paragraph and record elsewhere
+that the proposed second-family shortcut was checked and failed.
+
+#### 6. Question 12
+
+Current problem: the first question remains mathematically meaningful, but an
+affirmative answer is no longer needed for the asymptotic form of Theorem 8.
+As written, the question incorrectly presents (IC) as the route to an
+unconditional all-`q` theorem.
+
+**Draft replacement for outcome A/B (actual):**
+
+> **Question 12.** *Does the conclusion of Theorem 8 hold for every odd prime
+> q? The remaining problem is the finite intermediate range between the
+> computed witnesses and the shifted-prime tail. Independently, is
+> the least prime congruent to 1 modulo an odd prime q always at most
+> (q − 1)² for q ≥ 5? The latter is a natural arithmetic-progression
+> question, but it is no longer the principal route to the former.*
+
+If an effective-threshold emphasis is wanted:
+
+> *Can the explicit shifted-prime threshold be lowered enough, or per-`q`
+> computation pushed far enough, to make the two certified ranges meet?*
+
+That second formulation is mostly rhetorical: the current explicit threshold
+has about `153710` decimal digits in its `q`-scale, so no computation can
+meet it. A meaningful version would require a much stronger effective
+analytic theorem, not just more computation.
+
+**Draft for outcome C:** the current question can remain unchanged.
+
+**Draft for outcome D:** the current question can remain unchanged.
+
+#### 7. Section 6, the formal-verification account
+
+Current problem: none in the existing declarations. Every sentence about
+`generalQ_sharp_of_tau`, `generalQ_sharp_of_IC`,
+`generalQ_sharp_of_NT_or_IC`, `generalQ_sharp_of_le_10000`, and the scripts
+to `10⁸` remains true. The danger is only in overclaiming after the paper's
+mathematical text is revised.
+
+**Draft addition for outcome A/B (actual):**
+
+> The second-family witness lemma is not yet part of the Lean development.
+> The large-prime-factor theorems of Fouvry and of Akbary and Hambrook are
+> cited mathematical inputs and are not machine-checked here. The witness
+> search to 10⁸ is a script, like the earlier (IC) searches, and is not part
+> of the Lean development. Consequently every asymptotic consequence of those
+> inputs is ordinary published mathematics, not a new formalised endpoint.
+
+If the optional Lean brief is later completed, this paragraph can be updated
+additively with the exact declaration names and the obligation-audit entry.
+Until then no existing formal-verification sentence needs weakening.
+
+**Draft for outcome C/D:** no addition is needed.
+
+### 5.3 The companion Sophie Germain paper
+
+The companion sentence is:
+
+> “It is then enough that the least prime congruent to 1 modulo q is at most
+> (q − 1)², so the group-theoretic results no longer depend on Sophie Germain
+> primes.”
+
+That sentence remains true as written under every outcome: (IC) is indeed
+sufficient, and the group-theoretic results do not logically depend on Sophie
+Germain primes. The witness route does not make it false; it only means that
+(IC) is not the weakest sufficient arithmetic input.
+
+Under rows A/B, an upstream revision could optionally add a sentence such as
+
+> A still weaker second-family arithmetic input suffices asymptotically; the
+> least-prime condition nevertheless remains the simple first-family
+> certificate relevant to the finite computations.
+
+No such edit is required for correctness, and none is made here. The
+companion paper is frozen in this repository. Under rows C/D no companion
+wording should change at all.
+
+### 5.4 Recommendation
+
+The evidence supports revision of the main paper. The reason is not that the
+old theorems are wrong; it is that the explanatory frame is now wrong. In
+particular, the least-prime progression condition is no longer the correct
+account of the asymptotic obstacle, and Question 12 is moot as the principal
+route to Theorem 8 even though it remains an interesting independent question.
+
+Recommended order:
+
+1. **Revise the paper first.** Add the second-family algebra, the exact
+   citations, the finite computation, and the explicit/ineffective tail
+   distinction. Keep the formal-verification section scrupulously unchanged
+   except for an honesty addition that these analytic inputs are not
+   machine-checked here.
+2. **Then schedule the small Lean witness-interface brief if the track wants
+   the machine statement to match the revised paper.** The estimated cost is
+   400–700 lines after calibration. It is good value as a small arithmetic
+   interface because it adds the true witness-shaped numerical input alongside
+   the least-prime-shaped one. It is not a blocker for the paper revision,
+   because the paper can state the algebra with a displayed proof.
+3. **Do not prioritise a full formal proof of the large-prime-factor input
+   as the next upstream item solely for this paper.** Even a complete
+   Goldfeld-strength formalisation would not close the astronomical finite
+   gap, and if routed through the current frozen snapshot it would still
+   depend on Siegel–Walfisz unless that upstream input is also discharged.
+   It is a reasonable long-range analytic-formalisation project, but its
+   mission payoff here is disproportionately small compared with its cost.
+4. **Do not edit the companion paper in this repository.** Its quoted
+   sentence is true as written.
+
+The exact payoff statement is therefore narrow but important: the witness
+route changes what the paper should say is open; it does not yet change any
+machine-checked endpoint, it does not close the all-`q` problem, and it does
+not affect the Sophie Germain conjecture or the truth of any existing
+formal-verification claim.
