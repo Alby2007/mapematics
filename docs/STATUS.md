@@ -2,7 +2,7 @@
 
 A one-page summary of what `lean/PsiQ2` proves, what it proves only under
 named hypotheses, and which declaration backs each numbered result of the
-Sophie Germain paper. It is a living document, current at Brief 109.
+Sophie Germain paper. It is a living document, current at Brief 110.
 
 The lists of hypotheses below are copied from the machine-checked obligation
 audit, not written from memory: `lean/PsiQ2/OBLIGATIONS_baseline.txt`,
@@ -18,7 +18,7 @@ the hypotheses `SGDyadic`, `ChenWeightedSieveInput`, `chenL3MissingSpan`,
 `primeInputForThm13_2` and the other closed `Prop` definitions the audit
 lists. Every theorem named here depends only on Lean's standard axioms
 `propext`, `Classical.choice` and `Quot.sound`; the audit checks this for all
-611 headline theorems. Since Brief 83 two further checks run in `check.sh`:
+620 headline theorems. Since Brief 83 two further checks run in `check.sh`:
 `tools/check_records.py` (this page's registry against the baseline, and the
 latest-brief lines) and `tools/gen_endpoints.py --check` (the endpoint map
 `docs/ENDPOINTS.md`, generated from the baseline).
@@ -267,6 +267,14 @@ sums; none is a distribution estimate.
   theorem, and `chenCount311_lower_of_margin`, which takes the open
   `wellFactorableLevel_obligation (29/50)` and an unverified margin premise; no count at
   `X^{3/11}` is claimed (notes §64).
+  Brief 110 discharges the two numerical premises of that theorem (the `j = 1` density grid at
+  `(3/11, 3/11)` with `D₁ = 8484/100000`, `switchedMass311_le_proved`, and the margin
+  `chenMargin311_ge`, no premises) and states the count: `chenCount311_lower_of` and
+  `chenCount311_lower_of_omega`, **conditional on `wellFactorableLevel_obligation (29/50)`
+  (`H`, open: not proved here, and no proof is known to us for the class `−2̄ mod q`)**, at least
+  `vConst·(2e^γ)/1600·X/(log X)²` primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime
+  factor of `2p + 1` at least `X^{3/11}`. Not unconditional; the unconditional exponent is
+  `13/96` (notes §65).
   The infinitude endpoint
   (Brief 90) is kept and is re-derived from the count. It
   rests on Siegel's theorem, so its implicit constants are ineffective; it is an existence

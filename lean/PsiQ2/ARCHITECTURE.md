@@ -1178,3 +1178,17 @@ the axiom audit `check.sh` runs: a long series of `#print axioms` commands
 over the public endpoints, proving nothing. `Blueprint.lean` is the
 deliberately unimported blueprint scaffold; it is exempt from the
 forbidden-artifact scan and no other module may import it.
+
+Brief 110 adds three files, a sanity file and an audit file. None edits a frozen file.
+- `SophieGermain/LowerBound/SwitchedGrid311.lean` (unconditional apart from the proved
+  Siegel–Walfisz in `switchedMass311_le`): the `j = 1` density grid at `(3/11, 3/11)`, 25 columns
+  and 494 cells, `gridSum311_le` (`⩽ 8484/100000`), the cover `cover311`, `switchedMass311_le`
+  and `switchedMass311_le_proved`.
+- `SophieGermain/LowerBound/ChenMargin311.lean` (unconditional): `chenMargin311_ge`,
+  `1/100 ⩽ chenMarginDiagL (3/11) (579/1000) D₁³¹¹`.
+- `SophieGermain/LowerBound/ChenCount311.lean`: `chenCount311_lower_of` and
+  `chenCount311_lower_of_omega` (**conditional on the open `wellFactorableLevel_obligation
+  (29/50)`**), the named count `chenCount311`, and the unconditional chain
+  `chenCount311_le_chenCount1396`, `chenCount311_chain`.
+- `SanityChen311.lean` pins `chenCount311 10 = 3`.
+- `Audit/ObligationAuditBrief110.lean` lists the new headlines.

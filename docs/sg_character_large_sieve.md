@@ -13869,3 +13869,83 @@ Brief 102, in the same units). The `β > α` and diagonal assemblies are instanc
 inequality `c ⩽ chenMarginDiagL (3/11) (579/1000) D₁`. The reviewer's Brief 108 note: at `θ' =
 577/1000` the grid margin at `3/11` is below budget at `1/400`; `579/1000` is the level to use,
 which `chenMainGenWF_lower` allows (`579/1000 < 29/50`, ratio `6369/3000 ∈ [2, 6]`).
+
+## §65 Brief 110: the j = 1 density grid at (3/11, 3/11), the margin at level 579/1000, and the count with every prime factor at least X^{3/11}, conditional on H
+
+**Conclusion (Brief 110).** `chenCount311_lower_of` states, **conditional on `H =
+wellFactorableLevel_obligation (29/50)`**, that for all large `X` the number of primes
+`p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{3/11}` is at
+least `vConst · (2e^γ)/1600 · X/(log X)²`, the constant `K` of Theorem 41. **`H` is open**: it is
+a well-factorable distribution hypothesis for `2p + 1` (the weights of Brief 104 at level `θ_H =
+29/50`), it is not proved in this project, and no proof of it is known to us for the residue class
+`−2̄ mod q` (the known theorems of this type are for fixed residues `a` with `(a, q) = 1`
+uniformly in `q`, not this shape). Without `H` the exponent `3/11` is not reached by anything in
+the library; the unconditional exponent remains `13/96` (`chenCount1396_lower`). The result is
+therefore not unconditional, not a count of Sophie Germain primes, and not evidence toward the
+Sophie Germain conjecture. The literature attributes the exponent `3/11` to Friedlander–Iwaniec
+(opened and read at the page in Brief 103); this is a conditional formal derivation along this
+project's own route and says nothing about their method.
+
+**What Brief 110 discharged.** The two numerical premises of Brief 109's
+`chenCount311_lower_of_margin`, with no new hypothesis and no `sorry`: (1) the mass bound,
+`switchedMass311_le` (conditional on `siegelWalfisz_obligation`) and `switchedMass311_le_proved`
+(no premises), `∀ η > 0, eventually switchedWGen (3/11) (3/11) 1 x ⩽ (D₁³¹¹ + η)·2x/log x`, with
+`D₁³¹¹ = 8484/100000`; (2) the margin, `chenMargin311_ge`, `1/100 ⩽ chenMarginDiagL (3/11)
+(579/1000) D₁³¹¹`, no premises. The only open premise of the final theorem is `H`.
+
+**Level choice.** The level used for `H` is `θ_H = 29/50 = 0.58`; Brief 104 computed the minimal
+level `289/500 = 0.578` (the smallest `θ` for which the margin at `α = 3/11` is positive with the
+grid at resolution `1/400`), and `29/50` leaves room for the error term `E` of Iwaniec's lower
+sieve (§62). The lower sieve is applied at `θ' = 579/1000 < 29/50`, the level the reviewer's
+Brief 108 note fixed (at `577/1000` the grid margin is below budget at `1/400`).
+
+### §65.0 The grid and the margin (WS1–WS3)
+
+**The grid** (`SwitchedGrid311.lean`). Only `j = 1` matters on the diagonal (`T₀ = 0`, Brief
+109). With the frozen cover threshold `201/200` (`four_mul_add_three_lt_of`; the default `Tc` of
+`tools/chen_exponent/frontier.py`) a triple of `T₂` has `x^{3/11} ⩽ p₁ ⩽ p₂` and `p₁p₂² ⩽ 4x +
+3 < x^{201/200}`, so `p₁ < x^{201/600}`, and `p₂ < x^{(201/200 − a)/2}` for `p₁ ⩾ x^a`.
+Resolution `1/400`: columns `aᵢ = max(3/11, (109 + i)/400)`, `i < 25` (`a₀ = 3/11`, `a₂₅ =
+201/600`); column `i` has rows `min(max(aᵢ, (109 + i + k)/400), (201/200 − aᵢ)/2)`, `k ⩽ Kᵢ`, `Kᵢ
+= (76 − 3i)/2`, starting at the column's own `aᵢ` since `p₂ ⩾ p₁`, the last row ending exactly at
+the cover bound. **25 columns, 494 cells**; every box has `a_{i+1} + b_{i,k+1} ⩽ 0.67125 ⩽ 7/10`.
+The grid sum is proved by one `norm_num` lemma per column: exact value `0.0848328879…` (the sum
+of column upper bounds at nine decimals is `0.084832903`), Lean bound `8484/100000`.
+**Evidence:** `tools/chen_exponent/run_grid311.py` computes the sum of the per-column formulas in
+exact rational arithmetic and asserts that it equals `frontier.py`'s `grid_sum_exact` on the same
+`(25, 494)` grid (equal as rationals), that the last row of each column reaches `(201/200 −
+aᵢ)/2`, and that the box maximum is `0.67125`. For comparison the exact density is
+`δ₂(3/11) = 0.076201`; the grid sum is about `11%` above it, against the `19%` the margin
+tolerates (`D₁ ⩽ 0.090827` for `c = 1/100`, the reviewer's interval computation).
+
+**The mass bound** (`switchedMass311_le`, `switchedMass311_le_proved`). `switchedWGen_le_gridCol`
+at `(3/11, 3/11)`, `j = 1`, with this grid; its side conditions are discharged explicitly
+(`0 < aᵢ ⩽ aᵢ₊₁`, `0 < bᵢₖ ⩽ bᵢ,ₖ₊₁`, `aᵢ₊₁ + bᵢ,ₖ₊₁ ⩽ 7/10`, and the cover `cover311`).
+
+**The margin** (`ChenMargin311.lean`). `s = θ₁/α = 6369/3000 = 2.123 ∈ [2, 4]`, so `f₀(s) =
+log(s − 1)/s = log(3369/3000)/s`; `log(1.123) ⩾ 0.116` by `two_mul_le_log_of` (true value
+`0.1160037…`). `6·(499/1000) = 2.994 ⩽ 3`, so `F₀(2.994) = 1/2.994` exactly. Then `2f₀(s) ⩾
+0.109279`, the switched part `2·6α·F₀·D₁³¹¹ ⩽ 0.092738`, and the excess is `⩾ 0.016541` against
+the budget `1/100` (doubled units): **slack about `0.0065`**. The brief's decision point (a margin
+below `1/100`) does not apply; `α`, `θ_H` and `θ₁` were not changed.
+
+### §65.1 The count (WS4)
+
+`chenCount311_lower_of hH` is `chenCount311_lower_of_margin` (Brief 109) at `c = 1/100` (so
+`c/(1/100) = 1`) with `D₁ = D₁³¹¹`, `switchedMass311_le_proved` and `chenMargin311_ge`;
+`chenCount311_lower_of_omega` unfolds `IsAlmostPrime 2 (2p + 1)` to `2p + 1 ≠ 0 ∧
+(2p + 1).primeFactorsList.length ⩽ 2`. `chenCount311` names the count (`chenCount311_eq` by
+`rfl`). **Unconditional** (no `H`): `chenCount311_le_chenCount1396` for `X ⩾ 1` (a prime factor at
+least `X^{3/11}` is at least `X^{13/96}`) and the chain down to `chenCount`; these only compare
+counts and give no lower bound at `3/11`. `SanityChen311.lean` pins `chenCount311 10 = 3`.
+
+### §65.2 Where the project stands (the five Job 1 briefs)
+
+Job 1, the chain from `H` to the `3/11` count, is complete: Brief 105 (Iwaniec's boxed Rosser
+weights, Lemma 1; 1,671 lines), Brief 107 (the main terms; 1,429), Brief 108 (the instance for
+`2p + 1` and the remainder bound by `H`; 877), Brief 109 (the mechanical generalisations; 734)
+and Brief 110 (this brief; 569), 5,280 lines in all (Brief 106 was the survey of the `openai/math`
+release and no Lean). **Job 2, proving `H`**, is untouched: it needs the Kuznetsov–Deshouillers–
+Iwaniec theory and well-factorable distribution theorems, none in mathlib, and is costed at
+roughly 35–80 briefs with very high uncertainty (§59.5); no partial discharge reaches `289/500`.
+Brief 110 does not start it.

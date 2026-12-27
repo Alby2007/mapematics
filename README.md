@@ -16,7 +16,7 @@ experimental results remain in the repository and are summarised below.
 
 ## Current status
 
-The latest frozen brief is **Brief 109**, the mechanical generalisations of the Chen assembly: the
+The latest frozen brief is **Brief 110**, the count of primes `p ∈ (X, 2X]` with `Ω(2p + 1) ⩽ 2` and every prime factor of `2p + 1` at least `X^{3/11}`, machine-checked as `chenCount311_lower_of` **conditional on the open distribution hypothesis `wellFactorableLevel_obligation (29/50)`, which is not proved here and not known for the residue class of `2p + 1`** (the unconditional exponent is `13/96`); not evidence toward the Sophie Germain conjecture (notes §65). Its local tag is `brief-110`. Before it, **Brief 109**, the mechanical generalisations of the Chen assembly: the
 switched sieve for every `α`, the diagonal `β = α`, and the count with the lower-sieve level as a
 parameter, machine-checked and consistent with Briefs 100 and 102; its endpoint
 `chenCount311_lower_of_margin` assumes the open `wellFactorableLevel_obligation` and an
