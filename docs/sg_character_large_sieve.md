@@ -14211,3 +14211,69 @@ weights exclude the terms the proof produces. Whether the 2-adic splitting close
 whether BFI's all-smooth special cases carry over, is not settled by the sources opened. Even if
 it closes, §66.1 shows the level obstruction (`0.5795` against `29/56`, `11/21` for single-split
 bilinear statements) is separate and comes first; the class question is secondary to it.
+
+### §66.3 Job 2 scoping: the dependency tree, updated (WS4; no porting)
+
+*Scoping only. Nothing below is a plan to start; the decision which node to build, if any, is
+Alby's. Sizes are **our estimates**, with the band stated; none is from a source.*
+
+**What the sources, as now opened, fix** (updating §59.5):
+- *The spectral input is Deshouillers–Iwaniec Theorem 12 (p. 237), as printed in §66.2.1.* Maynard II
+  quotes it as Lemma 6.12 ("This is [5, Theorem 12] (correcting a minor typo in the last term of
+  `J²`)", §6); BFI I quotes it as Lemma 1 (p. 210). One statement, one bounded-shape sum.
+- *Deligne.* §59.5 item 5 recorded "Maynard II and Lichtman were not checked". Now: the cached
+  text of Maynard II (arXiv 2006.07088) and of Lichtman 2309.08522 contains **no** occurrence of
+  "Deligne"; Maynard II's inputs are DI Theorem 12 (Lemma 6.12), the Weil bound (Proposition 5.2,
+  p. 4: "following quickly from the Weil bound"), the fundamental lemma and Heath-Brown's
+  identity; Lichtman uses the exceptional-eigenvalue exponent `7/64` of Kim–Sarnak (Def. 1.6,
+  p. 4; the number is from the source text). Maynard I's text mentions Deligne seven times,
+  context not read in this brief. So **a route through BFI I / Maynard II / Lichtman 2309.08522
+  needs no Deligne** (shown by the absence in those two texts), which removes the node §59.5
+  called "out of reach" for that route.
+- *Which theorem a route would target.* §66.1: if the route is "fixed-class theorem for the
+  sieve's own weights", the candidates are Maynard II Theorem 1.2 (`7/12`, upper weights) and
+  Lichtman Proposition 6.6 (`7/12` to `66/107`, modified weights); both rest on DI Theorem 12
+  plus the Weil bound.
+
+**Mathlib at the pinned version** (`fc4f59e577fe`, rechecked by `grep` and `ls` over
+`Mathlib/` for this brief; it agrees with §59.5):
+- no file mentions Kloosterman sums; none is named for the Weil or Hasse bound, Kuznetsov,
+  Maass or a trace formula (a loose search for those words matched only `maAss` in
+  `Algebra/Free.lean`, a false hit);
+- present: `NumberTheory/ModularForms/` (40 files: slash actions, `Gamma0`/`Gamma1`, cusps,
+  `q`-expansions, `Petersson.lean`, holomorphic Eisenstein series in `EisensteinSeries/`),
+  `Analysis/Fourier/PoissonSummation.lean`, `Analysis/SpecialFunctions/Bessel.lean`
+  (the `J` Bessel function only), `NumberTheory/GaussSum.lean`, Dirichlet characters and
+  `L`-series;
+- absent: non-holomorphic Eisenstein series and their continuation, Maass forms, the
+  hyperbolic Laplacian and the spectral decomposition of `L²(Γ₀(q)\ℍ)`, the `K`-Bessel function
+  and the Kuznetsov/Bessel transforms, Kloosterman sums, the Weil bound.
+
+**The tree.** Each node: the precise statement, what mathlib has, what is missing, size.
+
+| node | statement needed (source, page) | mathlib | missing | size (band) |
+|---|---|---|---|---|
+| N1 | Heath-Brown's identity: `Λ` as a combination of `μ^{*j} ∗ 1^{*j} ∗ log`, BFI I Lemma 5 (p. 211); Maynard II Lemma 5.3 (p. 8, `k = 3`) | none | the identity; the project has Vaughan (Brief 63) | 1 (1–2) |
+| N2 | the reduction to `𝒦`-sums: Cauchy's inequality in `m`, Poisson summation (BFI I Lemma 2, pp. 210–211), the divisor-in-progression estimate (Lemma 3, p. 211), Linnik's dispersion `𝒮₁ − 2𝒮₂ + 𝒮₃` (§3, pp. 214–216), Lemma 6 (p. 224), then the well-factorable bookkeeping of Maynard II Proposition 8.2 and the combinatorics of §15–§17 / Maynard II §5 | Poisson summation; character sums | the whole chain; the coprimality and squarefree bookkeeping | 6–12 (medium uncertainty) |
+| N3 | the Weil bound `|S(m, n; c)| ⩽ τ(c)(m, n, c)^{1/2}c^{1/2}` and its use for the divisor function in progressions (Maynard II Proposition 5.2, from Selberg–Hooley; BFI I Lemma 3, p. 211, via Theorem 2 of [19]) | Gauss sums only | Kloosterman sums, twisted multiplicativity, the Riemann hypothesis for the curves (Stepanov is the shortest route we know; not opened) | 4–8 (high) |
+| N4 | **DI Theorem 12** (p. 237) via Theorems 10/11 (p. 236) and 2 (p. 230): the large sieve for Fourier coefficients, the weighted large sieve (their §8), the Kuznetsov trace formulas for `Γ₀(q)` (their §4), Eisenstein and Poincaré series (§3), exceptional eigenvalues (§6), and the two sums of Kloosterman sums (§§7, 9) | holomorphic modular forms only | Maass forms, the spectral theory with continuous spectrum, `K`/`J` Bessel transforms, the trace formula | 25–60 (very high) |
+| N5 | the main combinatorics of one route: BFI I §15–17 (pp. 247–249), Maynard II §8–9, or Lichtman §§3–6 | none | the case analysis (many pages) | 4–10 (high) |
+| N6 | the match of the sieve's weights with the theorem's weights (Iwaniec's boxed vs. modified weights; §66.1 item 2, C2a) | `IwaniecWeights.lean` etc. (the project) | a statement relating them; or the hypothesis restated | 2–6 (high; a restatement of `H` is a records decision first) |
+| N7 | the class `−2̄` (§66.2): the 2-adic splitting of the smooth variable or the `{2p}` decomposition | none | not settled | 1–4 (very high) |
+
+**Total, as an estimate: roughly 40–100 briefs** (§59.5's `35–80` plus N6, N7 and the wider N5
+band), dominated by N4, with very high uncertainty. The band widens at the top rather than the
+bottom because two nodes that §59.5 treated as settled (the level-`0.5795` match, the class)
+are now recorded as unsettled. A route through **Maynard I only** (no `7/12` or `66/107`) cannot
+reach `0.5795` for the single-split form (`11/21`, §66.1).
+
+**The first node one would build** (a suggestion; the decision is Alby's). Not N4. The
+questions §66.1 and §66.2 leave open are **statements, not proofs**: (a) a published theorem
+that gives a bilinear (or well-factorable) remainder bound for the sieve's own lower-bound
+weights at level `0.5795` in the class needed, and (b) the right restatement of `H`. Both are
+reading-and-records work: open Iwaniec's "Rosser's sieve" (Acta Arith. 36) / the Friedlander–
+Iwaniec weights, and Lichtman 2309.08522 §7.2 (not read in this brief), and write the exact
+hypothesis a sieve with those weights consumes. Size: about one records brief, no Lean. Only
+after (a) and (b) is settled would the first Lean node be N1 (about one brief, low
+uncertainty) followed by N3 (Kloosterman sums and the Weil bound), whose statement does not
+depend on the class question.
