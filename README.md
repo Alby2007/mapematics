@@ -577,6 +577,34 @@ complete library build, statement-fingerprint comparison, and axiom audit.
 Use `python3` on the current PATH; on Windows run the shell script from Git
 Bash or an equivalent POSIX shell.
 
+### Building on a small machine
+
+Memory and the low-memory script (Brief 117). Since Brief 116 two modules,
+`SwitchedGrid1394` and `SwitchedGrid748`, are large: each needs a peak working set of about
+6 GB when compiled alone (6.1 and 6.0 GB measured, of which about 3.2 GB is the mapped mathlib
+`.olean` files that every module in the library loads; the median over the other modules built in
+one clean run was 3.2 GB, and the next heaviest were `SwitchedGrid8b` at 4.4 GB, `SwitchedGrid1396`
+at 4.2 GB and `GeneralQ/ICCertificates` at 4.1 GB). Plain `lake build` starts several modules at
+once, so on a machine with about 8 GB it can run out of memory and be killed (the reviewer's 8 GB,
+2-core machine, exit 137). At the pinned version (Lake 5.0.0, Lean v4.36.0) `lake build` has no
+option that limits how many modules it builds at once (`lake build --help` lists none; the build
+command takes targets, `-o` and `--package` only), so `tools/build_lowmem.sh` builds the two heavy
+modules one at a time and then runs an ordinary `lake build` for everything else:
+
+```bash
+bash tools/build_lowmem.sh      # from the repository root, in Git Bash or a Linux shell
+cd lean && bash PsiQ2/check.sh  # then the gate; its own `lake build` finds everything built
+```
+
+The script writes only to `lean/.lake` (like `lake build`), stops at the first failure and does not
+touch mathlib's cache. Timings on the author's machine (AMD Ryzen 5 7600, 6 cores / 12 threads,
+31 GB, Windows 11; unconstrained, so these are not small-machine figures): `SwitchedGrid1394`
+alone 149 s, `SwitchedGrid748` alone 142 s, and the remaining project modules 1,006 s with all 12
+threads; a full build of the project's own modules from an empty project build directory took about
+40 minutes in all. A machine with fewer cores will take longer in the last step. The memory figures
+are Windows peak working set sampled every 0.3 s; on Linux the resident-set peak will be
+comparable but not identical.
+
 ## Running the legacy atlas pipelines
 
 mathlib ground-truth graph:

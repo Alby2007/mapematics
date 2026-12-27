@@ -148,6 +148,16 @@ grown since, and the figure was not re-measured); `lake exe cache get` adds the 
 already-built tree `check.sh` takes roughly 10 minutes at Brief 110. If `lake build` stops with
 "failed to read file" errors on mathlib `.olean` files that exist, run it again.
 
+**Small machines (Brief 117).** The two grid modules of Brief 116, `SwitchedGrid1394` and
+`SwitchedGrid748`, need a peak working set of about 6 GB each when compiled alone (about 3.2 GB of it
+is the mapped mathlib `.olean` files every module loads), and plain `lake build` can run out of
+memory on an 8 GB machine. Lake 5.0.0 (the pinned version) has no option to limit parallel builds, so
+use `bash tools/build_lowmem.sh` from the repository root instead of `lake build`: it builds those
+two modules alone, one after the other, then everything else. Measured on a 12-thread, 31 GB
+machine: 149 s and 142 s for the two grid modules, 1,006 s for the rest, about 40 minutes for a
+complete build of the project's own modules from an empty project build directory (mathlib's cache
+untouched). The README ("Building on a small machine") has the memory table and the notes.
+
 ## 8. Tags
 
 `brief-63` to `brief-110` are pushed to `origin` (checked with `git ls-remote origin`). `brief-111`
