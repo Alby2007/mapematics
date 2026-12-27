@@ -86,3 +86,670 @@ and all formal proof.
 - §5 The consumption map, costed decomposition, evidence and recommendation.
 
 Sections §1–§5 are filled in in the workstream commits of gt-brief-10.
+
+## 1. Proposition 7 of [4], line by line
+
+### 1.1 Statement, `q*`-groups, and the two coprimality typographies
+
+**Proposition 7 [4, p. 3; restated p. 8, verbatim].** *Let `q` be a prime and
+let `G` be a `q*`-group of order `n`. Then*
+
+```
+(***)   ψ(G) = ((q² − 1)q + 1)(q + 1)/(q⁵ + 1) · ψ(C_n) = f(q)ψ(C_n)
+```
+
+*if and only if `n = q²k` with `(k, q!) = 1` and
+`G = (C_q × C_q) × C_k`.*
+
+A **`q*`-group** is defined in the introduction [4, p. 2]: `q` is the least
+prime divisor of the order of `G`. The function is
+
+```
+f(x) = ((x² − 1)x + 1)(x + 1)/(x⁵ + 1)
+     = (x⁴ + x³ − x² + 1)/(x⁵ + 1),
+```
+
+and the introduction proves it strictly decreasing for real `x ≥ 2` by the
+displayed derivative. In project notation the rational function is exactly
+`hlmF` (`General/CyclicArithmetic.lean`), and `(***)` is
+
+```
+psiRatio G = hlmF ((Fintype.card G).minFac : ℚ)
+```
+
+when `q` is the least prime divisor of `Fintype.card G`.
+
+There is a typographical discrepancy inside [4]: the abstract [p. 1] writes
+`(k, q) = 1`, while Theorem 4, Theorem 5 and both occurrences of Proposition 7
+[pp. 3, 8] write `(k, q!) = 1`. Under the standing `q*` hypothesis the two
+forms are equivalent here: no prime `< q` can divide `k`, since such a prime
+would divide `n` and contradict the minimality of `q`; the remaining condition
+is precisely `q ∤ k`. The theorem body and proof use `(k, q!) = 1`, and this is
+the form relevant to [5].
+
+**Relation to Theorem 5 and Theorem 9.** Theorem 5 of [4, p. 3] is the same
+classification phrased for “second maximal `q*`-groups”, where that phrase is
+defined by the equality `ψ(G) = f(q)ψ(C_n)`. Thus Proposition 7 is exactly the
+equality half needed for Theorem 5; Proposition 6 supplies the inequality half
+of Theorem 4. In [5], Theorem 9 restates the inequality and its equality
+classification in the form `n = q²k`, `(k, q!) = 1`,
+`G = C_q × C_q × C_k`. It is this **body/`q!` form**, not the abstract's
+shorthand `(k, q) = 1`, that the consumption step Eq.1 of [5] uses.
+
+### 1.2 The construction direction [4, p. 8]
+
+Assume `G = (C_q × C_q) × C_k`, `n = q²k`, `(k, q!) = 1`. The printed proof is
+three lines:
+
+```
+ψ(G) = ψ(C_q × C_q)ψ(C_k)
+     = ((q² − 1)q + 1)/ψ(C_q²) · ψ(C_n),
+ψ(C_q²) = (q⁵ + 1)/(q + 1).
+```
+
+Expanded, the steps are:
+
+1. `(k, q!) = 1` implies `(k, q²) = 1`, so coprime direct-product
+   multiplicativity gives both `ψ(G) = ψ(C_q × C_q)ψ(C_k)` and
+   `ψ(C_n) = ψ(C_q²)ψ(C_k)`.
+2. Every nonidentity element of `C_q × C_q` has order `q`; hence
+   `ψ(C_q × C_q) = (q² − 1)q + 1`.
+3. The cyclic-prime-power formula gives
+   `ψ(C_q²) = (q⁵ + 1)/(q + 1)`.
+4. Cancelling the common positive factor `ψ(C_k)` gives
+
+   ```
+   ψ(G)/ψ(C_n) = ((q² − 1)q + 1)(q + 1)/(q⁵ + 1) = f(q).
+   ```
+
+Independent exact-algebra check: `((q²−1)q+1)(q+1)/(q⁵+1) −
+(q⁴+q³−q²+1)/(q⁵+1)` simplifies to `0`; the numerator identity is
+`((q²−1)q+1)(q+1) = q⁴+q³−q²+1`.
+
+**Machine-checked status, checked by grep against the current codebase.**
+
+- Coprime direct-product multiplicativity is machine-checked as
+  `psi_prod_of_coprime` and in normalised form as
+  `psiRatio_prod_of_coprime` in `General/EqualityTools.lean`;
+  `psiRatio_of_cyclic` is also there.
+- The cyclic-prime-power formula is machine-checked as `psiC_prime_pow` in
+  `General/CyclicArithmetic.lean`, with rational closed form
+  `psiC_prime_pow_rat_closed` in `General/HLMPrimePower.lean` (and the
+  parametric-layer `psiC_prime_sq_rat`).
+- The explicit external-product numeral is machine-checked only at `q = 2`:
+  `psi_klein : psi (cyclicZMod 2 × cyclicZMod 2) = 7` in
+  `General/HLM711Arithmetic.lean`, and `psiRatio_klein` in
+  `General/HLM711Theorem1.lean`.
+- The underlying variable-prime order count exists in internal-direct-product
+  form as `psi_zpower_pair_eq_hlm` in `General/SemidirectIdentities.lean`;
+  specialised to two independent order-`q` generators it yields the same
+  numerical formula. **But there is no packaged declaration** saying
+  `psi (cyclicZMod q × cyclicZMod q) = (q²−1)q+1` for arbitrary prime `q`,
+  nor a packaged external-product attainment endpoint
+  `psiRatio ((cyclicZMod q × cyclicZMod q) × cyclicZMod k) = hlmF q`.
+  The construction direction is therefore close reuse plus a small packaging
+  gap, not already an off-the-shelf theorem.
+
+### 1.3 Uniqueness direction: opening and the averaged element [4, pp. 8–9]
+
+Now suppose a `q*`-group `G` of order `n` satisfies `(***)`.
+
+1. **`G` is non-cyclic.** The paper says only “Since `f(q) < 1`”. Indeed
+
+   ```
+   (q⁵ + 1) − (q⁴ + q³ − q² + 1) = q²(q − 1)²(q + 1) > 0
+   ```
+
+   for `q ≥ 2`, so `f(q) < 1`; a cyclic group would have ratio `1`.
+   `[status: hlmF is defined, but no project declaration named hlmF_lt_one
+   was found; trivial rational arithmetic, not yet packaged.]`
+
+2. **Induction.** Let `p` be the maximal prime divisor of `n`. The proof is
+   by strong induction on the size of `p`; the prime-power case `p = q` is
+   the base case in effect, and in the `p > q` case the quotient by a normal
+   Sylow `p`-subgroup has only smaller prime divisors.
+   `[status: the same strong-induction-on-a-largest-prime-bound architecture
+   is machine-checked for the inequality as hlm_thm9odd_aux in
+   General/HLMOddDescent.lean, but it proves Thm9StatementOdd, not this
+   equality classification; no equality-induction package exists.]`
+
+3. **The cyclic-value lower bound and averaging.** Since `p > q` in the
+   present branch, Lemma 2.1(4) is applied in the form
+
+   ```
+   ψ(C_n) ≥ qn²/(p + 1),
+   ```
+
+   hence
+
+   ```
+   ψ(G) = f(q)ψ(C_n)
+        ≥ (q⁵ + q⁴ − q³ + q)/((q⁵ + 1)(p + 1)) · n².
+   ```
+
+   The numerator conversion is exact:
+   `((q²−1)q+1)(q+1)q = (q³−q+1)(q+1)q = q⁵+q⁴−q³+q`.
+   The paper then asserts the existence of `x ∈ G` with
+
+   ```
+   o(x) > (q⁵ + q⁴ − q³ + q)/((q⁵ + 1)(p + 1)) · n,
+   [G : ⟨x⟩] < (q⁵ + 1)(p + 1)/(q⁵ + q⁴ − q³ + q).
+   ```
+
+   **Strictness reconstruction.** The displayed Lemma 2.1(4) is non-strict,
+   and a non-strict lower bound alone does not imply strict averaging. The
+   citation is explicitly to the *proof* of Lemma 2.9(2) of the
+   exact-upper-bound paper, however, and that proof contains the strict step.
+   Opened at rendered page 11 of arXiv:1610.03669v1, it reads
+
+   ```
+   ψ(C_n) = ∏ (p_i|P_i|² + 1)/(p_i + 1)
+          > ∏ p_i/(p_i + 1) · |P_i|²
+          ≥ 2/(p + 1) · n².
+   ```
+
+   Replacing the final weakening by the same telescoping at smallest prime
+   `q` gives the needed strict form
+
+   ```
+   ψ(C_n) > qn²/(p + 1).
+   ```
+
+   Indeed, if the prime divisors are `q = p₁ < ⋯ < p_t = p`, then
+   `p_i + 1 ≤ p_{i+1}` for `i < t`, so
+   `∏ p_i/(p_i+1) ≥ (p₁/p₂)(p₂/p₃)⋯(p_{t−1}/p_t)·p_t/(p_t+1)
+   = q/(p+1)`. Thus the strict averaged element is justified, but only after
+   opening the cited proof; the non-strict displayed inequality in [4] would
+   not suffice by itself. `[status: the project has the non-strict machine-
+   checked psiC_lower in General/CyclicArithmetic.lean. No strict
+   psiC_lower-style declaration was found. The existing hlm_step2_averaging
+   in General/HLMOddDescent.lean proves the same index conclusion from the
+   strict violation hypothesis hlmF q < psiRatio G, not from equality plus
+   strict T1; the equality version is a small but real gap.]`
+
+### 1.4 The prime-power case `p = q` [4, p. 8]
+
+Here `n = q^r`. Since `G` is non-cyclic, `r ≥ 2`.
+
+1. **`r = 2`.** A non-cyclic group of order `q²` is `C_q × C_q`; it satisfies
+   both conclusion conditions.
+   `[status: mathlib's IsPGroup.isMulCommutative_of_card_eq_prime_sq is
+   already used in General/PrimeIndex.lean, so the abelianness input is
+   present in machine-checked form, but no packaged project declaration says
+   that a non-cyclic group of order q² is the external product C_q × C_q.
+   No exact corresponding endpoint.]`
+
+2. **`q = 2`, `n = 8`.** The paper says `Q₈` attains the maximum among
+   non-cyclic groups of order `8`, and
+
+   ```
+   ψ(Q₈) = 27 < f(2)ψ(C₈) = (7/11)·43,
+   ```
+
+   so no non-cyclic group of order `8` satisfies `(***)`.
+   `[status: no machine-checked Q₈ numeral or order-8 enumeration was found.
+   Irrelevant after odd-q scoping.]`
+
+3. **`r = 3` with `q > 2`, or `r ≥ 4`.** The proof invokes Theorem 4.4(1)
+   and Lemma 4.2 of [4]'s reference [16], Shen–Chen–Wu. As cited there, the
+   groups
+
+   ```
+   C_q × C_{q^{r−1}},
+   M_{q^r} = ⟨a, b | a^{q^{r−1}} = b^q = 1, a^b = a^{q^{r−2}+1}⟩
+   ```
+
+   attain the maximal value of `ψ` among non-cyclic groups of order `q^r`,
+   with common value
+
+   ```
+   (q^{2r} + q³ − q² + 1)/(q + 1).
+   ```
+
+   **UNVERIFIED at source**: the Shen–Chen–Wu paper has not been opened; the
+   statement above is exactly the statement as cited inside [4], not a claim
+   read from Shen–Chen–Wu itself. Accessibility and possible replacement are
+   the subject of §2. `[status: no machine-checked declaration of this
+   prime-power second-maximum classification or even of the numerical value
+   for the two displayed candidate groups was found. The existing
+   hlm_primepower_case/psiRatio_le_hlmF_of_primepow_index_eq machinery is the
+   Proposition-6 upper-bound proof and does not classify the maximum among
+   non-cyclic q^r groups.]`
+
+4. **The comparison excluding all `r ≥ 3`.** It suffices to show
+
+   ```
+   (q^{2r} + q³ − q² + 1)(q⁵ + 1)
+     < (q⁴ + q³ − q² + 1)(q^{2r+1} + 1).
+   ```
+
+   The paper compresses this to
+   `(q⁷+q⁴)(q−1) < (q^{2r+3}+q^{2r})(q−1)`, hence to `q⁴ < q^{2r}`, true
+   for `r ≥ 3`. Independent exact algebra gives the sharper factorisation
+
+   ```
+   RHS − LHS
+     = −(q − 1)(q + 1)(q² − q^r)(q² + q^r)(q² − q + 1)
+     = (q − 1)(q + 1)(q^r − q²)(q^r + q²)(q² − q + 1),
+   ```
+
+   positive for `r ≥ 3`. Equivalently, with
+
+   ```
+   T = f(q)ψ(C_{q^r})
+     = ((q⁴+q³−q²+1)/(q⁵+1)) · ((q^{2r+1}+1)/(q+1)),
+   S = (q^{2r}+q³−q²+1)/(q+1),
+   ```
+
+   exact algebra gives
+
+   ```
+   T − S = (q − 1)(q^r − q²)(q^r + q²)(q² − q + 1) /
+             ((q + 1)²(q⁴ − q³ + q² − q + 1)) > 0.
+   ```
+
+   `[status: no existing declaration proves this exact prime-power equality-
+   exclusion comparison; it is elementary rational arithmetic. The nearby
+   Proposition-6 Step-3 comparison hlm_step3_comparison is a different
+   inequality and does not carry this one.]`
+
+Thus, among prime powers, only `n = q²` and `G = C_q × C_q` can satisfy the
+equality.
+
+### 1.5 Case A in the large-prime case: `p` divides the index [4, p. 9]
+
+Assume now `p > q` and `p ∣ [G : ⟨x⟩]`. Write `[G : ⟨x⟩] = pl`. The printed
+chain is
+
+```
+pl < ((q⁵ + 1)/(q⁵ + q⁴ − q³ + q))(p + 1) < p + 1,
+```
+
+so `l = 1` and `[G : ⟨x⟩] = p`. Substituting this in the original index
+bound and cross-multiplying positive denominators gives
+
+```
+p(q⁴ − q³ + q − 1) < q⁵ + 1,
+p < (q⁵ + 1)/(q⁴ − q³ + q − 1).
+```
+
+The paper then uses
+
+```
+q⁵ + 1 < (q⁴ − q³ + q − 1)(q + 2)
+```
+
+to obtain `p < q + 2`; since `p > q` and both are primes, `p = q + 1`, hence
+necessarily `q = 2`, `p = 3`. Independent exact algebra:
+
+```
+(q⁴ − q³ + q − 1)(q + 2) − (q⁵ + 1)
+  = q⁴ − 2q³ + q² + q − 3
+  = (q + 1)(q³ − 3q² + 4q − 3),
+```
+
+and the cubic shifted at `q = u + 2` is `u³ + 3u² + 4u + 1`, so the
+difference is positive for every `q ≥ 2` (value `3` at `q = 2`). The printed
+algebra therefore closes.
+
+**Odd-`q` scoping.** Case A is impossible for odd `q` already from this
+printed conclusion, because `p = q + 1` would be an even prime `> 2`. In fact
+the stronger Proposition-6 index arithmetic makes it vacuous one step earlier:
+odd primes `q < p` satisfy `p ≥ q + 2`, and the verified Step-4 comparison
+gives `[G : ⟨x⟩] < p`; a positive integer divisible by `p` cannot be `< p`.
+The corresponding ingredients are already machine-checked as
+`hlm_odd_primes_gap`, `hlm_step4_comparison` and `hlm_step4_index_lt` in
+`General/HLMOddDescent.lean` / `General/HLMArithmetic.lean`. Consequently,
+**none of the even `2^a3^b` analysis in Case A is needed for the odd-`q`
+consumption**.
+
+At statement level, the remaining printed Case-A branch is as follows. At
+`q = 2`, `p = 3`, `[G : ⟨x⟩] = 3`, the order is `n = 2^a3^b` with `a,b ≥ 1`;
+`⟨x⟩` contains a cyclic Sylow `2`-subgroup `Q`, while the Sylow
+`3`-subgroup `P` is normal, so `G = P ⋊ Q`. If an element `y` of index `2`
+exists, either a second outside element of index `2` forces centrality of `P`
+and cyclicity of `G`, or all outside elements have order at most `n/3` and
+
+```
+ψ(G) ≤ ψ(C_{n/2}) + (n/2)(n/3),
+```
+
+which the proof of Theorem 1 of the exact-upper-bound paper sharpens to
+`ψ(G) < (7/11)ψ(C_n)`. If no index-`2` element exists, all elements have
+order at most `n/3`, and
+
+```
+ψ(G) ≤ ψ(C_{n/3}) + 2(n/3)²
+     = ψ(C_{2^a})ψ(C_{3^{b−1}}) + 2(n/3)²,
+```
+
+again below `(7/11)ψ(C_n)` by the same proof. Thus Case A is impossible.
+`[status: hlm711_theorem1 is machine-checked and gives psiRatio H ≤ 7/11
+for every non-cyclic finite H. By itself that non-strict theorem does not
+exclude equality in these configurations, since equality is attained by
+other groups. The exact coset arithmetic exists as coset_bound_le_index2 and
+coset_bound_le_index3 in General/HLM711Theorem1.lean, but those exported
+certificates are non-strict ≤ forms; the strict equality-excluding strength
+visible in the source chain is not separately packaged. This is moot for
+odd q.]`
+
+### 1.6 Case B: `p` does not divide the index [4, pp. 9–11]
+
+#### 1.6.1 A normal cyclic Sylow `p`-subgroup
+
+If `p ∤ [G : ⟨x⟩]`, then `⟨x⟩` contains a Sylow `p`-subgroup `P`, necessarily
+cyclic because `⟨x⟩` is cyclic, and `⟨x⟩ ≤ N_G(P)`. Writing the number of
+Sylow `p`-subgroups as `1 + hp`,
+
+```
+[G : ⟨x⟩] = [G : N_G(P)][N_G(P) : ⟨x⟩]
+          = (1 + hp)[N_G(P) : ⟨x⟩]
+          < (q⁵ + 1)(p + 1)/(q⁵ + q⁴ − q³ + q) < p + 1.
+```
+
+Since the positive factor `1 + hp` is congruent to `1 mod p` and the whole
+integer is `< p + 1`, `h = 0`; hence `P` is a normal cyclic Sylow
+`p`-subgroup. For odd `q` the stronger bound `[G : ⟨x⟩] < p` makes the same
+conclusion immediate.
+
+`[status: machine-checked components exist exactly. exists_cyclic_sylow_le_zpowers
+in General/SylowSmallIndex.lean extracts a cyclic Sylow subgroup inside
+zpowers x; sylow_normal_of_index_lt_prime in General/HLM711Structural.lean is
+the parity-free normaliser-index argument at the tight < p bound. No further
+external input enters this step.]`
+
+#### 1.6.2 Descent to `G/P`
+
+Lemma 2.1(5) gives
+
+```
+ψ(G) ≤ ψ(P)ψ(G/P),
+```
+
+with equality iff `P` is central. Since `P` is cyclic and coprime to the
+quotient order, `ψ(C_n) = ψ(P)ψ(C_|G/P|)`. Therefore equality `(***)` yields
+
+```
+f(q)ψ(P)ψ(C_|G/P|) = ψ(G) ≤ ψ(P)ψ(G/P),
+```
+
+and cancellation of the positive cyclic factor gives
+
+```
+ψ(G/P) ≥ f(q)ψ(C_|G/P|).
+```
+
+`[status: psi_sylow_factor_bound in General/CyclicMaximality.lean is exactly
+AAI Corollary B in quotient form, including the equality-iff-central clause;
+psiC_mul_coprime and the cyclic-prime-power formulae carry the cyclic
+factorisation. hlm_quotient_inherits in General/HLMOddDescent.lean is the
+strict inequality analogue used in Proposition 6. No packaged equality-
+cancellation declaration for this exact situation was found.]`
+
+#### 1.6.3 If `G/P` is non-cyclic: the successful branch
+
+If `G/P` is non-cyclic, it is still a `q*`-group, so Proposition 6 gives the
+opposite inequality. Hence equality holds exactly:
+
+```
+ψ(G/P) = f(q)ψ(C_|G/P|).
+```
+
+Back-substitution gives `ψ(G) = ψ(P)ψ(G/P)`, so the equality clause of Lemma
+2.1(5) makes `P` central. Then `G = P × K` for a complement `K ≅ G/P`. Since
+`K` satisfies the same equality and its maximal prime divisor is strictly
+below `p`, the induction hypothesis gives
+
+```
+K = (C_q × C_q) × C_s,   (s, q!) = 1.
+```
+
+Therefore
+
+```
+G = (C_q × C_q) × C_{s|P|},   (s|P|, q!) = 1,
+```
+
+using cyclicity of the coprime product `C_s × P`. This is the required
+extremal form.
+
+`[status: the equality-iff-central input and direct-product recognition are
+machine-checked as psi_sylow_factor_bound and
+mulEquivProdOfCentralisingComplement; complement existence is the
+Schur–Zassenhaus machinery already used in the development, in particular
+exists_complement_cyclic_of_quotient_cyclic. The package “equality descends to
+the quotient, induction classifies K, and the cyclic coprime tail reassembles”
+does not exist as a declaration. Nor does a project-level encoding of the
+final q!-coprime extremal form. This is structural glue, not an external
+mathematical input.]`
+
+#### 1.6.4 If `G/P` is cyclic: the metacyclic obstruction
+
+Now suppose `G/P` is cyclic. Schur–Zassenhaus gives
+
+```
+G = P ⋊ F,
+```
+
+with `P` a cyclic `p`-group, `F` cyclic of coprime order, and
+`ψ(C_n) = ψ(P)ψ(F)`. Since `q` is the least prime divisor of `n`, every group
+of order `n` is a `q*`-group; Proposition 6 bounds every non-cyclic group of
+that order by `f(q)ψ(C_n)`, while the cyclic group is the unique maximum by
+AAI. As `G` attains `f(q)ψ(C_n)`, `ψ(G)` is the second largest value among
+groups of order `n`.
+
+Then Lemma 2.1(7) applies: `C_F(P)` is maximal in `F`, hence the cyclic-group
+subgroup lattice gives `[F : C_F(P)]` prime.
+
+**Source status of Lemma 2.1(7).** This input has now been opened in the `2m`
+paper itself. Lemma 2.7 there [PDF pp. 7–8] states exactly: if
+`G = P ⋊ H`, `P` a cyclic Sylow `p`-subgroup and `H` a cyclic `p`-complement,
+and `ψ(G)` has the second largest value for groups of order `|G|`, then
+`C_H(P)` is maximal in `H`. The statement matches [4]'s citation. Its proof
+uses the preceding Lemma 2.6 comparison of element-order sums for two cyclic
+coprime actions; see §2 for the full extraction. `[status: no corresponding
+machine-checked declaration was found. In particular, there is no formalised
+“second largest value among groups of order n” predicate.]`
+
+Put `Z = C_F(P)`. If the prime index `[F : Z]` is **not** `q`, then `q` does
+not divide `[F : Z]`; hence the Sylow `q`-subgroup of the cyclic complement
+`F` is contained in `Z`. It is also a Sylow `q`-subgroup `Q` of `G`, because
+`F` is a `p`-complement. Since `Q ≤ Z`, it centralises `P`; since `F` is
+cyclic, it centralises `F`; therefore `Q` is central in `G`. It follows that
+`G = Q × K` with `|K| = k`, `q ∤ k`, and `K` non-cyclic. Coprime
+multiplicativity and cyclicity of `Q` give
+
+```
+ψ(G) = ψ(Q)ψ(K),
+ψ(C_n) = ψ(Q)ψ(C_k),
+```
+
+so cancellation yields `ψ(K) = f(q)ψ(C_k)`. But if `s` is the least prime
+divisor of `k`, then `s > q`, and Proposition 6 gives
+`ψ(K) ≤ f(s)ψ(C_k)`. Strict decrease of `f` gives `f(s) < f(q)`, a
+contradiction. Therefore
+
+```
+[F : Z] = q.
+```
+
+Then `Z × P` is a cyclic subgroup of `G` of index `q`, so there is `y ∈ G`
+with `[G : ⟨y⟩] = q` and `P ≤ ⟨y⟩`.
+
+`[status: several ingredients exist, but the chain is not packaged.
+thm9Statement_proved (and in odd scope thm9StatementOdd_proved) supplies the
+Proposition-6 upper bound; psi_prod_of_coprime/psiRatio_prod_of_coprime
+supply multiplicativity; direct-product recognition exists through
+mulEquivProdOfCentralisingComplement and mathlib's cyclic-product criteria.
+No machine-checked declaration was found for: maximality of C_F(P); extraction
+of a central Sylow q-subgroup from the index comparison; the central-Sylow
+split G = Q × K; or strict decrease hlmF s < hlmF q for q < s. The existing
+hlmF_le_of_le is only non-strict, and non-strictness is insufficient here.]`
+
+#### 1.6.5 The odd-`q` endgame in the cyclic quotient branch
+
+It remains to exclude `[F : Z] = q` when `q ≥ 3` (the `q = 2` branches are
+postponed to §1.7). Lemma 2.1(6) gives the strict semidirect estimate
+
+```
+ψ(G) < ψ(P)ψ(F)(ψ(Z)/ψ(F) + |P|/ψ(P))
+     = (ψ(Z)/ψ(F) + |P|/ψ(P))ψ(C_n).
+```
+
+The two ratio estimates are:
+
+```
+|P|/ψ(P) = |P|(p + 1)/(p|P|² + 1)
+          < (p + 1)/(p|P|)
+          ≤ (p + 1)/p² = 1/p + 1/p²
+          ≤ (q + 3)/(q + 2)²,
+```
+
+using `p ≥ q + 2`, and
+
+```
+ψ(Z)/ψ(F) ≤ 1/(q² − q + 1),
+```
+
+the cyclic-divisor drop, here with `[F : Z] = q`. Hence
+
+```
+ψ(G) < (1/(q² − q + 1) + (q + 3)/(q + 2)²)ψ(C_n).
+```
+
+The final comparison is the same as in Proposition 6:
+
+```
+1/(q² − q + 1) + (q + 3)/(q + 2)² < f(q),   q ≥ 3.
+```
+
+The paper's chain multiplies by `q³ + 1 = (q² − q + 1)(q + 1)`, uses
+
+```
+q + 1 + (q + 3)(q³ + 1)/(q + 2)²
+  < q + 1 + (q + 3)(q + 1)(q² − q + 1)/(q² + 4q + 3)
+  = q² + 2,
+```
+
+then `q² + 2 < (q³−q+1)(q⁴+q³)/(q⁵+1)` because this unrolls to
+`3q⁵+q²+2 < q⁶+q³`, and finally
+`(q+1)(q³+1) = q⁴+q³+q+1 > q⁴+q³`. Independent exact algebra gives
+
+```
+f(q) − (1/(q²−q+1) + (q+3)/(q+2)²)
+  = (q⁶ − 9q⁴ + 13q³ − 7q² + q − 3) /
+    ((q+2)²(q²−q+1)(q⁴−q³+q²−q+1))
+```
+
+after cancelling a positive common factor `q+1`; the sextic shifted at
+`q = t+3` is
+`t⁶+18t⁵+126t⁴+445t³+839t²+796t+288`, so the difference is positive for
+`q ≥ 3`. At `q = 3` it is `288/10675`. Thus the cyclic-quotient branch
+contradicts equality.
+
+`[status: this is the best-developed part of the codebase.
+hlm_strict_ratio_prime_power_complement in General/HLMOddDescent.lean is the
+strict semidirect ratio estimate in almost exactly this form;
+hlm_step9_ratio is the |P|/ψ(P) bound; hlm_step10_ratio is the cyclic-divisor
+drop; hlm_step11_comparison in General/HLMArithmetic.lean is exactly the final
+comparison. hlm_semidirect_case_false already assembles them, but in the
+Proposition-6 contradiction architecture hlmF q < psiRatio G rather than as a
+standalone exclusion of equality. The equality-facing packaging remains
+missing.]`
+
+### 1.7 The `q = 2` and even cases at statement level
+
+The odd-`q` proof never enters Case A and never uses the `q = 2` endgame. For
+completeness, the even branches printed in [4] are:
+
+1. **Prime-power order 8.** `Q₈` has `ψ(Q₈)=27`, the maximum among
+   non-cyclic groups of order `8`, and `27 < (7/11)·43`; no order-`8` group
+   attains the equality.
+2. **Case A.** As extracted in §1.5, the index algebra forces `q = 2`,
+   `p = 3`, `[G : ⟨x⟩] = 3`, `n = 2^a3^b`; the two coset-count alternatives
+   are strict below `7/11` by the proof of Theorem 1 of the exact-upper-bound
+   paper.
+3. **Case B, index `2`.** After `[F : C_F(P)] = q = 2`, if there is a second
+   outside cyclic subgroup of index `2`, centrality forces `G` cyclic;
+   otherwise outside elements have order at most `n/3` and
+   `ψ(G) ≤ ψ(C_{n/2}) + (n/2)(n/3)`. For `p = 3` this is again the
+   `2^a3^b` strict comparison.
+4. **Case B, `q = 2`, `p ≥ 5`.** Here `p ≥ q + 3`, so
+   `|P|/ψ(P) < 1/p + 1/p² ≤ 6/25` and `ψ(Z)/ψ(F) ≤ 1/3`; hence
+
+   ```
+   ψ(G) < (1/3 + 6/25)ψ(C_n) = (43/75)ψ(C_n) < (7/11)ψ(C_n).
+   ```
+
+   The final numeral is exact: `43/75 − 7/11 = −52/825`.
+
+The machine-checked `7/11` development changes the status of these branches
+but does not by itself discharge the equality classification:
+
+- `hlm711_theorem1` proves `psiRatio H ≤ 7/11` for every non-cyclic finite
+  group;
+- `hlm711_proposition2` proves attainment for the Klein-times-coprime-tail
+  family, and `psiRatio_klein` gives the numeral at the Klein group;
+- `coset_bound_le_index2` and `coset_bound_le_index3` machine-check the two
+  master coset-count comparisons, but exported as non-strict `≤` certificates;
+- no machine-checked `Q₈`/order-`8` enumeration, and no standalone strict
+  equality-exclusion forms of those coset comparisons, were found.
+
+Thus even with gt-brief-07, the even equality classification is not already
+present. It is, however, entirely unnecessary for the consumption in [5]:
+Eq.1 applies Proposition 7 to a group `M` of **odd** order whose least prime
+is at least `5`, so the odd-`q` case suffices. This answers the scoping part
+of the first brief question at the Proposition-7 level; §3 rechecks it at the
+exact consumption step.
+
+### 1.8 Parity and scoping audit
+
+| use of parity/oddness | where it occurs | needed after odd-`q` scoping? |
+|---|---|---|
+| `q ≥ 3` because `q` is odd | the final comparison `1/(q²−q+1)+(q+3)/(q+2)² < f(q)`, false at `q=2` | yes — this is the actual scoped case |
+| odd primes `q < p` differ by at least `2`, so `p ≥ q+2` | sharpens the averaged index to `< p`; Step-9 uses `p ≥ q+2` | yes, but already machine-checked as `hlm_odd_primes_gap` |
+| Case A algebra forces `p = q+1`, hence `q=2,p=3` | makes Case A impossible for odd `q` | no — and the sharper `<p` index makes it vacuous even earlier |
+| `Q₈`/order-`8` computation | prime-power case at `q=2,r=3` | no |
+| `2^a3^b` coset counts | Case A and Case B at `q=2,p=3` | no |
+| `43/75 < 7/11` | Case B at `q=2,p≥5` | no |
+| tight Sylow normality | `[G:⟨x⟩] < p` or the paper's `<p+1` Sylow congruence | no parity input needed; the machine-checked tight version is parity-free |
+| strict final comparison | the cyclic-quotient obstruction | yes; this is exactly why the proof separates `q≥3` |
+
+Hence the honest formalisation scope for the consumption is: **prime `q ≥ 3`
+(or in the consumption `q ≥ 5`), order odd, Case A vacuous, no order-`8`
+computation, no `2^a3^b` coset machinery, no `43/75` branch**. What remains
+external-heavy is the prime-power Shen–Chen–Wu input and the `2m` maximality
+lemma; parity itself is not the main obstruction.
+
+### 1.9 Step-by-step machine-status matrix for the odd-`q` proof
+
+| Proposition 7 step | exact machine-checked carrier found | status |
+|---|---|---|
+| construction coprime splitting | `psi_prod_of_coprime`, `psiRatio_prod_of_coprime`, `psiRatio_of_cyclic` | machine-checked |
+| `ψ(C_{q²})` formula | `psiC_prime_pow`, `psiC_prime_pow_rat_closed` | machine-checked |
+| `ψ(C_q×C_q)=(q²−1)q+1` at variable `q` | close internal form `psi_zpower_pair_eq_hlm`; only `q=2` external numeral `psi_klein` | partial; no packaged declaration |
+| `f(q)<1` | none named | elementary gap |
+| strict T1 needed for equality averaging | only non-strict `psiC_lower`; strict source proof opened | named arithmetic gap |
+| equality averaging | `hlm_step2_averaging` is the strict-violation version, not the equality version | small adaptation gap |
+| strong induction on largest prime | inequality spine `hlm_thm9odd_aux` | architecture present, equality version missing |
+| order-`q²` classification | mathlib abelianness input used in `PrimeIndex.lean` | partial; no endpoint |
+| Shen–Chen–Wu prime-power maximum | none | external input, source UNVERIFIED |
+| prime-power polynomial exclusion | none exact | elementary certificate gap |
+| Case A vacuity at odd `q` | `hlm_odd_primes_gap`, `hlm_step4_comparison`, `hlm_step4_index_lt` | machine-checked |
+| cyclic Sylow in `⟨x⟩` | `exists_cyclic_sylow_le_zpowers` | machine-checked |
+| normal Sylow at tight index | `sylow_normal_of_index_lt_prime` | machine-checked |
+| AAI factor bound with equality iff central | `psi_sylow_factor_bound`, complement form `psi_le_mul_complement_and_eq_iff_centralizer` | machine-checked |
+| equality cancellation/descent | strict inequality analogue `hlm_quotient_inherits` | partial; no equality package |
+| cyclic quotient complement | `exists_complement_cyclic_of_quotient_cyclic` | machine-checked |
+| second-largest-value predicate/application of Lemma 2.1(7) | none | external/not machine-checked |
+| central-`q` split when `[F:Z]≠q` | product recognition pieces only | structural gap |
+| strict monotonicity `f(s)<f(q)` | only non-strict `hlmF_le_of_le` | arithmetic gap |
+| strict semidirect ratio | `hlm_strict_ratio_prime_power_complement` | machine-checked |
+| `|P|/ψ(P)` bound | `hlm_step9_ratio` | machine-checked |
+| `ψ(Z)/ψ(F)` bound | `hlm_step10_ratio` | machine-checked |
+| final comparison | `hlm_step11_comparison` | machine-checked |
+| equality-facing endgame assembly | contradiction-only `hlm_semidirect_case_false` | partial; repackaging gap |
+
+No machine-checked-status claim in this matrix is based on recollection: the
+named declarations were grepped in the current tree while writing this
+section.
