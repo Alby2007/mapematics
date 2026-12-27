@@ -274,7 +274,49 @@ For the equality case, induct on n as in Section 4 with the weak inequality ψ�
 
 (NT) *q ≥ 11, and 2q + 1 is prime, or 4q + 1 is prime, or some prime ℓ with q < ℓ < 2q has 2ℓ + 1 prime, or q + 2 and 4q + 9 are both prime.*
 
-*Proof sketch.* Write the least prime p ≡ 1 (mod q) as 2kq + 1. The value of C<sub>2kq+1</sub> ⋊ C<sub>q²</sub> exceeds τ(q) when q ≥ 2k + 2, which is (IC): after substituting k = t + 1 and q = 2k + 2 + s, the difference has a numerator with all coefficients positive. For (NT), each alternative gives a group with value above T(q) = (q + 3)/(4q(q + 2)), and T(q) > τ(q) for q ≥ 8. ∎
+*Proof.* For (IC), write the least prime p ≡ 1 (mod q) as p = mq + 1; since p and q are odd, m is even, so p = 2kq + 1. Then
+
+p ≤ (q − 1)<sup>2</sup> ⟺ 2kq + 1 ≤ q<sup>2</sup> − 2q + 1 ⟺ 2k ≤ q − 2 ⟺ q ≥ 2k + 2.
+
+The configuration C<sub>2kq+1</sub> ⋊ C<sub>q²</sub> is admissible in the first family, so c(q) is at least its value qConfigValue(q, 2kq + 1), and it suffices to show that this value exceeds τ(q). Writing the difference qConfigValue(q, 2kq + 1) − τ(q) as a single fraction, its denominator is positive and its numerator is
+
+N(q, k) = 4kq<sup>11</sup> + 8kq<sup>10</sup> − 8k<sup>2</sup>q<sup>10</sup> − 4kq<sup>9</sup> − 12k<sup>2</sup>q<sup>9</sup> + 2q<sup>10</sup> − 18kq<sup>8</sup> − 52k<sup>2</sup>q<sup>8</sup> + 4q<sup>9</sup> − 26kq<sup>7</sup> − 16k<sup>2</sup>q<sup>7</sup> − 2q<sup>8</sup> − 8kq<sup>6</sup> + 16k<sup>2</sup>q<sup>6</sup> − 9q<sup>7</sup> + 8kq<sup>5</sup> − 8k<sup>2</sup>q<sup>5</sup> − 13q<sup>6</sup> − 4kq<sup>4</sup> − 36k<sup>2</sup>q<sup>4</sup> − 4q<sup>5</sup> − 18kq<sup>3</sup> − 52k<sup>2</sup>q<sup>3</sup> + 4q<sup>4</sup> − 26kq<sup>2</sup> − 24k<sup>2</sup>q<sup>2</sup> − 2q<sup>3</sup> − 12kq − 9q<sup>2</sup> − 13q − 6,
+
+which has mixed signs, as it must — the inequality fails without the size constraint. Substituting k = t + 1 and then q = 2k + 2 + s = 2t + 4 + s, so that s, t ≥ 0 exactly encode q ≥ 2k + 2 and k ≥ 1, the numerator becomes a polynomial in s and t of total degree 12 whose 89 coefficients are all positive, the smallest being 4 — a finite computation checked by exact rational computer algebra. Hence N(q, k) \> 0 whenever q ≥ 2k + 2, that is, under (IC), and c(q) ≥ qConfigValue(q, 2kq + 1) \> τ(q).
+
+For (NT), first compare the two thresholds. Writing T(q) − τ(q) as a single fraction, the numerator is q<sup>6</sup> − 2q<sup>5</sup> − 26q<sup>4</sup> − 79q<sup>3</sup> − 126q<sup>2</sup> − 88q − 24, and substituting q = s + 8 gives
+
+s<sup>6</sup> + 46s<sup>5</sup> + 854s<sup>4</sup> + 8049s<sup>3</sup> + 39194s<sup>2</sup> + 85128s + 40872,
+
+all of whose coefficients are positive, so T(q) \> τ(q) for q ≥ 8, hence for the primes q ≥ 11 at issue. It remains to produce, under each alternative of (NT), an admissible configuration whose value exceeds T(q).
+
+(i) If 2q + 1 is prime, the first-family configuration C<sub>2q+1</sub> ⋊ C<sub>q²</sub> has value B(q). Writing B(q) − T(q) as a single fraction and substituting q = s + 11, the numerator becomes
+
+4s<sup>7</sup> + 326s<sup>6</sup> + 11367s<sup>5</sup> + 219817s<sup>4</sup> + 2546292s<sup>3</sup> + 17669060s<sup>2</sup> + 68011849s + 112034546,
+
+all positive, so B(q) \> T(q) for q ≥ 11.
+
+(ii) If 4q + 1 is prime, the first-family configuration C<sub>4q+1</sub> ⋊ C<sub>q²</sub> is admissible since q ∣ 4q, and the same computation for qConfigValue(q, 4q + 1) − T(q) with q = s + 11 gives the numerator
+
+48s<sup>6</sup> + 3243s<sup>5</sup> + 91167s<sup>4</sup> + 1365220s<sup>3</sup> + 11487814s<sup>2</sup> + 51509027s + 96159038,
+
+all positive, so the value exceeds T(q) for q ≥ 11.
+
+(iii) If q \< ℓ \< 2q with 2ℓ + 1 prime, the second-family configuration (C<sub>2ℓ+1</sub> ⋊ C<sub>ℓ</sub>) × C<sub>q²</sub> is admissible. Its value v(ℓ) = sgConfigValue(ℓ, 2ℓ + 1) decreases in ℓ: writing v(ℓ) − v(ℓ + 2) as a single fraction, the numerator is
+
+16ℓ<sup>6</sup> + 144ℓ<sup>5</sup> + 432ℓ<sup>4</sup> + 528ℓ<sup>3</sup> + 248ℓ<sup>2</sup> + 112ℓ + 32,
+
+all of whose coefficients are positive. Hence v(ℓ) \> v(2q), regarding ℓ and q as real variables for the comparison, and the endpoint value v(2q) = sgConfigValue(2q, 4q + 1) already exceeds T(q): writing the difference as a single fraction and substituting q = s + 5, the numerator is
+
+140s<sup>3</sup> + 2082s<sup>2</sup> + 10321s + 17052,
+
+all positive. So v(ℓ) \> T(q) for q \< ℓ \< 2q and every q ≥ 5.
+
+(iv) If q + 2 and 4q + 9 are both prime, take ℓ = q + 2 and p′ = 4q + 9: then p′ − 1 = 4q + 8 = 4ℓ, so the second-family configuration (C<sub>4q+9</sub> ⋊ C<sub>q+2</sub>) × C<sub>q²</sub> is admissible, and writing sgConfigValue(q + 2, 4q + 9) − T(q) as a single fraction with q = s + 5 gives the numerator
+
+16s<sup>4</sup> + 355s<sup>3</sup> + 2715s<sup>2</sup> + 7765s + 4668,
+
+all positive. In each alternative some admissible configuration has value exceeding T(q) \> τ(q), so c(q) \> τ(q). ∎
 
 With the original Step 1′ (index below 4r) the method needed c(q) > T(q), and for q ≥ 11 that is equivalent to (NT). The weaker Step 1 above replaces this by (IC), which involves no Sophie Germain primes.
 
