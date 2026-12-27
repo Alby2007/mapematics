@@ -13764,3 +13764,84 @@ baseline: `premises=[wellFactorableLevel_obligation]`). Differences from `chenMa
 extra hypothesis `α ⩽ 1` (for `V1_zChenGen_ge`; it is implied there by the level `499/1000`), the
 level `θ'` free below `θ`, and the premise `hH` in place of the two proved obligations.
 
+
+## §64 Brief 109: the mechanical generalisations, so that the Chen assembly runs on the diagonal `β = α` with the lower sieve at a level parameter
+
+*Status: WS0 plan only. The conclusion paragraph is written at WS5, when the Lean is frozen.*
+
+### §64.0 The plan (WS0, records only; written before any Lean)
+
+**Sources read** (all in the repository): `ChenAssemblyGen.lean` (the whole chain of Brief 102,
+including `chenCountGen_lower_of` and its consistency section), `SwitchedSieveGen.lean`,
+`ChenSmallTermGen.lean` (`S2Gen`, `chenSmallGen_upper`, `chenMainSmallGen_combined`,
+`two_chenMarginGen_eq`), `ChenMarginGeneral.lean`, `ChenMainTermsGen.lean` (`chenMainGen_lower`),
+`ChenMainTermsWF.lean` (`chenMainGenWF_lower`), `ChenWeight.lean` (`chenTriplesSmall`,
+`chenTriplesLarge`), and notes §59.2. No frozen file is edited; all new Lean goes in new files.
+
+**The five conditions and what replaces each.**
+
+1. *`α ⩽ 1/6` in `V1_ratio_tendsto_gen`* (used by `switched_upper_normalisedGen`, hence by
+   `switchedSumGen_upper`). `V1_ratio_tendsto` (Mertens, `MertensPowerRange.lean`) needs `a ⩽ b`
+   for `V₁(x^b)/V₁(x^a) → a/b`. For `α > 1/6` apply it with `a = 1/6`, `b = α` and invert the
+   limit (non-zero). **New general version** `V1_ratio_tendsto_all` for every `0 < α`; the proof
+   of `switched_upper_normalisedGen` is repeated verbatim with it (`switched_upper_normalisedGenL`).
+   *Consistency:* for `α ⩽ 1/6` the statement of `V1_ratio_tendsto_gen` is a corollary.
+2. *`α < β` strict.* It enters `chenSmallGen_upper` / `chenMainSmallGen_combined` (the `S₂`
+   integral) and `dyadicWeightedGen_ge_quant`. At `β = α` the range `[zChenGen α x, x^β)` of
+   `S2Gen` is empty (`primesRange a a`), so `S2Gen α α x = 0` and the integral
+   `∫_α^α` is `0`: **a `β = α` special version** (`ChenDiagonal.lean`), by definition, no sieve.
+   The counting lemma `dyadicWeightedGen_sub_exc_le` already takes `α ⩽ β`.
+3. *`α + β ⩽ 499/1000` and `β ⩽ θ − α`.* These are the side conditions of the `S₂` upper bound
+   only. At `β = α` there is no `S₂` bound, so they disappear. For `j = 0`: `chenTriplesSmall`
+   requires `z ⩽ p₁ < y ⩽ p₂` with `z = ⌈x^α⌉`, `y = ⌈x^β⌉`, which is empty at `β = α`, so
+   `T₀ = 0` (**special version**, from the definition).
+4. *`α ⩽ 1/5` in `box_mem_zero_gen`, `box_mem_one_gen`, `switchedWGen_ge_gen`.* At `β = α` only
+   `j = 1` is used. The `j = 1` box `[x^{1995/6000}, x^{1996/6000}) × [x^{1997/6000}, x^{2002/6000})`
+   lies in the `T₂` triples of `(α, β)` when `β ⩽ 1995/6000` (the condition `x^β ⩽ p₁`) and
+   `α ⩽ 2002/6000` (the condition `x^α ⩽ p₃`, `p₃ ⩾ x^{1 − 3998/6000}`). **New general version**
+   `box_mem_one_genL`, `switchedWGen_geL` with exactly these two bounds. *Recorded restriction:*
+   this box serves `α = β ⩽ 1995/6000 = 0.3325`, slightly below `1/3`; the brief's `α ⩽ 1/3`
+   would need a box that depends on `α`. This is a property of the chosen box, not of the
+   problem; `3/11 ≈ 0.2727` is well inside. The `j = 0` box still needs `α ⩽ 1/5` (its `p₁`
+   range sits below `x^{1/4}`), so the `β > α` assembly keeps `α ⩽ 1/5`, which suffices for the
+   consistency check at `(1/8, 3/10)`.
+5. *The level `499/1000`.* `chenMainSmallGen_combined` derives the `S₁` lower bound at level
+   `499/1000` internally. The new assembly takes the `S₁` lower bound **as an input** at a level
+   parameter `θ₁` (below). The `S₂` upper bound (for `β > α`) and the switched upper bound keep
+   the library's level `499/1000` (the switched sieve is at `(x^{1/6})^{2.994}`); only the `S₁`
+   level moves. This is what Brief 108 supplies.
+
+**The shape of the new assembly's inputs (decision).** Option (a), as the brief recommends: the
+`S₁` lower bound enters as the abstract hypothesis
+
+`hS1 : ∀ η > 0, ∀ᶠ x in atTop, X₁(x)·V₁(x^α)·(2e^γ·f₀(θ₁/α) − η) ⩽ S1Gen α x`,
+
+exactly the conclusion shape of `chenMainGen_lower` (at `θ₁ = 499/1000`) and of
+`chenMainGenWF_lower` (at any `θ' < θ`, under `H`). It is dischargeable by either. Option (b)
+(`H` itself as the premise) was rejected: it would tie the whole assembly to `H` and make the
+consistency check against Brief 102 (which uses no `H`) impossible. The only place `H` appears is
+the last theorem, `chenCount311_lower_of_margin`, where `hH` is an explicit premise and `H` stays
+open.
+
+**The abstract core.** One arithmetic lemma carries the budget in all versions: given `hS1`, an
+`S₂` upper bound `S2Gen ⩽ X₁V₁(2e^γ I + η)`, a switched upper bound
+`½T₀ + T₁ ⩽ X₁V₁·2e^γ(B + η)`, and `c + 2B ⩽ 2f − I`, eventually
+`vConst·2e^γ·c/4·x/(log x)² ⩽ dyadicWeightedGen α β x` (the budget split `c/8, c/8, c/16` of
+Brief 102, in the same units). The `β > α` and diagonal assemblies are instances (`I` is the
+`S₂` integral, resp. `0`); `ChenAssemblyL.lean` states both.
+
+**Consistency checks (as theorems).**
+
+* WS1: the existing `switchedSumGen_upper` (`α ⩽ 1/6`) re-derived from the `α ⩽ 1/5` version.
+* WS3: at `β = α` and `θ₁ = 499/1000`, `2·chenMarginGen α α (1/1000)` equals the diagonal margin
+  with `D₁ = δ₂(α)` (`chenDelta1Gen α α = 0` since the interval is empty).
+* WS4: `chenCountGen_lower_of`'s statement derived from the level-parameter `β > α` assembly at
+  `θ₁ = 499/1000` with `hS1` from `chenMainGen_lower`; hence `chenCount8_lower_of`'s statement
+  again. No level-`1/2` diagonal instance exists to rederive: `α = β = 1/8` is not admissible
+  (`4α = 1/2 < 201/200`), so the `β > α` consistency is the check.
+
+**What Brief 110 must supply.** The rigorous value of `f₀(579/1000 · 11/3)` (a lower bound), the
+`j = 1` grid sum `D₁` at resolution `1/400` and the density bound for `W₁`, and the margin
+inequality `c ⩽ chenMarginDiagL (3/11) (579/1000) D₁`. The reviewer's Brief 108 note: at `θ' =
+577/1000` the grid margin at `3/11` is below budget at `1/400`; `579/1000` is the level to use,
+which `chenMainGenWF_lower` allows (`579/1000 < 29/50`, ratio `6369/3000 ∈ [2, 6]`).
