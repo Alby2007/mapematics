@@ -122,6 +122,28 @@ def main() -> int:
     for name in sorted(set(baseline) - set(registry)):
         errors.append(f"the baseline lists {name}, which docs/STATUS.md's registry does not")
 
+    # 4. Every open hypothesis, and every hypothesis that is a premise of a headline, has a row
+    #    in docs/hypothesis_audit.md (Brief 112).
+    try:
+        audit = read("docs/hypothesis_audit.md")
+    except FileNotFoundError:
+        audit = None
+        errors.append("docs/hypothesis_audit.md is missing")
+    if audit is not None:
+        rows = set(re.findall(r"^\| `([^`]+)` \|", audit, re.M))
+        base_text = read("lean/PsiQ2/OBLIGATIONS_baseline.txt")
+        required = {n for n, st in baseline.items() if st == "open"}
+        for line in base_text.splitlines():
+            if line.startswith("HEADLINE ") and not line.startswith("HEADLINE_CLOSURE"):
+                m2 = re.search(r"premises=\[([^\]]*)\]", line)
+                if m2:
+                    for full in [x.strip() for x in m2.group(1).split(",") if x.strip()]:
+                        short = full.rsplit(".", 1)[-1]
+                        if short in baseline:
+                            required.add(short)
+        for name in sorted(required - rows):
+            errors.append(f"docs/hypothesis_audit.md has no row for {name}")
+
     for e in errors:
         print(e)
     print(
