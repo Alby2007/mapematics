@@ -178,6 +178,10 @@ import PsiQ2.SophieGermain.LowerBound.IwaniecMain
 import PsiQ2.SophieGermain.LowerBound.IwaniecSieve
 import PsiQ2.SophieGermain.LowerBound.IwaniecInstance
 import PsiQ2.SophieGermain.LowerBound.ChenMainTermsWF
+import PsiQ2.SophieGermain.LowerBound.SwitchedSieveGenL
+import PsiQ2.SophieGermain.LowerBound.ChenDiagonal
+import PsiQ2.SophieGermain.LowerBound.ChenMarginLevel
+import PsiQ2.SophieGermain.LowerBound.ChenAssemblyL
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -5634,3 +5638,35 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ChenMainTermsWF.wf_pointwise
 #print axioms PsiQ2.ChenMainTermsWF.chenMainGenWF_lower
 #print axioms PsiQ2.ChenMainTermsWF.chenMain311WF_lower
+#print axioms PsiQ2.SwitchedSieveGenL.V1_ratio_tendsto_all
+#print axioms PsiQ2.SwitchedSieveGenL.V1_ratio_tendsto_gen_viaAll
+#print axioms PsiQ2.SwitchedSieveGenL.switched_upper_normalisedGenL
+#print axioms PsiQ2.SwitchedSieveGenL.box_mem_one_genL
+#print axioms PsiQ2.SwitchedSieveGenL.switchedWGen_one_geL
+#print axioms PsiQ2.SwitchedSieveGenL.switchedTGen_one_upperL
+#print axioms PsiQ2.SwitchedSieveGenL.switchedSumGenL_upper
+#print axioms PsiQ2.SwitchedSieveGenL.switchedSumGen_upper_viaL
+#print axioms PsiQ2.ChenDiagonal.S2Gen_diag
+#print axioms PsiQ2.ChenDiagonal.chenTriplesSmall_diag
+#print axioms PsiQ2.ChenDiagonal.switchedTGen_zero_diag
+#print axioms PsiQ2.ChenDiagonal.dyadicExcGen_diag
+#print axioms PsiQ2.ChenDiagonal.dyadicWeightedGen_ge_diag
+#print axioms PsiQ2.ChenDiagonal.NS_lt_zGen_mul_yGen_cube_diag
+#print axioms PsiQ2.ChenDiagonal.diag_count_le
+#print axioms PsiQ2.ChenMarginLevel.chenMarginGenL
+#print axioms PsiQ2.ChenMarginLevel.chenMarginDiagL
+#print axioms PsiQ2.ChenMarginLevel.le_chenMarginGenL_iff
+#print axioms PsiQ2.ChenMarginLevel.le_chenMarginDiagL_iff
+#print axioms PsiQ2.ChenMarginLevel.chenMarginGenL_level
+#print axioms PsiQ2.ChenMarginLevel.integral_diag
+#print axioms PsiQ2.ChenMarginLevel.chenDelta1Gen_diag
+#print axioms PsiQ2.ChenMarginLevel.chenMarginGenL_diag
+#print axioms PsiQ2.ChenMarginLevel.chenMarginDiagL_level
+#print axioms PsiQ2.ChenAssemblyL.dyadicWeightedGen_ge_abstract
+#print axioms PsiQ2.ChenAssemblyL.dyadicWeightedGenL_ge_quant
+#print axioms PsiQ2.ChenAssemblyL.chenCountGenL_lower_of
+#print axioms PsiQ2.ChenAssemblyL.chenCountGen_lower_of_viaL
+#print axioms PsiQ2.ChenAssemblyL.chenCount8_lower_of_viaL
+#print axioms PsiQ2.ChenAssemblyL.dyadicWeightedGenDiagL_ge_quant
+#print axioms PsiQ2.ChenAssemblyL.chenCountDiagL_lower_of
+#print axioms PsiQ2.ChenAssemblyL.chenCount311_lower_of_margin
