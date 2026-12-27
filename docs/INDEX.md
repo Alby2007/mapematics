@@ -85,3 +85,4 @@ not updated when later briefs sharpen the picture.
 | `brief25_sg_survey.md` | Brief 25 `SGCondition` survey over primes to `10^6`. |
 | `brief26_transition.md` | Brief 26 extremal-family transition data. |
 | `brief27_ties.md` / `brief28_ties.md` | Briefs 27–28 tie-separation analysis: what is formalised, what remains open. |
+| `gt_paper_audit.md` | gt-brief-09 — the claim-level audit map between the paper's proofs, the Lean declarations, and the cited sources: every displayed result of paper Sections 1–5 matched against the formalisation, the citation verification against the opened sources, and the computation provenance. |
