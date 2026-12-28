@@ -1066,8 +1066,9 @@ is absent locally, Workstream 3 remains hand construction either way.
 ## 13. Workstream 3: the first exact extremal examples
 
 **Added 2026-12-27 for gt-brief-13.** This is ordinary mathematics plus exact
-independent computation in `scripts/gt_lemma6_extremal_examples.py` and
-`scripts/gt_lemma6_action_index_scan.py`. It is not machine-checked. GAP was
+independent computation in `scripts/gt_lemma6_extremal_examples.py` and the
+all-indices scan embedded in `scripts/gt_lemma6_sharpness_exact.py`. It is not
+machine-checked. GAP was
 checked directly and is not installed on the working machine (`gap` is not on
 `PATH`), so catalogue use was unavailable even where the documented
 SmallGroups coverage includes an order.

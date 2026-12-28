@@ -393,6 +393,64 @@ def print_action_report(rows):
     print()
 
 
+def action_tau_index_scan():
+    """Scan every tau-regime index for the abelian exponent obstruction."""
+    total_pairs = 0
+    nonvacuous_pairs = 0
+    total_indices = 0
+    compatible_indices = 0
+    multiple_indices = 0
+    compatible_pairs = []
+    for q in [p for p in PRIMES_1000 if 5 <= p <= 100]:
+        for r in [p for p in PRIMES_1000 if q < p <= 300]:
+            total_pairs += 1
+            compatible_here = []
+            any_hit = False
+            for k in range(2, q, 2):
+                t = k * r + 1
+                f = factorize_small(t)
+                if not valid_index_factorization(f, q, r):
+                    continue
+                any_hit = True
+                total_indices += 1
+                detail = [(ell, j, multiplicative_order(ell, r)) for ell, j in sorted(f.items())]
+                necessary = all(j >= o for _, j, o in detail)
+                multiple = all(j % o == 0 for _, j, o in detail)
+                if necessary:
+                    compatible_indices += 1
+                    compatible_here.append((t, f, detail))
+                if multiple:
+                    multiple_indices += 1
+            if any_hit:
+                nonvacuous_pairs += 1
+            if compatible_here:
+                compatible_pairs.append((q, r, compatible_here))
+    return {
+        "total_pairs": total_pairs,
+        "nonvacuous_pairs": nonvacuous_pairs,
+        "total_indices": total_indices,
+        "compatible_indices": compatible_indices,
+        "multiple_indices": multiple_indices,
+        "compatible_pairs": compatible_pairs,
+    }
+
+
+def print_action_tau_index_report():
+    x = action_tau_index_scan()
+    print("=== all tau-regime indices versus the abelian action obstruction ===")
+    print("range: primes 5 <= q <= 100, q < r <= 300")
+    print(f"pairs: {x['total_pairs']}; arithmetically non-vacuous pairs: {x['nonvacuous_pairs']}")
+    print(f"valid tau-regime indices total: {x['total_indices']}")
+    print(f"indices passing the abelian necessary exponent bound: {x['compatible_indices']}")
+    print(f"indices with all exponents multiples of the orders: {x['multiple_indices']}")
+    print(f"pairs with any compatible index: {len(x['compatible_pairs'])}")
+    for q, r, rows in x["compatible_pairs"]:
+        print(f"compatible pair q={q} r={r}:")
+        for t, f, detail in rows:
+            print(f"  n={t} factors={fmt_factorization(f)} exponent/order rows={detail}")
+    print()
+
+
 def print_vacuity_report(vac, elapsed: float, bound: int):
     rows = vac["rows"]
     print("=== extended vacuity scan ===")
@@ -435,6 +493,7 @@ def main():
         rows, elapsed, total_pairs = run_drop(args.drop_qmax, args.drop_rmax, args.workers)
         print_drop_report(rows, elapsed, total_pairs, args.drop_qmax, args.drop_rmax)
         print_action_report(rows)
+    print_action_tau_index_report()
     if not args.skip_vacuity:
         start = time.time()
         vac = vacuity_scan(args.vacuity_bound)
