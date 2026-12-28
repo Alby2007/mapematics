@@ -93,16 +93,16 @@ theorem step4_setup_pow {G : Type u} [Group G] [Fintype G] {q k r : ℕ}
 
 /-- **The Step 4b squeeze for a drop prime `ℓ` and exponent `b`.**  If `ℓ`
 divides the index of the centraliser and `ℓᵇ ∣ |F|`, then
-`ψ′(G) ≤ powConfigValue ℓ b r`; if moreover that value is at most `c` and
-`c ≤ ψ′(G)`, all the equality conditions hold. -/
+`ψ′(G) ≤ powConfigValue ℓ b r`; so if `ψ′(G)` is at least that value, all the
+equality conditions hold. -/
 theorem step4b_squeeze_pow {G : Type u} [Group G] [Fintype G]
-    {P F : Subgroup G} [P.Normal] [IsCyclic P] {r a ℓ b : ℕ} {c : ℚ}
+    {P F : Subgroup G} [P.Normal] [IsCyclic P] {r a ℓ b : ℕ}
     (hrprime : r.Prime) (ha : 0 < a) (hcard : Nat.card P = r ^ a)
     (hcomp : Subgroup.IsComplement' P F) (hcop : (Nat.card P).Coprime (Nat.card F))
     (hℓprime : ℓ.Prime) (hℓidx : ℓ ∣ (centralizerIn P F).index)
     (hb : 1 ≤ b) (hℓb : ℓ ^ b ∣ Nat.card F)
-    (hmax : powConfigValue ℓ b r ≤ c) (hge : c ≤ psiRatio G) :
-    c = powConfigValue ℓ b r ∧ Nat.card P = r ∧ IsCyclic F ∧
+    (hge : powConfigValue ℓ b r ≤ psiRatio G) :
+    psiRatio G = powConfigValue ℓ b r ∧ Nat.card P = r ∧ IsCyclic F ∧
       Nat.card (centralizerIn P F) * ℓ = Nat.card F ∧ (Nat.card F).factorization ℓ = b := by
   classical
   have hratio := psiRatio_eq_centralizer_ratio_form (P := P) (F := F) hrprime ha hcard hcomp hcop
@@ -140,8 +140,7 @@ theorem step4b_squeeze_pow {G : Type u} [Group G] [Fintype G]
           have := mul_le_mul_of_nonneg_left hFle hu0
           linarith
       _ ≤ _ := linear_combination_le_corner hule hu1 (hzZ.trans hzb) hRlt.le
-  have hval : psiRatio G = powConfigValue ℓ b r := le_antisymm hupper (hmax.trans hge)
-  have hcval : c = powConfigValue ℓ b r := le_antisymm (hge.trans hupper) hmax
+  have hval : psiRatio G = powConfigValue ℓ b r := le_antisymm hupper hge
   obtain ⟨hueq, hzeq, hFeq⟩ := linear_combination_eq_corner hu0 hule hz0 (hzZ.trans hzb) hFle
     (sg_u_prime_one_pos hrprime) (sg_u_prime_one_lt_one hrprime) hRlt
     (hratio.symm.trans hval)
@@ -154,7 +153,7 @@ theorem step4b_squeeze_pow {G : Type u} [Group G] [Fintype G]
   have hzCeq := le_antisymm hzb (hzeq ▸ hzZ)
   obtain ⟨hfact, hZℓ⟩ :=
     (psiC_div_eq_dropRatio_iff hs0 hZdvd hℓprime hℓquot hb hℓb).mp hzCeq
-  exact ⟨hcval, by rw [hcard, ha1, pow_one], hcycF, hZℓ, hfact⟩
+  exact ⟨hval, by rw [hcard, ha1, pow_one], hcycF, hZℓ, hfact⟩
 
 /-- **Step 4 for `qᵏ`.**  With a normal cyclic Sylow `r`-subgroup, the
 centralising case uses the induction hypothesis on the complement and the
@@ -200,13 +199,15 @@ theorem step4_pow {q k : ℕ} {c : ℚ} (hqprime : q.Prime) (hk : 1 ≤ k)
     by_cases hℓq : ℓ = q
     · subst hℓq
       rw [ite_eq_left rfl] at hmax
-      obtain ⟨hcval, hPr, hcycF, hZ, hfact⟩ := step4b_squeeze_pow hrprime ha hcard hcomp hcop
-        hℓ hℓidx hk hqkF hmax hge
+      obtain ⟨hval, hPr, hcycF, hZ, hfact⟩ := step4b_squeeze_pow hrprime ha hcard hcomp hcop
+        hℓ hℓidx hk hqkF (hmax.trans hge)
+      have hcval := le_antisymm (hval ▸ hge) hmax
       exact Or.inl ⟨r, hrprime, hℓpred, hcval,
         step4b_extremal_pow hrprime hℓ hℓpred hk hcomp hcop hPr hcycF hZ hfact⟩
     · rw [ite_eq_right hℓq] at hmax
-      obtain ⟨hcval, hPr, hcycF, hZ, hfact⟩ := step4b_squeeze_pow hrprime ha hcard hcomp hcop
-        hℓ hℓidx le_rfl (by rwa [pow_one]) hmax hge
+      obtain ⟨hval, hPr, hcycF, hZ, hfact⟩ := step4b_squeeze_pow hrprime ha hcard hcomp hcop
+        hℓ hℓidx le_rfl (by rwa [pow_one]) (hmax.trans hge)
+      have hcval := le_antisymm (hval ▸ hge) hmax
       rw [powConfigValue_one] at hcval
       exact Or.inr ⟨ℓ, r, hℓ, lt_of_le_of_ne hqℓ (Ne.symm hℓq), hrprime, hℓpred, hcval,
         step4b_extremal_primePrime hrprime hℓ hℓpred hcomp hcop hPr hcycF hZ hfact⟩

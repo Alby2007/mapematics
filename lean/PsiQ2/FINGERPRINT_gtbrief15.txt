@@ -109343,7 +109343,7 @@ fun q =>
 @@END
 @@DECL PsiQ2.step4b_squeeze_pow
 ∀ {G : Type u} [inst : Group.{u} G] [inst_1 : Fintype.{u} G] {P F : Subgroup.{u} G}
-  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {r a ℓ b : ℕ} {c : ℚ},
+  [Subgroup.Normal.{u} P] [IsCyclic.{u} ↥P] {r a ℓ b : ℕ},
   Nat.Prime r →
     LT.lt.{0} 0 a →
       Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} r a) →
@@ -109353,16 +109353,15 @@ fun q =>
               Dvd.dvd.{0} ℓ (Subgroup.index.{u} (PsiQ2.centralizerIn.{u} P F)) →
                 LE.le.{0} 1 b →
                   Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} ℓ b) (Nat.card.{u} ↥F) →
-                    LE.le.{0} (PsiQ2.powConfigValue ℓ b r) c →
-                      LE.le.{0} c (PsiQ2.psiRatio.{u} G) →
-                        Eq.{1} c (PsiQ2.powConfigValue ℓ b r) ∧
-                          Eq.{1} (Nat.card.{u} ↥P) r ∧
-                            IsCyclic.{u} ↥F ∧
-                              Eq.{1}
-                                  (HMul.hMul.{0, 0, 0} (Nat.card.{u} ↥(PsiQ2.centralizerIn.{u} P F))
-                                    ℓ)
-                                  (Nat.card.{u} ↥F) ∧
-                                Eq.{1} ((Nat.card.{u} ↥F).factorization ℓ) b
+                    LE.le.{0} (PsiQ2.powConfigValue ℓ b r) (PsiQ2.psiRatio.{u} G) →
+                      Eq.{1} (PsiQ2.psiRatio.{u} G) (PsiQ2.powConfigValue ℓ b r) ∧
+                        Eq.{1} (Nat.card.{u} ↥P) r ∧
+                          IsCyclic.{u} ↥F ∧
+                            Eq.{1}
+                                (HMul.hMul.{0, 0, 0} (Nat.card.{u} ↥(PsiQ2.centralizerIn.{u} P F))
+                                  ℓ)
+                                (Nat.card.{u} ↥F) ∧
+                              Eq.{1} ((Nat.card.{u} ↥F).factorization ℓ) b
 @@END
 @@DECL PsiQ2.strip2D_pos
 ∀ (k : ℕ),
