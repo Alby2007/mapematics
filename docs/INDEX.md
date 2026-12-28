@@ -55,7 +55,7 @@ fixed to that brief's era but remains the correct reference for its topic.
 | `sg_remainder_study.md` | Brief 40 — the divisor-remainder study behind the `S6(y) ≤ y·Q₆(log y)` input. |
 | `sg_dependency_closure.md` | Brief 38 — the proof-term dependency closure tooling for the all-range endpoints. |
 | `mathlib_readiness.md` | Brief-43-era assessment of which upper-bound sieve infrastructure is generic enough for mathlib preparation; predates the analytic track of Briefs 50 onwards. |
-| `frontiers_v4.md` | Status of the arithmetic frontier of the general-`q` theorem: the index condition `IC(q)`, certified to `q ≤ 10^8` externally, open in general. |
+| `frontiers_v4.md` | Status of the arithmetic frontier of the general-`q` theorem: the index condition `IC(q)`, certified to `q ≤ 10^8` externally, open in general. The sharp theorem no longer needs it: `generalQ_sharp` (gt-brief-14) and `generalQ_sharp_pow` (gt-brief-15) have no numerical hypothesis. |
 | `aai_proof_map.md` | Maps the AAI paper proof (via the Marques dissertation reproduction) to the Lean development. |
 | `thm31_proof_map.md` / `thm31_source.md` | Maps the HLM Theorem 3.1 proof to `lean/PsiQ2/Thm31.lean`, with source provenance. |
 | `schema.md` | The human-readable contract of the atlas pipeline graph schema (machine-readable rules: `schema/models.py`). |

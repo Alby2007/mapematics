@@ -42,8 +42,8 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-12`** — see the track note above and the gt-track
-record below.) The one-page
+is frozen at **`gt-brief-15`**, a tag prepared locally — see the track note
+above and the gt-track record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
@@ -119,14 +119,20 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   assert that infinitely many such primes exist.
 - **Small exceptional cases.** Sharp classifications are formalised for
   `q = 7`, `q = 13`, and `q = 17`.
-- **General-`q` framework.** The sharp bound and equality classification are
-  proved from the explicit numerical inequality `τ(q) < c(q)`, where `c(q)` is
-  the maximum over two explicit semidirect-product families. The group theory
-  is therefore complete once that arithmetic input is available.
-- **Corollary 2 machine-checked.** The paper's headline corollary — every
-  group of odd order with `ψ′(G) > 85/301` is nilpotent — is assembled from
-  its machine-checked inputs as `hlmCorollary2Statement_proved`. No part of
-  it rests on a cited but unformalised input.
+- **General-`q` theorem.** For every odd prime `q` and every `k ≥ 1`, the
+  sharp bound and equality classification for non-nilpotent groups of odd
+  order with smallest prime divisor `q` and `qᵏ ∣ |G|` are proved as
+  `generalQ_sharp_pow`; the case `k = 2` was proved first, as
+  `generalQ_sharp`. The bound is the maximum over two explicit
+  semidirect-product families (`exists_powConfigMax`), and there is no other
+  hypothesis on it. Which family attains the maximum, and whether ties occur,
+  is treated only for `k = 2`.
+- **The nilpotency criterion machine-checked.** The paper's Corollary 3
+  (Corollary 2 in earlier drafts) — every group of odd order with
+  `ψ′(G) > 85/301` is nilpotent — is assembled from its machine-checked
+  inputs as `hlmCorollary2Statement_proved`, and proved a second time from
+  the case `k = 1` above as `oddNilpotencyCriterion_of_pow`. No part of it
+  rests on a cited but unformalised input.
 - **The `7/11` theorem and the unscoped inequality.** Theorem 3, Theorem 1
   and Proposition 2 of the exact-upper-bound paper (arXiv:1610.03669) are
   machine-checked, and with them the inequality of Herzog–Longobardi–Maj for
@@ -136,18 +142,21 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   machine-checked (`hlmTheoremAQGt3IneqStatement_proved`,
   `hlmCorollaryBIneqStatement_proved`); the equality classifications at
   `q > 3` are not, and nothing in the paper consumes them.
-- **Arithmetic input.** Two sufficient conditions are formalised. The index
-  condition `(IC)` — the least prime `p ≡ 1 (mod q)` is at most `(q−1)^2` —
-  is certified in Lean through `q ≤ 10^4` and by external computation through
+- **Arithmetic input (no longer needed).** The sharp theorem once needed a
+  lower bound for `c(q)`, the maximum at `k = 2`. `generalQ_sharp`
+  (gt-brief-14) and `generalQ_sharp_pow` (gt-brief-15) have no such
+  hypothesis. Two sufficient conditions for the earlier route remain
+  formalised. The index condition `(IC)` — the least prime `p ≡ 1 (mod q)`
+  is at most `(q−1)^2` — is certified in Lean through `q ≤ 10^4` and by external computation through
   `q ≤ 10^8`. The weaker second-family witness condition — some prime
   `p ≤ q²/2` has a prime divisor `ℓ > q` of `p − 1` — is machine-checked as
-  an interface (`generalQ_sharp_of_largeFactorWitness`; the paper's
-  Proposition 9′ as `tau_lt_configMax_of_secondFamilyWitness`), certified by
+  an interface (`generalQ_sharp_of_largeFactorWitness`; Proposition 9′ of an
+  earlier draft as `tau_lt_configMax_of_secondFamilyWitness`), certified by
   exact computation for every prime `13 ≤ q ≤ 10^8`, and follows for every
   sufficiently large `q` from published large-prime-factor theorems that are
   **not** formalised here (explicitly for `q²/2 ≥ exp(exp(13.47))`). The
-  finite intermediate range is open. Whether `(IC)` itself holds for every
-  prime `q ≥ 5` is open, but it is no longer the route to the sharp bound.
+  finite intermediate range is open, and so is whether `(IC)` holds for every
+  prime `q ≥ 5`; the sharp theorem depends on neither.
 - The same development formalises the needed Amiri–Jafarian Amiri–Isaacs input,
   HLM Lemma 2.4, and the relevant structure theorem for groups with a cyclic
   subgroup of prime index, rather than treating them as black-box assumptions.
@@ -455,15 +464,16 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–13
+### The group-theory track: gt-briefs 01–15
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
 work (the fossilization contract is in `AGENTS.md`). The mission had two
 halves: close the honesty gap of the paper's Corollary 2 — its two
 cited-but-unformalised inputs — and bring the paper's proof sketches to
-specialist standard. Both are complete; what remains open is arithmetic, and
-the paper says so.
+specialist standard. Both are complete, and gt-briefs 14 and 15 then removed
+the arithmetic input from the sharp theorem. What remains open is which
+family attains the maximum in general, and the paper says so.
 
 - **gt-brief-01** (extraction, nothing proved): fork verification, the
   fossilization contract, and the line-by-line extraction of the two
@@ -507,8 +517,9 @@ the paper says so.
   (`docs/gt_tau_witness.md`, `scripts/gt_tau_witness.py`). Consequence:
   the paper's "remaining obstacle" is a finite intermediate range of
   arithmetic, not the least prime in an arithmetic progression.
-- **gt-brief-12** machine-checked the witness interface: the paper's
-  Proposition 9′ as `tau_lt_configMax_of_secondFamilyWitness`, the frontier
+- **gt-brief-12** machine-checked the witness interface: Proposition 9′ of
+  the paper's draft at that time as
+  `tau_lt_configMax_of_secondFamilyWitness`, the frontier
   `generalQ_sharp_of_largeFactorWitness`, and the explicitly conditional
   wrapper on the named unproved input `SecondFamilyWitnessesFrom` — the
   uniform existence of witnesses, which follows in the literature from
@@ -530,6 +541,21 @@ the paper says so.
   recommendation, accepted on review: no immediate Lean proof brief; a
   bounded ordinary-mathematics scoping round on the nonabelian action
   obstruction, with the `τ₁` formalisation as a legitimate fallback.
+- **gt-brief-14** machine-checked the sharp theorem for every odd prime `q`
+  with `q² ∣ |G|` and no numerical hypothesis (`generalQ_sharp`). When a
+  cyclic Sylow subgroup for the largest prime is not normal, every prime
+  dividing the relevant centraliser index divides it at least three times;
+  this bounds that case by `tauCube q`, below `c(q)` for every odd prime
+  `q`. `GeneralQConjecture q` is therefore proved
+  (`generalQConjecture_holds`), and neither `(IC)` nor the witness condition
+  is needed. The brief has no tag of its own; its commits are included in
+  `gt-brief-15`.
+- **gt-brief-15** extended the theorem from `q²` to `qᵏ` for every `k ≥ 1`
+  (`generalQ_sharp_pow`, with `exists_powConfigMax` for the existence of the
+  maximum), since the only lower bound the argument needs is `1/q²`. The
+  case `k = 1` gives a second proof of the `85/301` criterion
+  (`oddNilpotencyCriterion_of_pow`) that imports none of the `HLM*` modules.
+  Which family attains the maximum for `k ≠ 2` was out of scope.
 
 ## Licences and credits
 

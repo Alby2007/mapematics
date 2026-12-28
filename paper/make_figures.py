@@ -132,7 +132,7 @@ class ScanRow:
     competitive_second: CompetitiveCandidate | None
     winner: str
     winning_value: Fraction
-    tau: Fraction
+    lower_bound: Fraction
 
 
 def is_prime_u64(n: int) -> bool:
@@ -220,22 +220,6 @@ def sophie_pair_envelope(x: int) -> Fraction:
         2 * x**3 + 3 * x * x + x + 1,
         (x * x - x + 1) * (4 * x * x + 2 * x + 1),
     )
-
-
-def tau_value(q: int) -> Fraction:
-    """The displayed definition of tau(q), checked against its closed form."""
-    direct = (
-        (1 + Fraction((q + 1) ** 2, 2 * q**3))
-        / Fraction(q * q + 3 * q + 3, 1)
-        + Fraction((q + 1) ** 2, q**4)
-    )
-    closed = Fraction(
-        4 * q**4 + 11 * q**3 + 22 * q * q + 19 * q + 6,
-        2 * q**4 * (q * q + 3 * q + 3),
-    )
-    if direct != closed:
-        raise AssertionError(f"tau closed-form mismatch at q={q}")
-    return direct
 
 
 def first_family_champion(q: int) -> FirstChampion:
@@ -355,9 +339,9 @@ def scan_families(limit: int = Q_LIMIT, min_q: int = MIN_Q) -> tuple[list[ScanRo
                     f"crossover candidate does not recover the second-family maximum at q={q}"
                 )
 
-        tau = tau_value(q)
-        if not winning_value > tau:
-            raise AssertionError(f"winning value does not exceed tau at q={q}")
+        lower_bound = z_q(q)
+        if not winning_value > lower_bound:
+            raise AssertionError(f"winning value does not exceed z0 at q={q}")
 
         rows.append(
             ScanRow(
@@ -367,7 +351,7 @@ def scan_families(limit: int = Q_LIMIT, min_q: int = MIN_Q) -> tuple[list[ScanRo
                 competitive_second=competitive,
                 winner=winner,
                 winning_value=winning_value,
-                tau=tau,
+                lower_bound=lower_bound,
             )
         )
     return rows, time.time() - started
@@ -382,7 +366,7 @@ def configure_matplotlib() -> None:
     plt.rcParams.update(
         {
             "font.family": "serif",
-            "font.serif": ["Cambria", "Georgia", "Times New Roman", "DejaVu Serif"],
+            "font.serif": ["Cambria", "Caladea", "Georgia", "Times New Roman", "DejaVu Serif"],
             "mathtext.fontset": "stix",
             "axes.linewidth": 0.7,
             "axes.edgecolor": INK,
@@ -472,8 +456,8 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         7.35,
         7.5,
         0.78,
-        "minimal counterexample $G$: odd order, smallest prime divisor $q$\n"
-        "($q=3$ in Theorem 1), $q^2\\mid n$, non-nilpotent; $r$ = largest prime divisor",
+        "$G$ non-nilpotent of odd order $n$, smallest prime divisor $q$, $q^d\\mid n$,\n"
+        "$\\psi^\\prime(G)\\geq c_d(q)$; $r$ = largest prime divisor",
         facecolor=pale_grey,
         fontsize=7.8,
     )
@@ -483,8 +467,8 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         6.22,
         6.4,
         0.72,
-        "Step 1. some $x\\in G$ has small cyclic index:\n"
-        "$[G:\\langle x\\rangle]<2r$ at $q=3$ (in general $<qr$)",
+        "Lemma 9: some $x\\in G$ has\n"
+        "$[G:\\langle x\\rangle]<qr$",
         facecolor=pale_blue,
         fontsize=7.9,
     )
@@ -495,7 +479,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         4.92,
         3.55,
         0.84,
-        "$r\\mid[G:\\langle x\\rangle]$\nindex exactly $r$; (T4) applies",
+        "Step 1: $r\\mid[G:\\langle x\\rangle]$\nindex exactly $r$; (T3) applies",
         facecolor="white",
         fontsize=7.9,
     )
@@ -505,8 +489,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         4.92,
         3.55,
         0.95,
-        "$r\\nmid[G:\\langle x\\rangle]$\nSylow $r$-subgroup $P$ cyclic;\n"
-        "$P\\trianglelefteq G$ by congruence + parity",
+        "Step 2: $r\\nmid[G:\\langle x\\rangle]$\nSylow $r$-subgroup $P$ is cyclic",
         facecolor="white",
         fontsize=7.7,
     )
@@ -516,9 +499,19 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         3.65,
         3.35,
         0.73,
-        "(T4) exceptional case\nexcluded by the $f(r)$ chain",
+        "exceptional case of (T3)\nexcluded: $\\psi^\\prime(G)<u(r)<c_d(q)$",
         facecolor=pale_blue,
         fontsize=7.8,
+    )
+    add_flow_box(
+        ax,
+        7.35,
+        3.65,
+        3.55,
+        0.73,
+        "$P$ not normal: excluded by\nLemmas 5–8, $\\psi^\\prime(G)\\leq\\theta(q)<c_d(q)$",
+        facecolor=pale_blue,
+        fontsize=7.6,
     )
     add_flow_box(
         ax,
@@ -526,7 +519,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         2.55,
         4.35,
         0.78,
-        "$P$ cyclic normal Sylow; Schur–Zassenhaus\n$G=P\\rtimes F$",
+        "Step 3: $P$ is cyclic and normal,\n$G=P\\rtimes F$, $Z=C_F(P)$",
         facecolor=pale_blue,
         fontsize=8.0,
     )
@@ -536,7 +529,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         1.05,
         3.65,
         1.02,
-        "(4a) $Z=F$\n$G=P\\times F$\ncontradicts minimality",
+        "$Z=F$\n$G=P\\times F$\ninduction applies to $F$",
         facecolor="white",
         fontsize=7.8,
     )
@@ -546,8 +539,8 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         1.05,
         3.75,
         1.10,
-        "(4b) $Z<F$\ncorner estimate $\\psi^\\prime\\leq(1-u)z+uc$\n"
-        "$\\leq679/2623$: contradiction",
+        "$Z<F$\n$\\psi^\\prime(G)\\leq A_d(q,r)$ or $B(\\ell,r)$, so $\\leq c_d(q)$;\n"
+        "equality gives the listed groups",
         facecolor="white",
         fontsize=7.6,
     )
@@ -556,21 +549,22 @@ def make_proof_architecture_figure(out_path: Path) -> None:
     add_flow_arrow(ax, (4.25, 5.87), (2.95, 5.37), rad=-0.08)
     add_flow_arrow(ax, (5.75, 5.87), (7.05, 5.41), rad=0.08)
     add_flow_arrow(ax, (2.65, 4.49), (2.65, 4.04))
-    add_flow_arrow(ax, (3.45, 3.42), (4.25, 2.94), rad=-0.08)
-    add_flow_arrow(ax, (7.10, 4.43), (5.70, 2.95), rad=-0.12)
+    add_flow_arrow(ax, (3.45, 3.25), (4.25, 2.96), rad=-0.05)
+    add_flow_arrow(ax, (7.35, 4.43), (7.35, 4.04))
+    add_flow_arrow(ax, (6.55, 3.25), (5.75, 2.96), rad=0.05)
     add_flow_arrow(ax, (4.25, 2.15), (3.15, 1.60), rad=0.05)
     add_flow_arrow(ax, (5.75, 2.15), (6.85, 1.62), rad=-0.05)
 
-    ax.text(
-        3.60,
-        3.12,
-        "otherwise",
-        fontsize=6.8,
-        color="#435f72",
-        ha="center",
-        va="center",
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6},
-    )
+    for label_x in (2.25, 7.75):
+        ax.text(
+            label_x,
+            3.03,
+            "otherwise",
+            fontsize=6.8,
+            color="#435f72",
+            ha="center",
+            va="center",
+        )
 
     fig.subplots_adjust(left=0.015, right=0.985, top=0.99, bottom=0.02)
     fig.savefig(out_path, dpi=DPI, facecolor="white", metadata={"Software": "paper/make_figures.py"})
@@ -581,7 +575,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
     qs = [r.q for r in rows]
     first_scaled = [scaled(r.first.value, r.q) for r in rows]
     second_scaled = [scaled(r.second.value, r.q) for r in rows]
-    tau_scaled = [scaled(r.tau, r.q) for r in rows]
+    lower_scaled = [scaled(r.lower_bound, r.q) for r in rows]
     winning_scaled = [scaled(r.winning_value, r.q) for r in rows]
     ratios = [float(r.second.value / r.first.value) for r in rows]
     winner_colors = [
@@ -619,7 +613,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
     )
     ax.plot(
         qs,
-        tau_scaled,
+        lower_scaled,
         color=INK,
         linewidth=1.0,
         linestyle=(0, (4, 2)),
@@ -635,13 +629,13 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
         zorder=4,
     )
     ax.set_xlim(4.8, 10500)
-    ax.set_ylim(1.15, 7000)
+    ax.set_ylim(0.75, 7000)
     ax.set_ylabel(r"$q^{2}\times$ family value", fontsize=9)
     ax.text(0.018, 0.945, "(a)", transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="top")
     ax.text(
         0.985,
         0.115,
-        "faint: champions;  saturated: winners",
+        r"faint: family maxima;  solid: $c(q)\,q^2$",
         transform=ax.transAxes,
         fontsize=6.7,
         color="#555555",
@@ -655,7 +649,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
         Line2D([0], [0], marker="o", color="none", markerfacecolor=SECOND_COLOR,
                markersize=4.0, label="second family"),
         Line2D([0], [0], color=INK, linewidth=1.0, linestyle=(0, (4, 2)),
-               label=r"$\tau(q)\,q^2$"),
+               label=r"$z_0\,q^2$"),
     ]
     ax.legend(
         handles=legend_handles,
@@ -687,7 +681,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
     ax2.text(
         0.25,
         0.055,
-        "first family wins",
+        "first family larger",
         transform=ax2.transAxes,
         fontsize=6.9,
         color=FIRST_COLOR,
@@ -697,7 +691,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
     ax2.text(
         0.025,
         0.78,
-        "second family wins",
+        "second family larger",
         transform=ax2.transAxes,
         fontsize=6.9,
         color=SECOND_COLOR,
@@ -713,8 +707,8 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
     ax2.set_xticks([5, 10, 100, 1000, 10000])
     ax2.set_xticklabels(["5", "10", "100", "1000", "10000"])
 
-    ax.set_yticks([2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000])
-    ax.set_yticklabels(["2", "5", "10", "20", "50", "100", "200", "500", "1000", "2000", "5000"])
+    ax.set_yticks([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000])
+    ax.set_yticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "500", "1000", "2000", "5000"])
     ax2.set_yticks([0.5, 1, 2, 5, 10, 20])
     ax2.set_yticklabels(["0.5", "1", "2", "5", "10", "20"])
 
@@ -726,7 +720,7 @@ def make_families_figure(rows: list[ScanRow], out_path: Path) -> None:
         axis.tick_params(labelsize=7.6)
         axis.yaxis.set_minor_locator(NullLocator())
 
-    fig.subplots_adjust(left=0.095, right=0.985, top=0.975, bottom=0.105)
+    fig.subplots_adjust(left=0.095, right=0.975, top=0.975, bottom=0.105)
     fig.savefig(out_path, dpi=DPI, facecolor="white", metadata={"Software": "paper/make_figures.py"})
     plt.close(fig)
 
@@ -745,7 +739,7 @@ def main() -> None:
     max_k_qs = [r.q for r in rows if r.first.k == max_k]
     max_second_j = max(r.second.max_j_seen for r in rows)
     max_second_scan = max(r.second.scanned_ell_count for r in rows)
-    min_ratio_rec = min(rows, key=lambda r: r.winning_value / r.tau)
+    min_ratio_rec = min(rows, key=lambda r: r.winning_value / r.lower_bound)
 
     architecture_path = paper_dir / "fig_proof_architecture.png"
     families_path = paper_dir / "fig_families.png"
@@ -761,10 +755,10 @@ def main() -> None:
     print(f"  max least-j in certified second-family scan: {max_second_j}")
     print(f"  max ell count in certified second-family scan: {max_second_scan}")
     print(
-        "  minimum winning/tau ratio: "
-        f"{min_ratio_rec.winning_value / min_ratio_rec.tau} "
+        "  minimum winning/z0 ratio: "
+        f"{min_ratio_rec.winning_value / min_ratio_rec.lower_bound} "
         f"at q={min_ratio_rec.q} "
-        f"(decimal {float(min_ratio_rec.winning_value / min_ratio_rec.tau):.12g})"
+        f"(decimal {float(min_ratio_rec.winning_value / min_ratio_rec.lower_bound):.12g})"
     )
     print(f"  wrote {architecture_path}")
     print(f"  wrote {families_path}")
