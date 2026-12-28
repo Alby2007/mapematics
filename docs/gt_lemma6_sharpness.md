@@ -110,8 +110,11 @@ of L3 is available at that pair at all*. Improvement is real but non-uniform;
 median T/(2r + 1) over the scanned pairs is about 11, with a long tail into
 the thousands.
 
-**F2. For 490 of the 1104 pairs — nearly half — no valid n_r < qr exists at
-all.** The smallest valid composite already exceeds qr, so a group with those
+**F2. The original scan printed 490 vacuous pairs, but that count omitted
+the 82 pairs with no hit in the scan window; since `k < q` for every `t < qr`,
+those no-hit pairs are vacuous too, so the exact original-range count is 572 of
+the 1104 pairs — just over half — with no valid n_r < qr at all.** For such a
+pair, the smallest valid composite already exceeds qr, so a group with those
 parameters in the τ-regime (non-normal cyclic Sylow r-subgroup, n_r < qr)
 **cannot exist, for purely arithmetic reasons, before any group theory**.
 Examples: at (5, 7) the only valid composites are powers of 5 congruent to 1
@@ -216,11 +219,14 @@ The questions, in the order the investigation should take them:
   ultimately controls how far the ceiling can fall.
 - **Q5 (examples).** Construct the smallest groups in the Lemma-6′ shape for
   the non-vacuous small pairs — (5, 17) with n_r = 35 is the natural first
-  target — and compute ψ′ exactly. The GAP SmallGroups library tops out just
-  below the interesting orders (order 17·25·7 ≈ 2975 at best), so this is
-  construction-by-hand territory: semidirect products M ⋊ C_17 with M a
-  13-power or mixed structure as in the action-constraint analysis. Even a
-  handful of exact values would calibrate how far τ(q) is from reality.
+  target — and compute ψ′ exactly. The contiguous order-at-most-2000 part
+  of the GAP SmallGroups library does not cover the natural order
+  17·25·7 = 2975, but the documented library also covers cubefree orders up to
+  50000, including 2975; the original sentence that the library simply “tops
+  out” below that order was therefore too crude. GAP is not installed on the
+  gt-brief-13 machine, so the examples below remain construction-by-hand
+  territory regardless. Even a handful of exact values would calibrate how far
+  τ(q) is from reality.
 
 ## 6. What improvement would mean for the paper
 
@@ -702,3 +708,356 @@ Status labels:
   counting, the large-centre collapse, the absorption inequality, and the
   candidate `τ₁` ceiling;
 - heuristic: nothing in this section.
+
+## 12. Workstream 2: exact arithmetic, upgraded
+
+**Added 2026-12-27 for gt-brief-13.** The computations in this section are
+exact integer/rational computations made by
+`scripts/gt_lemma6_sharpness_exact.py`; they are not machine-checked theorems
+and they are not heuristic. The ordinary mathematical reductions used to make
+the searches finite are displayed here. Two errors of precision in the earlier
+scoping text were corrected in place while preparing this section: the exact
+original-range vacuity count is 572, not 490, and the SmallGroups coverage of
+order 2975 had been stated too crudely.
+
+### 12.1 The exponent alignment in the drop optimisation
+
+Let `t = ∏ ℓ^j` divide `s`, and write `b = b_ℓ` for the exponent of `ℓ` in
+`s`. Multiplicativity of `psiC` gives the exact factorisation
+
+```text
+t·psiC(s/t)/psiC(s)
+  = ∏_{ℓ^j||t} ℓ^j · psiC(ℓ^(b−j))/psiC(ℓ^b).
+```
+
+Prime factors of `s` not occurring in `t` cancel exactly. For one fixed prime
+put `x=b−j≥0`. Then
+
+```text
+F(x) = ℓ^j · psiC(ℓ^x)/psiC(ℓ^(x+j))
+     = ℓ^j · (ℓ^(2x+1)+1)/(ℓ^(2x+2j+1)+1).
+```
+
+The scoping document guessed that the maximum occurs at `x=0`, equivalently
+`b=j`. That guess is correct. Indeed
+
+```text
+F(x+1)/F(x)
+  = ((ℓ^(2x+3)+1)(ℓ^(2x+2j+1)+1)) /
+    ((ℓ^(2x+1)+1)(ℓ^(2x+2j+3)+1)),
+```
+
+and the numerator-minus-denominator after cross-multiplication is
+
+```text
+(ℓ^2−1)·ℓ^(2x+1)·(1−ℓ^(2j)) < 0
+```
+
+for every prime `ℓ` and every `j≥1`. Hence `F` is strictly decreasing in `x`,
+and the adversarial exponent choice is exactly `b=j`. Therefore the exact drop
+of a factorisation shape is
+
+```text
+D(t) = ∏_{ℓ^j||t} ℓ^j/psiC(ℓ^j)
+     = ∏_{ℓ^j||t} ℓ^j(ℓ+1)/(ℓ^(2j+1)+1).
+```
+
+This validates the exponent alignment used in the original scan, but it does
+**not** validate evaluating it only at the smallest valid composite: the
+smallest valid integer need not have the largest drop shape.
+
+### 12.2 Why the optimisation over valid composite `t` is finite
+
+There are infinitely many valid factorisation shapes a priori. The congruence
+makes a finite representative set sufficient. Put `o=ord_r(ℓ)`. Since
+`1<ℓ<r`, one has `o≥2`, and `ℓ^o≡1 mod r`. If an exponent `e` of `ℓ` in `t`
+exceeds `o`, remove `o` copies of `ℓ`. The congruence class of `t` modulo `r`
+is unchanged. The weight strictly increases, because
+
+```text
+g(ℓ,j) := ℓ^j(ℓ+1)/(ℓ^(2j+1)+1)
+```
+
+is strictly decreasing in `j`:
+
+```text
+g(ℓ,j+1)/g(ℓ,j)
+  = ℓ(ℓ^(2j+1)+1)/(ℓ^(2j+3)+1) < 1.
+```
+
+If the removal leaves a valid composite, the original shape was not optimal.
+If it leaves only a prime or the empty factorisation, the only genuinely
+exceptional case is a pure power `ℓ^(o+1)` (or a product whose remaining
+shape is a single prime); in those cases `ℓ^o` itself is already a valid
+composite congruent to `1` and has strictly larger drop than the original
+shape, since `o≥2` and every additional prime factor multiplies the drop by a
+number `<1`. Consequently an optimal representative can always be chosen with
+
+```text
+0 ≤ exponent of ℓ ≤ ord_r(ℓ)
+```
+
+for every available prime `ℓ`. This is a finite box. The exact computation
+uses dynamic programming over the residues modulo `r`, layered by the finitely
+many primes in `[q,r)`, with total prime multiplicity capped only at the
+compositeness threshold `2`. Each state stores an exact unreduced integer
+numerator/denominator pair and comparisons are exact integer
+cross-multiplications. The output witness is independently checked for
+factorisation, congruence, compositeness, factor range, and exact drop value.
+
+### 12.3 Exact drop results over the original `(q,r)` range
+
+Range: primes `5≤q≤100`, `q<r≤300`, all 1104 pairs. Runtime on the working
+machine: about 76 seconds using 10 worker processes. The dynamic program found
+an exact optimum for every pair. In the original increasing-integer scan, a
+first valid composite was found for 1022 pairs; the exact optimum equals that
+first valid composite at 1019 of those 1022 pairs. The three exceptions are:
+
+| `(q,r)` | first valid in integer order | exact best drop shape |
+|---|---:|---|
+| `(5,277)` | `2771` | `3325 = 5²·7·19` |
+| `(7,293)` | `8791` | `10549 = 7·11·137` |
+| `(97,199)` | `2464417` | `2482327 = 97·157·163` |
+
+Thus evaluating the drop only at the first valid composite, as the original
+scoping experiment did, is not exactly the worst-case drop in general, although
+it agrees at all but three of the pairs where the first was found.
+
+Let `E=(q+1)^2/q^4` be the proof's uniform bound. Distribution of the exact
+ratio `Dmax/E`:
+
+| threshold on `Dmax/E` | number of the 1104 pairs |
+|---|---:|
+| `≥ 9/10` | 5 |
+| `≥ 1/2` | 134 |
+| `≥ 1/10` | 643 |
+| `≥ 1/100` | 902 |
+
+The largest ratios — the pairs where arithmetic alone gives the least
+improvement over the proof's uniform bound — include:
+
+| `(q,r)` | exact best shape | `Dmax/E` |
+|---|---|---:|
+| `(59,257)` | `3599=59·61` | `0.96667562` |
+| `(79,149)` | `6557=79·83` | `0.95123026` |
+| `(67,163)` | `4891=67·73` | `0.91669346` |
+| `(43,101)` | `2021=43·47` | `0.91310372` |
+| `(61,227)` | `4087=61·67` | `0.90912569` |
+| `(17,23)` | `323=17·19` | `0.88919381` |
+| `(47,83)` | `2491=47·53` | `0.88468650` |
+
+At `(59,257)` the exact maximum ratio is
+`43610382239/45113770800`. This is the important worst-case phenomenon: when
+the squarefree product of the two smallest available primes happens to be
+congruent to `1 mod r`, the proof's squarefree-composite bound is nearly
+sharp as pure arithmetic. A uniform improvement of L2 by a large constant
+factor therefore cannot come from the congruence arithmetic alone. At the
+opposite extreme the ratios are astronomically small at highly rigid pairs
+(e.g. `(83,89)`, where the best shape is `83^88` and the ratio is about
+`8.9966922×10^(-166)`), but those extremes are pair-specific, not uniform.
+
+Sample exact values, including the original scoping examples:
+
+| `(q,r)` | exact best shape | exact `Dmax` | `Dmax/E` |
+|---|---|---:|---:|
+| `(5,17)` | `35=5·7` | `5/129` | `0.67291128` |
+| `(5,29)` | `175=5²·7` | `175/22403` | `0.13561552` |
+| `(7,13)` | `5929=7²·11²` | `539/2563411` | `0.00788829` |
+| `(5,7)` | `15625=5^6` | `15625/203450521` | `0.00133333` |
+| `(7,19)` | `77=7·11` | `77/4773` | `0.60521750` |
+| `(5,47)` | `95=5·19` | `95/7203` | `0.22897481` |
+| `(5,277)` | `3325=5²·7·19` | `475/1097747` | `0.00751223` |
+| `(11,13)` | `11^12` | `3138428376721/9028921619490310170152521` | `3.5341468×10^(-11)` |
+
+The first six rows reproduce the original sample ratios after exact
+optimisation; `(5,277)` shows that the first valid integer (`2771`) is not the
+exact optimum. The exact computation therefore sharpens, but does not reverse,
+the original qualitative picture.
+
+### 12.4 The abelian action constraint, with the orbit terminology corrected
+
+The scoping phrase “the orbit structure of the Sylows is the orbit structure
+of this action” is too compressed and is false if read literally as a statement
+about element orbits. Since `r` is prime, an action of `C_r` on the elements
+of `M` has orbit lengths only `1` and `r`; a composite index such as `35` is
+never such an orbit length. The Lemma-relevant quantity is instead the
+centraliser index
+
+```text
+ind(M,φ) = [M : C_M(φ)],
+```
+
+which is the length of the corresponding orbit under conjugation by `M` on
+Sylow objects. The computation below concerns that quantity. This correction
+of terminology is important: the representation constraint does not act by
+forbidding composite literal orbit lengths — those are trivially impossible —
+but by restricting which prime powers can occur in `ind(M,φ)`.
+
+Let `M` be abelian, written additively, and let `φ` have prime order `r` with
+`r ∤ |M|`. Because `r` is invertible modulo the exponent of `M`, averaging
+gives the coprime-action decomposition
+
+```text
+M = C_M(φ) ⊕ (φ−1)M.
+```
+
+Consequently
+
+```text
+ind(M,φ) = |(φ−1)M|.
+```
+
+Now let `N` be the moved part `(φ−1)M`, and let `N_ℓ` be its `ℓ`-primary
+component. The restriction of `φ` to a nontrivial `N_ℓ` still has order `r`.
+Reduction modulo the Frattini subgroup and the Burnside basis theorem give an
+element of order `r` in `GL(d,ℓ)`, where `d` is the rank of `N_ℓ`; hence
+`d≥ord_r(ℓ)` by the order formula for `GL(d,ℓ)`. In particular, if
+`|N_ℓ|=ℓ^j`, then
+
+```text
+j ≥ rank(N_ℓ) ≥ ord_r(ℓ).        (necessary condition)
+```
+
+This is the exact elementary abelian-group form of the action constraint.
+It applies to `M` abelian. It does not yet apply to arbitrary nonabelian
+mixed-order `M`; what that restriction costs is discussed below.
+
+Conversely, if `j` is a multiple of `ord_r(ℓ)`, an elementary abelian moved
+part of dimension `j` does exist: take a direct sum of copies of the
+irreducible dimension-`ord_r(ℓ)` representation coming from multiplication on
+`F_{ℓ^o}`. It has no nonzero fixed vector, so its index contribution is
+exactly `ℓ^j`. Thus:
+
+| exponent pattern in a target index | abelian-action status |
+|---|---|
+| some `j < ord_r(ℓ)` | impossible, elementary theorem |
+| every positive `j` divisible by `ord_r(ℓ)` | realisable by elementary abelian moved parts |
+| all `j ≥ ord_r(ℓ)` but some not divisible by it | not settled by the elementary computation; higher-exponent lifting is outside the elementary scope |
+
+Because the exact drop dynamic program caps exponents at `ord_r(ℓ)`, a
+best-drop shape passing the necessary condition in fact has every positive
+exponent exactly equal to the corresponding order, so the first and second
+rows coincide for those shapes.
+
+The exact computation over the same 1104 pairs gives:
+
+```text
+best-drop index passes the necessary exponent lower bound: 47 of 1104
+best-drop index has every exponent a multiple of the corresponding order: 47 of 1104
+```
+
+Representative rows:
+
+| `(q,r)` | orders `ord_r(ℓ)` | exact best index shape | cheapest abelian moved order | abelian-compatible? |
+|---|---|---|---:|---|
+| `(5,17)` | `5:16, 7:16, 11:16, 13:4` | `5¹·7¹` | `13⁴=28561` at `ℓ=13` | no |
+| `(5,19)` | `5:9, 7:3, 11:3, 13:18, 17:9` | `7¹·11¹` | `7³=343` | no |
+| `(5,31)` | `5:3, 7:15, 11:30, 13:30, 17:30, 19:15, 23:10, 29:10` | `5³` | `5³=125` | yes |
+| `(5,47)` | `5:46, 7:23, 11:46, 13:46, 17:23, 19:46, ...` | `5¹·19¹` | `7^23 = 27368747340080916343` | no |
+| `(7,19)` | `7:3, 11:3, 13:18, 17:9` | `7¹·11¹` | `7³=343` | no |
+| `(11,13)` | `11:12` | `11^12` | `11^12 = 3138428376721` | yes |
+
+The smallest values of the exact minimum order
+
+```text
+min_{q≤ℓ<r} ℓ^(ord_r(ℓ))
+```
+
+in the scan are:
+
+| `(q,r)` | minimum | witness `(ℓ,ord_r(ℓ))` |
+|---|---:|---|
+| `(5,31)` | `125` | `(5,3)` |
+| `(5,19)` | `343` | `(7,3)` |
+| `(7,19)` | `343` | `(7,3)` |
+| `(5,13)` | `625` | `(5,4)` |
+| `(11,19)` | `1331` | `(11,3)` |
+| `(5,61)` | `2197` | `(13,3)` |
+| `(7,61)` | `2197` | `(13,3)` |
+| `(11,61)` | `2197` | `(13,3)` |
+| `(13,61)` | `2197` | `(13,3)` |
+
+Two cautions are essential. First, this computation is for an automorphism of
+**prime order `r`** acting on an **abelian** complement. Lemma 6′ permits
+`P≅C_(r^a)`, element-dependent automorphism orders, and nonabelian `M`.
+Second, even within abelian `M`, the intermediate exponent cases not divisible
+by `ord_r(ℓ)` require lifting order-`r` actions to higher-exponent modules;
+that is not treated here. Therefore the `47/1104` figure is evidence of a
+strong generic obstruction in the prime-order abelian model, not a proof of a
+strengthened Lemma 6′.
+
+### 12.5 Extended exact vacuity scan and SmallGroups cross-tabulation
+
+The lower-order reasoning requested in the brief is correct. In the Lemma-6′
+shape, `n_r` divides `s=|M|`; since `q²` divides `|G|` and the `r`-part does
+not contribute the prime `q`, also `q²` divides `s`. Hence
+
+```text
+lcm(n_r,q²) | s
+```
+
+and, because the Sylow `r`-part has order at least `r`,
+
+```text
+|G| = s·r^a ≥ r·lcm(n_r,q²).
+```
+
+This is only a lower bound: it does not assert that a group of that order
+exists, and action constraints can force the true minimum to be much larger.
+
+The exact vacuity computation was extended to all primes
+
+```text
+5 ≤ q < r ≤ 1000     (13695 pairs)
+```
+
+and scans only `t=kr+1<qr` (equivalently even `k<q`) when deciding the
+τ-regime. Runtime was about 3.3 seconds. Results:
+
+| range | non-vacuous | vacuous |
+|---|---:|---:|
+| original `5≤q≤100`, `q<r≤300` | 532 of 1104 | 572 of 1104 |
+| extended `5≤q<r≤1000` | 7330 of 13695 | 6365 of 13695 |
+
+The correction to the original scoping count is exact, not a new scan
+disagreement: the old script printed 490 because it skipped pairs with no hit
+in its wider search window. But any valid `t<qr` has `k<q≤97`, far below that
+window, so every one of the 82 no-hit pairs is vacuous as well. Hence
+`490+82=572` is the correct original-range total.
+
+The GAP SmallGrp documentation was opened at its Chapter 1 overview. It
+states coverage of all groups of order at most 2000 except 1024, cubefree
+orders at most 50000, the stated prime-power and `q^n p` families, squarefree
+orders, and orders factorising into at most three primes. GAP itself is not
+installed on this machine, so the cross-tabulation below is only a conservative
+order-coverage computation from that opened documentation, not a call to
+`SmallGroupsAvailable`.
+
+Cross-tabulation of the forced lower bound `r·lcm(n_r,q²)` over the extended
+non-vacuous pairs:
+
+| coverage of the lower bound | count |
+|---|---:|
+| in the conservatively coded SmallGroups coverage | 7 of 7330 |
+| at most 2000 (except 1024) | 0 |
+| cubefree at most 50000 | 6 |
+| `q^n p` family | 1 |
+| not in the conservatively coded coverage | 7323 |
+
+The seven small lower bounds are:
+
+| `(q,r)` | smallest valid `n_r` | forced lower bound | coverage reason |
+|---|---:|---:|---|
+| `(5,17)` | `35` | `2975` | cubefree ≤50000 |
+| `(5,31)` | `125` | `3875` | `q^n p` family |
+| `(7,19)` | `77` | `10241` | cubefree ≤50000 |
+| `(5,47)` | `95` | `22325` | cubefree ≤50000 |
+| `(5,19)` | `77` | `36575` | cubefree ≤50000 |
+| `(5,137)` | `275` | `37675` | cubefree ≤50000 |
+| `(7,59)` | `119` | `49147` | cubefree ≤50000 |
+
+Thus the SmallGroups library is not simply unavailable at every interesting
+order — in particular 2975 and 3875 are documented-covered orders — but almost
+all non-vacuous arithmetic lower bounds already lie outside the conservative
+coverage computation, and no example has forced order at most 2000. Since GAP
+is absent locally, Workstream 3 remains hand construction either way.
