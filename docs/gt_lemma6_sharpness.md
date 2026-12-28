@@ -261,3 +261,95 @@ checked, and several steps — marked as they occur — are estimates or
 shape-indicators rather than exact optimisations. If the investigation
 proceeds, every load-bearing step enters Lean in the usual way or does not
 enter the paper at all.
+
+## 9. gt-brief-13 Step 0: reproduction and the corrected action example
+
+**Added 2026-12-27 for gt-brief-13.** This section records the foundation of
+the round-one investigation. It proves nothing formally and does not change
+any earlier section.
+
+### 9.1 Reproduction of the headline scan
+
+Running
+
+```text
+python3 scripts/gt_lemma6_sharpness_scan.py
+```
+
+reproduced the scoping counts exactly over primes `5 ≤ q ≤ 100`,
+`q < r ≤ 300`: `1022` of `1104` pairs have a valid composite in the scan;
+`26` have `T(q,r) = 2r+1`; and `490` have no valid `n_r < qr`. The sample
+realisable-drop ratios were also reproduced: `0.6729` at `(5,17)`,
+`0.1356` at `(5,29)`, `0.0079` at `(7,13)`, `0.0013` at `(5,7)`,
+`0.6052` at `(7,19)`, and `0.2290` at `(5,47)`. The runtime was about
+7 seconds on the working machine. This is exact computation over the stated
+range, not a theorem.
+
+### 9.2 The (5,17) multiplicative orders, computed
+
+Direct computation gives
+
+| prime `ℓ` | powers of `ℓ` modulo 17 up to first `1` | `ord_17(ℓ)` |
+|---:|---|---:|
+| 5 | `5,8,6,13,14,2,10,16,12,9,11,4,3,15,7,1` | 16 |
+| 7 | `7,15,3,4,11,9,12,16,10,2,14,13,6,8,5,1` | 16 |
+| 11 | `11,2,5,4,10,8,3,16,6,15,12,13,7,9,14,1` | 16 |
+| 13 | `13,16,4,1` | 4 |
+
+Hence the smallest available prime power rank forced by this order argument
+is `13⁴ = 28561`, and indeed `17` divides `|GL(4,13)|`. This computation is
+exact.
+
+### 9.3 The correct elementary action statement
+
+The informal scoping statement needs two corrections of precision. It is not
+correct to argue “a cyclic factor is impossible, therefore composite
+structure is required”, and it is not correct to imagine the action as
+preserving a chosen factorisation of `M` factor by factor. The correct
+elementary statement is about the **rank of a whole primary component**, and
+it is proved here as ordinary mathematics.
+
+Let `A` be a finite abelian `ℓ`-group, or more generally a finite `ℓ`-group,
+and write `d` for its rank, equivalently `dim_{F_ℓ}(A/Φ(A))`. The natural
+action of `Aut(A)` on `A/Φ(A) ≅ F_ℓ^d` has kernel an `ℓ`-group (the Burnside
+basis theorem for `ℓ`-groups). Consequently, if an automorphism of `A` has
+prime order `r ≠ ℓ`, its image in `GL(d,ℓ)` is still of order `r`; it cannot
+be killed by the reduction map. Since
+
+```text
+|GL(d,ℓ)| = ℓ^{d(d−1)/2} ∏_{1≤i≤d} (ℓ^i − 1),
+```
+
+such an element can exist only if `r ∣ ℓ^i − 1` for some `i ≤ d`; therefore
+`d ≥ ord_r(ℓ)`. Conversely `GL(d,ℓ)` does contain an element of prime order
+`r` when `d = ord_r(ℓ)` (a Singer cycle on the one-dimensional `F_{ℓ^d}`
+space), so the rank bound is sharp for elementary abelian `ℓ`-groups.
+
+Now specialise to an **abelian** `{5,7,11,13}`-group
+
+```text
+M = A_5 × A_7 × A_11 × A_13
+```
+
+with `A_ℓ` its `ℓ`-primary component. Automorphisms preserve the primary
+components because element orders differ, so `Aut(M)` is the product of the
+`Aut(A_ℓ)`. If `M` admits an automorphism of order `17`, then its component
+on at least one `A_ℓ` has order `17`, and the previous paragraph forces
+`rank(A_ℓ) ≥ ord_17(ℓ)`. By the table above the cheapest possibility is
+`ℓ = 13`, rank at least `4`, hence `13⁴ = 28561` divides `|M|`. This is the
+precise content of the informal `(5,17)` action constraint **for abelian
+`M`**.
+
+The same argument applies if `M` itself is a single prime-power group, by the
+Burnside basis theorem. It does **not**, without further work, apply to an
+arbitrary nonabelian mixed-order `M`: an order-`17` automorphism need not
+preserve a prechosen Sylow subgroup, and small nonabelian groups can have
+automorphism groups larger than their elementary abelianisation alone would
+suggest. Thus the `13⁴` lower order is verified as an exact elementary rank
+bound for abelian `M` (and for a one-prime `M`), not yet as a universal
+nonabelian statement. What is verified about the Lemma-6′ action is only
+this: non-normality of the cyclic `17`-Sylow forces a nontrivial conjugation
+image in `Aut(M)`, and because that image is a nontrivial cyclic `17`-group
+it contains an automorphism of order `17`. The rank consequence then follows
+under the abelian-mixed-component restriction just stated. Nothing stronger
+is claimed here.
