@@ -870,10 +870,11 @@ Sample exact values, including the original scoping examples:
 | `(5,277)` | `3325=5²·7·19` | `475/1097747` | `0.00751223` |
 | `(11,13)` | `11^12` | `3138428376721/9028921619490310170152521` | `3.5341468×10^(-11)` |
 
-The first six rows reproduce the original sample ratios after exact
-optimisation; `(5,277)` shows that the first valid integer (`2771`) is not the
-exact optimum. The exact computation therefore sharpens, but does not reverse,
-the original qualitative picture.
+The rows for `(5,17)`, `(5,29)`, `(7,13)`, `(5,7)`, `(7,19)`, and `(5,47)`
+reproduce the original six sample ratios after exact optimisation; `(5,277)`
+shows that the first valid integer (`2771`) is not the exact optimum. The
+exact computation therefore sharpens, but does not reverse, the original
+qualitative picture.
 
 ### 12.4 The abelian action constraint, with the orbit terminology corrected
 
@@ -908,12 +909,21 @@ Consequently
 ind(M,φ) = |(φ−1)M|.
 ```
 
+The standard coprime-automorphism input used below was opened at
+<https://groupprops.subwiki.org/wiki/Burnside%27s_theorem_on_coprime_automorphisms_and_Frattini_subgroup>:
+if a finite `ℓ`-group `P` has an automorphism of order coprime to `ℓ` inducing
+the identity on `P/Φ(P)`, then the automorphism is the identity. The opened
+page also records the standard textbook attribution to Gorenstein, *Finite
+Groups*, Chapter 5, Theorem 1.4. In this scoping document this is treated as
+standard literature, not as machine-checked input.
+
 Now let `N` be the moved part `(φ−1)M`, and let `N_ℓ` be its `ℓ`-primary
 component. The restriction of `φ` to a nontrivial `N_ℓ` still has order `r`.
-Reduction modulo the Frattini subgroup and the Burnside basis theorem give an
-element of order `r` in `GL(d,ℓ)`, where `d` is the rank of `N_ℓ`; hence
-`d≥ord_r(ℓ)` by the order formula for `GL(d,ℓ)`. In particular, if
-`|N_ℓ|=ℓ^j`, then
+By the coprime-automorphism theorem just displayed, reduction modulo the
+Frattini subgroup preserves that order; the Burnside basis theorem identifies
+the quotient with `(F_ℓ)^d`, where `d` is the rank of `N_ℓ`. Hence there is an
+element of order `r` in `GL(d,ℓ)`, so `d≥ord_r(ℓ)` by the order formula for
+`GL(d,ℓ)`. In particular, if `|N_ℓ|=ℓ^j`, then
 
 ```text
 j ≥ rank(N_ℓ) ≥ ord_r(ℓ).        (necessary condition)
@@ -922,6 +932,22 @@ j ≥ rank(N_ℓ) ≥ ord_r(ℓ).        (necessary condition)
 This is the exact elementary abelian-group form of the action constraint.
 It applies to `M` abelian. It does not yet apply to arbitrary nonabelian
 mixed-order `M`; what that restriction costs is discussed below.
+
+The same argument applies to an automorphism of order `r^b`, not merely to
+prime order `r`. The coprime averaging decomposition is valid for any
+`r`-power order coprime to `|M|`; the induced automorphism on the moved part
+still has exact order `r^b` (otherwise a proper power would act trivially on
+both summands of the decomposition); and coprime reduction modulo the Frattini
+subgroup preserves that order. Consequently a nonzero moved exponent `j` at
+`ℓ` satisfies the stronger bound
+
+```text
+j ≥ ord_(r^b)(ℓ) ≥ ord_r(ℓ).
+```
+
+Thus the prime-order computation below is the most permissive abelian case:
+increasing the exponent of the acting Sylow automorphism cannot evade the
+obstruction.
 
 Conversely, if `j` is a multiple of `ord_r(ℓ)`, an elementary abelian moved
 part of dimension `j` does exist: take a direct sum of copies of the
