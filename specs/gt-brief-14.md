@@ -187,3 +187,63 @@ None of this is needed for the endpoint.
 - The obligation audit lists no named hypothesis for it.
 - `check.sh` passes in full, with every frozen fingerprint unchanged.
 - The paper matches what is machine-checked, and says which computations are not.
+
+## Addendum, 2026-12-28: review addendum
+
+Appended verbatim from the review addendum, with its headings demoted one
+level. Where it differs from the brief above, the addendum wins.
+
+### GT Track: Brief 14, review addendum
+
+2026-12-28. Append this to `specs/gt-brief-14.md` as a dated section, in its own commit. Where it differs from the brief, this addendum wins.
+
+**Verdict.** The statement of `generalQ_sharp` is approved. Final approval waits until the reviewer has read the diff. The committed spec appears to be an earlier copy of the brief, so the changes that matter are repeated here.
+
+#### 1. The paper is out of scope
+
+Do not start the paper update, and do not edit anything in `paper/`. Under `AGENTS.md` the reviewer does this after the brief passes.
+
+#### 2. State the result without the maximum as a hypothesis
+
+`generalQ_sharp` takes `c` with `IsConfigMax q c`. That is correct, and `exists_configMax` shows such a `c` exists. `GeneralQ/Main.lean` already defines `GeneralQConjecture q`, which packages both parts for the bound. Prove it, in a new file `GeneralQ/ConjectureV5.lean`:
+
+```lean
+theorem generalQConjecture_holds (q : ℕ) (hq : q.Prime) (h3 : 3 ≤ q) :
+    GeneralQConjecture.{u} q
+```
+
+- It should be a short assembly of `exists_configMax` and `generalQ_sharp`. If `IsConfigMax` and `IsGeneralQConfigurationMaximum` differ in content, stop and report.
+- Do not edit `Main.lean`. Its docstring calls the statement a conjecture that is not proved. That file is unchanged history; say in the new file's docstring that the statement is now proved there.
+- Add it to `AxiomAudit.lean`, the gt-14 obligation audit and the baseline.
+
+#### 3. Freeze steps
+
+1. Add `FINGERPRINT_gtbrief14.txt`, generated with `fingerprint.sh`, after section 2 is done.
+2. Add its `--extended` line to `check.sh`, after the `gtbrief12` line.
+3. Check that `ARCHITECTURE.md` lists every new module.
+4. Run the full `check.sh`.
+
+The duplicated V5 code is accepted. It is the right cost for leaving frozen declarations alone.
+
+#### 4. Correction to the brief: the a > 1 regime
+
+The brief said this regime is empty when n_r < qr. **That is false**, and the agent's counterexample is right: in C₅³ ⋊ C₉₆₁, with the subgroup of order 31 acting trivially, a = 2 and n_r = 125 < 155 = qr.
+
+The argument given proves this instead:
+
+> Suppose P is cyclic and not normal, N_G(P) = C_G(P), and n_r < qr. Then every r-element acts on M with order 1 or r. Hence |Z(G) ∩ P| = rᵃ⁻¹, and there are no noncentral r-elements of order at most rᵃ⁻¹.
+
+The value a > 1 can occur; what cannot occur is an action of order r² or more. Use this wording if you add the section to `docs/gt_lemma6_sharpness.md`. That section is optional, and nothing in `generalQ_sharp` depends on it.
+
+#### 5. Final report, then stop
+
+Report:
+
+- the statement and axioms of `generalQConjecture_holds`;
+- its obligation-audit line;
+- the `check.sh` exit code and log tail;
+- the starting commit, and `git diff --stat <starting commit> HEAD`;
+- the full signature of the M6 theorem and of the structure in `HypothesesV5.lean`;
+- the Checkpoint A report, in full.
+
+Do not tag. Do not push unless Albert says so; if he does, push only the branch `gt-brief-14-work`, never `master`.
