@@ -116,6 +116,17 @@ defines supersolvable groups (the pinned mathlib does not) and imports only
 mathlib, and `General/SylowIndexInvSqLe.lean`, which gives the cyclic subgroup
 of index below `q r`, or at most `q²` in a `q`-group, from `1/q² ≤ ψ′(G)`.
 
+The gt-brief-17 modules in this layer do not mention the threshold.
+`General/OrderBijection.lean` gives, for a solvable group, a bijection to the
+cyclic group of the same order that sends each element to one whose order is a
+multiple of its own. `General/SmallRankModule.lean` treats faithful irreducible
+modules over `𝔽_p` whose rank is below every prime divisor of the group order:
+the group is abelian. `General/ChiefFactor.lean` defines
+`IsNoncyclicChief φ V p k`, a chief factor presented as a surjection `φ` and a
+minimal normal subgroup `V` of its image, proves that a solvable group that is
+not supersolvable has one, and bounds element orders by it.
+`General/GcdOrderSum.lean` evaluates sums of `gcd (orderOf g, r)`.
+
 `General/HLMArithmetic.lean` is the arithmetic certificate layer of the
 Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
 Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
@@ -418,6 +429,19 @@ largest prime divisor, which is cyclic unless the group has a terminal shape.
 `isSupersolvable_of_inv_sq_le_psiRatio` directly from that step, and
 `GeneralQ/StructureInvSq.lean` deduces `structure_of_inv_sq_le_psiRatio`. Both
 are unconditional, and neither module imports the other.
+
+**The supersolvability threshold for odd order (gt-brief-17).**
+`GeneralQ/ThresholdVal.lean` defines `thresholdVal`, `IsThresholdPair` and
+`IsThresholdMax`, holds the arithmetic, and proves that the maximum exists.
+`GeneralQ/ThresholdLargeRank.lean` handles chief factors of rank `k ≥ q`, with
+`p = k = 3` separately; `GeneralQ/ThresholdBound.lean` handles `k < q` and
+proves the inequality. `GeneralQ/ThresholdEquality.lean` defines
+`IsThresholdGroup` and proves `supersolvable_threshold`, with the equality case,
+and `isSupersolvable_of_threshold_lt`. `GeneralQ/ThresholdAttained.lean`
+constructs groups attaining the bound, and `GeneralQ/ThresholdThree.lean` gives
+the explicit value `271/3647` for `q = 3`. Solvability is an explicit hypothesis
+throughout, because the odd order theorem is not in the pinned mathlib. No
+formula for the maximising pair is claimed.
 
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
@@ -1059,6 +1083,8 @@ with `#obligation_audit_gt15`, which `scripts/obligation_audit.lean` now runs
 in place of the gt-brief-14 command.
 `Audit/ObligationAuditGt16.lean` (gt-brief-16) adds its two theorems with
 `#obligation_audit_gt16`, which the script now runs instead.
+`Audit/ObligationAuditGt17.lean` (gt-brief-17) adds its six theorems with
+`#obligation_audit_gt17`, which the script now runs in place of that command.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

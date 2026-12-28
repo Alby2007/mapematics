@@ -159,6 +159,16 @@ import PsiQ2.GeneralQ.PowConsistency
 import PsiQ2.GeneralQ.PowNilpotency
 import PsiQ2.GeneralQ.SupersolvableInvSq
 import PsiQ2.GeneralQ.StructureInvSq
+import PsiQ2.General.OrderBijection
+import PsiQ2.General.SmallRankModule
+import PsiQ2.General.ChiefFactor
+import PsiQ2.General.GcdOrderSum
+import PsiQ2.GeneralQ.ThresholdVal
+import PsiQ2.GeneralQ.ThresholdLargeRank
+import PsiQ2.GeneralQ.ThresholdBound
+import PsiQ2.GeneralQ.ThresholdEquality
+import PsiQ2.GeneralQ.ThresholdAttained
+import PsiQ2.GeneralQ.ThresholdThree
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3840,3 +3850,95 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.HasInvSqStructure.of_complement
 #print axioms PsiQ2.hasInvSqStructure_of_inv_sq_le_psiRatio
 #print axioms PsiQ2.structure_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.exists_normal_pow_eq_one
+#print axioms PsiQ2.orderOf_eq_of_not_mul_dvd
+#print axioms PsiQ2.eq_of_not_mul_dvd_orderOf
+#print axioms PsiQ2.exists_equiv_orderOf_dvd
+#print axioms PsiQ2.exists_equiv_sum_orderOf_le
+#print axioms PsiQ2.sum_orderOf_cyclic
+#print axioms PsiQ2.sum_orderOf_le_sum_divisors
+#print axioms PsiQ2.eq_one_of_dvd_of_lt_primes
+#print axioms PsiQ2.linearIndependent_of_annihilators
+#print axioms PsiQ2.mem_actionAlgebra
+#print axioms PsiQ2.isMulCommutative_actionAlgebra
+#print axioms PsiQ2.conj_mem_actionAlgebra
+#print axioms PsiQ2.conjActionAlgebra_apply
+#print axioms PsiQ2.isField_actionAlgebra
+#print axioms PsiQ2.finrank_actionAlgebra_le
+#print axioms PsiQ2.commute_of_normal_abelian
+#print axioms PsiQ2.mul_comm_of_faithful_irreducible
+#print axioms PsiQ2.exists_algebraMap_eq_of_pow_card_eq
+#print axioms PsiQ2.exists_prime_of_hom_not_mem_base
+#print axioms PsiQ2.exists_prime_dvd_card_not_dvd_card_sub_one
+#print axioms PsiQ2.isNoncyclicChief_id
+#print axioms PsiQ2.exists_isNoncyclicChief
+#print axioms PsiQ2.IsNoncyclicChief.card_eq_mul
+#print axioms PsiQ2.IsNoncyclicChief.orderOf_dvd
+#print axioms PsiQ2.IsNoncyclicChief.orderOf_dvd_of_fixedPointFree
+#print axioms PsiQ2.small_rank_mulAut_aux
+#print axioms PsiQ2.small_rank_mulAut
+#print axioms PsiQ2.eq_one_of_fixed_of_irreducible
+#print axioms PsiQ2.card_modEq_card_fixed
+#print axioms PsiQ2.exists_card_fixed_eq
+#print axioms PsiQ2.prime_dvd_card_of_fixedPointFree
+#print axioms PsiQ2.chiefAction_apply
+#print axioms PsiQ2.chiefAction_eq_self_iff
+#print axioms PsiQ2.IsNoncyclicChief.irreducible
+#print axioms PsiQ2.gcdSum_mul
+#print axioms PsiQ2.gcdSum_mul_right
+#print axioms PsiQ2.gcdSum_of_dvd
+#print axioms PsiQ2.gcdSum_le
+#print axioms PsiQ2.gcdSum_split
+#print axioms PsiQ2.gcdSum_prime_pow
+#print axioms PsiQ2.psiC_prime_pow_rat
+#print axioms PsiQ2.gcdSum_succ_sub
+#print axioms PsiQ2.gcdSum_prime_pow_div_lt
+#print axioms PsiQ2.sum_gcd_orderOf_le
+#print axioms PsiQ2.gcd_sub_gcd_mono
+#print axioms PsiQ2.sum_gcd_sub_gcd_le
+#print axioms PsiQ2.psi_le_gcdSum
+#print axioms PsiQ2.psiRatio_lt_of_orderOf_dvd
+#print axioms PsiQ2.drop_pos_le
+#print axioms PsiQ2.thresholdVal_eq
+#print axioms PsiQ2.truncated_ratio_le
+#print axioms PsiQ2.thresholdVal_succ_lt
+#print axioms PsiQ2.thresholdVal_le_of_le
+#print axioms PsiQ2.one_div_pow_lt_thresholdVal
+#print axioms PsiQ2.thresholdVal_le
+#print axioms PsiQ2.thresholdVal_le_two_div
+#print axioms PsiQ2.exists_isThresholdPair_of_five_le
+#print axioms PsiQ2.isThresholdPair_five_three
+#print axioms PsiQ2.thresholdVal_five_two_three
+#print axioms PsiQ2.exists_isThresholdMax
+#print axioms PsiQ2.IsNoncyclicChief.exists_card_split
+#print axioms PsiQ2.dvd_of_not_pow_succ_dvd
+#print axioms PsiQ2.order_thirteen_of_card_twentySeven
+#print axioms PsiQ2.thirteen_dvd_card_of_irreducible
+#print axioms PsiQ2.psiRatio_lt_of_chief_three_three
+#print axioms PsiQ2.succ_div_pow_anti
+#print axioms PsiQ2.psiRatio_lt_of_large_rank
+#print axioms PsiQ2.psi_eq_sum_gcd_add
+#print axioms PsiQ2.IsNoncyclicChief.small_rank
+#print axioms PsiQ2.IsNoncyclicChief.psi_le
+#print axioms PsiQ2.psiRatio_le_of_small_rank
+#print axioms PsiQ2.psiRatio_le_of_not_isSupersolvable
+#print axioms PsiQ2.orderOf_conjNormal_eq
+#print axioms PsiQ2.eq_one_of_commute_of_not_mem_centralizer
+#print axioms PsiQ2.psi_of_pow_eq_one
+#print axioms PsiQ2.IsThresholdGroup.psiRatio_eq
+#print axioms PsiQ2.exists_normal_of_card_pow_le
+#print axioms PsiQ2.IsNoncyclicChief.numerics_of_eq
+#print axioms PsiQ2.IsNoncyclicChief.isThresholdGroup_of_eq
+#print axioms PsiQ2.supersolvable_threshold
+#print axioms PsiQ2.isSupersolvable_of_threshold_lt
+#print axioms PsiQ2.IsSupersolvable.isCyclic_of_minimal
+#print axioms PsiQ2.IsThresholdGroup.not_isSupersolvable
+#print axioms PsiQ2.isThresholdGroup_semidirectProduct
+#print axioms PsiQ2.isSolvable_semidirectProduct
+#print axioms PsiQ2.unitsMulAut_injective
+#print axioms PsiQ2.exists_isThresholdGroup
+#print axioms PsiQ2.exists_threshold_attained
+#print axioms PsiQ2.dvd_pow_orderOf_sub_one
+#print axioms PsiQ2.thresholdVal_lt_of_ne_five_three
+#print axioms PsiQ2.isThresholdMax_three
+#print axioms PsiQ2.supersolvable_threshold_three
