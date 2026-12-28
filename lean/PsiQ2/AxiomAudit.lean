@@ -35,6 +35,7 @@ import PsiQ2.GeneralQ.MaximalHypothesesV5
 import PsiQ2.GeneralQ.EqualityV5
 import PsiQ2.GeneralQ.FrontierV5
 import PsiQ2.GeneralQ.ConsistencyV5
+import PsiQ2.GeneralQ.ConjectureV5
 import PsiQ2.Q3.SophieGermainInstance
 import PsiQ2.SophieGermain.Admissibility
 import PsiQ2.SophieGermain.CRT
@@ -3744,3 +3745,4 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.generalQ_sharp
 #print axioms PsiQ2.isConfigMax_three
 #print axioms PsiQ2.generalQ_sharp_three
+#print axioms PsiQ2.generalQConjecture_holds

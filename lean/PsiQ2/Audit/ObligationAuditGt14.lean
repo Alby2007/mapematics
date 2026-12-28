@@ -1,5 +1,6 @@
 import PsiQ2.Audit.ObligationAuditGt12
 import PsiQ2.GeneralQ.ConsistencyV5
+import PsiQ2.GeneralQ.ConjectureV5
 
 /-!
 # The obligation audit, extended to gt-brief-14
@@ -19,10 +20,12 @@ namespace PsiQ2.ObligationAudit
 open Lean Elab Command
 
 /-- The headline theorems of gt-brief-14: the sharp theorem for every odd
-prime `q`, and its agreement with `main_sharp` at `q = 3`. -/
+prime `q`, its agreement with `main_sharp` at `q = 3`, and the proof of
+`GeneralQConjecture`. -/
 def headlineTheoremsGt14 : List Name :=
   [``PsiQ2.generalQ_sharp,
-   ``PsiQ2.generalQ_sharp_three]
+   ``PsiQ2.generalQ_sharp_three,
+   ``PsiQ2.generalQConjecture_holds]
 
 /-- The audit over the headline theorems of Briefs 68–80, gt-brief-02,
 gt-brief-03, gt-brief-04, gt-brief-05, gt-brief-07, gt-brief-12 and

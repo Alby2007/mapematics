@@ -380,7 +380,9 @@ and `GeneralQ/EqualityV5.lean` are the corresponding bound and equality
 layers. `GeneralQ/FrontierV5.lean` assembles `generalQ_sharp`, the sharp
 theorem for every odd prime `q` with no hypothesis on `c` beyond being the
 maximal configuration value, and `GeneralQ/ConsistencyV5.lean` checks it
-against `main_sharp` at `q = 3`.
+against `main_sharp` at `q = 3`. `GeneralQ/ConjectureV5.lean` proves
+`GeneralQConjecture q`, the statement recorded in `GeneralQ/Main.lean`, for
+every odd prime `q`.
 
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
@@ -1012,6 +1014,10 @@ lists. Later briefs extend the chain in the same pattern, each adding a
 `Audit/ObligationAuditBrief73.lean` so far.
 `scripts/obligation_audit.lean` runs the current command,
 `#obligation_audit_through73`.
+
+`Audit/ObligationAuditGt14.lean` (gt-brief-14) lists that brief's headline
+theorems and defines `#obligation_audit_gt14`, which
+`scripts/obligation_audit.lean` now runs.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands
