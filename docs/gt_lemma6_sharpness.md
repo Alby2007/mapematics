@@ -1627,3 +1627,235 @@ endpoint. It has produced a proof-ready ordinary-mathematics improvement from
 `τ` to `τ₁`, exact arithmetic and action-constraint tables, one exact extremal
 group, and a precise identification of the next mathematical bottleneck. It
 does not justify editing the paper yet.
+
+## 15. The nonabelian obstruction is a theorem, and the boundary is reshaped (2026-12-27)
+
+**Added in the post-brief working session.** This section contains ordinary
+rigorous mathematics with every step displayed, plus exact computation. **Nothing
+here is machine-checked, and nothing here changes any claim of the paper yet.**
+The one standard literature input is Burnside's coprime-Frattini theorem,
+opened at the same source as in §12.4. Everything else is elementary and
+proved here.
+
+### 15.1 Theorem O: the centraliser-index obstruction, all cases
+
+**Theorem O (integer form).** Let `M` be a finite group of order coprime to
+the prime `r` — no solvability hypothesis is needed — and let `φ` be an
+automorphism of `M` of `r`-power order. Write `C = C_M(φ)` and
+`t = [M : C]`. If a prime `ℓ` divides `t`, then
+
+```text
+t ≥ ℓ^(ord_r(ℓ)).
+```
+
+More precisely, if the restriction of `φ` to a `φ`-invariant Sylow
+`ℓ`-subgroup has exact order `r^{b'}`, then `t ≥ ℓ^(ord_(r^{b'})(ℓ))`.
+
+*Proof, all steps displayed.*
+
+**Step 1 — an invariant Sylow subgroup exists, by pure orbit counting.**
+The number `n_ℓ` of Sylow `ℓ`-subgroups of `M` divides `|M|`, hence is
+coprime to `r`. Conjugation by `φ` permutes them; orbit sizes are powers of
+`r`; since the total count is coprime to `r`, some orbit is a singleton —
+a `φ`-invariant Sylow `ℓ`-subgroup `M_ℓ`. No solvability, no
+Schur–Zassenhaus, nothing beyond Sylow's theorems.
+
+**Step 2 — the action on `M_ℓ` is nontrivial when `ℓ` divides the index.**
+If `φ` centralised `M_ℓ` then `M_ℓ ≤ C`, the `ℓ`-parts of `|C|` and `|M|`
+would agree, and `ℓ` would not divide `t` — contradiction. So the restriction
+has exact order `r^{b'}` for some `b' ≥ 1`.
+
+**Step 3 — the exact order survives reduction modulo the Frattini
+subgroup.** Write `V = M_ℓ/Φ(M_ℓ) ≅ F_ℓ^d`. By Burnside's coprime theorem
+(opened source as in §12.4), the kernel of `Aut(M_ℓ) → GL(V)` is an
+`ℓ`-group; since `r^{b'}` is coprime to `ℓ`, the induced automorphism of
+`V` has exact order `r^{b'}`.
+
+**Step 4 — fixed points lift, by pure orbit counting.** A coset `xΦ` fixed
+by `φ` is a `φ`-invariant set of size `|Φ|`, coprime to `r`; orbit sizes are
+powers of `r`, so some element of the coset is fixed. Hence
+`C_V(φ̄) = (C_{M_ℓ}(φ))·Φ/Φ` and
+`[V : C_V] = [M_ℓ : C_{M_ℓ}(φ)·Φ] ≤ [M_ℓ : C_{M_ℓ}(φ)]`.
+
+**Step 5 — representation theory of the cyclic action on `V`.** Maschke
+(`gcd(r, ℓ) = 1`): `V = C_V ⊕ W` completely reducibly, every constituent of
+`W` nontrivial. Irreducible representations of a cyclic `r^{b'}`-group over
+`F_ℓ` are irreducible factors of cyclotomic polynomials `Φ_(r^i)(x)`; one on
+which the generator acts with exact order `r^{b'}` has dimension exactly
+`ord_(r^{b'})(ℓ)`. The generator's order on `V` is the maximum of its orders
+on constituents, so at least one constituent has exact order `r^{b'}` and
+
+```text
+[V : C_V] = |W| ≥ ℓ^(ord_(r^{b'})(ℓ)).
+```
+
+**Step 6 — the product-formula inequality.** `M_ℓ·C` is a subset of `M` of
+size `|M_ℓ||C|/|M_ℓ ∩ C|`, and `C_{M_ℓ}(φ) = M_ℓ ∩ C` exactly, so
+
+```text
+t = |M|/|C| ≥ |M_ℓ·C|/|C| = [M_ℓ : C_{M_ℓ}(φ)]
+    ≥ [V : C_V] ≥ ℓ^(ord_(r^{b'})(ℓ)) ≥ ℓ^(ord_r(ℓ)).   ∎
+```
+
+**Not proved here:** the exponent form — the `ℓ`-part of `t` exactly equals
+`[M_ℓ : C_{M_ℓ}(φ)]` and is `1` or at least `ℓ^(ord_r(ℓ))` — which is the
+standard coprime Sylow *transitivity* theorem (invariant Sylows are conjugate
+under the fixed subgroup). Step 1 proves existence elementarily; the
+transitivity is a literature item, flagged, not assumed. For pure-power
+indices the exponent form follows from the integer form anyway.
+
+### 15.2 Theorem Q: the τ-regime forces `r > q²`
+
+In the proof of Theorem 8, the non-normal cyclic-Sylow case arises only with
+`n_r < qr` (forced, not assumed: the small-index cyclic subgroup exists by
+(T1) in the counterexample setting and `n_r` divides its index — paper §5.3,
+line-by-line in the machine-checked development). The index `n_r` is itself
+the centraliser index of a generator-order element (step S6 of §11.2), so
+Theorem O applies to it directly.
+
+**Theorem Q.** In the Lemma-6′ τ-regime shape, every prime factor `ℓ` of
+`n_r` satisfies `ord_r(ℓ) ≥ 3`, and consequently
+
+```text
+n_r ≥ q³     and     r > q².
+```
+
+*Proof.* Prime factors `ℓ` of `n_r` lie in `[q, r)` (they divide `s`, whose
+primes are in `[q, r]`, and `r ∤ n_r` since `n_r ≡ 1 (mod r)`). `ord_r(ℓ) = 1`
+is impossible since `1 < ℓ < r`. `ord_r(ℓ) = 2` is impossible: `r` would
+divide `(ℓ−1)(ℓ+1)`; `r` prime exceeding `ℓ` divides neither factor — note
+`ℓ + 1 ≠ r` because consecutive integers cannot both be odd primes. Hence
+`ord_r(ℓ) ≥ 3`, and Theorem O gives `n_r ≥ ℓ³ ≥ q³`. Since `n_r < qr`,
+`qr > q³`. ∎
+
+Consistency with every known data point: `(5,17)` at `r = 17 < 25` is vacuous
+(confirmed independently below); `(5,31)`, `(17,307)`, `(7,2801)` all have
+`r > q²`, and `(5,31)` sits at the smallest possible kind of survivor.
+
+Theorem Q transforms the central term. The machine-checked substitution
+`R ≤ 1/(r²−r+1) ≤ 1/(q²+3q+3)` used only `r ≥ q+2`. With `r > q²`:
+
+```text
+R < 1/(q⁴ − q² + 1)  ~  q^(−4)     instead of     ~ q^(−2).
+```
+
+The central term is no longer dominant. The full-order term is everything —
+and it is constrained too:
+
+### 15.3 The realisable full-order drop is `O(q^(−3))`, exactly computed
+
+The full-order term is bounded by the drop `D = ∏ g(ℓ, j)` with
+`g(ℓ, j) = ℓ^j(ℓ+1)/(ℓ^(2j+1)+1)` (the adversarial alignment, proved optimal
+in §12.1). Exact algebra:
+
+```text
+g(ℓ, j) < ℓ^j(ℓ+1)/ℓ^(2j+1) = (1 + 1/ℓ)·ℓ^(−j),
+```
+
+so writing `n` for the index,
+
+```text
+D < (∏ (1 + 1/ℓᵢ)) · (1/n)  ≤  (∏ (1 + 1/ℓᵢ)) / q³,
+```
+
+using `n ≥ q³` from Theorem Q. The drop is inverse-`n` up to a small
+multiplicative correction: **the realisable full-order term is `O(q^(−3))`,
+one full factor of `q` below the uniform proof bound `E ≈ q^(−2)`.** The
+correction factor is small because the prime factors are at least `q` and
+the worst-case shape count is limited by `n < qr`; making the uniform
+constant exact is finite arithmetic, not new mathematics.
+
+The exact scan confirms it. Over `q ≤ 200`, `r < 3000`, scanning **all**
+valid indices passing the integer obstruction test (mixed shapes included —
+the test does not exclude them a priori):
+
+```text
+total surviving indices in scan: 4
+worst ratio D/E overall: 0.166665   at (5,31), n = 125 = 5³
+```
+
+| `q` | worst surviving shape | drop `D` | `D·q³` |
+|---|---|---:|---:|
+| 5 | `125 = 5³` at `r = 31` | `9.600e-03` | `1.2000` |
+| 7 | `16807 = 7⁵` at `r = 2801` | `6.800e-05` | `0.0233` |
+| 17 | `4913 = 17³` at `r = 307` | `2.155e-04` | `1.0588` |
+| 41 | `68921 = 41³` at `r = 1723` | `1.486e-05` | `1.0244` |
+
+The pre-obstruction worst case `D/E ≈ 0.97` at `(59,257)` does not survive —
+it lived exactly in the arithmetic shapes the obstruction kills. The value
+`D·q³ ≈ 1` reflects the exact tightness of the inverse-`n` coupling at
+single-prime shapes (`D/(1/n) = (ℓ+1)/(ℓ + ℓ^(−2j))`, verified exactly), and
+the `(5,31)` example shows the worst case is genuinely attained: the shape
+`q³` at the smallest surviving `r` is realisable by an actual group.
+
+### 15.4 The structure of survivors
+
+Survivors require `n ≡ 1 (mod r)` composite, `n < qr`, factors in `[q, r)`,
+and `n ≥ ℓ^(ord_r(ℓ))` per prime factor. All survivors found in every scan
+are pure powers `n = ℓ^j`, mostly `q^j` with `r` a prime divisor of `q^j − 1`
+in the narrow window `q^(j−1) < r < q^j`:
+
+- `j = 3` is impossible unless `q²+q+1` has a large prime factor — it is
+  prime itself at `q = 5` (`31`), `q = 17` (`307`), `q = 41` (`1723`);
+- `(7,2801)` uses `j = 5` (`7⁵−1 = 2·3·2801`);
+- structural scan to `j ≤ 30`: most small `q` have at least one pure-power
+  survivor, but at large height — `q = 11` first survives at `j = 17`,
+  `r ≈ 5×10^16`; `q = 47` has none with `j ≤ 30`.
+
+**Whether every `q` has a survivor, or some `q` have none, is open** — it is
+arithmetic of large prime divisors of `q^j − 1` in windows, now far more
+rigid than the original witness problem. Mixed-shape survivors are not
+excluded by the integer test in principle (the exponent-form refinement
+bears on them) but none occur in any scan, and the inverse-`n` coupling of
+§15.3 means they cannot produce large drops in any case.
+
+### 15.5 The (5,17) case is closed — group-theoretically vacuous
+
+At `(5,17)`: the only arithmetic index was `n = 35 = 5·7`, but Theorem O
+forces `n ≥ 5^16` (since `5 ∣ 35`) — contradiction; or directly by Theorem Q:
+`r = 17 < 25 = q²`. **No group in the Lemma-6′ τ-regime shape exists at
+(5,17), for any kernel order, abelian or nonabelian.** The nonabelian escape
+left open in §13.1 is closed by theorem, not computation.
+
+### 15.6 What this means for the natural boundary — stated precisely
+
+Assembling ordinary mathematics (nothing machine-checked):
+
+1. central term: `R < 1/(q⁴−q²+1) ~ q^(−4)` (Theorem Q);
+2. full-order term: realisable drop `O(q^(−3))` with the inverse-`n` coupling
+   exact and the worst case attained at `q³`-shaped survivors (§15.3);
+3. low-order term: absorbed as in the `τ₁` analysis of §11;
+
+against the previous machine ceiling `τ(q) ≈ 2q^(−2)`. **The natural
+boundary of Theorem 8 is `Θ(q^(−3))`-shaped, not `Θ(q^(−2))`-shaped** — a
+factor-`q` improvement over what the machine-checked proof exposes, and it
+is near-tight because `(5,31)`-type examples attain the worst surviving
+drop.
+
+For the arithmetic input, the direction is now visible but **not yet a
+theorem**: the witness comparison `1/p > ceiling` would relax from the
+`q²`-scale to the `q³`-scale, and the shifted-prime condition `P⁺(p−1) > q`
+for `p` up to `q³` asks only for a prime factor above `x^(1/3)` of `x = q³` —
+far below the Fouvry-scale exponent. Whether effective elementary or
+analytic results cover that range uniformly is a literature question not yet
+opened.
+
+What must happen before any of this enters the paper, in order:
+
+1. the chain above made rigorous end-to-end as ordinary mathematics — the
+   uniform constant in the full-order analysis, the mixed-shape drop bound,
+   the assembly against `c(q)` in the proof's own cases;
+2. machine-checked in the usual way — the honest path being a proof brief
+   for Theorem O, Theorem Q, and the strengthened Lemma 6′;
+3. only then the paper, whose current statements all remain exactly true as
+   written today.
+
+The immediate mathematical open problems, in order of decisiveness:
+
+- **the exponent form** (coprime Sylow transitivity): would settle mixed
+  shapes exactly and simplify the drop analysis;
+- **the survivor existence question per `q`**: pure arithmetic, rigid, and
+  the exact shape of what remains of the original problem;
+- **the `a > 1` regime**: central elements of higher order — the examples
+  so far all have `a = 1`; whether `a > 1` configurations can be near the
+  boundary is untouched.
