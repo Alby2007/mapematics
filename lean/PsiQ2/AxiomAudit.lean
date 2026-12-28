@@ -3890,7 +3890,7 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.gcdSum_le
 #print axioms PsiQ2.gcdSum_split
 #print axioms PsiQ2.gcdSum_prime_pow
-#print axioms PsiQ2.psiC_prime_pow_rat
+#print axioms PsiQ2.psiC_prime_pow_eq_div
 #print axioms PsiQ2.gcdSum_succ_sub
 #print axioms PsiQ2.gcdSum_prime_pow_div_lt
 #print axioms PsiQ2.sum_gcd_orderOf_le

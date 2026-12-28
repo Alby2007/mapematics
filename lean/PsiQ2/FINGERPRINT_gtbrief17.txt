@@ -1,6 +1,6 @@
 # PsiQ2 statement fingerprint
 # pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
-# entries: 5419
+# entries: 5420
 @@DECL PsiQ2.AAIStatement
 Prop
 @@VALUE
@@ -94863,6 +94863,16 @@ Eq.{1} (PsiQ2.psiC 1) 1
         (HDiv.hDiv.{0, 0, 0} 1
           (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑p) 2) ↑p) 1))
 @@END
+@@DECL PsiQ2.psiC_prime_pow_eq_div
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (a : ℕ),
+      Eq.{1} (↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a)))
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) 1)) 1)
+          (HAdd.hAdd.{0, 0, 0} (↑p) 1))
+@@END
 @@DECL PsiQ2.psiC_prime_pow_lower_ratio
 ∀ {p : ℕ},
   Nat.Prime p →
@@ -94882,11 +94892,11 @@ Eq.{1} (PsiQ2.psiC 1) 1
 @@DECL PsiQ2.psiC_prime_pow_rat
 ∀ {p : ℕ},
   Nat.Prime p →
-    ∀ (a : ℕ),
-      Eq.{1} (↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a)))
+    ∀ (n : ℕ),
+      Eq.{1} (↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p n)))
         (HDiv.hDiv.{0, 0, 0}
           (HAdd.hAdd.{0, 0, 0}
-            (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) 1)) 1)
+            (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) 1)) 1)
           (HAdd.hAdd.{0, 0, 0} (↑p) 1))
 @@END
 @@DECL PsiQ2.psiC_prime_pow_rat_closed

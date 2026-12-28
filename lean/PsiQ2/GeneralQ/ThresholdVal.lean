@@ -51,7 +51,7 @@ theorem truncated_ratio_le {p k b ℓ : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hk 
       psiC (p ^ (b + k)) < thresholdVal p k ℓ) := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
   obtain ⟨hz0, hz7⟩ := drop_pos_le hℓ
-  rw [gcdSum_succ_sub hp, gcdSum_prime_pow hp, psiC_prime_pow_rat hp, psiC_prime_pow_rat hp,
+  rw [gcdSum_succ_sub hp, gcdSum_prime_pow hp, psiC_prime_pow_eq_div hp, psiC_prime_pow_eq_div hp,
     thresholdVal_eq]
   set z : ℚ := 1 / ((ℓ : ℚ) ^ 2 - ℓ + 1)
   have hx3 : (3 : ℚ) ≤ p := by exact_mod_cast hp3

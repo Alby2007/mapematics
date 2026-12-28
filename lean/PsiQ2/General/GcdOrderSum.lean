@@ -78,7 +78,7 @@ lemma gcdSum_prime_pow {p : ℕ} (hp : p.Prime) (b j : ℕ) :
     ring
 
 /-- `ψ(p ^ a) = (p ^ (2a + 1) + 1) / (p + 1)`, in `ℚ`. -/
-lemma psiC_prime_pow_rat {p : ℕ} (hp : p.Prime) (a : ℕ) :
+lemma psiC_prime_pow_eq_div {p : ℕ} (hp : p.Prime) (a : ℕ) :
     (psiC (p ^ a) : ℚ) = ((p : ℚ) ^ (2 * a + 1) + 1) / (p + 1) := by
   rw [eq_div_iff (by positivity), mul_comm]
   exact_mod_cast psiC_prime_pow hp a
@@ -89,7 +89,7 @@ lemma gcdSum_succ_sub {p : ℕ} (hp : p.Prime) (b j : ℕ) :
       ((p : ℚ) ^ (b + (j + 1)) - (p : ℚ) ^ b) * ((p : ℚ) ^ (b + 1) - (p : ℚ) ^ b) := by
   have h1 := gcdSum_prime_pow hp (b + 1) j
   rw [show b + 1 + j = b + (j + 1) by ring] at h1
-  rw [h1, gcdSum_prime_pow hp b (j + 1), psiC_prime_pow_rat hp, psiC_prime_pow_rat hp]
+  rw [h1, gcdSum_prime_pow hp b (j + 1), psiC_prime_pow_eq_div hp, psiC_prime_pow_eq_div hp]
   have : (p : ℚ) + 1 ≠ 0 := by positivity
   field_simp
   ring
@@ -100,7 +100,7 @@ lemma gcdSum_prime_pow_div_lt {p : ℕ} (hp : p.Prime) (c j : ℕ) :
   have hp0 : (0 : ℚ) < p := by exact_mod_cast hp.pos
   have h1 : (gcdSum (p ^ (c + j)) (p ^ c) : ℚ) ≤ (p : ℚ) ^ (c + j) * (p : ℚ) ^ c := by
     exact_mod_cast gcdSum_le (n := p ^ (c + j)) (pow_pos hp.pos c)
-  rw [psiC_prime_pow_rat hp, div_div_eq_mul_div, div_lt_div_iff₀ (by positivity) (by positivity)]
+  rw [psiC_prime_pow_eq_div hp, div_div_eq_mul_div, div_lt_div_iff₀ (by positivity) (by positivity)]
   calc (gcdSum (p ^ (c + j)) (p ^ c) : ℚ) * (p + 1) * (p : ℚ) ^ (j + 1)
       ≤ (p : ℚ) ^ (c + j) * (p : ℚ) ^ c * (p + 1) * (p : ℚ) ^ (j + 1) := by gcongr
     _ = (p + 1) * (p : ℚ) ^ (2 * (c + j) + 1) := by ring

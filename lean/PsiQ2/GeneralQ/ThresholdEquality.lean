@@ -180,7 +180,7 @@ theorem IsThresholdGroup.psiRatio_eq [Fintype G] {p ℓ : ℕ} (hp : p.Prime) (h
     rw [psi_of_cyclic, ← Nat.card_eq_fintype_card, ← hK₀card, mul_comm,
       psiC_mul_coprime ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓj), Nat.cast_mul]
     congr 1
-    have h1 := psiC_prime_pow_rat hℓ 1
+    have h1 := psiC_prime_pow_eq_div hℓ 1
     rw [pow_one] at h1
     rw [h1, div_eq_iff (by positivity)]
     ring
@@ -229,7 +229,7 @@ theorem IsThresholdGroup.psiRatio_eq [Fintype G] {p ℓ : ℕ} (hp : p.Prime) (h
   have hz : (0 : ℚ) < (ℓ : ℚ) ^ 2 - ℓ + 1 := by nlinarith
   unfold psiRatio
   rw [← Nat.card_eq_fintype_card, hGcard, psiC_mul_coprime hcop, hcard, Nat.cast_mul, hψG, hψP,
-    hψKc, hψK, psiC_prime_pow_rat hp, thresholdVal]
+    hψKc, hψK, psiC_prime_pow_eq_div hp, thresholdVal]
   have hp1 : (p : ℚ) + 1 ≠ 0 := by positivity
   have hp2 : (p : ℚ) ^ (2 * d + 1) + 1 ≠ 0 := by positivity
   field_simp
