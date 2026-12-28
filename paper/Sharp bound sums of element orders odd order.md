@@ -6,7 +6,7 @@ Albert Jemmett
 
 ## Abstract
 
-> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and let ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Let q be an odd prime. We determine the largest value of ψ′(G) over the non-nilpotent groups G of odd order whose smallest prime divisor is q and whose order is divisible by q<sup>d</sup>, for every d ≥ 1. The maximum is attained in one of two explicit families of metacyclic groups, and we classify the groups that attain it. For d = 1 it follows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. For q = 3 and d = 2 we get ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. The main step concerns a cyclic Sylow r-subgroup that is not normal, where r is the largest prime divisor of the order: every prime dividing the index of the relevant centraliser divides it at least three times. The bound, the classification and the nilpotency criterion are formalised in Lean 4 with mathlib and depend only on Lean’s standard axioms.
+> For a finite group G of order n, let ψ(G) be the sum of the orders of its elements and let ψ′(G) = ψ(G)/ψ(C<sub>n</sub>). Let q be an odd prime. We determine the largest value of ψ′(G) over the non-nilpotent groups G of odd order whose smallest prime divisor is q and whose order is divisible by q<sup>d</sup>, for every d ≥ 1. The maximum is attained in one of two explicit families of metacyclic groups, and we classify the groups that attain it. For d = 1 it follows that every group of odd order with ψ′(G) \> 85/301 is nilpotent. For q = 3 and d = 2 we get ψ′(G) ≤ 679/2623, with equality exactly for the groups (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> with (m, 63) = 1. The main step concerns a cyclic Sylow r-subgroup that is not normal, where r is the largest prime divisor of the order: every prime dividing the index of the relevant centraliser divides it at least three times. The same method shows that every group G of odd order with smallest prime divisor q and ψ′(G) ≥ 1/q<sup>2</sup> is supersolvable, and describes its structure. The bound, the classification, the nilpotency criterion and this last result are formalised in Lean 4 with mathlib and depend only on Lean’s standard axioms.
 
 ## 1. Introduction
 
@@ -46,7 +46,7 @@ In the first case q<sup>d</sup> is the exact power of q dividing n. In the secon
 
 Corollary 3 is the odd-order counterpart of the 13/21 criterion. When 3 divides \|G\| exactly once and G is not nilpotent, it is part of Theorem A of \[5\], quoted above; the proof here does not use that theorem.
 
-**Plan.** Section 2 collects the tools. Section 3 treats the case of a cyclic Sylow r-subgroup that is not normal, where r is the largest prime divisor of n. Section 4 supplies the numerical input, and Section 5 proves Theorem 1. Section 6 studies the case d = 2: it proves Corollary 2, and describes which family attains the maximum. Section 7 describes the formal verification. The case analysis is summarised in Figure 1.
+**Plan.** Section 2 collects the tools. Section 3 treats the case of a cyclic Sylow r-subgroup that is not normal, where r is the largest prime divisor of n. Section 4 supplies the numerical input, and Section 5 proves Theorem 1. Section 6 studies the case d = 2: it proves Corollary 2, and describes which family attains the maximum. Section 7 drops the assumption that G is not nilpotent, and shows that ψ′(G) ≥ 1/q<sup>2</sup> forces G to be supersolvable. Section 8 describes the formal verification. The case analysis is summarised in Figure 1.
 
 ![Figure 1. The proof of Theorem 1. An element of index below qr either has index exactly r, or generates a subgroup containing a cyclic Sylow r-subgroup P. In every surviving case P is cyclic and normal, and the two centraliser cases finish the argument.](paper/fig_proof_architecture.png)
 
@@ -290,7 +290,43 @@ Two independent computations support the results. Neither is used in the proofs.
 
 **Question 11.** *Does the first family attain c(q) only when q is a Sophie Germain prime or q ∈ {7, 13}? Is the group attaining c(q) always unique?*
 
-## 7. Formal verification
+## 7. Groups with ψ′(G) ≥ 1/q<sup>2</sup>
+
+The only lower bound for ψ′(G) used in Steps 1 and 2 of Section 5 is 1/q<sup>2</sup>, and without the assumption that G is not nilpotent these steps still describe G. This gives the following result.
+
+**Theorem 12.** *Let G be a group of odd order n \> 1 with smallest prime divisor q, and suppose that ψ′(G) ≥ 1/q<sup>2</sup>. Then G is supersolvable. Moreover G = N ⋊ H, where \|N\| and \|H\| are coprime, every Sylow subgroup of N is cyclic, every prime dividing \|N\| is larger than every prime dividing \|H\|, q divides \|H\|, and H is one of the following:*
+
+- *(a) a q-group with a cyclic subgroup of index at most q<sup>2</sup>;*
+- *(b) P × K, where K is cyclic, r \> q is the largest prime divisor of \|H\|, and P is a non-cyclic Sylow r-subgroup of H with a cyclic subgroup of index r;*
+- *(c) a group as in the exceptional case of (T3), where r \> q is the largest prime divisor of \|H\|.*
+
+*Proof.* We first note that Lemma 9 holds under the weaker assumption ψ′(G) ≥ 1/q<sup>2</sup>. For a prime ℓ and b ≥ 1 we have ψ(ℓ<sup>b</sup>) = (ℓ<sup>2b+1</sup> + 1)/(ℓ + 1) \> ℓ<sup>2b</sup> · ℓ/(ℓ + 1), so ψ(n) \> n<sup>2</sup>/Π. If x is an element of largest order, then
+
+\[G : ⟨x⟩\] ≤ n<sup>2</sup>/ψ(G) ≤ q<sup>2</sup>n<sup>2</sup>/ψ(n) \< q<sup>2</sup>Π. (7.1)
+
+When the largest prime divisor r of n is larger than q, the proof of Lemma 9 gives Π ≤ r/q, and the index is less than qr.
+
+We use induction on n. Suppose first that G is a q-group. Then G is nilpotent, so it is supersolvable. Here Π = (q + 1)/q, so the index in (7.1) is a power of q less than q<sup>2</sup> + q, and hence at most q<sup>2</sup>. So G is as in (a), with N = 1.
+
+Now let r \> q, let P be a Sylow r-subgroup of G, and take x with i = \[G : ⟨x⟩\] \< qr.
+
+*Suppose that r divides i.* As in Step 1 of Section 5, i = r and (T3) applies, so P is normal with a cyclic complement K. If P is not cyclic, there are two possibilities. If G is nilpotent, then G = P × K. As ⟨x⟩ has index r in G, its Sylow r-subgroup has index r in P, so G is as in (b). Otherwise G is as in (c). Then ⟨b⟩ is normal in G, and G/⟨b⟩ ≅ ⟨a⟩ × ⟨y⟩ is cyclic because the two orders are coprime, so G is supersolvable. In both cases N = 1.
+
+*Suppose that r does not divide i.* As in Step 2 of Section 5, P is cyclic, and if P were not normal, then Lemmas 7 and 8 would give ψ′(G) ≤ θ(q) \< 1/q<sup>2</sup>. So P is normal.
+
+It remains to treat the case where P is cyclic and normal. Write G = P ⋊ F, and let Z = C<sub>F</sub>(P) and s = \|F\|. In (5.1) we have z = ψ(Z)/ψ(s) ≤ ψ(F)/ψ(s) = ψ′(F), so ψ′(G) ≤ ψ′(F). Thus ψ′(F) ≥ 1/q<sup>2</sup>. As r ≠ q, the smallest prime divisor of \|F\| is q. By induction the theorem holds for F, say with F = N<sub>1</sub> ⋊ H. Since P is cyclic and normal and G/P ≅ F is supersolvable, G is supersolvable. Put N = PN<sub>1</sub>. This is normal in G, because N/P is normal in G/P. Its Sylow r-subgroup is P, and its other Sylow subgroups are isomorphic to those of N<sub>1</sub>, so all of them are cyclic. Finally r is larger than every prime dividing \|F\|. So G = N ⋊ H has the required form. ∎
+
+**Comparison with known results.** For q = 3 the criterion of \[9\] quoted in the introduction is stronger, since 271/3647 \< 1/9. For q ≥ 5 Theorem 12 has the weaker hypothesis, since 1/q<sup>2</sup> ≤ 1/25 \< 271/3647. Theorem 6 of \[2\] (in the arXiv version) also has a hypothesis that depends on q. It assumes ψ′(G) ≥ 1/(2(q − 1)) and concludes that G is solvable, together with information on its structure, but it does not state that G is supersolvable. We did not find Theorem 12 in the literature, but our search was limited.
+
+**The constant 1/q<sup>2</sup> is not the exact threshold.** For q = 3 the exact threshold is 271/3647, by \[9\] and the group (C<sub>5</sub> × C<sub>5</sub>) ⋊ C<sub>3</sub>. For q ≥ 5 we do not know it. For some q, however, 1/q<sup>2</sup> has the right order of magnitude. Suppose that p = 2q − 1 is prime, and let C<sub>q</sub> act faithfully on C<sub>p</sub> × C<sub>p</sub>. Since q divides p + 1 and not p − 1, the action is irreducible, so E = (C<sub>p</sub> × C<sub>p</sub>) ⋊ C<sub>q</sub> is not supersolvable. Every element of E outside C<sub>p</sub> × C<sub>p</sub> has order q, so
+
+ψ′(E) = (p<sup>3</sup> − p + 1 + p<sup>2</sup>q(q − 1))(p + 1)(q + 1)/((p<sup>5</sup> + 1)(q<sup>3</sup> + 1)) \> 1/(4q<sup>2</sup>).
+
+The inequality follows by clearing denominators and substituting q = v + 3, which leaves a polynomial in v with positive coefficients. For q = 7 and q = 19, for example, q<sup>2</sup>ψ′(E) is about 0.399 and 0.299.
+
+**Computation.** There are 2209 groups of odd order below 2000 whose order is not a prime power. Of these, 1445 satisfy ψ′(G) ≥ 1/q<sup>2</sup>, never with equality, and all of them have the form in Theorem 12. Among the groups that are not supersolvable, the largest value of q<sup>2</sup>ψ′(G) is 2439/3647 ≈ 0.669, attained by (C<sub>5</sub> × C<sub>5</sub>) ⋊ C<sub>3</sub>. The proof does not use this computation.
+
+## 8. Formal verification
 
 Theorem 1 is formalised in Lean 4 with mathlib \[8\] as follows.
 
@@ -305,6 +341,18 @@ theorem PsiQ2.generalQ_sharp_pow (q k : ℕ) (hq : q.Prime)
 ```
 
 The exponent d is called k in the code. Here psiRatio G is ψ(G)/ψ(\|G\|), with ψ(G) defined as the sum of orderOf g over g ∈ G. IsPowConfigMax q k c says that c is the value of a group in one of the two families and that no group in either family has a larger value. IsPowExtremal q k c G says that G is one of the groups listed in Theorem 1. That such a c exists is a separate theorem, exists_powConfigMax. The case d = 2 was formalised first, as generalQ_sharp, and isPowConfigMax_two_iff shows that the two definitions of the maximum agree there.
+
+Theorem 12 is formalised as two theorems, one for each conclusion. The first is
+
+```
+theorem PsiQ2.isSupersolvable_of_inv_sq_le_psiRatio {q : ℕ}
+    (hq : q.Prime) (G : Type u) [Group G] [Fintype G]
+    (hodd : ¬ 2 ∣ Fintype.card G)
+    (hmin : (Fintype.card G).minFac = q)
+    (hge : 1 / (q : ℚ) ^ 2 ≤ psiRatio G) : IsSupersolvable G
+```
+
+The version of mathlib used here has no definition of supersolvable groups, so the development gives one: a finite chain of normal subgroups of G from 1 to G with cyclic factors. As a check on the definition, it is proved that such a group is solvable and that the alternating group A<sub>4</sub>, which is solvable, is not supersolvable.
 
 The development contains no sorry, no native_decide and no added axiom. For each result below, #print axioms reports at most Lean’s three standard axioms (propext, Classical.choice, Quot.sound). The cited results (T1)–(T4) are proved in the development, not assumed. The formal proof of Corollary 3 follows the text and uses only the case d = 1 of Theorem 1. The development also contains an earlier and separate proof of it, from the inequality of \[4\] for groups of odd order and Theorem A of \[5\] for q = 3 with its equality case, both of which are formalised there. The formal proof of (T1) follows the account in \[6\].
 
@@ -323,20 +371,23 @@ The development contains no sorry, no native_decide and no added axiom. For each
 | Theorem 10(1) | configMax_eq_two_candidates |
 | Theorem 10(2) | unique_maximiser_of_sgConditionStrict |
 | Theorem 10(3) | familyB_wins_iff_all_index, sg_pair_gt_familyA_of_le, sg_pair_lt_familyA_of_ge |
+| Theorem 12, supersolvability | isSupersolvable_of_inv_sq_le_psiRatio |
+| Theorem 12, structure | structure_of_inv_sq_le_psiRatio |
+| Lemma 9 for ψ′(G) ≥ 1/q<sup>2</sup> | exists_zpowers_index_lt_q_mul_of_inv_sq_le |
 
-The remark after Lemma 7 and the computations of Section 6.3 are not formalised.
+The remark after Lemma 7, the computations of Section 6.3, and the comparison, example and computation after Theorem 12 are not formalised.
 
-The code is at github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-15, with Lean v4.36.0 and mathlib commit fc4f59e. The repository also contains formal proofs of further results from \[2\], \[4\] and \[5\] that are not used here. Its documentation lists what is and is not covered.
+The code is at github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-16, with Lean v4.36.0 and mathlib commit fc4f59e. The repository also contains formal proofs of further results from \[2\], \[4\] and \[5\] that are not used here. Its documentation lists what is and is not covered.
 
-## 8. How the result was found
+## 9. How the results were found
 
 The statement for q = 3 came from a computational survey. For invariants such as ψ′ and the commuting probability, we computed over the GAP small groups library the largest value attained by a group lacking a given property, under side conditions such as odd order. Each threshold was then tested against infinite families that might approach it from below, since several thresholds that hold for all small groups fail for larger ones. The bound 679/2623 survived, and was then proved.
 
-The general theorem was first proved for d = 2. An earlier version of it needed a lower bound for c(q) of size about 2/q<sup>2</sup>. That amounts to a condition on primes in arithmetic progressions, and it was checked by computer for 5 ≤ q ≤ 10<sup>8</sup>. Lemma 5 and Lemma 9 remove the condition. The extension to all d came from the observation that the only lower bound for c<sub>d</sub>(q) that the averaging step and the non-normal case need is 1/q<sup>2</sup>, which holds for every d. The case d = 1 then gave the proof of Corollary 3 used here.
+The general theorem was first proved for d = 2. An earlier version of it needed a lower bound for c(q) of size about 2/q<sup>2</sup>. That amounts to a condition on primes in arithmetic progressions, and it was checked by computer for 5 ≤ q ≤ 10<sup>8</sup>. Lemma 5 and Lemma 9 remove the condition. The extension to all d came from the observation that the only lower bound for c<sub>d</sub>(q) that the averaging step and the non-normal case need is 1/q<sup>2</sup>, which holds for every d. The case d = 1 then gave the proof of Corollary 3 used here. Theorem 12 came from asking what the same steps give without the assumption that G is not nilpotent.
 
-## 9. Use of AI and acknowledgements
+## 10. Use of AI and acknowledgements
 
-This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote most of the Lean formalisation, including that of the q = 3 case, Theorem 10 and the earlier proof of Corollary 3. Claude (Anthropic) set tasks, reviewed the stages and drafted proofs. For q = 3, a first sketch of the case where P is normal came from a separate AI model given only the question. The Devin agents first found that every prime dividing n<sub>r</sub> has multiplicative order at least 3 modulo r when n<sub>r</sub> \< qr, with the resulting lower bound for n<sub>r</sub>. The exact form in Lemma 5, Lemma 9 and the proof of Theorem 1 for all q were proposed by Claude in a review of an earlier draft, and the extension to all d and the resulting proof of Corollary 3 in a later stage. They were then formalised by Claude Code agents, and the formal statements were checked against the text. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
+This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote most of the Lean formalisation, including that of the q = 3 case, Theorem 10 and the earlier proof of Corollary 3. Claude (Anthropic) set tasks, reviewed the stages and drafted proofs. For q = 3, a first sketch of the case where P is normal came from a separate AI model given only the question. The Devin agents first found that every prime dividing n<sub>r</sub> has multiplicative order at least 3 modulo r when n<sub>r</sub> \< qr, with the resulting lower bound for n<sub>r</sub>. The exact form in Lemma 5, Lemma 9 and the proof of Theorem 1 for all q were proposed by Claude in a review of an earlier draft, and the extension to all d, the resulting proof of Corollary 3 and Theorem 12 in later stages. They were then formalised by Claude Code agents, and the formal statements were checked against the text. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools.
 
 ## References
 

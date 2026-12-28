@@ -42,7 +42,7 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-15`** — see the track note above and the gt-track
+is frozen at **`gt-brief-16`** — see the track note above and the gt-track
 record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -464,7 +464,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–15
+### The group-theory track: gt-briefs 01–16
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -556,6 +556,14 @@ family attains the maximum in general, and the paper says so.
   case `k = 1` gives a second proof of the `85/301` criterion
   (`oddNilpotencyCriterion_of_pow`) that imports none of the `HLM*` modules.
   Which family attains the maximum for `k ≠ 2` was out of scope.
+- **gt-brief-16** proved that a group of odd order with smallest prime divisor
+  `q` and `ψ′(G) ≥ 1/q²` is supersolvable
+  (`isSupersolvable_of_inv_sq_le_psiRatio`), and described its structure
+  (`structure_of_inv_sq_le_psiRatio`). The constant `1/q²` is not the exact
+  threshold. For `q = 3` the published bound `271/3647` of Baniasad Azad and
+  Khosravi (arXiv:1905.00815) is stronger. mathlib has no definition of
+  supersolvable groups at the pinned commit, so `General/Supersolvable.lean`
+  gives one.
 
 ## Licences and credits
 
