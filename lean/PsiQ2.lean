@@ -15,6 +15,7 @@ import PsiQ2.General.CompatibleSylow
 import PsiQ2.General.CubeObstruction
 import PsiQ2.General.CubeDrop
 import PsiQ2.General.SylowIndexSharp
+import PsiQ2.General.NonNormalSylowCube
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ
