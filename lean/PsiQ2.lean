@@ -33,6 +33,11 @@ import PsiQ2.GeneralQ.PowAssembly
 import PsiQ2.GeneralQ.PowFrontier
 import PsiQ2.GeneralQ.PowConsistency
 import PsiQ2.GeneralQ.PowNilpotency
+import PsiQ2.General.Supersolvable
+import PsiQ2.General.SylowIndexInvSqLe
+import PsiQ2.GeneralQ.InvSqStep
+import PsiQ2.GeneralQ.SupersolvableInvSq
+import PsiQ2.GeneralQ.StructureInvSq
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ

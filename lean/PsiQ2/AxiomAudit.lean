@@ -157,6 +157,8 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveConst
 import PsiQ2.Audit.ObligationAuditBrief80
 import PsiQ2.GeneralQ.PowConsistency
 import PsiQ2.GeneralQ.PowNilpotency
+import PsiQ2.GeneralQ.SupersolvableInvSq
+import PsiQ2.GeneralQ.StructureInvSq
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3812,3 +3814,29 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.isPowExtremalAt_one_iff
 #print axioms PsiQ2.psiRatio_le_of_odd_of_not_nilpotent
 #print axioms PsiQ2.oddNilpotencyCriterion_of_pow
+#print axioms PsiQ2.IsSupersolvable.of_mulEquiv
+#print axioms PsiQ2.IsSupersolvable.of_quotient
+#print axioms PsiQ2.IsSupersolvable.of_isCyclic
+#print axioms PsiQ2.IsSupersolvable.of_isNilpotent
+#print axioms PsiQ2.commutator_sup_zpowers_le
+#print axioms PsiQ2.IsSupersolvable.isSolvable
+#print axioms PsiQ2.IsSupersolvable.exists_normal_zpowers
+#print axioms PsiQ2.not_isSupersolvable_alternatingGroup_four
+#print axioms PsiQ2.sq_lt_prod_succ_div_mul_psiC
+#print axioms PsiQ2.exists_zpowers_index_lt_sq_mul_prod
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_inv_sq_le
+#print axioms PsiQ2.exists_zpowers_index_le_sq_of_isPGroup
+#print axioms PsiQ2.maxPrimeFac_prime_and_gt_minFac_of_not_isPGroup
+#print axioms PsiQ2.exists_zpowers_index_eq_in_sylow
+#print axioms PsiQ2.exists_normal_sylow_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.exists_complement_inv_sq_le_psiRatio
+#print axioms PsiQ2.mem_zpowers_mul_of_commute_of_coprime
+#print axioms PsiQ2.IsSupersolvable.of_primeIndexCase3
+#print axioms PsiQ2.isSupersolvable_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.index_zpowers_mulEquiv
+#print axioms PsiQ2.PrimeIndexCase3.map_mulEquiv
+#print axioms PsiQ2.IsTerminalShape.of_mulEquiv
+#print axioms PsiQ2.HasInvSqStructure.of_isTerminalShape
+#print axioms PsiQ2.HasInvSqStructure.of_complement
+#print axioms PsiQ2.hasInvSqStructure_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.structure_of_inv_sq_le_psiRatio

@@ -111,6 +111,11 @@ bounds `ψ(d)/ψ(s)` by it, with the equality case, when a prime `ℓ` divides
 `s/d` and `ℓᵇ ∣ s`; `General/SylowIndexInvSq.lean` gives the cyclic subgroup of
 index below `q r` from the weaker input `1/q² < c`.
 
+The gt-brief-16 modules in this layer are `General/Supersolvable.lean`, which
+defines supersolvable groups (the pinned mathlib does not) and imports only
+mathlib, and `General/SylowIndexInvSqLe.lean`, which gives the cyclic subgroup
+of index below `q r`, or at most `q²` in a `q`-group, from `1/q² ≤ ψ′(G)`.
+
 `General/HLMArithmetic.lean` is the arithmetic certificate layer of the
 Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
 Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
@@ -404,6 +409,15 @@ hypothesis on `c`. `GeneralQ/PowConsistency.lean` identifies the maximum at
 `HlmCorollary2Statement` from the case `k = 1` and must not import any
 `General/HLM*` module, directly or indirectly. Which family attains the
 maximum, and ties, are not addressed for `k ≠ 2`.
+
+**Structure and supersolvability for `1/q² ≤ ψ′(G)` (gt-brief-16).**
+`GeneralQ/InvSqStep.lean` defines `IsTerminalShape` and proves one step of the
+descent: a group that is not a `q`-group has a normal Sylow subgroup for its
+largest prime divisor, which is cyclic unless the group has a terminal shape.
+`GeneralQ/SupersolvableInvSq.lean` deduces
+`isSupersolvable_of_inv_sq_le_psiRatio` directly from that step, and
+`GeneralQ/StructureInvSq.lean` deduces `structure_of_inv_sq_le_psiRatio`. Both
+are unconditional, and neither module imports the other.
 
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
@@ -1043,6 +1057,8 @@ theorems and defines `#obligation_audit_gt14`, which
 `Audit/ObligationAuditGt15.lean` (gt-brief-15) does the same for its headlines
 with `#obligation_audit_gt15`, which `scripts/obligation_audit.lean` now runs
 in place of the gt-brief-14 command.
+`Audit/ObligationAuditGt16.lean` (gt-brief-16) adds its two theorems with
+`#obligation_audit_gt16`, which the script now runs instead.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands
