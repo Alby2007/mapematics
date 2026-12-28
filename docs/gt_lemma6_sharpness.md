@@ -44,7 +44,14 @@ Two asymptotic facts frame everything below:
   ceiling translates directly into a weaker arithmetic condition in the
   intermediate region.
 
-## 2. The exact loss decomposition of the proof
+## 2. The loss decomposition of the proof
+
+*Corrected 2026-12-27 at the gt-brief-13 stop-and-report; see §10. The
+decomposition below was originally presented as exact. It is not: it omitted
+the generator-counting loss now recorded as L7, and it misstated the proof's
+use of the congruence. The corrected table and text below are still the
+reviewer's reading, not a re-extraction from the proof term — the exact
+machine-checked chain is Workstream 1 of gt-brief-13.*
 
 The proof of Lemma 6′ (paper §5.2; machine-checked as
 `psiRatio_le_of_nonnormal_cyclic_sylow`) decomposes ψ(G) over the r-elements
@@ -58,15 +65,26 @@ in the order they occur:
 | L2 (full-order term) | n_r·ψ(s/n_r)/ψ(s) ≤ (q+1)²/q⁴ uniformly | the drop factorisation is a product over the prime divisors of n_r, and its worst-case shapes are constrained arithmetically | arithmetic slack, quantified in §4 |
 | L3 (low-order term) | t_y ≥ 2r + 1 uniformly for every noncentral y | t_y is odd, composite, ≡ 1 (mod r), with all prime factors in [q, r) | arithmetic slack, quantified in §3 — but note this term is *lower-order* in the first place |
 | L4 (counting) | low-order elements counted across all Sylows with the uniform centraliser bound; no use of intersections | distinct Sylows intersect, and an element lying in several is overcounted | structural slack, unquantified |
+| L7 (generator counting, added 2026-12-27) | the sum over full-order (generator-order) elements is enlarged to the sum over *all* r-power elements, then bounded by nᵣ·psiC(rᵃ), which counts every element of the cyclic Sylow — identity and lower orders included | only the φ(rᵃ) generators of each cyclic Sylow have order rᵃ; the enlargement is strict whenever any low-order or central r-element exists | structural slack distinct from L4 (which is overcounting *across* Sylows); magnitude unquantified — see the reviewer note in §10 |
 | L5 (additivity) | the three worst cases are summed | they cannot in general be simultaneously attained by one group | structural, the cheapest possible win if inconsistent — see Q1 |
 | L6 (the τ substitution) | n_r/(2r + 1) < q/2 from n_r < qr | n_r itself satisfies the same congruence-and-factor constraints as every t_y — and for many (q, r) *no valid n_r < qr exists at all* | arithmetic, quantified in §3 |
 
-The single most important fact visible in this table: **the congruence
-constraint t ≡ 1 (mod r) is never used anywhere in the proof**. Every index
-that appears — each t_y, and n_r itself — is an odd composite congruent to 1
-modulo r with all prime factors in [q, r). That conjunction is rigid, and the
-experiments below show it excludes most of the proof's worst cases before any
-group theory enters.
+The single most important fact visible in this table — corrected wording,
+see §10 — concerns the congruence constraint t ≡ 1 (mod r). It is **not**
+true that the congruence is never used in the proof, as this section
+originally claimed: in the machine-checked proof, `t ≡ 1 [MOD r]` is derived
+and used in exactly two places — to obtain the uniform `t ≥ 2r + 1`
+(`two_mul_add_one_le_of_modEq_one_odd`) and to obtain the compositeness of
+`t` (`not_one_lt_and_lt_of_modEq_one`, feeding the drop factorisation). What
+is true, and still the substantive point: **the congruence is used only
+through those two coarse consequences; none of its sharper arithmetic
+content is exploited**. Every index that appears — each t_y, and n_r itself
+— is an odd composite congruent to 1 modulo r with all prime factors in
+[q, r), and the conjunction is rigid: the proof's uniform worst case
+t = 2r + 1 is rarely a valid composite at all, and the drop factorisation's
+worst shape t = q² is congruence-forbidden in every case (§4). The
+experiments below quantify how much of the proof's worst case this
+excludes before any group theory enters.
 
 A second framing fact: the three terms are not the same size. The central
 term (L1) and the full-order term (L2) are both of order 1/q² and together
@@ -353,3 +371,48 @@ image in `Aut(M)`, and because that image is a nontrivial cyclic `17`-group
 it contains an automorphism of order `17`. The rank consequence then follows
 under the abelian-mixed-component restriction just stated. Nothing stronger
 is claimed here.
+
+## 10. Review correction: the gt-brief-13 stop-and-report (2026-12-27)
+
+The gt-brief-13 executor stopped in Workstream 1, as the spec's
+stop-and-report conditions require, on two defects in this document. Both
+were verified by the reviewer against the machine-checked proof
+(`lean/PsiQ2/General/NonNormalSylowGeneral.lean`) before correction:
+
+1. **The congruence claim was false as written.** The original text asserted
+   the congruence `t ≡ 1 (mod r)` is never used in the proof. In fact `hmod`
+   is passed to `two_mul_add_one_le_of_modEq_one_odd` (line 536) for the
+   uniform `t ≥ 2r + 1`, and to `not_one_lt_and_lt_of_modEq_one` in the proof
+   of compositeness `htnp` (an input of `psiC_div_le_base_sq_scaled`). The
+   corrected §2 text states what survives: the congruence is used only
+   through these two coarse consequences, never through its sharper
+   arithmetic content. The scan design is unaffected — its validity set was
+   always "odd composite ≡ 1 (mod r) with factors in [q, r)", consistent
+   with everything the proof uses.
+
+2. **The loss decomposition omitted a seventh loss.** In
+   `sum_generator_primePower_weighted_le` the sum over generator-order
+   elements is first enlarged to the sum over all r-power elements
+   (`horder_subset`) and then bounded by `nᵣ·psiC(rᵃ)`, where `psiC(rᵃ)`
+   is the full element-order sum of the cyclic Sylow, identity and lower
+   orders included. This is a real loss distinct from L4: L4 is overcounting
+   *across* intersecting Sylows; this loss occurs *inside* each cyclic Sylow
+   and in the enlargement step itself. It is now recorded as L7 in the table.
+
+**Reviewer note for Workstream 1 — to be verified, not trusted.** Two
+elementary observations bear on the magnitude of L7. (i) An element of order
+exactly rᵃ generates its own cyclic Sylow r-subgroup, and if it lay in a
+second Sylow the two would coincide — so generator-order elements lie in
+**exactly one** Sylow each, the L4-style intersection overcounting does not
+apply to them at all, and their exact order-sum should be
+`nᵣ·φ(rᵃ)·rᵃ`. (ii) The within-Sylow ratio
+`psiC(rᵃ)/(φ(rᵃ)·rᵃ)` is asymptotic to `1 + 1/(r²−1)` — about 1.04 at
+r = 5, less at larger r — so if (i) holds, the *counting* part of L7 is
+small and the significant slack in the full-order term sits elsewhere: in
+the enlargement (central and low-order elements counted in the full-order
+budget) and in the centraliser bound. WS1 should quantify this exactly from
+the proof term, not from this note.
+
+The gt-brief-13 stop condition is resolved by these corrections; the
+workstream proceeds with the corrected decomposition, treating the exact
+machine-checked chain — not this document's table — as authoritative.

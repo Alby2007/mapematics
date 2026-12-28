@@ -75,3 +75,31 @@ Extend `scripts/gt_lemma6_sharpness_scan.py` or add new committed scripts; every
 - **Honesty**: nothing here is a theorem of the repository. The report states plainly, for every substantive claim, whether it is exact computation (with the script and range), ordinary mathematics with displayed steps, or heuristic. Do not weaken or strengthen any statement to make a step close. The negative outcome (scenario C) is as valuable as any other and must not be softened.
 - Commits: spec; then the workstreams in order, each piece its own commit; standard `Generated with [Devin]` trailer. Tag **`gt-brief-13` created locally at the last commit, not pushed**; master pushed through the penultimate commit per convention.
 - Final message: the Step-0 positions and reproduction output; the equality-chain extraction summary; the Q1 verdict with the exact inconsistency or obstruction; the exact drop optimisation results; the action-constraint minimum results; the vacuity cross-tabulation; the extremal-example data (constructions or obstructions, exact `ψ′` values, GAP status); the scenario matrix with costs; the recommendation; the `git diff --name-only` output.
+
+## Review addendum (2026-12-27): the Workstream-1 stop is resolved
+
+The executor stopped in Workstream 1 on two defects in
+`docs/gt_lemma6_sharpness.md`, exactly as the stop-and-report conditions
+require. The reviewer verified both against the machine-checked proof and
+corrected the document (see its new §10): the congruence `t ≡ 1 (mod r)` *is*
+used in the proof, but only through the two coarse consequences
+`t ≥ 2r + 1` and the compositeness of `t` — never through its sharper
+arithmetic content; and the loss decomposition omitted a seventh loss, now
+recorded as L7 (the generator-counting enlargement in
+`sum_generator_primePower_weighted_le`).
+
+Workstream 1 proceeds with the following amendments:
+
+1. The exact machine-checked chain — not the document's table — is
+   authoritative, as already instructed. The corrected table is the
+   reviewer's prior, nothing more.
+2. L7 is part of the extraction and of the joint-consistency analysis. In
+   particular, verify or refute the two reviewer observations in the
+   document's §10: (i) generator-order elements lie in exactly one Sylow
+   each, so their exact order-sum is `nᵣ·φ(rᵃ)·rᵃ` and no intersection
+   overcounting applies to them; (ii) the ratio `psiC(rᵃ)/(φ(rᵃ)·rᵃ)` is
+   asymptotic to `1 + 1/(r²−1)`. If both hold, quantify what remains of L7
+   (the enlargement's central and low-order content) and say where the
+   significant slack in the full-order term actually sits.
+3. Everything else in the spec is unchanged. The stop-and-report conditions
+   remain in force for anything further.
