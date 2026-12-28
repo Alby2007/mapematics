@@ -212,13 +212,41 @@ def exact_drop_dp(pair: tuple[int, int]):
 
 
 def is_prime_exact(n: int) -> bool:
+    """Deterministic primality test below 2^64; conservatively false above it.
+
+    The coverage cross-tabulation must never overstate SmallGroups coverage.
+    Since the very large quotients occurring in this scan are not needed for
+    the small documented examples, numbers at least 2^64 are treated as
+    non-prime here rather than relying on a probabilistic test.
+    """
     if n < 2:
         return False
-    for p in PRIMES_1000:
-        if p * p > n:
+    small_primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+    for p in small_primes:
+        if n == p:
             return True
         if n % p == 0:
-            return n == p
+            return False
+    if n >= 2**64:
+        return False
+    d = n - 1
+    s = 0
+    while d % 2 == 0:
+        s += 1
+        d //= 2
+    for a in [2, 325, 9375, 28178, 450775, 9780504, 1795265022]:
+        a %= n
+        if a == 0:
+            continue
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
     return True
 
 

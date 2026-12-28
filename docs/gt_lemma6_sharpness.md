@@ -1054,8 +1054,10 @@ window, so every one of the 82 no-hit pairs is vacuous as well. Hence
 
 The GAP SmallGrp documentation was opened at its Chapter 1 overview. It
 states coverage of all groups of order at most 2000 except 1024, cubefree
-orders at most 50000, the stated prime-power and `q^n p` families, squarefree
-orders, and orders factorising into at most three primes. GAP itself is not
+orders at most 50000, prime powers `p^n` for `n≤6` together with `p^7` for
+`p∈{3,5,7,11}`, orders `q^n p` with `q^n` dividing `2^8`, `3^6`, `5^5`, or
+`7^4` and `p≠q`, squarefree orders, and orders factorising into at most three
+primes. GAP itself is not
 installed on this machine, so the cross-tabulation below is only a conservative
 order-coverage computation from that opened documentation, not a call to
 `SmallGroupsAvailable`.
