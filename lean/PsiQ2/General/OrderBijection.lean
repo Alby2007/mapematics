@@ -14,9 +14,8 @@ Consequently the sum over `X` of a function of the element order which is
 monotone for divisibility is at most the corresponding sum over `Y`, with
 equality only if the function agrees along `f`.
 
-The existence of such a bijection for every finite group is a theorem of
-M. Amiri (J. Pure Appl. Algebra 228 (2024), 107632); only the solvable case is
-proved here, by a direct induction.  Unconditional.
+Only solvable groups are treated; the proof is a direct induction on the
+order.  Unconditional.
 -/
 
 namespace PsiQ2
