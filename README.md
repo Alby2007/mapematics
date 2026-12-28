@@ -42,8 +42,8 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-15`**, a tag prepared locally — see the track note
-above and the gt-track record below.) The one-page
+is frozen at **`gt-brief-15`** — see the track note above and the gt-track
+record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
 Sophie Germain paper is **[`docs/STATUS.md`](docs/STATUS.md)**. Its lists of
