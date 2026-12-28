@@ -455,7 +455,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–12
+### The group-theory track: gt-briefs 01–13
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -513,6 +513,23 @@ the paper says so.
   wrapper on the named unproved input `SecondFamilyWitnessesFrom` — the
   uniform existence of witnesses, which follows in the literature from
   cited large-prime-factor theorems and is not proved here.
+- **gt-brief-13** (investigation and scoping, nothing proved): the
+  sharpness of Lemma 6′, round one (`docs/gt_lemma6_sharpness.md`). The
+  machine-checked equality chain was extracted step by step; exact
+  generator counting and the large-centre/low-order joint inconsistency
+  give an ordinary-mathematics candidate improvement of the ceiling from
+  `τ(q)` to `τ₁(q)` (a `1/(2q³)`-scale improvement, not a uniform constant
+  factor; not machine-checked). The exact arithmetic was upgraded: the
+  drop optimisation made finite and exact over all 1104 small `(q, r)`
+  pairs, the vacuity count corrected exactly (`572` of `1104`), the
+  abelian action constraint computed — exactly one valid `τ`-regime index
+  in the range survives it. The first exact extremal group in the
+  Lemma-6′ shape was constructed at `(5, 31)`: `(C5)³ ⋊ C31` of order
+  `3875` with `ψ′ = 116871/12122551`, attaining its pair-specific
+  realisable arithmetic comparison to within a factor `0.904`. The
+  recommendation, accepted on review: no immediate Lean proof brief; a
+  bounded ordinary-mathematics scoping round on the nonabelian action
+  obstruction, with the `τ₁` formalisation as a legitimate fallback.
 
 ## Licences and credits
 
