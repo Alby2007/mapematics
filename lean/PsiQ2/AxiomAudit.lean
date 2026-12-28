@@ -3766,7 +3766,6 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.CyclicPrimePowerConfig.card_powF
 #print axioms PsiQ2.CyclicPrimePowerConfig.card_powGroup
 #print axioms PsiQ2.CyclicPrimePowerConfig.coprime_card_powP_powF
-#print axioms PsiQ2.CyclicPrimePowerConfig.isComplement'_powP_powF
 #print axioms PsiQ2.CyclicPrimePowerConfig.pow_inr_mul_inl
 #print axioms PsiQ2.CyclicPrimePowerConfig.pow_inl_mul_inr_mk
 #print axioms PsiQ2.CyclicPrimePowerConfig.mem_centralizerIn_powP_powF
