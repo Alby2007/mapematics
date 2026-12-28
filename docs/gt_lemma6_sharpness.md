@@ -416,3 +416,289 @@ the proof term, not from this note.
 The gt-brief-13 stop condition is resolved by these corrections; the
 workstream proceeds with the corrected decomposition, treating the exact
 machine-checked chain — not this document's table — as authoritative.
+
+## 11. Workstream 1: the machine-checked equality chain and Q1
+
+**Added 2026-12-27 for gt-brief-13, after the review correction in §10.**
+This section is an extraction from the current proof term of
+`psiRatio_le_of_nonnormal_cyclic_sylow` in
+`lean/PsiQ2/General/NonNormalSylowGeneral.lean`, followed by ordinary
+mathematical reasoning. Nothing in this section is newly machine-checked.
+When an equality comment goes beyond what the proof term itself exposes, it
+is labelled as fresh ordinary reasoning.
+
+### 11.1 Notation used below
+
+The proof writes
+
+```text
+M = ker(transferSylow P),   Z_r = Z(G) ∩ P,
+n = #Syl_r(G),              s = |M|,
+a = v_r(|G|),               X = psiC(r^a),
+W = psiC(r^(a−1)),          R = W/X,
+Y = psiC(s),                Z = psiC(s/n),
+A = psi(Z_r),               B = psi(M),
+E = (q+1)^2/q^4,            base = 2r+1.
+```
+
+For an `r`-power element `y`, `C(y)` is its centraliser inside `M`. The exact
+cyclic-prime-power formula, machine-checked as `psiC_prime_pow`, is
+
+```text
+psiC(r^m) = (r^(2m+1)+1)/(r+1).
+```
+
+### 11.2 The inequality chain actually used by the proof term
+
+The following is the order in which the formal proof assembles the estimate.
+Equalities used only for rearrangement are not listed as losses.
+
+| step | machine-checked step | equality/loss annotation |
+|---|---|---|
+| S0 | `psi G ≤ Σ_y order(y)·psi(C(y))`, over all `r`-power elements `y` | Proved by choosing prime-power/coprime-part decompositions. Fresh ordinary reasoning: the commuting coprime-order decomposition of a finite group element is unique, so the parametrisation is in fact bijective and this step can be equality. That uniqueness is not exposed by the present proof term. |
+| S1 | split the sum into central `y`, noncentral generator-order `y` (`order(y)=r^a`), and noncentral lower-order `y` | Exact disjoint decomposition; no loss. |
+| S2 | for central `y`, `C(y)=M`, so the central weighted sum is `(Σ_central order(y))·psi(M)` | Exact. |
+| S3 | `Σ_central order(y) ≤ psi(Z_r)` | The proof uses an injection. Fresh ordinary reasoning: the reverse inclusion is immediate, since every element of `Z_r` is a central `r`-power element; hence this is actually equality. |
+| S4 | central numerator therefore bounded by `A·B`; after division, `(A/X)(B/Y) ≤ A/X` using `B≤Y` (AAI on `M`) | Equality in the second inequality requires the AAI comparison for `M` to be sharp (in particular cyclic `M` is the sharp case). The exact equality class is not used by the proof term. |
+| S5 | `A/X ≤ R`: write `|Z_r|=r^e` with `e<a`, use `psi(Z_r)≤psiC(r^e)` and monotonicity in `e` | The first comparison is generically AAI, but fresh ordinary reasoning: `Z_r` is a subgroup of the cyclic group `P`, hence is itself cyclic, so `psi(Z_r)=psiC(r^e)` exactly. The nontrivial equality condition is therefore just `e=a−1` (strict monotonicity in the exponent is fresh but elementary). |
+| S6 | for each noncentral generator-order `y`, its centraliser index in `M` is exactly `n`; hence `|C(y)|=s/n`, and `psi(C(y))≤psiC(s/n)` by AAI | The index computation is exact. Equality of the displayed centraliser comparison is the corresponding AAI equality condition for that centraliser. |
+| S7 | the generator order-sum is enlarged: `Σ_gen order(y) ≤ Σ_all-r-power order(y) ≤ n·psiC(r^a)=nX` | This is L7 together with ordinary intersection overcounting. The first enlargement is strict whenever any non-generator `r`-power element exists. The second injection counts every element of every cyclic Sylow, including identity and lower-order elements, and can repeat elements lying in intersections. Exact generator counting is analysed in §11.3. |
+| S8 | for a noncentral `y`, `t_y=[M:C(y)]` satisfies `t_y≡1 mod r`; it is odd, composite, divides `n` and `s`, and its prime factors are at least `q`; then `t_y≥2r+1` | The congruence is genuinely used here, but only to obtain compositeness and the coarse lower bound `2r+1`. No sharper congruence arithmetic is used. |
+| S9 | `psi(C(y))≤psiC(s/t_y)` by AAI, then `t_y psiC(s/t_y)/psiC(s)≤E` by the weighted-divisor estimate, and finally `psiC(s/t_y)≤E·psiC(s)/(2r+1)` using `t_y≥2r+1` | Several arithmetic inequalities are chained. Equality would require simultaneous sharpness of the per-prime weighted-drop estimates, the composite-factor product estimate, and `t_y=2r+1`; these conditions are not exposed as a package in the proof term and are generally inconsistent with the congruence constraints analysed later. |
+| S10 | the low-order order-sum is bounded by `n·psiC(r^(a−1))=nW` by counting low elements inside all cyclic Sylows | This is L4: elements in intersections of distinct Sylows can be counted repeatedly. |
+| S11 | divide the three-term numerator bound by `Y·X` and rearrange exactly as `(A/X)(B/Y)+nZ/Y+(W/X)(n/base·E)` | Exact algebra. |
+| S12 | use `(A/X)(B/Y)≤R`, `nZ/Y≤E`, and leave the low term as `R(n/base·E)`, giving the machine endpoint `psiRatio≤R(1+(n/base)E)+E` | The first inequality combines S4/S5; the second is the same weighted-divisor estimate applied to `t=n`. The low term is not further constrained. |
+| S13 | in `psiRatio_le_tau`, substitute `R≤1/(r^2−r+1)≤1/(q^2+3q+3)` and `n/(2r+1)<q/2` | These are genuine worst-case substitutions. The second is strict, although the formal endpoint is stated with `≤`. The first is sharpest at `a=1` and `r=q+2`. |
+
+The corrected role of the congruence is exactly as in §10: it is used in S8,
+and in the proof that `t_y` and `n` are composite, but only through coarse
+consequences. The sharper factorisation and congruence constraints are not
+used by the machine proof.
+
+### 11.3 Exact generator counting: the two reviewer observations
+
+Both reviewer observations in §10 are correct as ordinary elementary
+mathematics.
+
+First, if `order(y)=r^a`, then `zpowers(y)` has order `r^a` and is therefore
+itself a Sylow `r`-subgroup. Any Sylow subgroup containing `y` contains
+`zpowers(y)`; equality of cardinality forces equality of the subgroups.
+Thus a generator-order element lies in exactly one Sylow `r`-subgroup. In a
+cyclic Sylow of order `r^a`, exactly `φ(r^a)` elements have order `r^a`.
+Consequently the exact generator order-sum is
+
+```text
+Σ_gen order(y) = n·φ(r^a)·r^a.
+```
+
+No intersection overcounting applies to these elements.
+
+Second, the non-generator elements of a cyclic group of order `r^a` are
+precisely the elements of its unique subgroup of order `r^(a−1)`, so
+
+```text
+psiC(r^a) = r^a φ(r^a) + psiC(r^(a−1)).
+```
+
+Indeed,
+
+```text
+r^a φ(r^a) = (r−1)r^(2a−1)
+```
+
+and the displayed identity follows immediately from
+`psiC(r^m)=(r^(2m+1)+1)/(r+1)`. Therefore the exact generator order-sum is
+`n(X−W)`, not `nX`. The machine proof's enlargement overcounts the exact
+generator budget by exactly `nW` before centraliser weights are applied.
+Equivalently, after division by `X`, the exact generator count contributes a
+factor `1−R` rather than `1`.
+
+The within-Sylow inflation ratio is exactly
+
+```text
+psiC(r^a)/(r^a φ(r^a))
+  = X/(X−W)
+  = (r^(2a+1)+1)/((r^2−1)r^(2a−1))
+  = r^2/(r^2−1) · (1+r^(−(2a+1)))
+  → 1+1/(r^2−1)     as a→∞.
+```
+
+Thus the counting inflation is small — its limiting factor is about `1.0417`
+at `r=5` and decreases with `r` — and it is not uniform in `a` in the other
+direction: for fixed `r`, `R→0` as `a→∞`, so the improvement in the
+generator order count alone tends to zero. The important point for the
+uniform ceiling is the interaction with the central term, analysed below.
+The remaining large slack in the full-order term is therefore not principally
+the small generator-counting factor; it is the centraliser/drop comparison
+`nZ/Y≤E` together with the double use of lower-order elements in the machine
+budget.
+
+### 11.4 The large-centre case collapses the low-order term
+
+The key joint-consistency fact is the one suggested in the brief, and it is
+rigorous elementary mathematics.
+
+Suppose the central term is maximal in the sense `e=a−1`, so
+`|Z_r|=r^(a−1)`. Because `P` is cyclic, `Z_r` is its unique subgroup of
+order `r^(a−1)`, and hence consists exactly of the elements of `P` of order
+at most `r^(a−1)`. The centre is normal in `G`. If `Q=gPg^{-1}` is any other
+Sylow `r`-subgroup, then `gZ_rg^{-1}` is a central subgroup of `Q` of order
+`r^(a−1)`; uniqueness in the cyclic group `Q` makes it the unique subgroup
+of that order. Therefore every element of order at most `r^(a−1)` in every
+Sylow `r`-subgroup is central in `G`. Since every lower-order `r`-power
+element lies in some Sylow subgroup, there are **no noncentral lower-order
+`r`-power elements at all**. The low-order filtered sum is empty, not merely
+small.
+
+Hence the exact qualitative worst cases are jointly inconsistent:
+
+```text
+central worst case (e=a−1)  ⇒  low-order noncentral term = 0.
+```
+
+The argument above does not exclude a small composite `n`, and it does not
+exclude the full-order centraliser worst case; whether those are compatible
+with the large-centre case is a separate realizability question. Thus the
+inconsistency proved here is specifically between the central and low-order
+worst cases, not among all three in the stronger sense.
+
+### 11.5 Absorbing the low-order term when the centre is smaller
+
+The dichotomy can be quantified. Assume the τ-regime hypotheses
+`r≥q+2`, `n<qr`, and `q≥5`, and write `u=n/(2r+1)`. Then
+
+```text
+uE < (q/2)·(q+1)^2/q^4 = (q+1)^2/(2q^3).
+```
+
+If `e≤a−2` (so necessarily `a≥2`), the central term is bounded not by `R`
+but by
+
+```text
+R_2 = psiC(r^(a−2))/psiC(r^a).
+```
+
+Put
+
+```text
+ρ = R_2/R = psiC(r^(a−2))/psiC(r^(a−1))
+        = (r^(2a−3)+1)/(r^(2a−1)+1).
+```
+
+For fixed `r` this decreases with `a`, so its maximum occurs at `a=2`:
+
+```text
+ρ ≤ 1/(r^2−r+1) ≤ 1/(q^2+3q+3).
+```
+
+For `q≥5`, the two pieces are bounded independently by their values at
+`q=5`:
+
+```text
+ρ + uE < 1/(5^2+15+3) + 36/(2·125)
+       = 1/43 + 18/125
+       = 899/5375 < 1.
+```
+
+Consequently
+
+```text
+R_2 + R uE = R(ρ+uE) < R.
+```
+
+Thus, when the centre drops by at least two exponents, the slack lost in the
+central term is already larger than the entire machine-estimated low-order
+term. The low-order term can therefore be absorbed uniformly in the
+τ-regime. This is ordinary rigorous mathematics using exact rational
+arithmetic; it is not machine-checked.
+
+### 11.6 The candidate strengthened chain and exact improvement over τ
+
+Using exact generator counting from §11.3, the two cases are:
+
+- **`e=a−1`.** The low term vanishes, so
+
+  ```text
+  psiRatio ≤ R(B/Y) + (1−R)(nZ/Y)
+           ≤ R + (1−R)E.
+  ```
+
+- **`e≤a−2`.** The low term may be present, but the absorption inequality
+  of §11.5 gives
+
+  ```text
+  psiRatio ≤ R_2 + (1−R)E + R uE
+           < R + (1−R)E.
+  ```
+
+Therefore, in the τ-regime, ordinary mathematics gives the uniform shape
+
+```text
+psiRatio ≤ R + (1−R)E.       (candidate, not machine-checked)
+```
+
+Since `0<E<1`, the right side is increasing in `R`:
+
+```text
+R+(1−R)E = E+(1−E)R.
+```
+
+The machine proof already supplies `R≤1/(q^2+3q+3)` when `r≥q+2`. Writing
+`D=q^2+3q+3`, the corresponding uniform candidate ceiling is
+
+```text
+τ₁(q) = 1/D + (1−1/D)·(q+1)^2/q^4
+      = (2q^4+5q^3+9q^2+7q+2)/(q^4(q^2+3q+3)).
+```
+
+For comparison, the machine-checked τ is
+
+```text
+τ(q) = (4q^4+11q^3+22q^2+19q+6)/(2q^4(q^2+3q+3)).
+```
+
+Exact rational algebra gives
+
+```text
+τ(q)−τ₁(q) = (q+1)^2(q+2)/(2q^4(q^2+3q+3)),
+```
+
+so the improvement is of order `1/(2q^3)`. At `q=5`,
+
+```text
+τ(5)  ≈ 0.0842046511628,
+τ₁(5) ≈ 0.0795162790698,
+τ(5)−τ₁(5) ≈ 0.00468837209302,
+τ₁(5)/τ(5) ≈ 0.944321696863.
+```
+
+The exact ratio is
+
+```text
+τ₁(q)/τ(q)
+  = 2(2q^4+5q^3+9q^2+7q+2)/(4q^4+11q^3+22q^2+19q+6) → 1
+```
+
+as `q→∞`. Hence this is **not** a `q`-independent constant-factor improvement
+of the ceiling, even though at each fixed `q` the factor is explicit. It is
+an exact removal/absorption of the low-order `1/q^3`-scale term. The dominant
+`1/q^2` central and full-order terms remain.
+
+### 11.7 Q1 verdict
+
+**Verdict: the three worst cases are jointly inconsistent.** More precisely,
+the central worst case `e=a−1` forces the noncentral low-order term to be
+zero; and even when `e≤a−2`, the central-term slack absorbs the entire
+machine-bounded low-order term throughout the τ-regime. Combining this with
+exact generator counting gives the candidate improvement from `τ(q)` to
+`τ₁(q)` displayed above.
+
+Status labels:
+
+- machine-checked today: the chain S0–S13 and the current endpoint
+  `psiRatio_le_of_nonnormal_cyclic_sylow` / `psiRatio_le_tau`;
+- ordinary rigorous mathematics in this document: unique-decomposition
+  exactness of S0, exact central element enumeration, exact generator
+  counting, the large-centre collapse, the absorption inequality, and the
+  candidate `τ₁` ceiling;
+- heuristic: nothing in this section.
