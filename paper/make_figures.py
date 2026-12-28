@@ -467,7 +467,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         6.22,
         6.4,
         0.72,
-        "Lemma 9: some $x\\in G$ has\n"
+        "Lemma 16: some $x\\in G$ has\n"
         "$[G:\\langle x\\rangle]<qr$",
         facecolor=pale_blue,
         fontsize=7.9,
@@ -509,7 +509,7 @@ def make_proof_architecture_figure(out_path: Path) -> None:
         3.65,
         3.55,
         0.73,
-        "$P$ not normal: excluded by\nLemmas 5–8, $\\psi^\\prime(G)\\leq\\theta(q)<c_d(q)$",
+        "$P$ not normal: excluded by\nLemmas 12–15, $\\psi^\\prime(G)\\leq\\theta(q)<c_d(q)$",
         facecolor=pale_blue,
         fontsize=7.6,
     )

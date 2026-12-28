@@ -10,7 +10,11 @@
 > sums of element orders in non-nilpotent groups of odd order* — first
 > closing its last honesty gap (the two cited-but-unformalised dependencies
 > of Corollary 2), then bringing the expository proof sketches to specialist
-> standard. **Both halves are complete as of `gt-brief-12`**; the per-brief
+> standard. (The paper is now titled *Sums of element orders,
+> supersolvability and nilpotency in groups of odd order*; its numbering has
+> changed, and references to its results below use the numbering of the time
+> unless they say otherwise.)
+> **Both halves are complete as of `gt-brief-12`**; the per-brief
 > account is under "How the repository got here" below. This track's briefs
 > are `specs/gt-brief-*.md` with tags `gt-brief-NN`, a namespace disjoint
 > from the upstream `math-atlas-brief-*` series. Cross-pollination between
@@ -25,8 +29,8 @@ and scored against each other. It has since developed into a broader
 computational mathematics repository whose current centre of gravity is the
 machine-checked `lean/PsiQ2` development:
 
-1. sharp bounds for sums of element orders in non-nilpotent groups of odd
-   order; and
+1. sharp bounds for sums of element orders in groups of odd order that are
+   not supersolvable, or not nilpotent; and
 2. a completely explicit, formalised Selberg-sieve upper-bound package for
    Sophie Germain primes.
 
@@ -42,7 +46,7 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-16`** — see the track note above and the gt-track
+is frozen at **`gt-brief-17`** — see the track note above and the gt-track
 record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -127,8 +131,14 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   semidirect-product families (`exists_powConfigMax`), and there is no other
   hypothesis on it. Which family attains the maximum, and whether ties occur,
   is treated only for `k = 2`.
-- **The nilpotency criterion machine-checked.** The paper's Corollary 3
-  (Corollary 2 in earlier drafts) — every group of odd order with
+- **Exact supersolvability threshold.** For every odd prime `q`, the largest
+  `ψ′(G)` over the solvable groups of odd order with smallest prime divisor
+  `q` that are not supersolvable, with all groups that attain it
+  (`supersolvable_threshold`, `exists_threshold_attained`). For `q = 3` the
+  value is `271/3647` (`supersolvable_threshold_three`). Solvability is a
+  hypothesis, because the Feit–Thompson theorem is not in the pinned mathlib.
+- **The nilpotency criterion machine-checked.** The paper's Corollary 5
+  (Corollary 2 or 3 in earlier drafts) — every group of odd order with
   `ψ′(G) > 85/301` is nilpotent — is assembled from its machine-checked
   inputs as `hlmCorollary2Statement_proved`, and proved a second time from
   the case `k = 1` above as `oddNilpotencyCriterion_of_pow`. No part of it
@@ -464,7 +474,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–16
+### The group-theory track: gt-briefs 01–17
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -564,6 +574,17 @@ family attains the maximum in general, and the paper says so.
   Khosravi (arXiv:1905.00815) is stronger. mathlib has no definition of
   supersolvable groups at the pinned commit, so `General/Supersolvable.lean`
   gives one.
+- **gt-brief-17** found the exact constant that gt-brief-16 left open. Among
+  solvable groups of odd order with smallest prime divisor `q` that are not
+  supersolvable, the largest `ψ′` is the largest `ψ′(C_p^e ⋊ C_ℓ)` over primes
+  `p ≠ ℓ`, both at least `q`, where `e ≥ 2` is the order of `p` modulo `ℓ`. It
+  is attained exactly by those groups times a cyclic group of coprime order
+  (`supersolvable_threshold`). The bound `271/3647` for `q = 3` is due to
+  Baniasad Azad and Khosravi (arXiv:1905.00815). The proof uses an
+  order-increasing bijection to the cyclic group, published for all finite
+  groups by M. Amiri (J. Pure Appl. Algebra 228, 2024) and proved here for
+  solvable groups (`exists_equiv_orderOf_dvd`). Which pair `(p, ℓ)` attains
+  the maximum in general was out of scope.
 
 ## Licences and credits
 
