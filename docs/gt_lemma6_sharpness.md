@@ -1375,17 +1375,20 @@ and 12 are part of the basis for these answers.
 
 ### 14.1 Updated answers to Q1–Q5
 
-**Q1 — simultaneous tightness.** The losses in the machine-checked equality
-chain cannot be jointly optimised term by term, but they are jointly
-consistent. The central comparison is a sum of nonnegative terms rather than a
-difference of independently large quantities, and the `(5,31)` example makes
-much of the full-order main-term chain exact: `a=1` eliminates the
-generator-order/low-order distinction; distinct prime-order Sylow subgroups
-intersect trivially; the centraliser in `M` is trivial; and the exact index
-`125=5³` attains the realisable drop for its pair. Thus the rigidity diagnosis
-is confirmed, and the main-term comparison is not evidence of a proof defect.
-What remains slack in that example is identifiable and small: the central term
-carries the noncyclicity factor `ψ(M)/psiC(125)=621/13021`.
+**Q1 — simultaneous worst cases.** The answer has two layers. The worst-case
+parameter regimes are **not** jointly consistent: the central worst case
+`e=a−1` eliminates all noncentral lower-order `r`-power elements, and when
+`e≤a−2` the central slack absorbs the machine-bounded low-order term. Together
+with exact generator counting this gives the ordinary-mathematics candidate
+improvement from `τ` to `τ₁` displayed in §11.6. On the other hand, once that
+low-order inconsistency has been removed, the remaining full-order main-term
+chain is rigid and jointly consistent. The `(5,31)` example makes much of that
+chain exact: `a=1` eliminates the generator-order/low-order distinction;
+distinct prime-order Sylow subgroups intersect trivially; the centraliser in
+`M` is trivial; and the exact index `125=5³` attains the realisable drop for
+its pair. Thus the rigidity diagnosis is confirmed for the main term, while
+the original Q1 has a positive inconsistency result at the low-order term.
+Neither is evidence of a defect in the existing machine-checked proof.
 
 **Q2 — dominant structural loss.** There is no single uniformly dominant loss.
 The losses are regime-dependent:
@@ -1397,7 +1400,7 @@ The losses are regime-dependent:
 | noncyclicity of `M` and the central term | small in the `(5,31)` example, but structurally important because actions often force noncyclic kernels |
 | lower-order `r`-elements and central `r`-elements | invisible at `a=1`; potentially the most important genuinely group-theoretic loss for larger exponents |
 | L4 intersections | zero for prime-order Sylows, but real for `a>1` |
-| L7 omitted generator-order sum | a real unbounded omission, especially at small centraliser order |
+| L7 generator-order enlargement | exact overcount `nW`; the within-Sylow inflation ratio is small, but the interaction with the low-order budget is significant |
 | Cauchy centraliser discounting | exact in the example because the centraliser is trivial; generally unresolved |
 
 Therefore the earlier description of non-main-term losses as merely
@@ -1442,9 +1445,12 @@ it is not far below the arithmetic comparison once those are restored.
 
 Yes in its central rigidity diagnosis, but only after three qualifications:
 
-1. **Central/main-term rigidity: survives.** The full-order comparison is
-   structurally the right place to look, and the exact example shows that
-   several of its constituent inequalities can be simultaneously tight.
+1. **Central/main-term rigidity: survives after the low-term correction.**
+   Exact generator counting and the centre/low-order dichotomy give a genuine
+   candidate improvement to `τ₁`; after that correction, the full-order
+   comparison is structurally the right place to look, and the exact example
+   shows that several of its constituent inequalities can be simultaneously
+   tight.
 2. **Arithmetic improvement is real but nonuniform: survives quantitatively.**
    It is often large, but not uniformly large; worst-case pairs are nearly
    sharp against the proof's uniform bound.
@@ -1458,53 +1464,164 @@ The original suggestion that improvements are otherwise mostly peripheral does
 major structural issue for `a>1`, and the uniform replacement of the actual
 `r` by `q+2` is a large uniformisation loss in examples such as `(5,31)`.
 
-### 14.3 Decision matrix
+### 14.3 Scenario matrix and consequences for the arithmetic input
 
-The cost bands below are deliberately rough. “Scoping cost” means ordinary
-mathematics, source extraction, and computation in this document series;
-“formalisation cost” is an eventual additive Lean cost if a theorem worth
-formalising emerges. They are not commitments.
+The labels below are the four scenarios named in the brief. An earlier draft
+of this section used “A” for arithmetic-only sharpening; that was the wrong
+labelling and has been corrected. Costs are rough line estimates. “Calibrated”
+applies the gt-brief-07 practice of allowing about 38% over the top of the
+base range; they are not commitments.
 
-| option | what it would do | evidence after WS1–WS3 | rough cost | expected payoff | verdict |
-|---|---|---|---|---|---|
-| **A. arithmetic-only sharpening** | replace the uniform generator drop by congruence/shape-aware arithmetic | exact worst-case ratio can be `0.9667` of the current uniform bound, so no large uniform constant improvement is available | scoping low; formalisation perhaps `500–1000` lines for usable arithmetic interfaces | low as a uniform theorem; moderate as a pair-dependent calculator | **do not prioritise as a standalone route** |
-| **B. action-aware structural sharpening** | use coprime-action/representation constraints and then attack centre/lower-order terms | abelian scan is very strong (`1` compatible index out of `658`), but the key nonabelian centraliser-index theorem is unsettled | scoping medium/high; formalisation plausibly `2000–5000+` lines if finite-group coprime-action machinery is needed | potentially decisive: could show small-index cases force rare arithmetic or strong nonabelian structure | **highest-value mathematical route, but not ready for a proof brief** |
-| **C. continued extremal examples** | construct or computationally search more groups, especially nonabelian `(5,17)` cases | one exact positive example exists and saturates much of the arithmetic main term; `(5,17)` is the critical possible counterexample | `100–400` script lines plus uncertain mathematical search; no Lean cost | high diagnostic value, low theorem value by itself | **continue narrowly as a test of B, not as an end in itself** |
-| **D. stop / no worthwhile step** | accept current τ analysis as finished | premature: the strongest structural question has been isolated but not answered | zero | preserves status quo but leaves a sharp, actionable question open | **not recommended** |
-| **B+C hybrid** | first settle the nonabelian action question while using exact examples as counterexample tests | matches all evidence gathered here | bounded scoping round; no immediate Lean cost | best information-per-cost ratio | **recommended** |
+| scenario | status after WS1–WS3 | exact consequence for Theorem 8's arithmetic input | rough cost | verdict |
+|---|---|---|---|---|
+| **A. Q1 inconsistency confirmed** | **Partially realized exactly.** The central and low-order worst cases are inconsistent, yielding the ordinary-mathematics candidate ceiling `τ₁`; the remaining full-order main term is rigid. | Replaces the hypothesis `c(q)>τ(q)` by the weaker `c(q)>τ₁(q)`. If witness arithmetic is also updated, the sufficient size condition `2p≤q²` can relax to `8p≤4q²+q` for `q≥13` (certificate below). This is only a linear relaxation in `q`; the asymptotic analytic input is essentially unchanged. | core proof base `500–900` lines, calibrated planning envelope about `700–1250`; frontier/witness wiring another base `150–300`, envelope `200–420` | **the only proof-ready sharpening**; optional, because its payoff is marginal |
+| **B. Action constraint generically excludes small indices** | Strong abelian evidence (`1` compatible τ-regime index out of `658`), but the nonabelian centraliser-index theorem is unresolved. | No exact improved bound is yet available. To matter uniformly, the theorem must force either much larger `n_r` or enough prime-power structure in `n_r` to reduce the weighted divisor drop beyond pair-specific cases, **and** the separate central `1/r²` term must also be controlled; action constraints on `n_r` alone do not remove the leading `1/q²` central term. If a combined argument lowered the leading term to `O(q^-3)`, the witness scale would relax from about `q²/2` to about `q³/2`; that is currently aspirational, not evidence. | ordinary research scoping medium/high; formalisation plausibly base `1500–3000`, envelope `2100–4200`, potentially much higher if coprime-action infrastructure is absent | **highest potential payoff, not ready for a proof brief** |
+| **C. Examples close to realisable arithmetic bounds** | Partially supported by one exact data point: `(C5)^3⋊C31` reaches about `90.41%` of its pair-specific arithmetic comparison, while remaining far below uniform τ. | If generalized, Lemma 6′ is nearer sharp than hoped and the arithmetic input is the true boundary; no relaxation of the witness condition follows. | `100–400` script lines plus uncertain mathematical search; no Lean cost | **continue narrowly as a diagnostic**, especially for nonabelian `(5,17)` and `a>1` |
+| **D. Mixed or inconclusive** | **This is the actual outcome.** Scenario A is partially realized, Scenario B is unresolved, and Scenario C has one supporting but non-general data point. | The only exact relaxation currently available is the marginal Scenario-A relaxation above. | bounded scoping round; no immediate Lean cost | **recommended next step** |
 
-### 14.4 Recommendation
+### 14.4 The exact Scenario-A arithmetic consequence
 
-Do **not** schedule a Lean proof brief yet, and do **not** pursue an
-arithmetic-only strengthening as the main route. The exact arithmetic work has
-already answered the uniform-arithmetic question negatively in the worst case.
+The candidate ceiling from §11.6 is
 
-The recommended next step is a bounded ordinary-mathematics scoping round with
-two precisely targeted deliverables:
+```text
+τ₁(q) = (2q^4+5q^3+9q^2+7q+2)/(q^4(q^2+3q+3)),
+```
 
-1. **The nonabelian centraliser-index problem.** Let `M` be an odd-order
-   `r'`-group and let an automorphism of `r`-power order act on it. Determine
-   whether the exponent of a prime `ℓ` in `[M:C_M(φ)]`, when nonzero, is still
-   bounded below by the relevant modular order — or produce a counterexample.
-   This is the exact point at which the strong abelian computation either
-   becomes a structural theorem about Lemma 6′ or dies.
-2. **A narrow nonabelian extremal test.** Use the `(5,17), n=35` case as the
-   first counterexample target. A construction would immediately falsify the
-   strongest action-constraint hope; a rigorous obstruction would greatly
-   strengthen the case for action-aware sharpening. In parallel, examine the
-   `a>1` centre/lower-order regime, since that is now the largest structural
-   loss not exercised by the `(5,31)` example.
+with
 
-Only if the first deliverable produces a clean true theorem should a Lean
-formalisation brief be considered. The first formalisation target would then
-be additive, for example a new `General` module for coprime-action index
-constraints, not an edit to any frozen declaration. A realistic formalisation
-envelope is **2000–5000+ lines**, potentially higher if Burnside-basis or
-coprime-action infrastructure is missing, and it should not be undertaken for
-the marginal uniform arithmetic improvement alone.
+```text
+τ(q)−τ₁(q) = (q+1)^2(q+2)/(2q^4(q^2+3q+3)).
+```
 
-Exact payoff statement: this round does not yet improve Lemma 6′ or τ, does
-not justify a paper edit, and does not identify a ready Lean proof brief. It
-does sharply redirect the search: uniform arithmetic sharpening is mostly a
-dead end, the abelian small-index obstruction is extreme, and the next
-decision hinges on a single well-posed nonabelian coprime-action question.
+Thus the improvement is of order `1/(2q^3)` and the ratio `τ₁(q)/τ(q)` tends
+to `1`; it is not a uniform constant-factor improvement. Nevertheless the
+hypothesis of the sharp theorem would weaken exactly from
+
+```text
+c(q) > τ(q)       to       c(q) > τ₁(q).
+```
+
+For the second-family witness route, the only size-sensitive comparison is
+`1/p > ceiling`. Asymptotically,
+
+```text
+1/τ₁(q) = q²/2 + q/4 − 11/8 + 9/(16q) + O(q^-2),
+```
+
+so the inverse ceiling moves only by a linear amount. A clean exact certified
+relaxation is available already at coefficient `1/8`:
+
+```text
+1/(q²/2+q/8) − τ₁(q)
+  = (2q^4 − 17q^3 − 37q^2 − 15q − 2) /
+      (q^4(4q+1)(q^2+3q+3)),
+```
+
+and after `q=s+13` the numerator is
+
+```text
+2s^4 + 87s^3 + 1328s^2 + 7980s + 13323,
+```
+
+with all coefficients positive. Hence for `q≥13`,
+
+```text
+8p ≤ 4q² + q  ⇒  1/p > τ₁(q).
+```
+
+This would replace the current clean sufficient condition `2p≤q²`. It is a
+genuine but small relaxation: it does not change the `q²` scale, does not
+materially weaken the large-prime-factor theorems used asymptotically, and
+does not close the finite intermediate gap.
+
+Conditional draft wording for the paper, if — and only if — the candidate is
+machine-checked and the reviewer chooses to use it:
+
+> Exact generator counting and the large-centre dichotomy improve the
+> non-normal cyclic-Sylow ceiling from τ(q) to τ₁(q). Consequently the sharp
+> theorem follows whenever c(q) &gt; τ₁(q), and the size condition in the
+> second-family witness criterion can be relaxed from 2p ≤ q² to
+> 8p ≤ 4q² + q for q ≥ 13. This is only a linear relaxation of the witness
+> scale; it does not close the finite intermediate range.
+
+That wording is not in the paper and must not be inserted on the present
+ordinary-mathematics evidence alone.
+
+### 14.5 Lean statement shape and audit cost for Scenario A
+
+If Scenario A is formalised, it should be additive. A suitable core shape is:
+
+```lean
+def tau1 (q : ℕ) : ℚ := ...
+
+theorem psiRatio_le_of_nonnormal_cyclic_sylow_lowAbsorbed ... :
+    psiRatio G ≤ R + (1 - R) * E := ...
+
+theorem psiRatio_le_tau1 ... :
+    psiRatio G ≤ tau1 q := ...
+```
+
+with the same hypotheses as `psiRatio_le_tau`. If it is to feed the sharp
+frontier, a further additive wrapper would mirror `generalQ_sharp_of_tau`:
+
+```lean
+theorem generalQ_sharp_of_tau1 ... (hc : IsConfigMax q c) (htau : tau1 q < c) ...
+```
+
+No frozen declaration needs to change. The likely decomposition is:
+
+1. exact generator-order counting (`150–300` lines), using cyclicity of every
+   Sylow and the fact that a generator-order element lies in exactly one Sylow;
+2. the large-centre collapse and smaller-centre absorption (`150–300` lines);
+3. assembly of the refined central/generator/low terms (`150–250` lines);
+4. `tau1` algebra and endpoint wrapper (`100–150` lines);
+5. optional frontier and witness arithmetic wiring (`150–300` lines).
+
+This gives the cost table in Scenario A. Audit registration would follow the
+gt-brief-12 additive pattern: extend the audit runner's hypothesis set without
+editing frozen audit declarations, regenerate the obligation baseline
+deliberately, extend the fingerprint file, and run the full integrity gate.
+The named-input situation is unchanged unless the witness theorem itself is
+rewired; `tau1` is a definition and proved ceiling, not a new analytic
+hypothesis.
+
+
+### 14.6 Recommendation
+
+Evidence first:
+
+1. Scenario A is no longer speculative. The ordinary proof of the `τ₁`
+   improvement is short, exact, and closely tied to the existing formal proof.
+   It is the only piece that could become a Lean proof brief without further
+   mathematical invention.
+2. Its payoff is genuinely marginal. The improvement is order `1/(2q^3)`, the
+   ratio `τ₁/τ` tends to `1`, and the witness scale changes only linearly in
+   `q`. It would not materially reduce the finite intermediate range or the
+   analytic input.
+3. Scenario B is the only currently visible route to a qualitatively larger
+   improvement, but its key nonabelian theorem is unsettled. Committing
+   thousands of Lean lines before settling that theorem would be premature.
+4. The extremal evidence is mixed rather than negative: the `(5,31)` group is
+   far below τ but close to its exact pair-specific arithmetic comparison.
+
+**Recommendation: do not schedule a Lean proof brief as the immediate next
+step.** The recommended next step is the bounded ordinary-mathematics B+C
+scoping round already described:
+
+- settle or refute the nonabelian centraliser-index exponent obstruction;
+- use `(5,17), n=35` as the first counterexample target;
+- examine one `a>1` example so the centre/lower-order regime is exercised.
+
+If that round fails to produce a usable structural theorem, or if the track
+decides that even marginal sharpening of the existing machine-checked ceiling
+is valuable for its own sake, then Scenario A is a legitimate fallback proof
+brief. Its core calibrated envelope is about `700–1250` lines, rising to
+roughly `900–1700` lines if the frontier and witness comparisons are wired in
+as well. It should not be sold as changing the arithmetic boundary of
+Theorem 8 in any essential way.
+
+Exact payoff statement: this brief has not changed any machine-checked
+endpoint. It has produced a proof-ready ordinary-mathematics improvement from
+`τ` to `τ₁`, exact arithmetic and action-constraint tables, one exact extremal
+group, and a precise identification of the next mathematical bottleneck. It
+does not justify editing the paper yet.
