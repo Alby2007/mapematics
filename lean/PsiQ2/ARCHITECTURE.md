@@ -105,6 +105,12 @@ drop `(q+1)/q⁴`; `General/NonNormalSylowCube.lean` bounds that case by
 `tauCube q`; and `General/SylowIndexSharp.lean` gives the cyclic subgroup of
 index below `q r` from `z₀(q) = ψ(q)/ψ(q²) < c` alone.
 
+The gt-brief-15 modules in this layer serve the theorem for `qᵏ`.
+`General/CyclicDropPow.lean` defines `dropRatio ℓ b = ψ(ℓᵇ⁻¹)/ψ(ℓᵇ)` and
+bounds `ψ(d)/ψ(s)` by it, with the equality case, when a prime `ℓ` divides
+`s/d` and `ℓᵇ ∣ s`; `General/SylowIndexInvSq.lean` gives the cyclic subgroup of
+index below `q r` from the weaker input `1/q² < c`.
+
 `General/HLMArithmetic.lean` is the arithmetic certificate layer of the
 Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
 Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
@@ -383,6 +389,21 @@ maximal configuration value, and `GeneralQ/ConsistencyV5.lean` checks it
 against `main_sharp` at `q = 3`. `GeneralQ/ConjectureV5.lean` proves
 `GeneralQConjecture q`, the statement recorded in `GeneralQ/Main.lean`, for
 every odd prime `q`.
+
+**The theorem for every power of `q` (gt-brief-15).**
+`Parametric/PowExtremal.lean` constructs `C_p ⋊ C_{qᵏ}` for `k ≥ 1`, with its
+`psiRatio` formula and uniqueness, and `Parametric/PowClassification.lean` has
+the two structure theorems for that shape. `GeneralQ/PowConfig.lean` defines
+the configuration maximum `IsPowConfigMax q k c`, proves that it exists and
+that `tauCube q < 1/q² < c`. `GeneralQ/PowAssembly.lean` is a single induction
+proving that a group in scope with `c ≤ ψ′(G)` is extremal, and
+`GeneralQ/PowFrontier.lean` deduces `generalQ_sharp_pow`, the sharp bound and
+equality classification for every odd prime `q` and `k ≥ 1` with no other
+hypothesis on `c`. `GeneralQ/PowConsistency.lean` identifies the maximum at
+`k = 2` with that of `generalQ_sharp`. `GeneralQ/PowNilpotency.lean` proves
+`HlmCorollary2Statement` from the case `k = 1` and must not import any
+`General/HLM*` module, directly or indirectly. Which family attains the
+maximum, and ties, are not addressed for `k ≠ 2`.
 
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
@@ -1018,6 +1039,10 @@ lists. Later briefs extend the chain in the same pattern, each adding a
 `Audit/ObligationAuditGt14.lean` (gt-brief-14) lists that brief's headline
 theorems and defines `#obligation_audit_gt14`, which
 `scripts/obligation_audit.lean` now runs.
+
+`Audit/ObligationAuditGt15.lean` (gt-brief-15) does the same for its headlines
+with `#obligation_audit_gt15`, which `scripts/obligation_audit.lean` now runs
+in place of the gt-brief-14 command.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

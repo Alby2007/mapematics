@@ -24,6 +24,15 @@ import PsiQ2.GeneralQ.EqualityV5
 import PsiQ2.GeneralQ.FrontierV5
 import PsiQ2.GeneralQ.ConjectureV5
 import PsiQ2.GeneralQ.ConsistencyV5
+import PsiQ2.General.CyclicDropPow
+import PsiQ2.General.SylowIndexInvSq
+import PsiQ2.Parametric.PowExtremal
+import PsiQ2.Parametric.PowClassification
+import PsiQ2.GeneralQ.PowConfig
+import PsiQ2.GeneralQ.PowAssembly
+import PsiQ2.GeneralQ.PowFrontier
+import PsiQ2.GeneralQ.PowConsistency
+import PsiQ2.GeneralQ.PowNilpotency
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ

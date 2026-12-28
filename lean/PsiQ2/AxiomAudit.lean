@@ -155,6 +155,8 @@ import PsiQ2.SophieGermain.LowerBound.LinearSieveFF
 import PsiQ2.Audit.ObligationAuditBrief79
 import PsiQ2.SophieGermain.LowerBound.LinearSieveConst
 import PsiQ2.Audit.ObligationAuditBrief80
+import PsiQ2.GeneralQ.PowConsistency
+import PsiQ2.GeneralQ.PowNilpotency
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3746,3 +3748,68 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.isConfigMax_three
 #print axioms PsiQ2.generalQ_sharp_three
 #print axioms PsiQ2.generalQConjecture_holds
+#print axioms PsiQ2.psiC_lt_of_dvd_of_ne
+#print axioms PsiQ2.dropRatio_eq
+#print axioms PsiQ2.dropRatio_pos
+#print axioms PsiQ2.dropRatio_lt_one
+#print axioms PsiQ2.dropRatio_succ_lt
+#print axioms PsiQ2.dropRatio_lt_of_lt
+#print axioms PsiQ2.psiC_div_prime_div_eq_dropRatio
+#print axioms PsiQ2.psiC_div_le_dropRatio
+#print axioms PsiQ2.psiC_div_eq_dropRatio_iff
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_inv_sq
+#print axioms PsiQ2.CyclicPrimePowerConfig.alpha_pow_prime_pow
+#print axioms PsiQ2.CyclicPrimePowerConfig.powAction_gen
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powAction_ker
+#print axioms PsiQ2.CyclicPrimePowerConfig.powP_eq_inl_range
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powP
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powGroup
+#print axioms PsiQ2.CyclicPrimePowerConfig.coprime_card_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.isComplement'_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.pow_inr_mul_inl
+#print axioms PsiQ2.CyclicPrimePowerConfig.pow_inl_mul_inr_mk
+#print axioms PsiQ2.CyclicPrimePowerConfig.mem_centralizerIn_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.centralizerIn_powP_powF_eq_map_ker
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_centralizerIn_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.not_nilpotent_powGroup
+#print axioms PsiQ2.CyclicPrimePowerConfig.psiRatio_powGroup_formula
+#print axioms PsiQ2.semidirect_pow_unique
+#print axioms PsiQ2.semidirect_pow_unique_of_cyclic
+#print axioms PsiQ2.psiRatio_eq_of_isPowExtremalAt
+#print axioms PsiQ2.step4b_extremal_pow
+#print axioms PsiQ2.step4a_eq_pow
+#print axioms PsiQ2.powConfigValue_two
+#print axioms PsiQ2.powConfigValue_one
+#print axioms PsiQ2.psiRatio_eq_powConfigValue
+#print axioms PsiQ2.dropRatio_lt_powConfigValue
+#print axioms PsiQ2.u_lt_powConfigValue
+#print axioms PsiQ2.powConfigValue_antitone_in_prime
+#print axioms PsiQ2.inv_sq_lt_dropRatio
+#print axioms PsiQ2.tauCube_lt_inv_sq
+#print axioms PsiQ2.exists_powConfigMax
+#print axioms PsiQ2.powConfigMax_unique
+#print axioms PsiQ2.dropRatio_lt_powConfigMax
+#print axioms PsiQ2.powConfigMax_chain
+#print axioms PsiQ2.powConfigValue_le_max
+#print axioms PsiQ2.powConfigMax_case3
+#print axioms PsiQ2.largest_prime_factor_prime_and_gt_minFac_pow
+#print axioms PsiQ2.step4_setup_pow
+#print axioms PsiQ2.step4b_squeeze_pow
+#print axioms PsiQ2.step4_pow
+#print axioms PsiQ2.isPowExtremal_of_le_psiRatio
+#print axioms PsiQ2.psiRatio_eq_of_isPowExtremal
+#print axioms PsiQ2.generalQ_sharp_pow
+#print axioms PsiQ2.isPowConfigurationValue_two_iff
+#print axioms PsiQ2.isPowConfigMax_two_iff
+#print axioms PsiQ2.generalQ_bound_of_pow
+#print axioms PsiQ2.sgConfigValue_three_seven
+#print axioms PsiQ2.sgConfigValue_lt_of_five_le
+#print axioms PsiQ2.seven_le_of_three_dvd_pred
+#print axioms PsiQ2.sgConfigValue_three_lt
+#print axioms PsiQ2.isPowConfigMax_three_one
+#print axioms PsiQ2.powConfigMax_one_lt_of_five_le
+#print axioms PsiQ2.nonempty_cyclicAutAction_mulEquiv
+#print axioms PsiQ2.isPowExtremalAt_one_iff
+#print axioms PsiQ2.psiRatio_le_of_odd_of_not_nilpotent
+#print axioms PsiQ2.oddNilpotencyCriterion_of_pow
