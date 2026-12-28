@@ -862,6 +862,7 @@ Sample exact values, including the original scoping examples:
 |---|---|---:|---:|
 | `(5,17)` | `35=5·7` | `5/129` | `0.67291128` |
 | `(5,29)` | `175=5²·7` | `175/22403` | `0.13561552` |
+| `(5,31)` | `125=5³` | `125/13021` | `0.16666453` |
 | `(7,13)` | `5929=7²·11²` | `539/2563411` | `0.00788829` |
 | `(5,7)` | `15625=5^6` | `15625/203450521` | `0.00133333` |
 | `(7,19)` | `77=7·11` | `77/4773` | `0.60521750` |
@@ -1061,3 +1062,280 @@ order — in particular 2975 and 3875 are documented-covered orders — but almo
 all non-vacuous arithmetic lower bounds already lie outside the conservative
 coverage computation, and no example has forced order at most 2000. Since GAP
 is absent locally, Workstream 3 remains hand construction either way.
+
+## 13. Workstream 3: the first exact extremal examples
+
+**Added 2026-12-27 for gt-brief-13.** This is ordinary mathematics plus exact
+independent computation in `scripts/gt_lemma6_extremal_examples.py` and
+`scripts/gt_lemma6_action_index_scan.py`. It is not machine-checked. GAP was
+checked directly and is not installed on the working machine (`gap` is not on
+`PATH`), so catalogue use was unavailable even where the documented
+SmallGroups coverage includes an order.
+
+### 13.1 Why the first `(5,17)` target resists
+
+The pair `(5,17)` was tried first because it has the smallest forced-order
+lower bound. In the τ-regime `n_r<qr=85`, the congruence is `n_r=17k+1` with
+even `k<5`; the only possible values are `35` for `k=2` and `69` for `k=4`.
+But `69=3·23` uses a prime below `q`, so the only arithmetically valid index
+is
+
+```text
+n_17 = 35 = 5·7.
+```
+
+Since `n_17` divides `s=|M|` and `5²` divides `s`,
+
+```text
+lcm(35,25)=175 | s,
+```
+
+so the smallest possible kernel order is `175` and the smallest possible group
+order is `17·175=2975`.
+
+That smallest order is impossible, for an elementary reason. Every group of
+order `175=5²·7` is abelian:
+
+```text
+n_7 | 25 and n_7 ≡ 1 mod 7  ⇒  n_7=1
+  because 1,5,25 ≡ 1,5,4 mod 7;
+
+n_5 | 7 and n_5 ≡ 1 mod 5   ⇒  n_5=1
+  because 1,7 ≡ 1,2 mod 5.
+```
+
+Thus both Sylow subgroups are normal, the group is a direct product of its
+Sylow subgroups, and a group of order `25` is abelian. The two possibilities
+and their automorphism-group orders are:
+
+| `M` | `|Aut M|` | divisible by `17`? |
+|---|---:|---|
+| `C25 × C7` | `20·6=120` | no |
+| `(C5×C5) × C7` | `|GL(2,5)|·6 = 480·6 = 2880` | no |
+
+Hence no group of order `175` admits any automorphism of order `17`, let alone
+one with centraliser index `35`. The exact computation in
+`gt_lemma6_extremal_examples.py` independently prints the same two
+automorphism-order checks.
+
+The obstruction is stronger in the abelian model than a small-order accident.
+At `(5,17)`, the desired index exponents are `j=1` at primes `5` and `7`,
+while
+
+```text
+ord_17(5)=ord_17(7)=ord_17(11)=16,   ord_17(13)=4.
+```
+
+Thus `1<ord_17(ℓ)` for every available prime. By the abelian moved-part
+theorem of §12.4, no abelian kernel — at any order — can have centraliser
+index `35` under a nontrivial `17`-power action. Higher-power actions do not
+help: if the induced automorphism has order `17^b`, the relevant modular order
+`ord_(17^b)(ℓ)` is at least `ord_17(ℓ)`.
+
+What remains open is the nonabelian escape. The coprime decomposition and the
+rank-to-index argument used above are abelian facts. For nonabelian mixed-order
+`M`, the same centraliser-index exponent bound is not established here, and
+GAP is unavailable for a catalogue search. Therefore `(5,17)` is obstructed
+precisely as follows:
+
+1. order `2975` is impossible elementarily;
+2. abelian `M` is impossible at every order;
+3. only a larger nonabelian kernel could possibly work, and that case was not
+   constructively settled in this brief.
+
+This satisfies the brief's failure condition for `(5,17)`: the small-order
+obstruction is exact, and the remaining obstruction is explicitly identified.
+
+### 13.2 An exact group at `(5,31)`, attaining the smallest forced order
+
+The exact action-compatibility scan over **all** arithmetically valid
+τ-regime indices, not merely their smallest representatives, gives a striking
+uniqueness result in the original range:
+
+```text
+pairs: 1104
+arithmetically non-vacuous pairs: 532
+valid tau-regime indices total: 658
+indices passing the abelian necessary exponent bound: 1
+indices with all exponents multiples of the orders: 1
+pairs with any compatible index: 1
+compatible pair: (q,r)=(5,31), n=125=5^3, ord_31(5)=3
+```
+
+This does not rule out nonabelian kernels, but in the abelian prime-order
+model it makes `(5,31)` the unique first example to try. It succeeds exactly.
+
+Let `M=(C5)^3`, identified with the additive group of `F_5^3`, and let
+
+```text
+B = [ [0,0,1],
+      [1,0,4],
+      [0,1,0] ].
+```
+
+This is the companion matrix of `x³+x+4` in the basis `1,x,x²`. Exact matrix
+arithmetic gives
+
+```text
+B^31 = I       and       B^k ≠ I  for 1≤k<31.
+```
+
+Since `31` is prime, `B` has exact order `31`. The computation also verifies
+that every `B^i` with `1≤i≤30` has only the zero fixed vector. Define
+
+```text
+G = M ⋊ C31
+```
+
+with the generator `x` of `C31` acting as `B`. Then
+
+```text
+|G| = 125·31 = 3875.
+```
+
+This is exactly the forced lower bound `31·lcm(125,25)=31·125`, so the example
+attains the smallest order compatible with the congruence and the `q²` divisor
+condition. The construction is genuinely in the Lemma-6′ shape:
+
+- `M` is normal, abelian, and of `31'`-order;
+- `5` is the smallest prime divisor of `|G|`, and `5²` divides `|G|`;
+- the action is nontrivial, so `G` is non-nilpotent;
+- `C31` is non-normal, and direct enumeration gives exactly `125` distinct
+  cyclic order-`31` subgroups;
+- since the action on `M` is fixed-point-free, the complement is
+  self-normalising, so the Burnside centraliser hypothesis
+  `N_G(P)≤C_G(P)` holds.
+
+The exact element-order computation is especially simple. The kernel
+contributes one identity and `124` elements of order `5`. For `(m,x^i)` with
+`i≠0`, the `31`st power has additive vector part
+
+```text
+(I+B+...+B^30)m = 0,
+```
+
+because `(B-I)(I+B+...+B^30)=B^31-I=0` and `B-I` is invertible. Hence every
+element outside the kernel has order exactly `31`. Therefore
+
+```text
+ψ(G) = 1 + 124·5 + 125·30·31
+     = 621 + 116250
+     = 116871.
+```
+
+The cyclic comparison is
+
+```text
+psiC(3875) = psiC(5^3)·psiC(31)
+           = ((5^7+1)/6)·((31^3+1)/32)
+           = 13021·931
+           = 12122551.
+```
+
+Thus the exact extremal value is
+
+```text
+ψ′(G) = ψ(G)/ψ(C_|G|)
+       = 116871/12122551
+       ≈ 0.009640792602151147.
+```
+
+The script independently cross-checks this in two ways:
+
+1. direct enumeration of all `3875` affine group elements gives the order
+   histogram `{1:1, 5:124, 31:3750}` and sum `116871`;
+2. collecting the distinct cyclic subgroups generated by the `3750` outside
+   elements gives exactly `125` subgroups of order `31`;
+3. direct conjugation gives normaliser size `31` for the displayed complement,
+   so the complement is exactly self-normalising.
+
+No primality test is involved here beyond the already-displayed primes; every
+count is exact integer arithmetic.
+
+### 13.3 Comparison with τ and with the realisable arithmetic bounds
+
+At `q=5`,
+
+```text
+τ(5)  = 2263/26875  ≈ 0.0842046511627907,
+τ1(5) = 2137/26875  ≈ 0.07951627906976744.
+```
+
+The example comparisons are exact:
+
+| comparison | exact value | decimal |
+|---|---:|---:|
+| `ψ′(G)/τ(5)` | `3140908125/27433332913` | `0.11449239999240482` |
+| `ψ′(G)/τ1(5)` | `3140908125/25905891487` | `0.12124300476500333` |
+
+Thus this first realisable group is far below the uniform ceilings. That fact
+alone does **not** mean the arithmetic improvements are irrelevant, because
+the correct comparison is the pair-specific arithmetic ceiling rather than
+the uniform τ.
+
+At `(5,31)`, the exact drop optimisation of §12.3 has
+
+```text
+Dmax = 125/psiC(125) = 125/13021 ≈ 0.009599877121572844,
+```
+
+while the uniform proof bound is `E=36/625=0.0576`; exactly,
+
+```text
+Dmax/E = 78125/468756 ≈ 0.16666453336063966.
+```
+
+For this example `a=1`, the centre contains no nonidentity `31`-elements,
+there is no lower-order term, and
+
+```text
+R = W/X = 1/931.
+```
+
+Substituting the exact realisable drop for the uniform `E` in the WS1
+main-term comparison gives the pair-specific arithmetic comparison
+
+```text
+R + (1−R)Dmax
+  = 1/931 + (930/931)(125/13021)
+  = 129271/12122551
+  ≈ 0.010663679616608749.
+```
+
+The actual value is
+
+```text
+ψ′(G) / (R+(1−R)Dmax)
+  = 116871/129271
+  ≈ 0.9040774806414432.
+```
+
+This is close to the pair-specific arithmetic comparison. The decomposition
+explains precisely why it is not equality:
+
+| term | worst arithmetic coefficient | exact group contribution |
+|---|---:|---:|
+| central `31`-term | `R = 13021/12122551` | `R·(ψ(M)/psiC(125)) = 621/12122551` |
+| full-order `31`-term | `(1−R)Dmax = 116250/12122551` | `116250/12122551` |
+| lower-order term | `0` when `a=1` | `0` |
+
+In particular, the full-order generator contribution **exactly attains** the
+realisable arithmetic drop `Dmax`: the centraliser is trivial, so no further
+centraliser-discounting occurs. The only remaining slack in this example is
+the central-term factor `ψ(M)/psiC(125)=621/13021`, reflecting that `M` is
+elementary abelian rather than cyclic.
+
+This is therefore a mixed calibration point, not evidence for a uniform
+answer:
+
+- against τ and τ1 the example is far below the ceiling;
+- against the exact pair-specific arithmetic comparison it is already within
+  a factor about `0.904`;
+- nothing follows for nonabelian kernels, larger `a`, nontrivial central
+  `r`-parts, or other `(q,r)` pairs from this one example.
+
+The uniqueness scan also warns against overgeneralising the abelian picture:
+`(5,31), n=125` is the only τ-regime index in the original range passing the
+abelian exponent obstruction. That is strong evidence that the arithmetic and
+action constraints interact severely, but it is not yet a theorem about the
+full nonabelian Lemma-6′ class.
