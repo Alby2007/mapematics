@@ -1339,3 +1339,145 @@ The uniqueness scan also warns against overgeneralising the abelian picture:
 abelian exponent obstruction. That is strong evidence that the arithmetic and
 action constraints interact severely, but it is not yet a theorem about the
 full nonabelian Lemma-6′ class.
+
+## 14. Workstream 4: decision matrix, costs, and recommendation
+
+**Added 2026-12-27 for gt-brief-13.** This section updates the provisional
+answers of §5. It does not edit the earlier questions; the corrections of §§10
+and 12 are part of the basis for these answers.
+
+### 14.1 Updated answers to Q1–Q5
+
+**Q1 — simultaneous tightness.** The losses in the machine-checked equality
+chain cannot be jointly optimised term by term, but they are jointly
+consistent. The central comparison is a sum of nonnegative terms rather than a
+difference of independently large quantities, and the `(5,31)` example makes
+much of the full-order main-term chain exact: `a=1` eliminates the
+generator-order/low-order distinction; distinct prime-order Sylow subgroups
+intersect trivially; the centraliser in `M` is trivial; and the exact index
+`125=5³` attains the realisable drop for its pair. Thus the rigidity diagnosis
+is confirmed, and the main-term comparison is not evidence of a proof defect.
+What remains slack in that example is identifiable and small: the central term
+carries the noncyclicity factor `ψ(M)/psiC(125)=621/13021`.
+
+**Q2 — dominant structural loss.** There is no single uniformly dominant loss.
+The losses are regime-dependent:
+
+| loss/regime | assessment after exact computation |
+|---|---|
+| uniform substitution `r=q+2` in the `r`-power terms | large whenever the actual `r` is much larger than `q`; at the example, `1/43` versus `1/931` |
+| L2 generator weighting | exactly computable; sometimes nearly sharp (`Dmax/E≈0.9667`), sometimes astronomically small |
+| noncyclicity of `M` and the central term | small in the `(5,31)` example, but structurally important because actions often force noncyclic kernels |
+| lower-order `r`-elements and central `r`-elements | invisible at `a=1`; potentially the most important genuinely group-theoretic loss for larger exponents |
+| L4 intersections | zero for prime-order Sylows, but real for `a>1` |
+| L7 omitted generator-order sum | a real unbounded omission, especially at small centraliser order |
+| Cauchy centraliser discounting | exact in the example because the centraliser is trivial; generally unresolved |
+
+Therefore the earlier description of non-main-term losses as merely
+“peripheral” is too strong. The full-order sum is indeed the main exposed
+comparison, but the uniform treatment of the centre and lower-order
+`r`-elements is also structural, not cosmetic.
+
+**Q3 — exact arithmetic.** The exponent-alignment guess is correct, the
+optimisation over factorisation shapes has been made finite and exact, and the
+first-valid-composite scan is usually but not always optimal. Most importantly,
+the exact worst-case ratio `Dmax/E` can be as large as
+`43610382239/45113770800≈0.96667562` at `(59,257)`. Consequently congruence
+arithmetic alone cannot yield a large uniform constant-factor improvement of
+L2. The distribution is nevertheless highly nonuniform: only 134 of the 1104
+scanned pairs have ratio at least `1/2`, while 461 have ratio below `1/10`.
+
+**Q4 — action constraints.** The abelian obstruction is much stronger than
+the original spot check suggested. Scanning **all** 658 arithmetically valid
+τ-regime indices in the original `(q,r)` range, only one passes the necessary
+abelian exponent bound: `(q,r,n)=(5,31,125)`. Higher-power actions do not
+weaken the obstruction, because `ord_(r^b)(ℓ)≥ord_r(ℓ)`. This is strong
+evidence that Lemma-6′ examples with abelian kernels are exceptional. It is
+not yet evidence about the full class, because the centraliser-index argument
+has not been extended to nonabelian mixed-order kernels.
+
+**Q5 — examples.** `(5,17)` is impossible at its smallest forced order `2975`
+and impossible for every abelian kernel; its unresolved case is larger
+nonabelian kernels. `(5,31)` is realised exactly at the smallest forced order
+`3875` by `(C5)^3⋊C31`. Its exact value is
+
+```text
+ψ′ = 116871/12122551 ≈ 0.009640792602151147,
+```
+
+which is about `11.45%` of `τ(5)` but about `90.41%` of the pair-specific
+arithmetic comparison `R+(1−R)Dmax`. This is the most important calibration:
+the group is far below the uniform ceiling precisely because the uniform
+ceiling ignores `r`, centrality, lower-order absence, and exact congruences;
+it is not far below the arithmetic comparison once those are restored.
+
+### 14.2 Does the scoping document's core claim survive?
+
+Yes in its central rigidity diagnosis, but only after three qualifications:
+
+1. **Central/main-term rigidity: survives.** The full-order comparison is
+   structurally the right place to look, and the exact example shows that
+   several of its constituent inequalities can be simultaneously tight.
+2. **Arithmetic improvement is real but nonuniform: survives quantitatively.**
+   It is often large, but not uniformly large; worst-case pairs are nearly
+   sharp against the proof's uniform bound.
+3. **Action constraints generically exclude small indices: survives only as
+   an abelian-model theorem so far.** The computational evidence is strong,
+   but the nonabelian centraliser-index extension is exactly the missing
+   mathematical theorem.
+
+The original suggestion that improvements are otherwise mostly peripheral does
+**not** survive unchanged. The centre/lower-order `r`-power analysis is a
+major structural issue for `a>1`, and the uniform replacement of the actual
+`r` by `q+2` is a large uniformisation loss in examples such as `(5,31)`.
+
+### 14.3 Decision matrix
+
+The cost bands below are deliberately rough. “Scoping cost” means ordinary
+mathematics, source extraction, and computation in this document series;
+“formalisation cost” is an eventual additive Lean cost if a theorem worth
+formalising emerges. They are not commitments.
+
+| option | what it would do | evidence after WS1–WS3 | rough cost | expected payoff | verdict |
+|---|---|---|---|---|---|
+| **A. arithmetic-only sharpening** | replace the uniform generator drop by congruence/shape-aware arithmetic | exact worst-case ratio can be `0.9667` of the current uniform bound, so no large uniform constant improvement is available | scoping low; formalisation perhaps `500–1000` lines for usable arithmetic interfaces | low as a uniform theorem; moderate as a pair-dependent calculator | **do not prioritise as a standalone route** |
+| **B. action-aware structural sharpening** | use coprime-action/representation constraints and then attack centre/lower-order terms | abelian scan is very strong (`1` compatible index out of `658`), but the key nonabelian centraliser-index theorem is unsettled | scoping medium/high; formalisation plausibly `2000–5000+` lines if finite-group coprime-action machinery is needed | potentially decisive: could show small-index cases force rare arithmetic or strong nonabelian structure | **highest-value mathematical route, but not ready for a proof brief** |
+| **C. continued extremal examples** | construct or computationally search more groups, especially nonabelian `(5,17)` cases | one exact positive example exists and saturates much of the arithmetic main term; `(5,17)` is the critical possible counterexample | `100–400` script lines plus uncertain mathematical search; no Lean cost | high diagnostic value, low theorem value by itself | **continue narrowly as a test of B, not as an end in itself** |
+| **D. stop / no worthwhile step** | accept current τ analysis as finished | premature: the strongest structural question has been isolated but not answered | zero | preserves status quo but leaves a sharp, actionable question open | **not recommended** |
+| **B+C hybrid** | first settle the nonabelian action question while using exact examples as counterexample tests | matches all evidence gathered here | bounded scoping round; no immediate Lean cost | best information-per-cost ratio | **recommended** |
+
+### 14.4 Recommendation
+
+Do **not** schedule a Lean proof brief yet, and do **not** pursue an
+arithmetic-only strengthening as the main route. The exact arithmetic work has
+already answered the uniform-arithmetic question negatively in the worst case.
+
+The recommended next step is a bounded ordinary-mathematics scoping round with
+two precisely targeted deliverables:
+
+1. **The nonabelian centraliser-index problem.** Let `M` be an odd-order
+   `r'`-group and let an automorphism of `r`-power order act on it. Determine
+   whether the exponent of a prime `ℓ` in `[M:C_M(φ)]`, when nonzero, is still
+   bounded below by the relevant modular order — or produce a counterexample.
+   This is the exact point at which the strong abelian computation either
+   becomes a structural theorem about Lemma 6′ or dies.
+2. **A narrow nonabelian extremal test.** Use the `(5,17), n=35` case as the
+   first counterexample target. A construction would immediately falsify the
+   strongest action-constraint hope; a rigorous obstruction would greatly
+   strengthen the case for action-aware sharpening. In parallel, examine the
+   `a>1` centre/lower-order regime, since that is now the largest structural
+   loss not exercised by the `(5,31)` example.
+
+Only if the first deliverable produces a clean true theorem should a Lean
+formalisation brief be considered. The first formalisation target would then
+be additive, for example a new `General` module for coprime-action index
+constraints, not an edit to any frozen declaration. A realistic formalisation
+envelope is **2000–5000+ lines**, potentially higher if Burnside-basis or
+coprime-action infrastructure is missing, and it should not be undertaken for
+the marginal uniform arithmetic improvement alone.
+
+Exact payoff statement: this round does not yet improve Lemma 6′ or τ, does
+not justify a paper edit, and does not identify a ready Lean proof brief. It
+does sharply redirect the search: uniform arithmetic sharpening is mostly a
+dead end, the abelian small-index obstruction is extreme, and the next
+decision hinges on a single well-posed nonabelian coprime-action question.
