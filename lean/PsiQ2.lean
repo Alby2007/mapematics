@@ -22,6 +22,7 @@ import PsiQ2.Parametric.ClassificationV5
 import PsiQ2.GeneralQ.MaximalHypothesesV5
 import PsiQ2.GeneralQ.EqualityV5
 import PsiQ2.GeneralQ.FrontierV5
+import PsiQ2.GeneralQ.ConsistencyV5
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ
