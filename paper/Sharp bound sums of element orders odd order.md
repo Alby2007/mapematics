@@ -10,9 +10,11 @@ Albert Jemmett
 
 ## 1. Introduction
 
-Amiri, Jafarian Amiri and Isaacs \[1\] introduced ψ(G) = Σ<sub>x∈G</sub> o(x) and proved that ψ(G) ≤ ψ(C<sub>n</sub>) for every group G of order n, with equality only for the cyclic group. The normalised quantity ψ′(G) = ψ(G)/ψ(C<sub>n</sub>) has since been used to detect structure. Herzog, Longobardi and Maj showed that ψ′(G) ≤ 7/11 for non-cyclic G \[2\], and found the sharp bound for non-cyclic groups in terms of the smallest prime divisor of the order \[4\]. Tărnăuceanu \[7\] showed that ψ′(G) \> 13/21 forces G to be nilpotent.
+Amiri, Jafarian Amiri and Isaacs \[1\] introduced ψ(G) = Σ<sub>x∈G</sub> o(x) and proved that ψ(G) ≤ ψ(C<sub>n</sub>) for every group G of order n, with equality only for the cyclic group. The normalised quantity ψ′(G) = ψ(G)/ψ(C<sub>n</sub>) has since been used to detect structure. Herzog, Longobardi and Maj showed that ψ′(G) ≤ 7/11 for non-cyclic G \[2\], and found the sharp bound for non-cyclic groups in terms of the smallest prime divisor of the order \[4\]. Tărnăuceanu \[7\] showed that ψ′(G) \> 13/21 forces G to be nilpotent. Iorio and Trombetti \[11\] recently determined all groups with ψ′(G) ≥ 19/43; the non-cyclic ones all have even order.
 
-For groups of odd order, Herzog, Longobardi and Maj \[5\] proved the following. If G is non-cyclic of odd order n = 3m with 3 ∤ m, then ψ′(G) ≤ 85/301, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. They also treat orders divisible by higher powers of the smallest prime, but there the bounds concern all non-cyclic groups and are attained by nilpotent ones: when 9 divides n exactly, the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61. We could not find in the literature a sharp bound for non-nilpotent groups in this situation. This paper gives one for every odd smallest prime q and every power of q that divides the order.
+For groups of odd order, Herzog, Longobardi and Maj \[5\] proved the following. If G is non-cyclic of odd order n = 3m with 3 ∤ m, then ψ′(G) ≤ 85/301, with equality exactly for (C<sub>7</sub> ⋊ C<sub>3</sub>) × C<sub>m₁</sub>. They also treat orders divisible by higher powers of the smallest prime, but there the bounds concern all non-cyclic groups and are attained by nilpotent ones: when 9 divides n exactly, the bound is ψ′(C<sub>3</sub> × C<sub>3</sub>) = 25/61. Buturlakin and Tereshchenko \[10\] found the sharp bound for nonabelian groups. If G is nonabelian of odd order with smallest prime divisor q, then ψ′(G) ≤ (q<sup>6</sup> + q<sup>3</sup> − q<sup>2</sup> + 1)/(q<sup>7</sup> + 1), with equality exactly when G is the direct product of the nonabelian group of order q<sup>3</sup> and exponent q<sup>2</sup> with a cyclic group of order prime to q. These extremal groups are again nilpotent. In another direction, Baniasad Azad and Khosravi \[9, Theorem 1.1\] showed that a group of odd order with ψ′(G) \> 271/3647 is supersolvable.
+
+We could not find in the literature a sharp bound for non-nilpotent groups whose order is divisible by a higher power of the smallest prime. This paper gives one for every odd smallest prime q and every power of q that divides the order.
 
 **The two families.** Let q be an odd prime and let d ≥ 1. The extremal groups come from two families.
 
@@ -353,3 +355,9 @@ This work was carried out with AI systems. Devin agents (Cognition) ran the comp
 7.  M. Tărnăuceanu, A criterion for nilpotency of a finite group by the sum of element orders, arXiv:1903.09744.
 
 8.  The mathlib Community, The Lean mathematical library, Proc. CPP 2020, 367-381.
+
+9.  M. Baniasad Azad and B. Khosravi, On two conjectures about the sum of element orders, Canad. Math. Bull. 65 (2022), 30-38. arXiv:1905.00815.
+
+10.  A. A. Buturlakin and A. F. Tereshchenko, The sum of orders of elements in nonabelian groups of odd order, Sib. Èlektron. Mat. Izv. 18 (2021), 1698-1704, doi:10.33048/semi.2021.18.129.
+
+11.  L. Iorio and M. Trombetti, Finite groups with a large normalized sum of element orders, J. Algebraic Combin. 64 (2026), doi:10.1007/s10801-026-01557-0. arXiv:2601.11253.
