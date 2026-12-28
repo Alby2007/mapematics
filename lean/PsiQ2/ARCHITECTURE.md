@@ -96,6 +96,15 @@ estimate for a small-index cyclic subgroup, with numerical coefficient `K`
 `General/SylowIndexQ.lean` is Step 1″, the widened form of Step 1′ treating
 cyclic subgroups of index below `q r`, used by the v4 hypothesis framework.
 
+The gt-brief-14 modules remove the numerical input on the constant.
+`General/CompatibleSylow.lean` gives an invariant Sylow subgroup compatible
+with a given one; `General/CubeObstruction.lean` shows that each prime
+dividing the centraliser index in the non-normal cyclic Sylow case does so to
+exponent at least three; `General/CubeDrop.lean` turns this into the weighted
+drop `(q+1)/q⁴`; `General/NonNormalSylowCube.lean` bounds that case by
+`tauCube q`; and `General/SylowIndexSharp.lean` gives the cyclic subgroup of
+index below `q r` from `z₀(q) = ψ(q)/ψ(q²) < c` alone.
+
 `General/HLMArithmetic.lean` is the arithmetic certificate layer of the
 Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
 Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
@@ -362,6 +371,16 @@ from a maximal configuration value, the v4 form needing only the additional
 input `tau q < c`. `GeneralQ/Conditional.lean` is the conditional general-`q`
 theorem: apart from the explicitly isolated `SGCondition`, the complete sharp
 bound and equality classification for `11 ≤ q`.
+
+`Parametric/HypothesesV5.lean` and `GeneralQ/MaximalHypothesesV5.lean` are the
+v5 bundle: the numerical input is `z₀(q) < c` with `q ≥ 3`, and both it and
+`tauCube q < z₀(q)` are proved, so a maximal configuration value supplies the
+whole bundle. `Parametric/BoundsV5.lean`, `Parametric/ClassificationV5.lean`
+and `GeneralQ/EqualityV5.lean` are the corresponding bound and equality
+layers. `GeneralQ/FrontierV5.lean` assembles `generalQ_sharp`, the sharp
+theorem for every odd prime `q` with no hypothesis on `c` beyond being the
+maximal configuration value, and `GeneralQ/ConsistencyV5.lean` checks it
+against `main_sharp` at `q = 3`.
 
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration

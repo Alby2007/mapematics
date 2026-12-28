@@ -23,6 +23,18 @@ import PsiQ2.GeneralQ.UnconditionalV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.Explicit
 import PsiQ2.GeneralQ.WitnessArithmetic
+import PsiQ2.General.CompatibleSylow
+import PsiQ2.General.CubeObstruction
+import PsiQ2.General.CubeDrop
+import PsiQ2.General.SylowIndexSharp
+import PsiQ2.General.NonNormalSylowCube
+import PsiQ2.Parametric.HypothesesV5
+import PsiQ2.Parametric.BoundsV5
+import PsiQ2.Parametric.ClassificationV5
+import PsiQ2.GeneralQ.MaximalHypothesesV5
+import PsiQ2.GeneralQ.EqualityV5
+import PsiQ2.GeneralQ.FrontierV5
+import PsiQ2.GeneralQ.ConsistencyV5
 import PsiQ2.Q3.SophieGermainInstance
 import PsiQ2.SophieGermain.Admissibility
 import PsiQ2.SophieGermain.CRT
@@ -3700,3 +3712,35 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.tau_lt_configMax_of_secondFamilyWitness
 #print axioms PsiQ2.generalQ_sharp_of_largeFactorWitness
 #print axioms PsiQ2.generalQ_sharp_of_secondFamilyWitnesses
+#print axioms PsiQ2.isPGroup_maximal_of_sylow_normalizer
+#print axioms PsiQ2.exists_invariant_sylow_compatible
+#print axioms PsiQ2.ordProj_index_fixedPoints_modEq_one
+#print axioms PsiQ2.three_le_of_prime_pow_modEq_one
+#print axioms PsiQ2.centralizerIn_zpowers_index_ordProj_modEq_one
+#print axioms PsiQ2.three_le_factorization_centralizerIn_zpowers_index
+#print axioms PsiQ2.add_one_div_pow_four_anti
+#print axioms PsiQ2.weighted_psiC_ratio_le_cube
+#print axioms PsiQ2.one_lt_z0_mul_sq
+#print axioms PsiQ2.z0_pos
+#print axioms PsiQ2.sq_prod_odd_succ_div_le
+#print axioms PsiQ2.prod_succ_div_le_div
+#print axioms PsiQ2.sq_le_prod_succ_div_mul_psiC
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_z0
+#print axioms PsiQ2.psiRatio_le_of_nonnormal_cyclic_sylow_of_drop
+#print axioms PsiQ2.psiRatio_le_uniform_of_drop
+#print axioms PsiQ2.psiRatio_le_tauCube
+#print axioms PsiQ2.add_two_le_of_odd_primes_lt_of_three_le
+#print axioms PsiQ2.tauCube_lt_z0
+#print axioms PsiQ2.parametric_bound_v5
+#print axioms PsiQ2.step4b_eq_param_v5
+#print axioms PsiQ2.step4_eq_param_v5
+#print axioms PsiQ2.psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v5
+#print axioms PsiQ2.equality_imp_isCyclicPrimePowerExtremalAt_v5
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at_v5
+#print axioms PsiQ2.z0_lt_of_isConfigMax
+#print axioms PsiQ2.configMax_hypotheses_v5
+#print axioms PsiQ2.equality_imp_isGeneralQExtremal_v5
+#print axioms PsiQ2.generalQ_equality_iff_v5
+#print axioms PsiQ2.generalQ_sharp
+#print axioms PsiQ2.isConfigMax_three
+#print axioms PsiQ2.generalQ_sharp_three
