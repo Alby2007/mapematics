@@ -129,6 +129,20 @@ python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief110.txt .lake/psiq2-fi
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief112.txt .lake/psiq2-fingerprint-current.txt --extended
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief113.txt .lake/psiq2-fingerprint-current.txt --extended
 python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_brief116.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief02.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief03.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief04.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief05.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief07.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief12.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief14.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief15.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief16.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief17.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief18.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief19.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief20.txt .lake/psiq2-fingerprint-current.txt --extended
+python3 PsiQ2/fingerprint_check.py PsiQ2/FINGERPRINT_gtbrief21.txt .lake/psiq2-fingerprint-current.txt --extended
 
 echo "== running axiom audit =="
 "$LAKE" env lean PsiQ2/AxiomAudit.lean > .lake/psiq2-axiom-audit.out

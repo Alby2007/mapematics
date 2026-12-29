@@ -700,8 +700,23 @@ The registering brief is the commit that introduced the definition.
 | `AAIStatement` | `General/Statements.lean` | 17 | proved | Amiri–Jafarian Amiri–Isaacs, `ψ(H) ≤ ψ(C_{|H|})` |
 | `Lemma24Statement` | `General/Statements.lean` | 17 | proved | Herzog–Longobardi–Maj, Lemma 2.4 |
 | `Thm31Statement` | `General/Statements.lean` | 17 | proved | Herzog–Longobardi–Maj, Theorem 3.1 |
-| `Thm9Statement` | `General/Statements.lean` | 17 | open | Herzog–Longobardi–Maj, Theorem 9 (`ψ′(G) ≤ f(q)`); no headline theorem assumes it |
+| `Thm9Statement` | `General/Statements.lean` | 17 | proved | Herzog–Longobardi–Maj, Theorem 9 (`ψ′(G) ≤ f(q)`); proved on the group-theory track (`thm9Statement_proved`, gt-brief-07) |
 | `ResidualQ2Statement` | `General/Statements.lean` | 17 | proved | the target proposition of the `ψ′` theorem, proved by `main` |
+| `ClassSizeClaim` | `Quandle/Defs.lean` | gt21 | proved | class-size bound in symmetric and alternating groups of degree at least 26; proved by `h4c` |
+| `Classification` | `Fitting/PsiFit.lean` | gt19 | open | the list of element-order spectra for index at most 14, from GAP; used only by the gt-brief-19 theorems, superseded by the gt-brief-20 proof, which does not need it |
+| `Hlm711Proposition2Statement` | `General/Statements.lean` | gt07 | proved | Herzog-Longobardi-Maj, the groups attaining 7/11 |
+| `Hlm711Theorem1Statement` | `General/Statements.lean` | gt07 | proved | Herzog-Longobardi-Maj, `ψ′ ≤ 7/11` for non-cyclic groups |
+| `Hlm711Theorem3Statement` | `General/Statements.lean` | gt07 | proved | Herzog-Longobardi-Maj, `ψ′ < 1/(q−1)` |
+| `HlmCorollary2Statement` | `General/Statements.lean` | gt04 | proved | odd order and `ψ′ > 85/301` implies nilpotent |
+| `HlmCorollaryBIneqStatement` | `General/Statements.lean` | gt05 | proved | Herzog-Longobardi-Maj, Corollary B, inequalities |
+| `HlmTheoremAQ3Statement` | `General/Statements.lean` | gt03 | proved | Herzog-Longobardi-Maj, Theorem A at `q = 3` |
+| `HlmTheoremAQGt3IneqStatement` | `General/Statements.lean` | gt05 | proved | Herzog-Longobardi-Maj, Theorem A at `q > 3`, inequality |
+| `LiebeckSaxlHypothesis` | `Quandle/Defs.lean` | gt21 | open | Liebeck-Saxl for almost simple groups; published, not formalised; original not read |
+| `PrimitiveCheckHypothesis` | `Quandle/Theorem.lean` | gt21 | open | the GAP check `scripts/quandle/c1.g` |
+| `SecondFamilyWitnessesFrom` | `GeneralQ/WitnessArithmetic.lean` | gt12 | open | large-prime-factor input; no longer needed by the sharp theorem |
+| `SymAltCheckHypothesis` | `Quandle/Theorem.lean` | gt21 | open | the GAP check `scripts/quandle/c2.g` |
+| `Thm9StatementOdd` | `General/Statements.lean` | gt02 | proved | Herzog-Longobardi-Maj, Theorem 9 at odd order |
+| `WhistonHypothesis` | `Quandle/Defs.lean` | gt21 | open | Whiston, weaker form; published, not formalised; original not read |
 
 \* Concluded only by the projections out of the bundle `ChenDistributionInputs`,
 whose fields are the four Chen distribution obligations themselves. In

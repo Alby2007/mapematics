@@ -1,4 +1,10 @@
 import PsiQ2.Equality
+import PsiQ2.General.HLMOddDescent
+import PsiQ2.General.HLMPropositionE
+import PsiQ2.General.HLMCorollary2
+import PsiQ2.General.HLMCorollaryB
+import PsiQ2.General.Thm9Assembly
+import PsiQ2.General.SemidirectLemma24
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q17
@@ -16,6 +22,20 @@ import PsiQ2.Parametric.ClassificationV4
 import PsiQ2.GeneralQ.UnconditionalV4
 import PsiQ2.GeneralQ.Frontier
 import PsiQ2.GeneralQ.Explicit
+import PsiQ2.GeneralQ.WitnessArithmetic
+import PsiQ2.General.CompatibleSylow
+import PsiQ2.General.CubeObstruction
+import PsiQ2.General.CubeDrop
+import PsiQ2.General.SylowIndexSharp
+import PsiQ2.General.NonNormalSylowCube
+import PsiQ2.Parametric.HypothesesV5
+import PsiQ2.Parametric.BoundsV5
+import PsiQ2.Parametric.ClassificationV5
+import PsiQ2.GeneralQ.MaximalHypothesesV5
+import PsiQ2.GeneralQ.EqualityV5
+import PsiQ2.GeneralQ.FrontierV5
+import PsiQ2.GeneralQ.ConsistencyV5
+import PsiQ2.GeneralQ.ConjectureV5
 import PsiQ2.Q3.SophieGermainInstance
 import PsiQ2.SophieGermain.Admissibility
 import PsiQ2.SophieGermain.CRT
@@ -195,6 +215,37 @@ import PsiQ2.SanityChen311
 import PsiQ2.SophieGermain.LowerBound.ChenChain1394
 import PsiQ2.SophieGermain.LowerBound.ChenChain748
 import PsiQ2.SanityChen116
+import PsiQ2.GeneralQ.PowConsistency
+import PsiQ2.GeneralQ.PowNilpotency
+import PsiQ2.GeneralQ.SupersolvableInvSq
+import PsiQ2.GeneralQ.StructureInvSq
+import PsiQ2.General.OrderBijection
+import PsiQ2.General.SmallRankModule
+import PsiQ2.General.ChiefFactor
+import PsiQ2.General.GcdOrderSum
+import PsiQ2.GeneralQ.ThresholdVal
+import PsiQ2.GeneralQ.ThresholdLargeRank
+import PsiQ2.GeneralQ.ThresholdBound
+import PsiQ2.GeneralQ.ThresholdEquality
+import PsiQ2.GeneralQ.ThresholdAttained
+import PsiQ2.GeneralQ.ThresholdThree
+import PsiQ2.GeneralQ.ThresholdTwoMinusOne
+import PsiQ2.Fitting.Metanilpotent
+import PsiQ2.Fitting.PsiFit
+import PsiQ2.Fitting.PermFour
+import PsiQ2.Fitting.PsiFitEquality
+import PsiQ2.Fitting.SolvableCoset
+import PsiQ2.Fitting.CyclicIndex
+import PsiQ2.Fitting.SmallAction
+import PsiQ2.Fitting.SolvableQuotient
+import PsiQ2.Fitting.PsiFitUnconditional
+import PsiQ2.Quandle.Base
+import PsiQ2.Quandle.Faithful
+import PsiQ2.Quandle.Defs
+import PsiQ2.Quandle.Socle
+import PsiQ2.Quandle.Structure
+import PsiQ2.Quandle.Theorem
+import PsiQ2.Quandle.ClassSize
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -367,6 +418,9 @@ import PsiQ2.SanityChen116
 #print axioms PsiQ2.mulAut_conjNormal_apply_eq_self_of_commute_subtype
 #print axioms PsiQ2.thm31_trichotomy
 #print axioms PsiQ2.thm31Statement_proved
+#print axioms PsiQ2.thm9StatementOdd_proved
+#print axioms PsiQ2.hlmTheoremAQ3Statement_proved
+#print axioms PsiQ2.hlmCorollary2Statement_proved
 
 #print axioms PsiQ2.exists_mul_add_pow_one_add
 #print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
@@ -6424,3 +6478,252 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.SanityChen116.sanity_filter_eq
 #print axioms PsiQ2.SanityChen116.sanity_chenCount1394_10
 #print axioms PsiQ2.SanityChen116.sanity_chenCount748_10
+#print axioms PsiQ2.hlmTheoremAQGt3IneqStatement_proved
+#print axioms PsiQ2.hlmCorollaryBIneqStatement_proved
+#print axioms PsiQ2.hlm711_theorem3
+#print axioms PsiQ2.hlm711_theorem1
+#print axioms PsiQ2.hlm711_proposition2
+#print axioms PsiQ2.thm9Statement_proved
+#print axioms PsiQ2.u_prime_one_lt_sgConfigValue
+#print axioms PsiQ2.one_div_lt_u_prime_one
+#print axioms PsiQ2.tau_lt_two_div_sq
+#print axioms PsiQ2.two_div_sq_le_one_div_of_witness_size
+#print axioms PsiQ2.tau_lt_sgConfigValue_of_witness
+#print axioms PsiQ2.tau_lt_configMax_of_secondFamilyWitness
+#print axioms PsiQ2.generalQ_sharp_of_largeFactorWitness
+#print axioms PsiQ2.generalQ_sharp_of_secondFamilyWitnesses
+#print axioms PsiQ2.isPGroup_maximal_of_sylow_normalizer
+#print axioms PsiQ2.exists_invariant_sylow_compatible
+#print axioms PsiQ2.ordProj_index_fixedPoints_modEq_one
+#print axioms PsiQ2.three_le_of_prime_pow_modEq_one
+#print axioms PsiQ2.centralizerIn_zpowers_index_ordProj_modEq_one
+#print axioms PsiQ2.three_le_factorization_centralizerIn_zpowers_index
+#print axioms PsiQ2.add_one_div_pow_four_anti
+#print axioms PsiQ2.weighted_psiC_ratio_le_cube
+#print axioms PsiQ2.one_lt_z0_mul_sq
+#print axioms PsiQ2.z0_pos
+#print axioms PsiQ2.sq_prod_odd_succ_div_le
+#print axioms PsiQ2.prod_succ_div_le_div
+#print axioms PsiQ2.sq_le_prod_succ_div_mul_psiC
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_z0
+#print axioms PsiQ2.psiRatio_le_of_nonnormal_cyclic_sylow_of_drop
+#print axioms PsiQ2.psiRatio_le_uniform_of_drop
+#print axioms PsiQ2.psiRatio_le_tauCube
+#print axioms PsiQ2.add_two_le_of_odd_primes_lt_of_three_le
+#print axioms PsiQ2.tauCube_lt_z0
+#print axioms PsiQ2.parametric_bound_v5
+#print axioms PsiQ2.step4b_eq_param_v5
+#print axioms PsiQ2.step4_eq_param_v5
+#print axioms PsiQ2.psiRatio_eq_of_isCyclicPrimePowerExtremalAt_v5
+#print axioms PsiQ2.equality_imp_isCyclicPrimePowerExtremalAt_v5
+#print axioms PsiQ2.cyclicPrimePower_equality_iff_at_v5
+#print axioms PsiQ2.z0_lt_of_isConfigMax
+#print axioms PsiQ2.configMax_hypotheses_v5
+#print axioms PsiQ2.equality_imp_isGeneralQExtremal_v5
+#print axioms PsiQ2.generalQ_equality_iff_v5
+#print axioms PsiQ2.generalQ_sharp
+#print axioms PsiQ2.isConfigMax_three
+#print axioms PsiQ2.generalQ_sharp_three
+#print axioms PsiQ2.generalQConjecture_holds
+#print axioms PsiQ2.psiC_lt_of_dvd_of_ne
+#print axioms PsiQ2.dropRatio_eq
+#print axioms PsiQ2.dropRatio_pos
+#print axioms PsiQ2.dropRatio_lt_one
+#print axioms PsiQ2.dropRatio_succ_lt
+#print axioms PsiQ2.dropRatio_lt_of_lt
+#print axioms PsiQ2.psiC_div_prime_div_eq_dropRatio
+#print axioms PsiQ2.psiC_div_le_dropRatio
+#print axioms PsiQ2.psiC_div_eq_dropRatio_iff
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_inv_sq
+#print axioms PsiQ2.CyclicPrimePowerConfig.alpha_pow_prime_pow
+#print axioms PsiQ2.CyclicPrimePowerConfig.powAction_gen
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powAction_ker
+#print axioms PsiQ2.CyclicPrimePowerConfig.powP_eq_inl_range
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powP
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_powGroup
+#print axioms PsiQ2.CyclicPrimePowerConfig.coprime_card_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.pow_inr_mul_inl
+#print axioms PsiQ2.CyclicPrimePowerConfig.pow_inl_mul_inr_mk
+#print axioms PsiQ2.CyclicPrimePowerConfig.mem_centralizerIn_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.centralizerIn_powP_powF_eq_map_ker
+#print axioms PsiQ2.CyclicPrimePowerConfig.card_centralizerIn_powP_powF
+#print axioms PsiQ2.CyclicPrimePowerConfig.not_nilpotent_powGroup
+#print axioms PsiQ2.CyclicPrimePowerConfig.psiRatio_powGroup_formula
+#print axioms PsiQ2.semidirect_pow_unique
+#print axioms PsiQ2.semidirect_pow_unique_of_cyclic
+#print axioms PsiQ2.psiRatio_eq_of_isPowExtremalAt
+#print axioms PsiQ2.step4b_extremal_pow
+#print axioms PsiQ2.step4a_eq_pow
+#print axioms PsiQ2.powConfigValue_two
+#print axioms PsiQ2.powConfigValue_one
+#print axioms PsiQ2.psiRatio_eq_powConfigValue
+#print axioms PsiQ2.dropRatio_lt_powConfigValue
+#print axioms PsiQ2.u_lt_powConfigValue
+#print axioms PsiQ2.powConfigValue_antitone_in_prime
+#print axioms PsiQ2.inv_sq_lt_dropRatio
+#print axioms PsiQ2.tauCube_lt_inv_sq
+#print axioms PsiQ2.exists_powConfigMax
+#print axioms PsiQ2.powConfigMax_unique
+#print axioms PsiQ2.dropRatio_lt_powConfigMax
+#print axioms PsiQ2.powConfigMax_chain
+#print axioms PsiQ2.powConfigValue_le_max
+#print axioms PsiQ2.powConfigMax_case3
+#print axioms PsiQ2.largest_prime_factor_prime_and_gt_minFac_pow
+#print axioms PsiQ2.step4_setup_pow
+#print axioms PsiQ2.step4b_squeeze_pow
+#print axioms PsiQ2.step4_pow
+#print axioms PsiQ2.isPowExtremal_of_le_psiRatio
+#print axioms PsiQ2.psiRatio_eq_of_isPowExtremal
+#print axioms PsiQ2.generalQ_sharp_pow
+#print axioms PsiQ2.isPowConfigurationValue_two_iff
+#print axioms PsiQ2.isPowConfigMax_two_iff
+#print axioms PsiQ2.generalQ_bound_of_pow
+#print axioms PsiQ2.sgConfigValue_three_seven
+#print axioms PsiQ2.sgConfigValue_lt_of_five_le
+#print axioms PsiQ2.seven_le_of_three_dvd_pred
+#print axioms PsiQ2.sgConfigValue_three_lt
+#print axioms PsiQ2.isPowConfigMax_three_one
+#print axioms PsiQ2.powConfigMax_one_lt_of_five_le
+#print axioms PsiQ2.nonempty_cyclicAutAction_mulEquiv
+#print axioms PsiQ2.isPowExtremalAt_one_iff
+#print axioms PsiQ2.psiRatio_le_of_odd_of_not_nilpotent
+#print axioms PsiQ2.oddNilpotencyCriterion_of_pow
+#print axioms PsiQ2.IsSupersolvable.of_mulEquiv
+#print axioms PsiQ2.IsSupersolvable.of_quotient
+#print axioms PsiQ2.IsSupersolvable.of_isCyclic
+#print axioms PsiQ2.IsSupersolvable.of_isNilpotent
+#print axioms PsiQ2.commutator_sup_zpowers_le
+#print axioms PsiQ2.IsSupersolvable.isSolvable
+#print axioms PsiQ2.IsSupersolvable.exists_normal_zpowers
+#print axioms PsiQ2.not_isSupersolvable_alternatingGroup_four
+#print axioms PsiQ2.sq_lt_prod_succ_div_mul_psiC
+#print axioms PsiQ2.exists_zpowers_index_lt_sq_mul_prod
+#print axioms PsiQ2.exists_zpowers_index_lt_q_mul_of_inv_sq_le
+#print axioms PsiQ2.exists_zpowers_index_le_sq_of_isPGroup
+#print axioms PsiQ2.maxPrimeFac_prime_and_gt_minFac_of_not_isPGroup
+#print axioms PsiQ2.exists_zpowers_index_eq_in_sylow
+#print axioms PsiQ2.exists_normal_sylow_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.exists_complement_inv_sq_le_psiRatio
+#print axioms PsiQ2.mem_zpowers_mul_of_commute_of_coprime
+#print axioms PsiQ2.IsSupersolvable.of_primeIndexCase3
+#print axioms PsiQ2.isSupersolvable_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.index_zpowers_mulEquiv
+#print axioms PsiQ2.PrimeIndexCase3.map_mulEquiv
+#print axioms PsiQ2.IsTerminalShape.of_mulEquiv
+#print axioms PsiQ2.HasInvSqStructure.of_isTerminalShape
+#print axioms PsiQ2.HasInvSqStructure.of_complement
+#print axioms PsiQ2.hasInvSqStructure_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.structure_of_inv_sq_le_psiRatio
+#print axioms PsiQ2.exists_normal_pow_eq_one
+#print axioms PsiQ2.orderOf_eq_of_not_mul_dvd
+#print axioms PsiQ2.eq_of_not_mul_dvd_orderOf
+#print axioms PsiQ2.exists_equiv_orderOf_dvd
+#print axioms PsiQ2.exists_equiv_sum_orderOf_le
+#print axioms PsiQ2.sum_orderOf_cyclic
+#print axioms PsiQ2.sum_orderOf_le_sum_divisors
+#print axioms PsiQ2.eq_one_of_dvd_of_lt_primes
+#print axioms PsiQ2.linearIndependent_of_annihilators
+#print axioms PsiQ2.mem_actionAlgebra
+#print axioms PsiQ2.isMulCommutative_actionAlgebra
+#print axioms PsiQ2.conj_mem_actionAlgebra
+#print axioms PsiQ2.conjActionAlgebra_apply
+#print axioms PsiQ2.isField_actionAlgebra
+#print axioms PsiQ2.finrank_actionAlgebra_le
+#print axioms PsiQ2.commute_of_normal_abelian
+#print axioms PsiQ2.mul_comm_of_faithful_irreducible
+#print axioms PsiQ2.exists_algebraMap_eq_of_pow_card_eq
+#print axioms PsiQ2.exists_prime_of_hom_not_mem_base
+#print axioms PsiQ2.exists_prime_dvd_card_not_dvd_card_sub_one
+#print axioms PsiQ2.isNoncyclicChief_id
+#print axioms PsiQ2.exists_isNoncyclicChief
+#print axioms PsiQ2.IsNoncyclicChief.card_eq_mul
+#print axioms PsiQ2.IsNoncyclicChief.orderOf_dvd
+#print axioms PsiQ2.IsNoncyclicChief.orderOf_dvd_of_fixedPointFree
+#print axioms PsiQ2.small_rank_mulAut_aux
+#print axioms PsiQ2.small_rank_mulAut
+#print axioms PsiQ2.eq_one_of_fixed_of_irreducible
+#print axioms PsiQ2.card_modEq_card_fixed
+#print axioms PsiQ2.exists_card_fixed_eq
+#print axioms PsiQ2.prime_dvd_card_of_fixedPointFree
+#print axioms PsiQ2.chiefAction_apply
+#print axioms PsiQ2.chiefAction_eq_self_iff
+#print axioms PsiQ2.IsNoncyclicChief.irreducible
+#print axioms PsiQ2.gcdSum_mul
+#print axioms PsiQ2.gcdSum_mul_right
+#print axioms PsiQ2.gcdSum_of_dvd
+#print axioms PsiQ2.gcdSum_le
+#print axioms PsiQ2.gcdSum_split
+#print axioms PsiQ2.gcdSum_prime_pow
+#print axioms PsiQ2.psiC_prime_pow_eq_div
+#print axioms PsiQ2.gcdSum_succ_sub
+#print axioms PsiQ2.gcdSum_prime_pow_div_lt
+#print axioms PsiQ2.sum_gcd_orderOf_le
+#print axioms PsiQ2.gcd_sub_gcd_mono
+#print axioms PsiQ2.sum_gcd_sub_gcd_le
+#print axioms PsiQ2.psi_le_gcdSum
+#print axioms PsiQ2.psiRatio_lt_of_orderOf_dvd
+#print axioms PsiQ2.drop_pos_le
+#print axioms PsiQ2.thresholdVal_eq
+#print axioms PsiQ2.truncated_ratio_le
+#print axioms PsiQ2.thresholdVal_succ_lt
+#print axioms PsiQ2.thresholdVal_le_of_le
+#print axioms PsiQ2.one_div_pow_lt_thresholdVal
+#print axioms PsiQ2.thresholdVal_le
+#print axioms PsiQ2.thresholdVal_le_two_div
+#print axioms PsiQ2.exists_isThresholdPair_of_five_le
+#print axioms PsiQ2.isThresholdPair_five_three
+#print axioms PsiQ2.thresholdVal_five_two_three
+#print axioms PsiQ2.exists_isThresholdMax
+#print axioms PsiQ2.IsNoncyclicChief.exists_card_split
+#print axioms PsiQ2.dvd_of_not_pow_succ_dvd
+#print axioms PsiQ2.order_thirteen_of_card_twentySeven
+#print axioms PsiQ2.thirteen_dvd_card_of_irreducible
+#print axioms PsiQ2.psiRatio_lt_of_chief_three_three
+#print axioms PsiQ2.succ_div_pow_anti
+#print axioms PsiQ2.psiRatio_lt_of_large_rank
+#print axioms PsiQ2.psi_eq_sum_gcd_add
+#print axioms PsiQ2.IsNoncyclicChief.small_rank
+#print axioms PsiQ2.IsNoncyclicChief.psi_le
+#print axioms PsiQ2.psiRatio_le_of_small_rank
+#print axioms PsiQ2.psiRatio_le_of_not_isSupersolvable
+#print axioms PsiQ2.orderOf_conjNormal_eq
+#print axioms PsiQ2.eq_one_of_commute_of_not_mem_centralizer
+#print axioms PsiQ2.psi_of_pow_eq_one
+#print axioms PsiQ2.IsThresholdGroup.psiRatio_eq
+#print axioms PsiQ2.exists_normal_of_card_pow_le
+#print axioms PsiQ2.IsNoncyclicChief.numerics_of_eq
+#print axioms PsiQ2.IsNoncyclicChief.isThresholdGroup_of_eq
+#print axioms PsiQ2.supersolvable_threshold
+#print axioms PsiQ2.isSupersolvable_of_threshold_lt
+#print axioms PsiQ2.IsSupersolvable.isCyclic_of_minimal
+#print axioms PsiQ2.IsThresholdGroup.not_isSupersolvable
+#print axioms PsiQ2.isThresholdGroup_semidirectProduct
+#print axioms PsiQ2.isSolvable_semidirectProduct
+#print axioms PsiQ2.unitsMulAut_injective
+#print axioms PsiQ2.exists_isThresholdGroup
+#print axioms PsiQ2.exists_threshold_attained
+#print axioms PsiQ2.dvd_pow_orderOf_sub_one
+#print axioms PsiQ2.thresholdVal_lt_of_ne_five_three
+#print axioms PsiQ2.isThresholdMax_three
+#print axioms PsiQ2.supersolvable_threshold_three
+#print axioms PsiQ2.thresholdVal_lt_of_ne_two_mul_sub_one
+#print axioms PsiQ2.isThresholdMax_two_mul_sub_one
+#print axioms PsiQ2.supersolvable_threshold_two_mul_sub_one
+#print axioms PsiQ2.Fitting.metanilpotent_of_quotient_cyclic
+#print axioms PsiQ2.Fitting.psi_le
+#print axioms PsiQ2.Fitting.nonempty_mulEquiv_perm_four
+#print axioms PsiQ2.metanilpotent_of_psi
+#print axioms PsiQ2.not_metanilpotent_perm_four_prod
+#print axioms PsiQ2.psi_perm_four_prod
+#print axioms PsiQ2.mulEquiv_perm_four_prod_of_psi
+#print axioms PsiQ2.Fitting.sum_fiber_le_of_isSolvable
+#print axioms PsiQ2.isSolvable_of_cyclic_index_le_eleven
+#print axioms PsiQ2.exists_surjective_perm_four
+#print axioms PsiQ2.metanilpotent_of_lt_psi
+#print axioms PsiQ2.mulEquiv_perm_four_prod_of_le_psi
+#print axioms PsiQ2.Quandle.connected_quandle_bound
+#print axioms PsiQ2.Quandle.quandle_theorem
+#print axioms PsiQ2.Quandle.class_bound
+#print axioms PsiQ2.Quandle.h4c
+#print axioms PsiQ2.Quandle.simple_structure

@@ -1,0 +1,233 @@
+Syntax warning: Unbound global variable in c1.g:27
+      s:=Number(orb,x->x*z<>z*x);
+                         ^
+Syntax warning: Unbound global variable in c1.g:27
+      s:=Number(orb,x->x*z<>z*x);
+                            ^
+G 5,4 |G|=60 classes=4
+EQ deg=5 id=5 |G|=120 S5 n=10 s=6 ord=2 sym_type=S5:[ 1, 1, 1, 2 ]
+G 5,5 |G|=120 classes=3
+G 6,1 |G|=60 classes=4
+EQ deg=6 id=2 |G|=120 S5 n=10 s=6 ord=2 sym_type=S5:[ 1, 1, 1, 2 ]
+G 6,2 |G|=120 classes=3
+G 6,3 |G|=360 classes=3
+EQ deg=6 id=4 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 1, 1, 1, 1, 2 ]
+EQ deg=6 id=4 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 2, 2, 2 ]
+G 6,4 |G|=720 classes=2
+G 7,5 |G|=168 classes=4
+G 7,6 |G|=2520 classes=0
+EQ deg=7 id=7 |G|=5040 S7 n=21 s=10 ord=2 sym_type=S7:[ 1, 1, 1, 1, 1, 2 ]
+G 7,7 |G|=5040 classes=1
+G 8,4 |G|=168 classes=4
+G 8,5 |G|=336 classes=3
+G 8,6 |G|=20160 classes=0
+EQ deg=8 id=7 |G|=40320 S8 n=28 s=12 ord=2 sym_type=S8:[ 1, 1, 1, 1, 1, 1, 2 ]
+G 8,7 |G|=40320 classes=1
+G 9,8 |G|=504 classes=0
+G 9,9 |G|=1512 classes=0
+G 9,10 |G|=181440 classes=0
+EQ deg=9 id=11 |G|=362880 S9 n=36 s=14 ord=2 sym_type=S9:[ 1, 1, 1, 1, 1, 1, 1, 2 ]
+G 9,11 |G|=362880 classes=1
+G 10,1 |G|=60 classes=4
+EQ deg=10 id=2 |G|=120 S5 n=10 s=6 ord=2 sym_type=S5:[ 1, 1, 1, 2 ]
+G 10,2 |G|=120 classes=3
+G 10,3 |G|=360 classes=3
+G 10,4 |G|=720 classes=1
+EQ deg=10 id=5 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 1, 1, 1, 1, 2 ]
+EQ deg=10 id=5 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 2, 2, 2 ]
+G 10,5 |G|=720 classes=2
+G 10,6 |G|=720 classes=0
+G 10,8 |G|=1814400 classes=0
+EQ deg=10 id=9 |G|=3628800 S10 n=45 s=16 ord=2 sym_type=S10:[ 1, 1, 1, 1, 1, 1, 1, 1, 2 ]
+G 10,9 |G|=3628800 classes=1
+G 11,5 |G|=660 classes=0
+G 11,6 |G|=7920 classes=0
+G 11,7 |G|=19958400 classes=0
+G 11,8 |G|=39916800 classes=0
+G 12,1 |G|=7920 classes=0
+G 12,2 |G|=95040 classes=0
+G 12,3 |G|=660 classes=0
+G 12,4 |G|=1320 classes=0
+G 12,5 |G|=239500800 classes=0
+G 12,6 |G|=479001600 classes=0
+G 13,7 |G|=5616 classes=0
+SKIP natural alt/sym 13,8
+SKIP natural alt/sym 13,9
+G 14,1 |G|=1092 classes=0
+G 14,2 |G|=2184 classes=0
+SKIP natural alt/sym 14,3
+SKIP natural alt/sym 14,4
+G 15,1 |G|=2520 classes=0
+G 15,2 |G|=360 classes=3
+EQ deg=15 id=3 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 1, 1, 1, 1, 2 ]
+EQ deg=15 id=3 |G|=720 S6 n=15 s=8 ord=2 sym_type=S6:[ 2, 2, 2 ]
+G 15,3 |G|=720 classes=2
+G 15,4 |G|=20160 classes=0
+SKIP natural alt/sym 15,5
+SKIP natural alt/sym 15,6
+SKIP natural alt/sym 16,21
+SKIP natural alt/sym 16,22
+G 17,6 |G|=4080 classes=0
+G 17,7 |G|=8160 classes=0
+G 17,8 |G|=16320 classes=0
+SKIP natural alt/sym 17,9
+SKIP natural alt/sym 17,10
+G 18,1 |G|=2448 classes=0
+G 18,2 |G|=4896 classes=0
+SKIP natural alt/sym 18,3
+SKIP natural alt/sym 18,4
+SKIP natural alt/sym 19,7
+SKIP natural alt/sym 19,8
+G 20,1 |G|=3420 classes=0
+G 20,2 |G|=6840 classes=0
+SKIP natural alt/sym 20,3
+SKIP natural alt/sym 20,4
+G 21,1 |G|=336 classes=3
+G 21,2 |G|=2520 classes=0
+EQ deg=21 id=3 |G|=5040 S7 n=21 s=10 ord=2 sym_type=S7:[ 1, 1, 1, 1, 1, 2 ]
+G 21,3 |G|=5040 classes=1
+G 21,4 |G|=20160 classes=0
+G 21,5 |G|=40320 classes=0
+G 21,6 |G|=60480 classes=0
+SKIP natural alt/sym 21,8
+SKIP natural alt/sym 21,9
+G 22,1 |G|=443520 classes=0
+G 22,2 |G|=887040 classes=0
+SKIP natural alt/sym 22,3
+SKIP natural alt/sym 22,4
+G 23,5 |G|=10200960 classes=0
+SKIP natural alt/sym 23,6
+SKIP natural alt/sym 23,7
+G 24,1 |G|=244823040 classes=0
+G 24,2 |G|=6072 classes=0
+G 24,3 |G|=12144 classes=0
+SKIP natural alt/sym 24,4
+SKIP natural alt/sym 24,5
+SKIP natural alt/sym 25,27
+SKIP natural alt/sym 25,28
+G 26,1 |G|=7800 classes=0
+G 26,2 |G|=15600 classes=0
+G 26,3 |G|=15600 classes=0
+G 26,4 |G|=15600 classes=0
+SKIP natural alt/sym 26,6
+SKIP natural alt/sym 26,7
+G 27,12 |G|=25920 classes=3
+G 27,13 |G|=51840 classes=1
+SKIP natural alt/sym 27,14
+SKIP natural alt/sym 27,15
+G 28,1 |G|=336 classes=3
+G 28,2 |G|=504 classes=0
+G 28,3 |G|=1512 classes=0
+G 28,4 |G|=6048 classes=0
+G 28,5 |G|=12096 classes=0
+G 28,6 |G|=1451520 classes=0
+G 28,7 |G|=20160 classes=0
+EQ deg=28 id=8 |G|=40320 S8 n=28 s=12 ord=2 sym_type=S8:[ 1, 1, 1, 1, 1, 1, 2 ]
+G 28,8 |G|=40320 classes=1
+G 28,9 |G|=9828 classes=0
+G 28,10 |G|=19656 classes=0
+G 28,11 |G|=29484 classes=0
+G 28,12 |G|=58968 classes=0
+SKIP natural alt/sym 28,13
+SKIP natural alt/sym 28,14
+SKIP natural alt/sym 29,7
+SKIP natural alt/sym 29,8
+G 30,1 |G|=12180 classes=0
+G 30,2 |G|=24360 classes=0
+SKIP natural alt/sym 30,3
+SKIP natural alt/sym 30,4
+G 31,9 |G|=372000 classes=0
+G 31,10 |G|=9999360 classes=0
+SKIP natural alt/sym 31,11
+SKIP natural alt/sym 31,12
+G 32,4 |G|=14880 classes=0
+G 32,5 |G|=29760 classes=0
+SKIP natural alt/sym 32,6
+SKIP natural alt/sym 32,7
+G 33,1 |G|=32736 classes=0
+G 33,2 |G|=163680 classes=0
+SKIP natural alt/sym 33,3
+SKIP natural alt/sym 33,4
+SKIP natural alt/sym 34,1
+SKIP natural alt/sym 34,2
+G 35,1 |G|=20160 classes=0
+EQ deg=35 id=2 |G|=40320 S8 n=28 s=12 ord=2 sym_type=S8:[ 1, 1, 1, 1, 1, 1, 2 ]
+G 35,2 |G|=40320 classes=1
+G 35,3 |G|=2520 classes=0
+EQ deg=35 id=4 |G|=5040 S7 n=21 s=10 ord=2 sym_type=S7:[ 1, 1, 1, 1, 1, 2 ]
+G 35,4 |G|=5040 classes=1
+SKIP natural alt/sym 35,5
+SKIP natural alt/sym 35,6
+G 36,1 |G|=504 classes=0
+G 36,2 |G|=1512 classes=0
+G 36,3 |G|=720 classes=0
+G 36,4 |G|=720 classes=1
+G 36,6 |G|=6048 classes=0
+G 36,7 |G|=12096 classes=0
+G 36,8 |G|=25920 classes=3
+G 36,9 |G|=51840 classes=1
+G 36,10 |G|=1451520 classes=0
+G 36,11 |G|=181440 classes=0
+EQ deg=36 id=12 |G|=362880 S9 n=36 s=14 ord=2 sym_type=S9:[ 1, 1, 1, 1, 1, 1, 1, 2 ]
+G 36,12 |G|=362880 classes=1
+SKIP natural alt/sym 36,21
+SKIP natural alt/sym 36,22
+SKIP natural alt/sym 37,10
+SKIP natural alt/sym 37,11
+G 38,1 |G|=25308 classes=0
+G 38,2 |G|=50616 classes=0
+SKIP natural alt/sym 38,3
+SKIP natural alt/sym 38,4
+SKIP natural alt/sym 39,1
+SKIP natural alt/sym 39,2
+G 40,1 |G|=25920 classes=3
+G 40,2 |G|=51840 classes=1
+G 40,3 |G|=25920 classes=3
+G 40,4 |G|=51840 classes=1
+G 40,5 |G|=6065280 classes=0
+G 40,6 |G|=12130560 classes=0
+SKIP natural alt/sym 40,7
+SKIP natural alt/sym 40,8
+SKIP natural alt/sym 41,9
+SKIP natural alt/sym 41,10
+G 42,1 |G|=34440 classes=0
+G 42,2 |G|=68880 classes=0
+SKIP natural alt/sym 42,3
+SKIP natural alt/sym 42,4
+SKIP natural alt/sym 43,9
+SKIP natural alt/sym 43,10
+G 44,1 |G|=39732 classes=0
+G 44,2 |G|=79464 classes=0
+SKIP natural alt/sym 44,3
+SKIP natural alt/sym 44,4
+G 45,1 |G|=720 classes=1
+G 45,2 |G|=720 classes=0
+G 45,4 |G|=25920 classes=3
+G 45,5 |G|=51840 classes=1
+G 45,6 |G|=1814400 classes=0
+EQ deg=45 id=7 |G|=3628800 S10 n=45 s=16 ord=2 sym_type=S10:[ 1, 1, 1, 1, 1, 1, 1, 1, 2 ]
+G 45,7 |G|=3628800 classes=1
+SKIP natural alt/sym 45,8
+SKIP natural alt/sym 45,9
+SKIP natural alt/sym 46,1
+SKIP natural alt/sym 46,2
+SKIP natural alt/sym 47,5
+SKIP natural alt/sym 47,6
+G 48,1 |G|=51888 classes=0
+G 48,2 |G|=103776 classes=0
+SKIP natural alt/sym 48,3
+SKIP natural alt/sym 48,4
+SKIP natural alt/sym 49,39
+SKIP natural alt/sym 49,40
+G 50,1 |G|=126000 classes=0
+G 50,2 |G|=252000 classes=0
+G 50,3 |G|=58800 classes=0
+G 50,4 |G|=117600 classes=0
+G 50,5 |G|=117600 classes=0
+G 50,6 |G|=117600 classes=0
+SKIP natural alt/sym 50,8
+SKIP natural alt/sym 50,9
+SKIP natural alt/sym 51,1
+SKIP natural alt/sym 51,2
+TOTAL library=403 almostsimple_cyclic=128 classes=86 skippedNatural=78 equalities=19 violations=0 failures=0
+C1DONE

@@ -1,8 +1,11 @@
-// Export "paper/Sophie Germain primes and the arithmetic input.md" to docx.
-// Handles headings, paragraphs, blockquotes, bullet lists, tables, bold,
-// italic, inline code and <sub>/<sup> tags.  Uses only the already-installed
-// docx package.  Does not share code with export_docx.js (which is hard-wired
-// to paper/report.md and left unchanged).
+// Export a paper markdown source to docx.  The paper is selected by the
+// first command-line argument, defaulting to the Sophie Germain paper:
+//   node paper/export_docx_sg.js
+//   node paper/export_docx_sg.js "Sharp bound sums of element orders odd order"
+// Handles headings, paragraphs, blockquotes, bullet lists, tables, embedded
+// PNG images, bold, italic, inline code and <sub>/<sup> tags.  Uses only the
+// already-installed docx package.  Does not share code with export_docx.js
+// (which is hard-wired to paper/report.md and left unchanged).
 //
 // The output format follows the circulated versions of the paper (the
 // "… input N.docx" series): Cambria throughout at 11pt, A4 with 1-inch
@@ -14,14 +17,63 @@ const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow,
   TableCell, WidthType, AlignmentType, Footer, PageNumber, BorderStyle,
-  LineRuleType,
+  LineRuleType, ImageRun,
 } = require('docx');
 
 const FONT = 'Cambria';
+// Images are sized in pixels at 96 dpi; the text column is 6.27 inches wide,
+// and a small inset gives a maximum embedded width of 6.0 inches.
+const IMAGE_MAX_WIDTH_PX = 6.0 * 96;
 
-// Unescape the markdown escapes used in the source: \|  \[  \]
+// Read the PNG dimensions directly from the fixed-width IHDR header.  The
+// width and height are big-endian uint32s at byte offsets 16 and 20.
+function pngDimensions(data, imagePath) {
+  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (data.length < 24 || signature.some((byte, index) => data[index] !== byte)
+      || data.toString('ascii', 12, 16) !== 'IHDR') {
+    throw new Error(`${imagePath} is not a PNG file`);
+  }
+  const width = data.readUInt32BE(16);
+  const height = data.readUInt32BE(20);
+  if (!width || !height) throw new Error(`${imagePath} has invalid PNG dimensions`);
+  return { width, height };
+}
+
+function imageTransformation(data, imagePath) {
+  const natural = pngDimensions(data, imagePath);
+  if (natural.width <= IMAGE_MAX_WIDTH_PX) return natural;
+  return {
+    width: IMAGE_MAX_WIDTH_PX,
+    height: Math.max(1, Math.round(natural.height * IMAGE_MAX_WIDTH_PX / natural.width)),
+  };
+}
+
+// Embed one repo-root-relative PNG centred in the text column, optionally
+// followed by a centred italic caption using the ordinary inline scanner.
+function imageParagraphs(caption, imagePath) {
+  const data = fs.readFileSync(imagePath);
+  const paragraphs = [new Paragraph({
+    children: [new ImageRun({
+      data,
+      transformation: imageTransformation(data, imagePath),
+      type: 'png',
+    })],
+    alignment: AlignmentType.CENTER,
+    spacing: { after: caption ? 60 : 120, line: 276, lineRule: LineRuleType.AUTO },
+  })];
+  if (caption) {
+    paragraphs.push(new Paragraph({
+      children: inlineRuns(caption, { italics: true }),
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 120, line: 276, lineRule: LineRuleType.AUTO },
+    }));
+  }
+  return paragraphs;
+}
+
+// Unescape the markdown escapes used in the source: \|  \[  \]  \<  \>  \#
 function unescapeMd(text) {
-  return text.replace(/\\([|\[\]])/g, '$1');
+  return text.replace(/\\([|\[\]<>#])/g, '$1');
 }
 
 // Inline scanner: walks the text once, tracking cumulative style state, and
@@ -100,6 +152,29 @@ function convert(md) {
   };
   while (i < lines.length) {
     const line = lines[i];
+    // fenced code blocks: ```lang ... ``` - Consolas, indented, not
+    // justified, content verbatim (no markdown scanning or unescaping)
+    if (line.trim().startsWith('```')) {
+      flushList();
+      let j = i + 1;
+      const codeLines = [];
+      while (j < lines.length && !lines[j].trim().startsWith('```')) {
+        codeLines.push(lines[j]);
+        j++;
+      }
+      while (codeLines.length && codeLines[0].trim() === '') codeLines.shift();
+      while (codeLines.length && codeLines[codeLines.length - 1].trim() === '') codeLines.pop();
+      for (const cl of codeLines) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: cl === '' ? ' ' : cl, font: 'Consolas', size: 20 })],
+          indent: { left: 360 },
+          spacing: { after: 40, line: 240, lineRule: LineRuleType.AUTO },
+        }));
+      }
+      children.push(bodyPara(''));
+      i = j + 1;
+      continue;
+    }
     // tables: a row line followed by a separator line
     if (line.trim().startsWith('|') && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1])) {
       flushList();
@@ -139,6 +214,14 @@ function convert(md) {
       i = j;
       continue;
     }
+    // image on its own line: ![caption text](repo/root/relative/path.png)
+    const im = line.trim().match(/^!\[(.*)\]\(([^)]+)\)$/);
+    if (im) {
+      flushList();
+      children.push(...imageParagraphs(im[1], im[2].trim()));
+      i++;
+      continue;
+    }
     // headings
     const hm = line.match(/^(#{1,4})\s+(.*)/);
     if (hm) {
@@ -163,7 +246,7 @@ function convert(md) {
         inFrontMatter = false;
         const lvl = level === 2 ? HeadingLevel.HEADING_1
           : level === 3 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3;
-        const sz = level === 2 ? 24 : level === 3 ? 24 : 22;
+        const sz = level === 2 ? 24 : 22;
         const before = level === 2 ? 280 : level === 3 ? 240 : 200;
         children.push(new Paragraph({
           children: inlineRuns(text, { bold: true, size: sz }),
@@ -214,11 +297,12 @@ function convert(md) {
   return children;
 }
 
-const src = 'paper/Sophie Germain primes and the arithmetic input.md';
-const out = 'paper/Sophie Germain primes and the arithmetic input.docx';
+const paperName = process.argv[2] || 'Sophie Germain primes and the arithmetic input';
+const src = `paper/${paperName}.md`;
+const out = `paper/${paperName}.docx`;
 const md = fs.readFileSync(src, 'utf-8');
 const doc = new Document({
-  title: 'Sophie Germain primes and the arithmetic input',
+  title: paperName,
   creator: 'Albert Jemmett',
   styles: {
     default: {

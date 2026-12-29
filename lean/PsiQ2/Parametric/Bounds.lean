@@ -2,6 +2,7 @@ import PsiQ2.Parametric.Hypotheses
 import PsiQ2.General.Statements
 import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.SemidirectIdentities
+import PsiQ2.General.SemidirectLemma24
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.PrimeIndexCase3Divisor

@@ -1,5 +1,4 @@
-import PsiQ2.Audit.ObligationAuditBrief116
-import PsiQ2.SophieGermain.LowerBound.WellFactorableHyp
+import PsiQ2.Audit.ObligationAuditAll
 
 /-!
 Runs the Brief 68 obligation audit, extended in Brief 69 to the headline
@@ -44,10 +43,14 @@ Brief 107 to those of `Audit/ObligationAuditBrief107.lean` (Brief 106 added none
 `Audit/ObligationAuditBrief113.lean`, and Brief 116 to those of
 `Audit/ObligationAuditBrief116.lean` (Briefs 114 and 115 added none). From
 the `lean/` directory:
+The group-theory track (gt-brief-02 to gt-brief-21) kept its own chain, ending in
+`Audit/ObligationAuditGt21.lean`. Since the two tracks were merged, `Audit/ObligationAuditAll.lean`
+audits the headline theorems of both. From
+the `lean/` directory:
 
     lake env lean ../scripts/obligation_audit.lean
 
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_through116
+#obligation_audit_combined

@@ -35,8 +35,13 @@ open Lean Meta
 fingerprint.  User-written declarations in this development do not use dotted
 names, so these suffixes exactly identify the equation-compiler and `simp`
 artifacts nested below user declarations. -/
+def psiq2FingerprintIsEquationLemma (part : String) : Bool :=
+  part == "eq_def" || part == "eq_unfold" ||
+    (part.startsWith "eq_" && (part.drop 3).isNat)
+
 def psiq2FingerprintIsGenerated (s : String) : Bool :=
-  s.contains "._proof_" || s.contains "._simp_" || s.contains ".eq_" ||
+  s.contains "._proof_" || s.contains "._simp_" ||
+    (s.splitOn ".").tail.any psiq2FingerprintIsEquationLemma ||
     s.contains ".congr_simp"
 
 #eval show MetaM Unit from do

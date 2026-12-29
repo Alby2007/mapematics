@@ -96,6 +96,174 @@ estimate for a small-index cyclic subgroup, with numerical coefficient `K`
 `General/SylowIndexQ.lean` is Step 1″, the widened form of Step 1′ treating
 cyclic subgroups of index below `q r`, used by the v4 hypothesis framework.
 
+The gt-brief-14 modules remove the numerical input on the constant.
+`General/CompatibleSylow.lean` gives an invariant Sylow subgroup compatible
+with a given one; `General/CubeObstruction.lean` shows that each prime
+dividing the centraliser index in the non-normal cyclic Sylow case does so to
+exponent at least three; `General/CubeDrop.lean` turns this into the weighted
+drop `(q+1)/q⁴`; `General/NonNormalSylowCube.lean` bounds that case by
+`tauCube q`; and `General/SylowIndexSharp.lean` gives the cyclic subgroup of
+index below `q r` from `z₀(q) = ψ(q)/ψ(q²) < c` alone.
+
+The gt-brief-15 modules in this layer serve the theorem for `qᵏ`.
+`General/CyclicDropPow.lean` defines `dropRatio ℓ b = ψ(ℓᵇ⁻¹)/ψ(ℓᵇ)` and
+bounds `ψ(d)/ψ(s)` by it, with the equality case, when a prime `ℓ` divides
+`s/d` and `ℓᵇ ∣ s`; `General/SylowIndexInvSq.lean` gives the cyclic subgroup of
+index below `q r` from the weaker input `1/q² < c`.
+
+The gt-brief-16 modules in this layer are `General/Supersolvable.lean`, which
+defines supersolvable groups (the pinned mathlib does not) and imports only
+mathlib, and `General/SylowIndexInvSqLe.lean`, which gives the cyclic subgroup
+of index below `q r`, or at most `q²` in a `q`-group, from `1/q² ≤ ψ′(G)`.
+
+The gt-brief-17 modules in this layer do not mention the threshold.
+`General/OrderBijection.lean` gives, for a solvable group, a bijection to the
+cyclic group of the same order that sends each element to one whose order is a
+multiple of its own. `General/SmallRankModule.lean` treats faithful irreducible
+modules over `𝔽_p` whose rank is below every prime divisor of the group order:
+the group is abelian. `General/ChiefFactor.lean` defines
+`IsNoncyclicChief φ V p k`, a chief factor presented as a surjection `φ` and a
+minimal normal subgroup `V` of its image, proves that a solvable group that is
+not supersolvable has one, and bounds element orders by it.
+`General/GcdOrderSum.lean` evaluates sums of `gcd (orderOf g, r)`.
+
+`General/HLMArithmetic.lean` is the arithmetic certificate layer of the
+Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
+Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
+primes, the `hlmF` unpacking, and the monotonicity certificates the descent
+consumes. It is purely arithmetic and depends only on the cyclic estimates.
+
+`General/HLMPrimePower.lean` is Step 3 of the same proof: for a non-cyclic
+`q`-group (`q` odd) with a cyclic subgroup of index exactly `q`, the coset
+count gives `psiRatio G ≤ hlmF q`. It depends on `HLMArithmetic` and
+`SylowSmallIndex`.
+
+`General/HLMOddDescent.lean` is the descent assembly and the odd-order
+theorem itself: the Step-2 averaging argument, the large-prime descent
+through the normal cyclic Sylow subgroup and its cyclic coprime complement,
+the strict semidirect ratio estimate of Step 8 with the Step-9/Step-10 ratio
+bounds, and the strong induction on the largest prime divisor closing
+`thm9StatementOdd_proved : Thm9StatementOdd` — unconditional, standard axioms.
+It depends on `HLMPrimePower`, `CyclicMaximality`, `CyclicPrimeDrop` and
+`Statements`.
+
+`General/HLMTheoremAArithmetic.lean` is the arithmetic certificate layer of
+HLM Theorem A at `q = 3` (gt-brief-03): the `g₃` comparisons (`gq3_at_seven`,
+`gq3_antitone`), the prime-power ratio certificates and the `hlmF` bounds the
+classification consumes, including `hlmF_le_121_521` covering every
+`f`-comparison on the mission-critical path. It is purely arithmetic.
+
+`General/HLMLemma25.lean` is HLM Lemma 2.5 with equality propagation
+(`hlm_lemma25`): the quantitative semidirect bound `psiRatio G ≤ hlmGQ q p`
+for the Burnside decomposition, with the equality case forcing `|P| = p`.
+
+`General/HLMStructuralGlue.lean` is the structural glue of gt-brief-03:
+`burnside_smallest_prime_exact` (the exact-division Burnside decomposition),
+`sylow_minFac_nonnormal_forces_coprime_action` (the centralizer has no
+3-torsion), and `hlm_modular_deduction` (the modular chain forcing
+`3 ∣ p − 1`).
+
+`General/HLMPropositionD.lean` is Proposition D at `q = 3` — the inequality
+half of Theorem A part (1): every non-cyclic group of odd order with `3`
+exactly dividing its order satisfies `psiRatio ≤ 85/301`, by strong induction
+on the cardinality within the exact-division class.
+
+`General/HLMPropositionE.lean` is Proposition E at `q = 3` and the final
+theorem: the equality classification `psiRatio = 85/301 ↔
+IsPrimePrimeExtremalAt 3 7` in both directions, and
+`hlmTheoremAQ3Statement_proved : HlmTheoremAQ3Statement` — unconditional,
+standard axioms. It depends on `HLMPropositionD`, `HLMLemma25`,
+`HLMStructuralGlue`, `HLMTheoremAArithmetic` and the parametric extremal
+assembly of `PrimePrimeClassification`.
+
+`General/HLMCorollary2.lean` is Corollary 2 of the project paper, both halves,
+assembled from the three machine-checked inputs (gt-brief-04): `main_sharp`
+for the `9 ∣ |H|` branch, `thm9StatementOdd_proved` for `q ≥ 5`, and
+`hlmTheoremAQ3Statement_proved` for exact division, closing
+`hlmCorollary2Statement_proved : HlmCorollary2Statement` — unconditional,
+standard axioms. It depends on `HLMPropositionE` and `Q3/Equality`.
+
+`General/NextPrime.lean` defines `Nat.nextPrime q`, the smallest prime strictly
+above `q`, with its three anchoring characterization lemmas (gt-brief-05).
+
+`General/StrongBertrand.lean` proves the strong form of Bertrand's postulate
+(gt-brief-05): for `3 < n` there is a prime `p` with `n < p` and
+`p + 2 ≤ 2n` — Bertrand's original assertion, excluding `2n − 1` — mirroring
+mathlib's central-binomial analysis with the single extra prime factor
+absorbed, the same concavity threshold `512`, and an explicit cascading prime
+ladder below it; consumed as `nextPrime_add_two_le`.
+
+`General/HLMVariableArithmetic.lean` is the variable-`q` certificate layer
+(gt-brief-05): the monotonicity of `hlmF` and of `hlmGQ` in the second
+argument, `hlmF_seven`, the Proposition-2.2 polynomial pivot, and
+`prop22_chain` — `g_q(p₂) < f(nextPrime q)` at `2q + 1 ≤ p₂`.
+
+`General/HLMStructuralGlueQ.lean` is the structural glue at variable `q`
+(gt-brief-05): the complement-normalisation chain, the modular deduction,
+and the exact-division quotient inheritance, alongside the frozen `q = 3`
+declarations of `HLMStructuralGlue`.
+
+`General/HLMPropositionDQgt3.lean` is Proposition D at `q > 3` — the
+inequality half of Theorem A part (2) at variable smallest prime `q ≥ 5`:
+`hlm_propD_qgt3` bounds `psiRatio H` by `hlmF (nextPrime q)` within the
+exact-division class, architecturally parallel to `HLMPropositionD`, through
+the strong-Bertrand-fed averaging chain, the modular-deduction endgame, and
+the prime-index branch. It depends on `HLMStructuralGlueQ` and
+`HLMVariableArithmetic`.
+
+`General/HLMCorollaryB.lean` assembles the brief's two headline endpoints
+(gt-brief-05): `hlmTheoremAQGt3IneqStatement_proved` and
+`hlmCorollaryBIneqStatement_proved` — Theorem A part (2) at `q > 3`, the
+inequality half, and Corollary B's inequality content (the uniform numerals
+`85/301` at `q = 3` and `337/2101` at `q > 3`) — unconditional, standard
+axioms. No equality content at `q > 3` is in scope anywhere.
+
+`General/HLM711Arithmetic.lean` is the arithmetic certificate layer of
+gt-brief-07 (the `7/11` theorem of arXiv:1610.03669): Lemma 2.1 — the
+totient ratio bound `totient_ge_minFac_sub_one_div_maxPrimeFac_mul` — the
+strict `psiC`-totient comparison `psiC_gt_card_mul_totient`, the `1/(r+1)`
+power-ratio certificates, the `p = 2`/`p = 3` certificates consumed by the
+case analysis, and the numerals (`psiC_four`, `psi_klein`, `hlmF_two`).
+
+`General/HLM711Structural.lean` is the structural glue of gt-brief-07: the
+parity-free small-index Sylow normality machine
+(`sylow_normal_of_index_lt_prime`), the strict packaging of the Lemma 2.2(5)
+sum comparison (`psi_lt_prime_power_complement_strict`), and the
+Schur–Zassenhaus coprime-complement extraction
+(`exists_complement_cyclic_of_quotient_cyclic`).  The ratio
+descent/conversion chain that consumes these lives with the inductions, in
+`HLM711Theorem3.lean` and `HLM711Theorem1.lean`.
+
+`General/HLM711Theorem3.lean` is Theorem 3 of arXiv:1610.03669:
+`hlm711_theorem3` — every non-cyclic finite group, of any order, with
+smallest prime divisor `q` satisfies the strict bound `psiRatio < 1/(q−1)`.
+No parity hypothesis anywhere: the bound holds at `q = 2` too, where it
+degenerates to `psiRatio < 1`; the odd-order specialisation
+(`psiRatio < 1/2`) is the remark-level corollary `hlm711_corollary4`,
+proved in this module. The proof is strong induction on the cardinality,
+the centralizer dichotomy closing through the strict decomposition.
+Unconditional, standard axioms.
+
+`General/HLM711Theorem1.lean` is Theorem 1 of arXiv:1610.03669 — the exact
+upper bound — plus Proposition 2: `hlm711_theorem1` — every non-cyclic
+finite group satisfies `psiRatio ≤ 7/11` — and `hlm711_proposition2`, the
+attainment of the bound by the `C_{2k} × C₂` family at odd `k` (attainment
+only; no equality classification exists in the source and none is claimed).
+The proof is the case analysis on the largest prime divisor `p`: `p = 2`
+through the prime-power machinery, `p = 3` through the cyclic-Sylow-3
+construction with the direct-product, index-2, and index-3 subcases, and
+`p ≥ 5` through the strict quotient descent to the coprime complement,
+closing by strong induction on the cardinality. Unconditional, standard
+axioms.
+
+`General/Thm9Assembly.lean` is the payoff assembly of gt-brief-07:
+`thm9Statement_proved : Thm9Statement` — the unscoped Theorem-9 inequality
+of [4] for **all** finite groups, by the `minFac` case split: the even case
+rewrites through `hlmF_two` and applies the `7/11` theorem, the odd case is
+the frozen `thm9StatementOdd_proved` verbatim. Unconditional, standard
+axioms. This discharges the track's last honesty gap — the `q = 2` case of
+[4]'s Theorem 9 is machine-checked rather than cited.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
@@ -226,6 +394,63 @@ input `tau q < c`. `GeneralQ/Conditional.lean` is the conditional general-`q`
 theorem: apart from the explicitly isolated `SGCondition`, the complete sharp
 bound and equality classification for `11 ≤ q`.
 
+`Parametric/HypothesesV5.lean` and `GeneralQ/MaximalHypothesesV5.lean` are the
+v5 bundle: the numerical input is `z₀(q) < c` with `q ≥ 3`, and both it and
+`tauCube q < z₀(q)` are proved, so a maximal configuration value supplies the
+whole bundle. `Parametric/BoundsV5.lean`, `Parametric/ClassificationV5.lean`
+and `GeneralQ/EqualityV5.lean` are the corresponding bound and equality
+layers. `GeneralQ/FrontierV5.lean` assembles `generalQ_sharp`, the sharp
+theorem for every odd prime `q` with no hypothesis on `c` beyond being the
+maximal configuration value, and `GeneralQ/ConsistencyV5.lean` checks it
+against `main_sharp` at `q = 3`. `GeneralQ/ConjectureV5.lean` proves
+`GeneralQConjecture q`, the statement recorded in `GeneralQ/Main.lean`, for
+every odd prime `q`.
+
+**The theorem for every power of `q` (gt-brief-15).**
+`Parametric/PowExtremal.lean` constructs `C_p ⋊ C_{qᵏ}` for `k ≥ 1`, with its
+`psiRatio` formula and uniqueness, and `Parametric/PowClassification.lean` has
+the two structure theorems for that shape. `GeneralQ/PowConfig.lean` defines
+the configuration maximum `IsPowConfigMax q k c`, proves that it exists and
+that `tauCube q < 1/q² < c`. `GeneralQ/PowAssembly.lean` is a single induction
+proving that a group in scope with `c ≤ ψ′(G)` is extremal, and
+`GeneralQ/PowFrontier.lean` deduces `generalQ_sharp_pow`, the sharp bound and
+equality classification for every odd prime `q` and `k ≥ 1` with no other
+hypothesis on `c`. `GeneralQ/PowConsistency.lean` identifies the maximum at
+`k = 2` with that of `generalQ_sharp`. `GeneralQ/PowNilpotency.lean` proves
+`HlmCorollary2Statement` from the case `k = 1` and must not import any
+`General/HLM*` module, directly or indirectly. Which family attains the
+maximum, and ties, are not addressed for `k ≠ 2`.
+
+**Structure and supersolvability for `1/q² ≤ ψ′(G)` (gt-brief-16).**
+`GeneralQ/InvSqStep.lean` defines `IsTerminalShape` and proves one step of the
+descent: a group that is not a `q`-group has a normal Sylow subgroup for its
+largest prime divisor, which is cyclic unless the group has a terminal shape.
+`GeneralQ/SupersolvableInvSq.lean` deduces
+`isSupersolvable_of_inv_sq_le_psiRatio` directly from that step, and
+`GeneralQ/StructureInvSq.lean` deduces `structure_of_inv_sq_le_psiRatio`. Both
+are unconditional, and neither module imports the other.
+
+**The supersolvability threshold for odd order (gt-brief-17).**
+`GeneralQ/ThresholdVal.lean` defines `thresholdVal`, `IsThresholdPair` and
+`IsThresholdMax`, holds the arithmetic, and proves that the maximum exists.
+`GeneralQ/ThresholdLargeRank.lean` handles chief factors of rank `k ≥ q`, with
+`p = k = 3` separately; `GeneralQ/ThresholdBound.lean` handles `k < q` and
+proves the inequality. `GeneralQ/ThresholdEquality.lean` defines
+`IsThresholdGroup` and proves `supersolvable_threshold`, with the equality case,
+and `isSupersolvable_of_threshold_lt`. `GeneralQ/ThresholdAttained.lean`
+constructs groups attaining the bound, and `GeneralQ/ThresholdThree.lean` gives
+the explicit value `271/3647` for `q = 3`. Solvability is an explicit hypothesis
+throughout, because the odd order theorem is not in the pinned mathlib. No
+formula for the maximising pair is claimed.
+
+**The threshold when `2q - 1` is prime (gt-brief-18).**
+`GeneralQ/ThresholdTwoMinusOne.lean` is a corollary of `supersolvable_threshold`.
+For an odd prime `q` with `2q - 1` prime, the maximising pair is `(2q - 1, q)`
+and no other, so the threshold is `thresholdVal (2q - 1) 2 q`
+(`isThresholdMax_two_mul_sub_one`), attained only by `(C_{2q-1}² ⋊ C_q) × C_m`
+(`supersolvable_threshold_two_mul_sub_one`). It says nothing about other `q`, or
+about how many such `q` there are.
+
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
 value to whichever of the two configuration shapes is responsible for the
@@ -250,7 +475,11 @@ group-theoretic part of the sharp theorem from the single numerical input
 shifted polynomial certificates. `GeneralQ/FrontierV4.lean` assembles the v4
 sharp theorem, whose only numerical input is `tau q < c` with `c` the maximal
 configuration value; `GeneralQ/TauArithmetic.lean` is its arithmetic
-certificate machinery, in nested Horner form.
+certificate machinery, in nested Horner form. `GeneralQ/WitnessArithmetic.lean`
+is the second-family witness interface: it machine-checks the strict numerical
+comparison for `(C_p ⋊ C_ℓ) × C_{q²}`, consumes a per-prime witness at
+`IsConfigMax`, and exposes the uniform large-prime-factor input only through
+the explicitly conditional wrapper `generalQ_sharp_of_secondFamilyWitnesses`.
 
 **Transitions and ties.** `GeneralQ/Transition.lean` is the index-two
 extremal-family transition, `GeneralQ/TransitionAllK.lean` the transition at
@@ -282,6 +511,63 @@ prime `5 ≤ q ≤ 10000`, giving `generalQ_sharp_of_le_N` and
 `generalQ_sharp_of_le_10000` (see `docs/frontiers_v4.md` for the frontier
 status). External computation extends the `IC` check through `q ≤ 10^8`;
 whether it holds for every prime `q ≥ 5` is open.
+
+## Fitting
+
+**Fitting length at most two (gt-brief-19). Conditional.** The main theorem,
+`metanilpotent_of_psi`, says that `ψ′(G) > 67/301 = ψ′(S₄)` forces a nilpotent
+normal subgroup with nilpotent quotient (`Metanilpotent`). It takes the named
+hypothesis `Classification`, a list of the element-order spectra of the finite
+groups that have a cyclic core-free subgroup of index at most 14 and are not
+metanilpotent. That list was computed with GAP and is not proved in Lean.
+
+`Fitting/Metanilpotent.lean` defines `Metanilpotent`, shows that a cyclic normal
+subgroup does not change it, and bounds the order sum over a coset of a cyclic
+normal `p`-subgroup. `Fitting/PsiFit.lean` extends that bound to every cyclic
+normal subgroup, states `Classification` and proves the main theorem.
+`Fitting/PermFour.lean` is unconditional: `ψ′(S₄ × C_m) = 67/301` for `m` prime
+to 6 (`psi_perm_four_prod`), and `S₄ × C_m` is not metanilpotent
+(`not_metanilpotent_perm_four_prod`). `Fitting/PsiFitEquality.lean` shows, again
+conditionally on `Classification`, that these are the only groups with
+`ψ′(G) = 67/301` that are not metanilpotent
+(`mulEquiv_perm_four_prod_of_psi`). Helper lemmas are in the namespace
+`PsiQ2.Fitting`.
+
+**The same theorem without the list (gt-brief-20). Unconditional.**
+`metanilpotent_of_lt_psi` and `mulEquiv_perm_four_prod_of_le_psi` give the bound
+and the equality case with no named hypothesis. They do not prove
+`Classification`; they avoid it, following `docs/gt_fitting_length_two.md`. The
+two conditional theorems above are frozen and stay as they are.
+
+`Fitting/SolvableCoset.lean` extends the coset bound to every solvable normal
+subgroup (`Fitting.sum_fiber_le_of_isSolvable`). `Fitting/CyclicIndex.lean` shows
+that a group with a cyclic subgroup of index at most 11 is solvable
+(`isSolvable_of_cyclic_index_le_eleven`), by Burnside's transfer theorem.
+`Fitting/SmallAction.lean` is the case analysis for irreducible groups of
+automorphisms, and `Fitting/SolvableQuotient.lean` uses it to show that a solvable
+group with a cyclic subgroup of index at most 14 that is not metanilpotent has `S₄`
+as a quotient (`exists_surjective_perm_four`).
+`Fitting/PsiFitUnconditional.lean` puts these together.
+
+## Quandle (gt-brief-21)
+
+A size bound for finite connected quandles, in the namespace `PsiQ2.Quandle`.
+It is independent of the rest of the development. A connected quandle with more
+than one element whose translations each move `s` points has
+`|Q| ≤ (s+2)(s+4)/8`, with equality exactly for the transposition quandles of
+`S_m` (`m ≥ 3`) and the quandle of 4-cycles of `S_4`
+(`connected_quandle_bound`). **Conditional** on `LiebeckSaxlHypothesis`,
+`WhistonHypothesis`, `PrimitiveCheckHypothesis` and `SymAltCheckHypothesis`. The
+last two are GAP checks, run by `scripts/quandle/c1.g` and `c2.g`; Lean does not
+verify them.
+
+`Quandle/Base.lean` holds the definitions, quotients, affine quandles,
+transpositions and the fibre inequality. `Quandle/Faithful.lean` and
+`Quandle/Socle.lean` give the structure of the inner automorphism group of a
+simple connected quandle, and `Quandle/Structure.lean` concludes
+`simple_structure`. `Quandle/Defs.lean` states the hypotheses.
+`Quandle/Theorem.lean` treats the small and almost simple cases and proves the
+theorem, and `Quandle/ClassSize.lean` proves the class-size claim.
 
 ## SophieGermain (the sieve track)
 
@@ -1172,6 +1458,33 @@ lists. Later briefs extend the chain in the same pattern, each adding a
 `Audit/ObligationAuditBrief73.lean` so far.
 `scripts/obligation_audit.lean` runs the current command,
 `#obligation_audit_through73`.
+
+`Audit/ObligationAuditGt14.lean` (gt-brief-14) lists that brief's headline
+theorems and defines `#obligation_audit_gt14`, which
+`scripts/obligation_audit.lean` now runs.
+
+`Audit/ObligationAuditGt15.lean` (gt-brief-15) does the same for its headlines
+with `#obligation_audit_gt15`, which `scripts/obligation_audit.lean` now runs
+in place of the gt-brief-14 command.
+`Audit/ObligationAuditGt16.lean` (gt-brief-16) adds its two theorems with
+`#obligation_audit_gt16`, which the script now runs instead.
+`Audit/ObligationAuditGt17.lean` (gt-brief-17) adds its six theorems with
+`#obligation_audit_gt17`, which the script now runs in place of that command.
+
+`Audit/ObligationAuditGt18.lean` (gt-brief-18) adds its three theorems with
+`#obligation_audit_gt18`, which the script now runs in place of that command.
+
+`Audit/ObligationAuditGt19.lean` (gt-brief-19) adds its four theorems with
+`#obligation_audit_gt19`, which the script now runs in place of that command. Two
+of them show `PsiQ2.Classification` as a premise.
+
+`Audit/ObligationAuditGt20.lean` (gt-brief-20) adds its five theorems with
+`#obligation_audit_gt20`, which the script now runs in place of that command. None
+of them has a premise.
+
+`Audit/ObligationAuditGt21.lean` (gt-brief-21) adds its five theorems with
+`#obligation_audit_gt21`, which the script now runs in place of that command.
+The three bound theorems show their hypotheses as premises.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

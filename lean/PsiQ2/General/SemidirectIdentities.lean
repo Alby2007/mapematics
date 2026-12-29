@@ -1,5 +1,6 @@
-import PsiQ2.General.Statements
 import PsiQ2.General.CoprimeActions
+import PsiQ2.General.PrimeIndexCase3
+import PsiQ2.General.CyclicArithmetic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.GroupTheory.Complement
 import Mathlib.Algebra.Group.Subgroup.Pointwise
@@ -1254,10 +1255,5 @@ theorem psiRatio_eq_centralizer_ratio_form {P F : Subgroup G} [P.Normal] [IsCycl
     ring)
 
 
-/-- The published-input proposition `Lemma24Statement` itself, now proved
-unconditionally at the pinned mathlib revision. -/
-theorem lemma24Statement_proved : Lemma24Statement.{u} := by
-  intro H _hgr _hfin r hrprime hr2 P F hcase
-  exact lemma24_case3_proved (G := H) hrprime hr2 hcase
 
 end PsiQ2
