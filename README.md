@@ -46,7 +46,7 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-18`** — see the track note above and the gt-track
+is frozen at **`gt-brief-20`** — see the track note above and the gt-track
 record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -142,6 +142,7 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   `(C_{2q−1}² ⋊ C_q) × C_m` with `(m, q(2q−1)) = 1`
   (`supersolvable_threshold_two_mul_sub_one`), again for solvable groups in
   Lean.
+- **Fitting length at most two.** A finite group with `ψ′(G) > 67/301` is metanilpotent (`metanilpotent_of_lt_psi`), and the only groups with `ψ′(G) ≥ 67/301` that are not are `S₄ × C_m` with `(m, 6) = 1` (`mulEquiv_perm_four_prod_of_le_psi`). There is no other hypothesis and no restriction to odd order. A short draft note is `paper/fitting-length-note.docx`. It has had internal review only: no specialist review, and no MathSciNet or zbMATH search.
 - **The nilpotency criterion machine-checked.** The paper's Corollary 5
   (Corollary 2 or 3 in earlier drafts) — every group of odd order with
   `ψ′(G) > 85/301` is nilpotent — is assembled from its machine-checked
@@ -479,7 +480,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–18
+### The group-theory track: gt-briefs 01–20
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -595,6 +596,8 @@ family attains the maximum in general, and the paper says so.
   (`thresholdVal_lt_of_ne_two_mul_sub_one`, `isThresholdMax_two_mul_sub_one`).
   It is a short corollary. It says nothing about other `q`, or about how many
   such `q` there are.
+- **gt-brief-19** proved the statement on Fitting length conditionally on a list of five groups found by computer (`Classification`), and then gave a paper proof that does not use the list (`docs/gt_fitting_length_two.md`). It has no tag of its own.
+- **gt-brief-20** formalised that proof, so the theorems have no named hypothesis. The gt-brief-19 theorems are unchanged and stay conditional.
 
 ## Licences and credits
 
