@@ -7,6 +7,16 @@ concept-graph pipeline it grew out of. Work is organised in numbered **briefs**
 (protocols in `specs/math-atlas-brief-*.md`), each frozen at a git tag when
 done. Read `README.md` first; `docs/INDEX.md` classifies the documentation.
 
+## Research pipeline
+
+Work moves through nine stages: conjecture, stress test, literature search
+(including GitHub), paper proof, internal review by someone other than the
+author, Lean formalisation, refinement, paper, publication. Don't skip a
+stage. A project may go back one. Record negative results. Internal review is
+not specialist review, so say which checks have not been done. Changes of
+mathematical direction and publication need the owner's approval. Project IDs
+and the register are kept outside this repository.
+
 ## Non-negotiable disciplines
 
 These are enforced by review and by `check.sh`; violating them is the worst
