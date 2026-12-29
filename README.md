@@ -46,7 +46,7 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-17`** — see the track note above and the gt-track
+is frozen at **`gt-brief-18`** — see the track note above and the gt-track
 record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -137,6 +137,11 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
   (`supersolvable_threshold`, `exists_threshold_attained`). For `q = 3` the
   value is `271/3647` (`supersolvable_threshold_three`). Solvability is a
   hypothesis, because the Feit–Thompson theorem is not in the pinned mathlib.
+- **The threshold when `2q − 1` is prime.** If `q` is an odd prime with
+  `2q − 1` prime, the maximum above is `ψ′(C_{2q−1}² ⋊ C_q)`, attained only by
+  `(C_{2q−1}² ⋊ C_q) × C_m` with `(m, q(2q−1)) = 1`
+  (`supersolvable_threshold_two_mul_sub_one`), again for solvable groups in
+  Lean.
 - **The nilpotency criterion machine-checked.** The paper's Corollary 5
   (Corollary 2 or 3 in earlier drafts) — every group of odd order with
   `ψ′(G) > 85/301` is nilpotent — is assembled from its machine-checked
@@ -474,7 +479,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–17
+### The group-theory track: gt-briefs 01–18
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -585,6 +590,11 @@ family attains the maximum in general, and the paper says so.
   groups by M. Amiri (J. Pure Appl. Algebra 228, 2024) and proved here for
   solvable groups (`exists_equiv_orderOf_dvd`). Which pair `(p, ℓ)` attains
   the maximum in general was out of scope.
+- **gt-brief-18** made the gt-brief-17 threshold explicit when `2q − 1` is
+  prime: the pair `(2q − 1, q)` is the only one that attains it
+  (`thresholdVal_lt_of_ne_two_mul_sub_one`, `isThresholdMax_two_mul_sub_one`).
+  It is a short corollary. It says nothing about other `q`, or about how many
+  such `q` there are.
 
 ## Licences and credits
 

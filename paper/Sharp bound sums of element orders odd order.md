@@ -249,13 +249,33 @@ For every odd prime q up to 20000 other than 5 and 11, the maximum is attained b
 
 κ(q) ≥ Λ(2q − 1, q) \> 1/(4q<sup>2</sup>).
 
-The last inequality follows by clearing denominators and substituting q = v + 3, which leaves a polynomial in v with positive coefficients. In the other direction, Theorem 19 below gives κ(q) \< 1/q<sup>2</sup> for every q. So for the primes q with 2q − 1 prime, κ(q) has order of magnitude 1/q<sup>2</sup>.
+The last inequality follows by clearing denominators and substituting q = v + 3, which leaves a polynomial in v with positive coefficients. In the other direction, Theorem 20 below gives κ(q) \< 1/q<sup>2</sup> for every q. So for the primes q with 2q − 1 prime, κ(q) has order of magnitude 1/q<sup>2</sup>.
+
+**Corollary 11.** *Let q be an odd prime such that 2q − 1 is prime. Then κ(q) = Λ(2q − 1, q), and (2q − 1, q) is the only competing pair that attains this value. So if G is a group of odd order with smallest prime divisor q that is not supersolvable, then ψ′(G) ≤ Λ(2q − 1, q), with equality if and only if G ≅ E(2q − 1, q) × C<sub>m</sub> with (m, q(2q − 1)) = 1.*
+
+*Proof.* Put p<sub>0</sub> = 2q − 1. By Theorem 1 it is enough to show that Λ(p, ℓ) \< Λ(p<sub>0</sub>, q) for every competing pair (p, ℓ) other than (p<sub>0</sub>, q). For q = 3 this was shown in the proof of Corollary 2, and for q = 5 there is nothing to prove, as 9 is not prime. So let q ≥ 7, and put e = ord<sub>ℓ</sub>(p).
+
+*The case e ≥ 3.* Here (p<sup>2</sup> − 1)/p<sup>e+1</sup> \< p<sup>1−e</sup> ≤ q<sup>−2</sup> and z<sub>ℓ</sub> ≤ z<sub>q</sub>. So by (4.2)
+
+Λ(p, ℓ) ≤ p<sup>−e</sup>(1 + 1/p) + (p<sup>2</sup> − 1)z<sub>ℓ</sub>/p<sup>e+1</sup> \< q<sup>−3</sup>(1 + 1/q) + q<sup>−2</sup>z<sub>q</sub>.
+
+The right side multiplied by 4q<sup>2</sup> is 4(1 + 1/q)/q + 4/(q<sup>2</sup> − q + 1). This decreases in q, and at q = 7 it is less than 1. So Λ(p, ℓ) \< 1/(4q<sup>2</sup>) \< Λ(p<sub>0</sub>, q).
+
+*The case e = 2.* Now ℓ divides p<sup>2</sup> − 1 and not p − 1, so it divides p + 1. As p is odd, 2ℓ divides p + 1, and hence p ≥ 2ℓ − 1 ≥ p<sub>0</sub>. For real x ≥ 3 and z \> 0 put
+
+g(x, z) = (x + 1)x<sup>2</sup>/(x<sup>5</sup> + 1) + z(x<sup>2</sup> − 1)<sup>2</sup>/(x<sup>5</sup> + 1),
+
+so that Λ(p, ℓ) = g(p, z<sub>ℓ</sub>). Both fractions strictly decrease in x: the numerators of their derivatives are −2x<sup>7</sup> − 3x<sup>6</sup> + 3x<sup>2</sup> + 2x and −x(x<sup>2</sup> − 1)(x<sup>5</sup> − 5x<sup>3</sup> − 4). Therefore
+
+g(p, z<sub>ℓ</sub>) ≤ g(p<sub>0</sub>, z<sub>ℓ</sub>) ≤ g(p<sub>0</sub>, z<sub>q</sub>) = Λ(p<sub>0</sub>, q).
+
+If ℓ \> q, then the second inequality is strict. If ℓ = q, then p ≠ p<sub>0</sub>, so p \> p<sub>0</sub> and the first inequality is strict. ∎
 
 **Computation.** There are 52 groups of odd order below 2000 that are not supersolvable, and 50 of them have order divisible by 3. None has ψ′(G) \> κ(q). Equality holds for eight: the groups in Corollary 2 of orders 75, 525, 825, 975, 1275, 1425 and 1725, and C<sub>13</sub><sup>2</sup> ⋊ C<sub>7</sub> of order 1183. The proofs do not use this computation.
 
 ## 6. A cyclic Sylow subgroup that is not normal
 
-**Lemma 11.** *Let r and ℓ be primes, let Y be a finite r-group acting by automorphisms on a finite group M of order prime to r. Then M has a Y-invariant Sylow ℓ-subgroup S such that C<sub>S</sub>(Y) is a Sylow ℓ-subgroup of C<sub>M</sub>(Y).*
+**Lemma 12.** *Let r and ℓ be primes, let Y be a finite r-group acting by automorphisms on a finite group M of order prime to r. Then M has a Y-invariant Sylow ℓ-subgroup S such that C<sub>S</sub>(Y) is a Sylow ℓ-subgroup of C<sub>M</sub>(Y).*
 
 *Proof.* Let T be a Sylow ℓ-subgroup of C<sub>M</sub>(Y), and let S be maximal among the Y-invariant ℓ-subgroups of M that contain T. Suppose S is not a Sylow subgroup of M, and put N = N<sub>M</sub>(S), which is Y-invariant. The number of Sylow ℓ-subgroups of N divides \|M\|, so it is prime to r. Hence the r-group Y, permuting these subgroups, fixes one of them, Q. As S is normal in N, we have S ≤ Q. As S is not Sylow in M, it is properly contained in its normaliser in a larger ℓ-subgroup, so it is not Sylow in N, and S \< Q. This contradicts the choice of S. So S is Sylow in M. Finally C<sub>S</sub>(Y) is an ℓ-subgroup of C<sub>M</sub>(Y) containing T, so it equals T. ∎
 
@@ -265,15 +285,15 @@ This is a standard type of statement about coprime action. The proof is included
 
 t(y) = \[M : C<sub>M</sub>(y)\].
 
-**Lemma 12.** *Let y be an r-element of G that is not central, and let ℓ be a prime dividing t(y). If ℓ<sup>j</sup> is the exact power of ℓ dividing t(y), then ℓ<sup>j</sup> ≡ 1 (mod r), and j ≥ 3. Moreover t(y) ≥ 2r + 1.*
+**Lemma 13.** *Let y be an r-element of G that is not central, and let ℓ be a prime dividing t(y). If ℓ<sup>j</sup> is the exact power of ℓ dividing t(y), then ℓ<sup>j</sup> ≡ 1 (mod r), and j ≥ 3. Moreover t(y) ≥ 2r + 1.*
 
-*Proof.* Apply Lemma 11 with Y = ⟨y⟩. Since C<sub>S</sub>(y) is a Sylow ℓ-subgroup of C<sub>M</sub>(y), we have ℓ<sup>j</sup> = \|S : C<sub>S</sub>(y)\|. The r-group ⟨y⟩ acts on S with fixed-point set C<sub>S</sub>(y), so \|S\| ≡ \|C<sub>S</sub>(y)\| (mod r). Cancelling \|C<sub>S</sub>(y)\|, which is prime to r, gives ℓ<sup>j</sup> ≡ 1 (mod r).
+*Proof.* Apply Lemma 12 with Y = ⟨y⟩. Since C<sub>S</sub>(y) is a Sylow ℓ-subgroup of C<sub>M</sub>(y), we have ℓ<sup>j</sup> = \|S : C<sub>S</sub>(y)\|. The r-group ⟨y⟩ acts on S with fixed-point set C<sub>S</sub>(y), so \|S\| ≡ \|C<sub>S</sub>(y)\| (mod r). Cancelling \|C<sub>S</sub>(y)\|, which is prime to r, gives ℓ<sup>j</sup> ≡ 1 (mod r).
 
 Now ℓ divides n and ℓ ≠ r, so ℓ \< r. If j = 1, then r divides ℓ − 1, which is impossible because 0 \< ℓ − 1 \< r. If j = 2, then r divides ℓ − 1 or ℓ + 1. The first is impossible. For the second, ℓ + 1 is even and r is odd, so 2r ≤ ℓ + 1, which contradicts ℓ \< r. Hence j ≥ 3.
 
 Multiplying over all ℓ gives t(y) ≡ 1 (mod r). The element y lies in some Sylow r-subgroup P<sub>1</sub>, which is abelian, and G = MP<sub>1</sub>. If t(y) were 1, then y would centralise M and P<sub>1</sub>, and so be central. So t(y) \> 1. As t(y) is odd it is not r + 1, and therefore t(y) ≥ 2r + 1. ∎
 
-**Lemma 13.** *Let t \> 1 divide s, and suppose that every prime dividing t divides it at least three times. Then*
+**Lemma 14.** *Let t \> 1 divide s, and suppose that every prime dividing t divides it at least three times. Then*
 
 t ψ(s/t)/ψ(s) ≤ (q + 1)/q<sup>4</sup>.
 
@@ -283,7 +303,7 @@ t ψ(s/t)/ψ(s) ≤ (q + 1)/q<sup>4</sup>.
 
 since cross-multiplying reduces this to ℓ<sup>2b+1</sup> − ℓ<sup>2j+1</sup> + ℓ + 1 ≥ 0, which holds because j ≤ b. As j ≥ 3 and ℓ ≥ q, each factor is at most (ℓ + 1)/ℓ<sup>4</sup> ≤ (q + 1)/q<sup>4</sup> \< 1, and there is at least one factor. ∎
 
-**Lemma 14.** *In the setting above suppose also that n<sub>r</sub> \< qr. Then ψ′(G) ≤ θ(q), where*
+**Lemma 15.** *In the setting above suppose also that n<sub>r</sub> \< qr. Then ψ′(G) ≤ θ(q), where*
 
 θ(q) = (1 + (q + 1)/(2q<sup>3</sup>))/(q<sup>2</sup> + 3q + 3) + (q + 1)/q<sup>4</sup>.
 
@@ -295,9 +315,9 @@ where y runs over the r-elements of G. We bound three parts of this sum and divi
 
 *Central y.* These form a subgroup of order r<sup>e</sup>. Here e \< a, for otherwise P would be central, hence normal. By (T1) they contribute at most ψ(r<sup>e</sup>)ψ(s), which gives at most R(r, a) after division.
 
-*Elements y of order r<sup>a</sup>.* Such a y generates a Sylow r-subgroup P<sub>1</sub>, and it is not central. Since M acts transitively on the Sylow r-subgroups and N<sub>M</sub>(P<sub>1</sub>) = C<sub>M</sub>(P<sub>1</sub>) = C<sub>M</sub>(y), we get t(y) = n<sub>r</sub>. In each of the n<sub>r</sub> Sylow subgroups the orders of these elements sum to at most ψ(r<sup>a</sup>). By (T1) they contribute at most n<sub>r</sub> ψ(r<sup>a</sup>) ψ(s/n<sub>r</sub>). By Lemma 12 the hypothesis of Lemma 13 holds for t = n<sub>r</sub>, so after division this part is at most (q + 1)/q<sup>4</sup>.
+*Elements y of order r<sup>a</sup>.* Such a y generates a Sylow r-subgroup P<sub>1</sub>, and it is not central. Since M acts transitively on the Sylow r-subgroups and N<sub>M</sub>(P<sub>1</sub>) = C<sub>M</sub>(P<sub>1</sub>) = C<sub>M</sub>(y), we get t(y) = n<sub>r</sub>. In each of the n<sub>r</sub> Sylow subgroups the orders of these elements sum to at most ψ(r<sup>a</sup>). By (T1) they contribute at most n<sub>r</sub> ψ(r<sup>a</sup>) ψ(s/n<sub>r</sub>). By Lemma 13 the hypothesis of Lemma 14 holds for t = n<sub>r</sub>, so after division this part is at most (q + 1)/q<sup>4</sup>.
 
-*Non-central y of order at most r<sup>a−1</sup>.* In each Sylow subgroup these lie in the unique subgroup of order r<sup>a−1</sup>, so their orders sum to at most n<sub>r</sub> ψ(r<sup>a−1</sup>). By (T1) and Lemmas 12 and 13,
+*Non-central y of order at most r<sup>a−1</sup>.* In each Sylow subgroup these lie in the unique subgroup of order r<sup>a−1</sup>, so their orders sum to at most n<sub>r</sub> ψ(r<sup>a−1</sup>). By (T1) and Lemmas 13 and 14,
 
 ψ(C<sub>M</sub>(y)) ≤ ψ(s/t(y)) ≤ ((q + 1)/q<sup>4</sup>) · ψ(s)/t(y) ≤ ((q + 1)/q<sup>4</sup>) · ψ(s)/(2r + 1).
 
@@ -309,11 +329,11 @@ Adding the three parts,
 
 Since n<sub>r</sub> \< qr, we have n<sub>r</sub>/(2r + 1) \< q/2. Since q and r are odd primes with r \> q, we have r ≥ q + 2, so R(r, a) ≤ R(r, 1) = 1/(r<sup>2</sup> − r + 1) ≤ 1/(q<sup>2</sup> + 3q + 3). ∎
 
-**Remark.** Lemma 12 gives n<sub>r</sub> ≥ q<sup>3</sup>, so n<sub>r</sub> \< qr forces r \> q<sup>2</sup>. Using this in the last step replaces q<sup>2</sup> + 3q + 3 by q<sup>4</sup> + 3q<sup>2</sup> + 3 and shows that ψ′(G) is of order at most q<sup>−3</sup> in this case. Theorem 3 does not need the improvement. The exponent 3 in Lemma 12 cannot be raised: for C<sub>3</sub><sup>3</sup> ⋊ C<sub>13</sub> with faithful action, n<sub>r</sub> = 27 \< 39 = qr.
+**Remark.** Lemma 13 gives n<sub>r</sub> ≥ q<sup>3</sup>, so n<sub>r</sub> \< qr forces r \> q<sup>2</sup>. Using this in the last step replaces q<sup>2</sup> + 3q + 3 by q<sup>4</sup> + 3q<sup>2</sup> + 3 and shows that ψ′(G) is of order at most q<sup>−3</sup> in this case. Theorem 3 does not need the improvement. The exponent 3 in Lemma 13 cannot be raised: for C<sub>3</sub><sup>3</sup> ⋊ C<sub>13</sub> with faithful action, n<sub>r</sub> = 27 \< 39 = qr.
 
 ## 7. The numerical input
 
-**Lemma 15.** *For every odd prime q and every d ≥ 1, c<sub>d</sub>(q) \> R(q, d) \> 1/q<sup>2</sup> \> θ(q).*
+**Lemma 16.** *For every odd prime q and every d ≥ 1, c<sub>d</sub>(q) \> R(q, d) \> 1/q<sup>2</sup> \> θ(q).*
 
 *Proof.* There is a prime p ≡ 1 (mod q), and A<sub>d</sub>(q, p) = R(q, d) + u(p)(1 − R(q, d)) \> R(q, d). So c<sub>d</sub>(q) \> R(q, d). Next, R(q, d) \> 1/q<sup>2</sup> because
 
@@ -325,9 +345,9 @@ Finally,
 
 and 4q<sup>2</sup> − 7q − 6 = 4v<sup>2</sup> + 17v + 9 with q = v + 3, which is positive for v ≥ 0. ∎
 
-The bound 1/q<sup>2</sup> does not depend on d, and it is the only lower bound for c<sub>d</sub>(q) that Lemma 16 and the non-normal case need.
+The bound 1/q<sup>2</sup> does not depend on d, and it is the only lower bound for c<sub>d</sub>(q) that Lemma 17 and the non-normal case need.
 
-**Lemma 16.** *Let G be a group of odd order n with smallest prime divisor q and largest prime divisor r \> q. If ψ′(G) \> 1/q<sup>2</sup>, then G has an element x with \[G : ⟨x⟩\] \< qr.*
+**Lemma 17.** *Let G be a group of odd order n with smallest prime divisor q and largest prime divisor r \> q. If ψ′(G) \> 1/q<sup>2</sup>, then G has an element x with \[G : ⟨x⟩\] \< qr.*
 
 *Proof.* Some x ∈ G has order at least the average ψ(G)/n. For every prime power ψ(ℓ<sup>b</sup>) ≥ ℓ<sup>2b</sup> · ℓ/(ℓ + 1), so ψ(n) ≥ n<sup>2</sup>/Π, where Π is the product of (ℓ + 1)/ℓ over the primes ℓ dividing n. Therefore
 
@@ -343,7 +363,7 @@ r<sup>2</sup>(q − 1) − q<sup>2</sup>(r + 1) = (q − 1)w<sup>2</sup> + (q<su
 
 ## 8. Proof of Theorem 3
 
-Fix d ≥ 1 and write c = c<sub>d</sub>(q). Multiplying by a cyclic group of coprime order does not change ψ′, so the groups listed in Theorem 3 satisfy ψ′(G) = c. It remains to prove the following claim: *if G is as in Theorem 3 and ψ′(G) ≥ c, then G is one of the listed groups.* We use induction on n. Let r be the largest prime divisor of n. A group of prime-power order is nilpotent, so r \> q. Let P be a Sylow r-subgroup of G. By Lemma 15, ψ′(G) ≥ c \> 1/q<sup>2</sup>, so Lemma 16 gives x ∈ G with index i = \[G : ⟨x⟩\] \< qr.
+Fix d ≥ 1 and write c = c<sub>d</sub>(q). Multiplying by a cyclic group of coprime order does not change ψ′, so the groups listed in Theorem 3 satisfy ψ′(G) = c. It remains to prove the following claim: *if G is as in Theorem 3 and ψ′(G) ≥ c, then G is one of the listed groups.* We use induction on n. Let r be the largest prime divisor of n. A group of prime-power order is nilpotent, so r \> q. Let P be a Sylow r-subgroup of G. By Lemma 16, ψ′(G) ≥ c \> 1/q<sup>2</sup>, so Lemma 17 gives x ∈ G with index i = \[G : ⟨x⟩\] \< qr.
 
 ![Figure 1. The proof of Theorem 3. An element of index below qr either has index exactly r, or generates a subgroup containing a cyclic Sylow r-subgroup P. In every surviving case P is cyclic and normal, and the two centraliser cases finish the argument.](paper/fig_proof_architecture.png)
 
@@ -355,7 +375,7 @@ In the exceptional case y induces a nontrivial automorphism of ⟨b⟩ ≅ C<sub
 
 \[N<sub>G</sub>(P) : C<sub>G</sub>(P)\] ≤ \[N<sub>G</sub>(P) : ⟨x⟩\] = i/n<sub>r</sub> \< qr/(2r + 1) \< q.
 
-Every prime dividing the left side is at least q, so N<sub>G</sub>(P) = C<sub>G</sub>(P). Lemmas 14 and 15 give ψ′(G) ≤ θ(q) \< c, a contradiction. So P is normal in this case too.
+Every prime dividing the left side is at least q, so N<sub>G</sub>(P) = C<sub>G</sub>(P). Lemmas 15 and 16 give ψ′(G) ≤ θ(q) \< c, a contradiction. So P is normal in this case too.
 
 **Step 3: P is cyclic and normal.** By the Schur–Zassenhaus theorem G = P ⋊ F. Put \|P\| = r<sup>a</sup>, s = \|F\| and Z = C<sub>F</sub>(P). As r ≠ q, q<sup>d</sup> divides s.
 
@@ -379,7 +399,7 @@ In this section d = 2. We write c(q) = c<sub>2</sub>(q), A(q, p) = A<sub>2</sub>
 
 z<sub>0</sub> = R(q, 2) = (q<sup>2</sup> − q + 1)/(q<sup>4</sup> − q<sup>3</sup> + q<sup>2</sup> − q + 1).
 
-We do not treat the corresponding questions for other d. The proof of Theorem 17(2) does not carry over as it stands: it uses that the denominator of z<sub>0</sub> is prime to 3, whereas for d = 1 and q ≡ 2 (mod 3) the denominator q<sup>2</sup> − q + 1 of R(q, 1) is divisible by 3.
+We do not treat the corresponding questions for other d. The proof of Theorem 18(2) does not carry over as it stands: it uses that the denominator of z<sub>0</sub> is prime to 3, whereas for d = 1 and q ≡ 2 (mod 3) the denominator q<sup>2</sup> − q + 1 of R(q, 1) is divisible by 3.
 
 ### 9.1 A finite computation
 
@@ -414,7 +434,7 @@ The table gives c(q) for the first few primes. The last column is the group from
 
 Call k, defined by p<sub>0</sub> = 2kq + 1, the index of q, and let ℓ<sub>1</sub> be the least Sophie Germain prime above q, if there is one. (It is not known that there are infinitely many Sophie Germain primes.)
 
-**Theorem 17.** *Let q ≥ 5 be a prime such that 2q + 1 or 4q + 1 is prime, or some Sophie Germain prime lies in the interval (q, 2q − 3\].*
+**Theorem 18.** *Let q ≥ 5 be a prime such that 2q + 1 or 4q + 1 is prime, or some Sophie Germain prime lies in the interval (q, 2q − 3\].*
 
 *(1) c(q) is the larger of A(q, 2kq + 1) and B(ℓ<sub>1</sub>, 2ℓ<sub>1</sub> + 1), where the second is omitted if ℓ<sub>1</sub> does not exist.*
 
@@ -454,27 +474,27 @@ Two independent computations support the results. Neither is used in the proofs.
 
 *Small groups.* All 1011 non-nilpotent groups of odd order below 2000 were checked, with q the smallest prime divisor of the order and q<sup>d</sup> the exact power of q dividing it. No group exceeds c<sub>d</sub>(q), and the groups that attain it have the form in Theorem 3. For q = 3 the value c<sub>d</sub>(3) is attained as follows: for d = 1 by 27 groups of order 21m, for d = 2 by ten groups of order 63m (m = 1, 5, 11, 13, 17, 19, 23, 25, 29, 31), for d = 3 at orders 189 and 945, for d = 4 at order 567, and for d = 5 at order 1701. For q = 5 it is attained for d = 2 at orders 275 and 1925 and for d = 3 at order 1375, and for q = 7 and d = 2 at order 1421. The other cases of equality have d = 1.
 
-*The maximiser.* For every prime 5 ≤ q ≤ 10<sup>7</sup> the first family attains c(q) exactly when q is a Sophie Germain prime or q ∈ {7, 13}. In all other cases the maximiser is the group built on ℓ<sub>1</sub>, and there are no ties. For q \> 13 in this range, ℓ<sub>1</sub> is always less than 0.67 times the threshold in Theorem 17(3). We do not know whether this pattern continues for all q. Figure 2 shows the range q ≤ 10<sup>4</sup>.
+*The maximiser.* For every prime 5 ≤ q ≤ 10<sup>7</sup> the first family attains c(q) exactly when q is a Sophie Germain prime or q ∈ {7, 13}. In all other cases the maximiser is the group built on ℓ<sub>1</sub>, and there are no ties. For q \> 13 in this range, ℓ<sub>1</sub> is always less than 0.67 times the threshold in Theorem 18(3). We do not know whether this pattern continues for all q. Figure 2 shows the range q ≤ 10<sup>4</sup>.
 
-![Figure 2. The two families in exact rational arithmetic for the 1227 primes 5 ≤ q ≤ 10<sup>4</sup>. (a) The largest value in each family multiplied by q<sup>2</sup> (faint), the maximum c(q)q<sup>2</sup> (solid colour), and the lower bound z<sub>0</sub>q<sup>2</sup> of Lemma 15 (dashed). (b) The ratio of the second-family maximum to the first-family maximum.](paper/fig_families.png)
+![Figure 2. The two families in exact rational arithmetic for the 1227 primes 5 ≤ q ≤ 10<sup>4</sup>. (a) The largest value in each family multiplied by q<sup>2</sup> (faint), the maximum c(q)q<sup>2</sup> (solid colour), and the lower bound z<sub>0</sub>q<sup>2</sup> of Lemma 16 (dashed). (b) The ratio of the second-family maximum to the first-family maximum.](paper/fig_families.png)
 
-**Question 18.** *Does the first family attain c(q) only when q is a Sophie Germain prime or q ∈ {7, 13}? Is the group attaining c(q) always unique?*
+**Question 19.** *Does the first family attain c(q) only when q is a Sophie Germain prime or q ∈ {7, 13}? Is the group attaining c(q) always unique?*
 
 ## 10. Groups with ψ′(G) ≥ 1/q<sup>2</sup>
 
 The only lower bound for ψ′(G) used in Steps 1 and 2 of Section 8 is 1/q<sup>2</sup>, and without the assumption that G is not nilpotent these steps still describe G. This gives the following result.
 
-**Theorem 19.** *Let G be a group of odd order n \> 1 with smallest prime divisor q, and suppose that ψ′(G) ≥ 1/q<sup>2</sup>. Then G is supersolvable. Moreover G = N ⋊ H, where \|N\| and \|H\| are coprime, every Sylow subgroup of N is cyclic, every prime dividing \|N\| is larger than every prime dividing \|H\|, q divides \|H\|, and H is one of the following:*
+**Theorem 20.** *Let G be a group of odd order n \> 1 with smallest prime divisor q, and suppose that ψ′(G) ≥ 1/q<sup>2</sup>. Then G is supersolvable. Moreover G = N ⋊ H, where \|N\| and \|H\| are coprime, every Sylow subgroup of N is cyclic, every prime dividing \|N\| is larger than every prime dividing \|H\|, q divides \|H\|, and H is one of the following:*
 
 - *(a) a q-group with a cyclic subgroup of index at most q<sup>2</sup>;*
 - *(b) P × K, where K is cyclic, r \> q is the largest prime divisor of \|H\|, and P is a non-cyclic Sylow r-subgroup of H with a cyclic subgroup of index r;*
 - *(c) a group as in the exceptional case of (T3), where r \> q is the largest prime divisor of \|H\|.*
 
-*Proof.* We first note that Lemma 16 holds under the weaker assumption ψ′(G) ≥ 1/q<sup>2</sup>. For a prime ℓ and b ≥ 1 we have ψ(ℓ<sup>b</sup>) = (ℓ<sup>2b+1</sup> + 1)/(ℓ + 1) \> ℓ<sup>2b</sup> · ℓ/(ℓ + 1), so ψ(n) \> n<sup>2</sup>/Π. If x is an element of largest order, then
+*Proof.* We first note that Lemma 17 holds under the weaker assumption ψ′(G) ≥ 1/q<sup>2</sup>. For a prime ℓ and b ≥ 1 we have ψ(ℓ<sup>b</sup>) = (ℓ<sup>2b+1</sup> + 1)/(ℓ + 1) \> ℓ<sup>2b</sup> · ℓ/(ℓ + 1), so ψ(n) \> n<sup>2</sup>/Π. If x is an element of largest order, then
 
 \[G : ⟨x⟩\] ≤ n<sup>2</sup>/ψ(G) ≤ q<sup>2</sup>n<sup>2</sup>/ψ(n) \< q<sup>2</sup>Π. (10.1)
 
-When the largest prime divisor r of n is larger than q, the proof of Lemma 16 gives Π ≤ r/q, and the index is less than qr.
+When the largest prime divisor r of n is larger than q, the proof of Lemma 17 gives Π ≤ r/q, and the index is less than qr.
 
 We use induction on n. Suppose first that G is a q-group. Then G is nilpotent, so it is supersolvable. Here Π = (q + 1)/q, so the index in (10.1) is a power of q less than q<sup>2</sup> + q, and hence at most q<sup>2</sup>. So G is as in (a), with N = 1.
 
@@ -482,13 +502,13 @@ Now let r \> q, let P be a Sylow r-subgroup of G, and take x with i = \[G : ⟨x
 
 *Suppose that r divides i.* As in Step 1 of Section 8, i = r and (T3) applies, so P is normal with a cyclic complement K. If P is not cyclic, there are two possibilities. If G is nilpotent, then G = P × K. As ⟨x⟩ has index r in G, its Sylow r-subgroup has index r in P, so G is as in (b). Otherwise G is as in (c). Then ⟨b⟩ is normal in G, and G/⟨b⟩ ≅ ⟨a⟩ × ⟨y⟩ is cyclic because the two orders are coprime, so G is supersolvable. In both cases N = 1.
 
-*Suppose that r does not divide i.* As in Step 2 of Section 8, P is cyclic, and if P were not normal, then Lemmas 14 and 15 would give ψ′(G) ≤ θ(q) \< 1/q<sup>2</sup>. So P is normal.
+*Suppose that r does not divide i.* As in Step 2 of Section 8, P is cyclic, and if P were not normal, then Lemmas 15 and 16 would give ψ′(G) ≤ θ(q) \< 1/q<sup>2</sup>. So P is normal.
 
 It remains to treat the case where P is cyclic and normal. Write G = P ⋊ F, and let Z = C<sub>F</sub>(P) and s = \|F\|. In (8.1) we have z = ψ(Z)/ψ(s) ≤ ψ(F)/ψ(s) = ψ′(F), so ψ′(G) ≤ ψ′(F). Thus ψ′(F) ≥ 1/q<sup>2</sup>. As r ≠ q, the smallest prime divisor of \|F\| is q. By induction the theorem holds for F, say with F = N<sub>1</sub> ⋊ H. Since P is cyclic and normal and G/P ≅ F is supersolvable, G is supersolvable. Put N = PN<sub>1</sub>. This is normal in G, because N/P is normal in G/P. Its Sylow r-subgroup is P, and its other Sylow subgroups are isomorphic to those of N<sub>1</sub>, so all of them are cyclic. Finally r is larger than every prime dividing \|F\|. So G = N ⋊ H has the required form. ∎
 
-**Comparison with Theorem 1 and with known results.** As a criterion for supersolvability alone, Theorem 1 is stronger: κ(q) \< 1/q<sup>2</sup>, because by Theorem 19 a group that attains κ(q) cannot have ψ′(G) ≥ 1/q<sup>2</sup>. What Theorem 19 adds is the structure of G. Its proof also does not use the Feit–Thompson theorem. We have not studied the structure of the groups with κ(q) \< ψ′(G) \< 1/q<sup>2</sup>. Theorem 6 of \[2\] (in the arXiv version) also has a hypothesis that depends on q. It assumes ψ′(G) ≥ 1/(2(q − 1)) and concludes that G is solvable, together with information on its structure, but it does not state that G is supersolvable. We did not find Theorem 19 in the literature, with the same limits on our search as before.
+**Comparison with Theorem 1 and with known results.** As a criterion for supersolvability alone, Theorem 1 is stronger: κ(q) \< 1/q<sup>2</sup>, because by Theorem 20 a group that attains κ(q) cannot have ψ′(G) ≥ 1/q<sup>2</sup>. What Theorem 20 adds is the structure of G. Its proof also does not use the Feit–Thompson theorem. We have not studied the structure of the groups with κ(q) \< ψ′(G) \< 1/q<sup>2</sup>. Theorem 6 of \[2\] (in the arXiv version) also has a hypothesis that depends on q. It assumes ψ′(G) ≥ 1/(2(q − 1)) and concludes that G is solvable, together with information on its structure, but it does not state that G is supersolvable. We did not find Theorem 20 in the literature, with the same limits on our search as before.
 
-**Computation.** There are 2209 groups of odd order below 2000 whose order is not a prime power. Of these, 1445 satisfy ψ′(G) ≥ 1/q<sup>2</sup>, never with equality, and all of them have the form in Theorem 19. The proof does not use this computation.
+**Computation.** There are 2209 groups of odd order below 2000 whose order is not a prime power. Of these, 1445 satisfy ψ′(G) ≥ 1/q<sup>2</sup>, never with equality, and all of them have the form in Theorem 20. The proof does not use this computation.
 
 ## 11. Formal verification
 
@@ -509,7 +529,7 @@ theorem PsiQ2.supersolvable_threshold {q : ℕ} (hq : q.Prime)
 
 Here psiRatio G is ψ(G)/ψ(\|G\|), with ψ(G) defined as the sum of orderOf g over g ∈ G. IsThresholdPair q p ℓ says that (p, ℓ) is a competing pair, thresholdVal is the expression (4.1), and IsThresholdMax q c says that c is its largest value, that is, c = κ(q). IsThresholdGroup p ℓ G says that G = P ⋊ L, where P is elementary abelian of order p<sup>e</sup> with e = ord<sub>ℓ</sub>(p), L is cyclic of order prime to p, ℓ divides \|L\| exactly once, and the centraliser of P in L has index ℓ. By the last paragraph of the proof of Theorem 1 this means that G ≅ E(p, ℓ) × C<sub>m</sub> with (m, pℓ) = 1.
 
-**Solvability is a hypothesis of the formal theorem.** The version of mathlib used here does not contain the Feit–Thompson theorem. So Lean verifies Theorem 1 for solvable groups of odd order, and the statement for all groups of odd order combines this with the cited theorem \[13\]. The same applies to Corollary 2. That corollary is formalised for solvable groups of odd order divisible by 3; the remark that no group of odd order prime to 3 reaches 271/3647 is not formalised. The formal versions of Theorems 3, 17 and 19 and Corollaries 4 and 5 have no solvability hypothesis.
+**Solvability is a hypothesis of the formal theorem.** The version of mathlib used here does not contain the Feit–Thompson theorem. So Lean verifies Theorem 1 for solvable groups of odd order, and the statement for all groups of odd order combines this with the cited theorem \[13\]. The same applies to Corollaries 2 and 11. Corollary 2 is formalised for solvable groups of odd order divisible by 3; the remark that no group of odd order prime to 3 reaches 271/3647 is not formalised. The formal versions of Theorems 3, 18 and 20 and Corollaries 4 and 5 have no solvability hypothesis.
 
 Theorem 3 is formalised as follows.
 
@@ -525,7 +545,7 @@ theorem PsiQ2.generalQ_sharp_pow (q k : ℕ) (hq : q.Prime)
 
 The exponent d is called k in the code. IsPowConfigMax q k c says that c is the value of a group in one of the two families and that no group in either family has a larger value. IsPowExtremal q k c G says that G is one of the groups listed in Theorem 3. That such a c exists is a separate theorem, exists_powConfigMax. The case d = 2 was formalised first, as generalQ_sharp, and isPowConfigMax_two_iff shows that the two definitions of the maximum agree there.
 
-Theorem 19 is formalised as two theorems, one for each conclusion. The first is
+Theorem 20 is formalised as two theorems, one for each conclusion. The first is
 
 ```
 theorem PsiQ2.isSupersolvable_of_inv_sq_le_psiRatio {q : ℕ}
@@ -544,6 +564,7 @@ The development contains no sorry, no native_decide and no added axiom. For each
 | Theorem 1, for solvable G | supersolvable_threshold; isSupersolvable_of_threshold_lt (as a criterion) |
 | Theorem 1, the bound is attained | exists_threshold_attained |
 | Corollary 2, for solvable G with 3 dividing the order | supersolvable_threshold_three, isThresholdMax_three |
+| Corollary 11, for solvable G | supersolvable_threshold_two_mul_sub_one, isThresholdMax_two_mul_sub_one, thresholdVal_lt_of_ne_two_mul_sub_one |
 | Lemma 6 | exists_equiv_orderOf_dvd, exists_equiv_sum_orderOf_le |
 | Lemma 7 | exists_isNoncyclicChief, IsNoncyclicChief.orderOf_dvd, IsNoncyclicChief.orderOf_dvd_of_fixedPointFree |
 | Lemma 8 | mul_comm_of_faithful_irreducible, exists_prime_dvd_card_not_dvd_card_sub_one, IsNoncyclicChief.small_rank |
@@ -552,33 +573,33 @@ The development contains no sorry, no native_decide and no added axiom. For each
 | Theorem 3 | generalQ_sharp_pow |
 | Corollary 4 | main_sharp (proved separately), generalQ_sharp_three |
 | Corollary 5 | oddNilpotencyCriterion_of_pow; hlmCorollary2Statement_proved (separate proof) |
-| Lemma 11 | exists_invariant_sylow_compatible |
-| Lemma 12 | ordProj_index_fixedPoints_modEq_one, three_le_factorization_centralizerIn_zpowers_index |
-| Lemma 13 | weighted_psiC_ratio_le_cube |
-| Lemma 14 | psiRatio_le_tauCube |
-| Lemma 15 | powConfigMax_chain |
-| Lemma 16 | exists_zpowers_index_lt_q_mul_of_inv_sq |
+| Lemma 12 | exists_invariant_sylow_compatible |
+| Lemma 13 | ordProj_index_fixedPoints_modEq_one, three_le_factorization_centralizerIn_zpowers_index |
+| Lemma 14 | weighted_psiC_ratio_le_cube |
+| Lemma 15 | psiRatio_le_tauCube |
+| Lemma 16 | powConfigMax_chain |
+| Lemma 17 | exists_zpowers_index_lt_q_mul_of_inv_sq |
 | Existence of c<sub>d</sub>(q) | exists_powConfigMax |
-| Theorem 17(1) | configMax_eq_two_candidates |
-| Theorem 17(2) | unique_maximiser_of_sgConditionStrict |
-| Theorem 17(3) | familyB_wins_iff_all_index, sg_pair_gt_familyA_of_le, sg_pair_lt_familyA_of_ge |
-| Theorem 19, supersolvability | isSupersolvable_of_inv_sq_le_psiRatio |
-| Theorem 19, structure | structure_of_inv_sq_le_psiRatio |
-| Lemma 16 for ψ′(G) ≥ 1/q<sup>2</sup> | exists_zpowers_index_lt_q_mul_of_inv_sq_le |
+| Theorem 18(1) | configMax_eq_two_candidates |
+| Theorem 18(2) | unique_maximiser_of_sgConditionStrict |
+| Theorem 18(3) | familyB_wins_iff_all_index, sg_pair_gt_familyA_of_le, sg_pair_lt_familyA_of_ge |
+| Theorem 20, supersolvability | isSupersolvable_of_inv_sq_le_psiRatio |
+| Theorem 20, structure | structure_of_inv_sq_le_psiRatio |
+| Lemma 17 for ψ′(G) ≥ 1/q<sup>2</sup> | exists_zpowers_index_lt_q_mul_of_inv_sq_le |
 
-The remark after Lemma 14, the computations of Section 9.3, everything in Section 5 except Corollary 2, and the comparison and computation after Theorem 19 are not formalised.
+The remark after Lemma 15, the computations of Section 9.3, everything in Section 5 except Corollaries 2 and 11, and the comparison and computation after Theorem 20 are not formalised.
 
-The code is at github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-17, with Lean v4.36.0 and mathlib commit fc4f59e. The repository also contains formal proofs of further results from \[2\], \[4\] and \[5\] that are not used here. Its documentation lists what is and is not covered.
+The code is at github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-18, with Lean v4.36.0 and mathlib commit fc4f59e. The repository also contains formal proofs of further results from \[2\], \[4\] and \[5\] that are not used here. Its documentation lists what is and is not covered.
 
 ## 12. How the results were found
 
 Corollary 4 came first, from a computational survey. For invariants such as ψ′ and the commuting probability, we computed over the GAP small groups library the largest value attained by a group lacking a given property, under side conditions such as odd order. Each threshold was then tested against infinite families that might approach it from below, since several thresholds that hold for all small groups fail for larger ones. The bound 679/2623 survived, and was then proved.
 
-Theorem 3 was first proved for d = 2. An earlier version of it needed a lower bound for c(q) of size about 2/q<sup>2</sup>. That amounts to a condition on primes in arithmetic progressions, and it was checked by computer for 5 ≤ q ≤ 10<sup>8</sup>. Lemma 12 and Lemma 16 remove the condition. The extension to all d came from the observation that the only lower bound for c<sub>d</sub>(q) that the averaging step and the non-normal case need is 1/q<sup>2</sup>, which holds for every d. The case d = 1 then gave the proof of Corollary 5 used here. Theorem 19 came from asking what the same steps give without the assumption that G is not nilpotent. It left open the exact threshold for supersolvability. A search over the groups E(p, ℓ), and over other groups built in GAP, suggested the statement of Theorem 1, and the attempt to explain the results of the search led to the proof with (T5).
+Theorem 3 was first proved for d = 2. An earlier version of it needed a lower bound for c(q) of size about 2/q<sup>2</sup>. That amounts to a condition on primes in arithmetic progressions, and it was checked by computer for 5 ≤ q ≤ 10<sup>8</sup>. Lemma 13 and Lemma 17 remove the condition. The extension to all d came from the observation that the only lower bound for c<sub>d</sub>(q) that the averaging step and the non-normal case need is 1/q<sup>2</sup>, which holds for every d. The case d = 1 then gave the proof of Corollary 5 used here. Theorem 20 came from asking what the same steps give without the assumption that G is not nilpotent. It left open the exact threshold for supersolvability. A search over the groups E(p, ℓ), and over other groups built in GAP, suggested the statement of Theorem 1, and the attempt to explain the results of the search led to the proof with (T5).
 
 ## 13. Use of AI and acknowledgements
 
-This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote most of the Lean formalisation, including that of the q = 3 case, Theorem 17 and the earlier proof of Corollary 5. Claude (Anthropic) set tasks, reviewed the stages and drafted proofs. For q = 3, a first sketch of the case where P is normal came from a separate AI model given only the question. The Devin agents first found that every prime dividing n<sub>r</sub> has multiplicative order at least 3 modulo r when n<sub>r</sub> \< qr, with the resulting lower bound for n<sub>r</sub>. The exact form in Lemma 12, Lemma 16 and the proof of Theorem 3 for all q were proposed by Claude in a review of an earlier draft, and the extension to all d, the resulting proof of Corollary 5 and Theorem 19 in later stages. The proof of Theorem 1 was drafted by Claude and then checked in a separate session, which replaced an appeal to the Fong–Swan theorem by the elementary Lemma 8. They were then formalised by Claude Code agents, and the formal statements were checked against the text. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools for Theorem 3, and M. Amiri, whose bijection is the basis of the proof of Theorem 1.
+This work was carried out with AI systems. Devin agents (Cognition) ran the computations and wrote most of the Lean formalisation, including that of the q = 3 case, Theorem 18 and the earlier proof of Corollary 5. Claude (Anthropic) set tasks, reviewed the stages and drafted proofs. For q = 3, a first sketch of the case where P is normal came from a separate AI model given only the question. The Devin agents first found that every prime dividing n<sub>r</sub> has multiplicative order at least 3 modulo r when n<sub>r</sub> \< qr, with the resulting lower bound for n<sub>r</sub>. The exact form in Lemma 13, Lemma 17 and the proof of Theorem 3 for all q were proposed by Claude in a review of an earlier draft, and the extension to all d, the resulting proof of Corollary 5 and Theorem 20 in later stages. The proof of Theorem 1 was drafted by Claude and then checked in a separate session, which replaced an appeal to the Fong–Swan theorem by the elementary Lemma 8. They were then formalised by Claude Code agents, and the formal statements were checked against the text. The mathematics has not yet been reviewed by specialists in the area, and any errors are the author’s. We thank M. Herzog, P. Longobardi and M. Maj, whose papers supply the method and the main tools for Theorem 3, and M. Amiri, whose bijection is the basis of the proof of Theorem 1.
 
 ## References
 
