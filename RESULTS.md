@@ -5,7 +5,7 @@ unproved hypothesis beyond Lean's standard axioms. Nothing here has had
 specialist review, and there has been no MathSciNet or zbMATH search.
 
 `ψ(G)` is the sum of the orders of the elements of a finite group `G`, and
-`ψ′(G) = ψ(G)/ψ(C_n)` where `n = |G|`. All Lean paths are under `lean/PsiQ2/`.
+`ψ′(G) = ψ(G)/ψ(C_n)` where `n = |G|`. Lean paths are under `lean/PsiQ2/` unless they start with `lean/`.
 
 ## Sums of element orders
 
@@ -25,6 +25,12 @@ Paper: `paper/Sharp bound sums of element orders odd order`, unless noted.
 | result | Lean | status | limits |
 | --- | --- | --- | --- |
 | If every translation moves `s` points then `\|Q\| ≤ (s + 2)(s + 4)/8`, with equality cases | `connected_quandle_bound` (`Quandle/ClassSize.lean`) | **conditional** on Liebeck-Saxl, Whiston and two GAP checks | Liebeck-Saxl rests on the classification of finite simple groups; the two papers' originals were not read. Note: `paper/quandle-size-note.docx` |
+
+## Finite convex geometries
+
+| result | Lean | status | limits |
+| --- | --- | --- | --- |
+| If no free set has more than `h` points, every set of `2h` points has a Radon partition, so the Radon number is at most twice the Helly number; for `h ≥ 2` examples attain it | `radon_le_two_mul_helly`, `Sharp.helly_exact` (`lean/ConvexGeometry/Radon.lean`) | unconditional | the identification of `h` with the Helly number is Jamison-Waldner's theorem and is not in Lean; the bound was already known for Carathéodory number at most 2. Note: `paper/radon-helly-note.docx` |
 
 ## Sophie Germain primes
 

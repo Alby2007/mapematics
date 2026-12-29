@@ -5,3 +5,4 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 bash PsiQ2/check.sh
+bash ConvexGeometry/check.sh

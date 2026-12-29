@@ -14,3 +14,6 @@ name = "MathAtlas"
 name = "PsiQ2"
 globs = ["PsiQ2.+"]
 
+[[lean_lib]]
+name = "ConvexGeometry"
+globs = ["ConvexGeometry.+"]

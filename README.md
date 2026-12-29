@@ -2,7 +2,7 @@
 
 Machine-checked mathematics in Lean 4, with the papers that go with it: sharp
 bounds for sums of element orders in finite groups, a sieve development for
-Sophie Germain primes, and some smaller results. The project began as a
+Sophie Germain primes, and results on finite quandles and convex geometries. The project began as a
 study of concept-dependency graphs, and that pipeline is still here.
 
 None of this has been reviewed by a specialist.
@@ -92,7 +92,7 @@ comparable but not identical.
 ```
 RESULTS.md     one row per main result
 paper/         papers, notes and export tooling
-lean/          Lean projects: PsiQ2 (the main library) and MathAtlas
+lean/          Lean: PsiQ2 (the main library), ConvexGeometry and MathAtlas
 specs/         brief specifications
 docs/          status, history, notes and corrections
 extract/ conjecture/ sources/ data/ cache/ config/ schema/ viewer/   the atlas pipelines
