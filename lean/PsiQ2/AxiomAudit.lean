@@ -170,6 +170,10 @@ import PsiQ2.GeneralQ.ThresholdEquality
 import PsiQ2.GeneralQ.ThresholdAttained
 import PsiQ2.GeneralQ.ThresholdThree
 import PsiQ2.GeneralQ.ThresholdTwoMinusOne
+import PsiQ2.Fitting.Metanilpotent
+import PsiQ2.Fitting.PsiFit
+import PsiQ2.Fitting.PermFour
+import PsiQ2.Fitting.PsiFitEquality
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3946,3 +3950,10 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.thresholdVal_lt_of_ne_two_mul_sub_one
 #print axioms PsiQ2.isThresholdMax_two_mul_sub_one
 #print axioms PsiQ2.supersolvable_threshold_two_mul_sub_one
+#print axioms PsiQ2.Fitting.metanilpotent_of_quotient_cyclic
+#print axioms PsiQ2.Fitting.psi_le
+#print axioms PsiQ2.Fitting.nonempty_mulEquiv_perm_four
+#print axioms PsiQ2.metanilpotent_of_psi
+#print axioms PsiQ2.not_metanilpotent_perm_four_prod
+#print axioms PsiQ2.psi_perm_four_prod
+#print axioms PsiQ2.mulEquiv_perm_four_prod_of_psi

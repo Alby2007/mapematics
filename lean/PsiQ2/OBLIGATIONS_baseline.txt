@@ -200,10 +200,13 @@ HEADLINE PsiQ2.large_sieve_inequality | premises=[] | other=[<forall>, LE.le] | 
 HEADLINE PsiQ2.large_sieve_inequality_uniform | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.mainTerm_eq_integral | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.maxTruncated_le_uniform | premises=[] | other=[<forall>, LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.metanilpotent_of_psi | premises=[PsiQ2.Classification] | other=[LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.midpoint_sobolev | premises=[] | other=[<forall>, ContinuousOn, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.msWellFactorable_iff_wellFactorable | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.mulEquiv_perm_four_prod_of_psi | premises=[PsiQ2.Classification] | other=[Eq, Not] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.norm_sq_characterSum_changeLevel_le | premises=[] | other=[Dvd.dvd, LE.le, NeZero] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.norm_sq_sum_le_card_mul | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.not_metanilpotent_perm_four_prod | premises=[] | other=[Nat.Coprime] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.oddNilpotencyCriterion_of_pow | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.oddTauSum_ge_log_sq_div_eight_add_linear | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.omega_companion_le_of_rough | premises=[] | other=[LE.le, LT.lt, PsiQ2.minFacAbove] | axioms=[Classical.choice, Quot.sound, propext]
@@ -251,6 +254,7 @@ HEADLINE PsiQ2.piSG_le_truncated_optimal_refined_error | premises=[] | other=[LE
 HEADLINE PsiQ2.primeCountingAP_le | premises=[] | other=[LE.le, Nat.Prime, Ne, Not] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.primitive_expansion | premises=[] | other=[DirichletCharacter.IsPrimitive, NeZero] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.psi_perm_four_prod | premises=[] | other=[Nat.Coprime, NeZero] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.roughCompanionCount_le | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.sgFactorIntervalCount_isBigO | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.sgFactorIntervalCount_le | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
@@ -500,10 +504,13 @@ HEADLINE_CLOSURE PsiQ2.large_sieve_inequality | assumed=[] | proved=[] | inside=
 HEADLINE_CLOSURE PsiQ2.large_sieve_inequality_uniform | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.mainTerm_eq_integral | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.maxTruncated_le_uniform | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.metanilpotent_of_psi | assumed=[PsiQ2.Classification] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.midpoint_sobolev | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.msWellFactorable_iff_wellFactorable | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.mulEquiv_perm_four_prod_of_psi | assumed=[PsiQ2.Classification] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.norm_sq_characterSum_changeLevel_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.norm_sq_sum_le_card_mul | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.not_metanilpotent_perm_four_prod | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.oddNilpotencyCriterion_of_pow | assumed=[] | proved=[PsiQ2.AAIStatement, PsiQ2.HlmCorollary2Statement, PsiQ2.Lemma24Statement, PsiQ2.Thm31Statement] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.oddTauSum_ge_log_sq_div_eight_add_linear | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.omega_companion_le_of_rough | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -551,6 +558,7 @@ HEADLINE_CLOSURE PsiQ2.piSG_le_truncated_optimal_refined_error | assumed=[] | pr
 HEADLINE_CLOSURE PsiQ2.primeCountingAP_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.primeReciprocalSum_sub_le_eight_log_log_ratio_add_eight_inv_log | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.primitive_expansion | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.psi_perm_four_prod | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.roughCompanionCount_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.sgFactorIntervalCount_isBigO | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.sgFactorIntervalCount_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -600,6 +608,7 @@ HEADLINE_CLOSURE PsiQ2.variance_identity_coprime_classes | assumed=[] | proved=[
 HEADLINE_CLOSURE PsiQ2.weightedRemainder_le_of_bilinear_control | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HYP PsiQ2.AAIStatement | kind=statement | status=proved
 HYP PsiQ2.ChenWeightedSieveInput | kind=statement | status=reduced
+HYP PsiQ2.Classification | kind=statement | status=open
 HYP PsiQ2.Hlm711Proposition2Statement | kind=statement | status=proved
 HYP PsiQ2.Hlm711Theorem1Statement | kind=statement | status=proved
 HYP PsiQ2.Hlm711Theorem3Statement | kind=statement | status=proved

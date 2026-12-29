@@ -512,6 +512,27 @@ prime `5 ≤ q ≤ 10000`, giving `generalQ_sharp_of_le_N` and
 status). External computation extends the `IC` check through `q ≤ 10^8`;
 whether it holds for every prime `q ≥ 5` is open.
 
+## Fitting
+
+**Fitting length at most two (gt-brief-19). Conditional.** The main theorem,
+`metanilpotent_of_psi`, says that `ψ′(G) > 67/301 = ψ′(S₄)` forces a nilpotent
+normal subgroup with nilpotent quotient (`Metanilpotent`). It takes the named
+hypothesis `Classification`, a list of the element-order spectra of the finite
+groups that have a cyclic core-free subgroup of index at most 14 and are not
+metanilpotent. That list was computed with GAP and is not proved in Lean.
+
+`Fitting/Metanilpotent.lean` defines `Metanilpotent`, shows that a cyclic normal
+subgroup does not change it, and bounds the order sum over a coset of a cyclic
+normal `p`-subgroup. `Fitting/PsiFit.lean` extends that bound to every cyclic
+normal subgroup, states `Classification` and proves the main theorem.
+`Fitting/PermFour.lean` is unconditional: `ψ′(S₄ × C_m) = 67/301` for `m` prime
+to 6 (`psi_perm_four_prod`), and `S₄ × C_m` is not metanilpotent
+(`not_metanilpotent_perm_four_prod`). `Fitting/PsiFitEquality.lean` shows, again
+conditionally on `Classification`, that these are the only groups with
+`ψ′(G) = 67/301` that are not metanilpotent
+(`mulEquiv_perm_four_prod_of_psi`). Helper lemmas are in the namespace
+`PsiQ2.Fitting`.
+
 ## SophieGermain (the sieve track)
 
 The `SophieGermain/` directory is independent of the group-theory layers
@@ -1096,6 +1117,10 @@ in place of the gt-brief-14 command.
 
 `Audit/ObligationAuditGt18.lean` (gt-brief-18) adds its three theorems with
 `#obligation_audit_gt18`, which the script now runs in place of that command.
+
+`Audit/ObligationAuditGt19.lean` (gt-brief-19) adds its four theorems with
+`#obligation_audit_gt19`, which the script now runs in place of that command. Two
+of them show `PsiQ2.Classification` as a premise.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands
