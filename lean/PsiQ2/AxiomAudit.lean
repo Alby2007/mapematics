@@ -174,6 +174,11 @@ import PsiQ2.Fitting.Metanilpotent
 import PsiQ2.Fitting.PsiFit
 import PsiQ2.Fitting.PermFour
 import PsiQ2.Fitting.PsiFitEquality
+import PsiQ2.Fitting.SolvableCoset
+import PsiQ2.Fitting.CyclicIndex
+import PsiQ2.Fitting.SmallAction
+import PsiQ2.Fitting.SolvableQuotient
+import PsiQ2.Fitting.PsiFitUnconditional
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3957,3 +3962,8 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.not_metanilpotent_perm_four_prod
 #print axioms PsiQ2.psi_perm_four_prod
 #print axioms PsiQ2.mulEquiv_perm_four_prod_of_psi
+#print axioms PsiQ2.Fitting.sum_fiber_le_of_isSolvable
+#print axioms PsiQ2.isSolvable_of_cyclic_index_le_eleven
+#print axioms PsiQ2.exists_surjective_perm_four
+#print axioms PsiQ2.metanilpotent_of_lt_psi
+#print axioms PsiQ2.mulEquiv_perm_four_prod_of_le_psi

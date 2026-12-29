@@ -533,6 +533,22 @@ conditionally on `Classification`, that these are the only groups with
 (`mulEquiv_perm_four_prod_of_psi`). Helper lemmas are in the namespace
 `PsiQ2.Fitting`.
 
+**The same theorem without the list (gt-brief-20). Unconditional.**
+`metanilpotent_of_lt_psi` and `mulEquiv_perm_four_prod_of_le_psi` give the bound
+and the equality case with no named hypothesis. They do not prove
+`Classification`; they avoid it, following `docs/gt_fitting_length_two.md`. The
+two conditional theorems above are frozen and stay as they are.
+
+`Fitting/SolvableCoset.lean` extends the coset bound to every solvable normal
+subgroup (`Fitting.sum_fiber_le_of_isSolvable`). `Fitting/CyclicIndex.lean` shows
+that a group with a cyclic subgroup of index at most 11 is solvable
+(`isSolvable_of_cyclic_index_le_eleven`), by Burnside's transfer theorem.
+`Fitting/SmallAction.lean` is the case analysis for irreducible groups of
+automorphisms, and `Fitting/SolvableQuotient.lean` uses it to show that a solvable
+group with a cyclic subgroup of index at most 14 that is not metanilpotent has `S₄`
+as a quotient (`exists_surjective_perm_four`).
+`Fitting/PsiFitUnconditional.lean` puts these together.
+
 ## SophieGermain (the sieve track)
 
 The `SophieGermain/` directory is independent of the group-theory layers
@@ -1121,6 +1137,10 @@ in place of the gt-brief-14 command.
 `Audit/ObligationAuditGt19.lean` (gt-brief-19) adds its four theorems with
 `#obligation_audit_gt19`, which the script now runs in place of that command. Two
 of them show `PsiQ2.Classification` as a premise.
+
+`Audit/ObligationAuditGt20.lean` (gt-brief-20) adds its five theorems with
+`#obligation_audit_gt20`, which the script now runs in place of that command. None
+of them has a premise.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

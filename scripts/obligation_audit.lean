@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditGt19
+import PsiQ2.Audit.ObligationAuditGt20
 
 /-!
 Runs the Brief 68 obligation audit, extended in Brief 69 to the headline
@@ -25,4 +25,4 @@ every odd prime `q` of `Audit/ObligationAuditGt14.lean`. From the `lean/` direct
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_gt19
+#obligation_audit_gt20

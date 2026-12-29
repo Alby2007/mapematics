@@ -53,6 +53,11 @@ import PsiQ2.Fitting.Metanilpotent
 import PsiQ2.Fitting.PsiFit
 import PsiQ2.Fitting.PermFour
 import PsiQ2.Fitting.PsiFitEquality
+import PsiQ2.Fitting.SolvableCoset
+import PsiQ2.Fitting.CyclicIndex
+import PsiQ2.Fitting.SmallAction
+import PsiQ2.Fitting.SolvableQuotient
+import PsiQ2.Fitting.PsiFitUnconditional
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ
