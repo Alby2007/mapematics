@@ -46,7 +46,7 @@ linear sieve is in progress: Rosser's weights (Brief 77), the functions `f_n`
 closed forms (Brief 80) are machine-checked, unconditionally, and
 `linearSieve_obligation` remains open. Its local tag is `brief-80`; tags are
 pushed after independent review. (The group-theory track's own development
-is frozen at **`gt-brief-20`** — see the track note above and the gt-track
+is frozen at **`gt-brief-21`** — see the track note above and the gt-track
 record below.) The one-page
 summary of what is proved, what is conditional and on which named
 hypotheses, and which Lean declaration backs each numbered result of the
@@ -179,6 +179,10 @@ elements and `ψ′(G) = ψ(G)/ψ(C_n)`. The main formalised results include:
 
 Paper draft: `paper/Sharp bound sums of element orders odd order.md`.
 The module map is in `lean/PsiQ2/ARCHITECTURE.md`.
+
+## Machine-checked results: finite connected quandles (conditional)
+
+A finite connected quandle with more than one element, whose translations each move `s` points, has `|Q| ≤ (s + 2)(s + 4)/8`, with equality exactly for the transposition quandles of `S_m` (`m ≥ 3`) and the 4-cycle quandle of `S_4` (`PsiQ2.Quandle.connected_quandle_bound`). The Lean theorem is **conditional** on four hypotheses: Liebeck–Saxl (which rests on the classification of finite simple groups), Whiston, and two GAP checks (`scripts/quandle/`). The originals of the two papers were not read. A short draft note is `paper/quandle-size-note.docx`. Internal review only; no specialist review, and no MathSciNet or zbMATH search.
 
 ## Machine-checked results: Sophie Germain upper-bound sieve
 
@@ -480,7 +484,7 @@ See `docs/sophie_germain_notebook.md` for the proved proof chain.
 `docs/INDEX.md` classifies the documentation tree into living documents,
 frozen records, and brief artifacts.
 
-### The group-theory track: gt-briefs 01–20
+### The group-theory track: gt-briefs 01–21
 
 On 2026-12-23 this repository forked from `mapematics` at master `c6721a0`,
 freezing the sieve track here at Brief 80 and taking over all group-theory
@@ -598,6 +602,7 @@ family attains the maximum in general, and the paper says so.
   such `q` there are.
 - **gt-brief-19** proved the statement on Fitting length conditionally on a list of five groups found by computer (`Classification`), and then gave a paper proof that does not use the list (`docs/gt_fitting_length_two.md`). It has no tag of its own.
 - **gt-brief-20** formalised that proof, so the theorems have no named hypothesis. The gt-brief-19 theorems are unchanged and stay conditional.
+- **gt-brief-21** added a size bound for finite connected quandles, conditional on two published theorems and two GAP checks. It is not part of the paper on sums of element orders.
 
 ## Licences and credits
 
