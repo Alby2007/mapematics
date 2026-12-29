@@ -443,6 +443,14 @@ the explicit value `271/3647` for `q = 3`. Solvability is an explicit hypothesis
 throughout, because the odd order theorem is not in the pinned mathlib. No
 formula for the maximising pair is claimed.
 
+**The threshold when `2q - 1` is prime (gt-brief-18).**
+`GeneralQ/ThresholdTwoMinusOne.lean` is a corollary of `supersolvable_threshold`.
+For an odd prime `q` with `2q - 1` prime, the maximising pair is `(2q - 1, q)`
+and no other, so the threshold is `thresholdVal (2q - 1) 2 q`
+(`isThresholdMax_two_mul_sub_one`), attained only by `(C_{2q-1}² ⋊ C_q) × C_m`
+(`supersolvable_threshold_two_mul_sub_one`). It says nothing about other `q`, or
+about how many such `q` there are.
+
 **The equality layer.** `GeneralQ/Equality.lean` is the unified equality
 classification for general `q`: it routes equality at a maximal configuration
 value to whichever of the two configuration shapes is responsible for the
@@ -1085,6 +1093,9 @@ in place of the gt-brief-14 command.
 `#obligation_audit_gt16`, which the script now runs instead.
 `Audit/ObligationAuditGt17.lean` (gt-brief-17) adds its six theorems with
 `#obligation_audit_gt17`, which the script now runs in place of that command.
+
+`Audit/ObligationAuditGt18.lean` (gt-brief-18) adds its three theorems with
+`#obligation_audit_gt18`, which the script now runs in place of that command.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

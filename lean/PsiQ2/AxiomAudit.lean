@@ -169,6 +169,7 @@ import PsiQ2.GeneralQ.ThresholdBound
 import PsiQ2.GeneralQ.ThresholdEquality
 import PsiQ2.GeneralQ.ThresholdAttained
 import PsiQ2.GeneralQ.ThresholdThree
+import PsiQ2.GeneralQ.ThresholdTwoMinusOne
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3942,3 +3943,6 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.thresholdVal_lt_of_ne_five_three
 #print axioms PsiQ2.isThresholdMax_three
 #print axioms PsiQ2.supersolvable_threshold_three
+#print axioms PsiQ2.thresholdVal_lt_of_ne_two_mul_sub_one
+#print axioms PsiQ2.isThresholdMax_two_mul_sub_one
+#print axioms PsiQ2.supersolvable_threshold_two_mul_sub_one
