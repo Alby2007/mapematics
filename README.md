@@ -271,6 +271,10 @@ Reading guide: `docs/sophie_germain_notebook.md`. Paper draft:
 `paper/Sophie Germain primes and the arithmetic input.md`. Reusable-sieve
 notes are in `docs/mathlib_readiness.md`.
 
+## Machine-checked results: finite convex geometries
+
+In a finite convex geometry with no free set of more than `h` points, every set of `2h` points has a Radon partition, so the Radon number is at most twice the Helly number; for `h ≥ 2` examples attain it (`lean/ConvexGeometry/Radon.lean`, checked by `lean/ConvexGeometry/check.sh`). The identification of `h` with the Helly number is Jamison-Waldner's theorem and is not in Lean. The bound was already known for Carathéodory number at most 2. A short draft note is `paper/radon-helly-note.docx`. Internal review only; no specialist review, and no MathSciNet or zbMATH search.
+
 ## How the repository got here
 
 ### Briefs 1–7: concept dependency graphs, alignment, and prediction
