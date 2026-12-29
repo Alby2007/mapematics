@@ -1,0 +1,96 @@
+# PsiQ2 statement fingerprint
+# pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
+# entries: 11
+@@DECL PsiQ2.MeanValueElementary.eq_lamF_of_sum
+∀ (f : ArithmeticFunction.{0} ℂ),
+  Eq.{1} (f 1) 1 →
+    ∀ (g : ℕ → ℂ),
+      (∀ (n : ℕ),
+          LT.lt.{0} 0 n →
+            Eq.{1} (∑ d ∈ n.divisors, HMul.hMul.{0, 0, 0} (g d) (f (HDiv.hDiv.{0, 0, 0} n d)))
+              (HMul.hMul.{0, 0, 0} (f n) ↑(Real.log ↑n))) →
+        ∀ (n : ℕ), LT.lt.{0} 0 n → Eq.{1} (g n) ((PsiQ2.MeanValueElementary.lamF f) n)
+@@END
+@@DECL PsiQ2.Quandle.eq_of_conj_R
+∀ {Q : Type} [Fintype.{0} Q] [DecidableEq.{1} Q] (X : PsiQ2.Quandle.Qdl Q),
+  Function.Injective.{1, 1} X.R →
+    ∀ {g : Equiv.Perm.{1} Q},
+      Membership.mem.{0, 0} X.Inn g →
+        ∀ (a : Q),
+          Eq.{1} (g a) a ↔
+            Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} g (X.R a)) (Inv.inv.{0} g)) (X.R a)
+@@END
+@@DECL PsiQ2.eq_add_two_or_add_four_le_of_odd_primes_lt
+∀ {q L : ℕ},
+  Nat.Prime q →
+    LE.le.{0} 5 q →
+      Nat.Prime L →
+        LT.lt.{0} q L → Eq.{1} L (HAdd.hAdd.{0, 0, 0} q 2) ∨ LE.le.{0} (HAdd.hAdd.{0, 0, 0} q 4) L
+@@END
+@@DECL PsiQ2.eq_of_not_mul_dvd_orderOf
+∀ {Y : Type v} [inst : Group.{v} Y] [Finite.{v + 1} Y] [IsCyclic.{v} Y] {p e : ℕ},
+  Nat.Prime p →
+    ∀ {D : Subgroup.{v} Y} [inst_3 : Subgroup.Normal.{v} D],
+      Eq.{1} (Nat.card.{v} ↥D) (HPow.hPow.{0, 0, 0} p e) →
+        Ne.{1} e 0 →
+          ∀ {z w : Y},
+            Eq.{v + 1} ↑z ↑w →
+              ¬Dvd.dvd.{0} (HMul.hMul.{0, 0, 0} (orderOf.{v} ↑z) p) (orderOf.{v} z) →
+                ¬Dvd.dvd.{0} (HMul.hMul.{0, 0, 0} (orderOf.{v} ↑w) p) (orderOf.{v} w) →
+                  Eq.{v + 1} z w
+@@END
+@@DECL PsiQ2.eq_one_of_commute_of_not_mem_centralizer
+∀ {G : Type u} [inst : Group.{u} G] [Finite.{u + 1} G] {p ℓ : ℕ},
+  Nat.Prime p →
+    Nat.Prime ℓ →
+      Ne.{1} p ℓ →
+        ∀ {P K : Subgroup.{u} G} [Subgroup.Normal.{u} P],
+          Eq.{1} (Nat.card.{u} ↥P) (HPow.hPow.{0, 0, 0} p (orderOf.{0} ↑p)) →
+            Eq.{1} (Subgroup.relIndex.{u} (Subgroup.centralizer.{u} ↑P) K) ℓ →
+              ∀ {y : G},
+                Membership.mem.{u, u} K y →
+                  y ∉ Subgroup.centralizer.{u} ↑P →
+                    ∀ {x : G},
+                      Membership.mem.{u, u} P x →
+                        Eq.{u + 1} (HMul.hMul.{u, u, u} x y) (HMul.hMul.{u, u, u} y x) →
+                          Eq.{u + 1} x 1
+@@END
+@@DECL PsiQ2.eq_one_of_dvd_of_lt_primes
+∀ {n q m : ℕ},
+  (∀ (r : ℕ), Nat.Prime r → Dvd.dvd.{0} r n → LE.le.{0} q r) →
+    Dvd.dvd.{0} m n → LT.lt.{0} m q → Ne.{1} m 0 → Eq.{1} m 1
+@@END
+@@DECL PsiQ2.eq_one_of_fixed_of_irreducible
+∀ {V : Type u} [inst : Group.{u} V] {H : Subgroup.{u} (MulAut.{u} V)},
+  (∀ (W : Subgroup.{u} V),
+      (∀ (a : MulAut.{u} V),
+          Membership.mem.{u, u} H a →
+            ∀ (w : V), Membership.mem.{u, u} W w → Membership.mem.{u, u} W (a w)) →
+        Eq.{u + 1} W Bot.bot.{u} ∨ Eq.{u + 1} W Top.top.{u}) →
+    (∀ (a : MulAut.{u} V),
+        Membership.mem.{u, u} H a →
+          ∀ (b : MulAut.{u} V),
+            Membership.mem.{u, u} H b →
+              Eq.{u + 1} (HMul.hMul.{u, u, u} a b) (HMul.hMul.{u, u, u} b a)) →
+      ∀ {a : MulAut.{u} V},
+        Membership.mem.{u, u} H a → Ne.{u + 1} a 1 → ∀ {v : V}, Eq.{u + 1} (a v) v → Eq.{u + 1} v 1
+@@END
+@@DECL PsiQ2.eq_one_of_u_prime_pow_eq_u_prime_one
+∀ {r a : ℕ}, Nat.Prime r → LT.lt.{0} 0 a → Eq.{1} (PsiQ2.u r a) (PsiQ2.u r 1) → Eq.{1} a 1
+@@END
+@@DECL PsiQ2.eq_two_mul_add_one_of_modEq_one_dvd_odd
+∀ {r d : ℕ},
+  Nat.Prime r →
+    Ne.{1} r 2 →
+      d ≡ 1 [MOD r] →
+        Dvd.dvd.{0} d (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 r) 1) →
+          Ne.{1} d 1 → ¬Dvd.dvd.{0} 2 d → Eq.{1} d (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 r) 1)
+@@END
+@@DECL PsiQ2.eq_zero_of_divisor_ne_zero
+∀ {g : ℂ → ℂ} {U : Set.{0} ℂ},
+  AnalyticOnNhd.{0, 0, 0} ℂ g U →
+    ∀ {u : ℂ}, Ne.{1} ((MeromorphicOn.divisor.{0, 0} g U) u) 0 → Eq.{1} (g u) 0
+@@END
+@@DECL PsiQ2.eq_zero_or_one_or_two_or_three_of_lt_four
+∀ {a : ℕ}, LT.lt.{0} a 4 → Eq.{1} a 0 ∨ Eq.{1} a 1 ∨ Eq.{1} a 2 ∨ Eq.{1} a 3
+@@END
