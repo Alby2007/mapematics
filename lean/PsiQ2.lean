@@ -58,6 +58,13 @@ import PsiQ2.Fitting.CyclicIndex
 import PsiQ2.Fitting.SmallAction
 import PsiQ2.Fitting.SolvableQuotient
 import PsiQ2.Fitting.PsiFitUnconditional
+import PsiQ2.Quandle.Base
+import PsiQ2.Quandle.Faithful
+import PsiQ2.Quandle.Defs
+import PsiQ2.Quandle.Socle
+import PsiQ2.Quandle.Structure
+import PsiQ2.Quandle.Theorem
+import PsiQ2.Quandle.ClassSize
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ

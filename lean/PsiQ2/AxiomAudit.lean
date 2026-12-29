@@ -179,6 +179,13 @@ import PsiQ2.Fitting.CyclicIndex
 import PsiQ2.Fitting.SmallAction
 import PsiQ2.Fitting.SolvableQuotient
 import PsiQ2.Fitting.PsiFitUnconditional
+import PsiQ2.Quandle.Base
+import PsiQ2.Quandle.Faithful
+import PsiQ2.Quandle.Defs
+import PsiQ2.Quandle.Socle
+import PsiQ2.Quandle.Structure
+import PsiQ2.Quandle.Theorem
+import PsiQ2.Quandle.ClassSize
 
 /-! Axiom audit for the theorems explicitly called proved in the report. -/
 
@@ -3967,3 +3974,8 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.exists_surjective_perm_four
 #print axioms PsiQ2.metanilpotent_of_lt_psi
 #print axioms PsiQ2.mulEquiv_perm_four_prod_of_le_psi
+#print axioms PsiQ2.Quandle.connected_quandle_bound
+#print axioms PsiQ2.Quandle.quandle_theorem
+#print axioms PsiQ2.Quandle.class_bound
+#print axioms PsiQ2.Quandle.h4c
+#print axioms PsiQ2.Quandle.simple_structure

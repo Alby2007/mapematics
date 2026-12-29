@@ -549,6 +549,26 @@ group with a cyclic subgroup of index at most 14 that is not metanilpotent has `
 as a quotient (`exists_surjective_perm_four`).
 `Fitting/PsiFitUnconditional.lean` puts these together.
 
+## Quandle (gt-brief-21)
+
+A size bound for finite connected quandles, in the namespace `PsiQ2.Quandle`.
+It is independent of the rest of the development. A connected quandle with more
+than one element whose translations each move `s` points has
+`|Q| ≤ (s+2)(s+4)/8`, with equality exactly for the transposition quandles of
+`S_m` (`m ≥ 3`) and the quandle of 4-cycles of `S_4`
+(`connected_quandle_bound`). **Conditional** on `LiebeckSaxlHypothesis`,
+`WhistonHypothesis`, `PrimitiveCheckHypothesis` and `SymAltCheckHypothesis`. The
+last two are GAP checks, run by `scripts/quandle/c1.g` and `c2.g`; Lean does not
+verify them.
+
+`Quandle/Base.lean` holds the definitions, quotients, affine quandles,
+transpositions and the fibre inequality. `Quandle/Faithful.lean` and
+`Quandle/Socle.lean` give the structure of the inner automorphism group of a
+simple connected quandle, and `Quandle/Structure.lean` concludes
+`simple_structure`. `Quandle/Defs.lean` states the hypotheses.
+`Quandle/Theorem.lean` treats the small and almost simple cases and proves the
+theorem, and `Quandle/ClassSize.lean` proves the class-size claim.
+
 ## SophieGermain (the sieve track)
 
 The `SophieGermain/` directory is independent of the group-theory layers
@@ -1141,6 +1161,10 @@ of them show `PsiQ2.Classification` as a premise.
 `Audit/ObligationAuditGt20.lean` (gt-brief-20) adds its five theorems with
 `#obligation_audit_gt20`, which the script now runs in place of that command. None
 of them has a premise.
+
+`Audit/ObligationAuditGt21.lean` (gt-brief-21) adds its five theorems with
+`#obligation_audit_gt21`, which the script now runs in place of that command.
+The three bound theorems show their hypotheses as premises.
 
 Two top-level files sit outside the layered structure. `AxiomAudit.lean` is
 the axiom audit `check.sh` runs: a long series of `#print axioms` commands

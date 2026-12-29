@@ -120,6 +120,11 @@ HEADLINE PsiQ2.MoebiusProgressions.primeInputForThm13_2_of_siegelWalfisz | premi
 HEADLINE PsiQ2.NonConcentration.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched | premises=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.chenL3MissingSpan, PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.NonConcentration.nonConcentration_obligation_holds | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.P2CompanionCount_le | premises=[] | other=[LE.le, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.Quandle.class_bound | premises=[PsiQ2.Quandle.ClassSizeClaim, PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | other=[Eq, LT.lt] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.Quandle.connected_quandle_bound | premises=[PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | other=[LT.lt, PsiQ2.Quandle.Qdl.Connected, bundle:PsiQ2.Quandle.Qdl] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.Quandle.h4c | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.Quandle.quandle_theorem | premises=[PsiQ2.Quandle.ClassSizeClaim, PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | other=[LT.lt, PsiQ2.Quandle.Qdl.Connected, bundle:PsiQ2.Quandle.Qdl] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.Quandle.simple_structure | premises=[] | other=[LT.lt, PsiQ2.Quandle.IsSimpleQdl, PsiQ2.Quandle.Qdl.Connected, bundle:PsiQ2.Quandle.Qdl] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.RosserWeights.abs_rosserLam_le | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.RosserWeights.rosserLower_sandwich | premises=[] | other=[<forall>] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.RosserWeights.rosserLower_support | premises=[] | other=[<forall>, LE.le, LT.lt, Ne] | axioms=[Classical.choice, Quot.sound, propext]
@@ -429,6 +434,11 @@ HEADLINE_CLOSURE PsiQ2.MoebiusProgressions.primeInputForThm13_2_of_siegelWalfisz
 HEADLINE_CLOSURE PsiQ2.NonConcentration.exists_prime_almostPrime_two_mul_add_one_of_siegelWalfisz_and_switched | assumed=[PsiQ2.almostPrimeDistribution_obligation, PsiQ2.chenL3MissingSpan, PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.ChenWeightedSieveInput, PsiQ2.MoebiusPNT.pntLogPowerError, PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.SmallConductor.corollary13_4_obligation, PsiQ2.nonConcentration_obligation, PsiQ2.smallConductorInput_obligation, PsiQ2.typeII_obligation, PsiQ2.wellFactorableBV_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.NonConcentration.nonConcentration_obligation_holds | assumed=[] | proved=[PsiQ2.nonConcentration_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.P2CompanionCount_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.Quandle.class_bound | assumed=[PsiQ2.Quandle.ClassSizeClaim, PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.Quandle.connected_quandle_bound | assumed=[PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | proved=[PsiQ2.Quandle.ClassSizeClaim] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.Quandle.h4c | assumed=[] | proved=[PsiQ2.Quandle.ClassSizeClaim] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.Quandle.quandle_theorem | assumed=[PsiQ2.Quandle.ClassSizeClaim, PsiQ2.Quandle.LiebeckSaxlHypothesis, PsiQ2.Quandle.PrimitiveCheckHypothesis, PsiQ2.Quandle.SymAltCheckHypothesis, PsiQ2.Quandle.WhistonHypothesis] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.Quandle.simple_structure | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.RosserWeights.abs_rosserLam_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.RosserWeights.rosserLower_sandwich | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.RosserWeights.rosserLower_support | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -630,6 +640,11 @@ HYP PsiQ2.Lemma24Statement | kind=statement | status=proved
 HYP PsiQ2.MoebiusPNT.pntLogPowerError | kind=statement | status=reduced
 HYP PsiQ2.MoebiusProgressions.primeInputForThm13_2 | kind=statement | status=reduced
 HYP PsiQ2.MoebiusProgressions.theorem13_2_obligation | kind=obligation | status=reduced
+HYP PsiQ2.Quandle.ClassSizeClaim | kind=statement | status=proved
+HYP PsiQ2.Quandle.LiebeckSaxlHypothesis | kind=statement | status=open
+HYP PsiQ2.Quandle.PrimitiveCheckHypothesis | kind=statement | status=open
+HYP PsiQ2.Quandle.SymAltCheckHypothesis | kind=statement | status=open
+HYP PsiQ2.Quandle.WhistonHypothesis | kind=statement | status=open
 HYP PsiQ2.ResidualQ2Statement | kind=parameterised | status=proved
 HYP PsiQ2.RestrictionAwareSmallConductorInput | kind=parameterised | status=open
 HYP PsiQ2.SGDyadic | kind=statement | status=open
@@ -674,6 +689,7 @@ HYP_CONCLUDED_BY PsiQ2.Lemma24Statement | PsiQ2.lemma24Statement_proved | premis
 HYP_CONCLUDED_BY PsiQ2.MoebiusPNT.pntLogPowerError | PsiQ2.MoebiusPNT.pntLogPowerError_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.MoebiusProgressions.primeInputForThm13_2 | PsiQ2.MoebiusProgressions.primeInputForThm13_2_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.MoebiusProgressions.theorem13_2_obligation | PsiQ2.MoebiusPNT.theorem13_2_obligation_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[]
+HYP_CONCLUDED_BY PsiQ2.Quandle.ClassSizeClaim | PsiQ2.Quandle.h4c | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main_conditional | premises=[PsiQ2.AAIStatement, PsiQ2.Thm31Statement, PsiQ2.Thm9Statement] | other=[]
 HYP_CONCLUDED_BY PsiQ2.ResidualQ2Statement | PsiQ2.main_conditional_v2 | premises=[PsiQ2.AAIStatement, PsiQ2.Thm31Statement] | other=[]
