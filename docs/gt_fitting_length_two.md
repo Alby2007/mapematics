@@ -1,9 +1,10 @@
 # Fitting length two at `ψ′(G) = 67/301`: a proof without the list of five groups
 
-gt-brief-19, Workstream 3. **Status: a paper proof, not yet reviewed, and not
-formalised.** Until it is, the Lean theorems `metanilpotent_of_psi` and
-`mulEquiv_perm_four_prod_of_psi` remain conditional on the named hypothesis
-`Classification`.
+gt-brief-19, Workstream 3. **Status: reviewed internally, and formalised in
+gt-brief-20.** The Lean theorems are `metanilpotent_of_lt_psi` and
+`mulEquiv_perm_four_prod_of_le_psi`; they have no named hypothesis. The earlier
+theorems `metanilpotent_of_psi` and `mulEquiv_perm_four_prod_of_psi` are frozen and
+stay conditional on `Classification`. There has been no specialist review.
 
 ## 1. What is proved here
 
@@ -195,10 +196,17 @@ applies after all. ∎
   no failure; 14 of the groups met the hypotheses of Proposition B. The smallest index of a
   cyclic subgroup among the 9 non-solvable groups was 12. This is a sanity check on small
   groups, not evidence for the general statements.
-* Not done: a review by someone other than the author, a specialist review, and any Lean.
-  No literature search was made for Propositions A and B or Lemma 1.
+* An internal review by someone other than the author passed, and all of it is now in Lean.
+  Not done: a specialist review. The internal review searched the web for Propositions A and
+  B; no search was made for Lemma 1.
 
 ## 7. Feasibility in Lean
+
+*Written before the formalisation, and kept as the plan. All the steps are now proved, in
+`lean/PsiQ2/Fitting/`. The Lean proof differs in small ways. In Step 4 it excludes `(2, 3)`
+by counting the fixed points of an element of order 3, and `(3, 2)` with `j = 4` by showing
+that `|V|` would be a cube. In Section 5 it uses the table to show that the index is at most
+11 when (R) does not apply.*
 
 Every step looks feasible with the pinned mathlib. No computer algebra output is needed.
 
