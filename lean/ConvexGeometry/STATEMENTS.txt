@@ -1,0 +1,31 @@
+@RadonGeometry.radon_le_two_mul_helly : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] [Nonempty α]
+  {K : Finset (Finset α)},
+  RadonGeometry.IsGeometry Finset.univ K →
+    ∀ (h : ℕ),
+      (∀ (F : Finset α), RadonGeometry.Free K F → F.card ≤ h) →
+        ∀ (A : Finset α),
+          2 * h ≤ A.card →
+            ∃ B ⊆ A, B.Nonempty ∧ (A \ B).Nonempty ∧ (RadonGeometry.hull K B ∩ RadonGeometry.hull K (A \ B)).Nonempty
+RadonGeometry.Sharp.isGeometry : ∀ (t : ℕ), RadonGeometry.IsGeometry Finset.univ (RadonGeometry.Sharp.K t)
+@RadonGeometry.Sharp.free_card_le : ∀ {t : ℕ} (F : Finset (RadonGeometry.Sharp.Pt t)),
+  RadonGeometry.Free (RadonGeometry.Sharp.K t) F → F.card ≤ t + 1
+@RadonGeometry.Sharp.generators_independent : ∀ {t : ℕ} (ht : 1 ≤ t) (S T : Finset (Fin (2 * t + 1))),
+  Disjoint S T →
+    S.Nonempty →
+      T.Nonempty →
+        RadonGeometry.hull (RadonGeometry.Sharp.K t) (Finset.image (RadonGeometry.Sharp.gen ht) S) ∩
+            RadonGeometry.hull (RadonGeometry.Sharp.K t) (Finset.image (RadonGeometry.Sharp.gen ht) T) =
+          ∅
+RadonGeometry.Sharp.helly_exact : ∀ (t : ℕ),
+  1 ≤ t →
+    RadonGeometry.IsGeometry Finset.univ (RadonGeometry.Sharp.K t) ∧
+      (∃ F, RadonGeometry.Free (RadonGeometry.Sharp.K t) F ∧ F.card = t + 1) ∧
+        (∀ (F : Finset (RadonGeometry.Sharp.Pt t)), RadonGeometry.Free (RadonGeometry.Sharp.K t) F → F.card ≤ t + 1) ∧
+          ∃ A,
+            A.card = 2 * t + 1 ∧
+              ∀ B ⊆ A,
+                B.Nonempty →
+                  (A \ B).Nonempty →
+                    RadonGeometry.hull (RadonGeometry.Sharp.K t) B ∩
+                        RadonGeometry.hull (RadonGeometry.Sharp.K t) (A \ B) =
+                      ∅
